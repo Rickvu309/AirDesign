@@ -38,7 +38,7 @@ export const adminSettings = [
   {
     name: "POSTHOG_READ_KEY",
     group: "Services",
-    what: "Shows exports, agent tool calls and session replays from PostHog on the admin pages. Set it with POSTHOG_PROJECT_ID, or neither. It asks the PostHog address in POSTHOG_HOST.",
+    what: "Shows site visits, exports, agent tool calls and session replays from PostHog on the admin pages. Set it with POSTHOG_PROJECT_ID, or neither. It asks the PostHog address in POSTHOG_HOST.",
     shape: "a PostHog personal API key that can read queries and recordings",
     example: "phx_your_key",
     fallback: "off",

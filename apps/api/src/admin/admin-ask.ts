@@ -9,6 +9,7 @@ export type SourceDesk = {
   readonly settings: AdminSettings
   readonly fetch: AdminFetch
   readonly now: () => number
+  readonly origins: readonly string[]
   readonly wait: number
   readonly kept: Map<string, { readonly at: number; readonly answer: Promise<AdminSource<unknown>> }>
   readonly worked: Map<string, number>

@@ -56,17 +56,34 @@ describe("the admin operation", () => {
     expect(nobody.fields).toMatchObject({ ok: false, refusal: "field", field: "email" })
   })
 
+  it("reads Aira's view for the period it is asked for", async () => {
+    const { call, asked } = agent(true)
+    await call("execute", { script: `[admin({ view: "aira" }), admin({ view: "aira", days: 90, hideTeam: false })]` })
+    expect(asked).toEqual([
+      { view: "aira", days: 7, hideTeam: true },
+      { view: "aira", days: 90, hideTeam: false },
+    ])
+  })
+
   it("compares the overview over the period it is asked for, and refuses a period or a view that has none", async () => {
     const { call, asked } = agent(true)
-    await call("execute", { script: `admin({ view: "overview", days: 90 })` })
-    expect(asked).toEqual([{ view: "overview", days: 90, hideTeam: true }])
-    for (const script of [`admin({ view: "overview", days: 14 })`, `admin({ view: "people", days: 7 })`])
+    await call("execute", { script: `[admin({ view: "overview", days: 90 }), admin({ view: "agents" })]` })
+    expect(asked).toEqual([
+      { view: "overview", days: 90, hideTeam: true },
+      { view: "agents", days: 7, hideTeam: true },
+    ])
+    for (const script of [
+      `admin({ view: "agents", days: 14 })`,
+      `admin({ view: "overview", days: 14 })`,
+      `admin({ view: "people", days: 7 })`,
+    ])
       expect((await call("execute", { script })).fields).toMatchObject({ ok: false, refusal: "field", field: "days" })
-    expect(asked).toHaveLength(1)
+    expect(asked).toHaveLength(2)
   })
 
   it.each([
     `admin({ view: "overview" })`,
+    `admin({ view: "aira" })`,
     `admin({ view: "health" })`,
     `typeof admin`,
     `Object.keys(globalThis).includes("admin")`,

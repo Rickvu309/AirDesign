@@ -5,6 +5,15 @@ import { AddCreditsDialog } from "./admin-add-credits"
 import { showAdded } from "./admin-credits"
 import { withHandled } from "./admin-feedback-lists"
 import { sampleFeedback, sampleFeedbackHard } from "./admin-feedback-sample"
+import { sampleAira, sampleAiraEmpty } from "./admin-aira-sample"
+import {
+  sampleAgents,
+  sampleAgentsEmpty,
+  sampleAgentUse,
+  sampleAgentUseEmpty,
+  sampleAgentUseOff,
+  sampleAgentUseWaiting,
+} from "./admin-agents-sample"
 import {
   sampleOverview,
   sampleOverviewEmpty,
@@ -114,6 +123,9 @@ function overviewPage(overview: AdminOverview): AdminPageData {
 const overview = overviewPage(sampleOverview)
 
 const health = (services: HealthServices): AdminPageData => ({ view: "health", health: sampleHealth, services })
+function agentsPage(use = sampleAgentUse, agents = sampleAgents): AdminPageData {
+  return { view: "agents", agents, use, days: agents.period.days, onDays: () => undefined }
+}
 
 export const screens = {
   "/screens/s95-01-admin-overview": sample(overview),
@@ -158,6 +170,13 @@ export const screens = {
   ),
   "/screens/s95-13-admin-overview-30-days": sample(overviewPage(sampleOverviewMonth)),
   "/screens/s95-14-admin-overview-90-days": sample(overviewPage(sampleOverviewQuarter)),
+  "/screens/s95-18-admin-aira": sample({ view: "aira", aira: sampleAira, days: 30, onDays: () => undefined }),
+  "/screens/s95-19-admin-aira-empty": sample(
+    { view: "aira", aira: sampleAiraEmpty, days: 30, onDays: () => undefined },
+    sampleServicesEmpty,
+    0,
+    0,
+  ),
   "/screens/s95-30-admin-health": sample(health(sampleHealthServices)),
   "/screens/s95-31-admin-health-trouble": sample(health(sampleHealthServicesTrouble)),
   "/screens/s95-32-admin-health-waiting": sample(health(sampleHealthServicesWaiting), sampleServicesWaiting),
@@ -186,4 +205,12 @@ export const screens = {
     storage: sampleStorage,
     signals: { source: { state: "waiting" }, again: () => undefined },
   }),
+  "/screens/s95-25-admin-agents": sample(agentsPage()),
+  "/screens/s95-26-admin-agents-waiting": sample(agentsPage(sampleAgentUseWaiting), sampleServicesWaiting),
+  "/screens/s95-27-admin-agents-posthog-off": sample(agentsPage(sampleAgentUseOff), sampleServicesOff),
+  "/screens/s95-28-admin-agents-empty": sample(
+    agentsPage(sampleAgentUseEmpty, sampleAgentsEmpty),
+    sampleServicesEmpty,
+    0,
+  ),
 }

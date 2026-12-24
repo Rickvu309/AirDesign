@@ -1,7 +1,8 @@
 import { adminPaths, adminSources } from "@airdesign/catalog"
-import { Activity, HardDrive, LayoutGrid, MessageSquare, Users } from "lucide-react"
+import { Activity, Bot, HardDrive, LayoutGrid, MessageSquare, Sparkles, Users } from "lucide-react"
 import type { ReactNode } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
+import { adminAiraCopy } from "@/copy/admin-aira-copy"
 import { adminCopy } from "@/copy/admin-copy"
 import { adminFeedbackCopy } from "@/copy/admin-feedback-copy"
 import { adminHealthCopy } from "@/copy/admin-health-copy"
@@ -25,7 +26,7 @@ export function AdminFrame({
   database: Database["state"]
   services: OverviewServices
   viewer: string | null
-  active: "overview" | "people" | "feedback" | "health" | "storage"
+  active: "overview" | "people" | "agents" | "feedback" | "aira" | "health" | "storage"
   openFeedback: number | undefined
   navigate: AdminNavigate
   children: ReactNode
@@ -48,6 +49,8 @@ export function AdminFrame({
       icon: MessageSquare,
       count: openFeedback === 0 ? undefined : openFeedback,
     },
+    { id: "aira", href: adminPaths.aira, label: adminAiraCopy.aira, icon: Sparkles, count: undefined },
+    { id: "agents", href: adminPaths.agents, label: adminCopy.agents, icon: Bot, count: undefined },
     { id: "health", href: adminPaths.health, label: adminHealthCopy.health, icon: Activity, count: undefined },
     { id: "storage", href: adminPaths.storage, label: adminCopy.storage, icon: HardDrive, count: undefined },
   ] as const

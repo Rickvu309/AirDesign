@@ -6,7 +6,7 @@ order: 5
 
 # API routes
 
-The AirDesign server answers these 91 routes. The editor calls them, and they change with it, so an agent works through the [MCP tools](/docs/tools/) instead.
+The AirDesign server answers these 93 routes. The editor calls them, and they change with it, so an agent works through the [MCP tools](/docs/tools/) instead.
 
 Caller: who the route says may call it. Our page is the editor or the site in a browser, agent is an agent over MCP or Aira, and OAuth client is an agent's sign-in software.
 
@@ -37,7 +37,9 @@ Sign-in yes: the route answers 401 without the editor's session cookie or an age
 | POST | admin | admin session | `/admin/data/overview` |
 | POST | admin | admin session | `/admin/data/people` |
 | POST | admin | admin session | `/admin/data/feedback` |
+| POST | admin | admin session | `/admin/data/agents` |
 | POST | admin | admin session | `/admin/data/person` |
+| POST | admin | admin session | `/admin/data/aira` |
 | POST | admin | admin session | `/admin/data/health` |
 | POST | admin | admin session | `/admin/data/storage` |
 | POST | admin | admin session | `/admin/data/service` |

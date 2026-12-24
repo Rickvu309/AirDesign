@@ -1,4 +1,7 @@
 import {
+  type AdminAgents,
+  type AdminAgentUse,
+  type AdminAira,
   type AdminFeedback,
   type AdminFeedbackItem,
   type AdminHealth,
@@ -6,13 +9,17 @@ import {
   type AdminPeople,
   type AdminPeriod,
   type AdminPersonView,
+  type AdminSource,
   type AdminStorage,
 } from "@airdesign/catalog"
 import { Button } from "@/components/ui/button"
 import { PageToaster } from "@/components/ui/page-notice"
 import { Skeleton } from "@/components/ui/skeleton"
+import { adminAiraCopy } from "@/copy/admin-aira-copy"
 import { adminCopy } from "@/copy/admin-copy"
+import { AdminAgentsView } from "./admin-agents"
 import { AdminFeedbackPage } from "./admin-feedback"
+import { AdminAiraView } from "./admin-aira"
 import { AdminFrame } from "./admin-frame"
 import type { AdminDesk } from "./admin-load"
 import { adminText, type AdminNavigate } from "./admin-nav"
@@ -22,7 +29,7 @@ import { AdminHeader } from "./admin-parts"
 import { AdminPeopleView } from "./admin-people"
 import { AdminPeriodControl } from "./admin-period"
 import { AdminPersonPage } from "./admin-person"
-import type { IssueLinks, OverviewServices, PersonServices } from "./admin-services"
+import type { AdminService, IssueLinks, OverviewServices, PersonServices } from "./admin-services"
 import { AdminStorageView, type StorageSignals } from "./admin-storage"
 
 type Asked<Data> = Data | "loading" | "failed"
@@ -34,8 +41,21 @@ export type AdminPageData =
       readonly days: AdminPeriod
       readonly onDays: (days: AdminPeriod) => void
     }
+  | {
+      readonly view: "agents"
+      readonly agents: Asked<AdminAgents>
+      readonly use: AdminService<AdminSource<AdminAgentUse>>
+      readonly days: AdminPeriod
+      readonly onDays: (days: AdminPeriod) => void
+    }
   | { readonly view: "people"; readonly people: Asked<AdminPeople> }
   | { readonly view: "feedback"; readonly feedback: Asked<AdminFeedback>; readonly links: IssueLinks }
+  | {
+      readonly view: "aira"
+      readonly aira: Asked<AdminAira>
+      readonly days: AdminPeriod
+      readonly onDays: (days: AdminPeriod) => void
+    }
   | { readonly view: "health"; readonly health: Asked<AdminHealth>; readonly services: HealthServices }
   | { readonly view: "storage"; readonly storage: Asked<AdminStorage>; readonly signals: StorageSignals }
   | { readonly view: "person"; readonly person: Asked<AdminPersonView>; readonly services: PersonServices }
@@ -122,6 +142,19 @@ export function AdminView({
             navigate={navigate}
           />
         )
+      ) : page.view === "agents" ? (
+        page.agents === "loading" ? (
+          <Waiting />
+        ) : page.agents === "failed" ? (
+          <>
+            <AdminHeader title={adminCopy.agents}>
+              <AdminPeriodControl days={page.days} onDays={page.onDays} />
+            </AdminHeader>
+            <Failed again={again} />
+          </>
+        ) : (
+          <AdminAgentsView data={page.agents} use={page.use} days={page.days} onDays={page.onDays} {...team} />
+        )
       ) : page.view === "people" ? (
         page.people === "loading" ? (
           <Waiting />
@@ -144,6 +177,19 @@ export function AdminView({
             desk={desk}
             onHandled={onHandled}
           />
+        )
+      ) : page.view === "aira" ? (
+        page.aira === "loading" ? (
+          <Waiting />
+        ) : page.aira === "failed" ? (
+          <>
+            <AdminHeader title={adminAiraCopy.aira}>
+              <AdminPeriodControl days={page.days} onDays={page.onDays} />
+            </AdminHeader>
+            <Failed again={again} />
+          </>
+        ) : (
+          <AdminAiraView data={page.aira} days={page.days} onDays={page.onDays} {...team} navigate={navigate} />
         )
       ) : page.view === "health" ? (
         page.health === "loading" ? (

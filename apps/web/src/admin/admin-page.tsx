@@ -2,6 +2,7 @@ import type { AdminFeedback } from "@airdesign/catalog"
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { useAccountProfile } from "@/account/account-profile"
 import {
+  useAgentUse,
   useAnswer,
   useFeedbackLinks,
   useHealthServices,
@@ -36,20 +37,27 @@ export function AdminPage({
   const route = adminRoute(path)
   const email = route?.view === "person" ? route.email : null
   const people = useAnswer(route?.view === "people" ? String(hideTeam) : null, () => load.people(hideTeam), true)
+  const shownPeriod = `${String(hideTeam)} ${String(days)}`
+  const onAgents = route?.view === "agents"
+  const agents = useAnswer(onAgents ? shownPeriod : null, () => load.agents(hideTeam, days), true)
+  const agentUse = useAgentUse(load, hideTeam, days, onAgents)
   const person = useAnswer(email, () => load.person(hideTeam, email ?? ""), false)
   const health = useAnswer(route?.view === "health" ? "health" : null, () => load.health(), false)
   const healthServices = useHealthServices(load, route?.view === "health")
-  const overview = useAnswer(`${String(hideTeam)} ${String(days)}`, () => load.overview(hideTeam, days), true)
+  const overview = useAnswer(shownPeriod, () => load.overview(hideTeam, days), true)
   const feedback = useAnswer(route?.view === "feedback" ? String(hideTeam) : null, () => load.feedback(hideTeam), true)
   const heldFeedback = useRef<AdminFeedback>(undefined)
   useEffect(() => {
     heldFeedback.current = feedback.last
   }, [feedback.last])
   const links = useFeedbackLinks(load, hideTeam, feedback.last)
+  const airaKey = route?.view === "aira" ? shownPeriod : null
+  const aira = useAnswer(airaKey, () => load.aira(hideTeam, days), true)
   const personServices = usePersonServices(load, hideTeam, email, person.last?.feedback)
   const services = useOverviewServices(load, hideTeam, days, overview.last?.feedback)
-  const periodAddress =
-    route?.view === "overview" && overview.last !== undefined ? adminPeriodAddress(path, days) : null
+  const counted =
+    route?.view === "overview" ? overview.last : route?.view === "aira" ? aira.last : onAgents ? agents.last : undefined
+  const periodAddress = counted === undefined ? null : adminPeriodAddress(path, days)
   useEffect(() => {
     if (periodAddress !== null) window.history.replaceState(window.history.state, "", periodAddress)
   }, [periodAddress])
@@ -61,8 +69,8 @@ export function AdminPage({
   const storage = useAnswer(onStorage ? "storage" : null, () => load.storage(), true)
   const storageSignals = useStorageSignals(load, onStorage && services.posthog.source.state !== "waiting")
   if (route === undefined) return notFound
-  const asked = { overview, people, feedback, person, health, storage }[route.view]
-  if ([overview, people, feedback, person, health, storage].every((answer) => answer.last === undefined))
+  const asked = { overview, people, agents, feedback, person, aira, health, storage }[route.view]
+  if ([overview, people, agents, feedback, person, aira, health, storage].every((answer) => answer.last === undefined))
     return overview.state === "loading" || asked.state === "loading" ? null : notFound
   const page: AdminPageData =
     route.view === "overview"
@@ -71,11 +79,15 @@ export function AdminPage({
         ? { view: "people", people: people.state }
         : route.view === "feedback"
           ? { view: "feedback", feedback: feedback.state, links }
-          : route.view === "health"
-            ? { view: "health", health: health.state, services: healthServices }
-            : route.view === "storage"
-              ? { view: "storage", storage: storage.state, signals: storageSignals }
-              : { view: "person", person: person.state, services: personServices }
+          : route.view === "aira"
+            ? { view: "aira", aira: aira.state, days, onDays: setDays }
+            : route.view === "health"
+              ? { view: "health", health: health.state, services: healthServices }
+              : route.view === "storage"
+                ? { view: "storage", storage: storage.state, signals: storageSignals }
+                : route.view === "agents"
+                  ? { view: "agents", agents: agents.state, use: agentUse, days, onDays: setDays }
+                  : { view: "person", person: person.state, services: personServices }
   return (
     <AdminView
       people={overview.last?.people}

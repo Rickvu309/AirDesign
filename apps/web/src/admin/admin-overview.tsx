@@ -20,6 +20,7 @@ import {
   adminWhen,
 } from "@/copy/admin-copy"
 import { adminFeedbackCopy, adminHandledBy } from "@/copy/admin-feedback-copy"
+import { adminFormats } from "@/copy/admin-agents-copy"
 import { cn } from "@/lib/class-names"
 import { Funnel, PeriodChart } from "./admin-charts"
 import { Figures } from "./admin-figures"
@@ -27,6 +28,7 @@ import { AdminHeader, AdminHideTeam, AdminLink, AdminPanel, AdminQuiet, AdminTag
 import { adminRow, adminText, followLink, type AdminNavigate } from "./admin-nav"
 import { NeedsYou } from "./admin-needs"
 import { AdminPeriodControl } from "./admin-period"
+import { SiteVisits } from "./admin-visits"
 import { AdminServicePanel, type IssueLinks, type OverviewServices } from "./admin-services"
 
 type Feedback = AdminOverview["feedback"]
@@ -194,6 +196,7 @@ export function AdminOverviewView({
         className="transition-opacity duration-150 aria-busy:opacity-60 motion-reduce:transition-none"
       >
         <Figures data={data} />
+        <SiteVisits service={services.visits} days={days} />
         <div className="mt-3 grid grid-cols-[3fr_2fr] gap-3 max-lg:grid-cols-1">
           <AdminPanel title={adminBarsTitle(data.bars.length === data.period.days)} tag={adminCopy.database}>
             <PeriodChart key={data.bars[0]?.from} bars={data.bars} navigate={navigate} />
@@ -213,13 +216,16 @@ export function AdminOverviewView({
         >
           {(issues) => <IssueList data={issues} rows={shownRows} />}
         </AdminServicePanel>
-        <AdminServicePanel title={adminCopy.product} name="posthog" service={services.posthog} height="min-h-40">
+        <AdminServicePanel title={adminCopy.product} name="posthog" service={services.posthog} height="min-h-44">
           {(product) => (
             <div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <div className={adminText.figure}>{product.exports}</div>
                   <div className={adminText.dense}>{adminExports(days)}</div>
+                  {product.formats.length === 0 ? null : (
+                    <div className={adminText.dense}>{adminFormats(product.formats)}</div>
+                  )}
                 </div>
                 <div>
                   <div className={adminText.figure}>{product.toolCalls}</div>

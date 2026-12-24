@@ -2,6 +2,8 @@ import {
   adminCreditRoutes,
   adminFeedbackChange,
   adminRoutes,
+  readAdminAira,
+  readAdminAgents,
   readAdminCredits,
   readAdminFeedback,
   readAdminFeedbackAnswer,
@@ -11,11 +13,15 @@ import {
   readAdminPerson,
   readHealthService,
   readAdminStorage,
+  readAgentsService,
   readOverviewService,
   readPersonService,
   readStorageSignals,
   adminServiceRoute,
+  type AdminAira,
   adminStorageRoute,
+  type AdminAgents,
+  type AdminAgentUse,
   type AdminCredits,
   type AdminFeedback,
   type AdminFeedbackAnswer,
@@ -29,6 +35,7 @@ import {
   type AdminPersonView,
   type AdminStorage,
   type AdminStorageSignals,
+  type AdminSource,
 } from "@airdesign/catalog"
 
 export type AdminCreditResult =
@@ -62,8 +69,11 @@ export type AdminLoader = AdminDesk & {
   readonly feedback: (hideTeam: boolean) => Promise<AdminFeedback | undefined>
   readonly feedbackLinks: (hideTeam: boolean) => Promise<AdminOverviewServices["linear"] | undefined>
   readonly overview: (hideTeam: boolean, days: AdminPeriod) => Promise<AdminOverview | undefined>
+  readonly agents: (hideTeam: boolean, days: AdminPeriod) => Promise<AdminAgents | undefined>
+  readonly agentUse: (hideTeam: boolean, days: AdminPeriod) => Promise<AdminSource<AdminAgentUse> | undefined>
   readonly people: (hideTeam: boolean) => Promise<AdminPeople | undefined>
   readonly person: (hideTeam: boolean, email: string) => Promise<AdminPersonView | undefined>
+  readonly aira: (hideTeam: boolean, days: AdminPeriod) => Promise<AdminAira | undefined>
   readonly health: () => Promise<AdminHealth | undefined>
   readonly healthService: <Name extends keyof AdminHealthServices>(
     service: Name,
@@ -135,8 +145,12 @@ export function adminLoader(send: typeof fetch = fetch, random: () => number = M
     handleFeedback: (ask) => post(adminFeedbackChange.path, ask, readAdminFeedbackAnswer, send, [200, 409]),
     feedback: (hideTeam) => post(adminRoutes.feedback.path, { hideTeam }, readAdminFeedback, send),
     overview: (hideTeam, days) => post(adminRoutes.overview.path, { hideTeam, days }, readAdminOverview, send),
+    agents: (hideTeam, days) => post(adminRoutes.agents.path, { hideTeam, days }, readAdminAgents, send),
+    agentUse: (hideTeam, days) =>
+      post(adminServiceRoute.path, { service: "agents", hideTeam, days }, readAgentsService, send),
     people: (hideTeam) => post(adminRoutes.people.path, { hideTeam }, readAdminPeople, send),
     person: (hideTeam, email) => post(adminRoutes.person.path, { hideTeam, email }, readAdminPerson, send),
+    aira: (hideTeam, days) => post(adminRoutes.aira.path, { hideTeam, days }, readAdminAira, send),
     health: () => post(adminRoutes.health.path, {}, readAdminHealth, send),
     healthService: (service) =>
       post(adminServiceRoute.path, { service, view: "health" }, (raw) => readHealthService(service, raw), send),

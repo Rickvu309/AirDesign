@@ -15,8 +15,10 @@ import type {
 import { accountRows } from "../account/account-counts.js"
 import { feedbackRows } from "../account/feedback-desk.js"
 import { accountId } from "../signals/signals.js"
+import { agentsUse, wholeAgents } from "./admin-agents.js"
 import {
   adminFeedback,
+  adminAiraView,
   adminOverview,
   adminPeople,
   adminPerson,
@@ -37,6 +39,7 @@ import {
   posthogStorage,
   sentryOverview,
   sentryPerson,
+  siteVisits,
 } from "./admin-sources.js"
 import { adminStorage } from "./admin-storage.js"
 
@@ -48,6 +51,7 @@ function overviewAsks(desk: AdminDesk, { hideTeam, days }: OverviewAsk): Asks<Ad
   return {
     sentry: () => sentryOverview(desk),
     posthog: () => posthogOverview(desk, hideTeam, days),
+    visits: () => siteVisits(desk, days),
     github: () => githubOverview(desk),
     intercom: () => intercomOverview(desk),
   }
@@ -97,6 +101,7 @@ export async function adminService(deps: AdminDeps, viewer: string | undefined, 
         : { email: ask.email, most: 20 }
     return linkList(desk, feedbackShown(desk, await feedbackRows(deps.session, whose), 1))
   }
+  if (ask.service === "agents") return agentsUse(deps.session, desk, ask)
   return ask.email === undefined ? overviewAsks(desk, ask)[ask.service]() : personAsks(desk, ask.email)[ask.service]()
 }
 
@@ -110,14 +115,15 @@ async function wholeOverview(
   if (page === "not-found") return page
   const { bars, ...totals } = page
   const asks = overviewAsks(desk, ask)
-  const [feedback, sentry, posthog, github, intercom] = await Promise.all([
+  const [feedback, sentry, posthog, visits, github, intercom] = await Promise.all([
     linked(desk, page.feedback),
     asks.sentry(),
     asks.posthog(),
+    asks.visits(),
     asks.github(),
     asks.intercom(),
   ])
-  return { ...totals, feedback, sentry, posthog, github, intercom, bars }
+  return { ...totals, feedback, sentry, posthog, visits, github, intercom, bars }
 }
 
 async function wholePerson(
@@ -188,10 +194,14 @@ export function adminReads(given: Omit<AdminDeps, "desk">, desk: AdminDesk | und
           ? adminPeople(deps, email, ask)
           : ask.view === "feedback"
             ? wholeFeedback(deps, desk, email, ask)
-            : ask.view === "health"
-              ? wholeHealth(deps, desk, email)
-              : ask.view === "storage"
-                ? wholeStorage(deps, desk, email)
-                : wholeOverview(deps, desk, email, ask)
+            : ask.view === "aira"
+              ? adminAiraView(deps, email, ask)
+              : ask.view === "health"
+                ? wholeHealth(deps, desk, email)
+                : ask.view === "storage"
+                  ? wholeStorage(deps, desk, email)
+                  : ask.view === "agents"
+                    ? wholeAgents(deps, desk, email, ask)
+                    : wholeOverview(deps, desk, email, ask)
   }
 }

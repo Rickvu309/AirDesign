@@ -390,7 +390,7 @@ The Sentry projects the admin pages read issues from, separated by commas.
 
 ### POSTHOG_READ_KEY
 
-Shows exports, agent tool calls and session replays from PostHog on the admin pages. Set it with POSTHOG_PROJECT_ID, or neither. It asks the PostHog address in POSTHOG_HOST.
+Shows site visits, exports, agent tool calls and session replays from PostHog on the admin pages. Set it with POSTHOG_PROJECT_ID, or neither. It asks the PostHog address in POSTHOG_HOST.
 
 - Value: a PostHog personal API key that can read queries and recordings, such as `phx_your_key`.
 - Default: `off`.

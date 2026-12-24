@@ -91,12 +91,24 @@ export function AdminQuiet({ children }: { children: ReactNode }) {
   return <p className={adminText.dense}>{children}</p>
 }
 
-export function AdminTile({ label, value, note }: { label: ReactNode; value: ReactNode; note?: ReactNode }) {
+export function AdminTile({
+  label,
+  value,
+  note,
+  wholeNote = false,
+}: {
+  label: ReactNode
+  value: ReactNode
+  note?: ReactNode
+  wholeNote?: boolean
+}) {
   return (
     <div className="min-w-0 rounded-[var(--shape-card)] border border-line bg-background px-5 py-4">
       <div className={adminText.dense}>{label}</div>
       <div className={cn(adminText.figure, "mt-1")}>{value}</div>
-      {note === undefined ? null : <div className={cn(adminText.dense, "mt-1 line-clamp-2")}>{note}</div>}
+      {note === undefined ? null : (
+        <div className={cn(adminText.dense, "mt-1", !wholeNote && "line-clamp-2")}>{note}</div>
+      )}
     </div>
   )
 }

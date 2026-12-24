@@ -1,4 +1,4 @@
-import type { AdminCredits, AdminOverview, AdminPeople, AdminPersonView } from "@airdesign/catalog"
+import type { AdminAira, AdminCredits, AdminOverview, AdminPeople, AdminPersonView } from "@airdesign/catalog"
 import { act } from "react"
 import { afterAll, afterEach, vi } from "vitest"
 import type { HealthServices } from "../admin-health"
@@ -34,6 +34,7 @@ vi.stubGlobal(
 const { createRoot } = await import("react-dom/client")
 const { AdminPage } = await import("../admin-page")
 const { NotFoundPage } = await import("@/decks/not-found-page")
+const { sampleAgents, sampleAgentUse } = await import("../admin-agents-sample")
 const { sampleCreditHistory, samplePersonServices, sampleServices, sampleStorage, sampleStorageSignals } =
   await import("../admin-sample")
 const { sampleHealth, sampleHealthServices } = await import("../admin-health-sample")
@@ -66,6 +67,7 @@ export function loader(
   person?: AdminPersonView,
   services: OverviewServices = sampleServices,
   healthServices: HealthServices = sampleHealthServices,
+  aira?: AdminAira,
 ) {
   const asked: string[] = []
   let onces = 0
@@ -84,6 +86,14 @@ export function loader(
       asked.push(`overview ${String(hideTeam)} ${String(days)}`)
       return overview
     },
+    agents: async (hideTeam, days) => {
+      asked.push(`agents ${String(hideTeam)} ${String(days)}`)
+      return overview && { ...sampleAgents, hideTeam, period: { ...sampleAgents.period, days } }
+    },
+    agentUse: async (hideTeam, days) => {
+      asked.push(`agent use ${String(hideTeam)} ${String(days)}`)
+      return overview && (sampleAgentUse.source as never)
+    },
     people: async (hideTeam) => {
       asked.push(`people ${String(hideTeam)}`)
       return people
@@ -95,6 +105,10 @@ export function loader(
     handleFeedback: async () => undefined,
     feedback: async () => undefined,
     feedbackLinks: async () => undefined,
+    aira: async (hideTeam, days) => {
+      asked.push(`aira ${String(hideTeam)} ${String(days)}`)
+      return aira
+    },
     health: async () => {
       asked.push("health")
       return overview && sampleHealth

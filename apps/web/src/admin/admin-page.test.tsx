@@ -84,7 +84,9 @@ it.each(["/admin", "/admin/people", "/admin/people/ana%40example.com"])(
 it("names the settings of a source that is not connected", async () => {
   const { load } = loader(sampleOverview, undefined, undefined, sampleServicesOff)
   await show(load)
-  const codes = [...window.document.querySelectorAll("code")].map((code) => code.textContent)
+  const codes = [...window.document.querySelectorAll("[data-service]:not([data-service=visits]) code")].map(
+    (code) => code.textContent,
+  )
   expect(codes).toEqual([
     "SENTRY_READ_TOKEN",
     "SENTRY_ORG",

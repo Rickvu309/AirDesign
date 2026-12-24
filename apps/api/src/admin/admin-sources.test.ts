@@ -11,6 +11,7 @@ import {
   posthogPerson,
   sentryOverview,
   sentryPerson,
+  siteVisits,
 } from "./admin-sources.js"
 
 const wednesday = Date.UTC(2026, 10, 11, 12)
@@ -25,7 +26,15 @@ const every: AdminSettings = {
 }
 
 function desk(fetch: AdminFetch, settings: AdminSettings = every, clock = { at: wednesday }): SourceDesk {
-  return { settings, fetch, now: () => clock.at, wait: 30, kept: new Map(), worked: new Map() }
+  return {
+    settings,
+    fetch,
+    now: () => clock.at,
+    origins: ["https://www.site.example", "https://studio.example"],
+    wait: 30,
+    kept: new Map(),
+    worked: new Map(),
+  }
 }
 
 function json(body: unknown): Response {
@@ -94,6 +103,7 @@ describe("admin sources", () => {
       state: "off",
       settings: ["POSTHOG_READ_KEY", "POSTHOG_PROJECT_ID"],
     })
+    expect(await siteVisits(quiet, 30)).toEqual({ state: "off", settings: ["POSTHOG_READ_KEY", "POSTHOG_PROJECT_ID"] })
     expect(await githubOverview(quiet)).toEqual({ state: "off", settings: ["GITHUB_REPO"] })
     expect(await intercomOverview(quiet)).toEqual({ state: "off", settings: ["INTERCOM_ACCESS_TOKEN"] })
     expect(
@@ -271,22 +281,22 @@ describe("admin sources", () => {
     const kept = desk(
       async () => {
         calls += 1
-        return json({ results: [[3, 10]] })
+        return json({ results: [["mcp_tool_called", "deck_edit", 3]] })
       },
       every,
       clock,
     )
     await posthogOverview(kept, true, 7)
     await posthogOverview(kept, true, 7)
-    expect(calls).toBe(2)
+    expect(calls).toBe(1)
     clock.at += 59_000
     await posthogOverview(kept, true, 7)
-    expect(calls).toBe(2)
+    expect(calls).toBe(1)
     await posthogOverview(kept, false, 7)
-    expect(calls).toBe(4)
+    expect(calls).toBe(2)
     clock.at += 2_000
     await posthogOverview(kept, true, 7)
-    expect(calls).toBe(6)
+    expect(calls).toBe(3)
   })
 
   it("does not keep a failure", async () => {
@@ -305,18 +315,106 @@ describe("admin sources", () => {
     const answer = await posthogOverview(
       desk(async (_url, init) => {
         bodies.push(String(init.body))
-        return json({ results: bodies.length === 1 ? [[3, 10]] : [["deck_edit", 4]] })
+        return json({
+          results: [
+            ["mcp_tool_called", "deck_edit", 6],
+            ["mcp_tool_called", "deck_read", 4],
+            ["deck_exported", "pptx", 2],
+            ["deck_exported", null, 1],
+          ],
+        })
       }),
       true,
       30,
     )
     expect(answer).toEqual({
       state: "live",
-      data: { exports: 3, toolCalls: 10, topTool: { name: "deck_edit", share: 0.4 } },
+      data: {
+        exports: 3,
+        formats: [
+          { format: "pdf", count: 1 },
+          { format: "pptx", count: 2 },
+        ],
+        toolCalls: 10,
+        topTool: { name: "deck_edit", share: 0.6 },
+      },
       link: "https://us.posthog.com/project/42",
     })
     expect(JSON.parse(bodies[0] ?? "{}")).toMatchObject({ query: { values: { from: "2026-10-13T00:00:00.000Z" } } })
     expect(bodies[0]).toContain("properties.internal")
+  })
+
+  it("counts the period's site visits by the site that sent them and the page they opened", async () => {
+    const bodies: string[] = []
+    const visits = desk(async (_url, init) => {
+      bodies.push(String(init.body))
+      return json({
+        results: [
+          ["all", "", 12],
+          ["page", "/", 9],
+          ["site", "", 8],
+          ["site", "news.example.com", 4],
+          ["page", "/pricing/", 3],
+        ],
+      })
+    })
+    expect(await siteVisits(visits, 30)).toEqual({
+      state: "live",
+      data: {
+        total: 12,
+        sites: [
+          { site: null, visits: 8 },
+          { site: "news.example.com", visits: 4 },
+        ],
+        pages: [
+          { page: "/", visits: 9 },
+          { page: "/pricing/", visits: 3 },
+        ],
+      },
+      link: "https://us.posthog.com/project/42/web",
+    })
+    expect(bodies).toHaveLength(1)
+    expect(JSON.parse(bodies[0] ?? "{}")).toMatchObject({
+      query: { values: { from: "2026-10-13T00:00:00.000Z", own: "site.example studio.example" } },
+    })
+    expect(bodies[0]).toContain("where not arrayExists(own -> site = own or endsWith(site, concat('.', own))")
+  })
+
+  it("asks for the visits of each period on its own", async () => {
+    const asked: unknown[] = []
+    const visits = desk(async (_url, init) => {
+      asked.push(JSON.parse(String(init.body)))
+      return json({ results: [] })
+    })
+    await siteVisits(visits, 7)
+    await siteVisits(visits, 90)
+    await siteVisits(visits, 7)
+    expect(asked).toMatchObject([
+      { query: { values: { from: "2026-11-05T00:00:00.000Z" } } },
+      { query: { values: { from: "2026-08-14T00:00:00.000Z" } } },
+    ])
+  })
+
+  it("answers no visits when PostHog has none, and unreachable when it fails", async () => {
+    expect(
+      await siteVisits(
+        desk(async () => json({ results: [] })),
+        30,
+      ),
+    ).toMatchObject({
+      state: "live",
+      data: { total: 0, sites: [], pages: [] },
+    })
+    expect(
+      await siteVisits(
+        desk(async () => new Response("", { status: 429 })),
+        30,
+      ),
+    ).toEqual({
+      state: "unreachable",
+      reason: "limited",
+      worked: null,
+    })
   })
 
   it("links Intercom conversations into the inbox of the token's app", async () => {

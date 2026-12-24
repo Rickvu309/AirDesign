@@ -4,8 +4,10 @@ dependencies:
   - packages/doom#testing
   - apps/web/src/lib
 public:
+  - admin-agents-copy.ts
   - admin-copy.ts
   - admin-feedback-copy.ts
+  - admin-aira-copy.ts
   - admin-health-copy.ts
   - account-copy.ts
   - agent-runs-copy.ts
@@ -52,5 +54,5 @@ public:
   - text-copy.ts
   - undo-copy.ts
   - usage-copy.ts
-max_public_names: 248
-max_lines: 3400
+max_public_names: 273
+max_lines: 3770
