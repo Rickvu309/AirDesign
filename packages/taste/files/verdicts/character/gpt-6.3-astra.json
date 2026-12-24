@@ -1,0 +1,37 @@
+{
+  "block": "character",
+  "definition": "sha256:e8d9c64f151d26998de49c5f47558d1b3ca66f70d52c41bdc39f53edb6f26e50",
+  "checklist": "sha256:955eb2478a8d8e5ad55fc0fd5d53d5636ee13ef97449881fd31d2e9f61797bd3",
+  "judge": {
+    "vendor": "openai",
+    "model": "gpt-6.3-astra"
+  },
+  "date": "2026-12-24",
+  "images": {
+    "house": "sha256:825ebe028f2df66bafd3a4734458d4a00266793ed3b0652a058985a2ff3409a0"
+  },
+  "answers": {
+    "house": {
+      "character-head-count": {
+        "answer": "yes",
+        "evidence": "The figure in the pleated skirt looks like a teen. Allowing for the hair above the skull, I estimate about 100 pixels from crown to chin and 645 from crown to shoe soles, close to 6.5 heads."
+      },
+      "character-head-unit": {
+        "answer": "yes",
+        "evidence": "Both sleeves change angle near the lowest jacket button where the waist narrows. The wrists emerge from the cuffs just below the jacket hem, a little over halfway down the figure."
+      },
+      "character-joints-bend": {
+        "answer": "yes",
+        "evidence": "The arm on the left of the image angles slightly away from the torso and the other hangs nearly vertical. Both shins line up under the thighs, with no visible backward kink at either knee or elbow."
+      },
+      "character-line-weight": {
+        "answer": "yes",
+        "evidence": "The dark strokes around the shoulders, outer sleeves and calves are several times thicker than the collar, skirt pleats and curved kneecap lines."
+      },
+      "character-limbs-joined": {
+        "answer": "yes",
+        "evidence": "The rounded shoulders flow into both sleeves with continuous edges through the elbows. Both legs emerge directly from the skirt hem and their outlines run through the knees to the shoes without breaks."
+      }
+    }
+  }
+}
