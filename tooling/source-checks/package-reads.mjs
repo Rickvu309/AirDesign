@@ -7,6 +7,7 @@ import { packageFolder } from "../shared/package-build.mjs"
 
 export const loader = "tooling/shared/package-build.mjs"
 const loaderName = "packageBuild"
+const serverPackage = "@airdesign/api"
 const kept = new Set([loader, "tooling/vitest/source-only.mjs", ".railway/railway.ts"])
 const code = /\.(?:[cm]?[jt]sx?)$/
 const testCode = /\.test\.[cm]?[jt]sx?$|(^|\/)[\w-]*fixtures\//
@@ -112,7 +113,62 @@ export const packageExports = (repo) => {
   }
 }
 
+const workspacePackages = (root) =>
+  ["apps", "packages"].flatMap((top) =>
+    fs
+      .readdirSync(path.join(root, top))
+      .map((name) => `${top}/${name}`)
+      .filter((folder) => fs.existsSync(path.join(root, folder, "package.json")))
+      .map((folder) => ({
+        folder,
+        manifest: JSON.parse(fs.readFileSync(path.join(root, folder, "package.json"), "utf8")),
+      })),
+  )
+
+export const shippedPackages = (packages) => {
+  const byName = new Map(packages.map((each) => [each.manifest.name, each]))
+  const shipped = new Set()
+  const add = (name) => {
+    const each = byName.get(name)
+    if (each === undefined || shipped.has(each)) return
+    shipped.add(each)
+    for (const next of Object.keys(each.manifest.dependencies ?? {})) add(next)
+  }
+  add(serverPackage)
+  return [...shipped]
+}
+
+const runtimeSpecifiers = (file, source) => {
+  const { program, module } = parseSync(file, source)
+  return [
+    ...program.body
+      .filter(({ source: from, importKind, exportKind }) => from && importKind !== "type" && exportKind !== "type")
+      .map(({ start, source: from }) => ({ start, specifier: from.value })),
+    ...module.dynamicImports.map(({ start, moduleRequest }) => ({
+      start,
+      specifier: source.slice(moduleRequest.start, moduleRequest.end).replace(/^["'`]|["'`]$/g, ""),
+    })),
+  ]
+}
+
+const entryFile = (entry) =>
+  entry === undefined || typeof entry === "string" ? entry : entryFile(entry.node ?? entry.import ?? entry.default)
+
+export const unshippedEntryFaults = (file, source, packages) =>
+  runtimeSpecifiers(file, source).flatMap(({ start, specifier }) => {
+    const owner = packages.find(({ manifest }) => `${specifier}/`.startsWith(`${manifest.name}/`))
+    if (owner === undefined) return []
+    const entry = entryFile(owner.manifest.exports?.[`.${specifier.slice(owner.manifest.name.length)}`])
+    if (entry === undefined || entry.startsWith("./dist/")) return []
+    return [
+      `${file}:${lineOf(source, start)}: ${specifier} is ${entry}, which the self-host image leaves out, so the server cannot load it. Import it from an entry that ${owner.manifest.name} builds into dist.`,
+    ]
+  })
+
 export const packageReadFaults = (root) => {
+  const packages = workspacePackages(root)
+  const shippedSources = shippedPackages(packages).map(({ folder }) => `${folder}/src/`)
+  const ships = (file) => shippedSources.some((folder) => file.startsWith(folder)) && !file.includes("/testing/")
   const files = execFileSync("git", ["-C", root, "ls-files", "--cached", "--others", "--exclude-standard", "-z"], {
     encoding: "utf8",
   })
@@ -126,6 +182,7 @@ export const packageReadFaults = (root) => {
     return [
       ...buildPathFaults(file, source),
       ...(source.includes(loaderName) ? readFaults(file, source, exportsOf) : []),
+      ...(ships(file) ? unshippedEntryFaults(file, source, packages) : []),
     ]
   })
 }

@@ -1,4 +1,4 @@
-import { fileWords } from "@airdesign/catalog/product-nouns"
+import { fileWords } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import {
   block,
