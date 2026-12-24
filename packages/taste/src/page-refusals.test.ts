@@ -1,0 +1,75 @@
+import type { ProductSize } from "@airdesign/doom"
+import { describe, expect, it } from "vitest"
+
+import { pageWords, wordsFor } from "./catalog/page-refusal.js"
+import { block, BlockPropertyError, blocks, formats, productFormats, style } from "./index.js"
+
+const { theme } = style("house")!
+const portrait = productFormats.page.find(({ name }) => name === "portrait")!.size
+const doubled: ProductSize = { ...portrait, w: portrait.w * 2, h: portrait.h * 2 }
+
+function refusal(name: string, props: object, size: ProductSize, room: { readonly w?: number; readonly h?: number }) {
+  try {
+    block(name, props, { theme, size, room })
+  } catch (error) {
+    if (error instanceof BlockPropertyError) return error
+    throw error
+  }
+  return undefined
+}
+
+const numbers = (words: string) => [...words.matchAll(/(\d+) px/gu)].map(([, value]) => Number(value))
+const cases = [
+  ["multi-region-failover", { w: 200, h: 100 }],
+  ["data-partitioning", { w: 200, h: 100 }],
+  ["data-pipeline", { w: 500, h: 200 }],
+] as const
+
+describe("a block's refusal on a page", () => {
+  it.each(cases)("gives %s's sizes in the page's own pixels on a custom size", (name, { w, h }) => {
+    const said = numbers(refusal(name, {}, portrait, { w, h })!.message)
+    const twice = numbers(refusal(name, {}, doubled, { w: w * 2, h: h * 2 })!.message)
+    expect(said.length).toBeGreaterThan(0)
+    expect(twice).toHaveLength(said.length)
+    twice.forEach((value, at) => expect(Math.abs(value - said[at]! * 2)).toBeLessThanOrEqual(2))
+  })
+
+  it("names a width that draws the block when it is followed", () => {
+    const { wider, message } = refusal("gauge", {}, doubled, { w: 800, h: 800 })!
+    expect(message).toContain(`a box at least ${String(wider)} px wide`)
+    expect(refusal("gauge", {}, doubled, { w: wider!, h: 800 })).toBeUndefined()
+  })
+
+  it.each(blocks().map(({ name }) => name))("says page, never slide, for %s", { timeout: 60_000 }, (name) => {
+    for (const room of [
+      { w: 200, h: 100 },
+      { w: 500, h: 200 },
+    ])
+      expect((refusal(name, {}, portrait, room)?.message ?? "").replaceAll("size slide", "")).not.toMatch(/slide/u)
+  })
+
+  it("keeps the person's own words", () => {
+    const words = "Pool slide 20 px"
+    const note = `${words} to CDN has a 10 px lane on one slide, for "the slide", or use size slide`
+    expect(pageWords(note, { links: [{ from: words }] }, 2)).toBe(
+      `${words} to CDN has a 20 px lane on one page, for "the slide", or use size slide`,
+    )
+  })
+
+  it("leaves a number alone where the block is drawn at its own size", () => {
+    expect(pageWords("it is 3.4 px across on the slide", {}, 1)).toBe("it is 3.4 px across on the page")
+  })
+
+  it("still says slide in a deck", () => {
+    const note = "it is 3.4 px across on the slide"
+    expect(wordsFor(formats[0]!.size, note)).toBe(note)
+    const steps = Array.from({ length: 40 }, (_, at) => `Step ${String(at)}`)
+    const said = refusal(
+      "before-and-after",
+      { aspects: steps.map((name) => ({ name, before: "1", after: "2", change: "" })) },
+      formats[0]!.size,
+      {},
+    )
+    expect(said!.message).toContain("across slides")
+  })
+})

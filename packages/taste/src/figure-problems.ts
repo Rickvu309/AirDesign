@@ -2,6 +2,7 @@ import { type Doom, type NodeId, deckOf, descendantsOf, propOf } from "@airdesig
 
 import { BlockPropertyError, quote } from "./tree/index.js"
 import { definitionNamed } from "./catalog/index.js"
+import { wordsFor } from "./catalog/page-refusal.js"
 import {
   type FigureProblem as Found,
   figureProblems as checked,
@@ -71,7 +72,13 @@ function smallDrawings(doom: Doom, slides: readonly NodeId[]): readonly FigurePr
 }
 
 export function figureProblems(doom: Doom, slides: readonly NodeId[]): readonly FigureProblem[] {
-  return [...smallDrawings(doom, slides), ...figureFaults(doom, slides), ...roughDrawings(doom, slides)]
+  const { size } = deckOf(doom)
+  return [...smallDrawings(doom, slides), ...figureFaults(doom, slides), ...roughDrawings(doom, slides)].map(
+    (found) => ({
+      ...found,
+      says: wordsFor(size, found.says),
+    }),
+  )
 }
 
 function figureFaults(doom: Doom, slides: readonly NodeId[]): readonly FigureProblem[] {

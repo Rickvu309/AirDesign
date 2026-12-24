@@ -1,11 +1,17 @@
 export class BlockPropertyError extends Error {
   readonly field: string
-  readonly wider: number | undefined
+  wider: number | undefined
 
   constructor(field: string, note: string, wider?: number) {
     super(note)
     this.field = field
     this.wider = wider
+  }
+
+  reworded(note: string, scale: number): this {
+    this.message = note
+    if (this.wider !== undefined) this.wider = Math.ceil(this.wider * scale)
+    return this
   }
 }
 

@@ -1,9 +1,11 @@
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
+import { productFormats } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
 import { scriptLimits } from "./budget.js"
 import { callTool, type DeckHost } from "./index.js"
+import { agent } from "./testing/kit-copy.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
 const host: DeckHost = memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom)
@@ -103,5 +105,36 @@ describe("drawing-small", () => {
 
   it("stays quiet on a room that fills the body", { timeout: scriptLimits.ms }, async () => {
     expect(small(await advisoriesOf(room("{x:120,y:176,w:1680,h:860}", "[]")))).toEqual([])
+  })
+
+  describe("on a poster page", { timeout: scriptLimits.ms }, () => {
+    const onPoster = async (script: string) => {
+      const { call, made } = agent(productFormats.page.find(({ name }) => name === "poster")!.size)
+      const { deck } = await made()
+      const placed = await call("execute", { deck, script })
+      expect(placed.ok, JSON.stringify(placed.fields).slice(0, 600)).toBe(true)
+      const { result } = (await call("execute", { deck, script: "findings()" })).fields
+      return (result as { readonly advisories?: readonly Said[] }).advisories ?? []
+    }
+    const jar = (box: string) => `insert({ parent: get().slides[0], kind: "block", block: "figure", box: ${box},
+parts: [{ name: "Jar", material: "Oak", shape: { kind: "box", size: [60, 60, 110] }, at: [0, 0, 55] }],
+studio: { materials: [{ name: "Oak", finish: "wood" }] } });`
+
+    it("leaves a product that covers a quarter of the page alone", async () => {
+      expect(small(await onPoster(jar("{ x: 400, y: 700, w: 1200, h: 1500 }")))).toEqual([])
+    })
+
+    it("names one lost in the page, and says page", async () => {
+      const found = small(await onPoster(jar("{ x: 700, y: 1100, w: 560, h: 560 }")))
+      expect(found).toHaveLength(1)
+      expect(found[0]!.note).toMatch(/of the page's body.* a page built on a drawing gives it at least 20%/u)
+      expect(found[0]!.note).not.toMatch(/slide/u)
+    })
+
+    it("turns a drawing that lies across a tall page to run down it", async () => {
+      const lying = plan(1600, 200, "{x:160,y:1300,w:1680,h:210}")
+      const [found] = small(await onPoster(lying))
+      expect(found!.note).toMatch(/runs across free space that is taller than wide.* quarter turn so it runs down/u)
+    })
   })
 })

@@ -1,4 +1,13 @@
-import { type Doom, type Node, type NodeId, childrenOf, descendantsOf, propOf } from "@airdesign/doom"
+import {
+  type Doom,
+  type Node,
+  type NodeId,
+  type Product,
+  childrenOf,
+  deckProduct,
+  descendantsOf,
+  propOf,
+} from "@airdesign/doom"
 
 import { counts } from "./tree/index.js"
 
@@ -16,7 +25,6 @@ type Page = { readonly body: Size; readonly space: Rect; readonly gap: number }
 export type DrawingSmall = { readonly node: NodeId; readonly code: "drawing-small"; readonly says: string }
 
 const facts = counts({
-  share: 0.6,
   grow: 1.2,
   empty: 0.5,
   beside: 400,
@@ -26,6 +34,16 @@ const facts = counts({
   paths: 12,
   percent: 100,
 })
+
+const leastShare = { deck: 0.6, page: 0.2 } as const satisfies Readonly<Record<Product, number>>
+
+const quarterTurn = {
+  deck: () => "Its long side runs down a slide that is wider than tall: give it a quarter turn so it runs across",
+  page: ({ w, h }: Size) =>
+    w > h
+      ? "Its long side runs across free space that is taller than wide: give it a quarter turn so it runs down"
+      : "Its long side runs down free space that is wider than tall: give it a quarter turn so it runs across",
+} as const satisfies Readonly<Record<Product, (painted: Size) => string>>
 
 const whole = (value: number) => String(Math.round(value))
 const areaOf = ({ w, h }: Size) => w * h
@@ -92,7 +110,7 @@ function figureGrowth({ box, painted }: Drawing, room: Rect): number {
 const filled = (empty: number) =>
   `It cannot grow in the space around it, so ${whole(empty * facts.percent)}% of that space stays empty. Fill that space: put the plan, a second view or the notes beside it, as \`room-spreads\` does.`
 
-function grown(drawings: readonly Drawing[], room: Rect): string | undefined {
+function grown(product: Product, drawings: readonly Drawing[], room: Rect): string | undefined {
   const only = drawings.length === 1 ? drawings[0]! : undefined
   if (only?.figure) {
     if (figureGrowth(only, room) < facts.grow) return undefined
@@ -104,7 +122,7 @@ function grown(drawings: readonly Drawing[], room: Rect): string | undefined {
     const turned = fit({ w: only.painted.h, h: only.painted.w }, room)
     const { w, h } = only.painted
     if (Math.max(w, h) >= Math.min(w, h) * facts.long && turned >= facts.grow && turned > along * facts.grow)
-      return `Its long side runs down a slide that is wider than tall: give it a quarter turn so it runs across, then draw it again with box: ${boxed(room)}.`
+      return `${quarterTurn[product](only.painted)}, then draw it again with box: ${boxed(room)}.`
     if (along < facts.grow) return undefined
     return `Draw it again with box: ${boxed(room)}, the free space around it, which it fills at its own shape.`
   }
@@ -119,7 +137,9 @@ export function drawingSmall(doom: Doom, slide: NodeId, page: Page): readonly Dr
   const drawings = layers.flatMap((node) => drawingOf(doom, node) ?? [])
   if (drawings.length === 0) return []
   const share = drawings.reduce((sum, { painted }) => sum + areaOf(painted), 0) / areaOf(page.body)
-  if (share >= facts.share) return []
+  const product = deckProduct(doom)
+  const least = leastShare[product]
+  if (share >= least) return []
   const held = unionOf(drawings.map(({ box }) => box))
   const others = layers.flatMap((node) => {
     const box = propOf(node, "box")
@@ -130,7 +150,7 @@ export function drawingSmall(doom: Doom, slide: NodeId, page: Page): readonly Dr
   const empty = 1 - areaOf(first.painted) / areaOf(room)
   const beside = (room.w - first.painted.w) / 2 >= facts.beside
   const bare = drawings.length === 1 && first.bare && beside && empty >= facts.empty
-  const fix = grown(drawings, room) ?? (bare ? filled(empty) : undefined)
+  const fix = grown(product, drawings, room) ?? (bare ? filled(empty) : undefined)
   if (fix === undefined) return []
   const largest = drawings.toSorted((a, b) => areaOf(b.painted) - areaOf(a.painted))[0]!
   const cover = drawings.length === 1 ? "The drawing covers" : `The ${String(drawings.length)} drawings cover`
@@ -138,7 +158,7 @@ export function drawingSmall(doom: Doom, slide: NodeId, page: Page): readonly Dr
     {
       node: largest.node.id,
       code: "drawing-small",
-      says: `${cover} ${whole(share * facts.percent)}% of the slide's body, too small to read at a glance; a slide built on a drawing gives it at least ${whole(facts.share * facts.percent)}%. ${fix}`,
+      says: `${cover} ${whole(share * facts.percent)}% of the slide's body, too small to read at a glance; a slide built on a drawing gives it at least ${whole(least * facts.percent)}%. ${fix}`,
     },
   ]
 }
