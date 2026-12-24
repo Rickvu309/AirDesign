@@ -21,7 +21,7 @@ description: "Read when the person gives data, a process or a system to show on 
 {{deck}}
 4. Place it on the slide named or a new one after it, at a size that fills the slide. Apply `compare-to-something`, `one-accent`, `zero-baseline` and `source-line`.
 {{page}}
-4. Place it on the page named, at the size its rank deserves: the hero when it is the message, otherwise one level below it. Its labels take the page's details size (`real-size`). Apply `compare-to-something`, `one-accent`, `zero-baseline` and `source-line`.
+4. Place it on the page named, at the size its rank deserves: the hero when it is the message, otherwise one level below it. A block sizes itself to the page and its `box`, and keeps its words at the smallest size or above, so give it the box its rank deserves and never scale it by hand. If it refuses, shorten the words it names, give it a larger box or draw the exhibit from layers. Labels you draw yourself take the page's details size (`real-size`). Apply `compare-to-something`, `one-accent`, `zero-baseline` and `source-line`.
 {{end}}
 {{deck}}
 5. A title with a figure, such as 90%, $654B or 2x, usually lands harder when that figure is large beside the exhibit: set it in type several times the body size, or `insert({ kind: "block", block: "headline-number", parent, box, ...{ value: "90%", words: "what it counts" } })` in a column `layout.region.headlineNumber.w` wide. Advisory `title-number` from `findings()` gives both boxes.
