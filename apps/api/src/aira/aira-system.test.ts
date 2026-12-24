@@ -12,14 +12,14 @@ it("asks Aira for a summary on each execute call, a field its execute tool takes
 })
 
 it.each([
-  ["deck", "new-deck"],
-  ["page", "new-page"],
+  ["deck", ["new-deck"]],
+  ["page", ["new-ad", "ad", "new-page"]],
 ] as const)(
   "carries the guides every %s request reads, word for word, so Aira designs without reading them first",
-  (product, playbook) => {
+  (product, playbooks) => {
     const system = airaSystems[product]
     const carried = [...system.matchAll(/<guide name="([a-z-]+)">/g)].map((each) => each[1]!)
-    expect(carried).toEqual(["air-mode", playbook, "execute", "look"])
+    expect(carried).toEqual(["air-mode", ...playbooks, "execute", "look"])
     for (const name of carried) expect(system).toContain(guide(name, product)!.markdown)
     expect(system).not.toContain("Start with airdesign_get_app_state")
     expect(system).not.toContain("read the `air-mode` guide with airdesign_read_skill")

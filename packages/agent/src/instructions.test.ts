@@ -1,7 +1,7 @@
 import { guide } from "@airdesign/taste"
 import { expect, it } from "vitest"
 
-import { carriedGuides, carriedInstructions, carriedPages, instructions } from "./instructions.js"
+import { carriedGuides, carriedInstructions, instructions } from "./instructions.js"
 
 it("guides agents through slide edits with execute, without the old tools or linked templates", () => {
   expect(instructions).toContain("airdesign_execute")
@@ -25,17 +25,18 @@ it("names guides as guides and reserves skill for the tool name", () => {
 })
 
 it.each([
-  ["deck", "new-deck", "new-page"],
-  ["page", "new-page", "new-deck"],
-] as const)("carries air-mode, the %s's playbook, execute and look word for word", (product, playbook, other) => {
-  expect(carriedGuides[product]).toEqual(["air-mode", playbook, "execute", "look"])
-  expect(carriedPages(product)).not.toContain(`<guide name="${other}">`)
+  ["deck", ["new-deck"], ["new-ad", "ad", "new-page"]],
+  ["page", ["new-ad", "ad", "new-page"], ["new-deck"]],
+] as const)("carries air-mode, the %s's playbooks, execute and look word for word", (product, playbooks, others) => {
+  expect(carriedGuides[product]).toEqual(["air-mode", ...playbooks, "execute", "look"])
+  for (const other of others) expect(carriedInstructions(product)).not.toContain(`<guide name="${other}">`)
   for (const name of carriedGuides[product])
-    expect(carriedPages(product)).toContain(`<guide name="${name}">\n${guide(name, product)!.markdown}\n</guide>`)
+    expect(carriedInstructions(product)).toContain(
+      `<guide name="${name}">\n${guide(name, product)!.markdown}\n</guide>`,
+    )
   expect(carriedInstructions(product)).toContain(
-    `\`air-mode\`, \`${playbook}\`, \`execute\` and \`look\` follow in full`,
+    `\`air-mode\`, ${playbooks.map((name) => `\`${name}\``).join(", ")}, \`execute\` and \`look\` follow in full`,
   )
-  expect(carriedInstructions(product)).toContain(carriedPages(product))
   expect(carriedInstructions(product)).not.toContain("Start with airdesign_get_app_state")
   expect(carriedInstructions(product).includes("with `page/` before its name")).toBe(product === "page")
 })

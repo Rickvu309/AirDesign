@@ -16,7 +16,7 @@ Read this, then the one playbook your request needs, then design. Every other gu
 {{deck}}
 A new deck from a brief, notes or data → `new-deck`. A multi-slide interior concept or client deck for a home → `interior-concept`. A template the person names → `from-template`. Changes to named slides → `edit-slides`. Data to show on a slide → `add-exhibit`. Brand, colours, fonts or style → `restyle`. A deck to fix, tidy or shorten → `redesign-deck`. A deck to check → `review-deck`. When unsure, `new-deck`.
 {{page}}
-A poster, flyer, one-pager, spec sheet, menu or social post, new or to rework → `new-page`. Named changes to a page → `edit-slides`. Data to show on it → `add-exhibit`. Brand, colours, fonts or style → `restyle`. A page to check → `review-deck`. When unsure, `new-page`.
+An ad, or anything that sells a product, a shop, an offer, an event or a service → `new-ad`. A flyer with much to read, one-pager, spec sheet, menu, notice or any other page, new or to rework → `new-page`. Named changes to a page → `edit-slides`. Data to show on it → `add-exhibit`. Brand, colours, fonts or style → `restyle`. A page to check → `review-deck`. When unsure, `new-page`.
 
 A page is one sheet someone meets alone: on a wall, in the hand or on a phone. The tools call the file a deck and the page a slide.
 {{end}}

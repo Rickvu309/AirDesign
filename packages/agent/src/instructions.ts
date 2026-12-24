@@ -1,15 +1,20 @@
 import type { Product } from "@airdesign/doom"
 import { guide } from "@airdesign/taste"
 
-const carriedFor = (playbook: string) => ["air-mode", playbook, "execute", "look"] as const
+const bundleFor = (playbook: string) => ["air-mode", playbook, "execute", "look"] as const
 
-export const carriedGuides = {
-  deck: carriedFor("new-deck"),
-  page: carriedFor("new-page"),
+export const bundledGuides = {
+  deck: bundleFor("new-deck"),
+  page: bundleFor("new-page"),
 } as const satisfies Readonly<Record<Product, readonly string[]>>
 
-const listed = (product: Product) => {
-  const named = carriedGuides[product].map((name) => `\`${name}\``)
+export const carriedGuides = {
+  deck: bundledGuides.deck,
+  page: ["air-mode", "new-ad", "ad", "new-page", "execute", "look"],
+} as const satisfies Readonly<Record<Product, readonly string[]>>
+
+const listed = (names: readonly string[]) => {
+  const named = names.map((name) => `\`${name}\``)
   return `${named.slice(0, -1).join(", ")} and ${named.at(-1)!}`
 }
 
@@ -33,8 +38,10 @@ const others = {
   page: "Read any other guide with airdesign_read_skill when its case comes up, with `page/` before its name, such as `page/compose`, for its wording on a page.",
 } as const satisfies Readonly<Record<Product, string>>
 
-export const carriedNote = (product: Product) =>
-  `The guides ${listed(product)} follow in full, so design from them without reading them again. ${others[product]}`
+const noteOn = (product: Product, names: readonly string[]) =>
+  `The guides ${listed(names)} follow in full, so design from them without reading them again. ${others[product]}`
+
+export const bundledNote = (product: Product) => noteOn(product, bundledGuides[product])
 
 export const instructions = [
   openings.deck[0],
@@ -51,35 +58,39 @@ export const forAdmin = (said: string, admin: boolean) => (admin ? `${said}\n${a
 
 const pages = new Map<Product, string>()
 
-export function carriedPages(product: Product): string {
-  const kept = pages.get(product)
-  if (kept !== undefined) return kept
-  const carried = carriedGuides[product]
+const inFull = (product: Product, names: readonly string[]) =>
+  names
     .map((name) => {
       const found = guide(name, product)
       if (found === undefined) throw new Error(`The guide ${name} is missing.`)
       return `<guide name="${name}">\n${found.markdown}\n</guide>`
     })
     .join("\n")
-  pages.set(product, carried)
-  return carried
+
+export function bundledPages(product: Product): string {
+  const kept = pages.get(product)
+  if (kept !== undefined) return kept
+  const bundled = inFull(product, bundledGuides[product])
+  pages.set(product, bundled)
+  return bundled
 }
 
 export function carriedInstructions(product: Product): string {
   const [opening, execute] = openings[product]
-  return [opening, carriedNote(product), execute, ...closing, "", carriedPages(product)].join("\n")
+  const names = carriedGuides[product]
+  return [opening, noteOn(product, names), execute, ...closing, "", inFull(product, names)].join("\n")
 }
 
 export const productNotes = {
   deck: [],
   page: [
-    "It is a page. Unless your instructions already hold it, read `new-page` with airdesign_read_skill before you design: it brings every guide a page needs.",
+    "It is a page. Unless your instructions already hold it, read `new-page` with airdesign_read_skill before you design: it brings every guide a page needs. For an ad, read `new-ad` as well.",
   ],
 } as const satisfies Readonly<Record<Product, readonly string[]>>
 
 export const openFileNotes = {
   deck: [],
   page: [
-    "This is the guide for a deck, and the file open in AirDesign is a page. If the person means that page, read `new-page` instead, and put `page/` before the name of any other guide a page has.",
+    "This is the guide for a deck, and the file open in AirDesign is a page. If the person means that page, read `new-page` instead, and `new-ad` as well for an ad, and put `page/` before the name of any other guide a page has.",
   ],
 } as const satisfies Readonly<Record<Product, readonly string[]>>
