@@ -44,8 +44,6 @@ function padding(insets: HostContext["safeAreaInsets"]) {
   return { paddingTop: top, paddingRight: right, paddingBottom: bottom, paddingLeft: left }
 }
 
-type Picked = { readonly slide: doom.NodeId; readonly layers: readonly doom.NodeId[] }
-
 function Selection({
   name,
   count,
@@ -104,7 +102,7 @@ function ShownDeck({
   useSlideScreenshots(client, assets.assetUrl)
   const slides = doom.slidesOf(view).map((slide) => slide.id)
   const [chosen, setChosen] = useState<doom.NodeId | undefined>(undefined)
-  const [picked, setPicked] = useState<Picked | null>(null)
+  const [picked, setPicked] = useState<readonly doom.NodeId[]>([])
   useEffect(() => {
     if (shown.slide !== undefined) setChosen(shown.slide as doom.NodeId)
   }, [shown])
@@ -113,21 +111,21 @@ function ShownDeck({
   const { tellModel, fitHeight, requestDisplayMode } = shell
   const fullscreen = shell.displayMode === "fullscreen"
   const card = fitHeight !== undefined && !fullscreen
-  const layers = picked && picked.slide === slide ? picked.layers.filter((id) => doom.slideOf(view, id) === slide) : []
+  const layers = picked.filter((id) => slide && doom.slideOf(view, id) === slide)
   useEffect(() => client.reportSelection(slide && { slide, ids: layers }))
   const name = doom.deckName(view)
   const choose = (index: number) => {
     const next = slides[index]
     if (next === undefined) return
     setChosen(next)
-    setPicked(null)
+    setPicked([])
     tellModel?.({ deck: id, slide: next, slideNumber: slideNumber(index), selected: [] })
   }
   const pick =
     tellModel === undefined || slide === undefined
       ? undefined
       : (layers: readonly doom.NodeId[]) => {
-          setPicked({ slide, layers })
+          setPicked(layers)
           tellModel({ deck: id, slide, slideNumber: slideNumber(at), selected: layers })
         }
 
