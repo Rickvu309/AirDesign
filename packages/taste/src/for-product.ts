@@ -7,13 +7,13 @@ const keptFor: Readonly<Record<Product, readonly string[]>> = oneProduct
 export const readBy = (guide: string, product: Product): boolean =>
   !Object.values(keptFor).some((names) => names.includes(guide)) || keptFor[product].includes(guide)
 
-const mark = new RegExp(`^\\{\\{(${[...Object.keys(keptFor), "end"].join("|")})\\}\\}$`)
+const marks = new Map([...Object.keys(keptFor), "end"].map((name) => [`{{${name}}}`, name]))
 
 export function forProduct(text: string, product: Product): string {
   let only: string | undefined
   const kept: string[] = []
   for (const line of text.split("\n")) {
-    const marked = mark.exec(line)?.[1]
+    const marked = marks.get(line)
     if (marked === "end" && only === undefined) throw new Error("A guide closes a product's passage it never opened.")
     if (marked !== undefined) only = marked === "end" ? undefined : marked
     else if (only === undefined || only === product) kept.push(line)
