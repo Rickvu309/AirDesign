@@ -1,4 +1,12 @@
-import { deckOf, type NodeId, propOf, type Resolved, slideLayoutChecked, type Theme } from "@airdesign/doom"
+import {
+  deckOf,
+  type NodeId,
+  type ProblemRules,
+  propOf,
+  type Resolved,
+  slideLayoutChecked,
+  type Theme,
+} from "@airdesign/doom"
 
 import type { Laid } from "../families/kit/index.js"
 import { lineProblems } from "../line-problems.js"
@@ -43,7 +51,7 @@ function touching(drawn: Resolved, apart: number) {
 }
 
 export function faultIn(
-  { doom: fold, drawn, variables }: Laid,
+  { doom: fold, drawn, variables, rules: given }: Laid & { readonly rules?: ProblemRules | undefined },
   slide: NodeId,
   fills: "slide" | "margins" | undefined,
   checkLines: true | undefined,
@@ -55,7 +63,7 @@ export function faultIn(
   const limit =
     asked !== undefined ? { h: asked, name: "its box" } : free < whole.h ? { h: free, name: "the free area" } : whole
   if (drawn.box.h > limit.h) return `this needs ${px(drawn.box.h)} of height and ${limit.name} holds ${px(limit.h)}`
-  const rules = blockRulesOf(deckOf(fold).size)
+  const rules = given ?? blockRulesOf(deckOf(fold).size)
   const checked = slideLayoutChecked(fold, slide, [drawn], fit, rules, undefined, { limit: stepsLeft() })
   spendBuild(checked.work)
   const problems = checked.problems === "stopped" ? [] : checked.problems

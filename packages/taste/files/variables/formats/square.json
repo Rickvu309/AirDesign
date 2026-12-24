@@ -1,6 +1,7 @@
 {
   "text.smallest": 28,
   "text.body": 40,
+  "block.scales": [1.5, 1.25, 1.1666666666666667, 1],
   "variables": {
     "layout.slide.w": 1080,
     "layout.slide.h": 1080,

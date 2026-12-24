@@ -25,16 +25,16 @@ export const expanded = ({ x, y, w, h }: Rect, by: number): Rect => ({
   h: h + by * 2,
 })
 
-export function meet(a: Rect, b: Rect): Rect | null {
+export function meet(a: Rect, b: Rect, least: number): Rect | null {
   const shared = clipped(a, b)
-  return shared.w >= crossing && shared.h >= crossing ? shared : null
+  return shared.w >= least && shared.h >= least ? shared : null
 }
 
 const slack = 1e-6
 
-export function apart(a: Rect, b: Rect): boolean {
+export function apart(a: Rect, b: Rect, least: number): boolean {
   const shared = clipped(a, b)
-  return shared.w < crossing - slack || shared.h < crossing - slack
+  return shared.w < least - slack || shared.h < least - slack
 }
 
 export const apartFrom = (a: Rect | null, b: Rect | null): boolean =>

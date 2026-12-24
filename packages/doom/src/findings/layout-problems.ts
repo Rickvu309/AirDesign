@@ -57,6 +57,7 @@ export type ProblemRules = {
   readonly imageScale?: number
   readonly shape?: ShapeRules
   readonly loneWordScale?: number
+  readonly crossingScale?: number
   readonly safe?: SafeInsets
 }
 
@@ -83,6 +84,8 @@ type Slide = {
   readonly everyPair: boolean
   readonly fits: boolean
 }
+
+const leastCrossing = ({ crossingScale = 1 }: ProblemRules) => crossing * crossingScale
 
 const onSlide = (slide: Slide, size: number) => (size * slide.size.h) / slide.rules.onHeight
 
@@ -112,7 +115,7 @@ function place(slide: Slide, node: Resolved, x: number, y: number, ancestors: re
   const laid = node.children.map((kid) =>
     place(slide, kid, box.x - (origin?.x ?? 0), box.y - (origin?.y ?? 0), chain, alpha),
   )
-  if (!slide.fits) judgeKids(slide.found, laid, slide.tally, slide.everyPair)
+  if (!slide.fits) judgeKids(slide.found, laid, slide.tally, slide.everyPair, leastCrossing(slide.rules))
   const measured = node.text !== null && !unread(slide, node.id)
   const lines = node.text === null || !measured ? [] : node.text.lines.filter(written)
   const inked = lines.map((line) => ({ ink: mapRect(chain, inkOf(line, box.x, box.y)), runs: line.runs }))
@@ -217,7 +220,10 @@ function judgeStrokes(slide: Slide): void {
         ownHead ||
         inks.some(
           (ink) =>
-            (shaft && route !== null && crosses(route, ink, crossing) && seen(clipped(ink, route.box))) ||
+            (shaft &&
+              route !== null &&
+              crosses(route, ink, leastCrossing(slide.rules)) &&
+              seen(clipped(ink, route.box))) ||
             headCrosses(ink),
         )
       ) {
@@ -364,7 +370,7 @@ export function slideLayoutChecked(
   try {
     const tops = layers.map((node) => place(slide, node, 0, 0, []))
     if (!fits) {
-      judgeKids(found, tops, tally, everyPair)
+      judgeKids(found, tops, tally, everyPair, leastCrossing(rules))
       spend(tally, slide.covers.length + found.length)
       found.push(...labelCovers(slide.covers, slide.areas, found, everyPair))
       judgeStrokes(slide)

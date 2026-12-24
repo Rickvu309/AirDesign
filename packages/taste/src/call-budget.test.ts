@@ -70,6 +70,8 @@ it("refuses a resize it cannot check, never reading a spent budget as a box that
   const was = doom.propOf(fold.nodes.get(roots[0]!), "box")!
   allowing(0)
   expect(() => fitAt(fold, roots[0]!, { ...was, w: was.w - 40 })).toThrow(CallBudgetError)
+  allowing(1)
+  expect(() => fitAt({ ...fold }, roots[0]!, { ...was, w: 300, h: 200 })).toThrow(CallBudgetError)
 })
 
 it("refuses a restyle whole when the call's budget runs out, never leaving the rest of the deck's blocks behind", () => {

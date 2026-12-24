@@ -1,14 +1,12 @@
-import { type DeckValues, numberVariable, type ProductSize, type Theme } from "@airdesign/doom"
+import { numberVariable } from "@airdesign/doom"
 
-import { variablesOf } from "../variables/index.js"
 import type { Stops } from "./block-fill.js"
+import type { Placed } from "./block-room.js"
+import { type Drawing, variablesIn } from "./page-scale.js"
 
-type Deck = { readonly theme: Theme; readonly size: ProductSize; readonly values?: DeckValues | undefined }
-
-export function fillStops({ theme, size, values }: Deck, keepType: boolean): Stops {
-  const variables = variablesOf(theme, size, values)
+export function fillStops(deck: Placed & Drawing, keepType: boolean): Stops {
   return {
-    most: numberVariable(variables, "layout.fill.most"),
+    most: numberVariable(variablesIn(deck), "layout.fill.most"),
     keepType,
   }
 }

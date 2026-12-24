@@ -1,6 +1,6 @@
 import { type DeckValues, type Node, type ProductSize, propOf, type Theme, type Variables } from "@airdesign/doom"
 
-import { variablesOf } from "../variables/index.js"
+import { type Drawing, variablesIn } from "./page-scale.js"
 
 export function roomOfLayer(node: Node | undefined): { readonly w?: number; readonly h?: number } {
   const box = propOf(node, "box")
@@ -16,17 +16,17 @@ export function limitOf(fills: unknown, variables: Variables) {
   return { w: Number(variables[w]), h: Number(variables[h]), name }
 }
 
-type Placed = {
+export type Placed = {
   readonly theme: Theme
   readonly size: ProductSize
   readonly values?: DeckValues | undefined
 }
 
-export function pastBody<D extends Placed>(
+export function pastBody<D extends Placed & Drawing>(
   fills: unknown,
   room: { readonly h?: number },
   deck: D,
 ): D & { readonly past?: number } {
-  const body = limitOf(fills, variablesOf(deck.theme, deck.size, deck.values))
+  const body = limitOf(fills, variablesIn(deck))
   return room.h !== undefined && room.h > body.h ? { ...deck, past: room.h } : deck
 }

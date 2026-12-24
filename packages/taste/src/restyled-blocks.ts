@@ -17,7 +17,16 @@ import {
 import { BlockPropertyError, BuildBudgetError, CallBudgetError, withinBudget } from "./tree/index.js"
 import { variablesOf } from "./variables/index.js"
 import { savedProps } from "./catalog/block-lookup.js"
-import { block, definitionNamed, filledKit, filledTree, linkedTree, roomOfLayer } from "./catalog/index.js"
+import {
+  block,
+  definitionNamed,
+  drawnAt,
+  filledKit,
+  filledTree,
+  linkedTree,
+  roomOfLayer,
+  scalesWithPage,
+} from "./catalog/index.js"
 
 const boxSides = ["x", "y", "w", "h"] as const
 
@@ -69,7 +78,18 @@ type Restyle = {
 
 type Definition = NonNullable<ReturnType<typeof definitionNamed>>
 
+function redrawnOnPage(node: Node, origin: Props["origin"], { before, variables, deck }: Restyle) {
+  const held = propOf(node, "box")
+  const fitted = refitBox(node, variables, before.size, deck.size)
+  if (held === undefined || fitted === undefined) return undefined
+  const room = propOf(node, "sizing")?.h === "hug" ? { w: fitted.w } : { w: fitted.w, h: fitted.h }
+  const base = withRefit(drawnAt(origin, before, roomOfLayer(node)).tree, node, held)
+  const next = withRefit(drawnAt(origin, deck, room).tree, node, fitted)
+  return sameValue(base, next) ? undefined : { op: "rebuild" as const, target: node.id, base, next }
+}
+
 function restyledNode(node: Node, origin: Props["origin"], definition: Definition, at: Restyle) {
+  if (scalesWithPage(definition, at.deck.size)) return redrawnOnPage(node, origin, at)
   const { before, prior, variables, resized, monoChanged } = at
   const { theme, size, values } = at.deck
   const form = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!

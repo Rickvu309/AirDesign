@@ -53,6 +53,7 @@ describe("the taste entry", () => {
       "modelOf",
       "nearestOf",
       "newDeckTheme",
+      "newTextSize",
       "numbersApart",
       "offeredStyles",
       "paperOf",

@@ -27,7 +27,10 @@ export type Format = {
   readonly safe?: { readonly top: number; readonly bottom: number }
 }
 
-type PageFormat = Format & { readonly text: { readonly smallest: number; readonly body: number } }
+export type PageFormat = Format & {
+  readonly text: { readonly smallest: number; readonly body: number }
+  readonly blockScales: readonly number[]
+}
 
 type FormatName = "wide" | "standard"
 type BlockVariables = Readonly<Record<"base" | FormatName, VariableLayer>>
@@ -69,6 +72,7 @@ const deckFormat = (name: FormatName): Format => ({
 type PageFile = {
   readonly "text.smallest": number
   readonly "text.body": number
+  readonly "block.scales"?: readonly number[]
   readonly "paper.w"?: number
   readonly "paper.h"?: number
   readonly "safe.top"?: number
@@ -85,6 +89,7 @@ function pageFormat(name: string, blocks: FormatName, file: PageFile): PageForma
   return {
     name,
     text: { smallest: file["text.smallest"], body: file["text.body"] },
+    blockScales: file["block.scales"] ?? [],
     size: { w: own["layout.slide.w"], h: own["layout.slide.h"], product: "page" },
     variables: { ...variables, ...heldInBody(variables, body) },
     ...(w === undefined || h === undefined ? {} : { paper: { w, h } }),
@@ -107,3 +112,15 @@ export const productFormats: { readonly deck: readonly Format[]; readonly page: 
 
 export const paperOf = ({ w, h, product }: ProductSize): Size | undefined =>
   productFormats[product].find(({ size }) => size.w === w && size.h === h)?.paper
+
+const short = ({ w, h }: Size) => Math.min(w, h)
+const shapeOf = (size: Size) => Number((short(size) / Math.max(size.w, size.h)).toFixed(2))
+const shapeGap = (one: Size, two: Size) => Math.abs(shapeOf(one) - shapeOf(two))
+const sizeGap = (one: Size, two: Size) => Math.abs(Math.log(short(one) / short(two)))
+
+export function nearestPage(asked: Size) {
+  const format = productFormats.page.toSorted(
+    (a, b) => shapeGap(asked, a.size) - shapeGap(asked, b.size) || sizeGap(asked, a.size) - sizeGap(asked, b.size),
+  )[0]!
+  return { format, grown: short(asked) / short(format.size), sameShape: shapeGap(asked, format.size) === 0 }
+}

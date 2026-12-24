@@ -92,7 +92,7 @@ export function TextHost(props: {
     previous !== null &&
     (marked.current !== null || (sameDraft && !followFormatting && !previous.lines.some((line) => line.pending)))
       ? previous.lines
-      : (node.text?.sourceLines ?? node.text?.lines ?? [blankLine(session.draft, theme, node)])
+      : (node.text?.sourceLines ?? node.text?.lines ?? [blankLine(session.draft, theme, node, session.pending?.size)])
   const focused = useRef<{ readonly element: HTMLDivElement; readonly sync: number } | null>(null)
   const mounted = host.current
   const held =

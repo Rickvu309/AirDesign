@@ -98,14 +98,20 @@ export function sliceText(text: doom.Text, from: number, to: number): TextSlice 
   return { chars, spans: doom.runSpans(runs), paras: text.paras.slice(first, last + 1) }
 }
 
-export function insertSlice(text: doom.Text, from: number, to: number, slice: TextSlice): doom.Text {
+export function insertSlice(
+  text: doom.Text,
+  from: number,
+  to: number,
+  slice: TextSlice,
+  pending: Look | null = null,
+): doom.Text {
   const low = Math.max(0, Math.min(from, to))
   const high = Math.min(text.chars.length, Math.max(from, to))
   const runs = doom.textRuns(text)
   const inserted = doom.textRuns(slice).map((run) => ({
     start: run.start + low,
     end: run.end + low,
-    look: run.look,
+    look: { ...pending, ...run.look },
   }))
   const next: Run[] = [
     ...runs.flatMap((run) => (run.start < low ? [{ ...run, end: Math.min(run.end, low) }] : [])),

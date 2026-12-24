@@ -43,6 +43,7 @@ describe("the rules a file is judged by", () => {
         contrast: { ...contrast, large: { ...contrast!.large, size: contrast!.large.size * 2 } },
         thinRule: named.thinRule! * 2,
         loneWordScale: named.loneWordScale! * 2,
+        crossingScale: named.crossingScale! * 2,
         ...(safe === undefined ? {} : { safe: { top: safe.top * 2, bottom: safe.bottom * 2 } }),
       })
     },
