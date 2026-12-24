@@ -105,7 +105,7 @@ export {
 export { type ListMarker, choice, itemOrder } from "./choice-property.js"
 export { codeExcerpt, codeLineLimit, codeLines } from "./code-property.js"
 export { decimalPlaces } from "./decimal-places.js"
-export { type Said, bare, figureWords, joined, quote, quotedChars, say, verbatim } from "./deck-words.js"
+export { type Said, bare, figureWords, joined, quote, quotedChars, say, seen, verbatim } from "./deck-words.js"
 export { fixedFacts } from "./fixed-facts.js"
 export { type Aliases, aliased, keyed } from "./keyed.js"
 export { joinLastWords } from "./last-words.js"

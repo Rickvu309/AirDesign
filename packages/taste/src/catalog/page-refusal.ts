@@ -1,19 +1,20 @@
 import type { ProductSize } from "@airdesign/doom"
 
-import { BlockPropertyError, counts } from "../tree/index.js"
+import { BlockPropertyError, counts, seen } from "../tree/index.js"
 import type { definitions } from "./block-list.js"
 import { scalesFor } from "./page-scale.js"
 
 type Definition = (typeof definitions)[number]
 
 const ours =
-  /"(?:[^"\\]|\\.)*"|\d+(?:\.\d+)?(?=(?: (?:by|x) \d+(?:\.\d+)?)? px\b)|(?<=\b(?:poster|slide) has )\d+(?=$|[.:;,])|(?<=\bbox\.[wh] of )\d+|(?<!\b(?:size|property) )\bslide(?=s?\b)/gu
+  /(?<!\\)"(?:[^"\\]|\\.)*"|(?<![\d.])\d+(?:\.\d+)?(?=(?: (?:by|x) \d+(?:\.\d+)?)? px\b)|(?<=\b(?:poster|slide) has )\d+(?=$|[.:;,])|(?<=\bbox\.[wh] of )\d+|(?<!\b(?:size|property) )\bslide(?=s?\b)/gu
 const touched = /slide|\d px\b/u
 const bare = /^(?:slides?|\d+(?:\.\d+)? px)$/u
 const { beyond } = counts({ beyond: 6 })
 
 function wordsIn(value: unknown): readonly string[] {
-  if (typeof value === "string") return touched.test(value) && !bare.test(value) ? [value] : []
+  if (typeof value === "string")
+    return touched.test(value) && !bare.test(value) ? [value, seen(value.trim().replace(/\s+/gu, " "))] : []
   return typeof value === "object" && value !== null ? Object.values(value).flatMap(wordsIn) : []
 }
 

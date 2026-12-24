@@ -107,7 +107,7 @@ door:
       ]
     choice-property.ts: [choice, itemOrder, ListMarker]
     code-property.ts: [codeExcerpt, codeLineLimit, codeLines]
-    deck-words.ts: [bare, figureWords, joined, quote, quotedChars, say, Said, verbatim]
+    deck-words.ts: [bare, figureWords, joined, quote, quotedChars, say, Said, seen, verbatim]
     decimal-places.ts: [decimalPlaces]
     fixed-facts.ts: [fixedFacts]
     last-words.ts: [joinLastWords]

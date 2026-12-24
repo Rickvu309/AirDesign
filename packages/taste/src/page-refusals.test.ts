@@ -66,6 +66,13 @@ describe("a block's refusal on a page", () => {
     )
   })
 
+  it("keeps a name whose odd spaces and emoji the refusal tidied", () => {
+    const name = "Support \u2764\ufe0f  chat\u00a0slide board"
+    expect(pageWords("Support \u2764 chat slide board needs one slide", { name }, 1)).toBe(
+      "Support \u2764 chat slide board needs one page",
+    )
+  })
+
   it.each(["dynamic-view", "data-mesh", "high-availability"])("says page when %s is set to size slide", (name) => {
     const said = refusal(name, { size: "slide" }, portrait, {})!.message
     expect(said).toMatch(/a page's body/u)
