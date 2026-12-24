@@ -39,8 +39,9 @@ export async function handleFeedback(
   now: number,
   viewer: string,
   ask: AdminFeedbackAsk,
+  agent: boolean,
 ): Promise<AdminFeedbackAnswer> {
-  const handled = await markFeedback(session, { ...ask, by: viewer.toLowerCase(), now })
+  const handled = await markFeedback(session, { ...ask, by: viewer.toLowerCase(), agent, now })
   if (handled === "gone") return { ok: false, refusal: "gone" }
   return { ok: true, handled: handled === null ? null : { at: handled.at.toISOString(), by: handled.by } }
 }

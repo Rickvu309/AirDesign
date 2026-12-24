@@ -12,6 +12,7 @@ const overview = admin({ view: "overview" })
 const month = admin({ view: "overview", days: 30 })
 const people = admin({ view: "people" })
 const feedback = admin({ view: "feedback" })
+const changes = admin({ view: "changes" })
 const ana = admin({ view: "person", email: "ana@example.com" })
 const aira = admin({ view: "aira", days: 90 })
 const agents = admin({ view: "agents", days: 30 })
@@ -29,10 +30,10 @@ const storage = admin({ view: "storage" })
 ]
 ```
 
-- `view`: `"overview"` for who needs a hand, totals, the period's `figures`, `bars` and `funnel`, open feedback and the linked services; `"people"` for every person; `"feedback"` for every message sent from the app; `"person"` for one person's account, credits with their `creditHistory`, usage, activity and services; `"aira"` for what Aira costs, how often it fails and how long it takes; `"agents"` for what agents call and what refuses them; `"health"` for whether AirDesign works right now; `"storage"` for the space AirDesign uses.
+- `view`: `"overview"` for who needs a hand, totals, the period's `figures`, `bars` and `funnel`, open feedback and the linked services; `"people"` for every person; `"feedback"` for every message sent from the app; `"person"` for one person's account, credits with their `creditHistory`, usage, activity and services; `"aira"` for what Aira costs, how often it fails and how long it takes; `"agents"` for what agents call and what refuses them; `"health"` for whether AirDesign works right now; `"storage"` for the space AirDesign uses; `"changes"` for what admins did.
 - `email`: the person to read, with `view: "person"` only.
 - `days`: `7`, the default, `30` or `90`, with `view: "overview"`, `"aira"` or `"agents"` only.
-- `hideTeam`: `true`, the default, leaves the team out and counts them in `hidden`. Send `false` to count the team too. It changes nothing in `"health"` or `"storage"`.
+- `hideTeam`: `true`, the default, leaves the team out and counts them in `hidden`. Send `false` to count the team too. It changes nothing in `"health"`, `"storage"` or `"changes"`.
 
 It answers counts and dates, never a deck's words or pictures. Money, such as `airaCost` and the `week` allowance, is in nanodollars: divide by 1,000,000,000 for dollars. A linked service answers `state` `"live"` with `data`, `"off"` with the `settings` it needs, or `"unreachable"`. An unreachable one says why in `reason`: its key was `"refused"`, it was too `"slow"`, it `"limited"` how often we ask, its answer was `"unexpected"`, or it was `"down"`. `worked` is when it last answered, or `null` when it has not since the server started.
 
@@ -115,6 +116,12 @@ The whole list can be long, so return only the fields and items you need, such a
 - `originals`: uploaded files, kept outside the database, with `unused` for those no layer shows. Undo may still need them, so never call them safe to delete.
 - `people`: the 20 accounts that store most.
 - `posthog`: with `state` `"live"`, `data.at` says when it was read, and `data.readings` holds one stored reading a day, for up to 30 days, to compare `database` with. It has no day before today when none is stored yet. `data.events` covers the last 30 days: `names` holds only the 12 most sent, `total` counts every event, and `free` is the allowance for a month.
+
+## Changes
+
+`admin({ view: "changes" })` answers what admins did, newest first: a `total` and up to 200 `items`. Each has a `kind` (`"credits added"`, `"credits taken back"`, `"feedback handled"` or `"feedback reopened"`), when (`at`), the admin (`by`, empty once that admin deletes their account), and the `email` and `name` of the person it was for. `agent` is `true` when the admin's agent did it, `false` when they did it by hand, and null for a change made before this was kept. Credits add `cents` and `note`; feedback adds the start of its `words`.
+
+Nothing edits or deletes a change. A person's changes go when their account is deleted.
 
 ## Credits
 

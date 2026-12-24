@@ -1,0 +1,71 @@
+import type { AdminChanges } from "@airdesign/catalog"
+
+const byKai = { by: "kai@example.com", agent: false }
+
+export const sampleChanges: AdminChanges = {
+  total: 7,
+  items: [
+    {
+      id: "credit-41",
+      at: "2026-12-23T03:41:00Z",
+      ...byKai,
+      kind: "credits added",
+      email: "ana@example.com",
+      name: "Ana Ruiz",
+      cents: 1000,
+      note: "Thanks for testing the chart tools",
+    },
+    {
+      id: "feedback-9",
+      at: "2026-12-23T03:40:00Z",
+      ...byKai,
+      agent: true,
+      kind: "feedback handled",
+      email: "mia@example.com",
+      name: "Mia Chen",
+      words: "Can I lock a slide so my agent leaves it alone?",
+    },
+    {
+      id: "feedback-8",
+      at: "2026-12-22T09:15:00Z",
+      by: "lan@example.com",
+      agent: false,
+      kind: "feedback reopened",
+      email: "mia@example.com",
+      name: "Mia Chen",
+      words: "Can I lock a slide so my agent leaves it alone?",
+    },
+    {
+      id: "feedback-7",
+      at: "2026-12-21T11:02:00Z",
+      by: "",
+      agent: false,
+      kind: "feedback handled",
+      email: "ben@example.com",
+      name: "Ben Ito",
+      words: "エクスポートした PDF で日本語の見出しが切れます。\n二行目も同じです。",
+    },
+    {
+      id: "credit-40",
+      at: "2026-12-20T02:00:00Z",
+      ...byKai,
+      agent: true,
+      kind: "credits taken back",
+      email: "ana@example.com",
+      name: "Ana Ruiz",
+      cents: 500,
+      note: null,
+    },
+    {
+      id: "credit-38",
+      at: "2026-12-18T02:00:00Z",
+      ...byKai,
+      agent: null,
+      kind: "credits added",
+      email: "a.very.long.address.that.keeps.going@engineering.example.com",
+      name: "",
+      cents: 1000,
+      note: null,
+    },
+  ],
+}

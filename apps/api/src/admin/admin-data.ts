@@ -1,5 +1,6 @@
 import type {
   AdminActivity,
+  AdminChanges,
   AdminFeedback,
   AdminAira,
   AdminOverview,
@@ -41,6 +42,7 @@ import type { AdminSettings } from "../platform/start-settings.js"
 import type { AdminFetch, SourceDesk } from "./admin-ask.js"
 import { adminAira } from "./admin-aira.js"
 import { barsOf, dayOf, figureOf, periodOf, weekStart } from "./admin-figures.js"
+import { changesPage } from "./admin-changes.js"
 import { feedbackPage, feedbackShown } from "./admin-feedback.js"
 import { needsYou, needWindows } from "./admin-needs.js"
 import { returningOf, returningSince } from "./admin-returning.js"
@@ -489,4 +491,8 @@ export async function adminAiraView(
   ask: AdminAsk & { readonly days: AdminPeriod },
 ): Promise<AdminAira | "not-found"> {
   return isAdmin(deps.desk, viewer) ? adminAira(deps.session, deps.desk, ask) : "not-found"
+}
+
+export async function adminChanges(deps: AdminDeps, viewer: string | undefined): Promise<AdminChanges | "not-found"> {
+  return isAdmin(deps.desk, viewer) ? changesPage(deps.session) : "not-found"
 }

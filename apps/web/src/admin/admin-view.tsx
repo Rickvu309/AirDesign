@@ -2,6 +2,7 @@ import {
   type AdminAgents,
   type AdminAgentUse,
   type AdminAira,
+  type AdminChanges,
   type AdminFeedback,
   type AdminFeedbackItem,
   type AdminHealth,
@@ -18,6 +19,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { adminAiraCopy } from "@/copy/admin-aira-copy"
 import { adminCopy } from "@/copy/admin-copy"
 import { AdminAgentsView } from "./admin-agents"
+import { AdminChangesPage } from "./admin-changes"
 import { AdminFeedbackPage } from "./admin-feedback"
 import { AdminAiraView } from "./admin-aira"
 import { AdminFrame } from "./admin-frame"
@@ -58,6 +60,7 @@ export type AdminPageData =
     }
   | { readonly view: "health"; readonly health: Asked<AdminHealth>; readonly services: HealthServices }
   | { readonly view: "storage"; readonly storage: Asked<AdminStorage>; readonly signals: StorageSignals }
+  | { readonly view: "changes"; readonly changes: Asked<AdminChanges> }
   | { readonly view: "person"; readonly person: Asked<AdminPersonView>; readonly services: PersonServices }
 
 function Waiting() {
@@ -206,6 +209,14 @@ export function AdminView({
           <Failed words={adminCopy.storageFailed} again={again} />
         ) : (
           <AdminStorageView data={page.storage} signals={page.signals} navigate={navigate} />
+        )
+      ) : page.view === "changes" ? (
+        page.changes === "loading" ? (
+          <Waiting />
+        ) : page.changes === "failed" ? (
+          <Failed again={again} />
+        ) : (
+          <AdminChangesPage data={page.changes} navigate={navigate} />
         )
       ) : page.person === "loading" ? (
         <Waiting />

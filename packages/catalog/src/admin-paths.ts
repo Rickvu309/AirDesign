@@ -7,6 +7,7 @@ export const adminDataPaths = {
   storage: "/admin/data/storage",
   service: "/admin/data/service",
   feedback: "/admin/data/feedback",
+  changes: "/admin/data/changes",
   handleFeedback: "/admin/data/handle-feedback",
   health: "/admin/data/health",
   addCredits: "/admin/data/add-credits",
@@ -22,4 +23,5 @@ export const adminPaths = {
   aira: "/admin/aira",
   health: "/admin/health",
   storage: "/admin/storage",
+  changes: "/admin/changes",
 } as const

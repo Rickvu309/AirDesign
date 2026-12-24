@@ -17,6 +17,7 @@ import { feedbackRows } from "../account/feedback-desk.js"
 import { accountId } from "../signals/signals.js"
 import { agentsUse, wholeAgents } from "./admin-agents.js"
 import {
+  adminChanges,
   adminFeedback,
   adminAiraView,
   adminOverview,
@@ -202,6 +203,8 @@ export function adminReads(given: Omit<AdminDeps, "desk">, desk: AdminDesk | und
                   ? wholeStorage(deps, desk, email)
                   : ask.view === "agents"
                     ? wholeAgents(deps, desk, email, ask)
-                    : wholeOverview(deps, desk, email, ask)
+                    : ask.view === "changes"
+                      ? adminChanges(deps, email)
+                      : wholeOverview(deps, desk, email, ask)
   }
 }

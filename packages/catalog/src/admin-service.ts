@@ -2,6 +2,7 @@ import * as z from "zod/v4"
 import type { AdminAgentsAnswer } from "./admin-agents.js"
 import type { AdminAira } from "./admin-aira.js"
 import { adminHealthServices, type AdminHealthAnswer, type AdminHealthServices } from "./admin-health.js"
+import type { AdminChanges } from "./admin-changes.js"
 import { adminDataPaths } from "./admin-paths.js"
 import type { AdminFeedback, AdminFeedbackItem } from "./admin-feedback.js"
 import { adminDefaultPeriod, adminPeriods, type AdminPeriod } from "./admin-period.js"
@@ -29,6 +30,7 @@ export type AdminAgentAnswer =
   | AdminAgentsAnswer
   | AdminHealthAnswer
   | AdminStorageAnswer
+  | AdminChanges
 
 export type AdminServiceAsk =
   | { readonly view: "health"; readonly service: keyof AdminHealthServices }

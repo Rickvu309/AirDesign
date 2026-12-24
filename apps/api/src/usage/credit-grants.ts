@@ -3,7 +3,13 @@ import { accountMade } from "../account/account.js"
 import { type Sql, withLock } from "../platform/pool.js"
 import { adminEntry, creditRows } from "./credit-rows.js"
 
-type Given = { readonly email: string; readonly by: string; readonly once: string; readonly now: number }
+type Given = {
+  readonly email: string
+  readonly by: string
+  readonly agent: boolean
+  readonly once: string
+  readonly now: number
+}
 type Done<Refusal> = { readonly ok: true } | { readonly ok: false; readonly refusal: Refusal }
 
 const done = { ok: true as const }
@@ -42,8 +48,8 @@ export function addCredits(
       [ask.email, ask.cents],
     )
     await client.query(
-      "insert into session.credit_history(email,once,at,cents,kind,note,admin) values ($1,$2,$3,$4,'added',$5,$6)",
-      [ask.email, once, new Date(ask.now), ask.cents, note === "" ? null : note, ask.by],
+      "insert into session.credit_history(email,once,at,cents,kind,note,admin,by_agent) values ($1,$2,$3,$4,'added',$5,$6,$7)",
+      [ask.email, once, new Date(ask.now), ask.cents, note === "" ? null : note, ask.by, ask.agent],
     )
     return done
   })
@@ -60,9 +66,35 @@ export function takeBackCredits(db: Sql, ask: Given & { readonly entry: string }
     if (cents <= 0) return refuse("spent" as const)
     await client.query("update session.credits set cents=cents-$2 where email=$1", [ask.email, cents])
     await client.query(
-      "insert into session.credit_history(email,once,at,cents,kind,admin,takes) values ($1,$2,$3,$4,'taken back',$5,$6)",
-      [ask.email, once, new Date(ask.now), -cents, ask.by, ask.entry],
+      "insert into session.credit_history(email,once,at,cents,kind,admin,by_agent,takes) values ($1,$2,$3,$4,'taken back',$5,$6,$7)",
+      [ask.email, once, new Date(ask.now), -cents, ask.by, ask.agent, ask.entry],
     )
     return done
   })
+}
+
+type CreditChangeRow = {
+  readonly id: string
+  readonly at: Date
+  readonly admin: string
+  readonly by_agent: boolean | null
+  readonly email: string
+  readonly kind: "added" | "taken back"
+  readonly cents: number
+  readonly note: string | null
+}
+
+export async function creditChanges(
+  db: Sql,
+  most: number,
+): Promise<{ readonly total: number; readonly rows: readonly CreditChangeRow[] }> {
+  const [counted, found] = await Promise.all([
+    db.query<{ total: number }>("select count(*)::int as total from session.credit_history where kind <> 'reset'"),
+    db.query<CreditChangeRow>(
+      `select id, at, admin, by_agent, email, kind, cents, note from session.credit_history
+       where kind <> 'reset' order by at desc, id desc limit $1`,
+      [most],
+    ),
+  ])
+  return { total: counted.rows[0]?.total ?? 0, rows: found.rows }
 }

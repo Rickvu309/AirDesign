@@ -4,6 +4,7 @@ import {
   adminRoutes,
   readAdminAira,
   readAdminAgents,
+  readAdminChanges,
   readAdminCredits,
   readAdminFeedback,
   readAdminFeedbackAnswer,
@@ -22,6 +23,7 @@ import {
   adminStorageRoute,
   type AdminAgents,
   type AdminAgentUse,
+  type AdminChanges,
   type AdminCredits,
   type AdminFeedback,
   type AdminFeedbackAnswer,
@@ -71,6 +73,7 @@ export type AdminLoader = AdminDesk & {
   readonly overview: (hideTeam: boolean, days: AdminPeriod) => Promise<AdminOverview | undefined>
   readonly agents: (hideTeam: boolean, days: AdminPeriod) => Promise<AdminAgents | undefined>
   readonly agentUse: (hideTeam: boolean, days: AdminPeriod) => Promise<AdminSource<AdminAgentUse> | undefined>
+  readonly changes: () => Promise<AdminChanges | undefined>
   readonly people: (hideTeam: boolean) => Promise<AdminPeople | undefined>
   readonly person: (hideTeam: boolean, email: string) => Promise<AdminPersonView | undefined>
   readonly aira: (hideTeam: boolean, days: AdminPeriod) => Promise<AdminAira | undefined>
@@ -148,6 +151,7 @@ export function adminLoader(send: typeof fetch = fetch, random: () => number = M
     agents: (hideTeam, days) => post(adminRoutes.agents.path, { hideTeam, days }, readAdminAgents, send),
     agentUse: (hideTeam, days) =>
       post(adminServiceRoute.path, { service: "agents", hideTeam, days }, readAgentsService, send),
+    changes: () => post(adminRoutes.changes.path, { hideTeam: false }, readAdminChanges, send),
     people: (hideTeam) => post(adminRoutes.people.path, { hideTeam }, readAdminPeople, send),
     person: (hideTeam, email) => post(adminRoutes.person.path, { hideTeam, email }, readAdminPerson, send),
     aira: (hideTeam, days) => post(adminRoutes.aira.path, { hideTeam, days }, readAdminAira, send),
