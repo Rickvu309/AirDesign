@@ -3,7 +3,7 @@ import { placementRules, shape as shapeOf } from "@airdesign/taste"
 import { doomRefused, refused } from "../answer.js"
 import { handBackIfDrawn } from "../call-budget.js"
 import { defineOperation, type OperationContext } from "../operation.js"
-import { brushLayers, markLayers, pieces, segmentsOf } from "../vector-path.js"
+import { brushLayers, dataSegments, markLayers, pieces, segmentsOf } from "../vector-path.js"
 import { shapeLayers } from "../vector-shape.js"
 import { penDrawing } from "../vector-pen.js"
 import { emptyTone, readTone, toneLayers } from "../vector-tone.js"
@@ -48,7 +48,7 @@ function placement(at: OperationContext, viewBox: unknown, box: unknown) {
 
 async function inkLayers(at: OperationContext, field: string, item: unknown, scale: number) {
   if (!object(item)) return invalid(at, field, "Give a path with d, points, shape, marks or trace and its paint.")
-  const { d, points, shape, marks, between, tone, trace, target, pen, seed, ...look } = item
+  const { d, points, shape, marks, between, tone, trace, target, pen, seed, data, base, ...look } = item
   const extra = Object.keys(look).find((k) => !looks.has(k))
   if (extra)
     return invalid(at, field + "." + extra, "Give path paint and a name. The drawing determines each layer's box.")
@@ -66,6 +66,10 @@ async function inkLayers(at: OperationContext, field: string, item: unknown, sca
     const layers = shapeLayers(drawn, look, scale)
     if (!layers) return invalid(at, field + ".shape", "Give the shape a visible size.")
     return { layers, look: {}, target: undefined }
+  }
+  if (data !== undefined || base !== undefined) {
+    const extra = Object.keys(item).find((k) => !looks.has(k) && !["data", "base", "target"].includes(k))
+    if (extra) return invalid(at, field + "." + extra, "Give data with its paint, a name and an optional base only.")
   }
   if (
     trace !== undefined &&
@@ -102,7 +106,7 @@ async function inkLayers(at: OperationContext, field: string, item: unknown, sca
     (marks &&
       (marks.length > doom.limits.svgElements ||
         (!brushes && marks.reduce((total: number, mark: string) => total + mark.length, 0) > doom.limits.row))) ||
-    (Array.isArray(points) && points.length > doom.limits.svgElements)
+    [points, data].some((list) => Array.isArray(list) && list.length > doom.limits.svgElements)
   )
     return at.refuse(refused("limit", { field, note: "Split this path into smaller sections." }))
   if (pen !== undefined || seed !== undefined) {
@@ -110,7 +114,14 @@ async function inkLayers(at: OperationContext, field: string, item: unknown, sca
     if (typeof drawing === "string") return invalid(at, field + ".pen", drawing)
     return drawing
   }
-  const curve = marks || trace !== undefined ? [] : segmentsOf(d, points)
+  const curve =
+    marks || trace !== undefined ? [] : data === undefined ? segmentsOf(d, points) : dataSegments(data, base)
+  if (data !== undefined && !curve.length)
+    return invalid(
+      at,
+      field + ".data",
+      "Give data as two or more [x,y] points with x rising from each to the next, and base as one y number.",
+    )
   if (!marks && trace === undefined && !curve.length)
     return invalid(
       at,
@@ -180,6 +191,8 @@ async function inkLayers(at: OperationContext, field: string, item: unknown, sca
     target === undefined && (look.fill === undefined || look.fill === "none") && look.stroke !== undefined,
     target === undefined && !object(look.fill) && !object(look.stroke),
   )
+  if (!layers.length && data !== undefined)
+    return invalid(at, field + ".data", "Give data fewer points, or split it into two paths that share a point.")
   if (!layers.length)
     return invalid(
       at,

@@ -1,4 +1,13 @@
-import { limits, pathLimit, pathRibbon, pathSegments, type Point, splinePath, taperedPath } from "@airdesign/doom"
+import {
+  dataPath,
+  limits,
+  pathLimit,
+  pathRibbon,
+  pathSegments,
+  type Point,
+  splinePath,
+  taperedPath,
+} from "@airdesign/doom"
 
 import { charged, handBackIfDrawn } from "./call-budget.js"
 
@@ -47,6 +56,22 @@ export function segmentsOf(d: unknown, points: unknown): readonly Segment[] {
   if (points === undefined && typeof d === "string") return pathSegments(d, true)
   if (d === undefined && Array.isArray(points)) return ink(points)
   return []
+}
+
+export function dataSegments(data: unknown, base: unknown): readonly Segment[] {
+  if (!Array.isArray(data) || (base !== undefined && !Number.isFinite(base))) return []
+  const points = samplesOf(data, false)
+  const rising = points.every((point, at) => at === 0 || point.x > points[at - 1]!.x)
+  if (points.length < 2 || points.length !== data.length || !rising || points.some(weighted)) return []
+  const curve = dataPath(points)
+  if (typeof base !== "number") return curve
+  const [first, last] = [points[0]!, points.at(-1)!]
+  return [
+    ...curve,
+    { kind: "line", to: { x: last.x, y: base } },
+    { kind: "line", to: { x: first.x, y: base } },
+    { kind: "close" },
+  ]
 }
 
 function extrema(p: number, q: number, r: number, s: number) {

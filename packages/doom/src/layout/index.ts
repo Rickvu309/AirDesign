@@ -40,6 +40,7 @@ export { type Outline, ellipsePath, outlineOf, roundedRectPath, segmentsPath } f
 export { type FadeStep, pathFadeSteps } from "./path-fades.js"
 export { pathRibbon } from "./path-ribbon.js"
 export { type PathSegment, pathSegments } from "./path-segments.js"
+export { dataPath, steadySlopes } from "./path-data.js"
 export { splinePath, taperedPath } from "./path-taper.js"
 export { type Bounds, type PlacedBox, boundsOf, cornersOf, placeBox, placeBoxes, placeSlide } from "./place-slide.js"
 export {

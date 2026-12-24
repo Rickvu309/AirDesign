@@ -337,12 +337,66 @@ describe("loft", () => {
     for (const v of sideNormals(rim)) expect(dotOf(v.n, [v.p[0] / 10, v.p[1] / 10, 0])).toBeGreaterThan(0.999)
   })
 
+  it("curves between sections when smooth, still passing through each one", () => {
+    const sections = [0, 1, 2, 3, 4, 5, 6].map((at) => [at * 10, 10 + 8 * Math.sin((at * Math.PI) / 6), 9])
+    const shape = { kind: "loft", segments: 32, sections }
+    const [plain, smooth] = [run(shape), run({ ...shape, smooth: true })]
+    expectClosed(smooth)
+    expect(run({ ...shape, smooth: false })).toEqual(plain)
+    const widest = (triangles: readonly Triangle[]) => {
+      const rows = new Map<number, number>()
+      for (const { p } of triangles.flat()) rows.set(p[2], Math.max(rows.get(p[2]) ?? 0, p[0]))
+      return [...rows].toSorted(([a], [b]) => a - b)
+    }
+    const rows = widest(smooth)
+    expect(rows.length).toBeGreaterThan(250)
+    for (const [z, rx] of sections) {
+      const near = rows.reduce((best, row) => (Math.abs(row[0] - z!) < Math.abs(best[0] - z!) ? row : best))
+      expect(near[1]).toBeCloseTo(rx!, 6)
+    }
+    const bends = (all: readonly (readonly [number, number])[]) =>
+      all.slice(2).map(([z, rx], at) => {
+        const [[za, a], [zb, b]] = [all[at]!, all[at + 1]!]
+        return Math.abs(Math.atan2(rx - b, z - zb) - Math.atan2(b - a, zb - za))
+      })
+    expect(Math.max(...bends(rows))).toBeLessThan(Math.max(...bends(widest(plain))) / 10)
+    expect(Math.max(...rows.map(([, rx]) => rx))).toBeCloseTo(18, 6)
+  })
+
+  it("keeps a straight smooth loft straight", () => {
+    const shape = {
+      kind: "loft",
+      segments: 32,
+      sections: [
+        [0, 4, 4],
+        [10, 4, 4],
+        [12, 6, 6],
+      ],
+      smooth: true,
+    }
+    expect(
+      run(shape)
+        .flat()
+        .every(({ p }) => p[2] > 10 || Math.abs(Math.hypot(p[0], p[1]) - 4) < 1e-9 || p[2] === 0),
+    ).toBe(true)
+  })
+
   it("refuses broken profiles with clear words", () => {
     const refuse = (raw: Readonly<Record<string, unknown>>, words: RegExp) =>
       expect(() => run({ kind: "loft", ...raw })).toThrow(words)
     refuse({ sections: [[0, 1, 1]] }, /sections as a list of 2 to 64/)
     refuse({ sections: Array.from({ length: 65 }, (_, at) => [at, 1, 1]) }, /2 to 64/)
     refuse({ sections: "tall" }, /sections as a list/)
+    refuse(
+      {
+        sections: [
+          [0, 1, 1],
+          [1, 1, 1],
+        ],
+        smooth: "yes",
+      },
+      /loft smooth is true or false/,
+    )
     refuse(
       {
         sections: [

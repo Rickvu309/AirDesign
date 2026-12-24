@@ -48,7 +48,7 @@ const fields: Readonly<Record<string, readonly string[]>> = {
   helix: ["radius", "tube", "height", "turns", "segments"],
   tube: ["points", "radius", "segments", "smooth", "wall"],
   extrude: ["outline", "height", "holes", "bevel", "chamfer"],
-  loft: ["sections", "power", "segments"],
+  loft: ["sections", "power", "segments", "smooth"],
   mesh: ["vertices", "faces", "normals", "data", "stored", ...smoothFields],
 }
 

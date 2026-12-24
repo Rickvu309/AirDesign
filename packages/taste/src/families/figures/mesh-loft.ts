@@ -1,6 +1,9 @@
+import { steadySlopes } from "@airdesign/doom"
+
 import { counts } from "../../tree/index.js"
 import type { Point } from "./camera.js"
 import { figureFacts } from "./facts.js"
+import { triangleRoom } from "./mesh-default-edge.js"
 import { type Emit, type Vertex, cross, meshFacts, radiansPer, refuse, sub, unit } from "./mesh-math.js"
 
 const loftFacts = counts({
@@ -11,6 +14,8 @@ const loftFacts = counts({
   twistFields: 6,
   roundPower: 2,
   mostPower: 8,
+  smoothTriangles: 40_000,
+  thirds: 3,
 })
 
 type Section = {
@@ -95,6 +100,59 @@ function stations(sections: readonly Section[]): readonly Section[] {
   return out
 }
 
+const between = (from: number, to: number, t: number) => from + (to - from) * t
+const measures = ["z", "rx", "ry", "cx", "cy", "twist"] as const
+
+function bendOf(leaving: readonly number[], along: readonly number[], arriving: readonly number[]) {
+  const angle = (a: readonly number[], b: readonly number[]) => {
+    const dot = a.reduce((sum, value, at) => sum + value * b[at]!, 0)
+    const sizes = Math.hypot(...a) * Math.hypot(...b)
+    return sizes === 0 ? 0 : Math.acos(Math.min(1, Math.max(-1, dot / sizes)))
+  }
+  return angle(leaving, along) + angle(along, arriving)
+}
+
+function smoothed(sections: readonly Section[], segments: number, room: number): readonly Section[] {
+  const rows = sections.map((section) => measures.map((key) => section[key]))
+  const gaps = rows.slice(1).map((row, at) => Math.hypot(...row.map((value, key) => value - rows[at]![key]!)))
+  const reached = gaps.reduce<number[]>((sums, gap) => [...sums, sums.at(-1)! + gap], [0])
+  const tracks = measures.map((_, key) => steadySlopes(rows.map((row, at) => ({ x: reached[at]!, y: row[key]! }))))
+  const slopesAt = (at: number) => tracks.map((slopes) => slopes[at]!)
+  const bends = gaps.map((gap, at) => {
+    const along = rows[at + 1]!.map((value, key) => (value - rows[at]![key]!) / gap)
+    return Math.sqrt(gap * bendOf(slopesAt(at), along, slopesAt(at + 1)))
+  })
+  const bent = bends.reduce((sum, bend) => sum + bend, 0)
+  const rings = Math.min(loftFacts.smoothTriangles, room / loftFacts.thirds) / (2 * segments)
+  return sections.flatMap((section, at) => {
+    const gap = gaps[at]
+    if (gap === undefined) return [section]
+    const steps = bent === 0 ? 1 : Math.max(1, Math.round((rings * bends[at]!) / bent))
+    const curves = tracks.map((slopes, key) => {
+      const [from, to] = [rows[at]![key]!, rows[at + 1]![key]!]
+      const leaving = from + (gap * slopes[at]!) / loftFacts.thirds
+      const arriving = to - (gap * slopes[at + 1]!) / loftFacts.thirds
+      return (t: number) => {
+        const middle = between(leaving, arriving, t)
+        const early = between(between(from, leaving, t), middle, t)
+        return between(early, between(middle, between(arriving, to, t), t), t)
+      }
+    })
+    const inside = Array.from({ length: steps - 1 }, (_, step): Section => {
+      const [z, rx, ry, cx, cy, twist] = curves.map((curve) => curve((step + 1) / steps)) as [
+        number,
+        number,
+        number,
+        number,
+        number,
+        number,
+      ]
+      return { z, rx, ry, cx, cy, twist }
+    })
+    return [section, ...inside]
+  })
+}
+
 const settled = (value: number) => (Math.abs(value) < Number.EPSILON ? 0 : value)
 
 function ring(section: Section, curves: readonly (readonly [number, number])[]): readonly Point[] {
@@ -136,7 +194,9 @@ function tangent(section: Section, slope: Section, [u, v]: readonly [number, num
 const shorter = (a: Point, b: Point, c: Point, d: Point) => Math.hypot(...sub(c, a)) <= Math.hypot(...sub(d, b))
 
 export function loft(shape: Readonly<Record<string, unknown>>, segments: number, emit: Emit) {
-  const given = sectionsOf(shape)
+  if (shape.smooth !== undefined && typeof shape.smooth !== "boolean") refuse("loft smooth is true or false")
+  const sections = sectionsOf(shape)
+  const given = shape.smooth === true ? smoothed(sections, segments, triangleRoom()) : sections
   const power = powerOf(shape)
   const round = power === loftFacts.roundPower && given.every((section) => section.rx === section.ry)
   const triangles = 2 * segments * stations(given).length

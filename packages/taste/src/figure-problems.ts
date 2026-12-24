@@ -10,13 +10,14 @@ import {
   readScene,
 } from "./families/figures/index.js"
 import { type DrawingSmall, drawingSmall } from "./drawing-small.js"
+import { type RoughDrawing, roughDrawings } from "./rough-drawings.js"
 import { studioProblems } from "./studio-problems.js"
 import { pinPointProblems } from "./studio-pin-problems.js"
 import { variablesOf } from "./variables/index.js"
 
 export type FigureProblem = {
   readonly node: NodeId
-  readonly code: Found["code"] | DrawingSmall["code"]
+  readonly code: Found["code"] | DrawingSmall["code"] | RoughDrawing["code"]
   readonly says: string
 }
 
@@ -70,7 +71,7 @@ function smallDrawings(doom: Doom, slides: readonly NodeId[]): readonly FigurePr
 }
 
 export function figureProblems(doom: Doom, slides: readonly NodeId[]): readonly FigureProblem[] {
-  return [...smallDrawings(doom, slides), ...figureFaults(doom, slides)]
+  return [...smallDrawings(doom, slides), ...figureFaults(doom, slides), ...roughDrawings(doom, slides)]
 }
 
 function figureFaults(doom: Doom, slides: readonly NodeId[]): readonly FigureProblem[] {

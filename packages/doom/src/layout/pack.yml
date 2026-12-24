@@ -2,7 +2,7 @@ dependencies: [packages/doom/src/model]
 enforce_folder_privacy: true
 public: [index.ts]
 max_public_names: 101
-max_lines: 7490
+max_lines: 8290
 door:
   index.ts:
     arrowhead.ts: [Arrowhead, arrowhead, isCardinality]
@@ -20,6 +20,7 @@ door:
     line-label.ts: [labelStyle, spotAlong]
     measure.ts: [Measure, MeasureLayout, MeasureProbe, charsByFace, measureWith, measureWithLayout, textLooks]
     outline.ts: [Outline, ellipsePath, outlineOf, roundedRectPath, segmentsPath]
+    path-data.ts: [dataPath, steadySlopes]
     path-fades.ts: [FadeStep, pathFadeSteps]
     path-ribbon.ts: [pathRibbon]
     path-segments.ts: [PathSegment, pathSegments]

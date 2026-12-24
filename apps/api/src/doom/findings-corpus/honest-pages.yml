@@ -9,3 +9,13 @@
   script: |
     const s = slide()
     insert({ parent: s, kind: "text", name: "Hours", text: "Doors open at nine", size: 60, box: { x: 100, y: 800, w: 880, h: 90 } })
+- name: "a measured curve on a poster drawn from its points"
+  page: poster
+  script: |
+    const s = slide()
+    draw({ parent: s, paths: [{ data: [[200,436],[440,472],[680,544],[920,670],[1160,850],[1400,1084]], stroke: "accent1", strokeWidth: 8, name: "Curve" }] })
+- name: "a 3D body on a page curved between its five sections"
+  page: portrait
+  script: |
+    const s = slide()
+    insert({ parent: s, kind: "block", block: "figure", box: { x: 80, y: 80, w: 920, h: 1190 }, ...{"parts":[{"name":"Body","material":"Brass","shape":{"kind":"loft","segments":128,"sections":[[0,20,16],[25,29.8995,23.0711],[50,34,26],[75,29.8995,23.0711],[100,20,16]],"smooth":true}}],"studio":{"materials":[{"name":"Brass","finish":"brass"}]}} })
