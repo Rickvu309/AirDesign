@@ -15,7 +15,7 @@ export function AiraStage({ scene }: { readonly scene: Scene }) {
     const quiet = window.matchMedia?.("(prefers-reduced-motion: reduce)")
     const fit = () => {
       if (stage.current !== undefined) stage.current.measure()
-      else if (panel.clientWidth > 0)
+      else if (panel.getBoundingClientRect().width > 0)
         stage.current = openStage(element, panel, latest.current, () => quiet?.matches === true)
     }
     fit()
