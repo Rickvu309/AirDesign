@@ -245,6 +245,8 @@ update({ target: b.id, box: { x: a.box.x, y: a.box.y } })`
   "block-form": "asks for another block, which the agent picks",
   "figure-title-part": "asks for a part drawn from the real machine or new title words",
   "figure-label-hidden": "asks to turn the camera, with no angle",
+  "figure-facets": "asks for a smooth loft or a longer profile, whose sections only the drawing's own script knows",
+  "wavy-curve": "asks to draw the points again, which only the drawing's own script knows",
   "drawing-small": "offers a box or a quarter turn, which the drawing's own script redraws into",
   "figure-arrows-outside": "asks for a new arrow, with no place",
 }

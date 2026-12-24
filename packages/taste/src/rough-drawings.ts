@@ -106,6 +106,7 @@ const measured: ReadonlySet<unknown> = new Set([
 
 const plainlyPlaced = (part: unknown) => {
   if (!isPart(part) || !measured.has(part.shape.kind)) return false
+  if (part.shape.kind === "mesh" && rowsOf(part.shape.vertices).length === 0) return false
   const { scale, repeat, group } = part as { scale?: unknown; repeat?: unknown; group?: unknown }
   return scale === undefined && repeat === undefined && group === undefined
 }

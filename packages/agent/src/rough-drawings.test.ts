@@ -167,6 +167,24 @@ describe("a 3D body on a page", { timeout: scriptLimits.ms }, () => {
     expect((await on(poster, figure(parts))).codes).toEqual([])
   })
 
+  it("says nothing about a small part beside an imported model", async () => {
+    const corners = [-200, 200].flatMap((x) => [-200, 200].flatMap((y) => [0, 100].map((z) => [x, y, z])))
+    const faces = [
+      [1, 2, 4, 3],
+      [5, 7, 8, 6],
+      [1, 5, 6, 2],
+      [3, 4, 8, 7],
+      [1, 3, 7, 5],
+      [2, 6, 8, 4],
+    ]
+    const obj = ["o Case", ...corners.map((at) => `v ${at.join(" ")}`), ...faces.map((of) => `f ${of.join(" ")}`)]
+    const profile = Array.from({ length: 8 }, (_, at) => [at, Math.max(0.1, 6.4 * Math.cos((at * Math.PI) / 16))])
+    const hub = { name: "Hub", material: "Ice", at: [0, 0, 50], shape: { kind: "lathe", segments: 128, profile } }
+    const script = `const model = importModel({ data: ${JSON.stringify(btoa(obj.join("\n")))} })
+insert({ parent, kind: "block", block: "figure", box: { x: 200, y: 200, w: 1600, h: 1600 }, parts: [...model.parts, ${JSON.stringify(hub)}], studio: { ...model.studio, materials: [...(model.studio?.materials ?? []), { name: "Ice", finish: "brass" }] } })`
+    expect((await on(poster, script)).codes).toEqual([])
+  })
+
   it("holds eight smooth bodies at 128 segments", async () => {
     const shape = {
       kind: "loft",
