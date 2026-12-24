@@ -189,6 +189,16 @@ export default defineConfig(({ command }) => ({
                     test: /\/apps\/web\/src\/components\/ui\/skeleton\.tsx$/,
                     includeDependenciesRecursively: false,
                   },
+                  {
+                    name: "preload-helper",
+                    test: /vite\/preload-helper|\/node_modules\/react\/.+\.js$/,
+                    includeDependenciesRecursively: false,
+                  },
+                  {
+                    name: "source",
+                    test: /\/packages\/fonts\/dist\/(?:catalog-families|catalog-on-demand|named-face|source|family|twins)\.js(?:on)?$/,
+                    includeDependenciesRecursively: false,
+                  },
                 ],
               },
             },

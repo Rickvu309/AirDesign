@@ -194,9 +194,9 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
   expect([...home.matchAll(/(?:src|href)="\/assets\/([^"]+)-[\w-]{8}\.js"/g)].map(([, name]) => name)).toEqual([
     "index",
     "rolldown-runtime",
+    "preload-helper",
     "limits",
     "action-pill",
-    "preload-helper",
     "source",
     "changing-writes",
     "line-ends",
