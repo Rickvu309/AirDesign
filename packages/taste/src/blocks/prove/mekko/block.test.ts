@@ -25,6 +25,19 @@ describe("the mekko", () => {
     expect(refusal("mekko", grid(24, 3))).toMatchObject({ field: "box" })
   })
 
+  it("refuses group names that run together, and draws as many groups when their names are short", () => {
+    for (const count of [20])
+      expect(refusal("mekko", grid(count, 3))).toMatchObject({
+        field: "box",
+        message: expect.stringMatching(
+          /"Group: Region \d+" touches "Group: Region \d+"\. Use shorter text or fewer items/,
+        ),
+      })
+    const { groups, ...rest } = grid(20, 3)
+    const short = { ...rest, groups: groups.map(([, amounts], at) => [`R${String(at + 1)}`, amounts]) }
+    expect(noted(short).chart.problems()).toEqual([])
+  })
+
   for (const [count, said] of [
     [1, "no widths to compare"],
     [7, "7 groups are more than the 6"],

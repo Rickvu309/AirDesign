@@ -1,6 +1,7 @@
 import { type AreaPoint, areaPoints, choice, emphasis, emphases, text } from "../../tree/index.js"
 import { definePart } from "../define-part.js"
 import { fillSettings, rampFills } from "../../tree/index.js"
+import { pathWithinLimit } from "../line-path.js"
 import { shades } from "../shades.js"
 
 function runsOf(track: readonly (AreaPoint | null)[]): readonly (readonly AreaPoint[])[] {
@@ -12,10 +13,10 @@ function runsOf(track: readonly (AreaPoint | null)[]): readonly (readonly AreaPo
   return runs.filter((run) => run.length > 0)
 }
 
-const outlineOf = (run: readonly AreaPoint[]) =>
+const outlineOf = (run: readonly AreaPoint[], at: (value: number) => number) =>
   [
-    ...run.map(([x, top], at) => `${at === 0 ? "M" : "L"}${x} ${top}`),
-    ...run.toReversed().map(([x, , bottom]) => `L${x} ${bottom}`),
+    ...run.map(([x, top], i) => `${i === 0 ? "M" : "L"}${at(x)} ${at(top)}`),
+    ...run.toReversed().map(([x, , bottom]) => `L${at(x)} ${at(bottom)}`),
     "Z",
   ].join(" ")
 
@@ -49,11 +50,16 @@ export const area = definePart({
     const opacity = ramp === "none" && shade !== "solid" ? shades[shade] : undefined
     const stacked = on === "area"
     const surface = { var: gap.color }
+    const outlines = pathWithinLimit((at) =>
+      runsOf(points)
+        .map((run) => outlineOf(run, at))
+        .join(" "),
+    )
     return {
       type: "shape",
       name,
       props: {
-        geometry: { kind: "path", d: runsOf(points).map(outlineOf).join(" ") },
+        geometry: { kind: "path", d: outlines },
         fills:
           stacked && opacity !== undefined
             ? [

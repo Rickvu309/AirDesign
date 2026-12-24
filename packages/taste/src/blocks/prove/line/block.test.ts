@@ -180,4 +180,26 @@ describe("the line block", () => {
     expect(level.has("Axis break")).toBe(false)
     expect(drawn("line", { series: [["Orders", [1, 2, 3, 4, 5, 6, 7, 8]]] }).has("Axis break")).toBe(false)
   })
+
+  const wavy = (count: number) => ({
+    periods: Array.from({ length: count }, (_, i) => `W${String(i + 1)}`),
+    series: [["Orders", Array.from({ length: count }, (_, i) => 50 + (40 * Math.sin(i)) / 3)]] as const,
+  })
+  const drawnPoints = (count: number) => pointsOf(drawn("line", wavy(count)).path("Series: Orders"))
+
+  it("draws 120 periods of long decimals through the same points to within a tenth of a pixel", () => {
+    const { series } = wavy(120)
+    const chart = drawn("line", wavy(120))
+    const points = pointsOf(chart.path("Series: Orders"))
+    expect(points).toHaveLength(120)
+    points.forEach(({ x }, i) => expect(Math.abs(x - i / 119) * 1680).toBeLessThan(0.1))
+    const values = series[0][1]
+    const [top, bottomAt] = [points[0]!, points[11]!]
+    const perUnit = (bottomAt.y - top.y) / (values[11]! - values[0]!)
+    points.forEach(({ y }, i) => expect(y).toBeCloseTo(top.y + (values[i]! - values[0]!) * perUnit, 3))
+  })
+
+  it("keeps every digit of a line that already fits", () => {
+    expect(drawnPoints(100).map(({ x }) => x)).toEqual(Array.from({ length: 100 }, (_, i) => i / 99))
+  })
 })

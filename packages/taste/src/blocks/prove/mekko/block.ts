@@ -46,6 +46,7 @@ export const mekko = defineBlock({
   guidance:
     "Supply complete, nonnegative amounts in one unit. The width is the group total's share of the grand total and the height is the component's share of its group. Give components in the order they should appear from top to bottom. Use at most six groups, four components for categories or five for an ordered scale. Use a grouped bar for nonadditive inputs.",
   layout: "plot",
+  labelsApart: true,
   minimum: { w: "{sizing.mekko.minimum.w}", h: "{sizing.mekko.minimum.h}" },
   props: {
     title: text("The East leads online sales, with half from home goods", titleMeaning),
