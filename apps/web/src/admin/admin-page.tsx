@@ -14,6 +14,7 @@ import { withHandled } from "./admin-feedback-lists"
 import { adminLoader, type AdminLoader } from "./admin-load"
 import { adminRoute } from "./admin-nav"
 import { adminPeriodAddress, readAdminPeriod } from "./admin-period"
+import { keepTrail } from "./admin-trail"
 import { AdminView, type AdminPageData } from "./admin-view"
 
 export { AdminView, type AdminPageData }
@@ -37,6 +38,7 @@ export function AdminPage({
   const route = adminRoute(path)
   const email = route?.view === "person" ? route.email : null
   const people = useAnswer(route?.view === "people" ? String(hideTeam) : null, () => load.people(hideTeam), true)
+  const waitlist = useAnswer(route?.view === "waitlist" ? String(hideTeam) : null, () => load.waitlist(hideTeam), true)
   const shownPeriod = `${String(hideTeam)} ${String(days)}`
   const onAgents = route?.view === "agents"
   const agents = useAnswer(onAgents ? shownPeriod : null, () => load.agents(hideTeam, days), true)
@@ -54,7 +56,7 @@ export function AdminPage({
   const links = useFeedbackLinks(load, hideTeam, feedback.last)
   const airaKey = route?.view === "aira" ? shownPeriod : null
   const aira = useAnswer(airaKey, () => load.aira(hideTeam, days), true)
-  const personServices = usePersonServices(load, hideTeam, email, person.last?.feedback)
+  const personServices = usePersonServices(load, hideTeam, email, person.last?.timeline)
   const services = useOverviewServices(load, hideTeam, days, overview.last?.feedback)
   const counted =
     route?.view === "overview" ? overview.last : route?.view === "aira" ? aira.last : onAgents ? agents.last : undefined
@@ -63,6 +65,7 @@ export function AdminPage({
     if (periodAddress !== null) window.history.replaceState(window.history.state, "", periodAddress)
   }, [periodAddress])
   const follow = (next: string) => {
+    if (route?.view !== "person") keepTrail([])
     navigate(next)
     if (next === path && periodAddress !== null) window.history.replaceState(null, "", periodAddress)
   }
@@ -70,9 +73,9 @@ export function AdminPage({
   const storage = useAnswer(onStorage ? "storage" : null, () => load.storage(), true)
   const storageSignals = useStorageSignals(load, onStorage && services.posthog.source.state !== "waiting")
   if (route === undefined) return notFound
-  const asked = { overview, people, agents, feedback, person, aira, health, storage, changes }[route.view]
+  const asked = { overview, people, waitlist, agents, feedback, person, aira, health, storage, changes }[route.view]
   if (
-    [overview, people, agents, feedback, person, aira, health, storage, changes].every(
+    [overview, people, waitlist, agents, feedback, person, aira, health, storage, changes].every(
       (answer) => answer.last === undefined,
     )
   )
@@ -94,7 +97,9 @@ export function AdminPage({
                   ? { view: "agents", agents: agents.state, use: agentUse, days, onDays: setDays }
                   : route.view === "changes"
                     ? { view: "changes", changes: changes.state }
-                    : { view: "person", person: person.state, services: personServices }
+                    : route.view === "waitlist"
+                      ? { view: "waitlist", waitlist: waitlist.state }
+                      : { view: "person", person: person.state, services: personServices }
   return (
     <AdminView
       people={overview.last?.people}

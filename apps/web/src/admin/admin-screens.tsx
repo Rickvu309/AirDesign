@@ -22,6 +22,7 @@ import {
   sampleOverviewQuarter,
   samplePeople,
   samplePerson,
+  samplePersonBusy,
   samplePersonCredited,
   samplePersonQuiet,
   samplePersonServices,
@@ -36,6 +37,7 @@ import {
   sampleStorageSignals,
   sampleStorageSignalsFirst,
 } from "./admin-sample"
+import { sampleWaitlist } from "./admin-waitlist-sample"
 import {
   sampleHealth,
   sampleHealthServices,
@@ -178,6 +180,18 @@ export const screens = {
     0,
     0,
   ),
+  "/screens/s95-40-admin-waitlist": sample({ view: "waitlist", waitlist: sampleWaitlist }),
+  "/screens/s95-41-admin-waitlist-empty": sample(
+    { view: "waitlist", waitlist: { waiting: [], hidden: 0 } },
+    sampleServicesEmpty,
+    0,
+    0,
+  ),
+  "/screens/s95-29-admin-person-busy": sample({
+    view: "person",
+    person: samplePersonBusy,
+    services: samplePersonServices,
+  }),
   "/screens/s95-30-admin-health": sample(health(sampleHealthServices)),
   "/screens/s95-31-admin-health-trouble": sample(health(sampleHealthServicesTrouble)),
   "/screens/s95-32-admin-health-waiting": sample(health(sampleHealthServicesWaiting), sampleServicesWaiting),

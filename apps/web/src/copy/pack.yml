@@ -10,6 +10,8 @@ public:
   - admin-feedback-copy.ts
   - admin-aira-copy.ts
   - admin-health-copy.ts
+  - admin-waitlist-copy.ts
+  - admin-timeline-copy.ts
   - account-copy.ts
   - agent-runs-copy.ts
   - aira-copy.ts
@@ -55,5 +57,5 @@ public:
   - text-copy.ts
   - undo-copy.ts
   - usage-copy.ts
-max_public_names: 273
+max_public_names: 313
 max_lines: 3770

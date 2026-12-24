@@ -2,12 +2,12 @@ import { exportFormats, type ExportFormat } from "@airdesign/catalog"
 import type {
   AdminConversations,
   AdminPeriod,
-  AdminPersonProduct,
   AdminProduct,
   AdminSentryIssues,
   AdminShipping,
   AdminSource,
   AdminStorageData,
+  AdminTimelineEntry,
   AdminVisits,
 } from "@airdesign/catalog"
 
@@ -25,9 +25,11 @@ import {
   type SourceDesk,
 } from "./admin-ask.js"
 import { periodOf } from "./admin-figures.js"
+import { gathered } from "./gathered.js"
 
 const fresh = 7 * 86_400_000
 const shown = 5
+const personIssues = 10
 
 const sentryNames = ["SENTRY_READ_TOKEN", "SENTRY_ORG", "SENTRY_PROJECTS"]
 export const posthogNames = ["POSTHOG_READ_KEY", "POSTHOG_PROJECT_ID"]
@@ -75,18 +77,12 @@ async function readSentry(desk: SourceDesk, query: string): Promise<{ data: Sent
   return { data: issues, link: page.href }
 }
 
-export function sentryIssues(desk: SourceDesk, email?: string): Promise<AdminSource<SentryIssue[]>> {
-  const settings = desk.settings.sentry ? undefined : sentryNames
-  return email === undefined
-    ? kept(desk, "sentry", settings, () => readSentry(desk, "is:unresolved"))
-    : kept(desk, `sentry:${email}`, settings, () => readSentry(desk, `is:unresolved user.email:${email}`))
+export function sentryIssues(desk: SourceDesk): Promise<AdminSource<SentryIssue[]>> {
+  return kept(desk, "sentry", desk.settings.sentry ? undefined : sentryNames, () => readSentry(desk, "is:unresolved"))
 }
 
-async function busiest(
-  desk: SourceDesk,
-  asking: Promise<AdminSource<SentryIssue[]>>,
-): Promise<AdminSource<AdminSentryIssues>> {
-  const answer = await asking
+export async function sentryOverview(desk: SourceDesk): Promise<AdminSource<AdminSentryIssues>> {
+  const answer = await sentryIssues(desk)
   if (answer.state !== "live") return answer
   const now = desk.now()
   const issues = answer.data
@@ -95,12 +91,48 @@ async function busiest(
   return { ...answer, data: { unresolved: answer.data.length, issues } }
 }
 
-export function sentryOverview(desk: SourceDesk): Promise<AdminSource<AdminSentryIssues>> {
-  return busiest(desk, sentryIssues(desk))
-}
-
-export function sentryPerson(desk: SourceDesk, email: string): Promise<AdminSource<AdminSentryIssues>> {
-  return busiest(desk, sentryIssues(desk, email))
+export function sentryPerson(desk: SourceDesk, email: string, since: Date): Promise<AdminSource<AdminTimelineEntry[]>> {
+  const sentry = desk.settings.sentry
+  return kept(desk, `sentry:${email}`, sentry ? undefined : sentryNames, async () => {
+    if (sentry === undefined) throw new Error("off")
+    const query = `user.email:"${email.replaceAll(/["\\*]/g, "")}"`
+    const headers = { authorization: `Bearer ${sentry.token}` }
+    const api = `https://sentry.io/api/0`
+    const org = encodeURIComponent(sentry.org)
+    const found = await Promise.all(
+      sentry.projects.map(async (project) => {
+        const url = new URL(`${api}/projects/${org}/${encodeURIComponent(project)}/issues/`)
+        url.searchParams.set("query", query)
+        url.searchParams.set("limit", "100")
+        const { json } = await asked(desk, url.href, { headers })
+        return rows(json).map((raw) => ({ issue: record(raw), project }))
+      }),
+    )
+    const newest = found
+      .flat()
+      .sort((a, b) => iso(b.issue.lastSeen).localeCompare(iso(a.issue.lastSeen)))
+      .slice(0, personIssues)
+    const errors = await Promise.all(
+      newest.map(async ({ issue, project }) => {
+        const url = new URL(`${api}/organizations/${org}/issues/${encodeURIComponent(text(issue.id))}/events/`)
+        url.searchParams.set("query", query)
+        url.searchParams.set("start", since.toISOString().slice(0, 19))
+        url.searchParams.set("end", new Date(desk.now() + 60_000).toISOString().slice(0, 19))
+        const { json } = await asked(desk, url.href, { headers })
+        const shared = {
+          kind: "error" as const,
+          title: shownWords(issue.title, "Untitled issue"),
+          project: text(record(issue.project).slug, project).slice(0, 120),
+          link: link(issue.permalink),
+        }
+        return gathered(
+          rows(json).map((raw) => iso(record(raw).dateCreated)),
+          (at) => ({ at, until: at }),
+        ).map(({ at, until, rows }) => ({ ...shared, at, until, count: rows.length }))
+      }),
+    )
+    return { data: errors.flat() }
+  })
 }
 
 export async function hogql(desk: SourceDesk, query: string, values: Json): Promise<readonly (readonly unknown[])[]> {
@@ -201,6 +233,7 @@ export function posthogStorage(desk: SourceDesk): Promise<AdminSource<AdminStora
     }
   })
 }
+const didNames = { deck_exported: "exported", aira_limit_reached: "reached the Aira limit" } as const
 
 const visitsQuery = `
   select part.1 as kind, part.2 as name, count() as visits from (
@@ -241,37 +274,44 @@ export function siteVisits(desk: SourceDesk, days: AdminPeriod): Promise<AdminSo
 export function posthogPerson(
   desk: SourceDesk,
   distinctId: string | undefined,
-): Promise<AdminSource<AdminPersonProduct>> {
+  since: Date,
+): Promise<AdminSource<AdminTimelineEntry[]>> {
   const posthog = desk.settings.posthog
   const missing = posthog === undefined ? posthogNames : distinctId === undefined ? ["AIRA_USER_SECRET"] : undefined
   return kept(desk, `posthog:${distinctId ?? ""}`, missing, async () => {
-    const values = { id: distinctId ?? "" }
+    const values = { id: distinctId ?? "", since: since.toISOString() }
     const project = `${posthog?.host ?? ""}/project/${posthog?.project ?? ""}`
     const [recordings, events] = await Promise.all([
       hogql(
         desk,
         `select session_id, min(min_first_timestamp) as began,
            dateDiff('second', min(min_first_timestamp), max(max_last_timestamp))
-         from raw_session_replay_events where distinct_id = {id}
-         group by session_id order by began desc limit ${String(shown)}`,
+         from raw_session_replay_events where distinct_id = {id} and min_first_timestamp >= toDateTime({since})
+         group by session_id order by began desc limit 200`,
         values,
       ),
       hogql(
         desk,
-        "select timestamp, event from events where distinct_id = {id} order by timestamp desc limit 20",
+        `select timestamp, event from events
+         where distinct_id = {id} and timestamp >= toDateTime({since})
+           and event in ('${Object.keys(didNames).join("', '")}')
+         order by timestamp desc limit 200`,
         values,
       ),
     ])
     return {
-      data: {
-        replays: recordings.map((row) => ({
+      data: [
+        ...recordings.map((row) => ({
+          kind: "replay" as const,
           at: iso(row[1]),
           seconds: whole(row[2]),
           link: link(`${project}/replay/${encodeURIComponent(text(row[0]))}`),
         })),
-        events: events.map((row) => ({ at: iso(row[0]), event: text(row[1]).slice(0, 120) })),
-      },
-      link: project,
+        ...events.flatMap((row) => {
+          const what = Object.entries(didNames).find(([name]) => name === row[1])?.[1]
+          return what === undefined ? [] : [{ kind: "did" as const, at: iso(row[0]), what }]
+        }),
+      ],
     }
   })
 }
@@ -378,7 +418,7 @@ export function intercomOverview(desk: SourceDesk): Promise<AdminSource<AdminCon
   )
 }
 
-export function intercomPerson(desk: SourceDesk, email: string): Promise<AdminSource<AdminConversations>> {
+export function intercomPerson(desk: SourceDesk, email: string): Promise<AdminSource<AdminTimelineEntry[]>> {
   return kept(desk, `intercom:${email}`, desk.settings.intercom ? undefined : intercomNames, async () => {
     const contacts = await asked(desk, `${intercomApi}/contacts/search`, {
       method: "POST",
@@ -386,14 +426,15 @@ export function intercomPerson(desk: SourceDesk, email: string): Promise<AdminSo
       body: JSON.stringify({ query: { field: "email", operator: "=", value: email } }),
     })
     const contact = text(record(rows(record(contacts.json).data)[0]).id)
-    if (contact.length === 0) return { data: { open: 0, conversations: [] }, link: await intercomInbox(desk) }
-    return conversations(desk, {
+    if (contact.length === 0) return { data: [] }
+    const { data } = await conversations(desk, {
       operator: "AND",
       value: [
         { field: "contact_ids", operator: "=", value: contact },
         { field: "open", operator: "=", value: true },
       ],
     })
+    return { data: data.conversations.map((each) => ({ kind: "support" as const, ...each })) }
   })
 }
 

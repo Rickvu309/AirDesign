@@ -7,7 +7,9 @@ import { adminDataPaths } from "./admin-paths.js"
 import type { AdminFeedback, AdminFeedbackItem } from "./admin-feedback.js"
 import { adminDefaultPeriod, adminPeriods, type AdminPeriod } from "./admin-period.js"
 import { adminServiceShapes, type AdminOverview, type AdminPeople, type AdminPersonView } from "./admin-routes.js"
+import type { AdminSource } from "./admin-source.js"
 import type { AdminStorageAnswer } from "./admin-storage.js"
+import type { AdminWaitlist } from "./admin-waitlist.js"
 import { emailInput, fieldRefusal } from "./wire.js"
 
 type Shapes = ReturnType<typeof adminServiceShapes>
@@ -15,16 +17,19 @@ export type AdminOverviewServices = { [Name in keyof Shapes["overview"]]: z.infe
 export type AdminPersonServices = { [Name in keyof Shapes["person"]]: z.infer<Shapes["person"][Name]> }
 
 type LinkedItem = Omit<AdminFeedbackItem, "issue"> & { link: string | null }
-type Linked<Page extends { feedback: AdminFeedbackItem[] }, Services> = Omit<Page, "feedback"> &
-  Omit<Services, "linear"> & { feedback: LinkedItem[] }
 type LinkedList = { total: number; items: LinkedItem[] }
-export type AdminOverviewAnswer = Linked<AdminOverview, AdminOverviewServices>
-export type AdminPersonAnswer = Linked<AdminPersonView, AdminPersonServices>
+export type AdminOverviewAnswer = Omit<AdminOverview, "feedback"> &
+  Omit<AdminOverviewServices, "linear"> & { feedback: LinkedItem[] }
+type ServiceState = Exclude<AdminSource<never>, { state: "live" }> | { readonly state: "live" }
+export type AdminPersonAnswer = AdminPersonView & {
+  services: Record<keyof Omit<AdminPersonServices, "linear">, ServiceState>
+}
 export type AdminLinkedFeedback = Omit<AdminFeedback, "open" | "handled"> & { open: LinkedList; handled: LinkedList }
 export type AdminAgentAnswer =
   | AdminOverviewAnswer
   | AdminPeople
   | AdminPersonAnswer
+  | AdminWaitlist
   | AdminLinkedFeedback
   | AdminAira
   | AdminAgentsAnswer

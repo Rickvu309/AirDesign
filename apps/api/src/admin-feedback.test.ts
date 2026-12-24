@@ -211,7 +211,9 @@ describe("the feedback page's routes", () => {
     const id = await sent(email)
     await mark(id, true, "p1")
     const read = readAdminPerson((await post(adminRoutes.person.path, { hideTeam: true, email })).json)
-    expect(read?.feedback).toMatchObject([{ id, handled: { by: "owner@example.com" } }])
+    expect(read?.timeline.entries.filter((entry) => entry.kind === "feedback")).toMatchObject([
+      { handled: { by: "owner@example.com" } },
+    ])
   })
 
   it("answer without waiting for Linear, whose links come on their own for every item in both lists", async () => {

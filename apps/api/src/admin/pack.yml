@@ -7,9 +7,10 @@ dependencies:
   - apps/api/src/account
   - apps/api/src/platform
   - apps/api/src/signals
+  - apps/api/src/waitlist
 public:
   - admin-data.ts
   - admin-route.ts
   - admin-credits.ts
-max_public_names: 17
-max_lines: 2560
+max_public_names: 19
+max_lines: 2830

@@ -17,7 +17,7 @@ it("shows the database's numbers while every service is still asked", async () =
 
 it.each([
   ["/admin/people", "Mia Chen"],
-  ["/admin/people/ana%40example.com", "Claude Code: 8 runs"],
+  ["/admin/people/ana%40example.com", "Claude Code edited 1 file"],
 ])("opens %s while the overview is still asked", async (path, words) => {
   const { promise, answer } = held<AdminOverview>()
   const { load } = loader(sampleOverview, samplePeople, samplePerson)

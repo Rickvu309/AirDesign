@@ -20,6 +20,7 @@ import {
   type PeopleSort,
 } from "./admin-people-list"
 import { rowHeight, useRowsInView } from "./admin-rows"
+import { openingFrom } from "./admin-trail"
 
 const cell = "truncate px-3 text-[length:var(--type-body)] leading-5 text-foreground"
 const [nameColumn, ...valueColumns] = peopleColumns
@@ -179,6 +180,7 @@ export function AdminPeopleView({
   const { ask, onAsk } = useAddressAsk()
   const list = useMemo(() => peopleList(data.people, ask), [data.people, ask])
   const count = adminPeopleCount(list.shown.length, data.people.length)
+  const open = openingFrom(list.shown, navigate)
   return (
     <>
       <AdminHeader
@@ -202,7 +204,7 @@ export function AdminPeopleView({
       <PeopleFilters ask={ask} list={list} onAsk={onAsk} />
       <div className="relative overflow-clip rounded-[var(--shape-card)] border border-line bg-background md:max-[1469px]:overflow-x-auto">
         {list.shown.length > 0 ? (
-          <PeopleTable shown={list.shown} ask={ask} onAsk={onAsk} navigate={navigate} />
+          <PeopleTable shown={list.shown} ask={ask} onAsk={onAsk} navigate={open} />
         ) : (
           <div className="flex flex-col items-start gap-3 px-5 py-6">
             <AdminQuiet>

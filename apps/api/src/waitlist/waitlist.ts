@@ -45,16 +45,20 @@ function shown(text: string): string {
   return text.replace(/[^\x20-\x7e]/g, (character) => `\\u{${(character.codePointAt(0) ?? 0).toString(16)}}`)
 }
 
-const countSql = "select count(distinct email)::int as people, count(*)::int as joins from session.waitlist"
-const addressSql = `
-select email, to_char(min(joined) at time zone 'UTC', 'YYYY-MM-DD HH24:MI') as joined
-from session.waitlist group by email order by min(joined), email`
+export async function proWaiting(db: Sql, email?: string) {
+  const found = await db.query<{ readonly email: string; readonly joined: Date; readonly joins: number }>(
+    `select email, min(joined) as joined, count(*)::int as joins from session.waitlist
+     where $1::text is null or email = $1 group by email order by min(joined), email`,
+    [email ?? null],
+  )
+  return found.rows
+}
 
 export async function waitlistReport(db: Sql, addresses: boolean, write: (line: string) => void): Promise<void> {
-  const counted = await db.query<{ people: number; joins: number }>(countSql)
-  const { people = 0, joins = 0 } = counted.rows[0] ?? {}
-  write(`${String(people)} ${people === 1 ? "address" : "addresses"} on the Pro waitlist (${String(joins)} joins).`)
-  if (!addresses) return
-  const listed = await db.query<{ email: string; joined: string }>(addressSql)
-  for (const row of listed.rows) write(`${row.joined} UTC  ${shown(row.email)}`)
+  const rows = await proWaiting(db)
+  const joins = rows.reduce((sum, row) => sum + row.joins, 0)
+  const people = rows.length === 1 ? "1 address" : `${String(rows.length)} addresses`
+  write(`${people} on the Pro waitlist (${String(joins)} joins).`)
+  for (const row of addresses ? rows : [])
+    write(`${row.joined.toISOString().slice(0, 16).replace("T", " ")} UTC  ${shown(row.email)}`)
 }

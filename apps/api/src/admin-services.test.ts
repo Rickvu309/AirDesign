@@ -136,7 +136,7 @@ it("asks only the service it was asked for, and says when that one cannot be rea
 
 it("answers one person's services and the Linear links of their feedback", async () => {
   const sentry = await service({ service: "sentry", email: person })
-  expect(readPersonService("sentry", sentry.json)).toMatchObject({ state: "live", data: { unresolved: 0 } })
+  expect(readPersonService("sentry", sentry.json)).toMatchObject({ state: "live", data: [] })
   const linear = await service({ service: "linear", email: person })
   expect(readPersonService("linear", linear.json)).toEqual({ links: [{ issue, link: linearLink }] })
   expect(readOverviewService("linear", (await service({ service: "linear" })).json)).toEqual({
@@ -220,9 +220,7 @@ it("gives an admin's agent every service in the one overview call", async () => 
     intercom: { state: "off" },
   })
   expect(await agent?.({ view: "person", email: person, hideTeam: true })).toMatchObject({
-    feedback: [{ link: linearLink }],
-    sentry: { state: "live" },
-    posthog: { state: "live" },
-    intercom: { state: "off" },
+    timeline: { entries: expect.arrayContaining([expect.objectContaining({ kind: "feedback", link: linearLink })]) },
+    services: { sentry: { state: "live" }, posthog: { state: "live" }, intercom: { state: "off" } },
   })
 })

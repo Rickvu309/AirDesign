@@ -110,6 +110,7 @@ describe("admin sources", () => {
       await posthogPerson(
         desk(async () => json({})),
         undefined,
+        new Date(wednesday),
       ),
     ).toEqual({ state: "off", settings: ["AIRA_USER_SECRET"] })
     expect(asked).toEqual([])
@@ -184,7 +185,7 @@ describe("admin sources", () => {
     const clock = { at: wednesday }
     let status = 200
     const sentry = desk(async () => Response.json([], { status }), every, clock)
-    await sentryPerson(sentry, "ana@example.com")
+    await sentryPerson(sentry, "ana@example.com", new Date(wednesday))
     clock.at += 120_000
     status = 401
     expect(await sentryOverview(sentry)).toEqual({

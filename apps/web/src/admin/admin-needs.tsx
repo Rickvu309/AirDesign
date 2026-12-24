@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { adminCopy, adminDay, adminNeed, adminQuote, adminShowMore } from "@/copy/admin-copy"
 import { cn } from "@/lib/class-names"
 import { adminText, displayName, followLink, personPath, type AdminNavigate } from "./admin-nav"
+import { openingFrom } from "./admin-trail"
 import { AdminAvatar, AdminPanel, AdminQuiet } from "./admin-parts"
 
 const shownAtFirst = 5
@@ -85,7 +86,7 @@ export function NeedsYou({ needsYou, navigate }: { needsYou: AdminOverview["need
       ) : (
         <ul ref={list} className="-my-1">
           {people.map((person) => (
-            <PersonRow key={person.email} person={person} navigate={navigate} />
+            <PersonRow key={person.email} person={person} navigate={openingFrom(people, navigate)} />
           ))}
         </ul>
       )}

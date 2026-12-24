@@ -9,6 +9,8 @@ import { adminPeriodShape } from "./admin-shapes.js"
 import { adminLink, adminSource as source } from "./admin-source.js"
 import type { ExportFormat } from "./export-file.js"
 import { adminReturning } from "./admin-returning.js"
+import { adminWaitingLists } from "./admin-waitlist.js"
+import { adminTimelineShape } from "./admin-timeline.js"
 import { fieldRefusal } from "./wire.js"
 
 const formatNames = { pdf: "pdf", pptx: "pptx", png: "png" } as const satisfies {
@@ -61,12 +63,6 @@ function build() {
 
   const conversation = z.strictObject({ at: when, title: words, link })
   const conversations = z.strictObject({ open: count, conversations: z.array(conversation).max(20) })
-
-  const replay = z.strictObject({ at: when, seconds: count, link })
-  const personProduct = z.strictObject({
-    replays: z.array(replay).max(20),
-    events: z.array(z.strictObject({ at: when, event: z.string().max(120) })).max(50),
-  })
 
   const sender = z.enum(["person", "agent"])
   const feedback = adminFeedbackItem()
@@ -142,22 +138,14 @@ function build() {
 
   const people = z.strictObject({ people: z.array(person).max(5_000), hidden: count })
 
-  const activity = z.strictObject({
-    day,
-    kind: z.enum(["aira", "edits", "agent", "connected", "decks"]),
-    count,
-    cost: nanodollars.optional(),
-    agent: z.string().max(120).optional(),
-  })
-
   const personView = z.strictObject({
     person,
     credits: count,
     creditHistory: adminCreditHistory(),
+    waiting: adminWaitingLists(),
     week: z.strictObject({ spent: nanodollars, allowed: nanodollars }),
     agents: z.array(z.strictObject({ name: z.string().max(120), connected: when.nullable() })).max(20),
-    activity: z.array(activity).max(200),
-    feedback: z.array(feedback).max(20),
+    timeline: adminTimelineShape(),
   })
   const linear = z.strictObject({ links: z.array(z.strictObject({ issue: z.string().max(200), link })).max(400) })
   const overviewServices = {
@@ -168,12 +156,8 @@ function build() {
     intercom: source(conversations),
     linear,
   }
-  const personServices = {
-    sentry: source(sentryIssues),
-    posthog: source(personProduct),
-    intercom: source(conversations),
-    linear,
-  }
+  const entries = adminTimelineShape().shape.entries
+  const personServices = { sentry: source(entries), posthog: source(entries), intercom: source(entries), linear }
   return {
     viewAsk,
     periodAsk,
@@ -186,13 +170,11 @@ function build() {
     overview,
     people,
     personView,
-    activity,
     sentryIssues,
     product,
     visits,
     shipping,
     conversations,
-    personProduct,
     overviewServices,
     personServices,
   }
@@ -211,13 +193,11 @@ export type AdminBar = z.infer<Shapes["bar"]>
 export type AdminOverview = z.infer<Shapes["overview"]>
 export type AdminPeople = z.infer<Shapes["people"]>
 export type AdminPersonView = z.infer<Shapes["personView"]>
-export type AdminActivity = z.infer<Shapes["activity"]>
 export type AdminSentryIssues = z.infer<Shapes["sentryIssues"]>
 export type AdminProduct = z.infer<Shapes["product"]>
 export type AdminVisits = z.infer<Shapes["visits"]>
 export type AdminShipping = z.infer<Shapes["shipping"]>
 export type AdminConversations = z.infer<Shapes["conversations"]>
-export type AdminPersonProduct = z.infer<Shapes["personProduct"]>
 
 export const adminServiceShapes = () => ({ overview: shapes().overviewServices, person: shapes().personServices })
 
@@ -251,6 +231,7 @@ export const adminRoutes = {
   overview: { path: adminDataPaths.overview, method: "POST", read: readAdminPeriodAsk },
   agents: { path: adminDataPaths.agents, method: "POST", read: readAdminPeriodAsk },
   people: { path: adminDataPaths.people, method: "POST", read: readAdminAsk },
+  waitlist: { path: adminDataPaths.waitlist, method: "POST", read: readAdminAsk },
   feedback: { path: adminDataPaths.feedback, method: "POST", read: readAdminAsk },
   changes: { path: adminDataPaths.changes, method: "POST", read: readAdminAsk },
   person: { path: adminDataPaths.person, method: "POST", read: readAdminPersonAsk },

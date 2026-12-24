@@ -36,7 +36,7 @@ type Feedback = AdminOverview["feedback"]
 
 const shownRows = 5
 
-export function IssueList({ data, rows }: { data: AdminSentryIssues; rows: number }) {
+function IssueList({ data, rows }: { data: AdminSentryIssues; rows: number }) {
   if (data.issues.length === 0) return <AdminQuiet>{adminCopy.noErrors}</AdminQuiet>
   return (
     <ul>
@@ -67,7 +67,7 @@ export function IssueList({ data, rows }: { data: AdminSentryIssues; rows: numbe
   )
 }
 
-export function FeedbackList({
+function FeedbackList({
   feedback,
   links,
   clamped = false,
@@ -106,7 +106,7 @@ export function FeedbackList({
   )
 }
 
-export function ConversationList({ data, rows }: { data: AdminConversations; rows: number }) {
+function ConversationList({ data, rows }: { data: AdminConversations; rows: number }) {
   if (data.conversations.length === 0) return <AdminQuiet>{adminCopy.noConversations}</AdminQuiet>
   return (
     <ul>

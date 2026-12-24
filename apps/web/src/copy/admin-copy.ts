@@ -94,7 +94,6 @@ export const adminCopy = {
   person: "Person",
   lastActive: "Last active",
   decks: "Decks",
-  slides: "Slides",
   airaTurns: "Aira turns",
   airaCost: "Aira cost",
   theirAgents: "Their agents",
@@ -118,16 +117,11 @@ export const adminCopy = {
   nobodyFits: "No one fits these filters.",
   clearFilters: "Clear filters",
   copied: "Copied",
-  errorsMonth: "Errors, 30 days",
-  activity: "Activity",
-  noActivity: "No activity yet.",
+  copyFailed: "Unable to copy",
   credits: "Credits",
   balance: "balance",
   airaWeek: "Aira this week",
   noAgents: "No agents connected.",
-  replays: "Session replays",
-  noReplays: "No session replays yet.",
-  events: "Recent events",
   pageFailed: "Unable to load this page. Check your connection and try again.",
   noPerson: "No one has this email.",
   none: "n/a",
@@ -541,30 +535,4 @@ export function adminConnected(iso: string | null): string {
 
 export function adminSpentOf(spent: number, allowed: number): string {
   return `${adminMoney(spent)} of ${adminMoney(allowed)}`
-}
-
-export function adminMinutes(seconds: number): string {
-  return `${Math.max(1, Math.round(seconds / 60))} min`
-}
-
-type AdminActivityLine = {
-  readonly kind: "aira" | "edits" | "agent" | "connected" | "decks"
-  readonly count: number
-  readonly cost?: number | undefined
-  readonly agent?: string | undefined
-}
-
-export function adminActivity(line: AdminActivityLine): string {
-  switch (line.kind) {
-    case "edits":
-      return adminPlural(line.count, "deck edit")
-    case "aira":
-      return `${adminPlural(line.count, "Aira turn")}${line.cost === undefined ? "" : `, ${adminMoney(line.cost)}`}`
-    case "agent":
-      return `${line.agent ?? "An agent"}: ${adminPlural(line.count, "run")}`
-    case "connected":
-      return `Connected ${line.agent ?? "an agent"}`
-    case "decks":
-      return `Made ${adminPlural(line.count, "deck")}`
-  }
 }

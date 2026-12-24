@@ -1,5 +1,4 @@
 import type {
-  AdminActivity,
   AdminChanges,
   AdminFeedback,
   AdminAira,
@@ -8,33 +7,25 @@ import type {
   AdminPeriod,
   AdminPerson,
   AdminPersonView,
+  AdminTimelineEntry,
+  AdminWaitlist,
 } from "@airdesign/catalog"
 import { buildStamp } from "@airdesign/catalog"
 import { allowance } from "@airdesign/usage"
 
 import { smokeEmail } from "../account/account.js"
 import { accountRows, type AccountRow } from "../account/account-counts.js"
-import { feedbackRows, feedbackTotals } from "../account/feedback-desk.js"
+import { feedbackRows, feedbackTotals, type FeedbackRow } from "../account/feedback-desk.js"
 import {
   airaActiveDays,
-  airaDays,
   airaFailures,
   airaRecorded,
   airaSpends,
   airaTotals,
   type AiraRow,
 } from "../aira/aira-counts.js"
-import {
-  deckDays,
-  deckRecords,
-  deckStarts,
-  deckTotals,
-  editDays,
-  ownerDays,
-  type DeckTotals,
-  type OwnerDay,
-} from "../doom/deck-counts.js"
-import { connectedDays, firstConnections, liveAgents, type AgentRow } from "../oauth/grant-counts.js"
+import { deckRecords, deckStarts, deckTotals, ownerDays, type DeckTotals, type OwnerDay } from "../doom/deck-counts.js"
+import { firstConnections, liveAgents, type AgentRow } from "../oauth/grant-counts.js"
 import { adminCredits } from "../usage/credit-grants.js"
 import { spentSince, weekSpends } from "../usage/usage-counts.js"
 import type { Sql } from "../platform/pool.js"
@@ -47,6 +38,8 @@ import { feedbackPage, feedbackShown } from "./admin-feedback.js"
 import { needsYou, needWindows } from "./admin-needs.js"
 import { returningOf, returningSince } from "./admin-returning.js"
 import { stageOf } from "./admin-stage.js"
+import { waitingBy, waitlistOf } from "./admin-waitlist.js"
+import { creditEntries, storedEntries, timelineOf, timelineSince } from "./admin-timeline.js"
 
 export type AdminOptions = {
   readonly settings: AdminSettings
@@ -401,29 +394,36 @@ export async function adminPeople(
   }
 }
 
-async function activity(deps: AdminDeps, email: string, from: Date): Promise<AdminActivity[]> {
-  const [aira, edits, connected, made] = await Promise.all([
-    airaDays(deps.session, email, from),
-    editDays(deps.deck, email, from),
-    connectedDays(deps.session, email, from),
-    deckDays(deps.deck, email, from),
+export async function adminWaitlist(
+  deps: AdminDeps,
+  viewer: string | undefined,
+  ask: AdminAsk,
+): Promise<AdminWaitlist | "not-found"> {
+  const desk = deps.desk
+  if (!isAdmin(desk, viewer)) return "not-found"
+  const [waiting, accounts] = await Promise.all([waitingBy(deps.session), accountRows(deps.session)])
+  return waitlistOf(waiting, accounts, desk.team, ask.hideTeam)
+}
+
+function feedbackEntries(desk: AdminDesk, sent: readonly FeedbackRow[]): AdminTimelineEntry[] {
+  return sent.map((row) => ({
+    kind: "feedback",
+    at: row.at.toISOString(),
+    text: row.text,
+    sender: row.sender,
+    link: null,
+    ...(row.handled === null ? {} : { handled: { at: row.handled.at.toISOString(), by: row.handled.by } }),
+    ...(row.linear_issue === null || desk.settings.linear === undefined ? {} : { issue: row.linear_issue }),
+  }))
+}
+
+export async function personSince(deps: AdminDeps, desk: AdminDesk, email: string): Promise<Date | undefined> {
+  const [[account], decks, aira] = await Promise.all([
+    accountRows(deps.session, email),
+    decksBy(deps.deck, email),
+    airaBy(deps.session, email),
   ])
-  const rows: AdminActivity[] = [
-    ...aira.map((row) => ({ day: row.day, kind: "aira" as const, count: row.count, cost: count(row.cost) })),
-    ...edits.map((row) =>
-      row.agent === null
-        ? { day: row.day, kind: "edits" as const, count: row.count }
-        : { day: row.day, kind: "agent" as const, count: row.count, agent: row.agent.slice(0, 120) },
-    ),
-    ...connected.map((row) => ({
-      day: row.day,
-      kind: "connected" as const,
-      count: row.count,
-      agent: row.name.slice(0, 120),
-    })),
-    ...made.map((row) => ({ day: row.day, kind: "decks" as const, count: row.count })),
-  ]
-  return rows.sort((a, b) => b.day.localeCompare(a.day) || a.kind.localeCompare(b.kind)).slice(0, 200)
+  return account && timelineSince(desk.now(), lastSeen(account, decks.get(account.email), aira.get(account.email)))
 }
 
 export async function adminPerson(
@@ -438,18 +438,20 @@ export async function adminPerson(
   if (account === undefined) return "not-found"
   const now = desk.now()
   const monday = weekStart(now)
-  const since = activitySince(now)
-  const [decks, aira, agents, feedback, credits, ledger, days, edited, turns] = await Promise.all([
+  const recent = activitySince(now)
+  const [decks, aira, agents, credits, waiting, ledger, feedback, edited, turns] = await Promise.all([
     decksBy(deps.deck, email),
     airaBy(deps.session, email),
     liveAgents(deps.session, email),
-    feedbackRows(deps.session, { email, most: 20 }),
     adminCredits(deps.session, email),
+    waitingBy(deps.session, email),
     spentSince(deps.session, email, new Date(monday)),
-    activity(deps, email, since),
-    ownerDays(deps.deck, since, email),
-    airaActiveDays(deps.session, since, email),
+    feedbackRows(deps.session, { email, most: 200 }),
+    ownerDays(deps.deck, recent, email),
+    airaActiveDays(deps.session, recent, email),
   ])
+  const since = timelineSince(now, lastSeen(account, decks.get(email), aira.get(email)))
+  const stored = await storedEntries(deps, email, since)
   return {
     person: personRow(
       desk,
@@ -461,13 +463,17 @@ export async function adminPerson(
     ),
     credits: credits.credits,
     creditHistory: credits.creditHistory,
+    waiting: waiting.get(email) ?? [],
     week: {
       spent: count(ledger),
       allowed: desk.allowance,
     },
     agents: agents.slice(0, 20).map((row) => ({ name: row.name.slice(0, 120), connected: when(row.connected) })),
-    activity: days,
-    feedback: feedbackShown(desk, feedback, 4_000),
+    timeline: timelineOf(since, now, when(account.created), [
+      ...stored,
+      ...creditEntries(credits.creditHistory),
+      ...feedbackEntries(desk, feedback),
+    ]),
   }
 }
 

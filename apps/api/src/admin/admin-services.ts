@@ -1,18 +1,20 @@
-import type {
-  AdminAgentAnswer,
-  AdminAgentAsk,
-  AdminLinkedFeedback,
-  AdminOverviewAnswer,
-  AdminHealthAnswer,
-  AdminOverviewServices,
-  AdminPeriod,
-  AdminPersonAnswer,
-  AdminPersonServices,
-  AdminServiceAsk,
-  AdminStorageAnswer,
+import {
+  joinTimeline,
+  type AdminAgentAnswer,
+  type AdminAgentAsk,
+  type AdminHealthAnswer,
+  type AdminLinkedFeedback,
+  type AdminOverviewAnswer,
+  type AdminOverviewServices,
+  type AdminPeriod,
+  type AdminPersonAnswer,
+  type AdminPersonServices,
+  type AdminServiceAsk,
+  type AdminSource,
+  type AdminStorageAnswer,
+  type AdminTimelineEntry,
 } from "@airdesign/catalog"
 
-import { accountRows } from "../account/account-counts.js"
 import { feedbackRows } from "../account/feedback-desk.js"
 import { accountId } from "../signals/signals.js"
 import { agentsUse, wholeAgents } from "./admin-agents.js"
@@ -23,8 +25,10 @@ import {
   adminOverview,
   adminPeople,
   adminPerson,
+  adminWaitlist,
   hiddenTeam,
   isAdmin,
+  personSince,
   type AdminDeps,
   type AdminDesk,
 } from "./admin-data.js"
@@ -58,10 +62,11 @@ function overviewAsks(desk: AdminDesk, { hideTeam, days }: OverviewAsk): Asks<Ad
   }
 }
 
-function personAsks(desk: AdminDesk, email: string): Asks<AdminPersonServices> {
+function personAsks(desk: AdminDesk, email: string, since: Date): Asks<AdminPersonServices> {
   return {
-    sentry: () => sentryPerson(desk, email),
-    posthog: () => posthogPerson(desk, desk.userSecret === undefined ? undefined : accountId(desk.userSecret, email)),
+    sentry: () => sentryPerson(desk, email, since),
+    posthog: () =>
+      posthogPerson(desk, desk.userSecret === undefined ? undefined : accountId(desk.userSecret, email), since),
     intercom: () => intercomPerson(desk, email),
   }
 }
@@ -89,7 +94,8 @@ export async function adminService(deps: AdminDeps, viewer: string | undefined, 
   const desk = deps.desk
   if (!isAdmin(desk, viewer)) return "not-found"
   if (ask.view === "health") return healthAsks(desk)[ask.service]()
-  if (ask.email !== undefined && (await accountRows(deps.session, ask.email)).length === 0) return "not-found"
+  const since = ask.email === undefined ? undefined : await personSince(deps, desk, ask.email)
+  if (ask.email !== undefined && since === undefined) return "not-found"
   if (ask.service === "storage") return posthogStorage(desk)
   if (ask.service === "feedback-links") {
     const page = await adminFeedback(deps, viewer, ask)
@@ -99,11 +105,12 @@ export async function adminService(deps: AdminDeps, viewer: string | undefined, 
     const whose =
       ask.email === undefined
         ? { without: hiddenTeam(desk, ask), handled: false, most: 20 }
-        : { email: ask.email, most: 20 }
+        : { email: ask.email, most: 200 }
     return linkList(desk, feedbackShown(desk, await feedbackRows(deps.session, whose), 1))
   }
   if (ask.service === "agents") return agentsUse(deps.session, desk, ask)
-  return ask.email === undefined ? overviewAsks(desk, ask)[ask.service]() : personAsks(desk, ask.email)[ask.service]()
+  if (ask.email === undefined) return overviewAsks(desk, ask)[ask.service]()
+  return since === undefined ? "not-found" : personAsks(desk, ask.email, since)[ask.service]()
 }
 
 async function wholeOverview(
@@ -127,6 +134,10 @@ async function wholeOverview(
   return { ...totals, feedback, sentry, posthog, visits, github, intercom, returning, bars }
 }
 
+function stateOf(source: AdminSource<AdminTimelineEntry[]>) {
+  return source.state === "live" ? { state: source.state } : source
+}
+
 async function wholePerson(
   deps: AdminDeps,
   desk: AdminDesk,
@@ -135,14 +146,22 @@ async function wholePerson(
 ): Promise<AdminPersonAnswer | "not-found"> {
   const page = await adminPerson(deps, viewer, ask)
   if (page === "not-found") return page
-  const asks = personAsks(desk, page.person.email)
-  const [feedback, sentry, posthog, intercom] = await Promise.all([
-    linked(desk, page.feedback),
+  const asks = personAsks(desk, page.person.email, new Date(page.timeline.since))
+  const sent = page.timeline.entries.flatMap((entry) =>
+    entry.kind === "feedback" ? [{ issue: entry.issue ?? null }] : [],
+  )
+  const [links, sentry, posthog, intercom] = await Promise.all([
+    linksOf(desk, sent),
     asks.sentry(),
     asks.posthog(),
     asks.intercom(),
   ])
-  return { ...page, feedback, sentry, posthog, intercom }
+  const told = [sentry, posthog, intercom].flatMap((source) => (source.state === "live" ? source.data : []))
+  return {
+    ...page,
+    timeline: joinTimeline(page.timeline, told, links),
+    services: { sentry: stateOf(sentry), posthog: stateOf(posthog), intercom: stateOf(intercom) },
+  }
 }
 
 async function wholeHealth(
@@ -205,6 +224,8 @@ export function adminReads(given: Omit<AdminDeps, "desk">, desk: AdminDesk | und
                     ? wholeAgents(deps, desk, email, ask)
                     : ask.view === "changes"
                       ? adminChanges(deps, email)
-                      : wholeOverview(deps, desk, email, ask)
+                      : ask.view === "waitlist"
+                        ? adminWaitlist(deps, email, ask)
+                        : wholeOverview(deps, desk, email, ask)
   }
 }

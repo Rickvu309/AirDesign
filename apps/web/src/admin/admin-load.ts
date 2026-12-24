@@ -24,6 +24,7 @@ import {
   type AdminAgents,
   type AdminAgentUse,
   type AdminChanges,
+  readAdminWaitlist,
   type AdminCredits,
   type AdminFeedback,
   type AdminFeedbackAnswer,
@@ -38,6 +39,7 @@ import {
   type AdminStorage,
   type AdminStorageSignals,
   type AdminSource,
+  type AdminWaitlist,
 } from "@airdesign/catalog"
 
 export type AdminCreditResult =
@@ -75,6 +77,7 @@ export type AdminLoader = AdminDesk & {
   readonly agentUse: (hideTeam: boolean, days: AdminPeriod) => Promise<AdminSource<AdminAgentUse> | undefined>
   readonly changes: () => Promise<AdminChanges | undefined>
   readonly people: (hideTeam: boolean) => Promise<AdminPeople | undefined>
+  readonly waitlist: (hideTeam: boolean) => Promise<AdminWaitlist | undefined>
   readonly person: (hideTeam: boolean, email: string) => Promise<AdminPersonView | undefined>
   readonly aira: (hideTeam: boolean, days: AdminPeriod) => Promise<AdminAira | undefined>
   readonly health: () => Promise<AdminHealth | undefined>
@@ -153,6 +156,7 @@ export function adminLoader(send: typeof fetch = fetch, random: () => number = M
       post(adminServiceRoute.path, { service: "agents", hideTeam, days }, readAgentsService, send),
     changes: () => post(adminRoutes.changes.path, { hideTeam: false }, readAdminChanges, send),
     people: (hideTeam) => post(adminRoutes.people.path, { hideTeam }, readAdminPeople, send),
+    waitlist: (hideTeam) => post(adminRoutes.waitlist.path, { hideTeam }, readAdminWaitlist, send),
     person: (hideTeam, email) => post(adminRoutes.person.path, { hideTeam, email }, readAdminPerson, send),
     aira: (hideTeam, days) => post(adminRoutes.aira.path, { hideTeam, days }, readAdminAira, send),
     health: () => post(adminRoutes.health.path, {}, readAdminHealth, send),

@@ -42,7 +42,7 @@ export function creditsRouteList<Visit extends CreditsVisit>(http: AccountHttp<V
           return
         }
         if (name === "waitlist") {
-          const { joined, result } = await joinCreditsWaitlist(db, session.email)
+          const { joined, result } = await joinCreditsWaitlist(db, session.email, visit.now())
           if (joined) visit.options.track(session.email, { event: "credits_waitlist_joined", properties: {} })
           http.sendJson(visit.res, 200, { ok: true, ...result })
           return
