@@ -1,6 +1,7 @@
 import { buildStamp, scrubbedText } from "@airdesign/catalog"
 import * as Sentry from "@sentry/react"
 import type { PostHogConfig } from "posthog-js"
+import { failedLoad } from "./lib/page-load"
 
 type Settings = {
   readonly MODE: string
@@ -57,13 +58,23 @@ const replayOptions = {
   },
 } satisfies Partial<PostHogConfig>
 
+const loadRecorder = async () => {
+  const [{ default: posthog }] = await Promise.all([import("posthog-js"), import("posthog-js/dist/posthog-recorder")])
+  return posthog
+}
+
 export async function startReplay(
   { MODE, VITE_POSTHOG_KEY, VITE_COMMIT }: Settings,
   browser: Pick<Navigator, "webdriver">,
   page: Pick<Location, "hostname">,
+  load: typeof loadRecorder = loadRecorder,
 ): Promise<void> {
   if (!VITE_POSTHOG_KEY || MODE !== "production" || browser.webdriver || page.hostname !== productionHost) return
-  const [{ default: posthog }] = await Promise.all([import("posthog-js"), import("posthog-js/dist/posthog-recorder")])
+  const posthog = await load().catch((error: unknown) => {
+    if (failedLoad(error)) return undefined
+    throw error
+  })
+  if (posthog === undefined) return
   const { commit, version } = buildStamp(VITE_COMMIT)
   posthog.init(VITE_POSTHOG_KEY, {
     ...replayOptions,
