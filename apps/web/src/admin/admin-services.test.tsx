@@ -1,4 +1,4 @@
-import type { AdminOverview } from "@airdesign/catalog"
+import type { AdminOverview, AdminPeriod } from "@airdesign/catalog"
 import { act } from "react"
 import { expect, it } from "vitest"
 import type { AdminLoader } from "./admin-load"
@@ -8,7 +8,7 @@ import { button, click, held, loader, panel, show, text, window } from "./testin
 it("shows the database's numbers while every service is still asked", async () => {
   const never = () => new Promise<never>(() => undefined)
   await show({ ...loader(sampleOverview).load, service: never })
-  expect(text()).toContain("People who edited a deck, per week")
+  expect(text()).toContain("People who edited a deck, per day")
   expect(text()).toContain("The bar chart keeps its old colors")
   expect(window.document.querySelectorAll("[data-service] [aria-busy]")).toHaveLength(4)
   const states = [...window.document.querySelectorAll("[data-source-state]")].map((row) => row.textContent)
@@ -31,8 +31,8 @@ it.each([
 it("asks one failed service again from its own panel", async () => {
   let failing = true
   const { asked, load } = loader(sampleOverview)
-  const service: AdminLoader["service"] = async (name, hideTeam) => {
-    const answer = await load.service(name, hideTeam)
+  const service: AdminLoader["service"] = async (name, hideTeam, days) => {
+    const answer = await load.service(name, hideTeam, days)
     return name === "sentry" && failing ? undefined : answer
   }
   await show({ ...load, service })
@@ -41,15 +41,15 @@ it("asks one failed service again from its own panel", async () => {
   const before = asked.length
   failing = false
   await act(async () => click(button("Try again")))
-  expect(asked.slice(before)).toEqual(["sentry true"])
+  expect(asked.slice(before)).toEqual(["sentry true 7"])
   expect(panel("sentry")?.textContent).toContain("Large HTTP payload")
 })
 
 it("never shows PostHog's numbers for the other setting of the team switch", async () => {
   const { load } = loader(sampleOverview)
   const { promise, answer } = held<never>()
-  const service: AdminLoader["service"] = (name, hideTeam) =>
-    name === "posthog" && !hideTeam ? promise : load.service(name, hideTeam)
+  const service: AdminLoader["service"] = (name, hideTeam, days) =>
+    name === "posthog" && !hideTeam ? promise : load.service(name, hideTeam, days)
   await show({ ...load, service })
   expect(panel("posthog")?.textContent).toContain("412")
   await act(async () => click(window.document.querySelector("[role=switch]")))
@@ -62,7 +62,10 @@ it("never shows PostHog's numbers for the other setting of the team switch", asy
 it("offers Try again when the overview fails for someone already let in", async () => {
   let failing = true
   const { load } = loader(sampleOverview, samplePeople)
-  const flaky = { ...load, overview: async (hideTeam: boolean) => (failing ? undefined : load.overview(hideTeam)) }
+  const flaky = {
+    ...load,
+    overview: async (hideTeam: boolean, days: AdminPeriod) => (failing ? undefined : load.overview(hideTeam, days)),
+  }
   await show(flaky, "/admin/people")
   expect(text()).toContain("Mia Chen")
   await show(flaky)
@@ -75,8 +78,8 @@ it("offers Try again when the overview fails for someone already let in", async 
 it("links feedback to its Linear issue once Linear answers", async () => {
   const { promise, answer } = held<never>()
   const { load } = loader(sampleOverview)
-  const service: AdminLoader["service"] = (name, hideTeam) =>
-    name === "linear" ? promise : load.service(name, hideTeam)
+  const service: AdminLoader["service"] = (name, hideTeam, days) =>
+    name === "linear" ? promise : load.service(name, hideTeam, days)
   await show({ ...load, service })
   expect(window.document.querySelector("a[href*='linear.example.com']")).toBeNull()
   await act(async () =>

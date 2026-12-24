@@ -71,7 +71,7 @@ it.each([
 it("says when AirDesign's own database can't be read, and asks it again", async () => {
   let failing = true
   const { load } = shownHealth()
-  const overview = async (hideTeam: boolean) => (failing ? undefined : load.overview(hideTeam))
+  const overview = async (hideTeam: boolean) => (failing ? undefined : load.overview(hideTeam, 7))
   await show({ ...load, overview }, "/admin/health")
   expect(text()).toContain("Couldn't read AirDesign's database")
   expect(text()).not.toContain("AirDesign is working")

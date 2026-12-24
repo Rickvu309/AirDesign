@@ -1,17 +1,42 @@
-import type { AdminActivity, AdminOverview, AdminPeople, AdminPerson, AdminPersonView } from "@airdesign/catalog"
+import type {
+  AdminActivity,
+  AdminOverview,
+  AdminPeople,
+  AdminPeriod,
+  AdminPerson,
+  AdminPersonView,
+} from "@airdesign/catalog"
 import { buildStamp } from "@airdesign/catalog"
 import { allowance } from "@airdesign/usage"
 
 import { smokeEmail } from "../account/account.js"
 import { accountRows, feedbackRows, type AccountRow, type FeedbackRow } from "../account/account-counts.js"
-import { airaActiveDays, airaDays, airaFailures, airaTotals, type AiraRow } from "../aira/aira-counts.js"
-import { deckDays, deckTotals, editDays, ownerDays, type DeckTotals, type OwnerDay } from "../doom/deck-counts.js"
-import { connectedDays, liveAgents, type AgentRow } from "../oauth/grant-counts.js"
+import {
+  airaActiveDays,
+  airaDays,
+  airaFailures,
+  airaRecorded,
+  airaSpends,
+  airaTotals,
+  type AiraRow,
+} from "../aira/aira-counts.js"
+import {
+  deckDays,
+  deckRecords,
+  deckStarts,
+  deckTotals,
+  editDays,
+  ownerDays,
+  type DeckTotals,
+  type OwnerDay,
+} from "../doom/deck-counts.js"
+import { connectedDays, firstConnections, liveAgents, type AgentRow } from "../oauth/grant-counts.js"
 import { adminCredits } from "../usage/credit-grants.js"
 import { spentSince, weekSpends } from "../usage/usage-counts.js"
 import type { Sql } from "../platform/pool.js"
 import type { AdminSettings } from "../platform/start-settings.js"
 import type { AdminFetch, SourceDesk } from "./admin-ask.js"
+import { barsOf, dayOf, figureOf, periodOf } from "./admin-figures.js"
 import { clipped, needsYou, needWindows } from "./admin-needs.js"
 import { stageOf } from "./admin-stage.js"
 
@@ -42,9 +67,8 @@ export type AdminDeps = {
 type AdminAsk = { readonly hideTeam: boolean }
 
 const day = 86_400_000
-const week = 7 * day
-const shownWeeks = 6
 const activityDays = 30
+const shownInBar = 50
 
 function knownCommit(commit: string | undefined): string | undefined {
   const built = buildStamp(commit).commit
@@ -81,11 +105,6 @@ export function isAdmin(desk: AdminDesk | undefined, email: string | undefined):
 function weekStart(now: number): number {
   const at = new Date(now)
   return Date.UTC(at.getUTCFullYear(), at.getUTCMonth(), at.getUTCDate() - ((at.getUTCDay() + 6) % 7))
-}
-
-function monthStart(now: number): number {
-  const at = new Date(now)
-  return Date.UTC(at.getUTCFullYear(), at.getUTCMonth(), 1)
 }
 
 function count(value: unknown): number {
@@ -131,12 +150,12 @@ export function shownTo(desk: AdminDesk, ask: AdminAsk) {
   return (email: string) => !ask.hideTeam || !desk.team.has(email.toLowerCase())
 }
 
-async function decksBy(db: Sql, monday: number, owner?: string): Promise<Map<string, DeckTotals>> {
-  return new Map((await deckTotals(db, new Date(monday), owner)).map((row) => [row.owner, row]))
+async function decksBy(db: Sql, owner?: string): Promise<Map<string, DeckTotals>> {
+  return new Map((await deckTotals(db, owner)).map((row) => [row.owner, row]))
 }
 
-async function airaBy(db: Sql, month: number, email?: string): Promise<Map<string, AiraRow>> {
-  return new Map((await airaTotals(db, new Date(month), email)).map((row) => [row.email, row]))
+async function airaBy(db: Sql, email?: string): Promise<Map<string, AiraRow>> {
+  return new Map((await airaTotals(db, email)).map((row) => [row.email, row]))
 }
 
 function lastSeen(account: AccountRow, decks: DeckTotals | undefined, aira: AiraRow | undefined): Date | null {
@@ -195,62 +214,122 @@ function personRow(
 export async function adminOverview(
   deps: AdminDeps,
   viewer: string | undefined,
-  ask: AdminAsk,
+  ask: AdminAsk & { readonly days: AdminPeriod },
 ): Promise<AdminOverview | "not-found"> {
   const desk = deps.desk
   if (!isAdmin(desk, viewer)) return "not-found"
   const now = desk.now()
-  const monday = weekStart(now)
-  const month = monthStart(now)
-  const first = monday - (shownWeeks - 1) * week
+  const period = periodOf(now, ask.days)
+  const start = new Date(period.before.from)
   const team = (email: string) => desk.team.has(email.toLowerCase())
   const kept = shownTo(desk, ask)
   const history = new Date(now - needWindows.history)
-  const [all, decks, aira, agents, said, edited, turnDays, failures, spends] = await Promise.all([
+  const [
+    all,
+    decks,
+    aira,
+    agents,
+    connections,
+    said,
+    edits,
+    turnDays,
+    failures,
+    spends,
+    starts,
+    records,
+    costs,
+    aired,
+  ] = await Promise.all([
     accountRows(deps.session),
-    decksBy(deps.deck, monday),
-    airaBy(deps.session, month),
+    decksBy(deps.deck),
+    airaBy(deps.session),
     liveAgents(deps.session),
+    firstConnections(deps.session),
     feedbackRows(deps.session),
-    ownerDays(deps.deck, history),
+    ownerDays(deps.deck, new Date(Math.min(history.getTime(), period.before.from))),
     airaActiveDays(deps.session, history),
     airaFailures(deps.session, new Date(now - needWindows.recent)),
-    weekSpends(deps.session, new Date(monday)),
+    weekSpends(deps.session, new Date(weekStart(now))),
+    deckStarts(deps.deck, start),
+    deckRecords(deps.deck, start),
+    airaSpends(deps.session, {
+      from: new Date(period.from),
+      before: { from: start, to: new Date(period.before.to) },
+    }),
+    airaRecorded(deps.session, start),
   ])
   const people = all.filter((account) => kept(account.email))
   const feedback = said.filter((row) => kept(row.email))
-  const counted = new Set(people.map((account) => account.email))
-  const ownDecks = [...decks.values()].filter((row) => kept(row.owner))
   const grants = agents.filter((row) => kept(row.principal))
-  const connected = new Set(grants.map((row) => row.principal))
-  const turns = [...aira.values()]
-  const weeks = Array.from({ length: shownWeeks }, () => new Set<string>())
-  for (const row of edited) if (kept(row.owner)) weeks[Math.floor((Date.parse(row.day) - first) / week)]?.add(row.owner)
+  const known = (at: Date | null) => at !== null && at.getTime() <= period.before.from
+  const once = (who: string, at: Date) => ({ who, at: at.getTime(), amount: 1 })
+  const edited = edits.filter((row) => kept(row.owner)).map((row) => once(row.owner, row.first))
+  const spent = costs
+    .map((row) => ({ who: row.email, at: row.day.getTime(), amount: count(row.cost) }))
+    .filter((row) => row.amount > 0)
+  const joined = people.flatMap((account) => (account.created === null ? [] : [once(account.email, account.created)]))
+  const connected = connections.filter((row) => kept(row.principal))
+  const joiners = joined.filter((row) => row.at >= period.from).map((row) => row.who)
+  const everConnected = new Set(connections.map((row) => row.principal))
+  const names = new Map(all.map((account) => [account.email, account.name.slice(0, 200)]))
+  const datesBegan = all.some((account) => account.created !== null && account.created.getTime() < period.from)
   return {
     at: new Date(now).toISOString(),
     people: people.length,
-    newPeople: people.filter((account) => account.created !== null && account.created.getTime() >= monday).length,
-    active: weeks.at(-1)?.size ?? 0,
-    decks: ownDecks.reduce((sum, row) => sum + row.decks, 0),
-    newDecks: ownDecks.reduce((sum, row) => sum + row.fresh, 0),
-    connected: connected.size,
+    decks: [...decks.values()].reduce((sum, row) => sum + (kept(row.owner) ? row.decks : 0), 0),
+    connected: new Set(grants.map((row) => row.principal)).size,
     agents: mostUsed(grants),
-    airaCost: {
-      month: new Date(month).toISOString().slice(0, 7),
-      people: turns.filter((row) => !team(row.email)).reduce((sum, row) => sum + count(row.month), 0),
-      all: turns.reduce((sum, row) => sum + count(row.month), 0),
+    period: {
+      days: period.days,
+      from: new Date(period.from).toISOString(),
+      before: { from: start.toISOString(), to: new Date(period.before.to).toISOString() },
     },
-    weeks: weeks.map((owners, at) => ({
-      monday: new Date(first + at * week).toISOString().slice(0, 10),
-      people: owners.size,
-      partial: at === shownWeeks - 1,
+    figures: {
+      signedUp: figureOf(
+        period,
+        joined,
+        "amounts",
+        all.some((account) => known(account.created)),
+      ),
+      active: figureOf(period, edited, "people", records.edits),
+      madeDecks: figureOf(
+        period,
+        starts.filter((row) => kept(row.owner)).map((row) => once(row.owner, row.created)),
+        "amounts",
+        records.decks,
+      ),
+      connected: figureOf(
+        period,
+        connected.map((row) => once(row.principal, row.connected)),
+        "amounts",
+        connections.some((row) => known(row.connected)),
+      ),
+      airaCost: figureOf(
+        period,
+        spent.filter((row) => kept(row.who)),
+        "amounts",
+        aired,
+      ),
+    },
+    airaCostWithTeam: figureOf(period, spent, "amounts", aired).value,
+    bars: barsOf(period, edited).map((bar) => ({
+      from: dayOf(bar.from),
+      to: dayOf(bar.to),
+      partial: bar.to + day > now,
+      people: bar.who.size,
+      who: [...bar.who]
+        .sort()
+        .slice(0, shownInBar)
+        .map((email) => ({ email, name: names.get(email) ?? "" })),
     })),
     funnel: {
-      signedUp: people.length,
-      madeDeck: ownDecks.filter((row) => row.made > 0 && counted.has(row.owner)).length,
-      usedAira: turns.filter((row) => row.turns > 0 && counted.has(row.email)).length,
-      connected: [...connected].filter((email) => counted.has(email)).length,
+      signedUp: joiners.length,
+      madeDeck: joiners.filter((email) => (decks.get(email)?.made ?? 0) > 0).length,
+      usedAira: joiners.filter((email) => (aira.get(email)?.turns ?? 0) > 0).length,
+      connected: joiners.filter((email) => everConnected.has(email)).length,
+      undated: datesBegan ? 0 : people.filter((account) => account.created === null).length,
     },
+    hideTeam: ask.hideTeam,
     hidden: all.filter((account) => team(account.email)).length,
     needsYou: needsYou({
       now,
@@ -265,7 +344,10 @@ export async function adminOverview(
       feedback,
       failures,
       spends: spends.map((row) => ({ ...row, spent: count(row.spent) })),
-      activeDays: daysBy(edited, turnDays),
+      activeDays: daysBy(
+        edits.filter((row) => row.last >= history),
+        turnDays,
+      ),
     }),
     feedback: feedbackShown(desk, feedback, 300),
   }
@@ -278,12 +360,11 @@ export async function adminPeople(
 ): Promise<AdminPeople | "not-found"> {
   const desk = deps.desk
   if (!isAdmin(desk, viewer)) return "not-found"
-  const now = desk.now()
-  const since = activitySince(now)
+  const since = activitySince(desk.now())
   const [all, decks, aira, agents, edited, turns] = await Promise.all([
     accountRows(deps.session),
-    decksBy(deps.deck, weekStart(now)),
-    airaBy(deps.session, monthStart(now)),
+    decksBy(deps.deck),
+    airaBy(deps.session),
     liveAgents(deps.session),
     ownerDays(deps.deck, since),
     airaActiveDays(deps.session, since),
@@ -348,8 +429,8 @@ export async function adminPerson(
   const monday = weekStart(now)
   const since = activitySince(now)
   const [decks, aira, agents, feedback, credits, ledger, days, edited, turns] = await Promise.all([
-    decksBy(deps.deck, monday, email),
-    airaBy(deps.session, monthStart(now), email),
+    decksBy(deps.deck, email),
+    airaBy(deps.session, email),
     liveAgents(deps.session, email),
     feedbackRows(deps.session, email),
     adminCredits(deps.session, email),

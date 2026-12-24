@@ -13,15 +13,15 @@ function answering(body: unknown, status = 200) {
 }
 
 describe("admin requests", () => {
-  it("posts each view with the team switch and reads its answer", async () => {
+  it("posts each view with the team switch and the period and reads its answer", async () => {
     const overview = answering(sampleOverview)
-    expect(await overview.load.overview(true)).toEqual(sampleOverview)
+    expect(await overview.load.overview(true, 30)).toEqual(sampleOverview)
     const people = answering(samplePeople)
     expect(await people.load.people(false)).toEqual(samplePeople)
     const person = answering(samplePerson)
     expect(await person.load.person(true, "ana@example.com")).toEqual(samplePerson)
     expect([...overview.sent, ...people.sent, ...person.sent]).toEqual([
-      { path: adminRoutes.overview.path, body: { hideTeam: true }, method: "POST" },
+      { path: adminRoutes.overview.path, body: { hideTeam: true, days: 30 }, method: "POST" },
       { path: adminRoutes.people.path, body: { hideTeam: false }, method: "POST" },
       { path: adminRoutes.person.path, body: { hideTeam: true, email: "ana@example.com" }, method: "POST" },
     ])
@@ -29,20 +29,20 @@ describe("admin requests", () => {
   it("asks one service at a time and refuses another service's answer", async () => {
     const sentry = sampleServices.sentry.source
     const { sent, load } = answering(sentry)
-    expect(await load.service("sentry", true)).toEqual(sentry)
+    expect(await load.service("sentry", true, 30)).toEqual(sentry)
     expect(await load.personService("sentry", true, "ana@example.com")).toEqual(sentry)
-    expect(await load.service("github", true)).toBeUndefined()
+    expect(await load.service("github", true, 30)).toBeUndefined()
     expect(sent.map(({ path, body }) => [path, body])).toEqual([
-      [adminServiceRoute.path, { service: "sentry", hideTeam: true }],
+      [adminServiceRoute.path, { service: "sentry", hideTeam: true, days: 30 }],
       [adminServiceRoute.path, { service: "sentry", hideTeam: true, email: "ana@example.com" }],
-      [adminServiceRoute.path, { service: "github", hideTeam: true }],
+      [adminServiceRoute.path, { service: "github", hideTeam: true, days: 30 }],
     ])
   })
   it("answers nothing for a refusal, a missing page, a malformed answer or a lost connection", async () => {
-    expect(await answering({ ok: false, refusal: "session" }, 401).load.overview(true)).toBeUndefined()
-    expect(await answering({}, 404).load.overview(true)).toBeUndefined()
-    expect(await answering(sampleOverview, 503).load.overview(true)).toBeUndefined()
-    expect(await answering({ ...sampleOverview, people: -1 }).load.overview(true)).toBeUndefined()
+    expect(await answering({ ok: false, refusal: "session" }, 401).load.overview(true, 30)).toBeUndefined()
+    expect(await answering({}, 404).load.overview(true, 30)).toBeUndefined()
+    expect(await answering(sampleOverview, 503).load.overview(true, 30)).toBeUndefined()
+    expect(await answering({ ...sampleOverview, people: -1 }).load.overview(true, 30)).toBeUndefined()
     const lost = adminLoader(async () => {
       throw new TypeError("offline")
     })

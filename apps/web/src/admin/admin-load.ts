@@ -16,6 +16,7 @@ import {
   type AdminOverview,
   type AdminOverviewServices,
   type AdminPeople,
+  type AdminPeriod,
   type AdminPersonServices,
   type AdminPersonView,
 } from "@airdesign/catalog"
@@ -37,7 +38,7 @@ export type AdminCreditDesk = {
 }
 
 export type AdminLoader = AdminCreditDesk & {
-  readonly overview: (hideTeam: boolean) => Promise<AdminOverview | undefined>
+  readonly overview: (hideTeam: boolean, days: AdminPeriod) => Promise<AdminOverview | undefined>
   readonly people: (hideTeam: boolean) => Promise<AdminPeople | undefined>
   readonly person: (hideTeam: boolean, email: string) => Promise<AdminPersonView | undefined>
   readonly health: () => Promise<AdminHealth | undefined>
@@ -47,6 +48,7 @@ export type AdminLoader = AdminCreditDesk & {
   readonly service: <Name extends keyof AdminOverviewServices>(
     service: Name,
     hideTeam: boolean,
+    days: AdminPeriod,
   ) => Promise<AdminOverviewServices[Name] | undefined>
   readonly personService: <Name extends keyof AdminPersonServices>(
     service: Name,
@@ -104,14 +106,14 @@ export function adminLoader(send: typeof fetch = fetch, random: () => number = M
     once: () => `${part()}${part()}`,
     addCredits: (ask) => change(adminCreditRoutes.add.path, ask, send),
     takeBack: (ask) => change(adminCreditRoutes.takeBack.path, ask, send),
-    overview: (hideTeam) => post(adminRoutes.overview.path, { hideTeam }, readAdminOverview, send),
+    overview: (hideTeam, days) => post(adminRoutes.overview.path, { hideTeam, days }, readAdminOverview, send),
     people: (hideTeam) => post(adminRoutes.people.path, { hideTeam }, readAdminPeople, send),
     person: (hideTeam, email) => post(adminRoutes.person.path, { hideTeam, email }, readAdminPerson, send),
     health: () => post(adminRoutes.health.path, {}, readAdminHealth, send),
     healthService: (service) =>
       post(adminServiceRoute.path, { service, view: "health" }, (raw) => readHealthService(service, raw), send),
-    service: (service, hideTeam) =>
-      post(adminServiceRoute.path, { service, hideTeam }, (raw) => readOverviewService(service, raw), send),
+    service: (service, hideTeam, days) =>
+      post(adminServiceRoute.path, { service, hideTeam, days }, (raw) => readOverviewService(service, raw), send),
     personService: (service, hideTeam, email) =>
       post(adminServiceRoute.path, { service, hideTeam, email }, (raw) => readPersonService(service, raw), send),
   }

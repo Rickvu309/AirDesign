@@ -1,4 +1,10 @@
-import { type AdminHealth, type AdminOverview, type AdminPeople, type AdminPersonView } from "@airdesign/catalog"
+import {
+  type AdminHealth,
+  type AdminOverview,
+  type AdminPeople,
+  type AdminPeriod,
+  type AdminPersonView,
+} from "@airdesign/catalog"
 import { Button } from "@/components/ui/button"
 import { PageToaster } from "@/components/ui/page-notice"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -8,14 +14,21 @@ import type { AdminCreditDesk } from "./admin-load"
 import { adminText, type AdminNavigate } from "./admin-nav"
 import { AdminHealthView, type Database, type HealthServices } from "./admin-health"
 import { AdminOverviewView } from "./admin-overview"
+import { AdminHeader } from "./admin-parts"
 import { AdminPeopleView } from "./admin-people"
+import { AdminPeriodControl } from "./admin-period"
 import { AdminPersonPage } from "./admin-person"
 import type { OverviewServices, PersonServices } from "./admin-services"
 
 type Asked<Data> = Data | "loading" | "failed"
 
 export type AdminPageData =
-  | { readonly view: "overview"; readonly overview: Asked<AdminOverview> }
+  | {
+      readonly view: "overview"
+      readonly overview: Asked<AdminOverview>
+      readonly days: AdminPeriod
+      readonly onDays: (days: AdminPeriod) => void
+    }
   | { readonly view: "people"; readonly people: Asked<AdminPeople> }
   | { readonly view: "health"; readonly health: Asked<AdminHealth>; readonly services: HealthServices }
   | { readonly view: "person"; readonly person: Asked<AdminPersonView>; readonly services: PersonServices }
@@ -79,9 +92,21 @@ export function AdminView({
         page.overview === "loading" ? (
           <Waiting />
         ) : page.overview === "failed" ? (
-          <Failed again={again} />
+          <>
+            <AdminHeader title={adminCopy.overview}>
+              <AdminPeriodControl days={page.days} onDays={page.onDays} />
+            </AdminHeader>
+            <Failed again={again} />
+          </>
         ) : (
-          <AdminOverviewView data={page.overview} services={services} {...team} navigate={navigate} />
+          <AdminOverviewView
+            data={page.overview}
+            services={services}
+            days={page.days}
+            onDays={page.onDays}
+            {...team}
+            navigate={navigate}
+          />
         )
       ) : page.view === "people" ? (
         page.people === "loading" ? (

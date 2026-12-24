@@ -16,8 +16,7 @@ it("shows nothing until the server answers, then the overview", async () => {
   expect(text()).toBe("")
   await act(async () => answer(sampleOverview))
   expect(window.document.querySelector("h1")?.textContent).toBe("Overview")
-  expect(text()).toContain("People who edited a deck, per week")
-  expect(text()).toContain("2 so far")
+  expect(text()).toContain("People who edited a deck, per day")
 })
 
 async function showOverview(overview: AdminOverview, navigate: (path: string) => void = () => undefined) {
@@ -120,11 +119,11 @@ it("keeps the team switch while moving between pages and sends it with each requ
   await act(async () => click(window.document.querySelector("[role=switch]")))
   await show(load, "/admin/people", navigate)
   expect(asked.filter((line) => /^(overview|people|github|posthog)/.test(line))).toEqual([
-    "overview true",
-    "posthog true",
-    "github true",
-    "overview false",
-    "posthog false",
+    "overview true 7",
+    "posthog true 7",
+    "github true 7",
+    "overview false 7",
+    "posthog false 7",
     "people false",
   ])
   expect(window.document.querySelector("[role=switch]")?.getAttribute("aria-checked")).toBe("false")

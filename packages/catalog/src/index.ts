@@ -199,6 +199,8 @@ export {
   adminRoutes,
   adminSources,
   adminStages,
+  type AdminBar,
+  type AdminFigure,
   readAdminOverview,
   readAdminPeople,
   readAdminPerson,
@@ -238,6 +240,7 @@ export {
   type AdminHealthServices,
 } from "./admin-health.js"
 export { adminPaths } from "./admin-paths.js"
+export { adminDefaultPeriod, adminPeriods, type AdminPeriod } from "./admin-period.js"
 export {
   adminCreditRoutes,
   readAdminCredits,

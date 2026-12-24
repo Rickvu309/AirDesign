@@ -9,17 +9,26 @@ description: "Run when an AirDesign admin asks how AirDesign is doing, whether i
 
 ```js
 const overview = admin({ view: "overview" })
+const month = admin({ view: "overview", days: 30 })
 const people = admin({ view: "people" })
 const ana = admin({ view: "person", email: "ana@example.com" })
 const health = admin({ view: "health" })
-;[overview.people, people.people.length, ana.person.decks, health.commit]
+;[overview.people, month.figures.active, people.people.length, ana.person.decks, health.commit]
 ```
 
-- `view`: `"overview"` for who needs a hand, totals, weekly people, the funnel, feedback and the linked services; `"people"` for every person; `"person"` for one person's account, credits with their `creditHistory`, usage, activity and services; `"health"` for whether AirDesign works right now.
+- `view`: `"overview"` for who needs a hand, totals, the period's `figures`, `bars` and `funnel`, feedback and the linked services; `"people"` for every person; `"person"` for one person's account, credits with their `creditHistory`, usage, activity and services; `"health"` for whether AirDesign works right now.
 - `email`: the person to read, with `view: "person"` only.
+- `days`: `7`, the default, `30` or `90`, with `view: "overview"` only.
 - `hideTeam`: `true`, the default, leaves the team out and counts them in `hidden`. Send `false` to count the team too. It changes nothing in `"health"`.
 
 It answers counts and dates, never a deck's words or pictures. Money, such as `airaCost` and the `week` allowance, is in nanodollars: divide by 1,000,000,000 for dollars. A linked service answers `state` `"live"` with `data`, `"off"` with the `settings` it needs, or `"unreachable"`. An unreachable one says why in `reason`: its key was `"refused"`, it was too `"slow"`, it `"limited"` how often we ask, its answer was `"unexpected"`, or it was `"down"`. `worked` is when it last answered, or `null` when it has not since the server started.
+
+The overview covers `period.days` whole UTC days that end now, and compares them with the same length of time directly before, `period.before`. Today is not over, so both stop at the same time of day.
+
+- `figures`: `signedUp`, `active` (people who edited a deck), `madeDecks`, `connected` (people who connected their first agent) and `airaCost`. Each has `value`, `before`, a `line` with one number for each bar, and `people`, how many people stand behind the smaller of the two. `before` is `null` when nothing was recorded that early: say there is no earlier data. When `people` is under 10, give the plain difference, not a percentage.
+- `bars`: people who edited a deck, per day, or per week for 90 days. `who` names up to 50 of them. `bars` can be long and an answer is cut at 20,000 characters, so return the fields you need, such as `month.bars.map((bar) => bar.people)`, not the whole overview.
+- `funnel`: only people who signed up in the period, and what they have done since. `undated` counts people who signed up before dates were kept, when the period reaches that far.
+- `people`, `decks` and `connected` at the top level are what there is now: a deck in the trash and an agent that was disconnected are not in them, so a figure can be higher. A deck deleted for good, or in the trash for 30 days, leaves every count, so older periods can read a little low.
 
 Each of `people` holds one `stage`, and so does `person` in one person's view:
 

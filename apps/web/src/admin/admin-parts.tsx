@@ -128,7 +128,7 @@ export function AdminHeader({ title, note, children }: { title: string; note?: s
         {note === undefined ? null : <p className={cn(adminText.dense, "mt-1")}>{note}</p>}
       </div>
       {children === undefined ? null : (
-        <div className="flex items-center gap-2 max-md:w-full max-lg:flex-wrap">{children}</div>
+        <div className="flex items-center gap-2 max-md:w-full max-lg:flex-wrap lg:shrink-0">{children}</div>
       )}
     </header>
   )

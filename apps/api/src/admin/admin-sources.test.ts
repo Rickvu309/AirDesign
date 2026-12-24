@@ -90,7 +90,7 @@ describe("admin sources", () => {
       state: "off",
       settings: ["SENTRY_READ_TOKEN", "SENTRY_ORG", "SENTRY_PROJECTS"],
     })
-    expect(await posthogOverview(quiet, false)).toEqual({
+    expect(await posthogOverview(quiet, false, 7)).toEqual({
       state: "off",
       settings: ["POSTHOG_READ_KEY", "POSTHOG_PROJECT_ID"],
     })
@@ -162,7 +162,7 @@ describe("admin sources", () => {
     const changed = desk(async () => Response.json({ message: "moved" }))
     for (const read of [
       () => sentryOverview(changed),
-      () => posthogOverview(changed, true),
+      () => posthogOverview(changed, true, 7),
       () => githubOverview(changed),
       () => intercomOverview(changed),
       () => linearAnswers(changed),
@@ -276,16 +276,16 @@ describe("admin sources", () => {
       every,
       clock,
     )
-    await posthogOverview(kept, true)
-    await posthogOverview(kept, true)
+    await posthogOverview(kept, true, 7)
+    await posthogOverview(kept, true, 7)
     expect(calls).toBe(2)
     clock.at += 59_000
-    await posthogOverview(kept, true)
+    await posthogOverview(kept, true, 7)
     expect(calls).toBe(2)
-    await posthogOverview(kept, false)
+    await posthogOverview(kept, false, 7)
     expect(calls).toBe(4)
     clock.at += 2_000
-    await posthogOverview(kept, true)
+    await posthogOverview(kept, true, 7)
     expect(calls).toBe(6)
   })
 
@@ -300,7 +300,7 @@ describe("admin sources", () => {
     expect(calls).toBe(4)
   })
 
-  it("counts this week's exports and tool calls in PostHog, from Monday", async () => {
+  it("counts the period's exports and tool calls in PostHog, from its first day", async () => {
     const bodies: string[] = []
     const answer = await posthogOverview(
       desk(async (_url, init) => {
@@ -308,13 +308,14 @@ describe("admin sources", () => {
         return json({ results: bodies.length === 1 ? [[3, 10]] : [["deck_edit", 4]] })
       }),
       true,
+      30,
     )
     expect(answer).toEqual({
       state: "live",
       data: { exports: 3, toolCalls: 10, topTool: { name: "deck_edit", share: 0.4 } },
       link: "https://us.posthog.com/project/42",
     })
-    expect(JSON.parse(bodies[0] ?? "{}")).toMatchObject({ query: { values: { monday: "2026-11-09T00:00:00.000Z" } } })
+    expect(JSON.parse(bodies[0] ?? "{}")).toMatchObject({ query: { values: { from: "2026-10-13T00:00:00.000Z" } } })
     expect(bodies[0]).toContain("properties.internal")
   })
 

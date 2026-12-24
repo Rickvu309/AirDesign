@@ -219,8 +219,8 @@ describe("the admin gate", () => {
   })
 
   it("refuses a malformed ask to an admin", async () => {
-    const reply = await post(bases.open, adminRoutes.overview.path, { hideTeam: "yes" }, cookies["ana@example.com"])
-    expect(reply.status).toBe(400)
+    for (const body of [{ hideTeam: "yes" }, { hideTeam: true, days: 14 }])
+      expect((await post(bases.open, adminRoutes.overview.path, body, cookies["ana@example.com"])).status).toBe(400)
   })
 })
 
@@ -232,47 +232,40 @@ describe("the admin views", () => {
     return read
   }
 
-  it("counts this week from Monday 00:00 UTC and this month from the 1st, team included", async () => {
+  it("counts the last seven days beside all-time totals, team included", async () => {
     expect(await overview(false)).toMatchObject({
       at: new Date(wednesday).toISOString(),
       people: 5,
-      newPeople: 2,
-      active: 2,
       decks: 3,
-      newDecks: 2,
       connected: 3,
       agents: ["Claude", "Codex", "Cursor"],
-      airaCost: { month: "2026-11", people: 250_000_000, all: 300_000_000 },
-      funnel: { signedUp: 5, madeDeck: 3, usedAira: 2, connected: 3 },
+      period: { days: 7 },
+      figures: {
+        signedUp: { value: 2, before: 0 },
+        active: { value: 2, before: null },
+        madeDecks: { value: 2, before: 1 },
+        connected: { value: 1, before: 0 },
+        airaCost: { value: 300_000_000, before: null },
+      },
+      funnel: { signedUp: 2, madeDeck: 2, usedAira: 2, connected: 2 },
       hidden: 2,
     })
-  })
-
-  it("draws six weeks of active people, oldest first, the current one partial", async () => {
-    const read = await overview(false)
-    expect(read?.weeks.map((each) => each.monday)).toEqual([
-      "2026-10-05",
-      "2026-10-12",
-      "2026-10-19",
-      "2026-10-26",
-      "2026-11-02",
-      "2026-11-09",
-    ])
-    expect(read?.weeks.map((each) => each.people)).toEqual([0, 0, 0, 1, 1, 2])
-    expect(read?.weeks.map((each) => each.partial)).toEqual([false, false, false, false, false, true])
   })
 
   it("removes team accounts from every number and list when asked", async () => {
     expect(await overview(true)).toMatchObject({
       people: 3,
-      newPeople: 1,
-      active: 1,
       decks: 2,
-      newDecks: 1,
       connected: 2,
       agents: ["Claude", "Cursor"],
-      airaCost: { people: 250_000_000, all: 300_000_000 },
-      funnel: { signedUp: 3, madeDeck: 2, usedAira: 1, connected: 2 },
+      figures: {
+        signedUp: { value: 1 },
+        active: { value: 1 },
+        madeDecks: { value: 1 },
+        airaCost: { value: 250_000_000 },
+      },
+      airaCostWithTeam: 300_000_000,
+      funnel: { signedUp: 1, madeDeck: 1, usedAira: 1, connected: 1 },
       hidden: 2,
       feedback: [{ email: "bo@example.com", words: "The chart is wrong on slide two", from: "person", issue: null }],
     })

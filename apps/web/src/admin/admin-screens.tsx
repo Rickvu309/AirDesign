@@ -1,3 +1,4 @@
+import type { AdminOverview } from "@airdesign/catalog"
 import { useEffect, useState } from "react"
 import { toast } from "@/components/ui/toast"
 import { AddCreditsDialog } from "./admin-add-credits"
@@ -5,6 +6,8 @@ import { showAdded } from "./admin-credits"
 import {
   sampleOverview,
   sampleOverviewEmpty,
+  sampleOverviewMonth,
+  sampleOverviewQuarter,
   samplePeople,
   samplePerson,
   samplePersonCredited,
@@ -85,7 +88,11 @@ function CreditsAdded() {
   return <PersonCredited />
 }
 
-const overview: AdminPageData = { view: "overview", overview: sampleOverview }
+function overviewPage(overview: AdminOverview): AdminPageData {
+  return { view: "overview", overview, days: overview.period.days, onDays: () => undefined }
+}
+
+const overview = overviewPage(sampleOverview)
 
 const health = (services: HealthServices): AdminPageData => ({ view: "health", health: sampleHealth, services })
 
@@ -93,11 +100,7 @@ export const screens = {
   "/screens/s95-01-admin-overview": sample(overview),
   "/screens/s95-02-admin-overview-sources-off": sample(overview, sampleServicesOff),
   "/screens/s95-03-admin-overview-unreachable": sample(overview, sampleServicesUnreachable),
-  "/screens/s95-04-admin-overview-empty": sample(
-    { view: "overview", overview: sampleOverviewEmpty },
-    sampleServicesEmpty,
-    0,
-  ),
+  "/screens/s95-04-admin-overview-empty": sample(overviewPage(sampleOverviewEmpty), sampleServicesEmpty, 0),
   "/screens/s95-05-admin-people": sample({ view: "people", people: samplePeople }),
   "/screens/s95-06-admin-people-empty": sample(
     { view: "people", people: { people: [], hidden: 0 } },
@@ -117,6 +120,8 @@ export const screens = {
   "/screens/s95-10-admin-add-credits": AddCredits,
   "/screens/s95-11-admin-credits-added": CreditsAdded,
   "/screens/s95-12-admin-overview-waiting": sample(overview, sampleServicesWaiting),
+  "/screens/s95-13-admin-overview-30-days": sample(overviewPage(sampleOverviewMonth)),
+  "/screens/s95-14-admin-overview-90-days": sample(overviewPage(sampleOverviewQuarter)),
   "/screens/s95-30-admin-health": sample(health(sampleHealthServices)),
   "/screens/s95-31-admin-health-trouble": sample(health(sampleHealthServicesTrouble)),
   "/screens/s95-32-admin-health-waiting": sample(health(sampleHealthServicesWaiting), sampleServicesWaiting),
