@@ -64,13 +64,14 @@ export const adminCopy = {
   whoComesBack: "Who comes back, by the week they signed up",
   signedUpIn: "Signed up",
   chooseWeek:
-    "Each dot is a person, filled if they edited a deck that week. Choose a week to see who. Dashed weeks are still running.",
-  noReturning: "No one has signed up in the last eight weeks.",
+    "A dot is a person, filled if they edited a deck that week. Dashed weeks are still running. Choose a week to see who.",
+  noReturning: "No one has signed up this week or in the seven before.",
   agentSplit: "With and without their own agent",
   withAgent: "With",
   withoutAgent: "Without",
   noWholeWeek: "This fills in once the first sign-up week is over.",
-  byAgentNote: "People who edited a deck, out of those whose week is over.",
+  byAgentNote:
+    "People who edited a deck, themselves or through an agent, out of those whose week is over. Someone who stays longer also has more time to connect an agent.",
   errors: "Errors",
   noErrors: "No unresolved errors.",
   isNew: "new",
@@ -480,7 +481,7 @@ export function adminLeftOut(undated: number, earlier: number): string {
     undated === 0
       ? null
       : `${adminPlural(undated, "person", "people")} signed up before dates were kept and ${undated === 1 ? "is" : "are"} left out.`,
-    earlier === 0 ? null : `${adminPlural(earlier, "person", "people")} signed up more than eight weeks ago.`,
+    earlier === 0 ? null : `${adminPlural(earlier, "person", "people")} signed up before the weeks shown.`,
   ]
   return lines.filter((line) => line !== null).join(" ")
 }

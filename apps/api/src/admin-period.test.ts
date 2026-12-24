@@ -157,4 +157,5 @@ it("follows people from the week they signed up, whatever the period, and counts
     { from: "2026-10-19", people: 1, back: [0, 0, 1, 1] },
   ])
   expect(returning).toMatchObject({ earlier: 0, undated: 1 })
+  expect((await overview(7, false)).returning.weeks[0]).toMatchObject({ people: 3, back: [2] })
 })
