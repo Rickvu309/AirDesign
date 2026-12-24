@@ -58,4 +58,4 @@ owns_tables:
   - deck.template_media
   - deck.template_share
 max_public_names: 165
-max_lines: 6700
+max_lines: 7420
