@@ -62,3 +62,18 @@ it("opens the guest page at the stack's own origin, and says why when the person
     guestAddress("http://127.0.0.1:4312", { status: 403, answer: { ok: false, refusal: "origin" } }),
   ).toThrow('the person could not turn the present link on (403): {"ok":false,"refusal":"origin"}')
 })
+
+it("makes a page through the server's create route as the signed-in person, and carries a refusal as it came", async () => {
+  const { newPageFile } = await import(journey)
+  const kit = (json) => ({
+    doomRoutes: { create: { path: "/doom/create" } },
+    post: async (route, body, cookie) => {
+      expect([route.path, cookie]).toEqual(["/doom/create", "session=1"])
+      expect(body).toEqual({ deck: expect.stringMatching(/^views[0-9a-f]{12}$/), product: "page", format: "story" })
+      return { json }
+    },
+  })
+  expect(await newPageFile(kit({ ok: true }), "session=1", "story")).toMatchObject({ ok: true })
+  const refused = { ok: false, refusal: "field", field: "format" }
+  expect(await newPageFile(kit(refused), "session=1", "story")).toEqual(refused)
+})

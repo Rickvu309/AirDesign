@@ -61,6 +61,11 @@ describe("export files", () => {
     expect(calls).toEqual(["pdfinfo", "pdftoppm"])
   })
 
+  it("reads the size of a PDF's page in points", () => {
+    const poppler = () => "Pages:          1\nPage size:      595.28 x 841.89 pts (A4)\n"
+    expect(pdfPicture("/out/a4-pdf.pdf", poppler).points).toEqual({ w: 595.28, h: 841.89 })
+  })
+
   it("fails a PDF with no page", () => {
     expect(pdfPicture("/out/x.pdf", () => "Pages: 0\n")).toEqual({ valid: false, why: "pdfinfo reads no page" })
   })

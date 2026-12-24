@@ -9,6 +9,7 @@ const viewsBox = async (ctx) => {
     repo: ctx.repo,
     what: ctx.views,
     styles: ctx.style?.split(",").filter(Boolean),
+    pages: ctx.pages,
     base: ctx.base,
     head: ctx.headRef,
     limitSeconds: Number(ctx.viewTimeout ?? 90),
@@ -48,7 +49,7 @@ export const readStates = (ran) => {
 export const visibleChecks = {
   views: {
     shows: (ctx) =>
-      `pnpm prove --views ${ctx.views ?? "<block, kit piece or script file>"}${ctx.style ? ` --style ${ctx.style}` : ""} --against ${short(ctx)}${ctx.headRef ? ` --head ${ctx.headRef}` : ""}`,
+      `pnpm prove --views ${ctx.views ?? "<block, kit piece or script file>"}${ctx.style ? ` --style ${ctx.style}` : ""}${ctx.format ? ` --format ${ctx.format}` : ""} --against ${short(ctx)}${ctx.headRef ? ` --head ${ctx.headRef}` : ""}`,
     limit: 1800,
     lane: "full",
     needs: "views",

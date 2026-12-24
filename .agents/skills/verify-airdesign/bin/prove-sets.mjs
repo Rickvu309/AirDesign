@@ -248,6 +248,7 @@ export function readSetArgs(args) {
     "--against": "base",
     "--views": "views",
     "--style": "style",
+    "--format": "format",
     "--view-timeout": "viewTimeout",
   }
   for (let at = 0; at < args.length; at += 1) {
@@ -268,6 +269,9 @@ export function readSetArgs(args) {
     } else throw new UsageError(`unknown flag ${word}`)
   }
   if (flags.list) return flags
+  if (flags.format !== undefined && flags.views === undefined) throw new UsageError("--format needs --views")
+  if (flags.format !== undefined && flags.style !== undefined)
+    throw new UsageError("--format draws each page in its own look; leave out --style")
   if (flags.set === undefined && (flags.views || flags.agents || flags.same)) {
     flags.named = [flags.views && "views", flags.agents && "agents", flags.same && "same"].filter(Boolean)
     return flags
@@ -366,6 +370,15 @@ export async function proveSetCommand(args, { repo, out = process.stdout, err = 
     err.write("prove: commit or remove your changes first; prove proves HEAD, and git status shows more\n")
     return 2
   }
+  let pages
+  if (flags.format !== undefined) {
+    const { askedPages } = await import("./views-pages.mjs")
+    pages = askedPages({ repo, format: flags.format, head, base })
+    if (pages.problem !== undefined) {
+      err.write(`prove: ${pages.problem}\n`)
+      return 2
+    }
+  }
   const scratch = path.join(os.homedir(), "tmp", "prove", `run-${String(process.pid)}`)
   mkdirSync(scratch, { recursive: true })
   const ctx = {
@@ -379,6 +392,7 @@ export async function proveSetCommand(args, { repo, out = process.stdout, err = 
     cleanups: [],
     flagsAgain: againFlags(flags),
     headRef: flags.head,
+    pages,
     say: (line) => say(line),
   }
   const cleanUp = () => {
