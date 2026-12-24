@@ -13,12 +13,15 @@ import { testTheme } from "@airdesign/doom/testing"
 type Spec = Graph["states"] extends Map<string, infer State> ? State : never
 type Agent = "a" | "b"
 type ModelRun = "a1" | "a2" | "b1" | "b2"
+type Writer = Pick<doom.Author, "kind" | "run">
 type World = {
   readonly server: doom.Doom
   readonly xRevs: readonly number[]
   readonly reads: ReadonlyMap<string, doom.Rev>
+  readonly writers: readonly Writer[]
   readonly person: boolean
   readonly overwrote: boolean
+  readonly replaced: boolean
   readonly ids: Readonly<Partial<Record<ModelRun, string>>>
   readonly out: string
   readonly mixed: boolean
@@ -69,7 +72,7 @@ const start = opened()
 function hosted(world: World) {
   let fold = world.server
   const reads = new Map(world.reads)
-  const personRev = world.person ? fold.revs.get(start.x)?.get("text") : undefined
+  const writers = new Map(world.xRevs.map((at, index) => [doom.rev(at), world.writers[index]!] as const))
   const host: DeckHost = {
     account: "replay-account",
     sendFeedback: async () => ({ ok: true }),
@@ -80,7 +83,7 @@ function hosted(world: World) {
       remember: async (_deck, agent, rev) => {
         reads.set(agent, rev)
       },
-      byPerson: async (_deck, revs) => new Set(personRev !== undefined && revs.includes(personRev) ? [personRev] : []),
+      writers: async (_deck, revs) => new Map([...writers].filter(([at]) => revs.includes(at))),
     },
     withUndo: async (_deck, undo) => undo({ ...host, undoRevs: async () => new Set() }),
     list: async () => ({ ok: true, decks: [] }),
@@ -124,6 +127,12 @@ function phaseOf(world: World, run: ModelRun): "idle" | "running" | "stopped" {
   return id === undefined ? "idle" : (world.server.runs.get(id)?.phase ?? "idle")
 }
 
+function lastWriter(world: World): string {
+  const writer = world.writers.at(-1)
+  if (writer === undefined) return "none"
+  return writer.kind === "person" ? "person" : (modelRuns.find((run) => world.ids[run] === writer.run) ?? "unknown")
+}
+
 function observe(world: World): Spec {
   const read = (by: Agent) => {
     const rev = world.reads.get(agentKeys[by])
@@ -133,7 +142,9 @@ function observe(world: World): Spec {
     readA: read("a"),
     readB: read("b"),
     person: world.person,
+    last: lastWriter(world),
     overwrote: world.overwrote,
+    replaced: world.replaced,
     pa1: phaseOf(world, "a1"),
     pa2: phaseOf(world, "a2"),
     pb1: phaseOf(world, "b1"),
@@ -193,7 +204,9 @@ async function edits(world: World, by: Agent, run?: ModelRun): Promise<World> {
     server: done.server,
     reads: done.reads,
     person: false,
+    writers: [...world.writers, { kind: "agent", run: runId }],
     overwrote: world.overwrote || unseen,
+    replaced: world.replaced || (run !== undefined && lastWriter(world) !== run),
     xRevs: [...world.xRevs, rev],
     ids: run === undefined ? { ...world.ids, [into]: runId } : world.ids,
     out: "landed",
@@ -256,7 +269,14 @@ async function types(world: World): Promise<World> {
     ],
   })
   if (!typed.ok) throw new Error(`person edit refused ${JSON.stringify(typed)}`)
-  return { ...world, server: now(), xRevs: [...world.xRevs, typed.rev], person: true, out: "typed" }
+  return {
+    ...world,
+    server: now(),
+    xRevs: [...world.xRevs, typed.rev],
+    writers: [...world.writers, { kind: "person" }],
+    person: true,
+    out: "typed",
+  }
 }
 
 async function step(world: World, action: string): Promise<readonly World[]> {
@@ -294,9 +314,11 @@ async function replayed(graph: Graph, failures: string[]) {
   const empty: World = {
     server: start.server,
     xRevs: [],
+    writers: [],
     reads: new Map(),
     person: false,
     overwrote: false,
+    replaced: false,
     ids: {},
     out: "none",
     mixed: false,
@@ -315,6 +337,7 @@ async function replayed(graph: Graph, failures: string[]) {
     swept: 0,
     stale: 0,
     reread: 0,
+    behind: 0,
   }
   const edges = edgesBySource(graph)
   while (queued.length > 0) {
@@ -343,6 +366,7 @@ async function replayed(graph: Graph, failures: string[]) {
       }
       if (edge.action !== "Done") {
         if (target.out === "stale") seen.stale += 1
+        if (target.out === "stale" && edge.action === "AgentWrites" && !source.person) seen.behind += 1
         if (edge.action === "AgentReads" && source.out === "stale") seen.reread += 1
         if (target.out === "landed") seen.landed += 1
         if (target.out === "run-fenced") seen.fenced += 1
@@ -388,5 +412,6 @@ describe("agents replay", () => {
     expect(seen.swept).toBeGreaterThan(0)
     expect(seen.stale).toBeGreaterThan(0)
     expect(seen.reread).toBeGreaterThan(0)
+    expect(seen.behind).toBeGreaterThan(0)
   }, 60_000)
 })

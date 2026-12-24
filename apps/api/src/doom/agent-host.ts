@@ -35,10 +35,10 @@ import {
   lastAgentRead,
   listDoom,
   openDoom,
-  personRevs,
   rememberAgentRead,
   runDoom,
   runPositions,
+  writersAt,
 } from "./doom-deck.js"
 import { runUndoRevs, withDoomWrite } from "./doom-write.js"
 import { accountLimitsOf, type AccountLimits } from "../platform/account-limits.js"
@@ -393,7 +393,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
     agentReads: {
       last: (deck, agent) => lastAgentRead(db, deck, agent),
       remember: (deck, agent, rev) => rememberAgentRead(db, deck, agent, rev),
-      byPerson: (deck, revs) => personRevs(db, deck, revs),
+      writers: (deck, revs) => writersAt(db, deck, revs),
     },
     list: guarded(async (cursor, limit) => listDoom(db, email, cursor, limit)),
     create: guarded(async (name, theme, format, once) => {

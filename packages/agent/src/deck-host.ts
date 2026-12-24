@@ -131,6 +131,8 @@ export type Models = {
 
 export type Admitted = { readonly ok: true } | { readonly ok: false; readonly text: string }
 
+export type Writer = Pick<doom.Author, "kind" | "run">
+
 export type DeckHost = {
   readonly account: string
   readonly sendFeedback: (text: string, once: string) => Promise<FeedbackResult>
@@ -139,7 +141,7 @@ export type DeckHost = {
   readonly agentReads: {
     readonly last: (deck: DeckId, agent: string) => Promise<doom.Rev | undefined>
     readonly remember: (deck: DeckId, agent: string, rev: doom.Rev) => Promise<void>
-    readonly byPerson: (deck: DeckId, revs: readonly doom.Rev[]) => Promise<ReadonlySet<doom.Rev>>
+    readonly writers: (deck: DeckId, revs: readonly doom.Rev[]) => Promise<ReadonlyMap<doom.Rev, Writer>>
   }
   readonly withUndo: <T>(deck: DeckId, undo: (host: UndoHost) => Promise<T>) => Promise<T | DoomRefusal>
   readonly list: (cursor: string | undefined, limit: number) => Promise<Listed | DoomRefusal>

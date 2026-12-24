@@ -444,12 +444,12 @@ export async function landedAt(db: Sql, deck: DeckId, once: string): Promise<doo
   return rev === undefined ? undefined : doom.rev(rev)
 }
 
-export async function personRevs(db: Sql, deck: DeckId, revs: readonly doom.Rev[]) {
-  const { rows } = await db.query<{ rev: number }>(
-    "select rev from deck.doom_edit where deck = $1 and rev = any($2::integer[]) and edit #>> '{author,kind}' = 'person'",
+export async function writersAt(db: Sql, deck: DeckId, revs: readonly doom.Rev[]) {
+  const { rows } = await db.query<{ rev: number; kind: doom.Author["kind"]; run: string | null }>(
+    "select rev, edit #>> '{author,kind}' as kind, edit #>> '{author,run}' as run from deck.doom_edit where deck = $1 and rev = any($2::integer[])",
     [deck, revs],
   )
-  return new Set(rows.map(({ rev }) => doom.rev(rev)))
+  return new Map(rows.map(({ rev, kind, run }) => [doom.rev(rev), { kind, ...(run === null ? {} : { run }) }] as const))
 }
 
 export async function removeDeletedLayers(db: Sql, batch = 1000): Promise<number> {

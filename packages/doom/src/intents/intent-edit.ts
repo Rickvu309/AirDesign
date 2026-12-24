@@ -18,6 +18,7 @@ import { onTop } from "../history/index.js"
 export type AddedNode = { readonly id: NodeId; readonly change: number; readonly kind: string }
 export type IntentEdit = {
   readonly edit: Edit
+  readonly asked: readonly Write[]
   readonly after: Doom
   readonly added: readonly AddedNode[]
   readonly droppedEdits: readonly NodeId[]
@@ -35,6 +36,8 @@ type EditBy = {
   readonly measure?: Measure
   readonly refit?: Refit
 }
+
+const asksOfLayers = (intent: Intent): boolean => intent.op !== "variables" && intent.op !== "define"
 
 export type Bake = { readonly fold: Doom; readonly frame: NodeId }
 
@@ -71,6 +74,7 @@ export function intentSession(doom: Doom, by: EditBy): IntentSession {
   }
   const intents: Intent[] = []
   const writes: Write[] = []
+  const asked: Write[] = []
   const ends: number[] = []
   let view = doom
   let emptied = 0
@@ -120,6 +124,7 @@ export function intentSession(doom: Doom, by: EditBy): IntentSession {
     view = next
     intents.push(intent)
     writes.push(...settled)
+    asked.push(...compiled.filter(({ node }) => asksOfLayers(intent) || before.nodes.get(node)?.type === "deck"))
     ends.push(writes.length)
     const added = compiled.flatMap((write) =>
       write.prop === "type" && !before.nodes.has(write.node) ? [write.node] : [],
@@ -179,7 +184,7 @@ export function intentSession(doom: Doom, by: EditBy): IntentSession {
       return [{ id: node.id, change: at, kind: kindOf(node) }]
     })
     const added = [...made, ...filled].sort((one, two) => one.change - two.change)
-    return { edit, after: landed, added, droppedEdits: droppedEditsOf(writes) }
+    return { edit, asked, after: landed, added, droppedEdits: droppedEditsOf(writes) }
   }
   return { view: () => view, step, finish }
 }

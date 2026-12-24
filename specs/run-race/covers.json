@@ -1,0 +1,17 @@
+{
+  "check": "checks-server.md#run-race",
+  "covers": [
+    {
+      "file": "packages/agent/src/land-edit.ts",
+      "names": ["landEdit", "pinnedTo"],
+      "digest": "3ef15ce2b20e",
+      "blob": "9e33ae40b23b32f7e055895d353f59ecd7a72e2a"
+    },
+    {
+      "file": "packages/doom/src/history/apply-edit.ts",
+      "names": ["landEdit", "write"],
+      "digest": "3f96f77dd932",
+      "blob": "dc5855b1f4d012cd6bb30b016f062ce00e504ebe"
+    }
+  ]
+}
