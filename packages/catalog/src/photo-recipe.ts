@@ -3,7 +3,7 @@ import * as z from "zod/v4"
 import { type StoredPicture, storedPictureInput } from "./stored-picture.js"
 import { deckInput, fieldRefusalOf, inputRefusal, readInput } from "./wire.js"
 
-export const photoSliders = ["exposure", "contrast", "warmth", "saturation"] as const
+const photoSliders = ["exposure", "contrast", "warmth", "saturation"] as const
 export type PhotoSlider = (typeof photoSliders)[number]
 
 export type PhotoBox = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
