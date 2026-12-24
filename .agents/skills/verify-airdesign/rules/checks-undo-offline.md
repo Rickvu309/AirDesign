@@ -104,4 +104,6 @@ Run `pnpm check:specs undo-keeps-link`, then `tests/undo-keeps-link-replay.test.
 
 An undo or redo worked out on a step decides the chart's link itself (`keepsLink` in `packages/doom/src/history/undo-keeps-link.ts`): when the chart was linked before the step and the undo puts back layers the server would otherwise unlink it for, or the step's link still stands because another writer put it back, the undo writes the link it had, unless a field inside the chart that a redraw would not keep now differs from before the step. The server then has nothing to complete. A chart that was unlinked before the step stays unlinked. The model fails when the undo writes the link back only while it is the link's last writer, as main did.
 
+The server takes no write to a deleted chart, so an undo cannot put its link back. While a linked chart is deleted, an undo of its data change leaves the layers inside it too (`onStandingLayers` in `packages/doom/src/history/standing-layers.ts`), and the chart comes back with labels that match its data. `Drawn` fails when the undo puts those layers back, as main did.
+
 Leaves out: the other tab undoing its unlink after the person's undo, redo, and a tab that has not caught up (`undo-link`).

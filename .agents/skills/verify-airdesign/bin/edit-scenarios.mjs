@@ -297,6 +297,20 @@ export const scenarios = [
     expect: [{ linked: true }],
   },
   {
+    name: "a block's data change undone while another tab has it deleted, then the delete undone",
+    steps: [
+      ["a", "paste"],
+      ["a", "redraw"],
+      ["b", "catchUp"],
+      ["b", "deleteBlock"],
+      ["a", "catchUp"],
+      ["a", "undo"],
+      ["b", "undo"],
+      ["a", "catchUp"],
+    ],
+    expect: [{ linked: true }, { drawn: true, onHeadTab: true }],
+  },
+  {
     name: "an agent resizes the whole of a block placed with no box",
     steps: [
       ["a", "paste"],

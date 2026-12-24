@@ -128,3 +128,30 @@ it("lets a run's undo leave a block unlinked when someone renamed a layer in it 
   expect(runUnrestored(run, stays, log, gone, gone)?.detail).toContain(`${frame}/origin`)
   expect(runUnrestored(run, stays, log, gone, gone, linked)).toBeUndefined()
 })
+
+it("lets a run's undo leave the layers of a deleted chart only when the run changed that chart's data", () => {
+  const before = { block: "kpi", props: { value: "42" } }
+  const linked = landed(first, "place", [
+    { node: frame, prop: "origin", value: before },
+    { node: card, prop: "parent", value: under(frame) },
+  ])
+  const recolour = { node: card, prop: "fills" as const, value: red }
+  const redraw = [{ node: frame, prop: "origin" as const, value: { block: "kpi", props: { value: "57" } } }, recolour]
+  const stays = { kept: [], left: [], waiting: [] }
+  const missedAfter = (writes: doom.Write[], kept: doom.NodeId[] = []) => {
+    const after = landed(linked, "run", writes)
+    const gone = landed(after, "b", [{ node: frame, prop: "parent", value: null }], "b")
+    const edit = { once: "run", author: { kind: "agent", id: "aira", run: "run1" }, rev: after.rev, writes } as const
+    const deletion = {
+      once: "b",
+      author: { kind: "person", id: "b" },
+      rev: gone.rev,
+      writes: [{ node: frame, prop: "parent", value: null }],
+    } as const satisfies doom.Landed
+    const run = [{ ...edit, replaced: doom.replacedBy(linked, edit) }]
+    return runUnrestored(run, { ...stays, kept }, [deletion], gone, gone, linked)
+  }
+  expect(missedAfter(redraw)).toBeUndefined()
+  expect(missedAfter(redraw, [card])?.detail).toBe(`${card} named as staying is in a deleted chart nobody else changed`)
+  expect(missedAfter([recolour])?.detail).toContain(`${card}/fills not put back`)
+})

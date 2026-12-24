@@ -148,7 +148,7 @@ function settle(
     for (const was of edit.replaced)
       if (was.key === "parent" && !measuredIn.has(was.node))
         measuredIn.set(was.node, (was.value as { readonly id: NodeId } | null)?.id ?? null)
-  const step = started === undefined ? undefined : { before: started, writes: edits.flatMap((edit) => edit.writes) }
+  const step = { before: started, writes: edits.flatMap((edit) => edit.writes) }
   const standing = onStandingLayers(
     now,
     writes,
@@ -165,6 +165,7 @@ function settle(
     .filter((each) => each.prop === "parent" && each.value === null && !standing.includes(each))
     .map((each) => each.node)
   const unshown = unshownOf(now, standing, [...left, ...back])
+  const offDeck = unshownOf(now, standing, standsOn)
   const inserted = new Set(
     edits.flatMap(({ replaced }) =>
       replaced.flatMap(({ node, key, rev }) => (key === "parent" && rev === null ? [node] : [])),
@@ -175,7 +176,7 @@ function settle(
       now,
       keepInsertedRoots(now, standing, (node) => inserted.has(node)),
     ),
-    kept: [...new Set([...roots, ...standsOn])],
+    kept: [...new Set([...roots, ...standsOn.filter((node) => !offDeck.has(node))])],
     left: left.filter((node) => !unshown.has(node)),
     waiting: [...left, ...back].filter((node) => unshown.get(node) === true),
   }

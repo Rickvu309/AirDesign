@@ -1212,6 +1212,27 @@
           849421
         ]
       }
+    },
+    {
+      "id": "run-undo-over-a-deleted-chart-prints-old-number",
+      "rule": "numbers-follow-data",
+      "kind": "drawn",
+      "field": "text",
+      "says": "A person presses undo on an agent's run that changed a chart's data, deletes the chart before that undo is worked out, then undoes the delete: the chart came back with the run's data and the labels from before it, so it printed 337 for 120. Fixed for AIR-121: while a chart is deleted, an undo of its data change leaves the layers inside it too.",
+      "trace": {
+        "mix": "blocks",
+        "steps": 75,
+        "actors": ["a", "b", "agent"],
+        "draws": [
+          0, 0, 901219, 0, 0, 663301, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 847724, 588874, 0, 560734, 987212, 0, 0, 0,
+          941037, 115798, 0, 891475, 140959, 0, 148167, 122098, 59195, 601339, 240201, 0, 814094, 0, 0, 0, 0, 489961,
+          688425, 0, 0, 0, 0, 0, 148433, 351753, 0, 798088, 233668, 425371, 0, 319, 263363, 302601, 291547, 0, 0, 0, 0,
+          0, 0, 0, 863476, 0, 0, 0, 0, 0, 401997, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 228160, 0, 876754, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32978, 965368, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 409979, 514537,
+          453175, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 484649, 517667
+        ]
+      }
     }
   ]
 }

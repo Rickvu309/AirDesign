@@ -12,12 +12,12 @@ import {
   shownDiff,
   skippedMoves,
   strayChange,
-  unbound,
   unrestored,
   type Landing,
   type Made,
   type Tracked,
 } from "./rules.js"
+import { unbound } from "./bindings-kept.js"
 
 const first = doom.applyEdit(doom.emptyDoom, { ...start, rev: doom.rev(1) })
 if (doom.isRefusal(first)) throw new Error("the start deck was refused")

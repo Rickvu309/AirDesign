@@ -28,6 +28,7 @@ const parts = {
   device: "packages/live/src/device.ts",
   fixtures: "packages/live/src/browser-fixtures.ts",
   blocks: "tests/storm/blocks.ts",
+  numbers: "tests/storm/numbers-follow.ts",
   deck: "tests/storm/deck.ts",
 }
 

@@ -14,6 +14,9 @@ const movesIn = (writes: readonly Write[]) =>
     ),
   )
 
+const writing = (writes: readonly Write[], prop: Write["prop"]) =>
+  new Set(writes.flatMap((each) => (each.prop === prop ? [each.node] : [])))
+
 function shows(now: Doom, node: NodeId): boolean {
   let parent = parentOf(now.nodes.get(node))
   for (let hops = 0; parent != null && hops <= now.nodes.size; hops += 1) parent = parentOf(now.nodes.get(parent.id))
@@ -57,7 +60,7 @@ export function heldFrames(
   lands: ReadonlySet<NodeId>,
   since: Rev,
 ): ReadonlySet<NodeId> {
-  const written = new Set(writes.flatMap((each) => (each.prop === "parent" ? [each.node] : [])))
+  const written = writing(writes, "parent")
   const stays = (node: NodeId) =>
     written.has(node) ? moves.has(node) && !lands.has(node) : (now.revs.get(node)?.get("parent") ?? 0) > since
   const under = (frame: NodeId) => [
@@ -80,7 +83,7 @@ export function heldFrames(
   )
 }
 
-type Step = { readonly before: LayerPositions | Doom; readonly writes: readonly Write[] }
+type Step = { readonly before?: LayerPositions | Doom | undefined; readonly writes: readonly Write[] }
 
 export type LayerPositions = {
   readonly parent: (node: NodeId) => NodeId | undefined
@@ -120,7 +123,7 @@ function turnsLeftInPlace(
   step: Step | undefined,
 ): (node: NodeId) => number {
   const here = framesIn(now)
-  if (step === undefined) return here.rotation
+  if (step?.before === undefined) return here.rotation
   const most = now.nodes.size + step.writes.length
   const before = "nodes" in step.before ? framesIn(step.before) : step.before
   const left = framesAfter(step.writes, before)
@@ -177,12 +180,27 @@ export function onStandingLayers(
   step?: Step,
 ): readonly Write[] {
   const moves = movesIn(writes)
-  const wroteParent = new Set(writes.flatMap((each) => (each.prop === "parent" ? [each.node] : [])))
+  const wroteParent = writing(writes, "parent")
   const lands = landingMoves(now, moves)
   const held = heldFrames(now, writes, moves, lands, since)
   const placed = (node: NodeId) =>
     !lands.has(node) && (moves.has(node) || (!wroteParent.has(node) && strayedFrom(now, node, measuredIn, since)))
+  const wrote = step?.writes ?? writes
+  const wroteData = writing(wrote, "origin")
+  const made = writing(wrote, "type")
+  const inDeletedData = (node: NodeId): boolean => {
+    let at = node
+    for (let hops = 0; hops <= now.nodes.size; hops += 1) {
+      const layer = now.nodes.get(at)
+      const over = lands.has(at) ? moves.get(at) : parentOf(layer)?.id
+      if (over === undefined)
+        return wroteData.has(at) && !made.has(at) && parentOf(layer) === null && propOf(layer, "origin") !== undefined
+      at = over
+    }
+    return false
+  }
   const standing = writes.filter((each) => {
+    if (inDeletedData(each.node)) return false
     if (each.prop === "parent") return each.value === null ? !held.has(each.node) : lands.has(each.node)
     return lands.has(each.node) || parentOf(now.nodes.get(each.node)) !== null
   })
