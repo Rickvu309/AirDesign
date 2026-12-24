@@ -2,15 +2,7 @@ import type { AdminBar, AdminOverview } from "@airdesign/catalog"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useRef, useState, type KeyboardEvent } from "react"
 import { Button } from "@/components/ui/button"
-import {
-  adminBarName,
-  adminBarPeople,
-  adminCopy,
-  adminDate,
-  adminFunnelNote,
-  adminShare,
-  adminUndated,
-} from "@/copy/admin-copy"
+import { adminBarName, adminBarPeople, adminCopy, adminDate, adminShare, adminUndated } from "@/copy/admin-copy"
 import { cn } from "@/lib/class-names"
 import { adminText, type AdminNavigate } from "./admin-nav"
 import { AdminQuiet, PeopleNamed } from "./admin-parts"
@@ -185,12 +177,13 @@ export function Funnel({ funnel }: { funnel: AdminOverview["funnel"] }) {
           </div>
         </div>
       ))}
-      <p className={adminText.dense}>
-        {funnel.signedUp === 0
-          ? adminCopy.nobodyNew
-          : adminFunnelNote(funnel.signedUp, funnel.madeDeck, funnel.connected)}
-        {funnel.undated === 0 ? null : ` ${adminUndated(funnel.undated)}`}
-      </p>
+      {funnel.signedUp > 0 && funnel.undated === 0 ? null : (
+        <p className={adminText.dense}>
+          {[funnel.signedUp === 0 ? adminCopy.nobodyNew : "", funnel.undated === 0 ? "" : adminUndated(funnel.undated)]
+            .filter(Boolean)
+            .join(" ")}
+        </p>
+      )}
     </div>
   )
 }

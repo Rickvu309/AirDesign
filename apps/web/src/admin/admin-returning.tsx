@@ -108,7 +108,7 @@ export function ReturningGrid({ returning, navigate }: { returning: AdminReturni
                 <tr className={adminText.dense}>
                   <th
                     scope="col"
-                    className="sticky start-0 z-1 bg-background pe-3 text-start font-normal whitespace-nowrap"
+                    className="sticky start-0 z-1 bg-background pe-3 pb-1 text-start font-normal whitespace-nowrap"
                   >
                     {adminCopy.signedUpIn}
                   </th>

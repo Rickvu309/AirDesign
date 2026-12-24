@@ -125,7 +125,9 @@ function Refusals({ refusals }: { refusals: AdminAgentUse["refusals"] }) {
           {shown.map((each) => (
             <li key={each.code} className={adminRow}>
               <div className="min-w-0">
-                <div className={cn(adminText.body, "line-clamp-2")}>{each.words}</div>
+                <div className={cn(adminText.body, "line-clamp-2 min-[1440px]:line-clamp-1")} title={each.words}>
+                  {each.words}
+                </div>
                 <div className={cn(adminText.dense, "mt-1 flex items-center gap-x-2")}>
                   <code className="shrink-0 whitespace-nowrap rounded-[var(--shape-swatch)] bg-muted px-1 font-mono text-[length:var(--type-caption)] text-foreground">
                     {each.code}
@@ -256,7 +258,7 @@ export function AdminAgentsView({
         <AdminHideTeam hideTeam={hideTeam} hidden={hidden} onHideTeam={onHideTeam} />
       </AdminHeader>
       <Totals connected={connected.total} source={source} days={days} />
-      <div className="grid grid-cols-2 items-start gap-3 max-lg:grid-cols-1">
+      <div className="grid grid-cols-2 gap-3 max-lg:grid-cols-1">
         <AdminServicePanel title={adminAgentsCopy.callsTitle} name="posthog" service={service} height="min-h-76">
           {(live) => (
             <UseTable label={adminAgentsCopy.agent} rows={live.agents} name={(row) => row.agent}>
@@ -264,7 +266,7 @@ export function AdminAgentsView({
             </UseTable>
           )}
         </AdminServicePanel>
-        <AdminPanel title={adminAgentsCopy.connected} tag={adminCopy.database}>
+        <AdminPanel title={adminAgentsCopy.connected}>
           <Connected
             connected={connected}
             waiting={source.state === "waiting"}
@@ -273,10 +275,20 @@ export function AdminAgentsView({
         </AdminPanel>
         {asked ? (
           <>
-            <AdminServicePanel title={adminAgentsCopy.refusalsTitle} name="posthog" service={service} height="min-h-96">
+            <AdminServicePanel
+              title={adminAgentsCopy.refusalsTitle}
+              name="posthog"
+              service={service}
+              height="min-h-72 max-[1439px]:min-h-96"
+            >
               {(live) => <Refusals refusals={live.refusals} />}
             </AdminServicePanel>
-            <AdminServicePanel title={adminAgentsCopy.toolsTitle} name="posthog" service={service} height="min-h-96">
+            <AdminServicePanel
+              title={adminAgentsCopy.toolsTitle}
+              name="posthog"
+              service={service}
+              height="min-h-72 max-[1439px]:min-h-96"
+            >
               {(live) => (
                 <UseTable label={adminAgentsCopy.tool} rows={live.tools} name={(row) => row.tool}>
                   {(row) => <AdminTag>{row.tool}</AdminTag>}

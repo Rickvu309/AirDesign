@@ -1,38 +1,8 @@
 import { adminStages } from "@airdesign/catalog"
-import type { ReactNode } from "react"
-import { Button } from "@/components/ui/button"
 import { adminCopy, adminCopyEmails } from "@/copy/admin-copy"
 import { peopleColumns } from "./admin-people-columns"
 import { sortedBy, type PeopleAsk, type PeopleList } from "./admin-people-list"
-import { AdminCopy } from "./admin-parts"
-
-function Choice({
-  look,
-  pressed,
-  count,
-  onPress,
-  children,
-}: {
-  look: "panel-tab" | "chip"
-  pressed: boolean
-  count: number
-  onPress: () => void
-  children: ReactNode
-}) {
-  return (
-    <Button
-      type="button"
-      variant={look}
-      size={look === "chip" ? "chip" : "sm"}
-      className="gap-1.5 max-md:h-9"
-      aria-pressed={pressed}
-      onClick={onPress}
-    >
-      {children}
-      <span className="font-normal tabular-nums opacity-70">{count}</span>
-    </Button>
-  )
-}
+import { AdminChoice, AdminChoices, AdminCopy } from "./admin-parts"
 
 export function PeopleFilters({
   ask,
@@ -46,37 +16,41 @@ export function PeopleFilters({
   const { counts, shown } = list
   return (
     <div className="mb-3 flex flex-wrap items-center gap-2">
-      <div
-        role="group"
-        aria-label={adminCopy.stage}
-        className="flex flex-wrap items-center gap-0.5 rounded-lg bg-line/60 p-0.5"
-      >
-        <Choice
-          look="panel-tab"
+      <AdminChoices label={adminCopy.stage}>
+        <AdminChoice
           pressed={ask.stage === undefined}
           count={counts.all}
           onPress={() => onAsk({ ...ask, stage: undefined })}
         >
           {adminCopy.everyone}
-        </Choice>
+        </AdminChoice>
         {adminStages.map((stage) => (
-          <Choice
+          <AdminChoice
             key={stage}
-            look="panel-tab"
             pressed={ask.stage === stage}
             count={counts[stage]}
             onPress={() => onAsk({ ...ask, stage })}
           >
             {adminCopy.stages[stage]}
-          </Choice>
+          </AdminChoice>
         ))}
-      </div>
-      <Choice look="chip" pressed={ask.aira} count={counts.aira} onPress={() => onAsk({ ...ask, aira: !ask.aira })}>
+      </AdminChoices>
+      <AdminChoice
+        look="chip"
+        pressed={ask.aira}
+        count={counts.aira}
+        onPress={() => onAsk({ ...ask, aira: !ask.aira })}
+      >
         {adminCopy.usesAira}
-      </Choice>
-      <Choice look="chip" pressed={ask.agent} count={counts.agent} onPress={() => onAsk({ ...ask, agent: !ask.agent })}>
+      </AdminChoice>
+      <AdminChoice
+        look="chip"
+        pressed={ask.agent}
+        count={counts.agent}
+        onPress={() => onAsk({ ...ask, agent: !ask.agent })}
+      >
         {adminCopy.hasAgent}
-      </Choice>
+      </AdminChoice>
       <div className="ms-auto flex items-center gap-2 max-md:ms-0 max-md:w-full max-md:justify-between">
         <div className="md:hidden">
           <select

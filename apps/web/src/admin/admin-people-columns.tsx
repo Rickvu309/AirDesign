@@ -14,16 +14,30 @@ const stageDots: Record<AdminStage, string> = {
 
 export function StageMark({ stage }: { stage: AdminStage }) {
   return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+    <span className="flex items-center gap-1.5 whitespace-nowrap">
       <span aria-hidden="true" className={cn("size-1.5 shrink-0 rounded-full", stageDots[stage])} />
       {adminCopy.stages[stage]}
     </span>
   )
 }
 
+function Muted({ title, children }: { title?: string; children: ReactNode }) {
+  return (
+    <span title={title} className="text-muted-foreground">
+      {children}
+    </span>
+  )
+}
+
+const none = <Muted>{adminCopy.none}</Muted>
+
+function counted(count: number) {
+  return count === 0 ? <Muted>0</Muted> : count
+}
+
 function Agents({ agents }: { agents: readonly string[] }) {
   const [first, ...rest] = agents
-  if (first === undefined) return adminCopy.none
+  if (first === undefined) return none
   return (
     <span className="flex items-center gap-1" title={agents.join(", ")}>
       <span className="min-w-0 truncate">
@@ -56,13 +70,13 @@ export const peopleColumns: readonly PeopleColumn[] = [
     label: adminCopy.signedUp,
     width: "md:w-26",
     show: ({ signedUp }) =>
-      signedUp === null ? <span title={adminCopy.beforeDates}>{adminCopy.none}</span> : adminDay(signedUp),
+      signedUp === null ? <Muted title={adminCopy.beforeDates}>{adminCopy.none}</Muted> : adminDay(signedUp),
   },
   {
     sort: "last-active",
     label: adminCopy.lastActive,
     width: "md:w-30",
-    show: ({ lastActive }) => (lastActive === null ? adminCopy.none : adminWhen(lastActive)),
+    show: ({ lastActive }) => (lastActive === null ? none : adminWhen(lastActive)),
   },
   {
     sort: "active-days",
@@ -70,22 +84,22 @@ export const peopleColumns: readonly PeopleColumn[] = [
     means: adminCopy.activeDaysMean,
     width: "md:w-27",
     number: true,
-    show: (person) => person.activeDays,
+    show: (person) => counted(person.activeDays),
   },
-  { sort: "decks", label: adminCopy.decks, width: "md:w-20", number: true, show: (person) => person.decks },
+  { sort: "decks", label: adminCopy.decks, width: "md:w-19", number: true, show: (person) => counted(person.decks) },
   {
     sort: "aira-turns",
     label: adminCopy.airaTurns,
     width: "md:w-26",
     number: true,
-    show: (person) => person.airaTurns,
+    show: (person) => counted(person.airaTurns),
   },
   {
     sort: "aira-cost",
     label: adminCopy.airaCost,
     width: "md:w-26",
     number: true,
-    show: ({ airaCost }) => (airaCost === 0 ? adminCopy.none : adminMoney(airaCost)),
+    show: ({ airaCost }) => (airaCost === 0 ? none : adminMoney(airaCost)),
   },
   {
     sort: "agents",

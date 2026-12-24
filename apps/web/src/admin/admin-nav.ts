@@ -58,4 +58,4 @@ export const adminText = {
 } as const
 
 export const adminRow =
-  "flex items-start justify-between gap-4 py-2.5 shadow-[inset_0_-1px_0_0_var(--line)] last:shadow-none"
+  "flex items-start justify-between gap-4 py-2.5 shadow-[inset_0_-1px_0_0_var(--line)] first:pt-0 last:pb-0 last:shadow-none"

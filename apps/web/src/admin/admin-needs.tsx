@@ -78,7 +78,7 @@ export function NeedsYou({ needsYou, navigate }: { needsYou: AdminOverview["need
     <AdminPanel
       title={adminCopy.needsYou}
       count={needsYou.total === 0 ? undefined : String(needsYou.total)}
-      tag={adminCopy.database}
+
       className="mb-3"
     >
       {people.length === 0 ? (

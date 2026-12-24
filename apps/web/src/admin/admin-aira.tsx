@@ -186,15 +186,15 @@ export function AdminAiraView({
           }
         />
       </div>
-      <AdminPanel title={adminAiraCopy.perDay} tag={adminCopy.database} className="mt-3">
+      <AdminPanel title={adminAiraCopy.perDay} className="mt-3">
         {quiet ? <AdminQuiet>{adminAiraCopy.noTurns}</AdminQuiet> : <AiraCostChart data={data} />}
       </AdminPanel>
       {quiet ? null : (
-        <div className="mt-3 grid grid-cols-[3fr_2fr] items-start gap-3 max-xl:grid-cols-1">
-          <AdminPanel title={adminAiraCopy.byModel} tag={adminCopy.database}>
+        <div className="mt-3 grid grid-cols-[3fr_2fr] gap-3 max-xl:grid-cols-1">
+          <AdminPanel title={adminAiraCopy.byModel}>
             <Models data={data} />
           </AdminPanel>
-          <AdminPanel title={adminAiraCopy.costMost} tag={adminCopy.database}>
+          <AdminPanel title={adminAiraCopy.costMost}>
             {data.costliest.length === 0 ? (
               <AdminQuiet>{adminAiraCopy.noFinished}</AdminQuiet>
             ) : (

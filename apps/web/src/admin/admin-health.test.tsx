@@ -13,7 +13,7 @@ it("says AirDesign is working, what runs and since when", async () => {
   await show(load, "/admin/health")
   expect(window.document.querySelector("[role=status]")?.textContent).toBe("AirDesign is working")
   expect(text()).toContain("3e75676")
-  expect(text()).toContain("Intercom isn't connected")
+  expect(text()).toContain("Intercom isn’t connected")
   expect(asked.filter((each) => each.startsWith("health"))).toHaveLength(6)
 })
 
@@ -23,7 +23,7 @@ it("counts what needs a look and says why each service failed", async () => {
   expect(text()).toContain("the deploy of 9c1f0a2 failed after it")
   expect(text()).toContain("PostHog refused the key in POSTHOG_READ_KEY. It last worked on")
   expect(text()).toContain("Intercom is limiting how often AirDesign asks.")
-  expect(text()).toContain("Linear sent an answer AirDesign can't read. Check its settings. It hasn't worked since")
+  expect(text()).toContain("Linear sent an answer AirDesign can’t read. Check its settings. It hasn’t worked since")
   const marked = [...window.document.querySelectorAll("[data-service=sentry] li")].map((row) =>
     row.textContent?.includes("new since this deploy"),
   )
@@ -33,7 +33,7 @@ it("counts what needs a look and says why each service failed", async () => {
 it("does not call AirDesign working when no service is connected", async () => {
   await show(shownHealth(sampleHealthServicesOff).load, "/admin/health")
   expect(window.document.querySelector("[role=status]")?.textContent).toBe(
-    "Nothing wrong found, but some checks couldn't run",
+    "Nothing wrong found, but some checks couldn’t run",
   )
 })
 
@@ -64,7 +64,7 @@ it.each([
 ])("does not call AirDesign working when %s", async (_, services) => {
   await show(shownHealth(services).load, "/admin/health")
   expect(window.document.querySelector("[role=status]")?.textContent).toBe(
-    "Nothing wrong found, but some checks couldn't run",
+    "Nothing wrong found, but some checks couldn’t run",
   )
 })
 
@@ -73,9 +73,9 @@ it("says when AirDesign's own database can't be read, and asks it again", async 
   const { load } = shownHealth()
   const overview = async (hideTeam: boolean) => (failing ? undefined : load.overview(hideTeam, 7))
   await show({ ...load, overview }, "/admin/health")
-  expect(text()).toContain("Couldn't read AirDesign's database")
+  expect(text()).toContain("Couldn’t read AirDesign’s database")
   expect(text()).not.toContain("AirDesign is working")
-  expect(window.document.querySelector("[data-source-state]")?.textContent).toBe("Databasecouldn't check")
+  expect(window.document.querySelector("[data-source-state]")?.textContent).toBe("Databasecouldn’t check")
   failing = false
   await act(async () => click(button("Try again")))
   expect(text()).toContain("AirDesign is working")
@@ -83,7 +83,7 @@ it("says when AirDesign's own database can't be read, and asks it again", async 
 
 it.each([
   ["slow", "Sentry took too long to answer."],
-  ["down", "Sentry isn't answering."],
+  ["down", "Sentry isn’t answering."],
 ] as const)("says so when a service is %s, and keeps the keyboard's place on Try again", async (reason, words) => {
   const sentry = { source: { state: "unreachable", reason, worked: null } as const, again: () => undefined }
   await show(shownHealth({ ...sampleHealthServices, sentry }).load, "/admin/health")

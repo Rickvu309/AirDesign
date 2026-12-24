@@ -34,7 +34,8 @@ import { AdminServicePanel, type IssueLinks, type OverviewServices } from "./adm
 
 type Feedback = AdminOverview["feedback"]
 
-const shownRows = 5
+const shownErrors = 3
+const shownConversations = 5
 
 function IssueList({ data, rows }: { data: AdminSentryIssues; rows: number }) {
   if (data.issues.length === 0) return <AdminQuiet>{adminCopy.noErrors}</AdminQuiet>
@@ -84,7 +85,11 @@ function FeedbackList({
           <div className="min-w-0">
             <p
               dir="auto"
-              className={cn(adminText.body, "whitespace-pre-line [overflow-wrap:anywhere]", clamped && "line-clamp-3")}
+              className={cn(
+                adminText.body,
+                "[overflow-wrap:anywhere]",
+                clamped ? "line-clamp-3" : "whitespace-pre-line",
+              )}
             >
               {item.words}
             </p>
@@ -199,18 +204,18 @@ export function AdminOverviewView({
         <Figures data={data} />
         <SiteVisits service={services.visits} days={days} />
         <div className="mt-3 grid grid-cols-[3fr_2fr] gap-3 max-lg:grid-cols-1">
-          <AdminPanel title={adminBarsTitle(data.bars.length === data.period.days)} tag={adminCopy.database}>
+          <AdminPanel title={adminBarsTitle(data.bars.length === data.period.days)}>
             <PeriodChart key={data.bars[0]?.from} bars={data.bars} navigate={navigate} />
           </AdminPanel>
-          <AdminPanel title={adminCopy.funnelTitle} tag={adminCopy.database}>
+          <AdminPanel title={adminCopy.funnelTitle}>
             <Funnel funnel={data.funnel} />
           </AdminPanel>
         </div>
         <div className="mt-3 grid grid-cols-[3fr_2fr] gap-3 max-xl:grid-cols-1">
-          <AdminPanel title={adminCopy.whoComesBack} tag={adminCopy.database}>
+          <AdminPanel title={adminCopy.whoComesBack}>
             <ReturningGrid key={String(data.hideTeam)} returning={data.returning} navigate={navigate} />
           </AdminPanel>
-          <AdminPanel title={adminCopy.agentSplit} tag={adminCopy.database}>
+          <AdminPanel title={adminCopy.agentSplit}>
             <ReturnedByAgent agentSplit={data.returning.agentSplit} />
           </AdminPanel>
         </div>
@@ -221,9 +226,9 @@ export function AdminOverviewView({
           name="sentry"
           service={services.sentry}
           count={(issues) => String(issues.unresolved)}
-          height="min-h-80"
+          height="min-h-42 lg:max-xl:min-h-51"
         >
-          {(issues) => <IssueList data={issues} rows={shownRows} />}
+          {(issues) => <IssueList data={issues} rows={shownErrors} />}
         </AdminServicePanel>
         <AdminServicePanel title={adminCopy.product} name="posthog" service={services.posthog} height="min-h-44">
           {(product) => (
@@ -287,12 +292,12 @@ export function AdminOverviewView({
         <AdminPanel
           title={adminCopy.feedback}
           count={data.openFeedback === 0 ? undefined : adminOpenCount(data.openFeedback)}
-          tag={adminCopy.database}
+
           action={
             <a
               href={adminPaths.feedback}
               onClick={followLink(navigate)}
-              className="text-[length:var(--type-dense)] leading-ui-tight text-tint-text hover:underline"
+              className="text-[length:var(--type-dense)] leading-ui-tight whitespace-nowrap text-tint-text hover:underline"
             >
               {adminFeedbackCopy.seeAll}
             </a>
@@ -307,7 +312,7 @@ export function AdminOverviewView({
           count={(conversations) => adminOpenCount(conversations.open)}
           height="min-h-52"
         >
-          {(conversations) => <ConversationList data={conversations} rows={shownRows} />}
+          {(conversations) => <ConversationList data={conversations} rows={shownConversations} />}
         </AdminServicePanel>
       </div>
     </>

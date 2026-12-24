@@ -56,7 +56,7 @@ it("keeps the count when PostHog cannot be reached, and asks again on Try again"
   let asks = 0
   await show({ ...load, storageSignals: async () => void (asks += 1) }, path)
   expect(text()).toContain("349 MB")
-  expect(text()).toContain("AirDesign couldn't check PostHog")
+  expect(text()).toContain("AirDesign couldn’t check PostHog")
   expect(text()).toContain("Couldn’t read this from PostHog")
   await act(async () => click(button("Try again")))
   expect(asks).toBe(2)

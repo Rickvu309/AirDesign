@@ -197,7 +197,7 @@ export function AdminStorageView({
         />
       </div>
       <div className="mt-3 grid grid-cols-2 gap-3 max-lg:grid-cols-1">
-        <AdminPanel title={adminCopy.databaseParts} tag={adminCopy.database}>
+        <AdminPanel title={adminCopy.databaseParts}>
           <Bars bars={tableBars(data)} />
         </AdminPanel>
         <div className="flex min-w-0 flex-col gap-3">
@@ -210,7 +210,7 @@ export function AdminStorageView({
               )
             }
           </AdminServicePanel>
-          <AdminPanel title={adminCopy.insideStorage} tag={adminCopy.database} className="flex-1">
+          <AdminPanel title={adminCopy.insideStorage} className="flex-1">
             <ul>
               <Held title={adminCopy.pastUndo} note={adminCopy.pastUndoNote} bytes={history.past.bytes} />
               <Held title={adminCopy.picturesInEdits} note={adminCopy.picturesNote} bytes={pictures.history.bytes} />
@@ -225,7 +225,7 @@ export function AdminStorageView({
         </div>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-3 max-lg:grid-cols-1">
-        <AdminPanel title={adminCopy.mostStored} tag={adminCopy.database}>
+        <AdminPanel title={adminCopy.mostStored}>
           {data.people.length === 0 ? (
             <AdminQuiet>{adminCopy.nothingStored}</AdminQuiet>
           ) : (

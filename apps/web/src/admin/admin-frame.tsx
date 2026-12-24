@@ -1,6 +1,6 @@
 import { adminPaths, adminSources, type AdminPeople } from "@airdesign/catalog"
 import { Activity, Bot, HardDrive, History, Hourglass, LayoutGrid, MessageSquare, Sparkles, Users } from "lucide-react"
-import { useRef, type ReactNode } from "react"
+import { useLayoutEffect, useRef, type ReactNode } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { adminAiraCopy } from "@/copy/admin-aira-copy"
 import { adminCopy } from "@/copy/admin-copy"
@@ -38,6 +38,14 @@ export function AdminFrame({
 }) {
   const follow = followLink(navigate)
   const main = useRef<HTMLElement>(null)
+  const menu = useRef<HTMLElement>(null)
+  useLayoutEffect(() => {
+    const row = menu.current
+    const here = row?.querySelector("[aria-current]")?.getBoundingClientRect()
+    if (row === null || here === undefined) return
+    const { left, width } = row.getBoundingClientRect()
+    row.scrollLeft += here.left - left - (width - here.width) / 2
+  }, [active])
   const sources = [
     { name: adminCopy.database, state: database, words: adminHealthCopy.states[database] },
     ...adminSources.map((name) => {
@@ -71,7 +79,11 @@ export function AdminFrame({
           <span className={cn("text-[length:var(--type-dense)] text-muted-foreground")}>{adminCopy.admin}</span>
         </div>
         <AdminJump pages={nav} find={findPeople} navigate={navigate} landing={main} />
-        <nav className="mt-3 flex flex-col gap-0.5" aria-label={adminCopy.admin}>
+        <nav
+          ref={menu}
+          className="mt-3 flex flex-col gap-0.5 max-md:-mx-3 max-md:mt-2 max-md:-mb-1 max-md:flex-row max-md:overflow-x-auto max-md:px-3 max-md:py-1 max-md:[scrollbar-width:none]"
+          aria-label={adminCopy.admin}
+        >
           {nav.map((item) => (
             <a
               key={item.id}
@@ -79,7 +91,7 @@ export function AdminFrame({
               onClick={follow}
               aria-current={active === item.id ? "page" : undefined}
               className={cn(
-                "flex h-7 items-center gap-2 rounded-md px-2 text-[length:var(--type-dense)] leading-[var(--leading-body)]",
+                "flex h-7 shrink-0 items-center gap-2 rounded-md px-2 max-md:h-9 text-[length:var(--type-dense)] leading-[var(--leading-body)]",
                 active === item.id ? "bg-line font-medium text-foreground" : "text-quiet hover:bg-black/4",
               )}
             >
@@ -89,10 +101,10 @@ export function AdminFrame({
             </a>
           ))}
         </nav>
-        <h2 className="mt-6 px-2 text-[length:var(--type-caption)] leading-[var(--leading-body)] font-medium text-muted-foreground">
+        <h2 className="mt-6 px-2 max-md:hidden text-[length:var(--type-caption)] leading-[var(--leading-body)] font-medium text-muted-foreground">
           {adminCopy.sources}
         </h2>
-        <ul className="mt-1 flex flex-col">
+        <ul className="mt-1 flex flex-col max-md:hidden">
           {sources.map((source) => (
             <li
               key={source.name}
@@ -103,7 +115,11 @@ export function AdminFrame({
               <span className={cn("flex-1", source.state === "live" ? "text-foreground" : "text-quiet")}>
                 {source.name}
               </span>
-              <span className="text-[length:var(--type-caption)] text-faint">{source.words}</span>
+              <span
+                className={cn("text-[length:var(--type-caption)] text-faint", source.state === "live" && "sr-only")}
+              >
+                {source.words}
+              </span>
             </li>
           ))}
         </ul>

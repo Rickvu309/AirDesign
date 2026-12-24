@@ -36,7 +36,7 @@ it("asks one failed service again from its own panel", async () => {
     return name === "sentry" && failing ? undefined : answer
   }
   await show({ ...load, service })
-  expect(panel("sentry")?.textContent).toContain("AirDesign couldn't check Sentry.")
+  expect(panel("sentry")?.textContent).toContain("AirDesign couldn’t check Sentry.")
   expect(panel("github")?.textContent).toContain("Last deploy")
   const before = asked.length
   failing = false
@@ -56,7 +56,7 @@ it("never shows PostHog's numbers for the other setting of the team switch", asy
   expect(panel("posthog")?.querySelector("[aria-busy]")).not.toBeNull()
   expect(panel("posthog")?.textContent).not.toContain("412")
   await act(async () => answer(undefined))
-  expect(panel("posthog")?.textContent).toContain("AirDesign couldn't check PostHog.")
+  expect(panel("posthog")?.textContent).toContain("AirDesign couldn’t check PostHog.")
 })
 
 it("offers Try again when the overview fails for someone already let in", async () => {

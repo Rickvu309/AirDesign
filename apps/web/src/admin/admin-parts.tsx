@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react"
 import { useState, type ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
-import { adminCopy, adminHidden, adminMorePeople } from "@/copy/admin-copy"
+import { adminCopy, adminHidden, adminMorePeople, adminOpenIn } from "@/copy/admin-copy"
 import { cn } from "@/lib/class-names"
 import { adminText, displayName, followLink, personPath, type AdminNavigate } from "./admin-nav"
 
@@ -22,6 +22,7 @@ export function AdminCopy({ text, label, disabled = false }: { text: string; lab
       type="button"
       variant="outline"
       size="sm"
+      className="h-8 max-md:h-9"
       disabled={disabled}
       onClick={() =>
         void navigator.clipboard.writeText(text).then(
@@ -39,10 +40,19 @@ export function AdminCopy({ text, label, disabled = false }: { text: string; lab
   )
 }
 
-export function AdminLink({ href, children }: { href: string | undefined; children: ReactNode }) {
+export function AdminLink({
+  href,
+  label,
+  children,
+}: {
+  href: string | undefined
+  label?: string
+  children: ReactNode
+}) {
   return (
     <a
       href={href}
+      aria-label={label}
       target="_blank"
       rel="noreferrer"
       className="inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap text-[length:var(--type-dense)] leading-ui-tight text-tint-text hover:underline"
@@ -85,8 +95,13 @@ export function AdminPanel({
         </h2>
         {count === undefined ? null : <AdminTag>{count}</AdminTag>}
         <div className="ms-auto flex items-center gap-2">
-          {link === undefined ? null : <AdminLink href={link}>{adminCopy.open}</AdminLink>}
-          {tag === undefined ? null : <AdminTag>{tag}</AdminTag>}
+          {tag === undefined ? null : link === undefined ? (
+            <AdminTag>{tag}</AdminTag>
+          ) : (
+            <AdminLink href={link} label={adminOpenIn(tag)}>
+              {tag}
+            </AdminLink>
+          )}
           {action}
         </div>
       </header>
@@ -121,6 +136,42 @@ export function AdminTile({
   )
 }
 
+export function AdminChoice({
+  look = "panel-tab",
+  pressed,
+  count,
+  onPress,
+  children,
+}: {
+  look?: "panel-tab" | "chip"
+  pressed: boolean
+  count: number
+  onPress: () => void
+  children: ReactNode
+}) {
+  return (
+    <Button
+      type="button"
+      variant={look}
+      size={look === "chip" ? "chip" : "sm"}
+      className={cn("gap-1.5 max-md:h-9", look === "chip" && "h-8")}
+      aria-pressed={pressed}
+      onClick={onPress}
+    >
+      {children}
+      <span className="font-normal tabular-nums opacity-70">{count}</span>
+    </Button>
+  )
+}
+
+export function AdminChoices({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div role="group" aria-label={label} className="flex flex-wrap items-center gap-0.5 rounded-lg bg-line/60 p-0.5">
+      {children}
+    </div>
+  )
+}
+
 export function AdminHideTeam({
   hideTeam,
   hidden,
@@ -131,7 +182,7 @@ export function AdminHideTeam({
   onHideTeam: (next: boolean) => void
 }) {
   return (
-    <label className="flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-[var(--shape-card)] border border-line bg-background px-3 text-[length:var(--type-dense)] leading-ui-tight font-medium text-foreground">
+    <label className="flex h-9 shrink-0 cursor-pointer items-center gap-2 text-[length:var(--type-dense)] leading-ui-tight text-quiet">
       <Switch checked={hideTeam} onCheckedChange={(next) => onHideTeam(next)} />
       {adminHidden(hidden)}
     </label>
@@ -148,7 +199,7 @@ export function AdminHeader({ title, note, children }: { title: string; note?: s
         {note === undefined ? null : <p className={cn(adminText.dense, "mt-1")}>{note}</p>}
       </div>
       {children === undefined ? null : (
-        <div className="flex items-center gap-2 max-md:w-full max-lg:flex-wrap lg:shrink-0">{children}</div>
+        <div className="flex items-center gap-x-4 gap-y-2 max-md:w-full max-lg:flex-wrap lg:shrink-0">{children}</div>
       )}
     </header>
   )

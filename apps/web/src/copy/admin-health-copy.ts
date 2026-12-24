@@ -17,7 +17,7 @@ export const adminHealthCopy = {
     live: "live",
     off: "not connected",
     waiting: "checking",
-    unanswered: "couldn't check",
+    unanswered: "couldn’t check",
     refused: "key refused",
     slow: "too slow",
     limited: "rate limited",
@@ -26,12 +26,12 @@ export const adminHealthCopy = {
   },
   checking: "Checking…",
   good: "AirDesign is working",
-  partly: "Nothing wrong found, but some checks couldn't run",
+  partly: "Nothing wrong found, but some checks couldn’t run",
   look: "needs a look",
   running: "Running now",
   newErrors: "New errors",
   since: { deploy: "since this version went live", start: "since this server started" },
-  database: "Couldn't read AirDesign's database",
+  database: "Couldn’t read AirDesign’s database",
   longestToday: "Longest pause today",
   noPauses: "none reported yet",
   services: "Linked services",
@@ -48,7 +48,7 @@ export const adminHealthCopy = {
   deploys: "Deploys",
   noDeploy: "No deploys yet.",
   unknownDeploy: "GitHub has no finished deploy of this version.",
-  noVersion: "This server wasn't built from a commit, so its deploy can't be found.",
+  noVersion: "This server wasn’t built from a commit, so its deploy can’t be found.",
   unavailable: "n/a",
 } as const
 
@@ -70,18 +70,18 @@ export function adminFault(service: Service, reason: Reason): string {
     case "limited":
       return `${name} is limiting how often AirDesign asks. Try again in a few minutes.`
     case "unexpected":
-      return `${name} sent an answer AirDesign can't read. Check its settings.`
+      return `${name} sent an answer AirDesign can’t read. Check its settings.`
     case "down":
-      return `${name} isn't answering.`
+      return `${name} isn’t answering.`
   }
 }
 
 export function adminLastWorked(worked: string | null): string {
-  return worked === null ? "It hasn't worked since this server started." : `It last worked on ${adminWhen(worked)}.`
+  return worked === null ? "It hasn’t worked since this server started." : `It last worked on ${adminWhen(worked)}.`
 }
 
 export function adminUnanswered(service: Service): string {
-  return `AirDesign couldn't check ${adminHealthCopy.names[service]}. Try again.`
+  return `AirDesign couldn’t check ${adminHealthCopy.names[service]}. Try again.`
 }
 
 export function adminLook(count: number): string {
@@ -142,7 +142,7 @@ export function adminNotConnected(services: readonly Service[]): string {
   const names = services.map((service) => adminHealthCopy.names[service])
   const last = names.pop()
   if (last === undefined) return adminHealthCopy.allConnected
-  return names.length === 0 ? `${last} isn't connected` : `${names.join(", ")} and ${last} aren't connected`
+  return names.length === 0 ? `${last} isn’t connected` : `${names.join(", ")} and ${last} aren’t connected`
 }
 
 export function adminTryAgain(service: Service): string {
