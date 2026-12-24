@@ -118,11 +118,14 @@ it.each([
   { name: "a 4:3 deck", size: classicDeck, picture: 42, frame: undefined },
 ])("frames $name whole on its plan row, before and after its slide exists", ({ size, picture, frame }) => {
   const view = renderToStaticMarkup(
-    <AiraPlan
-      run={run}
-      slides={{ ...slides, size: () => size, paint: (_, width) => <i data-width={width} /> }}
-      onExpand={undefined}
-    />,
+    openedAs(
+      size.h < size.w ? "deck" : "page",
+      <AiraPlan
+        run={run}
+        slides={{ ...slides, size: () => size, paint: (_, width) => <i data-width={width} /> }}
+        onExpand={undefined}
+      />,
+    ),
   )
   expect(view.match(/data-width="[^"]*"/gu)).toEqual(Array(2).fill(`data-width="${String(picture)}"`))
   const frames = [...view.matchAll(/<span class="aira-plan-thumb[^"]*"(?: style="([^"]*)")?/gu)].map(
@@ -167,14 +170,17 @@ it.each([
   })
   await act(async () =>
     root.render(
-      <AiraRunSummary
-        run={run}
-        stopped={false}
-        slides={{ ...slides, size: () => size, paint: (_, width) => <i data-width={width} /> }}
-        changed={["s:1"]}
-      >
-        {null}
-      </AiraRunSummary>,
+      openedAs(
+        size.h < size.w ? "deck" : "page",
+        <AiraRunSummary
+          run={run}
+          stopped={false}
+          slides={{ ...slides, size: () => size, paint: (_, width) => <i data-width={width} /> }}
+          changed={["s:1"]}
+        >
+          {null}
+        </AiraRunSummary>,
+      ),
     ),
   )
   expect(host.querySelector("[data-width]")?.getAttribute("data-width")).toBe(String(picture))

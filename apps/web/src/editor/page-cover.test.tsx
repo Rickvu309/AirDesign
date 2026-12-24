@@ -4,6 +4,7 @@ import { productFormats, style } from "@airdesign/taste"
 import { act, type ComponentProps, type ReactNode } from "react"
 import { beforeAll, expect, it, vi } from "vitest"
 import { editorCopy } from "@/copy/editor-copy"
+import { openedAs } from "@/lib/testing/opened-as"
 import type { EditorClient } from "./deck-session/index"
 import { DoomCanvas, GridLiveCanvas } from "./shell/index"
 import { inJsdom } from "./testing/pointer-harness"
@@ -56,7 +57,7 @@ async function shown(canvas: ReactNode) {
   const { createRoot } = await import("react-dom/client")
   const host = document.createElement("div")
   const root = createRoot(host)
-  await act(async () => root.render(canvas))
+  await act(async () => root.render(openedAs("page", canvas)))
   const html = host.innerHTML
   await act(async () => root.unmount())
   return html

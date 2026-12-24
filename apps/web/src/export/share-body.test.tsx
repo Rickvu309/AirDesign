@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { createRef } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { expect, it } from "vitest"
+import { openedAs } from "@/lib/testing/opened-as"
 import { sampleDeck } from "@/samples/sample-slides"
 import { ShareBody } from "./share-body"
 import { shareSamples } from "./share-samples"
@@ -17,16 +18,19 @@ it.each([
   const { theme } = doom.deckOf(sampleDeck.doom)
   const file = doom.doomFromTree({ theme, size, slides: [{ children: [] }] })
   const markup = renderToStaticMarkup(
-    <ShareBody
-      share={shareSamples.templateCommunity}
-      actions={quietShareActions}
-      view={file.doom}
-      firstSlide={file.slides[0]!}
-      primaryButton={createRef()}
-      canMakeTemplate={false}
-      onMakingStep={() => undefined}
-      onClose={() => undefined}
-    />,
+    openedAs(
+      size.h < size.w ? "deck" : "page",
+      <ShareBody
+        share={shareSamples.templateCommunity}
+        actions={quietShareActions}
+        view={file.doom}
+        firstSlide={file.slides[0]!}
+        primaryButton={createRef()}
+        canMakeTemplate={false}
+        onMakingStep={() => undefined}
+        onClose={() => undefined}
+      />,
+    ),
   )
   const [frame, width, height] =
     /style="width:(\d+)px"><div[^>]*><div data-doom-slide=""[^>]*?width:([\d.]+)px;height:([\d.]+)px/

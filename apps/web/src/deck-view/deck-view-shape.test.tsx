@@ -4,6 +4,7 @@ import { memoryDoomRemote } from "@airdesign/live"
 import { act } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import { afterEach, beforeEach, expect, it, vi } from "vitest"
+import { slideViewCopy } from "@/copy/slide-view-copy"
 import { DeckView, type Shell } from "./deck-view"
 
 const id = "trips"
@@ -120,7 +121,8 @@ it.each([
 ])("keeps the previews of $name clear of the slide below them", async ({ size, preview, page }) => {
   room = { width: 1200, height: 800 }
   await open({ displayMode: "fullscreen" }, size)
-  const toSlides = '[data-island-layer="grid"] button[aria-label="Slides view"]'
+  const { slidesView } = slideViewCopy[size.h < size.w ? "deck" : "page"]
+  const toSlides = `[data-island-layer="grid"] button[aria-label="${slidesView}"]`
   await act(async () => find<HTMLButtonElement>(toSlides).click())
   expect(drawn(find<HTMLElement>("[data-view-thumb] + [data-slide-card]"))).toEqual(preview)
   expect(drawn(slide())).toEqual(page)
