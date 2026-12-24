@@ -1,0 +1,48 @@
+import * as z from "zod/v4"
+import { adminDataPaths } from "./admin-paths.js"
+import { adminServiceShapes, type AdminOverview, type AdminPeople, type AdminPersonView } from "./admin-routes.js"
+import { emailInput, fieldRefusal } from "./wire.js"
+
+type Shapes = ReturnType<typeof adminServiceShapes>
+export type AdminOverviewServices = { [Name in keyof Shapes["overview"]]: z.infer<Shapes["overview"][Name]> }
+export type AdminPersonServices = { [Name in keyof Shapes["person"]]: z.infer<Shapes["person"][Name]> }
+
+type Linked<Page extends { feedback: { issue: string | null }[] }, Services> = Omit<Page, "feedback"> &
+  Omit<Services, "linear"> & {
+    feedback: (Omit<Page["feedback"][number], "issue"> & { link: string | null })[]
+  }
+export type AdminOverviewAnswer = Linked<AdminOverview, AdminOverviewServices>
+export type AdminPersonAnswer = Linked<AdminPersonView, AdminPersonServices>
+export type AdminAgentAnswer = AdminOverviewAnswer | AdminPeople | AdminPersonAnswer
+
+export type AdminServiceAsk = { readonly hideTeam: boolean } & (
+  | { readonly service: keyof AdminOverviewServices; readonly email?: undefined }
+  | { readonly service: keyof AdminPersonServices; readonly email: string }
+)
+
+function build() {
+  const hideTeam = z.boolean()
+  return z.union([
+    z.strictObject({ service: z.enum(["sentry", "posthog", "github", "intercom", "linear"]), hideTeam }),
+    z.strictObject({ service: z.enum(["sentry", "posthog", "intercom", "linear"]), hideTeam, email: emailInput }),
+  ])
+}
+
+let built: ReturnType<typeof build> | undefined
+
+function readAdminServiceAsk(raw: unknown) {
+  const parsed = (built ??= build()).safeParse(raw)
+  return parsed.success ? { ok: true as const, ...parsed.data } : fieldRefusal
+}
+
+export function readOverviewService<Name extends keyof AdminOverviewServices>(name: Name, raw: unknown) {
+  const parsed = adminServiceShapes().overview[name].safeParse(raw)
+  return parsed.success ? (parsed.data as AdminOverviewServices[Name]) : undefined
+}
+
+export function readPersonService<Name extends keyof AdminPersonServices>(name: Name, raw: unknown) {
+  const parsed = adminServiceShapes().person[name].safeParse(raw)
+  return parsed.success ? (parsed.data as AdminPersonServices[Name]) : undefined
+}
+
+export const adminServiceRoute = { path: adminDataPaths.service, method: "POST", read: readAdminServiceAsk } as const

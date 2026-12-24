@@ -1,6 +1,7 @@
 import { adminPaths, type AdminActivity, type AdminPersonView } from "@airdesign/catalog"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
+import { Skeleton } from "@/components/ui/skeleton"
 import {
   adminActivity,
   adminConnected,
@@ -16,9 +17,13 @@ import {
 import { cn } from "@/lib/class-names"
 import { AdminCreditsPanel } from "./admin-credits"
 import type { AdminCreditDesk } from "./admin-load"
-import { adminRow, adminText, displayName, followLink, sourceLink, type AdminNavigate } from "./admin-nav"
+import { adminRow, adminText, displayName, followLink, type AdminNavigate } from "./admin-nav"
 import { ConversationList, FeedbackList, IssueList } from "./admin-overview"
-import { AdminAvatar, AdminPanel, AdminQuiet, AdminSourceBody, AdminTile } from "./admin-parts"
+import { AdminAvatar, AdminPanel, AdminQuiet, AdminTile } from "./admin-parts"
+import { AdminServicePanel, type PersonServices } from "./admin-services"
+
+const shownErrors = 2
+const shownConversations = 3
 
 function byDay(activity: readonly AdminActivity[]): [string, AdminActivity[]][] {
   const days = new Map<string, AdminActivity[]>()
@@ -44,15 +49,18 @@ function CopyEmail({ email }: { email: string }) {
 
 export function AdminPersonPage({
   data,
+  services,
   navigate,
   desk,
 }: {
   data: AdminPersonView
+  services: PersonServices
   navigate: AdminNavigate
   desk: AdminCreditDesk | undefined
 }) {
   const person = data.person
   const name = displayName(person)
+  const errors = services.sentry.source
   return (
     <>
       <nav aria-label={adminCopy.people} className={cn(adminText.dense, "mb-3 flex items-center gap-1.5")}>
@@ -83,14 +91,18 @@ export function AdminPersonPage({
         <AdminTile label={adminCopy.airaCost} value={adminMoney(person.airaCost)} />
         <AdminTile
           label={adminCopy.errorsMonth}
-          value={data.sentry.state === "live" ? data.sentry.data.unresolved : adminCopy.none}
-          note={
-            data.sentry.state === "live"
-              ? adminCopy.sourceNames.sentry
-              : data.sentry.state === "off"
-                ? `${adminCopy.sourceNames.sentry} ${adminCopy.off}`
-                : adminCopy.sentryUnreachable
+          value={
+            errors.state === "live" ? (
+              errors.data.unresolved
+            ) : errors.state === "waiting" ? (
+              <span className="flex h-8 items-center">
+                <Skeleton tone="line" className="h-5 w-10" />
+              </span>
+            ) : (
+              adminCopy.none
+            )
           }
+          note={adminCopy.sourceNames.sentry}
         />
       </div>
       <div className="mt-3 grid grid-cols-[3fr_2fr] items-start gap-3 max-lg:grid-cols-1">
@@ -118,24 +130,21 @@ export function AdminPersonPage({
               </div>
             )}
           </AdminPanel>
-          {data.sentry.state === "live" && data.sentry.data.issues.length > 0 ? (
-            <AdminPanel title={adminCopy.errors} tag={adminCopy.sourceNames.sentry} link={sourceLink(data.sentry)}>
-              <IssueList data={data.sentry.data} />
-            </AdminPanel>
-          ) : null}
+          <AdminServicePanel title={adminCopy.errors} name="sentry" service={services.sentry} height="min-h-32">
+            {(issues) => <IssueList data={issues} rows={shownErrors} />}
+          </AdminServicePanel>
           <AdminPanel title={adminCopy.feedback} tag={adminCopy.database}>
-            <FeedbackList feedback={data.feedback} />
+            <FeedbackList feedback={data.feedback} links={services.links} />
           </AdminPanel>
-          <AdminPanel
+          <AdminServicePanel
             title={adminCopy.support}
-            count={data.intercom.state === "live" ? adminOpenCount(data.intercom.data.open) : undefined}
-            tag={adminCopy.sourceNames.intercom}
-            link={sourceLink(data.intercom)}
+            name="intercom"
+            service={services.intercom}
+            count={(conversations) => adminOpenCount(conversations.open)}
+            height="min-h-32"
           >
-            <AdminSourceBody name={adminCopy.sourceNames.intercom} source={data.intercom}>
-              {(conversations) => <ConversationList data={conversations} />}
-            </AdminSourceBody>
-          </AdminPanel>
+            {(conversations) => <ConversationList data={conversations} rows={shownConversations} />}
+          </AdminServicePanel>
         </div>
         <div className="flex min-w-0 flex-col gap-3">
           <AdminCreditsPanel key={person.email} data={data} desk={desk} />
@@ -156,46 +165,44 @@ export function AdminPersonPage({
               </ul>
             )}
           </AdminPanel>
-          <AdminPanel title={adminCopy.replays} tag={adminCopy.sourceNames.posthog} link={sourceLink(data.posthog)}>
-            <AdminSourceBody name={adminCopy.sourceNames.posthog} source={data.posthog}>
-              {(product) => (
-                <div>
-                  {product.replays.length === 0 ? (
-                    <AdminQuiet>{adminCopy.noReplays}</AdminQuiet>
-                  ) : (
-                    <ul>
-                      {product.replays.map((replay) => (
-                        <li key={replay.link} className={adminRow}>
-                          <a
-                            href={replay.link}
-                            target="_blank"
-                            rel="noreferrer"
-                            className={cn(adminText.body, "hover:underline")}
-                          >
-                            {adminWhen(replay.at)}
-                          </a>
-                          <span className={adminText.dense}>{adminMinutes(replay.seconds)}</span>
+          <AdminServicePanel title={adminCopy.replays} name="posthog" service={services.posthog} height="min-h-64">
+            {(product) => (
+              <div>
+                {product.replays.length === 0 ? (
+                  <AdminQuiet>{adminCopy.noReplays}</AdminQuiet>
+                ) : (
+                  <ul>
+                    {product.replays.map((replay) => (
+                      <li key={replay.link} className={adminRow}>
+                        <a
+                          href={replay.link}
+                          target="_blank"
+                          rel="noreferrer"
+                          className={cn(adminText.body, "hover:underline")}
+                        >
+                          {adminWhen(replay.at)}
+                        </a>
+                        <span className={adminText.dense}>{adminMinutes(replay.seconds)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {product.events.length === 0 ? null : (
+                  <div className="mt-4">
+                    <h3 className={adminText.dense}>{adminCopy.events}</h3>
+                    <ul className="mt-1">
+                      {product.events.slice(0, 8).map((event) => (
+                        <li key={`${event.at}${event.event}`} className={adminRow}>
+                          <span className={adminText.body}>{event.event}</span>
+                          <span className={cn(adminText.dense, "tabular-nums")}>{adminWhen(event.at)}</span>
                         </li>
                       ))}
                     </ul>
-                  )}
-                  {product.events.length === 0 ? null : (
-                    <div className="mt-4">
-                      <h3 className={adminText.dense}>{adminCopy.events}</h3>
-                      <ul className="mt-1">
-                        {product.events.slice(0, 8).map((event) => (
-                          <li key={`${event.at}${event.event}`} className={adminRow}>
-                            <span className={adminText.body}>{event.event}</span>
-                            <span className={cn(adminText.dense, "tabular-nums")}>{adminWhen(event.at)}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-              )}
-            </AdminSourceBody>
-          </AdminPanel>
+                  </div>
+                )}
+              </div>
+            )}
+          </AdminServicePanel>
         </div>
       </div>
     </>

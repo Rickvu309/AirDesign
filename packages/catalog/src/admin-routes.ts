@@ -64,7 +64,7 @@ function build() {
     email: z.string().max(254),
     words: z.string().max(4_000),
     from: sender,
-    link: link.nullable(),
+    issue: z.string().max(200).nullable(),
   })
 
   const need = z.union([
@@ -110,10 +110,6 @@ function build() {
     hidden: count,
     needsYou: z.strictObject({ total: count, people: z.array(personNeeds).max(20) }),
     feedback: z.array(feedback).max(20),
-    sentry: source(sentryIssues),
-    posthog: source(product),
-    github: source(shipping),
-    intercom: source(conversations),
   })
 
   const people = z.strictObject({ people: z.array(person).max(5_000), hidden: count })
@@ -134,10 +130,21 @@ function build() {
     agents: z.array(z.strictObject({ name: z.string().max(120), connected: when.nullable() })).max(20),
     activity: z.array(activity).max(200),
     feedback: z.array(feedback).max(20),
+  })
+  const linear = z.strictObject({ links: z.array(z.strictObject({ issue: z.string().max(200), link })).max(20) })
+  const overviewServices = {
+    sentry: source(sentryIssues),
+    posthog: source(product),
+    github: source(shipping),
+    intercom: source(conversations),
+    linear,
+  }
+  const personServices = {
     sentry: source(sentryIssues),
     posthog: source(personProduct),
     intercom: source(conversations),
-  })
+    linear,
+  }
   return {
     viewAsk,
     personAsk,
@@ -153,6 +160,8 @@ function build() {
     shipping,
     conversations,
     personProduct,
+    overviewServices,
+    personServices,
   }
 }
 
@@ -175,8 +184,9 @@ export type AdminSentryIssues = z.infer<Shapes["sentryIssues"]>
 export type AdminProduct = z.infer<Shapes["product"]>
 export type AdminShipping = z.infer<Shapes["shipping"]>
 export type AdminConversations = z.infer<Shapes["conversations"]>
-export type AdminAgentAnswer = AdminOverview | AdminPeople | AdminPersonView
 export type AdminPersonProduct = z.infer<Shapes["personProduct"]>
+
+export const adminServiceShapes = () => ({ overview: shapes().overviewServices, person: shapes().personServices })
 
 function reader<Shape extends z.ZodType>(shape: Shape) {
   return (raw: unknown): z.infer<Shape> | undefined => {
@@ -189,12 +199,12 @@ export const readAdminOverview = (raw: unknown) => reader(shapes().overview)(raw
 export const readAdminPeople = (raw: unknown) => reader(shapes().people)(raw)
 export const readAdminPerson = (raw: unknown) => reader(shapes().personView)(raw)
 
-export function readAdminAsk(raw: unknown) {
+function readAdminAsk(raw: unknown) {
   const parsed = shapes().viewAsk.safeParse(raw)
   return parsed.success ? { ok: true as const, ...parsed.data } : fieldRefusal
 }
 
-export function readAdminPersonAsk(raw: unknown) {
+function readAdminPersonAsk(raw: unknown) {
   const parsed = shapes().personAsk.safeParse(raw)
   return parsed.success ? { ok: true as const, ...parsed.data, email: parsed.data.email.toLowerCase() } : fieldRefusal
 }

@@ -1,5 +1,6 @@
 import type { AdminCreditEntry, AdminOverview, AdminPeople, AdminPerson, AdminPersonView } from "@airdesign/catalog"
 import type { AdminCreditDesk } from "./admin-load"
+import type { AdminService, OverviewServices, PersonServices } from "./admin-services"
 
 const sentryLink = "https://sentry.example.com/issues/"
 
@@ -127,17 +128,24 @@ export const sampleOverview: AdminOverview = {
       words:
         "The bar chart keeps its old colors after I change the style. I expected it to follow, like the text does.",
       from: "person",
-      link: "https://linear.example.com/issue/AD-12",
+      issue: "ad-12",
     },
     {
       at: "2026-12-12T02:30:00Z",
       email: "ben@example.com",
       words: "insert() refused a table with 14 rows, and the note did not say what the limit is.",
       from: "agent",
-      link: null,
+      issue: null,
     },
   ],
-  sentry: {
+}
+
+function served<Source>(source: Source): AdminService<Source> {
+  return { source, again: () => undefined }
+}
+
+export const sampleServices: OverviewServices = {
+  sentry: served({
     state: "live",
     link: sentryLink,
     data: {
@@ -175,12 +183,12 @@ export const sampleOverview: AdminOverview = {
         },
       ],
     },
-  },
-  posthog: {
+  }),
+  posthog: served({
     state: "live",
     data: { exports: 6, toolCalls: 412, topTool: { name: "airdesign_execute", share: 0.61 } },
-  },
-  github: {
+  }),
+  github: served({
     state: "live",
     data: {
       deploy: {
@@ -191,24 +199,25 @@ export const sampleOverview: AdminOverview = {
       },
       checks: { passed: 9, total: 10, link: "https://github.example.com/actions" },
     },
-  },
-  intercom: { state: "off", settings: ["INTERCOM_ACCESS_TOKEN"] },
+  }),
+  intercom: served({ state: "off", settings: ["INTERCOM_ACCESS_TOKEN"] }),
+  links: new Map([["ad-12", "https://linear.example.com/issue/AD-12"]]),
 }
 
-export const sampleOverviewOff: AdminOverview = {
-  ...sampleOverview,
-  sentry: { state: "off", settings: ["SENTRY_READ_TOKEN", "SENTRY_ORG"] },
-  posthog: { state: "off", settings: ["POSTHOG_READ_KEY", "POSTHOG_PROJECT_ID"] },
-  github: { state: "off", settings: ["GITHUB_REPO"] },
-  intercom: { state: "off", settings: ["INTERCOM_ACCESS_TOKEN"] },
+export const sampleServicesOff: OverviewServices = {
+  ...sampleServices,
+  sentry: served({ state: "off", settings: ["SENTRY_READ_TOKEN", "SENTRY_ORG"] }),
+  posthog: served({ state: "off", settings: ["POSTHOG_READ_KEY", "POSTHOG_PROJECT_ID"] }),
+  github: served({ state: "off", settings: ["GITHUB_REPO"] }),
+  intercom: served({ state: "off", settings: ["INTERCOM_ACCESS_TOKEN"] }),
 }
 
-export const sampleOverviewUnreachable: AdminOverview = {
-  ...sampleOverview,
-  sentry: { state: "unreachable" },
-  posthog: { state: "unreachable" },
-  github: { state: "unreachable" },
-  intercom: {
+export const sampleServicesUnreachable: OverviewServices = {
+  ...sampleServices,
+  sentry: served({ state: "unreachable" }),
+  posthog: served({ state: "unreachable" }),
+  github: served({ state: "unreachable" }),
+  intercom: served({
     state: "live",
     data: {
       open: 1,
@@ -216,7 +225,25 @@ export const sampleOverviewUnreachable: AdminOverview = {
         { at: "2026-12-22T03:00:00Z", title: "Can I export to PowerPoint?", link: "https://intercom.example.com/1" },
       ],
     },
-  },
+  }),
+}
+
+const waiting = { source: { state: "waiting" }, again: () => undefined } as const
+
+export const sampleServicesWaiting: OverviewServices = {
+  sentry: waiting,
+  posthog: waiting,
+  github: waiting,
+  intercom: waiting,
+  links: new Map(),
+}
+
+export const sampleServicesEmpty: OverviewServices = {
+  sentry: served({ state: "live", data: { unresolved: 0, issues: [] } }),
+  posthog: served({ state: "live", data: { exports: 0, toolCalls: 0, topTool: null } }),
+  github: served({ state: "live", data: { deploy: null, checks: null } }),
+  intercom: served({ state: "live", data: { open: 0, conversations: [] } }),
+  links: new Map(),
 }
 
 export const sampleOverviewEmpty: AdminOverview = {
@@ -234,10 +261,6 @@ export const sampleOverviewEmpty: AdminOverview = {
   hidden: 0,
   needsYou: { total: 0, people: [] },
   feedback: [],
-  sentry: { state: "live", data: { unresolved: 0, issues: [] } },
-  posthog: { state: "live", data: { exports: 0, toolCalls: 0, topTool: null } },
-  github: { state: "live", data: { deploy: null, checks: null } },
-  intercom: { state: "live", data: { open: 0, conversations: [] } },
 }
 
 export const samplePerson: AdminPersonView = {
@@ -257,8 +280,11 @@ export const samplePerson: AdminPersonView = {
     { day: "2026-12-19", kind: "decks", count: 2 },
   ],
   feedback: sampleOverview.feedback.slice(0, 1),
-  sentry: { state: "live", link: sentryLink, data: { unresolved: 0, issues: [] } },
-  posthog: {
+}
+
+export const samplePersonServices: PersonServices = {
+  sentry: served({ state: "live", link: sentryLink, data: { unresolved: 0, issues: [] } }),
+  posthog: served({
     state: "live",
     data: {
       replays: [
@@ -270,8 +296,9 @@ export const samplePerson: AdminPersonView = {
         { at: "2026-12-19T02:47:00Z", event: "template picked" },
       ],
     },
-  },
-  intercom: { state: "off", settings: ["INTERCOM_ACCESS_TOKEN"] },
+  }),
+  intercom: served({ state: "off", settings: ["INTERCOM_ACCESS_TOKEN"] }),
+  links: sampleServices.links,
 }
 
 export const samplePersonQuiet: AdminPersonView = {
@@ -282,9 +309,13 @@ export const samplePersonQuiet: AdminPersonView = {
   agents: [],
   activity: [],
   feedback: [],
-  sentry: { state: "unreachable" },
-  posthog: { state: "off", settings: ["POSTHOG_READ_KEY", "POSTHOG_PROJECT_ID"] },
-  intercom: { state: "unreachable" },
+}
+
+export const samplePersonServicesQuiet: PersonServices = {
+  sentry: served({ state: "unreachable" }),
+  posthog: served({ state: "off", settings: ["POSTHOG_READ_KEY", "POSTHOG_PROJECT_ID"] }),
+  intercom: served({ state: "unreachable" }),
+  links: new Map(),
 }
 
 export const sampleCreditHistory: AdminCreditEntry[] = [

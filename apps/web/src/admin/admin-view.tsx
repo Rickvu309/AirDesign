@@ -1,4 +1,5 @@
 import { type AdminOverview, type AdminPeople, type AdminPersonView } from "@airdesign/catalog"
+import { Button } from "@/components/ui/button"
 import { PageToaster } from "@/components/ui/page-notice"
 import { Skeleton } from "@/components/ui/skeleton"
 import { adminCopy } from "@/copy/admin-copy"
@@ -8,11 +9,14 @@ import { adminText, type AdminNavigate } from "./admin-nav"
 import { AdminOverviewView } from "./admin-overview"
 import { AdminPeopleView } from "./admin-people"
 import { AdminPersonPage } from "./admin-person"
+import type { OverviewServices, PersonServices } from "./admin-services"
+
+type Asked<Data> = Data | "loading" | "failed"
 
 export type AdminPageData =
-  | { readonly view: "overview" }
-  | { readonly view: "people"; readonly people: AdminPeople | "loading" | "failed" }
-  | { readonly view: "person"; readonly person: AdminPersonView | "loading" | "failed" }
+  | { readonly view: "overview"; readonly overview: Asked<AdminOverview> }
+  | { readonly view: "people"; readonly people: Asked<AdminPeople> }
+  | { readonly view: "person"; readonly person: Asked<AdminPersonView>; readonly services: PersonServices }
 
 function Waiting() {
   return (
@@ -23,54 +27,73 @@ function Waiting() {
   )
 }
 
-function Failed({ words }: { words: string }) {
+function Failed({ again }: { again: () => void }) {
   return (
-    <p role="alert" className={adminText.dense}>
-      {words}
-    </p>
+    <div>
+      <p role="alert" className={adminText.dense}>
+        {adminCopy.pageFailed}
+      </p>
+      <Button type="button" variant="outline" size="sm" className="mt-3" onClick={again}>
+        {adminCopy.tryAgain}
+      </Button>
+    </div>
   )
 }
 
 export function AdminView({
-  overview,
+  people,
+  services,
   page,
+  again,
   viewer,
   hideTeam,
   onHideTeam,
   navigate,
   desk,
 }: {
-  overview: AdminOverview
+  people: number | undefined
+  services: OverviewServices
   page: AdminPageData
+  again: () => void
   viewer: string | null
   hideTeam: boolean
   onHideTeam: (next: boolean) => void
   navigate: AdminNavigate
   desk?: AdminCreditDesk | undefined
 }) {
+  const team = { hideTeam, onHideTeam }
   return (
     <AdminFrame
-      overview={overview}
+      people={people}
+      services={services}
       viewer={viewer}
       active={page.view === "overview" ? "overview" : "people"}
       navigate={navigate}
     >
       {page.view === "overview" ? (
-        <AdminOverviewView data={overview} hideTeam={hideTeam} onHideTeam={onHideTeam} navigate={navigate} />
+        page.overview === "loading" ? (
+          <Waiting />
+        ) : page.overview === "failed" ? (
+          <Failed again={again} />
+        ) : (
+          <AdminOverviewView data={page.overview} services={services} {...team} navigate={navigate} />
+        )
       ) : page.view === "people" ? (
         page.people === "loading" ? (
           <Waiting />
         ) : page.people === "failed" ? (
-          <Failed words={adminCopy.pageFailed} />
+          <Failed again={again} />
         ) : (
-          <AdminPeopleView data={page.people} hideTeam={hideTeam} onHideTeam={onHideTeam} navigate={navigate} />
+          <AdminPeopleView data={page.people} {...team} navigate={navigate} />
         )
       ) : page.person === "loading" ? (
         <Waiting />
       ) : page.person === "failed" ? (
-        <Failed words={adminCopy.noPerson} />
+        <p role="alert" className={adminText.dense}>
+          {adminCopy.noPerson}
+        </p>
       ) : (
-        <AdminPersonPage data={page.person} navigate={navigate} desk={desk} />
+        <AdminPersonPage data={page.person} services={page.services} navigate={navigate} desk={desk} />
       )}
       <PageToaster />
     </AdminFrame>

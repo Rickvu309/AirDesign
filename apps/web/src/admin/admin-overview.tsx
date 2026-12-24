@@ -1,4 +1,4 @@
-import type { AdminOverview } from "@airdesign/catalog"
+import type { AdminConversations, AdminOverview, AdminSentryIssues } from "@airdesign/catalog"
 import { Check, X } from "lucide-react"
 import {
   adminChecks,
@@ -12,41 +12,38 @@ import {
   adminStamp,
   adminThisWeek,
   adminToolShare,
-  adminUnresolved,
   adminWhen,
   adminWithOwnUse,
 } from "@/copy/admin-copy"
 import { cn } from "@/lib/class-names"
 import { Funnel, WeekChart } from "./admin-charts"
-import {
-  AdminHeader,
-  AdminHideTeam,
-  AdminLink,
-  AdminPanel,
-  AdminQuiet,
-  AdminSourceBody,
-  AdminTag,
-  AdminTile,
-} from "./admin-parts"
-import { adminRow, adminText, sourceLink, type AdminNavigate } from "./admin-nav"
+import { AdminHeader, AdminHideTeam, AdminLink, AdminPanel, AdminQuiet, AdminTag, AdminTile } from "./admin-parts"
+import { adminRow, adminText, type AdminNavigate } from "./admin-nav"
 import { NeedsYou } from "./admin-needs"
+import { AdminServicePanel, type IssueLinks, type OverviewServices } from "./admin-services"
 
 type Feedback = AdminOverview["feedback"]
-type Issues = Extract<AdminOverview["sentry"], { state: "live" }>["data"]
-type Conversations = Extract<AdminOverview["intercom"], { state: "live" }>["data"]
+
+const shownRows = 5
 
 function growth(count: number) {
   return <span className={count > 0 ? "text-positive-text" : undefined}>{adminThisWeek(count)}</span>
 }
 
-export function IssueList({ data }: { data: Issues }) {
+export function IssueList({ data, rows }: { data: AdminSentryIssues; rows: number }) {
   if (data.issues.length === 0) return <AdminQuiet>{adminCopy.noErrors}</AdminQuiet>
   return (
     <ul>
-      {data.issues.slice(0, 5).map((issue) => (
+      {data.issues.slice(0, rows).map((issue) => (
         <li key={issue.link} className={adminRow}>
           <div className="min-w-0">
-            <a href={issue.link} target="_blank" rel="noreferrer" className={cn(adminText.body, "hover:underline")}>
+            <a
+              href={issue.link}
+              target="_blank"
+              rel="noreferrer"
+              title={issue.title}
+              className={cn(adminText.body, "block truncate hover:underline")}
+            >
               {issue.title}
             </a>
             <div className={cn(adminText.dense, "mt-0.5 flex items-center gap-1.5")}>
@@ -64,7 +61,15 @@ export function IssueList({ data }: { data: Issues }) {
   )
 }
 
-export function FeedbackList({ feedback, clamped = false }: { feedback: Feedback; clamped?: boolean }) {
+export function FeedbackList({
+  feedback,
+  links,
+  clamped = false,
+}: {
+  feedback: Feedback
+  links: IssueLinks
+  clamped?: boolean
+}) {
   if (feedback.length === 0) return <AdminQuiet>{adminCopy.noFeedback}</AdminQuiet>
   return (
     <ul>
@@ -80,24 +85,29 @@ export function FeedbackList({ feedback, clamped = false }: { feedback: Feedback
               {adminFeedbackFrom(item.email, item.from, item.at)}
             </p>
           </div>
-          {item.link === null ? null : <AdminLink href={item.link}>{adminCopy.linearIssue}</AdminLink>}
+          {item.issue === null ? null : (
+            <span className={cn("shrink-0", !links.has(item.issue) && "invisible")}>
+              <AdminLink href={links.get(item.issue)}>{adminCopy.linearIssue}</AdminLink>
+            </span>
+          )}
         </li>
       ))}
     </ul>
   )
 }
 
-export function ConversationList({ data }: { data: Conversations }) {
+export function ConversationList({ data, rows }: { data: AdminConversations; rows: number }) {
   if (data.conversations.length === 0) return <AdminQuiet>{adminCopy.noConversations}</AdminQuiet>
   return (
     <ul>
-      {data.conversations.map((item) => (
+      {data.conversations.slice(0, rows).map((item) => (
         <li key={item.link} className={adminRow}>
           <a
             href={item.link}
             target="_blank"
             rel="noreferrer"
-            className={cn(adminText.body, "min-w-0 hover:underline")}
+            title={item.title}
+            className={cn(adminText.body, "min-w-0 truncate hover:underline")}
           >
             {item.title}
           </a>
@@ -136,11 +146,13 @@ function ShipRow({ ok, title, note, link }: { ok: boolean; title: string; note: 
 
 export function AdminOverviewView({
   data,
+  services,
   hideTeam,
   onHideTeam,
   navigate,
 }: {
   data: AdminOverview
+  services: OverviewServices
   hideTeam: boolean
   onHideTeam: (next: boolean) => void
   navigate: AdminNavigate
@@ -175,89 +187,83 @@ export function AdminOverviewView({
         </AdminPanel>
       </div>
       <div className="mt-3 grid grid-cols-[1.2fr_1fr_1fr] gap-3 max-lg:grid-cols-1">
-        <AdminPanel
+        <AdminServicePanel
           title={adminCopy.errors}
-          count={data.sentry.state === "live" ? adminUnresolved(data.sentry.data.unresolved) : undefined}
-          tag={adminCopy.sourceNames.sentry}
-          link={sourceLink(data.sentry)}
+          name="sentry"
+          service={services.sentry}
+          count={(issues) => String(issues.unresolved)}
+          height="min-h-80"
         >
-          <AdminSourceBody name={adminCopy.sourceNames.sentry} source={data.sentry}>
-            {(issues) => <IssueList data={issues} />}
-          </AdminSourceBody>
-        </AdminPanel>
-        <AdminPanel title={adminCopy.product} tag={adminCopy.sourceNames.posthog} link={sourceLink(data.posthog)}>
-          <AdminSourceBody name={adminCopy.sourceNames.posthog} source={data.posthog}>
-            {(product) => (
-              <div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <div className={adminText.figure}>{product.exports}</div>
-                    <div className={adminText.dense}>{adminCopy.exports}</div>
-                  </div>
-                  <div>
-                    <div className={adminText.figure}>{product.toolCalls}</div>
-                    <div className={adminText.dense}>{adminCopy.toolCalls}</div>
-                  </div>
+          {(issues) => <IssueList data={issues} rows={shownRows} />}
+        </AdminServicePanel>
+        <AdminServicePanel title={adminCopy.product} name="posthog" service={services.posthog} height="min-h-40">
+          {(product) => (
+            <div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <div className={adminText.figure}>{product.exports}</div>
+                  <div className={adminText.dense}>{adminCopy.exports}</div>
                 </div>
-                <div className="mt-4 border-t border-line pt-3">
-                  <div className={adminText.body}>{adminCopy.topTool}</div>
-                  <div className={cn(adminText.dense, "mt-0.5")}>
-                    {product.topTool === null
-                      ? adminCopy.noTool
-                      : adminToolShare(product.topTool.name, product.topTool.share)}
-                  </div>
+                <div>
+                  <div className={adminText.figure}>{product.toolCalls}</div>
+                  <div className={adminText.dense}>{adminCopy.toolCalls}</div>
                 </div>
               </div>
-            )}
-          </AdminSourceBody>
-        </AdminPanel>
-        <AdminPanel title={adminCopy.shipping} tag={adminCopy.sourceNames.github} link={sourceLink(data.github)}>
-          <AdminSourceBody name={adminCopy.sourceNames.github} source={data.github}>
-            {(shipping) => (
-              <ul>
-                {shipping.deploy === null ? (
-                  <li className={adminRow}>
-                    <AdminQuiet>{adminCopy.noDeploy}</AdminQuiet>
-                  </li>
-                ) : (
-                  <ShipRow
-                    ok={shipping.deploy.ok}
-                    title={adminCopy.lastDeploy}
-                    note={`${adminWhen(shipping.deploy.at)}, ${shipping.deploy.title}`}
-                    link={shipping.deploy.link}
-                  />
-                )}
-                {shipping.checks === null ? (
-                  <li className={adminRow}>
-                    <AdminQuiet>{adminCopy.noChecks}</AdminQuiet>
-                  </li>
-                ) : (
-                  <ShipRow
-                    ok={shipping.checks.passed === shipping.checks.total}
-                    title={adminCopy.checks}
-                    note={adminChecks(shipping.checks.passed, shipping.checks.total)}
-                    link={shipping.checks.link}
-                  />
-                )}
-              </ul>
-            )}
-          </AdminSourceBody>
-        </AdminPanel>
+              <div className="mt-4 border-t border-line pt-3">
+                <div className={adminText.body}>{adminCopy.topTool}</div>
+                <div className={cn(adminText.dense, "mt-0.5 line-clamp-2")}>
+                  {product.topTool === null
+                    ? adminCopy.noTool
+                    : adminToolShare(product.topTool.name, product.topTool.share)}
+                </div>
+              </div>
+            </div>
+          )}
+        </AdminServicePanel>
+        <AdminServicePanel title={adminCopy.shipping} name="github" service={services.github} height="min-h-40">
+          {(shipping) => (
+            <ul>
+              {shipping.deploy === null ? (
+                <li className={adminRow}>
+                  <AdminQuiet>{adminCopy.noDeploy}</AdminQuiet>
+                </li>
+              ) : (
+                <ShipRow
+                  ok={shipping.deploy.ok}
+                  title={adminCopy.lastDeploy}
+                  note={`${adminWhen(shipping.deploy.at)}, ${shipping.deploy.title}`}
+                  link={shipping.deploy.link}
+                />
+              )}
+              {shipping.checks === null ? (
+                <li className={adminRow}>
+                  <AdminQuiet>{adminCopy.noChecks}</AdminQuiet>
+                </li>
+              ) : (
+                <ShipRow
+                  ok={shipping.checks.passed === shipping.checks.total}
+                  title={adminCopy.checks}
+                  note={adminChecks(shipping.checks.passed, shipping.checks.total)}
+                  link={shipping.checks.link}
+                />
+              )}
+            </ul>
+          )}
+        </AdminServicePanel>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-3 max-lg:grid-cols-1">
         <AdminPanel title={adminCopy.feedback} tag={adminCopy.database}>
-          <FeedbackList feedback={data.feedback} clamped />
+          <FeedbackList feedback={data.feedback} links={services.links} clamped />
         </AdminPanel>
-        <AdminPanel
+        <AdminServicePanel
           title={adminCopy.support}
-          count={data.intercom.state === "live" ? adminOpenCount(data.intercom.data.open) : undefined}
-          tag={adminCopy.sourceNames.intercom}
-          link={sourceLink(data.intercom)}
+          name="intercom"
+          service={services.intercom}
+          count={(conversations) => adminOpenCount(conversations.open)}
+          height="min-h-52"
         >
-          <AdminSourceBody name={adminCopy.sourceNames.intercom} source={data.intercom}>
-            {(conversations) => <ConversationList data={conversations} />}
-          </AdminSourceBody>
-        </AdminPanel>
+          {(conversations) => <ConversationList data={conversations} rows={shownRows} />}
+        </AdminServicePanel>
       </div>
     </>
   )

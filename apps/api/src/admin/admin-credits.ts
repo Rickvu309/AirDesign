@@ -2,7 +2,8 @@ import type { AdminCreditAnswer, AdminCreditAsk } from "@airdesign/catalog"
 
 import type { Sql } from "../platform/pool.js"
 import { addCredits, adminCredits, takeBackCredits } from "../usage/credit-grants.js"
-import { adminReads, isAdmin, type AdminDesk } from "./admin-data.js"
+import { isAdmin, type AdminDesk } from "./admin-data.js"
+import { adminReads } from "./admin-services.js"
 
 export async function changeCredits(
   session: Sql,

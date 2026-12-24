@@ -240,10 +240,6 @@ describe("the admin views", () => {
       airaCost: { month: "2026-11", people: 250_000_000, all: 300_000_000 },
       funnel: { signedUp: 5, madeDeck: 3, usedAira: 2, connected: 3 },
       hidden: 2,
-      sentry: { state: "off" },
-      posthog: { state: "off" },
-      github: { state: "off" },
-      intercom: { state: "off" },
     })
   })
 
@@ -273,7 +269,7 @@ describe("the admin views", () => {
       airaCost: { people: 250_000_000, all: 300_000_000 },
       funnel: { signedUp: 3, madeDeck: 2, usedAira: 1, connected: 2 },
       hidden: 2,
-      feedback: [{ email: "bo@example.com", words: "The chart is wrong on slide two", from: "person", link: null }],
+      feedback: [{ email: "bo@example.com", words: "The chart is wrong on slide two", from: "person", issue: null }],
     })
   })
 
@@ -320,7 +316,6 @@ describe("the admin views", () => {
       week: { spent: 250_000_000, allowed: allowance },
       agents: [{ name: "Claude", connected: new Date(monday + day).toISOString() }],
       feedback: [{ email: "bo@example.com", words: "The chart is wrong on slide two", from: "person" }],
-      posthog: { state: "off" },
     })
     expect(read?.activity).toEqual(
       expect.arrayContaining([
@@ -398,7 +393,8 @@ describe.each(["aira", "grant"] as const)("an agent over %s", (caller) => {
         )
       ).json,
     ]
-    expect(answer.result).toEqual(page)
+    const counted = (page as Record<string, unknown>[]).map(({ feedback: _feedback, ...counts }) => counts)
+    expect(answer.result).toMatchObject(counted)
     expect(readAdminOverview(page[0])).toBeDefined()
     const nobody = await call("execute", { script: `admin({ view: "person", email: "nobody@example.com" })` })
     expect(nobody).toMatchObject({ ok: false, refusal: "field", field: "email" })
