@@ -49,14 +49,15 @@ const points = heads.map((head, at) => [200 + at * 240, 1300 - head * 18])
 const figure = (parts: readonly object[]) =>
   `insert({ parent, kind: "block", block: "figure", box: { x: 200, y: 200, w: 480, h: 480 }, ...${JSON.stringify({ parts, studio: { materials: [{ name: "Ice", finish: "brass" }] } })} })`
 
-const bottle = (extra: object, count = 5) => {
+const body = (extra: object, count = 5) => {
   const sections = Array.from({ length: count }, (_, at) => {
     const z = (100 * at) / (count - 1)
     return [z, 20 + 14 * Math.sin((Math.PI * z) / 100), 16 + 10 * Math.sin((Math.PI * z) / 100)]
   })
-  const parts = [{ name: "Body", material: "Ice", shape: { kind: "loft", segments: 128, sections, ...extra } }]
-  return figure(parts)
+  return { name: "Body", material: "Ice", shape: { kind: "loft", segments: 128, sections, ...extra } }
 }
+
+const bottle = (extra: object, count?: number) => figure([body(extra, count)])
 
 describe("a curve through data on a page", () => {
   it("is named when it ripples between its points", async () => {
@@ -154,6 +155,15 @@ describe("a 3D body on a page", { timeout: scriptLimits.ms }, () => {
       { name: "Case", material: "Ice", shape: { kind: "box", size: [500, 300, 300] } },
       { name: "Knob", material: "Ice", at: [0, 0, 149], shape: { kind: "lathe", segments: 128, profile } },
     ]
+    expect((await on(poster, figure(parts))).codes).toEqual([])
+  })
+
+  it.each([
+    ["a part it cannot measure", { shape: { kind: "gear", teeth: 40, module: 8, width: 10 } }],
+    ["a scaled part", { scale: [3, 3, 3], shape: { kind: "box", size: [20, 20, 20] } }],
+    ["a repeated part", { repeat: { count: 4, step: [60, 0, 0] }, shape: { kind: "box", size: [20, 20, 20] } }],
+  ])("says nothing beside %s", async (_, part) => {
+    const parts = [body({}), { name: "Other", material: "Ice", at: [90, 0, 0], ...part }]
     expect((await on(poster, figure(parts))).codes).toEqual([])
   })
 

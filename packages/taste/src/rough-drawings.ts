@@ -91,6 +91,25 @@ const partOf = (part: unknown): readonly Part[] =>
     ? [{ name: part.name, shape: part.shape, at: isRow(part.at) ? part.at : [], turned: part.rotate !== undefined }]
     : []
 
+const measured: ReadonlySet<unknown> = new Set([
+  "box",
+  "cylinder",
+  "sphere",
+  "torus",
+  "lathe",
+  "helix",
+  "tube",
+  "extrude",
+  "loft",
+  "mesh",
+])
+
+const plainlyPlaced = (part: unknown) => {
+  if (!isPart(part) || !measured.has(part.shape.kind)) return false
+  const { scale, repeat, group } = part as { scale?: unknown; repeat?: unknown; group?: unknown }
+  return scale === undefined && repeat === undefined && group === undefined
+}
+
 const spanOf = (values: readonly number[]): Span => [Math.min(0, ...values), Math.max(0, ...values)]
 const around = (reach: number): Span => [-reach, reach]
 
@@ -159,7 +178,7 @@ function facets(node: Node): readonly RoughDrawing[] {
   const origin = propOf(node, "origin")
   const box = propOf(node, "box")
   const given = origin?.block === "figure" ? (origin.props as { parts?: unknown }).parts : undefined
-  if (!Array.isArray(given) || box === undefined) return []
+  if (!Array.isArray(given) || box === undefined || !given.every(plainlyPlaced)) return []
   const parts = given.flatMap(partOf)
   const whole = reachOf(parts)
   const scale = Math.max(box.w, box.h) / whole
