@@ -56,6 +56,31 @@ describe("a block's refusal on a page", () => {
     )
   })
 
+  it.each([
+    ["shortened with an ellipsis", "Support chat on every slide 20 px w…"],
+    ["cut with no mark", "Support chat on every slide 20 px wide for the supp"],
+  ])("keeps a long name that the block %s", (_, shown) => {
+    const name = "Support chat on every slide 20 px wide for the support people of the north region"
+    expect(pageWords(`${shown} to CDN has a 10 px lane on one slide`, { elements: [{ name }] }, 2)).toBe(
+      `${shown} to CDN has a 20 px lane on one page`,
+    )
+  })
+
+  it.each(["dynamic-view", "data-mesh", "high-availability"])("says page when %s is set to size slide", (name) => {
+    const said = refusal(name, { size: "slide" }, portrait, {})!.message
+    expect(said).toMatch(/a page's body/u)
+    expect(said.replaceAll("size slide", "")).not.toMatch(/slide/u)
+  })
+
+  it("names an unknown field as it was sent", () => {
+    expect(refusal("gauge", { slide: 1 }, portrait, {})!.message).toContain("unknown property slide")
+  })
+
+  it("answers a list of thousands of words", () => {
+    const items = Array.from({ length: 6000 }, () => "slide")
+    expect(refusal("checklist", { items }, portrait, {})).toBeInstanceOf(BlockPropertyError)
+  })
+
   it("leaves a number alone where the block is drawn at its own size", () => {
     expect(pageWords("it is 3.4 px across on the slide", {}, 1)).toBe("it is 3.4 px across on the page")
   })

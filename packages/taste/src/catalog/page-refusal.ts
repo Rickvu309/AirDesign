@@ -1,40 +1,39 @@
 import type { ProductSize } from "@airdesign/doom"
 
-import { BlockPropertyError } from "../tree/index.js"
+import { BlockPropertyError, counts } from "../tree/index.js"
 import type { definitions } from "./block-list.js"
 import { scalesFor } from "./page-scale.js"
 
 type Definition = (typeof definitions)[number]
 
-const quoted = /("(?:[^"\\]|\\.)*")/u
-const pixels =
-  /\d+(?:\.\d+)?(?=(?: (?:by|x) \d+(?:\.\d+)?)? px\b)|(?<=\b(?:poster|slide) has )\d+(?=$|[.:;,])|(?<=\bbox\.[wh] of )\d+/gu
-const unit = /(?<!\bsize )\bslide(?=s?\b)/gu
+const ours =
+  /"(?:[^"\\]|\\.)*"|\d+(?:\.\d+)?(?=(?: (?:by|x) \d+(?:\.\d+)?)? px\b)|(?<=\b(?:poster|slide) has )\d+(?=$|[.:;,])|(?<=\bbox\.[wh] of )\d+|(?<!\b(?:size|property) )\bslide(?=s?\b)/gu
 const touched = /slide|\d px\b/u
+const bare = /^(?:slides?|\d+(?:\.\d+)? px)$/u
+const { beyond } = counts({ beyond: 6 })
 
 function wordsIn(value: unknown): readonly string[] {
-  if (typeof value === "string") return touched.test(value) ? [value] : []
+  if (typeof value === "string") return touched.test(value) && !bare.test(value) ? [value] : []
   return typeof value === "object" && value !== null ? Object.values(value).flatMap(wordsIn) : []
 }
 
-const oursIn = (note: string, scale: number) =>
-  note.replace(pixels, (size) => (scale === 1 ? size : String(Math.ceil(Number(size) * scale)))).replace(unit, "page")
-
-function around(note: string, theirs: readonly string[], scale: number): string {
-  const [first, ...rest] = theirs
-  if (first === undefined) return oursIn(note, scale)
-  return note
-    .split(first)
-    .map((part) => around(part, rest, scale))
-    .join(first)
+function isTheirs(note: string, at: number, word: string, theirs: readonly string[]): boolean {
+  return theirs.some((text) => {
+    for (let from = text.indexOf(word); from !== -1; from = text.indexOf(word, from + 1)) {
+      const upTo = from + word.length + (from === 0 ? beyond : 0)
+      if (from <= at && note.startsWith(text.slice(0, upTo), at - from)) return true
+    }
+    return false
+  })
 }
 
 export function pageWords(note: string, given: unknown, scale: number): string {
-  const theirs = wordsIn(given).toSorted((a, b) => b.length - a.length)
-  return note
-    .split(quoted)
-    .map((part, at) => (at % 2 === 1 ? part : around(part, theirs, scale)))
-    .join("")
+  const theirs = [...new Set(wordsIn(given))]
+  return note.replace(ours, (word, at: number) => {
+    if (word.startsWith('"') || isTheirs(note, at, word, theirs)) return word
+    if (word === "slide") return "page"
+    return scale === 1 ? word : String(Math.ceil(Number(word) * scale))
+  })
 }
 
 export const wordsFor = (size: ProductSize, note: string) => (size.product === "page" ? pageWords(note, {}, 1) : note)
