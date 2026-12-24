@@ -6,6 +6,7 @@ import { refused } from "./answer.js"
 import type { Shared } from "./deck-host.js"
 import { templateMissing, type TemplateOpAnswer } from "./template-ops.js"
 import type { AccountContext, AccountHost } from "./operation.js"
+import { pageHasNoPresent, presents } from "./page-refusals.js"
 
 const shareOwnerOnly =
   "Only the owner can change who has access, change a template's access, or publish it. Ask the owner to do it."
@@ -20,6 +21,14 @@ function widens(ask: ShareAsk): boolean {
   if (ask.verb === "templateAccess") return ask.visibility !== "restricted"
   if (ask.verb === "publishTemplate") return ask.visibility !== undefined && ask.visibility !== "restricted"
   return false
+}
+
+async function wideningRefused(host: AccountHost, ask: ShareAsk, open: DeckId | undefined) {
+  const deck = ask.verb === "presentLink" ? (ask.deck ?? open) : undefined
+  const opened = deck === undefined ? undefined : await host.open(deck)
+  return opened?.ok === true && !presents(opened.fold)
+    ? refused("field", { note: pageHasNoPresent })
+    : refused("person", { note: personWidens })
 }
 
 const whichOne = "Send either deck or template, not both. Leave both out to mean the deck this call opened."
@@ -60,6 +69,7 @@ function refusedShare(failed: Extract<Shared, { ok: false }>, verb: ShareVerb) {
   if (failed.refusal === "pictures") return refused("limit", { note: firstSlidePictures })
   if (failed.refusal === "nested") return refused("limit", { note: nestedTooDeep })
   if (failed.refusal === "large") return refused("limit", { note: templateTooLarge })
+  if (failed.refusal === "field" && verb === "presentLink") return refused("field", { note: pageHasNoPresent })
   if (failed.refusal === "field") return refused("field", { field: "email", note: notYou })
   if (failed.refusal === "deck") return refused("deck")
   return refused("store")
@@ -76,7 +86,7 @@ async function runShareOp(
     const { ok: _ok, refusal, ...detail } = read
     return { ok: false, answer: refused(refusal, detail) }
   }
-  if (widens(read.ask)) return { ok: false, answer: refused("person", { note: personWidens }) }
+  if (widens(read.ask)) return { ok: false, answer: await wideningRefused(host, read.ask, open) }
   const ask = aimed(read.ask, open)
   if (typeof ask === "string") return { ok: false, answer: refused("field", { note: ask }) }
   if (host.sharing === undefined) return { ok: false, answer: refused("store") }

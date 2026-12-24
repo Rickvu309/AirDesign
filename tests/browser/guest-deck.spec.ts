@@ -5,7 +5,7 @@ import { sharedDeckCopy, sharedFileCopy } from "../../apps/web/src/copy/shared-d
 import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
 import { forward, signInBrowser, test, type Stack } from "./api-stack"
 import { orderKeyBetween } from "../../packages/doom/src/index.ts"
-import { openEditor, savedSlides } from "./editor-deck"
+import { landNodes, openEditor, openPageFile, savedSlides, spot } from "./editor-deck"
 
 const catalog = () => import("../../packages/catalog/src/index.ts")
 
@@ -91,6 +91,47 @@ test("a signed-out guest gets only a sign-in ask for a private deck, and a view 
   await expect(stage).not.toContainText(sharedFileCopy.deck.sharedToEdit(named))
   if (named !== null) await expect(stage).toContainText(sharedFileCopy.deck.sharedBy(named))
   await expect(phone.getByRole("link", { name: sharedDeckCopy.signIn, exact: true })).toBeVisible()
+})
+
+test("a signed-out guest follows a page's links to its next page and to the web, and a click beside them does nothing", async ({
+  page,
+  context,
+  stack,
+  browser,
+  baseURL,
+}) => {
+  const owner = await openPageFile(page, context, stack, "square")
+  const script = 'insert({ kind: "slide" })'
+  await stack.toolBlocks("airdesign_execute", { deck: owner.deck, script }, owner.cookie)
+  await expect(page.locator("[data-slide-entry]")).toHaveCount(2)
+  const [, next] = await savedSlides(stack, owner)
+  await page.locator('[data-slide-entry="1"]').click()
+  const web = "https://airdesign.app/register"
+  const link = (id: string, y: number, to: string | undefined) =>
+    ({ id, type: "shape", parent: owner.slide, props: { box: spot(100, y, 300, 200), link: to } }) as const
+  await landNodes(stack, owner, [link("t:1", 100, web), link("t:2", 500, next)])
+  await linked(stack, owner.deck, owner.cookie, "everyone", "can-view")
+
+  const visitor = await signedOut(browser, stack, baseURL)
+  await visitor.context().route(web, (route) => route.fulfill({ body: "Register" }))
+  await visitor.goto(`/s/${owner.deck}`)
+  const position = visitor.locator("[data-shared-position]")
+  await expect(position).toHaveText(sharedDeckCopy.counter(1, 2))
+  const shown = visitor.locator('[data-present-page="stage"] [role="img"]')
+  const box = await shown.boundingBox()
+  if (box === null) throw new Error("the page is not shown")
+  const at = (x: number, y: number) => [box.x + (box.width * x) / 1080, box.y + (box.height * y) / 1080] as const
+
+  await visitor.mouse.click(...at(800, 900))
+  await expect(shown).toHaveCSS("cursor", "auto")
+  await expect(position).toHaveText(sharedDeckCopy.counter(1, 2))
+  expect(visitor.context().pages()).toHaveLength(1)
+  const opens = visitor.context().waitForEvent("page")
+  await visitor.mouse.click(...at(250, 200))
+  await expect(shown).toHaveCSS("cursor", "pointer")
+  await expect(await opens).toHaveURL(web)
+  await visitor.mouse.click(...at(250, 600))
+  await expect(position).toHaveText(sharedDeckCopy.counter(2, 2))
 })
 
 test("a guest of a deck holding a picture that only opens with comments sees its slides without holding the server", async ({

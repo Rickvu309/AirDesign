@@ -5,17 +5,23 @@ import { Button } from "@/components/ui/button"
 import { templateCopy } from "@/copy/template-copy"
 import { fitWidth } from "@/editing/canvas-zoom"
 
+export type ExportNudge = {
+  readonly headline: string
+  readonly action: string
+  readonly busyAction: string
+  readonly busy: boolean
+  readonly onAct: () => void
+}
+
 export function PostExportNotice({
   view,
   slides,
-  making = false,
-  onMakeTemplate,
+  nudge,
   onDismiss,
 }: {
   readonly view: doom.Doom
   readonly slides: readonly doom.NodeId[]
-  readonly making?: boolean
-  readonly onMakeTemplate: () => void
+  readonly nudge: ExportNudge
   readonly onDismiss: () => void
 }) {
   const frontSlide = slides[0]
@@ -30,7 +36,7 @@ export function PostExportNotice({
   return (
     <aside
       role="status"
-      aria-label={templateCopy.exportedNudgeHeadline}
+      aria-label={nudge.headline}
       data-post-export-nudge
       className="group/nudge pointer-events-auto absolute right-4 bottom-4 z-30 @max-[57.5rem]:bottom-18 flex w-64 max-w-[calc(100%-2rem)] flex-col rounded-2xl border border-transparent bg-white p-1.5 shadow-[var(--shadow-notice)]"
     >
@@ -79,18 +85,16 @@ export function PostExportNotice({
       </div>
 
       <div className="px-1.5 pt-2.5 pb-1">
-        <p className="text-[length:var(--type-dense)] leading-4.5 font-medium text-foreground">
-          {templateCopy.exportedNudgeHeadline}
-        </p>
+        <p className="text-[length:var(--type-dense)] leading-4.5 font-medium text-foreground">{nudge.headline}</p>
         <Button
           type="button"
           variant="signature"
           size="notice-cta"
           className="mt-2 w-full"
-          disabled={making}
-          onClick={onMakeTemplate}
+          disabled={nudge.busy}
+          onClick={nudge.onAct}
         >
-          <span>{making ? templateCopy.makingTemplate : templateCopy.makeTemplate}</span>
+          <span>{nudge.busy ? nudge.busyAction : nudge.action}</span>
           <ArrowRight
             className="size-3.5 transition-transform duration-150 ease-out group-hover/button:translate-x-0.5 motion-reduce:transform-none"
             aria-hidden="true"

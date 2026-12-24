@@ -54,6 +54,7 @@ async function shown(
   tab = "share" as const,
   unread?: { readonly onRetry: () => void },
   onChoice?: (choice: ExportChoice) => void,
+  product: "deck" | "page" = "deck",
 ) {
   const host = window.document.createElement("div")
   window.document.body.append(host)
@@ -61,7 +62,7 @@ async function shown(
   await act(async () =>
     root.render(
       openedAs(
-        "deck",
+        product,
         <ShareDialog
           deckName="Plan"
           tab={tab}
@@ -164,14 +165,23 @@ it("offers Update when the template has changes nobody has seen", async () => {
   expect(settled.textContent).not.toContain(templateCopy.unpublishedChanges)
 })
 
+const formatsOn = (page: HTMLElement) =>
+  [...page.querySelectorAll("[data-export-format]")].map((each) => each.textContent)
+
 it("offers PDF, PNG and PPTX, and picking PPTX chooses it", async () => {
   const onChoice = vi.fn()
   const page = await shown(shareSamples.deck, quietShareActions, "export" as never, undefined, onChoice)
   expect(page.textContent).toContain(templateCopy.exportAllSlides(4))
+  expect(formatsOn(page)).toEqual(["PDF", "PNG", "PPTX"])
   expect(page.querySelector('[data-export-format="pdf"]')?.getAttribute("aria-checked")).toBe("true")
   expect(page.querySelector('[data-export-format="png"]')?.getAttribute("aria-checked")).toBe("false")
   await act(async () => page.querySelector<HTMLButtonElement>('[data-export-format="pptx"]')!.click())
   expect(onChoice).toHaveBeenCalledWith({ ...firstChoice(4), format: "pptx" })
+})
+
+it("offers a page only PDF and PNG", async () => {
+  const page = await shown(shareSamples.deck, quietShareActions, "export" as never, undefined, undefined, "page")
+  expect(formatsOn(page)).toEqual(["PDF", "PNG"])
 })
 
 it("says who has access could not load, and tries again on request", async () => {

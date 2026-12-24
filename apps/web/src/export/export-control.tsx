@@ -59,7 +59,7 @@ export function ExportControl({
         exporting={open && tab === "export" && printing !== null}
         finalFocus={button}
         onChoice={flow.control.setChoice}
-        onExport={() => flow.control.print(choice)}
+        onExport={flow.control.print}
         {...(onMakeTemplate === undefined ? {} : { onMakeTemplate })}
         onClose={flow.control.close}
       />

@@ -4,6 +4,7 @@ import { act } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { afterAll, expect, it, vi } from "vitest"
 import { presentCopy } from "@/copy/present-copy"
+import { slideViewCopy } from "@/copy/slide-view-copy"
 import { sharedDeckCopy, sharedFileCopy } from "@/copy/shared-deck-copy"
 
 const jsdom = "jsdom"
@@ -38,7 +39,7 @@ const key = (name: string) =>
     window.dispatchEvent(new window.KeyboardEvent("keydown", { key: name, bubbles: true, cancelable: true }))
   })
 
-async function shown(props: { line?: string; action?: React.ReactNode }) {
+async function shown(props: { view?: doom.Doom; line?: string; action?: React.ReactNode }) {
   const host = window.document.createElement("div")
   window.document.body.append(host)
   const root = createRoot(host)
@@ -76,6 +77,32 @@ it("shows the name, the line and the action, steps with the arrows and presents 
     expect(window.document.querySelector("[data-present-show]")).toBeNull()
     await key(" ")
     expect(window.document.querySelector("[data-present-show]")).not.toBeNull()
+  } finally {
+    await page.close()
+  }
+})
+
+it("steps through a page file for a guest, and offers no Present", async () => {
+  const pages = doom.doomFromTree({
+    theme: testTheme,
+    size: { w: 1080, h: 1080, product: "page" },
+    slides: [{ children: [] }, { children: [] }],
+  }).doom
+  const page = await shown({ view: pages })
+  const showing = () => window.document.querySelector("[data-present-show]") !== null
+  try {
+    expect(page.host.querySelector("[data-present-play]")).toBeNull()
+    await key("ArrowRight")
+    expect(page.position()).toBe(sharedDeckCopy.counter(2, 2))
+    await act(async () => page.host.querySelector<HTMLElement>('[role="img"]')!.click())
+    expect(showing()).toBe(false)
+    await key("Enter")
+    await key(" ")
+    expect(showing()).toBe(false)
+    await act(async () =>
+      page.host.querySelector<HTMLElement>(`[aria-label="${slideViewCopy.page.previousSlide}"]`)!.click(),
+    )
+    expect(page.position()).toBe(sharedDeckCopy.counter(1, 2))
   } finally {
     await page.close()
   }

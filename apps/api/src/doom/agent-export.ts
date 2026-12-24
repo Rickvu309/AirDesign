@@ -1,7 +1,8 @@
 import { extname } from "node:path"
 
 import type { DeckHost } from "@airdesign/agent"
-import type { ExportFormat } from "@airdesign/catalog"
+import { productDefaults, type ExportFormat } from "@airdesign/catalog"
+import { deckProduct } from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
@@ -34,6 +35,13 @@ export function deckExporter(deps: {
   readonly exported: ((made: { readonly slides: number; readonly format: ExportFormat }) => void) | undefined
 }): NonNullable<DeckHost["exportDeck"]> {
   return async (deck, fold, { format, slides }) => {
+    const product = deckProduct(fold)
+    const outputs = productDefaults[product].outputs
+    if (!outputs.includes(format))
+      return {
+        ok: false,
+        note: `No ${format} export: a ${product} exports as ${outputs.map((each) => each.toUpperCase()).join(" or ")}.`,
+      }
     const { originals } = deps
     if (originals === undefined) return { ok: false, note: `No ${format} export: this server cannot hand over files.` }
     const asset: PictureSources["asset"] = async (sha256) => {

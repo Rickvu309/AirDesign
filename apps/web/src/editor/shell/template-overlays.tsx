@@ -1,9 +1,11 @@
+import type { Product } from "@airdesign/doom"
 import { useState } from "react"
-import type { GeneralAccess } from "@/copy/template-copy"
+import { exportCopy } from "@/copy/export-copy"
+import { templateCopy, type GeneralAccess } from "@/copy/template-copy"
 import { useDeckTemplate, useMakeTemplate } from "@/decks/deck-template"
 import type { EditorStart } from "./editor-start"
 import { TemplateModePill, type PillLine } from "../slide-list/index"
-import { PostExportNotice } from "./post-export-notice"
+import { PostExportNotice, type ExportNudge } from "./post-export-notice"
 import type { ExportFlow } from "@/export/export-flow"
 import { useViewWhile } from "@/lib/doom-slice"
 import { useOpenProduct } from "@/lib/open-product"
@@ -51,16 +53,34 @@ export function templatePills(mode: TemplateMode, exporting: ExportFlow) {
 
 export function TemplateOverlays({ mode, exporting }: { readonly mode: TemplateMode; readonly exporting: ExportFlow }) {
   const [shown, setShown] = useState(mode.postExport)
-  const noticed = mode.access === undefined && mode.canMake && (exporting.exported || shown)
-  const view = useViewWhile(exporting.control.target.live, noticed)
-  if (mode.access !== undefined || !mode.canMake || (!exporting.exported && !shown)) return null
+  const product = useOpenProduct()
   const { slides } = exporting.control.target
+  const nudge = {
+    deck: {
+      offered: mode.canMake,
+      headline: templateCopy.exportedNudgeHeadline,
+      action: templateCopy.makeTemplate,
+      busyAction: templateCopy.makingTemplate,
+      busy: mode.making,
+      onAct: () => mode.make(),
+    },
+    page: {
+      offered: true,
+      headline: exportCopy.againHeadline,
+      action: exportCopy.again,
+      busyAction: exportCopy.exporting,
+      busy: exporting.control.printing !== null,
+      onAct: exporting.exportAgain,
+    },
+  }[product] satisfies Readonly<Record<Product, ExportNudge & { readonly offered: boolean }>>[Product]
+  const noticed = mode.access === undefined && nudge.offered && (exporting.exported || shown)
+  const view = useViewWhile(exporting.control.target.live, noticed)
+  if (!noticed) return null
   return (
     <PostExportNotice
       view={view}
       slides={slides}
-      making={mode.making}
-      onMakeTemplate={() => mode.make()}
+      nudge={nudge}
       onDismiss={() => {
         setShown(false)
         exporting.dismissExported()

@@ -1,15 +1,14 @@
 import type * as doom from "@airdesign/doom"
 import { propOf } from "@airdesign/doom"
 
-type ShowPoint = { readonly x: number; readonly y: number; readonly show: Element }
+type SlidePoint = { readonly x: number; readonly y: number; readonly slide: Element | null }
 
-const under = (element: Element, { x, y }: ShowPoint): boolean =>
+const under = (element: Element, { x, y }: SlidePoint): boolean =>
   [...element.getClientRects()].some((box) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom)
 
-export function linkAt(view: doom.Doom, point: ShowPoint): string | undefined {
-  const slide = point.show.querySelector("[data-present-slide]")
-  const top =
-    slide === null ? undefined : [...slide.querySelectorAll("[data-node]")].findLast((layer) => under(layer, point))
+export function linkAt(view: doom.Doom, point: SlidePoint): string | undefined {
+  const layers = point.slide?.querySelectorAll("[data-node]") ?? []
+  const top = [...layers].findLast((layer) => under(layer, point))
   if (top === undefined) return undefined
   const words = [...top.querySelectorAll("[data-link]")].find(
     (run) => run.closest("[data-node]") === top && under(run, point),

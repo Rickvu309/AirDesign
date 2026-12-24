@@ -85,7 +85,7 @@ describe("the server exports a deck when an agent asks", () => {
     expect(Object.keys(entries).sort()).toEqual(
       [1, 2, 3, 4, 5].map((number) => pngName("Q3: Board", "deck", number, 5)),
     )
-    const { w, h } = pngSize(doom.deckOf(made.doom).size)
+    const { w, h } = pngSize(doom.deckOf(made.doom).size, undefined)
     for (const png of Object.values(entries)) {
       const { format, width, height } = await sharp(png).metadata()
       expect([format, width, height]).toEqual(["png", w, h])
@@ -212,4 +212,76 @@ describe("the server exports a deck when an agent asks", () => {
     },
     60_000,
   )
+})
+
+describe("the server exports a page at the size a person prints or posts", () => {
+  const made = (size: { readonly w: number; readonly h: number; readonly product?: doom.Product }, pages = 1) =>
+    doom.doomFromTree({
+      theme,
+      name: "Sheet",
+      size,
+      slides: Array.from({ length: pages }, () => ({ children: [titled("Hello")] })),
+    })
+  const a4 = { w: 1414, h: 2000, product: "page" } as const
+  const poster = { w: 2000, h: 2828, product: "page" } as const
+  const square = { w: 1080, h: 1080, product: "page" } as const
+  const file = async (format: "pdf" | "png", { doom: fold, slides }: doom.Grown) => {
+    const answer = await pictures.exportDeck({ account: "one@example.com", fold, format, slides, sources })
+    if (!("bytes" in answer)) throw new Error(JSON.stringify(answer))
+    return answer
+  }
+  const pixels = async (png: Uint8Array) => {
+    const { width, height } = await sharp(png).metadata()
+    return [width, height]
+  }
+
+  it.each([
+    ["an A4 page", a4, [210, 297]],
+    ["a poster", poster, [297, 420]],
+    ["a square page", square, [285.75, 285.75]],
+    ["a deck", { w: 1920, h: 1080 }, [508, 285.75]],
+    ["a deck of A4's pixels", { w: 1414, h: 2000 }, [374.121, 529.167]],
+  ] as const)(
+    "writes %s as a PDF of that many millimetres",
+    async (_name, size, paper) => {
+      const { bytes } = await file("pdf", made(size, 2))
+      const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs")
+      const task = pdfjs.getDocument({ data: bytes.slice(), verbosity: 0 })
+      try {
+        const document = await task.promise
+        expect(document.numPages).toBe(2)
+        for (const number of [1, 2]) {
+          const [left, bottom, right, top] = (await document.getPage(number)).view as [number, number, number, number]
+          expect([left, bottom]).toEqual([0, 0])
+          expect((right * 25.4) / 72).toBeCloseTo(paper[0], 2)
+          expect((top * 25.4) / 72).toBeCloseTo(paper[1], 2)
+        }
+      } finally {
+        await task.destroy()
+      }
+    },
+    60_000,
+  )
+
+  it.each([
+    ["an A4 page", a4, [2828, 4000]],
+    ["a square page", square, [1080, 1080]],
+    ["a deck", { w: 1920, h: 1080 }, [3840, 2160]],
+  ] as const)(
+    "draws %s as a PNG of that many pixels",
+    async (_name, size, expected) => {
+      const { file: name, bytes } = await file("png", made(size))
+      expect(name).toBe("Sheet 1.png")
+      expect(await pixels(bytes)).toEqual(expected)
+    },
+    60_000,
+  )
+
+  it("zips the pages of a file that has several", async () => {
+    const { file: name, bytes } = await file("png", made(square, 3))
+    expect(name).toBe("Sheet.zip")
+    const entries = unzipSync(bytes)
+    expect(Object.keys(entries).sort()).toEqual([1, 2, 3].map((number) => pngName("Sheet", "page", number, 3)))
+    for (const png of Object.values(entries)) expect(await pixels(png)).toEqual([1080, 1080])
+  }, 60_000)
 })

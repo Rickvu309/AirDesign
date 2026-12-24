@@ -21,7 +21,7 @@ async function drawn(size: ProductSize, script: string) {
   }
   const read = async () => (await run("findings({ limit: 40 })")).result as Found
   const edit = await run(`const s = get().slides[0]\n${script}`)
-  return { run, read, result: edit.result, problems: (edit.problems ?? []) as readonly Said[] }
+  return { run, call, deck, read, result: edit.result, problems: (edit.problems ?? []) as readonly Said[] }
 }
 
 const coded = (found: readonly Said[], code: string) => found.filter((each) => each.code === code)
@@ -54,6 +54,28 @@ describe("text on a page is held to its own format's floor", () => {
     expect(await smallText(pageNamed("a4"), 20)).toEqual([])
   })
 })
+
+it.each([
+  { file: "page", size: pageNamed("square"), unit: "page" },
+  { file: "deck", size: wide, unit: "slide" },
+])(
+  "says what it checked in a $file in that file's own words",
+  async ({ size, unit }) => {
+    const { run, call, deck } = await drawn(size, "")
+    const read = async (script: string) => (await run(script)).result as { readonly checked: string }
+    expect((await read("findings()")).checked).toContain(`1 ${unit}, `)
+    await run('insert({ kind: "slide" })')
+    expect((await read("findings()")).checked).toContain(`2 ${unit}s, `)
+    expect((await read('findings({ kind: "block", block: "agenda" })')).checked).toContain(
+      `${String(size.w)}×${String(size.h)} ${unit} in this ${unit === "page" ? "page" : "deck"}'s style`,
+    )
+    const past = `findings({ kind: "block", block: "agenda", box: { x: 0, y: 0, w: 9000, h: 600 } })`
+    expect(JSON.stringify((await run(past)).result)).toContain(`runs past the ${unit}'s edge`)
+    const stray = await call("execute", { deck, script: 'findings({ block: "agenda" })' })
+    expect(stray.fields.note).toContain(`For layers on the ${unit === "page" ? "file" : "deck"}, send target`)
+  },
+  60_000,
+)
 
 const slideOnly = ["empty-band", "body-gap", "source-moves", "squeezed-chart", "title-number"]
 

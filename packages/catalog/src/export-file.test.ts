@@ -26,17 +26,24 @@ it("names a file whose name holds only unsafe characters after its product", () 
 })
 
 it("saves a 1920 by 1080 slide at twice its size", () => {
-  expect(pngSize({ w: 1920, h: 1080 })).toEqual({ w: 3840, h: 2160 })
+  expect(pngSize({ w: 1920, h: 1080, product: "deck" }, undefined)).toEqual({ w: 3840, h: 2160 })
+})
+
+it("saves a screen page at its own size, and a print page at twice its size", () => {
+  expect(pngSize({ w: 1080, h: 1080, product: "page" }, undefined)).toEqual({ w: 1080, h: 1080 })
+  expect(pngSize({ w: 1200, h: 628, product: "page" }, undefined)).toEqual({ w: 1200, h: 628 })
+  expect(pngSize({ w: 1414, h: 2000, product: "page" }, { w: 210, h: 297 })).toEqual({ w: 2828, h: 4000 })
+  expect(pngSize({ w: 1080, h: 1080, product: "deck" }, undefined)).toEqual({ w: 2160, h: 2160 })
 })
 
 it("keeps a huge slide inside the largest canvas every browser draws", () => {
-  const { w, h } = pngSize({ w: 8000, h: 4500 })
+  const { w, h } = pngSize({ w: 8000, h: 4500, product: "deck" }, undefined)
   expect(w).toBeLessThan(8000)
   expect(w * h).toBeLessThanOrEqual(16_777_216)
 })
 
 it("keeps each side of a long, thin slide inside the widest canvas", () => {
-  expect(pngSize({ w: 20_000, h: 500 }).w).toBeLessThanOrEqual(16_384)
+  expect(pngSize({ w: 20_000, h: 500, product: "deck" }, undefined).w).toBeLessThanOrEqual(16_384)
 })
 
 it("names each file by deck and slide number, padded so a folder sorts in deck order", () => {

@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto"
 import { accountRoutes, doomRoutes, presentRoutes, shareRoutes, templateRoutes } from "@airdesign/catalog"
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
@@ -96,6 +97,24 @@ describe.each(["aira", "grant"] as const)("through %s, an agent never lets more 
     expect((await stack.post(doomRoutes.open.path, { deck }, viewer)).ok).toBe(false)
     expect((await stack.post(doomRoutes.open.path, { deck }, stranger)).ok).toBe(false)
     expect((await stack.post(shareRoutes.people.path, { deck }, owner)).present).toBeNull()
+  })
+})
+
+describe("an agent asked to present a page", () => {
+  it("is told a page has no Present, whether the page is open or named by id, and can still turn the link off", async () => {
+    const page = `page${randomBytes(6).toString("hex")}`
+    expect(await stack.post(doomRoutes.create.path, { deck: page, product: "page" }, owner)).toMatchObject({ ok: true })
+    const deck = await stack.deckOf(owner)
+    const execute = await agentOf(owner)
+    for (const answer of [
+      await execute("presentLink({ on: true })", page),
+      await execute(`presentLink({ deck: "${page}", on: true })`, deck),
+      await execute(`presentLink({ deck: "${page}", on: true })`),
+    ])
+      expect(answer).toMatchObject({ ok: false, note: expect.stringContaining("A share link shows its pages") })
+    expect(await execute(`presentLink({ deck: "${deck}", on: true })`, page)).toMatchObject(personOnly)
+    expect((await stack.post(shareRoutes.people.path, { deck: page }, owner)).present).toBeNull()
+    expect(await execute("presentLink({ on: false })", page)).toMatchObject({ ok: true, result: { token: null } })
   })
 })
 

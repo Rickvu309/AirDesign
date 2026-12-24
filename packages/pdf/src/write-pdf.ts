@@ -9,6 +9,8 @@ import { collectText } from "./text.js"
 import { type Placed, paintNodes } from "./walk.js"
 
 const pointsPerPixel = 0.75
+const pointsPerMillimetre = 72 / 25.4
+const scale = (value: number) => String(Number(value.toFixed(6)))
 
 export async function writePdf(input: PdfInput): Promise<Uint8Array> {
   const objects = new PdfObjects()
@@ -16,10 +18,13 @@ export async function writePdf(input: PdfInput): Promise<Uint8Array> {
   const info = objects.ref()
   const pagesRef = objects.ref()
   const outlines = objects.ref()
-  const { w, h } = input.size
-  const width = w * pointsPerPixel
-  const height = h * pointsPerPixel
-  const toPage: Matrix = [pointsPerPixel, 0, 0, -pointsPerPixel, 0, height]
+  const { size, paper } = input
+  const { w, h } = size
+  const across = paper === undefined ? pointsPerPixel : (paper.w * pointsPerMillimetre) / w
+  const down = paper === undefined ? pointsPerPixel : (paper.h * pointsPerMillimetre) / h
+  const width = w * across
+  const height = h * down
+  const toPage: Matrix = [across, 0, 0, -down, 0, height]
   const pages = new Map<string, Ref>(input.slides.map((slide) => [slide.id, objects.ref()]))
   const marks = input.slides.map(() => objects.ref())
   const library = await loadLibrary(objects, input)
@@ -29,7 +34,7 @@ export async function writePdf(input: PdfInput): Promise<Uint8Array> {
   input.slides.forEach((slide, at) => {
     const page = pages.get(slide.id)!
     const resources = new Resources(library, 4 * (w + h))
-    const content = new Content(resources).transform(toPage)
+    const content = new Content(resources).op(`${scale(across)} 0 0 ${scale(-down)} 0 ${num(height)} cm`)
     paintFills(content, slide.background, `0 0 ${num(w)} ${num(h)} re`, w, h)
     const placed: Placed[] = []
     paintNodes({ content, matrix: [1, 0, 0, 1, 0, 0], placed, fonts }, slide.nodes)

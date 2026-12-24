@@ -1,8 +1,10 @@
-import { type Doom, type LayoutProblem, type NodeId, propOf } from "@airdesign/doom"
+import { deckProduct, type Doom, type LayoutProblem, type NodeId, type Product, propOf } from "@airdesign/doom"
 import type { LineProblem } from "../line-problems.js"
 import { quote } from "../tree/index.js"
 
 export const px = (value: number) => `${String(Math.ceil(value))} px`
+
+const sheet = { deck: "slide", page: "page" } as const satisfies Readonly<Record<Product, string>>
 
 function layerName(fold: Doom, id: NodeId): string {
   const name = propOf(fold.nodes.get(id), "name")
@@ -41,7 +43,7 @@ export function problemWords(fold: Doom, problem: ContentProblem | LineProblem):
     case "rule-crosses-text":
       return `${layerName(fold, problem.with)} runs through ${it}`
     case "off-slide":
-      return `${it} runs past the slide's edge`
+      return `${it} runs past the ${sheet[deckProduct(fold)]}'s edge`
     case "lone-word":
       return `${it} leaves one word alone on its last line`
     case "broken-word":

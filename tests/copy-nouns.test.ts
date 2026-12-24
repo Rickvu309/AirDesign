@@ -14,15 +14,13 @@ const inFolder = (file: string, folder: string) => file.startsWith(`apps/web/src
 const shownWithNoFileOpen = ["account", "admin", "connect", "credits", "decks", "samples", "settings", "templates"]
 const runWithAFileOpen = ["apps/web/src/decks/deck-template.ts", "apps/web/src/account/feedback-dialog.tsx"]
 
-const saidLater = {
-  "AIR-152 hides Present and skipping in a page file": [
-    "presentCopy",
-    "slideSkipCopy",
-    "skippedSlides",
-    "exportCopy.allSkipped",
-    "exportCopy.rangeSkipped",
-  ],
-}
+const onlyADeckShows = [
+  "presentCopy",
+  "slideSkipCopy",
+  "skippedSlides",
+  "exportCopy.allSkipped",
+  "exportCopy.rangeSkipped",
+]
 
 const meansTheBrowserPage = ["pageLoadCopy.failed", "productCopy.newerVersionPage"]
 
@@ -122,14 +120,13 @@ function spelledOutIn(file: string, source: string): readonly string[] {
 }
 
 function faultsIn(copy: readonly Line[], readers: Readonly<Record<string, string>>): readonly string[] {
-  const later = Object.values(saidLater).flat()
   return copy.flatMap(({ file, name, words, product, helper }) => {
     const said = `${file} ${name}: ${JSON.stringify(words)}`
     if (product === "deck") return pageNoun.test(words) ? [`${said} says page in a deck`] : []
     if (product === "page") return deckNoun.test(words) ? [`${said} says deck or slide in a page file`] : []
     if (product === "every")
       return nounIn(words) ? [`${said} spells out a noun. Take it from the words forEachProduct gives`] : []
-    if (!nounIn(words) || later.some((each) => name === each || name.startsWith(`${each}.`))) return []
+    if (!nounIn(words) || onlyADeckShows.some((each) => name === each || name.startsWith(`${each}.`))) return []
     if (helper) return [`${said} is in a helper, where no check sees who reads it. Say it in an exported line`]
     if (!deckNoun.test(words) && meansTheBrowserPage.includes(name)) return []
     const [table, key] = name.split(".")

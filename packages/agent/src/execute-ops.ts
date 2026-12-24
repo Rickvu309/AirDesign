@@ -21,6 +21,7 @@ import { handBack } from "./hand-back.js"
 import { onceIds } from "./once-ids.js"
 import { type Redrawn, redrawnBy } from "./redraw-truth.js"
 import { stepped, type OperationContext } from "./operation.js"
+import { presentOnlyRefusal } from "./page-refusals.js"
 import { printsAway, printsOf } from "./studio-prints.js"
 import { deckOperationOf, unknownNote, verbFields, type Verb } from "./verb-fields.js"
 
@@ -263,6 +264,8 @@ async function step(plan: Plan, op: number, verb: Verb, intent: doom.Intent, ask
         note: `One call makes at most ${String(doom.limits.batch)} changes, and this one reached that before this operation. Send the rest in a second call.`,
       }),
     )
+  const presentOnly = presentOnlyRefusal(plan.view, intent)
+  if (presentOnly !== undefined) stop(plan, op, verb, presentOnly)
   unlessRefused()
   await handBackIfDrawn()
   if (copiesPastRoom(plan.view, intent)) stop(plan, op, verb, refused("limit", { note: sizeFull }))

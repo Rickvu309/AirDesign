@@ -26,6 +26,6 @@ door:
         styles,
       ]
     variables.ts: [variableLayersOf, variablesOf]
-    formats/index.ts: [Format, Need, baseVariables, formats, needs, productFormats]
+    formats/index.ts: [Format, Need, baseVariables, formats, needs, paperOf, productFormats]
   testing.ts:
     formats/index.ts: [blockVariablesByNeed, partVariablesByName]

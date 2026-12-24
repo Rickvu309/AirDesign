@@ -104,3 +104,6 @@ export const productFormats: { readonly deck: readonly Format[]; readonly page: 
     pageFormat("story", "standard", story),
   ],
 } satisfies Record<Product, readonly Format[]>
+
+export const paperOf = ({ w, h, product }: ProductSize): Size | undefined =>
+  productFormats[product].find(({ size }) => size.w === w && size.h === h)?.paper

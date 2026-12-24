@@ -40,14 +40,14 @@ afterAll(() => {
   window.close()
 })
 
-async function openPanel() {
+async function openPanel(product: "deck" | "page" = "deck") {
   const host = window.document.createElement("div")
   window.document.body.append(host)
   const root = createRoot(host)
   const run = { ...idleRun, icon: vi.fn(), picture: vi.fn(), exportAs: vi.fn() }
   const finish = vi.fn()
   await act(async () =>
-    root.render(openedAs("deck", createElement(ActionsPanel, { run, finish, onFeedback: vi.fn() }))),
+    root.render(openedAs(product, createElement(ActionsPanel, { run, finish, onFeedback: vi.fn() }))),
   )
   await act(async () => {
     await import("@airdesign/catalog/icon-search")
@@ -165,6 +165,21 @@ it("finds Export as PowerPoint by its name and opens the PowerPoint export", asy
     expect(panel.option(editorCopy.exportPowerPoint).textContent).toBe(editorCopy.exportPowerPoint)
     await panel.press("Enter")
     expect(panel.run.exportAs).toHaveBeenCalledWith("pptx")
+  } finally {
+    await act(async () => panel.root.unmount())
+  }
+})
+
+it.each([
+  ["deck", [editorCopy.exportPdf, editorCopy.exportPowerPoint]],
+  ["page", [editorCopy.exportPdf]],
+] as const)("lists the exports a %s has", async (product, labels) => {
+  const panel = await openPanel(product)
+  try {
+    const exports = [...panel.host.querySelectorAll("[data-actions-group='deck'] [role='option']")]
+    expect(exports.map((each) => each.textContent)).toEqual(labels)
+    await panel.type("powerpoint")
+    expect(panel.host.querySelectorAll("[data-actions-group='deck'] [role='option']")).toHaveLength(labels.length - 1)
   } finally {
     await act(async () => panel.root.unmount())
   }

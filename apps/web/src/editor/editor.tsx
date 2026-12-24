@@ -1,3 +1,4 @@
+import { productDefaults } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react"
 import { peekFirstRequest } from "@/lib/first-request"
@@ -45,6 +46,7 @@ import { typingPreview } from "./deck-session/index"
 import { noSelection, type Selection } from "./deck-session/index"
 import { useCurrentSlide } from "./shell/index"
 import { useDoomSlice } from "@/lib/doom-slice"
+import { usePanelToggleFocus } from "./use-panel-toggle-focus"
 import { useDeckAssetUrls, useDeckMeasure, useDeckStoredMeshes } from "./shell/index"
 import { OpeningPage } from "./shell/index"
 import { useSlideStepKeys } from "./grid/index"
@@ -60,7 +62,7 @@ import { useEditingNow } from "@/editing/use-editing-now"
 import { slideNumber } from "@/lib/slide-numbering"
 import { deckName, renameDeck } from "./deck-session/index"
 import type { EditorStart } from "./shell/index"
-import { OpenProduct } from "@/lib/open-product"
+import { OpenProduct, useOpenProduct } from "@/lib/open-product"
 
 function Editing({
   client,
@@ -128,16 +130,7 @@ function Editing({
     compact && start.aira?.request === undefined && start.fromAira !== true,
   )
   const [airaWorking, setAiraWorking] = useChangedState(false)
-  const toggleHeld = useRef(false)
-  const openPanel = (next: boolean) => {
-    toggleHeld.current = document.activeElement?.closest("[data-panel-toggle]") != null
-    setOpen(next)
-  }
-  useLayoutEffect(() => {
-    if (!toggleHeld.current) return
-    toggleHeld.current = false
-    document.querySelector<HTMLElement>("[data-panel-toggle]")?.focus({ preventScroll: true })
-  }, [open])
+  const openPanel = usePanelToggleFocus(open, setOpen)
   const [actionsOpen, setActionsOpen] = useState(false)
   const [toolbarHost] = useState(() => watchedValue<HTMLElement | null>(null))
   const idle: CanvasCommands = { zoomTo: setZoom, zoomSelection: null, linkWords: () => undefined }
@@ -146,6 +139,7 @@ function Editing({
   const presentButton = useRef<HTMLButtonElement>(null)
   const canvas = useCanvasRoom()
   const size = useDeckSize(client)
+  const presentable = productDefaults[useOpenProduct()].present
   const choose = (next: doom.NodeId) => {
     if (next !== slide) {
       setSelection(noSelection)
@@ -179,7 +173,7 @@ function Editing({
     if (landed !== undefined) choose(landed)
     setTimeout(() => presentButton.current?.focus({ preventScroll: true }))
   })
-  usePresentKeys(present.show === null, (from) => present.start(from === "first" ? 0 : strip.current))
+  usePresentKeys(presentable && present.show === null, (from) => present.start(from === "first" ? 0 : strip.current))
   useGridHistoryKeys(grid, client)
   const chooseTarget = (id: doom.NodeId) => {
     choose(id)
@@ -233,7 +227,7 @@ function Editing({
       ) : (
         <PanelToggle open={open} working={airaWorking} onOpen={openPanel} />
       )}
-      <PresentSplit ref={presentButton} deck={id} start={startPresent} at={strip.current} />
+      {presentable ? <PresentSplit ref={presentButton} deck={id} start={startPresent} at={strip.current} /> : null}
       <ExportControl flow={exporting} deck={id} live={shareLive} start={start} onMakeTemplate={mode.fromShare} />
     </span>
   )
@@ -419,7 +413,7 @@ function Editing({
                 data-canvas-overlay
                 className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center pb-4"
               >
-                {slide === undefined ? null : (
+                {slide === undefined || !presentable ? null : (
                   <Roomed canvas={canvas} zoom={zoom} size={size}>
                     {({ notes }) => <SlideNotes client={client} slide={slide} readOnly={viewOnly} width={notes} />}
                   </Roomed>

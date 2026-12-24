@@ -1,4 +1,4 @@
-import { exportFormats } from "@airdesign/catalog"
+import { productDefaults } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { guide } from "@airdesign/taste"
 import { compileIntent, starts, testTheme } from "@airdesign/doom/testing"
@@ -125,13 +125,18 @@ describe("every capability a person has names its agent word, or says why it is 
     ).toEqual([])
   })
 
-  it("names the agent's export for every format a person can export", () => {
+  it.each(doom.products)("names the agent's export for every format a person can export from a %s", (product) => {
     expect(
-      exportFormats.filter((format) => {
+      productDefaults[product].outputs.filter((format) => {
         const entry = reach[`export:${format}`]
         return entry === undefined || !("agent" in entry) || entry.agent !== "execute.exportDeck"
       }),
     ).toEqual([])
+  })
+
+  it("names an export only for a format some product has", () => {
+    const named = entries.flatMap(([key]) => (key.startsWith("export:") ? [key.slice(7)] : []))
+    expect(new Set(named)).toEqual(new Set(doom.products.flatMap((product) => productDefaults[product].outputs)))
   })
 
   it("names only words the agent schema has", () => {

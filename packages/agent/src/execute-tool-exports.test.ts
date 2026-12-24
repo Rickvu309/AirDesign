@@ -5,8 +5,8 @@ import { describe, expect, it } from "vitest"
 import { callTool, type DeckHost, type Session } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
-const start = () =>
-  doom.doomFromTree({
+const start = (product: doom.Product = "deck") => {
+  const made = doom.doomFromTree({
     theme: testTheme,
     slides: [
       { name: "Title", children: [] },
@@ -14,12 +14,15 @@ const start = () =>
       { name: "Spare", children: [] },
     ],
   }).doom
+  const deck = doom.deckNode(made)!
+  return product === "deck" ? made : { ...made, nodes: new Map(made.nodes).set(deck.id, { ...deck, product }) }
+}
 const estimate = doom.measureWith({})
 
 type Answer = Record<string, any>
 type Asked = { readonly format: string; readonly slides: readonly string[]; readonly names: readonly string[] }
 
-function agent(exporting = true) {
+function agent({ exporting = true, product = "deck" }: { exporting?: boolean; product?: doom.Product } = {}) {
   const asked: Asked[] = []
   const exportDeck: DeckHost["exportDeck"] = async (_deck, fold, { format, slides }) => {
     asked.push({ format, slides, names: slides.map((slide) => fold.nodes.get(slide)?.name ?? "") })
@@ -32,7 +35,7 @@ function agent(exporting = true) {
     }
   }
   const host: DeckHost = {
-    ...memoryDecks(start),
+    ...memoryDecks(() => start(product)),
     measure: async () => ({ measure: estimate, missing: new Map() }),
     ...(exporting ? { exportDeck } : {}),
   }
@@ -138,11 +141,131 @@ describe("an export in an execute answer", () => {
   })
 
   it("says a server that cannot export made no file, and still answers the call", async () => {
-    const by = agent(false)
+    const by = agent({ exporting: false })
     const { deck } = await by.made()
     const answer = await by.call(`exportDeck({ format: "pdf" })`, deck)
     expect(answer.ok).toBe(true)
     expect(answer).not.toHaveProperty("exports")
     expect(String(answer.note)).toContain("No export: this server cannot export decks.")
+  })
+})
+
+describe("an export of a page", () => {
+  it("makes a PDF and a PNG", async () => {
+    const by = agent({ product: "page" })
+    const { deck, slides } = await by.made()
+    const answer = await by.call(`exportDeck({ format: "pdf" }); exportDeck({ format: "png" })`, deck)
+    expect(answer.ok).toBe(true)
+    expect(by.asked.map(({ format, slides }) => [format, slides])).toEqual([
+      ["pdf", slides],
+      ["png", slides],
+    ])
+  })
+
+  it("refuses a PPTX with what a page exports as, and lists only those formats", async () => {
+    const by = agent({ product: "page" })
+    const { deck } = await by.made()
+    expect(await by.call(`exportDeck({ format: "pptx" })`, deck)).toMatchObject({
+      ok: false,
+      refusal: "field",
+      field: "format",
+      note: expect.stringContaining("A page does not export as PPTX. It exports as PDF or PNG."),
+    })
+    expect((await by.call(`exportDeck({ format: "docx" })`, deck)).note).toContain("One of pdf, png.")
+    expect(by.asked).toEqual([])
+  })
+
+  it.each([
+    { product: "page", file: "file", unit: "page" },
+    { product: "deck", file: "deck", unit: "slide" },
+  ] as const)("speaks of a $product in its own words when an export leaves something out", async (words) => {
+    const { product, file, unit } = words
+    const by = agent({ product })
+    const { deck, slides } = await by.made()
+    const [first, second] = slides
+    const several = await by.call(
+      `exportDeck({ format: "png", slides: ["${first!}", "${second!}", "${slides[2]!}"] }); remove({ targets: ["${first!}"] })`,
+      deck,
+    )
+    expect(several.note).toContain(`No ${first!} in the png export: it is no longer on the ${file}.`)
+    expect(several.note).toContain(`curl -o ${file}.pdf`)
+    expect(several.note).toContain(`A PNG export of more than one ${unit} is a zip with one PNG per ${unit}.`)
+    const none = await by.call(
+      `exportDeck({ format: "png", slides: ["${second!}"] }); remove({ targets: ["${second!}"] })`,
+      deck,
+    )
+    expect(none.note).toContain(`No png export: none of its ${unit}s is on the ${file}.`)
+    const unable = agent({ product, exporting: false })
+    const made = await unable.made()
+    expect((await unable.call('exportDeck({ format: "pdf" })', made.deck)).note).toContain(
+      `No export: this server cannot export ${file}s.`,
+    )
+  })
+
+  it("keeps the deck's words for a format it does not make", async () => {
+    const by = agent()
+    const { deck } = await by.made()
+    expect((await by.call(`exportDeck({ format: "docx" })`, deck)).note).toContain(
+      "field format. The wrong form. Accepted form: One of pdf, pptx, png.",
+    )
+  })
+})
+
+describe("what only Present uses", () => {
+  const fields = [
+    [`transition: { kind: "fade", ms: 300 }`, "takes no transition. It exports as PDF or PNG"],
+    [`notes: "Say this"`, "Put the words on the page as text."],
+    [`skipped: true`, "name the others in exportDeck({ format, slides })"],
+  ] as const
+
+  it.each(fields)(
+    "refuses %s on a page, through update, insert and a loop, and lands nothing",
+    async (field, words) => {
+      const by = agent({ product: "page" })
+      const { deck, slides } = await by.made()
+      for (const script of [
+        `update({ target: "${slides[0]!}", ${field} })`,
+        `insert({ kind: "slide", ${field} })`,
+        `for (const target of get().slides) update({ target: target.id ?? target, name: "Renamed", ${field} })`,
+      ])
+        expect(await by.call(script, deck), script).toMatchObject({
+          ok: false,
+          refusal: "field",
+          field: field.split(":")[0],
+          note: expect.stringContaining(words),
+        })
+      const read = await by.call("get()", deck)
+      expect(read.result.slides).toHaveLength(3)
+      expect(JSON.stringify(read)).not.toContain("Renamed")
+    },
+  )
+
+  it("lets a page put each back to nothing, and a copied page carries none of them", async () => {
+    const by = agent({ product: "page" })
+    const { deck, slides } = await by.made()
+    const clear = `update({ target: "${slides[0]!}", notes: "", skipped: false, transition: { kind: "none", ms: 0 } })`
+    expect(await by.call(`${clear}; copy({ target: "${slides[0]!}" })`, deck)).toMatchObject({ ok: true })
+  })
+
+  it("still lands all three on a deck", async () => {
+    const by = agent()
+    const { deck, slides } = await by.made()
+    const set = `update({ target: "${slides[0]!}", ${fields.map(([field]) => field).join(", ")} })`
+    expect(await by.call(set, deck)).toMatchObject({ ok: true })
+  })
+})
+
+describe("a present link asked of an agent", () => {
+  it("says a page has no Present, open or named by id, and tells a deck's person to use Present", async () => {
+    for (const product of ["page", "deck"] as const) {
+      const by = agent({ product })
+      const { deck } = await by.made()
+      const words = product === "page" ? "A page has no Present" : "with Present for a present link"
+      for (const answer of [
+        await by.call("presentLink({ on: true })", deck),
+        await by.call(`presentLink({ deck: "${deck}", on: true })`),
+      ])
+        expect(answer).toMatchObject({ ok: false, note: expect.stringContaining(words) })
+    }
   })
 })

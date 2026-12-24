@@ -159,7 +159,7 @@ function stoppingDeck(): OperationContext {
 
 function stoppingAccount(): AccountContext {
   return {
-    host: { templates: stop, template: stop, sharing: stop, uploadLink: stop, photos: stop },
+    host: { open: stop, templates: stop, template: stop, sharing: stop, uploadLink: stop, photos: stop },
     once: "once",
     deck: "deck" as DeckId,
     refuse: stop,

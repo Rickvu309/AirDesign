@@ -24,6 +24,11 @@ it("gives a page its own named sizes", () => {
   expect(productDefaults.deck.formats).toEqual(["wide", "standard"])
 })
 
+it("lets a page leave as a PDF or a PNG, and never presents it", () => {
+  expect(productDefaults.page).toMatchObject({ outputs: ["pdf", "png"], present: false })
+  expect(productDefaults["deck"].outputs).toEqual(["pdf", "pptx", "png"])
+})
+
 it("offers an agent no product when it makes a deck", () => {
   expect(Object.keys(readCreateDeck.input.shape)).not.toContain("product")
   expect(readCreateDeck({ product: "page" })).toMatchObject({ ok: false })

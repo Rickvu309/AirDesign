@@ -3,6 +3,7 @@ import { act } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
 import { useExport, type ExportFlow, type ExportTarget } from "./export-flow"
+import { openedAs } from "@/lib/testing/opened-as"
 import type { PngFile } from "./slide-pngs"
 
 const pngs = vi.hoisted(() => ({
@@ -43,8 +44,8 @@ const target: ExportTarget = {
   assetUrl: () => undefined,
 }
 
-function Harness() {
-  flow = useExport(target)
+function Harness({ slides = target.slides }: Partial<Pick<ExportTarget, "slides">>) {
+  flow = useExport({ ...target, slides })
   return null
 }
 
@@ -60,7 +61,7 @@ beforeAll(async () => {
   const host = document.createElement("div")
   document.body.append(host)
   root = createRoot(host)
-  await act(async () => root.render(<Harness />))
+  await act(async () => root.render(openedAs("deck", <Harness />)))
 })
 
 afterAll(async () => {
@@ -73,20 +74,20 @@ const run = () => flow.control.printing?.run ?? -1
 
 it("marks each finished export once, until dismissed", async () => {
   expect(flow.exported).toBe(false)
-  await act(async () => flow.control.print(flow.control.choice))
+  await act(async () => flow.control.print())
   expect(flow.exported).toBe(false)
   await act(async () => flow.control.printed(run(), false))
   expect(flow.exported).toBe(true)
   await act(async () => flow.dismissExported())
   expect(flow.exported).toBe(false)
-  await act(async () => flow.control.print(flow.control.choice))
+  await act(async () => flow.control.print())
   await act(async () => flow.control.printed(run(), false))
   expect(flow.exported).toBe(true)
 })
 
 it("does not mark an export that failed", async () => {
   await act(async () => flow.dismissExported())
-  await act(async () => flow.control.print(flow.control.choice))
+  await act(async () => flow.control.print())
   await act(async () => flow.control.fail(run(), "paint"))
   expect(flow.exported).toBe(false)
 })
@@ -97,7 +98,7 @@ it("saves PNGs of the chosen slides in one ZIP, closes the dialog and says it ex
   await act(async () => flow.dismissExported())
   await act(async () => flow.control.openDialog("export"))
   await act(async () => flow.control.setChoice({ ...flow.control.choice, format: "png" }))
-  await act(async () => flow.control.print(flow.control.choice))
+  await act(async () => flow.control.print())
   expect(flow.control.printing?.format).toBe("png")
   await act(async () => pngs.made.at(-1)?.([png, png, png]))
   await act(async () => pngs.packed.at(-1)?.())
@@ -115,7 +116,7 @@ it("keeps PNG chosen the next time the dialog opens", async () => {
 it("says a font failed and saves nothing when a slide cannot paint its fonts", async () => {
   await act(async () => flow.dismissExported())
   const saved = pngs.saved.length
-  await act(async () => flow.control.print(flow.control.choice))
+  await act(async () => flow.control.print())
   await act(async () => pngs.made.at(-1)?.("fonts"))
   expect(flow.failed).toBe("fonts")
   expect(pngs.saved).toHaveLength(saved)
@@ -125,7 +126,7 @@ it("says a font failed and saves nothing when a slide cannot paint its fonts", a
 it("stops painting and saves nothing once the person cancels", async () => {
   await act(async () => flow.control.openDialog("export"))
   const saved = pngs.saved.length
-  await act(async () => flow.control.print(flow.control.choice))
+  await act(async () => flow.control.print())
   await act(async () => flow.control.close())
   expect(pngs.signals.at(-1)?.aborted).toBe(true)
   await act(async () => pngs.made.at(-1)?.([png, png, png]))
@@ -137,7 +138,7 @@ it("stops painting and saves nothing once the person cancels", async () => {
 it("saves nothing when the person cancels while the files are being zipped", async () => {
   await act(async () => flow.control.openDialog("export"))
   const saved = pngs.saved.length
-  await act(async () => flow.control.print(flow.control.choice))
+  await act(async () => flow.control.print())
   await act(async () => pngs.made.at(-1)?.([png, png, png]))
   await act(async () => flow.control.close())
   await act(async () => pngs.packed.at(-1)?.())
@@ -145,9 +146,75 @@ it("saves nothing when the person cancels while the files are being zipped", asy
   expect(flow.exported).toBe(false)
 })
 
+it("starts PowerPoint from a deck", async () => {
+  await act(async () => flow.control.openDialog("export", "pptx"))
+  await act(async () => flow.control.print())
+  expect(flow.control.printing?.format).toBe("pptx")
+  await act(async () => flow.control.close())
+})
+
+it("never starts PowerPoint from a page, whether it was kept, asked for, chosen or tried again", async () => {
+  await act(async () => root.render(openedAs("page", <Harness />)))
+  const starts = async (run: () => void) => {
+    await act(async () => run())
+    const format = flow.control.printing?.format
+    await act(async () => flow.control.close())
+    return format
+  }
+  expect(await starts(() => flow.tryAgain())).toBe("pdf")
+  await act(async () => flow.control.openDialog("export", "pptx"))
+  expect(flow.control.choice.format).toBe("pdf")
+  expect(await starts(() => flow.control.print())).toBe("pdf")
+  await act(async () => flow.control.setChoice({ ...flow.control.choice, format: "pptx" }))
+  expect(await starts(() => flow.control.print())).toBe("pdf")
+})
+
+it("tries a page's failed PNG again as a PNG", async () => {
+  await act(async () => flow.control.openDialog("export", "png"))
+  await act(async () => flow.control.print())
+  await act(async () => pngs.made.at(-1)?.("fonts"))
+  expect(flow.failed).toBe("fonts")
+  await act(async () => flow.tryAgain())
+  expect(flow.control.printing?.format).toBe("png")
+  await act(async () => flow.control.close())
+  await act(async () => root.render(openedAs("deck", <Harness />)))
+})
+
+it("exports the same pages again, whatever the dialog now holds, and asks once none of them are left", async () => {
+  const [one, two, three] = target.slides
+  const pages = (slides: ExportTarget["slides"]) =>
+    act(async () => root.render(openedAs("page", <Harness slides={slides} />)))
+  const again = async () => {
+    await act(async () => flow.exportAgain())
+    return flow.control.printing && { format: flow.control.printing.format, slides: flow.control.printing.slides }
+  }
+  await pages(target.slides)
+  await act(async () => flow.control.openDialog("export", "pdf"))
+  await act(async () => flow.control.setChoice({ format: "pdf", slides: "range", from: "2", to: "3" }))
+  await act(async () => flow.control.print())
+  await act(async () => flow.control.ready(run()))
+  await act(async () => flow.control.printed(run(), false))
+  await act(async () => flow.control.openDialog("share", "png"))
+  await act(async () => flow.control.close())
+
+  expect(await again()).toEqual({ format: "pdf", slides: [two, three] })
+  await act(async () => flow.control.fail(run(), "paint"))
+  await act(async () => flow.tryAgain())
+  expect(flow.control.printing).toMatchObject({ format: "pdf", slides: [two, three] })
+  await act(async () => flow.control.close())
+  await pages([one!, two!])
+  expect(await again()).toEqual({ format: "pdf", slides: [two] })
+  await act(async () => flow.control.close())
+  await pages([one!])
+  expect(await again()).toBeNull()
+  expect({ open: flow.control.open, tab: flow.control.tab }).toEqual({ open: true, tab: "export" })
+  await act(async () => flow.control.close())
+  await act(async () => root.render(openedAs("deck", <Harness />)))
+})
+
 it("stops painting when the editor closes mid-export", async () => {
   await act(async () => flow.control.openDialog("export"))
-  await act(async () => flow.control.print(flow.control.choice))
+  await act(async () => flow.control.print())
   const signal = pngs.signals.at(-1)
   await act(async () => root.unmount())
   expect(signal?.aborted).toBe(true)
