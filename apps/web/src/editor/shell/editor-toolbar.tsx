@@ -1,3 +1,4 @@
+import { ChristmasOff } from "@/christmas/christmas"
 import { FeedbackDialog } from "@/account/feedback-dialog"
 import { Check, ChevronDown } from "lucide-react"
 import { memo, useRef, useState } from "react"
@@ -78,7 +79,8 @@ export const EditorToolbar = memo(function EditorToolbar(props: {
       ref={bar}
       role="toolbar"
       aria-label={editorCopy.tools}
-      className="pointer-events-auto flex items-center gap-0.5 rounded-xl bg-white p-1 shadow-[0px_0px_0px_1px_var(--field-edge),0px_4px_12px_var(--black-6)]"
+      data-snow="bar"
+      className="pointer-events-auto relative flex items-center gap-0.5 rounded-xl bg-white p-1 shadow-[0px_0px_0px_1px_var(--field-edge),0px_4px_12px_var(--black-6)]"
     >
       <div className="flex items-center">
         <Button
@@ -194,6 +196,7 @@ export const EditorToolbar = memo(function EditorToolbar(props: {
       )}
       <Divider />
       <PanelSwitch active={props.panel} onPick={props.onPanel} />
+      <ChristmasOff className="absolute left-full ml-2" />
     </div>
   )
 })

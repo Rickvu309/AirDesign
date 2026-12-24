@@ -1,3 +1,4 @@
+import type { AiraBody } from "@/christmas/season"
 import { arc, at, between, clamp, during, easeInOut, easeOut, hump, lerp, type Point } from "@/motion/motion"
 import { blockPiece, bump, cue, lands, lifts, pieces, movingSlide, topBar, topOf } from "./pieces"
 import { baseline, lineBaseline, middle, type Stage } from "./stage"
@@ -13,6 +14,7 @@ type Body = {
 
 export type Pose = {
   readonly size: number
+  readonly spin: number
   readonly legs: readonly { readonly hip: Point; readonly foot: Point }[]
   readonly star: Point & { readonly turn: number; readonly size: number }
 }
@@ -273,6 +275,7 @@ function placedPose({ at: place, spin, size: scale, hip, feet, star }: Body): Po
   const spread = 2.6 * scale * clamp((feet[1].x - feet[0].x) / (9 * scale), -1, 1)
   return {
     size: scale,
+    spin,
     legs: feet.map((foot, side) => ({ hip: world({ x: side === 0 ? -spread : spread, y: hip }), foot: world(foot) })),
     star: { ...world({ x: star.lean, y: hip - 4.6 * scale }), turn: spin + star.turn, size: scale * star.size },
   }
@@ -281,9 +284,12 @@ function placedPose({ at: place, spin, size: scale, hip, feet, star }: Body): Po
 const quarter = Math.PI / 2
 const nearestTurn = (apart: number) => apart - Math.round(apart / quarter) * quarter
 
+const leftover = (apart: number) => apart - Math.round(apart / full) * full
+
 function mixPose(from: Pose, to: Pose, part: number, twist: number): Pose {
   return {
     size: lerp(from.size, to.size, part),
+    spin: to.spin + leftover(from.spin - to.spin) * (1 - part),
     legs: to.legs.map(({ hip, foot }, side) => {
       const before = at(from.legs, side)
       return { hip: between(before.hip, hip, part), foot: between(before.foot, foot, part) }
@@ -293,6 +299,17 @@ function mixPose(from: Pose, to: Pose, part: number, twist: number): Pose {
       turn: to.star.turn + twist * (1 - part),
       size: lerp(from.star.size, to.star.size, part),
     },
+  }
+}
+
+export function bodyOf({ size: unit, spin, legs, star }: Pose): AiraBody {
+  const [left, right] = [at(legs, 0), at(legs, 1)]
+  const hip = between(left.hip, right.hip, 0.5)
+  return {
+    unit,
+    head: { x: star.x, y: star.y, tilt: spin, radius: 4 * star.size },
+    neck: { x: hip.x + Math.sin(spin) * 0.6 * unit, y: hip.y - Math.cos(spin) * 0.6 * unit, lean: spin },
+    feet: [left.foot, right.foot],
   }
 }
 

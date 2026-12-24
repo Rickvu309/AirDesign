@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef } from "react"
+import { useLayoutEffect, useMemo, useRef } from "react"
+import { useChristmas } from "@/christmas/season"
 import { openStage } from "./open-stage"
 import type { Scene } from "./scene"
 import "./aira-stage.css"
@@ -7,6 +8,9 @@ export function AiraStage({ scene }: { readonly scene: Scene }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const stage = useRef<ReturnType<typeof openStage>>(undefined)
   const latest = useRef(scene)
+  const { dressing } = useChristmas()
+  const costume = useMemo(() => dressing?.makeCostume(), [dressing])
+  const worn = useRef(costume)
 
   useLayoutEffect(() => {
     const element = canvas.current
@@ -15,8 +19,10 @@ export function AiraStage({ scene }: { readonly scene: Scene }) {
     const quiet = window.matchMedia?.("(prefers-reduced-motion: reduce)")
     const fit = () => {
       if (stage.current !== undefined) stage.current.measure()
-      else if (panel.getBoundingClientRect().width > 0)
+      else if (panel.getBoundingClientRect().width > 0) {
         stage.current = openStage(element, panel, latest.current, () => quiet?.matches === true)
+        if (worn.current !== undefined) stage.current?.dress(worn.current)
+      }
     }
     fit()
     const watcher = new ResizeObserver(fit)
@@ -37,6 +43,12 @@ export function AiraStage({ scene }: { readonly scene: Scene }) {
     latest.current = scene
     stage.current?.show(scene)
   })
+
+  useLayoutEffect(() => {
+    if (worn.current === costume) return
+    worn.current = costume
+    stage.current?.dress(costume)
+  }, [costume])
 
   return <canvas ref={canvas} aria-hidden="true" data-aira-stage />
 }

@@ -1,3 +1,4 @@
+import type { Costume } from "@/christmas/season"
 import { homeCopy } from "@/copy/home-copy"
 import {
   drawAira,
@@ -13,7 +14,7 @@ import {
   fillStar,
   placed,
 } from "./brush"
-import { poseAt } from "./character"
+import { bodyOf, poseAt } from "./character"
 import { at, between, clamp, during, easeInOut, easeOut, hump, lerp, mixInk, spring, type Point } from "@/motion/motion"
 import {
   barPiece,
@@ -276,7 +277,7 @@ function drawSparks(pen: Pen, { inks }: Stage, time: number) {
   }
 }
 
-export function drawShow(pen: Pen, stage: Stage, time: number) {
+export function drawShow(pen: Pen, stage: Stage, time: number, costume?: Costume) {
   if (time < cue.surf) drawLetters(pen, stage, time)
   if (time < 8.4) drawGain(pen, stage, time)
   if (time > cue.crowd && time < 12.2) drawCrowd(pen, stage, time)
@@ -288,6 +289,8 @@ export function drawShow(pen: Pen, stage: Stage, time: number) {
   const guides = during(time, 15.55, 15.7) * (1 - during(time, 16.2, 16.4))
   if (guides > 0) drawGuides(pen, stage, guides)
   drawSparks(pen, stage, time)
-  drawAira(pen, poseAt(stage, time), stage.inks.blue)
+  const pose = poseAt(stage, time)
+  drawAira(pen, pose, stage.inks.blue)
+  costume?.draw(pen, bodyOf(pose))
   drawHandAtWork(pen, stage, time)
 }

@@ -11,6 +11,7 @@ dependencies:
   - apps/web/src/lib
 public:
   - aira-deck-panel.tsx
+  - aira-figure.ts
   - aira-loop.ts
   - aira-start.ts
   - aira-target.ts
@@ -18,5 +19,5 @@ public:
   - aira-usage.ts
   - layer-label.ts
   - usage-load.ts
-max_public_names: 33
+max_public_names: 40
 max_lines: 6320

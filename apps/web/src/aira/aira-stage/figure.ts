@@ -1,3 +1,4 @@
+import type { AiraBody } from "@/christmas/season"
 import { clamp, hump, lerp, mixInk, type Point } from "@/motion/motion"
 import { easeOutCubic, fullTurn, limit, pull, quarterTurn, smooth, spring } from "./springs"
 
@@ -559,7 +560,23 @@ export function createFigure(start: Ground, startUnit: number) {
       return target ? Math.hypot(target.x - foot.x, target.y - foot.y) < 0.3 : !foot.up
     })
 
+  function body(): AiraBody {
+    const unit = scale.at
+    const leant = spin + lean.at
+    const up = 0.6 * unit
+    return {
+      unit,
+      head: { x: it.head.x, y: it.head.y, tilt: spin + tilt.at, radius: 4 * size.at * unit },
+      neck: { x: it.x + up * Math.sin(leant), y: it.y - up * Math.cos(leant), lean: leant },
+      feet: [
+        { x: it.feet[0].x, y: it.feet[0].y },
+        { x: it.feet[1].x, y: it.feet[1].y },
+      ],
+    }
+  }
+
   return Object.assign(it, {
+    body,
     stand,
     shift,
     step,

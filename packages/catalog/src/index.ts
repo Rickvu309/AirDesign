@@ -36,6 +36,7 @@ export {
   type ToolAnswer,
   type ToolCall,
 } from "./aira-turn.js"
+export { christmasAt, christmasEnds, christmasPlace, type Christmas } from "./christmas.js"
 export { feedbackRoute, type Feedback, type FeedbackResult } from "./feedback.js"
 export { browserApiPaths } from "./browser-api-paths.js"
 export { intercomTokenRoute, readIntercomToken } from "./intercom.js"

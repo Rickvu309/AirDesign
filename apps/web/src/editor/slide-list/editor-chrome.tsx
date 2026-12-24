@@ -100,7 +100,9 @@ export function GridHead({ title, save, canAdd, onAdd, onSlides, onRename, onTra
         aria-label={productCopy.goToDecks}
         className="flex size-8 shrink-0 items-center justify-center rounded-md hover:bg-black/4"
       >
-        <AirdesignMark size={20} />
+        <span data-hat="mark">
+          <AirdesignMark size={20} />
+        </span>
       </a>
       <DeckTitle
         title={title}
@@ -181,7 +183,9 @@ export function SidebarHead({
             aria-label={productCopy.goToDecks}
             className="flex size-8 shrink-0 items-center justify-center rounded-md hover:bg-black/4 max-xl:w-5"
           >
-            <AirdesignMark size={20} />
+            <span data-hat="mark">
+              <AirdesignMark size={20} />
+            </span>
           </a>
         )}
         <DeckTitle

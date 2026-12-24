@@ -1,6 +1,7 @@
 import { productVersion } from "@airdesign/catalog"
 import type { Product } from "@airdesign/doom"
 import { useAccountProfile } from "@/account/account-profile"
+import { ChristmasSledge, ChristmasTurn } from "@/christmas/christmas"
 import { FeedbackDialog } from "@/account/feedback-dialog"
 import { showMessenger } from "@/account/messenger"
 import { useMessengerState } from "@/account/use-messenger"
@@ -99,6 +100,7 @@ function AccountFace({
     <>
       <span
         data-sidebar-icon
+        data-hat="person"
         className="relative flex size-5 shrink-0 items-center justify-center rounded-full bg-navy text-[length:var(--type-caption)] leading-none font-semibold text-white"
       >
         {realAccount === undefined ? account.initials : [...name][0]?.toUpperCase()}
@@ -217,6 +219,7 @@ export function DecksShell({
                 <DropdownMenuItem data-feedback-action onClick={() => setFeedbackOpen(true)}>
                   {feedbackCopy.title}
                 </DropdownMenuItem>
+                <ChristmasTurn item={(props) => <DropdownMenuItem {...props} />} />
                 <DropdownMenuItem onClick={onSignOut}>{settingsCopy.signOut}</DropdownMenuItem>
                 <p
                   data-product-version
@@ -297,7 +300,11 @@ export function DecksShell({
                 )}
                 aria-current={active === section.id ? "page" : undefined}
               >
-                <span data-sidebar-icon className={cn(iconColumn, section.glyph === "spark" && "text-primary")}>
+                <span
+                  data-sidebar-icon
+                  className={cn(iconColumn, section.glyph === "spark" && "text-primary")}
+                  data-hat={section.glyph === "spark" ? "aira-small" : undefined}
+                >
                   <SectionIcon glyph={section.glyph} size={section.size} />
                 </span>
                 <span data-sidebar-label>{section.label}</span>
@@ -336,6 +343,7 @@ export function DecksShell({
           </nav>
         )}
         <div className="mt-auto">
+          <ChristmasSledge />
           {firstVisit ? (
             <AgentButton {...(realAccount ? { onConnect } : { href: deckRoutes.connectAgent })} />
           ) : (

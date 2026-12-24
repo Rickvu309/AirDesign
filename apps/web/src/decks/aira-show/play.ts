@@ -1,9 +1,10 @@
+import type { Costume } from "@/christmas/season"
 import { showEnds } from "./show"
 import { openView, type Parts } from "./view"
 
 const longestFrame = 0.05
 
-export function playShow(parts: Parts, onEnd: () => void) {
+export function playShow(parts: Parts, onEnd: () => void, worn: () => Costume | undefined) {
   const { root } = parts
   let ticket = 0
   let time = 0
@@ -20,16 +21,16 @@ export function playShow(parts: Parts, onEnd: () => void) {
     }
     redraw = () => {
       view.measure()
-      view.draw(time)
+      view.draw(time, worn())
     }
     phase = "playing"
-    view.draw(time)
+    view.draw(time, worn())
     root.toggleAttribute("data-showing", true)
     let last: number | undefined
     const step = (now: number) => {
       time = Math.min(showEnds, time + Math.min(longestFrame, (now - (last ?? now)) / 1000))
       last = now
-      view.draw(time)
+      view.draw(time, worn())
       if (time < showEnds) ticket = window.requestAnimationFrame(step)
       else {
         phase = "ended"
@@ -52,6 +53,7 @@ export function playShow(parts: Parts, onEnd: () => void) {
   }
   return {
     stop,
+    redraw: () => redraw(),
     close: () => {
       stop()
       window.removeEventListener("resize", onResize)

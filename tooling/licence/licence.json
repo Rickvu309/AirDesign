@@ -43,6 +43,30 @@
   ],
   "ownArtwork": [
     {
+      "file": "apps/site/src/access/sign-in/christmas-hat-art.svg",
+      "reason": "the Santa hat on the logo of the sign-in page, drawn by us"
+    },
+    {
+      "file": "apps/site/src/access/sign-in/christmas-snow-art.svg",
+      "reason": "the snow on the sign-in card, drawn by us"
+    },
+    {
+      "file": "apps/web/src/christmas-dressing/aira-art.svg",
+      "reason": "Aira in a hat and scarf for the loading page, drawn by us"
+    },
+    {
+      "file": "apps/web/src/christmas-dressing/hat-art.svg",
+      "reason": "the Santa hat on icons and marks, drawn by us"
+    },
+    {
+      "file": "apps/web/src/christmas-dressing/snow-art.svg",
+      "reason": "the snow on boxes and bars, drawn by us"
+    },
+    {
+      "file": "apps/web/src/christmas-dressing/snow-drip-art.svg",
+      "reason": "the snow that hangs over a button's edge, drawn by us"
+    },
+    {
       "file": "packages/taste/src/families/creatures/head.ts",
       "reason": "cat heads, eyes, mouths and whiskers drawn by us with tapered ink paths"
     },

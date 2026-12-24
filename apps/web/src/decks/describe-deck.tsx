@@ -42,6 +42,7 @@ export function DescribeDeck({
     <form
       ref={ref}
       data-describe-deck
+      data-snow="box"
       className="w-full max-w-180 rounded-[calc(var(--shape-dialog)+4px)] bg-canvas p-1 shadow-[inset_0_0_0_1px_var(--line)]"
       onSubmit={(event) => {
         event.preventDefault()

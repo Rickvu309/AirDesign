@@ -21,7 +21,10 @@ export function OpeningPage({ opening, id }: { opening: Exclude<Opening, { statu
   return (
     <div className="window-frame" aria-busy="true">
       <div className="flex h-full items-center justify-center bg-canvas">
-        <p className="animate-in text-[length:var(--type-body)] text-muted-foreground delay-500 fill-mode-backwards fade-in">
+        <p
+          data-opening
+          className="animate-in text-[length:var(--type-body)] text-muted-foreground delay-500 fill-mode-backwards fade-in"
+        >
           {id === null ? homeCopy.making : editorCopy.loading}
         </p>
       </div>

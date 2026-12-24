@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import { useAccountProfile } from "@/account/account-profile"
+import { ChristmasTurn } from "@/christmas/christmas"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { homeCopy } from "@/copy/home-copy"
@@ -49,13 +50,15 @@ export function MobileHome({
               <DropdownMenuTrigger type="button" aria-label={settingsCopy.account} variant="account-avatar">
                 <span
                   aria-hidden="true"
-                  className="flex size-8 items-center justify-center rounded-full bg-navy text-sm font-semibold text-white"
+                  data-hat="person"
+                  className="relative flex size-8 items-center justify-center rounded-full bg-navy text-sm font-semibold text-white"
                 >
                   {[...name][0]?.toUpperCase()}
                 </span>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-auto max-w-60 min-w-40">
                 <p className="truncate px-2 py-2 text-[length:var(--type-caption)] text-muted-foreground">{email}</p>
+                <ChristmasTurn item={(props) => <DropdownMenuItem className="min-h-11" {...props} />} />
                 <DropdownMenuItem className="min-h-11" onClick={onSignOut}>
                   {settingsCopy.signOut}
                 </DropdownMenuItem>

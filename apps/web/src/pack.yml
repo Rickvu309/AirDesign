@@ -6,6 +6,8 @@ dependencies:
   - apps/web/src/account
   - apps/web/src/admin
   - apps/web/src/aira
+  - apps/web/src/christmas
+  - apps/web/src/christmas-dressing
   - apps/web/src/components
   - apps/web/src/connect
   - apps/web/src/copy

@@ -18,12 +18,14 @@ public:
   - aira-copy.ts
   - border-copy.ts
   - box-copy.ts
+  - christmas-copy.ts
   - color-copy.ts
   - color-name-copy.ts
   - connect-agent-copy.ts
   - connect-agent-lines.ts
   - connect-copy.ts
   - credits-copy.ts
+  - daydream-christmas-copy.ts
   - daydream-copy.ts
   - daydream-dreams-copy.ts
   - daydream-figure-copy.ts
@@ -58,5 +60,5 @@ public:
   - text-copy.ts
   - undo-copy.ts
   - usage-copy.ts
-max_public_names: 313
-max_lines: 3770
+max_public_names: 315
+max_lines: 3920

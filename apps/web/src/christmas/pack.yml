@@ -1,0 +1,11 @@
+layer: shared
+dependencies:
+  - apps/web/src/components
+  - apps/web/src/copy
+  - apps/web/src/motion
+  - packages/catalog
+public:
+  - christmas.tsx
+  - season.ts
+max_public_names: 14
+max_lines: 240

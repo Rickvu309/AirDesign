@@ -195,6 +195,11 @@ export default defineConfig(({ command }) => ({
                     includeDependenciesRecursively: false,
                   },
                   {
+                    name: "season",
+                    test: /\/(?:web\/src\/christmas\/season|web\/src\/motion\/motion|catalog\/dist\/(?:src\/)?christmas)\.[jt]s$/,
+                    includeDependenciesRecursively: false,
+                  },
+                  {
                     name: "source",
                     test: /\/packages\/fonts\/dist\/(?:catalog-families|catalog-on-demand|named-face|source|family|twins)\.js(?:on)?$/,
                     includeDependenciesRecursively: false,
