@@ -139,6 +139,7 @@ it("prints the count of old history once after it starts listening, and answers 
       LISTEN_DATABASE_URL: info.listen,
       FILES_FOLDER: folder,
       FONT_LIBRARY: "off",
+      HISTORY_TRIM: "off",
       AIRA_ANTHROPIC_KEY: "test-key-not-real",
       AIRA_USER_SECRET: "test-user-secret-not-real-0123456789abcdef",
     },
@@ -146,7 +147,6 @@ it("prints the count of old history once after it starts listening, and answers 
       lines.push(line)
       if (line.startsWith("History older than")) counted()
     },
-    false,
   )
   if ("refusal" in started) throw new Error(started.refusal)
   try {
@@ -163,6 +163,8 @@ it("prints the count of old history once after it starts listening, and answers 
     expect(count[0]).not.toContain(deck)
     const all = /in all (\d+) rows/.exec(count[0]!)
     expect(Number(all?.[1])).toBeGreaterThanOrEqual(own)
+    const trimmed = "select count(*)::integer as n from deck.doom_edit where deck = $1 and edit ? 'trimmed'"
+    expect((await admin.query(trimmed, [deck])).rows).toEqual([{ n: 0 }])
   } finally {
     await admin.query("rollback").catch(() => undefined)
     await started.stop()

@@ -6,7 +6,7 @@ order: 6
 
 # Self-host settings
 
-AirDesign reads these 61 settings. With `docker compose`, put them in a file named `.env` beside `compose.yaml`. Compose sets `ADMIN_DATABASE_URL` and `FILES_FOLDER` itself, so `.env` cannot change them.
+AirDesign reads these 62 settings. With `docker compose`, put them in a file named `.env` beside `compose.yaml`. Compose sets `ADMIN_DATABASE_URL` and `FILES_FOLDER` itself, so `.env` cannot change them.
 
 On your own server no allowance or plan limit of the hosted service applies until you set it: `AIRA_WEEKLY_ALLOWANCE` is `off`, `AIRA_WEEKLY_CEILING` is `off`, `AIRA_COUNTRY_CHECK` is `off`, `ACCOUNT_DECKS` is `off` and `ACCOUNT_STORAGE_GB` is `off`. The hosted service uses `AIRA_WEEKLY_ALLOWANCE=4`, `AIRA_WEEKLY_CEILING=200`, `AIRA_COUNTRY_CHECK=on`, `ACCOUNT_DECKS=5000` and `ACCOUNT_STORAGE_GB=20`. The limits that keep one account from overloading your machine or your mail stay on.
 
@@ -43,6 +43,13 @@ The role that keeps decks and their history.
 The role that tells open tabs when a deck changes.
 
 - Value: a Postgres address with the listen role and its password, such as `postgres://listen:password@localhost:5432/airdesign`.
+
+### HISTORY_TRIM
+
+Empties edits older than the 7 days undo can reach, when the server starts, once a day and after a save, and keeps who edited what and when. The content does not come back. off keeps every edit whole from the next start on.
+
+- Value: on or off, such as `off`.
+- Default: `on`.
 
 ## Address
 

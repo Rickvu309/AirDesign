@@ -1,6 +1,7 @@
 import { limits } from "@airdesign/doom"
+import { Client } from "pg"
 import type { Sql } from "../platform/pool.js"
-import { historyToTrim, trimHistory, type Trimmed } from "./history-trim.js"
+import { historyToTrim, trimHeavyHistory, type Trimmed } from "./history-trim.js"
 
 const page = 500
 
@@ -54,15 +55,21 @@ async function* dueDecks(db: Sql): AsyncGenerator<string> {
 
 export async function trimBacklog(
   db: Sql,
-  options: { readonly apply: boolean; readonly rows: number; readonly on: boolean },
+  options: {
+    readonly apply: boolean
+    readonly rows: number
+    readonly on: boolean
+    readonly stopped?: () => boolean
+  },
   write: (line: string) => void,
-): Promise<boolean> {
+): Promise<number | undefined> {
   if (options.apply && !options.on) {
     write(trimOff)
-    return false
+    return undefined
   }
   const totals: Totals = new Map()
   let decks = 0
+  let failed = 0
   let rows = 0
   write(
     options.apply
@@ -70,13 +77,20 @@ export async function trimBacklog(
       : `Dry run: edit history older than ${String(limits.undoDays)} days that a real run would trim. Nothing changes.`,
   )
   for await (const deck of dueDecks(db)) {
-    if (options.apply && rows >= options.rows) break
+    if (options.stopped?.() === true || (options.apply && rows >= options.rows)) break
     const own: Trimmed[] = []
     if (!options.apply) own.push(...(await historyToTrim(db, deck)))
     else
-      for (let trimmed = await trimHistory(db, deck); trimmed.length > 0; trimmed = await trimHistory(db, deck)) {
-        own.push(...trimmed)
-        if (rows + own.reduce((sum, each) => sum + each.rows, 0) >= options.rows) break
+      try {
+        for (let more = await trimHeavyHistory(db, deck); more.length > 0; more = await trimHeavyHistory(db, deck)) {
+          own.push(...more)
+          if (rows + own.reduce((sum, each) => sum + each.rows, 0) >= options.rows) break
+        }
+      } catch {
+        if (options.stopped?.() !== true) {
+          await db.query("select 1")
+          failed += 1
+        }
       }
     const counted = add(totals, own)
     if (counted === 0) continue
@@ -86,5 +100,43 @@ export async function trimBacklog(
   }
   for (const line of table(totals, decks)) write(line)
   if (options.apply && rows >= options.rows) write("Stopped at the row bound. Run again to carry on.")
-  return true
+  if (failed > 0) write(`Not trimmed because of an error or the time limit: ${decksOf(failed)}.`)
+  return rows + failed
+}
+
+export function trimOldHistory(url: string, write: (line: string) => void) {
+  let stopped = false
+  const open = async () => {
+    const client = new Client({
+      connectionString: url,
+      application_name: "history-trim",
+      connectionTimeoutMillis: 2000,
+      keepAlive: true,
+    })
+    client.on("error", () => undefined)
+    await client.connect()
+    return client
+  }
+  const opened = open()
+  const run = async () => {
+    const client = await opened
+    try {
+      const lines: string[] = []
+      const options = { apply: true, rows: 100_000, on: true, stopped: () => stopped }
+      const found = await trimBacklog(client, options, (line) => lines.push(line))
+      if (found) write(lines.join(" "))
+    } finally {
+      await client.end().catch(() => undefined)
+    }
+  }
+  return {
+    done: run().catch((error: unknown) => {
+      if (!stopped) throw error
+    }),
+    stop: async () => {
+      stopped = true
+      const client = await opened.catch(() => undefined)
+      await client?.end().catch(() => undefined)
+    },
+  }
 }

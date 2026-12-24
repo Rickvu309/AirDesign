@@ -58,6 +58,15 @@ export const settings = [
     readBy: ["bootstrap", "start"],
   },
   {
+    name: "HISTORY_TRIM",
+    group: "Database",
+    what: "Empties edits older than the 7 days undo can reach, when the server starts, once a day and after a save, and keeps who edited what and when. The content does not come back. off keeps every edit whole from the next start on.",
+    shape: "on or off",
+    example: "off",
+    fallback: "on",
+    readBy: ["start"],
+  },
+  {
     name: "PORT",
     group: "Address",
     what: "The port the server listens on.",

@@ -96,6 +96,7 @@ type StartSettings = {
   readonly r2: R2Settings | undefined
   readonly filesFolder: string
   readonly fontLibrary: boolean
+  readonly trimHistory: boolean
   readonly forwardSecret: string | undefined
   readonly inviteMails: InviteMails
   readonly believeNoFront: boolean
@@ -335,6 +336,8 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
   if (!["", "on", "off"].includes(airaState)) return refusal("AIRA", "is neither on nor off")
   const fontLibrary = onOff(env, "FONT_LIBRARY", true)
   if (typeof fontLibrary !== "boolean") return fontLibrary
+  const trimHistory = onOff(env, "HISTORY_TRIM", true)
+  if (typeof trimHistory !== "boolean") return trimHistory
   const countries = onOff(env, "AIRA_COUNTRY_CHECK", true)
   if (typeof countries !== "boolean") return countries
   const allowance = dollars(env, "AIRA_WEEKLY_ALLOWANCE", hostedAllowance)
@@ -393,6 +396,7 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
     r2,
     filesFolder: value(env, "FILES_FOLDER") ?? "data/files",
     fontLibrary,
+    trimHistory,
     forwardSecret: value(env, "FORWARD_SECRET"),
     inviteMails: invites,
     believeNoFront: airaOn && countries && value(env, "FORWARD_SECRET") === undefined,

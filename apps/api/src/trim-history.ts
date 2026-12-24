@@ -25,10 +25,10 @@ const url = readDeckDatabase(process.env)
 if (typeof url !== "string") refuse(url.refusal)
 
 const db = openPool(url, "trim-history")
-let ran = false
+let ran: number | undefined
 try {
   ran = await trimBacklog(db, { apply, rows, on: historyTrimOn }, (line) => process.stdout.write(`${line}\n`))
 } finally {
   await db.end()
 }
-if (!ran) process.exit(1)
+if (ran === undefined) process.exit(1)
