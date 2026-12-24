@@ -42,6 +42,10 @@ export class PdfObjects {
     this.bodies[ref - 1] = streamBody(dict, data, filter)
   }
 
+  async settled(): Promise<void> {
+    await Promise.all(this.bodies)
+  }
+
   async bytes(root: Ref, info: Ref): Promise<Uint8Array> {
     const header = new Uint8Array([...ascii.encode("%PDF-1.7\n%"), 0xe2, 0xe3, 0xcf, 0xd3, 0x0a])
     const chunks: Uint8Array[] = [header]

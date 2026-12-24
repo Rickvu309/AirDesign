@@ -226,11 +226,8 @@ const files: Readonly<Record<ExportFormat, (built: Built) => Promise<Made>>> = {
   png: pngFile,
   pptx: async ({ fold, deck, product, slides, pdf }) => {
     const { pptxOf, pngBytes } = await import("./picture-pptx.js")
-    const soft = await softLayers(await inputOf(fold, pdf))
-    const held = async (name: string) => {
-      const pixels = soft.pictures.get(name)
-      return pixels === undefined ? asset(name) : pngBytes(pixels)
-    }
+    const soft = await softLayers(await inputOf(fold, pdf), pngBytes)
+    const held = async (name: string) => soft.pictures.get(name) ?? asset(name)
     const shown = slides.map((slide, at) => ({ ...slide, nodes: soft.slides[at]?.nodes ?? slide.nodes }))
     return { file: `${exportBaseName(deck, product)}.pptx`, bytes: await pptxOf(fold, shown, held) }
   },

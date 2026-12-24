@@ -13,13 +13,15 @@ type Resolved = doom.Resolved
 type Point = { readonly x: number; readonly y: number }
 type Area = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
-export type Softened = { readonly slides: readonly PdfSlide[]; readonly pictures: ReadonlyMap<string, Pixels> }
+export type Softened<Kept> = { readonly slides: readonly PdfSlide[]; readonly pictures: ReadonlyMap<string, Kept> }
+export type Allowance = { pixels: number; pictures: number }
 
 const sharpest = 2
 const boxPixels = 9
 const pixelsPerDeviation = (4 * boxPixels) / (3 * Math.sqrt(2 * Math.PI))
 const largestPicture = 1_500_000
-const largestShot = 3_000_000
+const pixelsPerSlide = 5_000_000
+const pixelsPerFile = 3_000_000
 const none: readonly [0, 0, 0, 0] = [0, 0, 0, 0]
 
 function deviationOf(node: Resolved): number {
@@ -27,7 +29,14 @@ function deviationOf(node: Resolved): number {
   return layer !== undefined && "radius" in layer ? layer.radius / 2 : 0
 }
 
-const holdsBlur = (node: Resolved): boolean => !node.mask && (deviationOf(node) > 0 || node.children.some(holdsBlur))
+const picturesIn = (nodes: readonly Resolved[], flat?: ReadonlySet<Resolved>): number =>
+  nodes.reduce(
+    (sum, node) =>
+      node.mask ? sum : sum + (deviationOf(node) > 0 || flat?.has(node) ? 1 : 0) + picturesIn(node.children, flat),
+    0,
+  )
+
+const holdsBlur = (node: Resolved): boolean => picturesIn([node]) > 0
 
 const cornersOf = ({ x, y, w, h }: Area): Point[] => [
   { x, y },
@@ -122,49 +131,90 @@ function soften(shot: Pixels, step: number, grid: Grid, deviation: number): Pixe
   return { width, height, rgba }
 }
 
-const masksAll = ({ children }: Resolved): boolean =>
-  children[0]?.mask === true && children.slice(1).every(({ mask }) => !mask)
+function maskedFrame(mask: Resolved, children: readonly Resolved[]): Resolved {
+  const { w, h } = mask.box
+  const area = around(placed(doom.artMatrix(doom.identityMatrix, mask.box), { x: 0, y: 0, w, h }))
+  const fit = { origin: { x: area.x, y: area.y }, pivot: { x: area.w / 2, y: area.h / 2 } }
+  return {
+    ...mask,
+    type: "frame",
+    box: { ...area, rotation: 0, flipH: false, flipV: false, fit },
+    opacity: 1,
+    fills: [],
+    strokes: [],
+    stroke: null,
+    radius: none,
+    effects: [],
+    geometry: null,
+    text: null,
+    clip: true,
+    mask: false,
+    children: [mask, ...children],
+  }
+}
 
-export async function softened(
+function flattened(nodes: readonly Resolved[], flat: Set<Resolved>): readonly Resolved[] {
+  const runs: { readonly mask?: Resolved; readonly under: Resolved[] }[] = [{ under: [] }]
+  for (const node of nodes)
+    if (node.mask) runs.push({ mask: node, under: [] })
+    else runs.at(-1)!.under.push(node)
+  return runs.flatMap(({ mask, under }) => {
+    if (mask !== undefined && under.some(holdsBlur)) {
+      const frame = maskedFrame(mask, under)
+      flat.add(frame)
+      return [frame]
+    }
+    const open = under.map((node) =>
+      deviationOf(node) > 0 ? node : { ...node, children: flattened(node.children, flat) },
+    )
+    return mask === undefined ? open : [mask, ...open]
+  })
+}
+
+export async function softened<Kept>(
   input: PdfInput,
-  write: (layer: PdfInput) => Promise<Uint8Array>,
-  flatMasks = false,
-): Promise<Softened> {
-  const pictures = new Map<string, Pixels>()
+  write: (layer: PdfInput, left: Allowance) => Promise<Uint8Array>,
+  keep: (pixels: Pixels) => Promise<Kept>,
+  { flatMasks = false, shared }: { readonly flatMasks?: boolean; readonly shared?: Allowance | undefined } = {},
+): Promise<Softened<Kept>> {
+  const pictures = new Map<string, Kept>()
+  const flat = new Set<Resolved>()
   const page = { x: 0, y: 0, ...input.size }
 
-  async function picture(node: Resolved, matrix: Matrix): Promise<Resolved | null> {
+  async function picture(node: Resolved, matrix: Matrix, left: Allowance): Promise<Resolved | null> {
     const deviation = deviationOf(node)
     const margin = 3 * deviation
     const seen = grown(around(placed(doom.invertMatrix(matrix), page)), margin)
     const area = grown(overlap(paintedArea(node), seen), margin)
-    if (area.w <= 2 * margin || area.h <= 2 * margin) return null
-    const scale = Math.min(sharpest, pixelsPerDeviation / deviation, Math.sqrt(largestPicture / (area.w * area.h)))
+    if (area.w <= 2 * margin || area.h <= 2 * margin) {
+      left.pictures -= picturesIn([node], flat)
+      return null
+    }
+    const most = Math.min(largestPicture, left.pixels / left.pictures)
+    const scale = Math.min(sharpest, pixelsPerDeviation / deviation, Math.sqrt(most / (area.w * area.h)))
     const grid = emptyGrid(area.x, area.y, area.w, area.h, scale)
     const { width, height } = grid
+    left.pixels -= width * height
+    left.pictures -= 1
     const size = { w: width / scale, h: height / scale }
-    const step = Math.max(1, Math.min(Math.ceil(1 / scale), Math.floor(Math.sqrt(largestShot / (width * height)))))
+    const step = Math.max(1, Math.min(Math.ceil(1 / scale), Math.floor(Math.sqrt((2 * most) / (width * height)))))
     const plain: Resolved = {
       ...node,
       box: { ...node.box, x: -area.x, y: -area.y, rotation: 0 },
       opacity: 1,
       effects: node.effects.filter((effect) => effect.kind !== "layerBlur"),
     }
-    const pdf = await write({
-      ...input,
-      size,
-      paper: undefined,
-      slides: [{ id: "", name: "", nodes: [plain], background: [] }],
-    })
+    const slides = [{ id: "", name: "", nodes: [plain], background: [] }]
+    const pdf = await write({ ...input, size, paper: undefined, slides }, left)
     const asset = `blur:${node.id}`
-    pictures.set(asset, soften(await input.raster(pdf, size, scale * step), step, grid, deviation))
+    pictures.set(asset, await keep(soften(await input.raster(pdf, size, scale * step), step, grid, deviation)))
     return {
       ...node,
       id: asset,
       type: "shape",
       box: { x: area.x, y: area.y, ...size, rotation: 0, flipH: false, flipV: false },
       opacity: 1,
-      fills: [{ kind: "image", asset, fit: "fill", opacity: 1 }],
+      fills: [{ kind: "image", asset, fit: "fill", opacity: node.opacity }],
       strokes: [],
       stroke: null,
       radius: none,
@@ -176,7 +226,7 @@ export async function softened(
     }
   }
 
-  async function each(nodes: readonly Resolved[], parent: Matrix): Promise<readonly Resolved[]> {
+  async function each(nodes: readonly Resolved[], parent: Matrix, left: Allowance): Promise<readonly Resolved[]> {
     const out: Resolved[] = []
     for (const node of nodes) {
       if (!holdsBlur(node)) {
@@ -184,16 +234,17 @@ export async function softened(
         continue
       }
       const matrix = doom.artMatrix(parent, unflipped(node.box))
-      if (deviationOf(node) === 0 && !(flatMasks && masksAll(node))) {
-        out.push({ ...node, children: await each(node.children, insideOf(matrix, node.box)) })
+      if (deviationOf(node) === 0 && !flat.has(node)) {
+        out.push({ ...node, children: await each(node.children, insideOf(matrix, node.box), left) })
         continue
       }
-      const shown = await picture(node, matrix)
+      const shown = await picture(node, matrix, left)
       const { fit: _, ...box } = node.box
       out.push({
         ...node,
         type: "frame",
         box: { ...box, flipH: false, flipV: false },
+        opacity: 1,
         fills: [],
         strokes: [],
         stroke: null,
@@ -207,8 +258,16 @@ export async function softened(
     return out
   }
 
+  const blurred = input.slides.filter(({ nodes }) => nodes.some(holdsBlur)).length
   const slides: PdfSlide[] = []
-  for (const slide of input.slides)
-    slides.push(slide.nodes.some(holdsBlur) ? { ...slide, nodes: await each(slide.nodes, doom.identityMatrix) } : slide)
+  for (const slide of input.slides) {
+    if (!slide.nodes.some(holdsBlur)) {
+      slides.push(slide)
+      continue
+    }
+    const nodes = flatMasks ? flattened(slide.nodes, flat) : slide.nodes
+    const left = shared ?? { pixels: pixelsPerSlide + pixelsPerFile / blurred, pictures: picturesIn(nodes, flat) }
+    slides.push({ ...slide, nodes: await each(nodes, doom.identityMatrix, left) })
+  }
   return { slides, pictures }
 }

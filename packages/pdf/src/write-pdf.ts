@@ -1,11 +1,12 @@
-import { type Softened, softened } from "./blur.js"
+import { type Allowance, type Softened, softened } from "./blur.js"
 import { Content, type Matrix, Resources, num } from "./content.js"
 import { paintFills } from "./fills.js"
 import { FontBook } from "./fonts.js"
 import type { PdfInput } from "./input.js"
-import { loadLibrary } from "./library.js"
+import { loadLibrary, writeImage } from "./library.js"
 import { linkAnnotations } from "./links.js"
 import { PdfObjects, type Ref, refText, textString } from "./objects.js"
+import type { Pixels } from "./pixels.js"
 import { collectText } from "./text.js"
 import { type Placed, paintNodes } from "./walk.js"
 
@@ -15,14 +16,25 @@ const scale = (value: number) => String(Number(value.toFixed(6)))
 
 const reachOf = ({ w, h }: PdfInput["size"]) => 4 * (w + h)
 
-export function softLayers(input: PdfInput): Promise<Softened> {
-  return softened(input, (layer) => writePdf(layer, reachOf(input.size)), true)
+export function softLayers<Kept>(input: PdfInput, keep: (pixels: Pixels) => Promise<Kept>): Promise<Softened<Kept>> {
+  const extent = reachOf(input.size)
+  return softened(input, (layer, left) => writePdf(layer, extent, left), keep, { flatMasks: true })
 }
 
-export async function writePdf(asked: PdfInput, extent = reachOf(asked.size)): Promise<Uint8Array> {
-  const soft = await softened(asked, (layer) => writePdf(layer, extent))
-  const input = { ...asked, slides: soft.slides }
+export async function writePdf(asked: PdfInput, extent = reachOf(asked.size), shared?: Allowance): Promise<Uint8Array> {
   const objects = new PdfObjects()
+  const soft = await softened(
+    asked,
+    (layer, left) => writePdf(layer, extent, left),
+    async (pixels) => {
+      const ref = objects.ref()
+      writeImage(objects, ref, pixels, true)
+      await objects.settled()
+      return { ref, width: pixels.width, height: pixels.height }
+    },
+    { shared },
+  )
+  const input = { ...asked, slides: soft.slides }
   const catalog = objects.ref()
   const info = objects.ref()
   const pagesRef = objects.ref()

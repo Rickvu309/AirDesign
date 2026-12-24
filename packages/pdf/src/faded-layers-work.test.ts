@@ -37,6 +37,11 @@ describe("the work a drawing of many faded layers asks of a PDF reader", () => {
     expect(await pagesOfCanvas(100, faded)).toBeLessThan(5)
   })
 
+  it("fades a blurred layer without a canvas of the page's size", async () => {
+    const soft = { fills: [solid(redHex)], effects: [{ kind: "layerBlur", radius: 4 }], opacity: 0.5 } as const
+    expect(await pagesOfCanvas(100, soft)).toBeLessThan(10)
+  })
+
   it("masks each gradient stroke on a canvas of its own size, not the page's", async () => {
     expect(await pagesOfCanvas(100, { strokes: [sweep], stroke: line })).toBeLessThan(120)
   })
