@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import { christmasCopy } from "@/copy/christmas-copy"
-import { turnChristmas, useChristmas } from "./season"
+import { turnChristmas, useChristmas, type OpenSledge } from "./season"
 import { Sledge, useSledgeRoom } from "./sledge"
 
 const turnOff = () => turnChristmas("off")
@@ -22,11 +22,14 @@ export function ChristmasTurn({
 
 export function ChristmasSledge() {
   const { dressing } = useChristmas()
-  const room = useSledgeRoom()
-  if (dressing === undefined || !room) return null
+  return dressing === undefined ? null : <SledgeCorner open={dressing.openSledge} />
+}
+
+function SledgeCorner({ open }: { readonly open: OpenSledge }) {
+  if (!useSledgeRoom()) return null
   return (
     <div data-christmas-sledge>
-      <Sledge open={dressing.openSledge} />
+      <Sledge open={open} />
       <ChristmasOff />
     </div>
   )
