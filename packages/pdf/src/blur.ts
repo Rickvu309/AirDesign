@@ -90,25 +90,35 @@ function paintedArea(node: Resolved): Area {
 
 function soften(shot: Pixels, step: number, grid: Grid, deviation: number): Pixels {
   const { width, height } = grid
-  const channel = (at: number) => {
-    const data = new Float32Array(width * height)
-    for (let y = 0; y < shot.height; y += 1)
-      for (let x = 0; x < shot.width; x += 1) {
-        const from = (y * shot.width + x) * 4
-        const alpha = shot.rgba[from + 3]!
-        const to = Math.floor(y / step) * width + Math.floor(x / step)
-        data[to]! += at === 3 ? alpha : (shot.rgba[from + at]! * alpha) / 255
-      }
-    return blur(like(grid, data), deviation).data
+  const held = Array.from({ length: 4 }, () => new Float32Array(width * height)) as [
+    Float32Array,
+    Float32Array,
+    Float32Array,
+    Float32Array,
+  ]
+  const [red, green, blue, cover] = held
+  for (let y = 0, from = 0; y < shot.height; y += 1) {
+    const row = Math.floor(y / step) * width
+    for (let x = 0; x < shot.width; x += 1, from += 4) {
+      const alpha = shot.rgba[from + 3]!
+      if (alpha === 0) continue
+      const to = row + Math.floor(x / step)
+      red[to]! += (shot.rgba[from]! * alpha) / 255
+      green[to]! += (shot.rgba[from + 1]! * alpha) / 255
+      blue[to]! += (shot.rgba[from + 2]! * alpha) / 255
+      cover[to]! += alpha
+    }
   }
+  const soft = held.map((data) => blur(like(grid, data), deviation).data)
+  const alpha = soft[3]!
   const rgba = new Uint8Array(width * height * 4)
-  const alpha = channel(3)
-  alpha.forEach((value, at) => (rgba[at * 4 + 3] = Math.round(value / (step * step))))
-  for (const at of [0, 1, 2])
-    channel(at).forEach((value, pixel) => {
-      const over = alpha[pixel]!
-      if (over > 0) rgba[pixel * 4 + at] = Math.min(255, Math.round((value * 255) / over))
-    })
+  for (let pixel = 0; pixel < alpha.length; pixel += 1) {
+    const over = alpha[pixel]!
+    rgba[pixel * 4 + 3] = Math.round(over / (step * step))
+    if (over > 0)
+      for (let at = 0; at < 3; at += 1)
+        rgba[pixel * 4 + at] = Math.min(255, Math.round((soft[at]![pixel]! * 255) / over))
+  }
   return { width, height, rgba }
 }
 
