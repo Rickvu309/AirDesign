@@ -1,4 +1,4 @@
-import { spawn, type ChildProcess } from "node:child_process"
+import type { ChildProcess } from "node:child_process"
 import { createHash, randomBytes } from "node:crypto"
 import { once } from "node:events"
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises"
@@ -11,14 +11,10 @@ import { afterEach, beforeAll, describe, expect, it } from "vitest"
 import { airaRoutes, signInRoutes } from "@airdesign/catalog"
 
 import { ask, browser, cookieFrom, postgresInfo } from "./testing/harness.js"
+import { childEnvFrom, reportedPort, spawnEntry, stopped, untilHealth } from "./testing/start-entry.js"
 import { openPool } from "./index.js"
 import { readSignInMail } from "./account/testing/read-sign-in-mail.js"
 import { settings, type Setting } from "./platform/settings-table.js"
-
-const entry = path.join(process.cwd(), "apps/api/src/start.ts")
-const sourceHooks = path.join(process.cwd(), "apps/api/src/source-hooks.ts")
-const requestedPort = "8080"
-const compileCache = path.join(process.cwd(), "node_modules/.cache/airdesign-api-compile")
 
 function closedPort(): Promise<number> {
   return new Promise((resolve, reject) => {
@@ -40,17 +36,6 @@ function closedPort(): Promise<number> {
   })
 }
 
-const reportPort = `
-import net from "node:net"
-const listen = net.Server.prototype.listen
-net.Server.prototype.listen = function (requested, ...rest) {
-  this.once("listening", () => {
-    process.stdout.write("listening " + String(this.address().port) + " requested " + String(requested) + "\\n")
-  })
-  return listen.call(this, 0, ...rest)
-}
-`
-
 const resendStub = `
 globalThis.fetch = async (address, init) => {
   const sent = String(address) === "https://api.resend.com/emails" && init.headers.authorization === "Bearer test-key"
@@ -70,67 +55,7 @@ globalThis.fetch = async (address, init) => {
 `
 }
 
-function childEnv(values: Record<string, string | undefined>): NodeJS.ProcessEnv {
-  const env: NodeJS.ProcessEnv = {
-    ...process.env,
-    PUBLIC_ORIGIN: "https://app.example",
-    SITE_ORIGIN: "https://site.example",
-    MCP_RESOURCE: "https://mcp.example/mcp",
-    RESEND_API_KEY: "test-key",
-    RESEND_FROM: "sign-in@localhost",
-    PORT: requestedPort,
-    NODE_COMPILE_CACHE: compileCache,
-  }
-  delete env.FORCE_COLOR
-  delete env.NO_COLOR
-  delete env.COOKIE_DOMAIN
-  for (const [name, value] of Object.entries(values)) {
-    if (value === undefined) delete env[name]
-    else env[name] = value
-  }
-  return env
-}
-
-function spawnEntry(env: NodeJS.ProcessEnv, args: string[] = []): ChildProcess {
-  return spawn(
-    process.execPath,
-    ["--import", sourceHooks, `--import=data:text/javascript,${encodeURIComponent(reportPort)}`, ...args, entry],
-    {
-      cwd: process.cwd(),
-      env,
-      stdio: ["ignore", "pipe", "pipe"],
-    },
-  )
-}
-
-async function stopped(child: ChildProcess): Promise<{ code: number | null; stderr: string }> {
-  return new Promise((resolve, reject) => {
-    let stderr = ""
-    child.stderr?.on("data", (chunk: Buffer) => {
-      stderr += chunk.toString()
-    })
-    child.on("error", reject)
-    child.on("exit", (code) => resolve({ code, stderr }))
-  })
-}
-
-function reportedPort(child: ChildProcess): Promise<{ readonly port: number; readonly requested: number }> {
-  return new Promise((resolve, reject) => {
-    let out = ""
-    let stderr = ""
-    child.stderr?.on("data", (chunk: Buffer) => {
-      stderr += chunk.toString()
-    })
-    child.stdout?.on("data", (chunk: Buffer) => {
-      out += chunk.toString()
-      const line = /^listening (\d+) requested (\d+)$/m.exec(out)
-      if (line !== null) resolve({ port: Number(line[1]), requested: Number(line[2]) })
-    })
-    child.on("exit", (code) => {
-      reject(new Error(`start exited ${String(code)} before it listened: ${stderr}`))
-    })
-  })
-}
+const childEnv = childEnvFrom(process.env)
 
 function holdWatch(port: number): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -147,25 +72,6 @@ function holdWatch(port: number): Promise<void> {
       resolve()
     })
   })
-}
-
-async function untilHealth(port: number, child: ChildProcess): Promise<void> {
-  const started = Date.now()
-  let stderr = ""
-  child.stderr?.on("data", (chunk: Buffer) => {
-    stderr += chunk.toString()
-  })
-  for (;;) {
-    if (child.exitCode !== null) throw new Error(`start exited ${child.exitCode}: ${stderr}`)
-    try {
-      const response = await ask(`http://127.0.0.1:${String(port)}`, "GET", "/health")
-      if (response.status === 200) return
-    } catch {
-      await new Promise((resolve) => setTimeout(resolve, 20))
-    }
-    if (Date.now() - started > 5000) throw new Error(`health did not answer: ${stderr}`)
-    await new Promise((resolve) => setTimeout(resolve, 20))
-  }
 }
 
 describe("start entry", () => {

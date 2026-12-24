@@ -7,6 +7,7 @@ import { setDefaultAutoSelectFamilyAttemptTimeout, type Socket } from "node:net"
 
 import { linearFeedback } from "./account/linear-feedback.js"
 import { anthropicCount, anthropicJson, anthropicTransport } from "./aira/anthropic-transport.js"
+import { Leaving } from "./platform/leaving.js"
 import { DeckListen } from "./platform/listen.js"
 import { logSender, sendWithResend, smtpSender, type Sender } from "./platform/mail.js"
 import { openPool } from "./platform/pool.js"
@@ -27,6 +28,9 @@ import { truthTally } from "./signals/truth-tally.js"
 import { pexelsSearch } from "./platform/pexels.js"
 
 const connectAttemptWait = 2_000
+const workBound = 120_000
+const cutBound = 3_000
+export const stopBound = workBound + 8_000
 
 type Environment = Readonly<Record<string, string | undefined>>
 
@@ -42,6 +46,7 @@ export type Started = {
 export function startApi(
   env: Environment,
   write: (stream: "stdout" | "stderr", line: string) => void,
+  finishWithin: number = workBound,
 ): Started | StartRefusal {
   const settings = readStartSettings(env)
   if ("refusal" in settings) return settings
@@ -112,7 +117,9 @@ export function startApi(
     },
     held: (hold) => track(undefined, { event: "thread_held", properties: scrubbed(hold) }),
   })
+  const leaving = new Leaving()
   const server = createApi({
+    leaving,
     ...(settings.linear && { forwardFeedback: linearFeedback(settings.linear) }),
     session,
     deck,
@@ -230,9 +237,14 @@ export function startApi(
     await trimming?.stop()
     clearInterval(idleTimer)
     watch.stop()
-    await track.drain()
+    leaving.begin()
     server.close()
+    write("stdout", `api stopping, requests in progress ${String(leaving.running)}`)
+    await leaving.finished(finishWithin)
+    if (leaving.running > 0) write("stdout", `api stopped, requests cut ${String(leaving.running)}`)
     for (const socket of sockets) socket.destroy()
+    await leaving.finished(cutBound)
+    await track.drain()
     await listen.close()
     await session.end()
     await deck.end()

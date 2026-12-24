@@ -8,6 +8,7 @@ services:
     image: airdesign:local
     pull_policy: build
     restart: unless-stopped
+    stop_grace_period: 130s
     ports:
       - "127.0.0.1:${PORT:-3000}:${PORT:-3000}"
     env_file:

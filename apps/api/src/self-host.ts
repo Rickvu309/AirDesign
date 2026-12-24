@@ -14,7 +14,7 @@ import {
 import { readStartSettings } from "./platform/start-settings.js"
 import { routes } from "./server.js"
 import { exitOnCrash } from "./signals/signals.js"
-import { startApi } from "./start-api.js"
+import { startApi, stopBound } from "./start-api.js"
 import { readyLines } from "./self-host-lines.js"
 
 function write(stream: "stdout" | "stderr", line: string): void {
@@ -60,15 +60,16 @@ const door = {
 }
 const front = createServer((req, res) => serveFront(door, req, res))
 
+const frontBound = 3_000
 let stopping = false
 function stop(): void {
   if (stopping) return
   stopping = true
-  const force = setTimeout(() => process.exit(0), 5000)
-  front.close()
-  front.closeAllConnections()
+  const force = setTimeout(() => process.exit(0), stopBound)
+  const answered = new Promise<void>((resolve) => front.close(() => resolve()))
   void running
     .stop()
+    .finally(() => Promise.race([answered, new Promise((resolve) => setTimeout(resolve, frontBound))]))
     .catch(() => undefined)
     .finally(() => {
       clearTimeout(force)

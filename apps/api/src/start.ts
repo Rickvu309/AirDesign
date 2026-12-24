@@ -1,6 +1,6 @@
 import { exitOnCrash } from "./signals/signals.js"
 import { startedLine } from "./health-route.js"
-import { startApi } from "./start-api.js"
+import { startApi, stopBound } from "./start-api.js"
 
 const started = startApi(process.env, (stream, line) => process[stream].write(`${line}\n`))
 
@@ -20,7 +20,7 @@ function stop(): void {
   stopping = true
   const force = setTimeout(() => {
     process.exit(0)
-  }, 5000)
+  }, stopBound)
   void running
     .stop()
     .catch(() => undefined)

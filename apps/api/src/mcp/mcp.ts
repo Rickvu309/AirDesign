@@ -12,6 +12,7 @@ type McpMount = {
   readonly fail: (error: unknown) => void
   readonly toolCalled?: (tool: string) => (ok: boolean, refusal: string | undefined) => void
   readonly instrument?: (server: unknown) => void
+  readonly listenUntil?: AbortSignal | undefined
 }
 
 function mcpRequest(req: IncomingMessage, body: Buffer) {
@@ -43,6 +44,10 @@ export async function serveMcp(
 ): Promise<void> {
   const names = [...mount.hosts]
   if (!hostHeaderValidation(names)(req, res) || !originValidation(names)(req, res)) return
+  if (mount.listenUntil?.aborted === true) {
+    res.writeHead(503, { connection: "close" }).end()
+    return
+  }
   const disconnected = new AbortController()
   if (res.destroyed) disconnected.abort()
   else res.once("close", () => disconnected.abort())
@@ -64,6 +69,8 @@ export async function serveMcp(
     mount.toolCalled,
     mount.instrument,
   )
+  const endListening = (): void => void handler.close()
+  mount.listenUntil?.addEventListener("abort", endListening, { once: true })
   let failed = false
   const onerror = (error: Error): void => {
     failed = true
@@ -74,6 +81,7 @@ export async function serveMcp(
   } catch (error) {
     if (!failed) throw error
   } finally {
+    mount.listenUntil?.removeEventListener("abort", endListening)
     await handler.close()
   }
 }

@@ -44,12 +44,13 @@ import { DeckScreenshots } from "./doom/deck-screenshots.js"
 import { DeckFollowers } from "./doom/deck-followers.js"
 import type { Accepted, PostRoute, SignedJson } from "./platform/json-route.js"
 import { mcpSession, serveMcp, serveServerCard } from "./mcp/mcp.js"
+import { Leaving } from "./platform/leaving.js"
 import { sameSecret } from "./platform/secrets.js"
 import { checkedResource } from "./platform/resource.js"
 import { readTarget } from "./request-target.js"
 import { gone } from "./client-gone.js"
 import { requireDomain, requireOrigin } from "./platform/start-origins.js"
-import { authorizationMetadata, resourceChallenge, resourceMetadata } from "./oauth/discovery.js"
+import { resourceChallenge } from "./oauth/discovery.js"
 import { doomRouteList, doomViewHost } from "./doom/doom-route.js"
 import { shareRouteList } from "./doom/share-route.js"
 import { presentRouteList } from "./doom/present-route.js"
@@ -61,7 +62,8 @@ import { mailTeller } from "./doom/share-mail.js"
 import { logoRoute } from "./doom/logo-route.js"
 import { countedFinder } from "./logo-lookups.js"
 import { sendJson, sendAnswer, answerSize, notFound, answerNoRoute } from "./http-response.js"
-import { answeredAtMcpDoor } from "./mcp-door.js"
+import { metadataRoutes } from "./metadata-routes.js"
+import { answeredAtMcpDoor, listensForChanges } from "./mcp-door.js"
 import { bodyOnce } from "./request-body.js"
 import { jsonTyped, keepSessionFor, ownPage, sentJson, type RouteCaller } from "./own-page.js"
 import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
@@ -82,6 +84,7 @@ type ServedOptions = ApiOptions & {
   readonly clients: ClientDocuments
   readonly fonts: FontSource
   readonly closing: Closing
+  readonly leaving: Leaving
   readonly followers: DeckFollowers
   readonly screenshots: DeckScreenshots
   readonly decks: DeckCache
@@ -357,6 +360,7 @@ async function mcpRoute(visit: Visit): Promise<void> {
       },
       instrument: (server) => options.instrumentMcp?.(server, called.email, called.client),
       fail: (error) => answerThrow(visit, name, error),
+      listenUntil: listensForChanges(body) ? options.leaving.signal : undefined,
     },
     req,
     res,
@@ -370,21 +374,11 @@ async function serverCardRoute({ options, req, res, body }: Visit): Promise<void
   serveServerCard(req, res, options.resource, originsOf(options))
 }
 
-async function resourceMetadataRoute({ options, res }: Visit): Promise<void> {
-  sendJson(res, 200, resourceMetadata(options))
-}
-
-async function authorizationMetadataRoute({ options, res }: Visit): Promise<void> {
-  sendJson(res, 200, authorizationMetadata(options))
-}
-
 const http = { ownPage, signedIn, signedJson, jsonRoute, answerSize, sendJson, clearSessionCookie, gone, notFound }
 
 export const routes: readonly Route[] = [
   ...fontRouteList(({ options, req }: Visit) => fontLane(options.session, req, options.forwardSecret)),
-  { method: "GET", caller: "anyone", path: mcpRoutes.resourceMetadata.path, serve: resourceMetadataRoute },
-  { method: "GET", caller: "anyone", path: mcpRoutes.resourceMetadataByPath.path, serve: resourceMetadataRoute },
-  { method: "GET", caller: "anyone", path: mcpRoutes.authorizationMetadata.path, serve: authorizationMetadataRoute },
+  ...metadataRoutes,
   ...healthRoutes,
   { method: "POST", caller: "link-or-token", path: "/smoke/session", serve: smokeRoute },
   { method: "any", caller: "agent", path: mcpRoutes.mcp.path, serve: mcpRoute },
@@ -453,9 +447,10 @@ function handle(context: Context): void {
       work.done()
     }
   }
-  serve().catch((error: unknown) => {
+  const served = serve().catch((error: unknown) => {
     answerThrow(context, name, error)
   })
+  context.options.leaving.track(req, res, served)
 }
 
 export function createApi(given: ApiOptions): Server {
@@ -474,6 +469,7 @@ export function createApi(given: ApiOptions): Server {
     clients: new ClientDocuments(given.clientNet),
     fonts: given.fonts ?? new FontSource(given.originals),
     closing: given.closing ?? new Closing({ db: given.session, listen: given.listen }),
+    leaving: given.leaving ?? new Leaving(),
     followers: new DeckFollowers(given.now ?? Date.now),
     screenshots: new DeckScreenshots(),
     decks: new DeckCache(),

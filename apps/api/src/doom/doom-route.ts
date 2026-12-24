@@ -12,6 +12,7 @@ import {
 
 import { type DeckScreenshots, shelfOf } from "./deck-screenshots.js"
 import type { JsonHttp, PostRoute } from "../platform/json-route.js"
+import type { Leaving } from "../platform/leaving.js"
 import type { DeckListen } from "../platform/listen.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import { accountLimitsOf, type AccountLimits } from "../platform/account-limits.js"
@@ -33,6 +34,7 @@ type DoomVisit = {
   readonly options: {
     readonly deck: Sql
     readonly listen: DeckListen
+    readonly leaving: Pick<Leaving, "hold">
     readonly screenshots: DeckScreenshots
     readonly track: Track
     readonly countClient: CountClient
@@ -169,12 +171,8 @@ export function doomViewHost(options: DoomOptions, email: string, hold = viewHol
       answerRead(doomRoutes.since.read, fromChat(options, email, raw), async (read) => {
         const parsed = await painting(options, read, email)
         if (parsed.wait !== true) return sinceNow(options, parsed, email)
-        const held = await heldSince(
-          options,
-          parsed,
-          email,
-          AbortSignal.any([signal, AbortSignal.timeout(hold)]),
-          signal,
+        const held = await options.leaving.hold((left) =>
+          heldSince(options, parsed, email, AbortSignal.any([signal, left, AbortSignal.timeout(hold)]), signal),
         )
         return held ?? unheldSince(options, parsed, email)
       }),
@@ -241,9 +239,12 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
     deckRoute(doomRoutes.since, async (visit, read, email) => {
       const parsed = await painting(visit.options, read, email)
       if (parsed.wait !== true) return sinceNow(visit.options, parsed, email)
-      const signal = http.gone(visit.res)
-      const caught = await heldSince(visit.options, parsed, email, signal)
-      return signal.aborted || visit.res.writableEnded || visit.res.destroyed ? undefined : caught
+      const gone = http.gone(visit.res)
+      const caught = await visit.options.leaving.hold((left) =>
+        heldSince(visit.options, parsed, email, AbortSignal.any([gone, left]), gone),
+      )
+      if (gone.aborted || visit.res.writableEnded || visit.res.destroyed) return undefined
+      return caught ?? unheldSince(visit.options, parsed, email)
     }),
   ]
 }
