@@ -38,13 +38,13 @@ const look = ${JSON.stringify(hostLook)}
 const answers = new Map()
 let asked = 0
 window.host = {}
-window.frameView = (name, { takesContext = true, streams = false, modes = ["inline", "fullscreen"] } = {}) => {
+window.frameView = (name, { takesContext = true, takesMessages = false, streams = false, modes = ["inline", "fullscreen"] } = {}) => {
   const frame = document.createElement("iframe")
   frame.id = name
   frame.setAttribute("sandbox", "allow-scripts allow-same-origin")
   frame.src = ${JSON.stringify(view)}
   document.body.append(frame)
-  const seen = { init: null, heard: [], calls: [], pending: [], cancelled: [], contexts: [], opened: [], sizes: [], modes: [] }
+  const seen = { init: null, heard: [], calls: [], pending: [], cancelled: [], contexts: [], opened: [], sizes: [], modes: [], messages: [], refuseMessages: false }
   window.host[name] = seen
   const held = new Map()
   const send = (message) => frame.contentWindow.postMessage(message, "*")
@@ -58,7 +58,7 @@ window.frameView = (name, { takesContext = true, streams = false, modes = ["inli
       send({ jsonrpc: "2.0", id: message.id, result: {
         protocolVersion: "2026-01-26",
         hostInfo: { name: "chat-host", version: "1.0.0" },
-        hostCapabilities: { openLinks: {}, serverTools: {}, ...(takesContext ? { updateModelContext: { text: {} } } : {}) },
+        hostCapabilities: { openLinks: {}, serverTools: {}, ...(takesContext ? { updateModelContext: { text: {} } } : {}), ...(takesMessages ? { message: { text: {} } } : {}) },
         hostContext: { theme: "light", styles: { variables: look }, displayMode: "inline", availableDisplayModes: modes, safeAreaInsets: { top: 16, right: 24, bottom: 16, left: 24 } },
       } })
     } else if (message.method === "ui/notifications/initialized" && !streams) {
@@ -87,6 +87,9 @@ window.frameView = (name, { takesContext = true, streams = false, modes = ["inli
     } else if (message.method === "ui/update-model-context") {
       seen.contexts.push(message.params)
       send({ jsonrpc: "2.0", id: message.id, result: {} })
+    } else if (message.method === "ui/message") {
+      seen.messages.push(message.params)
+      send({ jsonrpc: "2.0", id: message.id, result: seen.refuseMessages ? { isError: true } : {} })
     } else if (message.method === "ui/request-display-mode") {
       const mode = message.params.mode
       seen.modes.push(mode)

@@ -55,6 +55,7 @@ export type ChatHost = {
   readonly openLink: (url: string) => void
   readonly sizeTo: (size: Size) => void
   readonly tellModel?: (viewed: Viewed) => void
+  readonly say?: (text: string) => Promise<boolean>
   readonly requestDisplayMode: (mode: (typeof viewModes)[number]) => Promise<DisplayMode | undefined>
   readonly state: () => HostState
   readonly subscribe: (watcher: () => void) => () => void
@@ -62,6 +63,8 @@ export type ChatHost = {
 }
 
 const protocolVersion = "2026-01-26"
+
+const sayWait = 300_000
 
 const recordOf = (raw: unknown): Readonly<Record<string, unknown>> | undefined =>
   typeof raw === "object" && raw !== null ? (raw as Readonly<Record<string, unknown>>) : undefined
@@ -279,7 +282,8 @@ export async function connectChatHost(line: HostLine, signal?: AbortSignal): Pro
   closing.signal.throwIfAborted()
   change({ context: contextOf(initialized?.hostContext) })
   line.post({ jsonrpc: "2.0", method: "ui/notifications/initialized", params: {} })
-  const takesContext = recordOf(initialized?.hostCapabilities)?.updateModelContext !== undefined
+  const capabilities = recordOf(initialized?.hostCapabilities)
+  const takesContext = capabilities?.updateModelContext !== undefined
   let told = ""
   const tellModel = (viewed: Viewed) => {
     const context = modelContextOf(viewed)
@@ -288,6 +292,15 @@ export async function connectChatHost(line: HostLine, signal?: AbortSignal): Pro
     told = said
     void request("ui/update-model-context", context).catch(() => undefined)
   }
+  const say = (text: string) =>
+    request(
+      "ui/message",
+      { role: "user", content: [{ type: "text", text }] },
+      AbortSignal.any([closing.signal, AbortSignal.timeout(sayWait)]),
+    ).then(
+      (answer) => recordOf(answer)?.isError !== true,
+      () => false,
+    )
   return {
     callTool: async (name, args, signal) =>
       recordOf(
@@ -304,6 +317,7 @@ export async function connectChatHost(line: HostLine, signal?: AbortSignal): Pro
       fit()
     },
     ...(takesContext ? { tellModel } : {}),
+    ...(capabilities?.message === undefined ? {} : { say }),
     requestDisplayMode: async (mode) => {
       if (modeRequest !== undefined || state.context.availableDisplayModes?.includes(mode) !== true)
         return state.context.displayMode

@@ -24,6 +24,7 @@ import { slideNumber } from "@/lib/slide-numbering"
 import { appUrl } from "./app-url"
 import { DeckCanvas, type DeckCanvasHandle } from "./deck-canvas"
 import { OpenLink } from "./open-link"
+import { SendNotes, SlideNotes, type Review } from "./slide-notes"
 import { fitWidth, stepOf, useRoom, ViewSlide } from "./view-slide"
 import { useOpenProduct } from "@/lib/open-product"
 
@@ -137,6 +138,7 @@ export function DeckStage({
   choose,
   layers,
   pick,
+  review,
   assetUrl,
   openLink,
   insets,
@@ -151,6 +153,7 @@ export function DeckStage({
   readonly choose: (index: number) => void
   readonly layers: readonly doom.NodeId[]
   readonly pick: ((layers: readonly doom.NodeId[]) => void) | undefined
+  readonly review: Review | undefined
   readonly assetUrl: (name: string) => string | undefined
   readonly openLink: ((url: string) => void) | undefined
   readonly insets: CSSProperties | undefined
@@ -415,15 +418,20 @@ export function DeckStage({
           {!grid && slide !== undefined && width > 0 && (
             <>
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center pt-9 *:pointer-events-auto">
-                <ViewSlide
-                  view={view}
-                  slide={slide}
-                  width={width}
-                  assetUrl={assetUrl}
-                  picked={layers}
-                  onPick={pick}
-                  className="deck-view-paper"
-                />
+                <div className="relative">
+                  <ViewSlide
+                    view={view}
+                    slide={slide}
+                    width={width}
+                    assetUrl={assetUrl}
+                    picked={layers}
+                    onPick={pick}
+                    className="deck-view-paper"
+                  />
+                  {room !== null && review !== undefined && pick !== undefined && (
+                    <SlideNotes {...{ view, slide, room, width, layers, pick, review }} key={slide} />
+                  )}
+                </div>
               </div>
               {edge("previous")}
               {edge("next")}
@@ -432,7 +440,15 @@ export function DeckStage({
         </main>
         <Island look={look}>
           {(each) => (
-            <div className="deck-view-island-row">
+            <div
+              className="deck-view-island-row"
+              data-noted={
+                review?.reviewed.last === "sent" ||
+                review?.reviewed.notes.some((note) => !note.sent && note.words && slides.includes(note.slide))
+                  ? ""
+                  : undefined
+              }
+            >
               <h1 className="deck-view-island-name" title={name}>
                 {name}
               </h1>
@@ -442,6 +458,7 @@ export function DeckStage({
               {each === "grid" ? zoomTool : previews}
               <Rule />
               <OpenLink href={appUrl(`/s/${id}`)} openLink={openLink} className="size-7.5" />
+              {review !== undefined && <SendNotes {...{ deck: { id, name }, view, review }} />}
             </div>
           )}
         </Island>

@@ -72,6 +72,7 @@ export function ChatDeckView() {
             safeAreaInsets,
             closed: chat.closed,
             ...(chat.tellModel === undefined ? {} : { tellModel: chat.tellModel }),
+            ...(chat.say === undefined ? {} : { say: chat.say }),
           },
     [chat, displayMode, canFullscreen, safeAreaInsets],
   )

@@ -10,7 +10,9 @@ import { pickBar, verifyChatDeckNavigation } from "../bin/verify-chat-deck-navig
 import { verifyImageHost } from "../bin/verify-images.mjs"
 import { outsideAgentToken } from "./aira-panel.mjs"
 import { followEditedSlide } from "./parts/follow-edited-slide.mjs"
+import { mcpCaller } from "./parts/mcp-caller.mjs"
 import { outdatedView } from "./parts/outdated-view.mjs"
+import { slideNotes } from "./parts/slide-notes.mjs"
 import { streamedInput } from "./parts/streamed-input.mjs"
 
 const { deckViewCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/deck-view-copy.ts")
@@ -24,30 +26,6 @@ insert({ parent: ${JSON.stringify(slide)}, kind: "text", textStyle: "title", tex
 insert({ parent: ${JSON.stringify(slide)}, kind: "picture", name: "Mountains", fill: { image: "https://${verifyImageHost}/picture.png" }, box: ${JSON.stringify(picture)} })
 const growth = insert({ parent: ${JSON.stringify(slide)}, kind: "shape", shape: "rect", name: "Growth", fill: "accent1", box: ${JSON.stringify(bar)} })
 growth`
-
-function mcpCaller(origin, token) {
-  return async (method, params, signal) => {
-    const response = await fetch(`${origin}/mcp`, {
-      method: "POST",
-      signal,
-      headers: {
-        authorization: `Bearer ${token}`,
-        accept: "application/json, text/event-stream",
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
-    })
-    const text = await response.text()
-    const line = text.startsWith("{")
-      ? text
-      : text
-          .split("\n")
-          .find((each) => each.startsWith("data: "))
-          ?.slice(6)
-    if (line === undefined) throw new Error(`/mcp answered ${String(response.status)} to ${method}: ${text}`)
-    return JSON.parse(line)
-  }
-}
 
 async function listen(server) {
   server.listen(0, "127.0.0.1")
@@ -380,6 +358,22 @@ export default async function drive(kit) {
     await expect(plain.locator("[data-view-selected]")).toHaveCount(0)
     expect((await seenBy("plain")).heard).not.toContain("ui/update-model-context")
     note("In a chat without updateModelContext the same click selected nothing and sent no ui/update-model-context.")
+
+    await expect(plain.locator("[data-slide-notes]")).toHaveCount(0)
+    await slideNotes({
+      page,
+      deck,
+      slide,
+      layer: growth,
+      bar,
+      title: { x: 120, y: 240, w: 400, h: 80 },
+      seenBy,
+      tell,
+      ask,
+      unfaulted,
+      capture,
+      note,
+    })
 
     await streamedInput({ page, deck, seenBy, tell, ask, unfaulted, capture, note })
 
