@@ -3,7 +3,7 @@ import { DoomSlide } from "@airdesign/render"
 import { memo, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type Ref } from "react"
 import { Button } from "@/components/ui/button"
 import { deckViewCopy } from "@/copy/deck-view-copy"
-import { slideListCopy } from "@/copy/slide-list-copy"
+import { slideViewCopy } from "@/copy/slide-view-copy"
 import {
   cardBox,
   fittedGrid,
@@ -22,6 +22,7 @@ import { reducedMotion } from "@/editing/trace-spark"
 import { slideNumber } from "@/lib/slide-numbering"
 
 import { useGridArrival } from "./use-grid-arrival"
+import { useOpenProduct } from "@/lib/open-product"
 
 export type DeckCanvasHandle = {
   readonly zoomBy: (factor: number) => void
@@ -86,6 +87,7 @@ const Card = memo(function Card({
   readonly current: boolean
   readonly assetUrl: (name: string) => string | undefined
 }) {
+  const product = useOpenProduct()
   const number = slideNumber(card.index)
   return (
     <div
@@ -99,7 +101,7 @@ const Card = memo(function Card({
         className="absolute inset-0 block"
         aria-current={current ? "true" : undefined}
         tabIndex={current ? 0 : -1}
-        aria-label={slideListCopy.slideName(number, count)}
+        aria-label={slideViewCopy[product].slideName(number, count)}
         aria-keyshortcuts={deckViewCopy.keys.open}
         data-view-tile={card.id}
         data-index={card.index}
@@ -139,6 +141,7 @@ export function DeckCanvas({
   readonly onScale: (percent: number) => void
   readonly onOpen: (index: number, from: Element | null) => void
 }) {
+  const product = useOpenProduct()
   const board = useRef<HTMLDivElement>(null)
   const world = useRef<HTMLDivElement>(null)
   const camera = useRef<GridCamera>("fit")
@@ -434,7 +437,7 @@ export function DeckCanvas({
       <div
         ref={world}
         role="group"
-        aria-label={slideListCopy.listName}
+        aria-label={slideViewCopy[product].listName}
         className="deck-view-world"
         data-deck-world
         data-slide-list

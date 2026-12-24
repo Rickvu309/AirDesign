@@ -7,6 +7,7 @@ import { typingPreview } from "./deck-session/index"
 import { grow, landed, paint, spot } from "./testing/doom-fixtures"
 import type { EditorClient } from "./deck-session/index"
 import { useSlideStrip } from "./slide-list/index"
+import { openedAs } from "@/lib/testing/opened-as"
 
 const agentPaint = [{ kind: "solid", color: { var: "accent2" } }] as const
 
@@ -34,7 +35,7 @@ function stripOn(now: doom.Doom, slides: readonly doom.NodeId[]) {
     })
     return null
   }
-  renderToStaticMarkup(<Probe />)
+  renderToStaticMarkup(openedAs("deck", <Probe />))
   return { strip: strip!, pushed }
 }
 

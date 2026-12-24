@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test"
-import { airaCopy } from "../bin/product-copy.mjs"
+import { airaCopy, airaFileCopy } from "../bin/product-copy.mjs"
 
 const asked = "Make a 3-slide support capacity deck for the VP of Customer Operations."
 const built = "The 3-slide deck is built."
@@ -67,10 +67,10 @@ export default async function drive(kit) {
   await summary.getByRole("button", { name: airaCopy.showReply }).click()
   await expect(summary.getByText(built)).toBeVisible()
 
-  await expect(summary.locator("[data-aira-verdict]")).toHaveText(airaCopy.runVerdict(0, 3, 0))
+  await expect(summary.locator("[data-aira-verdict]")).toHaveText(airaFileCopy.deck.runVerdict(0, 3, 0))
   await expect(summary).toContainText(overlapping)
-  await expect(summary.getByText(airaCopy.uncheckedSlide)).toHaveCount(2)
-  await expect(summary.getByText(airaCopy.slideProblems(1))).toHaveCount(1)
+  await expect(summary.getByText(airaFileCopy.deck.uncheckedSlide)).toHaveCount(2)
+  await expect(summary.getByText(airaFileCopy.deck.slideProblems(1))).toHaveCount(1)
   await expect(log.locator("[data-aira-plan-rows]")).toHaveCount(0)
   expect(requests).toHaveLength(2)
   expect(requests.filter((body) => body.review !== undefined)).toHaveLength(0)

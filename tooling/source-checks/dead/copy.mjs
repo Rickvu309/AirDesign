@@ -40,6 +40,15 @@ function objectLiteral(node) {
   return node && ts.isObjectLiteralExpression(node) ? node : undefined
 }
 
+function productTable(node) {
+  if (!node || !ts.isCallExpression(node) || !ts.isIdentifier(node.expression)) return
+  if (node.expression.text !== "forEachProduct") return
+  const say = node.arguments[0]
+  if (!say || !ts.isArrowFunction(say)) return
+  if (!ts.isBlock(say.body)) return objectLiteral(say.body)
+  return objectLiteral(say.body.statements.find(ts.isReturnStatement)?.expression)
+}
+
 function propertyName(node) {
   return node && (ts.isIdentifier(node) || ts.isStringLiteralLike(node)) ? node.text : undefined
 }
@@ -95,6 +104,7 @@ export function unusedCopy(root, checker, units) {
   const keys = new Map()
   const read = new Set()
   const objects = new Set()
+  const tables = new Set()
   const paths = new Map()
   const missing = []
   const collect = (object, name, unit) => {
@@ -124,6 +134,22 @@ export function unusedCopy(root, checker, units) {
         if (!type.getStringIndexType()) paths.set(type, name)
         collect(object, name, unit)
       }
+      const said = productTable(declaration.initializer)
+      if (name !== undefined && said) {
+        const type = checker.getTypeAtLocation(declaration)
+        paths.set(type, name)
+        collect(said, name, unit)
+        const products = type.getProperties().map((product) => checker.getTypeOfSymbol(product))
+        const typedByLiteral = products.every((each) =>
+          each
+            .getProperties()
+            .every((member) => member.declarations?.some((from) => keys.has(from) || objectLiteral(from.initializer))),
+        )
+        if (typedByLiteral) {
+          tables.add(type)
+          for (const each of products) paths.set(each, name)
+        } else objects.add(declaration)
+      }
     }
   }
 
@@ -135,7 +161,8 @@ export function unusedCopy(root, checker, units) {
         !copyFile.test(path.relative(root, declaration.getSourceFile().fileName)))
     )
       return
-    for (const member of objectLiteral(declaration.initializer)?.properties ?? []) mark(member)
+    const object = objectLiteral(declaration.initializer) ?? productTable(declaration.initializer)
+    for (const member of object?.properties ?? []) mark(member)
   }
 
   const declarationsOf = (node) => {
@@ -155,11 +182,28 @@ export function unusedCopy(root, checker, units) {
       missing.push({ file: unit.file, key: `${paths.get(object)}.${name}`, line, missing: true })
     }
     if (!qualifier) markSymbol(member)
+    else for (const declaration of member?.declarations ?? []) if (keys.has(declaration)) read.add(declaration)
     return member
+  }
+
+  const keptUnderName = (node) => ts.isVariableDeclaration(node.parent) && ts.isIdentifier(node.parent.name)
+
+  const productRead = (node, unit, qualifier) => {
+    if (!ts.isPropertyAccessExpression(node) && !ts.isElementAccessExpression(node)) return false
+    const table = checker.getTypeAtLocation(node.expression)
+    if (!tables.has(table)) return false
+    if (ts.isPropertyAccessExpression(node) && !table.getProperty(node.name.text)) return false
+    const said = checker.getTypeAtLocation(node)
+    if (!qualifier && !keptUnderName(node) && !ts.isSpreadAssignment(node.parent))
+      for (const member of said.getProperties()) markSymbol(member)
+    visit(node.expression, unit, true)
+    if (ts.isElementAccessExpression(node)) visit(node.argumentExpression, unit)
+    return true
   }
 
   const visit = (node, unit, qualifier = false) => {
     if (ts.isTypeNode(node) || ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) return
+    if (productRead(node, unit, qualifier)) return
     if (ts.isPropertyAccessExpression(node)) {
       readProperty(checker.getTypeAtLocation(node.expression), node.name.text, node, unit, qualifier)
       visit(node.expression, unit, true)
@@ -185,6 +229,9 @@ export function unusedCopy(root, checker, units) {
         (ts.isVariableDeclaration(parent) || ts.isPropertyAssignment(parent) || ts.isBindingElement(parent)) &&
         (parent.name === node || parent.propertyName === node)
       if (!declarationName) {
+        if (tables.has(checker.getTypeAtLocation(node)))
+          for (const product of checker.getTypeAtLocation(node).getProperties())
+            for (const member of checker.getTypeOfSymbol(product).getProperties()) markSymbol(member)
         for (const declaration of declarationsOf(node)) if (objects.has(declaration)) mark(declaration)
         const type = checker.getTypeAtLocation(node)
         if (paths.has(type)) for (const member of type.getProperties()) markSymbol(member)

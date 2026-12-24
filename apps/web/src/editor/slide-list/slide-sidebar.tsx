@@ -18,6 +18,7 @@ import {
 import { Announcer, type Announcement } from "@/components/ui/announcer"
 import { Button } from "@/components/ui/button"
 import { slideListCopy } from "@/copy/slide-list-copy"
+import { slideViewCopy } from "@/copy/slide-view-copy"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { hairlineShadow, surfaceShadow } from "@/components/ui/shadows"
 import { SidebarHead } from "./editor-chrome"
@@ -37,6 +38,8 @@ import type { SlideMenuSet } from "./slide-menu"
 import { useLatestCallback } from "./use-latest-callback"
 import { useDoomView } from "../deck-session/index"
 import type { LiveView } from "@/lib/doom-slice"
+import { useOpenProduct } from "@/lib/open-product"
+import type { Product } from "@airdesign/doom"
 
 export const slideThumbWidth = 197
 const compactThumbWidth = 86
@@ -165,6 +168,7 @@ function DeckStrip({
   arrived: boolean
   arrival: StripArrival | undefined
 }) {
+  const product = useOpenProduct()
   const list = useRef<HTMLDivElement>(null)
   const thumb = thumbSize(useCompactEditor(), strip.thumbHeight)
   const view = useDoomView(strip.live)
@@ -208,18 +212,18 @@ function DeckStrip({
     (drop) => {
       following.current = true
       if (drop.held.length > 1) return moveSlides(drop.held, drop.at)
-      announce(slideListCopy.moved(slideNumber(drop.grabbed), slideNumber(drop.place)))
+      announce(slideListCopy[product].moved(slideNumber(drop.grabbed), slideNumber(drop.place)))
       strip.onMove?.(drop.grabbed, drop.place)
     },
   )
   const onRowSelect = useLatestCallback((index: number, how: SlidePress) => press(index, how))
   const onRowKey = useLatestCallback((index: number, event: KeyboardEvent<HTMLButtonElement>) =>
-    onSlideKey(strip, index, event, announce, setChange(index)),
+    onSlideKey(product, strip, index, event, announce, setChange(index)),
   )
   const onRowChoose = useLatestCallback((index: number, change: SlideKey) => {
     following.current = true
     const onSet = setChange(index)
-    if (onSet === null) runSlideChange(strip, index, change, announce)
+    if (onSet === null) runSlideChange(product, strip, index, change, announce)
     else onSet(change)
   })
   const onRowSkip = useLatestCallback((index: number, skipped: boolean) =>
@@ -264,7 +268,7 @@ function DeckStrip({
   const listProps = {
     ref: list,
     role: "group",
-    "aria-label": slideListCopy.listName,
+    "aria-label": slideViewCopy[product].listName,
     "data-slide-list": true,
     onFocus: (event: FocusEvent<HTMLDivElement>) => {
       const at = Number(event.target.getAttribute("data-stop")?.split(":")[1])
@@ -287,7 +291,7 @@ function DeckStrip({
             {canAdd && strip.layouts?.length === 0 ? (
               <Button type="button" variant="ghost" size="compact" className="flex-1" onClick={add}>
                 <EditorIcon name="plus" size={15} />
-                <span className="font-normal">{slideListCopy.newSlide}</span>
+                <span className="font-normal">{slideListCopy[product].newSlide}</span>
               </Button>
             ) : (
               <>
@@ -303,7 +307,7 @@ function DeckStrip({
                   type="button"
                   variant="ghost"
                   className="h-7 w-8 rounded-l-none rounded-r-lg px-0 text-foreground hover:bg-black/4 active:translate-y-0"
-                  aria-label="Add slide"
+                  aria-label={slideListCopy[product].addSlide}
                   disabled={!canAdd}
                   onClick={add}
                 >
@@ -388,7 +392,13 @@ const changesSlides = (strip: SlideStrip) =>
     (handler) => handler !== undefined,
   )
 
-function runSlideChange(strip: SlideStrip, index: number, change: SlideKey, announce: (text: string) => void): void {
+function runSlideChange(
+  product: Product,
+  strip: SlideStrip,
+  index: number,
+  change: SlideKey,
+  announce: (text: string) => void,
+): void {
   if (!slideChangeAllowed(change, index, strip.count)) return
   const number = slideNumber(index)
   if (change === "remove") strip.onRemove?.(index)
@@ -396,15 +406,16 @@ function runSlideChange(strip: SlideStrip, index: number, change: SlideKey, anno
   if (strip.onMove === undefined) return
   if (change === "up") {
     strip.onMove(index, index - 1)
-    announce(slideListCopy.moved(number, number - 1))
+    announce(slideListCopy[product].moved(number, number - 1))
   }
   if (change === "down") {
     strip.onMove(index, index + 1)
-    announce(slideListCopy.moved(number, number + 1))
+    announce(slideListCopy[product].moved(number, number + 1))
   }
 }
 
 function onSlideKey(
+  product: Product,
   strip: SlideStrip,
   index: number,
   event: KeyboardEvent<HTMLButtonElement>,
@@ -414,6 +425,6 @@ function onSlideKey(
   const change = slideKey(event)
   if (change === null) return
   event.preventDefault()
-  if (onSet === null) runSlideChange(strip, index, change, announce)
+  if (onSet === null) runSlideChange(product, strip, index, change, announce)
   else onSet(change)
 }

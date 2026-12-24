@@ -8,6 +8,7 @@ import type { SlideKey } from "./slide-keys"
 import type { SlideMenuSet } from "./slide-menu"
 import { setMoveAt, slideSetAction } from "./slide-set-actions"
 import type { SlideStrip } from "./slide-sidebar"
+import { useOpenProduct } from "@/lib/open-product"
 
 export function useSlideListSet(
   strip: SlideStrip,
@@ -21,6 +22,7 @@ export function useSlideListSet(
     announce: (text: string) => void
   },
 ) {
+  const product = useOpenProduct()
   const [picked, setPicked] = useState<GridPick>(null)
   const ids = strip.slideIds
   const live = livePick(picked, strip.current, ids)
@@ -47,7 +49,7 @@ export function useSlideListSet(
     step.current = null
     const next = pressedPick(live, ids, index, strip.current, how)
     setPicked(next.pick)
-    if (next.pick !== null && how !== "menu") announce(slideListCopy.selected(next.pick.slides.size))
+    if (next.pick !== null && how !== "menu") announce(slideListCopy[product].selected(next.pick.slides.size))
     strip.onSelect(next.current)
   }
   const moveSlides = (moved: readonly number[], at: number) => {
@@ -57,9 +59,9 @@ export function useSlideListSet(
     following.current = true
     strip.onMoveMany(moved, at)
     setPicked(moved.length > 1 ? heldOf(moved, ids) : null)
-    announce(slideMoveMessage(moved, at))
+    announce(slideMoveMessage(product, moved, at))
   }
-  const actOnSet = slideSetAction(strip, held, {
+  const actOnSet = slideSetAction(product, strip, held, {
     follow: () => {
       following.current = true
     },

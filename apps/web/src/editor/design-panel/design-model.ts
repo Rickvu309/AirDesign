@@ -8,7 +8,7 @@ import { textSections } from "./design-model-text"
 import { kindOf, wordOf } from "@/design/layer-kind"
 import { boxCopy } from "@/copy/box-copy"
 import { geometryCopy } from "@/copy/geometry-copy"
-import { linkCopy } from "@/copy/link-copy"
+import { linkCopy, linkFileCopy } from "@/copy/link-copy"
 import { shownShape } from "./design-shape-values"
 import { propOf } from "@airdesign/doom"
 import { designCopy } from "@/copy/design-copy"
@@ -39,12 +39,13 @@ function alignmentSection(): PanelSection {
 
 function linkSection(input: ModelInput): PanelSection[] {
   const mixed = input.words?.mixed === true
+  const product = doom.deckProduct(input.view)
   const held = input.words == null ? propOf(input.view.nodes.get(input.id), "link") : input.words.link
   const slide = held !== undefined && input.slides.includes(held as doom.NodeId)
   const target = held === undefined ? undefined : slide ? { kind: "slide", slide: held } : { kind: "url", url: held }
   const control = doomControl(
     { trait: "link", field: "target" },
-    linkCopy.target,
+    linkFileCopy[product].target,
     { kind: "link" },
     { value: target, mixed },
     { slides: input.slides },

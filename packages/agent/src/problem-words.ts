@@ -1,3 +1,4 @@
+import { productNouns } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import {
   type AccentBar,
@@ -54,6 +55,9 @@ export type Finding =
 export type Problem = Finding & { readonly note: Said }
 type Band = NonNullable<ReturnType<typeof doom.slideShape>["band"]>
 
+const nounsOf = (fold: doom.Doom) => productNouns[doom.deckProduct(fold)]
+const unitOf = (fold: doom.Doom) => nounsOf(fold).unit.one
+
 function named(fold: doom.Doom, id: doom.NodeId): Said {
   const label = doom.propOf(fold.nodes.get(id), "name")
   return label ? say`${quote(label)} (${id})` : say`${id}`
@@ -61,7 +65,7 @@ function named(fold: doom.Doom, id: doom.NodeId): Said {
 
 function slideNamed(fold: doom.Doom, slide: doom.NodeId): Said {
   const at = doom.slidesOf(fold).findIndex(({ id }) => id === slide)
-  return at < 0 ? say`${slide}` : say`slide ${at + 1} (${slide})`
+  return at < 0 ? say`${slide}` : say`${unitOf(fold)} ${at + 1} (${slide})`
 }
 
 function onSlide(fold: doom.Doom, id: doom.NodeId): Said {
@@ -74,7 +78,7 @@ const moved = (by: number) => say`${by > 0 ? "down" : "up"} ${Math.abs(by)} px`
 
 const colourWords = (colour: string) => bare(colour) ?? quote(colour)
 
-const starterFix = say`write its real words, or remove it if the slide needs none.`
+const starterFix = (fold: doom.Doom) => say`write its real words, or remove it if the ${unitOf(fold)} needs none.`
 
 const ruleGap = 16
 
@@ -146,7 +150,6 @@ function overflowNote(fold: doom.Doom, problem: Extract<Finding, { code: "overfl
 }
 
 const barPlace = {
-  slide: { top: "along the slide's top edge", left: "along the slide's left edge" },
   card: { top: "along its card's top edge", left: "along its card's left edge" },
   title: { top: "above the title", left: "beside the title" },
   figure: { top: "above the figure", left: "beside the figure" },
@@ -155,7 +158,6 @@ const barPlace = {
 } as const
 
 const barInstead = {
-  slide: "the slide needs no frame, so let the title open it.",
   card: "to make the card stand out, give its fill a light tint of the accent instead.",
   title: "if the title needs more weight, set it larger or bolder instead.",
   figure: "if the figure needs more weight, set it larger or bolder instead.",
@@ -163,11 +165,13 @@ const barInstead = {
   words: "if the words need emphasis, set them bolder instead, or leave them plain.",
 } as const
 
-function accentBarNote({ mark, side, on, coloured }: Extract<Finding, { code: "accent-bar" }>): Said {
+function accentBarNote(fold: doom.Doom, { mark, side, on, coloured }: Extract<Finding, { code: "accent-bar" }>): Said {
+  const place = on === "slide" ? say`along the ${unitOf(fold)}'s ${side} edge` : barPlace[on][side]
+  const instead = on === "slide" ? say`the ${unitOf(fold)} needs no frame, so let the title open it.` : barInstead[on]
   const tone = coloured ? "coloured" : "plain"
   return mark === "stroke"
-    ? say`its ${tone} stroke on the ${side} edge is decoration, not content. Take that stroke off; ${barInstead[on]}`
-    : say`this thin ${coloured ? "coloured bar" : "rule"} ${barPlace[on][side]} is decoration, not content. Delete it; ${barInstead[on]}`
+    ? say`its ${tone} stroke on the ${side} edge is decoration, not content. Take that stroke off; ${instead}`
+    : say`this thin ${coloured ? "coloured bar" : "rule"} ${place} is decoration, not content. Delete it; ${instead}`
 }
 
 const namedLayers = 3
@@ -175,7 +179,7 @@ const namedLayers = 3
 const boxed = ({ x, y, w, h }: Band["empty"]) => say`{ x: ${x}, y: ${y}, w: ${w}, h: ${h} }`
 
 function bandNote(fold: doom.Doom, { node, empty, fix }: Band): Said {
-  const said = say`${slideNamed(fold, node)}: nothing sits in ${boxed(empty)}, a band over a quarter of the slide`
+  const said = say`${slideNamed(fold, node)}: nothing sits in ${boxed(empty)}, a band over a quarter of the ${unitOf(fold)}`
   if (fix.kind === "box") {
     const each = fix.boxes.map(({ node, box }) => say`the box of ${named(fold, node)} to ${boxed(box)}`)
     return say`${said}; set ${joined(each, " and ")}; a block fills the box it is given.`
@@ -192,14 +196,14 @@ function bandNote(fold: doom.Doom, { node, empty, fix }: Band): Said {
         : say`its ${fix.nodes.length} layers under the title`
     return say`${said}; move ${which} ${moved(fix.by)}, so they start at y ${fix.to} in the middle of the body.`
   }
-  return say`${said}; keep what is above it where it is and insert a second exhibit with that box, which it fills. Give it something the slide does not show yet, not the same figures again.`
+  return say`${said}; keep what is above it where it is and insert a second exhibit with that box, which it fills. Give it something the ${unitOf(fold)} does not show yet, not the same figures again.`
 }
 
 function titleNumberNote(
   fold: doom.Doom,
   { node, figure, value, panel, fix }: Extract<Finding, { code: "title-number" }>,
 ): Said {
-  const said = say`${slideNamed(fold, node)}: the title claims ${quote(figure)} and nothing on the slide shows it large`
+  const said = say`${slideNamed(fold, node)}: the title claims ${quote(figure)} and nothing on the ${unitOf(fold)} shows it large`
   const insert = say`insert({ kind: "block", block: "headline-number", parent: "${node}", box: ${boxed(panel)}, value: ${quote(value)}, words: ${quote(`what ${value} counts, in one line`)} }).`
   if (fix.kind === "put") return say`${said}; keep it in the title and add ${insert}`
   if (fix.kind === "fit")
@@ -218,7 +222,7 @@ function overlapNote(fold: doom.Doom, { node, with: other, area }: Extract<Findi
   const over = say`over ${area.w}x${area.h} px at ${area.x},${area.y}`
   const starter = [node, other].find((id) => starterWords(fold, id) !== undefined)
   if (starter === undefined) return say`${node}: its words and ${other} overlap ${over}; move one clear of the other.`
-  return say`${starter}: ${quote(starterWords(fold, starter)!)} is a new slide's starter text, and ${starter === node ? other : node} overlaps it ${over}; ${starterFix}`
+  return say`${starter}: ${quote(starterWords(fold, starter)!)} is a new ${unitOf(fold)}'s starter text, and ${starter === node ? other : node} overlaps it ${over}; ${starterFix(fold)}`
 }
 
 function smallNote(problem: Extract<Finding, { code: "small-text" }>): Said {
@@ -266,8 +270,8 @@ export function problemNote(fold: doom.Doom, problem: Finding): Said {
       return say`${node}: its words reach ${problem.ratio}:1 contrast with what lies behind them, under the ${problem.min}:1 a room can read; set them in the theme colour farthest from that fill, or change the fill.`
     case "off-slide":
       return problem.whole
-        ? say`${node}: it lies wholly off the slide, where no one sees it.`
-        : say`${node}: it runs ${problem.past} px past the slide's edge, where the slide cuts it off.`
+        ? say`${node}: it lies wholly off the ${unitOf(fold)}, where no one sees it.`
+        : say`${node}: it runs ${problem.past} px past the ${unitOf(fold)}'s edge, where the ${unitOf(fold)} cuts it off.`
     case "small-text":
       return smallNote(problem)
     case "lone-word":
@@ -284,7 +288,7 @@ export function problemNote(fold: doom.Doom, problem: Finding): Said {
       return say`${named(fold, node)}: its picture is drawn at ${problem.scale} times its own pixels, past the ${problem.max} that stays sharp; give it a larger picture or make the layer smaller.`
     case "placeholder":
       if (problem.starter === true)
-        return say`${onSlide(fold, node)}: ${quote(problem.words)} is a new slide's starter text, and it shows in the deck; ${starterFix}`
+        return say`${onSlide(fold, node)}: ${quote(problem.words)} is a new ${unitOf(fold)}'s starter text, and it shows in the ${nounsOf(fold).file.one}; ${starterFix(fold)}`
       return say`${onSlide(fold, node)}: ${quote(problem.words)} is placeholder text that no one can send; write the real words in its place.`
     case "empty-band":
       return bandNote(fold, problem)
@@ -295,13 +299,13 @@ export function problemNote(fold: doom.Doom, problem: Finding): Said {
     case "squeezed-chart":
       return say`${onSlide(fold, node)}: its marks stand ${problem.band} px tall while the words under them take ${problem.under} px; give the chart more height and move the long words beside it or into a note.`
     case "body-gap": {
-      const said = say`${slideNamed(fold, node)}: the body starts ${problem.gap} px under the title here, and ${problem.usual} px under it on ${problem.shared} of the ${problem.of} slides whose title runs ${counted(problem.lines, "line")}`
+      const said = say`${slideNamed(fold, node)}: the body starts ${problem.gap} px under the title here, and ${problem.usual} px under it on ${problem.shared} of the ${problem.of} ${nounsOf(fold).unit.other} whose title runs ${counted(problem.lines, "line")}`
       return problem.box === undefined
         ? say`${said}; move the body ${moved(problem.usual - problem.gap)} so it starts where theirs does.`
         : say`${said}; moved ${moved(problem.usual - problem.gap)}, it would run into the source, so draw it again across ${boxed(problem.box)}, the marks scaled to it and the words at their size.`
     }
     case "source-moves":
-      return say`${onSlide(fold, node)}: its last line sits at y ${problem.y} here and at y ${problem.usual} on ${slideNamed(fold, problem.on)}; move it ${moved(problem.usual - problem.y)} so the source stays put from slide to slide.`
+      return say`${onSlide(fold, node)}: its last line sits at y ${problem.y} here and at y ${problem.usual} on ${slideNamed(fold, problem.on)}; move it ${moved(problem.usual - problem.y)} so the source stays put from ${unitOf(fold)} to ${unitOf(fold)}.`
     case "brand-contrast": {
       const fix =
         problem.readable === undefined
@@ -322,7 +326,7 @@ export function problemNote(fold: doom.Doom, problem: Finding): Said {
         ? say`${named(fold, node)}: a lone dash marks a missing value; write "n/a".`
         : say`${named(fold, node)}: ${quote(problem.words)} uses ${problem.count === 1 ? "a dash" : say`${problem.count} dashes`} as punctuation; write ${quote(problem.to)}, or use a colon, parentheses, two sentences, or "to" for a range.`
     case "accent-bar":
-      return say`${named(fold, node)}: ${accentBarNote(problem)}`
+      return say`${named(fold, node)}: ${accentBarNote(fold, problem)}`
     case "middle-dot":
       return say`${named(fold, node)}: ${quote(problem.words)} joins labels with ${problem.count === 1 ? "a dot" : say`${problem.count} dots`}; write ${quote(problem.to)}, or put each label on its own line.`
   }

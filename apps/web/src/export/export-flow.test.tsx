@@ -21,7 +21,7 @@ vi.mock("./slide-pngs", async (original) => ({
         done(files === "fonts" ? files : slides.map(({ name }, at) => ({ ...files[at], name }))),
       )
     }),
-  pngDownload: (deck: string, files: readonly PngFile[]) =>
+  pngDownload: (deck: string, _product: unknown, files: readonly PngFile[]) =>
     new Promise((done) => {
       pngs.packed.push(() => done({ blob: undefined, name: `${deck}.zip`, files: files.map(({ name }) => name) }))
     }),

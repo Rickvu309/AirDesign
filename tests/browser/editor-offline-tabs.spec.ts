@@ -1,5 +1,6 @@
 import { expect, type Page } from "@playwright/test"
 import { productCopy } from "../../apps/web/src/copy/product-copy.ts"
+import { editorFileCopy } from "../../apps/web/src/copy/editor-copy.ts"
 import { shortcutCopy } from "../../apps/web/src/copy/shortcut-copy"
 import { forward, test } from "./api-stack"
 import { clickSlide, openEditor, savedNode, selectedIds } from "./editor-deck"
@@ -260,8 +261,8 @@ test("an undo of typing in the title, made offline while another tab renames the
   const cut = await cutOff(page)
   await page.keyboard.press("ControlOrMeta+z")
   await expect(page.locator("[data-save-status]")).not.toHaveText(productCopy.saved)
-  await other.getByRole("button", { name: new RegExp(`^${productCopy.renameDeck}`) }).click()
-  const field = other.getByRole("textbox", { name: productCopy.deckName })
+  await other.getByRole("button", { name: new RegExp(`^${editorFileCopy.deck.rename}`) }).click()
+  const field = other.getByRole("textbox", { name: editorFileCopy.deck.name })
   await field.fill("Board pack")
   await field.press("Enter")
   await expect.poll(nameOf).toBe("Board pack")

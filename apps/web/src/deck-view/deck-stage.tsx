@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { deckViewCopy } from "@/copy/deck-view-copy"
 import { zoomCopy } from "@/copy/product-copy"
-import { slideListCopy } from "@/copy/slide-list-copy"
+import { slideViewCopy } from "@/copy/slide-view-copy"
 import { gridLayout, gridMove } from "@/editing/grid-layout"
 import { reducedMotion } from "@/editing/trace-spark"
 import { cn } from "@/lib/class-names"
@@ -25,6 +25,7 @@ import { appUrl } from "./app-url"
 import { DeckCanvas, type DeckCanvasHandle } from "./deck-canvas"
 import { OpenLink } from "./open-link"
 import { fitWidth, stepOf, useRoom, ViewSlide } from "./view-slide"
+import { useOpenProduct } from "@/lib/open-product"
 
 type Look = "grid" | "slide"
 
@@ -155,6 +156,7 @@ export function DeckStage({
   readonly insets: CSSProperties | undefined
   readonly exitFullscreen: (() => void) | undefined
 }) {
+  const product = useOpenProduct()
   const [look, setLook] = useState<Look>("grid")
   const [jump, setJump] = useState(false)
   const [stage, room] = useRoom("stage")
@@ -271,8 +273,8 @@ export function DeckStage({
           variant="ghost"
           size="icon"
           className="size-7.5"
-          aria-label={option === "grid" ? slideListCopy.gridView : slideListCopy.slidesView}
-          title={option === "grid" ? slideListCopy.gridView : slideListCopy.slidesView}
+          aria-label={option === "grid" ? slideViewCopy[product].gridView : slideViewCopy[product].slidesView}
+          title={option === "grid" ? slideViewCopy[product].gridView : slideViewCopy[product].slidesView}
           aria-pressed={each === option}
           onClick={() => showLook(option, option === "slide" ? currentTile() : shownSlide())}
         >
@@ -322,7 +324,7 @@ export function DeckStage({
   const previews = (
     <nav
       ref={strip}
-      aria-label={slideListCopy.listName}
+      aria-label={slideViewCopy[product].listName}
       className="deck-view-strip"
       data-slide-list
       data-instant={jump ? "" : undefined}
@@ -340,7 +342,7 @@ export function DeckStage({
             className="absolute inset-0"
             aria-current={index === at ? "true" : undefined}
             tabIndex={index === at ? 0 : -1}
-            aria-label={slideListCopy.slideName(slideNumber(index), slides.length)}
+            aria-label={slideViewCopy[product].slideName(slideNumber(index), slides.length)}
             onClick={() => glide(index)}
             data-view-thumb={each}
           />
@@ -365,9 +367,9 @@ export function DeckStage({
           size="icon"
           tabIndex={-1}
           className="size-full"
-          aria-label={side === "previous" ? deckViewCopy.previousSlide : deckViewCopy.nextSlide}
+          aria-label={side === "previous" ? slideViewCopy[product].previousSlide : slideViewCopy[product].nextSlide}
           aria-keyshortcuts={side === "previous" ? deckViewCopy.keys.previous : deckViewCopy.keys.next}
-          title={side === "previous" ? deckViewCopy.previousSlide : deckViewCopy.nextSlide}
+          title={side === "previous" ? slideViewCopy[product].previousSlide : slideViewCopy[product].nextSlide}
           onClick={() => glide(to)}
         >
           <EditorIcon name={side === "previous" ? "chevl" : "chevr"} size={18} strokeWidth={2} />
@@ -387,7 +389,7 @@ export function DeckStage({
         <main
           ref={stage}
           tabIndex={0}
-          aria-label={grid ? slideListCopy.listName : deckViewCopy.slide}
+          aria-label={grid ? slideViewCopy[product].listName : slideViewCopy[product].slide}
           aria-keyshortcuts={many ? deckViewCopy.keys.slide : undefined}
           className="absolute inset-0 focus-visible:-outline-offset-2"
           onClick={(event: MouseEvent<HTMLElement>) => {
@@ -444,7 +446,7 @@ export function DeckStage({
           )}
         </Island>
         <span className="sr-only" aria-live="polite">
-          {slideListCopy.slideName(slideNumber(at), slides.length)}
+          {slideViewCopy[product].slideName(slideNumber(at), slides.length)}
         </span>
         <span className="sr-only" role="status">
           {layers.length === 0

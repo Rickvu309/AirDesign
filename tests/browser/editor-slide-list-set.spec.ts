@@ -24,7 +24,7 @@ test("several slides picked in the list move, duplicate and delete together, eac
   const opened = await openEditor(page, context, stack)
   const saved = () => savedSlides(stack, opened)
   for (const count of [2, 3, 4]) {
-    await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+    await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
     await expect(entries(page)).toHaveCount(count)
   }
   await expect.poll(async () => (await saved()).length).toBe(4)
@@ -55,7 +55,7 @@ test("several slides picked in the list move, duplicate and delete together, eac
   )
   expect(gaps.length).toBeGreaterThan(0)
   for (const gap of gaps) expect(gap).toBeGreaterThanOrEqual(20)
-  await page.getByRole("menuitem", { name: slideListCopy.setActions(2).down }).click()
+  await page.getByRole("menuitem", { name: slideListCopy.deck.setActions(2).down }).click()
   await expect.poll(saved).toEqual([three, four, one, two])
   await page.keyboard.press("ControlOrMeta+z")
   await expect.poll(saved).toEqual([three, one, two, four])
@@ -97,7 +97,7 @@ test("several slides picked in the list move, duplicate and delete together, eac
   await entry(page, 1).click()
   await entry(page, 4).click({ modifiers: [shift] })
   await page.keyboard.press("Delete")
-  await expect(page.getByText(slideListCopy.lastSlide)).toBeVisible()
+  await expect(page.getByText(slideListCopy.deck.lastSlide)).toBeVisible()
   await expect(entries(page)).toHaveCount(4)
   expect(await saved()).toEqual([three, one, two, four])
   expect(faults).toEqual([])
@@ -108,7 +108,7 @@ test("an undo or another tab's edit later on never puts an old pick back", async
   const opened = await openEditor(page, context, stack)
   const saved = () => savedSlides(stack, opened)
   for (const count of [2, 3, 4, 5, 6, 7, 8]) {
-    await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+    await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
     await expect(entries(page)).toHaveCount(count)
   }
   await expect.poll(async () => (await saved()).length).toBe(8)

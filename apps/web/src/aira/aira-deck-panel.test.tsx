@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest"
 import { airaCopy } from "@/copy/aira-copy"
 import { AiraDeckPanel } from "./aira-deck-panel"
 import { testTheme } from "@airdesign/doom/testing"
+import { openedAs } from "@/lib/testing/opened-as"
 
 const named = readDeckId("deck-1")
 if (!named.ok) throw new Error("deck id")
@@ -25,7 +26,7 @@ const NoSlide = () => null
 describe("the Agent side of the Doom editor", () => {
   it("is today's Aira panel: the empty state and the Ask Aira composer, with no column of its own", () => {
     const markup = renderToStaticMarkup(
-      <AiraDeckPanel deck={deck} editingRuns={editingRuns} assetUrl={assetUrl} Slide={NoSlide} />,
+      openedAs("deck", <AiraDeckPanel deck={deck} editingRuns={editingRuns} assetUrl={assetUrl} Slide={NoSlide} />),
     )
     expect(markup).toContain("data-aira-panel")
     expect(markup).toContain("data-aira-welcome")
@@ -45,12 +46,15 @@ describe("the Agent side of the Doom editor", () => {
     })
     if (doom.isRefusal(edited)) throw new Error(edited.refused)
     const markup = renderToStaticMarkup(
-      <AiraDeckPanel
-        deck={{ ...deck, view: () => edited }}
-        editingRuns={editingRuns}
-        assetUrl={assetUrl}
-        Slide={NoSlide}
-      />,
+      openedAs(
+        "deck",
+        <AiraDeckPanel
+          deck={{ ...deck, view: () => edited }}
+          editingRuns={editingRuns}
+          assetUrl={assetUrl}
+          Slide={NoSlide}
+        />,
+      ),
     )
     expect(markup).not.toContain("Claude Code")
     expect(markup).toContain("data-aira-welcome")

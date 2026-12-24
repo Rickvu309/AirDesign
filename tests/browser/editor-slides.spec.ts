@@ -1,5 +1,6 @@
 import { expect, type Page } from "@playwright/test"
-import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
+import { slideListCopy, slideMenuCopy } from "../../apps/web/src/copy/slide-list-copy"
+import { slideViewCopy } from "../../apps/web/src/copy/slide-view-copy"
 import { test } from "./api-stack"
 import { covers } from "./gesture"
 import { clickSlide, openEditor, savedNode, savedSlides, selectedIds, type Opened } from "./editor-deck"
@@ -37,7 +38,7 @@ test("the slide strip shows, adds, steps through, reorders, deletes and restores
   expect(number?.before).toBeGreaterThanOrEqual(0)
   expect(number?.after).toBeGreaterThanOrEqual(0)
 
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect(entries(page)).toHaveCount(2)
   expect(await currentNumber(page)).toBe("2")
   await expect(painted(page)).toHaveCount(1)
@@ -126,16 +127,16 @@ test("an open slide menu acts on its own slide after another tab adds one above 
 }) => {
   const opened = await openGroups(page, context, stack, [4])
   const other = await otherGrid(context, stack, opened)
-  await page.getByRole("button", { name: slideListCopy.slidesView }).click()
+  await page.getByRole("button", { name: slideViewCopy.deck.slidesView }).click()
   await expect(entries(page)).toHaveCount(4)
   const menu = page.getByRole("menu")
   await entry(page, 3).click({ button: "right" })
   await expect(menu).toBeVisible()
   await other.locator(`[data-editor-grid] [data-slide-entry="1"]`).click({ button: "right" })
-  await other.getByRole("menuitem", { name: slideListCopy.addAfterMenu }).click()
+  await other.getByRole("menuitem", { name: slideListCopy.deck.addAfterMenu }).click()
   await expect(entries(page)).toHaveCount(5)
   await expect(menu).toBeVisible()
-  await menu.getByRole("menuitem", { name: slideListCopy.delete }).click()
+  await menu.getByRole("menuitem", { name: slideMenuCopy.delete }).click()
   await expect.poll(async () => (await savedGroups(stack, opened)).flat()).not.toContain(opened.ids[2])
   expect((await savedGroups(stack, opened)).flat()).toHaveLength(4)
 
@@ -151,13 +152,13 @@ test("an open slide menu acts on its own slide after another tab adds one above 
 test("Ctrl+D on a full deck says the slide limit and makes no copy", async ({ page, context, stack }) => {
   const opened = await openGroups(page, context, stack, [50])
   const start = await savedGroups(stack, opened)
-  await page.getByRole("button", { name: slideListCopy.slidesView }).click()
+  await page.getByRole("button", { name: slideViewCopy.deck.slidesView }).click()
   await entry(page, 1).click()
   await page.keyboard.press("ControlOrMeta+d")
-  await expect(page.getByText(slideListCopy.slideLimit(50))).toBeVisible()
+  await expect(page.getByText(slideListCopy.deck.slideLimit(50))).toBeVisible()
   await expect(entries(page)).toHaveCount(50)
   expect((await page.locator("[data-announcer]").allTextContents()).join(" ")).not.toContain(
-    slideListCopy.duplicated(1),
+    slideListCopy.deck.duplicated(1),
   )
   expect(await savedGroups(stack, opened)).toEqual(start)
 })

@@ -1,10 +1,11 @@
 import * as doom from "@airdesign/doom"
 import { useLayoutEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
-import { slideListCopy } from "@/copy/slide-list-copy"
+import { slideViewCopy } from "@/copy/slide-view-copy"
 import { cn } from "@/lib/class-names"
 import { slideNumber } from "@/lib/slide-numbering"
 import { useRoom, ViewSlide } from "./view-slide"
+import { useOpenProduct } from "@/lib/open-product"
 
 const gap = 12
 const columnsAt = (width: number) => (width >= 560 ? 3 : 2)
@@ -22,6 +23,7 @@ export function PhoneSlideGrid({
   readonly assetUrl: (name: string) => string | undefined
   readonly onChoose: (index: number) => void
 }) {
+  const product = useOpenProduct()
   const [list, room] = useRoom("grid")
   const current = useRef<HTMLButtonElement>(null)
   const inner = room === null ? 0 : room.width - 2 * 16
@@ -33,7 +35,7 @@ export function PhoneSlideGrid({
   return (
     <nav
       ref={list}
-      aria-label={slideListCopy.listName}
+      aria-label={slideViewCopy[product].listName}
       data-phone-slide-grid
       className="absolute inset-0 overflow-y-auto overscroll-contain bg-canvas px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
     >
@@ -63,7 +65,7 @@ export function PhoneSlideGrid({
                 variant="slide-card"
                 size="bare"
                 className="absolute inset-0"
-                aria-label={slideListCopy.slideName(slideNumber(index), slides.length)}
+                aria-label={slideViewCopy[product].slideName(slideNumber(index), slides.length)}
                 aria-current={index === at ? "true" : undefined}
                 onClick={() => onChoose(index)}
               />

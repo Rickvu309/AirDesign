@@ -14,6 +14,8 @@ import { nameReading } from "./deck-name-edit"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { cn } from "@/lib/class-names"
 import { composing } from "@/lib/composing"
+import { editorFileCopy } from "@/copy/editor-copy"
+import { useOpenProduct } from "@/lib/open-product"
 
 export function DeckTitleEdit({
   title,
@@ -30,6 +32,7 @@ export function DeckTitleEdit({
   className?: string
   fieldClassName?: string
 }) {
+  const product = useOpenProduct()
   const [draft, setDraft] = useState<string | null>(null)
   const [words, setWords] = useState<string | null>(null)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -54,7 +57,7 @@ export function DeckTitleEdit({
 
   function save(text: string, quiet: boolean) {
     if (closed.current) return
-    const reading = nameReading(text)
+    const reading = nameReading(product, text)
     if (!reading.ok) {
       if (quiet) close()
       else setWords(reading.words)
@@ -76,7 +79,7 @@ export function DeckTitleEdit({
           variant="editable-label"
           ref={trigger}
           type="button"
-          aria-label={`${productCopy.renameDeck}: ${title}`}
+          aria-label={`${editorFileCopy[product].rename}: ${title}`}
           onClick={rename}
           className="min-w-0 max-w-full shrink"
         >
@@ -140,7 +143,7 @@ export function DeckTitleEdit({
         ref={input}
         autoFocus
         data-deck-name-field
-        aria-label={productCopy.deckName}
+        aria-label={editorFileCopy[product].name}
         aria-invalid={words !== null}
         aria-describedby={words === null ? undefined : "deck-name-words"}
         value={draft}

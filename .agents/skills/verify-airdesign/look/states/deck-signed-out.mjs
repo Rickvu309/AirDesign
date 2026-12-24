@@ -1,4 +1,5 @@
 import { expect } from "@playwright/test"
+import { productCopy } from "../../bin/product-copy.mjs"
 
 async function drive(kit) {
   await kit.page.route(
@@ -11,7 +12,7 @@ async function drive(kit) {
   )
   await kit.page.goto("/s/lost-deck")
   await expect(
-    kit.page.getByText("Unable to open this deck").or(kit.page.getByText("Sign in", { exact: true })),
+    kit.page.getByText(productCopy.deckOpenFailed).or(kit.page.getByText("Sign in", { exact: true })),
   ).toBeVisible()
 }
 

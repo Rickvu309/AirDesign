@@ -1,6 +1,7 @@
 import { expect, type BrowserContext, type Locator, type Page } from "@playwright/test"
 import * as doom from "../../packages/doom/src/index.ts"
 import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy.ts"
+import { slideViewCopy } from "../../apps/web/src/copy/slide-view-copy.ts"
 import { zoomCopy } from "../../apps/web/src/copy/product-copy.ts"
 import type { Stack } from "./api-stack"
 import { openEditor, otherTab, type Opened } from "./editor-deck"
@@ -86,7 +87,7 @@ export async function otherGrid(context: BrowserContext, stack: Stack, opened: G
 }
 
 export async function openGrid(page: Page): Promise<void> {
-  await page.getByRole("button", { name: slideListCopy.gridView }).click()
+  await page.getByRole("button", { name: slideViewCopy.deck.gridView }).click()
   await expect(viewport(page)).toBeVisible()
 }
 
@@ -187,7 +188,7 @@ export function shownGroups(page: Page): Promise<number[][]> {
 export const picked = (ids: readonly string[], numbers: readonly number[]) => numbers.map((number) => ids[number - 1]!)
 
 export const grip = (page: Page, group: number) =>
-  page.getByRole("button", { name: slideListCopy.moveGroup(group), exact: true })
+  page.getByRole("button", { name: slideListCopy.deck.moveGroup(group), exact: true })
 
 const blankDown = 0.85
 

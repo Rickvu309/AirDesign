@@ -42,7 +42,7 @@ async function deck(
     opened,
     Object.entries(layers).map(([id, props]) => ({ id, type: "shape" as const, parent: opened.slide, props })),
   )
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect(page.locator("[data-slide-entry]")).toHaveCount(2)
   await openGrid(page)
   const [first, second] = await savedSlides(stack, opened)
@@ -228,7 +228,7 @@ test("another tab deleting the target slide or the carried layer mid-drag wins, 
   await expect(carried(page)).toHaveCount(0)
   expect(await saved(stack, opened, "c:1")).toEqual({ parent: opened.first, x: 300, y: 300 })
 
-  await page.getByRole("button", { name: slideListCopy.newSlide, exact: true }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.newSlide, exact: true }).click()
   await expect(page.locator("[data-editor-grid] [data-slide-entry]")).toHaveCount(2)
   await expect.poll(async () => (await savedSlides(stack, opened)).length).toBe(2)
   const [, third] = await savedSlides(stack, opened)

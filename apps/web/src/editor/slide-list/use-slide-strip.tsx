@@ -20,6 +20,7 @@ import { skipSaid, skipWrites } from "../deck-session/index"
 import { useDeckSize, type EditorClient } from "../deck-session/index"
 import { sameIds, useDoomSlice } from "@/lib/doom-slice"
 import { useLayoutPictures } from "./use-layout-pictures"
+import { useOpenProduct } from "@/lib/open-product"
 
 export type EditorStrip = Required<Omit<SlideStrip, "onSelection">>
 
@@ -35,6 +36,7 @@ export function useSlideStrip(props: {
   readonly measure: doom.Measure | null
   readonly assetUrl: (asset: string) => string | undefined
 }): EditorStrip {
+  const product = useOpenProduct()
   const { typing, client, slides, current, onCurrent, assetUrl } = props
   const layoutPictures = useLayoutPictures(client, current)
   const say = useRef<(text: string) => void>(() => undefined)
@@ -97,7 +99,7 @@ export function useSlideStrip(props: {
       if (!landed(made.writes, part === "chart" ? { read: view } : undefined)) return
       onCurrent(made.slide)
       const number = doom.slidesOf(client.view()).findIndex((each) => each.id === made.slide) + 1
-      say.current(slideListCopy.added(number))
+      say.current(slideListCopy[product].added(number))
     },
     onClone: (at) => {
       const slide = slides[at]
@@ -107,13 +109,13 @@ export function useSlideStrip(props: {
       const copy = made.slides[0]
       if (copy === undefined || !landed(made.writes)) return
       onCurrent(copy)
-      say.current(slideListCopy.duplicated(at + 1))
+      say.current(slideListCopy[product].duplicated(at + 1))
     },
     onRemove: (at) => {
       const slide = slides[at]
       if (slide === undefined) return
       const removed = remove([slide])
-      if (removed === "removed") say.current(slideListCopy.deleted(at + 1))
+      if (removed === "removed") say.current(slideListCopy[product].deleted(at + 1))
     },
     onMove: (from, to) => {
       const slide = slides[from]

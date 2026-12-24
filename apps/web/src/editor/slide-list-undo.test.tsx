@@ -4,6 +4,7 @@ import { afterAll, beforeAll, expect, it, vi } from "vitest"
 import { SlideSidebar, type SlideStrip } from "./slide-list/index"
 import { nodeId, type NodeId } from "@airdesign/doom"
 import { stillDeck } from "./testing/doom-fixtures"
+import { openedAs } from "@/lib/testing/opened-as"
 
 let window: Window & typeof globalThis
 
@@ -78,7 +79,7 @@ async function open() {
   window.document.body.append(host)
   const root = createRoot(host)
   const deck: Deck = { setIds: () => undefined, setCurrent: () => undefined }
-  await act(async () => root.render(<Harness deck={deck} />))
+  await act(async () => root.render(openedAs("deck", <Harness deck={deck} />)))
   const entry = (number: number) => host.querySelector<HTMLElement>(`[data-slide-entry="${String(number)}"]`)!
   const picked = () =>
     [...host.querySelectorAll<HTMLElement>("[data-slide-entry][data-selected]")].map((each) => each.dataset.slideEntry)

@@ -60,6 +60,7 @@ import { useEditingNow } from "@/editing/use-editing-now"
 import { slideNumber } from "@/lib/slide-numbering"
 import { deckName, renameDeck } from "./deck-session/index"
 import type { EditorStart } from "./shell/index"
+import { OpenProduct } from "@/lib/open-product"
 
 function Editing({
   client,
@@ -499,12 +500,14 @@ export function Editor({
   const started = useTemplateStart(open.remote === undefined ? id : null, start, request)
   if (opening.status !== "ready") return <OpeningPage opening={opening} id={id} />
   return (
-    <Editing
-      client={opening.deck}
-      id={opening.id}
-      start={started}
-      measuring={measuring}
-      shareLive={open.remote === undefined}
-    />
+    <OpenProduct value={doom.deckProduct(opening.deck.view())}>
+      <Editing
+        client={opening.deck}
+        id={opening.id}
+        start={started}
+        measuring={measuring}
+        shareLive={open.remote === undefined}
+      />
+    </OpenProduct>
   )
 }

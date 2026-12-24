@@ -39,7 +39,7 @@ test("a dragged slide follows the pointer while the others part and the numbers 
   const opened = await openEditor(page, context, stack)
   const saved = () => savedSlides(stack, opened)
   for (const count of [2, 3, 4]) {
-    await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+    await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
     await expect(entries(page)).toHaveCount(count)
   }
   await expect.poll(async () => (await saved()).length).toBe(4)

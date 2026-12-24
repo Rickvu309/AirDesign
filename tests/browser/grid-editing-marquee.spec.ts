@@ -35,7 +35,7 @@ async function threeLayers(page: Page, context: Parameters<typeof openEditor>[1]
       props: { box: at, fills: accent },
     })),
   )
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect(page.locator("[data-slide-entry]")).toHaveCount(2)
   await openGrid(page)
   await expect(painted(page, "m:3")).toBeVisible()

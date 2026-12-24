@@ -1,23 +1,24 @@
 import { memo, useEffect, type ComponentProps, type ReactNode } from "react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"
-import { slideListCopy } from "@/copy/slide-list-copy"
+import { slideListCopy, slideMenuCopy, slideSkipCopy } from "@/copy/slide-list-copy"
 import { EditorMenuRule } from "@/components/ui/editor-menu"
 import type { SlideKey } from "./slide-keys"
+import { useOpenProduct } from "@/lib/open-product"
 
 export const slideMenuKeys: Record<
   SlideKey,
   { readonly label: string; readonly shown: string; readonly shortcuts: string }
 > = {
-  clone: { label: slideListCopy.duplicate, shown: slideListCopy.duplicateKey, shortcuts: "Control+D Meta+D" },
-  remove: { label: slideListCopy.delete, shown: slideListCopy.deleteKey, shortcuts: "Delete Backspace" },
+  clone: { label: slideMenuCopy.duplicate, shown: slideMenuCopy.duplicateKey, shortcuts: "Control+D Meta+D" },
+  remove: { label: slideMenuCopy.delete, shown: slideMenuCopy.deleteKey, shortcuts: "Delete Backspace" },
   up: {
-    label: slideListCopy.moveUp,
-    shown: slideListCopy.moveUpKey,
+    label: slideMenuCopy.moveUp,
+    shown: slideMenuCopy.moveUpKey,
     shortcuts: "Control+BracketLeft Meta+BracketLeft",
   },
   down: {
-    label: slideListCopy.moveDown,
-    shown: slideListCopy.moveDownKey,
+    label: slideMenuCopy.moveDown,
+    shown: slideMenuCopy.moveDownKey,
     shortcuts: "Control+BracketRight Meta+BracketRight",
   },
 }
@@ -66,6 +67,7 @@ export const SlideMenu = memo(function SlideMenu({
   onOpen?: () => void
   children?: ReactNode
 }) {
+  const product = useOpenProduct()
   useEffect(() => {
     if (!open) return
     let frame = 0
@@ -107,13 +109,13 @@ export const SlideMenu = memo(function SlideMenu({
         {onOpen === undefined ? null : (
           <DropdownMenuItem
             disabled={set !== undefined && set.size > 1}
-            aria-keyshortcuts={slideListCopy.openKey}
+            aria-keyshortcuts={slideMenuCopy.openKey}
             variant="editor"
             className="gap-5.5"
             onClick={onOpen}
           >
-            <span className="min-w-0 flex-1">{slideListCopy.open}</span>
-            <span className="text-xs text-[var(--shortcut)]">{slideListCopy.openKey}</span>
+            <span className="min-w-0 flex-1">{slideMenuCopy.open}</span>
+            <span className="text-xs text-[var(--shortcut)]">{slideMenuCopy.openKey}</span>
           </DropdownMenuItem>
         )}
         {set === undefined ? (
@@ -124,7 +126,7 @@ export const SlideMenu = memo(function SlideMenu({
             count={count}
             onChoose={onChoose}
             allowed={set.allowed}
-            labels={slideListCopy.setActions(set.size)}
+            labels={slideListCopy[product].setActions(set.size)}
           />
         )}
         {onSkip === undefined ? null : (
@@ -182,8 +184,8 @@ function SlideSkipItem({
   onSkip: (skipped: boolean) => void
   count?: number
 }) {
-  const single = skipped ? slideListCopy.unskip : slideListCopy.skip
-  const set = skipped ? slideListCopy.unskipSet : slideListCopy.skipSet
+  const single = skipped ? slideSkipCopy.unskip : slideSkipCopy.skip
+  const set = skipped ? slideSkipCopy.unskipSet : slideSkipCopy.skipSet
   return (
     <DropdownMenuItem variant="editor" className="gap-5.5" onClick={() => onSkip(!skipped)}>
       {count === 1 ? single : set(count)}

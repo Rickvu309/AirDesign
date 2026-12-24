@@ -186,7 +186,7 @@ test("the first agent screenshot includes text in a freshly loaded font", async 
 
 test("a font failure is reported only for the requested slide using that font", async ({ page, context, stack }) => {
   const opened = await openEditor(page, context, stack)
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect.poll(async () => (await savedSlides(stack, opened)).length).toBe(2)
   const [, other] = await savedSlides(stack, opened)
   if (other === undefined) throw new Error("Missing second slide")

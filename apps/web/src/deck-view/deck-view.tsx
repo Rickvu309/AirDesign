@@ -13,6 +13,7 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { Skeleton } from "@/components/ui/skeleton"
 import { deckViewCopy } from "@/copy/deck-view-copy"
+import { slideViewCopy } from "@/copy/slide-view-copy"
 import { productCopy } from "@/copy/product-copy"
 import { useAssetUrls, type AssetSource } from "@/editing/use-asset-urls"
 import { useSlideScreenshots } from "@/editing/use-slide-screenshots"
@@ -25,6 +26,7 @@ import { OpenLink, opener } from "./open-link"
 import { SlidePager } from "./slide-pager"
 import { useViewDeck } from "./use-view-deck"
 import { fitWidth, stepOf, useRoom, ViewSlide } from "./view-slide"
+import { OpenProduct, useOpenProduct } from "@/lib/open-product"
 import "./deck-view.css"
 
 export type Shell = {
@@ -131,40 +133,42 @@ function ShownDeck({
           tellModel({ deck: id, slide, slideNumber: slideNumber(at), selected: layers })
         }
 
-  if (card)
-    return (
-      <DeckCard
-        view={view}
-        id={id}
-        name={name}
-        slides={slides}
-        at={at}
-        choose={choose}
-        layers={layers}
-        pick={pick}
-        assetUrl={assets.assetUrl}
-        shell={shell}
-        fitHeight={fitHeight}
-      />
-    )
   return (
-    <DeckStage
-      caught={client.caught}
-      view={view}
-      id={id}
-      name={name}
-      slides={slides}
-      at={at}
-      choose={choose}
-      layers={layers}
-      pick={pick}
-      assetUrl={assets.assetUrl}
-      openLink={shell.openLink}
-      insets={fullscreen ? padding(shell.safeAreaInsets) : undefined}
-      exitFullscreen={
-        fullscreen && requestDisplayMode !== undefined ? () => void requestDisplayMode("inline") : undefined
-      }
-    />
+    <OpenProduct value={doom.deckProduct(view)}>
+      {card ? (
+        <DeckCard
+          view={view}
+          id={id}
+          name={name}
+          slides={slides}
+          at={at}
+          choose={choose}
+          layers={layers}
+          pick={pick}
+          assetUrl={assets.assetUrl}
+          shell={shell}
+          fitHeight={fitHeight}
+        />
+      ) : (
+        <DeckStage
+          caught={client.caught}
+          view={view}
+          id={id}
+          name={name}
+          slides={slides}
+          at={at}
+          choose={choose}
+          layers={layers}
+          pick={pick}
+          assetUrl={assets.assetUrl}
+          openLink={shell.openLink}
+          insets={fullscreen ? padding(shell.safeAreaInsets) : undefined}
+          exitFullscreen={
+            fullscreen && requestDisplayMode !== undefined ? () => void requestDisplayMode("inline") : undefined
+          }
+        />
+      )}
+    </OpenProduct>
   )
 }
 
@@ -193,6 +197,7 @@ function DeckCard({
   readonly shell: Shell
   readonly fitHeight: (height: number) => void
 }) {
+  const product = useOpenProduct()
   const { requestDisplayMode } = shell
   const slide = slides[at]
   const [firstLayer] = layers
@@ -249,7 +254,7 @@ function DeckCard({
       <main
         ref={stage}
         tabIndex={0}
-        aria-label={deckViewCopy.slide}
+        aria-label={slideViewCopy[product].slide}
         aria-keyshortcuts={many ? deckViewCopy.keys.slide : undefined}
         className="relative flex min-h-0 flex-1 items-center justify-center focus-visible:-outline-offset-2"
         onClick={(event) => {

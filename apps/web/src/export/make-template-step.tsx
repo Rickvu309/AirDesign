@@ -2,7 +2,8 @@ import { useId, useState, type RefObject } from "react"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { exportCopy } from "@/copy/export-copy"
-import { templateCopy } from "@/copy/template-copy"
+import { templateCopy, templateFileCopy } from "@/copy/template-copy"
+import { useOpenProduct } from "@/lib/open-product"
 
 export function MakeTemplateStep({
   primaryButton,
@@ -13,6 +14,7 @@ export function MakeTemplateStep({
   readonly onBack: () => void
   readonly onMakeTemplate: (options: { keepImages: boolean }) => void
 }) {
+  const product = useOpenProduct()
   const keepImagesId = useId()
   const [keepImages, setKeepImages] = useState(false)
   return (
@@ -20,10 +22,10 @@ export function MakeTemplateStep({
       <div className="flex flex-col gap-4 px-5 py-5">
         <div>
           <h3 className="text-balance text-[length:var(--type-section)] leading-5.5 font-semibold text-foreground">
-            {templateCopy.shareDeckHeading}
+            {templateFileCopy[product].shareHeading}
           </h3>
           <p className="mt-1.5 text-pretty text-[length:var(--type-dense)] leading-[1.5] text-muted-foreground">
-            {templateCopy.shareDeckBody}
+            {templateFileCopy[product].shareBody}
           </p>
         </div>
         <div className="flex items-center justify-between gap-4 rounded-xl bg-canvas px-4 py-3">

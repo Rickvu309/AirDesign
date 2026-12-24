@@ -2,7 +2,7 @@ import { expect, type Page } from "@playwright/test"
 import * as doom from "../../packages/doom/src/index.ts"
 import { compileIntents, placement, starts } from "../../packages/doom/src/testing/index.ts"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
-import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
+import { slideListCopy, slideSkipCopy } from "../../apps/web/src/copy/slide-list-copy"
 import { textCopy, textWords } from "../../apps/web/src/copy/text-copy"
 import { test, type Stack } from "./api-stack"
 import { covers } from "./gesture"
@@ -45,14 +45,14 @@ test("a person skips a slide, the saved value is the agent's, and one undo rever
   const faults: string[] = []
   page.on("pageerror", (error) => faults.push(error.message))
   const opened = await openEditor(page, context, stack)
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect(page.locator("[data-slide-entry]")).toHaveCount(2)
   await page.locator('[data-slide-entry="1"]').click()
   const saved = () => savedNode(stack, opened, opened.slide)
 
   const skip = await agentWrites(stack, opened, [{ op: "update", target: opened.slide, skipped: true }])
   await page.locator('[data-slide-entry="1"]').click({ button: "right" })
-  await page.getByRole("menuitem", { name: slideListCopy.skip }).click()
+  await page.getByRole("menuitem", { name: slideSkipCopy.skip }).click()
   await expect(page.locator('[data-slide-entry="1"]')).toHaveAttribute("data-slide-skipped", "true")
   await expect.poll(async () => (await saved())?.skipped).toBe(agentValue(skip, opened.slide, "skipped"))
   await page.keyboard.press("ControlOrMeta+z")

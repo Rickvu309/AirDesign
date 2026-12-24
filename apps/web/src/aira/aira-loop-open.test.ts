@@ -51,6 +51,7 @@ describe("Aira's loop before the server's first open of the deck", () => {
     })
     const held = link([landed])
     const asking = askAira(airaChat(deck), "Add a slide", {
+      product: "deck",
       signal: new AbortController().signal,
       fetch: held.send,
       show: () => undefined,
@@ -67,6 +68,7 @@ describe("Aira's loop before the server's first open of the deck", () => {
   it("sends the call when the open fails, so the call meets the server's own refusal", async () => {
     const held = link([landed])
     await askAira(airaChat(deck), "Add a slide", {
+      product: "deck",
       signal: new AbortController().signal,
       fetch: held.send,
       show: () => undefined,
@@ -79,6 +81,7 @@ describe("Aira's loop before the server's first open of the deck", () => {
     const stopping = new AbortController()
     const held = link([landed])
     const asking = askAira(airaChat(deck), "Add a slide", {
+      product: "deck",
       signal: stopping.signal,
       fetch: held.send,
       show: () => undefined,

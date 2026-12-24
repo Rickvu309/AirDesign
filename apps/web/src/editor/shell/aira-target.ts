@@ -1,7 +1,7 @@
 import { startRules } from "@airdesign/taste"
-import { childrenOf, slideOf, type Doom, type NodeId } from "@airdesign/doom"
+import { childrenOf, deckProduct, slideOf, type Doom, type NodeId } from "@airdesign/doom"
 import type { AiraTarget } from "@/aira/aira-target"
-import { airaCopy } from "@/copy/aira-copy"
+import { airaFileCopy } from "@/copy/aira-copy"
 
 export function hasSlideContent(view: Doom, slides: readonly NodeId[]): boolean {
   if (slides.length > 1) return true
@@ -27,13 +27,17 @@ export function resolveAiraTarget(
   const [slide] = picked
   if (slide === undefined) return undefined
   const number = slides.indexOf(slide) + 1
+  const product = deckProduct(view)
   if (layers.length > 0) {
     const live = layers.filter((id) => slideOf(view, id) === slide)
     if (live.length === 0) return undefined
-    return { label: airaCopy.targetLayers(live.length, number), slides: [slide], layers: live }
+    return { label: airaFileCopy[product].targetLayers(live.length, number), slides: [slide], layers: live }
   }
   return {
-    label: picked.length === 1 ? airaCopy.targetSlide(number) : airaCopy.targetSlides(picked.length),
+    label:
+      picked.length === 1
+        ? airaFileCopy[product].targetSlide(number)
+        : airaFileCopy[product].targetSlides(picked.length),
     slides: picked,
     layers: [],
   }

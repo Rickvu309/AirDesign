@@ -249,7 +249,7 @@ export function PrintSheet({
             (bytes) => {
               clearTimeout(failing.current)
               if (!live) return
-              downloadPptx(bytes, calls.current.name)
+              downloadPptx(bytes, calls.current.name, doom.deckProduct(calls.current.view))
               after()
             },
             () => {
@@ -260,7 +260,7 @@ export function PrintSheet({
           return
         }
         title = document.title
-        document.title = exportBaseName(calls.current.name)
+        document.title = exportBaseName(calls.current.name, doom.deckProduct(calls.current.view))
         window.addEventListener("afterprint", after, { once: true })
         window.print()
       },

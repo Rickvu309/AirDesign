@@ -3,6 +3,7 @@ import type { Root } from "react-dom/client"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
 import { airaChat } from "@/aira/aira-loop"
 import { AiraPanel } from "@/aira/aira-panel"
+import { openedAs } from "@/lib/testing/opened-as"
 
 let createRoot: typeof import("react-dom/client").createRoot
 let close: () => void
@@ -53,26 +54,29 @@ async function mounted(deck: string): Promise<{ readonly root: Root; readonly fi
   const root = createRoot(host)
   await act(async () => {
     root.render(
-      <AiraPanel
-        deck={deck}
-        hidden={false}
-        undo={async () => "refused"}
-        store={{
-          list: async () => [],
-          put: async () => undefined,
-          drop: async () => undefined,
-          take: () => [],
-          shelve: () => undefined,
-        }}
-        start={{
-          usage: async () => ({
-            kind: "usage",
-            email: "person@example.com",
-            usage: { used: 0, allowed: 2, resets: "2026-12-07T00:00:00.000Z" },
-            available: true,
-          }),
-        }}
-      />,
+      openedAs(
+        "deck",
+        <AiraPanel
+          deck={deck}
+          hidden={false}
+          undo={async () => "refused"}
+          store={{
+            list: async () => [],
+            put: async () => undefined,
+            drop: async () => undefined,
+            take: () => [],
+            shelve: () => undefined,
+          }}
+          start={{
+            usage: async () => ({
+              kind: "usage",
+              email: "person@example.com",
+              usage: { used: 0, allowed: 2, resets: "2026-12-07T00:00:00.000Z" },
+              available: true,
+            }),
+          }}
+        />,
+      ),
     )
     await new Promise((resolve) => setTimeout(resolve, 20))
   })
@@ -109,28 +113,31 @@ it("marks a reply undone when its run is undone elsewhere, with no view of its o
   const root = createRoot(host)
   await act(async () => {
     root.render(
-      <AiraPanel
-        deck="deck-undone"
-        hidden={false}
-        undo={async () => "refused"}
-        undoneRun={() => undone}
-        runSlides={{
-          numberOf: () => undefined,
-          paint: () => null,
-          select: () => undefined,
-          changed: () => [],
-          subscribe: (changed) => {
-            listeners.add(changed)
-            return () => listeners.delete(changed)
-          },
-        }}
-        start={{
-          chat: {
-            ...airaChat("deck-undone"),
-            exchanges: [{ asked: "Shorten the title", steps: [], end: "done", runs: ["r1"] }],
-          },
-        }}
-      />,
+      openedAs(
+        "deck",
+        <AiraPanel
+          deck="deck-undone"
+          hidden={false}
+          undo={async () => "refused"}
+          undoneRun={() => undone}
+          runSlides={{
+            numberOf: () => undefined,
+            paint: () => null,
+            select: () => undefined,
+            changed: () => [],
+            subscribe: (changed) => {
+              listeners.add(changed)
+              return () => listeners.delete(changed)
+            },
+          }}
+          start={{
+            chat: {
+              ...airaChat("deck-undone"),
+              exchanges: [{ asked: "Shorten the title", steps: [], end: "done", runs: ["r1"] }],
+            },
+          }}
+        />,
+      ),
     )
   })
   expect(host.querySelector("[data-aira-undone]")).toBeNull()

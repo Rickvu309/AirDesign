@@ -2,8 +2,9 @@ import { expect, type Page } from "@playwright/test"
 import { presentCopy } from "../../apps/web/src/copy/present-copy"
 import { productCopy, tabTitleOf, zoomCopy, zoomToOf } from "../../apps/web/src/copy/product-copy"
 import { templateCopy } from "../../apps/web/src/copy/template-copy"
-import { editorCopy } from "../../apps/web/src/copy/editor-copy"
+import { editorCopy, editorFileCopy } from "../../apps/web/src/copy/editor-copy"
 import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
+import { slideViewCopy } from "../../apps/web/src/copy/slide-view-copy"
 import { test } from "./api-stack"
 import { openEditor, savedNode, savedSlides } from "./editor-deck"
 
@@ -27,10 +28,10 @@ test("the Doom editor is the old editor's page: its columns, the slide number, n
 
   const left = page.locator("[data-editor-sidebar]")
   await expect(left.getByRole("link", { name: productCopy.goToDecks })).toHaveAttribute("href", /^\/$/)
-  await expect(left.getByRole("button", { name: new RegExp(`^${productCopy.renameDeck}`) })).toBeVisible()
-  await expect(left.getByRole("button", { name: slideListCopy.gridView })).toHaveAttribute("aria-pressed", "false")
-  await expect(left.getByRole("button", { name: slideListCopy.addSlide })).toBeVisible()
-  await expect(left.getByText(slideListCopy.newSlide, { exact: true })).toBeVisible()
+  await expect(left.getByRole("button", { name: new RegExp(`^${editorFileCopy.deck.rename}`) })).toBeVisible()
+  await expect(left.getByRole("button", { name: slideViewCopy.deck.gridView })).toHaveAttribute("aria-pressed", "false")
+  await expect(left.getByRole("button", { name: slideListCopy.deck.addSlide })).toBeVisible()
+  await expect(left.getByText(slideListCopy.deck.newSlide, { exact: true })).toBeVisible()
 
   const slide = await box(page, "[data-slide-box]")
   const label = await box(page, "[data-slide-label]")
@@ -78,15 +79,15 @@ test("the deck's name is renamed in the sidebar, titles the tab, is kept after a
 }) => {
   const opened = await openEditor(page, context, stack)
   const deck = "s:1"
-  await page.getByRole("button", { name: new RegExp(`^${productCopy.renameDeck}`) }).click()
-  const field = page.getByRole("textbox", { name: productCopy.deckName })
+  await page.getByRole("button", { name: new RegExp(`^${editorFileCopy.deck.rename}`) }).click()
+  const field = page.getByRole("textbox", { name: editorFileCopy.deck.name })
   await field.fill("Board update")
   await field.press("Enter")
   await expect.poll(async () => (await savedNode(stack, opened, deck))?.name).toBe("Board update")
   await expect(page).toHaveTitle(tabTitleOf("Board update"))
   await page.reload()
   await page.locator("[data-editor-ready]").waitFor()
-  await expect(page.getByRole("button", { name: `${productCopy.renameDeck}: Board update` })).toBeVisible()
+  await expect(page.getByRole("button", { name: `${editorFileCopy.deck.rename}: Board update` })).toBeVisible()
   await page.getByRole("link", { name: productCopy.goToDecks }).click()
   const card = page.locator(`[data-deck="${opened.deck}"]`)
   await expect(card.getByRole("heading")).toHaveText("Board update")
@@ -100,7 +101,7 @@ test("presenter notes belong to their slide and are kept after a reload", async 
     .poll(async () => ((await savedNode(stack, opened, opened.slide))?.notes as { chars: string } | undefined)?.chars)
     .toBe("Open with the number\nthen the plan")
 
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect(page.locator('[data-slide-entry][aria-current="true"]')).toHaveAttribute("data-slide-entry", "2")
   await expect(notes(page)).toHaveValue("")
   await page.locator('[data-slide-entry="1"]').click()
@@ -163,7 +164,7 @@ test("New slide offers the designed starting slides, and the plus adds a slide w
   await choose(editorCopy.slideStarts.grid)
   expect(await painted.count()).toBeGreaterThan(5)
   await expect(page.locator("[data-slide-entry]")).toHaveCount(4)
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect(painted).toHaveCount(1)
   await expect.poll(async () => (await savedSlides(stack, opened)).length).toBe(5)
 })

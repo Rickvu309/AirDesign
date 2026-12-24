@@ -9,11 +9,13 @@ public:
   - fields-of.ts
   - gestures.ts
   - newer-build.ts
+  - open-product.ts
   - page-load.ts
   - page-mark.ts
   - quiet-focus.ts
   - screen-layout.ts
   - slide-numbering.ts
   - slide-address.ts
-max_public_names: 50
+  - testing/opened-as.ts
+max_public_names: 53
 max_lines: 940

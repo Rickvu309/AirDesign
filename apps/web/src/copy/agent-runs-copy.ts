@@ -1,3 +1,5 @@
+import { forEachProduct } from "./product-words.ts"
+
 const listed = (names: readonly string[]) => new Intl.ListFormat("en", { type: "conjunction" }).format(names)
 
 export const agentRunsCopy = {
@@ -19,32 +21,8 @@ export function agentShownName(name: string): string {
   return name === "" ? agentRunsCopy.someone : name
 }
 
-type EditingAt = { readonly here: boolean; readonly slide?: number | undefined }
-
-export function agentEditingMark(names: readonly string[], at: EditingAt): string {
-  if (names.length > 1) return `${listed(names)} are editing`
-  const [name = agentRunsCopy.someone] = names
-  if (at.here) return `${name} is editing this slide`
-  return at.slide === undefined ? `${name} is editing` : `${name} is editing slide ${String(at.slide)}`
-}
-
 const plural = new Intl.PluralRules("en")
 const listedNames = (names: readonly string[]) => new Intl.ListFormat("en", { type: "conjunction" }).format(names)
-
-export function agentRunMeta(run: {
-  readonly slides: number
-  readonly undone: boolean
-  readonly ago?: string | undefined
-}): string {
-  const what = run.undone
-    ? "Undone"
-    : run.slides === 0
-      ? "Changed the deck"
-      : plural.select(run.slides) === "one"
-        ? "Changed 1 slide"
-        : `Changed ${String(run.slides)} slides`
-  return run.ago === undefined ? what : `${what}, ${run.ago}`
-}
 
 export function redoBlocked(layers: readonly string[]): string {
   if (layers.length === 0) return "Unable to redo. Something it changed was changed after the undo."
@@ -54,17 +32,31 @@ export function redoBlocked(layers: readonly string[]): string {
     : `Unable to redo. ${named} were changed after the undo.`
 }
 
-export function agentRunRead(read: {
-  readonly from: string | null
-  readonly template: boolean
-  readonly readers: number | null
-}): string {
+type RunRead = { readonly from: string | null; readonly template: boolean; readonly readers: number | null }
+
+export function agentRunRead({ from, template, readers }: RunRead): string {
   const where =
-    read.readers === null
+    readers === null
       ? "where anyone with the link can see it"
-      : plural.select(read.readers) === "one"
+      : plural.select(readers) === "one"
         ? "where 1 other person can see it"
-        : `where ${String(read.readers)} other people can see it`
-  if (read.from === null) return `Read other decks earlier, then wrote here, ${where}.`
-  return `Read ${read.template ? "the template " : ""}${read.from}, then wrote here, ${where}.`
+        : `where ${String(readers)} other people can see it`
+  if (from === null) return `Read other files earlier, then wrote here, ${where}.`
+  return `Read ${template ? "the template " : ""}${from}, then wrote here, ${where}.`
 }
+
+type EditingAt = { readonly here: boolean; readonly slide?: number | undefined }
+type RunMeta = { readonly slides: number; readonly undone: boolean; readonly ago?: string | undefined }
+
+export const agentRunWords = forEachProduct(({ file, unit, unitsOf }) => ({
+  editing: (names: readonly string[], at: EditingAt) => {
+    if (names.length > 1) return `${listed(names)} are editing`
+    const [name = agentRunsCopy.someone] = names
+    if (at.here) return `${name} is editing this ${unit}`
+    return at.slide === undefined ? `${name} is editing` : `${name} is editing ${unit} ${String(at.slide)}`
+  },
+  meta: (run: RunMeta) => {
+    const what = run.undone ? "Undone" : run.slides === 0 ? `Changed the ${file}` : `Changed ${unitsOf(run.slides)}`
+    return run.ago === undefined ? what : `${what}, ${run.ago}`
+  },
+}))

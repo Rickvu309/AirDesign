@@ -4,6 +4,7 @@ import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest"
 import { AiraPanel } from "@/aira/aira-panel"
 import { airaCopy } from "@/copy/aira-copy"
 import type { UsageLoad } from "@/aira/usage-load"
+import { openedAs } from "@/lib/testing/opened-as"
 
 let host: HTMLDivElement
 let root: Root
@@ -80,7 +81,7 @@ async function open(
       start={start}
     />
   )
-  await act(async () => root.render(strict ? <StrictMode>{panel}</StrictMode> : panel))
+  await act(async () => root.render(openedAs("deck", strict ? <StrictMode>{panel}</StrictMode> : panel)))
   await act(async () => new Promise((resolve) => setTimeout(resolve, 20)))
 }
 

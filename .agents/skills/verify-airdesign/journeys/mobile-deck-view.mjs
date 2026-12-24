@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test"
-import { deckViewCopy, productCopy, slideListCopy } from "../bin/product-copy.mjs"
+import { deckViewCopy, slideViewCopy, productCopy, editorFileCopy, slideListCopy } from "../bin/product-copy.mjs"
 import { openDoomDeck, readDoom, spot } from "../look/doom-deck.mjs"
 import { textLayer } from "../look/doom-text.mjs"
 
@@ -21,11 +21,11 @@ export default async function drive(kit) {
   const opened = await openDoomDeck(kit, [textLayer("m:1", "Mobile proof", spot(128, 128, 1500, 150))])
   const { deck, cookie, slide: first } = opened
   const name = "Mobile proof"
-  await page.getByRole("button", { name: new RegExp(`^${productCopy.renameDeck}:`) }).click()
-  const title = page.getByRole("textbox", { name: productCopy.deckName })
+  await page.getByRole("button", { name: new RegExp(`^${editorFileCopy.deck.rename}:`) }).click()
+  const title = page.getByRole("textbox", { name: editorFileCopy.deck.name })
   await title.fill(name)
   await title.press("Enter")
-  await page.getByRole("button", { name: slideListCopy.addSlide, exact: true }).first().click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide, exact: true }).first().click()
   await expect(page.locator("[data-slide-entry]")).toHaveCount(2)
   let saved
   await expect
@@ -65,8 +65,8 @@ export default async function drive(kit) {
     await expect(mobile.getByRole("button", { name: productCopy.newDeck, exact: true })).toHaveCount(0)
     await entry.tap()
     let slide = mobile.locator("[data-phone-slide] [data-view-slide]")
-    const next = mobile.getByRole("button", { name: deckViewCopy.nextSlide })
-    const previous = mobile.getByRole("button", { name: deckViewCopy.previousSlide })
+    const next = mobile.getByRole("button", { name: slideViewCopy.deck.nextSlide })
+    const previous = mobile.getByRole("button", { name: slideViewCopy.deck.previousSlide })
     await expect(slide).toHaveAttribute("data-view-slide", first)
     await expect(mobile.locator("[data-editor-ready]")).toHaveCount(0)
     await next.tap()
@@ -119,7 +119,7 @@ export default async function drive(kit) {
     await mobile.unroute(opening)
     await retry.press("Enter")
     await expect(slide).toHaveAttribute("data-view-slide", second)
-    await expect(mobile.getByRole("main", { name: deckViewCopy.slide })).toBeFocused()
+    await expect(mobile.getByRole("main", { name: slideViewCopy.deck.slide })).toBeFocused()
     await freshPhone()
     const retryAgain = mobile.getByRole("button", { name: productCopy.payTryAgain })
     await mobile.route(opening, (route) => route.fulfill({ status: 503 }))

@@ -255,7 +255,7 @@ describe("a saved chat", () => {
 
   it("keeps a held question with the decks it names, and drops a list past its bound or on a question Aira asked", () => {
     const chat = doneChat()
-    const asked5 = 'Copy words from 5 decks into "Team update", which 3 other people can see?'
+    const asked5 = 'Copy words from 5 files into "Team update", which 3 other people can see?'
     const detail = `From ${'"Quarterly board pay review for the whole leadership team", which only you can see; '.repeat(3)}and 2 more.`
     const options = ["Copy words", "Don't copy"]
     const step = { kind: "question", id: "q1", question: { question: asked5, options }, answer: "Copy words" } as const

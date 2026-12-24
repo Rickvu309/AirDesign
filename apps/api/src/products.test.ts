@@ -84,6 +84,26 @@ describe("a file's product on the server", () => {
     expect(shared.decks).toMatchObject([{ deck, product: "page" }])
   })
 
+  it("invites a person to a page or a deck by its own word", async () => {
+    const invited = async (product: doom.Product) => {
+      const email = stack.emailOf("invited")
+      await stack.post(shareRoutes.share.path, { deck: await fileOf(product), email, role: "can-view" }, owner)
+      const [mail] = stack.mailsTo(email)
+      const button = />(Open [^<]+)<\/a>/.exec(mail?.html ?? "")?.[1]
+      return { body: mail?.text.split("\n")[2], button }
+    }
+    expect({ deck: await invited("deck"), page: await invited("page") }).toEqual({
+      deck: {
+        body: "Open the deck in AirDesign. Sign in with this email address to get access.",
+        button: "Open deck",
+      },
+      page: {
+        body: "Open the page in AirDesign. Sign in with this email address to get access.",
+        button: "Open page",
+      },
+    })
+  })
+
   it("refuses to change a file's product, with a reason, and leaves it as it was", async () => {
     for (const [product, next] of [
       ["page", "deck"],

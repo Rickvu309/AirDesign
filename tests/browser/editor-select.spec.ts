@@ -90,7 +90,7 @@ test("Enter on a focused Add slide button adds a slide and steps into no layer",
   ])
   await clickSlide(page, 700, 636)
   expect(await selectedIds(page)).toEqual(["k:1"])
-  await page.getByRole("button", { name: slideListCopy.addSlide }).focus()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).focus()
   await page.keyboard.press(shortcutCopy.keyNames.Enter)
   await expect(page.locator("[data-slide-entry]")).toHaveCount(2)
   expect(await selectedIds(page)).not.toEqual(["k:2"])

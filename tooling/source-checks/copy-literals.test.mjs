@@ -62,6 +62,9 @@ assert.deepEqual(
   literalFaults("tests/browser/consent.spec.ts", "", "page.getByText(unavailableConnect.body)", vocabulary),
   [],
 )
+const nounWords = copyWords(file, "export const listCopy = forEachProduct(({ unit }) => ({ add: `New ${unit}` }))")
+assert.equal(literalFaults("tests/browser/a.spec.ts", "", 'page.getByText("New slide")', nounWords).length, 1)
+assert.equal(literalFaults("tests/browser/a.spec.ts", "", 'page.getByText("New page")', nounWords).length, 1)
 assert.equal(literals("a.ts", "const a = `Fit (${percent}%)`")[0].value, "Fit (")
 
 const repo = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-copy-literals-"))

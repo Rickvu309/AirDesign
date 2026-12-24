@@ -14,6 +14,7 @@ import {
 } from "react"
 import { Announcer, type Announcement } from "@/components/ui/announcer"
 import { slideListCopy } from "@/copy/slide-list-copy"
+import { slideViewCopy } from "@/copy/slide-view-copy"
 import type { Zoom } from "@/editing/canvas-zoom"
 import { gestureFor } from "@/lib/gestures"
 import { cn } from "@/lib/class-names"
@@ -44,6 +45,7 @@ import { useGridCarry } from "./use-grid-carry"
 import { useGridDrag } from "./use-grid-drag"
 import { useGridMarquee } from "./use-grid-marquee"
 import { pointAt, useGridSlideActions } from "./use-grid-slide-actions"
+import { useOpenProduct } from "@/lib/open-product"
 
 const paintMargin = gridPaintMargin
 
@@ -116,6 +118,7 @@ export function EditorGrid({
   readonly live: (slide: doom.NodeId, scale: number, card: CanvasCard) => ReactNode
   readonly start?: GridStart
 }) {
+  const product = useOpenProduct()
   const { current } = strip
   const view = useDoomView(strip.live)
   const { size } = doom.deckOf(view)
@@ -211,13 +214,13 @@ export function EditorGrid({
   function pickedNow(next: GridInteraction) {
     if (next.kind !== "slides") {
       list.current?.focus({ preventScroll: true })
-      announce(slideListCopy.nothingSelected)
+      announce(slideListCopy[product].nothingSelected)
       return
     }
     const now = toggledCurrent(next.pick, order, current)
     if (now !== current) choose(now)
     focusCard(now, false)
-    announce(slideListCopy.selected(gridRinged(next, order, now).length))
+    announce(slideListCopy[product].selected(gridRinged(next, order, now).length))
   }
 
   const marquee = useGridMarquee({
@@ -238,7 +241,7 @@ export function EditorGrid({
     }
     const next = shift ? pickRange(picked, order, index, current) : pickToggle(picked, order, index, current)
     edit.step({ kind: "pick", pick: next })
-    if (next !== null) announce(slideListCopy.selected(next.slides.size))
+    if (next !== null) announce(slideListCopy[product].selected(next.slides.size))
     choose(toggledCurrent(next, order, index))
   }
 
@@ -246,7 +249,7 @@ export function EditorGrid({
     if (state.kind === "none") return
     edit.step({ kind: "clear" })
     list.current?.focus({ preventScroll: true })
-    announce(slideListCopy.nothingSelected)
+    announce(slideListCopy[product].nothingSelected)
   }
 
   useLayoutEffect(() => {
@@ -266,7 +269,7 @@ export function EditorGrid({
     chosen.current = current
     if (order.length === 0) return
     focusCard(Math.min(current, order.length - 1), false)
-    announce(slideListCopy.selected(1))
+    announce(slideListCopy[product].selected(1))
   }, [liveSlide, order, current])
 
   useLayoutEffect(() => {
@@ -343,7 +346,7 @@ export function EditorGrid({
       event.preventDefault()
       const all = pickAll(order, current)
       edit.step({ kind: "pick", pick: all })
-      if (all !== null) announce(slideListCopy.selected(all.slides.size))
+      if (all !== null) announce(slideListCopy[product].selected(all.slides.size))
       return
     }
     if (index === null) return
@@ -363,7 +366,7 @@ export function EditorGrid({
     if (event.shiftKey) {
       const next = pickRange(picked, order, to, current)
       edit.step({ kind: "pick", pick: next })
-      if (next !== null) announce(slideListCopy.selected(next.slides.size))
+      if (next !== null) announce(slideListCopy[product].selected(next.slides.size))
     } else edit.step({ kind: "pick", pick: null })
     choose(to)
   }
@@ -482,7 +485,7 @@ export function EditorGrid({
           ref={list}
           tabIndex={-1}
           role="group"
-          aria-label={slideListCopy.listName}
+          aria-label={slideViewCopy[product].listName}
           className="absolute top-0 left-0 outline-none"
           style={{
             transform: `translate(${String(shown.x)}px, ${String(shown.y)}px) scale(${String(shown.scale)})`,

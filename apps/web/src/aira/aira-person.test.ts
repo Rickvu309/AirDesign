@@ -1,7 +1,7 @@
 import { mcpRoutes, person } from "@airdesign/catalog"
 import { describe, expect, it } from "vitest"
 import { airaChat, askAira, type AiraChat } from "./aira-loop"
-import { personAskCopy } from "@/copy/aira-copy"
+import { personAskCopy, personAskFileCopy } from "@/copy/aira-copy"
 import { personHosts, personQuestion } from "./aira-person"
 import { call, deck, edit, ended, said, scripted } from "./testing/aira-loop-script"
 
@@ -47,6 +47,7 @@ async function asked(answer: (question: string) => string, text = typed) {
   const questions: string[] = []
   let last: AiraChat | undefined
   const done = await askAira(airaChat(deck), text, {
+    product: "deck",
     signal: new AbortController().signal,
     fetch: wire.send,
     conversation: () => ({ id: "chat-1", started: 1_700_000_000_000 }),
@@ -90,7 +91,9 @@ describe("Aira asks the person before a held call lands", () => {
     const { questions, metas, wire } = await asked(() => personAskCopy.copyNo)
     expect(questions).toHaveLength(1)
     expect(metas.filter((meta) => (meta as { allowed?: unknown[] } | undefined)?.allowed?.length)).toEqual([])
-    expect(JSON.stringify(wire.turnsSent()[1])).toContain(JSON.stringify(personAskCopy.copyRefused).slice(1, -1))
+    expect(JSON.stringify(wire.turnsSent()[1])).toContain(
+      JSON.stringify(personAskFileCopy.deck.copyRefused).slice(1, -1),
+    )
   })
 
   it("counts a typed answer as no", async () => {
@@ -119,6 +122,7 @@ describe("Aira's plan check", () => {
       [{ structuredContent: { ok: true, result: { id: "s:256", kind: "slide", problems: [] }, screenshots: [] } }],
     )
     await askAira(airaChat(deck), typed, {
+      product: "deck",
       signal: new AbortController().signal,
       fetch: wire.send,
       conversation: () => ({ id: "chat-1", started: 1_700_000_000_000 }),
@@ -166,13 +170,13 @@ describe("the card's sentence", () => {
       { from: '"Board plan"', template: false, fromReaders: 0 },
     ]
     const three = { ...ask, to: '"Team update"', readers: 3, also, more: 0 }
-    expect(personAskCopy.copy(three)).toBe('Copy words from 3 decks into "Team update", which 3 other people can see?')
+    expect(personAskCopy.copy(three)).toBe('Copy words from 3 files into "Team update", which 3 other people can see?')
     expect(personAskCopy.copyFrom(three)).toBe(
       'From "Board plan", which only you can see; the template "Pay review", which 1 other person can see; and "Board plan", which only you can see.',
     )
     const seven = { ...ask, to: '"Team update"', readers: null, also, more: 4 }
     expect(personAskCopy.copy(seven)).toBe(
-      'Copy words from 7 decks into "Team update", which anyone with the link can see?',
+      'Copy words from 7 files into "Team update", which anyone with the link can see?',
     )
     expect(personAskCopy.copyFrom(seven)).toBe(
       'From "Board plan", which only you can see; the template "Pay review", which 1 other person can see; "Board plan", which only you can see; and 4 more.',
@@ -194,9 +198,9 @@ describe("the card's sentence", () => {
       allowAll: "copy:a,b,c,d,e:t",
     }
     const many = person.ask(wire)
-    expect(many === undefined ? undefined : personQuestion(many)).toMatchObject({
+    expect(many === undefined ? undefined : personQuestion("deck", many)).toMatchObject({
       allow: "copy:a,b,c,d,e:t",
-      question: { question: 'Copy words from 5 decks into "Team update", which 3 other people can see?' },
+      question: { question: 'Copy words from 5 files into "Team update", which 3 other people can see?' },
       detail: 'From "Board plan", which only you can see; "Pay review", which only you can see; and 3 more.',
     })
     for (const broken of [
@@ -208,7 +212,7 @@ describe("the card's sentence", () => {
     ]) {
       const read = person.ask(broken)
       expect(read).toMatchObject({ also: [], more: 0, allowAll: "copy:a:t" })
-      expect(read === undefined ? "" : personQuestion(read).question.question).toBe(
+      expect(read === undefined ? "" : personQuestion("deck", read).question.question).toBe(
         'Copy words from "Board plan", which only you can see, into "Team update", which 3 other people can see?',
       )
     }
@@ -219,7 +223,7 @@ describe("the card's sentence", () => {
       'Copy words from the template "Board plan", which 2 other people can see, into "Team update", which anyone with the link can see?',
     )
     expect(personAskCopy.copy({ ...ask, from: null, to: '"Team update"', readers: 3 })).toBe(
-      'Copy words this chat read from other decks into "Team update", which 3 other people can see?',
+      'Copy words this chat read from other files into "Team update", which 3 other people can see?',
     )
   })
 })

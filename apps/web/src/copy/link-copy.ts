@@ -1,10 +1,15 @@
+import { forEachProduct } from "./product-words.ts"
+
 export const linkCopy = {
   create: "Create link",
-  slides: "Choose slide",
-  slide: "Slide",
   mixed: "Mixed",
   open: "Open link",
   section: "Link",
-  target: "Add URL or slide number",
-  invalid: "Use a URL, email or slide number.",
 }
+
+export const linkFileCopy = forEachProduct(({ unit, Unit }) => ({
+  slides: `Choose ${unit}`,
+  slide: (number: number) => `${Unit} ${String(number)}`,
+  target: `Add URL or ${unit} number`,
+  invalid: `Use a URL, email or ${unit} number.`,
+}))

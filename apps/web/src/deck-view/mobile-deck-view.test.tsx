@@ -1,14 +1,14 @@
 import { deckFormat } from "@airdesign/catalog"
-import { doomFromTree } from "@airdesign/doom"
+import { doomFromTree, type Edit } from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { memoryDoomRemote, type DeckStatus, type DoomRemote } from "@airdesign/live"
 import { act, lazy, Suspense } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, onTestFinished, vi } from "vitest"
-import { airaCopy } from "@/copy/aira-copy"
+import { airaStarters, airaFileCopy } from "@/copy/aira-copy"
 import { deckViewCopy } from "@/copy/deck-view-copy"
 import { productCopy } from "@/copy/product-copy"
-import { slideListCopy } from "@/copy/slide-list-copy"
+import { slideViewCopy } from "@/copy/slide-view-copy"
 import { DeckSaveLine } from "./deck-save-line"
 import "./mobile-deck-view"
 
@@ -139,6 +139,38 @@ async function open(remote: DoomRemote = memoryDoomRemote(grown.edit)) {
   )
 }
 
+it.each([
+  ["deck", "No deck to show yet"],
+  ["page", "This file has no pages to show."],
+] as const)(
+  "says what an open %s with nothing in it is missing, and leads back to all files",
+  async (product, said) => {
+    const bare = doomFromTree({ theme: testTheme, name: "Poster", slides: [] })
+    const deck = bare.edit.writes.find((write) => "prop" in write && write.prop === "name")?.node
+    const edit = {
+      ...bare.edit,
+      writes: [...bare.edit.writes, { node: deck, prop: "product", value: product }],
+    } as Edit
+    const remote = memoryDoomRemote(edit)
+    expect((await remote.create({ deck: id })).ok).toBe(true)
+    await act(async () =>
+      root.render(
+        <Suspense>
+          <MobileDeckView id={id} remote={remote} onSignIn={() => undefined} />
+        </Suspense>,
+      ),
+    )
+    await vi.waitFor(
+      async () => {
+        await act(async () => new Promise((resolve) => setTimeout(resolve, 20)))
+        expect(host.querySelector("[data-phone-slide] main")?.textContent).toBe(said)
+      },
+      { timeout: 10_000 },
+    )
+    expect(host.querySelector("header a")?.getAttribute("aria-label")).toBe("Back to files")
+  },
+)
+
 it("opens the deck with its name, save status, slide and the Ask Aira field sent the slide", async () => {
   await open()
   expect(host.querySelector("h1")?.textContent).toBe("Quarterly review")
@@ -146,15 +178,22 @@ it("opens the deck with its name, save status, slide and the Ask Aira field sent
   expect(shownSlide()).toBe(grown.slides[0])
   expect(host.textContent).toContain(deckViewCopy.counter(1, 3))
   expect(host.querySelector(`textarea[aria-label]`)).not.toBeNull()
-  expect(chip()).toBe(airaCopy.targetSlide(1))
-  for (const starter of airaCopy.starters.selection) expect(host.textContent).toContain(starter)
+  expect(chip()).toBe(airaFileCopy.deck.targetSlide(1))
+  for (const starter of airaStarters.deck.selection) expect(host.textContent).toContain(starter)
 })
 
 it("sends the slide shown to Aira as the person steps through the deck", async () => {
   await open()
-  await click(button(deckViewCopy.nextSlide))
+  await click(button(slideViewCopy.deck.nextSlide))
   expect(shownSlide()).toBe(grown.slides[1])
-  expect(chip()).toBe(airaCopy.targetSlide(2))
+  expect(chip()).toBe(airaFileCopy.deck.targetSlide(2))
+})
+
+it("says page for a file whose own document says it is a page file", async () => {
+  const product = { node: grown.edit.writes[0]!.node, prop: "product", value: "page" } as const
+  await open(memoryDoomRemote({ ...grown.edit, writes: [...grown.edit.writes, product] }))
+  await click(button("Next page"))
+  expect(chip()).toMatch(/^Page \d$/)
 })
 
 it("offers no editing by hand: a tap on the slide picks nothing and nothing can be typed into it", async () => {
@@ -168,13 +207,13 @@ it("offers no editing by hand: a tap on the slide picks nothing and nothing can 
 
 it("opens every slide in a grid and returns to the slide the person taps", async () => {
   await open()
-  await click(button(slideListCopy.gridView))
+  await click(button(slideViewCopy.deck.gridView))
   const grid = host.querySelector("[data-phone-slide-grid]")
   expect(grid?.querySelectorAll("li")).toHaveLength(3)
-  await click(button(slideListCopy.slideName(3, 3)))
+  await click(button(slideViewCopy.deck.slideName(3, 3)))
   expect(host.querySelector("[data-phone-slide-grid]")).toBeNull()
   expect(shownSlide()).toBe(grown.slides[2])
-  expect(chip()).toBe(airaCopy.targetSlide(3))
+  expect(chip()).toBe(airaFileCopy.deck.targetSlide(3))
 })
 
 it("says how to edit by hand only where turning the screen sideways gives the editor", async () => {

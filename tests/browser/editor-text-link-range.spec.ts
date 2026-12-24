@@ -1,6 +1,6 @@
 import { expect } from "@playwright/test"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
-import { linkCopy } from "../../apps/web/src/copy/link-copy"
+import { linkCopy, linkFileCopy } from "../../apps/web/src/copy/link-copy"
 import { test } from "./api-stack"
 import { clickSlide, landNodes, openEditor, savedNode } from "./editor-deck"
 import { edit, layer, leave, runs, textOf } from "./text-layer"
@@ -27,7 +27,7 @@ test("a selected range of plain words shows an empty Link field and links only t
   await expect(address).toHaveValue("https://layer.example/")
   for (let step = 0; step < 4; step++) await page.keyboard.press("Shift+ArrowRight")
   await expect(address).toHaveValue("")
-  await expect(address).toHaveAttribute("placeholder", linkCopy.target)
+  await expect(address).toHaveAttribute("placeholder", linkFileCopy.deck.target)
 
   await address.fill("https://words.example/")
   await address.press("Enter")
@@ -67,7 +67,7 @@ test("the Link field links the words selected when focus leaves the text, even b
   await edit(page)
   await page.keyboard.press("Home")
   for (let step = 0; step < 3; step++) await page.keyboard.press("Shift+ArrowRight")
-  await expect(address).toHaveAttribute("placeholder", linkCopy.target)
+  await expect(address).toHaveAttribute("placeholder", linkFileCopy.deck.target)
 
   await address.evaluate((field: HTMLInputElement) => {
     field.ownerDocument.getSelection()?.modify("extend", "forward", "character")

@@ -1,15 +1,13 @@
 import { appearanceCopy } from "./appearance-copy"
 import { frameCopy } from "./frame-copy"
+import { forEachProduct } from "./product-words"
 
 const layerCount = (count: number, kind: string) =>
   `${new Intl.NumberFormat("en").format(count)} ${kind} ${count === 1 ? "layer" : "layers"}`
 
-export const fontLoadFailed = (where: "this frame" | "these slides") => `Unable to load a font in ${where}.`
-
 const ownKinds = new Intl.ListFormat("en", { style: "long", type: "conjunction" })
 
 export const designCopy = {
-  slide: (number: number) => `Slide ${String(number)}`,
   background: "Background",
   theme: "Theme",
   figure: "Figure",
@@ -22,8 +20,6 @@ export const designCopy = {
   figureRefused: "The figure can't be drawn in this pose. Try another angle or apart.",
   figureWaiting: "This figure's 3D model hasn't loaded, so it can't turn yet.",
   modelUnread: "Unable to read that model. Choose a .glb, .gltf with embedded data, .stl or .obj file.",
-  modelRefused: "Unable to place that model on this slide. Try a simpler file.",
-  modelSimplified: "The model was simplified to fit the slide. Ask your agent for the details.",
   customTheme: "Custom theme",
   themeSample: "Aa",
   useTheme: (name: string) => `Use ${name}`,
@@ -40,16 +36,12 @@ export const designCopy = {
   selectMatching: "Select matching layers",
   titles: { text: "Text", picture: "Image", icon: "Icon" },
   autoFrame: frameCopy.autoFrame,
-  layoutFontFailed: `${fontLoadFailed("this frame")} Try again.`,
-  slidesFontFailed: fontLoadFailed("these slides"),
-  themeBlocksFailed: "Unable to load a block in this deck. Check your connection, or reload the page.",
+  layoutFontFailed: "Unable to load a font in this frame. Try again.",
   themeBlocksPending: "Blocks are still loading.",
   ownValues: {
     summary: (kinds: readonly string[]) => (kinds.length === 0 ? "Own values" : `Own ${ownKinds.format(kinds)}`),
     value: (value: unknown) => (typeof value === "string" ? value : JSON.stringify(value)),
     clear: "Clear",
-    clearLabel: "Clear the deck's own values",
-    show: "Show each of the deck's own values",
     kinds: {
       radius: "corners",
       spacing: "spacing",
@@ -89,3 +81,12 @@ export const designCopy = {
   },
   heldLayersBack: { hidden: "Show all", locked: "Unlock all" },
 } as const
+
+export const designFileCopy = forEachProduct(({ file, unit, Unit }) => ({
+  slide: (number: number) => `${Unit} ${String(number)}`,
+  modelRefused: `Unable to place that model on this ${unit}. Try a simpler file.`,
+  modelSimplified: `The model was simplified to fit the ${unit}. Ask your agent for the details.`,
+  blocksFailed: `Unable to load a block in this ${file}. Check your connection, or reload the page.`,
+  clearOwnValues: `Clear the ${file}'s own values`,
+  showOwnValues: `Show each of the ${file}'s own values`,
+}))

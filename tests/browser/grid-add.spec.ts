@@ -22,9 +22,9 @@ test.use({ viewport: { width: 1470, height: 923 }, reducedMotion: "reduce" })
 const space = shortcutCopy.keyNames.Space
 
 const add = (page: Page, number: number) =>
-  page.getByRole("button", { name: slideListCopy.addAfter(number), exact: true })
+  page.getByRole("button", { name: slideListCopy.deck.addAfter(number), exact: true })
 const below = (page: Page, group: number) =>
-  page.getByRole("button", { name: slideListCopy.addBelow(group), exact: true })
+  page.getByRole("button", { name: slideListCopy.deck.addBelow(group), exact: true })
 const spot = (page: Page, label: string) =>
   page.locator("[data-add-spot]").filter({ has: page.locator(`[aria-label="${label}"]`) })
 async function undo(page: Page, saved: () => Promise<unknown>, start: unknown): Promise<void> {
@@ -50,7 +50,7 @@ test("the plus between two slides adds one there in their slide group, and it sa
   await expect(entries(page)).toHaveCount(11)
   await expect(entry(page, 3)).toBeFocused()
   await expect(entry(page, 3)).toHaveAttribute("aria-current", "true")
-  await expect(said(page)).toHaveText(slideListCopy.added(3))
+  await expect(said(page)).toHaveText(slideListCopy.deck.added(3))
   expect(await sizes(page)).toEqual([5, 4, 2])
   await expect.poll(async () => (await saved()).map((group) => group.length)).toEqual([5, 4, 2])
   const added = (await saved())[0]![2]!
@@ -70,7 +70,7 @@ test("the plus at a slide group's end previews the new slide's place and adds it
 }) => {
   const opened = await openGroups(page, context, stack, [4, 4, 2])
   await zoomTo(page, 10)
-  await spot(page, slideListCopy.addAfter(4)).hover()
+  await spot(page, slideListCopy.deck.addAfter(4)).hover()
   const placeholder = page.locator("[data-gap-placeholder]:visible")
   await expect(placeholder).toHaveCount(1)
   const preview = await boxOf(placeholder)
@@ -133,7 +133,7 @@ test("the plus under a slide group starts a new group below it, previewed by a l
   await expect(entries(page)).toHaveCount(11)
   expect(await shownGroups(page)).toEqual([[1, 2, 3, 4], [5], [6, 7, 8, 9], [10, 11]])
   await expect(entry(page, 5)).toHaveAttribute("aria-current", "true")
-  await expect(said(page)).toHaveText(slideListCopy.added(5))
+  await expect(said(page)).toHaveText(slideListCopy.deck.added(5))
   await expect.poll(async () => (await saved()).map((group) => group.length)).toEqual([4, 1, 4, 2])
   await undo(page, saved, start)
 

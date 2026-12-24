@@ -108,7 +108,9 @@ export default async function drive(kit) {
     log.getByText("The new slide shows renewals ahead of new logos and expansion.", { exact: true }),
   ).toBeVisible()
   for (const count of await log.locator("[data-step-count]").all()) await count.click()
-  await expect(log.locator('li[data-tool-state="done"]').getByText(airaStepWords.execute.done).first()).toBeVisible()
+  await expect(
+    log.locator('li[data-tool-state="done"]').getByText(airaStepWords.deck.execute.done).first(),
+  ).toBeVisible()
   await expect(entries(page)).toHaveCount(2)
   await entries(page).nth(1).click()
   await expect(canvas.getByText("Renewals carried the quarter", { exact: true })).toBeVisible()

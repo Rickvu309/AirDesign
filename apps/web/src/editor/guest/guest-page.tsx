@@ -1,10 +1,10 @@
 import { guestMediaPath } from "@airdesign/catalog"
-import { limits } from "@airdesign/doom"
+import { deckProduct, limits } from "@airdesign/doom"
 import { useEffect, useState } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { productCopy } from "@/copy/product-copy"
-import { sharedDeckCopy } from "@/copy/shared-deck-copy"
+import { sharedDeckCopy, sharedFileCopy } from "@/copy/shared-deck-copy"
 import { reloadOnce } from "@/lib/newer-build"
 import { signInAddress } from "@/account/sign-in-address"
 import { readGuestDeck, type GuestDeck } from "./guest-deck"
@@ -67,12 +67,13 @@ export function GuestView({
   if (guest === "loading")
     return <main aria-busy="true" aria-label={sharedDeckCopy.opening} className="min-h-dvh w-full bg-canvas" />
   if (!guest.ok) return <ClosedDeck signIn={signIn} newer={guest.newer === true} large={guest.large === true} />
+  const product = deckProduct(guest.view)
   const line =
     guest.role === "can-edit"
-      ? sharedDeckCopy.sharedToEdit(guest.owner)
+      ? sharedFileCopy[product].sharedToEdit(guest.owner)
       : guest.owner === null
         ? undefined
-        : sharedDeckCopy.sharedBy(guest.owner)
+        : sharedFileCopy[product].sharedBy(guest.owner)
   return (
     <SharedDeckPage
       name={guest.name}

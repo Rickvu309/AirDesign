@@ -44,6 +44,38 @@ try {
   assert.deepEqual(faults(), [])
 
   write(
+    "packages/catalog/package.json",
+    JSON.stringify({
+      name: "@airdesign/catalog",
+      exports: {
+        "./product-nouns": { default: "./src/product-nouns.ts" },
+        "./routes": { default: "./src/routes.ts" },
+        "./icons": { import: "./dist/icons.js" },
+      },
+    }),
+  )
+  write("packages/catalog/src/product-nouns.ts", 'export const nouns = { deck: "slide" }')
+  write("packages/catalog/src/routes.ts", 'export const routes = ["/doom"]')
+  write(
+    "packages/catalog/src/index.ts",
+    'export { nouns } from "./product-nouns.js"\nexport { routes } from "./routes.js"',
+  )
+  write("tests/browser/routes.ts", 'export const load = () => import("../../packages/catalog/src/index.ts")')
+  const readsPackage = (specifier) => {
+    write("apps/web/src/copy/noun-copy.ts", `import { value } from "${specifier}"\nexport const nounCopy = value`)
+    write("tests/browser/noun.spec.ts", 'import { nounCopy } from "../../apps/web/src/copy/noun-copy"')
+    return faults()
+  }
+  assert.deepEqual(readsPackage("@airdesign/catalog/product-nouns"), [])
+  assert.deepEqual(readsPackage("@airdesign/catalog/routes"), [
+    "tests/browser/noun.spec.ts:1 apps/web/src/copy/noun-copy.ts -> packages/catalog/src/routes.ts (also loaded by import() or from an .mjs file)",
+  ])
+  assert.deepEqual(readsPackage("@airdesign/catalog/icons"), [
+    "tests/browser/noun.spec.ts:1 apps/web/src/copy/noun-copy.ts -> @airdesign/catalog/icons (a package that exports only to import)",
+  ])
+  rmSync(path.join(root, "tests/browser/noun.spec.ts"))
+
+  write(
     "tests/browser/layout-agreement.spec.ts",
     'import { test } from "./deck-test"\nimport { packageBuild } from "../../tooling/shared/package-build.mjs"',
   )

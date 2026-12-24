@@ -6,7 +6,7 @@ import { Fragment, type ReactNode } from "react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { StepReason, StepsRow } from "@/aira/aira-steps-row"
 import { Message, MessageResponse } from "@/components/ai-elements/message"
-import { airaFontIssue, airaFontRequest, airaCopy, airaNewcomersBodyOn } from "@/copy/aira-copy"
+import { airaCopy, airaFileCopy, airaFontRequest } from "@/copy/aira-copy"
 import { productCopy, usageLimitBodyOn, usageResetsOn } from "@/copy/product-copy"
 import { usageCopy } from "@/copy/usage-copy"
 import { PopoverContent } from "@/components/ui/popover"
@@ -23,6 +23,8 @@ import { settingsPaths } from "@/account/settings-paths"
 import { Asked } from "@/aira/aira-asked"
 import { resumableRun } from "@/aira/aira-resume"
 import { cardClass, cardTitle, ContinueCard, FailedMark, LimitMark } from "@/aira/aira-cards"
+import { useOpenProduct } from "@/lib/open-product"
+import type { Product } from "@airdesign/doom"
 
 const cardBody = "text-[length:var(--type-dense)] leading-[1.5] text-quiet"
 const interrupted: Partial<Record<AiraEnd, { readonly title: string; readonly hint: string }>> = airaCopy.interrupted
@@ -194,25 +196,29 @@ function StuckCard({
 }
 
 function CountryCard() {
+  const product = useOpenProduct()
   return (
     <div className={cardClass} data-aira-country>
       <span className="flex items-center gap-2">
         <FailedMark />
         <span className={cardTitle}>{airaCopy.notOffered}</span>
       </span>
-      <p className={cardBody}>{airaCopy.notOfferedBody}</p>
+      <p className={cardBody}>{airaFileCopy[product].notOfferedBody}</p>
     </div>
   )
 }
 
 function NewcomersCard({ resets, edits }: { resets: string | undefined; edits: string }) {
+  const product = useOpenProduct()
   return (
     <div className={cardClass} data-aira-newcomers>
       <span className="flex items-center gap-2">
         <LimitMark />
         <span className={cardTitle}>{airaCopy.newcomersTitle}</span>
       </span>
-      <p className={cardBody}>{resets === undefined ? edits : `${edits} ${airaNewcomersBodyOn(resetsWhen(resets))}`}</p>
+      <p className={cardBody}>
+        {resets === undefined ? edits : `${edits} ${airaFileCopy[product].newcomersBody(resetsWhen(resets))}`}
+      </p>
     </div>
   )
 }
@@ -243,6 +249,7 @@ function LimitCard({ resets, edits }: { resets: string | undefined; edits: strin
 type Retry = (request?: string) => void
 
 function cardOf(
+  product: Product,
   exchange: AiraExchange,
   resets: string | undefined,
   onUndo: (() => void) | undefined,
@@ -254,7 +261,11 @@ function cardOf(
   const limited = exchange.end === "out-of-usage" || exchange.end === "newcomers"
   if (interruption !== undefined || limited) {
     const uncertain = exchange.steps.some((step) => step.kind === "tool" && step.refusal === "unreached")
-    const edits = uncertain ? airaCopy.editsUnconfirmed : undoable ? airaCopy.editsKept : airaCopy.noEdits
+    const edits = uncertain
+      ? airaFileCopy[product].editsUnconfirmed
+      : undoable
+        ? airaFileCopy[product].editsKept
+        : airaCopy.noEdits
     if (exchange.end === "newcomers") return <NewcomersCard resets={resets} edits={edits} />
     if (interruption === undefined) return <LimitCard resets={resets} edits={edits} />
     return (
@@ -269,7 +280,9 @@ function cardOf(
   }
   if (exchange.end === "country") return <CountryCard />
   if (exchange.end === "off") {
-    return <StuckCard title={airaCopy.offTitle} body={airaCopy.offBody} changed={undoable} onUndo={onUndo} />
+    return (
+      <StuckCard title={airaCopy.offTitle} body={airaFileCopy[product].offBody} changed={undoable} onUndo={onUndo} />
+    )
   }
   if (exchange.end === "malformed") {
     return (
@@ -294,7 +307,7 @@ function cardOf(
     return (
       <FailedCard
         title={title}
-        body={<StepReason text={airaFontIssue(issue)} className={cardBody} />}
+        body={<StepReason text={airaFileCopy[product].fontIssue(issue)} className={cardBody} />}
         action={coverage ? airaCopy.fixFonts : airaCopy.retry}
         onUndo={onUndo}
         onRetry={
@@ -304,12 +317,17 @@ function cardOf(
     )
   }
   if (exchange.end === "failed") {
-    const body = undoable ? airaCopy.failedKept : airaCopy.failedNothing
+    const body = undoable ? airaCopy.failedKept : airaFileCopy[product].failedNothing
     return <FailedCard title={airaCopy.failedTitle} body={body} onUndo={onUndo} onRetry={onRetry} />
   }
   if (exchange.end === "done" && refusedLast(exchange.steps)) {
     return (
-      <FailedCard title={airaCopy.stepsFailedTitle} body={airaCopy.stepsFailedBody} onUndo={onUndo} onRetry={onRetry} />
+      <FailedCard
+        title={airaCopy.stepsFailedTitle}
+        body={airaFileCopy[product].stepsFailedBody}
+        onUndo={onUndo}
+        onRetry={onRetry}
+      />
     )
   }
   return null
@@ -326,6 +344,7 @@ function undoNoteOf(exchange: AiraExchange): ReactNode | null {
 }
 
 function endingOf(
+  product: Product,
   exchange: AiraExchange,
   resets: string | undefined,
   onUndo: (() => void) | undefined,
@@ -343,7 +362,7 @@ function endingOf(
   if (exchange.run !== undefined && exchange.end !== "working") {
     return (
       <>
-        {continuation ?? cardOf(exchange, resets, undefined, onRetry, onNewChat)}
+        {continuation ?? cardOf(product, exchange, resets, undefined, onRetry, onNewChat)}
         <AiraRunSummary
           run={exchange.run}
           stopped={exchange.end === "stopped"}
@@ -358,7 +377,7 @@ function endingOf(
       </>
     )
   }
-  const card = continuation ?? cardOf(exchange, resets, undoOffer, onRetry, onNewChat)
+  const card = continuation ?? cardOf(product, exchange, resets, undoOffer, onRetry, onNewChat)
   if (card !== null) {
     const undoBelow =
       continuation === null &&
@@ -424,6 +443,7 @@ export function ExchangeView({
   onRetry: Retry | undefined
   onResume?: (() => void) | undefined
 }) {
+  const product = useOpenProduct()
   const resume = onResume === undefined ? undefined : resumableRun(exchange)
   const separate = resume === undefined ? fontRefusal(exchange) : undefined
   const shown = remainingSteps(exchange.steps).filter((step) => step !== separate)
@@ -439,6 +459,7 @@ export function ExchangeView({
           .join("\n\n")
   const parts = segments({ ...exchange, steps })
   const ending = endingOf(
+    product,
     exchange,
     resets,
     onUndo,
@@ -476,7 +497,7 @@ export function ExchangeView({
       {parts.map((part, index) => {
         if (part.from === "user")
           return <Asked key={index} text={part.text} files={part.files} target={part.target} pickedUp={part.pickedUp} />
-        const pieces = replyPieces(part.steps)
+        const pieces = replyPieces(product, part.steps)
         const planned = index === planAt ? plan : null
         const planAfter = planned !== null && pieces[0]?.kind === "text" ? 1 : 0
         return (

@@ -2,6 +2,7 @@ import { requirePinnedNode } from "./tooling/gate/node-version.cjs"
 import { availableParallelism } from "node:os"
 import { defineConfig } from "@playwright/test"
 import { onCi, workerLimit, workerOverrideName } from "./tests/browser-workers.ts"
+import { loadedOnce } from "./tests/browser/loaded-once.ts"
 import { previewOrigin, previewPortPattern, startingPort } from "./tests/browser/preview-port.ts"
 
 requirePinnedNode()
@@ -17,6 +18,7 @@ export default defineConfig({
   testDir: "tests/browser",
   testIgnore: ["hosted-front.spec.ts"],
   globalSetup: "./tests/browser/launch.ts",
+  build: { external: [`**/${loadedOnce}`] },
   retries: 0,
   forbidOnly: onCi(process.env),
   globalTimeout: onCi(process.env) ? 10 * 60_000 : 0,

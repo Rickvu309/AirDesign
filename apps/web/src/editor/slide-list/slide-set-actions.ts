@@ -1,4 +1,4 @@
-import { limits } from "@airdesign/doom"
+import { limits, type Product } from "@airdesign/doom"
 import { toast } from "@/components/ui/toast"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import type { SlideKey } from "./slide-keys"
@@ -13,6 +13,7 @@ export function setMoveAt(held: readonly number[], count: number, change: "up" |
 }
 
 export function slideSetAction(
+  product: Product,
   strip: SlideStrip,
   held: readonly number[],
   {
@@ -34,7 +35,7 @@ export function slideSetAction(
       return
     }
     if (change === "clone" && held.length + strip.count > limits.slides) {
-      toast.refusal(slideListCopy.slideLimit(limits.slides))
+      toast.refusal(slideListCopy[product].slideLimit(limits.slides))
       return
     }
     const result = strip.onChangeSet?.(change, held)
@@ -42,6 +43,10 @@ export function slideSetAction(
     const picked = result.picked
     follow()
     pick(picked, result.order)
-    announce(change === "clone" ? slideListCopy.duplicatedSet(picked.length) : slideListCopy.deletedSet(held.length))
+    announce(
+      change === "clone"
+        ? slideListCopy[product].duplicatedSet(picked.length)
+        : slideListCopy[product].deletedSet(held.length),
+    )
   }
 }

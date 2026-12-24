@@ -97,7 +97,10 @@ const madeAt = (email: string, at: Date | "-infinity") =>
 const established = (email: string) => madeAt(email, "-infinity")
 
 const heldCeiling =
-  (bytesOf(airaSystem) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(airaMessages(deck, asked))) + 64) *
+  (bytesOf(airaSystem) +
+    bytesOf(JSON.stringify(airaTools)) +
+    bytesOf(JSON.stringify(airaMessages(deck, "deck", asked))) +
+    64) *
     2_500 +
   airaMaxTokens * 10_000
 

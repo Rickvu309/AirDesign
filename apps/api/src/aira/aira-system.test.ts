@@ -20,7 +20,7 @@ it("carries the guides every deck request reads, word for word, so Aira designs 
 
 it("names no deck in the system prompt, so every deck shares it, and names the deck in the first message", () => {
   expect(airaSystem).not.toMatch(/The deck for this conversation/)
-  const asked = airaMessages("deckone", [
+  const asked = airaMessages("deckone", "deck", [
     { role: "user", content: "Make a deck about trees." },
     { role: "assistant", content: [{ type: "text", text: "Building it." }] },
     { role: "user", content: [{ type: "text", text: "Add a chart." }] },

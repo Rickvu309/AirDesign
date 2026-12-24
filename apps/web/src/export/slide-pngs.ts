@@ -26,13 +26,16 @@ export async function slidePngs(
 
 export type Saved = { readonly blob: Blob; readonly name: string }
 
-export async function pngDownload(deck: string, files: readonly PngFile[]): Promise<Saved> {
+export async function pngDownload(deck: string, product: doom.Product, files: readonly PngFile[]): Promise<Saved> {
   const [only] = files
   if (only !== undefined && files.length === 1)
     return { blob: new Blob([only.bytes], { type: "image/png" }), name: only.name }
   const { zipSync } = await import("fflate")
   const zipped = zipSync(Object.fromEntries(files.map((file) => [file.name, [file.bytes, { level: 0 }]])))
-  return { blob: new Blob([new Uint8Array(zipped)], { type: "application/zip" }), name: `${exportBaseName(deck)}.zip` }
+  return {
+    blob: new Blob([new Uint8Array(zipped)], { type: "application/zip" }),
+    name: `${exportBaseName(deck, product)}.zip`,
+  }
 }
 
 export function saveFile({ blob, name }: Saved): void {

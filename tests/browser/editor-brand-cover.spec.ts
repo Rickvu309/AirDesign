@@ -1,6 +1,7 @@
 import { writeFile } from "node:fs/promises"
 import { expect, type Page } from "@playwright/test"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
+import { colorFileCopy } from "../../apps/web/src/copy/color-copy"
 import { exportCopy } from "../../apps/web/src/copy/export-copy"
 import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
 import * as doom from "../../packages/doom/src/index.ts"
@@ -26,7 +27,6 @@ const journeyLimit = 15_000
 
 const search = (page: Page) => page.getByRole("combobox", { name: editorCopy.actionsSearch })
 const brandColors = () => import("../../packages/taste/src/templates/brand-color.ts")
-const panelCopy = async () => (await import("../../apps/web/src/copy/picture-copy")).pictureCopy
 
 async function savedFold(stack: Stack, opened: Opened): Promise<doom.Doom> {
   const { doomRoutes } = await import("../../packages/catalog/src/index.ts")
@@ -47,8 +47,7 @@ async function placeFromActions(page: Page, words: string, from: string): Promis
 }
 
 async function applyBrandColor(page: Page): Promise<void> {
-  const copy = await panelCopy()
-  await page.locator("[data-brand-color]").getByRole("button", { name: copy.applyToDeck }).click()
+  await page.locator("[data-brand-color]").getByRole("button", { name: colorFileCopy.deck.apply }).click()
 }
 
 test("a person makes a branded cover in under 15 s: a logo by brand and its colour as the brand, kept through undo, redo, reload and offline", async ({
@@ -100,7 +99,7 @@ test("a person makes a branded cover in under 15 s: a logo by brand and its colo
   const box = (await savedNode(stack, opened, logo!))?.box as { x: number; y: number; w: number; h: number }
   await clickSlide(page, box.x + box.w / 2, box.y + box.h / 2)
   await expect(page.locator("[data-picture-preview]")).toBeVisible()
-  await expect(page.getByRole("button", { name: (await panelCopy()).applyToDeck })).toHaveCount(0)
+  await expect(page.getByRole("button", { name: colorFileCopy.deck.apply })).toHaveCount(0)
   expect(await savedAccent(stack, opened)).toBe(theme.colors.accent1)
   offline = false
   await page.evaluate(() => window.dispatchEvent(new Event("online")))
@@ -127,7 +126,7 @@ test("a logo already in the deck is listed first and placed on three slides from
   await placeFromActions(page, "stripe", "logos")
   await expect(pictures(page)).toHaveCount(1)
   for (let slide = 2; slide <= 3; slide += 1) {
-    await page.getByRole("button", { name: slideListCopy.addSlide }).first().click()
+    await page.getByRole("button", { name: slideListCopy.deck.addSlide }).first().click()
     await expect(pictures(page)).toHaveCount(0)
     await placeFromActions(page, "stripe", "stored")
     await expect(pictures(page)).toHaveCount(1)
@@ -148,7 +147,7 @@ test("a logo in the deck stays where a person aimed while the found logos arrive
   const [first] = await pictureIds(page)
   await expect.poll(async () => (await assetOf(stack, opened, first!))?.asset).toBeTruthy()
   const kept = (await assetOf(stack, opened, first!))!.asset
-  await page.getByRole("button", { name: slideListCopy.addSlide }).first().click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).first().click()
   await expect(pictures(page)).toHaveCount(0)
   await page.reload()
   await page.locator("[data-editor-ready]").waitFor()

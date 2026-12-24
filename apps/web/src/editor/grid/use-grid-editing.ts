@@ -22,6 +22,7 @@ import { gestureFor } from "@/lib/gestures"
 import type { CanvasHandoff } from "../canvas-gestures/index"
 import { typing } from "./use-canvas-keys"
 import { composing } from "@/lib/composing"
+import { useOpenProduct } from "@/lib/open-product"
 
 export type GridElementFrame = { readonly index: number; readonly bounds: GridRect }
 
@@ -50,6 +51,7 @@ export function useGridEditing({
   readonly onSelection: (next: Selection) => void
   readonly announce: (text: string) => void
 }) {
+  const product = useOpenProduct()
   const handoff = useRef<CanvasHandoff | null>(null)
   const swallow = useRef(false)
   const scaleNow = useRef<() => number>(() => 1)
@@ -148,7 +150,7 @@ export function useGridEditing({
       dispatch({ kind: "enter", slide: card.id })
     })
     list.current?.querySelector<HTMLElement>("[data-grid-edit]")?.focus({ preventScroll: true })
-    announce(slideListCopy.entered(index + 1))
+    announce(slideListCopy[product].entered(index + 1))
   }
 
   function swallowed(event: MouseEvent<HTMLDivElement>): boolean {
@@ -184,12 +186,12 @@ export function useGridEditing({
     if (state.kind === "elements") {
       flushSync(() => step({ kind: "escape" }))
       entry(current)?.focus({ preventScroll: true, focusVisible: true })
-      announce(slideListCopy.selected(1))
+      announce(slideListCopy[product].selected(1))
       return
     }
     step({ kind: "escape" })
     list.current?.focus({ preventScroll: true, focusVisible: true })
-    announce(slideListCopy.nothingSelected)
+    announce(slideListCopy[product].nothingSelected)
   }
 
   function land(slide: doom.NodeId, ids: readonly doom.NodeId[]) {

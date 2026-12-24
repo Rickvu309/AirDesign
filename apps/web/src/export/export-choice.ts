@@ -1,6 +1,7 @@
 import type { ExportFormat } from "@airdesign/catalog"
-import { exportCopy } from "@/copy/export-copy"
+import { exportCopy, exportFileCopy } from "@/copy/export-copy"
 import { slideIndexOf } from "@/lib/slide-numbering"
+import type { Product } from "@airdesign/doom"
 
 export type SlideChoice = "all" | "current" | "range"
 
@@ -30,14 +31,21 @@ export function chosenSlides(choice: ExportChoice, count: number, current: numbe
 }
 
 export function problemOn(choice: ExportChoice, count: number, skipped: readonly boolean[]): "range" | "slides" | null {
-  if (choiceProblem(choice, count, skipped) === null) return null
-  return chosenSlides(choice, count, 0) === null ? "range" : "slides"
-}
-
-export function choiceProblem(choice: ExportChoice, count: number, skipped: readonly boolean[]): string | null {
   const chosen = chosenSlides(choice, count, 0)
-  if (chosen === null) return exportCopy.rangeOf(count)
+  if (chosen === null) return "range"
   if (choice.format === "pptx" || choice.slides === "current" || !chosen.every((at) => skipped[at] === true))
     return null
+  return "slides"
+}
+
+export function choiceProblem(
+  product: Product,
+  choice: ExportChoice,
+  count: number,
+  skipped: readonly boolean[],
+): string | null {
+  const problem = problemOn(choice, count, skipped)
+  if (problem === null) return null
+  if (problem === "range") return exportFileCopy[product].rangeOf(count)
   return choice.slides === "all" ? exportCopy.allSkipped : exportCopy.rangeSkipped
 }

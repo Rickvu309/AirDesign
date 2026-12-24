@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import type { Intent } from "../intents/index.js"
-import { compileIntent } from "../intents/index.js"
+import { compileIntent, intentWrites } from "../intents/index.js"
 import { build, compiled, minter, started } from "../testing/agent-fixtures.js"
 import { more, richDeck } from "../testing/rich-deck.js"
 import {
@@ -9,16 +9,18 @@ import {
   doomFromTree,
   emptyDoom,
   isRefusal,
+  liveClone,
   nodeId,
   orderKeyBetween,
   rev,
   type Doom,
   type NodeId,
   type OrderKey,
+  type Product,
   type Write,
 } from "../index.js"
 import { agent, create, ids, land, once, theme } from "../testing/sample-deck.js"
-import { parentOf, propOf, slidesOf } from "../model/index.js"
+import { deckNode, parentOf, propOf, slidesOf } from "../model/index.js"
 import { placement } from "../testing/placement-rules.js"
 import { starts } from "../testing/start-rules.js"
 import { testTheme } from "../testing/theme.js"
@@ -67,6 +69,19 @@ describe("slide add", () => {
     const slides = slidesOf(doom)
     expect(slides.map((slide) => propOf(slide, "name"))).toEqual(["Slide 1", "Slide 2", "Slide 3"])
     expect(parentOf(slides[2]!)?.id).toBe(ids.row)
+  })
+
+  it("names an added slide with the word its host gives that product", () => {
+    const named = (product: Product) => {
+      const { doom } = doomFromTree({ theme: testTheme, slides: [{ name: "Front", children: [] }] })
+      const deck = deckNode(doom)!.id
+      const file = land(emptyDoom, [...liveClone(doom).writes, { node: deck, prop: "product", value: product }])
+      const by = { mint: minter(), placement, starts: { ...starts, slideName: { deck: "Diapo", page: "Feuille" } } }
+      const added = intentWrites(file, [change({ op: "insert", kind: "slide" })], by)
+      if (!("after" in added)) throw new Error(JSON.stringify(added))
+      return propOf(slidesOf(added.after)[1]!, "name")
+    }
+    expect({ deck: named("deck"), page: named("page") }).toEqual({ deck: "Diapo 2", page: "Feuille 2" })
   })
 
   it("adds a slide after the one named", () => {

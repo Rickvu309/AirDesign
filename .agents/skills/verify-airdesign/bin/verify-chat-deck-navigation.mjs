@@ -4,6 +4,7 @@ import { hostLook } from "./chat-host.mjs"
 
 const load = createRequire(import.meta.url)
 const { deckViewCopy } = load("../../../../apps/web/src/copy/deck-view-copy.ts")
+const { slideViewCopy } = load("../../../../apps/web/src/copy/slide-view-copy.ts")
 const { zoomCopy } = load("../../../../apps/web/src/copy/product-copy.ts")
 
 export async function pickBar(painted, bar) {
@@ -190,8 +191,8 @@ export async function verifyChatDeckNavigation({
   const root = view.locator("html")
   const showing = view.locator("[data-view-slide]")
   const tiles = view.locator("[data-view-tile]")
-  const next = view.getByRole("button", { name: deckViewCopy.nextSlide })
-  const previous = view.getByRole("button", { name: deckViewCopy.previousSlide })
+  const next = view.getByRole("button", { name: slideViewCopy.deck.nextSlide })
+  const previous = view.getByRole("button", { name: slideViewCopy.deck.previousSlide })
   const fullscreen = view.getByRole("button", { name: deckViewCopy.fullscreen, exact: true })
   await expect(view.getByText("1 / 5", { exact: true })).toBeVisible()
   const resize = async (width, height) => {

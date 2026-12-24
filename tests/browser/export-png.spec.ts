@@ -91,7 +91,7 @@ test("Export saves every slide as one ZIP of PNGs named in deck order", async ({
   await page.emulateMedia({ reducedMotion: "reduce" })
   await openEditor(page, context, stack)
   for (const count of [2, 3]) {
-    await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+    await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
     await expect(page.locator("[data-slide-entry]")).toHaveCount(count)
   }
 

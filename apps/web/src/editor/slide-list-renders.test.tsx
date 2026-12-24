@@ -4,6 +4,7 @@ import { afterAll, beforeAll, expect, it, vi } from "vitest"
 import { SlideSidebar, type SlideStrip } from "./slide-list/index"
 import { nodeId } from "@airdesign/doom"
 import { stillDeck } from "./testing/doom-fixtures"
+import { openedAs } from "@/lib/testing/opened-as"
 
 const menus = vi.hoisted(() => ({ rendered: 0 }))
 
@@ -62,7 +63,7 @@ it("mounts no slide menu until a slide's menu opens, and leaves the opened one a
   const host = window.document.createElement("div")
   window.document.body.append(host)
   const root = createRoot(host)
-  await act(async () => root.render(<SlideSidebar title="Deck" strip={stripOf(0)} />))
+  await act(async () => root.render(openedAs("deck", <SlideSidebar title="Deck" strip={stripOf(0)} />)))
   expect(menus.rendered).toBe(0)
 
   const second = host.querySelector<HTMLElement>('[data-slide-entry="2"]')!
@@ -74,7 +75,7 @@ it("mounts no slide menu until a slide's menu opens, and leaves the opened one a
   expect(opened).toBeGreaterThanOrEqual(1)
 
   for (let typed = 0; typed < 5; typed += 1)
-    await act(async () => root.render(<SlideSidebar title="Deck" strip={stripOf(1)} />))
+    await act(async () => root.render(openedAs("deck", <SlideSidebar title="Deck" strip={stripOf(1)} />)))
   expect(menus.rendered).toBe(opened)
 
   await act(async () => root.unmount())

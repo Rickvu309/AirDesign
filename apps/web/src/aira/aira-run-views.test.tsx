@@ -1,11 +1,12 @@
 import type { Run, RunRow } from "@airdesign/catalog"
 import { renderToStaticMarkup } from "react-dom/server"
 import { expect, it } from "vitest"
-import { airaCopy } from "@/copy/aira-copy"
+import { airaCopy, airaFileCopy } from "@/copy/aira-copy"
 import { productCopy } from "@/copy/product-copy"
 import { ExchangeView } from "./aira-reply"
 import { AiraPlanDock } from "./aira-plan-dock"
 import type { RunSlides } from "./aira-run-views"
+import { openedAs } from "@/lib/testing/opened-as"
 
 const rows: readonly RunRow[] = [
   { key: "s1", job: "results", title: "Renewals drove growth", state: "done", slide: "s:1", attempts: 1, looked: true },
@@ -49,15 +50,18 @@ const planOf = (view: string) => view.match(/<section\b[^>]*data-aira-plan-rows[
 
 it("shows the plan as six numbered rows with states, and the full count", () => {
   const view = renderToStaticMarkup(
-    <ExchangeView
-      exchange={{ asked: "Review the quarter", run, steps: [], end: "working", runs: [] }}
-      resets={undefined}
-      onUndo={undefined}
-      onRetry={undefined}
-    />,
+    openedAs(
+      "deck",
+      <ExchangeView
+        exchange={{ asked: "Review the quarter", run, steps: [], end: "working", runs: [] }}
+        resets={undefined}
+        onUndo={undefined}
+        onRetry={undefined}
+      />,
+    ),
   )
   const plan = planOf(view)
-  expect(plan).toContain(airaCopy.planTitle(20))
+  expect(plan).toContain(airaFileCopy.deck.planTitle(20))
   expect(plan).toContain("Board")
   expect(plan).toContain("Quiet")
   expect(plan).toContain("1. Renewals drove growth")
@@ -74,13 +78,16 @@ it("shows the plan as six numbered rows with states, and the full count", () => 
 
 it("puts each slide's thumbnail on its row, stamps only a looked-at slide, and dashes the row being built", () => {
   const view = renderToStaticMarkup(
-    <ExchangeView
-      exchange={{ asked: "Review the quarter", run, steps: [], end: "working", runs: [] }}
-      resets={undefined}
-      onUndo={undefined}
-      onRetry={undefined}
-      runSlides={slides}
-    />,
+    openedAs(
+      "deck",
+      <ExchangeView
+        exchange={{ asked: "Review the quarter", run, steps: [], end: "working", runs: [] }}
+        resets={undefined}
+        onUndo={undefined}
+        onRetry={undefined}
+        runSlides={slides}
+      />,
+    ),
   )
   const rows = planOf(view).split("</li>")
   expect(rows[0]).toContain('data-painted="s:1"')
@@ -98,21 +105,27 @@ it("puts each slide's thumbnail on its row, stamps only a looked-at slide, and d
 it("builds the first planned row once no row is being checked, and dashes nothing after the run", () => {
   const fresh: Run = { ...run, rows: rows.map((row) => ({ ...row, state: "planned", looked: false })) }
   const working = renderToStaticMarkup(
-    <ExchangeView
-      exchange={{ asked: "Review the quarter", run: fresh, steps: [], end: "working", runs: [] }}
-      resets={undefined}
-      onUndo={undefined}
-      onRetry={undefined}
-    />,
+    openedAs(
+      "deck",
+      <ExchangeView
+        exchange={{ asked: "Review the quarter", run: fresh, steps: [], end: "working", runs: [] }}
+        resets={undefined}
+        onUndo={undefined}
+        onRetry={undefined}
+      />,
+    ),
   )
   expect(planOf(working).split("</li>")[0]).toContain("data-plan-building")
   const ended = renderToStaticMarkup(
-    <ExchangeView
-      exchange={{ asked: "Review the quarter", run, steps: [], end: "stopped", runs: [] }}
-      resets={undefined}
-      onUndo={undefined}
-      onRetry={undefined}
-    />,
+    openedAs(
+      "deck",
+      <ExchangeView
+        exchange={{ asked: "Review the quarter", run, steps: [], end: "stopped", runs: [] }}
+        resets={undefined}
+        onUndo={undefined}
+        onRetry={undefined}
+      />,
+    ),
   )
   expect(ended).not.toContain("data-plan-building")
   expect(ended).not.toContain("data-aira-viewfinder")
@@ -121,31 +134,37 @@ it("builds the first planned row once no row is being checked, and dashes nothin
 it("shows the plan under Aira's opening line", () => {
   const opening = "Seven slides from your notes."
   const view = renderToStaticMarkup(
-    <ExchangeView
-      exchange={{
-        asked: "Review the quarter",
-        run,
-        steps: [{ kind: "text", text: opening }],
-        end: "working",
-        runs: [],
-      }}
-      resets={undefined}
-      onUndo={undefined}
-      onRetry={undefined}
-    />,
+    openedAs(
+      "deck",
+      <ExchangeView
+        exchange={{
+          asked: "Review the quarter",
+          run,
+          steps: [{ kind: "text", text: opening }],
+          end: "working",
+          runs: [],
+        }}
+        resets={undefined}
+        onUndo={undefined}
+        onRetry={undefined}
+      />,
+    ),
   )
   expect(view.indexOf(opening)).toBeLessThan(view.indexOf("data-aira-plan-rows"))
 })
 
 it("deals the changed slides into three columns with one numbered line each", () => {
   const view = renderToStaticMarkup(
-    <ExchangeView
-      exchange={{ asked: "Review the quarter", run, steps: [], end: "done", runs: ["s:2", "s:1"] }}
-      resets={undefined}
-      onUndo={undefined}
-      onRetry={undefined}
-      runSlides={slides}
-    />,
+    openedAs(
+      "deck",
+      <ExchangeView
+        exchange={{ asked: "Review the quarter", run, steps: [], end: "done", runs: ["s:2", "s:1"] }}
+        resets={undefined}
+        onUndo={undefined}
+        onRetry={undefined}
+        runSlides={slides}
+      />,
+    ),
   )
   const grid = view.match(/<div\b[^>]*data-aira-dealt-slides[^>]*>/u)?.[0] ?? ""
   expect(grid).toContain("grid-cols-3")
@@ -156,26 +175,29 @@ it("deals the changed slides into three columns with one numbered line each", ()
 })
 
 it("advances only for done rows even if a checking row has a slide or a row is left", () => {
-  const view = renderToStaticMarkup(<AiraPlanDock run={run} />)
+  const view = renderToStaticMarkup(openedAs("deck", <AiraPlanDock run={run} />))
   const progress = view.match(/<progress\b[^>]*>/u)?.[0] ?? ""
-  expect(view).toContain(airaCopy.checkingSlide(2))
+  expect(view).toContain(airaFileCopy.deck.checkingSlide(2))
   expect(progress).toContain('value="1"')
   expect(progress).toContain('max="20"')
 })
 
 it("summarizes an interrupted run from row states and keeps the reason and Undo", () => {
   const view = renderToStaticMarkup(
-    <ExchangeView
-      exchange={{ asked: "Review the quarter", run, steps: [], end: "stopped", runs: ["edit"] }}
-      resets={undefined}
-      onUndo={() => undefined}
-      onRetry={undefined}
-    />,
+    openedAs(
+      "deck",
+      <ExchangeView
+        exchange={{ asked: "Review the quarter", run, steps: [], end: "stopped", runs: ["edit"] }}
+        resets={undefined}
+        onUndo={() => undefined}
+        onRetry={undefined}
+      />,
+    ),
   )
   const summary = view.match(/<section\b[^>]*data-aira-summary[^>]*>(.*?)<\/section>/su)?.[1] ?? ""
-  expect(summary).toContain(airaCopy.runVerdict(1, 20, 1))
+  expect(summary).toContain(airaFileCopy.deck.runVerdict(1, 20, 1))
   expect(summary).toContain("No forecast")
-  expect(summary).toContain(airaCopy.stoppedBeforeCheck)
+  expect(summary).toContain(airaFileCopy.deck.stoppedBeforeCheck)
   expect(summary).toContain(`>${productCopy.undo}</button>`)
 })
 
@@ -192,36 +214,42 @@ it("names what a finished run's failed checks found, apart from slides never che
   })
   const untouched: RunRow = { key: "u", job: "results", title: "Title u", state: "planned", attempts: 0, looked: false }
   const view = renderToStaticMarkup(
-    <ExchangeView
-      exchange={{
-        asked: "Build the deck",
-        run: { ...run, rows: [failed("a", ["Move the title onto the slide."]), failed("b"), untouched] },
-        steps: [],
-        end: "done",
-        runs: ["edit"],
-      }}
-      resets={undefined}
-      onUndo={() => undefined}
-      onRetry={undefined}
-    />,
+    openedAs(
+      "deck",
+      <ExchangeView
+        exchange={{
+          asked: "Build the deck",
+          run: { ...run, rows: [failed("a", ["Move the title onto the slide."]), failed("b"), untouched] },
+          steps: [],
+          end: "done",
+          runs: ["edit"],
+        }}
+        resets={undefined}
+        onUndo={() => undefined}
+        onRetry={undefined}
+      />,
+    ),
   )
   const summary = view.match(/<section\b[^>]*data-aira-summary[^>]*>(.*?)<\/section>/su)?.[1] ?? ""
-  expect(summary).toContain(airaCopy.slideProblems(1))
+  expect(summary).toContain(airaFileCopy.deck.slideProblems(1))
   expect(summary).not.toContain("Move the title onto the slide.")
-  expect(summary).toContain(airaCopy.checkFailed)
-  expect(summary).toContain(airaCopy.noChecksPassed(3))
-  expect(summary).not.toContain(airaCopy.runVerdict(0, 3, 0))
-  expect(summary.split(airaCopy.uncheckedSlide)).toHaveLength(2)
+  expect(summary).toContain(airaFileCopy.deck.checkFailed)
+  expect(summary).toContain(airaFileCopy.deck.noChecksPassed(3))
+  expect(summary).not.toContain(airaFileCopy.deck.runVerdict(0, 3, 0))
+  expect(summary.split(airaFileCopy.deck.uncheckedSlide)).toHaveLength(2)
 })
 
 it("shows no outline for rows built from the slides Aira changed without a plan, only the summary", () => {
   const view = renderToStaticMarkup(
-    <ExchangeView
-      exchange={{ asked: "Build the deck", run, unplanned: true, steps: [], end: "done", runs: ["edit"] }}
-      resets={undefined}
-      onUndo={() => undefined}
-      onRetry={undefined}
-    />,
+    openedAs(
+      "deck",
+      <ExchangeView
+        exchange={{ asked: "Build the deck", run, unplanned: true, steps: [], end: "done", runs: ["edit"] }}
+        resets={undefined}
+        onUndo={() => undefined}
+        onRetry={undefined}
+      />,
+    ),
   )
   expect(view).not.toContain("data-aira-plan-rows")
   expect(view).toContain("data-aira-summary")
@@ -247,30 +275,36 @@ it("opens the receipt with a verdict that claims no more than the run's rows say
     ],
   }
   const view = renderToStaticMarkup(
-    <ExchangeView
-      exchange={{ asked: "Review the quarter", run: ended, steps: [], end: "done", runs: ["edit"] }}
-      resets={undefined}
-      onUndo={() => undefined}
-      onRetry={undefined}
-    />,
+    openedAs(
+      "deck",
+      <ExchangeView
+        exchange={{ asked: "Review the quarter", run: ended, steps: [], end: "done", runs: ["edit"] }}
+        resets={undefined}
+        onUndo={() => undefined}
+        onRetry={undefined}
+      />,
+    ),
   )
   const verdict = view.match(/<[^>]*data-aira-verdict[^>]*>(.*?)<\//su)?.[1] ?? ""
-  expect(verdict).toBe(airaCopy.runVerdict(3, 4, 2))
-  expect(airaCopy.runVerdict(3, 4, 2)).toMatch(/^3 of 4\b/u)
-  expect(airaCopy.runVerdict(4, 4, 4)).toMatch(/^All 4\b/u)
-  expect(airaCopy.runVerdict(4, 4, 3)).not.toBe(airaCopy.runVerdict(4, 4, 4))
+  expect(verdict).toBe(airaFileCopy.deck.runVerdict(3, 4, 2))
+  expect(airaFileCopy.deck.runVerdict(3, 4, 2)).toMatch(/^3 of 4\b/u)
+  expect(airaFileCopy.deck.runVerdict(4, 4, 4)).toMatch(/^All 4\b/u)
+  expect(airaFileCopy.deck.runVerdict(4, 4, 3)).not.toBe(airaFileCopy.deck.runVerdict(4, 4, 4))
   expect(view).toContain("No forecast")
 })
 
 it("folds Aira's closing reply under the receipt", () => {
   const closing = "Every slide is checked. The forecast slide needs your numbers."
   const view = renderToStaticMarkup(
-    <ExchangeView
-      exchange={{ asked: "Review the quarter", run, steps: [{ kind: "text", text: closing }], end: "done", runs: [] }}
-      resets={undefined}
-      onUndo={undefined}
-      onRetry={undefined}
-    />,
+    openedAs(
+      "deck",
+      <ExchangeView
+        exchange={{ asked: "Review the quarter", run, steps: [{ kind: "text", text: closing }], end: "done", runs: [] }}
+        resets={undefined}
+        onUndo={undefined}
+        onRetry={undefined}
+      />,
+    ),
   )
   const summary = view.match(/<section\b[^>]*data-aira-summary[^>]*>(.*)<\/section>/su)?.[1] ?? ""
   const showReply = airaCopy.showReply.replaceAll("'", "&#x27;")

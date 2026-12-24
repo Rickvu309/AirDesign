@@ -10,8 +10,8 @@ const entry = (page: Page, number: number) => page.locator(`[data-slide-entry="$
 
 test("a reload opens at the slide in the address, and a gone slide opens slide 1", async ({ page, context, stack }) => {
   const opened = await openEditor(page, context, stack)
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect(entries(page)).toHaveCount(3)
   await entry(page, 3).click()
   await expect(entry(page, 3)).toHaveAttribute("aria-current", "true")

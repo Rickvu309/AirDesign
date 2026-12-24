@@ -4,7 +4,8 @@ public:
   - src/export-file.ts
   - src/icon-names.ts
   - src/icon-search.ts
+  - src/product-nouns.ts
   - src/testing/icon-corpus.ts
   - src/undo-copy.ts
-max_public_names: 275
+max_public_names: 304
 max_lines: 4650

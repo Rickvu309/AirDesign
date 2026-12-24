@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test"
-import { designCopy } from "../../apps/web/src/copy/design-copy"
+import { designCopy, designFileCopy } from "../../apps/web/src/copy/design-copy"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import * as doom from "../../packages/doom/src/index.ts"
 import { forward, test, type Stack } from "./api-stack"
@@ -176,7 +176,7 @@ test("a block that fails to load holds the move to House with one notice, and th
     await page.keyboard.press("Enter")
   }
   await choose()
-  await expect(page.getByText(designCopy.themeBlocksFailed)).toHaveCount(1)
+  await expect(page.getByText(designFileCopy.deck.blocksFailed)).toHaveCount(1)
   expect(doom.deckOf(await readFold(stack, opened)).theme).not.toEqual(house!.theme)
 
   await context.unroute(blocked)

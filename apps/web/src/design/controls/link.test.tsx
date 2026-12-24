@@ -2,7 +2,8 @@ import { resolveControl } from "@/design/panel-arrangement"
 import { act, createElement } from "react"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
 import type { ControlProps } from "@/design/panel"
-import { linkCopy } from "@/copy/link-copy"
+import { linkCopy, linkFileCopy } from "@/copy/link-copy"
+import { openedAs } from "@/lib/testing/opened-as"
 
 let window: Window & typeof globalThis
 let createRoot: typeof import("react-dom/client").createRoot
@@ -54,7 +55,7 @@ it("links to a slide by its number, and shows that number for the link it holds"
     onChange,
   })
   try {
-    await act(async () => root.render(createElement(LinkControl, props(undefined))))
+    await act(async () => root.render(openedAs("deck", createElement(LinkControl, props(undefined)))))
     const input = host.querySelector("input")
     if (input === null) throw new Error("Link")
     await act(async () => {
@@ -66,7 +67,9 @@ it("links to a slide by its number, and shows that number for the link it holds"
     })
     expect(input.hasAttribute("aria-invalid")).toBe(false)
     expect(onChange).toHaveBeenCalledWith({ kind: "slide", slide: slides[1] })
-    await act(async () => root.render(createElement(LinkControl, props({ kind: "slide", slide: slides[1] }))))
+    await act(async () =>
+      root.render(openedAs("deck", createElement(LinkControl, props({ kind: "slide", slide: slides[1] })))),
+    )
     expect(input.value).toBe("2")
   } finally {
     await act(async () => root.unmount())
@@ -94,7 +97,9 @@ it("marks an address it cannot use as invalid and says why, beside the field", a
   }
   try {
     await act(async () =>
-      root.render(createElement(LinkControl, { control, palette: { templateColors: [], deck: [] }, onChange })),
+      root.render(
+        openedAs("deck", createElement(LinkControl, { control, palette: { templateColors: [], deck: [] }, onChange })),
+      ),
     )
     const input = host.querySelector("input")
     if (input === null) throw new Error("Link")
@@ -108,7 +113,7 @@ it("marks an address it cannot use as invalid and says why, beside the field", a
     expect(onChange).not.toHaveBeenCalled()
     expect(input.getAttribute("aria-invalid")).toBe("true")
     const said = window.document.getElementById(input.getAttribute("aria-describedby") ?? "none")
-    expect(said?.textContent).toBe(linkCopy.invalid)
+    expect(said?.textContent).toBe(linkFileCopy.deck.invalid)
     expect(host.querySelector('[data-link-field][data-focus-ring] > input[aria-invalid="true"]')).not.toBeNull()
     await act(async () => {
       Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")?.set?.call(input, "ana@example.com")
@@ -178,7 +183,9 @@ it("shows Mixed without overwriting on Enter, and writes a new link when replace
   }
   try {
     await act(async () =>
-      root.render(createElement(LinkControl, { control, palette: { templateColors: [], deck: [] }, onChange })),
+      root.render(
+        openedAs("deck", createElement(LinkControl, { control, palette: { templateColors: [], deck: [] }, onChange })),
+      ),
     )
     const input = host.querySelector("input")
     if (input === null) throw new Error("Link")

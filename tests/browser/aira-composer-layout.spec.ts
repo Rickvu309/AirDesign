@@ -19,7 +19,7 @@ test("Stop stays under the pointer when Aira asks a question", async ({ page, co
   await page.goto("/s")
   await page.locator("[data-editor-ready]").waitFor()
   const panel = page.locator("[data-aira-panel]")
-  await page.getByRole("button", { name: slideListCopy.addSlide, exact: true }).first().click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide, exact: true }).first().click()
   await page.locator('[data-slide-entry="1"]').click()
   const target = panel.locator("form [data-aira-target]")
   await expect(target).toBeVisible()

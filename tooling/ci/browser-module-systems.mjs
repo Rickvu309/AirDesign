@@ -2,6 +2,8 @@ import { execFileSync } from "node:child_process"
 import { existsSync, readFileSync, statSync } from "node:fs"
 import path from "node:path"
 import { parseSync } from "oxc-parser"
+import { loadedOnce } from "../../tests/browser/loaded-once.ts"
+import { packageFolder } from "../shared/package-build.mjs"
 
 const scripted = /\.(ts|tsx|mts|cts|js|mjs|cjs)$/
 const esmOnly = (file) => /\.m[jt]s$/.test(file) || /\/packages\/[^/]+\/dist\//.test(file)
@@ -43,6 +45,15 @@ const candidates = (literal) => [
   ...[".ts", ".tsx", ".js", ".mjs", "/index.ts", "/index.js"].map((suffix) => literal + suffix),
 ]
 
+const packageSource = (root, specifier) => {
+  const [scope, name, ...rest] = specifier.split("/")
+  if (rest.length === 0) return undefined
+  const folder = packageFolder(root, `${scope}/${name}`)
+  const { exports } = JSON.parse(readFileSync(path.join(folder, "package.json"), "utf8"))
+  const source = exports?.[`./${rest.join("/")}`]?.default
+  return source === undefined ? undefined : path.join(folder, source)
+}
+
 export const browserModuleSystemFaults = (root) => {
   const parsed = new Map()
   const parse = (file) => {
@@ -50,7 +61,10 @@ export const browserModuleSystemFaults = (root) => {
     return parsed.get(file)
   }
   const resolve = (specifier, from) => {
-    if (specifier.startsWith("@airdesign/")) return { package: specifier }
+    if (specifier.startsWith("@airdesign/")) {
+      const source = packageSource(root, specifier)
+      return source === undefined ? { package: specifier } : { file: source }
+    }
     if (!specifier.startsWith(".") && !specifier.startsWith("/")) return undefined
     const file = candidates(path.resolve(path.dirname(from), specifier)).find(isFile)
     return file ? { file } : undefined
@@ -82,6 +96,7 @@ export const browserModuleSystemFaults = (root) => {
     if (target?.package) return [`${target.package} (a package that exports only to import)`]
     if (!target?.file) return undefined
     const name = relative(target.file)
+    if (name === loadedOnce) return undefined
     if (esmOnly(target.file)) return [`${name} (an ES module)`]
     if (inside(target.file, "tests/browser") || seen.has(target.file)) return undefined
     seen.add(target.file)

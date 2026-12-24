@@ -4,7 +4,7 @@ import { testTheme } from "@airdesign/doom/testing"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
 import { productCopy } from "@/copy/product-copy"
-import { sharedDeckCopy } from "@/copy/shared-deck-copy"
+import { sharedDeckCopy, sharedFileCopy } from "@/copy/shared-deck-copy"
 import { readGuestDeck, type GuestDeck } from "./guest-deck"
 import { GuestView } from "./guest-page"
 
@@ -41,18 +41,18 @@ describe("the page a signed-out guest sees", () => {
   it("shows a Can edit deck with who shared it, the sign-up line and the sign-in button", () => {
     const html = page(shared("can-edit"))
     expect(html).toMatch(/<h1[^>]*>Q3 board review<\/h1>/)
-    expect(html).toContain(sharedDeckCopy.sharedToEdit("Ada Lindqvist"))
+    expect(html).toContain(sharedFileCopy.deck.sharedToEdit("Ada Lindqvist"))
     expect(html).toContain(`href="${signIn}"`)
     expect(html).toContain(`>${sharedDeckCopy.signIn}</a>`)
   })
 
   it("shows a Can view deck with who shared it and the same button, and no line when the owner is unnamed", () => {
     const named = page(shared("can-view"))
-    expect(named).toContain(sharedDeckCopy.sharedBy("Ada Lindqvist"))
-    expect(named).not.toContain(sharedDeckCopy.sharedToEdit("Ada Lindqvist"))
+    expect(named).toContain(sharedFileCopy.deck.sharedBy("Ada Lindqvist"))
+    expect(named).not.toContain(sharedFileCopy.deck.sharedToEdit("Ada Lindqvist"))
     expect(named).toContain(`>${sharedDeckCopy.signIn}</a>`)
     expect(page(shared("can-view", null))).not.toMatch(/<\/h1><p/)
-    expect(page(shared("can-edit", null))).toContain(sharedDeckCopy.sharedToEdit(null))
+    expect(page(shared("can-edit", null))).toContain(sharedFileCopy.deck.sharedToEdit(null))
   })
 
   it("asks to sign in, with no deck details, when the deck is not shared by link", () => {

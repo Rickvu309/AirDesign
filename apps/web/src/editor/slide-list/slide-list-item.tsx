@@ -8,13 +8,15 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react"
-import { slideListCopy } from "@/copy/slide-list-copy"
+import { slideListCopy, slideSkipCopy } from "@/copy/slide-list-copy"
+import { slideViewCopy } from "@/copy/slide-view-copy"
 import type { SlideKey } from "./slide-keys"
 import { SlideMenu, type SlideMenuSet } from "./slide-menu"
 import { slidePress, type SlidePress } from "./slide-list-pick"
 import { SkippedSlide } from "./skipped-slide"
 import { cn } from "@/lib/class-names"
 import { slideNumberLabel } from "@/lib/slide-numbering"
+import { useOpenProduct } from "@/lib/open-product"
 
 export function SlideItem({
   index,
@@ -47,6 +49,7 @@ export function SlideItem({
   onPointerDown?: ((event: PointerEvent<HTMLButtonElement>) => void) | undefined
   children: ReactNode
 }) {
+  const product = useOpenProduct()
   const entry = useRef<HTMLButtonElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [menuMounted, setMenuMounted] = useState(false)
@@ -83,8 +86,10 @@ export function SlideItem({
         ref={entry}
         type="button"
         aria-current={active ? "true" : undefined}
-        aria-label={picked ? slideListCopy.selectedName(index, count) : slideListCopy.slideName(index, count)}
-        aria-description={skipped ? slideListCopy.skipped : undefined}
+        aria-label={
+          picked ? slideListCopy[product].selectedName(index, count) : slideViewCopy[product].slideName(index, count)
+        }
+        aria-description={skipped ? slideSkipCopy.skipped : undefined}
         data-slide-skipped={skipped || undefined}
         tabIndex={reachable ? 0 : -1}
         className={cn(look, "relative text-left")}

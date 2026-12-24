@@ -1,7 +1,7 @@
 import { scriptOf } from "../../packages/agent/src/testing/change-script.ts"
 import { expect, type Page } from "@playwright/test"
 import { airaCopy } from "../../apps/web/src/copy/aira-copy.ts"
-import { agentEditingMark, agentRunsCopy } from "../../apps/web/src/copy/agent-runs-copy.ts"
+import { agentRunWords, agentRunsCopy } from "../../apps/web/src/copy/agent-runs-copy.ts"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy.ts"
 import { productCopy } from "../../apps/web/src/copy/product-copy.ts"
 import { test } from "./api-stack"
@@ -33,7 +33,7 @@ test("the mark shows while an agent writes, leaves after thirty quiet seconds wi
   const side = page.locator("[data-editor-panel]")
   const canvas = page.locator("[data-slide-box]")
   const label = page.locator("[data-slide-label]")
-  const mark = label.getByRole("button", { name: agentEditingMark(["Claude Code"], { here: true }) })
+  const mark = label.getByRole("button", { name: agentRunWords.deck.editing(["Claude Code"], { here: true }) })
   const call = agentCall(stack, await connectClaudeCode(stack, opened.cookie))
 
   const first = await call("execute", {

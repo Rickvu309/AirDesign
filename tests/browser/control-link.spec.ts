@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test"
-import { linkCopy } from "../../apps/web/src/copy/link-copy"
+import { linkCopy, linkFileCopy } from "../../apps/web/src/copy/link-copy"
 import { test } from "./api-stack"
 import { spot } from "./editor-deck"
 import { designDoom, pick, reloadDesign, saved, section, typeInto, words } from "./editor-design"
@@ -21,7 +21,8 @@ test("a link saves a URL on the text, keeps it over a reload, refuses words that
   ])
   const link = async () => (await saved(stack, opened, "t:1")).link
   await pick(page, "t:1", 400, 180)
-  const field = () => section(page, linkCopy.section).getByRole("textbox", { name: linkCopy.target, exact: true })
+  const field = () =>
+    section(page, linkCopy.section).getByRole("textbox", { name: linkFileCopy.deck.target, exact: true })
   await typeInto(field(), "https://example.com")
   await expect.poll(link).toBe("https://example.com")
   await reloadDesign(page)
@@ -58,7 +59,7 @@ test("a link to a slide saves that slide by its number or from the menu, and sho
   const link = async () => (await saved(stack, opened, "t:1")).link
   await pick(page, "t:1", 400, 180)
   const linked = () => section(page, linkCopy.section)
-  const field = () => linked().getByRole("textbox", { name: linkCopy.target, exact: true })
+  const field = () => linked().getByRole("textbox", { name: linkFileCopy.deck.target, exact: true })
   await typeInto(field(), "1")
   await expect(field()).not.toHaveAttribute("aria-invalid")
   await expect.poll(link).toBe(opened.slide)
@@ -68,8 +69,8 @@ test("a link to a slide saves that slide by its number or from the menu, and sho
 
   await typeInto(field(), "")
   await expect.poll(link).toBeUndefined()
-  await linked().getByRole("button", { name: linkCopy.slides, exact: true }).click()
-  await page.getByRole("menuitem", { name: `${linkCopy.slide} 1`, exact: true }).click()
+  await linked().getByRole("button", { name: linkFileCopy.deck.slides, exact: true }).click()
+  await page.getByRole("menuitem", { name: linkFileCopy.deck.slide(1), exact: true }).click()
   await expect.poll(link).toBe(opened.slide)
   await expect(field()).toHaveValue("1")
 })

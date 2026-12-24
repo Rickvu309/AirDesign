@@ -4,6 +4,7 @@ import { slideChangeAllowed } from "./slide-list/index"
 import { SlideSidebar, thumbSize, type SlideStrip } from "./slide-list/index"
 import { nodeId } from "@airdesign/doom"
 import { stillDeck } from "./testing/doom-fixtures"
+import { openedAs } from "@/lib/testing/opened-as"
 
 const strip: SlideStrip = {
   count: 4,
@@ -16,7 +17,7 @@ const strip: SlideStrip = {
 }
 
 function markup(over: Partial<SlideStrip> = {}): string {
-  return renderToStaticMarkup(<SlideSidebar title="Deck" strip={{ ...strip, ...over }} />)
+  return renderToStaticMarkup(openedAs("deck", <SlideSidebar title="Deck" strip={{ ...strip, ...over }} />))
 }
 
 function tags(html: string, pattern: RegExp): string[] {
@@ -25,7 +26,9 @@ function tags(html: string, pattern: RegExp): string[] {
 
 describe("grid view", () => {
   it("offers Grid view, not pressed, in the sidebar head", () => {
-    const html = renderToStaticMarkup(<SlideSidebar title="Deck" strip={strip} onGrid={() => undefined} />)
+    const html = renderToStaticMarkup(
+      openedAs("deck", <SlideSidebar title="Deck" strip={strip} onGrid={() => undefined} />),
+    )
     const button = tags(html, /<button[^>]*aria-label="Grid view"[^>]*>/g)[0]
     expect(button).toContain('aria-pressed="false"')
     expect(html).not.toContain('aria-label="Slides view"')

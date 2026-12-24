@@ -4,11 +4,12 @@ import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { presentCopy } from "@/copy/present-copy"
-import { sharedDeckCopy } from "@/copy/shared-deck-copy"
+import { sharedDeckCopy, sharedFileCopy } from "@/copy/shared-deck-copy"
 import { composing } from "@/lib/composing"
 import type { LiveView } from "@/lib/doom-slice"
 import { DeckPresentLayer, useDeckPresent } from "./deck-present"
 import { Thumb } from "../deck-session/index"
+import { slideViewCopy } from "@/copy/slide-view-copy"
 
 const swipe = 40
 
@@ -53,6 +54,7 @@ export function SharedDeckPage({
   readonly line?: string | undefined
   readonly action?: ReactNode
 }) {
+  const product = doom.deckProduct(view)
   const slides = doom.slidesOf(view).map((slide) => slide.id)
   const [at, setAt] = useState(0)
   const client = useMemo<LiveView>(() => ({ view: () => view, subscribe: () => () => undefined }), [view])
@@ -97,7 +99,7 @@ export function SharedDeckPage({
           </p>
         )}
         {shown === undefined ? (
-          <p className="mt-10 text-[length:var(--type-body)] text-muted-foreground">{presentCopy.empty}</p>
+          <p className="mt-10 text-[length:var(--type-body)] text-muted-foreground">{sharedFileCopy[product].empty}</p>
         ) : (
           <>
             <div
@@ -105,7 +107,7 @@ export function SharedDeckPage({
               style={{ maxWidth: `min(1120px, calc((100svh - 17rem) * ${String(size.w / size.h)}))` }}
             >
               <div
-                aria-label={presentCopy.position(at + 1, slides.length)}
+                aria-label={slideViewCopy[product].slideName(at + 1, slides.length)}
                 role="img"
                 className="w-full cursor-pointer touch-pan-y overflow-hidden rounded-xl bg-background shadow-[0_0_0_1px_var(--black-7),0_1px_2px_var(--black-3),0_12px_32px_var(--black-4)]"
                 style={{ aspectRatio: `${String(size.w)} / ${String(size.h)}` }}
@@ -133,7 +135,7 @@ export function SharedDeckPage({
                 type="button"
                 variant="outline"
                 size="icon-lg"
-                aria-label={presentCopy.previous}
+                aria-label={slideViewCopy[product].previousSlide}
                 disabled={at === 0}
                 onClick={() => go(at - 1)}
               >
@@ -149,7 +151,7 @@ export function SharedDeckPage({
                 type="button"
                 variant="outline"
                 size="icon-lg"
-                aria-label={presentCopy.next}
+                aria-label={slideViewCopy[product].nextSlide}
                 disabled={at >= last}
                 onClick={() => go(at + 1)}
               >

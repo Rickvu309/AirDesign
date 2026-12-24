@@ -8,11 +8,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { airaChatsKeptOf, airaCopy, airaHistoryNameOf } from "@/copy/aira-copy"
+import { airaChatsKeptOf, airaFileCopy, airaHistoryNameOf } from "@/copy/aira-copy"
 import { deckTime } from "@/copy/deck-time-copy"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { chatsKept, type SavedChat } from "@/aira/aira-history"
 import { AgentRunsGroup, type ShownRuns } from "@/aira/agent-runs-group"
+import { useOpenProduct } from "@/lib/open-product"
 
 const noteClass = "px-1.5 py-1 text-[length:var(--type-caption)] leading-[var(--leading-dense)] text-muted-foreground"
 
@@ -35,6 +36,7 @@ export function AiraHistoryMenu({
   onPick: (id: string) => void
   runs?: ShownRuns
 }) {
+  const product = useOpenProduct()
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -51,10 +53,10 @@ export function AiraHistoryMenu({
       <DropdownMenuContent align="start" className="w-72" data-aira-chats>
         <DropdownMenuGroup>
           <DropdownMenuLabel className="text-[length:var(--type-caption)] text-muted-foreground">
-            {airaCopy.chatsTitle}
+            {airaFileCopy[product].chatsTitle}
           </DropdownMenuLabel>
           {chats.length === 0 ? (
-            <p className={noteClass}>{airaCopy.chatsEmpty}</p>
+            <p className={noteClass}>{airaFileCopy[product].chatsEmpty}</p>
           ) : (
             <DropdownMenuRadioGroup value={openId} onValueChange={(id: string) => onPick(id)}>
               {chats.map((chat) => (

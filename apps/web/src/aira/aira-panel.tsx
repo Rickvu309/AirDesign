@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Conversation, ConversationContent, ConversationScrollButton } from "@/components/ai-elements/conversation"
 import { useConversationFollow } from "@/components/ai-elements/conversation-follow"
-import { airaBackOn, airaCopy } from "@/copy/aira-copy"
+import { airaBackOn, airaCopy, airaFileCopy } from "@/copy/aira-copy"
 import { productCopy } from "@/copy/product-copy"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { cn } from "@/lib/class-names"
@@ -32,6 +32,7 @@ import type { Attachment } from "@/aira/aira-attachments"
 import { useAiraFiles } from "@/aira/use-aira-files"
 import { askToNotify, canAskToNotify, isLongRun, notifyFinished } from "@/aira/aira-notice"
 import { keepDraft, keptDraft } from "@/aira/aira-draft"
+import { useOpenProduct } from "@/lib/open-product"
 
 export type AiraStart = {
   readonly chat?: AiraChat
@@ -88,6 +89,7 @@ export function AiraPanel({
   onFinishedAway?: () => void
   runs?: ShownRuns
 }) {
+  const product = useOpenProduct()
   const [chat, setChat] = useState(() => start.chat ?? airaChat(deck))
   const [draft, setDraft] = useState(() => start.draft ?? keptDraft(deck))
   const attached = useAiraFiles(start.files ?? [], () => field.current?.focus())
@@ -157,7 +159,7 @@ export function AiraPanel({
     onRestore: display,
     empty: () => latest.current.exchanges.length === 0,
   })
-  const title = history.current?.title ?? (asked === undefined ? airaCopy.chatsTitle : chatTitle(asked))
+  const title = history.current?.title ?? (asked === undefined ? airaFileCopy[product].chatsTitle : chatTitle(asked))
   const requestNotification = start.requestNotification ?? (canAskToNotify() ? askToNotify : undefined)
 
   const malformed = last?.end === "malformed"
@@ -233,6 +235,7 @@ export function AiraPanel({
     stopper.current = controller
     setSettling(true)
     const asking = start(latest.current, {
+      product,
       signal: controller.signal,
       show: (next, event) => {
         if (stopper.current !== controller) return

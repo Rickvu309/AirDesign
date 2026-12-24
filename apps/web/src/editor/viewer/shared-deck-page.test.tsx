@@ -3,7 +3,7 @@ import { testTheme } from "@airdesign/doom/testing"
 import { act } from "react"
 import { afterAll, expect, it, vi } from "vitest"
 import { presentCopy } from "@/copy/present-copy"
-import { sharedDeckCopy } from "@/copy/shared-deck-copy"
+import { sharedDeckCopy, sharedFileCopy } from "@/copy/shared-deck-copy"
 
 const jsdom = "jsdom"
 const { JSDOM } = await import(jsdom)
@@ -55,7 +55,7 @@ async function shown(props: { line?: string; action?: React.ReactNode }) {
 }
 
 it("shows the name, the line and the action, steps with the arrows and presents from that slide", async () => {
-  const line = sharedDeckCopy.sharedToEdit("Ada Lindqvist")
+  const line = sharedFileCopy.deck.sharedToEdit("Ada Lindqvist")
   const page = await shown({ line, action: <a href="/sign-in">{sharedDeckCopy.signIn}</a> })
   try {
     expect(page.host.querySelector("h1")?.textContent).toBe("Board update")

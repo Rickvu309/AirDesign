@@ -1,6 +1,7 @@
 import { expect, type Page } from "@playwright/test"
 import { presentCopy } from "../../apps/web/src/copy/present-copy"
 import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
+import { slideViewCopy } from "../../apps/web/src/copy/slide-view-copy"
 import { test } from "./api-stack"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import { clickSlide, openEditor } from "./editor-deck"
@@ -11,7 +12,7 @@ test.use({ viewport: { width: 1600, height: 1000 } })
 
 const entries = (page: Page) => page.locator("[data-slide-entry]")
 const entry = (page: Page, number: number) => page.locator(`[data-slide-entry="${String(number)}"]`)
-const gridView = (page: Page) => page.getByRole("button", { name: slideListCopy.gridView })
+const gridView = (page: Page) => page.getByRole("button", { name: slideViewCopy.deck.gridView })
 
 test("Grid view shows every slide and the island, inserts stay in Grid, Enter edits the focused slide, and a double click opens one", async ({
   page,
@@ -23,7 +24,7 @@ test("Grid view shows every slide and the island, inserts stay in Grid, Enter ed
   page.on("pageerror", (error) => faults.push(error.message))
   await openEditor(page, context, stack)
   for (const count of [2, 3, 4, 5, 6]) {
-    await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+    await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
     await expect(entries(page)).toHaveCount(count)
   }
 
@@ -31,7 +32,10 @@ test("Grid view shows every slide and the island, inserts stay in Grid, Enter ed
   await gridView(page).focus()
   await page.keyboard.press("Space")
   await expect(gridView(page)).toHaveAttribute("aria-pressed", "true")
-  await expect(page.getByRole("button", { name: slideListCopy.slidesView })).toHaveAttribute("aria-pressed", "false")
+  await expect(page.getByRole("button", { name: slideViewCopy.deck.slidesView })).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  )
   await expect(page.getByRole("complementary")).toHaveCount(0)
   await expect(page.locator("[data-editor-canvas]")).toHaveCount(0)
   await expect(page.locator("[data-grid-selected]")).toHaveCount(0)
@@ -49,7 +53,7 @@ test("Grid view shows every slide and the island, inserts stay in Grid, Enter ed
   await design.click()
   await expect(page.getByRole("button", { name: presentCopy.present, exact: true })).toHaveCount(1)
 
-  await page.getByRole("button", { name: slideListCopy.slidesView }).click()
+  await page.getByRole("button", { name: slideViewCopy.deck.slidesView }).click()
   await expect(page.locator("[data-slide-box]")).toBeVisible()
   await gridView(page).click()
 
@@ -85,7 +89,7 @@ test("Grid view shows every slide and the island, inserts stay in Grid, Enter ed
   await page.keyboard.press("Enter")
   await expect(page.locator("[data-editor-grid]")).toBeVisible()
   await expect(page.locator("[data-grid-edit]")).toBeFocused()
-  await expect(page.locator("[data-editor-grid] [data-announcer]")).toHaveText(slideListCopy.entered(3))
+  await expect(page.locator("[data-editor-grid] [data-announcer]")).toHaveText(slideListCopy.deck.entered(3))
   await expect(page.locator("[data-editor-canvas]")).toHaveCount(0)
   await entry(page, 4).dblclick()
   await expect(gridView(page)).toHaveAttribute("aria-pressed", "false")

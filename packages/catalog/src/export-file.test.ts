@@ -15,8 +15,14 @@ it("names the file after the deck, without characters a file name cannot hold", 
     ["Q3\uD800", "Q3"],
     [smile.repeat(200), smile.repeat(120)],
   ] as const) {
-    expect(exportBaseName(name)).toBe(base)
+    expect(exportBaseName(name, "deck")).toBe(base)
   }
+})
+
+it("names a file whose name holds only unsafe characters after its product", () => {
+  expect(exportBaseName("???", "deck")).toBe("Blank deck")
+  expect(exportBaseName("???", "page")).toBe("Blank page")
+  expect(pngName("???", "page", 2, 12)).toBe("Blank page 02.png")
 })
 
 it("saves a 1920 by 1080 slide at twice its size", () => {
@@ -34,7 +40,7 @@ it("keeps each side of a long, thin slide inside the widest canvas", () => {
 })
 
 it("names each file by deck and slide number, padded so a folder sorts in deck order", () => {
-  expect(pngName("Plan", 3, 9)).toBe("Plan 3.png")
-  expect(pngName("Plan", 3, 12)).toBe("Plan 03.png")
-  expect(pngName("Q3: plan/draft", 10, 12)).toBe("Q3 plan draft 10.png")
+  expect(pngName("Plan", "deck", 3, 9)).toBe("Plan 3.png")
+  expect(pngName("Plan", "deck", 3, 12)).toBe("Plan 03.png")
+  expect(pngName("Q3: plan/draft", "deck", 10, 12)).toBe("Q3 plan draft 10.png")
 })

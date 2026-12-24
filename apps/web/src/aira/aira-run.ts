@@ -12,7 +12,8 @@ import {
 import { cappedScreenshots, toolAnswer } from "@/aira/aira-answers"
 import { sendTool, type ToolOutcome } from "@/aira/aira-wire"
 import { fieldsOf } from "@/lib/fields-of"
-import { airaCopy } from "@/copy/aira-copy"
+import { airaFileCopy } from "@/copy/aira-copy"
+import type { Product } from "@airdesign/doom"
 
 type Said = Parameters<typeof sendTool>[7]
 
@@ -37,6 +38,7 @@ function unplannedBrief(asked: string): Run["brief"] {
 }
 
 export async function changedSlidesRun({
+  product,
   asked,
   slides,
   deck,
@@ -45,6 +47,7 @@ export async function changedSlidesRun({
   signal,
   said,
 }: {
+  readonly product: Product
   readonly asked: string
   readonly slides: readonly string[]
   readonly deck: string
@@ -61,12 +64,12 @@ export async function changedSlidesRun({
       () => undefined,
     )
     if (signal.aborted) return undefined
-    const { validSlide, problems, measured, title } = slideReading(outcome, slide)
+    const { validSlide, problems, measured, title } = slideReading(product, outcome, slide)
     if (!validSlide) continue
     rows.push({
       key: slide,
       job: "Changed slide",
-      title: (title ?? airaCopy.untitledSlide).slice(0, 240),
+      title: (title ?? airaFileCopy[product].untitledSlide).slice(0, 240),
       slide,
       state: "checking",
       attempts: 0,
@@ -144,12 +147,12 @@ function runCheckScript(slide: string, look = true): string {
   ].join("\n")
 }
 
-function slideReading(outcome: ToolOutcome | undefined, slide: string) {
+function slideReading(product: Product, outcome: ToolOutcome | undefined, slide: string) {
   const result = fieldsOf(outcome?.fields?.result)
   const validSlide = outcome?.ok === true && result?.kind === "slide" && result.id === slide
   const reported = validSlide ? measuredProblems(result.problems) : undefined
   const problems =
-    reported !== undefined && result?.blank === true ? [...reported, "This slide is blank. Add its content."] : reported
+    reported !== undefined && result?.blank === true ? [...reported, airaFileCopy[product].blankSlide] : reported
   const measured = problems !== undefined && result?.measured !== false
   const title = typeof result?.title === "string" ? result.title.split("\n")[0]?.trim() : undefined
   return { validSlide, problems, measured, title: title === "" ? undefined : title }
@@ -169,19 +172,21 @@ function checkImage(outcome: ToolOutcome | undefined, slide: string) {
 }
 
 function checkedRunRow({
+  product,
   id,
   row,
   slide,
   outcome,
   answers,
 }: {
+  readonly product: Product
   readonly id: string
   readonly row: RunRow
   readonly slide: string
   readonly outcome: ToolOutcome | undefined
   readonly answers: readonly ToolAnswer[]
 }): { readonly row: RunRow; readonly answer: ToolAnswer } {
-  const { validSlide, problems, measured } = slideReading(outcome, slide)
+  const { validSlide, problems, measured } = slideReading(product, outcome, slide)
   const noPainter = outcome?.fields?.screenshotStatus === "no-painter"
   const image = validSlide ? checkImage(outcome, slide) : undefined
   const fits = image !== undefined && fitsImage(id, image, answers)
@@ -213,6 +218,7 @@ function fitsImage(id: string, image: ResultBlock, answers: readonly ToolAnswer[
 }
 
 export async function callPlan({
+  product,
   call,
   deck,
   previous,
@@ -223,6 +229,7 @@ export async function callPlan({
   update,
   said,
 }: {
+  readonly product: Product
   readonly call: ToolCall
   readonly deck: string
   readonly previous: Run | undefined
@@ -280,6 +287,6 @@ export async function callPlan({
     said,
   ).catch(() => undefined)
   if (signal.aborted) return refuse("The check stopped. Check the slide again before relying on it.")
-  const checked = checkedRunRow({ id: call.id, row, slide: input.slide, outcome, answers })
+  const checked = checkedRunRow({ product, id: call.id, row, slide: input.slide, outcome, answers })
   update({ type: "plan-result", run: replaceRunRow(previous, checked.row), answer: checked.answer })
 }

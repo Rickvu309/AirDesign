@@ -4,7 +4,7 @@ import { airaCopy, personAskCopy } from "@/copy/aira-copy"
 import { AiraQuestionCard } from "./aira-question"
 
 const question = {
-  question: 'Copy words from 5 decks into "Team update", which 3 other people can see?',
+  question: 'Copy words from 5 files into "Team update", which 3 other people can see?',
   options: [personAskCopy.copyYes, personAskCopy.copyNo],
 }
 const detail = 'From "Copy words", which only you can see; "‮Don\'t copy", which only you can see; and 3 more.'

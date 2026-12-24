@@ -3,8 +3,9 @@ import { type Draft, fitKind, living, onwards, put, stop } from "./intent-draft.
 import { compileSet } from "./intent-set.js"
 import type { NodeId } from "../model/index.js"
 import type { Node } from "../model/index.js"
-import { childrenOf, deckNode, isLive, parentOf, rowsOf, slideRowAt, slidesOf } from "../model/index.js"
+import { childrenOf, deckNode, deckProduct, isLive, parentOf, rowsOf, slideRowAt, slidesOf } from "../model/index.js"
 import { slideGroups, slidePlacementWrites } from "./slide-placement.js"
+import type { StartRules } from "./start-rules.js"
 
 type InsertSlide = Extract<Intent, { op: "insert"; kind: "slide" }>
 const groupNeeds = { code: "read-slide-group" } as const
@@ -31,7 +32,7 @@ function groupAnchor(draft: Draft, id: NodeId | null, field: string): NodeId | n
     : stop("shape", id, field, "needs", { code: "populated-slide-group" })
 }
 
-function addSlide(draft: Draft, { group, after }: InsertSlide): NodeId {
+function addSlide(draft: Draft, { group, after }: InsertSlide, starts: StartRules): NodeId {
   const { doom } = draft
   if (group === undefined && after === null) stop("shape", undefined, "after", "form", { code: "first-in-group" })
   if (deckNode(doom) === undefined) stop("missing")
@@ -71,7 +72,7 @@ function addSlide(draft: Draft, { group, after }: InsertSlide): NodeId {
       )
     }
   }
-  put(draft, slide, { name: `Slide ${slidesOf(doom).length + 1}` }, true)
+  put(draft, slide, { name: `${starts.slideName[deckProduct(doom)]} ${slidesOf(doom).length + 1}` }, true)
   return slide
 }
 
@@ -114,9 +115,9 @@ export function moveSlides(draft: Draft, targets: readonly Node[], where: SlideW
   draft.writes.push(...slidePlacementWrites(doom, { kind: "slides", group: row, slides: ids, after }))
 }
 
-export function compileInsertSlide(draft: Draft, intent: InsertSlide): void {
+export function compileInsertSlide(draft: Draft, intent: InsertSlide, starts: StartRules): void {
   fitKind("insert", "slide", intent)
-  const slide = addSlide(draft, intent)
+  const slide = addSlide(draft, intent, starts)
   const { op: _op, kind: _kind, after: _after, group: _group, ...look } = intent
   if (Object.values(look).some((value) => value !== undefined))
     compileSet(onwards(draft), { ...look, op: "update", target: slide })

@@ -1,7 +1,7 @@
 import { expect, type Page } from "@playwright/test"
 import { editorCopy } from "../../apps/web/src/copy/editor-copy"
 import { exportCopy } from "../../apps/web/src/copy/export-copy"
-import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
+import { slideViewCopy } from "../../apps/web/src/copy/slide-view-copy"
 import { templateCopy } from "../../apps/web/src/copy/template-copy"
 import { signInBrowser, test, type Stack } from "./api-stack"
 import { openEditor, type Opened } from "./editor-deck"
@@ -130,7 +130,7 @@ test("a template's pill sits on the head controls' line with the panel open, hid
   await onLine()
   await panel(false)
   await onLine()
-  await page.getByRole("button", { name: slideListCopy.gridView }).first().click()
+  await page.getByRole("button", { name: slideViewCopy.deck.gridView }).first().click()
   await page.locator("[data-editor-grid]").waitFor()
   await panel(false)
   await onLine()

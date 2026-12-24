@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test"
-import { productCopy, slideListCopy } from "../../bin/product-copy.mjs"
+import { productCopy, editorFileCopy, slideListCopy } from "../../bin/product-copy.mjs"
 import { openDoomDeck, readDoom, spot } from "../doom-deck.mjs"
 import { textLayer } from "../doom-text.mjs"
 
@@ -36,11 +36,11 @@ export async function mobileDeck(kit) {
     opened.cookie,
   )
   expect(cleared.json.ok).toBe(true)
-  await page.getByRole("button", { name: new RegExp(`^${productCopy.renameDeck}:`) }).click()
-  const title = page.getByRole("textbox", { name: productCopy.deckName })
+  await page.getByRole("button", { name: new RegExp(`^${editorFileCopy.deck.rename}:`) }).click()
+  const title = page.getByRole("textbox", { name: editorFileCopy.deck.name })
   await title.fill(name)
   await title.press("Enter")
-  await page.getByRole("button", { name: slideListCopy.addSlide, exact: true }).first().click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide, exact: true }).first().click()
   await expect(page.locator("[data-slide-entry]")).toHaveCount(2)
   await expect
     .poll(

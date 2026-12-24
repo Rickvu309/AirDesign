@@ -4,7 +4,9 @@ import { connectOutsideAgent } from "./aira-panel.mjs"
 import { settledIsland } from "../bin/verify-chat-deck-navigation.mjs"
 import { openDoomDeck } from "../look/doom-deck.mjs"
 
-const { deckViewCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/deck-view-copy.ts")
+const load = createRequire(import.meta.url)
+const { deckViewCopy } = load("../../../../apps/web/src/copy/deck-view-copy.ts")
+const { slideViewCopy } = load("../../../../apps/web/src/copy/slide-view-copy.ts")
 
 const built = (slide) => `
 const s = insert({ kind: "slide", after: ${JSON.stringify(slide)} })
@@ -86,9 +88,9 @@ async function slideLeads(page, capture, [width, height]) {
     expect(box.width, `at ${String(width)} px a preview is smaller than the slide`).toBeLessThan(shown.width / 2)
   }
   const end = await slide.getAttribute("data-view-slide")
-  await page.getByRole("button", { name: deckViewCopy.previousSlide }).click()
+  await page.getByRole("button", { name: slideViewCopy.deck.previousSlide }).click()
   await expect(slide).not.toHaveAttribute("data-view-slide", end)
-  await page.getByRole("button", { name: deckViewCopy.nextSlide }).click()
+  await page.getByRole("button", { name: slideViewCopy.deck.nextSlide }).click()
   await expect(slide).toHaveAttribute("data-view-slide", end)
   await page.mouse.move(0, 0)
   await capture(`deck-view-${String(width)}`)

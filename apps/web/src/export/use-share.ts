@@ -2,7 +2,7 @@ import { shareRoutes, templateRoutes } from "@airdesign/catalog"
 import { limits } from "@airdesign/doom"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "@/components/ui/toast"
-import { templateCopy } from "@/copy/template-copy"
+import { templateCopy, templateFileCopy } from "@/copy/template-copy"
 import { post } from "@/decks/deck-request"
 import {
   deckShare,
@@ -14,6 +14,8 @@ import {
   type TemplatePeople,
   type TemplateSummary,
 } from "@/export/share-state"
+import { useOpenProduct } from "@/lib/open-product"
+import type { Product } from "@airdesign/doom"
 
 type Loaded =
   | { readonly kind: "deck"; readonly people: DeckPeople }
@@ -52,18 +54,19 @@ async function loadShare(deck: string): Promise<Loaded | undefined> {
     : { kind: "template", template, people: invited }
 }
 
-function refused(answer: { readonly ok: boolean; readonly refusal?: string } | undefined) {
+function refused(product: Product, answer: { readonly ok: boolean; readonly refusal?: string } | undefined) {
   const said = answer?.ok === false ? answer.refusal : undefined
   toast.refusal(
     said === "limit"
       ? templateCopy.shareFull
       : said === "pictures"
-        ? templateCopy.publishPictures
+        ? templateFileCopy[product].publishPictures
         : templateCopy.shareRefused,
   )
 }
 
 export function useShare(deck: string, rev: number, live: boolean, start: { readonly share?: ShareState }) {
+  const product = useOpenProduct()
   const enabled = live && start.share === undefined
   const [loaded, setLoaded] = useState<Loaded | null>(null)
   const [failed, setFailed] = useState(false)
@@ -97,7 +100,7 @@ export function useShare(deck: string, rev: number, live: boolean, start: { read
       const now = held.current
       if (answer?.ok === true && answer.invite === "held") toast.refusal(templateCopy.inviteHeld)
       if (answer?.ok === true && now?.kind === "deck") setLoaded({ kind: "deck", people: answer })
-      else refused(answer)
+      else refused(product, answer)
     }
     const templatePeople = async (route: Route<ReturnType<typeof templateRoutes.people.result>>, email: string) => {
       const now = held.current
@@ -106,7 +109,7 @@ export function useShare(deck: string, rev: number, live: boolean, start: { read
       const after = held.current
       if (answer?.ok === true && answer.invite === "held") toast.refusal(templateCopy.inviteHeld)
       if (answer?.ok === true && after?.kind === "template") setLoaded({ ...after, people: answer })
-      else refused(answer)
+      else refused(product, answer)
     }
     const visibility = async (visibility: TemplateSummary["visibility"]) => {
       const now = held.current
@@ -114,7 +117,7 @@ export function useShare(deck: string, rev: number, live: boolean, start: { read
       const answer = await ask(templateRoutes.visibility, { template: now.template.template, visibility })
       const after = held.current
       if (answer?.ok !== true || after?.kind !== "template") {
-        refused(answer)
+        refused(product, answer)
         return false
       }
       setLoaded({ ...after, template: answer.template })
@@ -131,9 +134,9 @@ export function useShare(deck: string, rev: number, live: boolean, start: { read
       if (answer?.ok !== true || after?.kind !== "template") {
         toast.refusal(
           answer?.ok === false && answer.refusal === "pictures"
-            ? templateCopy.publishPictures
+            ? templateFileCopy[product].publishPictures
             : answer?.ok === false && answer.refusal === "large"
-              ? templateCopy.publishTooLarge(Math.round(limits.deckBytes / 1_000_000))
+              ? templateFileCopy[product].publishTooLarge(Math.round(limits.deckBytes / 1_000_000))
               : templateCopy.publishRefused,
         )
         return false

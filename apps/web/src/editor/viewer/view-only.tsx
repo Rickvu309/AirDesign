@@ -2,19 +2,21 @@ import * as doom from "@airdesign/doom"
 import { useEffect, useSyncExternalStore } from "react"
 import { toast } from "@/components/ui/toast"
 import { fitWidth, slideTop, type CanvasEdges, type SlideSize } from "@/editing/canvas-zoom"
-import { editorCopy } from "@/copy/editor-copy"
-import { templateCopy } from "@/copy/template-copy"
+import { editorFileCopy } from "@/copy/editor-copy"
+import { templateCopy, templateFileCopy } from "@/copy/template-copy"
 import { cn } from "@/lib/class-names"
 import { SlideSidebar, type SlideStrip } from "../slide-list/index"
 import { slideFrame } from "./slide-frame"
 import { Thumb } from "../deck-session/index"
 import { useSlideLive, type EditorClient } from "../deck-session/index"
+import { useOpenProduct } from "@/lib/open-product"
 
 export function useViewOnly(client: Pick<EditorClient, "role" | "lost" | "subscribe">, forced?: boolean) {
+  const product = useOpenProduct()
   const role = useSyncExternalStore(client.subscribe, client.role)
   const lost = useSyncExternalStore(client.subscribe, client.lost)
   useEffect(() => {
-    if (lost > 0) toast.refusal(templateCopy.demoted, { id: `deck-demoted-${String(lost)}` })
+    if (lost > 0) toast.refusal(templateFileCopy[product].demoted, { id: `deck-demoted-${String(lost)}` })
   }, [lost])
   return {
     viewOnly: forced === true || (role !== "owner" && role !== "can-edit"),
@@ -80,6 +82,7 @@ export function ViewedSlide({
   readonly canvas: SlideSize & CanvasEdges
   readonly assetUrl: (asset: string) => string | undefined
 }) {
+  const product = useOpenProduct()
   const view = useSlideLive(client, slide)
   const { size } = doom.deckOf(view)
   const width = fitWidth(room, { width: size.w, height: size.h })
@@ -89,7 +92,7 @@ export function ViewedSlide({
     <div
       className="absolute inset-0 overflow-hidden bg-canvas"
       role="img"
-      aria-label={editorCopy.canvas}
+      aria-label={editorFileCopy[product].canvas}
       data-viewed-slide={slide}
     >
       <div className="absolute" style={{ left: (canvas.width - width) / 2, top, width, height }} data-slide-wrapper="">

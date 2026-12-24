@@ -335,7 +335,7 @@ test("a person's own new slide and an agent-made slide under reduced motion play
   const surface = page.locator("[data-slide-box] [data-slide-paint]")
   await countMarks(page)
 
-  await page.getByRole("button", { name: slideListCopy.addSlide }).click()
+  await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect(page.locator("[data-slide-entry]")).toHaveCount(2)
   await expect(page.locator('[data-slide-entry="2"]')).toHaveAttribute("aria-current", "true")
   expect(await surface.evaluate((element) => element.getAnimations().length)).toBe(0)

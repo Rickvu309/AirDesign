@@ -1,6 +1,6 @@
 import { expect, type Page } from "@playwright/test"
 import * as doom from "../../packages/doom/src/index.ts"
-import { airaCopy } from "../../apps/web/src/copy/aira-copy.ts"
+import { airaCopy, airaFileCopy } from "../../apps/web/src/copy/aira-copy.ts"
 import { productCopy } from "../../apps/web/src/copy/product-copy.ts"
 import { test, type Stack } from "./api-stack"
 import { openEditor, type Opened } from "./editor-deck"
@@ -341,15 +341,15 @@ test("Aira checks a slide before marking its plan row done and restores the Run 
   await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0)
   const summary = side.locator("[data-aira-summary]")
   await expect(dock).toHaveCount(0)
-  await expect(summary).toContainText(airaCopy.runVerdict(1, 3, 1))
+  await expect(summary).toContainText(airaFileCopy.deck.runVerdict(1, 3, 1))
   await expect(summary).toContainText("No forecast in the notes")
-  await expect(summary).toContainText(airaCopy.uncheckedSlide)
+  await expect(summary).toContainText(airaFileCopy.deck.uncheckedSlide)
   await expect(summary.locator("[data-aira-slide]")).toHaveCount(1)
   await summary.screenshot({ path: testInfo.outputPath("left.png") })
   await page.reload()
   await expect(first).toHaveAttribute("data-plan-state", "done")
   await expect(rows.filter({ hasText: "Renewals drove growth" })).toHaveAttribute("data-plan-state", "planned")
-  await expect(summary.getByRole("button", { name: airaCopy.openRunSlide(1) })).toBeVisible()
+  await expect(summary.getByRole("button", { name: airaFileCopy.deck.openRunSlide(1) })).toBeVisible()
   await expect(rows.filter({ hasText: "Margins will recover" })).toHaveAttribute("data-plan-state", "left")
   await side.getByRole("log").getByRole("button", { name: productCopy.undo, exact: true }).click()
   await expect(dock).toHaveCount(0)
@@ -427,7 +427,7 @@ test("Stop while Aira's edit is on its way spends its call, so the edit arriving
   await expect(side.getByRole("button", { name: "Stop" })).toHaveCount(0)
   await expect(dock).toHaveCount(0)
   await expect(outline.getByText(airaCopy.rowState.planned)).toHaveCount(3)
-  await expect(side.locator("[data-aira-summary]")).toContainText(airaCopy.runVerdict(0, 3, 0))
+  await expect(side.locator("[data-aira-summary]")).toContainText(airaFileCopy.deck.runVerdict(0, 3, 0))
   const spent = (await saved(stack, opened)).rev
   expect(spent).toBe(base + 1)
 

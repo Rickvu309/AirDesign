@@ -118,3 +118,13 @@ describe("a new page file", () => {
     })
   })
 })
+
+it.each([
+  ["deck", "Blank deck"],
+  ["page", "Blank page"],
+] as const)("names a new %s file %s until its first title does", (product, name) => {
+  const start = doom.applyEdit(doom.emptyDoom, { ...startEdit({ product }), rev: doom.rev(1) })
+  if (doom.isRefusal(start)) throw new Error(JSON.stringify(start))
+  expect(doom.deckName(start)).toBe(name)
+  expect(startEdit({ product }).writes).toContainEqual({ node: startIds.deck, prop: "nameFollows", value: true })
+})

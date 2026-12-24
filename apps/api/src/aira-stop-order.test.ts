@@ -134,7 +134,10 @@ async function turnsOf(email: string) {
 
 function reserveOf(): number {
   const input =
-    bytesOf(airaSystem) + bytesOf(JSON.stringify(airaTools)) + bytesOf(JSON.stringify(airaMessages(deck, asked))) + 64
+    bytesOf(airaSystem) +
+    bytesOf(JSON.stringify(airaTools)) +
+    bytesOf(JSON.stringify(airaMessages(deck, "deck", asked))) +
+    64
   return input * 2_500 + airaMaxTokens * 10_000
 }
 

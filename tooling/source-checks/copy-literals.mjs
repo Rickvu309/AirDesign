@@ -3,6 +3,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseSync } from "oxc-parser"
+import { fileWords } from "../../packages/catalog/src/product-nouns.ts"
 import { changedFiles } from "../shared/git-files.mjs"
 
 const walk = (node, visit, names = []) => {
@@ -54,6 +55,19 @@ export const literals = (file, source) => {
   return found
 }
 
+const spoken = (node, nouns) => {
+  let said = node.quasis[0].value.cooked
+  for (const [at, expression] of node.expressions.entries()) {
+    const noun = expression.type === "Identifier" ? nouns[expression.name] : undefined
+    if (typeof noun !== "string") return said
+    said += noun + node.quasis[at + 1].value.cooked
+  }
+  return said
+}
+
+const valuesOf = (node) =>
+  node.type === "TemplateLiteral" ? Object.values(fileWords).map((nouns) => spoken(node, nouns)) : [valueOf(node)]
+
 export const copyWords = (file, source) => {
   const words = new Map()
   for (const statement of parseSync(file, source).program.body) {
@@ -63,8 +77,7 @@ export const copyWords = (file, source) => {
       if (node.type === "CallExpression" && node.callee.type === "MemberExpression")
         for (const argument of node.arguments) code.add(argument)
       if (code.has(node)) return
-      const value = valueOf(node)
-      if (value && names.length) words.set(value, { file, export: names.join(".") })
+      for (const value of valuesOf(node)) if (value && names.length) words.set(value, { file, export: names.join(".") })
     })
   }
   return words

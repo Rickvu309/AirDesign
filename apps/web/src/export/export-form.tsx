@@ -2,10 +2,11 @@ import type { ExportFormat } from "@airdesign/catalog"
 import { FileText, Image, Presentation } from "lucide-react"
 import { useId, type FormEvent, type ReactNode, type RefObject } from "react"
 import { Button } from "@/components/ui/button"
-import { exportCopy } from "@/copy/export-copy"
+import { exportCopy, exportFileCopy } from "@/copy/export-copy"
 import { templateCopy } from "@/copy/template-copy"
 import { choiceProblem, problemOn, type ExportChoice, type SlideChoice } from "@/export/export-choice"
 import { Input } from "@/components/ui/input"
+import { useOpenProduct } from "@/lib/open-product"
 
 const exportFormats: readonly {
   readonly id: ExportFormat
@@ -85,11 +86,12 @@ export function ExportForm({
   readonly onExport: () => void
   readonly onClose: () => void
 }) {
+  const product = useOpenProduct()
   const slidesId = useId()
   const rangeId = useId()
   const formatId = useId()
   const problemId = useId()
-  const problem = choiceProblem(choice, count, skipped)
+  const problem = choiceProblem(product, choice, count, skipped)
   const blamed = problemOn(choice, count, skipped)
   const submitExport = (event: FormEvent) => {
     event.preventDefault()
@@ -98,7 +100,7 @@ export function ExportForm({
   return (
     <form onSubmit={submitExport}>
       <div className="flex flex-col gap-4 px-5 py-5">
-        <OptionRow label={exportCopy.slides} labelId={slidesId}>
+        <OptionRow label={exportFileCopy[product].slides} labelId={slidesId}>
           <div
             role="radiogroup"
             aria-labelledby={slidesId}
@@ -134,7 +136,7 @@ export function ExportForm({
         {choice.slides === "range" ? (
           <OptionRow label={exportCopy.range} labelId={rangeId}>
             <SlideNumber
-              label={exportCopy.from}
+              label={exportFileCopy[product].from}
               value={choice.from}
               count={count}
               invalid={blamed === "range"}
@@ -146,7 +148,7 @@ export function ExportForm({
               –
             </span>
             <SlideNumber
-              label={exportCopy.to}
+              label={exportFileCopy[product].to}
               value={choice.to}
               count={count}
               invalid={blamed === "range"}

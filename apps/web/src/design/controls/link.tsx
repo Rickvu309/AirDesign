@@ -2,9 +2,10 @@ import { readLinkAddress } from "@airdesign/doom"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { useId, useState } from "react"
-import { linkCopy } from "@/copy/link-copy"
+import { linkCopy, linkFileCopy } from "@/copy/link-copy"
 import type { ControlProps } from "@/design/panel"
 import { composing } from "@/lib/composing"
+import { useOpenProduct } from "@/lib/open-product"
 
 type LinkTarget =
   | { readonly kind: "url"; readonly url: string }
@@ -32,6 +33,7 @@ function typedTarget(text: string, slide: string | undefined): LinkTarget | null
 }
 
 export function LinkControl({ control, onChange }: ControlProps) {
+  const product = useOpenProduct()
   const slides = control.slides ?? []
   const value = heldTarget(control.value, slides)
   const shown = control.mixed
@@ -70,7 +72,7 @@ export function LinkControl({ control, onChange }: ControlProps) {
       >
         <input
           aria-label={control.label}
-          placeholder={linkCopy.target}
+          placeholder={linkFileCopy[product].target}
           title={control.label}
           aria-invalid={invalid || undefined}
           aria-describedby={invalid ? issue : undefined}
@@ -97,7 +99,7 @@ export function LinkControl({ control, onChange }: ControlProps) {
         />
         <span data-field-ring aria-hidden />
         <DropdownMenu>
-          <DropdownMenuTrigger type="button" aria-label={linkCopy.slides} variant="field-end">
+          <DropdownMenuTrigger type="button" aria-label={linkFileCopy[product].slides} variant="field-end">
             <EditorIcon name="chev" size={12} />
           </DropdownMenuTrigger>
           <DropdownMenuContent data-keeps-format align="end" className="max-h-72">
@@ -108,7 +110,7 @@ export function LinkControl({ control, onChange }: ControlProps) {
             ) : null}
             {slides.map((slide, index) => (
               <DropdownMenuItem key={slide} onClick={() => commit(String(index + 1))}>
-                {linkCopy.slide} {index + 1}
+                {linkFileCopy[product].slide(index + 1)}
               </DropdownMenuItem>
             ))}
           </DropdownMenuContent>
@@ -116,7 +118,7 @@ export function LinkControl({ control, onChange }: ControlProps) {
       </div>
       {invalid ? (
         <p id={issue} className="text-[length:var(--type-caption)] text-danger-text">
-          {linkCopy.invalid}
+          {linkFileCopy[product].invalid}
         </p>
       ) : null}
     </div>
