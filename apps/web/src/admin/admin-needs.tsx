@@ -1,6 +1,7 @@
 import type { AdminNeed, AdminOverview, AdminPersonNeeds } from "@airdesign/catalog"
 import { Gauge, MessageSquare, Moon, TriangleAlert, UserPlus, type LucideIcon } from "lucide-react"
-import { useState } from "react"
+import { useRef, useState } from "react"
+import { flushSync } from "react-dom"
 import { Button } from "@/components/ui/button"
 import { adminCopy, adminDay, adminNeed, adminQuote, adminShowMore } from "@/copy/admin-copy"
 import { cn } from "@/lib/class-names"
@@ -34,19 +35,7 @@ function Need({ need }: { need: AdminNeed }) {
   )
 }
 
-function focusLink(link: HTMLAnchorElement | null): void {
-  link?.focus()
-}
-
-function PersonRow({
-  person,
-  navigate,
-  focused,
-}: {
-  person: AdminPersonNeeds
-  navigate: AdminNavigate
-  focused: boolean
-}) {
+function PersonRow({ person, navigate }: { person: AdminPersonNeeds; navigate: AdminNavigate }) {
   const name = displayName(person)
   const newest = person.needs[0]
   return (
@@ -57,7 +46,6 @@ function PersonRow({
           <a
             href={personPath(person.email)}
             onClick={followLink(navigate)}
-            ref={focused ? focusLink : undefined}
             className={cn(adminText.body, "block truncate font-medium after:absolute after:inset-0")}
           >
             {name}
@@ -79,6 +67,11 @@ function PersonRow({
 
 export function NeedsYou({ needsYou, navigate }: { needsYou: AdminOverview["needsYou"]; navigate: AdminNavigate }) {
   const [all, setAll] = useState(false)
+  const list = useRef<HTMLUListElement>(null)
+  const showAll = () => {
+    flushSync(() => setAll(true))
+    list.current?.children[shownAtFirst]?.querySelector("a")?.focus()
+  }
   const people = all ? needsYou.people : needsYou.people.slice(0, shownAtFirst)
   return (
     <AdminPanel
@@ -90,14 +83,14 @@ export function NeedsYou({ needsYou, navigate }: { needsYou: AdminOverview["need
       {people.length === 0 ? (
         <AdminQuiet>{adminCopy.nobodyNeedsYou}</AdminQuiet>
       ) : (
-        <ul className="-my-1">
-          {people.map((person, at) => (
-            <PersonRow key={person.email} person={person} navigate={navigate} focused={at === shownAtFirst} />
+        <ul ref={list} className="-my-1">
+          {people.map((person) => (
+            <PersonRow key={person.email} person={person} navigate={navigate} />
           ))}
         </ul>
       )}
       {all || needsYou.people.length <= shownAtFirst ? null : (
-        <Button type="button" variant="outline" size="sm" className="mt-3" onClick={() => setAll(true)}>
+        <Button type="button" variant="outline" size="sm" className="mt-3" onClick={showAll}>
           {adminShowMore(needsYou.people.length, needsYou.total)}
         </Button>
       )}

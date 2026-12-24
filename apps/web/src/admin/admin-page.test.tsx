@@ -145,6 +145,12 @@ it("shows five people first and the rest when asked", async () => {
   expect(needRows()).toHaveLength(7)
   expect(button("Show all 7")).toBeUndefined()
   expect(window.document.activeElement).toBe(needRows()[5])
+  const toggle = window.document.querySelector<HTMLElement>("[role=switch]")!
+  toggle.focus()
+  await showOverview({ ...sampleOverview, needsYou: { total: 6, people: people.slice(1) } })
+  await act(async () => click(toggle))
+  expect(needRows()).toHaveLength(6)
+  expect(window.document.activeElement).toBe(toggle)
 })
 
 it("says how many it shows when more people need you than the server sends", async () => {
