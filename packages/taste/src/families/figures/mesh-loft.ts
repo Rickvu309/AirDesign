@@ -1,3 +1,5 @@
+import { steadySlopes } from "@airdesign/doom"
+
 import { counts } from "../../tree/index.js"
 import type { Point } from "./camera.js"
 import { figureFacts } from "./facts.js"
@@ -11,6 +13,8 @@ const loftFacts = counts({
   twistFields: 6,
   roundPower: 2,
   mostPower: 8,
+  smoothTriangles: 40_000,
+  thirds: 3,
 })
 
 type Section = {
@@ -95,6 +99,51 @@ function stations(sections: readonly Section[]): readonly Section[] {
   return out
 }
 
+const between = (from: number, to: number, t: number) => from + (to - from) * t
+const measures = ["z", "rx", "ry", "cx", "cy", "twist"] as const
+
+function smoothed(sections: readonly Section[], segments: number): readonly Section[] {
+  const spans = sections.length - 1
+  const steps = Math.max(1, Math.floor(loftFacts.smoothTriangles / (2 * segments * spans)))
+  const reached = sections.reduce<number[]>((sums, section, at) => {
+    const before = sections[at - 1]
+    if (before === undefined) return [0]
+    const { z, rx, ry, cx, cy } = section
+    const gap = Math.hypot(z - before.z, rx - before.rx, ry - before.ry, cx - before.cx, cy - before.cy)
+    return [...sums, sums.at(-1)! + gap]
+  }, [])
+  const tracks = measures.map((key) => {
+    const slopes = steadySlopes(sections.map((section, at) => ({ x: reached[at]!, y: section[key] })))
+    return (at: number, t: number) => {
+      const reach = reached[at + 1]! - reached[at]!
+      const [from, to] = [sections[at]![key], sections[at + 1]![key]]
+      const leaving = from + (reach * slopes[at]!) / loftFacts.thirds
+      const arriving = to - (reach * slopes[at + 1]!) / loftFacts.thirds
+      const middle = between(leaving, arriving, t)
+      const [early, late] = [
+        between(between(from, leaving, t), middle, t),
+        between(middle, between(arriving, to, t), t),
+      ]
+      return between(early, late, t)
+    }
+  })
+  return sections.flatMap((section, at) => {
+    if (at === spans) return [section]
+    return Array.from({ length: steps }, (_, step): Section => {
+      if (step === 0) return section
+      const [z, rx, ry, cx, cy, twist] = tracks.map((track) => track(at, step / steps)) as [
+        number,
+        number,
+        number,
+        number,
+        number,
+        number,
+      ]
+      return { z, rx, ry, cx, cy, twist }
+    })
+  })
+}
+
 const settled = (value: number) => (Math.abs(value) < Number.EPSILON ? 0 : value)
 
 function ring(section: Section, curves: readonly (readonly [number, number])[]): readonly Point[] {
@@ -136,7 +185,9 @@ function tangent(section: Section, slope: Section, [u, v]: readonly [number, num
 const shorter = (a: Point, b: Point, c: Point, d: Point) => Math.hypot(...sub(c, a)) <= Math.hypot(...sub(d, b))
 
 export function loft(shape: Readonly<Record<string, unknown>>, segments: number, emit: Emit) {
-  const given = sectionsOf(shape)
+  if (shape.smooth !== undefined && typeof shape.smooth !== "boolean") refuse("loft smooth is true or false")
+  const sections = sectionsOf(shape)
+  const given = shape.smooth === true ? smoothed(sections, segments) : sections
   const power = powerOf(shape)
   const round = power === loftFacts.roundPower && given.every((section) => section.rx === section.ry)
   const triangles = 2 * segments * stations(given).length
