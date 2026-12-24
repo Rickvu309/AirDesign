@@ -129,6 +129,7 @@ test("typing in an arriving layer, zooming, dragging it, or asking for less moti
     await expect(layer.locator("svg")).toHaveCount(1)
     return canvas.locator("[data-node]", { has: page.getByText(text, { exact: true }) }).last()
   }
+  await expect(layer.locator("svg")).toHaveCount(1)
   await expect(layer.locator("> *")).toHaveCount(0)
 
   const typed = await more("Typed note", 300)
