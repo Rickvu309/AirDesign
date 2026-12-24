@@ -76,7 +76,13 @@ describe("combinePaths", () => {
     for (const { gap, allowed } of areaIdentities(a, b, 1e-3)) expect(Math.abs(gap)).toBeLessThanOrEqual(allowed)
   })
 
-  it.fails("keeps the whole fill where two edges cross on another outline's corner", () => {
+  it("keeps the area identities where edges cross inside one step of the drawing grid", () => {
+    const a = "M5 0L4 1L5 3L0 0L0 0Z"
+    const b = "M3 2L5 0L7 0L4 1L7 4ZM0 0L0 12L0 0Z"
+    for (const { gap, allowed } of areaIdentities(a, b, 1e-3)) expect(Math.abs(gap)).toBeLessThanOrEqual(allowed)
+  })
+
+  it("keeps the whole fill where two edges cross on another outline's corner", () => {
     const a = "M10 3L0 0L12 1L8 1Z"
     const b = "M11 0L5 2L0 0ZM11 2L0 0L5 0Z"
     expect(pathArea(combinePaths("union", [a, b]))).toBeGreaterThan(pathArea(a))
@@ -121,6 +127,12 @@ describe("offsetPath", () => {
   it("outlines a stroke far shorter than its width as a full dot", () => {
     const dot = (d: string, half: number) => subpathsOf(pathSegments(offsetPath(d, half)), 1e-3).map((s) => s.points)
     expect(windingAt(dot("M0 0L0 2.2569870805622116e-7L0 0L0 5e-324", 1.1284934287603332), { x: 0, y: 0 })).not.toBe(0)
+    const slits = [
+      ["M0 0L5e-324 0L0 4.919253543400616e-7", 2.5096262828003963, 0],
+      ["M0 1.0743015371739162e-7L5e-324 0L0 0L0 0", 1.0743014301504024, 0.12789299047619046],
+      ["M0 0.0000012870947156962131L0 0L0 5e-324L3.09784e-319 0", 8.514525127255782, 0.5228222289473684],
+    ] as const
+    for (const [d, width, x] of slits) expect(windingAt(dot(d, width / 2), { x, y: 0 }), d).not.toBe(0)
     const tiny = "M0 0L5e-324 0L0 1e-323L5.0000002305150566e-8 1.2500556192604509e-14"
     expect(windingAt(dot(tiny, 0.5), { x: 0, y: 2e-8 })).not.toBe(0)
     expect(pathArea(offsetPath(tiny, 0.5))).toBeCloseTo(Math.PI / 4, 2)
@@ -156,7 +168,7 @@ describe("simplifyPath", () => {
 })
 
 describe("offsetPath at a coarse tolerance", () => {
-  it.fails("keeps a torso outline when it grows it at a coarse tolerance", () => {
+  it("keeps a torso outline when it grows it at a coarse tolerance", () => {
     const torso =
       "M0.27594 -4.93835L0.24323 -4.81415L0.26131 -4.60262L0.19694 -4.30063L0.20384 -4.15713L0.19214 -3.61592L0.31394 -3.08127L-0.32941 -3.06196L-0.25369 -3.5885L-0.29841 -4.11091L-0.30005 -4.28709L-0.37018 -4.57147C-0.39114 -4.69192 -0.35357 -4.76687 -0.44874 -4.85212C-0.26222 -4.88685 -0.2319 -5.06352 -0.10833 -5.08514C0.04694 -5.1123 0.12602 -4.93828 0.27594 -4.93835Z"
     expect(offsetPath(torso, 0.09, { tolerance: 0.012 })).not.toBe("")
