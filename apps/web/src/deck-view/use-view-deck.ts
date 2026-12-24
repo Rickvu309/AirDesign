@@ -1,4 +1,7 @@
+import { deckTexts, slidesOf } from "@airdesign/doom"
+import { dictionariesFor } from "@airdesign/fonts"
 import type { DoomRemote, DoomView, openDoomView } from "@airdesign/live"
+import { warmDoomFonts } from "@airdesign/render"
 import { useEffect, useState } from "react"
 
 export type ViewOpening<Deck extends DoomView = DoomView> =
@@ -13,6 +16,15 @@ export type OpenDeck<Deck extends DoomView> = (
   id: string,
 ) => Promise<Refused | { readonly ok: true; readonly deck: Deck }>
 
+const dictionaryWait = 1_000
+
+async function readDictionaries(deck: DoomView): Promise<void> {
+  const view = deck.view()
+  if (dictionariesFor([...deckTexts(view)].join(" ")).length === 0) return
+  const slides = slidesOf(view).map((slide) => slide.id)
+  await warmDoomFonts(document, view, slides, dictionaryWait).catch(() => undefined)
+}
+
 export function useViewDeck<Deck extends DoomView>(
   id: string,
   remote: DoomRemote,
@@ -25,7 +37,7 @@ export function useViewDeck<Deck extends DoomView>(
     const stop = new AbortController()
     const following = closed === undefined ? stop.signal : AbortSignal.any([stop.signal, closed])
     void open(remote, id).then(
-      (opened) => {
+      async (opened) => {
         if (following.aborted) return
         if (!opened.ok) {
           if (opened.refusal === "newer") newer?.()
@@ -34,6 +46,8 @@ export function useViewDeck<Deck extends DoomView>(
           else setOpening({ status: opened.refusal === "session" ? "signed-out" : "unavailable" })
           return
         }
+        await readDictionaries(opened.deck)
+        if (following.aborted) return
         void opened.deck.follow(following).then((followed) => {
           if (stop.signal.aborted) return
           if (followed === "gone") setOpening({ status: "missing" })

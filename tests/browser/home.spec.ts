@@ -64,6 +64,7 @@ test("a new deck opens as a doom deck, and the home lists it with its name and a
   await expect(page.locator("[data-slide-box]")).toContainText("Quarterly review")
   expect(faults).toEqual([])
   expect(fontEngineRequests.some((path) => /\/icu-breaks-.*\.wasm$/.test(path))).toBe(true)
+  expect(fontEngineRequests.filter((path) => /\/icu-(?!breaks-)/.test(path))).toEqual([])
 })
 
 test("a doom deck moves to the Trash and comes back from the home, and its thumbnail paints from the copy on the device", async ({

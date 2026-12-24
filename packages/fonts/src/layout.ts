@@ -1,7 +1,7 @@
 import bidiFactory from "bidi-js"
 import * as hb from "harfbuzzjs/lazy"
 import { createAsciiShaper } from "./ascii-shape.js"
-import { loadBreaker } from "./icu-breaks.js"
+import { type Breaker, loadBreaker, localDictionaries, readDictionary } from "./icu-breaks.js"
 import {
   type FontLayoutEngine,
   type LayoutFace,
@@ -11,6 +11,7 @@ import {
 } from "./layout-contract.js"
 import { LayoutFaces } from "./layout-faces.js"
 import { flowWith } from "./layout-flow.js"
+import type { DictionaryScript } from "./script-fonts.js"
 
 type Run = LayoutParagraph["runs"][number]
 type Item = {
@@ -33,7 +34,13 @@ const emojiPresentation = 4
 const extendedPictographic = 8
 const printableAscii = /^[ -~]*$/u
 const bidi = bidiFactory()
-let engine: Promise<FontLayoutEngine> | undefined
+type Loading = {
+  readonly engine: Promise<FontLayoutEngine>
+  readonly breaker: Promise<Breaker>
+  readonly dictionaries: Map<DictionaryScript, Promise<void>>
+}
+
+let loading: Loading | undefined
 
 function firstAfter(offsets: readonly number[], at: number): number {
   let low = 0
@@ -121,15 +128,39 @@ function visualOrder<Item extends { readonly level: number }>(items: readonly It
   return order
 }
 
-export function createFontLayout(): Promise<FontLayoutEngine> {
-  return (engine ??= initializeLayout().catch((error: unknown) => {
-    engine = undefined
+function startLayout(): Loading {
+  const breaker = loadBreaker()
+  const engine = initializeLayout(breaker).catch((error: unknown) => {
+    loading = undefined
     throw error
-  }))
+  })
+  return { engine, breaker, dictionaries: new Map() }
 }
 
-async function initializeLayout(): Promise<FontLayoutEngine> {
-  const [, breaker] = await Promise.all([hb.initialize(), loadBreaker()])
+function addDictionary({ breaker, dictionaries }: Loading, script: DictionaryScript): Promise<void> {
+  let adding = dictionaries.get(script)
+  if (adding === undefined) {
+    adding = Promise.all([breaker, readDictionary(script)])
+      .then(([breaks, dictionary]) => breaks.addDictionary(script, dictionary))
+      .catch((error: unknown) => {
+        dictionaries.delete(script)
+        throw error
+      })
+    dictionaries.set(script, adding)
+  }
+  return adding
+}
+
+export async function createFontLayout(
+  scripts: readonly DictionaryScript[] = localDictionaries,
+): Promise<FontLayoutEngine> {
+  const current = (loading ??= startLayout())
+  const [engine] = await Promise.all([current.engine, ...scripts.map((script) => addDictionary(current, script))])
+  return engine
+}
+
+async function initializeLayout(loadingBreaker: Promise<Breaker>): Promise<FontLayoutEngine> {
+  const [, breaker] = await Promise.all([hb.initialize(), loadingBreaker])
   if (hb.versionString() !== fontLayoutRevision.harfBuzz) throw new Error("HarfBuzz revision changed")
   const faces = new LayoutFaces(faceBudget, pinnedFaceCap)
   const buffer = new hb.Buffer()

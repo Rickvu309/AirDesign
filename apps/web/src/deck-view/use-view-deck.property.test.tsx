@@ -1,7 +1,17 @@
+import { doomFromTree, emptyDoom, slidesOf, textFromMarkdown } from "@airdesign/doom"
+import { testTheme } from "@airdesign/doom/testing"
 import type { DoomRemote, DoomView } from "@airdesign/live"
 import { act } from "react"
 import { afterAll, expect, it, vi } from "vitest"
 import type { OpenDeck, ViewOpening } from "./use-view-deck"
+
+const warm = vi.hoisted(() => ({ asked: [] as unknown[][], done: () => {} }))
+vi.mock("@airdesign/render", () => ({
+  warmDoomFonts: (...asked: unknown[]) => {
+    warm.asked.push(asked)
+    return new Promise<void>((resolve) => (warm.done = resolve))
+  },
+}))
 
 const module = "jsdom"
 const { JSDOM } = await import(module)
@@ -72,6 +82,7 @@ it.each(answers.map((answer) => [JSON.stringify(answer), answer] as const))(
   "never leaves a deck view loading, whatever the open answers: %s",
   async (_, answer) => {
     const deck = {
+      view: () => emptyDoom,
       follow: (signal: AbortSignal) =>
         answer.kind === "opened" && answer.followed !== "never"
           ? Promise.resolve(answer.followed)
@@ -97,3 +108,47 @@ it.each(answers.map((answer) => [JSON.stringify(answer), answer] as const))(
     await act(async () => root.unmount())
   },
 )
+
+const deckSaying = (words: string) =>
+  doomFromTree({
+    theme: testTheme,
+    slides: [
+      {
+        children: [
+          {
+            type: "shape",
+            name: "title",
+            props: {
+              box: { x: 0, y: 0, w: 600, h: 100, rotation: 0, flipH: false, flipV: false },
+              text: textFromMarkdown(words, "body"),
+            },
+          },
+        ],
+      },
+    ],
+  }).doom
+
+it.each([
+  ["Revenue", 0],
+  ["กำไรเพิ่มขึ้น", 1],
+])("a deck view that says %s waits for %i dictionary reads before it shows", async (words, reads) => {
+  warm.asked = []
+  const view = deckSaying(words)
+  const deck = { view: () => view, follow: () => new Promise(() => {}) } as unknown as DoomView
+  const open: OpenDeck<DoomView> = async () => ({ ok: true, deck })
+  let status: ViewOpening["status"] | undefined
+  function Probe() {
+    status = useViewDeck("deck", remote, open).status
+    return null
+  }
+  const root = createRoot(window.document.createElement("div"))
+  await act(async () => root.render(<Probe />))
+  await settle()
+  expect(warm.asked).toHaveLength(reads)
+  expect(status).toBe(reads === 0 ? "ready" : "loading")
+  for (const asked of warm.asked)
+    expect(asked).toEqual([window.document, view, slidesOf(view).map(({ id }) => id), 1_000])
+  await act(async () => warm.done())
+  expect(status).toBe("ready")
+  await act(async () => root.unmount())
+})

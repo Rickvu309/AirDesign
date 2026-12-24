@@ -354,7 +354,7 @@
       ]
     },
     {
-      "name": "ICU line and word breaking, compiled into packages/fonts/wasm/icu-breaks.wasm",
+      "name": "ICU line and word breaking, compiled into packages/fonts/wasm/icu-*.wasm",
       "licence": "Unicode-3.0",
       "files": ["packages/fonts/licenses/ICU.txt"]
     },

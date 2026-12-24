@@ -5,7 +5,8 @@ import { kindIcons } from "./kind-paint.js"
 import { type AssetUrl, PaintLayers } from "./node-fills.js"
 import { MaskedChildren } from "./mask-layers.js"
 import { NodeArt, holds, type NodeHost } from "./node-art.js"
-import { deckLocale, hasPendingText, useDoomMeasure } from "./doom-layout.js"
+import { deckLocale } from "./deck-locale.js"
+import { hasPendingText, useDoomMeasure } from "./doom-layout.js"
 
 type Resolved = doom.Resolved
 

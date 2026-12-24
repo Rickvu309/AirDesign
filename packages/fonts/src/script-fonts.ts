@@ -8,6 +8,18 @@ const families = [
   [/\p{Script=Devanagari}/u, "Noto Sans Devanagari"],
 ] as const
 
+export type DictionaryScript = "burmese" | "khmer" | "lao" | "thai"
+
+const dictionaries: readonly (readonly [RegExp, DictionaryScript])[] = [
+  [/\p{Script=Myanmar}/u, "burmese"],
+  [/\p{Script=Khmer}/u, "khmer"],
+  [/\p{Script=Lao}/u, "lao"],
+  [/\p{Script=Thai}/u, "thai"],
+]
+
+export const dictionariesFor = (text: string): readonly DictionaryScript[] =>
+  dictionaries.flatMap(([pattern, script]) => (pattern.test(text) ? [script] : []))
+
 const japanese = /[\p{Script=Hiragana}\p{Script=Katakana}]/u
 const bopomofo = /\p{Script=Bopomofo}/u
 const han = /[\p{Script=Han}\p{Script_Extensions=Han}\p{Script_Extensions=Katakana}]/u

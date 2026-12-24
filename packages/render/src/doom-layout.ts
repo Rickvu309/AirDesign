@@ -1,14 +1,15 @@
 import * as doom from "@airdesign/doom"
 import {
+  dictionariesFor,
   exactFace,
   fallbackFont,
   fontCatalogLoaded,
   fontRevision,
   loadFontCatalog,
   loadFontLayout,
-  hanLanguage,
   layoutRequests,
   servedLayout,
+  type DictionaryScript,
   type LayoutRequest,
   pickServedFace,
   pinnedOpticalSize,
@@ -17,6 +18,7 @@ import {
   type LayoutFace,
 } from "@airdesign/fonts"
 import { useEffect, useMemo, useSyncExternalStore } from "react"
+import { deckLocale } from "./deck-locale.js"
 import {
   beforeFontDeadline,
   fontsFor,
@@ -31,7 +33,8 @@ type PaintFace = NonNullable<doom.ResolvedRun["face"]>
 type Prepared = { readonly face: LayoutFace; readonly paint: PaintFace }
 type Input = Parameters<doom.MeasureLayout>[0]
 
-const keyOf = ({ family, weight, italic }: Request) => `${family}|${String(weight)}|${String(italic)}`
+const keyOf = (request: Request | DictionaryScript) =>
+  typeof request === "string" ? request : `${request.family}|${String(request.weight)}|${String(request.italic)}`
 
 const withoutFonts = doom.measureWith({})
 
@@ -66,7 +69,7 @@ function paragraphLayout(
 }
 
 type Entry = {
-  readonly request: Request
+  readonly request: Request | DictionaryScript
   readonly users: Map<number, number>
   url?: string
   unpin?: () => void
@@ -122,7 +125,7 @@ class BrowserLayout {
     )
   }
 
-  entry(request: Request): Entry {
+  entry(request: Request | DictionaryScript): Entry {
     const key = keyOf(request)
     let entry = this.entries.get(key)
     if (entry === undefined) {
@@ -142,13 +145,9 @@ class BrowserLayout {
   current = (): number => this.version
 
   pendingNames(): readonly string[] {
-    return [
-      ...new Set(
-        [...this.entries.values()].flatMap((entry) =>
-          entry.users.size > 0 && this.ready(entry) === undefined ? [entry.request.family.toLowerCase()] : [],
-        ),
-      ),
-    ]
+    const late = [...this.entries.values()].filter((entry) => entry.users.size > 0 && this.ready(entry) === undefined)
+    const names = late.flatMap(({ request }) => (typeof request === "string" ? [] : [request.family.toLowerCase()]))
+    return [...new Set(names)]
   }
 
   ready(entry: Entry): Prepared | null | undefined {
@@ -186,18 +185,19 @@ class BrowserLayout {
     let cached = this.measures.get(locale)
     if (cached === undefined) {
       const dependencies = new WeakMap<doom.Text, Set<Entry>>()
-      const get = (request: Request) => {
+      const get = (request: Request | DictionaryScript) => {
         const entry = this.entry(request)
         this.collecting?.add(entry)
         return this.ready(entry)
       }
       const measure = doom.measureWithLayout((input) => {
-        if (this.engine !== undefined) return paragraphLayout(this.engine, input, input.locale ?? locale, get)
-        if (!fontCatalogLoaded()) {
-          this.awaitCatalog()
-          return undefined
+        const unread = dictionariesFor(input.text).filter((script) => get(script) === undefined)
+        if (this.engine !== undefined) {
+          const laid = paragraphLayout(this.engine, input, input.locale ?? locale, get)
+          return laid === undefined || unread.length === 0 ? laid : { ...laid, pending: true }
         }
-        for (const request of layoutRequests(input.runs)) get(request)
+        if (fontCatalogLoaded()) layoutRequests(input.runs).forEach(get)
+        else this.awaitCatalog()
         return undefined
       })
       cached = { measure, dependencies }
@@ -229,6 +229,10 @@ class BrowserLayout {
   }
 
   private async prepare(entry: Entry): Promise<Prepared | null> {
+    if (typeof entry.request === "string") {
+      this.engine = await loadFontLayout([entry.request])
+      return null
+    }
     const { family, italic, weight } = entry.request
     let early: Promise<Uint8Array<ArrayBuffer>> | undefined
     const picked = this.loader.files(family).then((files) => {
@@ -261,7 +265,7 @@ class BrowserLayout {
   }
 
   fallBack(entry: Entry): void {
-    if (this.ready(entry) !== undefined || entry.failed === "capacity") return
+    if (typeof entry.request === "string" || this.ready(entry) !== undefined || entry.failed === "capacity") return
     entry.value = null
     entry.fellBack = true
     delete entry.failed
@@ -399,53 +403,6 @@ function layoutFor(doc: Document): BrowserLayout | undefined {
   return layout
 }
 
-const locales = new WeakMap<doom.Doom, string>()
-let latest: { readonly value: doom.Doom; readonly locale: string } | undefined
-
-function sameTexts(before: doom.Doom, after: doom.Doom): boolean {
-  if (doom.deckOf(before).language !== doom.deckOf(after).language) return false
-  if (before.nodes.size !== after.nodes.size) return false
-  for (const [id, node] of after.nodes) {
-    const was = before.nodes.get(id)
-    if (was === node) continue
-    if (was === undefined || doom.propOf(was, "text") !== doom.propOf(node, "text")) return false
-    if (doom.parentOf(was) !== doom.parentOf(node)) return false
-  }
-  return true
-}
-
-type LocaleSource = { readonly before: doom.Doom; readonly writes: readonly doom.Write[] }
-
-function keepsLocale(value: doom.Doom, { before, writes }: LocaleSource): boolean {
-  if (doom.deckNode(before) !== doom.deckNode(value)) return false
-  return writes.every(
-    ({ node, prop }) =>
-      (prop !== "text" && prop !== "parent") ||
-      (prop === "text" && layerLanguage(before, node) === layerLanguage(value, node)),
-  )
-}
-
-export function deckLocale(value: doom.Doom, from?: LocaleSource): string {
-  const known = locales.get(value)
-  if (known !== undefined) return known
-  let locale: string
-  if (from !== undefined && keepsLocale(value, from)) {
-    locale = deckLocale(from.before)
-  } else if (latest !== undefined && sameTexts(latest.value, value)) {
-    locale = latest.locale
-  } else {
-    const language = doom.deckOf(value).language
-    locale = language === undefined || language === "und" ? hanLanguage(doom.deckTexts(value)) : language
-  }
-  locales.set(value, locale)
-  latest = { value, locale }
-  return locale
-}
-
-function layerLanguage(value: doom.Doom, layer: doom.NodeId): string {
-  return hanLanguage([doom.propOf(value.nodes.get(layer), "text")?.chars ?? ""])
-}
-
 const noSubscription = () => () => {}
 const zero = () => 0
 
@@ -484,7 +441,8 @@ export async function warmDoomFonts(
     for (const node of doom.descendantsOf(value, slide)) {
       const text = doom.propOf(node, "text")
       if (text !== undefined)
-        for (const request of layoutRequests(doom.textLooks(text, theme))) wanted.add(layout.entry(request))
+        for (const request of [...layoutRequests(doom.textLooks(text, theme)), ...dictionariesFor(text.chars)])
+          wanted.add(layout.entry(request))
     }
   const waiting = [...wanted].filter((entry) => layout.ready(entry) === undefined)
   for (const entry of waiting) layout.retain(entry, 1)

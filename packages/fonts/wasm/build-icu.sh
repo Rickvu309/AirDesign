@@ -54,5 +54,6 @@ em++ "$output/icu-breaks.cpp" icu-data.cpp "$scratch/wasm/lib/libicuuc.a" \
   -I "$source/icu4c/source/common" -DU_STATIC_IMPLEMENTATION -Oz -fno-exceptions --no-entry \
   -sSTANDALONE_WASM -sFILESYSTEM=0 -sALLOW_MEMORY_GROWTH=1 \
   -sINITIAL_HEAP=2097152 -sSTACK_SIZE=262144 -sMAXIMUM_MEMORY=33554432 \
-  -sEXPORTED_FUNCTIONS=_malloc,_free,_ad_init,_ad_breaks,_ad_script,_ad_properties -o "$output/icu-breaks.wasm"
-chmod 644 "$output/icu-breaks.wasm"
+  -sEXPORTED_FUNCTIONS=_malloc,_free,_ad_init,_ad_breaks,_ad_script,_ad_properties -o "$scratch/icu-breaks.wasm"
+node "$output/split-dictionaries.mjs" "$scratch/icu-breaks.wasm"
+chmod 644 "$output"/icu-*.wasm

@@ -20,12 +20,14 @@ export type { FontLayout } from "./layout-contract.js"
 
 export type { FontLayoutEngine, LayoutFace } from "./layout-contract.js"
 
-export const loadFontLayout = async (): Promise<import("./layout-contract.js").FontLayoutEngine> => {
+export const loadFontLayout = async (
+  scripts?: readonly import("./script-fonts.js").DictionaryScript[],
+): Promise<import("./layout-contract.js").FontLayoutEngine> => {
   const [layout] = await Promise.all([import("./layout.js"), loadFontCatalog()])
-  return layout.createFontLayout()
+  return layout.createFontLayout(scripts)
 }
 
 export { exactFace, exactFamily, pickServedFace, weightRange } from "./served-face.js"
 export { createLayoutProbe, type LayoutComparison } from "./layout-probe.js"
-export { hanLanguage } from "./script-fonts.js"
+export { dictionariesFor, hanLanguage, type DictionaryScript } from "./script-fonts.js"
 export { layoutRequests, servedLayout, type LayoutRequest } from "./served-layout.js"
