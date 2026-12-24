@@ -2,7 +2,7 @@ import { type DeckDefinitions, type DefinitionWriteKey, definitionLimits, readDe
 import { type DeckValues, type ValueWriteKey, readDeckValues } from "./deck-values.js"
 import { type Hand, type HandWriteKey, readHand } from "./hand-marks.js"
 import { readLanguage } from "./language.js"
-import { limits } from "./limits.js"
+import { type Product, limits, products } from "./limits.js"
 import { type OrderKey, readOrderKey } from "./order-key.js"
 import { type Geometry, readGeometry } from "./geometry.js"
 import { type NodeId, readNodeId } from "./ids.js"
@@ -58,9 +58,6 @@ import { bindable } from "./variables.js"
 
 export const nodeTypes = ["deck", "slideRow", "slide", "frame", "shape"] as const
 export type NodeType = (typeof nodeTypes)[number]
-
-export const products = ["deck", "page"] as const
-export type Product = (typeof products)[number]
 
 export type Origin = {
   readonly block: string

@@ -2,7 +2,7 @@ import { childrenOf, deckNode } from "./doom-walk.js"
 import type { NodeId } from "./ids.js"
 import type { Doom } from "./doom.js"
 import type { DeckValues } from "./deck-values.js"
-import type { Product } from "./props.js"
+import type { Product } from "./limits.js"
 import type { Theme } from "./theme.js"
 
 export type DeckLook = {
