@@ -96,6 +96,9 @@ same(
   readFileSync(path.join(folder, "test-results/packs.md"), "utf8").includes('["kit"]'),
   true,
 )
+rmSync(path.join(folder, "test-results/packs.md"))
+mkdirSync(path.join(folder, "test-results/packs.md"))
+same("a page that cannot be built fails", (await checkPacks(folder)).status, 1)
 rmSync(folder, { recursive: true, force: true })
 
 console.log("packs-check tests passed")

@@ -3,3 +3,8 @@ metadata:
 public: []
 max_public_names: 0
 max_lines: 0
+layout:
+  - glossary.md
+  - hosts.md
+  - images/**
+  - pack.yml
