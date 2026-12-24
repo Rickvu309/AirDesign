@@ -22,7 +22,7 @@ function DialogOverlay({
   className,
   variant = "default",
   ...props
-}: DialogPrimitive.Backdrop.Props & { variant?: "default" | "dimmed" | "sheet" }) {
+}: DialogPrimitive.Backdrop.Props & { variant?: "default" | "dimmed" | "sheet" | "still" }) {
   return (
     <DialogPrimitive.Backdrop
       data-slot="dialog-overlay"
@@ -32,7 +32,9 @@ function DialogOverlay({
           ? "bg-black/25 motion-reduce:transition-none"
           : variant === "sheet"
             ? "bg-black/28"
-            : "bg-black/10",
+            : variant === "still"
+              ? "bg-black/10 transition-none data-starting-style:opacity-100 data-ending-style:opacity-100"
+              : "bg-black/10",
         className,
       )}
       {...props}
@@ -44,7 +46,7 @@ function DialogPopup({
   className,
   variant = "default",
   ...props
-}: DialogPrimitive.Popup.Props & { variant?: "default" | "form" | "sheet" }) {
+}: DialogPrimitive.Popup.Props & { variant?: "default" | "form" | "sheet" | "jump" }) {
   return (
     <DialogPrimitive.Popup
       data-slot="dialog-popup"
@@ -54,6 +56,8 @@ function DialogPopup({
           "fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] w-100 max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-auto rounded-2xl bg-background p-6 text-foreground shadow-[var(--shadow-confirmation)] outline-none motion-reduce:transition-none",
         variant === "sheet" &&
           "fixed top-1/2 left-1/2 z-50 w-124 max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-transparent bg-white shadow-[var(--shadow-sheet)] outline-none",
+        variant === "jump" &&
+          "fixed top-[12dvh] left-1/2 z-50 flex max-h-[min(42rem,76dvh)] w-140 max-w-[calc(100%-2rem)] -translate-x-1/2 flex-col overflow-hidden rounded-2xl bg-background text-foreground shadow-[var(--shadow-confirmation)] outline-none transition-none data-starting-style:scale-100 data-starting-style:opacity-100 data-ending-style:opacity-100 max-md:top-4 max-md:max-h-[55dvh]",
         className,
       )}
       {...props}

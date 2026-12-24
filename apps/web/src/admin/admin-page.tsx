@@ -1,5 +1,5 @@
 import type { AdminFeedback } from "@airdesign/catalog"
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import { useEffect, useReducer, useRef, useState, type ReactNode } from "react"
 import { useAccountProfile } from "@/account/account-profile"
 import {
   useAgentUse,
@@ -34,6 +34,7 @@ export function AdminPage({
 }) {
   const [hideTeam, setHideTeam] = useState(true)
   const [days, setDays] = useState(() => readAdminPeriod(window.location.search))
+  const [, readAddress] = useReducer((reads: number) => reads + 1, 0)
   const viewer = useAccountProfile()?.name ?? null
   const route = adminRoute(path)
   const email = route?.view === "person" ? route.email : null
@@ -66,8 +67,12 @@ export function AdminPage({
   }, [periodAddress])
   const follow = (next: string) => {
     if (route?.view !== "person") keepTrail([])
-    navigate(next)
-    if (next === path && periodAddress !== null) window.history.replaceState(null, "", periodAddress)
+    const [address = next, search] = next.split("?")
+    navigate(address)
+    if (search !== undefined) {
+      window.history.replaceState(null, "", next)
+      readAddress()
+    } else if (next === path && periodAddress !== null) window.history.replaceState(null, "", periodAddress)
   }
   const onStorage = route?.view === "storage"
   const storage = useAnswer(onStorage ? "storage" : null, () => load.storage(), true)
