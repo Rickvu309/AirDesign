@@ -6,17 +6,7 @@ import { randomUUID } from "node:crypto"
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http"
 import { limits } from "@airdesign/doom"
 
-import {
-  oauthRoutes,
-  mcpRoutes,
-  viewTools,
-  readBearer,
-  readRevokeRequest,
-  readAccountCookie,
-  readSessionCookie,
-  readTokenRequest,
-  type FormPairs,
-} from "@airdesign/catalog"
+import { mcpRoutes, viewTools, readBearer, readAccountCookie, readSessionCookie } from "@airdesign/catalog"
 import { accountMade, accountPeople, findAccess, openSmokeSession, smokeEmail } from "./account/account.js"
 import { filterForwardedHeaders } from "./platform/forward-secret.js"
 import { type AgentKey, agentKey, airaName } from "./oauth/agent-key.js"
@@ -33,11 +23,10 @@ import { adminAgent } from "./admin/admin-credits.js"
 import { openAdminDesk, type AdminDesk } from "./admin/admin-data.js"
 import { parsedJson } from "./parsed-json.js"
 import { airaUsageRoute } from "./aira/aira-usage-route.js"
-import { readRegistration, registerClient } from "./oauth/clients.js"
-import { sourceOf } from "./account/sign-in-source.js"
 import { drawingBudget, newcomer } from "./platform/svg-draw.js"
 import { ClientDocuments } from "./oauth/cimd.js"
 import { oauthConsentRoutes } from "./oauth-consent-routes.js"
+import { oauthTokenRoutes } from "./oauth-token-routes.js"
 import { agentHost } from "./doom/agent-host.js"
 import { DeckCache } from "./doom/deck-cache.js"
 import { DeckScreenshots } from "./doom/deck-screenshots.js"
@@ -70,7 +59,7 @@ import { metadataRoutes } from "./metadata-routes.js"
 import { answeredAtMcpDoor, listensForChanges } from "./mcp-door.js"
 import { bodyOnce } from "./request-body.js"
 import { jsonTyped, keepSessionFor, ownPage, sentJson, type RouteCaller } from "./own-page.js"
-import { bearerPrincipal, revokeToken, tokenAnswer } from "./oauth/tokens.js"
+import { bearerPrincipal } from "./oauth/tokens.js"
 import { refusalOf, type ReportCrash, type Track } from "./signals/signals.js"
 import type { Work } from "./signals/thread-watch.js"
 import { exportRoute } from "./deck-export-route.js"
@@ -144,23 +133,6 @@ async function jsonBody(visit: Visit): Promise<{ readonly raw: unknown } | undef
     return undefined
   }
   return { raw: parsedJson(body) }
-}
-
-async function readJson<Read extends Reader>(visit: Visit, read: Read): Promise<ReturnType<Read> | undefined> {
-  const json = await jsonBody(visit)
-  return json === undefined ? undefined : (read(json.raw) as ReturnType<Read>)
-}
-
-async function readForm<Parsed>(
-  visit: Visit,
-  read: (contentType: unknown, pairs: FormPairs) => Parsed,
-): Promise<Parsed | undefined> {
-  const body = await visit.body()
-  if (body === undefined) {
-    answerSize(visit.res)
-    return undefined
-  }
-  return read(visit.req.headers["content-type"], new URLSearchParams(body.toString("utf8")))
 }
 
 async function signedIn({ options, req, res, body }: Visit): Promise<string | undefined> {
@@ -262,39 +234,6 @@ async function smokeRoute({ options, req, res, body }: Visit): Promise<void> {
   }
   const session = await openSmokeSession(options.session, smokeEmail)
   sendJson(res, 200, { ok: true }, await signedInCookies(options.session, options.cookieDomain, session))
-}
-
-async function registerRoute(visit: Visit): Promise<void> {
-  const parsed = await readJson(visit, readRegistration)
-  if (parsed === undefined) return
-  if (!parsed.ok) {
-    sendJson(visit.res, 400, { error: parsed.refusal })
-    return
-  }
-  const answer = await registerClient(visit.options.session, parsed, sourceOf(visit.req, visit.options.forwardSecret))
-  sendJson(visit.res, answer.status, answer.body)
-}
-
-async function tokenRoute(visit: Visit): Promise<void> {
-  const { options, now, res } = visit
-  res.setHeader("cache-control", "no-store")
-  const parsed = await readForm(visit, (type, pairs) => readTokenRequest(type, pairs, visit.req.headers.authorization))
-  if (parsed === undefined) return
-  if (!parsed.ok) {
-    sendJson(res, 400, { error: parsed.refusal })
-    return
-  }
-  const answer = await tokenAnswer({ db: options.session, own: options.resource, now: now() }, parsed)
-  sendJson(res, answer.status, answer.body)
-}
-
-async function revokeRoute(visit: Visit): Promise<void> {
-  const { options, res } = visit
-  res.setHeader("cache-control", "no-store")
-  const parsed = await readForm(visit, readRevokeRequest)
-  if (parsed === undefined) return
-  const answer = await revokeToken(options.session, parsed.ok ? parsed.token : undefined)
-  sendJson(res, answer.status, answer.body)
 }
 
 const originsOf = (options: ApiOptions) => ({ app: options.publicOrigin, site: options.siteOrigin })
@@ -404,10 +343,8 @@ export const routes: readonly Route[] = [
   feedbackHttp(http),
   ...creditsRouteList(http),
   ...adminRouteList(http),
-  { method: "POST", caller: "oauth-client", path: oauthRoutes.register.path, serve: registerRoute },
   ...oauthConsentRoutes(http),
-  { method: "POST", caller: "oauth-client", path: oauthRoutes.token.path, serve: tokenRoute, cap: limits.form },
-  { method: "POST", caller: "oauth-client", path: oauthRoutes.revoke.path, serve: revokeRoute, cap: limits.form },
+  ...oauthTokenRoutes,
   ...signInRouteList(jsonBody),
   ...waitlistRouteList({ ownPage, jsonBody, sentJson, sendJson }),
   exportRoute(http),

@@ -1,37 +1,13 @@
 import { hostedAccountLimits, type AccountLimits } from "./account-limits.js"
 import type { R2Settings } from "./r2-original-store.js"
 import { hostedInviteMails, type InviteMails } from "./mail-limit.js"
-import { settings, type Setting, type SettingName } from "./settings-table.js"
+import { type PhotoSettings, readPhoto } from "./photo-settings.js"
+import { type Environment, refusal, type StartRefusal, together, urlOf, value } from "./setting-read.js"
+import type { SettingName } from "./settings-table.js"
 
-type Environment = Readonly<Record<string, string | undefined>>
-
-export type StartRefusal = { readonly refusal: string }
-
-function described(name: SettingName): Setting {
-  const found: Setting | undefined = settings.find((each) => each.name === name)
-  if (found === undefined) throw new Error(name)
-  return found
-}
-
-function refusal(name: SettingName, problem: string, fix?: string): StartRefusal {
-  const { shape, example } = described(name)
-  return { refusal: `${name} ${problem}: ${fix ?? `set it to ${shape}, such as ${example}`}.` }
-}
-
-function value(env: Environment, name: SettingName): string | undefined {
-  const text = env[name]
-  return text === undefined || text.length === 0 ? undefined : text
-}
+export type { StartRefusal }
 
 const localHosts = ["localhost", "127.0.0.1", "[::1]"]
-
-function urlOf(text: string): URL | undefined {
-  try {
-    return new URL(text)
-  } catch {
-    return undefined
-  }
-}
 
 export function isLocalHost(host: string): boolean {
   return localHosts.includes(host.toLowerCase())
@@ -121,8 +97,6 @@ type StartSettings = {
   readonly admin: AdminSettings | undefined
 }
 
-type PhotoSettings = { readonly url: string; readonly secret: string }
-
 export type AdminSettings = {
   readonly emails: readonly string[]
   readonly sentry: { readonly token: string; readonly org: string; readonly projects: readonly string[] } | undefined
@@ -130,20 +104,6 @@ export type AdminSettings = {
   readonly github: { readonly repo: string; readonly token: string | undefined } | undefined
   readonly intercom: { readonly token: string } | undefined
   readonly linear: string | undefined
-}
-
-function together<const Names extends readonly SettingName[]>(
-  env: Environment,
-  names: Names,
-): { readonly values: { readonly [K in keyof Names]: string } } | StartRefusal | undefined {
-  const values = names.map((name) => value(env, name))
-  if (values.every((each) => each === undefined)) return undefined
-  const missing = names.find((name) => value(env, name) === undefined)
-  if (missing !== undefined) {
-    const given = names.filter((name) => value(env, name) !== undefined)
-    return refusal(missing, `is missing while ${given.join(" and ")} is set`)
-  }
-  return { values: values as { readonly [K in keyof Names]: string } }
 }
 
 function onOff(env: Environment, name: SettingName, fallback: boolean): boolean | StartRefusal {
@@ -238,15 +198,6 @@ function readMail(env: Environment): MailSettings | StartRefusal {
   if (url === undefined || !["smtp:", "smtps:"].includes(url.protocol) || url.hostname.length === 0)
     return refusal("SMTP_URL", "is not an SMTP address")
   return { kind: "smtp", url: smtp.values[0], from: smtp.values[1] }
-}
-
-function readPhoto(env: Environment): PhotoSettings | StartRefusal | undefined {
-  const photo = together(env, ["PHOTO_URL", "PHOTO_SECRET"] as const)
-  if (photo === undefined || "refusal" in photo) return photo
-  const [url, secret] = photo.values
-  const protocol = urlOf(url)?.protocol
-  if (protocol !== "http:" && protocol !== "https:") return refusal("PHOTO_URL", "is not an http or https address")
-  return { url, secret }
 }
 
 function readR2(env: Environment): R2Settings | StartRefusal | undefined {

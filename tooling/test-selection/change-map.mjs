@@ -44,7 +44,7 @@ const selfHostWalks = [
   /^compose\.yaml$/,
   /^apps\/api\/package\.json$/,
   /^apps\/api\/src\/(?:front|self-host|self-host-lines|sign-in-link|start-api)\.ts$/,
-  /^apps\/api\/src\/platform\/(?:self-host-environment|settings-table|start-settings|provision|font-source)\.ts$/,
+  /^apps\/api\/src\/platform\/(?:self-host-environment|settings-table|setting-read|photo-settings|start-settings|provision|font-source)\.ts$/,
   /^apps\/api\/fonts\//,
   /^tests\/self-host\//,
   /^README\.md$/,
