@@ -76,3 +76,10 @@ export const productNotes = {
     "It is a page. Unless your instructions already hold it, read `new-page` with airdesign_read_skill before you design: it brings every guide a page needs.",
   ],
 } as const satisfies Readonly<Record<Product, readonly string[]>>
+
+export const openFileNotes = {
+  deck: [],
+  page: [
+    "This is the guide for a deck, and the file open in AirDesign is a page. If the person means that page, read `new-page` instead, and put `page/` before the name of any other guide a page has.",
+  ],
+} as const satisfies Readonly<Record<Product, readonly string[]>>

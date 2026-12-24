@@ -1,8 +1,9 @@
-import { type Product, products } from "@airdesign/doom"
+import { deckProduct, type Product, products } from "@airdesign/doom"
 import { guide, guides, offeredStyles, quote, styleText } from "@airdesign/taste"
 
 import { answered, refused, type Answer } from "./answer.js"
-import { adminGuide, carriedGuides, carriedNote, carriedPages } from "./instructions.js"
+import type { DeckHost } from "./deck-host.js"
+import { adminGuide, carriedGuides, carriedNote, carriedPages, openFileNotes } from "./instructions.js"
 import { offeredStyle, retiredNote } from "./style-choice.js"
 
 function readOptionalName(
@@ -81,6 +82,21 @@ export function readSkillTool(raw: unknown, guided: boolean, admin = false): Ans
     })
   }
   return answered(`Skill ${found.name}.`, { ok: true, name: found.name, text: found.markdown })
+}
+
+export async function readSkillBeside(raw: unknown, host: DeckHost): Promise<Answer> {
+  const answer = readSkillTool(raw, false, host.admin !== undefined)
+  const parsed = readOptionalName(raw, "")
+  const tab = host.openTab?.()
+  if (answer.fields.ok !== true || !parsed.ok || parsed.name === undefined || tab === undefined) return answer
+  const name = nameIn(parsed.name)
+  const [bare, read] = productIn(name)
+  const text = guide(name, read)?.markdown
+  const differs = products.some((product) => guide(name, product)?.markdown !== text)
+  const opened = bare === name && name !== adminGuide && differs ? await host.open(tab.deck) : undefined
+  const open = opened?.ok === true ? deckProduct(opened.fold) : read
+  if (open === read) return answer
+  return answered([answer.fields.note, ...openFileNotes[open]].join(" "), answer.fields)
 }
 
 export function getStyleTool(raw: unknown): Answer {

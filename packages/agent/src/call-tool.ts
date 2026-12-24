@@ -5,7 +5,7 @@ import { appStateTool } from "./app-state-tool.js"
 import { budgeted } from "./call-budget.js"
 import type { DeckHost } from "./deck-host.js"
 import { executeTool } from "./execute-tool.js"
-import { getStyleTool, readSkillTool } from "./skill-tools.js"
+import { getStyleTool, readSkillBeside, readSkillTool } from "./skill-tools.js"
 import { stopRunTool } from "./stop-tool.js"
 import { undoRunTool } from "./undo-tool.js"
 
@@ -52,7 +52,7 @@ async function toolCall(
       return told(result.ok, result)
     }
     case "read_skill":
-      return readSkillTool(raw, session.guided === true, host.admin !== undefined)
+      return session.guided === true ? readSkillTool(raw, true, host.admin !== undefined) : readSkillBeside(raw, host)
     case "get_style":
       return getStyleTool(raw)
     case "execute":
