@@ -1,4 +1,4 @@
-import type { DeckLook } from "../model/index.js"
+import type { DeckLook, Product } from "../model/index.js"
 import type { Intent } from "./intent-read.js"
 import type { LayerKind } from "../model/index.js"
 
@@ -13,7 +13,7 @@ export type SlideContent = (look: DeckLook) => {
 }
 
 export type StartRules = {
-  readonly deckName: string
+  readonly deckName: Readonly<Record<Product, string>>
   readonly title: Placeholder
   readonly subtitle: Placeholder
 }

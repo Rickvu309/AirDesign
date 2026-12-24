@@ -359,10 +359,12 @@ type Size = { readonly w: number; readonly h: number }
 
 async function resizeSurvives(fold: doom.Doom, there: Size, back: Size, { reads, base }: Bench): Promise<Check> {
   const { call, now } = opened(fold, reads)
-  for (const size of [there, back]) {
+  for (const { w, h } of [there, back]) {
+    const size = { w, h }
     const answer = await call("airdesign_execute", { script: `variables({ size: ${JSON.stringify(size)} })` })
     if (!answer.ok) return failed(`resize: refused ${String(answer.fields.refusal)}`)
-    if (!doom.sameValue(doom.deckOf(now()).size, size)) return failed("resize: the size did not change")
+    const landed = doom.deckOf(now()).size
+    if (landed.w !== w || landed.h !== h) return failed("resize: the size did not change")
     if (layersOf(now()) !== layersOf(fold)) return failed("resize: layers changed")
     const after = await held(`resize to ${String(size.w)}x${String(size.h)}`, call, base)
     if (!after.pass) return after

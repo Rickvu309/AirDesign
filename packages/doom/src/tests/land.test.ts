@@ -62,7 +62,7 @@ describe("land", () => {
   })
 
   it("names a deck that follows its first title in the same edit, and says which writes name it", () => {
-    const { doom, ids } = titled(starts.deckName)
+    const { doom, ids } = titled(starts.deckName.deck)
     const landing = land(doom, [{ node: ids.title!, prop: "text", value: words("Q3 board update") }], by)
     if (isRefusal(landing)) throw new Error(JSON.stringify(landing))
     expect(landing.named.map((write) => [write.prop, write.value])).toEqual([

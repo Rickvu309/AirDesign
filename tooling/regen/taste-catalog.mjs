@@ -14,7 +14,7 @@ const ownFile = new Map([
 export const partFolder = `${taste}/src/parts`
 export const partVariableFolder = `${taste}/files/variables/by-part`
 export const partList = `${partFolder}/list.ts`
-export const partVariables = `${taste}/src/variables/part-variables.ts`
+export const partVariables = `${taste}/src/variables/formats/part-variables.ts`
 export const blockNames = `${taste}/files/blocks/names.json`
 export const needs = ["compare", "explain", "plan", "prove", "show", "state"]
 export const blockList = (need) => `${taste}/src/catalog/by-need/${need}.ts`
@@ -212,7 +212,8 @@ export const catalog = (root) => {
       'import type { VariableLayer } from "@airdesign/doom"',
       "",
       ...variables.map(
-        ({ stem, ident }) => `import ${ident} from "../../files/variables/by-part/${stem}.json" with { type: "json" }`,
+        ({ stem, ident }) =>
+          `import ${ident} from "../../../files/variables/by-part/${stem}.json" with { type: "json" }`,
       ),
       "",
       record(

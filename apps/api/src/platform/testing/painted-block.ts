@@ -51,7 +51,7 @@ export function blockPainter(code: typeof ownCode = ownCode) {
   }: {
     readonly name: string
     readonly theme: doom.Theme
-    readonly size: doom.Props["size"]
+    readonly size: doom.ProductSize
     readonly room: Partial<Pick<doom.Props["box"], "w" | "h">>
     readonly input: unknown
   }) => {

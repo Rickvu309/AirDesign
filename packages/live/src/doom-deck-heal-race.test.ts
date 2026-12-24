@@ -4,7 +4,7 @@ import { placementRules, startRules, style, variablesOf } from "@airdesign/taste
 import { expect, it } from "vitest"
 import { card, deckNode, frame, start, tabs } from "./testing/offline-tabs.js"
 
-const wide = { w: 1920, h: 1080 }
+const wide = { w: 1920, h: 1080, product: "deck" as const }
 const themeOf = (name: string) => style(name)!.theme
 const clinical = themeOf("clinical")
 
@@ -13,7 +13,7 @@ const bound: doom.Edit = {
   writes: [
     ...start.writes,
     { node: deckNode, prop: "theme", value: clinical },
-    { node: deckNode, prop: "size", value: wide },
+    ...doom.sizeWrites(deckNode, wide),
     { node: frame, prop: "radius", value: variablesOf(clinical, wide)["radius.card"] },
     { node: frame, prop: "bound", value: { radius: "radius.card" } },
   ],

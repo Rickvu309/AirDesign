@@ -1,16 +1,15 @@
-dependencies: [packages/taste/files]
+dependencies: [packages/taste/files, packages/taste/src/variables/formats]
 enforce_folder_privacy: true
 public:
   runtime: [index.ts]
   testing: [testing.ts]
 max_public_names: 29
-max_lines: 620
+max_lines: 440
 layout: ["*.ts"]
 door:
   index.ts:
     fit-measure.ts: [fitMeasure, fitServes, labelMeasure]
     lettering-widths.ts: [letteringAdvance, letteringFace]
-    needs.ts: [Need, needs]
     package-files.ts: [filesDir, fs, nodePath]
     styles.ts:
       [
@@ -26,7 +25,7 @@ door:
         styleText,
         styles,
       ]
-    variables.ts: [Format, baseVariables, formats, variableLayersOf, variablesOf]
+    variables.ts: [variableLayersOf, variablesOf]
+    formats/index.ts: [Format, Need, baseVariables, formats, needs, productFormats]
   testing.ts:
-    part-variables.ts: [partVariablesByName]
-    variables.ts: [blockVariablesByNeed]
+    formats/index.ts: [blockVariablesByNeed, partVariablesByName]

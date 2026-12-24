@@ -8,7 +8,7 @@ const estimate = doom.measureWith({})
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
-function drawn(props: object, theme: doom.Theme, size: doom.Props["size"]) {
+function drawn(props: object, theme: doom.Theme, size: doom.ProductSize) {
   const tree = block("problem-and-solution", props, { theme, size })
   const grown = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
   const layers = new Map<string, { box: Box; stored: doom.Node }>()

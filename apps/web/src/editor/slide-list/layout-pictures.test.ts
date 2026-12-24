@@ -5,7 +5,7 @@ import { layoutPictures, readLayoutPictures, warmLayoutPictures, type LayoutPict
 import { testTheme } from "@airdesign/doom/testing"
 
 const measure = measureWith({})
-const wide = { w: 1920, h: 1080 }
+const wide = { w: 1920, h: 1080, product: "deck" as const }
 const color = (seed: number): `#${string}` => `#${seed.toString(16).padStart(6, "0")}`
 const roseGround = color(0x111827)
 const roseText = color(0xf8fafc)
@@ -46,13 +46,13 @@ describe("layout pictures", () => {
     expect(solids(themed.title)).not.toContain(testTheme.colors.text)
     expect(plain.title.size).toEqual(wide)
     expect(widest(plain.title)).toBe(1680)
-    const narrow = layoutPictures(testTheme, { w: 1280, h: 720 }, undefined, measure)
-    expect(narrow.title.size).toEqual({ w: 1280, h: 720 })
+    const narrow = layoutPictures(testTheme, { w: 1280, h: 720, product: "deck" as const }, undefined, measure)
+    expect(narrow.title.size).toEqual({ w: 1280, h: 720, product: "deck" })
     expect(widest(narrow.title)).toBe(1120)
     const fills = [{ kind: "solid" as const, color: roseGround }]
     const filled = layoutPictures(testTheme, wide, fills, measure)
     expect(filled.blank.background).toEqual([{ kind: "solid", color: roseGround, opacity: 1 }])
-    expect(layoutPictures(testTheme, { w: wide.w, h: wide.h }, undefined, measure)).toBe(plain)
+    expect(layoutPictures(testTheme, { ...wide }, undefined, measure)).toBe(plain)
     let measured = 0
     await expect(
       warmLayoutPictures(testTheme, wide, undefined, () => {

@@ -61,6 +61,8 @@ describe("the taste entry", () => {
       "placeholderWords",
       "placementRules",
       "problemRules",
+      "productFormats",
+      "productStarts",
       "propsAt",
       "quote",
       "readableAccent",
@@ -106,7 +108,7 @@ describe("the taste entry", () => {
       ReturnType<typeof taste.styleText>,
     ] = [
       taste.guide("air-mode"),
-      taste.piece("cover", taste.variablesOf(taste.style("neutral")!.theme, { w: 1920, h: 1080 })),
+      taste.piece("cover", taste.variablesOf(taste.style("neutral")!.theme, { w: 1920, h: 1080, product: "deck" })),
       taste.style("neutral"),
       taste.styleText("neutral"),
     ]

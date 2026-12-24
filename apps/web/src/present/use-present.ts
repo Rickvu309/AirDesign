@@ -45,9 +45,15 @@ function leaveFullscreen() {
     void document.exitFullscreen().catch(() => undefined)
 }
 
-function enterFullscreen() {
+function enterFullscreen(showing: () => boolean) {
   const root = document.documentElement
-  if (typeof root.requestFullscreen === "function") void root.requestFullscreen().catch(() => undefined)
+  if (typeof root.requestFullscreen !== "function") return
+  void root.requestFullscreen().then(
+    () => {
+      if (!showing()) leaveFullscreen()
+    },
+    () => undefined,
+  )
 }
 
 export function usePresent(deck: PresentDeck | null): Present {
@@ -102,7 +108,7 @@ export function usePresent(deck: PresentDeck | null): Present {
     const started = performance.now()
     setClock({ since: started, banked: 0 })
     setNow(started)
-    if (latest.current?.kept !== true) enterFullscreen()
+    if (latest.current?.kept !== true) enterFullscreen(() => held.current !== null)
   }
 
   function wake() {
@@ -115,7 +121,7 @@ export function usePresent(deck: PresentDeck | null): Present {
   useEffect(() => {
     if (!presenting) return
     function gesture() {
-      if (latest.current?.kept === true && !full.current) enterFullscreen()
+      if (latest.current?.kept === true && !full.current) enterFullscreen(() => held.current !== null)
     }
     function listen(event: KeyboardEvent) {
       gesture()

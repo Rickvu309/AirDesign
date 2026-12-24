@@ -6,7 +6,7 @@ import { expect, it } from "vitest"
 import { callTool, type DeckHost, type Session } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
-const wide = { w: 1920, h: 1080 }
+const wide = { w: 1920, h: 1080, product: "deck" as const }
 const card = `insert({ parent: get().slides[0], kind: "frame", layout: "row", radius: "{radius.card}", gap: "{gap.group}", strokeWidth: "{stroke.thin}", stroke: "text", box: { x: "{layout.margin.side}", y: 280, w: "{layout.region.body.w}", h: 400 } })`
 const bound = {
   radius: "radius.card",

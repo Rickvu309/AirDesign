@@ -1,5 +1,5 @@
-import { slideFormats } from "@airdesign/catalog"
-import { formats, newDeckTheme } from "@airdesign/taste"
+import { productDefaults } from "@airdesign/catalog"
+import { newDeckTheme, productFormats } from "@airdesign/taste"
 import * as doom from "@airdesign/doom"
 import { compileIntents, starts, testTheme } from "@airdesign/doom/testing"
 import { describe, expect, it } from "vitest"
@@ -89,6 +89,32 @@ describe("a new deck in the standard format", () => {
   })
 })
 
-it("finds a taste format for every slide format a person or agent can pick", () => {
-  expect(formats.map(({ name }) => name)).toEqual([...slideFormats])
+it.each(doom.products)("finds a taste format for every format a %s can be made in", (product) => {
+  expect(productFormats[product].map(({ name }) => name)).toEqual([...productDefaults[product].formats])
+})
+
+describe("a new page file", () => {
+  const opened = (format: (typeof productDefaults.page.formats)[number]) => {
+    const made = doom.applyEdit(doom.emptyDoom, { ...startEdit({ product: "page", format }), rev: doom.rev(1) })
+    if (doom.isRefusal(made)) throw new Error(JSON.stringify(made))
+    return made
+  }
+
+  it.each(productFormats.page)("is one blank page at the size of $name, named for a page", ({ name, size }) => {
+    const file = opened(name as (typeof productDefaults.page.formats)[number])
+    const pages = doom.slidesOf(file)
+    expect(doom.deckOf(file).size).toEqual(size)
+    expect(doom.deckName(file)).toBe("Blank page")
+    expect(pages.map((page) => page.name)).toEqual(["Page 1"])
+    expect(doom.childrenOf(file, pages[0]!.id)).toEqual([])
+    expect([...doom.deckTexts(file)]).toEqual([])
+  })
+
+  it("starts at the first page format when none is asked for", () => {
+    expect(startEdit({ product: "page" }).writes).toContainEqual({
+      node: startIds.deck,
+      prop: "size",
+      value: { w: 1414, h: 2000 },
+    })
+  })
 })

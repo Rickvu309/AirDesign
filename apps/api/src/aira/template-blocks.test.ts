@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest"
 
 import { rebuildLimits, rebuildMs, rebuiltBlockSteps } from "./template-blocks.js"
 
-const size = { w: 1920, h: 1080 }
+const size = { w: 1920, h: 1080, product: "deck" as const }
 const room = { w: 1400, h: 640 }
 const half: doom.Draw = () => 0.5
 

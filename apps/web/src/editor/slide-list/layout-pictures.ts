@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import type { ListedStart } from "@/editing/slide-layout"
 import { placementRules, slideStartWrites, slideStarts, startContent, startRules } from "@airdesign/taste"
 
-type Size = { readonly w: number; readonly h: number }
+type Size = doom.ProductSize
 type Fills = doom.Props["fills"] | undefined
 
 export type LayoutPicture = {
@@ -25,7 +25,7 @@ const inflight = new WeakMap<doom.Theme, Map<string, Promise<LayoutPictures>>>()
 const person = { kind: "person", id: "layout-picture" } as const
 
 function pictureKey(size: Size, fills: Fills): string {
-  return JSON.stringify([size.w, size.h, fills ?? null])
+  return JSON.stringify([size.product, size.w, size.h, fills ?? null])
 }
 
 function heldFor(theme: doom.Theme): Map<string, LayoutPictures> {

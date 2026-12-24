@@ -9,7 +9,7 @@ const [wide] = formats
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
-function drawn(props: object, { theme, size, room }: { theme: doom.Theme; size: doom.Props["size"]; room?: object }) {
+function drawn(props: object, { theme, size, room }: { theme: doom.Theme; size: doom.ProductSize; room?: object }) {
   const tree = block("recommendation", props, { theme, size, ...(room === undefined ? {} : { room }) })
   const grown = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
   const layers = new Map<string, { box: Box; size?: number; stored: doom.Node }>()

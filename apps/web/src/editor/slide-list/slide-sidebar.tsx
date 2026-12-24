@@ -257,6 +257,10 @@ function DeckStrip({
   }
   const stopAt = stop === null ? -1 : strip.slideIds.findIndex((id) => id === stop)
   const reachable = `slide:${String(stopAt === -1 ? strip.current : stopAt)}`
+  const add = () => {
+    following.current = true
+    strip.onAdd?.()
+  }
   const listProps = {
     ref: list,
     role: "group",
@@ -280,27 +284,33 @@ function DeckStrip({
       {strip.onAdd === undefined ? null : (
         <div className="flex px-3 pb-2 max-xl:px-2">
           <div className={cn("flex h-7 flex-1 items-center rounded-lg bg-white", surfaceShadow)}>
-            <NewSlideMenu
-              layouts={canAdd ? (strip.layouts ?? []) : []}
-              source={strip.layoutPictures}
-              onChoose={(part) => {
-                strip.onAdd?.(part)
-              }}
-            />
-            <span className="block h-7 w-px bg-[var(--field-edge)]" />
-            <Button
-              type="button"
-              variant="ghost"
-              className="h-7 w-8 rounded-l-none rounded-r-lg px-0 text-foreground hover:bg-black/4 active:translate-y-0"
-              aria-label="Add slide"
-              disabled={!canAdd}
-              onClick={() => {
-                following.current = true
-                strip.onAdd?.()
-              }}
-            >
-              <EditorIcon name="plus" size={15} />
-            </Button>
+            {canAdd && strip.layouts?.length === 0 ? (
+              <Button type="button" variant="ghost" size="compact" className="flex-1" onClick={add}>
+                <EditorIcon name="plus" size={15} />
+                <span className="font-normal">{slideListCopy.newSlide}</span>
+              </Button>
+            ) : (
+              <>
+                <NewSlideMenu
+                  layouts={canAdd ? (strip.layouts ?? []) : []}
+                  source={strip.layoutPictures}
+                  onChoose={(part) => {
+                    strip.onAdd?.(part)
+                  }}
+                />
+                <span className="block h-7 w-px bg-[var(--field-edge)]" />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  className="h-7 w-8 rounded-l-none rounded-r-lg px-0 text-foreground hover:bg-black/4 active:translate-y-0"
+                  aria-label="Add slide"
+                  disabled={!canAdd}
+                  onClick={add}
+                >
+                  <EditorIcon name="plus" size={15} />
+                </Button>
+              </>
+            )}
           </div>
         </div>
       )}

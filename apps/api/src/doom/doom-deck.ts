@@ -1,4 +1,11 @@
-import { isSlideFormat, readStoredPicture, type DeckId, type DoomRefusal, type SlideFormat } from "@airdesign/catalog"
+import {
+  productDefaults,
+  readStoredPicture,
+  type DeckId,
+  type DoomRefusal,
+  type FormatOf,
+  type SlideFormat,
+} from "@airdesign/catalog"
 import { limits } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 
@@ -150,7 +157,7 @@ export async function createDoom(
 ) {
   if ((await readStored(db, parsed.deck, email)) === undefined) {
     if (room !== undefined && !(await room())) return refusal("limit")
-    const format = start.format ?? (await accountFormat(db, email))
+    const format = start.format ?? (await accountFormat(db, email, start.product ?? "deck"))
     const edit = { ...startEdit({ ...start, format }), rev: doom.rev(1) }
     const started = doom.applyEdit(doom.emptyDoom, edit)
     if (doom.isRefusal(started)) throw new Error(`the starting doom was refused: ${started.refused}`)
@@ -173,12 +180,12 @@ export async function createDoom(
   return openDoom(db, parsed, email)
 }
 
-export async function accountFormat(db: Sql, email: string): Promise<SlideFormat> {
+export async function accountFormat<P extends doom.Product>(db: Sql, email: string, product: P): Promise<FormatOf<P>> {
+  const own: readonly FormatOf<P>[] = productDefaults[product].formats
   const { rows } = await db.query<{ format: string }>("select format from deck.account_format where owner = $1", [
     email,
   ])
-  const format = rows[0]?.format
-  return isSlideFormat(format) ? format : "wide"
+  return own.find((format) => format === rows[0]?.format) ?? own[0]!
 }
 
 export async function pickFormat(db: Sql, email: string, format: SlideFormat): Promise<void> {

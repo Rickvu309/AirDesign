@@ -19,6 +19,11 @@ it("lets a caller make a page, and refuses a word that names no product", () => 
   expect(read({ deck: "a1", product: "poster" })).toMatchObject({ ok: false })
 })
 
+it("gives a page its own named sizes", () => {
+  expect(productDefaults.page.formats).toEqual(["a4", "poster", "square", "portrait", "story"])
+  expect(productDefaults.deck.formats).toEqual(["wide", "standard"])
+})
+
 it("offers an agent no product when it makes a deck", () => {
   expect(Object.keys(readCreateDeck.input.shape)).not.toContain("product")
   expect(readCreateDeck({ product: "page" })).toMatchObject({ ok: false })

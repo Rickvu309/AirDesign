@@ -78,7 +78,7 @@ const lookOf = (fold: doom.Doom, id: doom.NodeId) => {
   }
 }
 
-const wanted = (theme: doom.Theme, size: { readonly w: number; readonly h: number }) => {
+const wanted = (theme: doom.Theme, size: doom.ProductSize) => {
   const variables = variablesOf(theme, size)
   return {
     x: variables["layout.margin.side"],

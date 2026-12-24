@@ -18,7 +18,7 @@ describe("the architecture eval scenarios", () => {
         expect(drawn.answers).toEqual([{ name: "airdesign_execute", outcome: "ok" }])
         expect(problemsOf(drawn.deck)).toEqual([])
         expect(scenario.landed(drawn.deck)).toBe(true)
-        const v = variablesOf(style(theme)!.theme, { w: 1920, h: 1080 })
+        const v = variablesOf(style(theme)!.theme, { w: 1920, h: 1080, product: "deck" })
         const body = {
           x: Number(v["layout.margin.side"]),
           y: Number(v["layout.region.body.y"]),

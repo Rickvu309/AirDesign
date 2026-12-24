@@ -9,8 +9,8 @@ import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
 
 const origins = { publicOrigin: "https://app.example", siteOrigin: "https://site.example" }
-const wide = { w: 1920, h: 1080 }
-const standard = { w: 1440, h: 1080 }
+const wide = { w: 1920, h: 1080, product: "deck" }
+const standard = { w: 1440, h: 1080, product: "deck" }
 
 describe("an account's slide format", () => {
   const mails: Mail[] = []

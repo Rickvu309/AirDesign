@@ -16,7 +16,7 @@ import { blockDefinitions } from "./catalog/index.js"
 import { kitFor } from "./parts/index.js"
 
 type Value = unknown
-type Deck = { readonly theme: doom.Theme; readonly size: doom.Props["size"] }
+type Deck = { readonly theme: doom.Theme; readonly size: doom.ProductSize }
 
 const fit = fitMeasure
 const hasLetter = (said: string) => /\p{L}/u.test(said)

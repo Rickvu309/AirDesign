@@ -20,7 +20,7 @@ const person = { kind: "person", id: "test" } as const
 
 const french: StartLayout = {
   ...starts,
-  deckName: "Présentation vide",
+  deckName: { deck: "Présentation vide", page: "Présentation vide" },
   title: { name: "Titre", chars: "Sans titre" },
   subtitle: { name: "Sous-titre", chars: "Sous-titre" },
 }
@@ -89,7 +89,10 @@ describe("a new slide follows the start rules it is given", () => {
 
 describe("a deck's look", () => {
   it("is read from the deck, with no look of Doom's own", () => {
-    expect(deckOf(doomFromTree({ theme, slides: [] }).doom)).toEqual({ theme, size: { w: 1920, h: 1080 } })
+    expect(deckOf(doomFromTree({ theme, slides: [] }).doom)).toEqual({
+      theme,
+      size: { w: 1920, h: 1080, product: "deck" },
+    })
     expect(() => deckOf(emptyDoom)).toThrow()
   })
 })

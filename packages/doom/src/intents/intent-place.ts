@@ -1,10 +1,19 @@
 import { type Box, insideMargins, largestFreeBox } from "./box-placement.js"
 import { type Draft, Stop, draftOf, stop } from "./intent-draft.js"
 import type { NodeId } from "../model/index.js"
-import type { Px } from "../model/index.js"
+import type { ProductSize, Px } from "../model/index.js"
 import type { LayoutBox } from "../model/index.js"
 import type { Doom, Node } from "../model/index.js"
-import { boxOf, childrenOf, deckNode, descendantsOf, isLaidOut, propOf } from "../model/index.js"
+import {
+  boxOf,
+  childrenOf,
+  deckNode,
+  deckProduct,
+  descendantsOf,
+  isLaidOut,
+  productSize,
+  propOf,
+} from "../model/index.js"
 import { measureWith } from "../layout/index.js"
 import type { Defaults, PlacementRules } from "./placement-rules.js"
 import { solveLayout } from "../layout/index.js"
@@ -20,9 +29,9 @@ export function themeOf(draft: Draft): Theme {
   return (deck === undefined ? undefined : propOf(deck, "theme")) ?? stop("missing")
 }
 
-function slideSize(draft: Draft): { readonly w: Px; readonly h: Px } {
-  const deck = deckNode(draft.doom)
-  return (deck === undefined ? undefined : propOf(deck, "size")) ?? stop("missing")
+function slideSize(draft: Draft): ProductSize {
+  const size = propOf(deckNode(draft.doom), "size") ?? stop("missing")
+  return productSize(size, deckProduct(draft.doom))
 }
 
 export const defaultsOf = (draft: Draft): Defaults =>
@@ -45,10 +54,9 @@ function heldBy(child: Node, laid: ReadonlyMap<NodeId, LayoutBox>): LayoutBox {
 function usableOf(draft: Draft, parent: Node, region: Region): Box {
   const { w, h } = sizeOf(draft, parent)
   if (parent.type !== "slide") return insideMargins({ width: w, height: h }, draft.placement)
-  const { margin, body } = defaultsOf(draft)
-  const edge = Math.round(h * draft.placement.edgeShare)
-  const across = { x: margin, cx: w - 2 * margin }
-  return region === "margins" ? { ...across, y: edge, cy: h - 2 * edge } : { ...across, y: body.y, cy: body.h }
+  const { margin, body, margins } = defaultsOf(draft)
+  const down = region === "margins" ? margins : body
+  return { x: margin, cx: w - 2 * margin, y: down.y, cy: down.h }
 }
 
 function freeArea(draft: Draft, parent: Node, region: Region): Area | undefined {

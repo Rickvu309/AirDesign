@@ -6,14 +6,14 @@ import { titleOnlyWrites } from "./templates/slide-placeholders.js"
 
 const { theme } = style("neutral")!
 const sizes = [
-  { name: "portrait", size: { w: 1080, h: 1920 }, margin: 72, body: { y: 498, w: 936, h: 1209 } },
-  { name: "square", size: { w: 1080, h: 1080 }, margin: 72, body: { y: 280, w: 936, h: 680 } },
-  { name: "small 16:9", size: { w: 1280, h: 720 }, margin: 80, body: { y: 187, w: 1120, h: 453 } },
-  { name: "large 16:9", size: { w: 3840, h: 2160 }, margin: 240, body: { y: 560, w: 3360, h: 1360 } },
-  { name: "banner", size: { w: 2560, h: 1080 }, margin: 160, body: { y: 280, w: 2240, h: 680 } },
+  { name: "portrait", size: { w: 1080, h: 1920, product: "deck" }, margin: 72, body: { y: 498, w: 936, h: 1209 } },
+  { name: "square", size: { w: 1080, h: 1080, product: "deck" }, margin: 72, body: { y: 280, w: 936, h: 680 } },
+  { name: "small 16:9", size: { w: 1280, h: 720, product: "deck" }, margin: 80, body: { y: 187, w: 1120, h: 453 } },
+  { name: "large 16:9", size: { w: 3840, h: 2160, product: "deck" }, margin: 240, body: { y: 560, w: 3360, h: 1360 } },
+  { name: "banner", size: { w: 2560, h: 1080, product: "deck" }, margin: 160, body: { y: 280, w: 2240, h: 680 } },
 ] as const
 
-const regions = (size: { readonly w: number; readonly h: number }) => {
+const regions = (size: doom.ProductSize) => {
   const variables = variablesOf(theme, size)
   const number = (name: string) => doom.numberVariable(variables, name)
   return {
@@ -28,7 +28,7 @@ const regions = (size: { readonly w: number; readonly h: number }) => {
   }
 }
 
-function drawnAlone(name: string, size: { readonly w: number; readonly h: number }) {
+function drawnAlone(name: string, size: doom.ProductSize) {
   try {
     const { box } = block(name, {}, { theme, size }).props as Partial<doom.Props>
     return box

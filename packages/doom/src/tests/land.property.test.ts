@@ -113,7 +113,7 @@ function personWrites(grown: ReturnType<typeof lineDeck>): fc.Arbitrary<readonly
   const one: fc.Arbitrary<Write> = fc.oneof(
     titles.map((chars) => write(node("title"), "text", words(chars))),
     titles.map((chars) => write(node("second"), "text", words(chars))),
-    fc.constantFrom(starts.deckName, "Board pack", "Plan").map((name) => write(deck, "name", name)),
+    fc.constantFrom(starts.deckName.deck, "Board pack", "Plan").map((name) => write(deck, "name", name)),
     fc.integer({ min: 0, max: 1500 }).map((x) => write(node("t"), "box", spot(x, 300, 100, 50))),
     fc.integer({ min: 0, max: 900 }).map((x) => write(node("j"), "box", spot(x, 100, 400, 200))),
     fc.constantFrom("t", "j", "title", "l").map((name) => write(node(name), "parent", null)),
@@ -131,7 +131,7 @@ const sentByEditor = (fold: Doom, write: Write) =>
   !((write.prop === "name" || write.prop === "text") && holds(fold, write))
 
 it("lands a person's writes as the editor composed them: what changes, the name that follows the title, freed line ends", () => {
-  const untitled = lineDeck(starts.deckName)
+  const untitled = lineDeck(starts.deckName.deck)
   const decks = [untitled, lineDeck("Board pack")]
   const compare = (initial: Doom, batches: readonly (readonly Write[])[]) => {
     let fold = initial
@@ -208,7 +208,7 @@ function agentWrites(
 
 it("lands an agent's compiled writes as its session composed them", () => {
   const titled = titledSlide()
-  const linked = lineDeck(starts.deckName)
+  const linked = lineDeck(starts.deckName.deck)
   const sample = sampleDeck()
   const decks = [sample, richDeck(), titled.doom, linked.doom]
   const compare = (initial: Doom, batches: readonly (readonly unknown[])[]) => {

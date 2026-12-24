@@ -6,18 +6,14 @@ import { at, deckNode, slide, start, tabs, title, words } from "./testing/offlin
 
 const neutral = style("neutral")!.theme
 const consulting = style("consulting")!.theme
-const wide = { w: 1920, h: 1080 }
+const wide = { w: 1920, h: 1080, product: "deck" as const }
 const vars = variablesOf(neutral, wide)
 const bodyW = vars["layout.region.body.w"] as number
 const faded = vars["part.bar.faded"] as number
 
 const styled: doom.Edit = {
   ...start,
-  writes: [
-    ...start.writes,
-    { node: deckNode, prop: "theme", value: neutral },
-    { node: deckNode, prop: "size", value: wide },
-  ],
+  writes: [...start.writes, { node: deckNode, prop: "theme", value: neutral }, ...doom.sizeWrites(deckNode, wide)],
 }
 
 const sized = (w: number) => ({ x: 0, y: 0, w, h: 200, rotation: 0, flipH: false, flipV: false })

@@ -1,11 +1,14 @@
-import { limits } from "../model/index.js"
+import { limits, type Product } from "../model/index.js"
 import { applyBeforeFreeing } from "./apply-edit.js"
 import type { Author, Doom, Node, Write } from "../model/index.js"
-import { deckNode, descendantsOf, propOf, slidesOf } from "../model/index.js"
+import { deckNode, deckProduct, descendantsOf, propOf, slidesOf } from "../model/index.js"
 import { rev, type NodeId } from "../model/index.js"
 import { isRefusal } from "../model/index.js"
 
-export type DeckNameRules = { readonly deckName: string; readonly title: { readonly chars: string } }
+export type DeckNameRules = {
+  readonly deckName: Readonly<Record<Product, string>>
+  readonly title: { readonly chars: string }
+}
 
 const author: Author = { kind: "person", id: "deck-name" }
 
@@ -18,7 +21,7 @@ function firstTitleOf(doom: Doom): { readonly id: NodeId | undefined; readonly c
 
 const nameOf = (chars: string): string => [...(chars.split("\n")[0] ?? "").trim()].slice(0, limits.name).join("").trim()
 
-const isBlank = (name: unknown, starts: DeckNameRules): boolean => name === undefined || name === starts.deckName
+const isBlank = (name: unknown, blank: string): boolean => name === undefined || name === blank
 
 function appliedOnce(doom: Doom, writes: readonly Write[]): Doom | undefined {
   const stamped = writes.map((write) => {
@@ -29,9 +32,9 @@ function appliedOnce(doom: Doom, writes: readonly Write[]): Doom | undefined {
   return isRefusal(after) ? undefined : after
 }
 
-function nameFollowsTitle(deck: Node, starts: DeckNameRules): boolean {
+function nameFollowsTitle(deck: Node, blank: string): boolean {
   const flag = propOf(deck, "nameFollows")
-  return flag ?? isBlank(propOf(deck, "name"), starts)
+  return flag ?? isBlank(propOf(deck, "name"), blank)
 }
 
 export function nameFromTitleWrites(
@@ -42,15 +45,16 @@ export function nameFromTitleWrites(
 ): readonly Write[] {
   const deck = deckNode(doom)
   if (deck === undefined) return []
+  const blank = starts.deckName[deckProduct(doom)]
   const ownWrites = writes.filter((write) => write.node === deck.id)
   const renamed = ownWrites.findLast((write) => write.prop === "name")
   if (renamed !== undefined) {
     if (ownWrites.some((write) => write.prop === "nameFollows")) return []
-    const following = isBlank(renamed.value, starts)
+    const following = isBlank(renamed.value, blank)
     return propOf(deck, "nameFollows") === following ? [] : [{ node: deck.id, prop: "nameFollows", value: following }]
   }
   const flagged = ownWrites.findLast((write) => write.prop === "nameFollows")
-  if (!(flagged === undefined ? nameFollowsTitle(deck, starts) : flagged.value === true)) return []
+  if (!(flagged === undefined ? nameFollowsTitle(deck, blank) : flagged.value === true)) return []
   const after = applied ?? appliedOnce(doom, writes)
   if (after === undefined) return []
   const { id, chars } = firstTitleOf(after)
@@ -59,7 +63,7 @@ export function nameFromTitleWrites(
   const unwritten = chars === starts.title.chars
   if (unwritten && before === id) return []
   const typed = unwritten ? "" : nameOf(chars)
-  const name = typed === "" ? starts.deckName : typed
+  const name = typed === "" ? blank : typed
   if (name === propOf(deck, "name")) return []
   const based = (prop: "name" | "nameFollows", value: unknown): Write => {
     const base = doom.revs.get(deck.id)?.get(prop)
@@ -71,5 +75,5 @@ export function nameFromTitleWrites(
 
 export function deckNameFollows(doom: Doom, starts: DeckNameRules): boolean {
   const deck = deckNode(doom)
-  return deck !== undefined && nameFollowsTitle(deck, starts)
+  return deck !== undefined && nameFollowsTitle(deck, starts.deckName[deckProduct(doom)])
 }

@@ -16,7 +16,7 @@ export function addSlide(
   view: doom.Doom,
   after: doom.NodeId | null,
   mint: Mint,
-  start: SlideStart = "titleOnly",
+  start?: SlideStart,
   measure?: doom.Measure,
   side: "same" | "new" = "same",
 ): Added | doom.Refusal {

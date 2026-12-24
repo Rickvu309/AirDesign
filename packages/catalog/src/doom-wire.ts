@@ -269,6 +269,7 @@ const readDoomCreate = readInput(
     deck: deckInput,
     source: z.enum(["web", "aira"]).optional(),
     product: z.enum(doom.products).optional(),
+    format: z.string().optional(),
   }),
   inputRefusal,
 )

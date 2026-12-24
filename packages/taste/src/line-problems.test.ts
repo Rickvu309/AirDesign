@@ -197,7 +197,7 @@ describe("connector geometry", () => {
       { from: "Alpha", to: "Gamma", says: "Reads orders", over: "SQL" },
       { from: "Beta", to: "Delta", says: "Reads orders", over: "SQL" },
     ]
-    const deck = { theme: style("consulting")!.theme, size: { w: 1920, h: 1080 } }
+    const deck = { theme: style("consulting")!.theme, size: { w: 1920, h: 1080, product: "deck" as const } }
     expect(() => block("architecture", { elements, links, path: [], notation }, deck)).toThrow(reason)
   })
 })

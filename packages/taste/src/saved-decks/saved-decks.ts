@@ -20,7 +20,7 @@ export const restyledTo = styles.find(({ id }) => id === "consulting")!
 
 type Stored = { readonly format: string; readonly fold: unknown }
 export type Saved = { readonly commit: string; readonly committed: string; readonly decks: readonly Stored[] }
-export type Deck = { readonly theme: doom.Theme; readonly size: { readonly w: number; readonly h: number } }
+export type Deck = { readonly theme: doom.Theme; readonly size: doom.ProductSize }
 export type Drawn = { readonly fold: doom.Doom; readonly root: doom.Node }
 
 const sorted = (value: unknown): unknown =>

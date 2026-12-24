@@ -34,7 +34,7 @@ door:
         readDefinitionKey,
         withDefinition,
       ]
-    deck-of.ts: [DeckLook, deckName, deckOf, deckProduct, deckTexts]
+    deck-of.ts: [DeckLook, ProductSize, deckName, deckOf, deckProduct, deckTexts, productSize]
     deck-values.ts:
       [
         DeckValues,

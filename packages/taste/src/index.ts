@@ -67,8 +67,8 @@ export {
   styleText,
   styles,
 } from "./variables/index.js"
-export { type Format, fitMeasure, formats, variablesOf } from "./variables/index.js"
+export { type Format, fitMeasure, formats, productFormats, variablesOf } from "./variables/index.js"
 export { placeholderWords } from "./placeholder-words.js"
 export { accentContrast, accentRatios, brandColor, readableAccent } from "./templates/brand-color.js"
 export { titleSlideWrites } from "./templates/slide-placeholders.js"
-export { type SlideStart, slideStartWrites, slideStarts } from "./templates/slide-starts.js"
+export { type SlideStart, productStarts, slideStartWrites, slideStarts } from "./templates/slide-starts.js"

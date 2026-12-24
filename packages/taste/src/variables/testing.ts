@@ -1,2 +1,1 @@
-export { partVariablesByName } from "./part-variables.js"
-export { blockVariablesByNeed } from "./variables.js"
+export { blockVariablesByNeed, partVariablesByName } from "./formats/index.js"

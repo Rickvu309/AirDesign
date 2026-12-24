@@ -13,7 +13,7 @@ const id = doom.nodeId
 const [deckNode, row, slide, frame] = [id("v:1"), id("v:2"), id("v:3"), id("v:4")] as const
 const at = (parent: doom.NodeId) => ({ id: parent, at: doom.orderKeyBetween(null, null) })
 const neutral = style("neutral")!.theme
-const wide = { w: 1920, h: 1080 }
+const wide = { w: 1920, h: 1080, product: "deck" as const }
 const card = variablesOf(neutral, wide)["radius.card"] as number
 const widths = ["layout.region.body.w", "layout.region.kpi.w"] as const
 const sized = (w: number) => ({ x: 0, y: 0, w, h: 200, rotation: 0, flipH: false, flipV: false })
@@ -26,7 +26,7 @@ const start = (bound: boolean): doom.Edit => ({
   writes: [
     { node: deckNode, prop: "type", value: "deck" },
     { node: deckNode, prop: "theme", value: neutral },
-    { node: deckNode, prop: "size", value: wide },
+    ...doom.sizeWrites(deckNode, wide),
     { node: row, prop: "type", value: "slideRow" },
     { node: row, prop: "parent", value: at(deckNode) },
     { node: slide, prop: "type", value: "slide" },

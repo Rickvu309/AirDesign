@@ -42,8 +42,8 @@ describe("the icon badge", () => {
     })
 
   it("draws the glyph inside the badge at half its side, on one icon stroke per style", () => {
-    const technical = variablesOf(style("technical")!.theme, { w: 1920, h: 1080 })
-    const neutral = variablesOf(style("neutral")!.theme, { w: 1920, h: 1080 })
+    const technical = variablesOf(style("technical")!.theme, { w: 1920, h: 1080, product: "deck" })
+    const neutral = variablesOf(style("neutral")!.theme, { w: 1920, h: 1080, product: "deck" })
     expect([technical["stroke.icon"], neutral["stroke.icon"]]).toEqual([2, 3])
     for (const size of iconSizes) {
       const side = Number(neutral[`sizing.icon.${size}`])
@@ -74,7 +74,7 @@ describe("the marker number", () => {
 
   it("sizes the marker 1.4 to 1.7 times a label or body2 step label, and the large one 1.4 to 1.7 times body2, as how-it-works steps measure", () => {
     for (const { theme } of styles) {
-      const variables = variablesOf(theme, { w: 1920, h: 1080 })
+      const variables = variablesOf(theme, { w: 1920, h: 1080, product: "deck" })
       const size = Number(variables["part.marker-number.size"])
       const large = Number(variables["part.marker-number.size.large"])
       for (const [marker, label] of [

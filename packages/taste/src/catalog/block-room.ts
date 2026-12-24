@@ -1,4 +1,4 @@
-import { type DeckValues, type Node, propOf, type Theme, type Variables } from "@airdesign/doom"
+import { type DeckValues, type Node, type ProductSize, propOf, type Theme, type Variables } from "@airdesign/doom"
 
 import { variablesOf } from "../variables/index.js"
 
@@ -18,7 +18,7 @@ export function limitOf(fills: unknown, variables: Variables) {
 
 type Placed = {
   readonly theme: Theme
-  readonly size: { readonly w: number; readonly h: number }
+  readonly size: ProductSize
   readonly values?: DeckValues | undefined
 }
 

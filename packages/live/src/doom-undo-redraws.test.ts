@@ -18,14 +18,10 @@ import { memoryStorage } from "./doom-storage.js"
 import { deckNode, start } from "./testing/offline-tabs.js"
 
 const theme = style("house")!.theme
-const size = { w: 1920, h: 1080 }
+const size = { w: 1920, h: 1080, product: "deck" as const }
 const styled: doom.Edit = {
   ...start,
-  writes: [
-    ...start.writes,
-    { node: deckNode, prop: "theme", value: theme },
-    { node: deckNode, prop: "size", value: size },
-  ],
+  writes: [...start.writes, { node: deckNode, prop: "theme", value: theme }, ...doom.sizeWrites(deckNode, size)],
 }
 const regions = ["North", "South", "East"]
 const rowsOf = (values: readonly number[]) => regions.map((name, at) => [name, values[at]!])

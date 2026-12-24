@@ -6,7 +6,7 @@ import { deckNode, frame, nudge, start, tabs } from "./testing/offline-tabs.js"
 
 const neutral = style("neutral")!.theme
 const consulting = style("consulting")!.theme
-const wide = { w: 1920, h: 1080 }
+const wide = { w: 1920, h: 1080, product: "deck" as const }
 const radiusIn = (theme: doom.Theme) => variablesOf(theme, wide)["radius.card"]
 
 const bound: doom.Edit = {
@@ -14,7 +14,7 @@ const bound: doom.Edit = {
   writes: [
     ...start.writes,
     { node: deckNode, prop: "theme", value: neutral },
-    { node: deckNode, prop: "size", value: wide },
+    ...doom.sizeWrites(deckNode, wide),
     { node: frame, prop: "radius", value: radiusIn(neutral) },
     { node: frame, prop: "bound", value: { radius: "radius.card" } },
   ],

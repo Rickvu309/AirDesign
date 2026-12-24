@@ -1,5 +1,6 @@
 import {
   type DeckValues,
+  type ProductSize,
   type Props,
   type Resolved,
   type Theme,
@@ -129,7 +130,7 @@ export function blockGuide(name: string) {
 type Settable = Exclude<NonNullable<TreeNode["props"]>, (...args: never[]) => unknown>
 type Deck = {
   readonly theme: Theme
-  readonly size: Props["size"]
+  readonly size: ProductSize
   readonly values?: DeckValues | undefined
   readonly free?: number
   readonly top?: boolean

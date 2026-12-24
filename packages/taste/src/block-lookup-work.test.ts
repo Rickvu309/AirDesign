@@ -40,7 +40,7 @@ describe("block lookup work", () => {
   })
 
   it("resolves variables once for equal themes held in different objects", () => {
-    const size = { w: wide.w + 2, h: wide.h }
+    const size = { ...wide, w: wide.w + 2 }
     const first = variablesOf(structuredClone(theme), size)
     const again = [1, 2, 3].map(() => variablesOf(structuredClone(theme), size))
     expect(vi.mocked(doom.resolveVariables)).toHaveBeenCalledTimes(1)

@@ -1,5 +1,5 @@
 import { sameValue } from "./changing-writes.js"
-import { deckOf } from "./deck-of.js"
+import { deckOf, type ProductSize } from "./deck-of.js"
 import { deckNode, descendantsOf, propOf } from "./doom-walk.js"
 import type { Doom, Node, Write } from "./doom.js"
 import type { NodeId } from "./ids.js"
@@ -11,11 +11,7 @@ import type { DeckValues } from "./deck-values.js"
 import type { Theme } from "./theme.js"
 import { boundValue, type Variables } from "./variables.js"
 
-export type VariablesOf = (
-  theme: Theme,
-  size: { readonly w: number; readonly h: number },
-  values?: DeckValues,
-) => Variables
+export type VariablesOf = (theme: Theme, size: ProductSize, values?: DeckValues) => Variables
 
 export type StaleBinding = {
   readonly node: NodeId

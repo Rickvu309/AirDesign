@@ -1,0 +1,12 @@
+{
+  "variables": {
+    "layout.slide.w": 1080,
+    "layout.slide.h": 1350,
+    "layout.margin.side": 80,
+    "layout.region.title.y": 80,
+    "layout.region.body.y": 80,
+    "layout.region.body.w": 920,
+    "layout.region.body.h": 1190,
+    "layout.region.source.y": 1230
+  }
+}

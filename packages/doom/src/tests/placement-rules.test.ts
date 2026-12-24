@@ -86,7 +86,7 @@ describe("placement follows the defaults of the deck it edits", () => {
     const on = grown.slides[0]!
     expect(propOf(made(built(rules, card(on), started(grown.doom)), on), "radius")).toBe(0)
     expect(propOf(made(built(rules, card(slide))), "radius")).toBe(20)
-    expect(asked).toContainEqual({ theme: testTheme, size: square })
-    expect(asked).toContainEqual(expect.objectContaining({ size: wide }))
+    expect(asked).toContainEqual({ theme: testTheme, size: { ...square, product: "deck" } })
+    expect(asked).toContainEqual(expect.objectContaining({ size: { ...wide, product: "deck" } }))
   })
 })

@@ -202,7 +202,7 @@ describe("variables", () => {
   it("lets a mode change a variable without adding a name", () => {
     const clinical = styles.find((style) => style.id === "clinical")!
     const contrast = clinical.variants.find((variant) => variant.name === "contrast")!
-    const wide = { w: 1920, h: 1080 }
+    const wide = { w: 1920, h: 1080, product: "deck" as const }
     expect(variablesOf(clinical.theme, wide)["color.rule"]).toBe("text+85")
     expect(variablesOf(contrast.theme, wide)["color.rule"]).toBe("text+60")
     expect(Object.keys(variablesOf(contrast.theme, wide)).sort()).toEqual(
@@ -212,7 +212,7 @@ describe("variables", () => {
 
   it("gives each style its own card corner", () => {
     const card = (id: string) =>
-      variablesOf(styles.find((style) => style.id === id)!.theme, { w: 1920, h: 1080 })["radius.card"]
+      variablesOf(styles.find((style) => style.id === id)!.theme, { w: 1920, h: 1080, product: "deck" })["radius.card"]
     expect(["consulting", "editorial", "midnight", "neutral", "technical"].map(card)).toEqual([4, 0, 20, 16, 8])
   })
 })

@@ -6,7 +6,7 @@ import { type Grown, type TreeNode, doomFromTree } from "../history/index.js"
 import type { Doom, Theme, Write } from "../model/index.js"
 import type { Bound } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
-import { deckOf as deckLookOf } from "../model/index.js"
+import { deckOf as deckLookOf, productSize } from "../model/index.js"
 import { sameValue, valueWriteKey, withDeckValue } from "../model/index.js"
 import { compileRebuild } from "./intent-rebuild.js"
 import { refitBox } from "../layout/index.js"
@@ -138,7 +138,8 @@ export function compileVariables(draft: Draft, intent: Extract<Intent, { op: "va
     draft.writes.push({ node: deck.id, prop: valueWriteKey(key), value })
     own = withDeckValue(own, key, value)
   }
-  const look = { theme: next ?? before.theme, size: size ?? before.size, ...(own === undefined ? {} : { values: own }) }
+  const sized = size === undefined ? before.size : productSize(size, before.size.product)
+  const look = { theme: next ?? before.theme, size: sized, ...(own === undefined ? {} : { values: own }) }
   const resized = !sameValue(before.size, look.size)
   if (!resized && sameValue(before.theme, look.theme) && sameValue(before.values, own)) return
   const rebuilt = new Set<NodeId>()

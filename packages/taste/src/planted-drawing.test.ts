@@ -7,8 +7,8 @@ import { BuildBudgetError, drawnLayers } from "./tree/index.js"
 import { stepsOf } from "./tree/testing.js"
 
 const { theme } = style("consulting")!
-const wide = { w: 24_200, h: 1_080 }
-const widest = { w: 100_000, h: 100_000 }
+const wide = { w: 24_200, h: 1_080, product: "deck" as const }
+const widest = { w: 100_000, h: 100_000, product: "deck" as const }
 const room = { w: 22_000, h: 600 }
 
 const steps = (count: number) => Array.from({ length: count }, (_, at) => [`s${String(at)}`, at % 2 === 0 ? 3 : -2])
@@ -59,7 +59,7 @@ it.for([
 
 it("redraws a stored block past the count when a data change brings its data under it", () => {
   const stored = { block: "waterfall", props: { steps: steps(600) } }
-  const deck = { theme, size: { w: 1_920, h: 1_080 }, room: { w: 1_720, h: 760 } }
+  const deck = { theme, size: { w: 1_920, h: 1_080, product: "deck" }, room: { w: 1_720, h: 760 } }
   let layers = 0
   const { refused } = stepsOf("waterfall", () => {
     const pending = [rebuildOf(structuredClone(stored) as never, { steps: steps(8) }, deck as never).next]

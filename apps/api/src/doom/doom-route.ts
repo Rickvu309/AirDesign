@@ -18,6 +18,7 @@ import { accountLimitsOf, type AccountLimits } from "../platform/account-limits.
 import type { Sql } from "../platform/pool.js"
 import { roomForDeck } from "./account-room.js"
 import { createDoom, editDoom, runDoom, runTimesDoom, doomRev, sinceDoom } from "./doom-deck.js"
+import { readStart } from "./doom-start.js"
 import { canEditDeck } from "./deck-access.js"
 import { byPerson } from "./edit-by.js"
 import { runReads } from "./agent-reach.js"
@@ -198,16 +199,18 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
     route(deckRoutes.media, (visit, parsed, email) =>
       downloadMedia(visit.options.deck, parsed, email, visit.options.originals),
     ),
-    deckRoute(doomRoutes.create, (visit, parsed, email) =>
-      createDoom(
+    deckRoute(doomRoutes.create, async (visit, parsed, email) => {
+      const read = readStart(parsed)
+      if (!read.ok) return read
+      return createDoom(
         visit.options.deck,
         parsed,
         email,
-        parsed.product === undefined ? {} : { product: parsed.product },
+        read.start,
         () => visit.options.track(email, { event: "deck_created", properties: { source: parsed.source ?? "web" } }),
         () => roomForDeck(visit.options.deck, email, accountLimitsOf(visit.options)),
-      ),
-    ),
+      )
+    }),
     deckRoute(doomRoutes.open, (visit, parsed, email) => openedDoom(visit.options.deck, parsed, email)),
     deckRoute(doomRoutes.edit, (visit, parsed, email) =>
       editDoom(

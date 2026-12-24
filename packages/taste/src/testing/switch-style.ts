@@ -6,7 +6,7 @@ export const switchStyle = (before: doom.Doom, theme: doom.Theme) => switchVaria
 
 export function switchVariables(
   before: doom.Doom,
-  intent: Extract<doom.Intent, { op: "variables" }>,
+  { size, ...asked }: Extract<doom.Intent, { op: "variables" }>,
   placement = placementRules,
 ) {
   const measure = doom.measureWith({})
@@ -19,6 +19,7 @@ export function switchVariables(
     starts: startRules,
     measure,
   })
+  const intent = size === undefined ? asked : { ...asked, size: { w: size.w, h: size.h } }
   const stepped = session.step(intent, false).next()
   if (!stepped.done || doom.isRefusal(stepped.value)) throw new Error(JSON.stringify(stepped))
   const switched = session.finish()
