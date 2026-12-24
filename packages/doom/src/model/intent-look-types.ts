@@ -19,7 +19,7 @@ export type IntentGradient = {
 export type IntentPaint =
   | IntentColor
   | { readonly color: IntentColor; readonly opacity?: number }
-  | { readonly image: string; readonly opacity?: number }
+  | { readonly image: string; readonly fit?: "fill" | "fit" | "tile"; readonly opacity?: number }
   | IntentGradient
 export type IntentFill = IntentPaint | "none" | readonly IntentPaint[]
 export type IntentTracks = number | readonly Track[]

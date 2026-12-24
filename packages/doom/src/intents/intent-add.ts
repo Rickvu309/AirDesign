@@ -240,7 +240,8 @@ function addPicture(draft: Draft, parent: Node, intent: Add): void {
   const box = givenBox(intent, fitted)
   const picture = { ...surfaced(draft, intent), geometry: shapeOf(intent, undefined) ?? shapeGeometry("rect") }
   const { cardInset: inset, cardRadius, cardFill } = defaultsOf(draft)
-  if (!needsCard(draft.doom, parent, natural?.alpha, cardFill)) {
+  const filling = picture.fills?.some((paint) => paint.kind === "image" && paint.fit !== "fit") === true
+  if (filling || !needsCard(draft.doom, parent, natural?.alpha, cardFill)) {
     create(draft, "shape", parent.id, { ...picture, box })
     return
   }

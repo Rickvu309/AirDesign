@@ -35,8 +35,8 @@ This is the whole surface. Every field below is yours to set on any layer, with 
 
 ## Paint
 
-- `fill`: a colour, `"none"`, `{ color, opacity? }`, `{ image, opacity? }`, or `{ gradient: [colours], stops?, angle?, radial?, opacity? }`. A gradient takes 2 to 16 colours, spread evenly unless `stops` gives each a place from 0 to 1, in order; `angle` is in degrees; `radial: true` runs from the centre out and ignores `angle`. `opacity` is 0 to 1.
-- Stack fills as a list of 1 to 8 of those, the last on top: `fill: [{ image }, { gradient: ["text", "text"], angle: 90, opacity: 0.6 }]` lays a scrim over a photo in one layer.
+- `fill`: a colour, `"none"`, `{ color, opacity? }`, `{ image, fit?, opacity? }`, or `{ gradient: [colours], stops?, angle?, radial?, opacity? }`. A gradient takes 2 to 16 colours, spread evenly unless `stops` gives each a place from 0 to 1, in order; `angle` is in degrees; `radial: true` runs from the centre out and ignores `angle`. `opacity` is 0 to 1.
+- Stack fills as a list of 1 to 8 of those, the last on top: `fill: [{ image, fit: "fill" }, { gradient: ["text", "text"], angle: 90, opacity: 0.6 }]` lays a scrim over a photo in one layer.
 - `stroke`: a colour or `"none"`. `strokeWidth`: 0 to 200. `dash`: `solid`, `dash`, `dot`.
 - `strokeSides: { t?, r?, b?, l? }`, each 0 to 200, draws only the sides named, at those widths: `{ b: 2 }` is a rule under a header. `"none"` goes back to the full outline.
 - `radius`: 0 to 10,000, or four corners `[topLeft, topRight, bottomRight, bottomLeft]`. A new shape takes the theme's card radius unless you give one; `radius: 0` is square, and half the short side is a pill.
@@ -110,8 +110,8 @@ Any other outline is a `path`: `d` holds SVG path commands, up to 4,000 characte
 
 - `fill: { image }` takes an https URL (PNG, JPEG, GIF, WebP, SVG), `brand:<name or domain>` for a logo, or a hash from `get().pictures`. `photos({ query, orientation?, count? })` finds free stock photos; print each photo's `credit` on its slide.
 - `fit`: `fit` (the default, shows all of it), `fill` (covers the box), `crop`, `tile`. `crop: { left?, top?, right?, bottom? }` in percent, 0 to 99. `recolor`: a colour every visible pixel takes, or `"none"`.
-- A picture takes `shape`, `radius`, `stroke`, `opacity`, `effect` and `mask`. A shape or a slide can take a picture as its `fill`, to put words over a photo.
-- A picture with no see-through parts on a slide that is not white arrives inside a light card frame; insert returns the card.
+- A picture takes `shape`, `radius`, `stroke`, `opacity`, `effect` and `mask`. A shape, frame or slide can take a picture as its `fill`, to put words over a photo: `{ image, fit: "fill" }` covers it, and `fit` there is `fill`, `fit` or `tile`.
+- With the default `fit` and no `crop`, a picture with no see-through parts on a slide that is not white arrives inside a light card frame; insert returns the card.
 - `icon`: a Lucide name such as `trending-up`, or a pack name such as `aws/lambda`. `icons({ query, pack? })` finds them. A Lucide icon takes its colour from `stroke`. Leave `stroke` out on a pack icon: it keeps the vendor's own colours.
 
 ## Slides

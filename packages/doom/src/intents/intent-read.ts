@@ -143,6 +143,7 @@ const readIconName = matching(/^([a-z0-9-]+\/)?[a-z0-9-]+$/, 80, { code: "icon-n
 
 const boxSides = { x: px(), y: px(), w: size, h: size }
 
+const imageFits = ["fill", "fit", "tile"] as const
 const fraction = { type: "number", minimum: 0, maximum: 1 } as const
 const gradientMost = 16
 const paintSchemas = [
@@ -157,7 +158,7 @@ const paintSchemas = [
     type: "object",
     additionalProperties: false,
     required: ["image"],
-    properties: { image: { type: "string" }, opacity: fraction },
+    properties: { image: { type: "string" }, fit: { enum: imageFits }, opacity: fraction },
   },
   {
     type: "object",
@@ -191,7 +192,7 @@ const readImage: Reader<string> = (raw) =>
 const paintReaders: readonly Reader<IntentPaint>[] = [
   readColor,
   object({ color: readColor }, readOpacity),
-  object({ image: readImage }, readOpacity),
+  object({ image: readImage }, { fit: literal(imageFits), ...readOpacity }),
   readGradient,
 ]
 const readIntentPaint = union<IntentPaint>({ code: "fill" }, paintReaders)

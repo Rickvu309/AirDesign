@@ -2,6 +2,7 @@ import { expect, it } from "vitest"
 import type { Doom } from "../model/index.js"
 import { childrenOf, propOf } from "../model/index.js"
 import type { Hex } from "../model/index.js"
+import { type Intent, readIntent } from "../intents/index.js"
 import { ids, land, sampleDeck } from "../testing/sample-deck.js"
 import { apply, compiled, lastChild, minter, started } from "../testing/agent-fixtures.js"
 import { slideColors } from "../testing/picture-card-art.js"
@@ -48,4 +49,31 @@ it("puts an opaque logo placed on a dark slide inside a light rounded card, padd
   expect(lastChild(placed(dark, false), slide).type).toBe("frame")
   expect(lastChild(placed(dark, true), slide).type).toBe("shape")
   expect(lastChild(placed(filled(slideColors.white), false), slide).type).toBe("shape")
+})
+
+it("puts a picture inserted with a crop or a fit of its own straight on a dark slide", () => {
+  const photo = "b".repeat(64)
+  const box = { x: 0, y: 0, w: 1920, h: 1080 }
+  const dark = started(
+    land(sampleDeck(), [{ node: slide, prop: "fills", value: [{ kind: "solid", color: slideColors.dark }] }]),
+  )
+  const placed = (look: object) => {
+    const read = readIntent({ op: "insert", kind: "picture", parent: slide, fill: { image: photo }, box, ...look })
+    if ("refused" in read) throw new Error(JSON.stringify(read))
+    const pictures = new Map([[photo, { width: 2400, height: 1600, alpha: false }]])
+    return lastChild(apply(dark, compiled(dark, read as Intent, minter(), { pictures })), slide)
+  }
+  const scrim = { gradient: ["text", "text"], opacity: 0.6 }
+  for (const look of [
+    { fit: "fill" },
+    { fit: "tile" },
+    { crop: { left: 10 } },
+    { fill: { image: photo, fit: "fill" } },
+    { fill: [{ image: photo, fit: "fill" }, scrim] },
+  ]) {
+    expect(placed(look).type, JSON.stringify(look)).toBe("shape")
+    expect(propOf(placed(look), "box"), JSON.stringify(look)).toMatchObject(box)
+  }
+  expect(placed({ fit: "fit" }).type).toBe("frame")
+  expect(placed({ fill: [{ image: photo }, scrim] }).type).toBe("frame")
 })
