@@ -104,6 +104,7 @@ describe("readStartSettings", () => {
       r2: undefined,
       filesFolder: "data/files",
       fontLibrary: true,
+      trimHistory: true,
       forwardSecret: undefined,
       inviteMails: { perAddress: 10, perDay: 2000 },
       believeNoFront: false,
@@ -404,6 +405,10 @@ describe("readStartSettings for Aira", () => {
 
   it("refuses an unknown AIRA value and a missing or short secret when Aira is on", () => {
     expect(sentence({ AIRA: "yes" })).toBe("AIRA is neither on nor off: set it to on or off, such as off.")
+    expect(sentence({ HISTORY_TRIM: "no" })).toBe(
+      "HISTORY_TRIM is neither on nor off: set it to on or off, such as off.",
+    )
+    expect(readStartSettings({ ...good, HISTORY_TRIM: "off" })).toMatchObject({ trimHistory: false })
     expect(refused({ AIRA_ANTHROPIC_KEY: "test-key-not-real" })).toBe("AIRA_USER_SECRET")
     expect(refused({ AIRA_ANTHROPIC_KEY: "test-key-not-real", AIRA_USER_SECRET: "short" })).toBe("AIRA_USER_SECRET")
   })

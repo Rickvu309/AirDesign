@@ -15,6 +15,7 @@ import { noFrontLine, readStartSettings, type StartRefusal } from "./platform/st
 import { drainOriginals } from "./doom/original.js"
 import { removeDeletedLayers } from "./doom/doom-deck.js"
 import { endIdleRuns, runIdle } from "./doom/idle-runs.js"
+import { trimOldHistory } from "./doom/history-backlog.js"
 import { countOldHistory, historyTrimOn } from "./doom/history-trim.js"
 import { reportSpace } from "./doom/space-counts.js"
 import { R2OriginalStore } from "./platform/r2-original-store.js"
@@ -41,10 +42,10 @@ export type Started = {
 export function startApi(
   env: Environment,
   write: (stream: "stdout" | "stderr", line: string) => void,
-  trimHistory = historyTrimOn,
 ): Started | StartRefusal {
   const settings = readStartSettings(env)
   if ("refusal" in settings) return settings
+  const trimHistory = historyTrimOn && settings.trimHistory
   setDefaultAutoSelectFamilyAttemptTimeout(connectAttemptWait)
   const {
     sessionUrl,
@@ -186,6 +187,22 @@ export function startApi(
     })
   }
 
+  let trimming: ReturnType<typeof trimOldHistory> | undefined
+  const trimOld = () => {
+    if (trimming !== undefined) return
+    trimming = trimOldHistory(deckUrl, (line) => write("stdout", line))
+    trimming.done
+      .catch(() => {
+        write("stderr", "api old history trim failed")
+      })
+      .finally(() => {
+        trimming = undefined
+      })
+  }
+  if (trimHistory) server.once("listening", trimOld)
+  const trimTimer = trimHistory ? setInterval(trimOld, 86_400_000) : undefined
+  trimTimer?.unref()
+
   const countSpace = () => {
     reportSpace(deckUrl, track).catch(() => {
       write("stderr", "api space count failed")
@@ -209,6 +226,8 @@ export function startApi(
   async function stop(): Promise<void> {
     clearInterval(drainTimer)
     clearInterval(spaceTimer)
+    clearInterval(trimTimer)
+    await trimming?.stop()
     clearInterval(idleTimer)
     watch.stop()
     await track.drain()

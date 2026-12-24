@@ -9,7 +9,7 @@ import type { Sql } from "./platform/pool.js"
 import { postgresInfo } from "./testing/harness.js"
 import { createDoom, editDoom } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
-import { trimBacklog, trimOff } from "./doom/history-backlog.js"
+import { trimBacklog, trimOff, trimOldHistory } from "./doom/history-backlog.js"
 import { standIn } from "./testing/stand-in.js"
 
 let admin = new Client()
@@ -105,4 +105,149 @@ it("refuses to apply while trimming is off, says why, and changes nothing", asyn
 
   expect(await ran({ apply: true, rows: 100 }, false)).toEqual([trimOff])
   expect(await logged(deck)).toEqual(before)
+})
+
+async function heavyDeck(order: string, edits: number) {
+  const deck = await agedDeck(order, 1)
+  const { rows } = await admin.query<{ top: number }>("select rev as top from deck.doom where id = $1", [deck])
+  const picture = randomBytes(300_000).toString("base64")
+  await admin.query(
+    `insert into deck.doom_edit (deck, rev, once, edit, landed)
+     select $1, $2 + n, 'heavy-' || n, jsonb_build_object('author', $3::jsonb, 'writes', jsonb_build_array($4::text)), now()
+     from generate_series(1, $5) n`,
+    [deck, rows[0]!.top, JSON.stringify(person), picture, edits],
+  )
+  await admin.query("update deck.doom set rev = rev + $2 where id = $1", [deck, edits])
+  await admin.query("update deck.doom_edit set landed = now() - interval '9 days' where deck = $1", [deck])
+  return deck
+}
+
+const whole = async (deck: string) =>
+  (
+    await admin.query<{ n: number }>(
+      "select count(*)::integer as n from deck.doom_edit where deck = $1 and not edit ? 'trimmed'",
+      [deck],
+    )
+  ).rows[0]!.n
+
+it("trims a deck whose edits hold pictures, though 200 of them never fit in one call", async () => {
+  const deck = await heavyDeck("d", 120)
+
+  await ran({ apply: true, rows: 100_000 })
+
+  expect(await whole(deck)).toBe(0)
+})
+
+it("trims every old edit on a connection of its own and says how much in one line, and says nothing when none is old", async () => {
+  const deck = await heavyDeck("e", 5)
+  const { deck: url } = await postgresInfo()
+  const lines: string[] = []
+
+  await trimOldHistory(url, (line) => lines.push(line)).done
+  expect(await whole(deck)).toBe(0)
+  expect(lines).toHaveLength(1)
+  expect(lines[0]).toMatch(/in all: \d+ rows, \d+\.\d MB from \d+ decks?$/)
+  expect(lines[0]).not.toContain(deck)
+
+  await trimOldHistory(url, (line) => lines.push(line)).done
+  expect(lines).toHaveLength(1)
+})
+
+it("stops a daily trim without an error when the server stops", async () => {
+  const deck = await heavyDeck("f", 60)
+  const { deck: url } = await postgresInfo()
+  const lines: string[] = []
+
+  const trimming = trimOldHistory(url, (line) => lines.push(line))
+  await trimming.stop()
+  await trimming.done
+
+  expect(lines).toEqual([])
+  expect(await whole(deck)).toBeGreaterThan(0)
+  await trimOldHistory(url, (line) => lines.push(line)).done
+  expect(await whole(deck)).toBe(0)
+})
+
+it("goes on with the other decks when one cannot be trimmed, and says how many it left", async () => {
+  const broken = await heavyDeck("g", 1)
+  await admin.query("update deck.doom_edit set edit = jsonb_set(edit, '{writes}', '1') where deck = $1", [broken])
+  const later = await heavyDeck("h", 2)
+
+  const lines = await ran({ apply: true, rows: 100_000 })
+
+  expect(await whole(later)).toBe(0)
+  expect(await whole(broken)).toBeGreaterThan(0)
+  expect(lines.at(-1)).toBe("Not trimmed because of an error or the time limit: 1 deck.")
+  await admin.query("delete from deck.doom where id = $1", [broken])
+})
+
+it("says a deck was left out on a day when nothing else was trimmed", async () => {
+  const broken = await heavyDeck("i", 1)
+  await admin.query("update deck.doom_edit set edit = jsonb_set(edit, '{writes}', '1') where deck = $1", [broken])
+  await ran({ apply: true, rows: 100_000 })
+  const { deck: url } = await postgresInfo()
+  const lines: string[] = []
+
+  await trimOldHistory(url, (line) => lines.push(line)).done
+
+  expect(lines).toHaveLength(1)
+  expect(lines[0]).toContain("Not trimmed because of an error or the time limit: 1 deck.")
+  await admin.query("delete from deck.doom where id = $1", [broken])
+})
+
+it("counts a deck another transaction holds past every bound, and trims it once it is free", async () => {
+  const held = await heavyDeck("j", 1)
+  await admin.query("begin")
+  await admin.query("select 1 from deck.doom where id = $1 for update", [held])
+  const lines = await ran({ apply: true, rows: 100_000 })
+  await admin.query("rollback")
+
+  expect(lines.at(-1)).toBe("Not trimmed because of an error or the time limit: 1 deck.")
+  await ran({ apply: true, rows: 100_000 })
+  expect(await whole(held)).toBe(0)
+}, 20_000)
+
+const firstTrimmed = async (deck: string) => {
+  await expect.poll(() => whole(deck), { interval: 5, timeout: 10_000 }).toBe(0)
+}
+
+it("names no deck as failed when the server stops part way", async () => {
+  const first = await agedDeck("k1", 1)
+  const later = [await heavyDeck("k2", 60), await heavyDeck("k3", 60)]
+  await admin.query("update deck.doom_edit set landed = now() - interval '9 days' where deck = $1", [first])
+  const { deck: url } = await postgresInfo()
+  const lines: string[] = []
+
+  const trimming = trimOldHistory(url, (line) => lines.push(line))
+  await firstTrimmed(first)
+  await trimming.stop()
+  await trimming.done
+
+  expect(await whole(later[1]!)).toBeGreaterThan(0)
+  expect(lines).toHaveLength(1)
+  expect(lines[0]).not.toContain("Not trimmed")
+  await ran({ apply: true, rows: 100_000 })
+})
+
+it("fails the run when its connection is lost", async () => {
+  const first = await agedDeck("l1", 1)
+  await heavyDeck("l2", 60)
+  await admin.query("update deck.doom_edit set landed = now() - interval '9 days' where deck = $1", [first])
+  const { deck: url } = await postgresInfo()
+  const lines: string[] = []
+
+  const failing = expect(trimOldHistory(url, (line) => lines.push(line)).done).rejects.toThrow()
+  await firstTrimmed(first)
+  await admin.query("select pg_terminate_backend(pid) from pg_stat_activity where application_name = 'history-trim'")
+
+  await failing
+  expect(lines).toEqual([])
+  await ran({ apply: true, rows: 100_000 })
+})
+
+it("answers a database address it cannot use as a failed run, not a crash", async () => {
+  const trimming = trimOldHistory("postgres://localhost/none?sslrootcert=/no/such/file", () => undefined)
+
+  await expect(trimming.done).rejects.toThrow()
+  await trimming.stop()
 })

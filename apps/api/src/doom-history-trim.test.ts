@@ -364,6 +364,24 @@ describe("trimming edit history older than 7 days", () => {
     expect(await post(doomRoutes.run.path, { deck, run: "run-1" })).toMatchObject({ ok: false, refusal: "expired" })
   })
 
+  it("keeps which edits started and stopped a run", async () => {
+    const deck = await newDeck()
+    const agent = { kind: "agent", id: "aira", run: "run-1" }
+    const writes = (x: number) => [{ node: startIds.title, prop: "box", value: box(x) }]
+    await landed(deck, { once: "a1", author: agent, phase: "start", writes: writes(10) })
+    await landed(deck, { once: "a2", author: agent, writes: writes(20) })
+    const stopped = await landed(deck, { once: "a3", author: agent, phase: "stop", writes: [] })
+    const phases = async () => (await log(deck)).map(({ rev, edit }) => [rev, edit.phase])
+    const before = await phases()
+    await age(deck, stopped, "8 days")
+
+    await trimmedAll(deck)
+
+    expect(await floorOf(deck)).toBe(stopped)
+    expect(before.map(([, phase]) => phase)).toEqual(expect.arrayContaining(["start", "stop"]))
+    expect(await phases()).toEqual(before)
+  })
+
   it("reads a run's start positions and run times from trimmed edits the same as from whole ones", async () => {
     const deck = await newDeck()
     const group = doom.nodeId("trim:1")

@@ -2,9 +2,13 @@ import { limits } from "@airdesign/doom"
 import { Client, Pool } from "pg"
 import { inTransaction, type Sql } from "../platform/pool.js"
 
-export const historyTrimOn = false
+export const historyTrimOn = true
 
-export const trimBound = { rows: 200, milliseconds: 250 } as const
+type TrimBound = { readonly rows: number; readonly milliseconds: number }
+
+export const trimBound: TrimBound = { rows: 200, milliseconds: 250 }
+const saveBound: TrimBound = { rows: trimBound.rows, milliseconds: 100 }
+const heavyBounds: readonly TrimBound[] = [trimBound, { rows: 20, milliseconds: 1000 }, { rows: 1, milliseconds: 5000 }]
 
 export type Trimmed = { readonly kind: string; readonly rows: number; readonly bytes: number }
 
@@ -34,14 +38,26 @@ export function historyToTrim(db: Sql, deck: string, until?: Date): Promise<read
   return trimmed(db, deck, null, until, false)
 }
 
-export async function trimHistory(db: Sql, deck: string, until?: Date): Promise<readonly Trimmed[]> {
+async function trimWithin(db: Sql, deck: string, bound: TrimBound, until?: Date) {
   return inTransaction(db, async (client) => {
-    await client.query(`set local statement_timeout = ${String(trimBound.milliseconds)}`)
-    return trimmed(client, deck, trimBound.rows, until, true)
+    await client.query(`set local statement_timeout = ${String(bound.milliseconds)}`)
+    return trimmed(client, deck, bound.rows, until, true)
   }).catch((error: unknown) => {
-    if (cancelled(error)) return []
+    if (cancelled(error)) return undefined
     throw error
   })
+}
+
+export async function trimHistory(db: Sql, deck: string, until?: Date): Promise<readonly Trimmed[]> {
+  return (await trimWithin(db, deck, trimBound, until)) ?? []
+}
+
+export async function trimHeavyHistory(db: Sql, deck: string): Promise<readonly Trimmed[]> {
+  for (const bound of heavyBounds) {
+    const done = await trimWithin(db, deck, bound)
+    if (done !== undefined) return done
+  }
+  throw new Error("one old edit took longer than the last bound")
 }
 
 const busy = (pool: Pool) => pool.waitingCount > 0 || (pool.idleCount === 0 && pool.totalCount >= pool.options.max)
@@ -50,7 +66,7 @@ export async function trimAfterSave(db: Sql, deck: string, on: boolean): Promise
   if (!on || !(db instanceof Pool) || busy(db)) return
   try {
     const { rows } = await db.query<{ due: boolean }>(dueSql, [deck, limits.undoDays])
-    if (rows[0]?.due === true) await trimHistory(db, deck)
+    if (rows[0]?.due === true) await trimWithin(db, deck, saveBound)
   } catch {
     return
   }
