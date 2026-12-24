@@ -1,5 +1,5 @@
 import { layerFrames, type LayerBox } from "@/present/slide-transition"
-import type { LayerPairs } from "@/present/morph-pairs"
+import type { LayerPairs } from "@airdesign/render/morph-pairs"
 
 function boxIn(node: HTMLElement, root: HTMLElement): LayerBox {
   let x = 0

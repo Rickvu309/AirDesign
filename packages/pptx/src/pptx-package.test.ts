@@ -218,3 +218,127 @@ describe("writePptx ink", () => {
     expect(zigzag).not.toContain("<a:miter")
   })
 })
+
+describe("writePptx smart move", () => {
+  const move = { kind: "smartMove", ms: 1200 } as const
+  const box = { x: 100, y: 100, w: 200, h: 200, rotation: 0, flipH: false, flipV: false }
+  const red = { kind: "solid", color: { var: "accent1" } } as const
+  const blue = { kind: "solid", color: { var: "accent2" } } as const
+  const layer = (name: string, props: doom.TreeNode["props"] = {}): doom.TreeNode => ({
+    type: "shape",
+    name,
+    props: { box, geometry: { kind: "rect" }, fills: [red], ...props },
+  })
+  const exported = (slides: readonly doom.TreeSlide[]) => {
+    const files = opened(deckOf(doom.doomFromTree({ theme: doom.deckOf(pictureDeck.doom).theme, slides }).doom))
+    return slides.map((_, at) => files[`ppt/slides/slide${at + 1}.xml`]!)
+  }
+  const namesOn = (xml: string) => [...xml.matchAll(/<p:cNvPr id="\d+" name="([^"]+)"/g)].map((found) => found[1])
+  const namesOf = (slides: readonly doom.TreeSlide[]) => exported(slides).map(namesOn)
+
+  it("gives a pair one !! name and leaves a layer without a partner alone", () => {
+    expect(
+      namesOf([
+        { children: [layer("Revenue bar"), layer("Only before")] },
+        { props: { transition: move }, children: [layer("Only after"), layer("Revenue bar")] },
+      ]),
+    ).toEqual([
+      ["!!Revenue bar", "Only before"],
+      ["Only after", "!!Revenue bar"],
+    ])
+  })
+
+  it("keeps one name for an object through a chain of slides, whatever its place among namesakes", () => {
+    expect(
+      namesOf([
+        { children: [layer("Item"), layer("Item")] },
+        { props: { transition: move }, children: [layer("Item"), layer("Item"), layer("Item")] },
+        { props: { transition: move }, children: [layer("Item"), layer("Item"), layer("Item")] },
+      ]),
+    ).toEqual([
+      ["!!Item", "!!Item 2"],
+      ["!!Item", "!!Item 2", "!!Item 3"],
+      ["!!Item", "!!Item 2", "!!Item 3"],
+    ])
+  })
+
+  it("never gives two objects one name when layers are already called what it would write", () => {
+    const children = [layer("Item"), layer("Item"), layer("Item 2"), layer("!!Bar"), layer("Bar")]
+    const names = namesOf([{ children: [...children, layer("!!Item")] }, { props: { transition: move }, children }])
+    expect(names[1]).toEqual(["!!Item 2", "!!Item 3", "!!Item 2 2", "!!Bar", "!!Bar 2"])
+    expect(names[0]).toEqual([...names[1]!, "!!Item"])
+  })
+
+  it("pairs across a skipped slide and leaves that slide's own layers alone", () => {
+    expect(
+      namesOf([
+        { children: [layer("Card")] },
+        { props: { skipped: true, transition: move }, children: [layer("Card")] },
+        { props: { transition: move }, children: [layer("Card")] },
+      ]),
+    ).toEqual([["!!Card"], ["Card"], ["!!Card"]])
+  })
+
+  it("names only the slides a smart move joins", () => {
+    expect(
+      namesOf([
+        { props: { transition: move }, children: [layer("Card")] },
+        { props: { transition: { kind: "fade", ms: 400 } }, children: [layer("Card")] },
+      ]),
+    ).toEqual([["Card"], ["Card"]])
+  })
+
+  it("gives each shape of a layer drawn as several its own name, the same on both slides", () => {
+    const bordered = {
+      strokes: [blue],
+      stroke: { weight: 2, align: "inside", dash: "solid", sides: { t: 2, r: 0, b: 4, l: 0 } },
+    } as const
+    const children: readonly doom.TreeNode[] = [
+      layer("Card", { fills: [red, blue] }),
+      layer("Card fill 1"),
+      layer("Cell", bordered),
+      { type: "frame", name: "Panel", props: { box, fills: [red, blue] }, children: [layer("Inside")] },
+      layer("Flipped", { box: { ...box, flipV: true }, text: notes("Note") }),
+      layer("Link", {
+        geometry: {
+          kind: "line",
+          start: { x: 0, y: 0 },
+          end: { x: 90, y: 60 },
+          route: "straight",
+          arrows: ["none", "one-or-many"],
+        },
+        fills: [],
+        strokes: [blue],
+        stroke: { weight: 2, align: "center", dash: "solid" },
+      }),
+    ]
+    const [before, after] = namesOf([{ children }, { props: { transition: move }, children }])
+    expect(after).toEqual(before)
+    expect(new Set(before).size).toBe(before!.length)
+    expect(before).toEqual([
+      "!!Card fill 1",
+      "!!Card",
+      "!!Card fill 1 2",
+      "!!Cell",
+      "!!Cell body",
+      "!!Cell top",
+      "!!Cell bottom",
+      "!!Panel",
+      "!!Panel back fill 1",
+      "!!Panel back",
+      "Inside",
+      "!!Flipped",
+      "!!Flipped text",
+      "!!Link",
+      "!!Link heads",
+    ])
+  })
+
+  it("carries the exact time beside the nearest of PowerPoint's three speeds", () => {
+    const [, slide] = exported([{ children: [] }, { props: { transition: move }, children: [] }])
+    expect(slide).toContain(
+      `<p:transition xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" spd="slow" p14:dur="1200"><p159:morph option="byObject"/></p:transition>`,
+    )
+    expect(slide).toContain(`<mc:Fallback><p:transition spd="slow"><p:fade/></p:transition></mc:Fallback>`)
+  })
+})

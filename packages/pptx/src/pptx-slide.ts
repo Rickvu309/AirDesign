@@ -11,6 +11,7 @@ import {
   type Frame,
   type Outline,
 } from "./pptx-draw.js"
+import type { MorphName } from "./morph-names.js"
 import { kindXml } from "./pptx-kinds.js"
 import { textBodyXml, type TextKit } from "./pptx-text.js"
 
@@ -31,6 +32,8 @@ export type SlideKit = TextKit & {
   readonly plate: string | undefined
   readonly picture: (key: string) => Embedded | undefined
   readonly nextId: () => number
+  readonly morphName: MorphName
+  readonly part: string
 }
 
 type Resolved = doom.Resolved
@@ -43,10 +46,11 @@ const roundTextInset = 0.29289
 
 export const assetKey = (asset: string): string => `asset:${asset}`
 export const iconKey = (node: string): string => `icon:${node}`
+const partOf = (kit: SlideKit, part: string): SlideKit => ({ ...kit, part: `${kit.part} ${part}` })
 
 function nameOf(kit: SlideKit, id: string, fallback: string): string {
   const node = kit.view.nodes.get(id as doom.NodeId)
-  return doom.propOf(node, "name") ?? fallback
+  return kit.morphName(id, kit.part) ?? doom.propOf(node, "name") ?? fallback
 }
 
 function linkOf(kit: SlideKit, id: string): string {
@@ -223,20 +227,23 @@ function sidesXml(node: Resolved, alpha: number, kit: SlideKit): string {
   const { w, h, flipH, flipV } = node.box
   const [top, bottom] = flipV ? [sides.b, sides.t] : [sides.t, sides.b]
   const [left, right] = flipH ? [sides.r, sides.l] : [sides.l, sides.r]
-  const bars: Frame[] = [
-    ...(top ? [{ x: 0, y: 0, w, h: top }] : []),
-    ...(bottom ? [{ x: 0, y: h - bottom, w, h: bottom }] : []),
-    ...(left ? [{ x: 0, y: 0, w: left, h }] : []),
-    ...(right ? [{ x: w - right, y: 0, w: right, h }] : []),
+  const bars: (Frame & { readonly side: string })[] = [
+    ...(top ? [{ side: "top", x: 0, y: 0, w, h: top }] : []),
+    ...(bottom ? [{ side: "bottom", x: 0, y: h - bottom, w, h: bottom }] : []),
+    ...(left ? [{ side: "left", x: 0, y: 0, w: left, h }] : []),
+    ...(right ? [{ side: "right", x: w - right, y: 0, w: right, h }] : []),
   ]
   const fill = paintXml(paint, alpha, () => "<a:noFill/>")
-  return bars.map((bar) => plainShape(kit, node.id, bar, presetXml("rect"), `${fill}<a:ln><a:noFill/></a:ln>`)).join("")
+  return bars
+    .map((bar) => plainShape(partOf(kit, bar.side), node.id, bar, presetXml("rect"), `${fill}<a:ln><a:noFill/></a:ln>`))
+    .join("")
 }
 
 function shapeXml(node: Resolved, alpha: number, kit: SlideKit): string {
   if (node.stroke?.sides !== undefined && node.strokes[0]?.kind === "solid") {
     const local = { ...node, box: { ...node.box, x: 0, y: 0, rotation: 0 } }
-    const inner = shapeXml({ ...local, stroke: null, strokes: [] }, alpha, kit) + sidesXml(local, alpha, kit)
+    const inner =
+      shapeXml({ ...local, stroke: null, strokes: [] }, alpha, partOf(kit, "body")) + sidesXml(local, alpha, kit)
     return groupXml(
       kit,
       node.id,
@@ -258,7 +265,7 @@ function shapeXml(node: Resolved, alpha: number, kit: SlideKit): string {
     .slice(0, -1)
     .map((paint, at) =>
       plainShape(
-        kit,
+        partOf(kit, `fill ${at + 1}`),
         node.id,
         node.box,
         bare,
@@ -279,7 +286,9 @@ function shapeXml(node: Resolved, alpha: number, kit: SlideKit): string {
   if (!node.box.flipV || text === "") return under + top
   const upright = { ...body.frame, flipV: false }
   return (
-    under + top + plainShape(kit, node.id, upright, body.geometry, "<a:noFill/><a:ln><a:noFill/></a:ln>", text, true)
+    under +
+    top +
+    plainShape(partOf(kit, "text"), node.id, upright, body.geometry, "<a:noFill/><a:ln><a:noFill/></a:ln>", text, true)
   )
 }
 
@@ -375,7 +384,7 @@ function lineXml(node: Resolved, alpha: number, kit: SlideKit): string {
     headFrame === undefined
       ? ""
       : plainShape(
-          kit,
+          partOf(kit, "heads"),
           node.id,
           headFrame,
           customXml(heads, headFrame.w, headFrame.h, kit.emu, headFrame),
@@ -408,7 +417,7 @@ function labelXml(node: Resolved, alpha: number, kit: SlideKit): string {
       ? "<a:noFill/>"
       : paintXml({ kind: "solid", color: kit.plate as doom.Hex, opacity: 1 }, 1, () => "")
   return plainShape(
-    kit,
+    partOf(kit, "label"),
     node.id,
     frame,
     presetXml("rect"),
@@ -429,7 +438,7 @@ export function nodeXml(node: Resolved, alpha: number, kit: SlideKit): string {
   const painted = node.fills.length > 0 || node.strokes.length > 0 || node.effects.length > 0
   const origin = box.fit?.origin ?? { x: 0, y: 0 }
   const backing = painted
-    ? shapeXml({ ...node, box: { ...box, x: origin.x, y: origin.y, rotation: 0 } }, opacity, kit)
+    ? shapeXml({ ...node, box: { ...box, x: origin.x, y: origin.y, rotation: 0 } }, opacity, partOf(kit, "back"))
     : ""
   const children = node.children.map((child) => nodeXml(child, opacity, kit)).join("")
   return groupXml(

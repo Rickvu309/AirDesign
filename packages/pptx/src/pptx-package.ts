@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { zipSync, type Zippable } from "fflate"
+import { morphNames } from "./morph-names.js"
 import { esc, paintXml } from "./pptx-draw.js"
 import { assetKey, blipXml, nodeXml, type Embedded, type Picture, type SlideKit } from "./pptx-slide.js"
 
@@ -153,7 +154,7 @@ function transitionXml(transition: doom.Props["transition"] | undefined): string
   if (transition.kind === "push") return `<p:transition spd="${speed}"><p:push dir="l"/></p:transition>`
   return (
     `<mc:AlternateContent xmlns:mc="${ns.mc}"><mc:Choice xmlns:p159="${ns.p159}" Requires="p159">` +
-    `<p:transition spd="${speed}"><p159:morph option="byObject"/></p:transition></mc:Choice>` +
+    `<p:transition xmlns:p14="${ns.p14}" spd="${speed}" p14:dur="${transition.ms}"><p159:morph option="byObject"/></p:transition></mc:Choice>` +
     `<mc:Fallback><p:transition spd="${speed}"><p:fade/></p:transition></mc:Fallback></mc:AlternateContent>`
   )
 }
@@ -198,6 +199,10 @@ export function writePptx(deck: PptxDeck): Uint8Array {
     files[`ppt/${path}`] = bytes
     return path
   }
+  const morphName = morphNames(
+    view,
+    slides.map((slide) => slide.id),
+  )
   const slideIndex = new Map(slides.map((slide, at) => [slide.id as string, at]))
   const withNotes = slides.map((slide) => doom.propOf(view.nodes.get(slide.id), "notes")?.chars.trim() ?? "")
   const anyNotes = withNotes.some((chars) => chars !== "")
@@ -232,6 +237,8 @@ export function writePptx(deck: PptxDeck): Uint8Array {
       plate,
       picture,
       nextId: () => (shapeId += 1),
+      morphName,
+      part: "",
     }
     const fullSlide = { x: 0, y: 0, w: size.w, h: size.h, rotation: 0, flipH: false, flipV: false }
     const backFill = paintXml(base, 1, () => {

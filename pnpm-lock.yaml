@@ -680,6 +680,9 @@ importers:
       '@airdesign/doom':
         specifier: workspace:*
         version: link:../doom
+      '@airdesign/render':
+        specifier: workspace:*
+        version: link:../render
       fflate:
         specifier: 0.8.3
         version: 0.8.3

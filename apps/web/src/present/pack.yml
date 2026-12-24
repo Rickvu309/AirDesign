@@ -2,17 +2,17 @@ layer: feature
 dependencies:
   - packages/doom#runtime
   - packages/doom#testing
+  - packages/render
   - apps/web/src/components
   - apps/web/src/copy
   - apps/web/src/editing
   - apps/web/src/lib
 public:
-  - morph-pairs.ts
   - present-button.tsx
   - present-keys.ts
   - present-layer.tsx
   - present-screens.tsx
   - slide-arrival.ts
   - use-present.ts
-max_public_names: 16
+max_public_names: 11
 max_lines: 1710

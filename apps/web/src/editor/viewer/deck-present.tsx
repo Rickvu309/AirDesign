@@ -1,6 +1,6 @@
 import type * as doom from "@airdesign/doom"
 import { useViewWhile, type LiveView } from "@/lib/doom-slice"
-import { morphPairs } from "@/present/morph-pairs"
+import { morphPairs } from "@airdesign/render/morph-pairs"
 import { PresentLayer } from "@/present/present-layer"
 import { showsOf } from "@/present/slide-arrival"
 import { usePresent } from "@/present/use-present"

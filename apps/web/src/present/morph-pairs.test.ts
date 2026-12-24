@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
-import { morphPairs } from "./morph-pairs"
+import { morphPairs } from "@airdesign/render/morph-pairs"
 import { testTheme } from "@airdesign/doom/testing"
 import { block, formats, styles } from "@airdesign/taste"
 
