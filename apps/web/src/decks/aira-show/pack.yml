@@ -1,0 +1,8 @@
+layer: feature
+dependencies:
+  - apps/web/src/copy
+enforce_folder_privacy: true
+public:
+  - play.ts
+max_public_names: 2
+max_lines: 1500

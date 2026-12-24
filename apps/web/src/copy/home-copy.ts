@@ -45,4 +45,5 @@ export const homeCopy = {
   filter: "Show",
   filterAll: "All",
   showAllFiles: "Show all files",
+  headlineShow: { opening: "What do you", styled: "want", closing: "to", answer: "launch?", hand: "You" },
 } as const

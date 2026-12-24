@@ -440,6 +440,11 @@
       ]
     },
     {
+      "name": "Outline of the word \"want\" in Newsreader italic, drawn in the Aira headline",
+      "licence": "OFL-1.1",
+      "files": ["apps/web/src/decks/aira-show/want-art-OFL.txt", "apps/web/src/decks/aira-show/want-art.ts"]
+    },
+    {
       "name": "Pictures used only by tests, each with its author, source and licence",
       "licence": "per file",
       "files": ["tests/browser/fixtures/sample-pictures.json"]
