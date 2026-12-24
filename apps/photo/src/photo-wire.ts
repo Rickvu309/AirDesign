@@ -20,4 +20,4 @@ export const modelOf = (ask: PhotoAsk): ModelName =>
 
 export type ChildSetup = { readonly model: ModelName; readonly models: string; readonly threads: number }
 
-export const pixelLimit = 40_000_000
+export const longestSide = 4_096

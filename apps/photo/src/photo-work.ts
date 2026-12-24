@@ -2,13 +2,13 @@ import sharp from "sharp"
 
 import { cutOut, type Matte } from "./cut-out.ts"
 import { erase, type Fill, type Picture } from "./erase.ts"
-import { pixelLimit, type PhotoAsk, type PhotoDone, type Refusal } from "./photo-wire.ts"
+import { longestSide, type PhotoAsk, type PhotoDone, type Refusal } from "./photo-wire.ts"
 
 type Engines = { readonly matte: Matte; readonly fill: Fill }
 
 type Read = Picture & { readonly opacity: Uint8Array | undefined }
 
-const reading = (bytes: Uint8Array) => sharp(bytes, { ignoreIcc: true, limitInputPixels: pixelLimit, pages: 1 })
+const reading = (bytes: Uint8Array) => sharp(bytes, { ignoreIcc: true, limitInputPixels: longestSide ** 2, pages: 1 })
 
 const png = async (pixels: Uint8Array, { width, height }: Picture, channels: 3 | 4): Promise<PhotoDone> => ({
   png: await sharp(pixels, { raw: { width, height, channels } }).png({ compressionLevel: 3 }).toBuffer(),
@@ -18,7 +18,7 @@ async function sizeOf(bytes: Uint8Array): Promise<{ width: number; height: numbe
   try {
     const { width, height, format } = await sharp(bytes, { limitInputPixels: false }).metadata()
     if (format !== "jpeg" && format !== "png") return undefined
-    return width * height > pixelLimit ? "size" : { width, height }
+    return Math.max(width, height) > longestSide ? "size" : { width, height }
   } catch {
     return undefined
   }
