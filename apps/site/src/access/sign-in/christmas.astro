@@ -88,7 +88,7 @@ const flakes = Array.from({ length: 16 }, (_, index) => ({
 
   @keyframes christmas-fall {
     to {
-      transform: translate(var(--drift), calc(100vh + 20px));
+      transform: translate(var(--drift), calc(100dvh + 20px));
     }
   }
 
@@ -155,8 +155,10 @@ const flakes = Array.from({ length: 16 }, (_, index) => ({
     cursor: pointer;
   }
 
-  [data-christmas-off]:hover {
-    color: var(--foreground);
+  @media (hover: hover) and (pointer: fine) {
+    [data-christmas-off]:hover {
+      color: var(--foreground);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

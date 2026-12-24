@@ -129,9 +129,11 @@
     rotate 400ms var(--curve-panel);
 }
 
-[data-christmas-off]:hover {
-  color: var(--foreground);
-  rotate: 60deg;
+@media (hover: hover) and (pointer: fine) {
+  [data-christmas-off]:hover {
+    color: var(--foreground);
+    rotate: 60deg;
+  }
 }
 
 [data-christmas-sledge] [data-christmas-off] {
