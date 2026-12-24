@@ -1,5 +1,4 @@
-import type { ExportFormat } from "@airdesign/catalog"
-import { fileWords } from "@airdesign/catalog/product-nouns"
+import { fileWords, type ExportFormat } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { exportsPerCall } from "./budget.js"
