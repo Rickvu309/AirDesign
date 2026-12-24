@@ -115,7 +115,7 @@ it.each([
 ])("describes only supported access and costs for %s", async (screen, destination) => {
   consent(screen)
   await mount()
-  expect(host.textContent).toContain("Read and edit all your decks")
+  expect(host.textContent).toContain("Read and edit all your AirDesign files")
   expect(host.textContent).not.toMatch(/brand and files|Import and export PowerPoint|Uses your weekly usage/)
   expect(host.textContent).toContain(`Returns you to ${destination}.`)
   expect(host.textContent).toContain("Disconnect anytime in Settings.")
