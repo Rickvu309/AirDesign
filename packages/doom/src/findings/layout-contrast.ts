@@ -4,12 +4,18 @@ import type { ResolvedPaint, ResolvedRun } from "../model/index.js"
 
 export type Contrast = { readonly min: number; readonly large: { readonly size: number; readonly min: number } }
 
+export type View = { readonly area: Rect | null; readonly square: boolean }
+
+export type Bend = { readonly x: number; readonly y: number }
+
 export type Backing = {
   readonly id: string
   readonly area: Rect
   readonly exact: boolean
+  readonly bend: Bend | null
   readonly paints: readonly ResolvedPaint[]
   readonly alpha: number
+  readonly view: View
 }
 
 type InkLine = { readonly ink: Rect; readonly runs: readonly ResolvedRun[] }
