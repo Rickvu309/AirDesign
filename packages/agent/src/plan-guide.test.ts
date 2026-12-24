@@ -60,7 +60,7 @@ function covers(point: readonly number[], swing: Swing) {
 }
 
 function page() {
-  const found = guide("plan")
+  const found = guide("plan", "deck")
   const script = /```[a-z]*\n([\s\S]*?)```/.exec(found?.markdown ?? "")?.[1]?.trimEnd()
   if (script === undefined) throw new Error("plan guide has no script")
   const at = script.indexOf("const M=")
@@ -95,9 +95,9 @@ function page() {
 
 describe("the furnished plan guide", () => {
   it("is the page find offers for a floor plan", () => {
-    expect(guide("air-mode")?.markdown).toContain("`plan`")
+    expect(guide("air-mode", "deck")?.markdown).toContain("`plan`")
     for (const query of queries) {
-      const names = hitsOf(query, "guide")
+      const names = hitsOf(query, "deck", "guide")
         .slice(0, 3)
         .map((hit) => hit.unit.name)
       expect(names, query).toContain("plan")

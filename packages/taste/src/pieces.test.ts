@@ -45,13 +45,13 @@ describe("kit pieces", () => {
   })
 
   it("resolves each concrete kit path the guides name", () => {
-    const named = guides().flatMap((entry) =>
+    const named = guides("deck").flatMap((entry) =>
       [...entry.markdown.matchAll(/\bkit\/[a-z0-9-]+(?:\/[a-z0-9-]+)*(?![a-z0-9/-])/g)].map(([path]) => path),
     )
     expect(named).toContain("kit/cover")
     const templates = new Set(pieces().map(({ name }) => `kit/${name}`))
     for (const path of new Set(named)) {
-      expect(templates.has(path) || guide(path) !== undefined, path).toBe(true)
+      expect(templates.has(path) || guide(path, "deck") !== undefined, path).toBe(true)
     }
   })
 
@@ -115,7 +115,7 @@ describe("kit pieces", () => {
   })
 
   it("lists the structural pieces in the kit guide, and each names only layers its piece holds", () => {
-    const lines = (guides().find((entry) => entry.name === "kit")?.markdown ?? "").split("\n").flatMap((line) => {
+    const lines = (guides("deck").find((entry) => entry.name === "kit")?.markdown ?? "").split("\n").flatMap((line) => {
       const named = /^- `kit\/([a-z0-9-]+)`/.exec(line)
       return named === null || Object.hasOwn(needs, named[1]!) ? [] : [{ name: named[1]!, line }]
     })

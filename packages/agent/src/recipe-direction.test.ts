@@ -14,7 +14,7 @@ const next = () => `recipe-direction${String((calls += 1))}`
 type Label = readonly [string, { readonly x: number; readonly w: number }]
 
 const labelsOf = async (recipe: string) => {
-  const script = /\n```\n([\s\S]*?)\n```/.exec(guide(recipe)!.markdown)![1]!
+  const script = /\n```\n([\s\S]*?)\n```/.exec(guide(recipe, "deck")!.markdown)![1]!
   const session = { agent: "recipe-direction", mint: next }
   const created = await callTool("airdesign_execute", { script: "createDeck()" }, session, host)
   const send = (code: string) =>

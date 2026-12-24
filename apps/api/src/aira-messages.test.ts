@@ -6,7 +6,8 @@ import { afterAll, beforeAll, expect, it } from "vitest"
 import { Replay } from "./testing/aira-replay.js"
 import { ask } from "./testing/harness.js"
 import { type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
-import { airaMessages, airaSystem } from "./aira/aira.js"
+import { airaMessages } from "./aira/aira.js"
+import { airaSystems } from "./aira/aira-systems.js"
 
 const messages: readonly ModelMessage[] = [{ role: "user", content: "Add a pricing part." }]
 const replay = new Replay()
@@ -59,9 +60,9 @@ it("leaves a deck's first message as the one line it was", () => {
 
 it("reads the product from the saved file on each turn, and tells it only to people who can open the file", async () => {
   const page = await sentFor("page", owner)
-  expect(page.call).toMatchObject({ system: airaSystem, messages: airaMessages(page.deck, "page", messages) })
+  expect(page.call).toMatchObject({ system: airaSystems.page, messages: airaMessages(page.deck, "page", messages) })
   const deck = await sentFor("deck", owner)
-  expect(deck.call).toMatchObject({ system: airaSystem, messages: airaMessages(deck.deck, "deck", messages) })
+  expect(deck.call).toMatchObject({ system: airaSystems.deck, messages: airaMessages(deck.deck, "deck", messages) })
   const closed = await sentFor("page", stranger)
   expect(closed.call).toMatchObject({ messages: airaMessages(closed.deck, "deck", messages) })
 })

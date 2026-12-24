@@ -18,6 +18,10 @@ Read `manga` first for beats, cast, faces and lettering. A colour page keeps all
 
 Run this in `airdesign_execute`. On an existing deck leave out the `variables` line and use its size.
 
+{{page}}
+On a page, leave out the `variables({ size })` line, which would resize the file, and set `W` and `H` from `get().size`.
+
+{{end}}
 ```
 const W = 840, H = 1188, ink = "text", paper = "background", light = "gate";
 variables({ size: { w: W, h: H } });

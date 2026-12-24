@@ -15,19 +15,27 @@ it("sends an outside agent to air-mode once, which brings every guide a deck nee
     "Before designing, read `air-mode` with airdesign_read_skill: it brings every guide a deck needs at once.",
   )
   expect(instructions).not.toContain("Read the `execute` guide")
-  expect(guide("air-mode")?.markdown).toContain("# Air mode")
+  expect(guide("air-mode", "deck")?.markdown).toContain("# Air mode")
 })
 
 it("names guides as guides and reserves skill for the tool name", () => {
   expect(instructions).not.toMatch(/\bskills?\b/i)
-  expect(carriedInstructions().split("<guide")[0]).not.toMatch(/\bskills?\b/i)
+  expect(carriedInstructions("deck").split("<guide")[0]).toMatch(/^AirDesign makes slide decks\.\n/)
+  expect(carriedInstructions("deck").split("<guide")[0]).not.toMatch(/\bskills?\b/i)
 })
 
-it("carries air-mode, the deck playbook, execute and look word for word from the guide files", () => {
-  expect(carriedGuides).toEqual(["air-mode", "new-deck", "execute", "look"])
-  for (const name of carriedGuides)
-    expect(carriedPages()).toContain(`<guide name="${name}">\n${guide(name)!.markdown}\n</guide>`)
-  expect(carriedInstructions()).toContain("`air-mode`, `new-deck`, `execute` and `look` follow in full")
-  expect(carriedInstructions()).toContain(carriedPages())
-  expect(carriedInstructions()).not.toContain("Start with airdesign_get_app_state")
+it.each([
+  ["deck", "new-deck", "new-page"],
+  ["page", "new-page", "new-deck"],
+] as const)("carries air-mode, the %s's playbook, execute and look word for word", (product, playbook, other) => {
+  expect(carriedGuides[product]).toEqual(["air-mode", playbook, "execute", "look"])
+  expect(carriedPages(product)).not.toContain(`<guide name="${other}">`)
+  for (const name of carriedGuides[product])
+    expect(carriedPages(product)).toContain(`<guide name="${name}">\n${guide(name, product)!.markdown}\n</guide>`)
+  expect(carriedInstructions(product)).toContain(
+    `\`air-mode\`, \`${playbook}\`, \`execute\` and \`look\` follow in full`,
+  )
+  expect(carriedInstructions(product)).toContain(carriedPages(product))
+  expect(carriedInstructions(product)).not.toContain("Start with airdesign_get_app_state")
+  expect(carriedInstructions(product).includes("with `page/` before its name")).toBe(product === "page")
 })

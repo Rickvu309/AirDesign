@@ -11,7 +11,7 @@ const host = memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] 
 let calls = 0
 const next = () => `house${String((calls += 1))}`
 
-const page = () => guide("archetype-house")?.markdown ?? ""
+const page = () => guide("archetype-house", "deck")?.markdown ?? ""
 const scripts = () => [...page().matchAll(/\n```\n([\s\S]*?)\n```/g)].map((found) => found[1] ?? "")
 
 async function send() {
@@ -23,10 +23,10 @@ async function send() {
 
 describe("the house archetype", () => {
   it("is read from the studio index, which air-mode names, inside the page cap", () => {
-    expect(guide("air-mode")?.markdown).toContain("`studio`")
-    expect(guide("studio")?.markdown).toContain("`archetype-house`")
-    expect(guide("archetype-house")?.listed).toBe(false)
-    expect(guide("archetype-house")?.files[0]?.size).toBeLessThanOrEqual(11_850)
+    expect(guide("air-mode", "deck")?.markdown).toContain("`studio`")
+    expect(guide("studio", "deck")?.markdown).toContain("`archetype-house`")
+    expect(guide("archetype-house", "deck")?.listed).toBe(false)
+    expect(guide("archetype-house", "deck")?.files[0]?.size).toBeLessThanOrEqual(11_850)
     expect(scripts()).toHaveLength(1)
   })
 

@@ -1,15 +1,21 @@
 import { Script } from "node:vm"
 import { describe, expect, it } from "vitest"
 
+import type { Product } from "@airdesign/doom"
+
 import { guides } from "./index.js"
 
 const fence = /```[a-z]*\n([\s\S]*?)```/g
 
-const scripts = guides().flatMap((each) =>
-  [...each.markdown.matchAll(fence)]
-    .map((found) => ({ guide: each.name, code: found[1]!.trimEnd() }))
-    .filter(({ code }) => /\b(insert|get|update|findings)\(/.test(code)),
-)
+const scriptsOf = (product: Product) =>
+  guides(product).flatMap((each) =>
+    [...each.markdown.matchAll(fence)]
+      .map((found) => ({ guide: each.name, code: found[1]!.trimEnd() }))
+      .filter(({ code }) => /\b(insert|get|update|findings)\(/.test(code)),
+  )
+
+const scripts = scriptsOf("deck")
+const pageScripts = scriptsOf("page").filter(({ code }) => !scripts.some((each) => each.code === code))
 
 function complete(code: string): boolean {
   try {
@@ -154,6 +160,10 @@ describe("the scripts the guides show", () => {
   })
 
   it.each(scripts)("end every statement of the $guide guide's example with a semicolon", ({ code }) => {
+    expect(openLines(code)).toEqual([])
+  })
+
+  it.each(pageScripts)("end every statement of the $guide guide's page example with a semicolon", ({ code }) => {
     expect(openLines(code)).toEqual([])
   })
 

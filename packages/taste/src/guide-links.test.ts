@@ -1,40 +1,68 @@
 import { describe, expect, it } from "vitest"
 
+import { products } from "@airdesign/doom"
+
 import { guides } from "./index.js"
 
-const all = guides()
-const byName = new Map(all.map((each) => [each.name, each]))
-const names = new Set(byName.keys())
-const families = new Set([...names].map((name) => name.split("/")[0]!))
-
-function namedIn(markdown: string): string[] {
-  const prose = markdown.replace(/^```[\s\S]*?^```/gm, "")
-  return [...prose.matchAll(/`([a-z0-9-]+(?:\/[a-z0-9-]+)?)`/g)]
-    .map(([, name]) => name!)
-    .filter((name) => families.has(name.split("/")[0]!))
-}
-
-const linksOf = (name: string) =>
-  namedIn(byName.get(name)!.markdown).map((linked) => (linked.startsWith("kit/") ? "kit" : linked))
-
-function reachedFrom(start: string): Set<string> {
-  const reached = new Set([start])
-  const queue = [start]
-  for (let name = queue.shift(); name !== undefined; name = queue.shift())
-    for (const next of linksOf(name).filter((linked) => names.has(linked) && !reached.has(linked))) {
-      reached.add(next)
-      queue.push(next)
-    }
-  return reached
-}
-
-const inFolder = (folder: string) => all.filter((each) => each.folder === folder).map((each) => each.name)
 const consultingCraft = /\bMECE\b|issue.tree|driver.equation|two-by-two|\b2x2\b|matched control|control group|qa-plan/i
 
-describe("guide links", () => {
+const playbooks = {
+  deck: [
+    "add-exhibit",
+    "edit-slides",
+    "from-template",
+    "interior-concept",
+    "new-deck",
+    "redesign-deck",
+    "restyle",
+    "review-deck",
+  ],
+  page: ["add-exhibit", "edit-slides", "new-page", "restyle", "review-deck"],
+}
+
+describe.each(products)("guide links on a %s", (product) => {
+  const all = guides(product)
+  const byName = new Map(all.map((each) => [each.name, each]))
+  const names = new Set(byName.keys())
+  const families = new Set([...names].map((name) => name.split("/")[0]!))
+
+  function namedIn(markdown: string): string[] {
+    const prose = markdown.replace(/^```[\s\S]*?^```/gm, "")
+    return [...prose.matchAll(/`([a-z0-9-]+(?:\/[a-z0-9-]+)?)`/g)]
+      .map(([, name]) => name!)
+      .filter((name) => families.has(name.split("/")[0]!))
+  }
+
+  const linksOf = (name: string) =>
+    namedIn(byName.get(name)!.markdown).map((linked) => (linked.startsWith("kit/") ? "kit" : linked))
+
+  function reachedFrom(start: string): Set<string> {
+    const reached = new Set([start])
+    const queue = [start]
+    for (let name = queue.shift(); name !== undefined; name = queue.shift())
+      for (const next of linksOf(name).filter((linked) => names.has(linked) && !reached.has(linked))) {
+        reached.add(next)
+        queue.push(next)
+      }
+    return reached
+  }
+
+  const inFolder = (folder: string) => all.filter((each) => each.folder === folder).map((each) => each.name)
   it("names only guides that exist", () => {
     for (const each of all)
       for (const linked of linksOf(each.name)) expect(names, `${each.name} names ${linked}`).toContain(linked)
+  })
+
+  it("names no guide that only another product has", () => {
+    const elsewhere = new Set(products.flatMap((each) => guides(each).map(({ name }) => name)))
+    const spans = (markdown: string) => [...markdown.matchAll(/`([a-z0-9-]+)`/g)].map(([, name]) => name!)
+    const lost = all.flatMap(({ name, markdown }) =>
+      spans(markdown)
+        .filter((named) => elsewhere.has(named) && !names.has(named))
+        .map((named) => `${name} names ${named}`),
+    )
+    const propOfAShape = "studio-shapes names outline"
+    expect(lost.filter((each) => each !== propOfAShape)).toEqual([])
   })
 
   it("names every playbook, principle and rule in air-mode itself, and leaves recipes to their indexes", () => {
@@ -50,19 +78,11 @@ describe("guide links", () => {
     expect(inFolder("admin").filter((name) => reached.has(name))).toEqual([])
   })
 
-  it("sends each request in air-mode to one of the eight playbooks", () => {
-    expect(inFolder("playbooks").sort()).toEqual(
-      [
-        "add-exhibit",
-        "edit-slides",
-        "from-template",
-        "interior-concept",
-        "new-deck",
-        "redesign-deck",
-        "restyle",
-        "review-deck",
-      ].sort(),
-    )
+  it("sends each request in air-mode to a playbook this product has", () => {
+    expect(inFolder("playbooks").sort()).toEqual(playbooks[product])
+    const air = byName.get("air-mode")!.markdown
+    const sent = air.slice(air.indexOf("## Pick one playbook"), air.indexOf("\n## Design every"))
+    expect([...new Set(namedIn(sent))].sort()).toEqual(playbooks[product])
   })
 
   it("reaches the kit from a playbook", () => {
@@ -73,4 +93,24 @@ describe("guide links", () => {
     for (const each of all.filter((guide) => guide.folder !== "principles"))
       expect(each.markdown, each.name).not.toMatch(consultingCraft)
   })
+})
+
+it("sends a poster, a menu and a post to new-page, and never names new-deck to a page", () => {
+  const page = guides("page")
+  const air = page.find(({ name }) => name === "air-mode")!.markdown
+  expect(air).toContain("A poster, flyer, one-pager, spec sheet, menu or social post, new or to rework → `new-page`.")
+  expect(page.filter(({ markdown }) => markdown.includes("new-deck")).map(({ name }) => name)).toEqual([])
+})
+
+it("says nothing of pages to a deck", () => {
+  const deck = guides("deck")
+  const own = new Set(deck.map(({ name }) => name))
+  const pageOnly = guides("page").flatMap(({ name }) => (own.has(name) ? [] : [name]))
+  expect(pageOnly).toContain("new-page")
+  for (const { name, markdown } of deck)
+    expect(
+      pageOnly.filter((each) => markdown.includes(each)),
+      name,
+    ).toEqual([])
+  expect(deck.find(({ name }) => name === "air-mode")!.markdown).not.toMatch(/poster|flyer|social post/i)
 })

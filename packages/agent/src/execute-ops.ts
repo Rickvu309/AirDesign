@@ -342,7 +342,7 @@ export async function runDeckless(op: number, verb: Verb, raw: unknown): Promise
   if (operation?.readsNoDeck !== true) throw new Error(`${verb} reads a deck, so it cannot run without one`)
   const fields = fieldsOf(raw)
   known(noDeck, op, verb, fields)
-  return operation.run({ refuse: (answer) => stop(noDeck, op, verb, answer) }, fields)
+  return operation.run({ product: doom.products[0], refuse: (answer) => stop(noDeck, op, verb, answer) }, fields)
 }
 
 function nodeOf(plan: Plan, op: number, verb: Verb, id: unknown, field: string): doom.Node {
@@ -384,6 +384,9 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
     },
     get opened() {
       return viewed(plan)
+    },
+    get product() {
+      return doom.deckProduct(plan.view)
     },
     node: (id, field) => nodeOf(plan, op, verb, id, field),
     edit: ({ op: intent, ...raw }) => compile(plan, op, intent as Verb, raw, intent),

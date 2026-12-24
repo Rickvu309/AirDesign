@@ -14,7 +14,7 @@ const next = () => `recipe-arrows${String((calls += 1))}`
 type Part = { name: string; shape: { kind: string; points?: number[][] } }
 
 async function arrowsOf(page: string, from = "", to = "") {
-  const script = /\n```\n([\s\S]*?)\n```/.exec(guide(page)!.markdown)![1]!.replace(from, to)
+  const script = /\n```\n([\s\S]*?)\n```/.exec(guide(page, "deck")!.markdown)![1]!.replace(from, to)
   const session = { agent: "recipe-arrows", mint: next }
   const created = await callTool("airdesign_execute", { script: "createDeck()" }, session, host)
   const send = (code: string) =>

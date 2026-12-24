@@ -49,4 +49,8 @@ Swap each slot, a text layer, with `replace({ target, kind: "picture", fill: { i
 
 ## Photos
 
+{{deck}}
 `photos({ query, orientation?, count? })` finds free stock photos on Pexels, such as `photos({ query: "warm oak living room" }).photos`. Each has `image`, `width`, `height`, `alt`, `credit` and `page`. Set `image` as a picture fill or a picture block's tile, and print every photo's `credit` on that slide's source line at `layout.region.source.y`. If it answers that photo search is not set up, ask the person for their photos and use `uploadLink()`.
+{{page}}
+`photos({ query, orientation?, count? })` finds free stock photos on Pexels, such as `photos({ query: "warm oak living room" }).photos`. Each has `image`, `width`, `height`, `alt`, `credit` and `page`. Set `image` as a picture fill or a picture block's tile, and print every photo's `credit` small along its edge or in the page's small print. If it answers that photo search is not set up, draw the subject or let type carry the page, and say so in your reply.
+{{end}}

@@ -11,7 +11,7 @@ const host: DeckHost = memoryDecks(() => doom.doomFromTree({ theme: testTheme, s
 let calls = 0
 const next = () => `loft${String((calls += 1))}`
 
-const page = () => guide("archetype-loft")?.markdown ?? ""
+const page = () => guide("archetype-loft", "deck")?.markdown ?? ""
 const script = () => /\n```\n([\s\S]*?)\n```/.exec(page())?.[1] ?? ""
 
 type Part = {
@@ -71,10 +71,10 @@ function landing(parts: Part[]) {
 
 describe("the loft archetype", () => {
   it("is read from the studio index, which air-mode names, inside the page cap", () => {
-    expect(guide("air-mode")?.markdown).toContain("`studio`")
-    expect(guide("studio")?.markdown).toContain("`archetype-loft`")
-    expect(guide("archetype-loft")?.listed).toBe(false)
-    expect(guide("archetype-loft")?.files[0]?.size).toBeLessThanOrEqual(12_000)
+    expect(guide("air-mode", "deck")?.markdown).toContain("`studio`")
+    expect(guide("studio", "deck")?.markdown).toContain("`archetype-loft`")
+    expect(guide("archetype-loft", "deck")?.listed).toBe(false)
+    expect(guide("archetype-loft", "deck")?.files[0]?.size).toBeLessThanOrEqual(12_000)
   })
 
   it.each([

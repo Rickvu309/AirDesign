@@ -7,7 +7,7 @@ import { scriptLimits } from "./budget.js"
 import { callTool, type DeckHost } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
-const studio = guide("studio")?.markdown ?? ""
+const studio = guide("studio", "deck")?.markdown ?? ""
 const host: DeckHost = {
   ...memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom),
   screenshots: async (_deck, _fold, slides) => new Map(slides.map((slide) => [slide, "QUFB"])),

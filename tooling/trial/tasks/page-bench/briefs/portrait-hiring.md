@@ -1,0 +1,1 @@
+Make a portrait social post that hires a night-shift baker for Crumb & Co. Four nights a week, 22:00 to 05:00, 24 dollars an hour, and you take home bread every morning. No experience needed, we teach you. Apply by 30 September at crumb.example/night.

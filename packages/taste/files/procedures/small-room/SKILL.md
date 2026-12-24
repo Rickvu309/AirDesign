@@ -5,7 +5,11 @@ description: "Run this for a 3D view or finish board of a small room, bathroom, 
 
 # Small room
 
+{{deck}}
 For a wet room or a room up to 10 m², face the whole fixture wall. Run this on a wide slide. Set `shower=false` for a powder room or replace the fittings with the pieces in the brief. Set `board=true` for samples beside the room. Keep the person's branding with `variables({})` on an existing deck.
+{{page}}
+For a wet room or a room up to 10 m², face the whole fixture wall. On a page, draw on the page you have, leave out any cover, title or new slide, and scale the drawing: its coordinates are for a slide 1920 wide. Set `shower=false` for a powder room or replace the fittings with the pieces in the brief. Set `board=true` for samples beside the room. Keep the person's branding with `variables({})`.
+{{end}}
 
 - Measure in cm. Put the main pieces against the back wall at +y. Keep the opposite wall in the light calculation with `seen:false`. Stand back through it at `eye:[0,back-reach,127]` looking toward +y with `azimuth:-90`. Keep the side window out of the centre. Raise it with `sill`, the bottom of the window above the floor.
 - Fit the vanity and shower to the measured width. Leave the entrance clear. For a wall elevation, use the same widths, heights and materials here. Change the samples and their labels together. A fluted screen takes the glass finish on the shower. Leave the window clear.

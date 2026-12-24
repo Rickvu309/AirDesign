@@ -17,7 +17,7 @@ it(
   "labels the leaf as judged: vein and cuticle on the left, the stoma and gases on the right",
   { timeout: scriptLimits.ms },
   async () => {
-    const script = /\n```\n([\s\S]*?)\n```/.exec(guide("study-leaf")!.markdown)![1]!
+    const script = /\n```\n([\s\S]*?)\n```/.exec(guide("study-leaf", "deck")!.markdown)![1]!
     const session = { agent: "study-leaf", mint: next }
     const created = await callTool("airdesign_execute", { script: "createDeck()" }, session, host)
     const send = (code: string) =>

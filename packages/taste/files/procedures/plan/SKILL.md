@@ -5,7 +5,11 @@ description: "Run this for a floor plan, a furnished plan, a house plan or a roo
 
 # Furnished plan
 
+{{deck}}
 For one plan skip the cover. Run the script below in `airdesign_execute`. Pick a layout, set **lot to the brief's outside dimensions in metres** and keep just that room list. The house outlines and fittings follow L across the slide and D down it. Check the resulting footprint and total before you finish.
+{{page}}
+Run the script below in `airdesign_execute`. Pick a layout, set **lot to the brief's outside dimensions in metres** and keep just that room list. The house outlines and fittings follow L across the page and D down it. Check the resulting footprint and total before you finish.
+{{end}}
 
 - `terrace` runs from street at left to garden at right. Set lot to [depth, frontage]. Both long walls are party walls. `garage` has a double garage and L stair. Set lot to [frontage, depth] with street below. Adapt for other houses. Set `street` and any `party` sides using left, right, top or bottom. Both front and garage doors must face the street. Put windows only on exposed walls.
 - `apartment` has 70 m² clear. For a requested clear area pass `{clearArea:70}` with that number changed to the brief. For a footprint use `{lot:[L,D]}` including walls. Fix mismatches by resizing outlines. The dimension lines measure inside for one room, outside for a whole plan.
@@ -14,6 +18,10 @@ For one plan skip the cover. Run the script below in `airdesign_execute`. Pick a
 - `F` takes kind, centre x and y, width, depth and clockwise turn in degrees. The car nose and stair ascent point up at 0°. A straight stair climbs right at 90°. The L stair turns right on a 1 m landing and continues in dashes past the cut. Check furniture, door swings, room labels and the route from entry to stair on a screenshot. Put a short name in each room. Move the `mark` labels into clear space away from openings and furniture. Keep the full names in the schedule.
 - `floorPlan({rooms,lot,street,party,clearArea,north,camera})` returns drawing paths and editable labels. Each key gives the inside size (maximum spans for irregular rooms) and area. For a room spread, `floorPlan({rooms,camera:[9.2,2.4,184]}).locator` gives paths and viewBox without dimensions. The camera looks clockwise from the right. Pass `north:true` only when north is up.
 
+{{page}}
+On a page, leave `size` out of `variables`, since it would resize the file, set `W` and `H` from `get().size`, and draw on the page you have.
+
+{{end}}
 ```js
 const plan=(rooms,options)=>{const p=floorPlan({rooms,...options});if(p.entry)p.entry=p.labels.at(-1);return p};
 const F=(kind,x,y,w,d,turn=0)=>({kind,at:[x,y],size:[w,d],turn});

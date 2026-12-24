@@ -7,7 +7,11 @@ description: "Run this to furnish a studio room with seating, tables, a bed, tex
 
 ## Put the chaise by the window
 
+{{deck}}
 Run this on a wide slide. The window is on the left. Keep the room size and change the furniture, finishes or view. Check the nearest edge of the table and the clearance beside the chaise in a screenshot.
+{{page}}
+On a page, draw on the page you have, leave out any cover, title or new slide, and scale the drawing: its coordinates are for a slide 1920 wide. The window is on the left. Keep the room size and change the furniture, finishes or view. Check the nearest edge of the table and the clearance beside the chaise in a screenshot.
+{{end}}
 
 ```
 const s=insert({kind:"slide"}),parts=[],materials=[];

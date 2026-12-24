@@ -5,7 +5,11 @@ description: "Run this to draw a room or home interior in 3D for a client: a liv
 
 # Room
 
+{{deck}}
 For wet rooms or up to 10 m², run `small-room` facing the fixture wall. Otherwise lead with the full-height room on a wide slide. Run again with `eye=false` for the labelled dollhouse, or run only that for a single cutaway. Set `room` to "living", "bedroom", "kitchen" (island) or "dining". For new decks see `room-spreads`.
+{{page}}
+For wet rooms or up to 10 m², run `small-room` facing the fixture wall. Otherwise lead with the full-height room. Run again with `eye=false` for the labelled dollhouse, or run only that for a single cutaway. Set `room` to "living", "bedroom", "kitchen" (island) or "dining".
+{{end}}
 
 - Use plan dimensions in cm. Facing a wall from inside, measure `at` right from centre. `near` cuts front and right.
 - Aim from opposite the group. For the back wall use `azimuth:-90` (+y), left 0, right 180. Check the edges, entry and pins.
@@ -13,6 +17,10 @@ For wet rooms or up to 10 m², run `small-room` facing the fixture wall. Otherwi
 - Centre each piece. Turn 0 faces -y, 90 faces +x. See `studio-furniture` and `studio-fixtures`.
 - Match labels and samples to `materials`. Try Japandi oak ad8963, flax e4dac8 and olive 777e5b or Indochine timber 432a22, ivory ecdebd and jade 216356.
 
+{{page}}
+On a page, leave out the title and note, and give the figure a box inside the page: the numbers below are for a slide 1920 wide.
+
+{{end}}
 ```
 const room="living";
 const eye=true;

@@ -31,7 +31,7 @@ export function agent(size = formats[0]!.size, initial?: ReadonlyMap<string, doo
     return fields as { deck: string; slides: string[] }
   }
   const fold = (deck: string) => decks.decks.get(deck as never)!
-  return { call, made, fold }
+  return { call, made, fold, decks }
 }
 
 export function treeOf(fold: doom.Doom, root: doom.NodeId): Readonly<Record<string, unknown>> {

@@ -28,7 +28,7 @@ describe("a person with no photo", () => {
     const face = faceOf(name)
     expect(face?.type).toBe("bust, initials")
     expect(face?.default).toBe("bust")
-    expect(guide(`kit/${name}`)?.markdown).toContain('Set face to "initials"')
+    expect(guide(`kit/${name}`, "deck")?.markdown).toContain('Set face to "initials"')
   })
 
   it("draws a bust from the name, and initials when face is initials", () => {

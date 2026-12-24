@@ -6,7 +6,8 @@ import { allowance } from "@airdesign/usage"
 import { Client } from "pg"
 import { afterAll, beforeAll, beforeEach, expect, it } from "vitest"
 
-import { airaMaxTokens, airaMessages, airaSystem, staleTurn } from "./aira/aira.js"
+import { airaMaxTokens, airaMessages, staleTurn } from "./aira/aira.js"
+import { airaSystems } from "./aira/aira-systems.js"
 import { Replay } from "./testing/aira-replay.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
@@ -19,7 +20,7 @@ const turnCharge = 1_904_000
 const counted = 2_000
 const countedHold = counted * 2_500 + airaMaxTokens * 10_000
 const bytesHold =
-  (bytesOf(airaSystem) +
+  (bytesOf(airaSystems.deck) +
     bytesOf(JSON.stringify(airaTools)) +
     bytesOf(JSON.stringify(airaMessages(deck, "deck", asked))) +
     64) *

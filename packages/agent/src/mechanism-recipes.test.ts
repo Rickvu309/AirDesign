@@ -7,8 +7,8 @@ import { scriptLimits } from "./budget.js"
 import { callTool, type DeckHost } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
 
-const studio = guide("studio")?.markdown ?? ""
-const index = guide("mechanisms")?.markdown ?? ""
+const studio = guide("studio", "deck")?.markdown ?? ""
+const index = guide("mechanisms", "deck")?.markdown ?? ""
 const host: DeckHost = {
   ...memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom),
   screenshots: async (_deck, _fold, slides) => new Map(slides.map((slide) => [slide, "QUFB"])),
@@ -46,7 +46,7 @@ it.each(recipes)("draws every label in the %s mechanism recipe", { timeout: scri
   const name = `mechanism-${model}`
   expect(studio).toContain("`mechanisms`")
   expect(index).toContain(name)
-  const page = guide(name)
+  const page = guide(name, "deck")
   expect(page?.listed).toBe(false)
   expect(page?.files[0]?.size).toBeLessThanOrEqual(12_000)
   const script = /\n```\n([\s\S]*?)\n```/.exec(page!.markdown)?.[1]
@@ -69,7 +69,7 @@ it.each(recipes)("draws every label in the %s mechanism recipe", { timeout: scri
 
 it("moves the parts together when a recipe's named number changes", { timeout: 2 * scriptLimits.ms }, async () => {
   const read = async (model: string, from: string, to: string) => {
-    const script = /\n```\n([\s\S]*?)\n```/.exec(guide(`mechanism-${model}`)!.markdown)![1]!.replace(from, to)
+    const script = /\n```\n([\s\S]*?)\n```/.exec(guide(`mechanism-${model}`, "deck")!.markdown)![1]!.replace(from, to)
     const send = await newDeck()
     const made = await send(script)
     expect(made.ok, JSON.stringify(made.fields).slice(0, 900)).toBe(true)
@@ -94,7 +94,7 @@ it("moves the parts together when a recipe's named number changes", { timeout: 2
 
 it("follows each new recipe's named number with true motion", { timeout: 4 * scriptLimits.ms }, async () => {
   const read = async (model: string, from: string, to: string) => {
-    const shown = /\n```\n([\s\S]*?)\n```/.exec(guide(`mechanism-${model}`)!.markdown)![1]!
+    const shown = /\n```\n([\s\S]*?)\n```/.exec(guide(`mechanism-${model}`, "deck")!.markdown)![1]!
     expect(shown).toContain(from)
     const script = shown.replace(from, to)
     const send = await newDeck()

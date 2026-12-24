@@ -1,0 +1,1 @@
+Make a story for the Ridge Run, an 18 km trail race with 940 m of climb on Sunday 5 October. Sign-up closes tonight at 23:59 and 40 places are left. Link in bio. The route's height every 2 km from the start, in metres: 210, 340, 520, 610, 480, 700, 890, 640, 380, 210.

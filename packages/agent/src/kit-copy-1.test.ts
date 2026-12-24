@@ -120,8 +120,8 @@ describe("copy from the kit", () => {
   })
 
   it("lists every piece in the kit guide, with its size", () => {
-    expect(guides().map((each) => each.name)).toContain("kit")
-    const kit = guide("kit")?.markdown ?? ""
+    expect(guides("deck").map((each) => each.name)).toContain("kit")
+    const kit = guide("kit", "deck")?.markdown ?? ""
     for (const each of pieces())
       expect(kit).toContain(`\`kit/${each.name}\` (${String(each.size.w)} by ${String(each.size.h)})`)
   })

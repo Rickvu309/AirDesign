@@ -186,8 +186,8 @@ describe("the last check reads past the first ten faults", () => {
     const more = (found as Found & { readonly more?: Readonly<Record<string, number>> }).more ?? {}
     expect(found.findings.length, JSON.stringify(found)).toBe(10)
     expect(more["placeholder"], JSON.stringify(found)).toBe(1)
-    expect(guide("new-deck")?.markdown).toMatch(/read `findings\(\)` again, until `clean` is true/)
-    expect(guide("final-check")?.markdown).toMatch(
+    expect(guide("new-deck", "deck")?.markdown).toMatch(/read `findings\(\)` again, until `clean` is true/)
+    expect(guide("final-check", "deck")?.markdown).toMatch(
       /read `findings\(\{ targets \}\)` again on what you made, the slides you built or the layers you changed on a slide you edited, until `clean` is true/,
     )
   })

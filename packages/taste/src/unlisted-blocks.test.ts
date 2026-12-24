@@ -68,26 +68,29 @@ describe("the blocks no longer offered", () => {
     expect(unlisted).toEqual([...hidden].toSorted())
   })
 
-  it.each([...catalogPages, ...guides().map(({ name }) => name)])("are not named in %s", (page) => {
-    expect(hiddenIn(guide(page)!.markdown)).toEqual([])
+  it.each([...catalogPages, ...guides("deck").map(({ name }) => name)])("are not named in %s", (page) => {
+    expect(hiddenIn(guide(page, "deck")!.markdown)).toEqual([])
   })
 
   it.each(offered)("are not recommended by the page of %s", (name) => {
-    expect(hiddenIn(guide(`kit/${name}`)!.markdown)).toEqual([])
+    expect(hiddenIn(guide(`kit/${name}`, "deck")!.markdown)).toEqual([])
   })
 
   it("are not found by find, even by name", () => {
     expect(
-      findIndex()
+      findIndex("deck")
         .units.map(({ unit }) => unit.name)
         .filter((name) => hidden.has(name)),
     ).toEqual([])
-    expect(findScored("sequence-diagram", "block").map(({ unit }) => unit.name)).not.toContain("sequence-diagram")
+    expect(findScored("sequence-diagram", "deck", "block").map(({ unit }) => unit.name)).not.toContain(
+      "sequence-diagram",
+    )
   })
 
   it.each(unlisted)("%s, typed as a person would, finds the diagram guide first", (name) => {
     const typed = name.replaceAll("-", " ")
-    for (const query of [typed, `${typed} diagram`]) expect(findScored(query)[0]?.unit.name, query).toBe("diagram")
+    for (const query of [typed, `${typed} diagram`])
+      expect(findScored(query, "deck")[0]?.unit.name, query).toBe("diagram")
   })
 
   it.each([
@@ -95,12 +98,12 @@ describe("the blocks no longer offered", () => {
     ["pipeline stages", "pipeline"],
     ["hub and spoke", "hub-and-spoke"],
   ])("leave %s to %s", (query, name) => {
-    expect(findScored(query)[0]?.unit.name).toBe(name)
+    expect(findScored(query, "deck")[0]?.unit.name).toBe(name)
   })
 
   it.each(offered)("never put the diagram guide before %s for its own asks", (name) => {
     const asks = [name.replaceAll("-", " "), blockDefinitions.get(name)!.purpose, ...examplesOf(name)]
-    expect(asks.filter((query) => findScored(query)[0]?.unit.name === "diagram")).toEqual([])
+    expect(asks.filter((query) => findScored(query, "deck")[0]?.unit.name === "diagram")).toEqual([])
   })
 
   it("are not the closest spelling: a near miss sends the agent to draw", () => {
@@ -111,12 +114,12 @@ describe("the blocks no longer offered", () => {
   })
 
   it("give way to drawing on the kit page and the process page", () => {
-    expect(guide("kit")!.markdown).toContain("Draw it from layers, as `diagram` says.")
-    expect(guide("kit/jobs/process")!.markdown).toContain(drawIt)
+    expect(guide("kit", "deck")!.markdown).toContain("Draw it from layers, as `diagram` says.")
+    expect(guide("kit/jobs/process", "deck")!.markdown).toContain(drawIt)
   })
 
   it.each(unlisted)("%s keeps its page, which says to draw a new one", (name) => {
-    const page = guide(`kit/${name}`)!.markdown
+    const page = guide(`kit/${name}`, "deck")!.markdown
     expect(page).toContain(drawIt)
     expect(page).toContain("## Properties")
   })

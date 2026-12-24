@@ -11,7 +11,7 @@ const host = memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] 
 let calls = 0
 const next = () => `elevation${String((calls += 1))}`
 
-const page = () => guide("archetype-elevation")?.markdown ?? ""
+const page = () => guide("archetype-elevation", "deck")?.markdown ?? ""
 const scripts = () => [...page().matchAll(/\n```\n([\s\S]*?)\n```/g)].map((found) => found[1] ?? "")
 
 async function send() {
@@ -24,7 +24,7 @@ async function send() {
 describe("wall elevations", () => {
   it("routes a drawing ahead of a room view", () => {
     for (const from of ["studio"]) {
-      const index = guide(from)!.markdown
+      const index = guide(from, "deck")!.markdown
       expect(index).toContain("`archetype-elevation`")
       expect(index.indexOf("`archetype-elevation`")).toBeLessThan(index.indexOf("`archetype-room`"))
     }

@@ -17,7 +17,7 @@ it("uses the deck's minimum box variables to describe, place and rebind a block"
     sizing: { minW: 960, minH: 320 },
     bound: { "sizing.minW": width, "sizing.minH": height },
   })
-  expect(guide(`kit/${name}`)?.markdown).toContain("Minimum box. Width 960 px, height 320 px.")
+  expect(guide(`kit/${name}`, "deck")?.markdown).toContain("Minimum box. Width 960 px, height 320 px.")
 
   const { doom: view, slides } = doom.doomFromTree({ theme, size, slides: [{ children: [placed] }] })
   const root = doom.childrenOf(view, slides[0]!)[0]!

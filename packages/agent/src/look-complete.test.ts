@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { guide } from "@airdesign/taste"
 import { expect, it } from "vitest"
 
-const look = guide("look")!.markdown
+const look = guide("look", "deck")!.markdown
 const named = new Set([...look.matchAll(/`([^`\n]+)`/g)].flatMap(([, code]) => code!.match(/[A-Za-z0-9-]+/g) ?? []))
 const written = new Set(
   [...look.matchAll(/-?\d[\d,]*(?:\.\d+)?/g)].map(([figure]) => Number(figure.replaceAll(",", ""))),

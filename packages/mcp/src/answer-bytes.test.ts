@@ -2,6 +2,7 @@ import { readdirSync } from "node:fs"
 
 import { callTool, guide, guides, type Answer, type Session } from "@airdesign/agent"
 import { evalDeckId, memoryDecks, suite } from "@airdesign/agent/testing/evals"
+import { type Product, products } from "@airdesign/doom"
 import { blocks, type Need, styles } from "@airdesign/taste"
 import { expect, it } from "vitest"
 
@@ -50,7 +51,7 @@ async function largestAnswers(kitPageNames: Iterable<string>): Promise<{
   }
   const decks = memoryDecks(() => suite[0]!.task.deck())
   const skillIndex = await call(decks, "airdesign_read_skill", {})
-  for (const { name } of guides()) await call(decks, "airdesign_read_skill", { name })
+  for (const { name } of guides("deck")) await call(decks, "airdesign_read_skill", { name })
   const library = blocks()
   const jobs = [...new Set(library.flatMap((block) => block.jobs))]
   for (const name of [...kitPageNames, ...library.map((each) => each.name), ...jobs.map((job) => `jobs/${job}`)]) {
@@ -61,7 +62,7 @@ async function largestAnswers(kitPageNames: Iterable<string>): Promise<{
   const asks = [
     ...library.flatMap(({ name, purpose }) => [name, purpose]),
     ...styles.map(({ id }) => id),
-    ...guides().map(({ name }) => name),
+    ...guides("deck").map(({ name }) => name),
     library.map(({ name }) => name).join(" "),
   ]
   for (const query of asks)
@@ -169,29 +170,49 @@ it("keeps the largest answer of each tool on the eval decks under its stated siz
 
 const carriedCap = 72_000
 
-it("keeps the guides an outside agent gets at once, in one answer, under their stated size", async () => {
-  const decks = memoryDecks(() => suite[0]!.task.deck())
-  const outside: Session = { agent: "outside", mint: () => "carried" }
-  const carried = ["air-mode", "new-deck", "execute", "look"]
-  for (const name of carried) {
-    const answer = await callTool("airdesign_read_skill", { name }, outside, decks)
-    for (const each of carried) expect(answer.fields.text, name).toContain(guide(each)!.markdown)
-    expect(
-      sizeOf(answer),
-      `${name}: the four guides together must fit execute and look each at the ${String(statedBytes.airdesign_read_skill)}-byte read_skill cap`,
-    ).toBeLessThanOrEqual(carriedCap)
-  }
-})
+const playbooks = {
+  deck: "new-deck",
+  page: "new-page",
+} as const satisfies Readonly<Record<Product, string>>
 
-it("keeps the studio guide, its topic pages and each product and mechanism recipe at most half full", async () => {
-  const decks = memoryDecks(() => suite[0]!.task.deck())
-  const pages = guides().filter(({ name }) => /^(studio|products?|mechanisms?)(-|$)/.test(name))
-  expect(pages.length).toBeGreaterThan(1)
-  for (const { name } of pages) {
-    const answer = await callTool("airdesign_read_skill", { name }, { agent: "eval", mint: () => "studio" }, decks)
-    expect(sizeOf(answer), name).toBeLessThanOrEqual(pageBytes / 2)
-  }
-})
+it.each(products)(
+  "keeps the guides an agent gets at once on a %s, in one answer, under their stated size",
+  async (product) => {
+    const decks = memoryDecks(() => suite[0]!.task.deck())
+    const outside: Session = { agent: "outside", mint: () => "carried" }
+    const carried = ["air-mode", playbooks[product], "execute", "look"]
+    for (const name of carried) {
+      const answer = await callTool("airdesign_read_skill", { name: `${product}/${name}` }, outside, decks)
+      for (const each of carried) expect(answer.fields.text, name).toContain(guide(each, product)!.markdown)
+      expect(
+        sizeOf(answer),
+        `${name}: the four guides together must fit execute and look each at the ${String(statedBytes.airdesign_read_skill)}-byte read_skill cap`,
+      ).toBeLessThanOrEqual(carriedCap)
+    }
+  },
+)
+
+it.each(products)(
+  "keeps every guide on a %s under the read_skill cap, and studio and recipes at most half full",
+  async (product) => {
+    const decks = memoryDecks(() => suite[0]!.task.deck())
+    const half = /^(studio|products?|mechanisms?)(-|$)/
+    const pages = guides(product)
+    expect(pages.filter(({ name }) => half.test(name)).length).toBeGreaterThan(1)
+    for (const { name } of pages) {
+      const raw = { name: `${product}/${name}` }
+      const answer = await callTool(
+        "airdesign_read_skill",
+        raw,
+        { agent: "eval", guided: true, mint: () => "one" },
+        decks,
+      )
+      expect(sizeOf(answer), name).toBeLessThanOrEqual(
+        half.test(name) ? pageBytes / 2 : statedBytes.airdesign_read_skill,
+      )
+    }
+  },
+)
 
 it("keeps every style answer at least 20% under its cap", () => {
   const cap = statedBytes.airdesign_get_style

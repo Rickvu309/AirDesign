@@ -66,7 +66,7 @@ const examples = [
 
 describe("interior concept decks", () => {
   it("leads from a deck to the room and plan guides", () => {
-    for (const page of ["air-mode", "new-deck"]) expect(guide(page)?.markdown).toContain("`interior-concept`")
+    for (const page of ["air-mode", "new-deck"]) expect(guide(page, "deck")?.markdown).toContain("`interior-concept`")
     for (const page of [
       "archetype-room",
       "small-room",
@@ -77,11 +77,11 @@ describe("interior concept decks", () => {
       "finish-board",
       "room-spreads",
     ])
-      expect(guide("interior-concept")?.markdown).toContain(`\`${page}\``)
+      expect(guide("interior-concept", "deck")?.markdown).toContain(`\`${page}\``)
   })
 
   it("pairs the shower with its glass sample on a small room board", { timeout: 2 * scriptLimits.ms }, async () => {
-    const script = guide("small-room")?.markdown.split("```")[1] ?? ""
+    const script = guide("small-room", "deck")?.markdown.split("```")[1] ?? ""
     const result = await render(script.replace("const board=false;", "const board=true;"))
     expect(result.pictures).toBe(2)
     expect(result.words).toContain("GL-01")
@@ -91,7 +91,7 @@ describe("interior concept decks", () => {
     "shows only client copy in %s example %i",
     { timeout: 2 * scriptLimits.ms },
     async (name, index, invoke, words, pictures) => {
-      const scripts = [...(guide(name)?.markdown.matchAll(/\n```(?:js)?\n([\s\S]*?)\n```/g) ?? [])]
+      const scripts = [...(guide(name, "deck")?.markdown.matchAll(/\n```(?:js)?\n([\s\S]*?)\n```/g) ?? [])]
       const code = scripts[index]?.[1]
       expect(code).toBeDefined()
       const result = await render(`${code}\n${invoke}`)

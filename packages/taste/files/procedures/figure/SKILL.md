@@ -32,8 +32,19 @@ List each `group` in `groups` with the offset `apart` it travels at `pose.apart`
 Camera `azimuth` 40 looks from +x+y, 125 from -x+y. `elevation` runs 0 to 90, usually 30, 45 for a dial: 0 is a true elevation, 90 a true plan. A studio camera also takes `lens` 12 to 400 mm, `target` part, `zoom` 0.1 to 10, `aperture` 1 to 32, `focus` part or distance, and `eye` to stand inside a room.
 
 1. Check `findings({ kind: 'block', block: 'figure', ...figure })`.
+{{deck}}
 2. After the cover, insert a slide with the claim in a text with `textStyle: 'title'`. Give the figure no `title` or `box`. It takes as much of the body as is free.
+{{page}}
+2. Place it on the page you have, `get().slides[0]`: where a recipe inserts a slide or a title, leave both out. Give it a `box` no wider than the page. Its picture fits every part inside that box, so a long cord makes the product small. `target` fills the box with one part and `zoom` crops to a hard edge: to bleed off the page, offset the whole box inside a page-size frame with `clip: true` and a fill.
+   A hero is one solid body: run its core through ribs, grooves and seams in the same material, so the page never shows between them and the halves never look cut apart.
+   A page shows the product larger than a slide does, so its outline must stay smooth. Give a curved `loft` 40 to 64 `sections` and a curved `lathe` 30 or more points along each curve of its `profile`, computed in a loop from a smooth curve, with 128 `segments`: a dome spun from a few points shows flat facets. Round both ends of a loft by shrinking its last eight sections towards a point: an end left wide is a flat, bare cap. Paint comes out lighter than its colour, most of all when glossy: for a dark product start much darker and compare the render with the words asked for. End every arm or tube inside the ball or knuckle that joins it, so no cut end shows. Seat a lamp, a button or a port inside the body, not beside it, and give a standing product a `ground` shadow.
+   A large picture on a poster can raise `low-resolution`: a smaller box clears it.
+{{end}}
+{{deck}}
 3. Add `pins: [{ on: partName, label }]` for three to seven visible parts.
+{{page}}
+3. Add `pins` only when naming the parts is the message. On a poster, write those labels as your own text, since a pin's words stay small.
+{{end}}
 4. Check `findings({ target: slide })` and `screenshot({ target: slide })`. Verify joints, label targets and the focus of the drawing.
 
 ## When it refuses

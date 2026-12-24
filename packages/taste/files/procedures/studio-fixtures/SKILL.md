@@ -9,7 +9,11 @@ For a wet room or up to 10 m² run `small-room`. Its eye view frames the whole f
 
 ## Seat three at the island
 
+{{deck}}
 Run this on a wide slide. Place stools on the overhang side. The drawers face the cook, who stands between the two worktops. Look from above to check appliance and aisle clearances.
+{{page}}
+On a page, draw on the page you have, leave out any cover, title or new slide, and scale the drawing: its coordinates are for a slide 1920 wide. Place stools on the overhang side. The drawers face the cook, who stands between the two worktops. Look from above to check appliance and aisle clearances.
+{{end}}
 
 ```
 const s=insert({kind:"slide"}),parts=[],materials=[];

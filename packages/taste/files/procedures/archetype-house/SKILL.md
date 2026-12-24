@@ -5,10 +5,18 @@ description: "Run this for a section through a tube house or townhouse (nhà ố
 
 # Tube house section
 
+{{deck}}
 For a renovation pitch, run this script in one execute call on a new wide deck. Show the section on the first slide. Skip the cover. The example replaces only the starter title and subtitle. For a furnished plan use `plan`. For one room use `archetype-room`.
+{{page}}
+Run this script in one execute call. For a furnished plan use `plan`. For one room use `archetype-room`.
+{{end}}
 
 Edit the first lines in metres. W and L give the lot width and depth. The street is left. The stair returns beside the lightwell (giếng trời). The small plan shows the cut between the two party walls. Each floors row gives the storey height, then short front and rear room names in English and Vietnamese. Match the furniture to the names if you change the use, for example to a garage (nhà xe). Draw the street and garden doors, windows and stair returns. Mark each level and give the front and rear floor areas, finishes and access beside the cut. Treat unmeasured dimensions as proposals.
 
+{{page}}
+On a page, draw on the page you have, leave out any cover, title or new slide, and scale the drawing: its coordinates are for a slide 1920 wide.
+
+{{end}}
 ```
 const W=4,L=16,garden=3,well=1.8;
 const floors=[

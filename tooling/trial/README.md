@@ -95,3 +95,14 @@ The agent runs on `claude-opus-5-5` at medium effort. `--model claude-haiku-5-5`
 `report` prints the model requests and tokens in up to the first script that landed an edit, then the bench per arm, all briefs together and then each brief; for one arm it sets its odd runs against its even runs. Each run's `slide.jpg` is a contact sheet of the whole deck, and the task's `pictureQuestion` asks the judges about decks, not exhibits.
 
 Keep reference pictures, their sources and any masking outside the repository. The repository is public, so a brief holds no firm, report or typeface name.
+
+## Pages
+
+[tasks/page-bench](tasks/page-bench/task.json) gives the agent one of ten briefs for a page: an A4 sheet, a poster, or a square, portrait or story post. Setup makes a blank page file in the format the brief's name starts with, because no agent tool makes one yet, and the agent designs in it. A run passes when that is still the person's only file, its size is unchanged, no page is blank and `findings()` is clean; the check's log prints what is left when it is not.
+
+```sh
+AIRDESIGN_REF=my-branch pnpm trial run tooling/trial/tasks/page-bench/task.json --arms main,change --runs 3 --out ~/trials/<name>
+pnpm trial judge ~/trials/<name> --cap 25
+```
+
+Each run keeps its first page as `slide.jpg`, and `pictureQuestion` asks the judges which page a client would rather receive at its real size: in the hand, on a wall or on a phone. Both arms must be commits whose server makes pages.

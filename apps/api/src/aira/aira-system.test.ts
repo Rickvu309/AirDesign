@@ -2,24 +2,32 @@ import { airaTools } from "@airdesign/catalog"
 import { guide } from "@airdesign/agent"
 import { expect, it } from "vitest"
 
-import { airaMessages, airaSystem } from "./aira.js"
+import { airaMessages } from "./aira.js"
+import { airaSystems } from "./aira-systems.js"
 
 it("asks Aira for a summary on each execute call, a field its execute tool takes", () => {
-  expect(airaSystem).toContain("summary")
+  expect(airaSystems.deck).toContain("summary")
   const execute = airaTools.find((tool) => tool.name === "airdesign_execute")
   expect(execute?.input_schema).toMatchObject({ properties: { summary: { type: "string" } } })
 })
 
-it("carries the guides every deck request reads, word for word, so Aira designs without reading them first", () => {
-  const carried = [...airaSystem.matchAll(/<guide name="([a-z-]+)">/g)].map((each) => each[1]!)
-  expect(carried).toEqual(["air-mode", "new-deck", "execute", "look"])
-  for (const name of carried) expect(airaSystem).toContain(guide(name)!.markdown)
-  expect(airaSystem).not.toContain("Start with airdesign_get_app_state")
-  expect(airaSystem).not.toContain("read the `air-mode` guide with airdesign_read_skill")
-})
+it.each([
+  ["deck", "new-deck"],
+  ["page", "new-page"],
+] as const)(
+  "carries the guides every %s request reads, word for word, so Aira designs without reading them first",
+  (product, playbook) => {
+    const system = airaSystems[product]
+    const carried = [...system.matchAll(/<guide name="([a-z-]+)">/g)].map((each) => each[1]!)
+    expect(carried).toEqual(["air-mode", playbook, "execute", "look"])
+    for (const name of carried) expect(system).toContain(guide(name, product)!.markdown)
+    expect(system).not.toContain("Start with airdesign_get_app_state")
+    expect(system).not.toContain("read the `air-mode` guide with airdesign_read_skill")
+  },
+)
 
 it("names no deck in the system prompt, so every deck shares it, and names the deck in the first message", () => {
-  expect(airaSystem).not.toMatch(/The deck for this conversation/)
+  expect(airaSystems.deck).not.toMatch(/The deck for this conversation/)
   const asked = airaMessages("deckone", "deck", [
     { role: "user", content: "Make a deck about trees." },
     { role: "assistant", content: [{ type: "text", text: "Building it." }] },

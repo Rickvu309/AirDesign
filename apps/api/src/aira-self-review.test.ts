@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto"
 import { airaRoutes, countryHeader } from "@airdesign/catalog"
 import { beforeAll, expect, it } from "vitest"
-import { airaSystem } from "./aira/aira.js"
+import { airaSystems } from "./aira/aira-systems.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
 import { Replay } from "./testing/aira-replay.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
@@ -74,7 +74,7 @@ it("tells an older tab its review is retired, a refusal it reads as failed, with
 })
 
 it("asks Aira to judge a screenshot of every changed slide itself and keeps the plan optional", () => {
-  const system = airaSystem
+  const system = airaSystems.deck
   expect(system).toContain("screenshot every slide you changed")
   expect(system).toContain("Finish only when every changed slide is one you would hand over.")
   expect(system).toContain("airdesign_plan is optional")

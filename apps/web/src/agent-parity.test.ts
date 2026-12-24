@@ -67,7 +67,7 @@ function panelKeys(): ReadonlySet<string> {
   return new Set(keys)
 }
 
-const execute = guide("execute")?.markdown ?? ""
+const execute = guide("execute", "deck")?.markdown ?? ""
 const listed = execute.slice(execute.indexOf("\n## Operations\n"), execute.indexOf("\n## Look fields\n"))
 const agentOperations = new Set([...listed.matchAll(/`(\w+)\(/g)].map(([, name]) => name))
 
@@ -78,7 +78,7 @@ function wordExists(word: string): boolean {
   if (where === "insert") return agentKinds.has(name)
   if (where === "variables") return name === "theme" && agentFields.has(name)
   if (where === "block") return name === "props"
-  if (where === "execute") return guide("execute")?.markdown.includes(`\`${name}({`) === true
+  if (where === "execute") return guide("execute", "deck")?.markdown.includes(`\`${name}({`) === true
   return false
 }
 

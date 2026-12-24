@@ -1,6 +1,8 @@
 import fs from "node:fs"
 import path from "node:path"
 
+import { forProduct, readBy } from "../../packages/taste/src/for-product.ts"
+
 export const pluginRoot = "plugins/airdesign"
 export const marketplaceFile = ".claude-plugin/marketplace.json"
 export const guideFolder = "packages/taste/files"
@@ -77,15 +79,15 @@ export const pluginFiles = (root, { version, licence }) => {
   const files = new Map()
   for (const folder of guideRoots(root)) {
     const name = folder.slice(folder.lastIndexOf("/") + 1)
+    if (!readBy(name, "deck")) continue
+    const manifest = forProduct(fs.readFileSync(path.join(root, folder, "SKILL.md"), "utf8"), "deck")
     for (const file of filesUnder(root, folder)) {
-      const text = fs.readFileSync(path.join(root, file), "utf8")
-      files.set(
-        `${pluginRoot}/skills/${name}${file.slice(folder.length)}`,
-        file.endsWith("SKILL.md") ? filled(text) : text,
-      )
+      const own = file.slice(folder.length)
+      const text = own === "/SKILL.md" ? filled(manifest) : fs.readFileSync(path.join(root, file), "utf8")
+      files.set(`${pluginRoot}/skills/${name}${own}`, text)
     }
   }
-  const manifest = {
+  const plugin = {
     name: "airdesign",
     version,
     description,
@@ -93,7 +95,7 @@ export const pluginFiles = (root, { version, licence }) => {
     repository,
     license: "MIT",
   }
-  files.set(`${pluginRoot}/.claude-plugin/plugin.json`, `${JSON.stringify(manifest, null, 2)}\n`)
+  files.set(`${pluginRoot}/.claude-plugin/plugin.json`, `${JSON.stringify(plugin, null, 2)}\n`)
   files.set(
     `${pluginRoot}/.mcp.json`,
     `${JSON.stringify({ mcpServers: { airdesign: { type: "http", url: server } } }, null, 2)}\n`,

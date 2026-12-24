@@ -14,7 +14,7 @@ const host: DeckHost = {
   measure: async () => ({ measure: doom.measureWith({}), missing: new Map() }),
 }
 
-const fenced = (name: string) => /```[a-z]*\n([\s\S]*?)\n```/.exec(guide(name)?.markdown ?? "")?.[1] ?? ""
+const fenced = (name: string) => /```[a-z]*\n([\s\S]*?)\n```/.exec(guide(name, "deck")?.markdown ?? "")?.[1] ?? ""
 const helper = () => fenced("plan").slice(0, fenced("plan").indexOf("\nconst F="))
 const sofa = "{kind:'sofa',room:'Living',at:[7.1,2.88]"
 const everyKind = (code: string) =>
@@ -73,20 +73,20 @@ const only = (from: Path[], other: Path[]) => from.filter((path) => !other.some(
 
 describe("the home page", () => {
   it("is where air-mode and the studio index send a whole home", () => {
-    for (const from of ["air-mode", "studio"]) expect(guide(from)?.markdown, from).toContain("`home`")
+    for (const from of ["air-mode", "studio"]) expect(guide(from, "deck")?.markdown, from).toContain("`home`")
     for (const query of [
       "concept deck for a whole apartment",
       "client presentation of a whole home",
       "apartment concept deck",
     ]) {
-      const names = hitsOf(query, "guide")
+      const names = hitsOf(query, "deck", "guide")
         .slice(0, 3)
         .map((hit) => hit.unit.name)
       expect(names, query).toContain("home")
     }
-    expect(hitsOf("a furnished floor plan of an apartment with room names and areas", "guide")[0]?.unit.name).toBe(
-      "plan",
-    )
+    expect(
+      hitsOf("a furnished floor plan of an apartment with room names and areas", "deck", "guide")[0]?.unit.name,
+    ).toBe("plan")
   })
 
   it("draws each floor piece once on the plan and once in 3D, with its own kind, place and default size", () => {

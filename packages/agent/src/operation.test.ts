@@ -117,7 +117,7 @@ describe("the operations a script holds", () => {
 })
 
 const operationList = (() => {
-  const markdown = guides().find((guide) => guide.name === "execute")?.markdown ?? ""
+  const markdown = guides("deck").find((guide) => guide.name === "execute")?.markdown ?? ""
   const from = markdown.indexOf("\n## Operations\n")
   const to = markdown.indexOf("\n## ", from + 1)
   return from === -1 ? "" : markdown.slice(from, to === -1 ? undefined : to)
@@ -133,6 +133,7 @@ function stoppingDeck(): OperationContext {
   const view = started()
   return {
     view,
+    product: "deck",
     opened: { ok: true, deck: "deck" as DeckId, rev: view.rev, fold: view },
     node: stop,
     edit: stop,
@@ -201,7 +202,7 @@ describe.each(Object.entries(operations as Readonly<Record<string, Any>>))("the 
     const named =
       operation.guide === undefined
         ? operationList
-        : (guides().find((guide) => guide.name === operation.guide)?.markdown ?? "")
+        : (guides("deck").find((guide) => guide.name === operation.guide)?.markdown ?? "")
     expect(named).toContain(`\`${operation.name}(`)
   })
 

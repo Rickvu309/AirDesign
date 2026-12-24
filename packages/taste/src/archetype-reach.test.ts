@@ -36,7 +36,7 @@ const pages: readonly (readonly [string, readonly string[]])[] = [
 ]
 
 function top(query: string) {
-  return findScored(query, "guide")
+  return findScored(query, "deck", "guide")
     .slice(0, 3)
     .map(({ unit }) => unit.name)
 }
