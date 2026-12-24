@@ -63,6 +63,8 @@ test("the More sheet stays under the finger and a pull down closes it", async ({
   const moved = (await sheet.boundingBox())!.y - top
   expect(moved).toBeGreaterThan(150)
   expect(moved).toBeLessThanOrEqual(200)
+  await finger.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: 195, y: top + 392 }] })
+  await expect.poll(async () => (await sheet.boundingBox())!.y - top).toBeGreaterThan(350)
   await lift(finger)
   await expect(sheet).toHaveCount(0)
 })
