@@ -302,7 +302,7 @@ describe("the admin views", () => {
     ).toEqual(["smoke@airdesign.app", "team@example.com"])
   })
 
-  it("shows one person's week, credits, agents and daily activity, with their feedback and never their decks", async () => {
+  it("shows one person's week, credits, agents, timeline and feedback, never what their decks hold", async () => {
     const reply = await post(
       bases.open,
       adminRoutes.person.path,
@@ -315,18 +315,20 @@ describe("the admin views", () => {
       credits: 300,
       week: { spent: 250_000_000, allowed: allowance },
       agents: [{ name: "Claude", connected: new Date(monday + day).toISOString() }],
-      feedback: [{ email: "bo@example.com", words: "The chart is wrong on slide two", from: "person" }],
     })
-    expect(read?.activity).toEqual(
+    const began = new Date(monday + day).toISOString()
+    expect(read?.timeline.entries).toEqual(
       expect.arrayContaining([
-        { day: "2026-11-10", kind: "aira", count: 1, cost: 250_000_000 },
-        { day: "2026-11-10", kind: "edits", count: 1 },
-        { day: "2026-11-10", kind: "agent", count: 1, agent: "Claude" },
-        { day: "2026-11-10", kind: "connected", count: 1, agent: "Claude" },
-        { day: "2026-11-10", kind: "decks", count: 1 },
+        { kind: "aira", at: began, until: began, count: 1, outcome: "finished", cost: 250_000_000 },
+        expect.objectContaining({ kind: "edits", count: 1, files: 1 }),
+        expect.objectContaining({ kind: "agent", count: 1, files: 1, agent: "Claude" }),
+        { kind: "connected", at: began, agent: "Claude" },
+        { kind: "files", at: began, until: began, count: 1, product: "deck" },
+        { kind: "feedback", at: began, text: "The chart is wrong on slide two", sender: "person", link: null },
+        { kind: "signed up", at: began },
       ]),
     )
-    for (const name of ["Secret launch plan", "Old idea"]) expect(reply.text).not.toContain(name)
+    for (const words of ["Secret launch plan", "Old idea"]) expect(reply.text).not.toContain(words)
   })
 
   it("answers a past week's spend as nothing spent", async () => {

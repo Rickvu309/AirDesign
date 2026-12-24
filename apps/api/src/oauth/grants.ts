@@ -62,6 +62,7 @@ with updated as (
       revoked = $4,
       rotates = $12,
       rotated = $13,
+      disconnected = case when $4 then coalesce(disconnected, now()) end,
       connected = coalesce(connected, to_timestamp($11::float8 / 1000.0))
   where id = $1 and code = $5 and generation = $6 and revoked = $7
   returning id, generation

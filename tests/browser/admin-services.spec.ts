@@ -23,8 +23,9 @@ import {
 import type { HealthServices } from "../../apps/web/src/admin/admin-health.tsx"
 import type { OverviewServices, PersonServices } from "../../apps/web/src/admin/admin-services.tsx"
 import { adminAgentsCopy } from "../../apps/web/src/copy/admin-agents-copy.ts"
-import { adminBarsTitle, adminCopy } from "../../apps/web/src/copy/admin-copy.ts"
+import { adminBarsTitle } from "../../apps/web/src/copy/admin-copy.ts"
 import { adminHealthCopy } from "../../apps/web/src/copy/admin-health-copy.ts"
+import { timelineCopy } from "../../apps/web/src/copy/admin-timeline-copy.ts"
 import { productCopy } from "../../apps/web/src/copy/product-copy.ts"
 import { test } from "./deck-test"
 import { heldReply } from "./held-reply"
@@ -165,20 +166,26 @@ for (const [size, viewport] of Object.entries(sizes)) {
       expect(await places(page)).toEqual(before)
     })
 
-  test(`a person's page holds still while a full answer arrives on a ${size} screen`, async ({ page }) => {
+  test(`a person's page holds still around the timeline while its services answer on a ${size} screen`, async ({
+    page,
+  }) => {
     await page.setViewportSize(viewport)
     const release = await serveAdmin(page, states["a full answer"]!, {
       ...answersOf(samplePersonServices),
-      ...full,
-      posthog: answersOf(samplePersonServices).posthog,
     })
     release.overview()
     await page.goto("/admin/people/ana%40example.com")
-    await expect(page.getByText("Claude Code: 8 runs")).toBeVisible()
+    await expect(page.getByText("Claude Code edited 1 file")).toBeVisible()
     const before = await places(page)
     release.services()
-    await expect(page.locator("[data-service] [aria-busy]")).toHaveCount(0)
-    const still = (all: string[]) => all.filter((each) => !each.includes(adminCopy.replays))
+    await expect(page.getByText(timelineCopy.opensReplay)).toHaveCount(2)
+    const still = (all: string[]) =>
+      size === "phone"
+        ? all.slice(
+            0,
+            all.findIndex((each) => each.includes(timelineCopy.timeline)),
+          )
+        : all.filter((each) => !each.includes(timelineCopy.timeline) && !/ SECTION .*,0$/.test(each))
     expect(still(await places(page))).toEqual(still(before))
   })
 }

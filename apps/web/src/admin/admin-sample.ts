@@ -12,6 +12,13 @@ import { sampleFeedback } from "./admin-feedback-sample"
 import type { AdminDesk } from "./admin-load"
 import type { StorageSignals } from "./admin-storage"
 import type { AdminService, OverviewServices, PersonServices } from "./admin-services"
+import {
+  sampleErrors,
+  sampleReplays,
+  sampleTimeline,
+  sampleTimelineBusy,
+  sampleTimelineEmpty,
+} from "./admin-timeline-sample"
 import { sampleVisits } from "./admin-visits-sample"
 
 const sentryLink = "https://sentry.example.com/issues/"
@@ -453,33 +460,26 @@ export const samplePerson: AdminPersonView = {
     { name: "Claude Code", connected: null },
     { name: "Codex", connected: "2026-12-19T03:12:00Z" },
   ],
-  activity: [
-    { day: "2026-12-22", kind: "aira", count: 3, cost: 180_000_000 },
-    { day: "2026-12-22", kind: "edits", count: 12 },
-    { day: "2026-12-22", kind: "agent", count: 8, agent: "Claude Code" },
-    { day: "2026-12-19", kind: "connected", count: 1, agent: "Codex" },
-    { day: "2026-12-19", kind: "decks", count: 2 },
-  ],
-  feedback: sampleOverview.feedback.slice(0, 1),
+  timeline: sampleTimeline,
 }
 
 export const samplePersonServices: PersonServices = {
-  sentry: served({ state: "live", link: sentryLink, data: { unresolved: 0, issues: [] } }),
+  sentry: served({
+    state: "live",
+    link: sentryLink,
+    data: sampleErrors,
+  }),
   posthog: served({
     state: "live",
-    data: {
-      replays: [
-        { at: "2026-12-22T08:19:00Z", seconds: 360, link: "https://posthog.example.com/replay/1" },
-        { at: "2026-12-19T02:45:00Z", seconds: 660, link: "https://posthog.example.com/replay/2" },
-      ],
-      events: [
-        { at: "2026-12-22T08:21:00Z", event: "deck exported" },
-        { at: "2026-12-19T02:47:00Z", event: "template picked" },
-      ],
-    },
+    data: sampleReplays,
   }),
   intercom: served({ state: "off", settings: ["INTERCOM_ACCESS_TOKEN"] }),
   links: sampleServices.links,
+}
+
+export const samplePersonBusy: AdminPersonView = {
+  ...samplePerson,
+  timeline: sampleTimelineBusy,
 }
 
 export const samplePersonQuiet: AdminPersonView = {
@@ -489,8 +489,7 @@ export const samplePersonQuiet: AdminPersonView = {
   waiting: [],
   week: { spent: 0, allowed: 4_000_000_000 },
   agents: [],
-  activity: [],
-  feedback: [],
+  timeline: sampleTimelineEmpty,
 }
 
 export const samplePersonServicesQuiet: PersonServices = {

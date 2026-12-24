@@ -14,6 +14,7 @@ import { withHandled } from "./admin-feedback-lists"
 import { adminLoader, type AdminLoader } from "./admin-load"
 import { adminRoute } from "./admin-nav"
 import { adminPeriodAddress, readAdminPeriod } from "./admin-period"
+import { keepTrail } from "./admin-trail"
 import { AdminView, type AdminPageData } from "./admin-view"
 
 export { AdminView, type AdminPageData }
@@ -55,7 +56,7 @@ export function AdminPage({
   const links = useFeedbackLinks(load, hideTeam, feedback.last)
   const airaKey = route?.view === "aira" ? shownPeriod : null
   const aira = useAnswer(airaKey, () => load.aira(hideTeam, days), true)
-  const personServices = usePersonServices(load, hideTeam, email, person.last?.feedback)
+  const personServices = usePersonServices(load, hideTeam, email, person.last?.timeline)
   const services = useOverviewServices(load, hideTeam, days, overview.last?.feedback)
   const counted =
     route?.view === "overview" ? overview.last : route?.view === "aira" ? aira.last : onAgents ? agents.last : undefined
@@ -64,6 +65,7 @@ export function AdminPage({
     if (periodAddress !== null) window.history.replaceState(window.history.state, "", periodAddress)
   }, [periodAddress])
   const follow = (next: string) => {
+    if (route?.view !== "person") keepTrail([])
     navigate(next)
     if (next === path && periodAddress !== null) window.history.replaceState(null, "", periodAddress)
   }

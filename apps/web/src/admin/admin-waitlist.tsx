@@ -6,6 +6,7 @@ import { adminWaitingCount, adminWaitlistCopy } from "@/copy/admin-waitlist-copy
 import { cn } from "@/lib/class-names"
 import { adminText, displayName, followLink, personPath, type AdminNavigate } from "./admin-nav"
 import { AdminAvatar, AdminCopy, AdminHeader, AdminHideTeam, AdminQuiet } from "./admin-parts"
+import { openingFrom } from "./admin-trail"
 
 const head = "px-3 py-2.5 text-start text-[length:var(--type-dense)] leading-ui-tight font-medium text-muted-foreground"
 const cell = "px-3 py-3 text-[length:var(--type-body)] leading-5 text-foreground"
@@ -77,6 +78,10 @@ export function AdminWaitlistView({
 }) {
   const [filter, setFilter] = useState<ListFilter>("all")
   const shown = waitingOn(data.waiting, filter)
+  const open = openingFrom(
+    shown.filter((row) => row.account !== null),
+    navigate,
+  )
   const emails = shown.map((row) => row.email).join(", ")
   return (
     <>
@@ -122,7 +127,7 @@ export function AdminWaitlistView({
             {shown.map((row) => (
               <tr key={row.email} className="shadow-[inset_0_-1px_0_0_var(--line)] last:shadow-none">
                 <td className={cell}>
-                  <Person row={row} navigate={navigate} />
+                  <Person row={row} navigate={open} />
                 </td>
                 {adminWaitlists.map((list) => (
                   <td key={list} className={cn(cell, "tabular-nums")}>

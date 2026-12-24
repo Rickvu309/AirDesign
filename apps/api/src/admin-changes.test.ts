@@ -224,7 +224,12 @@ describe("the log of what admins change", () => {
     )
     for (const gone of [helped.email, leaver]) expect(stored.rows.filter(({ row }) => row.includes(gone))).toEqual([])
     const read = readAdminPerson((await post(adminRoutes.person.path, { hideTeam: true, email: kept.email })).json)
-    expect(read).toMatchObject({ credits: 300, creditHistory: [{ by: "" }], feedback: [{ handled: { by: "" } }] })
+    expect(read).toMatchObject({ credits: 300, creditHistory: [{ by: "" }] })
+    const told = read?.timeline.entries.filter(({ kind }) => kind === "credits" || kind === "feedback")
+    expect(told?.toSorted((a, b) => a.kind.localeCompare(b.kind))).toMatchObject([
+      { kind: "credits", by: "" },
+      { kind: "feedback", handled: { by: "" } },
+    ])
   })
 })
 

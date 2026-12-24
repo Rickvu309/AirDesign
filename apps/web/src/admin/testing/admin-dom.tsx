@@ -44,6 +44,7 @@ const host = window.document.querySelector("div")!
 let root = createRoot(host)
 
 afterEach(async () => {
+  window.sessionStorage.clear()
   await act(async () => root.unmount())
   root = createRoot(host)
 })
@@ -69,6 +70,7 @@ export function loader(
   services: OverviewServices = sampleServices,
   healthServices: HealthServices = sampleHealthServices,
   aira?: AdminAira,
+  personServices: PersonServices = samplePersonServices,
 ) {
   const asked: string[] = []
   let onces = 0
@@ -137,7 +139,7 @@ export function loader(
     },
     personService: async (service, _hideTeam, email) => {
       asked.push(`${service} ${email}`)
-      return person && (answersOf(samplePersonServices)[service] as never)
+      return person && (answersOf(personServices)[service] as never)
     },
   }
   return { asked, load }

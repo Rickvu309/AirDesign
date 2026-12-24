@@ -204,14 +204,12 @@ export {
   readAdminOverview,
   readAdminPeople,
   readAdminPerson,
-  type AdminActivity,
   type AdminConversations,
   type AdminNeed,
   type AdminOverview,
   type AdminPersonNeeds,
   type AdminPeople,
   type AdminPerson,
-  type AdminPersonProduct,
   type AdminPersonView,
   type AdminProduct,
   type AdminSentryIssues,
@@ -268,6 +266,13 @@ export {
   type AdminWaitingRow,
   type AdminWaitlist,
 } from "./admin-waitlist.js"
+export {
+  joinTimeline,
+  timelineDays,
+  timelineLimit,
+  type AdminTimeline,
+  type AdminTimelineEntry,
+} from "./admin-timeline.js"
 export {
   adminCreditRoutes,
   readAdminCredits,

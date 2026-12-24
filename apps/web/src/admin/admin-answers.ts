@@ -6,6 +6,7 @@ import type {
   AdminPeriod,
   AdminPersonServices,
   AdminSource,
+  AdminTimeline,
 } from "@airdesign/catalog"
 import { useEffect, useEffectEvent, useState } from "react"
 import type { AdminLoader } from "./admin-load"
@@ -134,8 +135,11 @@ export function usePersonServices(
   load: AdminLoader,
   hideTeam: boolean,
   email: string | null,
-  feedback: Feedback,
+  timeline: AdminTimeline | undefined,
 ): PersonServices {
+  const feedback = timeline?.entries.flatMap((entry) =>
+    entry.kind === "feedback" ? [{ issue: entry.issue ?? null }] : [],
+  )
   function ask<Name extends keyof AdminPersonServices>(name: Name) {
     return () => load.personService(name, hideTeam, email ?? "")
   }

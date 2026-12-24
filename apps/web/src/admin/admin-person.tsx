@@ -1,33 +1,56 @@
-import { adminPaths, type AdminActivity, type AdminPersonView } from "@airdesign/catalog"
-import { Skeleton } from "@/components/ui/skeleton"
-import {
-  adminActivity,
-  adminConnected,
-  adminCopy,
-  adminDate,
-  adminLastActive,
-  adminMinutes,
-  adminMoney,
-  adminOpenCount,
-  adminSignedUp,
-  adminWhen,
-} from "@/copy/admin-copy"
+import { adminPaths, type AdminPersonView } from "@airdesign/catalog"
+import { ChevronLeft, ChevronRight, type LucideIcon } from "lucide-react"
+import { adminConnected, adminCopy, adminLastActive, adminSignedUp } from "@/copy/admin-copy"
+import { personTotals, timelineCopy, timelinePlace } from "@/copy/admin-timeline-copy"
 import { adminWaitingSince } from "@/copy/admin-waitlist-copy"
 import { cn } from "@/lib/class-names"
 import { AdminCreditsPanel } from "./admin-credits"
 import type { AdminCreditDesk } from "./admin-load"
-import { adminRow, adminText, displayName, followLink, type AdminNavigate } from "./admin-nav"
-import { ConversationList, FeedbackList, IssueList } from "./admin-overview"
-import { AdminAvatar, AdminCopy, AdminPanel, AdminQuiet, AdminTile } from "./admin-parts"
-import { AdminServicePanel, type PersonServices } from "./admin-services"
+import { adminRow, adminText, displayName, followLink, personPath, type AdminNavigate } from "./admin-nav"
+import { AdminAvatar, AdminCopy, AdminPanel, AdminQuiet } from "./admin-parts"
+import type { PersonServices } from "./admin-services"
+import { TimelinePanel } from "./admin-timeline"
+import { placeInTrail } from "./admin-trail"
 
-const shownErrors = 2
-const shownConversations = 3
+const step = "flex size-7 items-center justify-center rounded-md"
 
-function byDay(activity: readonly AdminActivity[]): [string, AdminActivity[]][] {
-  const days = new Map<string, AdminActivity[]>()
-  for (const line of activity) days.set(line.day, [...(days.get(line.day) ?? []), line])
-  return [...days.entries()].sort(([a], [b]) => b.localeCompare(a))
+function Step({
+  email,
+  label,
+  icon: Icon,
+  navigate,
+}: {
+  email: string | undefined
+  label: string
+  icon: LucideIcon
+  navigate: AdminNavigate
+}) {
+  const icon = <Icon aria-hidden="true" className="size-4" />
+  return email === undefined ? (
+    <span className={cn(step, "opacity-40")}>{icon}</span>
+  ) : (
+    <a
+      href={personPath(email)}
+      onClick={followLink(navigate)}
+      aria-label={label}
+      title={label}
+      className={cn(step, "text-foreground hover:bg-line")}
+    >
+      {icon}
+    </a>
+  )
+}
+
+function Neighbours({ email, navigate }: { email: string; navigate: AdminNavigate }) {
+  const place = placeInTrail(email)
+  if (place === undefined || place.total < 2) return null
+  return (
+    <span className="ms-auto flex shrink-0 items-center gap-1">
+      <span className="me-1 tabular-nums">{timelinePlace(place.place, place.total)}</span>
+      <Step email={place.previous} label={timelineCopy.previous} icon={ChevronLeft} navigate={navigate} />
+      <Step email={place.next} label={timelineCopy.next} icon={ChevronRight} navigate={navigate} />
+    </span>
+  )
 }
 
 export function AdminPersonPage({
@@ -43,7 +66,6 @@ export function AdminPersonPage({
 }) {
   const person = data.person
   const name = displayName(person)
-  const errors = services.sentry.source
   return (
     <>
       <nav aria-label={adminCopy.people} className={cn(adminText.dense, "mb-3 flex items-center gap-1.5")}>
@@ -54,6 +76,7 @@ export function AdminPersonPage({
         <span aria-current="page" className="font-medium text-foreground">
           {name}
         </span>
+        <Neighbours email={person.email} navigate={navigate} />
       </nav>
       <header className="mb-5 flex items-center gap-3 max-md:flex-wrap">
         <AdminAvatar name={name} size="large" />
@@ -64,74 +87,15 @@ export function AdminPersonPage({
           <p className={cn(adminText.dense, "[overflow-wrap:anywhere]")}>
             {[person.email, adminSignedUp(person.signedUp), adminLastActive(person.lastActive)].join(", ")}
           </p>
+          <p className={cn(adminText.dense, "mt-1 tabular-nums")}>{personTotals(person)}</p>
           {data.waiting.length === 0 ? null : (
             <p className={cn(adminText.dense, "mt-1 font-medium text-foreground")}>{adminWaitingSince(data.waiting)}</p>
           )}
         </div>
         <AdminCopy text={person.email} label={adminCopy.copyEmail} />
       </header>
-      <div className="grid grid-cols-5 gap-3 max-lg:grid-cols-2">
-        <AdminTile label={adminCopy.decks} value={person.decks} />
-        <AdminTile label={adminCopy.slides} value={person.slides} />
-        <AdminTile label={adminCopy.airaTurns} value={person.airaTurns} />
-        <AdminTile label={adminCopy.airaCost} value={adminMoney(person.airaCost)} />
-        <AdminTile
-          label={adminCopy.errorsMonth}
-          value={
-            errors.state === "live" ? (
-              errors.data.unresolved
-            ) : errors.state === "waiting" ? (
-              <span className="flex h-8 items-center">
-                <Skeleton tone="line" className="h-5 w-10" />
-              </span>
-            ) : (
-              adminCopy.none
-            )
-          }
-          note={adminCopy.sourceNames.sentry}
-        />
-      </div>
-      <div className="mt-3 grid grid-cols-[3fr_2fr] items-start gap-3 max-lg:grid-cols-1">
-        <div className="flex min-w-0 flex-col gap-3">
-          <AdminPanel title={adminCopy.activity} tag={adminCopy.database}>
-            {data.activity.length === 0 ? (
-              <AdminQuiet>{adminCopy.noActivity}</AdminQuiet>
-            ) : (
-              <div className="flex flex-col gap-4">
-                {byDay(data.activity).map(([day, lines]) => (
-                  <section key={day}>
-                    <h3 className="text-[length:var(--type-caption)] leading-4 font-medium text-muted-foreground uppercase">
-                      {adminDate(day)}
-                    </h3>
-                    <ul className="mt-1.5 flex flex-col gap-2">
-                      {lines.map((line) => (
-                        <li key={`${line.kind}${line.agent ?? ""}`} className="flex items-center gap-3">
-                          <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-primary" />
-                          <span className={adminText.body}>{adminActivity(line)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                ))}
-              </div>
-            )}
-          </AdminPanel>
-          <AdminServicePanel title={adminCopy.errors} name="sentry" service={services.sentry} height="min-h-32">
-            {(issues) => <IssueList data={issues} rows={shownErrors} />}
-          </AdminServicePanel>
-          <AdminPanel title={adminCopy.feedback} tag={adminCopy.database}>
-            <FeedbackList feedback={data.feedback} links={services.links} />
-          </AdminPanel>
-          <AdminServicePanel
-            title={adminCopy.support}
-            name="intercom"
-            service={services.intercom}
-            count={(conversations) => adminOpenCount(conversations.open)}
-            height="min-h-32"
-          >
-            {(conversations) => <ConversationList data={conversations} rows={shownConversations} />}
-          </AdminServicePanel>
-        </div>
+      <div className="grid grid-cols-[minmax(0,5fr)_minmax(0,3fr)] items-start gap-3 max-lg:grid-cols-1">
+        <TimelinePanel key={person.email} timeline={data.timeline} services={services} />
         <div className="flex min-w-0 flex-col gap-3">
           <AdminCreditsPanel key={person.email} data={data} desk={desk} />
           <AdminPanel title={adminCopy.theirAgents} tag={adminCopy.database}>
@@ -151,44 +115,6 @@ export function AdminPersonPage({
               </ul>
             )}
           </AdminPanel>
-          <AdminServicePanel title={adminCopy.replays} name="posthog" service={services.posthog} height="min-h-64">
-            {(product) => (
-              <div>
-                {product.replays.length === 0 ? (
-                  <AdminQuiet>{adminCopy.noReplays}</AdminQuiet>
-                ) : (
-                  <ul>
-                    {product.replays.map((replay) => (
-                      <li key={replay.link} className={adminRow}>
-                        <a
-                          href={replay.link}
-                          target="_blank"
-                          rel="noreferrer"
-                          className={cn(adminText.body, "hover:underline")}
-                        >
-                          {adminWhen(replay.at)}
-                        </a>
-                        <span className={adminText.dense}>{adminMinutes(replay.seconds)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {product.events.length === 0 ? null : (
-                  <div className="mt-4">
-                    <h3 className={adminText.dense}>{adminCopy.events}</h3>
-                    <ul className="mt-1">
-                      {product.events.slice(0, 8).map((event) => (
-                        <li key={`${event.at}${event.event}`} className={adminRow}>
-                          <span className={adminText.body}>{event.event}</span>
-                          <span className={cn(adminText.dense, "tabular-nums")}>{adminWhen(event.at)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            )}
-          </AdminServicePanel>
         </div>
       </div>
     </>
