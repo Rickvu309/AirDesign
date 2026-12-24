@@ -7,7 +7,7 @@ import {
   type Variables,
 } from "@airdesign/doom"
 
-import { heldInBody, nearestPage } from "./formats/index.js"
+import { heldInBody, smallestWords } from "./formats/index.js"
 import { raisedTheme } from "./styles.js"
 import { variableLayersOf, variablesOf } from "./variables.js"
 
@@ -32,8 +32,7 @@ const measuredOnPage = [
 const looks = new WeakMap<Theme, Map<string, PageLook>>()
 
 function madeLook(theme: Theme, size: ProductSize, values: DeckValues | undefined, scale: number): PageLook {
-  const { format, grown } = nearestPage(size)
-  const least = Math.ceil(format.text.smallest * grown) / scale
+  const least = Math.ceil(smallestWords(size)) / scale
   const own = variablesOf(theme, size, values)
   const raised = raisedTheme(theme, least)
   const sizes = Object.entries(own).flatMap(([name, value]) =>

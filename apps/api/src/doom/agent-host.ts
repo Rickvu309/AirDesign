@@ -46,6 +46,8 @@ import { roomForCopies, roomForDeck } from "./account-room.js"
 import { findLogos, type LogoFinder } from "./brand-logo.js"
 import { imageUploadLink } from "./image-upload.js"
 import { dropMedia, heldBytes, digestOf, keepMedia, mediaView, storedPixelSize } from "./media.js"
+import { copyDeck } from "./deck-copy.js"
+import { decoded, opened, refusal } from "./opened-deck.js"
 import { deckMedia } from "./deck-media.js"
 import { busy, type Crop, drawSvg } from "../platform/svg-draw.js"
 import type { RedactTemplate } from "./redact-template.js"
@@ -64,26 +66,6 @@ const traceSides = { least: 16, most: 1_600 } as const
 
 const cropShaped = (crop: Crop) =>
   [crop.x, crop.y, crop.w, crop.h].every(Number.isSafeInteger) && crop.x >= 0 && crop.y >= 0 && crop.w > 0 && crop.h > 0
-
-const refusal = (kind: Exclude<DoomRefusal["refusal"], "edit">): DoomRefusal => ({ ok: false, refusal: kind })
-
-type Answered = Awaited<ReturnType<typeof openDoom>> | Awaited<ReturnType<typeof editDoom>>
-
-function decoded(answer: Answered): DoomRefusal | undefined {
-  if (answer.ok) return undefined
-  if (answer.refusal === "edit") {
-    const { ok: _ok, refusal: _refusal, ...refused } = answer
-    return { ok: false, refusal: "edit", ...refused }
-  }
-  return { ok: false, refusal: answer.refusal }
-}
-
-function opened(deck: DeckId, answer: Awaited<ReturnType<typeof openDoom>>) {
-  const unread = decoded(answer)
-  if (unread !== undefined || !answer.ok) return unread ?? refusal("payload")
-  const fold = doom.readFold(answer.fold)
-  return fold === undefined ? refusal("payload") : ({ ok: true, deck, rev: answer.rev, fold } as const)
-}
 
 type ImageStore = {
   readonly stores: number
@@ -394,6 +376,23 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
       }
       if (!used.ok && used.refusal !== "present") return refusal(used.refusal === "storage" ? "server" : "payload")
       if (used.ok) deps.deckCreated?.()
+      return madeHere(opened(id.deck, await openDoom(db, { deck: id.deck, onces: [] }, email)))
+    }),
+    createFromDeck: guarded(async (from, name, once) => {
+      const id = deckFor(once)
+      if (!id.ok) return refusal("deck")
+      const reach = reachNow()
+      const copied = await copyDeck(db, { from, to: id.deck, name }, email, deps.originals, {
+        read: async () => {
+          if (reach !== undefined) await noteRead(db, reach, [from], true)
+        },
+        room: (bytes) => roomForDeck(db, email, limits, bytes),
+      })
+      if (!copied.ok) {
+        if (copied.refusal === "missing" || copied.refusal === "images") return { ok: false, refusal: copied.refusal }
+        return refusal(copied.refusal === "storage" ? "server" : copied.refusal)
+      }
+      if (copied.fresh) deps.deckCreated?.()
       return madeHere(opened(id.deck, await openDoom(db, { deck: id.deck, onces: [] }, email)))
     }),
     landedAt: (deck, once) => landedAt(db, deck, once),

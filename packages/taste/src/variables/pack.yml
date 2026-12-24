@@ -3,7 +3,7 @@ enforce_folder_privacy: true
 public:
   runtime: [index.ts]
   testing: [testing.ts]
-max_public_names: 32
+max_public_names: 36
 max_lines: 520
 layout: ["*.ts"]
 door:
@@ -27,6 +27,6 @@ door:
       ]
     page-look.ts: [PageLook, pageLook]
     variables.ts: [variableLayersOf, variablesOf]
-    formats/index.ts: [Format, Need, baseVariables, formats, nearestPage, needs, paperOf, productFormats]
+    formats/index.ts: [Format, Need, baseVariables, formats, nearestPage, needs, paperOf, productFormats, smallestWords]
   testing.ts:
     formats/index.ts: [blockVariablesByNeed, partVariablesByName]

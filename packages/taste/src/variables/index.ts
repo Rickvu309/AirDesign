@@ -8,10 +8,11 @@ export {
   needs,
   paperOf,
   productFormats,
+  smallestWords,
 } from "./formats/index.js"
 export { letteringAdvance, letteringFace } from "./lettering-widths.js"
-export { type PageLook, pageLook } from "./page-look.js"
 export { filesDir, fs, nodePath } from "./package-files.js"
+export { type PageLook, pageLook } from "./page-look.js"
 export {
   type IconPolicy,
   type Style,

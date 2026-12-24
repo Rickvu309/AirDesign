@@ -49,6 +49,7 @@ export type Creation = {
   readonly theme: doom.Theme | undefined
   readonly format: SlideFormat | undefined
   readonly template: string | undefined
+  readonly from?: DeckId
   readonly retired?: string
 }
 

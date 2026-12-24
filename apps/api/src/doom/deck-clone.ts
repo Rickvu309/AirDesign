@@ -58,6 +58,13 @@ export type Held = { readonly key: string; readonly sha256: StoredPicture; reado
 type Copied = Held & { readonly views: number }
 type Refused = { readonly ok: false; readonly refusal: "payload" | "storage" | "present" | "missing" | "limit" }
 
+const deckMediaSql = "select sha256, key, bytes from deck.media where deck = $1 and sha256 = any($2::text[])"
+
+export const mediaOf =
+  (db: Sql, deck: DeckId) =>
+  async (assets: readonly StoredPicture[]): Promise<readonly Held[]> =>
+    (await db.query<Held>(deckMediaSql, [deck, assets])).rows
+
 type CloneFrom = {
   readonly fold: doom.Doom
   readonly media: (assets: readonly StoredPicture[]) => Promise<readonly Held[]>

@@ -95,6 +95,7 @@ describe("an account at its deck total", () => {
     const decks = [await someone.create(), await someone.create(), await someone.create()].map(({ deck }) => deck)
     expect((await someone.create()).answer).toMatchObject({ ok: false, refusal: "limit" })
     expect(await someone.execute("createDeck()")).toMatchObject({ ok: false, refusal: "full" })
+    expect(await someone.execute(`createDeck({ from: "${decks[0]!}" })`)).toMatchObject({ ok: false, refusal: "full" })
     expect((await someone.post(doomRoutes.open.path, { deck: decks[0] })).ok).toBe(true)
     expect((await someone.write(decks[0]!, "kept", "Still editable")).ok).toBe(true)
     await someone.post(deckRoutes.trash.path, { deck: decks[0] })

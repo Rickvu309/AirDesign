@@ -11,6 +11,8 @@ async function readCreation(fields: unknown, host: AccountHost): Promise<Creatio
     const { ok: _ok, refusal, ...detail } = parsed
     return refused(refusal, detail)
   }
+  if (parsed.from !== undefined)
+    return { name: parsed.name, theme: undefined, format: undefined, template: undefined, from: parsed.from }
   if (parsed.template !== undefined) {
     const found = await host.template(parsed.template)
     if (found.ok && found.template.publishedRev === null)

@@ -13,6 +13,8 @@ description: "Run before your first `airdesign_execute` call: how to read and ch
 
 To start a new deck, omit `deck` and `runId` and send the script `createDeck({ name: "Quarterly review" })`, once per script. Fields are optional; `format` is `"standard"` for 4:3 or `"wide"` for 16:9, and defaults to the person's slide size. The answer gives the new deck id and its first slide id for later calls. Read the `air-mode` guide before designing.
 
+To copy a file the person owns, omit `deck` and `runId` and send `createDeck({ from: "<deck id>", name? })`. The rest of the script edits the copy, which keeps every layer, layer id, picture, style and size, and the original stays as it was. `style`, `format` and `template` are refused beside `from`.
+
 ## Start from a template
 
 A template is a deck someone published for reuse. These calls work with or without `deck`:

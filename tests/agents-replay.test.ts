@@ -91,6 +91,7 @@ function hosted(world: World) {
     templates: async () => ({ ok: true, templates: [] }),
     template: async () => ({ ok: false, refusal: "missing" }),
     createFromTemplate: async () => ({ ok: false, refusal: "missing" }),
+    createFromDeck: async () => ({ ok: false, refusal: "missing" }),
     open: async () => ({ ok: true, deck, rev: fold.rev, fold }),
     edit: async (_deck, sent) => {
       const read = doom.readEdit(JSON.parse(JSON.stringify(sent)), fold)
