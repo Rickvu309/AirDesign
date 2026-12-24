@@ -2,7 +2,7 @@ import { createHash } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import { expect, type Page } from "@playwright/test"
 import { forward, signInBrowser, test } from "./api-stack"
-import { landNodes, openEditor, serveOriginals, spot } from "./editor-deck"
+import { landNodes, landProps, openEditor, serveOriginals, spot } from "./editor-deck"
 
 const painted = (page: Page) =>
   page
@@ -23,7 +23,7 @@ test("a viewer whose tab is behind an edit gets the new photo, and the old one a
   browser,
   baseURL,
 }) => {
-  const { deckRoutes, doomRoutes, shareRoutes } = await import("../../packages/catalog/src/index.ts")
+  const { deckRoutes, shareRoutes } = await import("../../packages/catalog/src/index.ts")
   await serveOriginals(page, stack.originals)
   const owner = await openEditor(page, context, stack)
   const stored = async (name: string) => {
@@ -39,13 +39,7 @@ test("a viewer whose tab is behind an edit gets the new photo, and the old one a
   }
   const [original, edited] = [await stored("jpeg-white-box.jpg"), await stored("png-margin-40.png")]
   const fills = (asset: string) => ({ fills: [{ kind: "image", asset, fit: "fill" }] })
-  const repaint = async (asset: string) => {
-    const { rev } = (await stack.post(doomRoutes.open.path, { deck: owner.deck }, owner.cookie)).json as { rev: number }
-    const writes = [{ node: "p:1", prop: "fills", value: fills(asset).fills, base: rev }]
-    const change = { once: `repaint-${asset}`, author: { kind: "person", id: "other-tab" }, writes }
-    const landed = await stack.post(doomRoutes.edit.path, { deck: owner.deck, edit: change }, owner.cookie)
-    expect(landed.json).toMatchObject({ ok: true })
-  }
+  const repaint = async (asset: string) => landProps(stack, owner, "p:1", fills(asset))
   await landNodes(stack, owner, [
     { id: "p:1", type: "shape", parent: owner.slide, props: { box: spot(160, 400, 500, 500), ...fills(original) } },
   ])

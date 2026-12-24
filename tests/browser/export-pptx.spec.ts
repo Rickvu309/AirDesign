@@ -135,7 +135,7 @@ test("Export as PPTX puts a sideways camera photo in upright, cropped by its upr
     const paint = canvas.getContext("2d")!
     paint.fillStyle = "red"
     paint.fillRect(0, 0, 80, 80)
-    paint.fillStyle = "blue"
+    paint.fillStyle = "rgb(0 0 255)"
     paint.fillRect(80, 0, 80, 80)
     return [...new Uint8Array(await (await canvas.convertToBlob({ type: "image/jpeg", quality: 1 })).arrayBuffer())]
   })
@@ -175,10 +175,10 @@ test("Export as PPTX puts a sideways camera photo in upright, cropped by its upr
       paint.drawImage(bitmap, 0, 0)
       return [20, 140].map((y) => {
         const [red, , blue] = paint.getImageData(40, y, 1, 1).data
-        return red! > blue! ? "red" : "blue"
+        return red! > blue! ? "warm" : "cold"
       })
     },
     [...photo],
   )
-  expect(halves).toEqual(["red", "blue"])
+  expect(halves).toEqual(["warm", "cold"])
 })
