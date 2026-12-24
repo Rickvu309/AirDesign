@@ -204,6 +204,20 @@ export function verdict(box: string, tried: string, faults: readonly Fault[], qu
   return fail(box, `${first.what}${more}`, first.input)
 }
 
+type Answer = Exclude<Built, { readonly kind: "drawn" }> | { readonly kind: "drawn" }
+let asked: { readonly name: string; readonly answers: Map<string, Answer> } = { name: "", answers: new Map() }
+
+export function answered(name: string, field: string, value: unknown, answer: () => Answer): Answer {
+  if (asked.name !== name) asked = { name, answers: new Map() }
+  const question = `${field}:${JSON.stringify(value)}`
+  const known = asked.answers.get(question)
+  if (known !== undefined) return known
+  const made = answer()
+  const kept: Answer = made.kind === "drawn" ? { kind: "drawn" } : made
+  asked.answers.set(question, kept)
+  return kept
+}
+
 const rootOf = (field: string) => field.split(/[.[]/u)[0]!
 
 export const sizeFields = new Set(["box", "box.w", "box.h", "block", "props"])
@@ -213,4 +227,13 @@ export function fairRefusal(schema: Readonly<Record<string, unknown>>, key: stri
   return key !== "" && note.includes(key.replace(/s$/u, ""))
 }
 
-export const capsField = (key: string, field: string) => field === "props" || rootOf(field) === key
+const capsField = (key: string, field: string) => field === "props" || rootOf(field) === key
+
+export const refusalOf =
+  (name: string, deck: Deck) =>
+  (field: string, value: unknown): string | undefined => {
+    if (stalls.has(name)) return stalls.get(name)
+    const answer = answered(name, field, value, () => built(name, { [field]: value }, deck))
+    if (answer.kind === "broke") return answer.note
+    return answer.kind === "refused" && capsField(field, answer.field) ? answer.note : undefined
+  }

@@ -7,12 +7,11 @@ import {
   type Property,
   type Schema,
   built,
-  capsField,
   fairRefusal,
   faultsOf,
   onSlide,
+  refusalOf,
   short,
-  stalls,
   verdict,
 } from "./shared.js"
 
@@ -77,12 +76,7 @@ function casesOf(key: string, property: Property, refusal: (field: string, value
 }
 
 export function dataBox(name: string, schema: Schema, deck: Deck): Box {
-  const refusal = (field: string, value: unknown) => {
-    if (stalls.has(name)) return stalls.get(name)
-    const drawn = built(name, { [field]: value }, deck)
-    if (drawn.kind === "broke") return drawn.note
-    return drawn.kind === "refused" && capsField(field, drawn.field) ? drawn.note : undefined
-  }
+  const refusal = refusalOf(name, deck)
 
   const cases = Object.entries(schema).flatMap(([key, property]) => casesOf(key, property as Property, refusal))
   if (cases.length === 0) return { box: "Hard data", status: "PASS", evidence: "takes no list or number to vary" }

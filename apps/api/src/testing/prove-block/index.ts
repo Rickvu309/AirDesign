@@ -24,12 +24,22 @@ async function timed(box: string, run: () => Box | Promise<Box>): Promise<Box> {
   return { ...done, seconds: Math.round((performance.now() - started) / 100) / 10 }
 }
 
-export async function proveBlock(name: string, views: (name: string) => Box, only?: string): Promise<readonly Box[]> {
+export async function proveBlock(
+  name: string,
+  views: (name: string) => Box | Promise<Box>,
+  only?: string,
+  onBox: (box: Box) => void = () => {},
+): Promise<readonly Box[]> {
   const schema = blockProving.schemaOf(name)
   if (schema === undefined) throw new Error(`no block ${name}; pnpm prove --block all proves every block`)
   const deck = decks[0]!.deck
   const asked = (box: string) => only === undefined || only === box
-  const bound = asked("Bound") ? await timed("Bound", () => boundBox(name, schema, deck)) : undefined
+  const ran = async (box: string, run: () => Box | Promise<Box>) => {
+    const done = await timed(box, run)
+    onBox(done)
+    return done
+  }
+  const bound = asked("Bound") ? await ran("Bound", () => boundBox(name, schema, deck)) : undefined
   const runs: readonly (readonly [string, () => Box | Promise<Box>])[] = [
     ["Input", () => inputBox(name, schema, deck)],
     ["Sizes", () => sizesBox(name)],
@@ -40,6 +50,6 @@ export async function proveBlock(name: string, views: (name: string) => Box, onl
     ["Views", () => views(name)],
   ]
   const done: Box[] = []
-  for (const [box, run] of runs) if (asked(box)) done.push(box === "Bound" ? bound! : await timed(box, run))
+  for (const [box, run] of runs) if (asked(box)) done.push(box === "Bound" ? bound! : await ran(box, run))
   return done
 }

@@ -35,13 +35,20 @@ const spread = <T>(all: readonly T[], most: number): readonly T[] =>
 
 const nudged = (value: number) => (Number.isInteger(value) ? value + 3 : Math.round((value * 1.1 + 0.01) * 1000) / 1000)
 
-let corpus: ReturnType<typeof savedDecks> | undefined
+const blocksNamed = (fold: unknown) =>
+  new Set(Array.from(JSON.stringify(fold).matchAll(/"block":"([^"]*)"/gu), ([, name]) => name))
+const readCorpus = () =>
+  savedDecks().map(({ file, saved }) => ({
+    file,
+    decks: saved.decks.map((stored) => ({ stored, named: blocksNamed(stored.fold) })),
+  }))
+let corpus: ReturnType<typeof readCorpus> | undefined
 
 export function heldIn(name: string): readonly Held[] {
-  corpus ??= savedDecks()
-  return corpus.flatMap(({ file, saved }) =>
-    saved.decks.flatMap((stored, index) => {
-      if (!JSON.stringify(stored.fold).includes(`"block":"${name}"`)) return []
+  corpus ??= readCorpus()
+  return corpus.flatMap(({ file, decks }) =>
+    decks.flatMap(({ stored, named }, index) => {
+      if (!named.has(name)) return []
       const opened = doom.readFold(stored.fold)
       if (opened === undefined) return []
       return doom.slidesOf(opened).flatMap((slide) =>

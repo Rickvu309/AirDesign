@@ -8,10 +8,9 @@ import {
   type Property,
   type Schema,
   built,
-  capsField,
   fairRefusal,
+  refusalOf,
   short,
-  stalls,
   verdict,
 } from "./shared.js"
 
@@ -117,12 +116,7 @@ const nonFinite = (leaf: unknown) => typeof leaf === "number" && !Number.isFinit
 const hasUnread = (leaf: unknown) => isRecord(leaf) && Object.hasOwn(leaf as object, unread)
 
 export function inputBox(name: string, schema: Schema, deck: Deck): Box {
-  const refusal = (field: string, value: unknown) => {
-    if (stalls.has(name)) return stalls.get(name)
-    const drawn = built(name, { [field]: value }, deck)
-    if (drawn.kind === "broke") return drawn.note
-    return drawn.kind === "refused" && capsField(field, drawn.field) ? drawn.note : undefined
-  }
+  const refusal = refusalOf(name, deck)
 
   const cases: Case[] = [
     { key: "", what: "every prop missing", props: {} },

@@ -1,9 +1,12 @@
-import { execFileSync, spawn, spawnSync } from "node:child_process"
+import { execFileSync, spawn } from "node:child_process"
 import { existsSync, mkdirSync, writeFileSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
+import { listenForInterrupt } from "./interruptions.mjs"
 import { load, loadLine } from "./load.mjs"
+import { inChildren } from "./prove-block-children.mjs"
+import { savedRun } from "./prove-block-saved.mjs"
 
 const boxes = ["Input", "Sizes", "Styles", "Hard data", "Old decks", "Bound", "Views"]
 const views = "prove-views.mjs"
@@ -19,12 +22,16 @@ export function readBlockArgs(args) {
     base: undefined,
     only: undefined,
     child: false,
+    many: false,
+    fresh: false,
   }
   const valued = { "--block": "block", "--set": "set", "--base": "base", "--jobs": "jobs", "--only": "only" }
   for (let at = 0; at < args.length; at += 1) {
     const word = args[at]
     if (word === "--json") flags.json = true
     else if (word === "--child") flags.child = true
+    else if (word === "--many") flags.many = true
+    else if (word === "--fresh") flags.fresh = true
     else if (word in valued) {
       const value = args[at + 1]
       if (value === undefined || value.startsWith("--")) throw new UsageError(`${word} needs a value`)
@@ -65,7 +72,28 @@ export async function touchedBlocks(repo, base, all) {
   return all.filter((name) => named.has(name))
 }
 
-const viewsBox = (repo, many) => (name) => {
+async function output(command, args, cwd) {
+  const child = spawn(command, args, { cwd, stdio: ["ignore", "pipe", "pipe"] })
+  let interrupted = false
+  const unlisten = listenForInterrupt((signal) => {
+    interrupted = true
+    child.kill(signal)
+  })
+  const said = { stdout: "", stderr: "" }
+  for (const stream of ["stdout", "stderr"])
+    child[stream].setEncoding("utf8").on("data", (chunk) => {
+      said[stream] += chunk
+    })
+  const status = await new Promise((resolve) => {
+    child.on("error", (error) => resolve(error.message))
+    child.on("close", (code) => resolve(`exit ${String(code)}`))
+  })
+  unlisten()
+  if (interrupted) process.exit(1)
+  return { ...said, status }
+}
+
+const viewsBox = (repo, many) => async (name) => {
   const tool = path.join(repo, ".agents/skills/verify-airdesign/bin", views)
   if (!existsSync(tool))
     return { box: "Views", status: "NOT RUN", evidence: "could not run: pnpm prove --views is not on this branch" }
@@ -75,16 +103,16 @@ const viewsBox = (repo, many) => (name) => {
       status: "NOT RUN",
       evidence: `not run for many blocks, since each run starts two app stacks: ${rerun(name, "Views")}`,
     }
-  const ran = spawnSync(
+  const ran = await output(
     "node",
     [path.join(repo, ".agents/skills/verify-airdesign/bin/verify-airdesign.mjs"), "prove", "--views", name, "--json"],
-    { cwd: repo, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
+    repo,
   )
   let read
   try {
-    read = JSON.parse((ran.stdout ?? "").trim().split("\n").at(-1))
+    read = JSON.parse(ran.stdout.trim().split("\n").at(-1))
   } catch {
-    const why = `${ran.stderr ?? ""}${ran.error?.message ?? ""}`.trim().split("\n")[0] || `exit ${String(ran.status)}`
+    const why = ran.stderr.trim().split("\n")[0] || ran.status
     return { box: "Views", status: "NOT RUN", evidence: `could not run: ${why}` }
   }
   const done = read.boxes ?? []
@@ -98,44 +126,47 @@ const viewsBox = (repo, many) => (name) => {
 
 export const rerun = (name, box) => `pnpm prove --block ${name} --only "${box}"`
 
-async function childRun(repo, names, out, only) {
+async function childRun(repo, names, out, flags) {
+  process.stdin.on("end", () => process.exit(1))
+  process.stdin.resume().unref()
   const { proveBlock } = await sources(repo)
+  const say = (line) => out.write(`${JSON.stringify(line)}\n`)
   for (const name of names) {
-    const done = await proveBlock(name, viewsBox(repo, only !== "Views"), only)
-    out.write(`${JSON.stringify({ name, boxes: done })}\n`)
+    const boxes = await proveBlock(name, viewsBox(repo, flags.many), flags.only, (box) => {
+      if (box.status === "FAIL") say({ name, failed: box })
+    })
+    say({ name, boxes })
   }
 }
 
-function slices(names, jobs) {
-  const parts = Array.from({ length: jobs }, () => [])
-  names.forEach((name, at) => parts[at % jobs].push(name))
-  return parts.filter((part) => part.length > 0)
+export const defaultJobs = ({ cores = load().cores, memory = os.totalmem() } = {}) =>
+  Math.max(1, Math.min(8, Math.floor(cores / 2), Math.floor(memory / 4e9)))
+
+const leastForEstimate = 10
+
+export function timeLeft(finished, left, ms) {
+  if (finished < leastForEstimate || left === 0) return ""
+  const seconds = ((ms / finished) * left) / 1000
+  return seconds < 90
+    ? `, about ${String(Math.ceil(seconds / 10) * 10)} s left`
+    : `, about ${String(Math.round(seconds / 60))} min left`
 }
 
-function inChildren(repo, names, jobs, only, onBlock) {
-  const here = path.join(repo, ".agents/skills/verify-airdesign/bin/verify-airdesign.mjs")
-  return Promise.all(
-    slices(names, jobs).map(
-      (part) =>
-        new Promise((resolve, reject) => {
-          const asked = ["prove", "--child", "--block", part.join(","), ...(only === undefined ? [] : ["--only", only])]
-          const child = spawn("nice", ["-n", "10", "node", here, ...asked], {
-            cwd: repo,
-            stdio: ["ignore", "pipe", "inherit"],
-          })
-          let held = ""
-          child.stdout.on("data", (chunk) => {
-            held += chunk
-            const lines = held.split("\n")
-            held = lines.pop()
-            for (const line of lines) if (line.startsWith("{")) onBlock(JSON.parse(line))
-          })
-          child.on("close", (code) =>
-            code === 0 ? resolve() : reject(new Error(`a prove child exited ${String(code)}`)),
-          )
-        }),
-    ),
-  )
+const secondsOf = (done) => done.reduce((sum, box) => sum + (box.seconds ?? 0), 0).toFixed(1)
+
+const blockLine = ({ name, boxes: done }) => {
+  const failing = done.filter((box) => box.status === "FAIL").map((box) => box.box)
+  return `${name} ${failing.length === 0 ? "PASS" : `FAIL ${failing.join(", ")}`}, ${secondsOf(done)} s`
+}
+
+const toContinue = (args, finished, count, saved) => {
+  const words = args.filter((word) => word !== "--fresh").map((word) => (/^[\w,./-]+$/.test(word) ? word : `"${word}"`))
+  const kept = saved.count()
+  const next =
+    kept === 0
+      ? "starts over"
+      : `does the other ${String(count - kept)}${saved.saving() ? "" : ", once the tree is clean at this HEAD again"}`
+  return `stopped with ${String(finished)} of ${String(count)} blocks finished and ${String(kept)} saved. The same command ${next}: pnpm prove ${words.join(" ")}`
 }
 
 const short = (value) => {
@@ -163,9 +194,8 @@ export function table(results) {
   const width = Math.max(5, ...results.map(({ name }) => name.length))
   lines.push(`${"block".padEnd(width)} ${boxes.map((box) => box.padEnd(9)).join(" ")} seconds`)
   for (const { name, boxes: done } of results) {
-    const seconds = done.reduce((sum, box) => sum + (box.seconds ?? 0), 0)
     lines.push(
-      `${name.padEnd(width)} ${boxes.map((box) => cell(done.find((each) => each.box === box)).padEnd(9)).join(" ")} ${seconds.toFixed(1)}`,
+      `${name.padEnd(width)} ${boxes.map((box) => cell(done.find((each) => each.box === box)).padEnd(9)).join(" ")} ${secondsOf(done)}`,
     )
   }
   lines.push("", "by box:")
@@ -197,7 +227,7 @@ export async function proveBlockCommand(args, { repo, out = process.stdout, err 
     return 2
   }
   if (flags.child) {
-    await childRun(repo, flags.block.split(","), out, flags.only)
+    await childRun(repo, flags.block.split(","), out, flags)
     return 0
   }
   const { blockNames } = await sources(repo)
@@ -224,32 +254,50 @@ export async function proveBlockCommand(args, { repo, out = process.stdout, err 
     say("no block is touched by this diff; nothing to prove")
     return 0
   }
+  const many = names.length > 1 && flags.only !== "Views"
+  const saved = savedRun({ repo, base, names, only: flags.only })
+  const results = flags.fresh ? [] : saved.held
+  const reused = results.length
+  saved.start(results)
+  const tell = (line) => err.write(`  ${line}\n`)
+  if (reused > 0)
+    tell(
+      `reuses ${String(reused)} of ${String(names.length)} blocks a stopped run finished at this HEAD; --fresh starts over`,
+    )
+  else if (saved.refused !== undefined && !flags.fresh)
+    tell(`starts over: ${saved.refused} since the run that was stopped`)
+  if (many && saved.dirty) tell("the tree has uncommitted changes, so a stopped run starts over")
   const started = Date.now()
-  const results = []
-  const jobs = Math.min(
-    names.length,
-    flags.jobs ?? (names.length === 1 ? 1 : Math.max(1, Math.min(8, Math.floor(load().cores / 6)))),
-  )
-  if (jobs === 1) {
-    const { proveBlock } = await sources(repo)
-    const many = names.length > 1 && flags.only !== "Views"
-    for (const name of names) results.push({ name, boxes: await proveBlock(name, viewsBox(repo, many), flags.only) })
-  } else
-    await inChildren(repo, names, jobs, flags.only, (done) => {
-      results.push(done)
-      if (!flags.json) err.write(`  ${String(results.length)}/${String(names.length)} ${done.name}\n`)
-    })
+  const left = names.filter((name) => !results.some((done) => done.name === name))
+  const jobs = Math.max(1, Math.min(left.length, flags.jobs ?? defaultJobs()))
+  const stopped = await inChildren(repo, left, jobs, { only: flags.only, many }, (line) => {
+    if (line.failed !== undefined) {
+      tell(`FAIL ${line.name} ${line.failed.box}: ${line.failed.evidence}`)
+      tell(`  next: ${rerun(line.name, line.failed.box)}`)
+      return
+    }
+    results.push(line)
+    if (saved.saving() && !saved.save(line))
+      tell("the tree changed under this run, so blocks from here on are not saved")
+    const time = timeLeft(results.length - reused, names.length - results.length, Date.now() - started)
+    tell(`${String(results.length)}/${String(names.length)} ${blockLine(line)}${time}`)
+  })
+  if (stopped !== undefined) {
+    err.write(`prove: ${stopped.signal ?? stopped.broke}; ${toContinue(args, results.length, names.length, saved)}\n`)
+    return stopped.signal === undefined ? 1 : 128 + os.constants.signals[stopped.signal]
+  }
   results.sort((left, right) => names.indexOf(left.name) - names.indexOf(right.name))
   const seconds = Math.round((Date.now() - started) / 100) / 10
   const folder = path.join(os.homedir(), "tmp", "prove", `block-${new Date().toISOString().replace(/[:.]/g, "-")}`)
   mkdirSync(folder, { recursive: true })
   writeFileSync(path.join(folder, "result.json"), `${JSON.stringify({ head, base, seconds, results }, null, 2)}\n`)
+  saved.end()
   const shown = table(results)
   if (flags.json) out.write(`${JSON.stringify({ head, seconds, failed: shown.failed, results })}\n`)
   else {
     for (const line of shown.lines) say(line)
     say(
-      `${verdictLine(shown, names.length)}, in ${String(seconds)} s with ${String(jobs)} job${jobs === 1 ? "" : "s"}, ${loadLine()}`,
+      `${verdictLine(shown, names.length)}, in ${String(seconds)} s with ${String(jobs)} job${jobs === 1 ? "" : "s"}, ${loadLine()}${reused === 0 ? "" : `; ${String(reused)} blocks came from the stopped run`}`,
     )
     say(`every input and box: ${path.join(folder, "result.json")}`)
   }
