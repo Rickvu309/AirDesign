@@ -131,6 +131,34 @@
   box-shadow: var(--deck-view-island-shadow);
 }
 
+.deck-view-outdated {
+  position: fixed;
+  z-index: 3;
+  bottom: 52px;
+  left: 50%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 8px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 8px 12px;
+  translate: -50% 0;
+  border-radius: 18px;
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  font-size: 12px;
+  line-height: 20px;
+  background-color: var(--deck-view-surface);
+  box-shadow: var(--deck-view-island-shadow);
+}
+
+.deck-view-outdated > a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .deck-view-island-layer {
   position: absolute;
   top: 0;

@@ -38,7 +38,7 @@ const shownFor: Record<Refusal, ViewOpening["status"]> = {
   size: "unavailable",
   stale: "unavailable",
   server: "unavailable",
-  newer: "unavailable",
+  newer: "newer",
   expired: "unavailable",
   limit: "unavailable",
   large: "unavailable",
@@ -47,12 +47,12 @@ const shownFor: Record<Refusal, ViewOpening["status"]> = {
 type Answer =
   | { readonly kind: "refused"; readonly refusal: Refusal }
   | { readonly kind: "thrown" }
-  | { readonly kind: "opened"; readonly followed: "stopped" | "gone" | "never" }
+  | { readonly kind: "opened"; readonly followed: "stopped" | "gone" | "newer" | "never" }
 
 const answers: readonly Answer[] = [
   ...Object.keys(shownFor).map((refusal) => ({ kind: "refused" as const, refusal: refusal as Refusal })),
   { kind: "thrown" },
-  ...(["stopped", "gone", "never"] as const).map((followed) => ({ kind: "opened" as const, followed })),
+  ...(["stopped", "gone", "newer", "never"] as const).map((followed) => ({ kind: "opened" as const, followed })),
 ]
 
 const expected = (answer: Answer): ViewOpening["status"] =>
@@ -82,16 +82,18 @@ it.each(answers.map((answer) => [JSON.stringify(answer), answer] as const))(
       if (answer.kind === "refused") return { ok: false, refusal: answer.refusal }
       return { ok: true, deck }
     }
-    const seen: ViewOpening["status"][] = []
+    const seen: ViewOpening[] = []
     function Probe() {
-      seen.push(useViewDeck("deck", remote, open).status)
+      seen.push(useViewDeck("deck", remote, open))
       return null
     }
     const root = createRoot(window.document.createElement("div"))
     await act(async () => root.render(<Probe />))
     await settle()
-    expect(seen.at(-1)).toBe(expected(answer))
-    expect(seen.at(-1)).not.toBe("loading")
+    const last = seen.at(-1)
+    expect(last?.status).toBe(expected(answer))
+    expect(last?.status).not.toBe("loading")
+    expect(last?.status === "ready" && last.outdated).toBe(answer.kind === "opened" && answer.followed === "newer")
     await act(async () => root.unmount())
   },
 )

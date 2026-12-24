@@ -10,6 +10,7 @@ import { pickBar, verifyChatDeckNavigation } from "../bin/verify-chat-deck-navig
 import { verifyImageHost } from "../bin/verify-images.mjs"
 import { outsideAgentToken } from "./aira-panel.mjs"
 import { followEditedSlide } from "./parts/follow-edited-slide.mjs"
+import { outdatedView } from "./parts/outdated-view.mjs"
 import { streamedInput } from "./parts/streamed-input.mjs"
 
 const { deckViewCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/deck-view-copy.ts")
@@ -151,6 +152,7 @@ export default async function drive(kit) {
   const viewCalls = []
   const relayed = []
   const retryAttempts = []
+  let formatRaise = 0
   const closing = new AbortController()
   const host = createServer(async (request, response) => {
     if (request.method === "POST" && request.url === "/tools-call") {
@@ -179,6 +181,8 @@ export default async function drive(kit) {
       )
       if (ended.signal.aborted) return
       relay.answered = Date.now()
+      const content = answer.result?.structuredContent
+      if (typeof content?.format === "number") content.format += formatRaise
       return void response.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify(answer))
     }
     if (request.url !== "/") return void response.writeHead(404).end()
@@ -398,6 +402,21 @@ export default async function drive(kit) {
     note(
       `Every view cancelled its held calls before acknowledging teardown. The host ended ${String(endedSince().length)} waits to /mcp and the server cleared the open deck within two seconds.`,
     )
+
+    await outdatedView({
+      page,
+      deck,
+      slide,
+      origin,
+      deploy: () => {
+        formatRaise = 1
+      },
+      edit: (script) => execute(agent, { deck, script }),
+      seenBy,
+      unfaulted,
+      capture,
+      note,
+    })
 
     expect(faults).toEqual([])
     note(

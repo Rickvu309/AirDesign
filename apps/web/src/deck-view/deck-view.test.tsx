@@ -148,6 +148,52 @@ it("offers a retry when the deck cannot be reached, and opens the deck on retry"
   expect(current()).toBe(grown.slides[0])
 })
 
+const newer = { ok: false, refusal: "newer" } as const
+
+it.each([
+  ["card", card],
+  ["stage", {}],
+] as const)("keeps the %s's last picture and says it is out of date once newer code answers", async (_, look) => {
+  const openLink = vi.fn<NonNullable<Shell["openLink"]>>()
+  const shared = memoryDoomRemote(grown.edit)
+  expect((await shared.create({ deck: id })).ok).toBe(true)
+  let deployed = false
+  const remote: typeof shared = {
+    ...shared,
+    since: async (body, signal) => {
+      const answer = await shared.since(body, signal)
+      return deployed ? newer : answer
+    },
+  }
+  await act(async () => root.render(<DeckView shown={{ deck: id }} remote={remote} shell={{ ...look, openLink }} />))
+  expect(host.querySelector("[data-view-outdated]")).toBeNull()
+  deployed = true
+  await act(async () => {
+    await shared.edit({
+      deck: id,
+      edit: {
+        once: "elsewhere",
+        author: { kind: "person", id: "other" },
+        writes: [{ node: grown.slides[0]!, prop: "name", value: "Moved" }],
+      },
+    })
+  })
+  await vi.waitFor(() => expect(find("[data-view-outdated]").textContent).toContain("This view is out of date"))
+  expect(host.querySelector("[data-deck-view-ready]")).not.toBeNull()
+  await click(find<HTMLAnchorElement>("[data-view-outdated] a"))
+  expect(openLink).toHaveBeenCalledExactlyOnceWith(`http://localhost/s/${id}`)
+})
+
+it("offers the deck in AirDesign, not a retry, when newer code refuses to open it", async () => {
+  const openLink = vi.fn<NonNullable<Shell["openLink"]>>()
+  const remote = { ...memoryDoomRemote(grown.edit), open: async () => newer }
+  await act(async () => root.render(<DeckView shown={{ deck: id }} remote={remote} shell={{ ...card, openLink }} />))
+  expect(find("h1").textContent).toBe("This view is out of date")
+  expect(host.querySelector("button")).toBeNull()
+  await click(find<HTMLAnchorElement>("a"))
+  expect(openLink).toHaveBeenCalledExactlyOnceWith(`http://localhost/s/${id}`)
+})
+
 it("shows the named slide again each time it is shown, after the person moved away", async () => {
   const remote = memoryDoomRemote(grown.edit)
   expect((await remote.create({ deck: id })).ok).toBe(true)
