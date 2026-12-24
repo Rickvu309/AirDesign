@@ -1,5 +1,11 @@
 import { expect, type Page } from "@playwright/test"
 import {
+  sampleAgents,
+  sampleAgentUse,
+  sampleAgentUseOff,
+  sampleAgentUseUnreachable,
+} from "../../apps/web/src/admin/admin-agents-sample.ts"
+import {
   sampleOverview,
   samplePeople,
   samplePerson,
@@ -16,6 +22,7 @@ import {
 } from "../../apps/web/src/admin/admin-health-sample.ts"
 import type { HealthServices } from "../../apps/web/src/admin/admin-health.tsx"
 import type { OverviewServices, PersonServices } from "../../apps/web/src/admin/admin-services.tsx"
+import { adminAgentsCopy } from "../../apps/web/src/copy/admin-agents-copy.ts"
 import { adminBarsTitle, adminCopy } from "../../apps/web/src/copy/admin-copy.ts"
 import { adminHealthCopy } from "../../apps/web/src/copy/admin-health-copy.ts"
 import { productCopy } from "../../apps/web/src/copy/product-copy.ts"
@@ -27,13 +34,15 @@ const link = "https://service.example.com/"
 const issue = { project: "api", events: 3, people: 1, seen: "2026-12-22T05:00:00Z", fresh: true }
 const five = [1, 2, 3, 4, 5].map((at) => ({ at, link: `${link}${at}` }))
 
+const three = (["pdf", "pptx", "png"] as const).map((format) => ({ format, count: 12 }))
+
 const live = { ...sampleServices.sentry.source, link }
 const full = {
   sentry: {
     ...live,
     data: { unresolved: 48, issues: five.map((each) => ({ ...issue, title: long, where: long, link: each.link })) },
   },
-  posthog: { ...live, data: { exports: 6, toolCalls: 412, topTool: { name: long, share: 0.61 } } },
+  posthog: { ...live, data: { exports: 14, formats: three, toolCalls: 412, topTool: { name: long, share: 0.61 } } },
   github: {
     ...live,
     data: {
@@ -74,6 +83,7 @@ async function serveAdmin(page: Page, services: Answers, person: Answers = answe
     const path = new URL(route.request().url()).pathname
     const body = route.request().postDataJSON() as { service?: string; email?: string }
     if (path.endsWith("/people")) return route.fulfill({ json: samplePeople })
+    if (path.endsWith("/agents")) return route.fulfill({ json: sampleAgents })
     if (path.endsWith("/person")) return route.fulfill({ json: samplePerson })
     if (path.endsWith("/overview")) {
       await overview.promise
@@ -165,6 +175,46 @@ for (const [size, viewport] of Object.entries(sizes)) {
   })
 }
 
+const longCode = { words: long, count: 9, before: 9, agents: [long, long] }
+const longUse = {
+  ...sampleAgentUse.source,
+  data: {
+    ...("data" in sampleAgentUse.source ? sampleAgentUse.source.data : {}),
+    agents: five.map(({ at }) => ({
+      agent: `${long} ${at}`,
+      calls: 40,
+      refused: 1,
+      share: 0.025,
+      before: { calls: 9, refused: 1, share: null },
+    })),
+    refusals: five.map(({ at }) => ({ ...longCode, code: `person-protected-${at}` })),
+  },
+}
+const agentStates = {
+  live: sampleAgentUse,
+  "full of long names": { source: longUse },
+  off: sampleAgentUseOff,
+  unreachable: sampleAgentUseUnreachable,
+}
+
+for (const [size, viewport] of Object.entries(sizes))
+  for (const [name, use] of Object.entries(agentStates))
+    test(`the connected agents show first and hold still when PostHog is ${name} on a ${size} screen`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      const release = await serveAdmin(page, { ...answersOf(sampleServices), agents: use.source })
+      release.overview()
+      await page.goto("/admin/agents")
+      await expect(page.getByRole("heading", { name: adminAgentsCopy.connected })).toBeVisible()
+      const before = await places(page)
+      release.services()
+      await expect(page.locator("main [aria-busy=true]")).toHaveCount(0)
+      const after = (await places(page)).slice(0, -1)
+      expect(after.length).toBeGreaterThan(0)
+      expect(before.slice(0, after.length)).toEqual(after)
+    })
+
 test("people open while the overview is still asked", async ({ page }) => {
   const release = await serveAdmin(page, answersOf(sampleServices))
   await page.goto("/admin/people")
@@ -173,7 +223,7 @@ test("people open while the overview is still asked", async ({ page }) => {
   await expect(page.getByRole("link", { name: "People 11" })).toBeVisible()
 })
 
-for (const path of ["/admin", "/admin/people", "/admin/people/ana%40example.com", "/admin/health"])
+for (const path of ["/admin", "/admin/agents", "/admin/people", "/admin/people/ana%40example.com", "/admin/health"])
   test(`someone who is not an admin sees only the not-found page at ${path}`, async ({ page }) => {
     const held = heldReply()
     const frames: string[] = []

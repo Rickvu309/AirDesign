@@ -214,7 +214,15 @@ export const sampleServices: OverviewServices = {
   }),
   posthog: served({
     state: "live",
-    data: { exports: 6, toolCalls: 412, topTool: { name: "airdesign_execute", share: 0.61 } },
+    data: {
+      exports: 6,
+      formats: [
+        { format: "pdf", count: 4 },
+        { format: "pptx", count: 2 },
+      ],
+      toolCalls: 412,
+      topTool: { name: "airdesign_execute", share: 0.61 },
+    },
   }),
   github: served({
     state: "live",
@@ -268,7 +276,7 @@ export const sampleServicesWaiting: OverviewServices = {
 
 export const sampleServicesEmpty: OverviewServices = {
   sentry: served({ state: "live", data: { unresolved: 0, issues: [] } }),
-  posthog: served({ state: "live", data: { exports: 0, toolCalls: 0, topTool: null } }),
+  posthog: served({ state: "live", data: { exports: 0, formats: [], toolCalls: 0, topTool: null } }),
   github: served({ state: "live", data: { deploy: null, checks: null } }),
   intercom: served({ state: "live", data: { open: 0, conversations: [] } }),
   links: new Map(),

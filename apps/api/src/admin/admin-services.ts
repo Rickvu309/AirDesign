@@ -15,6 +15,7 @@ import type {
 import { accountRows } from "../account/account-counts.js"
 import { feedbackRows } from "../account/feedback-desk.js"
 import { accountId } from "../signals/signals.js"
+import { agentsUse, wholeAgents } from "./admin-agents.js"
 import {
   adminFeedback,
   adminAiraView,
@@ -98,6 +99,7 @@ export async function adminService(deps: AdminDeps, viewer: string | undefined, 
         : { email: ask.email, most: 20 }
     return linkList(desk, feedbackShown(desk, await feedbackRows(deps.session, whose), 1))
   }
+  if (ask.service === "agents") return agentsUse(deps.session, desk, ask)
   return ask.email === undefined ? overviewAsks(desk, ask)[ask.service]() : personAsks(desk, ask.email)[ask.service]()
 }
 
@@ -195,6 +197,8 @@ export function adminReads(given: Omit<AdminDeps, "desk">, desk: AdminDesk | und
                 ? wholeHealth(deps, desk, email)
                 : ask.view === "storage"
                   ? wholeStorage(deps, desk, email)
-                  : wholeOverview(deps, desk, email, ask)
+                  : ask.view === "agents"
+                    ? wholeAgents(deps, desk, email, ask)
+                    : wholeOverview(deps, desk, email, ask)
   }
 }

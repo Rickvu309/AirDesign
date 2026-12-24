@@ -85,6 +85,8 @@ async function show(
     people: async () => undefined,
     person: async () => undefined,
     aira: async () => undefined,
+    agents: async () => undefined,
+    agentUse: async () => undefined,
     service: async () => undefined,
     personService: async () => undefined,
     health: async () => sampleHealth,

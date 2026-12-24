@@ -5,8 +5,14 @@ import { adminFeedbackItem } from "./admin-feedback.js"
 import { readAdminHealthAsk } from "./admin-health.js"
 import { adminDataPaths } from "./admin-paths.js"
 import { adminDefaultPeriod, adminPeriods } from "./admin-period.js"
+import { adminPeriodShape } from "./admin-shapes.js"
 import { adminLink, adminSource as source } from "./admin-source.js"
+import type { ExportFormat } from "./export-file.js"
 import { fieldRefusal } from "./wire.js"
+
+const formatNames = { pdf: "pdf", pptx: "pptx", png: "png" } as const satisfies {
+  [Format in ExportFormat]: Format
+}
 
 export const adminStages = ["new", "active", "quiet", "never-started"] as const
 export const adminSources = ["sentry", "posthog", "github", "intercom"] as const
@@ -19,7 +25,7 @@ function build() {
   const words = z.string().max(500)
 
   const viewAsk = z.strictObject({ hideTeam: z.boolean() })
-  const overviewAsk = viewAsk.extend({ days: z.literal(adminPeriods).default(adminDefaultPeriod) })
+  const periodAsk = viewAsk.extend({ days: z.literal(adminPeriods).default(adminDefaultPeriod) })
   const personAsk = z.strictObject({ hideTeam: z.boolean(), email: z.string().min(3).max(254) })
 
   const sentryIssue = z.strictObject({
@@ -36,6 +42,7 @@ function build() {
 
   const product = z.strictObject({
     exports: count,
+    formats: z.array(z.strictObject({ format: z.enum(formatNames), count })).max(3),
     toolCalls: count,
     topTool: z.strictObject({ name: z.string().max(120), share: z.number().min(0).max(1) }).nullable(),
   })
@@ -107,11 +114,7 @@ function build() {
     decks: count,
     connected: count,
     agents: z.array(z.string().max(120)).max(20),
-    period: z.strictObject({
-      days: z.literal(adminPeriods),
-      from: when,
-      before: z.strictObject({ from: when, to: when }),
-    }),
+    period: adminPeriodShape(),
     figures: z.strictObject({
       signedUp: figure,
       active: figure,
@@ -164,7 +167,7 @@ function build() {
   }
   return {
     viewAsk,
-    overviewAsk,
+    periodAsk,
     personAsk,
     need,
     personNeeds,
@@ -218,8 +221,8 @@ export const readAdminOverview = (raw: unknown) => reader(shapes().overview)(raw
 export const readAdminPeople = (raw: unknown) => reader(shapes().people)(raw)
 export const readAdminPerson = (raw: unknown) => reader(shapes().personView)(raw)
 
-function readAdminOverviewAsk(raw: unknown) {
-  const parsed = shapes().overviewAsk.safeParse(raw)
+function readAdminPeriodAsk(raw: unknown) {
+  const parsed = shapes().periodAsk.safeParse(raw)
   return parsed.success ? { ok: true as const, ...parsed.data } : fieldRefusal
 }
 
@@ -234,7 +237,8 @@ function readAdminPersonAsk(raw: unknown) {
 }
 
 export const adminRoutes = {
-  overview: { path: adminDataPaths.overview, method: "POST", read: readAdminOverviewAsk },
+  overview: { path: adminDataPaths.overview, method: "POST", read: readAdminPeriodAsk },
+  agents: { path: adminDataPaths.agents, method: "POST", read: readAdminPeriodAsk },
   people: { path: adminDataPaths.people, method: "POST", read: readAdminAsk },
   feedback: { path: adminDataPaths.feedback, method: "POST", read: readAdminAsk },
   person: { path: adminDataPaths.person, method: "POST", read: readAdminPersonAsk },

@@ -271,22 +271,22 @@ describe("admin sources", () => {
     const kept = desk(
       async () => {
         calls += 1
-        return json({ results: [[3, 10]] })
+        return json({ results: [["mcp_tool_called", "deck_edit", 3]] })
       },
       every,
       clock,
     )
     await posthogOverview(kept, true, 7)
     await posthogOverview(kept, true, 7)
-    expect(calls).toBe(2)
+    expect(calls).toBe(1)
     clock.at += 59_000
     await posthogOverview(kept, true, 7)
-    expect(calls).toBe(2)
+    expect(calls).toBe(1)
     await posthogOverview(kept, false, 7)
-    expect(calls).toBe(4)
+    expect(calls).toBe(2)
     clock.at += 2_000
     await posthogOverview(kept, true, 7)
-    expect(calls).toBe(6)
+    expect(calls).toBe(3)
   })
 
   it("does not keep a failure", async () => {
@@ -305,14 +305,29 @@ describe("admin sources", () => {
     const answer = await posthogOverview(
       desk(async (_url, init) => {
         bodies.push(String(init.body))
-        return json({ results: bodies.length === 1 ? [[3, 10]] : [["deck_edit", 4]] })
+        return json({
+          results: [
+            ["mcp_tool_called", "deck_edit", 6],
+            ["mcp_tool_called", "deck_read", 4],
+            ["deck_exported", "pptx", 2],
+            ["deck_exported", null, 1],
+          ],
+        })
       }),
       true,
       30,
     )
     expect(answer).toEqual({
       state: "live",
-      data: { exports: 3, toolCalls: 10, topTool: { name: "deck_edit", share: 0.4 } },
+      data: {
+        exports: 3,
+        formats: [
+          { format: "pdf", count: 1 },
+          { format: "pptx", count: 2 },
+        ],
+        toolCalls: 10,
+        topTool: { name: "deck_edit", share: 0.6 },
+      },
       link: "https://us.posthog.com/project/42",
     })
     expect(JSON.parse(bodies[0] ?? "{}")).toMatchObject({ query: { values: { from: "2026-10-13T00:00:00.000Z" } } })

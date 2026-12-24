@@ -1,12 +1,15 @@
 import {
+  type AdminAgents,
+  type AdminAgentUse,
+  type AdminAira,
   type AdminFeedback,
   type AdminFeedbackItem,
-  type AdminAira,
   type AdminHealth,
   type AdminOverview,
   type AdminPeople,
   type AdminPeriod,
   type AdminPersonView,
+  type AdminSource,
   type AdminStorage,
 } from "@airdesign/catalog"
 import { Button } from "@/components/ui/button"
@@ -14,6 +17,7 @@ import { PageToaster } from "@/components/ui/page-notice"
 import { Skeleton } from "@/components/ui/skeleton"
 import { adminAiraCopy } from "@/copy/admin-aira-copy"
 import { adminCopy } from "@/copy/admin-copy"
+import { AdminAgentsView } from "./admin-agents"
 import { AdminFeedbackPage } from "./admin-feedback"
 import { AdminAiraView } from "./admin-aira"
 import { AdminFrame } from "./admin-frame"
@@ -25,7 +29,7 @@ import { AdminHeader } from "./admin-parts"
 import { AdminPeopleView } from "./admin-people"
 import { AdminPeriodControl } from "./admin-period"
 import { AdminPersonPage } from "./admin-person"
-import type { IssueLinks, OverviewServices, PersonServices } from "./admin-services"
+import type { AdminService, IssueLinks, OverviewServices, PersonServices } from "./admin-services"
 import { AdminStorageView, type StorageSignals } from "./admin-storage"
 
 type Asked<Data> = Data | "loading" | "failed"
@@ -34,6 +38,13 @@ export type AdminPageData =
   | {
       readonly view: "overview"
       readonly overview: Asked<AdminOverview>
+      readonly days: AdminPeriod
+      readonly onDays: (days: AdminPeriod) => void
+    }
+  | {
+      readonly view: "agents"
+      readonly agents: Asked<AdminAgents>
+      readonly use: AdminService<AdminSource<AdminAgentUse>>
       readonly days: AdminPeriod
       readonly onDays: (days: AdminPeriod) => void
     }
@@ -130,6 +141,19 @@ export function AdminView({
             {...team}
             navigate={navigate}
           />
+        )
+      ) : page.view === "agents" ? (
+        page.agents === "loading" ? (
+          <Waiting />
+        ) : page.agents === "failed" ? (
+          <>
+            <AdminHeader title={adminCopy.agents}>
+              <AdminPeriodControl days={page.days} onDays={page.onDays} />
+            </AdminHeader>
+            <Failed again={again} />
+          </>
+        ) : (
+          <AdminAgentsView data={page.agents} use={page.use} days={page.days} onDays={page.onDays} {...team} />
         )
       ) : page.view === "people" ? (
         page.people === "loading" ? (

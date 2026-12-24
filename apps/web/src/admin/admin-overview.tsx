@@ -20,6 +20,7 @@ import {
   adminWhen,
 } from "@/copy/admin-copy"
 import { adminFeedbackCopy, adminHandledBy } from "@/copy/admin-feedback-copy"
+import { adminFormats } from "@/copy/admin-agents-copy"
 import { cn } from "@/lib/class-names"
 import { Funnel, PeriodChart } from "./admin-charts"
 import { Figures } from "./admin-figures"
@@ -213,13 +214,16 @@ export function AdminOverviewView({
         >
           {(issues) => <IssueList data={issues} rows={shownRows} />}
         </AdminServicePanel>
-        <AdminServicePanel title={adminCopy.product} name="posthog" service={services.posthog} height="min-h-40">
+        <AdminServicePanel title={adminCopy.product} name="posthog" service={services.posthog} height="min-h-44">
           {(product) => (
             <div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <div className={adminText.figure}>{product.exports}</div>
                   <div className={adminText.dense}>{adminExports(days)}</div>
+                  {product.formats.length === 0 ? null : (
+                    <div className={adminText.dense}>{adminFormats(product.formats)}</div>
+                  )}
                 </div>
                 <div>
                   <div className={adminText.figure}>{product.toolCalls}</div>

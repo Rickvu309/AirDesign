@@ -33,6 +33,7 @@ export const adminCopy = {
     "Nobody needs you right now. People show here when they send feedback, get stuck or stop coming back.",
   thisWeek: "this week",
   people: "People",
+  agents: "Agents",
   sources: "Sources",
   database: "Database",
   sourceNames: { sentry: "Sentry", posthog: "PostHog", github: "GitHub", intercom: "Intercom" },
@@ -329,7 +330,7 @@ export function adminPeriodName(days: number): string {
 }
 
 export function adminExports(days: number): string {
-  return `PDF exports in ${adminPeriodName(days)}`
+  return `exports in ${adminPeriodName(days)}`
 }
 
 export function adminCompared(at: string, days: number): string {
