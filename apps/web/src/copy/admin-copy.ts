@@ -123,14 +123,14 @@ export function adminNeed(need: AdminNeedLine): string {
   switch (need.kind) {
     case "feedback": {
       const sender = need.from === "agent" ? "Their agent sent feedback" : "Sent feedback"
-      return need.count === 1 ? sender : `${sender}, the newest of ${need.count} in the last week`
+      return need.count === 1 ? sender : `${sender} ${need.count} times in the last week`
     }
     case "aira-failed":
       return `Aira couldn’t answer ${need.count === 1 ? "once" : `${need.count} times`} in the last week`
     case "allowance":
       return `Used ${adminMoney(need.spent)} of ${adminMoney(need.allowed)} for Aira this week, with ${creditAmount(need.credits)} in credits`
     case "never-started":
-      return `Signed up ${adminDay(need.at)} and hasn’t made a deck`
+      return `Signed up ${adminDay(need.at)} and has no deck`
     case "quiet":
       return `Was active on ${need.days} days, then stopped on ${adminDay(need.at)}`
   }
@@ -140,8 +140,8 @@ export function adminQuote(words: string): string {
   return `“${words}”`
 }
 
-export function adminShowAll(count: number): string {
-  return `Show all ${count}`
+export function adminShowMore(shown: number, total: number): string {
+  return shown < total ? `Show the first ${shown}` : `Show all ${total}`
 }
 
 export function adminPreset(cents: number): string {

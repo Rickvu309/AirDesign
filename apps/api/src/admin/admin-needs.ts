@@ -14,7 +14,8 @@ export const needWindows = {
 const quietActiveDays = 3
 const nearlySpent = 0.9
 const resetCents = 500
-const shownPeople = 50
+const shownPeople = 20
+const quotedWords = 200
 
 export type NeedFacts = {
   readonly now: number
@@ -57,7 +58,7 @@ const reasons: readonly Reason[] = [
     const newest = sent[0]
     if (newest === undefined) return undefined
     const at = newest.at.toISOString()
-    const words = clipped(newest.text, 500)
+    const words = clipped(newest.text, quotedWords)
     return { at: newest.at.getTime(), need: { kind: "feedback", at, words, from: newest.sender, count: sent.length } }
   },
   (facts, person) => {

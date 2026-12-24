@@ -2,7 +2,7 @@ import type { AdminNeed, AdminOverview, AdminPersonNeeds } from "@airdesign/cata
 import { Gauge, MessageSquare, Moon, TriangleAlert, UserPlus, type LucideIcon } from "lucide-react"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { adminCopy, adminDay, adminNeed, adminQuote, adminShowAll } from "@/copy/admin-copy"
+import { adminCopy, adminDay, adminNeed, adminQuote, adminShowMore } from "@/copy/admin-copy"
 import { cn } from "@/lib/class-names"
 import { adminText, displayName, followLink, personPath, type AdminNavigate } from "./admin-nav"
 import { AdminAvatar, AdminPanel, AdminQuiet } from "./admin-parts"
@@ -34,7 +34,19 @@ function Need({ need }: { need: AdminNeed }) {
   )
 }
 
-function PersonRow({ person, navigate }: { person: AdminPersonNeeds; navigate: AdminNavigate }) {
+function focusLink(link: HTMLAnchorElement | null): void {
+  link?.focus()
+}
+
+function PersonRow({
+  person,
+  navigate,
+  focused,
+}: {
+  person: AdminPersonNeeds
+  navigate: AdminNavigate
+  focused: boolean
+}) {
   const name = displayName(person)
   const newest = person.needs[0]
   return (
@@ -45,6 +57,7 @@ function PersonRow({ person, navigate }: { person: AdminPersonNeeds; navigate: A
           <a
             href={personPath(person.email)}
             onClick={followLink(navigate)}
+            ref={focused ? focusLink : undefined}
             className={cn(adminText.body, "block truncate font-medium after:absolute after:inset-0")}
           >
             {name}
@@ -78,14 +91,14 @@ export function NeedsYou({ needsYou, navigate }: { needsYou: AdminOverview["need
         <AdminQuiet>{adminCopy.nobodyNeedsYou}</AdminQuiet>
       ) : (
         <ul className="-my-1">
-          {people.map((person) => (
-            <PersonRow key={person.email} person={person} navigate={navigate} />
+          {people.map((person, at) => (
+            <PersonRow key={person.email} person={person} navigate={navigate} focused={at === shownAtFirst} />
           ))}
         </ul>
       )}
       {all || needsYou.people.length <= shownAtFirst ? null : (
         <Button type="button" variant="outline" size="sm" className="mt-3" onClick={() => setAll(true)}>
-          {adminShowAll(needsYou.people.length)}
+          {adminShowMore(needsYou.people.length, needsYou.total)}
         </Button>
       )}
     </AdminPanel>

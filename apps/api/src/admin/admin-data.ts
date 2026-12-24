@@ -215,7 +215,7 @@ export async function adminOverview(
     airaBy(deps.session, month),
     liveAgents(deps.session),
     sent,
-    sent.then((rows) => feedbackShown(desk, rows, 500)),
+    sent.then((rows) => feedbackShown(desk, rows, 300)),
     ownerDays(deps.deck, history),
     airaActiveDays(deps.session, history),
     airaFailures(deps.session, new Date(now - needWindows.recent)),

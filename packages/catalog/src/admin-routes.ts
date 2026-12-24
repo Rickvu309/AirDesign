@@ -108,7 +108,7 @@ function build() {
       .max(6),
     funnel: z.strictObject({ signedUp: count, madeDeck: count, usedAira: count, connected: count }),
     hidden: count,
-    needsYou: z.strictObject({ total: count, people: z.array(personNeeds).max(50) }),
+    needsYou: z.strictObject({ total: count, people: z.array(personNeeds).max(20) }),
     feedback: z.array(feedback).max(20),
     sentry: source(sentryIssues),
     posthog: source(product),

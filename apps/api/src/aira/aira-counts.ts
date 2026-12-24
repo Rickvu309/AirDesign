@@ -23,7 +23,7 @@ export async function airaTotals(db: Sql, month: Date, email?: string): Promise<
 export async function airaFailures(db: Sql, since: Date): Promise<AiraFailures[]> {
   const found = await db.query<AiraFailures>(
     `select email, count(*)::int as count, max(started) as last
-     from session.aira_turn where outcome = 'released' and started >= $1 group by email`,
+     from session.aira_turn where outcome = 'released' and request is not null and started >= $1 group by email`,
     [since],
   )
   return found.rows

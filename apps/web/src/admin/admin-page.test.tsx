@@ -128,7 +128,7 @@ it("says why each person needs a hand and opens them", async () => {
     "“The bar chart keeps its old colors",
     "Aira couldn’t answer 3 times in the last week",
     "Used $3.98 of $4.00 for Aira this week, with $0.00 in credits",
-    "hasn’t made a deck",
+    "has no deck",
     "Was active on 6 days, then stopped on",
   ])
     expect(text()).toContain(line)
@@ -144,6 +144,14 @@ it("shows five people first and the rest when asked", async () => {
   await act(async () => click(button("Show all 7")))
   expect(needRows()).toHaveLength(7)
   expect(button("Show all 7")).toBeUndefined()
+  expect(window.document.activeElement).toBe(needRows()[5])
+})
+
+it("says how many it shows when more people need you than the server sends", async () => {
+  const [first] = sampleOverview.needsYou.people
+  const people = Array.from({ length: 20 }, (_, at) => ({ ...first!, email: `p${at}@example.com` }))
+  await showOverview({ ...sampleOverview, needsYou: { total: 23, people } })
+  expect(button("Show the first 20")).toBeDefined()
 })
 
 it("says nobody needs you when the list is empty", async () => {

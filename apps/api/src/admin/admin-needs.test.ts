@@ -112,13 +112,13 @@ describe("who needs you", () => {
     ])
   })
 
-  it("sends 50 people at most and still counts everyone", () => {
-    const people = Array.from({ length: 51 }, (_, at) =>
+  it("sends 20 people at most and still counts everyone", () => {
+    const people = Array.from({ length: 21 }, (_, at) =>
       person(`p${at}@example.com`, { signedUp: ago(2), madeDeck: false }),
     )
     const answer = needsYou(facts({ people }))
-    expect(answer.total).toBe(51)
-    expect(answer.people).toHaveLength(50)
+    expect(answer.total).toBe(21)
+    expect(answer.people).toHaveLength(20)
   })
 })
 
