@@ -16,6 +16,7 @@ import { drainOriginals } from "./doom/original.js"
 import { removeDeletedLayers } from "./doom/doom-deck.js"
 import { endIdleRuns, runIdle } from "./doom/idle-runs.js"
 import { countOldHistory, historyTrimOn } from "./doom/history-trim.js"
+import { reportSpace } from "./doom/space-counts.js"
 import { R2OriginalStore } from "./platform/r2-original-store.js"
 import { FolderOriginalStore } from "./platform/folder-original-store.js"
 import { FontSource } from "./platform/font-source.js"
@@ -185,6 +186,15 @@ export function startApi(
     })
   }
 
+  const countSpace = () => {
+    reportSpace(deckUrl, track).catch(() => {
+      write("stderr", "api space count failed")
+    })
+  }
+  if (signals.key !== undefined) server.once("listening", countSpace)
+  const spaceTimer = signals.key === undefined ? undefined : setInterval(countSpace, 86_400_000)
+  spaceTimer?.unref()
+
   drain()
   const drainTimer = setInterval(drain, 3_600_000)
   drainTimer.unref()
@@ -198,6 +208,7 @@ export function startApi(
 
   async function stop(): Promise<void> {
     clearInterval(drainTimer)
+    clearInterval(spaceTimer)
     clearInterval(idleTimer)
     watch.stop()
     await track.drain()

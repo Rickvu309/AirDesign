@@ -43,6 +43,16 @@ const allowed = {
   },
   thread_delay: { worst_ms: number, p50_ms: number, p99_ms: number, held: number },
   thread_held: { held_ms: number, cpu_ms: number, route: routeName, tool: refusal, running: number },
+  space_used: {
+    database: number,
+    edits: number,
+    layers: number,
+    edits_past_undo: number,
+    pictures_in_edits: number,
+    pictures_in_layers: number,
+    originals: number,
+    originals_unused: number,
+  },
   truth_broken: { invariant: truths, kind: truthKinds, block: kitBlock, count: number },
 } satisfies Record<string, Record<string, (value: unknown) => boolean>>
 
