@@ -214,6 +214,8 @@ same("a merge queue run takes the trailer GitHub adds to a squash", step("merge_
 same("a pull request with that trailer is still refused", step("pull_request").status, 1)
 setHead(commit("Add a thing (#7)", [base], bot, github))
 same("a merge queue run refuses a bot author", step("merge_group").status, 1)
+setHead(commit(`${squash}\n\nGenerated with Claude Code`, [base], ownerLine, github))
+same("a merge queue run refuses an AI attribution line", step("merge_group").status, 1)
 setHead(base)
 same("a merge_group run that judged nothing fails", step("merge_group").status, 1)
 
