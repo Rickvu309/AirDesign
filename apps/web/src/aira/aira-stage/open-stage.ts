@@ -1,3 +1,4 @@
+import type { Costume } from "@/christmas/season"
 import { clamp } from "@/motion/motion"
 import { createActs } from "./acts"
 import { createBuildActs } from "./build-acts"
@@ -17,6 +18,7 @@ const restBefore = 0.08
 const stillSteps = 500
 const fanMost = 5
 const unplanned = -1
+const cornerRoom = 9
 type Playing = Cue["act"] | "poked" | "none"
 
 export function openStage(canvas: HTMLCanvasElement, panel: HTMLElement, first: Scene, quiet: () => boolean) {
@@ -63,6 +65,16 @@ export function openStage(canvas: HTMLCanvasElement, panel: HTMLElement, first: 
   let calmFor = 0
   let pokes = { times: 0, at: -9 }
   let closed = false
+  let costume: Costume | undefined
+  const snowy = {
+    get left() {
+      return ledge.place.x + cornerRoom
+    },
+    get right() {
+      return ledge.place.x + ledge.place.width - cornerRoom
+    },
+    at: ledge.ground.at,
+  }
 
   function draw() {
     if (pen === null) return
@@ -80,8 +92,15 @@ export function openStage(canvas: HTMLCanvasElement, panel: HTMLElement, first: 
     }
     above(() => props.drawBehind(pen, font))
     props.drawAmong(pen, font)
-    if (below) above(() => figure.draw(pen, inks))
-    else figure.draw(pen, inks)
+    const drawFigure = () => {
+      figure.draw(pen, inks)
+      costume?.draw(pen, figure.body())
+    }
+    const seated = figure.wish.sit && figure.flight === undefined
+    if (seated) costume?.drawSnow(pen, snowy)
+    if (below) above(drawFigure)
+    else drawFigure()
+    if (!seated) costume?.drawSnow(pen, snowy)
     props.drawInFront(pen, figure.head)
   }
 
@@ -101,12 +120,17 @@ export function openStage(canvas: HTMLCanvasElement, panel: HTMLElement, first: 
       else then?.()
     }
     figure.step(dt)
+    costume?.step(dt, figure.body(), snowy)
     ledge.step(dt)
     props.step(dt)
   }
 
   const calm = () =>
-    figure.calm() && ledge.calm() && props.calm() && (act === undefined || time.asleepUntil > time.now + 0.1)
+    figure.calm() &&
+    (costume?.calm() ?? true) &&
+    ledge.calm() &&
+    props.calm() &&
+    (act === undefined || time.asleepUntil > time.now + 0.1)
 
   function frame(at: number) {
     if (closed || !placed) return
@@ -466,6 +490,15 @@ export function openStage(canvas: HTMLCanvasElement, panel: HTMLElement, first: 
   return {
     show,
     measure,
+    dress: (next: Costume | undefined) => {
+      costume = next
+      if (!placed) return
+      if (quiet()) settle()
+      else {
+        draw()
+        wake()
+      }
+    },
     settle: () => {
       if (placed) settle()
     },

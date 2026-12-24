@@ -1,4 +1,6 @@
+import type { Costume } from "@/christmas/season"
 import { clamp, easeInOut, lerp, mixInk } from "@/motion/motion"
+import { bodyOf, poseAt } from "./character"
 import { drawShow } from "./show"
 import { baseline, buildStage, letterSize, middle, type Inks } from "./stage"
 
@@ -76,17 +78,20 @@ export function openView(parts: Parts) {
   if (!found) return null
   const { pen, canvas } = found
   let frame = frameOf(found)
+  let drawn = 0
   return {
     measure: () => {
       frame = frameOf(found)
     },
-    draw: (time: number) => {
+    draw: (time: number, costume: Costume | undefined) => {
       const { stage, scale, fit } = frame
+      if (time > drawn) costume?.step(time - drawn, bodyOf(poseAt(stage, time)))
+      drawn = time
       const zoom = scale * lerp(1, fit, easeInOut(clamp(time / 0.9)))
       pen.setTransform(1, 0, 0, 1, 0, 0)
       pen.clearRect(0, 0, canvas.width, canvas.height)
       pen.setTransform(zoom, 0, 0, zoom, canvas.width / 2 - middle * zoom, above * scale - stage.floor * zoom)
-      drawShow(pen, stage, time)
+      drawShow(pen, stage, time, costume)
     },
   }
 }

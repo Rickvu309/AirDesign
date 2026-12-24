@@ -1,9 +1,10 @@
 layer: feature
 dependencies:
+  - apps/web/src/christmas
   - apps/web/src/copy
   - apps/web/src/motion
 enforce_folder_privacy: true
 public:
   - play.ts
 max_public_names: 2
-max_lines: 1500
+max_lines: 1560

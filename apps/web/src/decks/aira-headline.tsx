@@ -1,4 +1,5 @@
-import { useEffect, useEffectEvent, useRef } from "react"
+import { useEffect, useEffectEvent, useMemo, useRef } from "react"
+import { useChristmas } from "@/christmas/season"
 import { SparkIcon } from "@/components/ui/editor-icons"
 import { productCopy } from "@/copy/product-copy"
 import { playShow } from "@/decks/aira-show/play"
@@ -18,6 +19,9 @@ export function AiraHeadline({
   const words = useRef<HTMLHeadingElement>(null)
   const picture = useRef<HTMLDivElement>(null)
   const show = useRef<ReturnType<typeof playShow>>(null)
+  const { dressing } = useChristmas()
+  const costume = useMemo(() => dressing?.makeCostume(), [dressing])
+  const worn = useEffectEvent(() => costume)
   const rest = useEffectEvent(() => onRest((root.current?.hasAttribute("data-showing") ? picture : words).current!))
   useEffect(() => {
     if (still) show.current?.stop()
@@ -25,12 +29,17 @@ export function AiraHeadline({
       rest()
       return
     }
-    show.current = playShow({ root: root.current, canvas: canvas.current, picture: picture.current }, () => rest())
+    show.current = playShow(
+      { root: root.current, canvas: canvas.current, picture: picture.current },
+      () => rest(),
+      () => worn(),
+    )
   }, [still])
   useEffect(() => () => show.current?.close(), [])
+  useEffect(() => show.current?.redraw(), [costume])
   return (
     <div ref={root} data-aira-headline className="relative z-1 flex w-full flex-col items-center">
-      <span className="text-primary">
+      <span data-hat="aira" className="text-primary">
         <SparkIcon size={40} />
       </span>
       <h1

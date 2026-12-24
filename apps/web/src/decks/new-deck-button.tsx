@@ -7,6 +7,7 @@ export function NewDeckButton({ onBlank }: NewDeckActions) {
   return (
     <Button
       variant="signature"
+      data-snow="button"
       className="h-7 gap-1.5 px-3 text-[length:var(--type-dense)]"
       type="button"
       onClick={onBlank}

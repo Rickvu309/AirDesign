@@ -13,8 +13,9 @@ import {
   type CSSProperties,
   type Ref,
 } from "react"
+import { useChristmas } from "@/christmas/season"
 import { daydreamCopy } from "@/copy/daydream-copy"
-import { dreams } from "@/daydream/dreams"
+import { dreams, nextDream } from "@/daydream/dreams"
 import { forgetWidths } from "@/daydream/measure"
 import { curves } from "@/daydream/moves"
 import { loadSerif, serifWait } from "@/daydream/serif-font"
@@ -82,6 +83,7 @@ export default function Dreamscape({ ref, text, headline, box, random = Math.ran
   const space = useRef<Space>(undefined)
   const caret = useRef({ x: 0, y: 0 })
   const dreamed = useRef<number>(undefined)
+  const { christmas } = useChristmas()
   const { mode, slides, homes } = story
   const gone = useCallback((id: number) => dispatch({ kind: "gone", id }), [])
 
@@ -141,7 +143,7 @@ export default function Dreamscape({ ref, text, headline, box, random = Math.ran
 
   const quiet = ready && mode === "asleep" && homes.length > 0 && text.trim() === ""
   const dream = useEffectEvent(() => {
-    const pick = dreamed.current === undefined ? Math.floor(random() * dreams.length) : dreamed.current + 1
+    const pick = nextDream(dreamed.current, christmas === "on", random)
     dreamed.current = pick
     dispatch({ kind: "dream", pick })
   })

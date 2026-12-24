@@ -327,7 +327,7 @@ export function Home({
       {loading && (!listView || trash) && <DeckGridSkeleton section={section} mobile={mobile} />}
       {loading && listView && !trash && <DeckTableSkeleton />}
       {noDecks && (
-        <div className="mt-8">
+        <div className="mt-8" data-snow="box">
           <Card
             className="w-full"
             title={productCopy.noDecksTitle}

@@ -1,0 +1,10 @@
+layer: feature
+dependencies:
+  - apps/web/src/aira
+  - apps/web/src/christmas
+  - apps/web/src/motion
+enforce_folder_privacy: true
+public:
+  - dressing.ts
+max_public_names: 2
+max_lines: 860

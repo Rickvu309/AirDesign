@@ -1,0 +1,143 @@
+[data-christmas] [data-hat] {
+  position: relative;
+}
+
+[data-christmas] [data-hat]::before {
+  position: absolute;
+  z-index: 1;
+  aspect-ratio: 2.9 / 2.4;
+  background: url("./hat-art.svg") center / contain no-repeat;
+  content: "";
+  pointer-events: none;
+  transform-origin: 40% 90%;
+  animation: christmas-hat-on 520ms var(--curve-panel) backwards;
+}
+
+[data-christmas] [data-hat="aira"]::before {
+  top: -24%;
+  left: 27%;
+  width: 56%;
+}
+
+[data-christmas] [data-hat="aira-small"]::before {
+  top: -14%;
+  left: 27%;
+  width: 52%;
+}
+
+[data-christmas] [data-hat="mark"]::before {
+  top: -30%;
+  left: 24%;
+  width: 60%;
+}
+
+[data-christmas] [data-hat="person"]::before {
+  top: -46%;
+  left: -26%;
+  width: 92%;
+  rotate: -14deg;
+}
+
+@keyframes christmas-hat-on {
+  from {
+    opacity: 0;
+    transform: translateY(-60%) rotate(-24deg);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translateY(6%) rotate(5deg);
+  }
+}
+
+[data-christmas] [data-snow] {
+  position: relative;
+}
+
+[data-christmas] [data-snow]::before {
+  position: absolute;
+  z-index: 1;
+  top: -6px;
+  right: 6px;
+  left: 6px;
+  height: 0;
+  border: 0 solid transparent;
+  border-width: 13px 20px 0;
+  border-image: url("./snow-art.svg") 16 24 0 fill / 13px 20px 0 round;
+  content: "";
+  pointer-events: none;
+  animation: christmas-snow-on 600ms var(--curve-panel) backwards;
+}
+
+[data-christmas] [data-snow="button"]::before {
+  top: -4px;
+  right: 3px;
+  left: 3px;
+  border-width: 9px 12px 0;
+  border-image-source: url("./snow-drip-art.svg");
+  border-image-width: 9px 12px 0;
+}
+
+[data-christmas] [data-snow="bar"]::before {
+  top: -7px;
+}
+
+@keyframes christmas-snow-on {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scaleY(0.4);
+  }
+}
+
+[data-christmas] [data-opening]::before {
+  display: block;
+  width: 48px;
+  margin: 0 auto 12px;
+  aspect-ratio: 48 / 60;
+  background: url("./aira-art.svg") center / contain no-repeat;
+  content: "";
+}
+
+[data-christmas-sledge] {
+  position: relative;
+  z-index: 1;
+  height: 96px;
+  margin: 12px -12px 0;
+}
+
+[data-christmas-sledge] canvas {
+  display: block;
+  pointer-events: none;
+}
+
+[data-christmas-present] {
+  position: absolute;
+  bottom: 0;
+  width: 44px;
+  height: 40px;
+  border-radius: 8px;
+  translate: -50%;
+}
+
+[data-christmas-off] {
+  border-radius: 50%;
+  background: var(--background);
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--muted-foreground);
+  transition:
+    color var(--duration-micro),
+    rotate 400ms var(--curve-panel);
+}
+
+[data-christmas-off]:hover {
+  color: var(--foreground);
+  rotate: 60deg;
+}
+
+[data-christmas-sledge] [data-christmas-off] {
+  background: none;
+  box-shadow: none;
+  position: absolute;
+  top: 0;
+  right: 14px;
+}
