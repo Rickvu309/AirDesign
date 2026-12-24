@@ -1,9 +1,20 @@
-import { type CubeFrame, type ShownSlide, faded, sceneOf } from "@/present/cubes/cube-frame"
-import { type Swarm, advance, building, burst, dropping, flying, resting, struck } from "@/present/cubes/cube-motion"
+import { faded } from "@/present/cubes/cube-fade"
+import type { CubeFrame } from "@/present/cubes/cube-frame"
+import {
+  type Scene,
+  type Swarm,
+  advance,
+  building,
+  burst,
+  dropping,
+  flying,
+  resting,
+  struck,
+} from "@/present/cubes/cube-motion"
 import { type CubePainter, cubePainter } from "@/present/cubes/cube-paint"
 import type { Placed, Vec } from "@/present/cubes/cube-space"
 
-export type Arrival = { readonly shown: ShownSlide; readonly frame: CubeFrame; readonly layer: HTMLElement }
+export type Arrival = { readonly scene: Scene | undefined; readonly frame: CubeFrame; readonly layer: HTMLElement }
 type Size = { readonly w: number; readonly h: number }
 type Act = "build" | "fly" | "drop" | "burst" | "still"
 type On = Arrival & { swarm: Swarm }
@@ -40,7 +51,7 @@ export class CubeShow {
     const still = quiet || this.#painter.lost()
     for (const each of [this.#hidden, this.#quiet])
       for (const layer of each.keys()) if (!layer.isConnected) each.delete(layer)
-    const scene = next === null ? undefined : sceneOf(next.shown, next.frame, next.layer)
+    const scene = next?.scene
     const old = this.#on
     if (still || (scene === undefined && old === null)) {
       this.#swing = atRest()

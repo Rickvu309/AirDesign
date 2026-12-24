@@ -298,10 +298,10 @@ export const cubes = defineBlock({
   name: "cubes",
   evidence: ["A share or count out of a whole"],
   layout: "plot",
-  purpose: "Stack 3D cubes into bars, a ring, a word or a pixel drawing that assembles itself live in Present.",
+  purpose: "3D cubes as bars, a ring, a word or a picture, live in Present.",
   guidance: [
     "Use it for one moment a room should remember: the figure, the word or the thing the slide is about. A bar, pie or KPI block reads better for close comparison and for more than one on a slide.",
-    `shape bars stands up to ${String(caps.items)} amounts side by side, ring shows shares of one whole, part lights count of total, such as 7 of 10, word builds up to ${String(caps.word)} letters or figures, accents included, and picture draws a thing from rows of letters. Give only the fields the shape uses.`,
+    `shape bars stands up to ${String(caps.items)} amounts side by side, each rounded to whole cubes with its value written below, ring shows shares of one whole, part lights count of total, such as 7 of 10, word builds up to ${String(caps.word)} letters or figures, accents included, and picture draws a thing from rows of letters. Give only the fields the shape uses.`,
     `picture is up to ${String(caps.tall)} rows of ${String(caps.wide)} letters: 1 to 6 the deck's accents, k its text colour, w a pale page tone, g grey and . empty. Draw one clear side or front view that fills the grid in two to four colours, such as a cat's face or a rocket. The accents are the deck's own and may be close to each other, so a flag or a logo needs a real picture.`,
     "In Present the cubes fly in and build it. The presenter turns it by dragging and knocks it over with a click; it builds itself again. A slide after it that also has cubes takes the same cubes with it. PDF, PowerPoint and pictures show it finished.",
   ].join("\n\n"),

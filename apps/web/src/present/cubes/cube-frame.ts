@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { sketchAt } from "@airdesign/taste"
 import { boxIn } from "@/lib/layer-box"
+import { layerOf } from "@/present/cubes/cube-fade"
 import type { Scene } from "@/present/cubes/cube-motion"
 
 const cubeBlock = "cubes"
@@ -52,9 +53,6 @@ export function cubeMark({ view, slide }: ShownSlide): string {
   return JSON.stringify([slide, found, props, place, doom.deckOf(view).theme])
 }
 
-const layerOf = (layer: ParentNode, id: doom.NodeId) =>
-  layer.querySelector<HTMLElement>(`[data-node="${CSS.escape(id)}"]`)
-
 export function sceneOf({ view }: ShownSlide, { block, frame }: CubeFrame, layer: HTMLElement): Scene | undefined {
   const origin = doom.propOf(view.nodes.get(block), "origin")
   const drawn = layerOf(layer, frame)
@@ -63,15 +61,4 @@ export function sceneOf({ view }: ShownSlide, { block, frame }: CubeFrame, layer
   if (width === 0) return undefined
   const sketch = sketchAt(origin, doom.deckOf(view), { w: width, h: height })?.cubes
   return sketch === undefined ? undefined : { sketch, placed: { view: sketch.view, x, y } }
-}
-
-export function faded(layer: HTMLElement, ids: readonly doom.NodeId[], from: number, to: number, ms = 0): () => void {
-  const played = ids.flatMap((id) => {
-    const node = layerOf(layer, id)
-    if (node === null || typeof node.animate !== "function") return []
-    return [node.animate([{ opacity: from }, { opacity: to }], { duration: ms, easing: "ease-out", fill: "both" })]
-  })
-  return () => {
-    for (const each of played) each.cancel()
-  }
 }

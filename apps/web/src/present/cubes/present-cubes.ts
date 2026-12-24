@@ -2,7 +2,8 @@ import * as doom from "@airdesign/doom"
 import { loadBlocks } from "@airdesign/taste/browser"
 import { type RefObject, useEffect, useLayoutEffect, useRef } from "react"
 import { arrowOf, gestureFor } from "@/lib/gestures"
-import { type ShownSlide, cubeFrame, cubeMark, faded } from "@/present/cubes/cube-frame"
+import { faded } from "@/present/cubes/cube-fade"
+import { type ShownSlide, cubeFrame, cubeMark, sceneOf } from "@/present/cubes/cube-frame"
 import type { CubeShow } from "@/present/cubes/cube-show"
 import type { Vec } from "@/present/cubes/cube-space"
 
@@ -78,8 +79,8 @@ export function usePresentCubes(
     let open = true
     let stop = () => {}
     const start = (layer: HTMLElement) => {
-      const arrival = { shown: slide, frame, layer }
-      if (show.current !== null) return show.current.arrive(arrival, still())
+      const arrival = () => ({ scene: sceneOf(slide, frame, layer), frame, layer })
+      if (show.current !== null) return show.current.arrive(arrival(), still())
       let late = false
       const reveal = still() ? () => {} : faded(layer, [...frame.drawn, ...frame.said], 0, 0)
       const waiting = window.setTimeout(() => {
@@ -91,7 +92,7 @@ export function usePresentCubes(
         reveal()
       }
       void load().then((made) => {
-        if (open) made?.arrive(arrival, late || still())
+        if (open) made?.arrive(arrival(), late || still())
         stop()
       })
     }

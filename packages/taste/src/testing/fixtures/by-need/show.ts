@@ -6,6 +6,7 @@ import { caseCard } from "../../../blocks/show/case-card/testing/fixture.js"
 import { codeBlock } from "../../../blocks/show/code-block/testing/fixture.js"
 import { contact } from "../../../blocks/show/contact/testing/fixture.js"
 import { conversation } from "../../../blocks/show/conversation/testing/fixture.js"
+import { cubes } from "../../../blocks/show/cubes/testing/fixture.js"
 import { customerQuote } from "../../../blocks/show/customer-quote/testing/fixture.js"
 import { deviceShowcase } from "../../../blocks/show/device-showcase/testing/fixture.js"
 import { documentExcerpt } from "../../../blocks/show/document-excerpt/testing/fixture.js"
@@ -39,6 +40,7 @@ export const show = {
   "code-block": codeBlock,
   contact,
   conversation,
+  cubes,
   "customer-quote": customerQuote,
   "device-showcase": deviceShowcase,
   "document-excerpt": documentExcerpt,

@@ -1,6 +1,8 @@
 const judgeModels = new Map([
   ["claude-opus-5-5", { vendor: "anthropic" }],
   ["claude-sonnet-5-5", { vendor: "anthropic" }],
+  ["claude-opus-5-6", { vendor: "anthropic" }],
+  ["claude-sonnet-5-6", { vendor: "anthropic" }],
   ["gemini-4-hydrogen-high", { vendor: "google" }],
   ["gemini-4-neon-xhigh", { vendor: "google" }],
   ["gpt-6.2-sol", { vendor: "openai" }],

@@ -1,0 +1,69 @@
+{
+  "block": "cubes",
+  "definition": "sha256:cb1c319d94a2a60001c59f908830970c8188fbe2b35080f220ecca466d9aa9fc",
+  "checklist": "sha256:72e2351dbdd58568d53382627d627d99b0eac36433f7c8890c6ecf9b15144079",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-opus-5-6"
+  },
+  "date": "2026-12-24",
+  "images": {
+    "house": "sha256:192c134cbed6e49a4499bc5624457c53573a4bd12b75e5b7168e39b86761dab2"
+  },
+  "answers": {
+    "house": {
+      "cubes-values": {
+        "answer": "yes",
+        "evidence": "Each month has its figure printed directly above its name: 12 March, 18 April, 27 May, 44 June."
+      },
+      "cubes-equal": {
+        "answer": "yes",
+        "evidence": "All four towers are 4 cubes wide and 3 deep; only the height changes, at 4, 7, 10 and 16 rows."
+      },
+      "cubes-one-lit": {
+        "answer": "yes",
+        "evidence": "Only the June tower and its '44 June' label are bright blue; the March, April and May towers are grey."
+      },
+      "cubes-grid": {
+        "answer": "yes",
+        "evidence": "Thin pale lines divide every tower into whole, same-size cubes up to a flat top; no partial row and no loose cube is visible."
+      },
+      "cubes-one-light": {
+        "answer": "yes",
+        "evidence": "On all four towers the top is palest, the front mid-tone and the left side darkest, and each pale grey floor shadow falls to the right and back."
+      },
+      "cubes-reads": {
+        "answer": "yes",
+        "evidence": "Four well-separated towers climb from a squat grey block to a tall blue column, so a rising bar chart is recognisable at a glance."
+      },
+      "cubes-labels": {
+        "answer": "yes",
+        "evidence": "The labels sit in one row on blank white below the towers, each under its own bar; even March, the closest, has a gap below the cubes and no text touches a shadow."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each number and month pair is centred beneath one tower with wide gaps between pairs, and June's blue text matches its blue tower."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The label 'June' repeats the word in the title 'Orders more than tripled by June', and the other bars use ordinary full month names."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: four upright cube towers stand in a row with the month names centred underneath them."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "March, April, May and June are spelled in full, and the subtitle writes out 'Orders per week, thousands' instead of using a K or a shortened unit."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "On white, the navy month labels measure about 17.4:1 and the blue '44 June' about 5.7:1, both above 4.5:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold navy title measures about 17.4:1 on white and the grey 'Orders per week, thousands' line about 6.2:1."
+      }
+    }
+  }
+}

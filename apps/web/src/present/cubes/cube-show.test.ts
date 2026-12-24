@@ -3,23 +3,14 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest"
 import type { CubePainter } from "@/present/cubes/cube-paint"
 import { type Arrival, CubeShow } from "@/present/cubes/cube-show"
 
-vi.mock("@/present/cubes/cube-frame", async (original) => ({
-  ...(await original<typeof import("@/present/cubes/cube-frame")>()),
-  sceneOf: () => {
-    const view = { centre: [0, 0, 0] as const, turn: 0, tilt: 0, away: 100, scale: 10, dx: 0, dy: 0 }
-    const paint = { color: "white", opacity: 1, weight: 1 }
-    const tones = { lit: ["white", "white", "white"] }
-    const sketch = {
-      cubes: [{ at: [0, 0, 0] as const, tone: "lit" }],
-      view,
-      shear: 0,
-      seam: paint,
-      shadow: paint,
-      tones,
-    }
-    return { sketch, placed: { view, x: 0, y: 0 } }
-  },
-}))
+const view = { centre: [0, 0, 0] as const, turn: 0, tilt: 0, away: 100, scale: 10, dx: 0, dy: 0 }
+const paint = { color: "white", opacity: 1, weight: 1 }
+const tones = { lit: ["white", "white", "white"] }
+const cubes = [{ at: [0, 0, 0] as const, tone: "lit" }]
+const scene = {
+  sketch: { cubes, view, shear: 0, seam: paint, shadow: paint, tones },
+  placed: { view, x: 0, y: 0 },
+}
 
 let window: Window & typeof globalThis
 const held = new Set<HTMLElement>()
@@ -53,7 +44,7 @@ function arrival(): Arrival {
   window.document.body.append(layer)
   const id = doom.nodeId
   const frame = { block: id("b:1"), frame: id("b:2"), drawn: [id("c:1")], said: [id("c:2")] }
-  return { shown: { view: doom.emptyDoom, slide: id("s:1") }, frame, layer }
+  return { scene, frame, layer }
 }
 
 const painter = (): CubePainter => ({
