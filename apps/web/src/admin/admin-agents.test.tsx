@@ -57,7 +57,7 @@ it("lists connected agents before PostHog answers, and when it is off or cannot 
   expect(rowOf("Claude Code")).toBe("Claude Code2")
   expect(titles()).toEqual(["Calls by agent", "Connected agents", "Why calls were refused", "Tools by use"])
   await act(async () => answer({ state: "off", settings: ["POSTHOG_READ_KEY"] }))
-  expect(text()).toContain("PostHog isn't connected.")
+  expect(text()).toContain("PostHog isn’t connected.")
   expect(rowOf("Claude Code")).toBe("Claude Code2n/a")
   expect(text()).toContain("Use not known yet")
   expect(titles()).toEqual(["Calls by agent", "Connected agents"])

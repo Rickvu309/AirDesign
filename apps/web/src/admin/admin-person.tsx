@@ -78,7 +78,7 @@ export function AdminPersonPage({
         </span>
         <Neighbours email={person.email} navigate={navigate} />
       </nav>
-      <header className="mb-5 flex items-center gap-3 max-md:flex-wrap">
+      <header className="mb-5 flex items-start gap-3 max-md:flex-wrap">
         <AdminAvatar name={name} size="large" />
         <div className="min-w-0 flex-1">
           <h1 className="text-[length:var(--type-title)] leading-8 font-medium tracking-page-title text-foreground">
@@ -98,7 +98,7 @@ export function AdminPersonPage({
         <TimelinePanel key={person.email} timeline={data.timeline} services={services} />
         <div className="flex min-w-0 flex-col gap-3">
           <AdminCreditsPanel key={person.email} data={data} desk={desk} />
-          <AdminPanel title={adminCopy.theirAgents} tag={adminCopy.database}>
+          <AdminPanel title={adminCopy.theirAgents}>
             {data.agents.length === 0 ? (
               <AdminQuiet>{adminCopy.noAgents}</AdminQuiet>
             ) : (

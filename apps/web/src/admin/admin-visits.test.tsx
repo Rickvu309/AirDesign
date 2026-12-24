@@ -41,7 +41,7 @@ it("says so when nobody visited", () => {
 })
 
 it("keeps the funnel as it is with PostHog off", () => {
-  expect(section(visits, sampleServicesOff).text).toContain("PostHog isn&#x27;t connected.")
+  expect(section(visits, sampleServicesOff).text).toContain("PostHog isn’t connected.")
   expect(section(funnel, sampleServicesOff).html).toContain("Signed up")
   expect(section(funnel, sampleServicesOff).html).toBe(section(funnel).html)
 })

@@ -76,7 +76,7 @@ function FeedbackRow({
   return (
     <li
       data-feedback={item.id}
-      className="grid grid-cols-[13rem_minmax(0,1fr)_auto] grid-rows-[auto_1fr] gap-x-6 gap-y-3 border-b border-line py-4 last:border-b-0 max-xl:grid-cols-[minmax(0,1fr)_auto] max-xl:grid-rows-none"
+      className="grid grid-cols-[13rem_minmax(0,1fr)_auto] grid-rows-[auto_1fr] gap-x-6 gap-y-3 border-b border-line py-4 first:pt-1.5 last:border-b-0 last:pb-0 max-xl:grid-cols-[minmax(0,1fr)_auto] max-xl:grid-rows-none"
     >
       <div className="row-span-2 flex min-w-0 items-center gap-3 self-start max-xl:row-span-1">
         <AdminAvatar name={name} />
@@ -246,17 +246,12 @@ export function AdminFeedbackPage({
       </AdminHeader>
       <div ref={lists} className="flex flex-col gap-3">
         {sections.map(({ id, title, empty, list }) => (
-          <AdminPanel
-            key={id}
-            title={title}
-            count={list.total === 0 ? undefined : String(list.total)}
-            tag={adminCopy.database}
-          >
+          <AdminPanel key={id} title={title} count={list.total === 0 ? undefined : String(list.total)}>
             <div data-feedback-list={id} tabIndex={-1} aria-label={title} role="group" className="outline-none">
               {list.items.length === 0 ? (
                 <AdminQuiet>{empty}</AdminQuiet>
               ) : (
-                <ul className="-my-1">
+                <ul>
                   {list.items.map((item) => (
                     <FeedbackRow
                       key={item.id}
@@ -271,7 +266,7 @@ export function AdminFeedbackPage({
               )}
             </div>
             {list.items.length < list.total ? (
-              <p className={cn(adminText.dense, "mt-3")}>{adminShownOf(list.items.length, list.total)}</p>
+              <p className={cn(adminText.dense, "mt-4")}>{adminShownOf(list.items.length, list.total)}</p>
             ) : null}
           </AdminPanel>
         ))}

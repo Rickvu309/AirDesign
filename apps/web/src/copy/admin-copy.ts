@@ -410,8 +410,8 @@ export function adminShare(count: number, total: number): string {
   return `${count} (${total === 0 ? 0 : Math.round((count / total) * 100)}%)`
 }
 
-export function adminFunnelNote(signedUp: number, madeDeck: number, connected: number): string {
-  return `${madeDeck} of ${signedUp} made a file. ${connected} connected their own agent.`
+export function adminOpenIn(service: string): string {
+  return `Open in ${service}`
 }
 
 export function adminUndated(count: number): string {
@@ -502,7 +502,7 @@ export function adminFeedbackFrom(email: string, from: "person" | "agent", at: s
 }
 
 export function adminOff(source: string): { before: string; after: string } {
-  return { before: `${source} isn't connected. Set`, after: "on the server to show it here." }
+  return { before: `${source} isn’t connected. Set`, after: "on the server to show it here." }
 }
 
 export function adminAsking(source: string): string {

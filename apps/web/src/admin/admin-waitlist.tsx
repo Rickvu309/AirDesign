@@ -1,15 +1,23 @@
 import { adminWaitlists, type AdminWaitingRow, type AdminWaitlist } from "@airdesign/catalog"
 import { useState } from "react"
-import { Button } from "@/components/ui/button"
 import { adminCopy, adminCopyEmails, adminDay } from "@/copy/admin-copy"
 import { adminWaitingCount, adminWaitlistCopy } from "@/copy/admin-waitlist-copy"
 import { cn } from "@/lib/class-names"
 import { adminText, displayName, followLink, personPath, type AdminNavigate } from "./admin-nav"
-import { AdminAvatar, AdminCopy, AdminHeader, AdminHideTeam, AdminQuiet } from "./admin-parts"
+import {
+  AdminAvatar,
+  AdminChoice,
+  AdminChoices,
+  AdminCopy,
+  AdminHeader,
+  AdminHideTeam,
+  AdminQuiet,
+} from "./admin-parts"
 import { openingFrom } from "./admin-trail"
 
-const head = "px-3 py-2.5 text-start text-[length:var(--type-dense)] leading-ui-tight font-medium text-muted-foreground"
-const cell = "px-3 py-3 text-[length:var(--type-body)] leading-5 text-foreground"
+const head =
+  "px-3 py-2.5 md:first:ps-5 text-start text-[length:var(--type-dense)] leading-ui-tight font-medium text-muted-foreground"
+const cell = "px-3 py-3 md:first:ps-5 text-[length:var(--type-body)] leading-5 text-foreground"
 
 type ListFilter = "all" | (typeof adminWaitlists)[number]
 
@@ -89,29 +97,25 @@ export function AdminWaitlistView({
         <AdminHideTeam hideTeam={hideTeam} hidden={data.hidden} onHideTeam={onHideTeam} />
       </AdminHeader>
       <div className="mb-3 flex flex-wrap items-center gap-1.5">
-        <div role="group" aria-label={adminWaitlistCopy.title} className="flex flex-wrap gap-1.5">
+        <AdminChoices label={adminWaitlistCopy.title}>
           {filters.map((each) => (
-            <Button
+            <AdminChoice
               key={each.id}
-              type="button"
-              variant="chip"
-              size="chip"
-              className="gap-1.5"
-              aria-pressed={filter === each.id}
-              onClick={() => setFilter(each.id)}
+              pressed={filter === each.id}
+              count={waitingOn(data.waiting, each.id).length}
+              onPress={() => setFilter(each.id)}
             >
               {each.label}
-              <span className="tabular-nums opacity-70">{waitingOn(data.waiting, each.id).length}</span>
-            </Button>
+            </AdminChoice>
           ))}
-        </div>
+        </AdminChoices>
         {shown.length === 0 ? null : (
           <div className="ms-auto">
             <AdminCopy text={emails} label={adminCopyEmails(shown.length)} />
           </div>
         )}
       </div>
-      <div className="rounded-[var(--shape-card)] border border-line bg-background px-2">
+      <div className="rounded-[var(--shape-card)] border border-line bg-background">
         <table className="w-full table-fixed border-collapse">
           <thead>
             <tr className="shadow-[inset_0_-1px_0_0_var(--line)]">
@@ -139,7 +143,7 @@ export function AdminWaitlistView({
           </tbody>
         </table>
         {shown.length === 0 ? (
-          <div className="px-3 py-6">
+          <div className="px-5 py-6">
             <AdminQuiet>{adminWaitlistCopy.nobodyWaiting}</AdminQuiet>
           </div>
         ) : null}

@@ -1,7 +1,7 @@
 import type { AdminChange, AdminChanges } from "@airdesign/catalog"
 import { Bot } from "lucide-react"
 import { adminChangeBy, adminChangesCopy, adminChangeTitle } from "@/copy/admin-changes-copy"
-import { adminCopy, adminQuote, adminWhen } from "@/copy/admin-copy"
+import { adminQuote, adminWhen } from "@/copy/admin-copy"
 import { adminShownOf } from "@/copy/admin-feedback-copy"
 import { cn } from "@/lib/class-names"
 import { adminText, displayName, followLink, personPath, type AdminNavigate } from "./admin-nav"
@@ -13,7 +13,7 @@ function ChangeRow({ change, navigate }: { change: AdminChange; navigate: AdminN
   return (
     <li
       data-change={change.id}
-      className="grid grid-cols-[13rem_minmax(0,1fr)_auto] gap-x-6 gap-y-3 border-b border-line py-4 last:border-b-0 max-lg:grid-cols-[minmax(0,1fr)_auto]"
+      className="grid grid-cols-[13rem_minmax(0,1fr)_auto] gap-x-6 gap-y-3 border-b border-line py-4 first:pt-1.5 last:border-b-0 last:pb-0 max-lg:grid-cols-[minmax(0,1fr)_auto]"
     >
       <div className="flex min-w-0 items-center gap-3 self-start">
         <AdminAvatar name={name} />
@@ -53,22 +53,18 @@ export function AdminChangesPage({ data, navigate }: { data: AdminChanges; navig
   return (
     <>
       <AdminHeader title={adminChangesCopy.title} note={adminChangesCopy.note} />
-      <AdminPanel
-        title={adminChangesCopy.all}
-        count={data.total === 0 ? undefined : String(data.total)}
-        tag={adminCopy.database}
-      >
+      <AdminPanel title={adminChangesCopy.all} count={data.total === 0 ? undefined : String(data.total)}>
         {data.items.length === 0 ? (
           <AdminQuiet>{adminChangesCopy.empty}</AdminQuiet>
         ) : (
-          <ul className="-my-1">
+          <ul>
             {data.items.map((change) => (
               <ChangeRow key={change.id} change={change} navigate={navigate} />
             ))}
           </ul>
         )}
         {data.items.length < data.total ? (
-          <p className={cn(adminText.dense, "mt-3")}>{adminShownOf(data.items.length, data.total)}</p>
+          <p className={cn(adminText.dense, "mt-4")}>{adminShownOf(data.items.length, data.total)}</p>
         ) : null}
       </AdminPanel>
     </>

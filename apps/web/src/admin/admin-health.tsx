@@ -240,7 +240,11 @@ function ErrorList({ data }: { data: Live<"sentry"> }) {
 function ServiceRow({ name, service: { source, again } }: { name: Name; service: HealthServices[Name] }) {
   const broken = source.state === "unreachable" || source.state === "unanswered"
   return (
-    <li tabIndex={-1} className={cn(adminRow, "min-h-12 items-center outline-none")} data-health-service={name}>
+    <li
+      tabIndex={-1}
+      className={cn(adminRow, "min-h-12 items-center outline-none first:pt-2.5 last:pb-2.5")}
+      data-health-service={name}
+    >
       <div className="flex min-w-0 flex-1 gap-x-4 gap-y-0.5 max-lg:flex-col">
         <div className={cn(adminText.body, "flex w-56 shrink-0 items-center gap-2")}>
           <span aria-hidden="true" className={cn("size-1.5 shrink-0 rounded-full", sourceDot[source.state])} />
@@ -338,11 +342,11 @@ export function AdminHealthView({
             name="sentry"
             service={services.sentry}
             count={(errors) => adminNewCount(errors.sinceDeploy)}
-            height="min-h-80"
+            height="min-h-70"
           >
             {(errors) => <ErrorList data={errors} />}
           </AdminServicePanel>
-          <AdminServicePanel title={adminHealthCopy.deploys} name="github" service={services.github} height="min-h-36">
+          <AdminServicePanel title={adminHealthCopy.deploys} name="github" service={services.github} height="min-h-30">
             {(deploys) => <DeployList data={deploys} commit={data.commit} />}
           </AdminServicePanel>
         </div>
@@ -350,7 +354,7 @@ export function AdminHealthView({
           title={adminHealthCopy.pausesTitle}
           name="posthog"
           service={services.posthog}
-          height="min-h-110"
+          height="min-h-100"
         >
           {(delays) => <PauseChart data={delays} />}
         </AdminServicePanel>

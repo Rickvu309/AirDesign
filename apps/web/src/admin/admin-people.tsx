@@ -22,7 +22,7 @@ import {
 import { rowHeight, useRowsInView } from "./admin-rows"
 import { openingFrom } from "./admin-trail"
 
-const cell = "truncate px-3 text-[length:var(--type-body)] leading-5 text-foreground"
+const cell = "truncate px-3 md:first:ps-5 text-[length:var(--type-body)] leading-5 text-foreground"
 const [nameColumn, ...valueColumns] = peopleColumns
 
 function phoneLook(column: PeopleColumn, sort: PeopleSort): string | undefined {
@@ -39,7 +39,7 @@ function Head({ column, ask, onAsk }: { column: PeopleColumn; ask: PeopleAsk; on
       scope="col"
       aria-sort={sorted ? (ask.direction === "up" ? "ascending" : "descending") : undefined}
       className={cn(
-        "sticky top-0 z-10 bg-background px-0.5 py-0 font-medium shadow-[inset_0_-1px_0_0_var(--line)]",
+        "sticky top-0 z-10 bg-background px-0.5 py-0 md:first:ps-2.5 font-medium shadow-[inset_0_-1px_0_0_var(--line)]",
         column.width,
         phoneLook(column, ask.sort),
       )}
@@ -95,7 +95,9 @@ function Row({
               <span className={sort === "stage" ? "hidden" : "shrink-0 md:hidden"}>
                 <StageMark stage={person.stage} />
               </span>
-              <span className="truncate">{person.email}</span>
+              <span className="truncate" title={person.email}>
+                {person.email}
+              </span>
             </div>
           </div>
         </div>
@@ -130,7 +132,7 @@ function PeopleTable({
 }) {
   const { body, from, to } = useRowsInView(shown.length)
   return (
-    <table aria-rowcount={shown.length + 1} className="w-full table-fixed border-collapse md:min-w-285">
+    <table aria-rowcount={shown.length + 1} className="w-full table-fixed border-collapse md:max-[1439px]:min-w-285">
       <thead>
         <tr>
           {nameColumn === undefined ? null : <Head column={nameColumn} ask={ask} onAsk={onAsk} />}
@@ -202,7 +204,7 @@ export function AdminPeopleView({
         <AdminHideTeam hideTeam={hideTeam} hidden={data.hidden} onHideTeam={onHideTeam} />
       </AdminHeader>
       <PeopleFilters ask={ask} list={list} onAsk={onAsk} />
-      <div className="relative overflow-clip rounded-[var(--shape-card)] border border-line bg-background md:max-[1469px]:overflow-x-auto">
+      <div className="relative overflow-clip rounded-[var(--shape-card)] border border-line bg-background md:max-[1439px]:overflow-x-auto">
         {list.shown.length > 0 ? (
           <PeopleTable shown={list.shown} ask={ask} onAsk={onAsk} navigate={open} />
         ) : (

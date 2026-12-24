@@ -101,7 +101,7 @@ it("names the settings of a source that is not connected", async () => {
     "GITHUB_REPO",
     "INTERCOM_ACCESS_TOKEN",
   ])
-  expect(text()).toContain("Intercom isn't connected.")
+  expect(text()).toContain("Intercom isn’t connected.")
   const states = [...window.document.querySelectorAll("[data-source-state]")].map((row) => row.textContent)
   expect(states).toEqual([
     "Databaselive",
@@ -341,7 +341,7 @@ it("shows the database's story at once, then every service's events together whe
   expect(text()).toContain("Loading errors…")
   await act(async () => sentry.answer(undefined))
   expect(entries()).toHaveLength(15)
-  expect(text()).toContain("errors (Sentry: couldn't check)")
+  expect(text()).toContain("errors (Sentry: couldn’t check)")
   await act(async () => click(button("Try again")))
   expect(asked).toBe(2)
 })

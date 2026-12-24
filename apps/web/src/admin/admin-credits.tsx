@@ -143,7 +143,7 @@ export function AdminCreditsPanel({ data, desk }: { data: AdminPersonView; desk:
   return (
     <AdminPanel
       title={adminCopy.credits}
-      tag={adminCopy.database}
+
       action={
         desk === undefined ? null : (
           <Button
@@ -178,7 +178,7 @@ export function AdminCreditsPanel({ data, desk }: { data: AdminPersonView; desk:
           style={{ width: `${percent}%` }}
         />
       </div>
-      <div className="mt-4 border-t border-line pt-1">
+      <div className="mt-4 border-t border-line pt-3">
         <History
           history={money.creditHistory}
           taking={taking}

@@ -320,10 +320,10 @@ it("says on Health that the database did not answer when the counts cannot be re
   overviewFails = true
   await press("Mark as handled, feedback from Ana Ruiz")
   await show(sampleFeedback, "/admin/health")
-  expect(page()).toContain("Couldn't read AirDesign's database")
+  expect(page()).toContain("Couldn’t read AirDesign’s database")
   overviewFails = false
   await press("Try again")
-  expect(page()).not.toContain("Couldn't read AirDesign's database")
+  expect(page()).not.toContain("Couldn’t read AirDesign’s database")
 })
 
 it("says when nothing is open, and how many are left out of a long list", async () => {
