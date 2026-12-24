@@ -3,6 +3,7 @@ dependencies:
   - packages/doom#runtime
   - packages/doom#testing
   - apps/web/src/account
+  - apps/web/src/aira/aira-stage
   - apps/web/src/components
   - apps/web/src/copy
   - apps/web/src/design
@@ -11,7 +12,7 @@ dependencies:
 public:
   - aira-deck-panel.tsx
   - aira-loop.ts
-  - aira-panel.tsx
+  - aira-start.ts
   - aira-target.ts
   - aira-undo.ts
   - aira-usage.ts

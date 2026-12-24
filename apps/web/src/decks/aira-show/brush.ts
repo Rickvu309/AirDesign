@@ -1,5 +1,5 @@
 import type { Pose } from "./character"
-import { easeInOut, type Point } from "./motion"
+import { easeInOut, type Point } from "@/motion/motion"
 import type { FlyingLetter, Piece } from "./pieces"
 import { baseline, fontOf, type Glyph, type Pen, type Stage } from "./stage"
 

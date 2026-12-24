@@ -14,7 +14,7 @@ import {
   placed,
 } from "./brush"
 import { poseAt } from "./character"
-import { at, between, clamp, during, easeInOut, easeOut, hump, lerp, mixInk, spring, type Point } from "./motion"
+import { at, between, clamp, during, easeInOut, easeOut, hump, lerp, mixInk, spring, type Point } from "@/motion/motion"
 import {
   barPiece,
   blockPiece,

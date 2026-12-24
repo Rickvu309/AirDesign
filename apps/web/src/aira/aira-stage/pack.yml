@@ -1,0 +1,9 @@
+layer: feature
+dependencies:
+  - apps/web/src/motion
+enforce_folder_privacy: true
+public:
+  - aira-stage.tsx
+  - scene.ts
+max_public_names: 8
+max_lines: 3320

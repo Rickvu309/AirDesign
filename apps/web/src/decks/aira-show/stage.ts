@@ -1,6 +1,6 @@
 import { homeCopy } from "@/copy/home-copy"
 import { productCopy } from "@/copy/product-copy"
-import type { Point } from "./motion"
+import type { Point } from "@/motion/motion"
 
 export const middle = 540
 export const baseline = 478

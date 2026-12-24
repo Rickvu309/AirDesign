@@ -1,4 +1,4 @@
-import { arc, at, between, clamp, during, easeInOut, easeOut, hump, lerp, type Point } from "./motion"
+import { arc, at, between, clamp, during, easeInOut, easeOut, hump, lerp, type Point } from "@/motion/motion"
 import { blockPiece, bump, cue, lands, lifts, pieces, movingSlide, topBar, topOf } from "./pieces"
 import { baseline, lineBaseline, middle, type Stage } from "./stage"
 

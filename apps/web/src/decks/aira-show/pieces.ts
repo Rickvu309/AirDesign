@@ -1,4 +1,17 @@
-import { arc, at, between, clamp, during, easeInOut, easeOut, hump, lerp, mixInk, spring, type Point } from "./motion"
+import {
+  arc,
+  at,
+  between,
+  clamp,
+  during,
+  easeInOut,
+  easeOut,
+  hump,
+  lerp,
+  mixInk,
+  spring,
+  type Point,
+} from "@/motion/motion"
 import { baseline, lineBaseline, middle, type Glyph, type Stage } from "./stage"
 
 export type Piece = Point & {

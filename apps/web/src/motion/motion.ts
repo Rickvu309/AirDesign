@@ -32,6 +32,6 @@ export function mixInk(from: string, to: string, part: number) {
 
 export function at<Item>(list: readonly Item[], index: number): Item {
   const item = list[index]
-  if (item === undefined) throw new RangeError(`the headline show has no item ${String(index)}`)
+  if (item === undefined) throw new RangeError(`the list has no item ${String(index)}`)
   return item
 }

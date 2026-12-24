@@ -20,12 +20,14 @@ import { resetsWhen, usagePercent } from "@/aira/aira-usage"
 import { UsageRing } from "@/aira/usage-ring"
 import { Popover, PopoverTrigger } from "@/components/ui/popover"
 import { AiraWelcome, type WelcomePlace } from "@/aira/aira-welcome"
+import { AiraStage } from "@/aira/aira-stage/aira-stage"
+import { airaScene } from "@/aira/aira-scene"
 import { chatTitle } from "@/aira/aira-history"
 import { deviceChats, useChatHistory, type ChatStore } from "@/aira/aira-history-hook"
 import { AiraHistoryMenu } from "@/aira/aira-history-menu"
 import type { ShownRuns } from "@/aira/agent-runs-group"
 import { signInAddress } from "@/account/sign-in-address"
-import { useWeekUsage, type UsageLoad } from "@/aira/usage-load"
+import { useWeekUsage } from "@/aira/usage-load"
 import { clearFirstRequest } from "@/lib/first-request"
 import { useAiraFileDrop } from "@/aira/use-aira-file-drop"
 import type { Attachment } from "@/aira/aira-attachments"
@@ -33,18 +35,7 @@ import { useAiraFiles } from "@/aira/use-aira-files"
 import { askToNotify, canAskToNotify, isLongRun, notifyFinished } from "@/aira/aira-notice"
 import { keepDraft, keptDraft } from "@/aira/aira-draft"
 import { useOpenProduct } from "@/lib/open-product"
-
-export type AiraStart = {
-  readonly chat?: AiraChat
-  readonly draft?: string
-  readonly files?: readonly Attachment[]
-  readonly request?: string
-  readonly queued?: readonly QueuedRequest[]
-  readonly target?: AiraTarget
-  readonly usage?: () => Promise<UsageLoad>
-  readonly requestNotification?: () => void
-  readonly activity?: ReplyActivity
-}
+import type { AiraStart } from "@/aira/aira-start"
 
 const headControl = "outline-hidden active:translate-y-0"
 
@@ -467,7 +458,7 @@ export function AiraPanel({
             aria-busy={working && !answering}
             className="overflow-y-auto outline-hidden"
           >
-            <ConversationContent ref={content} className="pb-4">
+            <ConversationContent ref={content} className="pb-14">
               {chat.exchanges.map((exchange, index) => (
                 <ExchangeView
                   key={index}
@@ -493,6 +484,7 @@ export function AiraPanel({
               ))}
             </ConversationContent>
           </Conversation>
+          <div aria-hidden="true" data-aira-wings />
           <ConversationScrollButton label={airaCopy.latest} shown={away} onClick={toLatest} />
         </div>
       )}
@@ -541,6 +533,7 @@ export function AiraPanel({
         onSend={send}
         onStop={() => stopper.current?.abort()}
       />
+      <AiraStage scene={airaScene(chat, activity, answering, draft)} />
     </div>
   )
   return agent
