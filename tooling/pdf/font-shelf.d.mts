@@ -10,4 +10,5 @@ export function fontShelf(folder: string): {
 export function shelveFonts(
   fonts: { family(name: string): Promise<{ ok: true } | { ok: false; refusal: string }> },
   families?: readonly string[],
+  sleep?: (milliseconds: number) => Promise<unknown>,
 ): Promise<void>

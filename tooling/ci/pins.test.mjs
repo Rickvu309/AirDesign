@@ -60,6 +60,21 @@ test("a cache key without the runner's system and architecture is refused, after
   for (const fault of faults) assert.match(fault, /does not name the machine.*runner\.os \}\}-\$\{\{ runner\.arch/)
 })
 
+test("every line of a restore-keys list names the machine, however the list is written", () => {
+  const good = "fonts-${{ runner.os }}-${{ runner.arch }}-"
+  const restoring = (keys) =>
+    repo({
+      ".github/actions/p/action.yml": `runs:\n  steps:\n    - uses: actions/cache@${sha}\n      with:\n        key: ${good}1\n        restore-keys:${keys}\n        path: x\n`,
+    })
+  const line = "\n          "
+  assert.deepEqual(restoring(` |${line}${good}1${line}${good}`), [])
+  for (const keys of [` |${line}${good}${line}fonts-`, ` |${line}${good}\n${line}fonts-`, `${line}fonts-`]) {
+    const faults = restoring(keys)
+    assert.equal(faults.length, 1, keys)
+    assert.match(faults[0], /cache restore-keys fonts- does not name the machine/)
+  }
+})
+
 test("a literal Node, a floating pnpm or a Dockerfile pnpm apart from the pin is refused", () => {
   assert.match(
     repo({ ".github/workflows/ci.yml": workflow("      - with:\n          node-version: 24\n") })[0],

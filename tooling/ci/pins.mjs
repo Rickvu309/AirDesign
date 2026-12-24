@@ -1,6 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { createRequire } from "node:module"
+import { parse } from "yaml"
 import { worktreeFiles } from "../shared/git-files.mjs"
 
 const require = createRequire(import.meta.url)
@@ -49,15 +50,24 @@ export const workflowImageFaults = (file, text) =>
     .filter((image) => !image.startsWith("${{") && !digest.test(image))
     .map((image) => imageFault(file, image))
 
+const stepsIn = (node) =>
+  node === null || typeof node !== "object" ? [] : [node, ...Object.values(node).flatMap((each) => stepsIn(each))]
+
 export const cacheKeyFaults = (file, text) =>
-  [...text.matchAll(/^(\s*)(?:-\s+)?uses:\s*actions\/cache\S*\n((?:\1(?:[^\s-]|\s+).*\n?)*)/gm)].flatMap((match) =>
-    [...match[2].matchAll(/^\s*(key|restore-keys):\s*(.+)$/gm)]
-      .filter((key) => !machine.every((part) => part.test(key[2])))
-      .map(
-        (key) =>
-          `${file}: cache ${key[1]} ${key[2].trim()} does not name the machine, so a runner of another system or architecture restores files built for this one. Put \${{ runner.os }}-\${{ runner.arch }} after its name.`,
+  stepsIn(parse(text))
+    .filter((step) => /^actions\/cache\b/.test(step.uses ?? ""))
+    .flatMap((step) =>
+      ["key", "restore-keys"].flatMap((name) =>
+        String(step.with?.[name] ?? "")
+          .split("\n")
+          .map((line) => ({ name, key: line.trim() }))
+          .filter(({ key }) => key !== "" && !machine.every((part) => part.test(key))),
       ),
-  )
+    )
+    .map(
+      ({ name, key }) =>
+        `${file}: cache ${name} ${key} does not name the machine, so a runner of another system or architecture restores files built for this one. Put \${{ runner.os }}-\${{ runner.arch }} after its name.`,
+    )
 
 export const setupNodeFaults = (file, text) =>
   [...text.matchAll(/^\s*node-version:\s*(\S+)/gm)].map(

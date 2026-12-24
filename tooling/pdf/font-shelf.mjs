@@ -1,6 +1,7 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises"
 import { homedir } from "node:os"
 import { dirname, join } from "node:path"
+import { setTimeout } from "node:timers/promises"
 
 export const shelvedFamilies = [
   "Barlow Condensed",
@@ -57,9 +58,23 @@ export const offShelf = async (input) => {
   return new Response(null, { status: 404 })
 }
 
-export const shelveFonts = async (fonts, families = shelvedFamilies) => {
+const waitsBeforeAnotherTry = [2_000, 8_000, 20_000]
+
+const shelved = async (fonts, family, sleep) => {
+  for (const wait of [...waitsBeforeAnotherTry, undefined]) {
+    try {
+      return await fonts.family(family)
+    } catch (error) {
+      if (wait === undefined) return { ok: false, refusal: String(error) }
+      console.error(`the font ${family} did not download (${String(error)}), trying again in ${wait / 1000} s`)
+      await sleep(wait)
+    }
+  }
+}
+
+export const shelveFonts = async (fonts, families = shelvedFamilies, sleep = setTimeout) => {
   for (const family of families) {
-    const answer = await fonts.family(family).catch((error) => ({ ok: false, refusal: String(error) }))
+    const answer = await shelved(fonts, family, sleep)
     if (!answer.ok) throw new Error(`could not shelve the font ${family}: ${answer.refusal}`)
   }
 }
