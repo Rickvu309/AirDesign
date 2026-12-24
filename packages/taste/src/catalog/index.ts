@@ -47,6 +47,7 @@ export { drawingAt, keptDrawing, propsAt, sketchAt } from "./block-sketch.js"
 import { checkJoins, resolved } from "./template-joins.js"
 import { drawnLarger } from "./drawn-larger.js"
 import { heldOnPage } from "./fit-on-page.js"
+import { refusedOnPage } from "./page-refusal.js"
 import { atScale, type Deck, roomAt, scalesFor, variablesIn } from "./page-scale.js"
 
 export { blockDefinitions, definitionNamed, isRetired, loadBlocks, unloadedBlocks } from "./block-names.js"
@@ -340,13 +341,15 @@ export function block(name: unknown, raw: unknown, { room = {}, ...deck }: Deck 
   const { free } = deck
   const placed =
     definition.fitHeight === true && room.h === undefined && free !== undefined ? { ...room, h: free } : room
-  return fresh(
-    sentWords(
-      definition.name,
-      raw,
-      definition.props,
-      () => withinBudget(definition.name, () => fittedAdvised(definition, raw, placed, deck)),
-      (props) => fitted(definition, props, placed, deck, false),
+  return refusedOnPage(definition, deck.size, raw, () =>
+    fresh(
+      sentWords(
+        definition.name,
+        raw,
+        definition.props,
+        () => withinBudget(definition.name, () => fittedAdvised(definition, raw, placed, deck)),
+        (props) => fitted(definition, props, placed, deck, false),
+      ),
     ),
   )
 }
@@ -356,18 +359,20 @@ export function rebuildOf(origin: Props["origin"], raw: unknown, { room, ...deck
   const given =
     typeof raw === "object" && raw !== null && !Array.isArray(raw) ? { ...savedProps(definition, origin), ...raw } : raw
   givenProps(definition.name, given)
-  return sentWords(
-    definition.name,
-    raw,
-    definition.props,
-    () =>
-      withinBudget(definition.name, () => {
-        const base = fresh(drawingUpTo(limits.elements, () => drawnAt(origin, deck, room)).tree)
-        const next = fresh(fittedAdvised(definition, given, room, deck))
-        return keepTableSlots({ ...origin, block: definition.name }, base, next)
-      }),
-    (props) => fitted(definition, { ...(given as object), ...props }, room, deck, false),
-    given,
+  return refusedOnPage(definition, deck.size, given, () =>
+    sentWords(
+      definition.name,
+      raw,
+      definition.props,
+      () =>
+        withinBudget(definition.name, () => {
+          const base = fresh(drawingUpTo(limits.elements, () => drawnAt(origin, deck, room)).tree)
+          const next = fresh(fittedAdvised(definition, given, room, deck))
+          return keepTableSlots({ ...origin, block: definition.name }, base, next)
+        }),
+      (props) => fitted(definition, { ...(given as object), ...props }, room, deck, false),
+      given,
+    ),
   )
 }
 
