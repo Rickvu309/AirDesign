@@ -54,6 +54,7 @@ const sideOf = (name, change = {}) => {
   const saved = kept(`${name}.json`, JSON.stringify(savedAs(name.at(-1))))
   const screens = Object.fromEntries(screenNames.map((screen) => [screen, { picture, words: ["Share", "New slide"] }]))
   const files = {
+    made: { file: saved },
     saved: { file: saved },
     png: { file: picture },
     pdf: { file: kept(`${name}.pdf`, pdf(name, "ab12", "Renewals")) },

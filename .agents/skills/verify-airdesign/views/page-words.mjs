@@ -1,6 +1,7 @@
 export function wordsOnPage() {
   const lines = []
   const spoken = ["aria-label", "title", "placeholder", "alt", "aria-description", "aria-valuetext"]
+  const states = ["pressed", "expanded", "checked", "selected", "disabled", "current"].map((name) => `aria-${name}`)
   const silent = new Set(["SCRIPT", "STYLE", "TEMPLATE", "NOSCRIPT"])
   const tidy = (text) => text.replace(/\s+/g, " ").trim()
   let run = ""
@@ -17,13 +18,16 @@ export function wordsOnPage() {
       .map((each) => tidy(each.textContent))
       .filter(Boolean)
   const say = (element) => {
-    const said = spoken
+    const said = [...spoken, ...states]
       .map((name) => [name, tidy(element.getAttribute(name) ?? "")])
       .concat(
         ["aria-labelledby", "aria-describedby"].flatMap((name) => named(element, name).map((text) => [name, text])),
       )
     if (element.matches("input:not([type=checkbox], [type=radio], [type=file], [type=password]), textarea, select"))
       said.push(["value", tidy(element.value)])
+    if (element.matches("a[href]:not([href^='blob:'])")) said.push(["link", element.getAttribute("href")])
+    if (element.matches(":disabled")) said.push(["disabled", "true"])
+    if (element.matches("input:checked")) said.push(["checked", "true"])
     for (const [name, text] of said) {
       if (text === "") continue
       flush()

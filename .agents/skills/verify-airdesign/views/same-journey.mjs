@@ -41,7 +41,7 @@ export const screenNames = [
   "Phone editor, every slide",
   "Phone Home",
 ]
-export const fileNames = ["saved", "png", "pdf", "pptx"]
+export const fileNames = ["made", "saved", "png", "pdf", "pptx"]
 
 const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-")
 const firstLine = (error) =>
@@ -283,12 +283,15 @@ export default async function drive(kit) {
   const made = await makeDeck({ kit, page, cookie, screen })
   const { deck } = made
   known.push([deck, "{deck}"])
+  const keepSaved = (name) =>
+    file(name, async () => {
+      const saved = path.join(out, `${name}.json`)
+      writeFileSync(saved, JSON.stringify(await made.open()))
+      return saved
+    })
+  await keepSaved("made")
   await walkEditor({ page, made, screen })
-  await file("saved", async () => {
-    const saved = path.join(out, "saved.json")
-    writeFileSync(saved, JSON.stringify(await made.open()))
-    return saved
-  })
+  await keepSaved("saved")
   for (const format of ["png", "pdf", "pptx"])
     await file(format, () =>
       exported(page, format, path.join(out, format === "pdf" ? "export.pdf" : `export-${format}`), "all"),

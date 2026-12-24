@@ -42,8 +42,7 @@ const parsed = (line) => {
   }
 }
 
-const broken = ({ boxes }) =>
-  boxes.some((box) => box.box !== "Views" && box.status === "NOT RUN" && box.evidence.startsWith("could not run"))
+const broken = ({ boxes }) => boxes.some((box) => box.status === "NOT RUN" && box.evidence.startsWith("could not run"))
 
 export function savedRun({ repo, base, names, only, home = os.homedir() }) {
   const { head, dirty } = treeAt(repo)

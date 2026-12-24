@@ -10,7 +10,7 @@ import { load } from "./load.mjs"
 import { importGraph } from "../../../../tooling/gate/reached-script-tests.mjs"
 import { driveGraph, journeysRerun } from "./prove-drives.mjs"
 import { proofPlan } from "./prove-plan.mjs"
-import { changedFiles, failedTests, rerunCommand, suiteRules } from "./suites.mjs"
+import { changedFiles, failedTests, rerunCommand, suiteRules, testsRun } from "./suites.mjs"
 
 const { onCi, workerLimit, workerOverrideName } = createRequire(import.meta.url)("../../../../tests/browser-workers.ts")
 const cli = fileURLToPath(new URL("./verify-airdesign.mjs", import.meta.url))
@@ -108,15 +108,27 @@ const lastJson = (output) => JSON.parse(output.split("\n").findLast((line) => li
 
 const readJson = (file) => (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : undefined)
 
-export const playwrightResult = ({ status }, report, log, rerun) => {
+export const onlyKinds = (value) => {
+  const asked = value.split(",")
+  const unknown = asked.filter((each) => !kinds.includes(each))
+  if (unknown.length > 0)
+    throw new Error(`--only does not know "${unknown.join(", ")}"; the steps are ${kinds.join(", ")}`)
+  return asked
+}
+
+export const playwrightResult = ({ status }, report, log, rerun, asked = []) => {
   const stats = report?.stats ?? {}
   const total = (stats.expected ?? 0) + (stats.unexpected ?? 0) + (stats.flaky ?? 0)
+  const ran = testsRun(report ?? {})
+  const missed = asked.filter((name) => !ran.includes(name))
+  const passed = status === 0 && total > 0 && missed.length === 0
+  const never = missed.length === 0 ? "" : `, never ran: ${missed.join(", ")}`
   return {
-    passed: status === 0,
+    passed,
     result:
       total === 0
         ? `FAILED before any test ran: ${log}`
-        : `${status === 0 ? "PASSED" : "FAILED"} ${String(stats.expected ?? 0)}/${String(total)}`,
+        : `${passed ? "PASSED" : "FAILED"} ${String(stats.expected ?? 0)}/${String(total)}${never}`,
     rerun: status === 0 ? undefined : rerun(failedTests(report ?? {})),
   }
 }
@@ -157,9 +169,9 @@ export const budgetedUnitStep = ({ picked, budgetSeconds, json, runSelected }) =
 
 export const proveCommand = async (args, { repo, evidenceRoot }) => {
   const flag = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined)
+  const only = args.includes("--only") ? onlyKinds(flag("--only") ?? "") : kinds
   const plan = proofPlan(await readFacts(repo, flag("--base") ?? "origin/main"))
   if (args.includes("--plan")) return plan
-  const only = flag("--only")?.split(",") ?? kinds
   const out = path.join(evidenceRoot, `prove-${new Date().toISOString().replace(/[:.]/g, "-")}`)
   mkdirSync(out, { recursive: true })
   const { takeMachineLock, smallLaneCommand } = await fromRepo(repo, "tooling/check/machine-lock.mjs")
@@ -288,7 +300,7 @@ export const proveCommand = async (args, { repo, evidenceRoot }) => {
             },
             log,
           )
-          return playwrightResult(ran, readJson(report), log, journeysRerun)
+          return playwrightResult(ran, readJson(report), log, journeysRerun, step.journeys)
         },
       }
     },

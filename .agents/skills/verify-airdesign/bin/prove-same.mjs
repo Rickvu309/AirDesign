@@ -10,7 +10,13 @@ import { comparePictures } from "./views-sheet.mjs"
 import { fileNames, screenNames } from "../views/same-journey.mjs"
 
 const journey = fileURLToPath(new URL("../views/same-journey.mjs", import.meta.url))
-const fileTitles = { saved: "Saved file", png: "PNG export", pdf: "PDF export", pptx: "PowerPoint export" }
+const fileTitles = {
+  made: "Saved file, as made",
+  saved: "Saved file, after the walk",
+  png: "PNG export",
+  pdf: "PDF export",
+  pptx: "PowerPoint export",
+}
 const shownLines = 4
 
 const sideError = (side, kind, name) => {
@@ -45,9 +51,12 @@ const named = (before, after) => {
   }
 }
 
+const savedFile = async (before, after) =>
+  changedLines(...[before, after].map((file) => savedLines(JSON.parse(readFileSync(file, "utf8")))))
+
 const readers = {
-  saved: async (before, after) =>
-    changedLines(...[before, after].map((file) => savedLines(JSON.parse(readFileSync(file, "utf8"))))),
+  made: savedFile,
+  saved: savedFile,
   png: async (before, after, compare) => {
     const { pairs, alone } = named(...[before, after].map((file) => pngPictures(file, `${file}-pictures`)))
     return [...alone, ...(await pictureLines(pairs, compare))]

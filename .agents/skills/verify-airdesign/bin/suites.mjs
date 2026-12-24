@@ -69,6 +69,13 @@ export function failedTests(report) {
   return found
 }
 
+const ranTests = (suite) => [
+  ...(suite.specs ?? []).filter((spec) => (spec.tests ?? []).some(({ status }) => status !== "skipped")),
+  ...(suite.suites ?? []).flatMap(ranTests),
+]
+
+export const testsRun = (report) => ranTests(report).map(({ title }) => title)
+
 export function rerunCommand(suite, failed) {
   if (failed.length === 0) return undefined
   const picks =
