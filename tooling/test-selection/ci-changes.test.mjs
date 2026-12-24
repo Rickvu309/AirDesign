@@ -7,6 +7,7 @@ import { fixtureGit } from "../shared/fixture-git.mjs"
 import { fileURLToPath } from "node:url"
 import { parse } from "yaml"
 import { changeMap, ciParts, githubOutput, readChangeGraph } from "./change-map.mjs"
+import { sourcePartLimit } from "./check-jobs.mjs"
 import { weightedShares } from "../timings/spec-seconds.mjs"
 import { readUnitSeconds, unitTestsIn } from "./unit-test-files.mjs"
 
@@ -97,13 +98,14 @@ const jobsOf = (said) => JSON.parse(said.check).map(jobName)
 const withoutSourceShards = (jobs) => jobs.filter((job) => !/^source \d/.test(job))
 const everyJob = withoutSourceShards(checkJobs.map(jobName))
 const unitShardBound = 900
+const shardsFit = (loads) => loads.length === sourcePartLimit || loads.every((load) => load <= unitShardBound)
 const sourceShardsFit = (said, name) => {
   const selected = unitTestsIn(said["unit-tests"] === "all" ? "all" : JSON.parse(said["unit-tests"]))
   const shards = JSON.parse(said.check).filter((job) => job.part === "source" && job.shard !== undefined)
   const { loads } = weightedShares({ keys: selected, seconds: readUnitSeconds(root), total: shards.length })
   assert.ok(
-    shards.length > 1 && loads.every((load) => load <= unitShardBound),
-    `${name}: every source shard fits in ${unitShardBound} estimated seconds: ${loads}`,
+    shards.length > 1 && shardsFit(loads),
+    `${name}: every source shard fits in ${unitShardBound} estimated seconds, or there are already ${sourcePartLimit}: ${loads}`,
   )
 }
 const everyPartAndJob = (said, name) => {
@@ -145,9 +147,16 @@ try {
   )
   const { loads } = weightedShares({ keys: selected, seconds, total: shards })
   assert.ok(
-    loads.every((load) => load <= unitShardBound),
-    `every source shard fits in ${unitShardBound} estimated seconds: ${loads}`,
+    shardsFit(loads),
+    `every source shard fits in ${unitShardBound} estimated seconds, or there are already ${sourcePartLimit}: ${loads}`,
   )
+
+  const agent = pullRequest(["packages/agent/src/index.ts"])
+  assert.ok(
+    JSON.parse(agent.check).filter((job) => job.shard !== undefined && job.part === "source").length < sourcePartLimit,
+    "an agent package change needs fewer source shards than the limit, so its shards are held to the bound",
+  )
+  sourceShardsFit(agent, "an agent package change")
 
   same("a taste source file runs House and one old style", taste.styles, "")
   for (const file of [
