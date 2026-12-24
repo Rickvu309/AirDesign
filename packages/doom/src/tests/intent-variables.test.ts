@@ -104,7 +104,7 @@ it("restores exact boxes on undo and keeps their size on a round trip", () => {
     },
   )
   if (isRefusal(undone)) throw new Error(JSON.stringify(undone))
-  expect(deckOf(undone.after).size).toEqual(wide)
+  expect(deckOf(undone.after).size).toEqual({ ...wide, product: "deck" })
   const roundTrip = switchSize(after, wide).after
   for (const name of ["shape", "text", "detached", "part", "bound width"]) {
     expect(box(undone.after, name), name).toEqual(box(doom, name))

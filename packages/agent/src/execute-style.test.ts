@@ -113,7 +113,7 @@ it("answers every variable by name once, and the theme's colors, fonts and sizes
     0,
     24,
     120,
-    variablesOf(house, { w: 1920, h: 1080 })["color.rule"],
+    variablesOf(house, { w: 1920, h: 1080, product: "deck" })["color.rule"],
     house.colors.accent1,
     house.textStyles.body.size,
     house.textStyles.body.size,

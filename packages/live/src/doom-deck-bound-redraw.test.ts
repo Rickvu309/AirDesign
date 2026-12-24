@@ -5,17 +5,13 @@ import { expect, it } from "vitest"
 import { deckNode, slide, start, tabs, words } from "./testing/offline-tabs.js"
 
 const neutral = style("neutral")!.theme
-const wide = { w: 1920, h: 1080 }
+const wide = { w: 1920, h: 1080, product: "deck" as const }
 const vars = variablesOf(neutral, wide)
 const measure = doom.measureWith({})
 
 const styled: doom.Edit = {
   ...start,
-  writes: [
-    ...start.writes,
-    { node: deckNode, prop: "theme", value: neutral },
-    { node: deckNode, prop: "size", value: wide },
-  ],
+  writes: [...start.writes, { node: deckNode, prop: "theme", value: neutral }, ...doom.sizeWrites(deckNode, wide)],
 }
 
 type Field = "box.w" | "radius" | "opacity"

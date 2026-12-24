@@ -17,7 +17,7 @@ function agent() {
   }
 }
 
-const wide = { w: 1920, h: 1080 }
+const wide = { w: 1920, h: 1080, product: "deck" as const }
 
 function oldPicker(decks: Map<unknown, doom.Doom>, deck: unknown, id: string) {
   const fold = decks.get(deck)!

@@ -158,14 +158,14 @@ const looks = styles.flatMap((style) =>
     formats.map((format) => ({
       label: `${look.label} ${format.name}`,
       theme: look.theme,
-      size: { w: format.variables["layout.slide.w"] as number, h: format.variables["layout.slide.h"] as number },
+      size: format.size,
     })),
   ),
 )
 
 describe("role colours", () => {
   it("checks every theme colour a part setting holds against the surface it sits on", () => {
-    const variables = variablesOf(styles[0]!.theme, { w: 1920, h: 1080 })
+    const variables = variablesOf(styles[0]!.theme, { w: 1920, h: 1080, product: "deck" })
     const partColours = Object.keys(variables).filter(
       (name) => name.startsWith("part.") && typeof variables[name] === "string",
     )

@@ -18,7 +18,7 @@ describe("a block's size", () => {
       expect(placed.ok, JSON.stringify(placed.fields)).toBe(true)
       const size = formats[1]!.size
       const changed = await by.execute(
-        `variables({size: ${JSON.stringify(size)}}); get({target:"${placed.fields.result}"}).box`,
+        `variables({size: ${JSON.stringify({ w: size.w, h: size.h })}}); get({target:"${placed.fields.result}"}).box`,
         deck,
       )
       expect(changed.ok, JSON.stringify(changed.fields)).toBe(true)

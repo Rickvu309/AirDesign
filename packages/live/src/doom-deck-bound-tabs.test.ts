@@ -5,16 +5,12 @@ import { expect, it } from "vitest"
 import { deckNode, frame, start, tabs } from "./testing/offline-tabs.js"
 
 const neutral = style("neutral")!.theme
-const wide = { w: 1920, h: 1080 }
+const wide = { w: 1920, h: 1080, product: "deck" as const }
 const card = variablesOf(neutral, wide)["radius.card"] as number
 
 const styled: doom.Edit = {
   ...start,
-  writes: [
-    ...start.writes,
-    { node: deckNode, prop: "theme", value: neutral },
-    { node: deckNode, prop: "size", value: wide },
-  ],
+  writes: [...start.writes, { node: deckNode, prop: "theme", value: neutral }, ...doom.sizeWrites(deckNode, wide)],
 }
 const bound: doom.Edit = {
   ...styled,

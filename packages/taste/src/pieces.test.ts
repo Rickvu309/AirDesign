@@ -16,7 +16,7 @@ const files = readdirSync(piecesDir)
   .map((file) => file.slice(0, -5))
   .sort()
 
-const wide = { w: 1920, h: 1080 }
+const wide = { w: 1920, h: 1080, product: "deck" as const }
 const neutral = variablesOf(style("neutral")!.theme, wide)
 
 const layerNames = (node: doom.TreeNode): readonly string[] => [

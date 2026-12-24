@@ -30,7 +30,7 @@ it("lays a chart out on the 4:3 format's margin and body in a 1440 by 1080 deck"
   await run(`insert({ kind: "block", block: "column", parent: ${JSON.stringify(slide)} })`, deck)
   const fold = decks.decks.get(deck as never)!
   const chart = [...fold.nodes.values()].find((node) => node.name === "Column chart")!
-  const v = variablesOf(newDeckTheme, { w: 1440, h: 1080 })
+  const v = variablesOf(newDeckTheme, { w: 1440, h: 1080, product: "deck" })
   expect(doom.propOf(chart, "box")).toMatchObject({
     x: 96,
     y: v["layout.region.body.y"],

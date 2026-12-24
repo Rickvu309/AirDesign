@@ -1,4 +1,4 @@
-import type { DeckValues, Props, Theme, TreeNode } from "@airdesign/doom"
+import type { DeckValues, ProductSize, Theme, TreeNode } from "@airdesign/doom"
 import { BlockPropertyError } from "../tree/index.js"
 import type { Room } from "../families/kit/index.js"
 import { kitFor } from "../parts/index.js"
@@ -6,7 +6,7 @@ import { variablesOf } from "../variables/index.js"
 import { resolvedMinimum } from "./block-minimums.js"
 import type { definitions } from "./block-list.js"
 
-type Deck = { readonly theme: Theme; readonly size: Props["size"]; readonly values?: DeckValues | undefined }
+type Deck = { readonly theme: Theme; readonly size: ProductSize; readonly values?: DeckValues | undefined }
 
 function leastWidth(definition: (typeof definitions)[number], deck: Deck) {
   const variables = variablesOf(deck.theme, deck.size, deck.values)

@@ -268,7 +268,7 @@ describe("redacting a deck into a template", () => {
   }, 300_000)
 
   it("rebuilds every kit chart from placeholder data, keeping none of its labels, values or drawn shares", async () => {
-    const size = { w: 1920, h: 1080 }
+    const size = { w: 1920, h: 1080, product: "deck" as const }
     const charts = ["pie", "gauge", "use-of-funds", "waffle", "heat-map", "bar", "line", "area"]
     const samples = new Map(
       blocks().map(({ name, props }) => [

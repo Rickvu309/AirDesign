@@ -379,7 +379,7 @@ function themeSummaryOf(fold: doom.Doom) {
     return {
       fonts: look.theme.fonts,
       colors: look.theme.colors,
-      size: look.size,
+      size: { w: look.size.w, h: look.size.h },
       ...(style === undefined ? {} : { style }),
     }
   } catch {

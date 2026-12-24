@@ -1,4 +1,6 @@
-export { type Need, needs } from "./needs.js"
+export { fitMeasure, fitServes, labelMeasure } from "./fit-measure.js"
+export { type Format, type Need, baseVariables, formats, needs, productFormats } from "./formats/index.js"
+export { letteringAdvance, letteringFace } from "./lettering-widths.js"
 export { filesDir, fs, nodePath } from "./package-files.js"
 export {
   type IconPolicy,
@@ -13,6 +15,4 @@ export {
   styleText,
   styles,
 } from "./styles.js"
-export { type Format, baseVariables, formats, variableLayersOf, variablesOf } from "./variables.js"
-export { fitMeasure, fitServes, labelMeasure } from "./fit-measure.js"
-export { letteringAdvance, letteringFace } from "./lettering-widths.js"
+export { variableLayersOf, variablesOf } from "./variables.js"

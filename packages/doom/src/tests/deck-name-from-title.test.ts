@@ -40,7 +40,7 @@ const typed = (doom: Doom, title: NodeId, chars: string): Write => ({
 })
 
 function twoSlides(first: string, second: string): { readonly doom: Doom; readonly second: NodeId } {
-  const start = titled(starts.deckName, true)
+  const start = titled(starts.deckName.deck, true)
   const one = apply(start, [based(start, retitle(start, first)), named(first)])
   const added = build(one, { op: "insert", kind: "slide" }, minter("n"))
   const slide = slidesOf(added)[1]!.id
@@ -64,19 +64,19 @@ const retitle = (doom: Doom, chars: string): Write => ({
 
 describe("a deck whose name follows its first title", () => {
   it("takes slide 1's title while the name follows, and writes nothing else", () => {
-    const doom = titled(starts.deckName, true)
+    const doom = titled(starts.deckName.deck, true)
     expect(nameFromTitleWrites(doom, [retitle(doom, "Q3 board update")], starts)).toEqual([named("Q3 board update")])
   })
 
   it("bases the name it writes on the deck's name and flag as they stood, so a stale replay is refused", () => {
-    const doom = titled(starts.deckName, true)
+    const doom = titled(starts.deckName.deck, true)
     const [name, ...rest] = derivedWrites(doom, [retitle(doom, "Q3")], starts)
     expect(name).toEqual({ ...named("Q3"), base: doom.revs.get(ids.deck)?.get("name") })
     expect(rest).toEqual([])
   })
 
   it("follows on an old deck with no flag only while it has the default name, and says so", () => {
-    const blank = titled(starts.deckName)
+    const blank = titled(starts.deckName.deck)
     expect(nameFromTitleWrites(blank, [retitle(blank, "Q3")], starts)).toEqual([named("Q3"), follows(true)])
     const chosen = titled("Board pack")
     expect(nameFromTitleWrites(chosen, [retitle(chosen, "Q3")], starts)).toEqual([])
@@ -103,9 +103,9 @@ describe("a deck whose name follows its first title", () => {
     const firstGone: Write = { node: ids.slide, prop: "parent", value: null }
     expect(deckWrites(nameFromTitleWrites(doom, [firstGone], starts))).toEqual([named("Beta")])
     const titleGone: Write = { node: titleOn(doom, second), prop: "parent", value: null }
-    expect(deckWrites(nameFromTitleWrites(doom, [moved, titleGone], starts))).toEqual([named(starts.deckName)])
+    expect(deckWrites(nameFromTitleWrites(doom, [moved, titleGone], starts))).toEqual([named(starts.deckName.deck)])
     const untitled = apply(doom, [based(doom, typed(doom, titleOn(doom, second), starts.title.chars))])
-    expect(deckWrites(nameFromTitleWrites(untitled, [firstGone], starts))).toEqual([named(starts.deckName)])
+    expect(deckWrites(nameFromTitleWrites(untitled, [firstGone], starts))).toEqual([named(starts.deckName.deck)])
     const betaFirst = apply(doom, [moved, named("Beta")])
     expect(
       nameFromTitleWrites(betaFirst, [based(betaFirst, typed(betaFirst, titleOn(betaFirst, second), "Gamma"))], starts),
@@ -138,7 +138,7 @@ describe("a deck whose name follows its first title", () => {
   })
 
   it("keeps following when the title is cleared and typed again", () => {
-    const doom = titled(starts.deckName, true)
+    const doom = titled(starts.deckName.deck, true)
     const cleared = apply(doom, [based(doom, retitle(doom, ""))])
     expect(nameFromTitleWrites(doom, [retitle(doom, "")], starts)).toEqual([])
     expect(nameFromTitleWrites(cleared, [based(cleared, retitle(cleared, "Again"))], starts)).toEqual([named("Again")])
@@ -147,9 +147,9 @@ describe("a deck whose name follows its first title", () => {
   it("goes back to the default name when the title it follows is deleted or emptied, and stays following", () => {
     const doom = titled("Draft", true)
     const gone: Write = { node: titleOf(doom), prop: "parent", value: null }
-    expect(nameFromTitleWrites(doom, [gone], starts)).toEqual([named(starts.deckName)])
-    expect(nameFromTitleWrites(doom, [retitle(doom, "")], starts)).toEqual([named(starts.deckName)])
-    const reset = apply(doom, [gone, named(starts.deckName)])
+    expect(nameFromTitleWrites(doom, [gone], starts)).toEqual([named(starts.deckName.deck)])
+    expect(nameFromTitleWrites(doom, [retitle(doom, "")], starts)).toEqual([named(starts.deckName.deck)])
+    const reset = apply(doom, [gone, named(starts.deckName.deck)])
     expect(deckNameFollows(reset, starts)).toBe(true)
     expect(nameFromTitleWrites(reset, [gone], starts)).toEqual([])
   })
@@ -160,7 +160,7 @@ describe("a deck whose name follows its first title", () => {
   })
 
   it("keeps an agent's name when the same edit retitles slide 1", () => {
-    const doom = titled(starts.deckName, true)
+    const doom = titled(starts.deckName.deck, true)
     const edit = compileIntents(
       doom,
       [
@@ -190,7 +190,7 @@ describe("a deck whose name follows its first title", () => {
   })
 
   it("refuses an empty or blank name from a person or an agent", () => {
-    const doom = titled(starts.deckName, true)
+    const doom = titled(starts.deckName.deck, true)
     for (const value of ["", "   "]) {
       const landed = applyEdit(doom, {
         once: "blank",
@@ -204,30 +204,30 @@ describe("a deck whose name follows its first title", () => {
   })
 
   it("puts back the name and the flag together when a rename is undone", () => {
-    const doom = titled(starts.deckName, true)
+    const doom = titled(starts.deckName.deck, true)
     const writes = [named("Board pack"), ...nameFromTitleWrites(doom, [named("Board pack")], starts)]
     const landed = applyEdit(doom, { once: "rename", author: agent(runName), writes, rev: rev(doom.rev + 1) })
     if (isRefusal(landed)) throw new Error(JSON.stringify(landed))
     const back = invert(doom, landed, { once: "rename", author: agent(runName), writes, rev: rev(doom.rev + 1) })
     const undone = applyEdit(landed, { once: "undo", author: agent(runName), writes: back, rev: rev(landed.rev + 1) })
     if (isRefusal(undone)) throw new Error(JSON.stringify(undone))
-    expect(deckName(undone)).toBe(starts.deckName)
+    expect(deckName(undone)).toBe(starts.deckName.deck)
     expect(nameFromTitleWrites(undone, [retitle(undone, "Again")], starts)).toEqual([named("Again")])
   })
 
   it("waits while the title is still the placeholder or empty", () => {
-    const doom = titled(starts.deckName, true)
+    const doom = titled(starts.deckName.deck, true)
     expect(nameFromTitleWrites(doom, [retitle(doom, starts.title.chars)], starts)).toEqual([])
     expect(nameFromTitleWrites(doom, [retitle(doom, "")], starts)).toEqual([])
   })
 
   it("writes only when the edit changes the title", () => {
-    const doom = titled(starts.deckName, true)
+    const doom = titled(starts.deckName.deck, true)
     expect(nameFromTitleWrites(doom, [{ node: ids.slide, prop: "name", value: "Intro" }], starts)).toEqual([])
   })
 
   it("takes the first line, trimmed and cut to the name limit", () => {
-    const doom = titled(starts.deckName, true)
+    const doom = titled(starts.deckName.deck, true)
     expect(nameFromTitleWrites(doom, [retitle(doom, "  Q3 board update  \nRevenue grew")], starts)).toEqual([
       named("Q3 board update"),
     ])
@@ -237,7 +237,7 @@ describe("a deck whose name follows its first title", () => {
   })
 
   it("ignores a title on any slide but the first", () => {
-    const doom = titled(starts.deckName, true)
+    const doom = titled(starts.deckName.deck, true)
     const added = build(doom, { op: "insert", kind: "slide" }, minter("n"))
     const slide = slidesOf(added)[1]!.id
     const writes = titleSlideWrites(slide, minter("u"), { w: 1920, h: 1080 }, starts, defaults)
@@ -245,7 +245,7 @@ describe("a deck whose name follows its first title", () => {
   })
 
   it("names the deck in the same agent edit that fills the title", () => {
-    const doom = titled(starts.deckName, true)
+    const doom = titled(starts.deckName.deck, true)
     const edit = compileIntents(
       doom,
       [{ op: "insert", kind: "text", parent: ids.slide, text: "Q3 board update", textStyle: "title" }],

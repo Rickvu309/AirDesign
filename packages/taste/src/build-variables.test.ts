@@ -50,7 +50,7 @@ const lastRankOf = ({ nodes }: doom.Doom) => {
   return layout?.mode === "graph" ? layout.ranks?.at(-1) : undefined
 }
 
-const place = (name: string, props: unknown, size: doom.Props["size"], theme = newDeckTheme) => {
+const place = (name: string, props: unknown, size: doom.ProductSize, theme = newDeckTheme) => {
   return doom.doomFromTree({ theme, size, slides: [{ children: [block(name, props, { theme, size })] }] })
 }
 

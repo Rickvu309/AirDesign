@@ -6,7 +6,7 @@ import { block } from "./catalog/index.js"
 import { styles } from "./variables/index.js"
 
 const theme = styles.find((style) => style.id === "consulting")!.theme
-const size = { w: 840, h: 1188 }
+const size = { w: 840, h: 1188, product: "deck" as const }
 type Rect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 const at = ({ x, y, w, h }: Rect) => ({ x, y, w, h, rotation: 0, flipH: false, flipV: false })
 

@@ -4,7 +4,7 @@ import { expect, it } from "vitest"
 
 import { printsAway, studioPool } from "./studio-prints.js"
 
-const deck = { theme: testTheme, size: { w: 1920, h: 1080 }, room: { w: 1200, h: 800 } }
+const deck = { theme: testTheme, size: { w: 1920, h: 1080, product: "deck" as const }, room: { w: 1200, h: 800 } }
 
 const cup = (azimuth: number) => ({
   parts: [

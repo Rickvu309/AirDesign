@@ -135,7 +135,7 @@ export function memoryDecks(
       })),
     }),
     create: async (asked, theme, _format, once) => {
-      const name = asked ?? starts.deckName
+      const name = asked ?? starts.deckName.deck
       const read = readDeckId(`d${shortHash(once)}`)
       if (!read.ok) return refusal("deck")
       if (!decks.has(read.deck)) {

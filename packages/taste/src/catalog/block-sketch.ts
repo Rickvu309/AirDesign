@@ -1,4 +1,4 @@
-import type { DeckValues, Props, Theme } from "@airdesign/doom"
+import type { DeckValues, ProductSize, Props, Theme } from "@airdesign/doom"
 
 import { kitFor } from "../parts/index.js"
 import { variablesOf } from "../variables/index.js"
@@ -11,7 +11,7 @@ export const propsAt = (origin: Props["origin"]): Readonly<Record<string, unknow
 
 export function sketchAt(
   origin: Props["origin"],
-  deck: { readonly theme: Theme; readonly size: Props["size"]; readonly values?: DeckValues | undefined },
+  deck: { readonly theme: Theme; readonly size: ProductSize; readonly values?: DeckValues | undefined },
   frame: { readonly w: number; readonly h: number; readonly rough?: boolean; readonly drawn?: unknown },
 ) {
   const definition = definitionOf(origin.block)

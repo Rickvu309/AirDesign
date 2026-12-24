@@ -4,6 +4,7 @@ import {
   type NodeId,
   type Props,
   type Resolved,
+  type ProductSize,
   type Theme,
   propOf,
   type slideShape,
@@ -15,7 +16,7 @@ import { variablesOf } from "./variables/index.js"
 
 type Rect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 type Shape = ReturnType<typeof slideShape>
-type Look = { readonly theme: Theme; readonly size: Props["size"]; readonly values?: DeckValues | undefined }
+type Look = { readonly theme: Theme; readonly size: ProductSize; readonly values?: DeckValues | undefined }
 
 export type TitleNumber = {
   readonly code: "title-number"
@@ -194,7 +195,7 @@ function heldWidth(
 ) {
   const byTheme = widths.get(look.theme) ?? widths.set(look.theme, new WeakMap()).get(look.theme)!
   const known = byTheme.get(origin) ?? byTheme.set(origin, new Map()).get(origin)!
-  const key = `${String(look.size.w)}/${String(room.w)}/${String(room.h)}/${String(widest)}`
+  const key = `${look.size.product}/${String(look.size.w)}/${String(room.w)}/${String(room.h)}/${String(widest)}`
   if (!known.has(key)) known.set(key, widthToHold(origin, look, room, widest))
   return known.get(key)
 }

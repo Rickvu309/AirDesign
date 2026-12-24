@@ -50,7 +50,7 @@ export {
   type AgentTemplateScope,
 } from "./template-script-wire.js"
 export { readShareAsk, shareAskFields, type ShareAsk, type ShareVerb } from "./share-script-wire.js"
-export { productDefaults } from "./products.js"
+export { type FileFormat, type FormatOf, productDefaults } from "./products.js"
 export { isSlideFormat, readSlideFormat, slideFormats, type SlideFormat } from "./slide-format.js"
 export { readDeckName } from "./deck-name.js"
 export { exportBaseName, exportFormats, isExportFormat, pngName, pngSize, type ExportFormat } from "./export-file.js"

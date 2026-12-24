@@ -1,0 +1,14 @@
+{
+  "safe.top": 270,
+  "safe.bottom": 380,
+  "variables": {
+    "layout.slide.w": 1080,
+    "layout.slide.h": 1920,
+    "layout.margin.side": 80,
+    "layout.region.title.y": 270,
+    "layout.region.body.y": 270,
+    "layout.region.body.w": 920,
+    "layout.region.body.h": 1270,
+    "layout.region.source.y": 1500
+  }
+}

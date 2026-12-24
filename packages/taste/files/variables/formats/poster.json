@@ -1,0 +1,14 @@
+{
+  "paper.w": 297,
+  "paper.h": 420,
+  "variables": {
+    "layout.slide.w": 2000,
+    "layout.slide.h": 2828,
+    "layout.margin.side": 160,
+    "layout.region.title.y": 160,
+    "layout.region.body.y": 160,
+    "layout.region.body.w": 1680,
+    "layout.region.body.h": 2508,
+    "layout.region.source.y": 2628
+  }
+}

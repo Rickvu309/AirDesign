@@ -1,8 +1,8 @@
 import type { Intent } from "@airdesign/doom"
 import { compileIntents } from "@airdesign/doom"
 import { applyEdit } from "@airdesign/doom"
-import { type DeckLook, deckOf } from "@airdesign/doom"
-import type { Author, Doom, Write } from "@airdesign/doom"
+import { type DeckLook, deckOf, deckProduct } from "@airdesign/doom"
+import type { Author, Defaults, Doom, Product, Write } from "@airdesign/doom"
 import { type NodeId, rev } from "@airdesign/doom"
 import { isRefusal } from "@airdesign/doom"
 import type { Measure } from "@airdesign/doom"
@@ -12,6 +12,26 @@ import type { SlideContent } from "@airdesign/doom"
 
 export const slideStarts = ["title", "text", "grid", "blank"] as const
 export type SlideStart = (typeof slideStarts)[number] | "titleOnly"
+
+type ProductStart = {
+  readonly first: {
+    readonly name: string
+    readonly writes: (
+      slide: NodeId,
+      mint: () => NodeId,
+      size: DeckLook["size"],
+      starts: StartLayout,
+      defaults: Defaults,
+    ) => readonly Write[]
+  }
+  readonly layouts: readonly (typeof slideStarts)[number][]
+  readonly added: SlideStart
+}
+
+export const productStarts: Readonly<Record<Product, ProductStart>> = {
+  deck: { first: { name: "Title", writes: titleSlideWrites }, layouts: slideStarts, added: "titleOnly" },
+  page: { first: { name: "Page 1", writes: () => [] }, layouts: [], added: "blank" },
+}
 
 const author: Author = { kind: "person", id: "slide-start" }
 
@@ -39,12 +59,14 @@ export function slideStartWrites(
   doom: Doom,
   slide: NodeId,
   mint: () => NodeId,
-  start: SlideStart,
+  asked: SlideStart | undefined,
   placement: PlacementRules,
   starts: StartLayout,
   content: SlideContent,
   measure?: Measure,
 ): readonly Write[] {
+  const { layouts, added } = productStarts[deckProduct(doom)]
+  const start = layouts.find((layout) => layout === asked) ?? added
   const placeholders = placeholdersOf(start, slide, mint, deckOf(doom), placement, starts)
   const placed = applyEdit(doom, { once: "slide-start", author, writes: placeholders, rev: rev(doom.rev + 1) })
   if (isRefusal(placed)) return placeholders

@@ -1,8 +1,8 @@
 import * as doom from "@airdesign/doom"
-import { type SlideStart, slideStarts } from "@airdesign/taste"
+import { productStarts, type SlideStart, slideStarts } from "@airdesign/taste"
 import { gestureFor } from "@/lib/gestures"
 import { slideNumber } from "@/lib/slide-numbering"
-import { useCallback, useRef, type KeyboardEvent } from "react"
+import { useCallback, useMemo, useRef, type KeyboardEvent } from "react"
 import { editorCopy } from "@/copy/editor-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { slideThumbWidth, type SlideStrip } from "@/editor/slide-list/slide-sidebar"
@@ -23,7 +23,7 @@ import { useLayoutPictures } from "./use-layout-pictures"
 
 export type EditorStrip = Required<Omit<SlideStrip, "onSelection">>
 
-const layouts = slideStarts.map((part) => ({ part, name: editorCopy.slideStarts[part] }))
+const layoutsOf = (view: doom.Doom) => productStarts[doom.deckProduct(view)].layouts
 const isStart = (part: string): part is SlideStart => (slideStarts as readonly string[]).includes(part)
 
 export function useSlideStrip(props: {
@@ -39,6 +39,8 @@ export function useSlideStrip(props: {
   const layoutPictures = useLayoutPictures(client, current)
   const say = useRef<(text: string) => void>(() => undefined)
   const size = useDeckSize(client)
+  const starts = useDoomSlice(client, layoutsOf)
+  const layouts = useMemo(() => starts.map((part) => ({ part, name: editorCopy.slideStarts[part] })), [starts])
   const thumb = useCallback(
     (slide: doom.NodeId, shown: doom.Doom, width: number) => (
       <TypedThumb typing={typing} view={shown} slide={slide} width={width} assetUrl={assetUrl} />
@@ -87,7 +89,7 @@ export function useSlideStrip(props: {
         view,
         from ?? null,
         mint,
-        part !== undefined && isStart(part) ? part : "titleOnly",
+        part !== undefined && isStart(part) ? part : undefined,
         props.measure ?? undefined,
         side,
       )

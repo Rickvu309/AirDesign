@@ -1,9 +1,19 @@
-import { colorVariable, numberVariable, type PlacementRules } from "@airdesign/doom"
+import { colorVariable, type Defaults, numberVariable, type PlacementRules, type Product } from "@airdesign/doom"
 
 import core from "../files/variables/core.json" with { type: "json" }
 import { olderDrawing } from "./older-drawing.js"
 import { restyledBlocks } from "./restyled-blocks.js"
 import { variablesOf } from "./variables/index.js"
+
+const edgeShare = core["layout.placement.edgeShare"]
+
+const marginsOf = {
+  deck: (h) => {
+    const edge = Math.round(h * edgeShare)
+    return { y: edge, h: h - 2 * edge }
+  },
+  page: (_, body) => body,
+} satisfies Record<Product, (h: number, body: Defaults["body"]) => Defaults["margins"]>
 
 export const placementRules: PlacementRules = {
   variables: variablesOf,
@@ -12,10 +22,12 @@ export const placementRules: PlacementRules = {
   defaults: (theme, size, values) => {
     const variables = variablesOf(theme, size, values)
     const number = (name: string) => numberVariable(variables, name)
+    const body = { y: number("layout.region.body.y"), h: number("layout.region.body.h") }
     return {
       gap: number("gap.group"),
       margin: number("layout.margin.side"),
-      body: { y: number("layout.region.body.y"), h: number("layout.region.body.h") },
+      body,
+      margins: marginsOf[size.product](size.h, body),
       cardRadius: number("radius.card"),
       cardInset: number("inset.card"),
       cardFill: colorVariable(variables, "color.logo.card"),
@@ -29,7 +41,7 @@ export const placementRules: PlacementRules = {
     w: core["layout.placement.smallestFreeWidthShare"],
     h: core["layout.placement.smallestFreeHeightShare"],
   },
-  edgeShare: core["layout.placement.edgeShare"],
+  edgeShare,
   freeMarginShare: core["layout.placement.freeMarginShare"],
   strokeReachShare: core["layout.placement.strokeReachShare"],
   iconStrokeDivisor: core["layout.placement.iconStrokeDivisor"],

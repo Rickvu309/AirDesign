@@ -22,7 +22,7 @@ export type Box = {
   readonly input?: unknown
   readonly seconds?: number
 }
-export type Deck = { readonly theme: doom.Theme; readonly size: doom.Props["size"] }
+export type Deck = { readonly theme: doom.Theme; readonly size: doom.ProductSize }
 export type Schema = NonNullable<ReturnType<typeof blockProving.schemaOf>>
 export type Property = Schema[string]
 export type Room = Partial<Pick<doom.Props["box"], "w" | "h">>

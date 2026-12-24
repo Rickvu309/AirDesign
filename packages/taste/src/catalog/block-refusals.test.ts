@@ -6,7 +6,7 @@ import { definitionNamed } from "./index.js"
 import { BuildBudgetError } from "../tree/index.js"
 import { stepsOf } from "../tree/testing.js"
 
-const deck = { theme: style("consulting")!.theme, size: { w: 1920, h: 1080 } }
+const deck = { theme: style("consulting")!.theme, size: { w: 1920, h: 1080, product: "deck" as const } }
 
 function refusal(name: string, props: object): BlockPropertyError {
   try {

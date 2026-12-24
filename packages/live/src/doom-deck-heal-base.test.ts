@@ -4,7 +4,7 @@ import { placementRules, startRules, style, variablesOf } from "@airdesign/taste
 import { expect, it } from "vitest"
 import { card, deckNode, frame, start, tabs, title, words } from "./testing/offline-tabs.js"
 
-const wide = { w: 1920, h: 1080 }
+const wide = { w: 1920, h: 1080, product: "deck" as const }
 const themeOf = (name: string) => style(name)!.theme
 const clinical = themeOf("clinical")
 const neutral = themeOf("neutral")
@@ -12,11 +12,7 @@ const accent = (theme: doom.Theme) => variablesOf(theme, wide)["part.slice.serie
 
 const opened: doom.Edit = {
   ...start,
-  writes: [
-    ...start.writes,
-    { node: deckNode, prop: "theme", value: clinical },
-    { node: deckNode, prop: "size", value: wide },
-  ],
+  writes: [...start.writes, { node: deckNode, prop: "theme", value: clinical }, ...doom.sizeWrites(deckNode, wide)],
 }
 
 const fields = {

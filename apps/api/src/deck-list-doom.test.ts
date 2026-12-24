@@ -78,7 +78,7 @@ describe("a doom deck in the deck list", () => {
   it("is listed with its name, its times and a mark that it is a doom deck", async () => {
     const deck = await made()
     const { live } = await found(deck)
-    expect(live).toMatchObject({ deck, name: starts.deckName, doom: { rev: 1 }, starred: false })
+    expect(live).toMatchObject({ deck, name: starts.deckName.deck, doom: { rev: 1 }, starred: false })
     expect(new Date(live?.created ?? "").toISOString()).toBe(live?.created)
     expect(new Date(live?.edited ?? "").toISOString()).toBe(live?.edited)
   })

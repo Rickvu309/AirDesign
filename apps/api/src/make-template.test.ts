@@ -187,7 +187,7 @@ describe("make a template from a deck", () => {
 
   it("stores no label, value or drawn share of a kit chart in raw storage", async () => {
     const who = await stack.person("charts")
-    const size = { w: 1920, h: 1080 }
+    const size = { w: 1920, h: 1080, product: "deck" as const }
     const room = { w: 1400, h: 640 }
     const sample = (name: string) =>
       Object.fromEntries(

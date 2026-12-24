@@ -4,12 +4,20 @@ import { type NodeId, nodeId, rev } from "../model/index.js"
 import type { Props } from "../model/index.js"
 import { isRefusal, type Refusal } from "../model/index.js"
 import { type Doom, type Edit, type Write, emptyDoom } from "../model/index.js"
-import type { Theme } from "../model/index.js"
+import { type Product, type Theme } from "../model/index.js"
 import { handWriteKey } from "../model/index.js"
 
 type Settable = Partial<Omit<Props, "type" | "parent" | "theme" | "size" | "name">>
 type Ids = Readonly<Record<string, NodeId>>
 type Made<T> = T | ((earlier: Ids) => T)
+
+export const sizeWrites = (
+  deck: NodeId,
+  { w, h, product = "deck" }: Props["size"] & { readonly product?: Product },
+) => [
+  { node: deck, prop: "size" as const, value: { w, h } },
+  ...(product === "deck" ? [] : [{ node: deck, prop: "product" as const, value: product }]),
+]
 
 export class TreeRefused extends Error {
   readonly refusal: Refusal
@@ -38,7 +46,7 @@ export type Tree = {
   readonly theme: Theme
   readonly language?: string
   readonly name?: string
-  readonly size?: { readonly w: number; readonly h: number }
+  readonly size?: { readonly w: number; readonly h: number; readonly product?: Product }
   readonly slides: readonly TreeSlide[]
 }
 export type Grown = {
@@ -92,7 +100,7 @@ export function doomFromTree(tree: Tree): Grown {
   writes.push({ node: deck, prop: "type", value: "deck" }, { node: deck, prop: "name", value: tree.name ?? "deck" })
   writes.push({ node: deck, prop: "theme", value: tree.theme })
   if (tree.language !== undefined) writes.push({ node: deck, prop: "language", value: tree.language })
-  writes.push({ node: deck, prop: "size", value: tree.size ?? { w: 1920, h: 1080 } })
+  writes.push(...sizeWrites(deck, tree.size ?? { w: 1920, h: 1080 }))
   const row = add("slideRow", { id: deck, at: orderKeyBetween(null, null) }, undefined, undefined)
   const slides: NodeId[] = []
   let after: OrderKey | null = null

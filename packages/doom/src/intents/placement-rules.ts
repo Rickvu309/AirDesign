@@ -1,5 +1,5 @@
 import type { VariablesOf } from "../model/index.js"
-import type { DeckLook } from "../model/index.js"
+import type { DeckLook, ProductSize } from "../model/index.js"
 import type { Doom } from "../model/index.js"
 import type { Intent } from "./intent-read.js"
 import type { Color, Px } from "../model/index.js"
@@ -9,6 +9,7 @@ export type Defaults = {
   readonly gap: Px
   readonly margin: Px
   readonly body: { readonly y: Px; readonly h: Px }
+  readonly margins: { readonly y: Px; readonly h: Px }
   readonly cardRadius: Px
   readonly cardInset: Px
   readonly cardFill: Color
@@ -19,7 +20,7 @@ export type Defaults = {
 }
 
 export type PlacementRules = {
-  readonly defaults: (theme: Theme, size: { readonly w: Px; readonly h: Px }, values?: DeckValues) => Defaults
+  readonly defaults: (theme: Theme, size: ProductSize, values?: DeckValues) => Defaults
   readonly variables: VariablesOf
   readonly restyle?: (
     doom: Doom,

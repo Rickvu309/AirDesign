@@ -74,7 +74,7 @@ function flushFrames() {
 }
 
 const layouts = slideStarts.map((part) => ({ part, name: editorCopy.slideStarts[part] }))
-const wide = { w: 1920, h: 1080 }
+const wide = { w: 1920, h: 1080, product: "deck" as const }
 const pictures = layoutPictures(testTheme, wide, undefined, measureWith({}))
 let warmed = 0
 const source = (held: typeof pictures | null) => ({

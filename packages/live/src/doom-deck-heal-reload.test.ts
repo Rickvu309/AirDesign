@@ -7,7 +7,7 @@ import { type DoomRemote, memoryDoomRemote } from "./doom-remote.js"
 import { memoryStorage } from "./doom-storage.js"
 import { deckNode, frame, start } from "./testing/offline-tabs.js"
 
-const wide = { w: 1920, h: 1080 }
+const wide = { w: 1920, h: 1080, product: "deck" as const }
 const themeOf = (name: string) => style(name)!.theme
 const clinical = themeOf("clinical")
 const accent = variablesOf(clinical, wide)["part.slice.series.7"] as string
@@ -15,11 +15,7 @@ const red = [{ kind: "solid", color: { var: "negative" } }]
 
 const opened: doom.Edit = {
   ...start,
-  writes: [
-    ...start.writes,
-    { node: deckNode, prop: "theme", value: clinical },
-    { node: deckNode, prop: "size", value: wide },
-  ],
+  writes: [...start.writes, { node: deckNode, prop: "theme", value: clinical }, ...doom.sizeWrites(deckNode, wide)],
 }
 
 async function join(remote: DoomRemote, client: string, how: "create" | "open", storage = memoryStorage()) {

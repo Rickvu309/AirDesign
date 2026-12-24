@@ -7,6 +7,7 @@ import {
   type PlacementRules,
   propOf,
   refitBox,
+  type ProductSize,
   type Props,
   sameValue,
   type Theme,
@@ -61,7 +62,7 @@ type Restyle = {
   readonly before: ReturnType<typeof deckOf>
   readonly prior: ReturnType<typeof variablesOf>
   readonly variables: ReturnType<typeof variablesOf>
-  readonly deck: { readonly theme: Theme; readonly size: Props["size"]; readonly values?: DeckValues | undefined }
+  readonly deck: { readonly theme: Theme; readonly size: ProductSize; readonly values?: DeckValues | undefined }
   readonly resized: boolean
   readonly monoChanged: boolean
 }

@@ -1,4 +1,4 @@
-import { type Props, doomFromTree, layoutProblems, measureWith, slidesOf } from "@airdesign/doom"
+import { type ProductSize, type Props, doomFromTree, layoutProblems, measureWith, slidesOf } from "@airdesign/doom"
 import { readdirSync } from "node:fs"
 import { describe, expect, it } from "vitest"
 
@@ -108,7 +108,7 @@ describe("blocks and parts", () => {
 describe("the form a block draws for its box", () => {
   const { theme } = style("neutral")!
   const originOf = (tree: ReturnType<typeof block>) => (tree.props as { origin: Props["origin"] }).origin
-  const formIn = (name: string, size: Props["size"], room?: { w: number }) =>
+  const formIn = (name: string, size: ProductSize, room?: { w: number }) =>
     originOf(block(name, {}, { theme, size, ...(room === undefined ? {} : { room }) })).form
 
   it("keeps the driver equation in a row, puts the result below at half the wide body, and stacks the terms at half the 4:3 body", () => {

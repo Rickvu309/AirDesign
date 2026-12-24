@@ -85,7 +85,7 @@ export function readAnswer(opened: Opened, query: Query, laid?: Laid): Answer {
     rev: opened.rev,
     name: doom.deckName(opened.fold),
     product: doom.deckProduct(opened.fold),
-    size,
+    size: { w: size.w, h: size.h },
     slides,
   }
   const rest = {

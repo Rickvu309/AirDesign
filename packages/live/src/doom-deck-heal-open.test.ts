@@ -7,7 +7,7 @@ import { type DoomRemote, memoryDoomRemote } from "./doom-remote.js"
 import { memoryStorage } from "./doom-storage.js"
 import { card, deckNode, frame, slide, start, title, words } from "./testing/offline-tabs.js"
 
-const wide = { w: 1920, h: 1080 }
+const wide = { w: 1920, h: 1080, product: "deck" as const }
 const house = style("house")!.theme
 const clinical = style("clinical")!.theme
 const wanted = variablesOf(house, wide)
@@ -28,7 +28,7 @@ const inHouse = (writes: readonly doom.Write[]): doom.Edit => ({
   writes: [
     ...start.writes,
     { node: deckNode, prop: "theme", value: house },
-    { node: deckNode, prop: "size", value: wide },
+    ...doom.sizeWrites(deckNode, wide),
     ...writes,
   ],
 })

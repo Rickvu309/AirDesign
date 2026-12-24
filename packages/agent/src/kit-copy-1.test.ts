@@ -7,7 +7,7 @@ import { blockChanges } from "./testing/block-changes.js"
 import { agent, registerCopiedBlocks, treeOf } from "./testing/kit-copy.js"
 
 const estimate = doom.measureWith({})
-const neutral = variablesOf(style("neutral")!.theme, { w: 1920, h: 1080 })
+const neutral = variablesOf(style("neutral")!.theme, { w: 1920, h: 1080, product: "deck" })
 
 const flat = (all: readonly doom.Resolved[]): readonly doom.Resolved[] =>
   all.flatMap((each) => [each, ...flat(each.children)])

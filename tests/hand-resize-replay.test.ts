@@ -18,7 +18,7 @@ import { parseListDot, type ListGraph } from "./spec-graph.js"
 type Edge = ListGraph["edges"][number]
 
 const theme = style("house")!.theme
-const size = { w: 1920, h: 1080 }
+const size = { w: 1920, h: 1080, product: "deck" as const }
 const measure = doom.measureWith({})
 const person: doom.Author = { kind: "person", id: "tab-a" }
 const agent: doom.Author = { kind: "person", id: "agent" }

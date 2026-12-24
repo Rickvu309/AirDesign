@@ -16,9 +16,10 @@ const [deckNode, row, slide, frame, card] = [id("dv:1"), id("dv:2"), id("dv:3"),
 const at = (parent: doom.NodeId) => ({ id: parent, at: doom.orderKeyBetween(null, null) })
 const styles = [style("clinical")!.theme, style("editorial")!.theme] as const
 const sizes = [
-  { w: 1920, h: 1080 },
-  { w: 1440, h: 1080 },
+  { w: 1920, h: 1080, product: "deck" as const },
+  { w: 1440, h: 1080, product: "deck" as const },
 ] as const
+const plainSize = ({ w, h }: doom.ProductSize) => ({ w, h })
 const ownOne = { 1: 12, 2: 6 } as const
 const ownTwo = 40
 const tabA: doom.Author = { kind: "person", id: "tab-a" }
@@ -26,7 +27,7 @@ const writer: doom.Author = { kind: "person", id: "writer-b" }
 const agent: doom.Author = { kind: "person", id: "agent" }
 const measure = doom.measureWith({})
 
-const resolved = (theme: doom.Theme, size: { w: number; h: number }, values?: doom.DeckValues) =>
+const resolved = (theme: doom.Theme, size: doom.ProductSize, values?: doom.DeckValues) =>
   variablesOf(theme, size, values)
 const plain = resolved(styles[0], sizes[0])
 
@@ -36,7 +37,7 @@ const start: doom.Edit = {
   writes: [
     { node: deckNode, prop: "type", value: "deck" },
     { node: deckNode, prop: "theme", value: styles[0] },
-    { node: deckNode, prop: "size", value: sizes[0] },
+    { node: deckNode, prop: "size", value: plainSize(sizes[0]) },
     { node: row, prop: "type", value: "slideRow" },
     { node: row, prop: "parent", value: at(deckNode) },
     { node: slide, prop: "type", value: "slide" },
@@ -162,7 +163,7 @@ function act(world: World, action: string): World {
     return { ...world, server: landedOn(server, { once, author: writer, writes: withRebound(server, back) }) }
   }
   if (action === "AgentResizes") {
-    const writes = withRebound(server, compiled(server, { op: "variables", size: sizes[1] }))
+    const writes = withRebound(server, compiled(server, { op: "variables", size: plainSize(sizes[1]) }))
     return { ...world, server: landedOn(server, { once, author: agent, writes }) }
   }
   if (action === "AgentSetsSame")

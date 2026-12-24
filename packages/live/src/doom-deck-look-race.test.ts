@@ -4,8 +4,8 @@ import { placementRules, startRules, style, variablesOf } from "@airdesign/taste
 import { expect, it, vi } from "vitest"
 import { card, deckNode, frame, start, tabs } from "./testing/offline-tabs.js"
 
-const wide = { w: 1920, h: 1080 }
-const standard = { w: 1440, h: 1080 }
+const wide = { w: 1920, h: 1080, product: "deck" as const }
+const standard = { w: 1440, h: 1080, product: "deck" as const }
 const themeOf = (name: string) => style(name)!.theme
 const clinical = themeOf("clinical")
 
@@ -14,7 +14,7 @@ const bound: doom.Edit = {
   writes: [
     ...start.writes,
     { node: deckNode, prop: "theme", value: clinical },
-    { node: deckNode, prop: "size", value: wide },
+    ...doom.sizeWrites(deckNode, wide),
     { node: frame, prop: "radius", value: variablesOf(clinical, wide)["radius.card"] },
     {
       node: frame,
@@ -73,7 +73,7 @@ const ownValues = (remote: Awaited<ReturnType<typeof tabs>>["remote"], values: R
 
 const resized = (remote: Awaited<ReturnType<typeof tabs>>["remote"]) =>
   landedAsAgent(remote, "resized", (fold) => {
-    const made = doom.intentWrites(fold, [{ op: "variables", size: standard }], {
+    const made = doom.intentWrites(fold, [{ op: "variables", size: { w: standard.w, h: standard.h } }], {
       mint: () => doom.nodeId("agent:1"),
       placement: placementRules,
       starts: startRules,

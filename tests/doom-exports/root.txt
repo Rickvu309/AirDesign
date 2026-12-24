@@ -77,6 +77,7 @@ Point
 Pressed
 ProblemRules
 Product
+ProductSize
 PropName
 Props
 RedactName
@@ -329,6 +330,7 @@ shownRaster
 siblingOrder
 simplifyPath
 siteSpot
+sizeWrites
 slideBackground
 slideClone
 slideGroups

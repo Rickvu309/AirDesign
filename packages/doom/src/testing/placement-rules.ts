@@ -6,6 +6,7 @@ export const defaults: Defaults = {
   gap: 24,
   margin: 120,
   body: { y: 280, h: 680 },
+  margins: { y: 80, h: 920 },
   cardRadius: 16,
   cardInset: 24,
   cardFill: slideColors.white,

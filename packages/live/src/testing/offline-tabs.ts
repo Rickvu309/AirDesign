@@ -51,7 +51,7 @@ export const titled: doom.Edit = {
   writes: [
     ...start.writes,
     { node: title, prop: "role", value: "title" },
-    { node: deckNode, prop: "name", value: starts.deckName },
+    { node: deckNode, prop: "name", value: starts.deckName.deck },
     { node: deckNode, prop: "nameFollows", value: true },
   ],
 }

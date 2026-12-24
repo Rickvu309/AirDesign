@@ -131,6 +131,7 @@ flowchart TD
   p_packages_taste_src_parts["packages/taste/src/parts"]
   p_packages_taste_src_tree["packages/taste/src/tree"]
   p_packages_taste_src_variables["packages/taste/src/variables"]
+  p_packages_taste_src_variables_formats["packages/taste/src/variables/formats"]
   p_patches["patches"]
   p_plugins["plugins"]
   p_scripts["scripts"]
@@ -547,6 +548,8 @@ flowchart TD
   p_packages_taste_src_parts --> p_packages_taste_src_variables
   p_packages_taste_src_tree --> p_packages_taste_files
   p_packages_taste_src_variables --> p_packages_taste_files
+  p_packages_taste_src_variables --> p_packages_taste_src_variables_formats
+  p_packages_taste_src_variables_formats --> p_packages_taste_files
 ```
 
 | Pack | Layer | Public | Dependencies | Tables | Visible to |
@@ -661,7 +664,8 @@ flowchart TD
 | `packages/taste/src/families/zones` | none | index.ts | packages/taste/src/families/labels, packages/taste/src/parts, packages/taste/src/tree, packages/taste/src/variables | none | packages/taste/src/families/pipelines, packages/taste/src/families/services, packages/taste/src/families/flows, packages/taste/src/families/rows; folder private |
 | `packages/taste/src/parts` | none | runtime: packages/taste/src/parts/index.ts; testing: packages/taste/src/parts/testing.ts | packages/taste/src/tree, packages/taste/src/variables | none | every pack; folder private |
 | `packages/taste/src/tree` | none | runtime: packages/taste/src/tree/index.ts; testing: packages/taste/src/tree/testing.ts | packages/taste/files | none | every pack; folder private |
-| `packages/taste/src/variables` | none | runtime: packages/taste/src/variables/index.ts; testing: packages/taste/src/variables/testing.ts | packages/taste/files | none | every pack; folder private |
+| `packages/taste/src/variables` | none | runtime: packages/taste/src/variables/index.ts; testing: packages/taste/src/variables/testing.ts | packages/taste/files, packages/taste/src/variables/formats | none | every pack; folder private |
+| `packages/taste/src/variables/formats` | none | index.ts | packages/taste/files | none | every pack; folder private |
 | `packages/theme` | core | none | none | none | every pack |
 | `packages/usage` | core | src/index.ts | none | none | every pack |
 | `patches` | none | none | none | none | every pack |

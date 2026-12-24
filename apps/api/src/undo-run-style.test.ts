@@ -39,7 +39,7 @@ afterAll(async () => {
   await close()
 })
 
-const wide = { w: 1920, h: 1080 }
+const wide = { w: 1920, h: 1080, product: "deck" as const }
 const radiusOf = (name: string) => variablesOf(style(name)!.theme, wide)["radius.card"]
 
 async function connectAgent() {

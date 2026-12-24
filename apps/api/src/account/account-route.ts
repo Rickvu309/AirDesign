@@ -104,7 +104,7 @@ async function profile<Visit extends AccountVisit>(
   const named = result.rows[0]
   if ("name" in parsed && named !== undefined)
     await renameAuthor(visit.options.deck, session.email, { name: named.name ?? "", handle: named.handle })
-  const format = await accountFormat(visit.options.deck, session.email)
+  const format = await accountFormat(visit.options.deck, session.email, "deck")
   http.sendJson(visit.res, 200, { ok: true, account: { ...result.rows[0], format } })
 }
 

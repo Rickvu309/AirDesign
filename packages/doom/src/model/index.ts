@@ -43,7 +43,7 @@ export {
   readDefinitionKey,
   withDefinition,
 } from "./deck-definitions.js"
-export { type DeckLook, deckName, deckOf, deckProduct, deckTexts } from "./deck-of.js"
+export { type DeckLook, type ProductSize, deckName, deckOf, deckProduct, deckTexts, productSize } from "./deck-of.js"
 export {
   type DeckValues,
   type ValueChanges,

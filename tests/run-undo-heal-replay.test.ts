@@ -16,7 +16,7 @@ const [deckNode, row, slide] = [id("rh:1"), id("rh:2"), id("rh:3")] as const
 const cards = { 1: id("rh:4"), 2: id("rh:5") } as const
 const at = (parent: doom.NodeId) => ({ id: parent, at: doom.orderKeyBetween(null, null) })
 const styles = [style("clinical")!.theme, style("editorial")!.theme] as const
-const wide = { w: 1920, h: 1080 }
+const wide = { w: 1920, h: 1080, product: "deck" as const }
 const radii = styles.map((theme) => variablesOf(theme, wide)["radius.card"])
 const own = 24
 const byHand = 3
@@ -30,7 +30,7 @@ const start: doom.Edit = {
   writes: [
     { node: deckNode, prop: "type", value: "deck" },
     { node: deckNode, prop: "theme", value: styles[0] },
-    { node: deckNode, prop: "size", value: wide },
+    ...doom.sizeWrites(deckNode, wide),
     { node: row, prop: "type", value: "slideRow" },
     { node: row, prop: "parent", value: at(deckNode) },
     { node: slide, prop: "type", value: "slide" },

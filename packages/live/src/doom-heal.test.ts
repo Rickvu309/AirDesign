@@ -7,7 +7,7 @@ import type { Synced } from "./doom-deck-types.js"
 import { at, card, deckNode, frame, start } from "./testing/offline-tabs.js"
 
 const theme = style("clinical")!.theme
-const wide = { w: 1920, h: 1080 }
+const wide = { w: 1920, h: 1080, product: "deck" as const }
 
 function landed(fold: doom.Doom, writes: readonly doom.Write[]): doom.Doom {
   const next = doom.applyEdit(fold, {
@@ -22,7 +22,7 @@ function landed(fold: doom.Doom, writes: readonly doom.Write[]): doom.Doom {
 
 const bound = landed(landed(doom.emptyDoom, start.writes), [
   { node: deckNode, prop: "theme", value: theme },
-  { node: deckNode, prop: "size", value: wide },
+  ...doom.sizeWrites(deckNode, wide),
   { node: frame, prop: "radius", value: variablesOf(theme, wide)["radius.card"] },
   { node: frame, prop: "bound", value: { radius: "radius.card" } },
 ])

@@ -329,7 +329,7 @@ describe("a binding names a variable whose category may set the field", () => {
 })
 
 describe("an agent binds a look field by giving it a variable name", () => {
-  const names = variables(theme(), { w: 1920, h: 1080 })
+  const names = variables(theme(), { w: 1920, h: 1080, product: "deck" as const })
   const run = (doom: Doom, raw: readonly Readonly<Record<string, unknown>>[]) => {
     const intents = raw.map((each) => {
       const intent = readIntent(each, names)

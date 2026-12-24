@@ -16,9 +16,10 @@ const [deckNode, row, slide, frame] = [id("dr:1"), id("dr:2"), id("dr:3"), id("d
 const at = (parent: doom.NodeId) => ({ id: parent, at: doom.orderKeyBetween(null, null) })
 const styles = [style("clinical")!.theme, style("editorial")!.theme] as const
 const sizes = [
-  { w: 1920, h: 1080 },
-  { w: 1440, h: 1080 },
+  { w: 1920, h: 1080, product: "deck" as const },
+  { w: 1440, h: 1080, product: "deck" as const },
 ] as const
+const plainSize = ({ w, h }: doom.ProductSize) => ({ w, h })
 const own = { 1: 12, 2: 6 } as const
 const person: doom.Author = { kind: "person", id: "tab" }
 const measure = doom.measureWith({})
@@ -30,7 +31,7 @@ const start: doom.Edit = {
   writes: [
     { node: deckNode, prop: "type", value: "deck" },
     { node: deckNode, prop: "theme", value: styles[0] },
-    { node: deckNode, prop: "size", value: sizes[0] },
+    { node: deckNode, prop: "size", value: plainSize(sizes[0]) },
     { node: row, prop: "type", value: "slideRow" },
     { node: row, prop: "parent", value: at(deckNode) },
     { node: slide, prop: "type", value: "slide" },
@@ -126,7 +127,12 @@ async function act(world: World, action: string): Promise<void> {
     const theme = styles[1 - styles.findIndex((each) => doom.sameValue(each, doom.deckOf(fold(world)).theme))]!
     personLands(world, { op: "variables", theme })
   } else if (action === "Resize")
-    await agent(world, "size", { script: `variables({ size: ${JSON.stringify(sizes[1])} }); 1` }, "airdesign_execute")
+    await agent(
+      world,
+      "size",
+      { script: `variables({ size: ${JSON.stringify(plainSize(sizes[1]))} }); 1` },
+      "airdesign_execute",
+    )
   else throw new Error(`no step for ${action}`)
 }
 

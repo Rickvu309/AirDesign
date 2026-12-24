@@ -12,7 +12,7 @@ vi.mock("./block-names.js", () => import("./block-names-on-demand.js"))
 const full = await vi.importActual<typeof import("./block-names.js")>("./block-names.js")
 const names = Object.values(blockLoaders).flatMap((loaders) => Object.keys(loaders))
 const [first, second] = styles
-const look = { theme: first!.theme, size: { w: 1920, h: 1080 } }
+const look = { theme: first!.theme, size: { w: 1920, h: 1080, product: "deck" as const } }
 
 const switched = (fold: doom.Doom) =>
   doom.intentWrites(fold, [{ op: "variables", theme: second!.theme }], {

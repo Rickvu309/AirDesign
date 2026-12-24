@@ -7,7 +7,7 @@ import { followsLook } from "./landing.js"
 
 it("excuses an undo that leaves a bound field at its variable's value under the deck's look, and no other value", () => {
   const theme = themeOf("consulting")
-  const size = { w: 1920, h: 1080 }
+  const size = { w: 1920, h: 1080, product: "deck" as const }
   const value = variablesOf(theme, size)["radius.card"] as number
   const fold = (radius: number, bound: boolean) => {
     const next = doom.applyEdit(doom.emptyDoom, {
@@ -17,7 +17,7 @@ it("excuses an undo that leaves a bound field at its variable's value under the 
           (write) => !(write.node === deckNode && (write.prop === "theme" || write.prop === "size")),
         ),
         { node: deckNode, prop: "theme", value: theme },
-        { node: deckNode, prop: "size", value: size },
+        ...doom.sizeWrites(deckNode, size),
         { node: card, prop: "radius", value: radius },
         ...(bound ? [{ node: card, prop: "bound" as const, value: { radius: "radius.card" } }] : []),
       ],
