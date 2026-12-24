@@ -277,8 +277,8 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
       for (const name of ["new-page", "page/air-mode", "deck/air-mode"])
         expect(await noteOf(name, false, open), name).toBe(await noteOf(name, false, decks))
       expect(await noteOf("air-mode", true, open)).toBe(await noteOf("air-mode", true, decks))
-      const same = guides(on).find(({ name, markdown }) =>
-        products.every((each) => guide(name, each)?.markdown === markdown),
+      const same = guides(on).find(
+        ({ name, markdown }) => name !== "admin" && products.every((each) => guide(name, each)?.markdown === markdown),
       )!
       const missing: DeckHost = { ...decks, openTab: () => ({ deck: "missing" as never }) as never }
       expect(await noteOf(same.name, false, open)).toBe(await noteOf(same.name, false, decks))
