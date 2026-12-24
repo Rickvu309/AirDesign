@@ -178,7 +178,22 @@ export default defineConfig(({ command }) => ({
   ...(command === "build" && {
     environments: {
       client: {
-        build: { rolldownOptions: { input: { index: path.resolve(import.meta.dirname, "index.html") } } },
+        build: {
+          rolldownOptions: {
+            input: { index: path.resolve(import.meta.dirname, "index.html") },
+            output: {
+              codeSplitting: {
+                groups: [
+                  {
+                    name: "skeleton",
+                    test: /\/apps\/web\/src\/components\/ui\/skeleton\.tsx$/,
+                    includeDependenciesRecursively: false,
+                  },
+                ],
+              },
+            },
+          },
+        },
       },
       deckView: {
         consumer: "client",

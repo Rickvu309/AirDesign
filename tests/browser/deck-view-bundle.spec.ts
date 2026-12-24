@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises"
+import { readFile, readdir } from "node:fs/promises"
 import { expect, test } from "./deck-test"
 
 test("the deck view's entry stays within its gzip budget and leaves text shaping and the font catalog for later", async () => {
@@ -16,4 +16,12 @@ test("the deck view's entry stays within its gzip budget and leaves text shaping
   expect(total, `the deck view entry is over its gzip budget: run ${command} to see what grew`).toBeLessThanOrEqual(
     budgets.deckViewGzip,
   )
+})
+
+test("the editor never imports the studio's first file, so a tab starts the app once", async () => {
+  const entry = /\/assets\/(index-[\w-]{8}\.js)/.exec(await readFile("apps/web/dist/index.html", "utf8"))?.[1]
+  expect(entry).toBeDefined()
+  const editors = (await readdir("apps/web/dist/assets")).filter((file) => /^editor-[\w-]{8}\.js$/.test(file))
+  expect(editors.length).toBeGreaterThan(0)
+  for (const file of editors) expect(await readFile(`apps/web/dist/assets/${file}`, "utf8")).not.toContain(entry)
 })

@@ -206,6 +206,7 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
     "formats",
     "newer-build",
     "usage-load",
+    "skeleton",
     "switch",
     "copy-icon-swap",
   ])
