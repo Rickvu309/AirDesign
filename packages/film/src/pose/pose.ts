@@ -1,7 +1,7 @@
 import { Quaternion } from "three"
 import type { Actor, Shot } from "../film.js"
 import { type Beat, movers, type Scene, upright } from "./movers.js"
-import { mix, outBack, radians, smooth } from "./numbers.js"
+import { clamp, mix, outBack, radians, smooth } from "./numbers.js"
 import { arrange, countOf, type Room, spot, type Spot, turned } from "./patterns.js"
 import { accentsOf, landingOf } from "./timing.js"
 
@@ -12,12 +12,25 @@ export type Pose = {
   readonly empty: number
   readonly spread: number
   readonly swell: number
+  readonly rise: number
   readonly place: (index: number, into: Spot) => void
 }
 
-const absent: Pose = { count: 0, most: 0, print: false, empty: 0, spread: 0, swell: 1, place: () => undefined }
+const absent: Pose = {
+  count: 0,
+  most: 0,
+  print: false,
+  empty: 0,
+  spread: 0,
+  swell: 1,
+  rise: -1,
+  place: () => undefined,
+}
 const flat = new Quaternion()
 const standing: ReadonlySet<string> = new Set(["wall", "sun", "word", "swarm", "sphere", "spiral"])
+
+export const opensOnto = ({ form, move, clone }: Actor): boolean =>
+  form === "world" && clone.how === "one" && move.how !== "wake"
 
 export const standsUp = ({ actors: [lead], word }: Shot): boolean =>
   standing.has(lead.clone.how) || word.place === "behind"
@@ -65,6 +78,25 @@ export function poseOf(shot: Shot, actor: Actor, late: number, body: Room): Pose
     most: total,
     print: photo,
     spread: actor.form === "cuts" ? spread : 0,
+    rise: -1,
+  }
+  if (actor.form === "world" && how === "wake" && one) {
+    const rise = clamp((beat - 0.75) / Math.max(1, Math.min(4, life * 0.6)))
+    return {
+      ...shell,
+      count: 1,
+      most: 1,
+      print: true,
+      empty: smooth(rise * 6),
+      swell: 1,
+      rise,
+      place(_index, into) {
+        into.at.set(actor.x, actor.y, actor.z ?? 0)
+        turned(into.turn, 0, actor.turn * radians, 0)
+        into.size = actor.size
+        into.tall = 1
+      },
+    }
   }
   if (photo) {
     const t = how === "back" ? life - beat : beat

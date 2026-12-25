@@ -1,3 +1,4 @@
+import type { Texture } from "three"
 import { cells } from "./distance.js"
 
 const pictureSize = 1400
@@ -8,6 +9,8 @@ export function sheetOf(size: number): readonly [OffscreenCanvas, OffscreenCanva
   return [canvas, canvas.getContext("2d", { willReadFrequently: true })!]
 }
 
+export type Draw = (pen: OffscreenCanvasRenderingContext2D, x: number, y: number, width: number, height: number) => void
+export type Screen = { readonly texture: Texture; readonly paint: (draw: Draw) => void }
 export type Sides = { readonly width: number; readonly height: number }
 
 export function within({ width, height }: Sides): Sides {
@@ -15,10 +18,25 @@ export function within({ width, height }: Sides): Sides {
   return { width: width / long, height: height / long }
 }
 
-function centred(pen: OffscreenCanvasRenderingContext2D, image: ImageBitmap, size: number) {
-  const { width, height } = within(image)
-  pen.drawImage(image, ((1 - width) / 2) * size, ((1 - height) / 2) * size, width * size, height * size)
+function centred(draw: Draw, pen: OffscreenCanvasRenderingContext2D, sides: Sides, size: number) {
+  const { width, height } = within(sides)
+  draw(pen, ((1 - width) / 2) * size, ((1 - height) / 2) * size, width * size, height * size)
 }
+
+const drawing =
+  (image: CanvasImageSource): Draw =>
+  (pen, ...place) => {
+    pen.drawImage(image, ...place)
+  }
+
+export const screenOn = (texture: Texture, canvas: OffscreenCanvas, sides: Sides): Screen => ({
+  texture,
+  paint(draw) {
+    const pen = canvas.getContext("2d")!
+    pen.globalCompositeOperation = "source-over"
+    centred(draw, pen, sides, pictureSize)
+  },
+})
 
 export function pictureOf(image: ImageBitmap, round: boolean): OffscreenCanvas {
   const [canvas, pen] = sheetOf(pictureSize)
@@ -27,7 +45,7 @@ export function pictureOf(image: ImageBitmap, round: boolean): OffscreenCanvas {
     pen.arc(pictureSize / 2, pictureSize / 2, face.radius, 0, Math.PI * 2)
     pen.clip()
     pen.drawImage(image, face.from, face.from, face.across, face.across)
-  } else centred(pen, image, pictureSize)
+  } else centred(drawing(image), pen, image, pictureSize)
   return canvas
 }
 
@@ -81,7 +99,13 @@ const paperWhite = "rgb(251 250 247)"
 const margin = 0.045
 const longest = 2048
 
-export function framed(image: ImageBitmap): { readonly canvas: OffscreenCanvas; readonly inner: Sides } {
+type Framed = {
+  readonly canvas: OffscreenCanvas
+  readonly inner: Sides
+  readonly paint: (draw: Draw) => void
+}
+
+export function framed(image: CanvasImageSource & Sides): Framed {
   const rim = margin * Math.min(image.width, image.height)
   const scale = Math.min(1, longest / (Math.max(image.width, image.height) + 2 * rim))
   const sides = [image.width, image.height].map((side) => Math.round((side + 2 * rim) * scale)) as [number, number]
@@ -91,8 +115,11 @@ export function framed(image: ImageBitmap): { readonly canvas: OffscreenCanvas; 
   pen.fillRect(0, 0, ...sides)
   pen.imageSmoothingQuality = "high"
   const [width, height] = [image.width * scale, image.height * scale]
-  pen.drawImage(image, rim * scale, rim * scale, width, height)
-  return { canvas, inner: { width: width / sides[0], height: height / sides[1] } }
+  const paint = (draw: Draw) => {
+    draw(pen, rim * scale, rim * scale, width, height)
+  }
+  paint(drawing(image))
+  return { canvas, paint, inner: { width: width / sides[0], height: height / sides[1] } }
 }
 
 const print = { size: 1024, border: 46, photo: 0.84 }

@@ -17,6 +17,20 @@ const orange = async () => {
   return picture.convertToBlob()
 }
 
+const land = async () => {
+  const depth = new OffscreenCanvas(64, 64)
+  const pen = depth.getContext("2d")!
+  for (const [shade, top] of [
+    [0, 0],
+    [60, 16],
+    [150, 48],
+  ]) {
+    pen.fillStyle = `rgb(${shade}, ${shade}, ${shade})`
+    pen.fillRect(0, top!, 64, 64)
+  }
+  return depth.convertToBlob()
+}
+
 const looksOf = (picture: CanvasImageSource, width: number, height: number): Looks => {
   const read = new OffscreenCanvas(width, height).getContext("2d")!
   read.drawImage(picture, 0, 0, width, height)
@@ -248,5 +262,33 @@ async function printed(film: Film) {
   return { exported, failed, wide, tall }
 }
 
-export const filmTries = { flow, trouble, interrupted, frozen, printed }
+async function world(film: Film) {
+  const { opened, failed } = await open(film, { media: async (id) => (id === "depth" ? land() : orange()) })
+  const size = { width: 256, height: 144 }
+  const looks: Looks[] = []
+  for (const shot of film.shots) looks.push(looksOf((await opened.draw(shot, 5, size, 2))!, size.width, size.height))
+  await opened.close()
+  return { looks, failed }
+}
+
+async function video(clip: Film, film: Film) {
+  const first = await open(clip, { short: 180 })
+  const recording = await first.opened.export()
+  await first.opened.close()
+  const { opened, failed } = await open(film, { media: async () => recording })
+  const size = { width: 256, height: 144 }
+  const looks: Colour[][] = []
+  for (const shot of film.shots) {
+    const seen: Colour[] = []
+    for (const frame of [1, 4, 5, 2])
+      seen.push(looksOf((await opened.draw(shot, frame, size, 2))!, size.width, size.height).middle)
+    looks.push(seen)
+  }
+  const blob = await opened.export()
+  const exported = [await filmLooks(blob, 1.5 / 24), await filmLooks(blob, 4.5 / 24)].map(({ middle }) => middle)
+  await opened.close()
+  return { looks, exported, failed }
+}
+
+export const filmTries = { flow, trouble, interrupted, frozen, printed, video, world }
 Object.assign(window, { filmTries })

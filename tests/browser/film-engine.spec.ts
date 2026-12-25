@@ -102,3 +102,77 @@ test("a frozen shot stands still", async ({ page }) => {
 
   expect(tried.moving).toBeGreaterThan(tried.still * 3)
 })
+
+test("a photo opens into a world, and stands up out of its own print", async ({ page }) => {
+  const at = (el: number, far: number) => ({ az: 0, el, far, mm: 50, x: 0, y: 0, roll: 0 })
+  const showing = (id: string, how: "still" | "wake", from: ReturnType<typeof at>) =>
+    sampleShot({
+      id,
+      ground: "rgb(17, 119, 51)",
+      beats: 0.5,
+      floor: true,
+      actors: [sampleActor({ cast: "land", form: "world", move: { how, amount: 1, every: 1 } })],
+      camera: { from, to: from, ease: "even" },
+    })
+  const opened: Film = {
+    ...film,
+    shots: [
+      showing("inside", "still", at(0, 2.78)),
+      showing("closer", "still", at(0, 1.6)),
+      showing("standing", "wake", at(30, 4)),
+    ],
+    material: [{ ...film.material[0]!, id: "land", made: { depth: "depth" } }],
+  }
+  await openFilmPage(page, built)
+  const tried = await page.evaluate(async (first) => (window as unknown as Tries).filmTries.world(first), opened)
+
+  expect(tried.failed).toEqual([])
+  for (const { middle } of tried.looks.slice(0, 2)) expect(apart(middle, [240, 140, 40])).toBeLessThan(14)
+  expect(orangeIn(tried.looks[2]!)).toBeGreaterThan(40)
+  expect(apart(tried.looks[2]!.ground, green)).toBeLessThan(20)
+})
+
+test("a video plays on a print and on a solid, frame for frame, and holds its last frame", async ({ page }) => {
+  const away = sampleActor({ y: 40 })
+  const clip: Film = {
+    ...film,
+    shots: [
+      { ...film.shots[0], floor: false, actors: [away] },
+      { ...film.shots[1]!, floor: false, actors: [away] },
+    ],
+  }
+  const still = { az: 0, el: 0, far: 3.4, mm: 50, x: 0, y: 0, roll: 0 }
+  const showing = (id: string, cast: string, form: "print" | "solid") =>
+    sampleShot({
+      id,
+      beats: 0.5,
+      actors: [sampleActor({ cast, form })],
+      camera: { from: still, to: still, ease: "even" },
+    })
+  const recording = { ...film.material[0]!, from: { media: "recording" } }
+  const showed: Film = {
+    ...film,
+    shots: [showing("print", "all", "print"), showing("solid", "all", "solid"), showing("part", "end", "print")],
+    material: [
+      { ...recording, id: "all" },
+      { ...recording, id: "end", frames: { from: 0, to: 2 } },
+    ],
+  }
+  await openFilmPage(page, built)
+  const tried = await page.evaluate(async ([one, two]) => (window as unknown as Tries).filmTries.video(one, two), [
+    clip,
+    showed,
+  ] as const)
+
+  const shotIn = ([red, , last]: readonly number[]) => (last! > red! + 40 && red! > 60 ? "first" : "second")
+  expect(tried.failed).toEqual([])
+  expect(
+    tried.looks.map((seen) => seen.map(shotIn)),
+    JSON.stringify(tried),
+  ).toEqual([
+    ["first", "second", "second", "first"],
+    ["first", "second", "second", "first"],
+    ["first", "first", "first", "first"],
+  ])
+  expect(tried.exported.map(shotIn)).toEqual(["first", "second"])
+})

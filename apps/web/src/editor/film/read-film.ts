@@ -22,13 +22,7 @@ const firstRate = 30
 
 type Kept = doom.FilmShot["actors"][number]
 
-const forms: Readonly<Record<Actor["form"], true>> = { solid: true, cuts: true, photo: true, print: true }
-const drawn = (form: Kept["form"]): form is Actor["form"] => Object.hasOwn(forms, form)
-
-function actorOf({ z, form, ...rest }: Kept): Actor | null {
-  if (!drawn(form)) return null
-  return { ...rest, form, ...(z === undefined ? {} : { z }) }
-}
+const actorOf = ({ z, ...rest }: Kept): Actor => ({ ...rest, ...(z === undefined ? {} : { z }) })
 
 const nobody: Actor = {
   cast: "",
@@ -44,18 +38,19 @@ const nobody: Actor = {
 }
 
 function shotFrom(id: doom.NodeId, { beats, actors, camera, ground, floor, word, light, freeze }: doom.FilmShot): Shot {
-  const [lead = nobody, ...others] = actors.map(actorOf).filter((actor) => actor !== null)
+  const [lead = nobody, ...others] = actors.map(actorOf)
   const held = freeze === undefined ? {} : { freeze }
   return { id, beats, actors: [lead, ...others], camera, ground, floor, word, light, ...held }
 }
 
 type KeptMaterial = ReturnType<typeof doom.materialsOf>[number]
 
-const materialOf = ([id, { from, made, face, thick, core, colors }]: KeptMaterial): Material => ({
+const materialOf = ([id, { from, frames, made, face, thick, core, colors }]: KeptMaterial): Material => ({
   id,
   from,
   thick,
   colors,
+  ...(frames === undefined ? {} : { frames }),
   ...(made === undefined ? {} : { made }),
   ...(face === undefined ? {} : { face }),
   ...(core === undefined ? {} : { core }),

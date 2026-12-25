@@ -1,5 +1,7 @@
 import {
+  Box3,
   BoxGeometry,
+  BufferAttribute,
   Color,
   Matrix4,
   Mesh,
@@ -17,15 +19,19 @@ import { type Moment, type Size, smallPicture, type Stage } from "../light/show.
 import { aim } from "../light/studio.js"
 import type { Card } from "../photo/skins.js"
 import type { Solid } from "../photo/solid.js"
-import { eyeOf } from "../pose/eye.js"
-import { clamp, dice, mix, radians } from "../pose/numbers.js"
-import { type Pose, poseOf, standsUp } from "../pose/pose.js"
+import { coverOf, eyeOf, stepBack } from "../pose/eye.js"
+import { clamp, dice, mix, radians, smooth } from "../pose/numbers.js"
+import { type Pose, poseOf, opensOnto, standsUp } from "../pose/pose.js"
 import { spot } from "../pose/patterns.js"
 import { type Crowd, crowdOf } from "./crowd.js"
 import { groundOf } from "./ground.js"
-import { signOf } from "./sign.js"
+import { type Sign, signOf } from "./sign.js"
 
-export type Cast = Solid & { readonly wear: readonly Color[] }
+export type Cast = Solid & {
+  readonly wear: readonly Color[]
+  readonly play: (seconds: number) => Promise<void>
+  readonly rest: () => void
+}
 export type CastFor = (actor: Actor) => Cast | undefined
 export type Box = { readonly x: number; readonly y: number; readonly width: number; readonly height: number }
 export type Hit = { readonly slot: number; readonly index: number }
@@ -45,13 +51,13 @@ type Held = Crowd & { readonly slot: number; readonly cast: Cast }
 
 type Staged = Pick<Film, "bpm" | "fps">
 
-export function openSet() {
+export function openSet(sign: Sign = signOf()) {
   const scene = new Scene()
   const ground = groundOf()
-  const sign = signOf()
   const edge = new MeshBasicMaterial({ color: new Color(0.6, 0.59, 0.57) })
   const cards = new Map<number, Mesh>()
   const crowds = new Map<string, Held>()
+  const standing = new Map<number, { readonly place: Matrix4; readonly box: Box3 }>()
   const face = new PlaneGeometry(2, 2).rotateY(Math.PI / 2)
   scene.add(ground, sign.mesh)
   const place = new Matrix4()
@@ -60,6 +66,8 @@ export function openSet() {
   const corner = new Vector3()
   const tint = new Color()
   const flat = new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), -Math.PI / 2)
+  const yaw = new Quaternion()
+  const up = new Vector3(0, 1, 0)
   const here = spot()
   let wide = 1
   let fine = true
@@ -118,6 +126,10 @@ export function openSet() {
     const parts = sliced ? pose.most * slabs : pose.most
     const skin = crowdFor(slot, actor.cast, cast, levelFor(sliced ? pose.count * 3 : pose.count, fine), parts)
     const flesh = sliced ? crowdFor(slot, actor.cast, cast, "flesh", parts * 2) : null
+    const window = opensOnto(actor)
+    const cover = window ? coverOf(shot, ratio, cast.box.max) : 1
+    const deep = window ? stepBack(shot, ratio) : 1
+    skin.mesh.castShadow = cast.world === null || pose.rise >= 0
     for (let index = 0; index < pose.count; index++) {
       pose.place(index, here)
       wide = Math.max(wide, Math.hypot(here.at.x - actor.x, here.at.y - actor.y, here.at.z * 0.8) + 1.3 * actor.size)
@@ -127,31 +139,43 @@ export function openSet() {
           here.at,
           here.turn,
           scale.set(
-            here.size / Math.sqrt(here.tall),
-            here.size * here.tall,
-            (here.size * pose.swell) / Math.sqrt(here.tall),
+            (here.size * cover) / Math.sqrt(here.tall),
+            here.size * here.tall * cover,
+            (here.size * pose.swell * deep) / Math.sqrt(here.tall),
           ),
         )
-        skin.put(place, -everywhere, everywhere, dress(actor, cast, index))
+        skin.put(place, cast.world !== null ? pose.rise : -everywhere, everywhere, dress(actor, cast, index))
       }
+    }
+    if (cast.world !== null && pose.rise >= 0) {
+      const { min, max } = cast.world
+      const box = new Box3(min.clone(), max.clone().setY(Math.max(0.02, max.y * smooth(pose.rise * 1.5))))
+      standing.set(slot, { place: place.clone(), box })
     }
     if (pose.print && cast.card !== null) lay(slot, actor, cast.card, pose.empty)
   }
 
-  function lay(slot: number, actor: Actor, { surface, gone, width, height }: Card, empty: number) {
+  function lay(slot: number, actor: Actor, { surface, width, height }: Card, empty: number) {
     let print = cards.get(slot)
     if (print === undefined) {
       print = new Mesh(new BoxGeometry(1, 1, 0.012))
+      const corners = print.geometry.getAttribute("position").count
+      print.geometry.setAttribute("gone", new BufferAttribute(new Float32Array(corners), 1))
       print.castShadow = true
       print.receiveShadow = true
-      print.quaternion.copy(flat)
       cards.set(slot, print)
       scene.add(print)
     }
     print.visible = true
     print.material = [edge, edge, edge, edge, surface, edge]
-    gone.value = empty
+    const gone = print.geometry.getAttribute("gone") as BufferAttribute
+    if (gone.getX(0) !== Math.fround(empty)) {
+      gone.array.fill(empty)
+      gone.needsUpdate = true
+    }
     print.scale.set(width * actor.size, height * actor.size, actor.size)
+    print.quaternion.copy(flat)
+    if (actor.form === "world") print.quaternion.premultiply(yaw.setFromAxisAngle(up, actor.turn * radians))
     print.position.set(actor.x, actor.y + 0.004, actor.z ?? 0)
   }
 
@@ -162,6 +186,7 @@ export function openSet() {
     }
     for (const crowd of crowds.values()) crowd.begin()
     for (const print of cards.values()) print.visible = false
+    standing.clear()
     wide = 2.6
     shot.actors.forEach((actor, slot) => {
       const cast = castFor(actor)
@@ -170,8 +195,8 @@ export function openSet() {
     for (const crowd of crowds.values()) crowd.end(moment)
   }
 
-  function hangGround({ actors: [lead], camera: { from, to }, light, floor, ground: colour }: Shot, up: boolean) {
-    ground.visible = floor
+  function hangGround({ actors: [lead], camera: { from, to }, light, floor, ground: colour }: Shot, wall: boolean) {
+    ground.visible = floor && !opensOnto(lead)
     ground.material.color.set(colour).multiplyScalar(0.12)
     ground.material.opacity = mix(0.5, 0.72, light.hard)
     const az = ((from.az + to.az) / 2) * radians
@@ -186,8 +211,8 @@ export function openSet() {
             : how === "sphere" || how === "spiral"
               ? 3.4
               : 0.62
-    ground.rotation.set(up ? 0 : -Math.PI / 2, up ? az : 0, 0)
-    ground.position.set(up ? -Math.sin(az) * off : 0, 0, up ? -Math.cos(az) * off : 0)
+    ground.rotation.set(wall ? 0 : -Math.PI / 2, wall ? az : 0, 0)
+    ground.position.set(wall ? -Math.sin(az) * off : 0, 0, wall ? -Math.cos(az) * off : 0)
   }
 
   function stageFor(film: Staged, shot: Shot, castFor: CastFor, { width, height }: Size): Stage {
@@ -227,18 +252,22 @@ export function openSet() {
     return shot.actors.map((_, slot) => {
       const low = new Vector2(Infinity, Infinity)
       const top = new Vector2(-Infinity, -Infinity)
+      const hold = ({ min, max }: Box3, at: Matrix4) => {
+        for (let side = 0; side < 8; side++) {
+          corner.set(side & 1 ? max.x : min.x, side & 2 ? max.y : min.y, side & 4 ? max.z : min.z)
+          corner.applyMatrix4(at).project(camera)
+          if (corner.z > 1) continue
+          low.min(new Vector2(corner.x, corner.y))
+          top.max(new Vector2(corner.x, corner.y))
+        }
+      }
+      const land = standing.get(slot)
+      if (land !== undefined) hold(land.box, land.place)
       for (const { mesh, slot: owner, cast } of crowds.values()) {
-        if (owner !== slot || !mesh.visible || mesh.material === cast.flesh?.skin) continue
+        if (land !== undefined || owner !== slot || !mesh.visible || mesh.material === cast.flesh?.skin) continue
         for (let index = 0; index < mesh.count; index += Math.max(1, Math.floor(mesh.count / 120))) {
           mesh.getMatrixAt(index, place)
-          for (let at = 0; at < 8; at++) {
-            const { min, max } = cast.box
-            corner.set(at & 1 ? max.x : min.x, at & 2 ? max.y : min.y, at & 4 ? max.z : min.z)
-            corner.applyMatrix4(place).project(camera)
-            if (corner.z > 1) continue
-            low.min(new Vector2(corner.x, corner.y))
-            top.max(new Vector2(corner.x, corner.y))
-          }
+          hold(cast.box, place)
         }
       }
       if (top.x < low.x) return null
@@ -247,13 +276,28 @@ export function openSet() {
   }
 
   function pick(camera: PerspectiveCamera, x: number, y: number): Hit | null {
-    const ray = new Raycaster()
-    ray.setFromCamera(new Vector2(x * 2 - 1, 1 - y * 2), camera)
-    const shown = [...crowds.values()].filter(({ mesh, cast }) => mesh.visible && mesh.material !== cast.flesh?.skin)
-    const [hit] = ray.intersectObjects(shown.map(({ mesh }) => mesh))
+    const caster = new Raycaster()
+    caster.setFromCamera(new Vector2(x * 2 - 1, 1 - y * 2), camera)
+    const shown = [...crowds.values()].filter(
+      ({ mesh, slot, cast }) => mesh.visible && mesh.material !== cast.flesh?.skin && !standing.has(slot),
+    )
+    const [hit] = caster.intersectObjects(shown.map(({ mesh }) => mesh))
     const owner = shown.find(({ mesh }) => mesh === hit?.object)
-    return owner === undefined ? null : { slot: owner.slot, index: hit?.instanceId ?? 0 }
+    let found: Hit | null = owner === undefined ? null : { slot: owner.slot, index: hit?.instanceId ?? 0 }
+    let nearest = hit?.distance ?? Infinity
+    for (const [slot, { place: at, box }] of standing) {
+      const met = caster.ray.clone().applyMatrix4(at.clone().invert()).intersectBox(box, corner)
+      const far = met === null ? Infinity : met.applyMatrix4(at).distanceTo(caster.ray.origin)
+      if (far >= nearest) continue
+      nearest = far
+      found = { slot, index: 0 }
+    }
+    return found
   }
 
-  return { stageFor, boxes, pick }
+  function forget(cast: Cast) {
+    for (const [key, crowd] of crowds) if (crowd.cast.skin === cast.skin) drop(key, crowd)
+  }
+
+  return { stageFor, boxes, pick, forget }
 }

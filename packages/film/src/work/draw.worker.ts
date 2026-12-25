@@ -50,7 +50,7 @@ async function media(id: string): Promise<Blob> {
 }
 
 const set = openSet()
-const ready = castsOf(media, shownStill)
+const ready = castsOf(media, shownStill, set.forget)
 const opened = later<undefined>()
 
 let live: LiveAsk | null = null
@@ -72,15 +72,16 @@ const exportWaits = () => awaited && (jobs.length > 0 || wanted.has(running))
 const unpolished = () => rough !== null && !exportWaits()
 const hurried = () => live !== null || stills.length > 0 || looks.length > 0 || unpolished()
 
-async function stageOf(scene: Scene, shot: Shot, size: Size, detail = roughly) {
-  return set.stageFor(scene, shot, await castFor(scene, shot, detail), size)
+async function stageOf(scene: Scene, shot: Shot, frame: number, size: Size, detail = roughly) {
+  return set.stageFor(scene, shot, await castFor(scene, shot, frame, detail), size)
 }
 
-async function castFor(scene: Scene, shot: Shot, detail: Detail): Promise<Ready["castFor"]> {
+async function castFor(scene: Scene, shot: Shot, frame: number, detail: Detail): Promise<Ready["castFor"]> {
   await opened.promise
-  const { castFor: found, missing } = await ready(scene, shot, detail)
+  const { castFor: found, play, missing } = await ready(scene, shot, detail)
   if (detail.whole && missing.length > 0) throw new Error(missing.join(", "))
   for (const reason of missing) say({ kind: "failed", key: null, reason })
+  await play(frame)
   return found
 }
 
@@ -90,13 +91,15 @@ async function shownStill(scene: Scene, id: string, beat: number, detail: Detail
   const shot = scene.shown.find((each) => each.id === id)
   if (shot === undefined) throw new Error("this shot is gone")
   await opened.promise
-  const { castFor: found, missing } = await ready(scene, shot, detail)
+  const { castFor: found, play, missing } = await ready(scene, shot, detail)
   if (missing.length > 0) throw new Error(missing.join(", "))
   const { short, passes } = detail
   const [width, height] = sizeOf(scene.shape, short)
+  const frame = Math.floor(framesIn(scene, Math.min(beat, shot.beats)) + 1e-6)
   const drawn = inTurn.then(async () => {
+    await play(frame)
     const stage = set.stageFor(scene, shot, found, { width, height })
-    show.start("shown", stage, Math.floor(framesIn(scene, Math.min(beat, shot.beats)) + 1e-6), { width, height })
+    show.start("shown", stage, frame, { width, height })
     while (show.passesDone() < passes) {
       show.more(leastPasses)
       await pause.untilDrawn()
@@ -138,7 +141,7 @@ async function sharpen(ask: LiveAsk, seen = 0) {
       if (!hurried()) continue
       await show.aside(async () => {
         await errands()
-        return stageOf(scene, shot, size)
+        return stageOf(scene, shot, ask.frame, size)
       })
     }
     if (show.passesDone() > seen) tellLive(shown)
@@ -146,14 +149,14 @@ async function sharpen(ask: LiveAsk, seen = 0) {
 }
 
 async function polish({ ask, seen }: Rough) {
-  show.start("live", await stageOf(ask.scene, ask.shot, ask.size), ask.frame, ask.size)
+  show.start("live", await stageOf(ask.scene, ask.shot, ask.frame, ask.size), ask.frame, ask.size)
   await sharpen(ask, seen)
 }
 
 async function drawLive(ask: LiveAsk, time: Pick<Performance, "now"> = performance) {
   const { scene, shot, frame, shown, size, budget, rests } = ask
   const scale = scaleFor(budget)
-  const stage = await stageOf(scene, shot, size)
+  const stage = await stageOf(scene, shot, frame, size)
   const began = time.now()
   show.start("live", stage, frame, scaled(size, scale))
   const passes = Math.min(8, Math.max(leastPasses, Math.floor(budget / (pace.get(scale) ?? budget))))
@@ -168,7 +171,7 @@ async function drawLive(ask: LiveAsk, time: Pick<Performance, "now"> = performan
 }
 
 async function drawStill({ scene, id, shot, frame, size, passes }: StillAsk) {
-  const stage = await stageOf(scene, shot, size, closeOf(size, passes))
+  const stage = await stageOf(scene, shot, frame, size, closeOf(size, passes))
   show.start("still", stage, frame, size)
   show.more(passes)
   show.end(null)
@@ -179,7 +182,7 @@ async function drawStill({ scene, id, shot, frame, size, passes }: StillAsk) {
 
 async function find({ scene, id, shot, frame, x, y }: LookAsk) {
   const [width, height] = sizeOf(scene.shape, 360)
-  const stage = await stageOf(scene, shot, { width, height })
+  const stage = await stageOf(scene, shot, frame, { width, height })
   stage.pose(frame + 0.5, { when: "alone" })
   const camera = show.still(stage, frame, { width, height })
   say({ kind: "looked", id, seen: { boxes: set.boxes(shot, camera), hit: set.pick(camera, x, y) } })
@@ -238,7 +241,7 @@ async function drawFrame(
   made: NonNullable<typeof film>,
 ): Promise<boolean> {
   const { quality, check, yuv } = made
-  show.start("film", await stageOf(scene, shot, quality, fullOf(quality)), frame, quality)
+  show.start("film", await stageOf(scene, shot, frame, quality, fullOf(quality)), frame, quality)
   while (show.passesDone() < quality.passes) {
     show.more(Math.min(2, quality.passes - show.passesDone()))
     await pause.untilDrawn()
@@ -246,7 +249,7 @@ async function drawFrame(
     if (hurried())
       await show.aside(async () => {
         await hurry()
-        return stageOf(scene, shot, quality, fullOf(quality))
+        return stageOf(scene, shot, frame, quality, fullOf(quality))
       })
     const done = show.passesDone()
     if (done < 4 || done === quality.passes || !Number.isInteger(Math.log2(done))) continue
