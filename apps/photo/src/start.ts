@@ -7,8 +7,8 @@ import { photoServer } from "./photo-server.ts"
 import { PhotoWorker } from "./photo-worker.ts"
 
 const idleMs = 60_000
-const jobMs = 85_000
-const mostThreads = 8
+const jobMs = 170_000
+const mostThreads = 4
 
 const named = JSON.parse(readFileSync(new URL("../models.json", import.meta.url), "utf8")) as readonly {
   file: string

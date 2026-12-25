@@ -1,3 +1,5 @@
+import { setTimeout } from "node:timers/promises"
+
 import type { PhotoRecipe } from "@airdesign/catalog"
 import { mediaTypeOf } from "@airdesign/doom"
 
@@ -10,11 +12,36 @@ export type PhotoService = {
   readonly erase: (upright: Uint8Array, mask: Uint8Array) => Promise<Served>
 }
 
-const answerMs = 90_000
+const answerMs = 180_000
+const wakeMs = 20_000
+const knockMs = 500
 const answerBytes = 100_000_000
 
 const refusalOf = (status: number) =>
   status === 413 ? "size" : status === 422 ? "subject" : status === 429 || status === 503 ? "busy" : "service"
+
+const asleepCodes = new Set(["ECONNREFUSED", "ECONNRESET", "EHOSTUNREACH", "ENETUNREACH", "ENOTFOUND", "EAI_AGAIN"])
+
+function asleep(error: unknown): boolean {
+  const cause = error instanceof Error ? error.cause : undefined
+  const causes = cause instanceof AggregateError ? cause.errors : [cause]
+  return causes.some((one: unknown) => {
+    const code = one instanceof Error && "code" in one ? String(one.code) : ""
+    return asleepCodes.has(code) || code.startsWith("UND_ERR_CONNECT") || code === "UND_ERR_SOCKET"
+  })
+}
+
+async function woken(ask: () => Promise<Response>, ms: number): Promise<Response> {
+  const until = Date.now() + ms
+  for (;;) {
+    try {
+      return await ask()
+    } catch (error) {
+      if (!asleep(error) || Date.now() + knockMs > until) throw error
+      await setTimeout(knockMs)
+    }
+  }
+}
 
 async function bytesOf(response: Response): Promise<Uint8Array | undefined> {
   const pieces: Uint8Array[] = []
@@ -29,20 +56,25 @@ async function bytesOf(response: Response): Promise<Uint8Array | undefined> {
 
 export function photoService(
   { url, secret }: { readonly url: string; readonly secret: string },
-  ms = answerMs,
+  { answer = answerMs, wake = wakeMs }: { readonly answer?: number; readonly wake?: number } = {},
 ): PhotoService {
   const asked = async (
     path: string,
     init: { readonly body: Blob | FormData; readonly type?: string },
   ): Promise<Served> => {
     try {
-      const response = await fetch(new URL(path, url.endsWith("/") ? url : `${url}/`), {
-        method: "POST",
-        headers: { "x-photo-secret": secret, ...(init.type === undefined ? {} : { "content-type": init.type }) },
-        body: init.body,
-        redirect: "error",
-        signal: AbortSignal.timeout(ms),
-      })
+      const signal = AbortSignal.timeout(answer)
+      const response = await woken(
+        () =>
+          fetch(new URL(path, url.endsWith("/") ? url : `${url}/`), {
+            method: "POST",
+            headers: { "x-photo-secret": secret, ...(init.type === undefined ? {} : { "content-type": init.type }) },
+            body: init.body,
+            redirect: "error",
+            signal,
+          }),
+        wake,
+      )
       if (!response.ok) {
         await response.body?.cancel()
         return { ok: false, refusal: refusalOf(response.status) }

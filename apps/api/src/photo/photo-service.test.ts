@@ -37,7 +37,7 @@ async function standIn(answer: (res: ServerResponse, req: IncomingMessage) => vo
     server.close()
   })
   const url = `http://127.0.0.1:${String((server.address() as AddressInfo).port)}`
-  return { heard, service: photoService({ url, secret: "stand-in" }, ms) }
+  return { heard, service: photoService({ url, secret: "stand-in" }, { answer: ms }) }
 }
 
 const pictured = (res: ServerResponse) => void res.writeHead(200, { "content-type": "image/png" }).end(picture)
@@ -101,7 +101,25 @@ describe("photoService", () => {
     expect(await silent.service.cutOut(jpeg, {})).toEqual({ ok: false, refusal: "service" })
     const stalled = await standIn((res) => void res.writeHead(200).write(picture), 150)
     expect(await stalled.service.cutOut(jpeg, {})).toEqual({ ok: false, refusal: "service" })
-    const gone = photoService({ url: "http://127.0.0.1:1", secret: "stand-in" }, 500)
+    const gone = photoService({ url: "http://127.0.0.1:1", secret: "stand-in" }, { wake: 0 })
     expect(await gone.cutOut(jpeg, {})).toEqual({ ok: false, refusal: "service" })
+  })
+  it("waits for a service that was asleep to wake, and then sends the picture once", async () => {
+    const port = await new Promise<number>((resolve) => {
+      const server = createServer().listen(0, "127.0.0.1", () => {
+        const { port } = server.address() as AddressInfo
+        server.close(() => resolve(port))
+      })
+    })
+    let heard = 0
+    const server = createServer((_, res) => {
+      heard += 1
+      pictured(res)
+    })
+    closers.push(() => void server.close())
+    const asked = photoService({ url: `http://127.0.0.1:${String(port)}`, secret: "stand-in" }).cutOut(jpeg, {})
+    setTimeout(() => server.listen(port, "127.0.0.1"), 700)
+    expect(await asked).toEqual({ ok: true, bytes: picture })
+    expect(heard).toBe(1)
   })
 })
