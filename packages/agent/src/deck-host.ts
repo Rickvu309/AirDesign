@@ -120,7 +120,19 @@ export type UploadLink =
   | { readonly ok: true; readonly url: string; readonly expires: string }
   | { readonly ok: false; readonly refusal: "owner" | "server" }
 
-export const photoSources = ["stock", "world", "art", "drawing", "icon", "space", "texture"] as const
+export const photoSources = [
+  "stock",
+  "world",
+  "art",
+  "drawing",
+  "icon",
+  "3d",
+  "illustration",
+  "shape",
+  "pattern",
+  "texture",
+  "space",
+] as const
 export type PhotoSource = (typeof photoSources)[number]
 
 export const iconStyles = [
@@ -143,6 +155,7 @@ export type PhotoAsk = {
   readonly from?: PhotoSource | undefined
   readonly page?: string | undefined
   readonly style?: (typeof iconStyles)[number] | undefined
+  readonly colors?: readonly string[] | undefined
   readonly orientation: "landscape" | "portrait" | "square" | undefined
   readonly count: number
 }

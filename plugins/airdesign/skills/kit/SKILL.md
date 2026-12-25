@@ -49,6 +49,6 @@ Swap each slot, a text layer, with `replace({ target, kind: "picture", fill: { i
 
 ## Photos and other pictures
 
-`photos({ query, from?, style?, orientation?, count? })` finds pictures a person may publish, and shows them on one numbered sheet: stock photos, real places and things, museum art, maps and drawings, colour icons, NASA pictures and textures. Read `pictures` before your first search: it says which `from` to name, what to type and where each `credit` goes.
+`photos({ query, from?, style?, colors?, orientation?, count? })` finds pictures and design material a person may publish, and shows them on one numbered sheet: stock photos, real places and things, museum art, maps, colour icons, 3D objects, illustrations, shapes, arrows and frames, patterns, textures and NASA pictures. Read `pictures` before your first search: it says which `from` to name, what to type and where each `credit` goes.
 
 To straighten, light, cut out or clean up a photo, or to make several match, read `photo`.

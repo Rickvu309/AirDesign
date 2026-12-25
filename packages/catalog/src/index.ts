@@ -60,6 +60,7 @@ export { readDeckName } from "./deck-name.js"
 export { exportBaseName, exportFormats, isExportFormat, pngName, pngSize, type ExportFormat } from "./export-file.js"
 
 export { iconNames } from "./icon-names.js"
+export { designAddress, designImage } from "./design-image.js"
 export { dataImage, imageUploadPath, imageUploadUrl, webImage } from "./image-address.js"
 export {
   brandImage,

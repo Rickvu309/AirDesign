@@ -160,7 +160,11 @@ describe("photos() finds stock photos that carry their photographer's credit", (
     ['photos({ query: "oak", orientation: "wide" })', "orientation", "Name landscape, portrait, square"],
     ['photos({ query: "oak", count: 13 })', "count", "from 1 to 12"],
     ['photos({ query: "oak", count: 1.5 })', "count", "from 1 to 12"],
-    ['photos({ query: "oak", size: "large" })', "size", "Its fields: query, from, page, style, orientation, count."],
+    [
+      'photos({ query: "oak", size: "large" })',
+      "size",
+      "Its fields: query, from, page, style, colors, orientation, count.",
+    ],
     ['photos({ query: "oak", from: "icon", style: "neon" })', "style", "name clay, 3d"],
     ['photos({ query: "oak", from: "art", style: "clay" })', "style", "only"],
     ['photos({ query: "oak", from: "flickr" })', "from", "museums"],

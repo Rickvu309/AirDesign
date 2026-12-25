@@ -1,7 +1,15 @@
 import type { NamedImage } from "@airdesign/agent"
-import { brandImage, type DeckId, type person, readStoredPicture, type StoredPicture } from "@airdesign/catalog"
+import {
+  brandImage,
+  type DeckId,
+  designImage,
+  type person,
+  readStoredPicture,
+  type StoredPicture,
+} from "@airdesign/catalog"
 import type * as doom from "@airdesign/doom"
 
+import { designBytes } from "../design-set/design-set.js"
 import { dataImageBytes } from "../platform/data-image.js"
 import { fetchImage, readImage, type FetchWatch } from "../platform/image-fetch.js"
 import { shownLogoAddress } from "../platform/logo-dev.js"
@@ -53,6 +61,10 @@ async function fetchedImage(
 ): Promise<Fetched | Unfetched | Unasked> {
   const data = dataImageBytes(name)
   if (data !== null) return readImage(data, email)
+  if (designImage(name) !== undefined) {
+    const design = await designBytes(name, "whole", images.net)
+    return design.ok ? readImage(design.bytes, email) : { refusal: design.refusal }
+  }
   const brand = brandImage(name)
   if (brand === undefined) {
     const address = imageAddress(name)

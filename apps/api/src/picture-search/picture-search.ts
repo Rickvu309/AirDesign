@@ -1,10 +1,13 @@
 import type { DeckHost, PhotoSource } from "@airdesign/agent"
+import { designImage } from "@airdesign/catalog"
 import { mediaTypeOf } from "@airdesign/doom"
 
+import { designBytes } from "../design-set/design-set.js"
 import { fetchBytes, type FetchWatch } from "../platform/image-fetch.js"
 import type { PinnedNet } from "../platform/pinned-net.js"
 import { imageAddress } from "../platform/web-address.js"
 import { artPictures, clevelandHost } from "./art.js"
+import { designPictures } from "./design.js"
 import { libraryHost, libraryPhotos } from "./library.js"
 import { iconHost, iconPictures } from "./icon.js"
 import { metHosts } from "./met.js"
@@ -67,10 +70,18 @@ export function openSources(pexelsKey: string | undefined, now: () => number): S
     art: artPictures(),
     space: spacePhotos(),
     texture: texturePictures(now),
+    "3d": designPictures("3d"),
+    illustration: designPictures("illustration"),
+    shape: designPictures("shape"),
+    pattern: designPictures("pattern"),
   }
 }
 
 async function previewOf(net: PinnedNet, address: string): Promise<string | undefined> {
+  if (designImage(address) !== undefined) {
+    const design = await designBytes(address, "sample", net)
+    return design.ok ? Buffer.from(design.bytes).toString("base64") : undefined
+  }
   const url = imageAddress(address)
   if (url === null) return undefined
   const got = await fetchBytes(url, net, { wait: previewWait, cap: previewCap })
@@ -95,7 +106,7 @@ export function pictureSearch(sources: Sources, net: PinnedNet = pictureNet): Pi
   const from = async (name: PhotoSource, ask: PhotoAsk, enough?: AbortSignal): Promise<PictureFound> => {
     const source = sources[name]
     if (source === undefined) return { ok: false, refusal: "setup" }
-    const key = JSON.stringify([name, ask.query.toLowerCase(), ask.orientation, ask.style, ask.count])
+    const key = JSON.stringify([name, ask.query.toLowerCase(), ask.orientation, ask.style, ask.colors, ask.count])
     const before = kept.get(key)
     if (before?.old.aborted === false) return { ok: true, from: name, photos: before.photos }
     const late = AbortSignal.timeout(sourceWait)
