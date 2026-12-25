@@ -180,6 +180,7 @@ export function gradesOf(
       : share > 0
         ? partly(autoLight(small).grade, share)
         : untouched
-  const grades = [first, typeof light === "object" ? byHand(light) : untouched]
-  return grades.filter((grade) => grade !== untouched)
+  const { auto: _auto, ...hand } = typeof light === "object" ? light : {}
+  const byHandAsked = Object.values(hand).some((value) => value !== 0)
+  return [first, byHandAsked ? byHand(hand) : untouched].filter((grade) => grade !== untouched)
 }

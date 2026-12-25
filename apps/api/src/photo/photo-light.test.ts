@@ -92,6 +92,14 @@ describe("a part of the automatic light", () => {
     }
   })
 
+  test("leaves a photo that needs none alone", () => {
+    const data = new Uint8Array(256 * 4 * 4)
+    for (let at = 0; at < data.length; at += 4) data.set([at / 16, at / 16, at / 16, 255], at)
+    const plain = { data, width: 4, height: 256 }
+    expect(gradesOf({ light: "auto" }, plain, undefined)).toEqual([])
+    expect(gradesOf({ light: { auto: 40 } }, plain, undefined)).toEqual([])
+  })
+
   test("comes before the sliders set by hand", async () => {
     const small = await scene("haze")
     expect(gradesOf({ light: { auto: 100, exposure: 20 } }, small, undefined)).toEqual([

@@ -188,6 +188,7 @@ function mediaAnswer(raw: unknown): raw is Signed & { readonly bytes: number; re
 
 function photoAnswer(raw: unknown): raw is {
   readonly asset: StoredPicture
+  readonly recipe: PhotoRecipe
   readonly width: number
   readonly height: number
   readonly alpha: boolean
@@ -195,6 +196,7 @@ function photoAnswer(raw: unknown): raw is {
   return (
     recordAnswer(raw) &&
     readStoredPicture(raw.asset) !== undefined &&
+    readPhotoRecipe(raw.recipe).ok &&
     wholeAnswer(raw.width) &&
     wholeAnswer(raw.height) &&
     typeof raw.alpha === "boolean"

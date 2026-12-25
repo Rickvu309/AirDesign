@@ -1,5 +1,6 @@
 import { extname } from "node:path"
 import type { DeckId, PhotoRecipe, StoredPicture } from "@airdesign/catalog"
+import { sameValue } from "@airdesign/doom"
 
 import { keepPhotoEdit, openPhoto } from "../doom/media-edit.js"
 import { heldBytes, keepMedia, storedPixelSize } from "../doom/media.js"
@@ -31,6 +32,7 @@ export type PhotoRefused = { readonly ok: false; readonly refusal: keyof typeof 
 type Baked = {
   readonly ok: true
   readonly asset: StoredPicture
+  readonly recipe: PhotoRecipe
   readonly width: number
   readonly height: number
   readonly alpha: boolean
@@ -50,6 +52,9 @@ const childFile = new URL(`./photo-child${extname(new URL(import.meta.url).pathn
 const limits = { ...pictureLimits, readMs: 30_000, memoryMb: 1_200, total: 8, ceiling: 16 }
 
 export const photoBudget = new DrawingBudget({})
+
+const partsOnly = (recipe: PhotoRecipe, held: PhotoRecipe): boolean =>
+  (Object.keys(recipe) as (keyof PhotoRecipe)[]).every((part) => sameValue(recipe[part], held[part]))
 
 const refused = (refusal: PhotoRefused["refusal"]): PhotoRefused => ({ ok: false, refusal })
 
@@ -133,12 +138,12 @@ export class PhotoBench {
     const { deck, recipe } = asked
     const opened = await openPhoto(db, { ...asked, email }, store, recipe.look?.like)
     if (!opened.ok) return opened
-    const { original, bytes, like } = opened
+    const { original, bytes, like, held } = opened
     const untouched = async (): Promise<Baked | PhotoRefused> => {
       const size = await storedPixelSize(db, deck, original, store)
       if (size === undefined || size === null) return refused("missing")
       const { width, height, alpha } = size
-      return { ok: true, asset: original, width, height, alpha, fresh: false, same: true }
+      return { ok: true, asset: original, recipe: {}, width, height, alpha, fresh: false, same: true }
     }
     if (Object.keys(recipe).length === 0) return untouched()
     const wait = late(ms)
@@ -162,9 +167,10 @@ export class PhotoBench {
     const kept = await keepMedia(db, deck, made.bytes, email, store, stores)
     if (!kept.ok) return keptRefusal(kept.refusal)
     if (kept.sha256 === original) return untouched()
-    await keepPhotoEdit(db, deck, kept.sha256, { original, recipe })
     const { width, height, alpha } = made
-    return { ok: true, asset: kept.sha256, width, height, alpha, fresh: kept.fresh, same: false }
+    const listed = kept.sha256 === asked.sha256 && !partsOnly(recipe, held) ? held : recipe
+    if (listed === recipe) await keepPhotoEdit(db, deck, kept.sha256, { original, recipe })
+    return { ok: true, asset: kept.sha256, recipe: listed, width, height, alpha, fresh: kept.fresh, same: false }
   }
 
   async shadow(

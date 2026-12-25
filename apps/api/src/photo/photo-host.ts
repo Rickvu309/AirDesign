@@ -45,8 +45,8 @@ export function photoRoute<Visit>(
     const { bench, photo } = at(visit, email)
     const baked = await bench.bake(photo, { deck, sha256, recipe }, tabWait)
     if (!baked.ok) return wire[baked.refusal] ?? { ok: false, refusal: baked.refusal }
-    const { asset, width, height, alpha } = baked
-    return { ok: true, asset, width, height, alpha }
+    const { asset, recipe: kept, width, height, alpha } = baked
+    return { ok: true, asset, recipe: kept, width, height, alpha }
   })
 }
 

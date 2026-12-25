@@ -183,6 +183,28 @@ describe("the route a tab edits a photo with", () => {
     expect(back.asset).toBe(original)
   }, 60_000)
 
+  it("lists no edit that changed nothing, and takes one off when the picture stays the same", async () => {
+    const { owner, deck, original, run, id } = await opened()
+    const ask = (sha256: string, recipe: object) => stack.post(deckRoutes.photo.path, { deck, sha256, recipe }, owner)
+    const read = async (sha256: string) =>
+      (await stack.post(deckRoutes.photoRecipe.path, { deck, sha256 }, owner)).recipe
+    const turned = await ask(original, { straighten: 2 })
+    expect(turned.recipe).toEqual({ straighten: 2 })
+    const faint = { exposure: 0.01 }
+    const lit = await ask(turned.asset, { straighten: 2, light: faint })
+    expect(lit).toMatchObject({ asset: turned.asset, recipe: { straighten: 2 } })
+    expect(await read(turned.asset)).toEqual({ straighten: 2 })
+    await run(`photo({ target: "${id}", straighten: 2 })`)
+    const told = await run(`photo({ target: "${id}", light: { exposure: 0.01 } })`)
+    expect(told.result).toMatchObject({ photo: { straighten: 2 }, note: expect.stringContaining("Nothing to change") })
+
+    const both = await ask(original, { straighten: 3, light: faint })
+    expect(await read(both.asset)).toEqual({ straighten: 3, light: faint })
+    const less = await ask(both.asset, { straighten: 3 })
+    expect(less).toMatchObject({ asset: both.asset, recipe: { straighten: 3 } })
+    expect(await read(both.asset)).toEqual({ straighten: 3 })
+  }, 60_000)
+
   it("answers an editor, and refuses a viewer and a stranger", async () => {
     const { owner, deck, original } = await opened()
     const [editor, viewer, stranger] = [
