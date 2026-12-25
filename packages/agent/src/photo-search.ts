@@ -11,7 +11,7 @@ const longestQuery = 100
 
 const holds: Readonly<Record<PhotoSource, string>> = {
   stock: "stock photos of people, food, rooms and work",
-  world: "photos of real, named places, people, things and events",
+  world: "photos of real, named places, people, things and events, and famous paintings by name",
   art: "paintings, prints, patterns and objects from museums",
   drawing: "maps, flags, diagrams and signs",
   icon: "colour icons in one drawn style",

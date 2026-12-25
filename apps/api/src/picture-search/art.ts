@@ -11,6 +11,7 @@ import {
   type PictureAsk,
   type PicturesFound,
   type PictureSource,
+  searchAgent,
   searchNet,
   shaped,
   side,
@@ -98,7 +99,9 @@ async function chicago(net: PinnedNet, { query }: PictureAsk, over?: AbortSignal
     fields: "id,title,artist_title,date_display,image_id,artwork_type_title,thumbnail,is_public_domain,colorfulness",
     limit: asked,
   })
-  const answer = await askJson(net, `https://api.artic.edu/api/v1/artworks/search?${search}`, over)
+  const answer = await askJson(net, `https://api.artic.edu/api/v1/artworks/search?${search}`, over, {
+    "AIC-User-Agent": searchAgent,
+  })
   if (!answer.ok) return answer
   const words = query.toLowerCase().split(/\s+/)
   const works = listOf(field(answer.json, "data")).flatMap((raw) => fromChicago(raw, words) ?? [])
