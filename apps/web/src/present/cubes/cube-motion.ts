@@ -43,7 +43,7 @@ const [gravity, bounce, drag] = [46, 0.42, 0.7]
 const step = 1 / 120
 const channels = 255
 
-const noise = (seed: number) => {
+export const noise = (seed: number) => {
   const value = Math.sin(seed * 12.9898) * 43758.5453
   return value - Math.floor(value)
 }

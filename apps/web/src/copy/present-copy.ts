@@ -5,6 +5,8 @@ export const presentCopy = {
   presenter: "Presenter view",
   audience: "Audience view",
   stop: "Stop presenting",
+  soundOn: "Turn sound on",
+  soundOff: "Turn sound off",
   end: "End of the deck",
   endHint: "Click or press Esc to leave",
   restartHint: "Click to start again from the first slide",

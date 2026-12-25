@@ -6,5 +6,5 @@ dependencies:
 enforce_folder_privacy: true
 public:
   - present-cubes.ts
-max_public_names: 2
-max_lines: 1120
+max_public_names: 3
+max_lines: 1340

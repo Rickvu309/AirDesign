@@ -13,6 +13,7 @@ import {
   struck,
 } from "@/present/cubes/cube-motion"
 import { type CubePainter, cubePainter } from "@/present/cubes/cube-paint"
+import { type CubeSound, cubeSound } from "@/present/cubes/cube-sound"
 import type { Placed, Vec } from "@/present/cubes/cube-space"
 
 export type Arrival = { readonly scene: Scene | undefined; readonly frame: CubeFrame; readonly layer: HTMLElement }
@@ -38,6 +39,7 @@ export class CubeShow {
   #way: Way = 1
   #left: Shot = held
   #cut = false
+  #sound: CubeSound | null = null
   readonly #hidden = new Map<HTMLElement, () => void>()
   readonly #quiet = new Map<HTMLElement, () => void>()
   #frame = 0
@@ -79,10 +81,12 @@ export class CubeShow {
       if (next === null || scene === undefined) {
         this.#act = "drop"
         this.#on = { ...old!, swarm: dropping(from!) }
+        this.#sound?.play(this.#act, this.#on.swarm)
         return
       }
       this.#act = from === null ? "build" : "fly"
       this.#on = { ...next, swarm: from === null ? building(scene) : flying(from, scene) }
+      this.#sound?.play(this.#act, this.#on.swarm)
     }
     this.#waiting = { layer: next?.layer ?? this.#host, go }
     this.#run()
@@ -100,6 +104,7 @@ export class CubeShow {
     this.#left = this.#shot(this.#on.swarm)
     this.#act = "burst"
     burst(this.#on.swarm, from)
+    this.#sound?.play(this.#act, this.#on.swarm)
     this.#run()
   }
 
@@ -137,7 +142,14 @@ export class CubeShow {
     this.release(still, swinging.keyRest)
   }
 
+  listen(on: boolean) {
+    if (on === (this.#sound !== null)) return
+    this.#sound?.end()
+    this.#sound = on ? (cubeSound() ?? null) : null
+  }
+
   end() {
+    this.listen(false)
     cancelAnimationFrame(this.#frame)
     this.#restore()
     this.#painter.end()
@@ -183,6 +195,7 @@ export class CubeShow {
   }
 
   #settle() {
+    if (this.#act !== "still") this.#sound?.hush()
     this.#act = "still"
     this.#left = held
     this.#host.dataset.cubesLive = this.#act
