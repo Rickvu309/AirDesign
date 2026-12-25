@@ -34,6 +34,7 @@ export function wavSeconds(bytes: Uint8Array): Length {
 }
 
 const pageHead = 27
+const startOf = { opus: "OpusHead", vorbis: "\u0001vorbis\0" } as const
 
 export function oggSeconds(bytes: Uint8Array): Length {
   const view = viewOf(bytes)
@@ -50,10 +51,10 @@ export function oggSeconds(bytes: Uint8Array): Length {
     const own = view.getUint32(at + 14, true)
     if (rate === undefined) {
       stream = own
-      if (end - from >= 19 && fourcc(bytes, from) === "Opus" && fourcc(bytes, from + 4) === "Head") {
+      if (end - from >= 19 && fourcc(bytes, from) + fourcc(bytes, from + 4) === startOf.opus) {
         rate = 48_000
         skipped = view.getUint16(from + 10, true)
-      } else if (end - from >= 30 && fourcc(bytes, from) === "\u0001vor" && fourcc(bytes, from + 3) === "rbis")
+      } else if (end - from >= 30 && fourcc(bytes, from) + fourcc(bytes, from + 4) === startOf.vorbis)
         rate = view.getUint32(from + 12, true)
       else return "codec"
       if (rate < samplesPerSecond.least || rate > samplesPerSecond.most) return "type"
@@ -93,11 +94,11 @@ function pastTag(bytes: Uint8Array): number {
 }
 
 const framesInRow = 3
-const lostShare = 0.1
+const lostPart = 0.1
 
 export function mp3Seconds(bytes: Uint8Array): Length {
   const start = pastTag(bytes)
-  const most = (bytes.length - start) * lostShare
+  const most = (bytes.length - start) * lostPart
   let lost = 0
   let seconds = 0
   let row = 0

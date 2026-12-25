@@ -4,6 +4,8 @@ export const routePaths = [
   "/decks/media",
   "/decks/media/upload",
   "/decks/media/view",
+  "/decks/film/upload",
+  "/decks/film/keep",
   "/decks/photo",
   "/decks/photo/recipe",
   "/decks/star",
