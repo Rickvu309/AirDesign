@@ -178,6 +178,8 @@ export function checkFilm(film: Film) {
 
 const ratios = { "16:9": [16, 9], "1:1": [1, 1], "9:16": [9, 16] } as const
 
+export const ratioOf = (shape: Film["shape"]): number => ratios[shape][0] / ratios[shape][1]
+
 export function sizeOf(shape: Film["shape"], short: number): readonly [number, number] {
   const [across, down] = ratios[shape]
   const unit = short / Math.min(across, down)

@@ -1,6 +1,7 @@
 import { Box3, type BufferGeometry, Vector3 } from "three"
 import type { Material } from "../film.js"
 import type { Act } from "../leap/act.js"
+import type { RoundPhoto } from "../round/round.js"
 import { cells, distanceInside, maskOf, outlineOf, softened } from "./distance.js"
 import { bledOver, pictureOf, pixelsOf, type Screen, screenOn } from "./picture.js"
 import { type Card, madePrint, realPrint, skinsOf, type Surface } from "./skins.js"
@@ -15,6 +16,7 @@ export type Solid = Surface & {
   readonly world: Box3 | null
   readonly screen: Screen | null
   readonly act?: Act
+  readonly round?: RoundPhoto
   readonly fit: number
   readonly tall: number
   readonly foot: number

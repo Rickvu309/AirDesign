@@ -6,6 +6,7 @@ import {
   MeshDepthMaterial,
   MeshPhysicalMaterial,
   PerspectiveCamera,
+  Texture,
   Vector3,
 } from "three"
 import { describe, expect, it } from "vitest"
@@ -55,6 +56,13 @@ function cameraOf(stage: Stage, ratio: number): PerspectiveCamera {
   return camera
 }
 
+const photo = (): Cast => {
+  const picture = { data: new Uint8ClampedArray(20 * 20 * 4).fill(200), width: 20, height: 20 }
+  const found = { x: 0.5, y: 0.5, r: 0.3, sure: 1, edge: null }
+  const box = new Box3(new Vector3(-1, -1, -0.01), new Vector3(1, 1, 0.01))
+  return { ...land, world: null, box, round: { map: new Texture(), picture, found, texels: 20 } }
+}
+
 const seenFrom = (el: number, far: number) => {
   const still = { az: 0, el, far, mm: 50, x: 0, y: 0, roll: 0 }
   return { from: still, to: still, ease: "even" as const }
@@ -94,5 +102,26 @@ describe("a photo world on the set", () => {
     const { set, camera } = staged(sampleShot({ actors: [waking], floor: true, camera: seenFrom(35, 4.2) }), 1920, 1080)
     expect([0.4, 0.5, 0.65].map((y) => set.pick(camera, 0.5, y))).toEqual(Array(3).fill({ slot: 0, index: 0 }))
     expect(set.pick(camera, 0.02, 0.05)).toBeNull()
+  })
+
+  it("clears the shot before away, and shows each round photo at its own time", () => {
+    const set = openSet({ mesh: new Mesh(), write: () => undefined, hang: () => undefined })
+    const film = sampleFilm({ bpm: 120 })
+    const size = { width: 320, height: 180 }
+    const crowd = sampleShot({ actors: [sampleActor({ clone: { ...sampleActor().clone, n: 9, how: "wall" } })] })
+    set.stageFor(film, crowd, () => land, size).pose(4, { when: "alone" })
+    const actors = [0, 2, 4, 6].map((at) => sampleActor({ at })) as [Shot["actors"][0], ...Shot["actors"]]
+    const casts = new Map(actors.map((actor) => [actor, photo()]))
+    const slotAt = (frame: number, changes: Partial<Shot>) => {
+      const shot = sampleShot({ beats: 8, actors, set: { name: "round", props: {} }, ...changes })
+      const stage = set.stageFor(film, shot, (actor) => casts.get(actor), size)
+      stage.pose(frame, { when: "alone" })
+      const left = stage.scene.children.filter((each) => each instanceof InstancedMesh && each.visible)
+      expect(left).toEqual([])
+      return set.boxes(shot, cameraOf(stage, 16 / 9)).findIndex((box) => box !== null)
+    }
+    expect([5, 23, 24, 47, 48, 95].map((frame) => slotAt(frame, {}))).toEqual([0, 0, 1, 1, 2, 3])
+    expect([23, 24, 48, 70].map((frame) => slotAt(frame, { beats: 5.9 }))).toEqual([0, 1, 2, 2])
+    expect([12, 24, 60].map((frame) => slotAt(frame, { freeze: 2 }))).toEqual([0, 1, 1])
   })
 })

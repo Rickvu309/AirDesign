@@ -16,7 +16,7 @@ import {
   Vector3,
 } from "three"
 import type { Act, Acting } from "../leap/act.js"
-import { type Actor, beatsIn, type Film, type Shot } from "../film.js"
+import { type Actor, beatsIn, type Film, framesIn, ratioOf, type Shot } from "../film.js"
 import { type Moment, type Size, smallPicture, type Stage } from "../light/show.js"
 import { aim } from "../light/studio.js"
 import type { Card } from "../photo/skins.js"
@@ -25,6 +25,7 @@ import { coverOf, eyeOf, stepBack } from "../pose/eye.js"
 import { clamp, dice, mix, radians, smooth } from "../pose/numbers.js"
 import { type Pose, poseOf, opensOnto, standsUp } from "../pose/pose.js"
 import { spot } from "../pose/patterns.js"
+import { roundSheet } from "../round/stage.js"
 import { type Crowd, crowdOf } from "./crowd.js"
 import { groundOf } from "./ground.js"
 import { type Sign, signOf } from "./sign.js"
@@ -51,7 +52,7 @@ const levelFor = (count: number, fine: boolean) => {
 
 type Held = Crowd & { readonly slot: number; readonly cast: Cast }
 
-type Staged = Pick<Film, "bpm" | "fps">
+type Staged = Pick<Film, "bpm" | "fps" | "shape">
 
 export function openSet(sign: Sign = signOf()) {
   const scene = new Scene()
@@ -61,7 +62,8 @@ export function openSet(sign: Sign = signOf()) {
   const crowds = new Map<string, Held>()
   const standing = new Map<number, { readonly place: Matrix4; readonly box: Box3 }>()
   const face = new PlaneGeometry(2, 2).rotateY(Math.PI / 2)
-  scene.add(ground, sign.mesh)
+  const sheet = roundSheet()
+  scene.add(ground, sign.mesh, sheet.mesh)
   const place = new Matrix4()
   const shift = new Vector3()
   const scale = new Vector3()
@@ -270,11 +272,39 @@ export function openSet(sign: Sign = signOf()) {
     let far = 5
     hangGround(shot, standsUp(shot))
     const lamp = { toward: aim(shot.light.az, shot.light.el), wide: mix(0.24, 0.03, shot.light.hard) }
+    const { place: worded, ...word } = shot.word
+    const titled: Shot = { ...shot, word: { ...word, place: worded === "none" ? worded : "front" } }
+    const photos = shot.actors.map((actor) => castFor(actor)?.round)
+    const round = photos.some((photo) => photo !== undefined)
+      ? sheet.on({ film, shot, photos, ratio: ratioOf(film.shape) }, { width, height })
+      : null
+    if (round !== null) {
+      ground.visible = false
+      const stop = shot.freeze === undefined ? Infinity : Math.round(framesIn(film, shot.freeze))
+      return {
+        scene,
+        ground: shot.ground,
+        pose(frame, moment) {
+          const slot = round.pose(Math.min(frame, stop))
+          if (moment.when === "between") return
+          clear()
+          for (const crowd of crowds.values()) crowd.end(moment)
+          sign.write(titled, beatOf(frame))
+          sheet.mesh.visible = true
+          shown = sheet.mesh
+          standing.set(slot, { place: sheet.mesh.matrixWorld, box: castFor(shot.actors[slot]!)!.box })
+        },
+        eye: () => round.eye,
+        seen(camera, eye) {
+          sign.hang(titled, camera, eye, ratio)
+        },
+        reach: () => ({ at: looking, radius: 1 }),
+        lamp,
+      }
+    }
     if (cast?.act !== undefined) {
       const { act } = cast
       const acting = act.on(shot, ratio)
-      const { place, ...word } = shot.word
-      const titled: Shot = { ...shot, word: { ...word, place: place === "none" ? place : "front" } }
       let at = 0
       lie(acting.under)
       return {

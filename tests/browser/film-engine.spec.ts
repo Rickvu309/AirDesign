@@ -172,6 +172,31 @@ test("a thing leaps out of its photo, leaves a hole, and fills the frame with it
   expect(crowded!.photo, seen).toBeLessThan(0.01)
 })
 
+test("round photos take turns in one circle, each found in its own photo", async ({ page }) => {
+  const run: Film = {
+    ...film,
+    shots: [
+      sampleShot({
+        beats: 4,
+        actors: [sampleActor({ cast: "cherry" }), sampleActor({ cast: "plum", at: 2 })],
+        set: { name: "round", props: { act1: "alone", paper1: "rgb(255, 194, 26)", act2: "world", size: 0.3 } },
+      }),
+    ],
+    material: ["cherry", "plum"].map((id) => ({ ...film.material[0]!, id, from: { media: id } })),
+  }
+  await openFilmPage(page, built)
+  const tried = await page.evaluate(async (first) => (window as unknown as Tries).filmTries.round(first), run)
+
+  const seen = JSON.stringify(tried)
+  expect(tried.failed).toEqual([])
+  const [first, still, last] = tried.looks
+  for (const { middle } of [first!, still!]) expect(middle[0]! - middle[2]!, seen).toBeGreaterThan(100)
+  expect(last!.middle[2]! - last!.middle[0]!, seen).toBeGreaterThan(70)
+  expect(first!.ground[0]! - first!.ground[2]!, seen).toBeGreaterThan(150)
+  expect(Math.abs(last!.ground[0]! - last!.ground[2]!), seen).toBeLessThan(40)
+  expect(tried.slots).toEqual([0, 1])
+})
+
 test("a video plays on a print and on a solid, frame for frame, and holds its last frame", async ({ page }) => {
   const away = sampleActor({ y: 40 })
   const clip: Film = {
