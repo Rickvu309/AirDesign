@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto"
 
-import { doomRoutes, shareRoutes } from "@airdesign/catalog"
+import { deckRoutes, doomRoutes, shareRoutes } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
@@ -56,6 +56,10 @@ it("copies a page with its photo to another size and leaves the original as it w
   )
   expect(made).toMatchObject({ ok: true, result: { w: 1200, h: 628 } })
   expect(await foldOf(maker, from)).toBe(before)
+  const listed = await stack.post(deckRoutes.list.path, {}, maker)
+  const files = new Map((listed.decks as { deck: string }[]).map((file) => [file.deck, file]))
+  expect(files.get(made.deck as string)).toMatchObject({ copiedFrom: from, size: { w: 1200, h: 628 } })
+  expect(files.get(from)).not.toHaveProperty("copiedFrom")
   const { rows } = await stack.admin.query("select owner, name, product from deck.doom where id = $1", [made.deck])
   expect(rows).toEqual([{ owner: maker.email, name: "Hush One, LinkedIn 1200x628", product: "page" }])
   const media = await stack.admin.query("select sha256 from deck.media where deck = $1", [made.deck])

@@ -11,8 +11,8 @@ import { viewKeys } from "./picture-view.js"
 
 const cloneSql = `
 with inserted as (
-  insert into deck.doom (id, owner, name, rev, runs, elements, slides, stored, product)
-  values ($1, $2, $3, 1, '{}'::jsonb, $4, $5, octet_length($7::jsonb::text), $12)
+  insert into deck.doom (id, owner, name, rev, runs, elements, slides, stored, product, copied_from)
+  values ($1, $2, $3, 1, '{}'::jsonb, $4, $5, octet_length($7::jsonb::text), $12, $13)
   on conflict (id) do nothing
   returning id, rev
 ),
@@ -77,6 +77,7 @@ type CloneInto = {
 }
 type CloneFor =
   | { readonly used: string }
+  | { readonly copied: DeckId }
   | {
       readonly made: {
         readonly id: string
@@ -236,6 +237,7 @@ export async function cloneDeck(
       purpose !== undefined && "used" in purpose ? purpose.used : null,
       purpose !== undefined && "made" in purpose ? JSON.stringify(purpose.made) : null,
       doom.deckProduct(landed),
+      purpose !== undefined && "copied" in purpose ? purpose.copied : null,
     ])
     if (inserted.rows.length > 0) return { ok: true, deck: into.deck }
   } catch (error) {
