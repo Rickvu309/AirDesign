@@ -8,7 +8,7 @@ import { artPictures, chicagoHost, clevelandHost } from "./art.js"
 import { libraryHost, libraryPhotos } from "./library.js"
 import { iconHost, iconPictures } from "./icon.js"
 import { type PageFound, pagePictures } from "./page.js"
-import { byTurns, type Found, searchAgent, type Sources, together } from "./source.js"
+import { byTurns, type Found, near, ranked, saysAny, searchAgent, type Sources, together } from "./source.js"
 import { spaceHost, spacePhotos } from "./space.js"
 import { stockHost, stockPhotos } from "./stock.js"
 import { textureHost, texturePictures } from "./texture.js"
@@ -46,6 +46,8 @@ const previewCap = 1_500_000
 const previewNet = pinnedNet("image/jpeg, image/png, image/webp", searchAgent)
 const mostSearches = 4
 const mostKept = 200
+const mostRanked = 30
+const patience = 1_500
 const sourceWait = 5_500
 const lastWord = 300
 const day = 86_400_000
@@ -100,19 +102,36 @@ export function pictureSearch(sources: Sources, net: PinnedNet = previewNet): Pi
       noAnswer,
     )
     if (!found.ok) return found
-    const photos = found.photos.slice(0, ask.count)
+    const photos = found.photos.slice(0, mostRanked)
     if (photos.length > 0 && found.missing !== true) kept.set(key, { photos, old: AbortSignal.timeout(day) })
     const [oldest] = kept.keys()
     if (kept.size > mostKept && oldest !== undefined) kept.delete(oldest)
     return { ok: true, from: name, photos }
   }
+  const anywhere = async (ask: PhotoAsk): Promise<PictureFound> => {
+    const enough = new AbortController()
+    const asked = async (name: PhotoSource) => {
+      const found = await from(name, ask)
+      if (found.ok && near(found.photos, ask.query).length >= ask.count)
+        setTimeout(() => enough.abort(), patience).unref()
+      return found
+    }
+    const [stock, world] = await Promise.all([
+      within(asked("stock"), enough.signal, noAnswer),
+      within(asked("world"), enough.signal, noAnswer),
+    ])
+    if (!stock.ok || (stock.photos.length === 0 && !world.ok)) return world
+    if (!world.ok) return stock
+    const said = world.photos.filter((photo) => photo.dated === undefined && saysAny(photo, ask.query))
+    const fitting = ranked(near(byTurns(stock.photos, world.photos), ask.query), ask.query)
+    const others = ranked(byTurns(stock.photos, said), ask.query)
+    const photos = byTurns([...fitting, ...others])
+    return { ok: true, photos: photos.length > 0 ? photos : world.photos }
+  }
   return {
     find: async (ask) => {
-      if (ask.from !== undefined) return from(ask.from, ask)
-      const [stock, world] = await Promise.all([from("stock", ask), from("world", ask)])
-      if (!stock.ok || (stock.photos.length === 0 && !world.ok)) return world
-      if (!world.ok) return stock
-      return { ok: true, photos: byTurns(stock.photos, world.photos).slice(0, ask.count) }
+      const found = await (ask.from === undefined ? anywhere(ask) : from(ask.from, ask))
+      return found.ok ? { ...found, photos: found.photos.slice(0, ask.count) } : found
     },
     page: pagePictures,
     preview: (address) => previewOf(net, address),
@@ -167,7 +186,10 @@ export function agentSearch(
             soon,
             undefined,
           )
-    const photos = shown.map(({ preview: _preview, shot: _shot, ...photo }, at) => ({ number: first + at, ...photo }))
+    const photos = shown.map(({ preview: _preview, shot: _shot, dated: _dated, ...photo }, at) => ({
+      number: first + at,
+      ...photo,
+    }))
     const from = "from" in found ? found.from : undefined
     return { ok: true, ...(from === undefined ? {} : { from }), photos, ...(seen === undefined ? {} : { sheet: seen }) }
   }

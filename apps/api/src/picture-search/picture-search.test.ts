@@ -317,7 +317,11 @@ describe("each source answers only pictures a person may publish, with who made 
 
 describe("a search picks its source and shows what it found", () => {
   it("asks stock and real-world photos at once, and answers with the one that found some when the other fails", async () => {
-    const at = (number: number) => ({ ...oneOf(number), page: `https://www.pexels.com/photo/${String(number)}/` })
+    const at = (number: number) => ({
+      ...oneOf(number),
+      alt: `Hanoi ${String(number)}00`,
+      page: `https://www.pexels.com/photo/${String(number)}/`,
+    })
     const world = finds(at(1), at(2), at(3))
     const alts = async (sources: Parameters<typeof pictureSearch>[0]) => {
       const found = await pictureSearch(sources).find({ ...ask, count: 4 })

@@ -8,7 +8,7 @@ type Asked = Parameters<NonNullable<DeckHost["photos"]>>[0]
 export type PictureAsk = Omit<Asked, "from">
 type Answered = Extract<Awaited<ReturnType<NonNullable<DeckHost["photos"]>>>, { readonly ok: true }>["photos"][number]
 
-export type Found = Omit<Answered, "number"> & { readonly preview: string }
+export type Found = Omit<Answered, "number"> & { readonly preview: string; readonly dated?: "year" | "scan" }
 export type PicturesFound =
   | { readonly ok: true; readonly photos: readonly Found[]; readonly missing?: boolean }
   | { readonly ok: false; readonly refusal: "limit" | "server" }
@@ -52,6 +52,69 @@ export function byTurns(...lists: readonly (readonly Found[])[]): readonly Found
   const turns = Array.from({ length: longest }, (_, at) => lists.flatMap((list) => list[at] ?? [])).flat()
   const seen = new Set<string>()
   return turns.filter(({ page }) => !seen.has(page) && seen.add(page))
+}
+
+export const termsOf = (text: string) => wordsOf(text).map((word) => (word.length > 3 ? word.replace(/s$/, "") : word))
+
+function fileOf(page: string): string {
+  const name = page.slice(page.lastIndexOf("/", page.length - 2))
+  try {
+    return decodeURIComponent(name)
+  } catch {
+    return name
+  }
+}
+
+const unspaced = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Khmer}\p{Script=Lao}]/u
+const loosely = 0.3
+const later = { year: 0.9, scan: 2 } as const
+
+const unaccented = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/gi, "d")
+    .normalize("NFC")
+
+function missOf(said: readonly string[], word: string): number {
+  const term = termsOf(word)[0] ?? word
+  if (said.some((each) => each === word || each === term || each === `${term}s`)) return 0
+  if (unspaced.test(word)) return said.some((each) => each.includes(word)) ? 0 : 1
+  return said.some((each) => each.startsWith(term)) ? loosely : 1
+}
+
+function fitOf({ alt, page }: Found, query: string) {
+  const said = wordsOf(unaccented(`${alt} ${fileOf(page)}`))
+  const misses = wordsOf(unaccented(query)).map((word) => missOf(said, word))
+  return {
+    place: misses.reduce((sum, miss) => sum + miss, 0),
+    missed: misses.filter((miss) => miss === 1).length,
+    asked: misses.length,
+  }
+}
+
+export function ranked(photos: readonly Found[], query: string): readonly Found[] {
+  const before = new Set<string>()
+  return photos
+    .map((photo) => {
+      const same = `${photo.credit} ${photo.alt}`.replace(/\(\d+\)|\s\d\d?$/g, "")
+      const again = before.has(same) ? 1 : 0
+      before.add(same)
+      return { photo, place: fitOf(photo, query).place + again + (photo.dated === undefined ? 0 : later[photo.dated]) }
+    })
+    .toSorted((left, right) => left.place - right.place)
+    .map(({ photo }) => photo)
+}
+
+export const near = (photos: readonly Found[], query: string): readonly Found[] =>
+  photos.filter((photo) => {
+    const { missed, asked } = fitOf(photo, query)
+    return photo.dated === undefined ? missed <= asked / 2 : photo.dated === "year" && missed === 0
+  })
+
+export const saysAny = (photo: Found, query: string) => {
+  const { missed, asked } = fitOf(photo, query)
+  return missed < asked
 }
 
 export const nameOf = (value: unknown) => plain(value, longestName)

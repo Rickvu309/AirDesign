@@ -9,12 +9,14 @@ import {
   listOf,
   longestName,
   nameOf,
+  near,
   onHost,
   plain,
   type PictureAsk,
   type PicturesFound,
   type PictureSource,
   searchNet,
+  ranked,
   shaped,
   side,
   unreleased,
@@ -48,7 +50,9 @@ const givenAway = [
   'incategory:"Images from Unsplash|Images from Pixabay"',
   '-incategory:"Images from Unsplash (review needed)"',
 ]
-const old = /black[ -]and[ -]white|\bscans?\b|documents|manuscript|engraving|lithograph|\bHAER\b|\b1[89]\d\ds?\b/i
+const colourless = /black[ -]and[ -]white/i
+const scanned = /\bscans?\b|documents|manuscript|engraving|lithograph|\bHAER\b/i
+const oldYear = /\b1[89]\d\ds?\b/
 const firstModern = 2005
 const wantsOld = /\b(?:1\d{3}|200[0-4])\b|histor|vintage|retro|archive|\b(?:old|war)\b/i
 const nameless = /^(?:$|(?:unknown|anonymous|unnamed|author unknown)\b)/i
@@ -190,36 +194,28 @@ async function commons(
   return { ok: false, refusal: "limit", full: false }
 }
 
-function isOld(page: unknown): boolean {
+function datedOf(page: unknown): Found["dated"] {
   const [info] = listOf(field(page, "imageinfo"))
   const about = (name: string) => plain(field(field(field(info, "extmetadata"), name), "value"), longestMarkup)
+  const kinds = `${titled(field(page, "title"))} ${about("Categories")}`
   const year = /\b\d{4}\b/.exec(about("DateTimeOriginal"))?.[0]
-  return (
-    (year !== undefined && Number(year) < firstModern) ||
-    old.test(`${titled(field(page, "title"))} ${about("Categories")}`)
-  )
+  const isModern = year !== undefined && Number(year) >= firstModern
+  if (scanned.test(kinds) || (!isModern && colourless.test(kinds))) return "scan"
+  return !isModern && (year !== undefined || oldYear.test(kinds)) ? "year" : undefined
 }
 
 const photosOf = (pages: readonly unknown[], ask: PictureAsk) =>
-  (wantsOld.test(ask.query) ? pages : pages.toSorted((left, right) => Number(isOld(left)) - Number(isOld(right))))
-    .flatMap((page) => photoOf(page) ?? [])
+  pages
+    .flatMap((page) => {
+      const photo = photoOf(page)
+      if (photo === undefined) return []
+      const dated = [wantsOld, scanned, colourless].some((wanted) => wanted.test(ask.query)) ? undefined : datedOf(page)
+      return dated === undefined ? photo : { ...photo, dated }
+    })
     .filter((photo) => shaped(photo, ask))
 
-function closest(found: PicturesFound, query: string): PicturesFound {
-  if (!found.ok) return found
-  const words = wordsOf(query)
-  const said = ({ alt, page }: Found) => {
-    const text = `${alt} ${decodeURIComponent(page)}`.normalize("NFC").toLowerCase()
-    return words.filter((word) => text.includes(word)).length
-  }
-  const near = found.photos.filter((photo) => said(photo) >= Math.max(1, words.length - 1))
-  const photos = near
-    .toSorted((left, right) => said(right) - said(left))
-    .map((photo) =>
-      photo.licence.includes(", but") ? photo : { ...photo, licence: `${photo.licence}, ${unreleased}` },
-    )
-  return { ok: true, photos }
-}
+const released = (photo: Found) =>
+  photo.licence.includes(", but") ? photo : { ...photo, licence: `${photo.licence}, ${unreleased}` }
 
 export function commonsPictures(
   net: PinnedNet = searchNet,
@@ -255,18 +251,20 @@ export function commonsPictures(
     const words = written(ask.query)
     if (words === "") return { ok: true, photos: [] }
     const kept = new Map<string, Found>()
+    let missing = false
     for (const each of rules) {
       const answer = await commons(net, words, each, wait, over)
       if (!answer.ok) {
+        missing = true
         const refused = answer.full ? refusedNow() : ({ ok: false, refusal: answer.refusal } as const)
         if (kept.size > 0) break
         if (answer.full || each === rules.at(-1)) return refused
         continue
       }
       for (const photo of photosOf(answer.pages, ask)) if (!kept.has(photo.page)) kept.set(photo.page, photo)
-      if (kept.size >= ask.count) break
+      if (near([...kept.values()], ask.query).length >= ask.count) break
     }
-    return { ok: true, photos: [...kept.values()] }
+    return { ok: true, photos: [...kept.values()], missing }
   }
   const source =
     (rules: readonly (readonly string[])[], written = searchable): PictureSource =>
@@ -286,9 +284,18 @@ export function commonsPictures(
     const words = wordsOf(query)
     return words.length === 0 ? "" : `(${words.join(" OR ")})`
   })
+  const real = source([[...photographs, judgedGood], photographs])
   return {
-    given: async (ask, over) => closest(await anyWord(ask, over), ask.query),
-    world: source([[...photographs, judgedGood], photographs]),
+    given: async (ask, over) => {
+      const found = await anyWord(ask, over)
+      if (!found.ok) return found
+      const photos = near(found.photos, ask.query).filter(({ image }) => /\.jpe?g$/i.test(image))
+      return { ok: true, photos: ranked(photos.map(released), ask.query) }
+    },
+    world: async (ask, over) => {
+      const found = await real(ask, over)
+      return found.ok ? { ...found, photos: ranked(found.photos, ask.query) } : found
+    },
     drawing: source([drawings]),
   }
 }
