@@ -32,12 +32,11 @@ function asleep(error: unknown): boolean {
 }
 
 async function woken(ask: () => Promise<Response>, ms: number): Promise<Response> {
-  const until = Date.now() + ms
-  for (;;) {
+  for (let knocks = Math.floor(ms / knockMs); ; knocks -= 1) {
     try {
       return await ask()
     } catch (error) {
-      if (!asleep(error) || Date.now() + knockMs > until) throw error
+      if (knocks <= 0 || !asleep(error)) throw error
       await setTimeout(knockMs)
     }
   }
