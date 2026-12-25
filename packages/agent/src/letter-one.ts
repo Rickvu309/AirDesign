@@ -56,17 +56,17 @@ const phoneDigits = 7
 const aloneDigits = 3
 const mostShown = 32
 
-const numbers = /(?<!(?:^|\P{L})\p{L}|\d)\d+(?:[.,:/ \u00a0-]\d+)*/gu
+const numbers = /(?<!(?:^|\P{L})\p{L}|\d)\d+(?:[.,: \u00a0-]\d+)*/gu
 const thousands = /\d[.,]\d{3}(?!\d)/u
-const years = /^(?!1[89]00[ .-])(?:1\d|20)\d\d(?:[- ](?:1\d|20)\d\d)*$/u
-const date = /^(?:\d\d?([.-])\d\d?\1\d{2,4}|\d{4}([.-])\d\d?\2\d\d?)$/u
+const years = /^(?!1[89]00[ .])(?:1\d|20)\d\d(?:[- ](?:1\d|20)\d\d)*$/u
+const date = /^(?:\d\d?([.-])\d\d?\1\d{2,4}|\d{4}([.-])\d\d?\2\d\d?|\d\d?\.\d\d-\d\d?\.\d\d)$/u
 const money = /^\s?(?:\p{Sc}|đ(?!\p{L}))/u
 const digitsIn = (words: string) => words.replace(/\D/gu, "").length
 
 function actedOn(chars: string, number: string, at: number, alone: boolean): boolean {
   const priced = /\p{Sc}\s?$/u.test(chars.slice(Math.max(0, at - 2), at)) || money.test(chars.slice(at + number.length))
   if (priced) return true
-  if (/[:/]/u.test(number) || years.test(number) || date.test(number)) return false
+  if (number.includes(":") || years.test(number) || date.test(number)) return false
   const digits = digitsIn(number)
   return thousands.test(number) || digits >= phoneDigits || (alone && digits >= aloneDigits)
 }

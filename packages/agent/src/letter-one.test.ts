@@ -23,6 +23,7 @@ describe("a number set in a font whose 1 is drawn like a capital I", () => {
     "Tickets $110 at the door",
     "Hotline 1900 1009",
     "VND110,000 a box",
+    "180.000/100g",
     "118",
   ])("is named with a font of the file that reads: %s", async (text) => {
     const [found, ...more] = await told(text)
@@ -36,9 +37,11 @@ describe("a number set in a font whose 1 is drawn like a capital I", () => {
     "The 1911 expedition to the south",
     "1911",
     "1914-1918",
+    "1900-1950",
     "November 11, 2026",
     "Khai trương 15/11/2026",
     "14.11.2026",
+    "08.00-17.00",
     "2026-11-12",
     "Open 08:00-17:00 or 10:30-11:45",
     "In 2011, 300 people came",
