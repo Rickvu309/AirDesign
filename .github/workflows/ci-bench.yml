@@ -21,25 +21,20 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, ubuntu-24.04-arm]
-        part: [source]
-        shard: [1/9, 5/9, 9/9]
-        workers: ["4"]
-        extra: [none, semi]
+        part: [browser]
+        shard: [1/8, 3/8, 6/8]
+        workers: ["2", "4"]
+        extra: [none]
         include:
-          - { os: ubuntu-24.04, part: source, shard: 1/9, workers: "3", extra: none }
-          - { os: ubuntu-24.04, part: source, shard: 5/9, workers: "3", extra: none }
-          - { os: ubuntu-24.04, part: source, shard: 9/9, workers: "3", extra: none }
-          - { os: ubuntu-24.04, part: source, shard: 1/9, workers: "4", extra: fs }
-          - { os: ubuntu-24.04, part: source, shard: 5/9, workers: "4", extra: fs }
-          - { os: ubuntu-24.04, part: source, shard: 9/9, workers: "4", extra: fs }
-          - { os: ubuntu-24.04, part: browser, shard: 3/4, workers: "2", extra: none }
-          - { os: ubuntu-24.04, part: browser, shard: 3/4, workers: "3", extra: none }
-          - { os: ubuntu-24.04, part: browser, shard: 3/4, workers: "4", extra: none }
-          - { os: ubuntu-24.04-arm, part: browser, shard: 3/4, workers: "2", extra: none }
-          - { os: ubuntu-24.04-arm, part: browser, shard: 3/4, workers: "4", extra: none }
           - { os: ubuntu-24.04, part: design, shard: 1/1, workers: "2", extra: none }
-          - { os: ubuntu-24.04, part: design, shard: 1/1, workers: "4", extra: none }
-          - { os: ubuntu-24.04-arm, part: design, shard: 1/1, workers: "4", extra: none }
+          - { os: ubuntu-24.04-arm, part: design, shard: 1/1, workers: "2", extra: none }
+          - { os: ubuntu-24.04, part: source, shard: 1/16, workers: "3", extra: none }
+          - { os: ubuntu-24.04, part: source, shard: 2/16, workers: "3", extra: none }
+          - { os: ubuntu-24.04, part: source, shard: 9/16, workers: "3", extra: none }
+          - { os: ubuntu-24.04-arm, part: source, shard: 1/16, workers: "3", extra: none }
+          - { os: ubuntu-24.04-arm, part: source, shard: 2/16, workers: "3", extra: none }
+          - { os: ubuntu-24.04-arm, part: source, shard: 9/16, workers: "3", extra: none }
+          - { os: ubuntu-24.04-arm, part: source, shard: 5/9, workers: "3", extra: none }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
@@ -53,8 +48,7 @@ jobs:
           chromium: ${{ matrix.part != 'source' }}
       - if: matrix.part == 'source'
         uses: ./.github/actions/tla
-      - if: matrix.part == 'source'
-        uses: ./.github/actions/postgres
+      - uses: ./.github/actions/postgres
       - run: lscpu | grep -E "Model name|^CPU\(s\)"
       - run: pnpm run check --part=${{ matrix.part }} ${{ matrix.part != 'design' && format('--shard={0}', matrix.shard) || '' }}
         env:
