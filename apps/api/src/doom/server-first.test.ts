@@ -15,12 +15,6 @@ type Shot = Awaited<ReturnType<ServerPictures["paint"]>>
 
 class HeldPictures extends ServerPictures {
   readonly paints: { readonly request: PictureRequest; readonly answer: (shot: Shot) => void }[] = []
-  busy = 0
-
-  override painting(): number {
-    return this.busy
-  }
-
   override paint(request: PictureRequest): Promise<Shot> {
     return new Promise((answer) => this.paints.push({ request, answer }))
   }
@@ -74,6 +68,7 @@ function opened(looks: readonly object[], wait = 5_000) {
     server,
     wanted: () => shots.wantedAmong(shelf, slides),
     told: () => shots.wanted(shelf),
+    tabSays: () => shots.keep(shelf, 1, { keys, images: [] }),
     tabSends: (at: number, data: string) =>
       shots.keep(shelf, 1, { keys, images: [{ ...keys[at]!, type: "image/jpeg", data }] }),
     take: async (view?: ScreenshotView) => {
@@ -122,19 +117,8 @@ it("asks the open tab for every slide left once the server is slow, takes the fi
   expect(wanted()).toEqual([])
 })
 
-it("asks the server and the open tab together for a slide with a photo", async () => {
-  const { server, take, wanted, slides } = opened([withPhoto])
-  const taking = take()
-  expect(server.paints).toHaveLength(1)
-  expect(wanted()).toEqual(slides)
-  server.paints[0]!.answer("server")
-  expect(await taking).toEqual(["server"])
-  expect(wanted()).toEqual([])
-})
-
-it("leaves a photo to the open tab while the server paints for someone else", async () => {
+it("leaves a photo to the open tab, so its paint holds up no other agent", async () => {
   const { server, take, wanted, tabSends, slides } = opened([withPhoto])
-  server.busy = 1
   const taking = take()
   await expect.poll(wanted).toEqual(slides)
   tabSends(0, "tab")
@@ -142,16 +126,21 @@ it("leaves a photo to the open tab while the server paints for someone else", as
   expect(server.paints).toHaveLength(0)
 })
 
-it("still asks a tab the server beat, so a later slide the server refuses comes from it", async () => {
-  const { server, take, wanted, tabSends, slides } = opened([withPhoto])
-  const beaten = take()
-  server.paints[0]!.answer("server")
-  await beaten
-  const taking = take()
-  server.paints[1]!.answer(refused)
+it("paints a photo on the server once the open tab is late, though that tab said it was painting, and then does not wait for that tab again until it answers", async () => {
+  const { server, take, tabSays, tabSends, wanted, slides } = opened([withPhoto], 50)
+  const late = take()
   await expect.poll(wanted).toEqual(slides)
+  tabSays()
+  await expect.poll(() => server.paints.length).toBe(1)
+  server.paints[0]!.answer("server")
+  expect(await late).toEqual(["server"])
+  const next = take()
+  await new Promise((resolve) => setImmediate(resolve))
+  expect(server.paints).toHaveLength(2)
+  server.paints[1]!.answer("again")
+  expect(await next).toEqual(["again"])
   tabSends(0, "tab")
-  expect(await taking).toEqual(["tab"])
+  expect(await take()).toEqual(["tab"])
 })
 
 it.each([

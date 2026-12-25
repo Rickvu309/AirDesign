@@ -9,7 +9,7 @@ type Drawn = {
   readonly text?: { readonly chars: string }
 }
 
-export function painterFor(fold: doom.Doom, slide: doom.NodeId): "server" | "both" | "tab" {
+export function painterFor(fold: doom.Doom, slide: doom.NodeId): "server" | "photo" | "tab" {
   const nodes = [fold.nodes.get(slide), ...doom.descendantsOf(fold, slide)] as readonly (Drawn | undefined)[]
   if (
     nodes.some(
@@ -19,6 +19,6 @@ export function painterFor(fold: doom.Doom, slide: doom.NodeId): "server" | "bot
     )
   )
     return "tab"
-  const photo = (paints: readonly doom.Paint[] = []) => paints.some(({ kind }) => kind === "image")
-  return nodes.some((node) => photo(node?.fills) || photo(node?.strokes)) ? "both" : "server"
+  const pictured = (paints: readonly doom.Paint[] = []) => paints.some(({ kind }) => kind === "image")
+  return nodes.some((node) => pictured(node?.fills) || pictured(node?.strokes)) ? "photo" : "server"
 }

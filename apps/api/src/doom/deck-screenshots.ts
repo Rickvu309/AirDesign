@@ -166,6 +166,10 @@ export class DeckScreenshots {
     return until !== undefined && until > this.now()
   }
 
+  hush(shelf: Shelf): void {
+    this.silent.set(shelf, this.now() + silentFor)
+  }
+
   lease(shelf: Shelf, signal: AbortSignal, gone: AbortSignal): Promise<boolean> {
     this.renewed.set(shelf, this.now())
     return new Promise((resolve) => {
@@ -226,7 +230,7 @@ export class DeckScreenshots {
         if (!until.aborted) until = heard
         taken = current()
       }
-      if (taken.size === 0 && !over.aborted) this.silent.set(shelf, this.now() + silentFor)
+      if (taken.size === 0 && !over.aborted) this.hush(shelf)
       return taken
     } finally {
       release()

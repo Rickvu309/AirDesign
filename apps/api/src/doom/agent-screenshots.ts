@@ -65,29 +65,38 @@ export function deckPainter({
     }
     const shelf = shelfOf(deck, email)
     const answered = new AbortController()
-    let asking: ReturnType<typeof shots.take> | undefined
-    const askTab = (left: readonly ScreenshotKey[], each: ScreenshotKey) => {
-      asking ??= shots.take(shelf, left, wait, tabAnswer, answered.signal).finally(() => answered.abort())
-      return shots.landed(shelf, each, answered.signal)
-    }
+    let asking: { readonly taken: ReturnType<typeof shots.take>; readonly late: Promise<undefined> } | undefined
+    const askTab = (left: readonly ScreenshotKey[]) =>
+      (asking ??= {
+        taken: shots.take(shelf, left, wait, tabAnswer, answered.signal).finally(() => answered.abort()),
+        late: pause(wait, undefined),
+      })
     const paint = async (each: ScreenshotKey, left: readonly ScreenshotKey[], over: AbortSignal) => {
+      const landed = () => shots.landed(shelf, each, answered.signal)
       const sent = shots.fresh(shelf, each.slide, each.key)
       if (sent !== undefined) return sent
       const painter = painterFor(fold, each.slide)
-      if (painter === "tab" || (painter === "both" && shots.pictures.painting() > 0))
-        return (await askTab(left, each)) ?? (await onServer(each))
+      if (painter !== "server") {
+        const { late } = askTab(left)
+        const first = await (painter === "tab" ? landed() : Promise.race([landed(), late]))
+        if (first !== undefined) return first
+      }
       const painting = onServer(each, over)
-      if (asking === undefined && painter === "server") {
+      if (asking === undefined) {
         const alone = await Promise.race([painting, pause(serverHeadStart)])
         if (typeof alone === "string") return alone
       }
-      const tab = askTab(left, each)
-      const first = await Promise.race([painting, tab])
-      if (typeof first === "string") return first
-      const [server, late] = await Promise.all([painting, tab])
+      const { taken: said } = askTab(left)
+      const first = await Promise.race([painting, landed()])
+      if (typeof first === "string") {
+        const tabLost = !answered.signal.aborted && shots.fresh(shelf, each.slide, each.key) === undefined
+        if (painter === "photo" && tabLost) shots.hush(shelf)
+        return first
+      }
+      const [server, late] = await Promise.all([painting, landed()])
       if (late !== undefined || typeof server === "string") return late ?? server
-      const said = await asking
-      return (said === undefined || said === "no painter" ? undefined : said.get(each.slide)) ?? server
+      const tab = await said
+      return (tab === "no painter" ? undefined : tab.get(each.slide)) ?? server
     }
     try {
       for (const [at, each] of keys.entries()) {
