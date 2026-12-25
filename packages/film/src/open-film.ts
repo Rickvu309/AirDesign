@@ -10,7 +10,7 @@ import { clockOf } from "./play/clock.js"
 import { drawerOf } from "./play/drawer.js"
 import { qualityFor } from "./play/quality.js"
 import type { Box, Hit } from "./stage/set.js"
-import type { FromDrawer, FromPlayer, Seen, ToPlayer } from "./work/messages.js"
+import type { FromDrawer, FromPlayer, LookAsk, Seen, StillAsk, ToPlayer } from "./work/messages.js"
 
 type FilmNews =
   | { readonly kind: "frame"; readonly frame: number }
@@ -53,6 +53,8 @@ const quietly = 260
 const liveShare = 0.8
 const patience = 90
 
+type Asked<Ask, Answer> = { readonly ask: Ask; readonly settle: (answer: Answer) => void }
+
 type Waiting = {
   readonly left: Set<string>
   readonly whole: Later<undefined>
@@ -87,12 +89,12 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   let waiting: Waiting | null = null
   let extra: { readonly film: Film; readonly pieces: readonly Piece[]; readonly quality: Quality } | null = null
   const partly = new Map<string, number>()
-  const stills = new Map<number, (image: ImageBitmap | null) => void>()
-  const looks = new Map<number, (seen: Seen) => void>()
+  const stills = new Map<number, Asked<StillAsk, ImageBitmap | null>>()
+  const looks = new Map<number, Asked<LookAsk, Seen>>()
 
   function settleAsks() {
-    for (const settle of stills.values()) settle(null)
-    for (const settle of looks.values()) settle({ boxes: [], hit: null })
+    for (const { settle } of stills.values()) settle(null)
+    for (const { settle } of looks.values()) settle({ boxes: [], hit: null })
     stills.clear()
     looks.clear()
     drawing = false
@@ -108,7 +110,9 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     { media, face },
     heardDrawer,
     () => {
-      settleAsks()
+      drawing = false
+      for (const { ask } of stills.values()) drawer.ask({ kind: "still", ask })
+      for (const { ask } of looks.values()) drawer.ask({ kind: "look", ask })
       drawRest()
       show(true)
     },
@@ -137,11 +141,11 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
         else message.image.close()
         return
       case "still":
-        stills.get(message.id)?.(message.image)
+        stills.get(message.id)?.settle(message.image)
         stills.delete(message.id)
         return
       case "looked":
-        looks.get(message.id)?.(message.seen)
+        looks.get(message.id)?.settle(message.seen)
         looks.delete(message.id)
         return
       case "drawn":
@@ -306,11 +310,9 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     if (piece === undefined || over !== null) return { boxes: [], hit: null }
     const id = ++asks
     const { promise, resolve } = later<Seen>()
-    looks.set(id, resolve)
-    drawer.ask({
-      kind: "look",
-      ask: { scene: sceneOf(film), id, shot: piece.shot, frame: piece.from + frame - piece.at, x, y },
-    })
+    const ask = { scene: sceneOf(film), id, shot: piece.shot, frame: piece.from + frame - piece.at, x, y }
+    looks.set(id, { ask, settle: resolve })
+    drawer.ask({ kind: "look", ask })
     return promise
   }
 
@@ -397,9 +399,9 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
       })
       remix(quietly)
     },
-    async play(from = frameNow() >= last - 1 ? 0 : frameNow(), to = last) {
+    async play(from = frameNow() >= last - 1 ? 0 : frameNow(), to = lengthOf(newest)) {
       ends = to / film.fps
-      toEnd = to >= last
+      toEnd = to >= lengthOf(newest)
       const already = clock.playing()
       const started = await clock.start(from / film.fps, ends)
       if (started && !already) requestAnimationFrame(tick)
@@ -421,8 +423,9 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
       checkShot(shot)
       const id = ++asks
       const { promise, resolve } = later<ImageBitmap | null>()
-      stills.set(id, resolve)
-      drawer.ask({ kind: "still", ask: { scene: sceneOf(newest), id, shot, frame, size, passes } })
+      const ask = { scene: sceneOf(newest), id, shot, frame, size, passes }
+      stills.set(id, { ask, settle: resolve })
+      drawer.ask({ kind: "still", ask })
       return promise
     },
     boxes: async () => (await look(-1, -1)).boxes,

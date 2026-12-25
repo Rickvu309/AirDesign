@@ -7,7 +7,7 @@ import { useLatestCallback } from "../slide-list/index"
 import { lengthOf, steppedBeat } from "./film-time"
 import type { FilmPlayer } from "./use-film-player"
 
-export function useFilmKeys(film: Film | null, { player, frame, toggle, scrub }: FilmPlayer) {
+export function useFilmKeys(film: Film | null, { player, frame, toggle, scrub }: FilmPlayer, shut: () => boolean) {
   const down = useLatestCallback((event: KeyboardEvent) => {
     if (film === null || player === null || composing(event) || typing(event.target)) return
     const gesture = gestureFor(event, "film")
@@ -17,6 +17,7 @@ export function useFilmKeys(film: Film | null, { player, frame, toggle, scrub }:
       if (pressed?.matches(":focus-visible") === true) return
       pressed?.blur()
     }
+    if (gesture === "film-shut" && !shut()) return
     event.preventDefault()
     if (gesture === "film-play" && !event.repeat) toggle()
     if (gesture === "film-step") scrub(steppedBeat(film, frame.get(), arrowOf(event.key)?.x ?? 0))

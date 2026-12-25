@@ -1,6 +1,6 @@
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 import type { Film } from "@airdesign/film"
-import { useMemo, useState } from "react"
+import { useMemo, useRef, useState, useSyncExternalStore } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { ActionPill } from "@/components/ui/action-pill"
 import { Button } from "@/components/ui/button"
@@ -22,8 +22,11 @@ import { type EditorStart, useAiraTabTitle } from "../shell/index"
 import { DeckTitle, Island, LiveSaveStatus } from "../slide-list/index"
 import { useViewOnly, ViewOnlyMark } from "../viewer/index"
 import { FilmStage } from "./film-stage"
+import type { Idea, IdeaGroup } from "./film-ideas"
+import { shotAt } from "./film-time"
 import { type FilmDraft, FilmTimeline } from "./film-timeline"
-import { lengthWrites, tempoWrites } from "./film-writes"
+import { lengthWrites, shotWrites, tempoWrites } from "./film-writes"
+import { barHeight, calm, IdeaTray, trayHeight } from "./idea-tray"
 import { type FilmCut, filmOf, readFilm, sameFilm } from "./read-film"
 import { useFilmKeys } from "./use-film-keys"
 import { useFilmPlayer } from "./use-film-player"
@@ -106,7 +109,6 @@ export function FilmScreen({
   if (held !== null && draft === null) setDraft(null)
   const shown = useMemo(() => (film === null || draft === null ? film : drafted(film, draft)), [film, draft])
   const player = useFilmPlayer(id, shown)
-  useFilmKeys(shown, player)
   useGridHistoryKeys(!viewOnly, client)
   const saved = useSaveNotice(client, start.save)
   const stuck = useNewerReload(client, draft !== null)
@@ -114,6 +116,29 @@ export function FilmScreen({
   const push = (writes: readonly doom.Write[]) => {
     if (writes.length > 0) client.push(writes)
   }
+  const current = useSyncExternalStore(player.frame.subscribe, () =>
+    shown === null ? 0 : shotAt(shown, player.frame.get()),
+  )
+  const cut = read.cuts[current]
+  const thing = doom.materialsOf(read.wide).find(([name]) => name === cut?.kept.actors[0]?.cast)?.[1]
+  const lost = player.trouble === "browser" || player.trouble === "closed"
+  const target = viewOnly || lost || cut === undefined || thing === undefined ? null : { cut, thing }
+  const [group, setGroup] = useState<IdeaGroup | null>(null)
+  const open = target === null ? null : group
+  const opener = useRef<HTMLButtonElement>(null)
+  useFilmKeys(shown, player, () => {
+    if (open === null) return false
+    if (document.activeElement?.closest("[data-film-ideas]") != null) opener.current?.focus()
+    setGroup(null)
+    return true
+  })
+  const pick = (picked: FilmCut, { shot }: Idea) => {
+    const writes = shotWrites(picked, shot)
+    if (writes.length > 0 && !client.push(writes).ok) return
+    const changed = filmOf(readFilm(client.view()))
+    if (changed !== null && !calm()) player.show(changed, read.cuts.indexOf(picked))
+  }
+  const tools = barHeight + (open === null ? 24 : trayHeight + 32)
   return (
     <div
       className="window-frame flex flex-col"
@@ -127,14 +152,30 @@ export function FilmScreen({
         {shown === null ? (
           <Told words={filmCopy.empty} />
         ) : (
-          <FilmStage shape={shown.shape} ground={shown.shots[0].ground} film={player}>
+          <FilmStage
+            shape={shown.shape}
+            ground={shown.shots[0].ground}
+            film={player}
+            below={target === null ? 28 : tools}
+          >
             {player.trouble === "browser" ? <Told words={filmCopy.browser} /> : null}
             {player.trouble === "closed" ? <Told words={filmCopy.closed} onRetry={player.retry} /> : null}
             {player.trouble === "drawing" ? (
-              <div role="alert" className="absolute inset-x-0 bottom-10 flex justify-center px-6">
+              <div role="alert" className="absolute inset-x-0 top-20 flex justify-center px-6">
                 <ActionPill text={filmCopy.drawing} action={filmCopy.retry} onAct={player.retry} />
               </div>
             ) : null}
+            {target === null || film === null ? null : (
+              <IdeaTray
+                {...target}
+                open={open}
+                opener={opener}
+                film={film}
+                player={player}
+                onOpen={setGroup}
+                onPick={pick}
+              />
+            )}
           </FilmStage>
         )}
       </div>

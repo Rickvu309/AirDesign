@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react"
 import { framesIn } from "./film-time"
 
 const mostPictures = 6
-const ratios: Readonly<Record<Film["shape"], number>> = { "16:9": 16 / 9, "1:1": 1, "9:16": 9 / 16 }
+export const ratios: Readonly<Record<Film["shape"], number>> = { "16:9": 16 / 9, "1:1": 1, "9:16": 9 / 16 }
 
 type Wanted = {
   readonly player: OpenFilm | null

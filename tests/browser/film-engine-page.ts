@@ -333,5 +333,29 @@ async function video(clip: Film, film: Film) {
   return { looks, exported, failed }
 }
 
-export const filmTries = { flow, trouble, interrupted, frozen, printed, video, world, leap }
+async function dropped(film: Film) {
+  const workers: Worker[] = []
+  const Real = window.Worker
+  window.Worker = class extends Real {
+    constructor(...from: ConstructorParameters<typeof Worker>) {
+      super(...from)
+      workers.push(this)
+    }
+  }
+  const { opened } = await open(film)
+  const asked = opened.draw(film.shots[0], 0, { width: 64, height: 36 })
+  const boxes = opened.boxes()
+  workers[0]!.dispatchEvent(new ErrorEvent("error", { message: "the graphics card stopped" }))
+  const still = await asked
+  const found = {
+    workers: workers.length,
+    looks: still === null ? null : looksOf(still, 64, 36),
+    boxes: (await boxes).length,
+  }
+  window.Worker = Real
+  await opened.close()
+  return found
+}
+
+export const filmTries = { flow, trouble, interrupted, frozen, printed, video, world, leap, dropped }
 Object.assign(window, { filmTries })

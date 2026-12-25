@@ -166,6 +166,73 @@ test("play answers every press, and plays a film to the end it has after a chang
   await expect(play!).toBeVisible()
 })
 
+test("a choice under the stage is shown, made, played and undone", async ({ page, context, stack }) => {
+  covers("film-shut")
+  const deck = await openFilm(page, context, stack)
+  await page.goto(`/s/${deck}`)
+  await expect(page.locator("[data-film-ready]")).toBeVisible()
+  await page.keyboard.press("End")
+  await expect(shot(page, "Up close")).toHaveAttribute("aria-current", "true")
+  const { groups, ideas, choice } = filmCopy
+  const around = page.getByRole("button", { name: groups.around, exact: true })
+  await around.click()
+  const ring = page.getByRole("button", { name: choice(groups.around, ideas.orbit) })
+  await expect(ring).toHaveAttribute("aria-pressed", "false")
+  await expect
+    .poll(
+      () =>
+        page
+          .getByRole("button", { name: choice(groups.around, ideas.behind) })
+          .locator("canvas")
+          .evaluate((canvas: HTMLCanvasElement) => {
+            const { data } = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height)
+            return new Set(data).size
+          }),
+      { timeout: 20_000 },
+    )
+    .toBeGreaterThan(8)
+  await ring.click()
+  await expect(ring).toHaveAttribute("aria-pressed", "true")
+  await expect(page.getByRole("button", { name: filmCopy.pause })).toBeVisible()
+  await page.keyboard.press("End")
+  await expect(page.getByRole("button", { name: filmCopy.play, exact: true })).toBeVisible()
+  await page.getByRole("button", { name: undoCopy.undo }).click()
+  await expect(ring).toHaveAttribute("aria-pressed", "false")
+  await around.focus()
+  await page.keyboard.press("Tab")
+  await page.keyboard.press("Tab")
+  await page.keyboard.press("Tab")
+  await page.keyboard.press("Tab")
+  await expect(page.getByRole("button", { name: choice(groups.around, ideas.floor) })).toBeFocused()
+  await page.keyboard.press("Escape")
+  await expect(ring).toHaveCount(0)
+  await expect(around).toHaveAttribute("aria-expanded", "false")
+  await expect(around).toBeFocused()
+})
+
+test("a choice that makes a shot longer plays to the shot's new end and stops there", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const deck = await openFilm(page, context, stack)
+  await page.goto(`/s/${deck}`)
+  await expect(page.locator("[data-film-ready]")).toBeVisible()
+  await drag(page, tempo(page), 300)
+  await page.mouse.up()
+  for (const name of names) {
+    await page.getByRole("slider", { name: filmCopy.length(name) }).focus()
+    for (let beats = 4; beats > 1; beats--) await page.keyboard.press("ArrowDown")
+  }
+  await expect(clock(page)).toHaveText("0:00.0 / 0:00.6")
+  const { groups, ideas, choice } = filmCopy
+  await page.getByRole("button", { name: groups.animate, exact: true }).click()
+  await page.getByRole("button", { name: choice(groups.animate, ideas.out) }).click()
+  await expect(clock(page)).toHaveText("0:01.2 / 0:01.5", { timeout: 15_000 })
+  await expect(page.getByRole("button", { name: filmCopy.play, exact: true })).toBeVisible()
+  await expect(shot(page, "Out of the box")).toHaveAttribute("aria-current", "true")
+})
+
 test("a film says when a photo did not load, and plays once it does", async ({ page, context, stack }) => {
   const { deckRoutes } = await import("../../packages/catalog/src/index.ts")
   const deck = await openFilm(page, context, stack)

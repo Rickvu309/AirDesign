@@ -14,14 +14,16 @@ export function tempoWrites(view: doom.Doom, bpm: number): readonly doom.Write[]
   return deck === undefined ? [] : [{ node: deck.id, prop: doom.filmWriteKey("bpm"), value: bounded(tempoLimits, bpm) }]
 }
 
-export function lengthWrites({ frame, origin, kept }: FilmCut, wanted: number): readonly doom.Write[] {
+export const shotWrites = ({ frame, origin, kept }: FilmCut, props: doom.FilmShot): readonly doom.Write[] =>
+  doom.sameValue(kept, props) ? [] : [{ node: frame, prop: "origin", value: { ...origin, props } }]
+
+export function lengthWrites(cut: FilmCut, wanted: number): readonly doom.Write[] {
+  const { kept } = cut
   const beats = bounded(beatLimits, wanted)
-  if (beats === kept.beats) return []
-  const props = {
+  return shotWrites(cut, {
     ...kept,
     beats,
     actors: kept.actors.map((actor) => ({ ...actor, at: Math.min(actor.at, beats) })),
     ...(kept.freeze === undefined ? {} : { freeze: Math.min(kept.freeze, beats) }),
-  }
-  return [{ node: frame, prop: "origin", value: { ...origin, props } }]
+  })
 }
