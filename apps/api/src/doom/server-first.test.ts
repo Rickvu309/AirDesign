@@ -118,10 +118,10 @@ function opened(looks: readonly object[], wait = 5_000) {
       shots.keep(shelf, 1, { keys, images: [{ ...keys[at]!, type: "image/jpeg", data }] }),
     exportDeck: () => shots.exports.exportDeck({ account: email, fold, format: "pdf", slides, sources }),
     close: () => shots.exports.close(),
-    take: async (view?: ScreenshotView) => {
-      const taken = await screenshots(id, fold, slides, undefined, view)
+    take: async (view?: ScreenshotView, asked = slides) => {
+      const taken = await screenshots(id, fold, asked, undefined, view)
       if (taken === "no painter") throw new Error(taken)
-      return slides.map((slide) => taken.get(slide))
+      return asked.map((slide) => taken.get(slide))
     },
     slides,
   }
@@ -137,6 +137,17 @@ it("gives an agent the server's picture when it is first, and then stops asking 
   }
   expect(await taking).toEqual(["first", "second"])
   expect(wanted()).toEqual([])
+})
+
+it("still takes the next photo from an open tab that the server has just beaten to a plain slide", async () => {
+  const { server, take, tabSends, slides } = opened([plain, withPhoto])
+  const plainOnly = take(undefined, slides.slice(0, 1))
+  server.paints[0]!.answer("server")
+  expect(await plainOnly).toEqual(["server"])
+  const photoOnly = take(undefined, slides.slice(1))
+  tabSends(1, "tab")
+  expect(await photoOnly).toEqual(["tab"])
+  expect(server.paints).toHaveLength(1)
 })
 
 it("gives an agent the open tab's picture when it is first, so a slow or stuck server costs nothing", async () => {
