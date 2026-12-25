@@ -21,6 +21,8 @@ import {
   starterWords,
 } from "@airdesign/taste"
 
+import { accentBarNote } from "./accent-bar-words.js"
+import type { LetterOne } from "./letter-one.js"
 import { holder, moved, named } from "./layer-words.js"
 import { safeNote } from "./safe-area-words.js"
 
@@ -55,6 +57,7 @@ export type Finding =
   | DroppedEdits
   | BlockDetached
   | StaleNumber
+  | LetterOne
 export type Problem = Finding & { readonly note: Said }
 type Band = NonNullable<ReturnType<typeof doom.slideShape>["band"]>
 
@@ -142,31 +145,6 @@ function overflowNote(fold: doom.Doom, problem: Extract<Finding, { code: "overfl
     return say`${node}: its words need ${need} px of height and its box holds ${room}, so they spill out; make the box at least ${need} tall or cut words.`
   const resize = ellipsis === "w" ? " or make the box wider" : need > room ? " or make the box taller" : ""
   return say`${node}: the label was shortened to fit. Use fewer words${resize}.`
-}
-
-const barPlace = {
-  card: { top: "along its card's top edge", left: "along its card's left edge" },
-  title: { top: "above the title", left: "beside the title" },
-  figure: { top: "above the figure", left: "beside the figure" },
-  quote: { top: "above the quote", left: "down the left of the quote" },
-  words: { top: "above the words", left: "down the left of the words" },
-} as const
-
-const barInstead = {
-  card: "to make the card stand out, give its fill a light tint of the accent instead.",
-  title: "if the title needs more weight, set it larger or bolder instead.",
-  figure: "if the figure needs more weight, set it larger or bolder instead.",
-  quote: "if the quote needs emphasis, set its words in bold instead.",
-  words: "if the words need emphasis, set them bolder instead, or leave them plain.",
-} as const
-
-function accentBarNote(fold: doom.Doom, { mark, side, on, coloured }: Extract<Finding, { code: "accent-bar" }>): Said {
-  const place = on === "slide" ? say`along the ${unitOf(fold)}'s ${side} edge` : barPlace[on][side]
-  const instead = on === "slide" ? say`the ${unitOf(fold)} needs no frame, so let the title open it.` : barInstead[on]
-  const tone = coloured ? "coloured" : "plain"
-  return mark === "stroke"
-    ? say`its ${tone} stroke on the ${side} edge is decoration, not content. Take that stroke off; ${instead}`
-    : say`this thin ${coloured ? "coloured bar" : "rule"} ${place} is decoration, not content. Delete it; ${instead}`
 }
 
 const namedLayers = 3
@@ -274,6 +252,8 @@ export function problemNote(fold: doom.Doom, problem: Finding): Said {
       return problem.whole
         ? say`${node}: it lies wholly off the ${unitOf(fold)}, where no one sees it.`
         : say`${node}: it runs ${problem.past} px past the ${unitOf(fold)}'s edge, where the ${unitOf(fold)} cuts it off.`
+    case "letter-one":
+      return say`${named(fold, node)}: ${quote(problem.font)} draws 1 like a small capital I, so ${quote(problem.number)} reads as letters; set the number in ${quote(problem.instead)}, with ranges when it stands inside a sentence.`
     case "small-text":
       return smallNote(fold, problem)
     case "safe-area":
@@ -330,7 +310,7 @@ export function problemNote(fold: doom.Doom, problem: Finding): Said {
         ? say`${named(fold, node)}: a lone dash marks a missing value; write "n/a".`
         : say`${named(fold, node)}: ${quote(problem.words)} uses ${problem.count === 1 ? "a dash" : say`${problem.count} dashes`} as punctuation; write ${quote(problem.to)}, or use a colon, parentheses, two sentences, or "to" for a range.`
     case "accent-bar":
-      return say`${named(fold, node)}: ${accentBarNote(fold, problem)}`
+      return say`${named(fold, node)}: ${accentBarNote(unitOf(fold), problem)}`
     case "middle-dot":
       return say`${named(fold, node)}: ${quote(problem.words)} joins labels with ${problem.count === 1 ? "a dot" : say`${problem.count} dots`}; write ${quote(problem.to)}, or put each label on its own line.`
   }

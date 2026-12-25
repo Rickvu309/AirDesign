@@ -154,6 +154,10 @@ update({ target: "${node!}", size: ${size}, text: words.filter((_, at) => words.
     note.includes("Delete it") ? `remove({ target: "${node!}" })` : `update({ target: "${node!}", strokeWidth: 0 })`,
   "icon-off-style": ({ node }) => `remove({ target: "${node!}" })`,
   "missing-image": ({ node }) => `remove({ target: "${node!}" })`,
+  "letter-one": ({ node, note }) => {
+    const [, font] = note.match(/set the number in "(.+?)"/)!
+    return `update({ target: "${node!}", font: "${font!}" })`
+  },
   "stale-number": ({ node }) => `update({ target: "${node!}", release: ["text"] })`,
   "brand-contrast": ({ note }) => {
     const shade = note.match(/Set accent1 to (#[0-9a-f]{6})/)?.[1]

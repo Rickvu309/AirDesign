@@ -5,7 +5,7 @@ import * as doom from "@airdesign/doom"
 import { answered, doomRefused, hostRefused, refused, told, type Answer } from "./answer.js"
 import { screenshots } from "./asked-screenshots.js"
 import { mostAsked, resultChars } from "./budget.js"
-import { resultOf } from "./script-result.js"
+import { resultOf, unsaid } from "./script-result.js"
 import { readAnswer } from "./deck-read.js"
 import { wordsAhead } from "./agent-read.js"
 import type { DeckHost, Opened } from "./deck-host.js"
@@ -370,12 +370,18 @@ async function executeOn(
   const rev = landed?.rev ?? opened.rev
   const runId = landed === undefined || landed.unchanged === true ? input.runId : plan.run
   const kept = resultOf(end, resultRoom(plan.limited))
+  const drawn = [...plan.cut].filter(([id]) => doom.onDeck(plan.view.nodes, id as doom.NodeId))
+  const cut = unsaid(
+    drawn.map(([, notes]) => notes),
+    [kept.result, end.logs],
+  )
   const note = [
     ...(dropped === undefined ? [] : [`This deck has no run "${dropped}", so the call ran without it.`]),
     leadOf(landed, plan, fileWords[doom.deckProduct(plan.opened.fold)].file),
     ...(plan.swapped.length === 0
       ? []
       : [`${plan.swapped.join(" ")} Change one with update({ target, props }) or update({ target, box }).`]),
+    ...(cut.length === 0 ? [] : [`A drawing is cut off. ${cut.join(" ")}`]),
     ...(landed === undefined ? [] : problemsNote(landed.problems)),
     ...(runId === undefined ? [] : ["Send runId with your next call, and to airdesign_stop_run when you are done."]),
     ...shots.notes,

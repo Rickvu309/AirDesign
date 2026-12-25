@@ -20,6 +20,7 @@ import type { DeckId } from "@airdesign/catalog"
 
 import type { DeckHost, Unmeasured } from "./deck-host.js"
 import { type Turns, turns } from "./hand-back.js"
+import { letterOnes } from "./letter-one.js"
 import { madeInTab } from "./once-ids.js"
 import { imageAssets, pictureSizes } from "./picture-sizes.js"
 import { type Problem, worded } from "./problem-words.js"
@@ -411,6 +412,7 @@ async function checkedHere(
     const offStyle = worded(fold, [
       ...stale.found,
       ...iconProblems(fold, slides),
+      ...letterOnes(fold, slides),
       ...figureProblems(fold, slides),
       ...blockNotes(fold, slides),
       ...soundProblems(fold, slides),

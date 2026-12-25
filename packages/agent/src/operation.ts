@@ -50,6 +50,7 @@ export type OperationContext = {
   readonly read: () => void
   readonly retired: (note: string) => void
   readonly swapped: (notes: readonly string[]) => void
+  readonly cut: (drawing: string, notes: readonly string[]) => void
 }
 
 export const stepped = ["paste", "rebuild", "define", "repaint"] as const

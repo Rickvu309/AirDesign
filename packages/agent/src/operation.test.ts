@@ -123,6 +123,7 @@ function stoppingDeck(): OperationContext {
     read: stop,
     retired: stop,
     swapped: stop,
+    cut: stop,
   }
 }
 

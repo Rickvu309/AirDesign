@@ -215,3 +215,11 @@
     title(s, "The board decides the Benelux launch in February")
     block(s, "decisions-needed", { decisions: [{ decision: "Fund the Benelux launch", options: "+ $14M for 40 stores\n$9M for 25 stores", decides: "Not yet known", date: "26 Feb 2027" }, { decision: "Set the margin that opens Germany", options: "4% store margin\n+ 6% store margin", decides: "Board", date: "26 Feb 2027" }, { decision: "Choose the Benelux delivery model", options: "+ Own hub near Antwerp\nThird-party logistics", decides: "Jonas, COO", date: "12 Mar 2027" }] }, { w: width, h: v["layout.region.body.h"] })
     source(s)
+- name: a phone number in a font whose 1 is a small capital I
+  finds:
+    - letter-one
+  script: |
+    const s = slide()
+    title(s, "Call us to order a free sample")
+    insert({ parent: s, kind: "text", text: "0900 000 118", font: "Cormorant Garamond", size: 96, box: across(v["layout.region.body.y"] + 200, 130) })
+    text(s, "body", "Open every day from 8 am to 6 pm", across(v["layout.region.body.y"] + 380, lineH("body")))

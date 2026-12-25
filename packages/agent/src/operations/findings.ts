@@ -59,6 +59,7 @@ const worstFirst = [
   "rule-crosses-text",
   "line-behind-box",
   "small-text",
+  "letter-one",
   "line-crossing",
   "lone-word",
   "body-gap",

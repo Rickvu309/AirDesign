@@ -29,6 +29,7 @@ export type SvgPicture = {
   readonly cropped: boolean
   readonly space: { readonly viewBox: readonly number[]; readonly box: Rect }
   readonly left: readonly string[]
+  readonly cut: readonly string[]
 }
 
 const deepest = doom.limits.depth - 8
@@ -133,6 +134,7 @@ export function converted(at: Refuser, { svg, viewBox, box, slide, redraw, size,
     [drawn, ...arts.map((art) => art.ink)].some((each) => spills(each, shown))
   const around = cropped ? shown : drawn
   const [w, h] = [around.w || scale, around.h || tall]
+  const cut = cropped ? croppedOf(shapes, shown, placed, page) : []
   return {
     layers: arts.map(layerOf),
     box: around,
@@ -141,6 +143,7 @@ export function converted(at: Refuser, { svg, viewBox, box, slide, redraw, size,
       viewBox: [(around.x - x) / scale, (around.y - y) / tall, w / scale, h / tall],
       box: { x: 0, y: 0, w, h },
     },
-    left: [...leftOf(sheet), ...(cropped ? croppedOf(shapes, shown, placed, page) : [])],
+    left: [...leftOf(sheet), ...cut],
+    cut,
   }
 }

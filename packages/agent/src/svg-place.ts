@@ -99,6 +99,7 @@ export async function drawSvg(at: OperationContext, container: doom.Node, asked:
   const left = made.left.length > 0 ? { left: made.left } : {}
   if (spot !== undefined) {
     const { id, parts } = await at.allOrNothing(() => redrawn(at, spot, made.layers))
+    at.cut(id, made.cut)
     const space = {
       parent: container.id,
       ...(viewBox === undefined ? {} : { viewBox }),
@@ -110,6 +111,7 @@ export async function drawSvg(at: OperationContext, container: doom.Node, asked:
   unlessCrowded(at, [drawing])
   const [id] = await at.step({ op: "paste", parent: container.id, piece: treeOf(drawing, 0, 0, made.cropped) })
   at.named(asked.name, [id!])
+  at.cut(id!, made.cut)
   const parts = new Parts()
   doom.childrenOf(at.view, id!).forEach((node, i) => parts.name(at.view, node.id, made.layers[i]!))
   return { id, parts: parts.all(), space: { parent: id, ...made.space }, ...left }
