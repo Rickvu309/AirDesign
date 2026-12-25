@@ -24,6 +24,7 @@ vi.mock("@airdesign/doom", async (original) => {
 })
 
 let root: Root | null = null
+const frames: FrameRequestCallback[] = []
 
 beforeAll(async () => {
   const jsdomName = "jsdom"
@@ -35,6 +36,11 @@ beforeAll(async () => {
   vi.stubGlobal("document", window.document)
   vi.stubGlobal("HTMLElement", window.HTMLElement)
   vi.stubGlobal("Element", window.Element)
+  vi.stubGlobal("requestAnimationFrame", (frame: FrameRequestCallback) => {
+    frames.push(frame)
+    return frames.length
+  })
+  vi.stubGlobal("cancelAnimationFrame", () => frames.splice(0))
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true)
 })
 
@@ -47,17 +53,24 @@ afterEach(async () => {
 
 const names = ["a", "b", "c", "d", "e", "f"] as const
 
-function deck() {
+function deck(slides: readonly string[] = names) {
   const grown = doom.doomFromTree({
     theme: testTheme,
-    slides: names.map((name) => ({
+    slides: slides.map((name) => ({
       children: [{ type: "shape", name, props: { box: spot(10, 10, 200, 100), fills: paint } }],
     })),
   })
   return { view: grown.doom, ids: grown.ids }
 }
 
-function sheet(view: doom.Doom, extra: { readonly marquee?: unknown; readonly scale?: number } = {}) {
+type Extra = {
+  readonly marquee?: unknown
+  readonly scale?: number
+  readonly current?: number
+  readonly painted?: ReadonlySet<number>
+}
+
+function sheet(view: doom.Doom, extra: Extra = {}) {
   const { size } = doom.deckOf(view)
   const slide = { width: size.w, height: size.h }
   const layout = gridLayout(
@@ -108,7 +121,7 @@ function sheet(view: doom.Doom, extra: { readonly marquee?: unknown; readonly sc
   } as never)
 }
 
-async function show(view: doom.Doom, extra: Parameters<typeof sheet>[1] = {}) {
+async function show(view: doom.Doom, extra: Extra = {}) {
   await act(async () => {
     if (root === null) {
       const host = document.body.appendChild(document.createElement("div"))
@@ -118,10 +131,79 @@ async function show(view: doom.Doom, extra: Parameters<typeof sheet>[1] = {}) {
   })
 }
 
+const twelve = Array.from({ length: 12 }, (_, at) => `slide-${String(at + 1)}`)
+const thumbs = () => [...document.querySelectorAll("[data-slide-thumb]")]
+const numbersOf = (kept: (thumb: Element) => boolean) => thumbs().flatMap((thumb, at) => (kept(thumb) ? [at + 1] : []))
+const drawn = () => numbersOf((thumb) => thumb.querySelector("[data-node]") !== null)
+const grounds = () => numbersOf((thumb) => thumb.querySelector("[data-fonts-pending] [data-paint]") !== null)
+
+async function nextTurn() {
+  await act(async () => {
+    for (const frame of frames.splice(0)) frame(0)
+    await new Promise((done) => setTimeout(done))
+  })
+}
+
+it("answers with every slide's own background, then draws the slides outward from the current one", async () => {
+  const { view } = deck(twelve)
+  solves.count = 0
+  await show(view, { current: 6 })
+  expect({ solved: solves.count, drawn: drawn(), grounds: grounds().length }).toEqual({
+    solved: 0,
+    drawn: [],
+    grounds: 12,
+  })
+  await nextTurn()
+  expect(drawn()).toEqual([5, 6, 7, 8])
+  await nextTurn()
+  expect(drawn()).toEqual([3, 4, 5, 6, 7, 8, 9, 10])
+  await nextTurn()
+  expect({ solved: solves.count, drawn: drawn().length, grounds: grounds() }).toEqual({
+    solved: 12,
+    drawn: 12,
+    grounds: [],
+  })
+  expect(frames).toEqual([])
+})
+
+it("keeps drawn slides drawn while the camera moves, and leaves slides out of view empty", async () => {
+  const { view } = deck(twelve)
+  await show(view)
+  await nextTurn()
+  expect(drawn()).toEqual([1, 2, 3, 4])
+  await show(view, { painted: new Set([2, 3, 4, 5, 6, 7, 8, 9]) })
+  expect(drawn()).toEqual([3, 4])
+  expect(numbersOf((thumb) => thumb.childElementCount === 0)).toEqual([1, 2, 11, 12])
+  await nextTurn()
+  await nextTurn()
+  expect(drawn()).toEqual([3, 4, 5, 6, 7, 8, 9, 10])
+})
+
+it("draws a few slides that come into view at once when nothing else is waiting", async () => {
+  const { view } = deck(twelve)
+  await show(view, { painted: new Set([0, 1, 2, 3]) })
+  expect(drawn()).toEqual([1, 2, 3, 4])
+  await show(view, { painted: new Set([2, 3, 4, 5]) })
+  expect({ drawn: drawn(), frames: frames.length }).toEqual({ drawn: [3, 4, 5, 6], frames: 0 })
+})
+
+it("draws nothing more after Grid view closes midway", async () => {
+  const { view } = deck(twelve)
+  await show(view)
+  await nextTurn()
+  solves.count = 0
+  await act(async () => root?.unmount())
+  root = null
+  expect(frames).toEqual([])
+  expect(solves.count).toBe(0)
+})
+
 it("solves each painted slide once, and an edit re-solves only the slide it touched", async () => {
   const { view, ids } = deck()
   solves.count = 0
   await show(view)
+  await nextTurn()
+  await nextTurn()
   expect(solves.count).toBe(names.length)
   solves.count = 0
   await show(landed(view, [{ node: ids.b!, prop: "box", value: spot(40, 40, 200, 100) }]))
