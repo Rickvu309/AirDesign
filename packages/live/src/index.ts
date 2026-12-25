@@ -1,6 +1,7 @@
 export { flushMedia, keepMedia, ownMedia, placeMedia, readMedia } from "./media.js"
 export { bringFilmFiles } from "./film-bring.js"
 export { placeFilmFile } from "./film-media.js"
+export { type Clip, shelveClip, shelvedClip } from "./clip.js"
 export { sendQueued, starDeck } from "./deck-star.js"
 export { dropChats, readChats, shelveChats, takeShelvedChats, writeChat } from "./chat-slot.js"
 export { dropAccount, dropDeck } from "./device-sweep.js"

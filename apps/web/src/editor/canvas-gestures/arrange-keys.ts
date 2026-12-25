@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { bringFilmFiles, keepMedia, ownMedia, readMedia } from "@airdesign/live"
+import { bringFilmFiles, type Clip, keepMedia, ownMedia, readMedia, shelveClip, shelvedClip } from "@airdesign/live"
 import { storedModelsIn } from "@airdesign/taste"
 import type { GestureId } from "@/lib/gestures"
 import { flipIntents, ungrouped, wrapped } from "./arrange-intents"
@@ -20,12 +20,13 @@ type ArrangeContext = {
   readonly onSelection: (next: Selection) => void
 }
 
-type Held = doom.Clipboard & { readonly deck: string; readonly mark: string; marked: boolean }
+type Held = Clip & { readonly mark: string; marked: boolean }
 
 let held: Held | null = null
 let marking = false
 
 const markOf = (copy: Held) => `<meta name="airdesign-layers" content="${copy.mark}">`
+const markIn = (html: string) => /<meta name="airdesign-layers" content="([0-9a-f-]{36})">/.exec(html)?.[1]
 
 export function markCopy(data: DataTransfer): boolean {
   if (!marking || held === null) return false
@@ -35,7 +36,7 @@ export function markCopy(data: DataTransfer): boolean {
   return true
 }
 
-function pictures(copy: Held): readonly string[] {
+function pictures(copy: Clip): readonly string[] {
   const found = new Set<string>()
   for (const root of copy.roots) {
     const node = copy.view.nodes.get(root)
@@ -63,17 +64,17 @@ async function carriedFilm(from: string, into: string, media: readonly string[])
   return refused ? [] : media.filter((sha256) => !files.has(sha256))
 }
 
-function copiesFor({ client, view, selection, slide }: ArrangeContext, copy: Held): doom.Copies {
+function copiesFor({ client, view, selection, slide }: ArrangeContext, copy: Clip): doom.Copies {
   const from = { ...copy, sameFile: copy.deck === client.deck }
   return doom.pasteWrites(from, view, pasteTarget(view, selection, slide), client.mint)
 }
 
-function pasteNow(context: ArrangeContext, copy: Held): void {
+function pasteNow(context: ArrangeContext, copy: Clip): void {
   const copies = copiesFor(context, copy)
   landed(context, copies.writes, copies.roots)
 }
 
-function pasteHeld(context: ArrangeContext, copy: Held): void {
+function pasteHeld(context: ArrangeContext, copy: Clip): void {
   const into = context.client.deck
   const assets = copy.deck === into ? [] : pictures(copy)
   const media = copy.deck === into ? [] : doom.filmMediaIn(copiesFor(context, copy).writes)
@@ -85,8 +86,15 @@ function pasteHeld(context: ArrangeContext, copy: Held): void {
 }
 
 export function pastedLayers(context: ArrangeContext, data: DataTransfer | null): boolean {
-  if (held === null || !(data?.getData("text/html") ?? "").includes(markOf(held))) return false
-  pasteHeld(context, held)
+  const mark = markIn(data?.getData("text/html") ?? "")
+  if (mark === undefined) return false
+  if (held?.mark === mark) pasteHeld(context, held)
+  else
+    void shelvedClip(mark)
+      .then((clip) => {
+        if (clip !== undefined) pasteHeld({ ...context, view: context.client.view() }, clip)
+      })
+      .catch(() => undefined)
   return true
 }
 
@@ -121,10 +129,12 @@ export function arranged(gesture: GestureId | null, context: ArrangeContext): bo
     case "cut": {
       const roots = ids.filter((id) => view.nodes.has(id))
       if (roots.length > 0) {
-        held = { view, roots, deck: client.deck, mark: crypto.randomUUID(), marked: false }
+        const copy = { view, roots, deck: client.deck, mark: crypto.randomUUID(), marked: false }
+        held = copy
         marking = true
         setTimeout(() => {
           marking = false
+          void shelveClip(copy.mark, copy).catch(() => undefined)
         }, 0)
       }
       if (gesture === "cut") {

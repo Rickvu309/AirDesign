@@ -1,16 +1,17 @@
 import fc from "fast-check"
 import * as doom from "@airdesign/doom"
-import { keepMedia, readMedia } from "@airdesign/live"
+import { type Clip, keepMedia, readMedia } from "@airdesign/live"
 import { afterEach, expect, it, vi } from "vitest"
 import { geometryOf } from "@/editing/slide-geometry"
 import { grow, landed, spot } from "./testing/doom-fixtures"
-import { arranged } from "./canvas-gestures/index"
+import { arranged, markCopy, pastedLayers } from "./canvas-gestures/index"
 import { noSelection, pictureRefusals } from "./deck-session/index"
 
 const held = new Map<string, Set<string>>()
 const parts = new Map<string, Uint8Array>()
 const videos = new Set<string>()
 const full = new Set<string>()
+const shelf = new Map<string, Clip>()
 
 async function hashOf(bytes: Uint8Array): Promise<string> {
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new Uint8Array(bytes)))
@@ -28,6 +29,8 @@ vi.mock(import("@airdesign/live"), async (importOriginal) => ({
   readMedia: async (deck: string, hashes: readonly string[]) =>
     new Map(hashes.flatMap((sha256) => (held.get(deck)?.has(sha256) ? [[sha256, parts.get(sha256)!] as const] : []))),
   flushMedia: async () => ({ ok: true, refused: 0 }),
+  shelveClip: async (mark: string, clip: Clip) => void shelf.set(mark, clip),
+  shelvedClip: async (mark: string) => shelf.get(mark),
   bringFilmFiles: async (deck: string, from: string, sha256s: readonly string[]) => {
     const files = new Set(sha256s.filter((sha256) => videos.has(sha256) && held.get(from)?.has(sha256)))
     if (files.size > 0 && full.has(deck)) return { files: new Set<string>(), refused: true }
@@ -41,6 +44,7 @@ afterEach(() => {
   parts.clear()
   videos.clear()
   full.clear()
+  shelf.clear()
 })
 
 function minter(prefix: string) {
@@ -197,3 +201,28 @@ it.each([false, true])(
     expect(pictureRefusals("deck-two") - refusals).toBe(none ? 1 : 0)
   },
 )
+
+it("pastes layers copied on a page that has since closed, and leaves any other clipboard alone", async () => {
+  const sha256 = await keepMedia("deck-one", new Uint8Array([5]))
+  const fills = [{ kind: "image", asset: sha256, fit: "fill" }] as const
+  const source = grow([{ type: "shape", name: "Picture", props: { box: spot(0, 0, 100, 100), fills } }])
+  const target = grow([])
+  const copying = opened("deck-one", source.view, source.slides[0]!, "c")
+  const pasting = opened("deck-two", target.view, target.slides[0]!, "p")
+  const copied = () => {
+    const kept = new Map<string, string>()
+    const roots = source.view.children.get(source.slides[0]!) ?? []
+    arranged("copy", { ...copying.context(), selection: { ids: roots, inside: null } } as never)
+    markCopy({ setData: (kind: string, text: string) => kept.set(kind, text) } as never)
+    return { getData: (kind: string) => kept.get(kind) ?? "" } as never
+  }
+  const closed = copied()
+  copied()
+  await vi.waitFor(() => expect(shelf.size).toBe(2))
+  const before = pasting.client.view()
+  expect(pastedLayers(pasting.context() as never, { getData: () => "<p>Words</p>" } as never)).toBe(false)
+  expect(pastedLayers(pasting.context() as never, closed)).toBe(true)
+  await vi.waitFor(() => expect(pasting.client.view()).not.toBe(before))
+  expect([...doom.imageAssets(pasting.client.view())]).toEqual([sha256])
+  expect([...(await readMedia("deck-two", [sha256])).keys()]).toEqual([sha256])
+})
