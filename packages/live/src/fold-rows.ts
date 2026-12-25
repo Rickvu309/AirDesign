@@ -26,6 +26,10 @@ function sumOf(row: string, value: unknown): number {
   return sum >>> 0
 }
 
+function nodeValue(node: doom.Node, revs: Parameters<typeof doom.revsToJson>[0]): unknown {
+  return revs === undefined ? { node } : { node, revs: doom.revsToJson(revs) }
+}
+
 function changedRows(before: Written | undefined, after: doom.Doom): Change {
   const puts: Row[] = []
   const drops: string[] = []
@@ -48,7 +52,7 @@ function changedRows(before: Written | undefined, after: doom.Doom): Change {
   for (const [id, node] of after.nodes) {
     const revs = after.revs.get(id)
     if (before?.fold.nodes.get(id) === node && before.fold.revs.get(id) === revs) continue
-    put(nodeRow(id), revs === undefined ? { node } : { node, revs: doom.revsToJson(revs) })
+    put(nodeRow(id), nodeValue(node, revs))
   }
   for (const [once, at] of after.onces) if (before?.fold.onces.get(once) !== at) put(onceRow(once), at)
   if (before === undefined) return { puts, drops, sum, rows }
@@ -59,6 +63,14 @@ function changedRows(before: Written | undefined, after: doom.Doom): Change {
 
 function describes(head: Head | undefined, rev: number, sum: number, rows: number): boolean {
   return head?.rev === rev && head.sum === sum && head.rows === rows
+}
+
+function rowsAfter(rev: number, { nodes, revs, onces }: doom.Doom): Row[] {
+  const rows: Row[] = []
+  const add = (row: string, value: unknown) => rows.push({ row, value, sum: sumOf(row, value) })
+  for (const [id, node] of nodes) if (node.rev > rev) add(nodeRow(id), nodeValue(node, revs.get(id)))
+  for (const [once, at] of onces) if (at > rev) add(onceRow(once), at)
+  return rows
 }
 
 function rewrite(store: IDBObjectStore, account: string, deck: string, fold: doom.Doom): Written {
@@ -137,6 +149,32 @@ export async function readFoldRows(account: string, deck: string): Promise<Writt
   return foldOf(head, found)
 }
 
+function addsUp(
+  store: IDBObjectStore,
+  keyOf: (row: string) => string,
+  stored: Head,
+  puts: readonly Row[],
+  want: { readonly sum: number; readonly rows: number },
+  then: (exact: boolean) => void,
+): void {
+  let sum = puts.reduce((total, put) => total ^ put.sum, Number(stored.sum))
+  let rows = Number(stored.rows) + puts.length
+  let left = puts.length
+  if (left === 0) return then(false)
+  for (const { row } of puts) {
+    const asked = store.get(keyOf(row))
+    asked.onsuccess = () => {
+      const kept: unknown = asked.result
+      if (kept !== undefined) {
+        sum ^= sumOf(row, kept)
+        rows -= 1
+      }
+      left -= 1
+      if (left === 0) then(sum >>> 0 === want.sum && rows === want.rows)
+    }
+  }
+}
+
 export function writeFoldRows(
   store: IDBObjectStore,
   account: string,
@@ -144,6 +182,7 @@ export function writeFoldRows(
   written: Written | undefined,
   fold: doom.Doom,
 ): () => Written {
+  const keyOf = (row: string) => scoped(account, rowKey(deck, row))
   const head = store.get(scoped(account, doomHeadKey(deck)))
   let saved: (() => Written) | undefined
   head.onsuccess = () => {
@@ -154,17 +193,22 @@ export function writeFoldRows(
     }
     if (written === undefined) return whole()
     const { puts, drops, sum, rows } = changedRows(written, fold)
-    const there = written.fold.rev !== fold.rev && describes(stored, fold.rev, sum, rows)
-    if (!there && !describes(stored, written.fold.rev, written.sum, written.sums.size)) return whole()
     saved = () => {
       for (const row of drops) written.sums.delete(row)
       for (const put of puts) written.sums.set(put.row, put.sum)
       return { fold, sums: written.sums, sum }
     }
-    if (there) return
-    for (const row of drops) store.delete(scoped(account, rowKey(deck, row)))
-    for (const { row, value } of puts) store.put(value, scoped(account, rowKey(deck, row)))
-    store.put({ rev: fold.rev, runs: doom.runsToJson(fold.runs), rows, sum }, scoped(account, doomHeadKey(deck)))
+    const change = (changed: readonly Row[]) => {
+      for (const row of drops) store.delete(keyOf(row))
+      for (const { row, value } of changed) store.put(value, keyOf(row))
+      store.put({ rev: fold.rev, runs: doom.runsToJson(fold.runs), rows, sum }, scoped(account, doomHeadKey(deck)))
+    }
+    if (written.fold.rev !== fold.rev && describes(stored, fold.rev, sum, rows)) return
+    if (describes(stored, written.fold.rev, written.sum, written.sums.size)) return change(puts)
+    if (stored === undefined || typeof stored.rev !== "number") return whole()
+    if (stored.rev > fold.rev) return
+    const later = rowsAfter(stored.rev, fold)
+    addsUp(store, keyOf, stored, later, { sum, rows }, (exact) => (exact ? change(later) : whole()))
   }
   return () => {
     if (saved === undefined) throw new Error("unwritten")
