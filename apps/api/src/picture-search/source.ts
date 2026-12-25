@@ -67,7 +67,14 @@ function fileOf(page: string): string {
 
 const unspaced = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Khmer}\p{Script=Lao}]/u
 const loosely = 0.3
-const later = 2
+const later = { year: 0.9, scan: 2 } as const
+
+const unaccented = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/gi, "d")
+    .normalize("NFC")
 
 function missOf(said: readonly string[], word: string): number {
   const term = termsOf(word)[0] ?? word
@@ -77,8 +84,8 @@ function missOf(said: readonly string[], word: string): number {
 }
 
 function fitOf({ alt, page }: Found, query: string) {
-  const said = wordsOf(`${alt} ${fileOf(page)}`)
-  const misses = wordsOf(query).map((word) => missOf(said, word))
+  const said = wordsOf(unaccented(`${alt} ${fileOf(page)}`))
+  const misses = wordsOf(unaccented(query)).map((word) => missOf(said, word))
   return {
     place: misses.reduce((sum, miss) => sum + miss, 0),
     missed: misses.filter((miss) => miss === 1).length,
@@ -93,7 +100,7 @@ export function ranked(photos: readonly Found[], query: string): readonly Found[
       const same = `${photo.credit} ${photo.alt}`.replace(/\(\d+\)|\s\d\d?$/g, "")
       const again = before.has(same) ? 1 : 0
       before.add(same)
-      return { photo, place: fitOf(photo, query).place + again + (photo.dated === undefined ? 0 : later) }
+      return { photo, place: fitOf(photo, query).place + again + (photo.dated === undefined ? 0 : later[photo.dated]) }
     })
     .toSorted((left, right) => left.place - right.place)
     .map(({ photo }) => photo)

@@ -50,7 +50,8 @@ const givenAway = [
   'incategory:"Images from Unsplash|Images from Pixabay"',
   '-incategory:"Images from Unsplash (review needed)"',
 ]
-const scanned = /black[ -]and[ -]white|\bscans?\b|documents|manuscript|engraving|lithograph|\bHAER\b/i
+const colourless = /black[ -]and[ -]white/i
+const scanned = /\bscans?\b|documents|manuscript|engraving|lithograph|\bHAER\b/i
 const oldYear = /\b1[89]\d\ds?\b/
 const firstModern = 2005
 const wantsOld = /\b(?:1\d{3}|200[0-4])\b|histor|vintage|retro|archive|\b(?:old|war)\b/i
@@ -197,10 +198,10 @@ function datedOf(page: unknown): Found["dated"] {
   const [info] = listOf(field(page, "imageinfo"))
   const about = (name: string) => plain(field(field(field(info, "extmetadata"), name), "value"), longestMarkup)
   const kinds = `${titled(field(page, "title"))} ${about("Categories")}`
-  if (scanned.test(kinds)) return "scan"
   const year = /\b\d{4}\b/.exec(about("DateTimeOriginal"))?.[0]
-  const isOld = year === undefined ? oldYear.test(kinds) : Number(year) < firstModern
-  return isOld ? "year" : undefined
+  const isModern = year !== undefined && Number(year) >= firstModern
+  if (scanned.test(kinds) || (!isModern && colourless.test(kinds))) return "scan"
+  return !isModern && (year !== undefined || oldYear.test(kinds)) ? "year" : undefined
 }
 
 const photosOf = (pages: readonly unknown[], ask: PictureAsk) =>
@@ -208,7 +209,7 @@ const photosOf = (pages: readonly unknown[], ask: PictureAsk) =>
     .flatMap((page) => {
       const photo = photoOf(page)
       if (photo === undefined) return []
-      const dated = wantsOld.test(ask.query) ? undefined : datedOf(page)
+      const dated = [wantsOld, scanned, colourless].some((wanted) => wanted.test(ask.query)) ? undefined : datedOf(page)
       return dated === undefined ? photo : { ...photo, dated }
     })
     .filter((photo) => shaped(photo, ask))

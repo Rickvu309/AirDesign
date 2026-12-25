@@ -72,14 +72,29 @@ describe("a search puts the photos that fit its words first", () => {
     expect(near([photo("北京咖啡店")], "咖啡店")).toHaveLength(1)
   })
 
-  it("keeps an old picture that says every word, after the new ones", async () => {
+  it("reads Vietnamese names with and without their marks", async () => {
+    const world = finds(photo("Phố cổ Hội An"), photo("Cầu Rồng Đà Nẵng"))
+    for (const [query, alt] of [
+      ["Hoi An", "Phố cổ Hội An"],
+      ["Hội An", "Phố cổ Hội An"],
+      ["da nang", "Cầu Rồng Đà Nẵng"],
+    ] as const) {
+      const found = await pictureSearch({ stock: finds(photo("Beach")), world }).find({ ...ask, query })
+      expect(found.ok && altsOf(found.photos)).toEqual([alt, "Beach"])
+    }
+  })
+
+  it("keeps an old picture that says every word, before new ones that miss some", async () => {
     const painting = photo("The Starry Night by Van Gogh", { dated: "year" })
     const world = finds(painting, photo("Night", { dated: "year" }))
-    const found = await pictureSearch({ stock: finds(photo("Starry Night Sky")), world }).find({
+    const found = await pictureSearch({
+      stock: finds(photo("Starry Night Sky"), photo("Starry Night by the Van")),
+      world,
+    }).find({
       ...ask,
       query: "starry night van gogh",
     })
-    expect(found.ok && altsOf(found.photos)).toEqual(["Starry Night Sky", painting.alt])
+    expect(found.ok && altsOf(found.photos)).toEqual([painting.alt, "Starry Night by the Van", "Starry Night Sky"])
   })
 
   it("does not wait long for a slow source once the other has enough", async () => {
