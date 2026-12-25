@@ -119,6 +119,11 @@ async function startStack(
   const imageNet = existsSync(path.join(apiDist, "platform/image-fetch.js"))
     ? verifyImages(repo, (await packageBuild(repo, "@airdesign/api", "platform/image-fetch.js")).nodeNet)
     : undefined
+  const pictures = existsSync(path.join(apiDist, "picture-search/picture-search.js"))
+    ? await packageBuild(repo, "@airdesign/api", "picture-search/picture-search.js").then(
+        ({ openSources, pictureSearch }) => pictureSearch(openSources(undefined, Date.now)),
+      )
+    : undefined
   const { startOwnedEmptyCluster: startCluster } = await packageFromRepoOrTool(
     repo,
     toolRepo,
@@ -193,6 +198,7 @@ async function startStack(
     originals,
     fonts,
     ...(imageNet === undefined ? {} : { imageNet }),
+    ...(pictures === undefined ? {} : { pictures }),
     send: async (mail) => {
       appendFileSync(mailFile, `${JSON.stringify(mail)}\n`)
     },

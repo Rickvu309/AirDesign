@@ -66,6 +66,7 @@ export type AccountContext = {
   readonly once: string
   readonly refuse: (answer: Answer) => never
   readonly shared: () => void
+  readonly show: (image: string) => void
   readonly created: boolean
   readonly create: (creation: Creation) => void
 }

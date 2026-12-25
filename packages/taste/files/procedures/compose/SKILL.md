@@ -55,7 +55,7 @@ The page is `PW` by `PH`. `L`, `T`, `W` and `H` hold its safe area: words stay i
 {{page}}
 - Form: 53 shapes, free paths and drawings, lines and connectors, frames that lay out rows and columns, pictures in any shape, masks, shadows, rotation, overlap and bleed off the edge.
 {{end}}
-- Pictures: stock photos with `photos`, a company mark with `brand:<domain>`, icons with `icons`.
+- Pictures: photos, museum art, maps, colour icons and textures with `photos`, a company mark with `brand:<domain>`, icons with `icons`.
 - Data: draw a chart from shapes and arithmetic, or use a block from `kit` when its geometry comes from numbers. Restyle either freely.
 
 {{deck}}

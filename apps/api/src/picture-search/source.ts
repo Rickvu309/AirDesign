@@ -1,0 +1,84 @@
+import type { DeckHost, PhotoSource } from "@airdesign/agent"
+
+import { fetchBytes } from "../platform/image-fetch.js"
+import { pinnedNet, type PinnedNet } from "../platform/pinned-net.js"
+import { imageAddress } from "../platform/web-address.js"
+
+type Asked = Parameters<NonNullable<DeckHost["photos"]>>[0]
+export type PictureAsk = Omit<Asked, "from">
+type Answered = Extract<Awaited<ReturnType<NonNullable<DeckHost["photos"]>>>, { readonly ok: true }>["photos"][number]
+
+export type Found = Omit<Answered, "number"> & { readonly preview: string }
+export type PicturesFound =
+  | { readonly ok: true; readonly photos: readonly Found[] }
+  | { readonly ok: false; readonly refusal: "limit" | "server" }
+export type PictureSource = (ask: PictureAsk, over?: AbortSignal) => Promise<PicturesFound>
+export type Sources = Readonly<Partial<Record<PhotoSource, PictureSource>>>
+
+const searchWait = 7_000
+const answerCap = 1_500_000
+export const longestName = 80
+const longestAlt = 200
+export const mostBytes = 9_500_000
+
+export const searchNet = pinnedNet("application/json", "picture-search/1")
+
+export const field = (value: unknown, name: string): unknown =>
+  typeof value === "object" && value !== null && name in value ? (value as Record<string, unknown>)[name] : undefined
+
+export const listOf = (value: unknown): readonly unknown[] => (Array.isArray(value) ? value : [])
+
+export const side = (value: unknown) => {
+  const read = typeof value === "string" ? Number(value) : value
+  return Number.isInteger(read) && (read as number) > 0 ? (read as number) : undefined
+}
+
+export const plain = (value: unknown, most: number) =>
+  typeof value === "string" ? [...value.replace(/\s+/g, " ").trim()].slice(0, most).join("") : ""
+
+export const nameOf = (value: unknown) => plain(value, longestName)
+export const altOf = (value: unknown) => plain(value, longestAlt)
+
+export function onHost(raw: unknown, host: string): URL | undefined {
+  if (typeof raw !== "string" || !URL.canParse(raw)) return undefined
+  const url = new URL(raw)
+  return url.protocol === "https:" && url.hostname === host ? url : undefined
+}
+
+const nearSquare = 1.2
+
+export function shaped({ width, height }: { readonly width: number; readonly height: number }, ask: PictureAsk) {
+  if (ask.orientation === undefined) return true
+  if (ask.orientation === "square") return Math.max(width / height, height / width) <= nearSquare
+  return ask.orientation === "landscape" ? width > height : height > width
+}
+
+const stoppedBy = (net: PinnedNet, over: AbortSignal): PinnedNet => ({
+  resolve: (host, signal) => net.resolve(host, AbortSignal.any([signal, over])),
+  get: (url, at, signal, headers) => net.get(url, at, AbortSignal.any([signal, over]), headers),
+})
+
+export async function askJson(
+  net: PinnedNet,
+  address: string,
+  over: AbortSignal | undefined,
+  headers: Readonly<Record<string, string>> = {},
+): Promise<
+  { readonly ok: true; readonly json: unknown } | { readonly ok: false; readonly refusal: "limit" | "server" }
+> {
+  const url = imageAddress(address)
+  if (url === null || over?.aborted === true) return { ok: false, refusal: "server" }
+  const answer = await fetchBytes(url, over === undefined ? net : stoppedBy(net, over), {
+    wait: searchWait,
+    cap: answerCap,
+    headers: { accept: "application/json", ...headers },
+    statuses: new Set([200, 429]),
+  })
+  if (!answer.ok) return { ok: false, refusal: "server" }
+  if (answer.status === 429) return { ok: false, refusal: "limit" }
+  try {
+    return { ok: true, json: JSON.parse(new TextDecoder().decode(answer.bytes)) }
+  } catch {
+    return { ok: false, refusal: "server" }
+  }
+}

@@ -10,6 +10,7 @@ export function accountContext(
   deck: DeckId | undefined,
   refuse: (answer: Answer) => never,
   shared: () => void,
+  show: (image: string) => void,
   creation: { current?: Creation } = {},
 ): AccountContext {
   return {
@@ -18,6 +19,7 @@ export function accountContext(
     deck,
     refuse,
     shared,
+    show,
     get created() {
       return creation.current !== undefined
     },

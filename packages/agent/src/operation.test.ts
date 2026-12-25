@@ -26,7 +26,7 @@ function agent() {
     sharing: async (ask) => ({ ok: true, value: { done: ask.verb } }),
     photo: photoStandIn(),
     uploadLink: async () => ({ ok: true, url: "https://upload.example/u/1", expires: "2026-12-08T10:00:00Z" }),
-    photos: async () => ({ ok: true, photos: [] }),
+    photos: async () => ({ ok: true, from: "stock", photos: [] }),
     admin: async () => ({ people: [], hidden: 0 }),
     adminFeedback: async () => ({ ok: true, handled: null }),
     adminCredits: async () => ({ ok: true, credits: 500, creditHistory: [] }),
@@ -169,6 +169,7 @@ function stoppingAccount(): AccountContext {
     deck: "deck" as DeckId,
     refuse: stop,
     shared: stop,
+    show: stop,
     created: false,
     create: stop,
   }

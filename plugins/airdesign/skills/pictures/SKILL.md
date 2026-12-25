@@ -1,0 +1,29 @@
+---
+name: pictures
+description: "Run before searching for a picture with photos(): stock photos, real places and things, museum art, maps and drawings, colour icons, NASA pictures and textures. Says where to look, what to type and how to credit."
+---
+
+# Find a picture
+
+`photos({ query, from?, style?, orientation?, count? })` finds pictures a person may publish, for business too, and shows them to you on one numbered sheet. Search in one call, look at the sheet, then place your choice in the next. `from` names where to look:
+
+- Left out: stock photos, or real-world photos when this server has no stock.
+- `"stock"`: people, food, rooms and work, posed and well lit.
+- `"world"`: real, named places, buildings, animals, machines and events, such as `photos({ query: "Long Biên Bridge", from: "world" })`. Use it whenever the slide names something that exists.
+- `"art"`: paintings, prints, patterns and objects from museums. A detail of one, cropped large, makes a cover or a background no stock photo can.
+- `"drawing"`: maps, flags, diagrams and signs, such as `photos({ query: "vietnam map", from: "drawing" })`. Check that a map shows the borders and names the person would expect.
+- `"icon"`: colour icons, each subject drawn in the same styles: clay, 3d, glass, gradient, pastel, plush, bauhaus, comic, chrome, emoji, duotone and solid. Ask once without `style` to see a subject in each, pick the style that suits the deck, then name it in every later search, such as `photos({ query: "shield", from: "icon", style: "clay" })`. Use them large, as a card's or a slide's picture. For small line icons beside text use `icons`. Duotone and solid come in black: colour them with `recolor`.
+- `"space"`: NASA's pictures of space, Earth and flight. It leaves out what other agencies and companies own, so Hubble and Webb pictures are not in it. Some carry a white strip with a number at the bottom: `crop` it off.
+- `"texture"`: seamless wood, stone, concrete, brick, metal and cloth, always square, for a ground with `fit: "tile"` or `"fill"`.
+
+## What to type
+
+Search with two or three plain English words for what the camera would see, not the idea: "hands passing a parcel", not "trust". When nothing on the sheet fits, change the words or the source; a wrong photo is worse than none. Pick photos that share light and colour when they sit in one deck, and leave calm ground where words will go.
+
+## Place it and credit it
+
+Each picture has a `number`, its place on the sheet, and `image`, `width`, `height`, `alt`, `credit`, `licence` and `page`. Set `image` as a picture fill or a picture block's tile.
+Print every picture's `credit`, except an icon's, on that slide's source line at `layout.region.source.y`.
+A source that is busy answers no `photos` and a `note` saying what to do, and the rest of the script goes on. If no search answers, ask the person for their photos and use `uploadLink()`.
+
+To straighten, light, cut out or clean up a photo once it is placed, read `photo`.

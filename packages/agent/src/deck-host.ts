@@ -111,24 +111,46 @@ export type UploadLink =
   | { readonly ok: true; readonly url: string; readonly expires: string }
   | { readonly ok: false; readonly refusal: "owner" | "server" }
 
+export const photoSources = ["stock", "world", "art", "drawing", "icon", "space", "texture"] as const
+export type PhotoSource = (typeof photoSources)[number]
+
+export const iconStyles = [
+  "clay",
+  "3d",
+  "glass",
+  "gradient",
+  "pastel",
+  "plush",
+  "bauhaus",
+  "comic",
+  "chrome",
+  "emoji",
+  "duotone",
+  "solid",
+] as const
+
 export type PhotoAsk = {
   readonly query: string
+  readonly from?: PhotoSource | undefined
+  readonly style?: (typeof iconStyles)[number] | undefined
   readonly orientation: "landscape" | "portrait" | "square" | undefined
   readonly count: number
 }
 
 export type Photo = {
+  readonly number: number
   readonly image: string
   readonly width: number
   readonly height: number
   readonly alt: string
   readonly credit: string
+  readonly licence: string
   readonly page: string
 }
 
 export type PhotosFound =
-  | { readonly ok: true; readonly photos: readonly Photo[] }
-  | { readonly ok: false; readonly refusal: "limit" | "many" | "server" }
+  | { readonly ok: true; readonly from: PhotoSource; readonly photos: readonly Photo[]; readonly sheet?: string }
+  | { readonly ok: false; readonly refusal: "limit" | "many" | "server" | "setup" }
 
 export type TraceCrop = Pick<doom.Box, "x" | "y" | "w" | "h">
 

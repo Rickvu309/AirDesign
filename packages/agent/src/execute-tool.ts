@@ -67,7 +67,9 @@ async function answerOp(plan: Plan, verb: string, fields: unknown): Promise<OpAn
     return {
       ok: true,
       value: await operation.run(
-        accountContext(plan.host, `${plan.once}-${String(plan.ops)}`, plan.opened.deck, refuse, shared),
+        accountContext(plan.host, `${plan.once}-${String(plan.ops)}`, plan.opened.deck, refuse, shared, (image) =>
+          plan.seen.push(image),
+        ),
         fields,
       ),
     }
@@ -163,6 +165,7 @@ async function createFromScript(
   const made: { current?: Creation } = {}
   let failure: Answer | undefined
   let declined: { op: number; said: string; answer: Readonly<Record<string, unknown>> } | undefined
+  const seen: string[] = []
   let ops = 0
   let shared = false
   let deckless = false
@@ -208,7 +211,10 @@ async function createFromScript(
     try {
       return {
         ok: true,
-        value: await called.run(accountContext(host, `${once}-${String(ops)}`, undefined, refuse, share, made), fields),
+        value: await called.run(
+          accountContext(host, `${once}-${String(ops)}`, undefined, refuse, share, (image) => seen.push(image), made),
+          fields,
+        ),
       }
     } catch (thrown) {
       if (!(thrown instanceof Declined)) throw thrown
@@ -242,15 +248,16 @@ async function createFromScript(
       : account
         ? "The script changed no deck."
         : "Nothing changed: the script read no deck."
-    return answered(`${lead}${cut}`, {
+    const said = answered(`${lead}${cut}`, {
       ok: true,
       ...(kept.result === undefined ? {} : { result: kept.result }),
       ...logs,
     })
+    return { ...said, screenshots: seen }
   }
   const deck = await makeDeck(creation, once, host)
   if (!("fold" in deck)) return deck
-  return told(true, { ...(await createdFields(creation, deck)), ...kept, ...logs })
+  return { ...told(true, { ...(await createdFields(creation, deck)), ...kept, ...logs }), screenshots: seen }
 }
 
 export async function executeTool(
@@ -395,5 +402,5 @@ async function executeOn(
     agent.id,
   )
   if (landed !== undefined && landed.unchanged !== true) tellRedraws(host, plan.redraws)
-  return { ...result, screenshots: shots.images }
+  return { ...result, screenshots: [...plan.seen, ...shots.images] }
 }
