@@ -217,6 +217,32 @@ describe("find with no deck", () => {
     })
   })
 
+  it("finds fonts by feel and palettes by mood, ready to set on a deck", async () => {
+    const { execute } = agent()
+    const deck = (await execute("createDeck()")).deck as string
+    const set = await execute(
+      `const [type] = fonts({ query: "elegant serif vietnamese", count: 1 })
+      const [paint] = palettes({ query: "calm spa" })
+      variables({ colors: paint.colors, fonts: { heading: type.font } })
+      ;({ type, paint })`,
+      deck,
+    )
+    expect(set).toMatchObject({
+      ok: true,
+      result: { type: { font: "Playfair Display" }, paint: { name: "Quiet spa" } },
+    })
+    const { paint } = set.result as { paint: { colors: Record<string, string> } }
+    expect((await execute("variables({}).colors", deck)).result).toMatchObject(paint.colors)
+  })
+
+  it.each([
+    ["fonts({})", "query"],
+    ['palettes({ query: " " })', "query"],
+    ['palettes({ query: "calm", count: 25 })', "count"],
+  ])("refuses %s and names %s", async (script, field) => {
+    expect(await agent().execute(script)).toMatchObject({ ok: false, field })
+  })
+
   it("still refuses a call that reads a deck, and names it", async () => {
     const { execute } = agent()
     expect(await execute('find({ query: "funnel" })\nget()')).toMatchObject({

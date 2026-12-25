@@ -769,6 +769,22 @@
       "files": ["apps/photo/licenses/onnxruntime.txt"]
     },
     {
+      "name": "Font feelings from Google Fonts (https://github.com/google/fonts, tags/all/families.csv), with our own picks added",
+      "licence": "The file states no licence of its own; it holds ratings of openly licensed fonts, and no font is copied here",
+      "files": ["packages/catalog/src/font-feel.json"]
+    },
+    {
+      "name": "Palettes from chromotome by Kjetil Midtgarden Golid (https://github.com/kgolid/chromotome), dictionary-of-colour-combinations by Matt DesLauriers (https://github.com/mattdesl/dictionary-of-colour-combinations), MoMAColors by Blake Robert Mills (https://github.com/BlakeRMills/MoMAColors), NatParksPalettes by Kevin S. Blake (https://github.com/kevinsblake/NatParksPalettes), and, under CC0, MetBrewer and PNWColors, beside our own",
+      "licence": "MIT",
+      "files": [
+        "packages/catalog/src/palettes.json",
+        "packages/catalog/licenses/chromotome.txt",
+        "packages/catalog/licenses/dictionary-of-colour-combinations.txt",
+        "packages/catalog/licenses/momacolors.txt",
+        "packages/catalog/licenses/natparkspalettes.txt"
+      ]
+    },
+    {
       "name": "Fluent Emoji by Microsoft (https://github.com/microsoft/fluentui-emoji), names and file paths; each picture is fetched when a person places it",
       "licence": "MIT",
       "files": ["apps/api/designs/fluent.tsv", "apps/api/designs/licenses/fluent.txt"]

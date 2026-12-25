@@ -22,12 +22,12 @@ The slide is 1920 by 1080 for 16:9 and 1440 by 1080 for 4:3. The margins and reg
 - Type: any size from 1 to 2,000 pixels, 1,950 font families, nine weights, tracking, line height and case. Scale is the strongest tool on a slide: a figure 300 pixels tall beside a 28 pixel note reads before anything else.
 - Colour: the deck's palette, which you set with `variables({ colors, fonts })`, tints of it, any hex, and gradients on any layer or slide.
 - Form: 53 shapes, free paths and drawings, lines and connectors, frames that lay out rows and columns, pictures in any shape, masks, blur, shadows, rotation, overlap and bleed off the edge.
-- Pictures: photos, museum art, maps, colour icons and textures with `photos`, a company mark with `brand:<domain>`, icons with `icons`.
+- Pictures: photos, museum art, maps, colour icons, 3D objects, illustrations, shapes, patterns and textures with `photos`, a company mark with `brand:<domain>`, icons with `icons`.
 - Data: draw a chart from shapes and arithmetic, or use a block from `kit` when its geometry comes from numbers. Restyle either freely.
 
 ## Decide the deck's look once
 
-Before the first slide, choose a direction that fits this sender and this reader, and write it down in a comment: the two font families, the palette (background, ink, one or two accents), the scale of the type, the character of the shapes (square or round, ruled or filled, flat or lifted), and one recurring motif. Set it with `variables({ colors, fonts })` so every slide shares it. A deck whose look could belong to any sender has not been designed yet.
+Before the first slide, choose a direction that fits this sender and this reader, and write it down in a comment: the two font families, the palette (background, ink, one or two accents), the scale of the type, the character of the shapes (square or round, ruled or filled, flat or lifted), and one recurring motif. `fonts({ query })` and `palettes({ query })` find candidates by feel. Set it with `variables({ colors, fonts })` so every slide shares it. A deck whose look could belong to any sender has not been designed yet.
 
 ## Judge it as a designer
 

@@ -1,6 +1,7 @@
 layer: model
 public:
   - src/index.ts
+  - src/design-search.ts
   - src/export-file.ts
   - src/icon-names.ts
   - src/icon-search.ts
@@ -9,4 +10,4 @@ public:
   - src/testing/icon-corpus.ts
   - src/undo-copy.ts
 max_public_names: 360
-max_lines: 5850
+max_lines: 6550

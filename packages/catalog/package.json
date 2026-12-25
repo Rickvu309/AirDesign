@@ -10,6 +10,10 @@
       "types": "./dist/export-file.d.ts",
       "import": "./dist/export-file.js"
     },
+    "./design-search": {
+      "types": "./dist/design-search.d.ts",
+      "import": "./dist/design-search.js"
+    },
     "./icon-names": {
       "types": "./dist/icon-names.d.ts",
       "import": "./dist/icon-names.js"
