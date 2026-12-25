@@ -5,10 +5,12 @@ import { afterEach, expect, it, vi } from "vitest"
 import { geometryOf } from "@/editing/slide-geometry"
 import { grow, landed, spot } from "./testing/doom-fixtures"
 import { arranged } from "./canvas-gestures/index"
-import { noSelection } from "./deck-session/index"
+import { noSelection, pictureRefusals } from "./deck-session/index"
 
 const held = new Map<string, Set<string>>()
 const parts = new Map<string, Uint8Array>()
+const videos = new Set<string>()
+const full = new Set<string>()
 
 async function hashOf(bytes: Uint8Array): Promise<string> {
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new Uint8Array(bytes)))
@@ -26,11 +28,19 @@ vi.mock(import("@airdesign/live"), async (importOriginal) => ({
   readMedia: async (deck: string, hashes: readonly string[]) =>
     new Map(hashes.flatMap((sha256) => (held.get(deck)?.has(sha256) ? [[sha256, parts.get(sha256)!] as const] : []))),
   flushMedia: async () => ({ ok: true, refused: 0 }),
+  bringFilmFiles: async (deck: string, from: string, sha256s: readonly string[]) => {
+    const files = new Set(sha256s.filter((sha256) => videos.has(sha256) && held.get(from)?.has(sha256)))
+    if (files.size > 0 && full.has(deck)) return { files: new Set<string>(), refused: true }
+    held.set(deck, new Set([...(held.get(deck) ?? []), ...files]))
+    return { files, refused: false }
+  },
 }))
 
 afterEach(() => {
   held.clear()
   parts.clear()
+  videos.clear()
+  full.clear()
 })
 
 function minter(prefix: string) {
@@ -125,3 +135,65 @@ it("carries a pasted figure's stored model into the deck it lands in", async () 
   await vi.waitFor(() => expect(pasting.client.view()).not.toBe(before))
   expect([...(await readMedia("deck-two", [sha256])).keys()]).toEqual([sha256])
 })
+
+const camera = { az: 0, el: 10, far: 4, mm: 50, x: 0, y: 0, roll: 0 }
+const actor = (cast: string) => ({
+  cast,
+  form: "solid",
+  clone: { n: 1, how: "one", gap: 1, word: "", dress: 0 },
+  move: { how: "spin", amount: 1, every: 4 },
+  ...{ size: 1, turn: 0, tilt: 0, x: 0, y: 0, at: 0 },
+})
+const colors = doom.deckOf(grow([]).view).theme.colors
+const shot = {
+  beats: 4,
+  actors: [actor("photo"), actor("clip")],
+  camera: { from: camera, to: camera, ease: "push" },
+  ground: colors.text,
+  floor: true,
+  word: { text: "KITE", place: "behind", size: 0.9, ink: colors.text },
+  light: { az: -38, el: 48, hard: 0.7 },
+  sound: "hit",
+}
+
+function film(layers: Parameters<typeof grow>[0], media: Readonly<Record<string, string>>) {
+  const grown = grow(layers)
+  const deck = doom.deckNode(grown.view)!
+  const nodes = new Map(grown.view.nodes).set(deck.id, { ...deck, product: "motion" })
+  const materials = Object.entries(media).map(([id, sha256]) => ({
+    node: deck.id,
+    prop: `film.material.${id}` as never,
+    value: { name: id, from: { media: sha256 }, thick: 0, colors: [colors.text] },
+  }))
+  return { ...grown, view: landed({ ...grown.view, nodes }, materials) }
+}
+
+it.each([false, true])(
+  "brings a pasted shot's photo and video, and says so when there is no room: %s",
+  async (none) => {
+    const [photo, clip] = [
+      await keepMedia("deck-one", new Uint8Array([1])),
+      await keepMedia("deck-one", new Uint8Array([2])),
+    ]
+    videos.add(clip)
+    if (none) full.add("deck-two")
+    const block = {
+      type: "frame" as const,
+      name: "Shot",
+      props: { box: spot(0, 0, 100, 100), origin: { block: "film/shot", props: shot } },
+    }
+    const source = film([block], { photo, clip })
+    const target = film([], {})
+    const copying = opened("deck-one", source.view, source.slides[0]!, "c")
+    const pasting = opened("deck-two", target.view, target.slides[0]!, "p")
+    const refusals = pictureRefusals("deck-two")
+    const roots = source.view.children.get(source.slides[0]!) ?? []
+    arranged("copy", { ...copying.context(), selection: { ids: roots, inside: null } } as never)
+    const before = pasting.client.view()
+    arranged("paste", pasting.context() as never)
+    await vi.waitFor(() => expect(pasting.client.view()).not.toBe(before))
+    expect([...doom.filmMedia(pasting.client.view())].sort()).toEqual([photo, clip].sort())
+    expect([...(await readMedia("deck-two", [photo, clip])).keys()].sort()).toEqual(none ? [] : [photo, clip].sort())
+    expect(pictureRefusals("deck-two") - refusals).toBe(none ? 1 : 0)
+  },
+)

@@ -24,6 +24,7 @@ export function storageFuzzGood(deck: string) {
     "POST /decks/media": storage({ deck, sha256 }),
     "POST /decks/film/upload": storage({ deck, bytes: 4, sha256 }, "deck"),
     "POST /decks/film/keep": storage({ deck, sha256 }, "deck"),
+    "POST /decks/film/bring": storage({ deck, from: deck, sha256s: [sha256] }, "deck"),
     "POST /decks/photo": storage({ deck, sha256, recipe: { light: "auto" } }),
     "POST /decks/photo/recipe": [{ shape: "json" as const, answers: 200, fields: { deck, sha256 } }],
   }

@@ -38,7 +38,7 @@ door:
     use-agent-slide.ts: [useAgentSlide]
     use-canvas-view.ts: [useCanvasView]
     use-deck.ts: [EditorClient, OpenOptions, Opening, useDeckSize, useDoomDeck, useDoomView, useSlideLive]
-    use-media-flush.ts: [flushPictures, useMediaFlush]
+    use-media-flush.ts: [flushPictures, pictureRefusals, pictureRefused, useMediaFlush]
     use-new-file.ts: [useNewFile]
     use-pictures.ts: [useDoomPictures]
     use-rebuild-notice.ts: [useRebuildNotice]

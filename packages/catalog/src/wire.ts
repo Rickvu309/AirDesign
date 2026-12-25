@@ -161,6 +161,21 @@ export function readMediaRequest(
   return { ok: true, deck: deck.deck, sha256 }
 }
 
+const filmFilesAtOnce = 512
+
+export function readFilmBring(
+  raw: unknown,
+): { ok: true; deck: DeckId; from: DeckId; sha256s: readonly StoredPicture[] } | FieldRefusal | DeckRefusal {
+  const body = recordOf(raw)
+  if (body === undefined || !knownKeys(body, ["deck", "from", "sha256s"])) return fieldRefusal
+  const [deck, from] = [readDeckId(body.deck), readDeckId(body.from)]
+  if (!deck.ok || !from.ok) return deckRefusal
+  if (!Array.isArray(body.sha256s) || body.sha256s.length > filmFilesAtOnce) return fieldRefusal
+  const sha256s = body.sha256s.map(readStoredPicture)
+  if (!sha256s.every((each) => each !== undefined)) return fieldRefusal
+  return { ok: true, deck: deck.deck, from: from.deck, sha256s: [...new Set(sha256s)] }
+}
+
 export function readNoFields(raw: unknown): { ok: true } | FieldRefusal {
   const body = recordOf(raw)
   if (body === undefined || Object.keys(body).length > 0) return fieldRefusal

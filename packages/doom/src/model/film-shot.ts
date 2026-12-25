@@ -190,3 +190,13 @@ export type Shot = ReturnType<typeof readShot>
 
 export const castsOf = (shot: Shot): readonly string[] =>
   [shot, ...(shot.takes ?? [])].flatMap(({ actors }) => actors.map(({ cast }) => cast))
+
+const recasting = (names: ReadonlyMap<string, string>) =>
+  function recastTake<Take extends Pick<Shot, "actors">>(take: Take): Take {
+    return { ...take, actors: take.actors.map((actor) => ({ ...actor, cast: names.get(actor.cast) ?? actor.cast })) }
+  }
+
+export function recast(shot: Shot, names: ReadonlyMap<string, string>): Shot {
+  const recastTake = recasting(names)
+  return { ...recastTake(shot), ...(shot.takes === undefined ? {} : { takes: shot.takes.map(recastTake) }) }
+}

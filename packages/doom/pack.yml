@@ -318,6 +318,7 @@ door:
         freedTops,
         hasDeck,
         filmMedia,
+        filmMediaIn,
         shownShots,
         imageAssets,
         land,
