@@ -55,6 +55,8 @@ export {
   valueWriteKey,
   withDeckValue,
 } from "./deck-values.js"
+export { type Film, filmWriteKey, fitsFilm, materialsOf, mediaInFilm, withFilmEntry } from "./film.js"
+export { type Shot, castsOf, shotBlock } from "./film-shot.js"
 export { deltaOver } from "./delta-map.js"
 export {
   boxOf,

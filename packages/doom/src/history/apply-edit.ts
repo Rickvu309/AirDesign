@@ -14,8 +14,9 @@ import { deltaOver } from "../model/index.js"
 import { insertedBlock } from "./inserted-roots.js"
 import { dropUnshownCreated } from "./unshown-created.js"
 import { definitionWriteRefusal, definitionsRefusal, settledDefinitions } from "./definition-rules.js"
-import { type DeckDefinitions, withDefinition } from "../model/index.js"
+import { type DeckDefinitions, withDefinition, withFilmEntry } from "../model/index.js"
 import { cellOf, holderOf, marksAfter, unclassified } from "../model/index.js"
+import { filmRefusal } from "./film-rules.js"
 import { valuesAfter } from "./value-rules.js"
 import { nestedPastLimit, overLimit, textPastLimit } from "./edit-limits.js"
 import { guardRun } from "./run-guard.js"
@@ -241,6 +242,13 @@ function write(
       stampOne(work, id, key, landed.rev)
       return undefined
     }
+    case "film": {
+      if (node.type !== "deck") return refuse("shape", id, key)
+      const film = withFilmEntry(propOf(node, "film"), cell.entry, value)
+      setProp(work, node, "film", film ?? null, landed.rev)
+      stampOne(work, id, key, landed.rev)
+      return undefined
+    }
     case "definition": {
       const refused = definitionWriteRefusal(node, cell.entry, value, id)
       if (refused !== undefined) return refused
@@ -463,6 +471,11 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
     const refused = settleDefinitions(work, doom, landed)
     if (refused !== undefined) return refused
   }
+  const unfit =
+    known.scratch === true
+      ? undefined
+      : filmRefusal({ ...doom, nodes: work.nodes, children: work.children }, landed.writes)
+  if (unfit !== undefined) return unfit
   const landedDoom: Doom = {
     nodes: work.nodes,
     revs: work.revs,

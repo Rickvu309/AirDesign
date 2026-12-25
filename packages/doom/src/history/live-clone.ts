@@ -4,7 +4,14 @@ import { embeddedPng, childrenOf, deckNode, descendantsOf, parentOf } from "../m
 import type { NodeId } from "../model/index.js"
 import type { Paint } from "../model/index.js"
 import type { PropName } from "../model/index.js"
-import { type DeckDefinitions, type DeckValues, definitionWriteKey, valueCells } from "../model/index.js"
+import {
+  type DeckDefinitions,
+  type DeckValues,
+  type Film,
+  definitionWriteKey,
+  filmWriteKey,
+  valueCells,
+} from "../model/index.js"
 
 const cloneAuthor: Author = { kind: "person", id: "airdesign" }
 const unwritten = new Set(["id", "rev", "type", "parent"])
@@ -17,6 +24,9 @@ function ownWrites(node: Node): Write[] {
     if (key === "definitions")
       for (const [entry, held] of Object.entries(value as DeckDefinitions))
         writes.push({ node: node.id, prop: definitionWriteKey(entry), value: held })
+    else if (key === "film")
+      for (const [entry, held] of Object.entries(value as Film))
+        writes.push({ node: node.id, prop: filmWriteKey(entry), value: held })
     else if (key === "values") writes.push(...valueCells(node.id, value as DeckValues))
     else if (!unwritten.has(key)) writes.push({ node: node.id, prop: key as PropName, value })
   return writes

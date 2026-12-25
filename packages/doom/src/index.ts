@@ -44,6 +44,7 @@ export {
   freedEnds,
   freedTops,
   hasDeck,
+  filmMedia,
   imageAssets,
   land,
   landEdit,

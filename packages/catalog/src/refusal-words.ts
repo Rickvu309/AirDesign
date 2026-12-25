@@ -75,6 +75,10 @@ const fieldForms = {
   "named-icon": "An icon name such as star, arrow-right or trending-up.",
   "gradient-stops": "One stop from 0 to 1 for each gradient colour, each at or after the one before.",
   "adjust-handles": "A shape with handles, such as roundRect, rightArrow or star5.",
+  "short-name": "A name of up to 40 small letters, digits and dashes, such as juice.",
+  "half-beats": "A length in whole or half beats, such as 4 or 4.5.",
+  "film-file": "A film. Decks and pages hold none of these.",
+  "shot-within-itself": "A shot that does not show this one, directly or through another shot.",
   batch: "One to five hundred changes.",
 } satisfies Record<
   Exclude<

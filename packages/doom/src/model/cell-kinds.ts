@@ -41,6 +41,7 @@ export const cellKinds = {
   hand: "whole",
   definitions: "whole",
   values: "whole",
+  film: "whole",
 } as const satisfies { readonly [P in PropName]: HandRule | "type" | "parent" | "link" | "binding" | "whole" }
 
 type Kinds = typeof cellKinds
@@ -61,6 +62,7 @@ export type Cell =
   | { readonly kind: "mark"; readonly field: string }
   | { readonly kind: "value"; readonly name: string }
   | { readonly kind: "definition"; readonly entry: string }
+  | { readonly kind: "film"; readonly entry: string }
   | { readonly kind: "theme"; readonly key: ThemeKey }
   | { readonly kind: "whole"; readonly prop: WholeProp }
 
@@ -71,6 +73,7 @@ const families = {
   hand: (field) => ({ kind: "mark", field }),
   values: (name) => ({ kind: "value", name }),
   definitions: (entry) => ({ kind: "definition", entry }),
+  film: (entry) => ({ kind: "film", entry }),
   theme: (_, key) => ({ kind: "theme", key: key as ThemeKey }),
 } as const satisfies { readonly [F in Family]: (rest: string, key: string) => Cell }
 

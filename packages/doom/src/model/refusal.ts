@@ -74,6 +74,10 @@ type ExpectCode =
   | "named-icon"
   | "batch"
   | "content-room"
+  | "short-name"
+  | "half-beats"
+  | "film-file"
+  | "shot-within-itself"
 
 export type Expectation =
   | { readonly code: ExpectCode }

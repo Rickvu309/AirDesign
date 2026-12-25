@@ -1,5 +1,7 @@
 import { type DeckDefinitions, type DefinitionWriteKey, definitionLimits, readDefinitions } from "./deck-definitions.js"
 import { type DeckValues, type ValueWriteKey, readDeckValues } from "./deck-values.js"
+import { type Film, type FilmWriteKey, readFilm } from "./film.js"
+import { readShot, shotBlock } from "./film-shot.js"
 import { type Hand, type HandWriteKey, readHand } from "./hand-marks.js"
 import { readLanguage } from "./language.js"
 import { type Product, limits, products } from "./limits.js"
@@ -34,12 +36,15 @@ import {
 import {
   type Reader,
   boolean,
+  describe,
+  detailOf,
   finite,
   integer,
   type JsonObject,
   jsonObject,
   list,
   literal,
+  naming,
   object,
   oneOf,
   quad,
@@ -113,9 +118,10 @@ export type Props = {
   readonly hand: Hand
   readonly definitions: DeckDefinitions
   readonly values: DeckValues
+  readonly film: Film
 }
 export type PropName = keyof Props
-export type WriteKey = PropName | ThemeKey | DefinitionWriteKey | ValueWriteKey | HandWriteKey
+export type WriteKey = PropName | ThemeKey | DefinitionWriteKey | ValueWriteKey | FilmWriteKey | HandWriteKey
 
 export type PropSpec<K extends PropName> = {
   readonly read: (raw: unknown) => Props[K] | Refusal
@@ -123,7 +129,7 @@ export type PropSpec<K extends PropName> = {
 }
 
 export const accepts = {
-  deck: ["type", "name", "theme", "size", "product", "nameFollows", "language", "definitions", "values"],
+  deck: ["type", "name", "theme", "size", "product", "nameFollows", "language", "definitions", "values", "film"],
   slideRow: ["type", "parent", "name", "hidden"],
   slide: ["type", "parent", "name", "hidden", "fills", "layout", "notes", "transition", "skipped"],
   frame: [
@@ -204,6 +210,16 @@ function spec<K extends PropName>(reader: Reader<Props[K]>, conflict: PropSpec<K
   return { read: shaped(refusing(reader), reader), conflict }
 }
 
+const refusingWithReason =
+  <T>(reader: Reader<T>) =>
+  (raw: unknown): T | Refusal => {
+    try {
+      return reader(raw)
+    } catch (thrown) {
+      return detailOf(thrown)
+    }
+  }
+
 const refusingNamed =
   <T>(reader: Reader<T>) =>
   (raw: unknown): T | Refusal => {
@@ -230,9 +246,18 @@ const readBox = object({
   flipV: boolean,
 })
 export const readDeckSize: Reader<Props["size"]> = object({ w: finite(1, 100_000), h: finite(1, 100_000) })
-const readOrigin = object(
+const originShape = object(
   { block: words(limits.name, 1), props: jsonObject },
   { v: integer(1, definitionLimits.v), form: words(limits.name, 1) },
+)
+const readOrigin: Reader<Origin> = describe(
+  (raw) => {
+    const origin = originShape(raw)
+    return origin.block === shotBlock
+      ? { ...origin, props: naming("props", () => readShot(origin.props)) as unknown as JsonObject }
+      : origin
+  },
+  () => ({ origin: shapeOf(originShape), [shotBlock]: shapeOf(readShot) }),
 )
 const readName = words(limits.name)
 const fieldPath = /^[a-z][A-Za-z]*(\.[A-Za-z0-9]+){0,7}$/
@@ -284,11 +309,12 @@ export const props: { readonly [K in PropName]: PropSpec<K> } = {
   product: spec(literal(products)),
   nameFollows: spec(boolean),
   language: spec(readLanguage),
-  origin: spec(readOrigin),
+  origin: { read: shaped(refusingWithReason(readOrigin), readOrigin), conflict: "last" },
   bound: spec(readBound),
   hand: { read: shaped(refusingNamed(readHand), readHand), conflict: "last" },
   definitions: { read: shaped(refusingNamed(readDefinitions), readDefinitions), conflict: "last" },
   values: { read: shaped(refusingNamed(readDeckValues), readDeckValues), conflict: "last" },
+  film: { read: shaped(refusingWithReason(readFilm), readFilm), conflict: "last" },
 }
 
 export function storedShape(): ReadShape {

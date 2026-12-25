@@ -29,6 +29,7 @@ function detaches(each: Cell): boolean {
     case "type":
     case "value":
     case "definition":
+    case "film":
     case "theme":
     case "whole":
       return false

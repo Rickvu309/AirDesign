@@ -93,6 +93,7 @@ const shapes: Readonly<Record<number, string>> = {
   8: "bbb2a7f4f4633d6c",
   9: "29e8a6f8d7f78590",
   10: "2516a92b884659aa",
+  11: "3542d22c045b6c01",
 }
 
 function canonical(shape: unknown): unknown {

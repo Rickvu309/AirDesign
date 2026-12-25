@@ -244,6 +244,7 @@ const writtenWhole: ByKind<boolean, "field"> = {
   mark: false,
   value: false,
   definition: false,
+  film: false,
   theme: false,
   whole: false,
 }

@@ -1,9 +1,11 @@
 import { randomBytes } from "node:crypto"
 
-import { deckRoutes, doomRoutes, shareRoutes } from "@airdesign/catalog"
+import { type DeckId, deckRoutes, doomRoutes, shareRoutes } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
+import { createDoom } from "./doom/doom-deck.js"
+import { startIds } from "./doom/doom-start.js"
 import { insertText, type ReachStack, reachStack, secretOf } from "./testing/reach-stack.js"
 import { type Answer, imageSha, type Person } from "./testing/sharing-stack.js"
 
@@ -71,6 +73,28 @@ it("copies a page with its photo to another size and leaves the original as it w
   expect(doom.deckOf(opened).size).toMatchObject({ w: 1200, h: 628 })
   expect(opened.nodes.has(doom.nodeId("p:1"))).toBe(true)
   expect(await agent.execute(made.deck, insertText("Quiet weekend"))).toMatchObject({ ok: true })
+})
+
+it("copies a film with its tempo, its materials and the photo a material names", async () => {
+  const { stack, agentOf } = reach
+  const maker = await stack.person("maker")
+  const from = `film${randomBytes(6).toString("hex")}` as DeckId
+  expect(await createDoom(stack.admin, { deck: from }, maker.email, { product: "motion" })).toMatchObject({ ok: true })
+  await stack.upload(maker, from)
+  const material = { name: "Kite", from: { media: imageSha }, thick: 0.3, colors: [`#${"6".repeat(6)}`] }
+  const writes = [
+    { node: startIds.deck, prop: "film.bpm", value: 124 },
+    { node: startIds.deck, prop: "film.material.kite", value: material },
+  ]
+  const author = { kind: "person", id: "tab" }
+  const edited = await stack.post(doomRoutes.edit.path, { deck: from, edit: { once: "film", author, writes } }, maker)
+  expect(edited).toMatchObject({ ok: true })
+  const made = await (await agentOf(maker, "grant")).execute(undefined, `createDeck({ from: "${from}" })`)
+  expect(made).toMatchObject({ ok: true })
+  const media = await stack.admin.query("select sha256 from deck.media where deck = $1", [made.deck])
+  expect(media.rows).toEqual([{ sha256: imageSha }])
+  const opened = doom.readFold((await stack.post(doomRoutes.open.path, { deck: made.deck }, maker)).fold)!
+  expect(doom.propOf(doom.deckNode(opened), "film")).toEqual({ bpm: 124, "material.kite": material })
 })
 
 it("refuses a missing file, a stranger's, one only shared with the person and one in Trash, all in the same words", async () => {
