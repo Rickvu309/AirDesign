@@ -74,10 +74,9 @@ async function drawLive(
   time: Pick<Performance, "now"> = performance,
 ) {
   const scale = scaleFor(budget)
-  const { width, height } = scaled(size, scale)
-  let stage = await stageOf(scene, shot, size)
+  const stage = await stageOf(scene, shot, size)
   const began = time.now()
-  show.start(stage, frame, width, height)
+  show.start("live", stage, frame, scaled(size, scale))
   const passes = Math.min(8, Math.max(leastPasses, Math.floor(budget / (pace.get(scale) ?? budget))))
   show.more(passes)
   const tell = () => {
@@ -90,18 +89,17 @@ async function drawLive(
   const each = (time.now() - began) / passes
   pace.set(scale, (pace.get(scale) ?? each) * 0.6 + each * 0.4)
   if (!rests) return
-  if (scale < 1) show.start(stage, frame, size.width, size.height)
-  let paused = false
+  if (scale < 1) show.start("live", stage, frame, size)
   for (const enough of sharpening) {
     while (show.passesDone() < enough) {
       show.more(leastPasses)
       await pause.untilDrawn()
       if (live !== null) return
-      if (!hurried() || paused) continue
-      paused = true
-      await errands()
-      stage = await stageOf(scene, shot, size)
-      show.start(stage, frame, size.width, size.height)
+      if (!hurried()) continue
+      await show.aside(async () => {
+        await errands()
+        return stageOf(scene, shot, size)
+      })
     }
     tell()
   }
@@ -109,7 +107,7 @@ async function drawLive(
 
 async function drawStill({ scene, id, shot, frame, size, passes }: StillAsk) {
   const stage = await stageOf(scene, shot, size)
-  show.start(stage, frame, size.width, size.height)
+  show.start("still", stage, frame, size)
   show.more(passes)
   show.end(null)
   const image = canvas.transferToImageBitmap()
@@ -174,20 +172,16 @@ async function drawFrame(
   made: NonNullable<typeof film>,
 ): Promise<boolean> {
   const { quality, check, yuv } = made
-  let paused = false
-  let stage = await stageOf(scene, shot, quality, true)
-  show.start(stage, frame, quality.width, quality.height)
+  show.start("film", await stageOf(scene, shot, quality, true), frame, quality)
   while (show.passesDone() < quality.passes) {
     show.more(Math.min(2, quality.passes - show.passesDone()))
     await pause.untilDrawn()
     if (!wanted.has(key)) return false
-    if (live !== null || (hurried() && !paused)) {
-      paused = true
-      await hurry()
-      stage = await stageOf(scene, shot, quality, true)
-      show.start(stage, frame, quality.width, quality.height)
-      continue
-    }
+    if (hurried())
+      await show.aside(async () => {
+        await hurry()
+        return stageOf(scene, shot, quality, true)
+      })
     const done = show.passesDone()
     if (done < 4 || done === quality.passes || !Number.isInteger(Math.log2(done))) continue
     show.end(check.next())
