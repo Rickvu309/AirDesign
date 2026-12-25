@@ -238,9 +238,24 @@ describe("find with no deck", () => {
   it.each([
     ["fonts({})", "query"],
     ['palettes({ query: " " })', "query"],
+    ['fonts({ query: "tea", count: null })', "count"],
+    ["looks({})", "query"],
+    ['looks({ query: "tea", count: 0 })', "count"],
     ['palettes({ query: "calm", count: 25 })', "count"],
   ])("refuses %s and names %s", async (script, field) => {
     expect(await agent().execute(script)).toMatchObject({ ok: false, field })
+  })
+
+  it("gives three looks for a subject and the next step, and says when nothing suits", async () => {
+    const { execute } = agent()
+    const { looks, next } = (await execute('looks({ query: "vinyl soul night" })')).result as {
+      looks: readonly { name: string }[]
+      next: string
+    }
+    expect(looks).toHaveLength(3)
+    expect(looks[0]!.name).toBe("Record sleeve")
+    expect(next).toContain("A brand, template or look the person gave comes first")
+    expect((await execute('looks({ query: "zzz" }).next')).result).toContain("Nothing suits")
   })
 
   it("still refuses a call that reads a deck, and names it", async () => {

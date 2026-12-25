@@ -1,0 +1,1139 @@
+[
+  {
+    "name": "Swiss grid",
+    "suits": "swiss grid modernist clean rational minimal international corporate consulting report architecture engineering logistics freight transport museum",
+    "headings": ["Inter Tight", "Archivo", "Schibsted Grotesk"],
+    "bodies": ["Inter", "Public Sans"],
+    "palettes": ["Swiss red", "Gallery", "Boardroom"],
+    "shapes": "Square corners, thin rules, no shadows",
+    "first": "Title set huge and flush left in the lower third, cropped tight to the left margin; one small block of facts hangs from the top on column 7 of 12; the rest stays empty",
+    "rest": "Keep one 12 column grid. Text starts on column 1 or column 5, never centred. One slide is a single number 500 px or taller; one is a flat accent field with four words",
+    "material": [
+      {
+        "from": "shape",
+        "query": "circle",
+        "use": "one giant solid shape bled off an edge, in the accent"
+      }
+    ]
+  },
+  {
+    "name": "Record sleeve",
+    "suits": "music vinyl funk soul jazz disco retro seventies night club party radio band dj festival groovy",
+    "headings": ["Caprasimo", "Shrikhand", "Righteous", "Calistoga"],
+    "bodies": ["DM Sans", "Figtree", "Be Vietnam Pro"],
+    "palettes": ["Seventies", "Vinyl", "Diner"],
+    "shapes": "Concentric arcs and thick stripes, round ends",
+    "first": "Stacked curved bands of three warm colours sweep in from one corner and lead the eye to the title, huge, in the calm inside them or set letter by letter along their edge; the date sits in the calm corner opposite",
+    "rest": "Let the same bands run on across slides at a new crop each time. Alternate a dark ground with a cream one",
+    "material": [
+      {
+        "from": "pattern",
+        "query": "retro sunburst",
+        "use": "full bleed ground behind a big title"
+      },
+      {
+        "from": "pattern",
+        "query": "retro waves",
+        "use": "a band across a third of the slide"
+      }
+    ]
+  },
+  {
+    "name": "Two-ink print",
+    "suits": "risograph zine print studio workshop art student indie community craft school market fair illustration festival coffee",
+    "headings": ["Familjen Grotesk", "Darker Grotesque", "Unbounded"],
+    "bodies": ["Work Sans", "Karla"],
+    "palettes": ["Crayon box", "Sorbet", "Memphis"],
+    "shapes": "Flat shapes in two inks that overlap, slightly off register",
+    "first": "Two flat inks only on paper. One huge simple shape overlaps the title; print the second ink over it at 80% opacity, moved 8 px, as if misprinted",
+    "rest": "Each slide uses the same two inks but swaps which one leads. Photos turn into one ink with a duotone",
+    "material": [
+      {
+        "from": "texture",
+        "query": "paper grain",
+        "use": "the ground of every slide, faint"
+      },
+      {
+        "from": "pattern",
+        "query": "halftone dots",
+        "use": "inside one shape, not the whole slide"
+      }
+    ]
+  },
+  {
+    "name": "Quiet gallery",
+    "suits": "gallery museum exhibition art photography portfolio fashion minimal refined quiet calm interior architecture perfume luxury premium",
+    "headings": ["Cormorant", "Instrument Serif", "Gilda Display"],
+    "bodies": ["Mulish", "Figtree"],
+    "palettes": ["Gallery", "Linen", "Stone and clay"],
+    "shapes": "Hairlines and wide margins, square corners",
+    "first": "One picture takes the right 60%, hung with a wide even margin like a work on a wall; the title is small and sits low at the left, like its label",
+    "rest": "Margins of 160 px or more. One object a slide. A full bleed picture slide without words comes after every two slides with words",
+    "material": [
+      {
+        "from": "stock",
+        "query": "still life soft light",
+        "use": "one large picture, plenty of air"
+      },
+      {
+        "from": "art",
+        "query": "still life painting",
+        "use": "for a slide without words"
+      }
+    ]
+  },
+  {
+    "name": "Vietnamese lacquer",
+    "suits": "vietnamese vietnam tet lunar heritage tea ceramics restaurant silk lotus lacquer craft handmade premium gift traditional hanoi hue saigon",
+    "headings": ["Playfair Display", "Cormorant Garamond", "Prata", "Lora"],
+    "bodies": ["Be Vietnam Pro", "Mulish"],
+    "palettes": ["Lunar red", "Black tie", "Emerald club"],
+    "shapes": "Fine gold lines, medallions, symmetry broken once",
+    "first": "A deep lacquer ground. One large round medallion holds the hero and is cropped by the right edge; the name stands beside it, large, with a thin gold line over the date",
+    "rest": "Turn the ground from dark to cream and back. Use a strip of pattern 160 px wide as a border on one edge, a new edge each time",
+    "material": [
+      {
+        "from": "pattern",
+        "query": "floral tile",
+        "use": "a narrow border strip, tone on tone"
+      },
+      {
+        "from": "pattern",
+        "query": "lattice",
+        "use": "faint on the dark ground"
+      },
+      {
+        "from": "art",
+        "query": "lotus",
+        "use": "the hero in the medallion"
+      }
+    ]
+  },
+  {
+    "name": "Indochine tile",
+    "suits": "vietnamese vietnam cafe coffee hotel hanoi saigon colonial tile restaurant bakery travel boutique nostalgia homestay",
+    "headings": ["Fraunces", "Playfair Display", "Lora"],
+    "bodies": ["Be Vietnam Pro", "Nunito Sans"],
+    "palettes": ["Terracotta", "Lotus", "Matcha", "Espresso"],
+    "shapes": "Cement tile squares, arches, soft corners",
+    "first": "A floor of patterned tile fills the lower 40% edge to edge; over it an arch in a flat colour frames the product; the name sits above in large type",
+    "rest": "One tile motif becomes the divider, the bullet and the price tag. Alternate a tile slide with a plain one",
+    "material": [
+      {
+        "from": "pattern",
+        "query": "moroccan tile",
+        "use": "the floor or one full column"
+      },
+      {
+        "from": "pattern",
+        "query": "floral tile",
+        "use": "a border"
+      }
+    ]
+  },
+  {
+    "name": "Folk block print",
+    "suits": "farm food organic market honey tea spice handmade craft rustic village folk harvest bakery natural garden",
+    "headings": ["Gloock", "Young Serif", "Fraunces"],
+    "bodies": ["Karla", "Figtree", "Alegreya Sans"],
+    "palettes": ["Harvest table", "Forest floor", "Young leaf", "Terracotta"],
+    "shapes": "Bold cut shapes, uneven edges, mirrored motifs",
+    "first": "One plant or animal, drawn as a flat block print, mirrored left and right around the name in the middle",
+    "rest": "A border motif runs round one slide only. Others take a single motif, very large and cropped",
+    "material": [
+      {
+        "from": "pattern",
+        "query": "folk floral",
+        "use": "a frame or one full panel"
+      },
+      {
+        "from": "shape",
+        "query": "vintage flower",
+        "use": "one cut out, large and cropped"
+      },
+      {
+        "from": "texture",
+        "query": "kraft paper",
+        "use": "the ground"
+      }
+    ]
+  },
+  {
+    "name": "Art deco evening",
+    "suits": "deco gatsby twenties luxury hotel jazz gala wedding cocktail bar theatre award jewellery jewelry night elegant",
+    "headings": ["Limelight", "Poiret One", "Italiana", "Josefin Sans"],
+    "bodies": ["Josefin Sans", "Montserrat"],
+    "palettes": ["Black tie", "Midnight gold", "Emerald club"],
+    "shapes": "Fans, stepped frames, thin double lines, strict symmetry",
+    "first": "Everything on the centre axis: a fan or a sunburst rises from the bottom edge to half the height, the name stands on its top, thin lines step outwards",
+    "rest": "Keep the axis but move the fan: top, side, a corner. Numbers sit in stepped frames",
+    "material": [
+      {
+        "from": "pattern",
+        "query": "art deco fan",
+        "use": "tone on tone ground"
+      },
+      {
+        "from": "pattern",
+        "query": "sunburst",
+        "use": "behind the title, very low contrast"
+      }
+    ]
+  },
+  {
+    "name": "Bauhaus blocks",
+    "suits": "bauhaus education school design architecture kids workshop camp geometric primary playful museum modern",
+    "headings": ["Outfit", "Jost", "Lexend", "Comfortaa"],
+    "bodies": ["Jost", "DM Sans", "Lexend"],
+    "palettes": ["Primary school", "Swiss red", "Crayon box"],
+    "shapes": "Circle, square, triangle, quarter circles, all flat",
+    "first": "Tile the whole right half with a 4 by 4 set of quarter circles, squares and dots in three colours; the title takes the left half, large, lower case",
+    "rest": "Each slide takes one tile from the cover and blows it up to fill a side. Facts stand inside the shapes",
+    "material": [
+      {
+        "from": "pattern",
+        "query": "bauhaus geometric",
+        "use": "a full side panel"
+      },
+      {
+        "from": "shape",
+        "query": "quarter circle",
+        "use": "one shape cropped by an edge"
+      }
+    ]
+  },
+  {
+    "name": "Memphis party",
+    "suits": "memphis eighties party kids fun birthday playful teen pop summer festival sale launch candy",
+    "headings": ["Rubik", "Bowlby One", "Dela Gothic One"],
+    "bodies": ["Rubik", "Nunito"],
+    "palettes": ["Memphis", "Neon arcade", "Bubblegum"],
+    "shapes": "Squiggles, dots, zigzags, thick outlines, hard shadows",
+    "first": "Loose shapes of very different sizes crowd two opposite corners and leave a clean diagonal for a tilted title",
+    "rest": "Never the same two corners twice. One slide is only pattern and one word",
+    "material": [
+      {
+        "from": "pattern",
+        "query": "memphis",
+        "use": "inside big shapes"
+      },
+      {
+        "from": "shape",
+        "query": "squiggle",
+        "use": "three or four, at very different sizes"
+      }
+    ]
+  },
+  {
+    "name": "Editorial magazine",
+    "suits": "editorial magazine story journalism fashion culture interview brand book publishing essay report food travel",
+    "headings": ["Instrument Serif", "Newsreader", "DM Serif Display"],
+    "bodies": ["Source Serif 4", "Instrument Sans"],
+    "palettes": ["Newsprint", "Linen", "Burgundy cellar"],
+    "shapes": "Hairline rules, narrow columns, tight type",
+    "first": "A masthead sized title runs edge to edge across the top, half of it behind the subject of a full bleed photo; two short cover lines sit low at the left",
+    "rest": "Mix a two column text page, a pull quote 120 px high and a full bleed photo. Start one paragraph with a big initial",
+    "material": [
+      {
+        "from": "stock",
+        "query": "portrait natural light",
+        "use": "full bleed"
+      },
+      {
+        "from": "art",
+        "query": "engraving",
+        "use": "a small spot picture beside a column"
+      }
+    ]
+  },
+  {
+    "name": "Broadsheet",
+    "suits": "newspaper news data finance economy policy research public government report statement board freight",
+    "headings": ["Playfair Display", "Libre Caslon Condensed", "Source Serif 4"],
+    "bodies": ["Source Serif 4", "Public Sans"],
+    "palettes": ["Newsprint", "Clean ledger", "Gallery"],
+    "shapes": "Column rules, double rules, no boxes",
+    "first": "Laid out as a front page: one headline across all columns, then one wide story with the number and two narrow ones, split by thin rules",
+    "rest": "Vary the columns: 1 wide and 2 narrow, 4 equal, then a single one. Charts sit in the columns as pictures would",
+    "material": [
+      {
+        "from": "art",
+        "query": "engraving",
+        "use": "one spot picture in black"
+      }
+    ]
+  },
+  {
+    "name": "Blueprint",
+    "suits": "engineering construction factory technical industrial logistics freight shipping port infrastructure energy machine architecture hardware",
+    "headings": ["Barlow Condensed", "Saira Condensed", "Chakra Petch"],
+    "bodies": ["Barlow", "IBM Plex Sans"],
+    "palettes": ["Deep sea", "Boardroom", "Nordic winter"],
+    "shapes": "Thin white lines, dimension arrows, corner marks",
+    "first": "One line drawing of the thing itself fills the slide on a deep ground, with dimension lines that carry the real figures; the title sits in the drawing's title block, lower right",
+    "rest": "Each slide is a detail of the same drawing at a closer scale, with one part in the accent",
+    "material": [
+      {
+        "from": "pattern",
+        "query": "isometric lines",
+        "use": "very faint on the ground"
+      },
+      {
+        "from": "pattern",
+        "query": "topographic",
+        "use": "for a slide on places or routes"
+      }
+    ]
+  },
+  {
+    "name": "Transit signs",
+    "suits": "transport logistics delivery freight travel city airport map route plan app steps process public",
+    "headings": ["Overpass", "Barlow Semi Condensed", "Red Hat Display"],
+    "bodies": ["Overpass", "Barlow"],
+    "palettes": ["Trackside", "Court", "Blue chip"],
+    "shapes": "Thick route lines, round stops, arrows, solid panels",
+    "first": "One thick line enters at the left edge, turns once and leaves at the top; the title stands on it like a station name, 200 px or larger",
+    "rest": "The same line runs on from slide to slide, so the end of one is the start of the next. Its stops are the steps, dates or places",
+    "material": [
+      {
+        "from": "shape",
+        "query": "arrow",
+        "use": "one huge arrow, cropped by an edge"
+      }
+    ]
+  },
+  {
+    "name": "Night interface",
+    "suits": "tech software developer saas data security cyber ai startup cloud platform product dark",
+    "headings": ["Space Grotesk", "Sora", "Geist"],
+    "bodies": ["Geist", "Inter"],
+    "palettes": ["Night terminal", "Violet signal", "Ion"],
+    "shapes": "Thin outlines, small glows, monospaced labels",
+    "first": "The product's own screen when the person gave one, else one bright object that stands for it, very large, tilted a little and cropped by the right and bottom edges; the title is left, two lines at most",
+    "rest": "Use light sparingly: one bright thing a slide. A mono typeface for figures and labels",
+    "material": [
+      {
+        "from": "pattern",
+        "query": "hexagon",
+        "use": "barely visible on the ground"
+      },
+      {
+        "from": "3d",
+        "query": "shield",
+        "use": "one object as the hero, about 380 px"
+      }
+    ]
+  },
+  {
+    "name": "Soft 3D",
+    "suits": "app startup fintech mobile product students bank budget education health launch friendly saas onboarding wellness",
+    "headings": ["Plus Jakarta Sans", "Outfit", "Urbanist"],
+    "bodies": ["Plus Jakarta Sans", "DM Sans"],
+    "palettes": ["Fintech mint", "Soft care", "Sorbet"],
+    "shapes": "Large radii, soft shadows, floating cards",
+    "first": "Three 3D objects from one set at three very different sizes float round a short centred title; the biggest is cropped by an edge",
+    "rest": "One object a slide, always from the same set, and bigger than feels safe. Cards overlap a coloured field",
+    "material": [
+      {
+        "from": "3d",
+        "query": "wallet",
+        "use": "the hero object"
+      },
+      {
+        "from": "3d",
+        "query": "phone",
+        "use": "a second one, smaller"
+      },
+      {
+        "from": "3d",
+        "query": "calendar",
+        "use": "for dates"
+      }
+    ]
+  },
+  {
+    "name": "Clay toybox",
+    "suits": "kids children camp toy school playful friendly family game nursery birthday pet",
+    "headings": ["Fredoka", "Baloo 2", "Grandstander"],
+    "bodies": ["Nunito", "Quicksand"],
+    "palettes": ["Crayon box", "Primary school", "Bubblegum"],
+    "shapes": "Fat rounded shapes, thick soft edges, no thin lines",
+    "first": "A row of 3D toys stands on a coloured hill along the bottom edge, one much larger than the rest; the name bounces above, each letter turned a little",
+    "rest": "Give each slide its own flat ground colour. One toy breaks out of its panel",
+    "material": [
+      {
+        "from": "3d",
+        "query": "teddy bear",
+        "use": "the largest toy"
+      },
+      {
+        "from": "3d",
+        "query": "rocket",
+        "use": "a friend beside it"
+      },
+      {
+        "from": "pattern",
+        "query": "polka dots",
+        "use": "one panel"
+      },
+      {
+        "from": "shape",
+        "query": "cloud",
+        "use": "two or three, very large"
+      }
+    ]
+  },
+  {
+    "name": "Paper cut",
+    "suits": "kids camp craft school story nature garden animals playful handmade charity community spring environment",
+    "headings": ["Grandstander", "Fredoka"],
+    "bodies": ["Figtree", "Nunito"],
+    "palettes": ["Young leaf", "Beach day", "Primary school"],
+    "shapes": "Layered flat shapes with short soft shadows",
+    "first": "Five or six layers of cut paper make a deep scene, near ones dark, far ones pale, with the title held in the opening",
+    "rest": "Each slide opens another layer: hills, leaves, water, sky. Facts sit on paper tags",
+    "material": [
+      {
+        "from": "texture",
+        "query": "paper",
+        "use": "the ground of the scene"
+      },
+      {
+        "from": "pattern",
+        "query": "leaves",
+        "use": "the nearest layer, large and cropped"
+      }
+    ]
+  },
+  {
+    "name": "Hand notes",
+    "suits": "workshop teaching coach creative team friendly personal community classroom training story students charity informal",
+    "headings": ["Caveat Brush", "Patrick Hand", "Gochi Hand"],
+    "bodies": ["Work Sans", "Karla"],
+    "palettes": ["Ink and paper", "Crayon box", "Charity"],
+    "shapes": "Pen lines, arrows, underlines, tape",
+    "first": "A clean slide with one plain statement, then a hand has gone over it: a circle round one word, an arrow to a note in the margin",
+    "rest": "The printed layer stays strict; the pen marks only what matters, once a slide",
+    "material": [
+      {
+        "from": "shape",
+        "query": "hand drawn arrow",
+        "use": "from the note to the thing it means"
+      },
+      {
+        "from": "shape",
+        "query": "hand drawn circle",
+        "use": "round one word"
+      },
+      {
+        "from": "illustration",
+        "query": "sitting reading",
+        "use": "one figure in ink"
+      }
+    ]
+  },
+  {
+    "name": "Ink figures",
+    "suits": "people hiring team community nonprofit charity volunteer startup culture friendly casual students coworking education",
+    "headings": ["Gabarito", "Familjen Grotesk"],
+    "bodies": ["DM Sans", "Figtree", "Be Vietnam Pro"],
+    "palettes": ["Charity", "Sorbet", "Beach day"],
+    "shapes": "Loose ink figures with one flat accent, no outlines on boxes",
+    "first": "One ink figure, very large, sits on the title itself or leans on its last letter; the ground is one flat colour",
+    "rest": "A new figure on each slide does what the words say. Keep one set and one accent colour",
+    "material": [
+      {
+        "from": "illustration",
+        "query": "team working together",
+        "use": "the hero figure"
+      },
+      {
+        "from": "illustration",
+        "query": "dancing",
+        "use": "for the ask or the end"
+      },
+      {
+        "from": "shape",
+        "query": "scribble",
+        "use": "under one word"
+      }
+    ]
+  },
+  {
+    "name": "Product illustration",
+    "suits": "saas business platform software b2b service partner university onboarding process team corporate health insurance",
+    "headings": ["Manrope", "Figtree", "Hanken Grotesk"],
+    "bodies": ["Inter", "Figtree"],
+    "palettes": ["Blue chip", "Soft care", "Clinic"],
+    "shapes": "Soft panels, small radii, one tint of the accent",
+    "first": "The illustration bleeds off the right edge and is as tall as the slide; the title takes the left 45% on a tint of the accent",
+    "rest": "Use drawings for people and moments, plain type for figures. Never more than one drawing a slide",
+    "material": [
+      {
+        "from": "illustration",
+        "query": "team meeting",
+        "use": "in the deck's accent colour"
+      },
+      {
+        "from": "illustration",
+        "query": "customer support",
+        "use": "for a service slide"
+      }
+    ]
+  },
+  {
+    "name": "Brutalist poster",
+    "suits": "streetwear music event bold youth club fashion skate protest campaign sale loud night urban",
+    "headings": ["Anton", "Archivo Black", "Rubik Mono One"],
+    "bodies": ["Space Grotesk", "Archivo"],
+    "palettes": ["Gallery", "Trackside", "Swiss red"],
+    "shapes": "Hard edges, thick black rules, no radius, no shadow",
+    "first": "Three words stacked so tight they fill the whole slide edge to edge, each scaled to the full width; the facts fit in one narrow strip",
+    "rest": "Swap ink and ground on every other slide. One slide sets its text at 90 degrees",
+    "material": [
+      {
+        "from": "texture",
+        "query": "concrete",
+        "use": "the ground, high contrast"
+      },
+      {
+        "from": "pattern",
+        "query": "halftone dots",
+        "use": "over a photo"
+      }
+    ]
+  },
+  {
+    "name": "Sports broadcast",
+    "suits": "sport gym fitness running race football training energy team match marathon cycling active",
+    "headings": ["Barlow Condensed", "Saira Extra Condensed", "Teko"],
+    "bodies": ["Barlow", "Archivo"],
+    "palettes": ["Trackside", "Runner", "Court"],
+    "shapes": "Slanted panels, speed lines, big numerals",
+    "first": "A huge italic numeral or word is cut by a slanted edge at 12 degrees; the athlete stands in front of it",
+    "rest": "Keep every slanted edge at the same 12 degrees. Scores and times are the pictures",
+    "material": [
+      {
+        "from": "stock",
+        "query": "runner track",
+        "use": "cut out by the slant"
+      },
+      {
+        "from": "pattern",
+        "query": "diagonal stripes",
+        "use": "inside the numeral"
+      }
+    ]
+  },
+  {
+    "name": "Kitchen counter",
+    "suits": "food restaurant menu recipe bakery cooking delivery cafe breakfast bread street grocery taste",
+    "headings": ["Gloock", "Chonburi", "DM Serif Display", "Yeseva One"],
+    "bodies": ["Karla", "Mulish"],
+    "palettes": ["Chilli", "Espresso", "Harvest table"],
+    "shapes": "Gingham, torn paper, round plates",
+    "first": "Shot from above: the dish is a circle bigger than the slide is high, cropped on two sides; the name sits in its empty corner",
+    "rest": "Checked cloth on one edge, price tags as round stickers. One slide is a close crop of texture alone",
+    "material": [
+      {
+        "from": "pattern",
+        "query": "gingham",
+        "use": "a strip along one edge"
+      },
+      {
+        "from": "stock",
+        "query": "food plate overhead",
+        "use": "the hero"
+      },
+      {
+        "from": "texture",
+        "query": "marble",
+        "use": "a counter for small print"
+      }
+    ]
+  },
+  {
+    "name": "Night market",
+    "suits": "street food vietnam vietnamese asia asian night market noodle pho bbq beer bold neon youth snack milk tea",
+    "headings": ["Bungee", "Anton", "Lilita One"],
+    "bodies": ["Be Vietnam Pro", "Rubik"],
+    "palettes": ["Chilli", "Neon arcade", "Lunar red"],
+    "shapes": "Signs, stickers, price tags, thick outlines",
+    "first": "Signs of many sizes overlap like a street at night; the largest carries the name, a small one the price",
+    "rest": "Each slide is one sign, lit, on a dark ground. Prices are 200 px or more",
+    "material": [
+      {
+        "from": "3d",
+        "query": "steaming bowl",
+        "use": "the hero, about 400 px"
+      },
+      {
+        "from": "pattern",
+        "query": "retro waves",
+        "use": "a sign's ground"
+      },
+      {
+        "from": "shape",
+        "query": "star",
+        "use": "price stickers"
+      }
+    ]
+  },
+  {
+    "name": "Botanical plate",
+    "suits": "tea plants garden flower skincare natural herbal spa wellness perfume botany organic honey wedding florist",
+    "headings": ["Cormorant Garamond", "Gilda Display", "Cormorant"],
+    "bodies": ["Mulish", "Lora"],
+    "palettes": ["Linen", "Young leaf", "Lavender", "Matcha"],
+    "shapes": "Fine rules, plate numbers, captions in italic",
+    "first": "One old botanical plate stands full height at the right, its paper melted into the ground colour; the name is at the left with a small italic plate caption",
+    "rest": "Each product gets its own plant, always at the same scale, with its Latin name",
+    "material": [
+      {
+        "from": "art",
+        "query": "botanical illustration flower",
+        "use": "one plate, full height"
+      },
+      {
+        "from": "shape",
+        "query": "vintage flower",
+        "use": "a cut out over the title"
+      },
+      {
+        "from": "texture",
+        "query": "paper",
+        "use": "the ground"
+      }
+    ]
+  },
+  {
+    "name": "Tea house calm",
+    "suits": "tea spa yoga meditation wellness zen japanese calm quiet retreat ceramics matcha minimal vietnamese hotel",
+    "headings": ["Shippori Mincho", "Cormorant", "Lora"],
+    "bodies": ["Mulish", "Be Vietnam Pro"],
+    "palettes": ["Matcha", "Quiet spa", "Ink and paper", "Lotus"],
+    "shapes": "Asymmetry, one circle, much empty ground",
+    "first": "A single circle or bowl sits low and off centre; the name is small and set high on the other side; two thirds of the slide stay empty",
+    "rest": "Move the weight round the edges from slide to slide and keep the middle open. One slide holds five words",
+    "material": [
+      {
+        "from": "pattern",
+        "query": "japanese waves",
+        "use": "one low strip, tone on tone"
+      },
+      {
+        "from": "texture",
+        "query": "washi paper",
+        "use": "the ground"
+      },
+      {
+        "from": "stock",
+        "query": "tea pouring",
+        "use": "one close crop"
+      }
+    ]
+  },
+  {
+    "name": "Botanical wallpaper",
+    "suits": "wallpaper interior boutique hotel wedding heritage tea stationery victorian floral perfume gift luxury chocolate",
+    "headings": ["Playfair Display", "Gloock", "Rozha One"],
+    "bodies": ["Lora", "Mulish"],
+    "palettes": ["Emerald club", "Burgundy cellar", "Rose nude"],
+    "shapes": "Dense pattern against plain panels",
+    "first": "Rich floral pattern fills the slide; a plain panel cut into it, taller than wide, holds the name",
+    "rest": "Pattern moves from full bleed to one third, then to a thin strip. A plain dark slide gives rest",
+    "material": [
+      {
+        "from": "art",
+        "query": "william morris textile",
+        "use": "full bleed, slightly darkened"
+      },
+      {
+        "from": "pattern",
+        "query": "floral",
+        "use": "in the deck's own colours"
+      }
+    ]
+  },
+  {
+    "name": "Scandinavian home",
+    "suits": "furniture home interior ceramics kitchen design living shop simple cosy nordic family homeware sofa lamp",
+    "headings": ["Outfit", "Jost", "Hanken Grotesk"],
+    "bodies": ["Hanken Grotesk", "Figtree"],
+    "palettes": ["Nordic winter", "Linen", "Stone and clay"],
+    "shapes": "Rounded squares, soft flat colour, no lines",
+    "first": "A flat two colour room: wall and floor meet at 70% of the height, and the product stands on that line, large",
+    "rest": "Change the wall colour on each slide; the floor line stays, so the deck feels like one long room",
+    "material": [
+      {
+        "from": "stock",
+        "query": "living room chair",
+        "use": "the hero"
+      },
+      {
+        "from": "pattern",
+        "query": "triangles",
+        "use": "a rug or a cushion, not the ground"
+      }
+    ]
+  },
+  {
+    "name": "Alpine travel",
+    "suits": "travel tourism mountain hotel outdoor adventure park hiking sea island summer resort trip nature city",
+    "headings": ["Josefin Sans", "Bebas Neue", "Poiret One"],
+    "bodies": ["Josefin Sans", "Montserrat"],
+    "palettes": ["Beach day", "Desert dusk", "Deep sea"],
+    "shapes": "Flat layers of land, long shadows, a solid title band",
+    "first": "A travel poster: four to six flat layers of land and sky, one tiny traveller for scale, and the place name across the bottom in wide capitals",
+    "rest": "Each slide is another hour of the day in the same landscape: dawn, noon, dusk, night",
+    "material": [
+      {
+        "from": "art",
+        "query": "landscape woodblock print",
+        "use": "for the layers and colours"
+      },
+      {
+        "from": "world",
+        "query": "mountain landscape",
+        "use": "a real view, full bleed"
+      },
+      {
+        "from": "pattern",
+        "query": "topographic",
+        "use": "a slide with the route"
+      }
+    ]
+  },
+  {
+    "name": "Ocean chart",
+    "suits": "sea ocean ship port harbour maritime freight sailing fishing climate environment water island navy logistics",
+    "headings": ["Libre Caslon Text", "Spectral", "Newsreader"],
+    "bodies": ["IBM Plex Sans", "Public Sans"],
+    "palettes": ["Deep sea", "Nordic winter", "Denali"],
+    "shapes": "Contour lines, compass marks, thin crossing lines",
+    "first": "A nautical chart fills the ground in two close tones; the route is the only bright line and the title sits in open water",
+    "rest": "Zoom in on the chart from slide to slide; soundings become the figures",
+    "material": [
+      {
+        "from": "art",
+        "query": "ship at sea",
+        "use": "one old ship, small, in open water"
+      },
+      {
+        "from": "pattern",
+        "query": "topographic",
+        "use": "when no map fits"
+      }
+    ]
+  },
+  {
+    "name": "Lab report",
+    "suits": "science medical health clinic pharmacy research biotech data hospital study education university trial",
+    "headings": ["Schibsted Grotesk", "Hanken Grotesk", "IBM Plex Sans"],
+    "bodies": ["IBM Plex Sans", "Public Sans"],
+    "palettes": ["Clinic", "Ion", "Clean ledger"],
+    "shapes": "White ground, thin outlines, numbered figures",
+    "first": "One specimen, very large and in detail, on white, with three thin leader lines to short labels; the title is small and exact",
+    "rest": "Every picture is a numbered figure with a finding for its caption. One slide is the key number alone",
+    "material": [
+      {
+        "from": "3d",
+        "query": "test tube",
+        "use": "one clean object"
+      },
+      {
+        "from": "pattern",
+        "query": "hexagon",
+        "use": "a faint corner, not the whole ground"
+      }
+    ]
+  },
+  {
+    "name": "Field guide",
+    "suits": "nature environment climate animals wildlife education park charity forest garden outdoors birds conservation story",
+    "headings": ["Young Serif", "Spectral", "Fraunces"],
+    "bodies": ["Karla", "Work Sans"],
+    "palettes": ["Forest floor", "Young leaf", "Stone and clay"],
+    "shapes": "Plates, pins, captions, dashed trails",
+    "first": "A grid of nine specimens, one of them far larger and breaking the grid; the title sits in one cell",
+    "rest": "One specimen a slide, always with its scale mark. A trail of dashes leads to the next",
+    "material": [
+      {
+        "from": "art",
+        "query": "bird study",
+        "use": "specimens"
+      },
+      {
+        "from": "texture",
+        "query": "paper",
+        "use": "the ground"
+      },
+      {
+        "from": "illustration",
+        "query": "plant",
+        "use": "when no plate fits"
+      }
+    ]
+  },
+  {
+    "name": "Finance ledger",
+    "suits": "finance bank investment board annual quarterly review insurance accounting audit law consulting revenue results profit statement",
+    "headings": ["Source Serif 4", "Libre Caslon Text", "Newsreader"],
+    "bodies": ["Public Sans", "IBM Plex Sans"],
+    "palettes": ["Clean ledger", "Boardroom", "Midnight gold"],
+    "shapes": "Rules under figures, right aligned numbers, no boxes",
+    "first": "The one number the board cares about, 420 px high, stands alone above a thin rule; the title is the sentence that explains it",
+    "rest": "Tables without boxes, figures aligned right, the row that matters in the accent. Follow a dense slide with a nearly empty one",
+    "material": [
+      {
+        "from": "pattern",
+        "query": "guilloche lines",
+        "use": "very faint, like a banknote"
+      },
+      {
+        "from": "stock",
+        "query": "city office glass building",
+        "use": "a dark cover, only if true"
+      }
+    ]
+  },
+  {
+    "name": "Banknote",
+    "suits": "money budget fintech currency bank savings students payment crypto invoice price loan",
+    "headings": ["Rozha One", "Abril Fatface", "Playfair Display"],
+    "bodies": ["DM Sans", "IBM Plex Sans"],
+    "palettes": ["Fintech mint", "Emerald club", "Terracotta"],
+    "shapes": "Fine wavy lines, rosettes, medallions, serial numbers",
+    "first": "The slide is a banknote: a fine wavy border, a medallion with the hero left of centre, the name set as the value",
+    "rest": "Tear, fold or stack the note to show amounts: six tenths of it gone is the chart",
+    "material": [
+      {
+        "from": "pattern",
+        "query": "wavy lines",
+        "use": "the note's ground, in two close tones"
+      },
+      {
+        "from": "3d",
+        "query": "wallet",
+        "use": "one, large"
+      },
+      {
+        "from": "pattern",
+        "query": "art deco fan",
+        "use": "in the corners"
+      }
+    ]
+  },
+  {
+    "name": "Campus varsity",
+    "suits": "university college school student team club sports event orientation reunion",
+    "headings": ["Graduate", "Alfa Slab One", "Saira Condensed"],
+    "bodies": ["Work Sans", "Archivo"],
+    "palettes": ["Campus", "Court", "Denim"],
+    "shapes": "Block letters with an inline, badges, pennants",
+    "first": "One big block letter with a double outline is cropped by the left edge; the name runs across it on a pennant",
+    "rest": "Badges hold the figures. A stripe pair runs along one edge of every slide",
+    "material": [
+      {
+        "from": "pattern",
+        "query": "diagonal stripes",
+        "use": "a pair along an edge"
+      },
+      {
+        "from": "3d",
+        "query": "graduation cap",
+        "use": "one, large"
+      },
+      {
+        "from": "shape",
+        "query": "star",
+        "use": "badges"
+      }
+    ]
+  },
+  {
+    "name": "Soft gradient",
+    "suits": "beauty skincare wellness app health fragrance dream sleep ai music calm launch cosmetics",
+    "headings": ["Urbanist", "Outfit", "Tenor Sans", "Afacad"],
+    "bodies": ["Figtree", "Urbanist", "Nunito Sans"],
+    "palettes": ["Soft care", "Lavender", "Rose nude", "Sorbet"],
+    "shapes": "Blurred colour fields, thin circles, no boxes",
+    "first": "Two large colour fields melt into each other behind one small, sharp product; the title is thin and very large",
+    "rest": "The gradient turns a little from slide to slide, as light does through a day. Text sits only on its calm end",
+    "material": [
+      {
+        "from": "shape",
+        "query": "blob",
+        "use": "one large soft form"
+      },
+      {
+        "from": "texture",
+        "query": "paper grain",
+        "use": "over the gradient, 8% strong"
+      },
+      {
+        "from": "3d",
+        "query": "lotion bottle",
+        "use": "the sharp object"
+      }
+    ]
+  },
+  {
+    "name": "Collage cutout",
+    "suits": "fashion culture campaign music magazine festival art bold youth story protest history cafe",
+    "headings": ["Syne", "Bowlby One", "DM Serif Display", "Dela Gothic One"],
+    "bodies": ["Space Grotesk", "Work Sans"],
+    "palettes": ["Sorbet", "Swiss red", "Diner"],
+    "shapes": "Rough cut photos, torn paper, one flat circle",
+    "first": "A cut out subject, far too big, stands on a flat circle; torn strips of old print cross behind it; the title goes between the two",
+    "rest": "Reuse the pieces of the cover at new sizes. One photo a slide, always cut out, never in a box",
+    "material": [
+      {
+        "from": "art",
+        "query": "portrait engraving",
+        "use": "cut out and enlarged"
+      },
+      {
+        "from": "texture",
+        "query": "cardboard",
+        "use": "strips with a ragged edge"
+      },
+      {
+        "from": "shape",
+        "query": "hand drawn arrow",
+        "use": "to point at the subject"
+      },
+      {
+        "from": "pattern",
+        "query": "halftone dots",
+        "use": "over the cut out"
+      }
+    ]
+  },
+  {
+    "name": "Pixel arcade",
+    "suits": "game gaming esports arcade retro pixel kids tech hackathon developer fun nineties",
+    "headings": ["Press Start 2P", "Pixelify Sans", "Silkscreen", "Handjet"],
+    "bodies": ["Space Grotesk", "Chakra Petch"],
+    "palettes": ["Neon arcade", "Night terminal", "Memphis"],
+    "shapes": "Hard pixels, stepped edges, bars that fill",
+    "first": "A game's start screen: the title in big pixels, one sprite below it, a score line on top with a true figure",
+    "rest": "Each slide is a level; its progress bar shows the place in the talk. Charts fill as health bars do",
+    "material": [
+      {
+        "from": "3d",
+        "query": "joystick",
+        "use": "the hero"
+      },
+      {
+        "from": "pattern",
+        "query": "pixel",
+        "use": "the ground of one slide"
+      },
+      {
+        "from": "pattern",
+        "query": "checkerboard",
+        "use": "the floor"
+      }
+    ]
+  },
+  {
+    "name": "Space mission",
+    "suits": "space astronomy future launch startup ai vision science night rocket education energy",
+    "headings": ["Michroma", "Space Grotesk", "Oxanium"],
+    "bodies": ["Space Grotesk", "IBM Plex Sans"],
+    "palettes": ["Night terminal", "Ion", "Desert dusk"],
+    "shapes": "Thin orbits, small ticks, mission labels",
+    "first": "A planet's edge, a huge arc, glows along the bottom or one side; the title hangs in the dark above it",
+    "rest": "Orbits carry the timeline; one bright point marks today",
+    "material": [
+      {
+        "from": "space",
+        "query": "earth from space",
+        "use": "the arc, full bleed"
+      },
+      {
+        "from": "3d",
+        "query": "rocket",
+        "use": "small, for scale"
+      },
+      {
+        "from": "pattern",
+        "query": "stars",
+        "use": "faint on the ground"
+      }
+    ]
+  },
+  {
+    "name": "Christmas window",
+    "suits": "christmas holiday winter gift december party festive snow family sale season",
+    "headings": ["Playfair Display", "Mountains of Christmas", "Gloock"],
+    "bodies": ["Figtree", "Lora"],
+    "palettes": ["Winter feast", "Winter night", "Burgundy cellar"],
+    "shapes": "Rounded frames, stars, ribbons, snow",
+    "first": "A dark window with light inside: the scene glows in a frame two thirds of the slide high; the wish is outside it, in the cold colour",
+    "rest": "One ribbon runs through all slides and ties a bow on the last",
+    "material": [
+      {
+        "from": "pattern",
+        "query": "christmas",
+        "use": "gift wrap on one big shape"
+      },
+      {
+        "from": "3d",
+        "query": "gift",
+        "use": "one, large"
+      },
+      {
+        "from": "3d",
+        "query": "christmas tree",
+        "use": "for the window"
+      },
+      {
+        "from": "shape",
+        "query": "star",
+        "use": "three sizes"
+      }
+    ]
+  },
+  {
+    "name": "Love letter",
+    "suits": "wedding valentine love romantic invitation anniversary florist bridal couple engagement",
+    "headings": ["Great Vibes", "Pinyon Script", "Italiana"],
+    "bodies": ["Cormorant Garamond", "Lora"],
+    "palettes": ["Valentine", "Rose nude", "Champagne"],
+    "shapes": "Deckled paper, one ribbon, thin frame",
+    "first": "An open envelope from above: the card slides out of it off centre, with the two names in one flowing line that runs beyond the card",
+    "rest": "One flower follows the reader from slide to slide and opens a little more each time",
+    "material": [
+      {
+        "from": "art",
+        "query": "rose illustration",
+        "use": "one stem, large"
+      },
+      {
+        "from": "pattern",
+        "query": "floral",
+        "use": "the envelope's lining"
+      },
+      {
+        "from": "texture",
+        "query": "paper",
+        "use": "the card"
+      }
+    ]
+  },
+  {
+    "name": "Industrial label",
+    "suits": "coffee beer craft tool workshop hardware whisky packaging garage denim leather brewery barber factory",
+    "headings": ["Big Shoulders", "Alfa Slab One", "Sancreek"],
+    "bodies": ["Barlow", "Work Sans"],
+    "palettes": ["Espresso", "Denim", "Harvest table"],
+    "shapes": "Stamped labels, thick and thin rules, rivets",
+    "first": "The slide is a label: stacked lines of type in four widths, each filling the same measure, inside one thick and one thin rule",
+    "rest": "Break the label up: one line of it becomes the title of each slide. Batch numbers carry the figures",
+    "material": [
+      {
+        "from": "texture",
+        "query": "kraft paper",
+        "use": "the label"
+      },
+      {
+        "from": "texture",
+        "query": "rusty metal",
+        "use": "a dark ground"
+      },
+      {
+        "from": "shape",
+        "query": "vintage frame",
+        "use": "round the name"
+      }
+    ]
+  },
+  {
+    "name": "Festival tile",
+    "suits": "fiesta latin mexican summer festival market colourful dance carnival tropical fruit juice cocktail",
+    "headings": ["Chango", "Lilita One", "Yeseva One"],
+    "bodies": ["Nunito Sans", "Figtree"],
+    "palettes": ["Beach day", "Memphis", "Sorbet"],
+    "shapes": "Bright squares, cut paper flags, zigzags",
+    "first": "A quilt of twelve bright squares fills the slide; the title takes six of them, the hero two, and patterns the rest",
+    "rest": "Take three squares from the quilt for each slide and let one grow until it bleeds",
+    "material": [
+      {
+        "from": "pattern",
+        "query": "zigzag",
+        "use": "two squares"
+      },
+      {
+        "from": "pattern",
+        "query": "tropical leaves",
+        "use": "two squares"
+      },
+      {
+        "from": "3d",
+        "query": "cocktail",
+        "use": "one square, breaking out"
+      },
+      {
+        "from": "pattern",
+        "query": "floral",
+        "use": "one square"
+      }
+    ]
+  },
+  {
+    "name": "Security tape",
+    "suits": "security cyber fraud risk safety warning compliance privacy audit phishing insurance bait hook phishers trap fake",
+    "headings": ["Archivo Black", "Space Grotesk", "Big Shoulders"],
+    "bodies": ["IBM Plex Sans", "Space Grotesk"],
+    "palettes": ["Pumpkin night", "Night terminal", "Trackside"],
+    "shapes": "Diagonal stripes, stamps, redaction bars",
+    "first": "One ordinary object, such as an email or a key, very large, with a strip of warning tape across the part that lies",
+    "rest": "Black bars hide a word on one slide and show it on the next. One warning colour, used only for the threat",
+    "material": [
+      {
+        "from": "pattern",
+        "query": "diagonal stripes",
+        "use": "the tape"
+      },
+      {
+        "from": "3d",
+        "query": "padlock",
+        "use": "one, large"
+      },
+      {
+        "from": "3d",
+        "query": "shield",
+        "use": "for the safe side"
+      }
+    ]
+  },
+  {
+    "name": "Family album",
+    "suits": "family nostalgia history anniversary heritage charity community memory story hometown grandmother vintage",
+    "headings": ["Special Elite", "Lora", "Old Standard TT"],
+    "bodies": ["Lora", "Karla"],
+    "palettes": ["Newsprint", "Seventies", "Linen"],
+    "shapes": "Photo corners, white borders, handwritten captions",
+    "first": "Four prints of different sizes lie on dark album paper, overlapping and turned by 2 to 5 degrees; one caption by hand names the year",
+    "rest": "One year a slide, one print each, the pile growing at the side",
+    "material": [
+      {
+        "from": "texture",
+        "query": "black paper",
+        "use": "the album page"
+      },
+      {
+        "from": "world",
+        "query": "old street photograph",
+        "use": "prints"
+      },
+      {
+        "from": "shape",
+        "query": "hand drawn arrow",
+        "use": "from a caption to a face"
+      }
+    ]
+  }
+]

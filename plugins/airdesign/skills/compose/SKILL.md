@@ -27,7 +27,7 @@ The slide is 1920 by 1080 for 16:9 and 1440 by 1080 for 4:3. The margins and reg
 
 ## Decide the deck's look once
 
-Before the first slide, choose a direction that fits this sender and this reader, and write it down in a comment: the two font families, the palette (background, ink, one or two accents), the scale of the type, the character of the shapes (square or round, ruled or filled, flat or lifted), and one recurring motif. `fonts({ query })` and `palettes({ query })` find candidates by feel. Set it with `variables({ colors, fonts })` so every slide shares it. A deck whose look could belong to any sender has not been designed yet.
+Before the first slide, choose a direction that fits this sender and this reader, and write it down in a comment: the two font families, the palette (background, ink, one or two accents), the scale of the type, the character of the shapes (square or round, ruled or filled, flat or lifted), and one recurring motif. `looks({ query })` gives whole directions to start from, and `fonts({ query })` and `palettes({ query })` find more by feel. Set it with `variables({ colors, fonts })` so every slide shares it. A deck whose look could belong to any sender has not been designed yet.
 
 ## Judge it as a designer
 

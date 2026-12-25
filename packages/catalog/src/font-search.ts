@@ -1,4 +1,4 @@
-import { type Feel, feelFit, feelOf, meaningsOf, plain, type Word, wordsOf } from "./feel-search.js"
+import { asRead, type Feel, feelFit, feelOf, meaningsOf, plain, type Word, wordsOf } from "./feel-search.js"
 import rows from "./font-feel.json" with { type: "json" }
 
 type FoundFont = {
@@ -10,7 +10,11 @@ type FoundFont = {
   readonly scripts: readonly string[]
 }
 
-type Entry = FoundFont & { readonly tags: Feel; readonly drawn: number; readonly order: number }
+type Entry = FoundFont & {
+  readonly tags: Feel
+  readonly drawn: number
+  readonly order: number
+}
 
 const meanings = meaningsOf({
   "corporate competent":
@@ -127,14 +131,49 @@ const entries = (): readonly Entry[] =>
     }
   }))
 
+let scriptsHeld: ReadonlySet<string> | undefined
+const scriptsKnown = () => (scriptsHeld ??= new Set(entries().flatMap(({ scripts }) => scripts)))
+
+const scriptOf = (word: Word) =>
+  word.map((form) => (scriptsKnown().has(form) ? form : scriptWords.get(form))).find((script) => script !== undefined)
+
+const typedScripts: readonly (readonly [RegExp, string])[] = [
+  [/[ơưẠ-ỹ]/iu, "vietnamese"],
+  [/[\p{Script=Hiragana}\p{Script=Katakana}]/u, "japanese"],
+  [/\p{Script=Hangul}/u, "korean"],
+  [/\p{Script=Cyrillic}/u, "cyrillic"],
+  [/\p{Script=Arabic}/u, "arabic"],
+  [/\p{Script=Thai}/u, "thai"],
+  [/\p{Script=Hebrew}/u, "hebrew"],
+  [/\p{Script=Greek}/u, "greek"],
+  [/\p{Script=Devanagari}/u, "devanagari"],
+]
+
+const vietnameseWords = new Set(
+  "cà phê quán trà báo cáo tài chính công gòn sài món bánh tiếng ngày năm nhà hàng cửa hội chào tháng đám đồng đêm đi đón đèn đá nghệ giới thiệu phòng khám áo dài học trường".split(
+    " ",
+  ),
+)
+
+export const scriptsTyped = (query: string): readonly string[] => {
+  const read = asRead(query)
+  const typed = typedScripts.filter(([letters]) => letters.test(read)).map(([, script]) => script)
+  const words = read.toLowerCase().match(/\p{L}+/gu) ?? []
+  if (typed.length === 0 && words.some((word) => vietnameseWords.has(word))) return ["vietnamese"]
+  return typed.length === 0 && /\p{Script=Han}/u.test(read) ? ["chinese-simplified"] : typed
+}
+
+export const scriptsAsked = (query: string): readonly string[] => [
+  ...new Set([...wordsOf(asOneWord(query)).flatMap((word) => scriptOf(word) ?? []), ...scriptsTyped(query)]),
+]
+
+export const writes = (name: string, scripts: readonly string[]) =>
+  entries().some(({ font, scripts: written }) => font === name && scripts.every((script) => written.includes(script)))
+
 export function findFonts(query: string, count: number): readonly FoundFont[] {
   const fonts = entries()
-  const scripts = new Set(fonts.flatMap((font) => font.scripts))
-  const all = wordsOf(asOneWord(query))
-  const scriptOf = (word: Word) =>
-    word.map((form) => (scripts.has(form) ? form : scriptWords.get(form))).find((script) => script !== undefined)
-  const needed = all.flatMap((word) => scriptOf(word) ?? [])
-  const words = all.filter((word) => scriptOf(word) === undefined)
+  const needed = scriptsAsked(query)
+  const words = wordsOf(asOneWord(query)).filter((word) => scriptOf(word) === undefined)
   const kinds = words.filter(([word = ""]) => kindWords.has(word))
   return fonts
     .filter(

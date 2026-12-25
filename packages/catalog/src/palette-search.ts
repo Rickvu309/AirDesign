@@ -92,3 +92,6 @@ export function findPalettes(query: string, count: number): readonly FoundPalett
     .slice(0, count)
     .map(({ palette: { name, from, colors } }) => ({ name, from, colors }))
 }
+
+export const paletteNamed = (name: string): FoundPalette["colors"] =>
+  entries().find((palette) => palette.name === name)?.colors ?? {}

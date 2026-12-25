@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { findFonts, findPalettes } from "./design-search.js"
+import { findFonts, findLooks, findPalettes } from "./design-search.js"
+import allLooks from "./looks.json" with { type: "json" }
 
 const fonts = (query: string, count = 8) => findFonts(query, count).map(({ font }) => font)
 const palettes = (query: string, count = 5) => findPalettes(query, count).map(({ name }) => name)
@@ -58,6 +59,9 @@ describe("finding fonts by feel", () => {
     const started = Date.now()
     findFonts(words, 8)
     findPalettes(words, 8)
+    const marks = `a${"\u0301\u0323".repeat(400_000)}`
+    findFonts(marks, 8)
+    findLooks(marks, 8)
     expect(Date.now() - started).toBeLessThan(1_000)
     expect(fonts("constructor elegant")).toEqual(fonts("elegant"))
   })
@@ -111,5 +115,87 @@ describe("finding palettes by mood", () => {
 
   it("answers nothing for words no palette is known by", () => {
     expect(palettes("zzyzx")).toEqual([])
+  })
+})
+
+describe("finding a whole look for a subject", () => {
+  const names = (query: string, count = 3) => findLooks(query, count).map(({ name }) => name)
+  const writing = (script: string) => findFonts(script, 2_000).map(({ font }) => font)
+  const fontsOf = (query: string) =>
+    findLooks(query, 8).flatMap(({ fonts: { heading, body } }) => [...heading, ...body])
+
+  it.each([
+    ["vinyl funk soul night", "Record sleeve"],
+    ["vietnamese tea premium", "Vietnamese lacquer"],
+    ["freight board quarterly", "Transit signs"],
+    ["wedding invitation", "Love letter"],
+    ["đám cưới", "Love letter"],
+    ["phishing webinar", "Security tape"],
+    ["hospital vaccine research", "Lab report"],
+    ["kids summer camp", "Clay toybox"],
+    ["funeral memorial", "Quiet gallery"],
+    ["profit and loss statement", "Finance ledger"],
+  ])("finds for %s the look %s", (query, look) => {
+    expect(names(query)).toContain(look)
+  })
+
+  it.each(["law firm", "hackathon", "?"])("gives three looks even when few suit %s", (query) => {
+    expect(new Set(names(query)).size).toBe(3)
+  })
+
+  it("marks the calm looks it gives when nothing suits", () => {
+    expect(findLooks("zzz", 8).map(({ name, suits }) => [name, suits])).toEqual([
+      ["Swiss grid", false],
+      ["Quiet gallery", false],
+      ["Editorial magazine", false],
+      ["Botanical plate", false],
+    ])
+    expect(findLooks("vinyl", 1)[0]!.suits).toBe(true)
+  })
+
+  it("names only fonts and palettes that exist, with one of each kind that writes Vietnamese", () => {
+    const vietnamese = writing("vietnamese")
+    for (const { name, headings, bodies, palettes: suited } of allLooks) {
+      for (const font of [...headings, ...bodies]) expect(fonts(font, 2_000), `${name} ${font}`).toContain(font)
+      for (const palette of suited) expect(palettes(palette, 600), `${name} ${palette}`).toContain(palette)
+      for (const kind of [headings, bodies])
+        expect(
+          kind.some((font) => vietnamese.includes(font)),
+          name,
+        ).toBe(true)
+    }
+  })
+
+  it.each([
+    ["premium tea vietnamese", "vietnamese"],
+    ["trà sen Hà Nội", "vietnamese"],
+    ["quán cà phê Sài Gòn", "vietnamese"],
+    ["báo cáo tài chính", "vietnamese"],
+    ["phòng khám", "vietnamese"],
+    ["日本茶 の cafe", "japanese"],
+    ["한국 카페", "korean"],
+    ["ресторан москва", "cyrillic"],
+    ["رمضان كريم", "arabic"],
+    ["ร้านอาหารไทย", "thai"],
+    ["קפה תל אביב", "hebrew"],
+  ])("keeps %s to fonts that write %s", (query, script) => {
+    const known = writing(script)
+    expect(fontsOf(query)).not.toEqual([])
+    expect(fontsOf(query).filter((font) => !known.includes(font))).toEqual([])
+  })
+
+  it("keeps a look's own fonts when a kitchen is named, not a language", () => {
+    expect(fontsOf("japanese restaurant")).toEqual(expect.arrayContaining(["Gloock", "Karla"]))
+    expect(fontsOf("chinese japanese korean food")).not.toEqual([])
+  })
+
+  it("reaches every look by its name, with at most four searches and patterns drawn in its palette", () => {
+    for (const { name } of allLooks) {
+      const look = findLooks(name, 24).find((each) => each.name === name)!
+      expect(look.suits, name).toBe(true)
+      expect(look.material.script.match(/photos\(/g)!.length, name).toBeLessThanOrEqual(4)
+      if (look.material.script.includes('"pattern"'))
+        expect(look.material.script, name).toContain(look.palette.colors.accent1)
+    }
   })
 })

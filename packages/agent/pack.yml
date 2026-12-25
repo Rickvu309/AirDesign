@@ -9,4 +9,4 @@ dependencies:
   - packages/taste#words
   - packages/taste#testing
 max_public_names: 31
-max_lines: 15230
+max_lines: 16780

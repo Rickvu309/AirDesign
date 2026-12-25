@@ -153,6 +153,8 @@ const own = "example"
 const longWords =
   "elegant warm serif retro calm luxury playful bold tech rounded kids sport menu law beer jazz ".repeat(1_000)
 
+const stackedMarks = '"elegant serif a" + "\\u0301\\u0323".repeat(80_000)'
+
 const worst: Readonly<Record<string, ((at: Swept) => string) | typeof own>> = {
   insert: () =>
     `insert({ kind: "block", block: "waterfall", parent: slide, box: { x: 100, y: 200, w: 1720, h: 600 }, steps: ${JSON.stringify(waterfall(300).props.steps)} })`,
@@ -185,7 +187,8 @@ const worst: Readonly<Record<string, ((at: Swept) => string) | typeof own>> = {
         }))
       }
     }) }).areas`,
-  fonts: () => `fonts({ query: ${JSON.stringify(longWords)}, count: 24 })`,
+  fonts: () => `fonts({ query: ${stackedMarks}, count: 24 })`,
+  looks: () => `looks({ query: ${stackedMarks}, count: 24 })`,
   palettes: () => `palettes({ query: ${JSON.stringify(longWords)}, count: 24 })`,
   find: own,
   icons: own,
