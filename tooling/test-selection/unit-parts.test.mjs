@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url"
 import { stepsOf } from "../check/check.mjs"
 import { checkSteps, everyChange } from "../check/check-steps.mjs"
 import { weightedShares } from "../timings/spec-seconds.mjs"
+import { sourcePartLimit } from "./check-jobs.mjs"
 import { readUnitSeconds, unitTestFiles, unitTestsIn } from "./unit-test-files.mjs"
 import { same } from "../shared/same.mjs"
 
@@ -19,8 +20,9 @@ const partFiles = (changes, current, total) => {
   return step === undefined ? [] : step[2].slice(2)
 }
 
+const partCounts = Array.from({ length: sourcePartLimit - 2 }, (_, at) => at + 3)
 const coverage = (changes, reached) =>
-  [3, 4, 5, 6, 7, 8, 9].map((total) => {
+  partCounts.map((total) => {
     const parts = Array.from({ length: total }, (_, at) => partFiles(changes, at + 1, total))
     const all = parts.flat()
     return {
@@ -30,10 +32,10 @@ const coverage = (changes, reached) =>
       flags: parts.some((files) => files.some((file) => file.startsWith("-"))),
     }
   })
-const expected = [3, 4, 5, 6, 7, 8, 9].map((total) => ({ total, once: true, every: true, flags: false }))
+const expected = partCounts.map((total) => ({ total, once: true, every: true, flags: false }))
 
 same(
-  "every part runs its own unit test files by name and no Vitest shard, and the parts together run each file exactly once, for 3 to 9 parts",
+  "every part runs its own unit test files by name and no Vitest shard, and the parts together run each file exactly once, for 3 to 16 parts",
   coverage(everyChange, inventory),
   expected,
 )
@@ -50,12 +52,12 @@ same(
 )
 same(
   "the parts are filled by recorded seconds, longest first, so each part's estimate is within 15% of the mean",
-  [3, 4, 5, 6, 7, 8, 9].map((total) => {
+  partCounts.map((total) => {
     const { loads } = weightedShares({ keys: inventory, seconds, total })
     const mean = loads.reduce((sum, load) => sum + load, 0) / total
     return Math.max(...loads) <= mean * 1.15
   }),
-  [true, true, true, true, true, true, true],
+  partCounts.map(() => true),
 )
 same(
   "a file with no recorded time weighs the median of the recorded ones",
