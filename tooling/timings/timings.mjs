@@ -223,7 +223,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const folded = foldTimings(root)
     if (folded.length === 0)
       console.log(
-        `Nothing measured yet. Unit seconds come from the newest passing ci run on main, and a whole passing local run of pnpm test:browser or pnpm test:journeys measures into ${recordFiles
+        `Nothing measured yet. Unit seconds come from the newest passing merge queue run, and a whole passing local run of pnpm test:browser or pnpm test:journeys measures into ${recordFiles
           .filter((record) => record !== unitSecondsFile)
           .map(measuredName)
           .join(", ")}.`,

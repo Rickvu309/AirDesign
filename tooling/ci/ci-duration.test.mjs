@@ -9,7 +9,11 @@ const same = (name, actual, expected) => assert.deepEqual(actual, expected, name
 const workflow = parse(fs.readFileSync(new URL("../../.github/workflows/ci.yml", import.meta.url), "utf8"))
 const ciSteps = workflow.jobs.ci.steps
 const timing = ciSteps.find((step) => step.name === "ci-duration")
-same("the ci job times the push run on main", timing?.if, "github.event_name == 'push'")
+same(
+  "the ci job times the merge queue's run and a push run that tested the commit itself",
+  timing?.if,
+  "github.event_name == 'merge_group' || github.event_name == 'push' && needs.changes.outputs.check != '[]'",
+)
 same("ci-duration is timed after ci passed", ciSteps.indexOf(timing) > 0, true)
 same("a slow or unread ci-duration warns and never fails ci", timing["continue-on-error"], true)
 
