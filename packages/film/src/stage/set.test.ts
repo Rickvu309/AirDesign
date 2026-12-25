@@ -23,7 +23,7 @@ const land: Cast = {
   shade: new MeshDepthMaterial(),
   flesh: null,
   card: null,
-  meshes: [mesh, mesh, mesh, mesh],
+  meshes: [mesh, mesh, mesh, mesh, mesh],
   sheet: true,
   world: new Box3(new Vector3(-1, 0, -0.75), new Vector3(1, 0.7, 0.75)),
   fit: 1,

@@ -1,5 +1,7 @@
 import {
+  AlwaysDepth,
   CanvasTexture,
+  LessEqualDepth,
   Mesh,
   MeshBasicMaterial,
   type PerspectiveCamera,
@@ -8,17 +10,21 @@ import {
   Vector3,
 } from "three"
 import type { Shot } from "../film.js"
+import type { Eye } from "../pose/eye.js"
 import { clamp, mix, radians } from "../pose/numbers.js"
 import { wordFace } from "../pose/word-points.js"
 
 const paper = { width: 2400, height: 900, base: 640 }
 const letters = 520
+const tail = 0.2
+const lowest = 0.94
+const tallest = 0.8
 const rises = { beats: 0.9, stagger: 0.42 }
 
 export type Sign = {
   readonly mesh: Mesh
   readonly write: (shot: Shot, beat: number) => void
-  readonly hang: (shot: Shot, camera: PerspectiveCamera, focus: number, step: number, ratio: number) => void
+  readonly hang: (shot: Shot, camera: PerspectiveCamera, eye: Eye, ratio: number) => void
 }
 
 export function signOf(): Sign {
@@ -33,6 +39,8 @@ export function signOf(): Sign {
   const up = new Vector3()
   let written = ""
   let filled = 1
+  let under = 0
+  let high = 1
   return {
     mesh,
     write({ word: { text, ink, place } }, beat) {
@@ -48,6 +56,8 @@ export function signOf(): Sign {
       const wide = pen.measureText(text).width
       const fit = Math.min(1, (paper.width - 40) / wide)
       filled = (wide * fit) / paper.width
+      high = (letters * fit) / paper.width
+      under = (paper.base - paper.height / 2 + letters * tail * fit) / paper.width
       pen.save()
       pen.translate(paper.width / 2, paper.base)
       pen.scale(fit, fit)
@@ -66,14 +76,17 @@ export function signOf(): Sign {
       pen.restore()
       texture.needsUpdate = true
     },
-    hang({ word: { place, size }, camera: { from, to }, actors: [lead] }, camera, focus, step, ratio) {
+    hang({ word: { place, size }, camera: { from, to }, actors: [lead] }, camera, eye, ratio) {
       if (!mesh.visible) return
       const half = Math.tan((camera.fov * radians) / 2)
       const viewAt = (far: number) => (2 * half * ratio * far * size) / filled
-      const near = Math.min(from.far, to.far) * step
+      const near = Math.min(from.far, to.far) * eye.step
       const az = ((from.az + to.az) / 2) * radians
-      material.depthTest = place !== "front"
-      mesh.renderOrder = place === "front" ? 9 : 1
+      const front = place === "front"
+      material.depthFunc = front ? AlwaysDepth : LessEqualDepth
+      material.depthWrite = front
+      material.alphaTest = front ? 0.02 : 0
+      mesh.renderOrder = front ? 9 : 1
       if (place === "behind") {
         const back = 1.15 * lead.size
         const toward = mix(from.az, to.az, 0.72) * radians
@@ -90,13 +103,15 @@ export function signOf(): Sign {
         mesh.rotation.set(-Math.PI / 2, az, 0, "YXZ")
         mesh.position.set(Math.sin(az) * reach, 0.003, Math.cos(az) * reach)
       } else {
-        const far = focus * 0.5
-        mesh.scale.setScalar(viewAt(far))
+        const far = eye.focus
+        const wide = Math.min(viewAt(far), (2 * far * half * tallest) / high)
+        const down = Math.min(far * half * 0.62, far * half * lowest - wide * under)
+        mesh.scale.setScalar(wide)
         mesh.quaternion.copy(camera.quaternion)
         mesh.position
-          .copy(camera.position)
+          .copy(eye.at)
           .addScaledVector(camera.getWorldDirection(ahead), far)
-          .addScaledVector(up.setFromMatrixColumn(camera.matrixWorld, 1), -far * half * 0.62)
+          .addScaledVector(up.setFromMatrixColumn(camera.matrixWorld, 1), -down)
       }
     },
   }

@@ -37,10 +37,13 @@ const nobody: Actor = {
   at: 0,
 }
 
-function shotFrom(id: doom.NodeId, { beats, actors, camera, ground, floor, word, light, freeze }: doom.FilmShot): Shot {
+function shotFrom(
+  id: doom.NodeId,
+  { beats, actors, camera, ground, floor, word, light, freeze, set }: doom.FilmShot,
+): Shot {
   const [lead = nobody, ...others] = actors.map(actorOf)
-  const held = freeze === undefined ? {} : { freeze }
-  return { id, beats, actors: [lead, ...others], camera, ground, floor, word, light, ...held }
+  const extra = { ...(freeze === undefined ? {} : { freeze }), ...(set === undefined ? {} : { set }) }
+  return { id, beats, actors: [lead, ...others], camera, ground, floor, word, light, ...extra }
 }
 
 type KeptMaterial = ReturnType<typeof doom.materialsOf>[number]

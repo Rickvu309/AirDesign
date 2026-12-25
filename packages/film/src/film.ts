@@ -81,6 +81,7 @@ export type Shot = {
   readonly word: { readonly text: string; readonly place: Place; readonly size: number; readonly ink: string }
   readonly freeze?: number
   readonly light: { readonly az: number; readonly el: number; readonly hard: number }
+  readonly set?: { readonly name: string; readonly props: Readonly<Record<string, number | boolean | string>> }
   readonly skipped?: boolean
 }
 

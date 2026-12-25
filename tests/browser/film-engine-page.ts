@@ -17,6 +17,24 @@ const orange = async () => {
   return picture.convertToBlob()
 }
 
+const scene = async () => {
+  const picture = new OffscreenCanvas(256, 144)
+  const pen = picture.getContext("2d")!
+  pen.fillStyle = "rgb(0, 160, 160)"
+  pen.fillRect(0, 0, 256, 144)
+  pen.fillStyle = "rgb(200, 50, 40)"
+  pen.fillRect(98, 48, 60, 48)
+  return picture.convertToBlob()
+}
+
+const toy = async () => {
+  const picture = new OffscreenCanvas(256, 144)
+  const pen = picture.getContext("2d")!
+  pen.fillStyle = "rgb(200, 50, 40)"
+  pen.fillRect(98, 48, 60, 48)
+  return picture.convertToBlob()
+}
+
 const land = async () => {
   const depth = new OffscreenCanvas(64, 64)
   const pen = depth.getContext("2d")!
@@ -271,6 +289,31 @@ async function world(film: Film) {
   return { looks, failed }
 }
 
+async function leap(film: Film) {
+  const { opened, failed } = await open(film, { media: async (id) => (id === "toy" ? toy() : scene()) })
+  const size = { width: 128, height: 72 }
+  const [shot] = film.shots
+  const seen = []
+  for (const beat of [0.1, 5.8, 11.8]) {
+    const picture = (await opened.draw(shot, Math.round(beat * 12), size, 2))!
+    const read = new OffscreenCanvas(size.width, size.height).getContext("2d")!
+    read.drawImage(picture, 0, 0)
+    const { data } = read.getImageData(0, 0, size.width, size.height)
+    const share = (is: (red: number, green: number, blue: number) => boolean) => {
+      let count = 0
+      for (let at = 0; at < data.length; at += 4) if (is(data[at]!, data[at + 1]!, data[at + 2]!)) count++
+      return count / size.width / size.height
+    }
+    seen.push({
+      thing: share((red, green, blue) => red > 110 && green < 100 && blue < 100),
+      photo: share((red, green, blue) => blue > red + 60 && green > red + 60),
+      paper: share((red, green, blue) => Math.min(red, green, blue) > 215),
+    })
+  }
+  await opened.close()
+  return { seen, failed }
+}
+
 async function video(clip: Film, film: Film) {
   const first = await open(clip, { short: 180 })
   const recording = await first.opened.export()
@@ -290,5 +333,5 @@ async function video(clip: Film, film: Film) {
   return { looks, exported, failed }
 }
 
-export const filmTries = { flow, trouble, interrupted, frozen, printed, video, world }
+export const filmTries = { flow, trouble, interrupted, frozen, printed, video, world, leap }
 Object.assign(window, { filmTries })

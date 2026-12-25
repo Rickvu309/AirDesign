@@ -32,6 +32,8 @@ function toRim(edge: Field, x: number, y: number): readonly [number, number] {
 }
 
 const rimWidth = 6
+const finestStep = 2
+const thinnest = 0.1
 
 function colourAt(edge: Field, x: number, y: number): readonly [number, number] {
   const inside = Math.max(0, edge(x, y))
@@ -57,7 +59,7 @@ export function solidMesh(height: Float32Array, outline: Float32Array, step: num
         const [gridX, gridY] = [column * step, row * step]
         const inside = edge(gridX, gridY)
         if (inside <= -step * 1.5) continue
-        const whole = inside > step * 0.3
+        const whole = inside > (step === finestStep ? thinnest : step * 0.3)
         const [x, y] = whole ? [gridX, gridY] : toRim(edge, gridX, gridY)
         const high = whole ? height[Math.min(cells - 1, gridY) * cells + Math.min(cells - 1, gridX)]! : 0
         kept[row * wide + column] = places.length / 3
@@ -90,4 +92,42 @@ export function solidMesh(height: Float32Array, outline: Float32Array, step: num
     normals.setXYZ(at, -across / long, down / long, 0)
   }
   return mesh
+}
+
+function facing(mesh: BufferGeometry): number {
+  const places = mesh.getAttribute("position")
+  const index = mesh.getIndex()!
+  let area = 0
+  for (let at = 0; at < index.count; at += 3) {
+    const [a, b, c] = [index.getX(at), index.getX(at + 1), index.getX(at + 2)]
+    const [x, y] = [places.getX(a), places.getY(a)]
+    area += Math.max(0, (places.getX(b) - x) * (places.getY(c) - y) - (places.getX(c) - x) * (places.getY(b) - y))
+  }
+  return area
+}
+
+const meshSteps = [
+  { step: finestStep, finest: finestStep },
+  { step: 4, finest: 4 },
+  { step: 16, finest: 4 },
+  { step: 16, finest: 8 },
+  { step: 32, finest: 16 },
+]
+const kept = 0.96
+
+export function solidMeshes(height: Float32Array, outline: Float32Array): BufferGeometry[] {
+  const made = new Map<number, BufferGeometry>()
+  const meshAt = (step: number): BufferGeometry => {
+    const mesh = made.get(step) ?? solidMesh(height, outline, step)
+    made.set(step, mesh)
+    return mesh
+  }
+  const best = facing(meshAt(finestStep))
+  const steps = meshSteps.map(({ step, finest }) => {
+    let finer = step
+    while (finer > finest && facing(meshAt(finer)) < best * kept) finer /= 2
+    return finer
+  })
+  for (const [step, mesh] of made) if (!steps.includes(step)) mesh.dispose()
+  return steps.map(meshAt)
 }
