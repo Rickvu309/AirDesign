@@ -47,6 +47,8 @@ door:
         valueWriteKey,
         withDeckValue,
       ]
+    film.ts: [Film, filmWriteKey, fitsFilm, materialsOf, mediaInFilm, withFilmEntry]
+    film-shot.ts: [Shot, castsOf, shotBlock]
     hand-marks.ts: [blockMark, drawnFresh, handOf, handWriteKey, marksAfter]
     delta-map.ts: [deltaOver]
     doom-walk.ts:

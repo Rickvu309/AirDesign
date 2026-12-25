@@ -21,6 +21,7 @@ const changesInside: ByKind<boolean, "field"> = {
   mark: false,
   value: true,
   definition: true,
+  film: true,
   theme: true,
   whole: true,
 }
@@ -53,6 +54,7 @@ const detaches: ByKind<"never" | "moved" | "always" | "naming" | "unless-kept"> 
   mark: "never",
   value: "never",
   definition: "never",
+  film: "never",
   theme: "never",
   whole: "never",
 }

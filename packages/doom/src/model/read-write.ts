@@ -2,12 +2,13 @@ import { bytesOf, limits } from "./limits.js"
 import { embeddedPngLimits } from "./embedded-png.js"
 import { type NodeId, readNodeId, readRev } from "./ids.js"
 import { type NodeType, type PropName, type WriteKey, accepts, nodeTypes, props } from "./props.js"
-import { Reject, boolean, list, object, reject, rejected, words, literal } from "./read-kit.js"
+import { Reject, boolean, detailOf, list, object, reject, rejected, words, literal } from "./read-kit.js"
 import { type Refusal, isRefusal, refuse } from "./refusal.js"
 import type { Author, Edit, Doom, RunUndo, Write } from "./doom.js"
 import { readThemeKey, readThemeValue } from "./theme.js"
 import { readDefinitionEntry, readDefinitionWriteKey } from "./deck-definitions.js"
 import { readDeckValue, readValueWriteKey } from "./deck-values.js"
+import { readFilmEntry, readFilmWriteKey } from "./film.js"
 import { readHandMark, readHandWriteKey } from "./hand-marks.js"
 import { type ByKind, type Cell, cellOf, unclassified } from "./cell-kinds.js"
 
@@ -60,7 +61,11 @@ export function readWriteKey(raw: unknown): WriteKey | undefined {
   if (typeof raw !== "string") return undefined
   return Object.hasOwn(props, raw)
     ? (raw as PropName)
-    : (readThemeKey(raw) ?? readDefinitionWriteKey(raw) ?? readValueWriteKey(raw) ?? readHandWriteKey(raw))
+    : (readThemeKey(raw) ??
+        readDefinitionWriteKey(raw) ??
+        readValueWriteKey(raw) ??
+        readFilmWriteKey(raw) ??
+        readHandWriteKey(raw))
 }
 
 const holders: ByKind<PropName, "field" | "whole"> = {
@@ -71,6 +76,7 @@ const holders: ByKind<PropName, "field" | "whole"> = {
   mark: "hand",
   value: "values",
   definition: "definitions",
+  film: "film",
   theme: "theme",
 }
 
@@ -83,6 +89,8 @@ function cellReader(cell: Cell): ((raw: unknown) => unknown) | undefined {
       return (raw) => readDefinitionEntry(cell.entry, raw)
     case "value":
       return (raw) => readDeckValue(cell.name, raw)
+    case "film":
+      return (raw) => readFilmEntry(cell.entry, raw)
     case "mark":
       return readHandMark
     case "theme":
@@ -106,9 +114,11 @@ function readValue(key: WriteKey, cell: Cell, raw: unknown): unknown | Refusal {
     return reader(raw)
   } catch (thrown) {
     if (!(thrown instanceof Reject)) throw thrown
-    return { refused: thrown.kind }
+    return cell.kind === "film" ? detailOf(thrown) : { refused: thrown.kind }
   }
 }
+
+const shortField = (field: string | undefined) => (field === undefined ? {} : { field: field.slice(0, limits.name) })
 
 const readDroppedEdits = list((raw) => readNodeId(raw) ?? reject(), limits.elements)
 
@@ -123,6 +133,7 @@ export function readWriteIn(raw: unknown, lookup: Lookup): Write | Refusal {
     key === undefined ||
     key === "definitions" ||
     key === "values" ||
+    key === "film" ||
     key === "hand" ||
     !Object.hasOwn(found, "value")
   )
@@ -166,7 +177,7 @@ export function readWriteIn(raw: unknown, lookup: Lookup): Write | Refusal {
     return requiredSet.has(baseProp) ? refuse("shape", node, key) : { ...made, value: null }
   }
   const value = readValue(key, cell, found.value)
-  if (isRefusal(value)) return refuse(value.refused, node, key)
+  if (isRefusal(value)) return { ...value, ...shortField(value.field), node, prop: key }
   const room = key === "fills" ? limits.row + embeddedPngLimits.chars : limits.row
   const surelySmall =
     value === null ||

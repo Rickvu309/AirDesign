@@ -7,6 +7,7 @@ import { type Theme, themeValueAt, withThemeValue } from "./theme.js"
 import { type DeckDefinitions, withDefinition } from "./deck-definitions.js"
 import type { JsonObject } from "./read-kit.js"
 import { type DeckValues, withDeckValue } from "./deck-values.js"
+import { type Film, withFilmEntry } from "./film.js"
 import { type Hand, withHandMark } from "./hand-marks.js"
 import { type Cell, cellOf, unclassified } from "./cell-kinds.js"
 import { holderOf } from "./read-write.js"
@@ -54,6 +55,8 @@ export function cellValue(values: Values, key: WriteKey): unknown {
       return (values.definitions as DeckDefinitions | undefined)?.[cell.entry] ?? null
     case "value":
       return (values.values as DeckValues | undefined)?.[cell.name] ?? null
+    case "film":
+      return (values.film as Readonly<Record<string, unknown>> | undefined)?.[cell.entry] ?? null
     case "mark":
       return (values.hand as Hand | undefined)?.[cell.field] ?? null
     case "parent":
@@ -75,6 +78,8 @@ function withValue(values: Values, key: WriteKey, cell: Cell, value: unknown): V
       return { ...values, hand: withHandMark(values.hand as Hand | undefined, cell.field, value as true | null) }
     case "value":
       return { ...values, values: withDeckValue(values.values as DeckValues | undefined, cell.name, value as never) }
+    case "film":
+      return { ...values, film: withFilmEntry(values.film as Film | undefined, cell.entry, value) }
     case "theme":
       return { ...values, theme: withThemeValue(values.theme as Theme, cell.key, value) }
     case "definition":

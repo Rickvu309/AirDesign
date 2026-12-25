@@ -264,6 +264,14 @@ it("leaves the deck's own values out, since every layer already holds the value 
   expect(JSON.stringify(doom.foldToJson(shown))).not.toContain('"values"')
 })
 
+it("leaves out what a film holds, whose names and files only its editors read", () => {
+  const start = { ...startEdit({ product: "motion" }), rev: doom.rev(1) }
+  const film = doom.applyEdit(doom.emptyDoom, start)
+  if (doom.isRefusal(film)) throw new Error(JSON.stringify(film))
+  const source = landed(film, [{ node: startIds.deck, prop: "film.music" as never, value: "secret-client" }])
+  expect(JSON.stringify(doom.foldToJson(presentFold(source)!))).not.toContain("secret-client")
+})
+
 it("leaves out the marks of fields set by hand, which paint nothing and only an editor reads", () => {
   const block = doom.nodeId("b:1")
   const source = landed(deck(), [

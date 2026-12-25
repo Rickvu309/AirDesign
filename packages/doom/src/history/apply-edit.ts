@@ -4,7 +4,7 @@ import { type NodeType, type PropName, holds, props } from "../model/index.js"
 import { readWriteIn } from "../model/index.js"
 import { type Refusal, isRefusal, refuse } from "../model/index.js"
 import type { Landed, Node, Run, Doom, Write } from "../model/index.js"
-import { carryDeck, deckNode, onDeck, parentOf, propOf, siblingOrder, slideOf } from "../model/index.js"
+import { carryDeck, deckNode, onDeck, parentOf, propOf, siblingOrder } from "../model/index.js"
 import { type Counts, carryCounts, countDelta, countsOf, hasDeck, noChange } from "./edit-counts.js"
 import { parentLanding } from "../model/index.js"
 import type { End } from "../model/index.js"
@@ -14,8 +14,9 @@ import { deltaOver } from "../model/index.js"
 import { insertedBlock } from "./inserted-roots.js"
 import { dropUnshownCreated } from "./unshown-created.js"
 import { definitionWriteRefusal, definitionsRefusal, settledDefinitions } from "./definition-rules.js"
-import { type DeckDefinitions, withDefinition } from "../model/index.js"
+import { type DeckDefinitions, withDefinition, withFilmEntry } from "../model/index.js"
 import { cellOf, holderOf, marksAfter, unclassified } from "../model/index.js"
+import { filmRefusal } from "./film-rules.js"
 import { valuesAfter } from "./value-rules.js"
 import { nestedPastLimit, overLimit, textPastLimit } from "./edit-limits.js"
 import { guardRun } from "./run-guard.js"
@@ -23,6 +24,7 @@ import { boundInFold } from "./bound-in-fold.js"
 import { holdsAlready } from "./holds-already.js"
 import { movedUnderRunUndo } from "./run-undo-fence.js"
 import { relinkedOver } from "./link-back.js"
+import { changedSlides, lastSlide } from "./run-slides.js"
 import { forgetKept, heldUnder, holdsAny, underDropped } from "./held-under.js"
 
 type Parent = { readonly id: NodeId; readonly at: string }
@@ -156,28 +158,6 @@ function place(work: Working, node: Node, value: Parent | null, at: Rev): void {
   work.regrouped = true
 }
 
-function lastSlide(work: Working, doom: Doom, landed: Landed): NodeId | undefined {
-  const now = { ...doom, nodes: work.nodes }
-  for (const each of [...landed.writes].reverse()) {
-    const slide = slideOf(now, each.node)
-    if (slide !== undefined) return slide
-  }
-  return undefined
-}
-
-function changedSlides(work: Working, before: Doom, previous: readonly NodeId[] = []) {
-  if (work.ownRevs.size === 0) return previous
-  const after = { ...before, nodes: work.nodes, children: work.children }
-  const slides = new Set(previous)
-  for (const node of work.ownRevs) {
-    const source = slideOf(before, node)
-    const destination = slideOf(after, node)
-    if (source !== undefined) slides.add(source)
-    if (destination !== undefined) slides.add(destination)
-  }
-  return [...slides]
-}
-
 function write(
   work: Working,
   doom: Doom,
@@ -238,6 +218,13 @@ function write(
       const values = valuesAfter(node, cell.name, value, id)
       if (isRefusal(values)) return values
       setProp(work, node, "values", values, landed.rev)
+      stampOne(work, id, key, landed.rev)
+      return undefined
+    }
+    case "film": {
+      if (node.type !== "deck") return refuse("shape", id, key)
+      const film = withFilmEntry(propOf(node, "film"), cell.entry, value)
+      setProp(work, node, "film", film ?? null, landed.rev)
       stampOne(work, id, key, landed.rev)
       return undefined
     }
@@ -463,6 +450,11 @@ export function landEdit(doom: Doom, landed: Landed, known: Known): Landing | Re
     const refused = settleDefinitions(work, doom, landed)
     if (refused !== undefined) return refused
   }
+  const unfit =
+    known.scratch === true
+      ? undefined
+      : filmRefusal({ ...doom, nodes: work.nodes, children: work.children }, landed.writes)
+  if (unfit !== undefined) return unfit
   const landedDoom: Doom = {
     nodes: work.nodes,
     revs: work.revs,

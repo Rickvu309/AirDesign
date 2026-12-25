@@ -241,7 +241,8 @@ export async function editDoom(
 ) {
   if (!proves(by, parsed.edit)) return editRefusal({ refused: "shape" })
   const { email } = by
-  const { seeds, regrouped, removed: nulled, relinked } = seedsOf(parsed.edit)
+  const { seeds: written, regrouped, removed: nulled, relinked } = seedsOf(parsed.edit)
+  let seeds = written
   let removed = nulled
   let back: string[] = relinked
   const once = typeof parsed.edit.once === "string" ? parsed.edit.once : ""
@@ -279,9 +280,13 @@ export async function editDoom(
     const unreadBack = [...doom.returningRoots(part.nodes, landing.doom.nodes, landed.writes)].filter(
       (root) => !back.includes(root),
     )
-    if (unread.length > 0 || unreadBack.length > 0) {
+    const shots = [...doom.shownShots(landing.doom, landed.writes).values()]
+    const moved = landed.writes.flatMap(({ node, prop, value }) => (prop === "parent" && value !== null ? [node] : []))
+    const shown = shots.length === 0 ? [] : [...shots, ...moved].filter((node) => !back.includes(node))
+    if (unread.length > 0 || unreadBack.length > 0 || shown.length > 0) {
+      seeds = [...seeds, ...shown]
       removed = [...removed, ...unread]
-      back = [...back, ...unreadBack]
+      back = [...back, ...unreadBack, ...shown]
       continue
     }
     const next = landing.doom

@@ -22,6 +22,7 @@ const changesInside: doom.ByKind<boolean, "field"> = {
   mark: false,
   value: true,
   definition: true,
+  film: true,
   theme: true,
   whole: true,
 }

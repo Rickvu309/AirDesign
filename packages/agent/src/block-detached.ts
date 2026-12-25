@@ -16,6 +16,7 @@ const unlinksBy: doom.ByKind<boolean, "field" | "parent"> = {
   mark: false,
   value: false,
   definition: false,
+  film: false,
   theme: false,
   whole: false,
 }

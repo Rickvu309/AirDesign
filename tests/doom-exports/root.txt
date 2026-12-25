@@ -183,6 +183,7 @@ embeddedPngLimits
 emptyDoom
 expand
 familyOf
+filmMedia
 firstPiece
 fitShift
 fitsDeckValues
@@ -338,6 +339,7 @@ shapeGeometry
 shapeNames
 shapeProblems
 shownRaster
+shownShots
 siblingOrder
 simplifyPath
 siteSpot

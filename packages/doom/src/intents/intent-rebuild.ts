@@ -7,12 +7,12 @@ import type { Doom, Node } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import { grownPiece } from "./intent-copy.js"
 import { type Place, olderPlaces, placesIn, sameKind } from "./rebuild-places.js"
-import { standsForAnother } from "./rebuild-keys.js"
+import { standsForAnother, writtenAsCell } from "./rebuild-keys.js"
 import { type Draft, living, put, stop } from "./intent-draft.js"
 import type { Intent } from "./intent-read.js"
 import { labelRenamed, renamedBy } from "../history/index.js"
 import { cellOf, drawnFresh, handOf, handWriteKey, keptByHand } from "../model/index.js"
-import type { Bound, ByKind, Cell, FieldProp, PropName, Props } from "../model/index.js"
+import type { Bound, FieldProp, PropName, Props } from "../model/index.js"
 import type { Text } from "../model/index.js"
 import { samePaints } from "./same-paints.js"
 
@@ -235,21 +235,6 @@ function mergedField(prop: FieldProp, pair: Pair, root: boolean, merge: Merge, w
   if (now === undefined || drawn === undefined) return now ?? drawn
   return heldText(pair.marks, now as Text, drawn as Text)
 }
-
-const writtenWhole: ByKind<boolean, "field"> = {
-  link: true,
-  binding: true,
-  type: false,
-  parent: false,
-  mark: false,
-  value: false,
-  definition: false,
-  theme: false,
-  whole: false,
-}
-
-const writtenAsCell = (cell: Cell): boolean =>
-  cell.kind === "field" ? keptByHand(cell.prop, false) : writtenWhole[cell.kind]
 
 function keptMarks(pair: Omit<Pair, "marks">, older: Merge["older"]): Hand {
   const marks = handOf(pair.current)

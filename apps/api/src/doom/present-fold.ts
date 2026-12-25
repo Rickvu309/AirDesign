@@ -10,6 +10,7 @@ type Unpainted = {
   origin?: unknown
   definitions?: unknown
   values?: unknown
+  film?: unknown
   bound?: unknown
   name?: unknown
   hand?: unknown
@@ -58,6 +59,7 @@ function painted(source: doom.Doom, node: doom.Node, named: (name: unknown) => u
     origin,
     definitions: _definitions,
     values: _values,
+    film: _film,
     hand: _hand,
     locked: _locked,
     nameFollows: _nameFollows,

@@ -1,9 +1,9 @@
 const doomSource = "@airdesign/doom"
 const message =
-  'Classify the key with cellOf from @airdesign/doom and switch on cell.kind: a raw "hand.", "values.", "definitions." or "theme." test on a write or cell key forgets the other kinds of stored cell.'
+  'Classify the key with cellOf from @airdesign/doom and switch on cell.kind: a raw "hand.", "values.", "definitions.", "film." or "theme." test on a write or cell key forgets the other kinds of stored cell.'
 const lintedFile = /^(apps|packages|tests)\//
 const exempt = new Set(["packages/doom/src/model/cell-kinds.ts", "packages/doom/src/tests/cell-kinds.test.ts"])
-const kinds = { hand: "mark", values: "value", definitions: "definition", theme: "theme" }
+const kinds = { hand: "mark", values: "value", definitions: "definition", film: "film", theme: "theme" }
 const families = Object.keys(kinds)
 const switchMessage =
   "End a switch over cell kinds with `default: return unclassified(cell)`, so a kind it does not name fails to build instead of taking the default."
