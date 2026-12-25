@@ -15,14 +15,6 @@ async function drawn(bytes: Uint8Array, w: number, h: number): Promise<Uint8Arra
   return new Uint8Array(await image.png().toBuffer())
 }
 
-export async function pngBytes({ width, height, rgba }: Decoded): Promise<Uint8Array> {
-  return new Uint8Array(
-    await sharp(rgba, { raw: { width, height, channels: 4 } })
-      .png()
-      .toBuffer(),
-  )
-}
-
 async function assetPicture(bytes: Uint8Array | undefined): Promise<Picture | null> {
   const type = bytes === undefined ? null : mediaTypeOf(bytes)
   if (bytes === undefined || type === null) return null
@@ -69,4 +61,12 @@ export async function pptxOf(
   })
   if (unread) throw new Error("asset")
   return file
+}
+
+export async function pngBytes({ width, height, rgba }: Decoded): Promise<Uint8Array> {
+  return new Uint8Array(
+    await sharp(rgba, { raw: { width, height, channels: 4 } })
+      .png()
+      .toBuffer(),
+  )
 }
