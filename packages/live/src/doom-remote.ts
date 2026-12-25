@@ -15,6 +15,7 @@ import {
   type TabSelection,
 } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
+import { answerLimit } from "./answer-limit.js"
 import { staleBuild } from "./stale-build.js"
 
 export type FileStart = { readonly product: doom.Product; readonly format?: FileFormat }
@@ -58,7 +59,7 @@ export class FailedAnswer extends TypeError {
   }
 }
 
-export async function post(path: string, body: unknown, signal?: AbortSignal): Promise<unknown> {
+export async function post(path: string, body: unknown, signal?: AbortSignal, heard?: () => void): Promise<unknown> {
   const response = await fetch(path, {
     method: "POST",
     credentials: "same-origin",
@@ -70,17 +71,20 @@ export async function post(path: string, body: unknown, signal?: AbortSignal): P
   if (response.status === 401) return { ok: false, refusal: "session" }
   if (response.status >= 500)
     throw new FailedAnswer(`AirDesign did not answer: ${String(response.status)}`, response.status)
+  heard?.()
   const answer: unknown = await response.json().catch(() => undefined)
   if (answer !== undefined) return answer
   throw new FailedAnswer(`AirDesign's answer was unreadable: ${String(response.status)}`, response.status)
 }
 
 export function httpDoomRemote(): DoomRemote {
+  const edit = answerLimit(post, doomRoutes.edit.path)
+  const since = answerLimit(post, doomRoutes.since.path)
   return {
     create: async (body) => doomRoutes.create.result(await post(doomRoutes.create.path, body)),
     open: async (body) => doomRoutes.open.result(await post(doomRoutes.open.path, body)),
-    edit: async (body) => doomRoutes.edit.result(await post(doomRoutes.edit.path, body)),
-    since: async (body, signal) => doomRoutes.since.result(await post(doomRoutes.since.path, body, signal)),
+    edit: async (body) => doomRoutes.edit.result(await edit(body)),
+    since: async (body, signal) => doomRoutes.since.result(await since(body, signal)),
     screenshots: async (body) => doomRoutes.screenshots.result(await post(doomRoutes.screenshots.path, body)),
     run: async (body) => doomRoutes.run.result(await post(doomRoutes.run.path, body)),
     runs: async (body) => doomRoutes.runs.result(await post(doomRoutes.runs.path, body)),

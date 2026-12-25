@@ -70,7 +70,7 @@ A guarded edit lands only right after the fold revision it read, and a retried `
 
 ## follow-retry
 
-An edit the tab keeps is sent again by the follow loop after a refused or lost read and a lost send, with nothing more from the person and no other tab's edit. Leaves out a refusal that halts sending, a cursor refusal's resync and a fold the tab cannot apply.
+An edit the tab keeps is sent again by the follow loop after a refused or lost read, a lost send and a connection that dies with no word, whether or not the server took the edit first, with nothing more from the person and no other tab's edit. A read on a dead connection ends too. Leaves out a refusal that halts sending, a cursor refusal's resync and a fold the tab cannot apply.
 
 ## newer-reload
 

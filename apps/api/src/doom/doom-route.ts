@@ -42,6 +42,7 @@ type DoomVisit = {
     readonly originals?: OriginalStore | undefined
     readonly accountLimits?: AccountLimits
     readonly trimHistory?: boolean | undefined
+    readonly editorHold?: number | undefined
   }
   readonly req: IncomingMessage
   readonly res: ServerResponse
@@ -149,6 +150,8 @@ async function keptScreenshots(
 
 const viewHold = 25_000
 
+const editorHold = 75_000
+
 async function answerRead<R extends Read<{ readonly ok: boolean }>>(
   read: R,
   raw: unknown,
@@ -243,8 +246,9 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
       const parsed = await painting(visit.options, read, email)
       if (parsed.wait !== true) return sinceNow(visit.options, parsed, email)
       const gone = http.gone(visit.res)
+      const over = AbortSignal.timeout(visit.options.editorHold ?? editorHold)
       const caught = await visit.options.leaving.hold((left) =>
-        heldSince(visit.options, parsed, email, AbortSignal.any([gone, left]), gone),
+        heldSince(visit.options, parsed, email, AbortSignal.any([gone, left, over]), gone),
       )
       if (gone.aborted || visit.res.writableEnded || visit.res.destroyed) return undefined
       return caught ?? unheldSince(visit.options, parsed, email)

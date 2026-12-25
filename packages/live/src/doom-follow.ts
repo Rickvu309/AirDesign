@@ -1,5 +1,6 @@
 import { screenshotsWantedMilliseconds, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
+import { quickMilliseconds } from "./answer-limit.js"
 import type { DoomView, Followed } from "./doom-deck-types.js"
 import type { DoomRemote } from "./doom-remote.js"
 
@@ -69,12 +70,18 @@ export function followDoom({
     let wait = false
     let retry = retryMilliseconds
     let back = new AbortController()
-    const online = () => {
+    const askNow = (request: AbortController | undefined) => {
       wait = false
       back.abort()
-      held?.abort(askAgain)
+      request?.abort(askAgain)
+    }
+    const online = () => askNow(held)
+    let asked = now()
+    const seen = () => {
+      if (globalThis.document?.visibilityState === "visible" && now() - asked > quickMilliseconds) askNow(waiting)
     }
     globalThis.addEventListener?.("online", online, { signal })
+    globalThis.addEventListener?.("visibilitychange", seen, { signal })
     const backoff = async () => {
       wait = false
       const woken = back.signal
@@ -90,6 +97,7 @@ export function followDoom({
       held = request
       const waits = wait && !chose
       chose = false
+      asked = now()
       waiting = waits ? request : undefined
       try {
         const answer = await remote.since(

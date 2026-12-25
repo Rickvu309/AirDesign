@@ -53,6 +53,7 @@ export type ApiOptions = {
   readonly screenshots?: DeckScreenshots
   readonly screenshotWait?: number
   readonly viewHold?: number
+  readonly editorHold?: number
   readonly aira?: AiraSettings
   readonly closing?: Closing
   readonly leaving?: Leaving
