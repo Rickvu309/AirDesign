@@ -33,9 +33,9 @@ export type Scene = { readonly sketch: CubeSketch; readonly placed: Placed }
 export type Swarm = { readonly scene: Scene; motes: Mote[]; clock: number; lasts: number; loose: number }
 
 export const pace = {
-  build: { spread: 0.95, lasts: 0.85 },
-  fly: { spread: 0.6, lasts: 1.05 },
-  drop: { spread: 0.22, lasts: 0.6 },
+  build: { spread: 0.75, lasts: 0.7 },
+  fly: { spread: 0.45, lasts: 0.85 },
+  drop: { spread: 0.18, lasts: 0.5 },
   mend: { spread: 0.35, lasts: 0.75 },
   loose: 1.15,
 } as const
@@ -86,7 +86,7 @@ export function resting(scene: Scene): Swarm {
 
 export function building(scene: Scene): Swarm {
   const swarm = resting(scene)
-  const [wide, tall] = [0, 1].map((side) => Math.max(1, ...swarm.motes.map(({ home }) => home.at[side as 0 | 1])))
+  const [tall, wide] = [0, 1].map((side) => Math.max(1, ...swarm.motes.map(({ home }) => home.at[side as 0 | 1])))
   const reach = scene.sketch.view.away / 3
   for (const [seed, mote] of swarm.motes.entries()) {
     const [x, y, z] = mote.home.at

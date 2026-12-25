@@ -82,7 +82,6 @@ export default async function drive(kit) {
   await page.mouse.move(x, y)
   await page.mouse.down()
   await page.mouse.move(x + 120, y, { steps: 6 })
-  await did(page, "swung")
   await capture("cubes-turned")
   await page.mouse.up()
   await rested(page)

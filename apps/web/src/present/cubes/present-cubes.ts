@@ -2,7 +2,6 @@ import * as doom from "@airdesign/doom"
 import { loadBlocks } from "@airdesign/taste/browser"
 import { type RefObject, useEffect, useLayoutEffect, useRef } from "react"
 import { arrowOf, gestureFor } from "@/lib/gestures"
-import { wayTo } from "@/present/cubes/cube-camera"
 import { faded } from "@/present/cubes/cube-fade"
 import { type ShownSlide, cubeFrame, cubeMark, sceneOf } from "@/present/cubes/cube-frame"
 import type { CubeShow } from "@/present/cubes/cube-show"
@@ -69,11 +68,10 @@ export function usePresentCubes(
     const slide = latest.current?.(at)
     const frame = slide === undefined ? undefined : cubeFrame(slide)
     const edited = arrived.current === at
-    const way = wayTo(arrived.current ?? at, at)
     arrived.current = at
     const still = () => edited || stillPreferred()
     if (root === null || slide === undefined || frame === undefined) {
-      show.current?.arrive(null, slide === undefined || still(), way)
+      show.current?.arrive(null, slide === undefined || still())
       const next = slide === undefined ? undefined : latest.current?.(at + 1)
       if (next !== undefined && cubeFrame(next) !== undefined) void load()
       return
@@ -82,7 +80,7 @@ export function usePresentCubes(
     let stop = () => {}
     const start = (layer: HTMLElement) => {
       const arrival = () => ({ scene: sceneOf(slide, frame, layer), frame, layer })
-      if (show.current !== null) return show.current.arrive(arrival(), still(), way)
+      if (show.current !== null) return show.current.arrive(arrival(), still())
       let late = false
       const reveal = still() ? () => {} : faded(layer, [...frame.drawn, ...frame.said], 0, 0)
       const waiting = window.setTimeout(() => {
@@ -94,7 +92,7 @@ export function usePresentCubes(
         reveal()
       }
       void load().then((made) => {
-        if (open) made?.arrive(arrival(), late || still(), way)
+        if (open) made?.arrive(arrival(), late || still())
         stop()
       })
     }
