@@ -9,6 +9,7 @@ import { exportDeck } from "./export-deck.js"
 import { find } from "./find.js"
 import { findings } from "./findings.js"
 import { floorPlan } from "./floor-plan.js"
+import { fonts } from "./fonts.js"
 import { get } from "./get.js"
 import { group } from "./group.js"
 import { handleFeedback } from "./handle-feedback.js"
@@ -17,6 +18,7 @@ import { importModel } from "./import-model.js"
 import { insert } from "./insert.js"
 import { makeTemplate } from "./make-template.js"
 import { move } from "./move.js"
+import { palettes } from "./palettes.js"
 import { people } from "./people.js"
 import { photo } from "./photo.js"
 import { photos } from "./photos.js"
@@ -50,6 +52,7 @@ export const operations = {
   find,
   findings,
   floorPlan,
+  fonts,
   get,
   group,
   handleFeedback,
@@ -58,6 +61,7 @@ export const operations = {
   insert,
   makeTemplate,
   move,
+  palettes,
   people,
   photo,
   photos,
