@@ -1,6 +1,7 @@
 import { callTool, type Session } from "@airdesign/agent"
 import * as doom from "@airdesign/doom"
 import { loadFontLayout } from "@airdesign/fonts"
+import { keptDrawing } from "@airdesign/taste"
 import { beforeAll, describe, expect, it } from "vitest"
 
 import { corpusDeck, corpusHost, prelude } from "./testing/findings-corpus.js"
@@ -52,13 +53,6 @@ const figure = get().layers.split("\\n").find((line) => line.includes("block="))
 update({ target: figure, props: { camera: { azimuth: ${String(azimuth)}, elevation: 20 } } })
 `
 
-const cup = (azimuth: number) => `
-insert({ kind: "block", block: "figure", parent: get().slides[0], box: { x: 1280, y: 200, w: 600, h: 600 },
-  parts: [{ name: "Cup", material: "Enamel", shape: { kind: "lathe", profile: [[0, 0], [20, 0], [24, 30], [0, 30]], segments: 24 } }],
-  camera: { azimuth: ${String(azimuth)}, elevation: 25 },
-  studio: { materials: [{ name: "Enamel", finish: "enamel" }] } })
-`
-
 const figureId = `get().layers.split("\\n").find((line) => line.includes("block=figure")).trim().split(" ")[0]`
 
 type Answer = { readonly ok: boolean; readonly note?: string; readonly deck?: string }
@@ -91,10 +85,7 @@ async function coldEye(azimuth: number, marked = "") {
     deck,
   )
   expect(made, made.note).toMatchObject({ ok: true })
-  for (const turn of [1, 2, 3, 4]) {
-    const evicted = await run(`${cup(azimuth + turn)}`, deck)
-    expect(evicted, evicted.note).toMatchObject({ ok: true })
-  }
+  keptDrawing({ block: "figure", props: {} }, { kind: "print", key: "full", asset: "x".repeat(40_000_000) })
   return { run, deck: deck!, saved }
 }
 

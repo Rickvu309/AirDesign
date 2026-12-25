@@ -1,6 +1,6 @@
 import { budgeted, printsAwayNow, printsOf } from "@airdesign/agent"
 import * as doom from "@airdesign/doom"
-import { block, newDeckTheme } from "@airdesign/taste"
+import { block, keptDrawing, newDeckTheme } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
 import { rebuildLimits, rebuildMs, rebuiltBlockSteps } from "./template-blocks.js"
@@ -168,6 +168,7 @@ describe("rebuilding blocks for a template", () => {
       const tree = await drawn(155)
       for (const turn of [1, 2, 3, 4]) await drawn(155 + turn)
       const saved = doom.doomFromTree({ theme: newDeckTheme, size, slides: [{ children: [tree] }] }).doom
+      keptDrawing({ block: "figure", props: {} }, { kind: "print", key: "full", asset: "x".repeat(40_000_000) })
       const steps = rebuiltBlockSteps(saved, half, printsOf("template"))
       let longest = 0
       let step = steps.next()

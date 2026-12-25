@@ -1,7 +1,13 @@
 import { type Doom, type Node, descendantsOf, propOf } from "@airdesign/doom"
 
-import { BlockPropertyError, counts, fixedFacts, quote } from "./tree/index.js"
-import { type FigureProblem as Found, readStudio, studioRead } from "./families/figures/index.js"
+import { BlockPropertyError, counts, quote } from "./tree/index.js"
+import {
+  type FigureProblem as Found,
+  keptStudios,
+  readStudio,
+  studioKey,
+  studioRead,
+} from "./families/figures/index.js"
 
 type Said = { readonly code: Found["code"]; readonly says: string; readonly on?: string }
 type Size = { readonly w: number; readonly h: number }
@@ -10,10 +16,11 @@ type StudioView = Read["view"]
 type Hidden = StudioView["hidden"][number]
 
 const room = counts({ percent: 100, dot: 8, tenth: 10 })
-const kept = new Map<string, Read>()
+const facts = counts({ keptBytes: 4_194_304 })
+const kept = keptStudios<Read>(facts.keptBytes)
 
 function readOf(raw: Readonly<Record<string, unknown>>): Read | undefined {
-  const key = JSON.stringify(raw)
+  const key = studioKey(raw)
   const found = kept.get(key)
   if (found) return found
   try {
@@ -26,8 +33,7 @@ function readOf(raw: Readonly<Record<string, unknown>>): Read | undefined {
       : []
     const kinds = parts.map((part) => (typeof part.shape?.kind === "string" ? part.shape.kind : ""))
     const read = studioRead(shown, assembled, kinds)
-    if (kept.size >= fixedFacts.drawingsKeptPerBlock) kept.delete(kept.keys().next().value!)
-    kept.set(key, read)
+    if (shown.missing.length === 0) kept.keep(key, read)
     return read
   } catch (error) {
     if (error instanceof BlockPropertyError) return undefined

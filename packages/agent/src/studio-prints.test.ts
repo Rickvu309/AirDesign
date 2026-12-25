@@ -1,5 +1,5 @@
 import { testTheme } from "@airdesign/doom/testing"
-import { block } from "@airdesign/taste"
+import { block, keptDrawing } from "@airdesign/taste"
 import { expect, it } from "vitest"
 
 import { printsAway, studioPool } from "./studio-prints.js"
@@ -31,7 +31,10 @@ it(
     const painted = drawn(11)
     await Promise.all(Array.from({ length: studioPool.size }, (_, at) => printsAway(() => drawn(12 + at), "one")))
     const away = await printsAway(() => drawn(11), "one")
+    keptDrawing({ block: "figure", props: {} }, { kind: "print", key: "full", asset: "x".repeat(40_000_000) })
+    const again = await printsAway(() => drawn(11), "one")
     expect(JSON.stringify(away)).toBe(JSON.stringify(painted))
+    expect(JSON.stringify(again)).toBe(JSON.stringify(painted))
   },
 )
 

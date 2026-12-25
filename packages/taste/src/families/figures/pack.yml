@@ -9,7 +9,7 @@ dependencies:
 enforce_folder_privacy: true
 visible_to: []
 public: [index.ts]
-max_public_names: 32
+max_public_names: 36
 max_lines: 21460
 layout: ["*.ts", "LICENSE", "furniture.json"]
 door:
@@ -19,6 +19,7 @@ door:
     facts.ts: [figureCaps]
     figure-sizes.ts: [markSizes]
     scene.ts: [Scene, readScene]
+    kept-studios.ts: [keptStudios, studioKey]
     studio-scene.ts: [readStudio, Studio]
     studio-print.ts: [printFallbacks]
     studio-pin-point.ts: [pinPointNotes]
