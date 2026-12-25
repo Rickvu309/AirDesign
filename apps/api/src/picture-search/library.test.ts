@@ -85,6 +85,13 @@ describe("ISO Republic gives free stock photos without a key", () => {
     expect(photos.map(({ alt }) => alt)).toEqual(["Teamwork"])
   })
 
+  it("asks nothing when no word is left to look for", async () => {
+    const asked: Asked[] = []
+    for (const query of ["the", "???"])
+      expect(photosOf(await answering({ "": [post("Oak")] }, asked)({ ...ask, query }))).toEqual([])
+    expect(asked).toEqual([])
+  })
+
   it("answers a refusal when the library is busy or broken", async () => {
     const busy = libraryPhotos(fakeNet(() => ({ status: 429, body: {} })))
     expect(await busy(ask)).toEqual({ ok: false, refusal: "limit" })

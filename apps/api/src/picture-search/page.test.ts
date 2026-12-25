@@ -39,6 +39,19 @@ describe("a web page's own pictures", () => {
     ])
   })
 
+  it("are found however the page writes its addresses, and by what the file is, not by letters inside its name", () => {
+    const found = (tags: string) => picturesOn(tags, base).map(({ url }) => url.replace("https://cafe.example.com", ""))
+    expect(found("<img src=/a.jpg alt=x><img src='/catalogo/iconic-chair.jpg'><img src='/img/logo-2x.png'>")).toEqual([
+      "/a.jpg",
+      "/catalogo/iconic-chair.jpg",
+    ])
+    expect(found('<img srcset="/s.jpg 400w,/l.jpg 1600w">')).toEqual(["/l.jpg"])
+    expect(found('<img srcset="data:image/gif;base64,R0 1w" data-srcset="/b.jpg 900w">')).toEqual(["/b.jpg"])
+    expect(found('<base href="/shop/"><img src="c.jpg?a=1&#038;b=2"><source src="film.mp4">')).toEqual([
+      "/shop/c.jpg?a=1&b=2",
+    ])
+  })
+
   it("answer the ones large enough to use, and say that nobody checked their rights", async () => {
     const found = await pagePictures(ask, undefined, open(), nets)
     if (!found.ok) throw new Error(found.refusal)

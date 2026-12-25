@@ -42,7 +42,7 @@ describe("photos({ page }) looks at the pictures of one web page", () => {
 
   it("says so when the page shows no usable picture", async () => {
     const answer = await run(`photos({ page: "${page}" }).note`, { ok: true, photos: [] })
-    expect(answer.fields["result"]).toContain("shows no picture 500 px or wider")
+    expect(answer.fields["result"]).toContain("is 500 px or wider")
   })
 
   it("asks the person before it reads an address they did not give", async () => {

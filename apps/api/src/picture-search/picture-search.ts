@@ -101,7 +101,7 @@ export function pictureSearch(sources: Sources, net: PinnedNet = previewNet): Pi
     )
     if (!found.ok) return found
     const photos = found.photos.slice(0, ask.count)
-    if (photos.length > 0) kept.set(key, { photos, old: AbortSignal.timeout(day) })
+    if (photos.length > 0 && found.missing !== true) kept.set(key, { photos, old: AbortSignal.timeout(day) })
     const [oldest] = kept.keys()
     if (kept.size > mostKept && oldest !== undefined) kept.delete(oldest)
     return { ok: true, from: name, photos }
@@ -110,7 +110,7 @@ export function pictureSearch(sources: Sources, net: PinnedNet = previewNet): Pi
     find: async (ask) => {
       if (ask.from !== undefined) return from(ask.from, ask)
       const [stock, world] = await Promise.all([from("stock", ask), from("world", ask)])
-      if (!stock.ok) return world
+      if (!stock.ok || (stock.photos.length === 0 && !world.ok)) return world
       if (!world.ok) return stock
       return { ok: true, photos: byTurns(stock.photos, world.photos).slice(0, ask.count) }
     },

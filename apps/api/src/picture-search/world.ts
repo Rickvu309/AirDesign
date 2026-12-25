@@ -17,6 +17,7 @@ import {
   searchNet,
   shaped,
   side,
+  unreleased,
   wordsOf,
 } from "./source.js"
 
@@ -27,6 +28,8 @@ const previewWidth = 500
 const leastWidth = 1200
 const asked = 40
 const atOnce = 3
+const mostWaiting = 12
+const tooMany = { ok: false, refusal: "limit" } as const
 const longestCredit = 240
 const longestMarkup = 4_000
 const rest = 60_000
@@ -42,11 +45,12 @@ const photographs = ["filetype:bitmap", `filew:>${String(leastWidth)}`]
 const drawings = ["filetype:drawing"]
 const givenAway = [
   ...photographs,
-  'incategory:"Images from Unsplash|Images from Pixabay|Images from Pxhere"',
+  'incategory:"Images from Unsplash|Images from Pixabay"',
   '-incategory:"Images from Unsplash (review needed)"',
 ]
 const old = /black[ -]and[ -]white|\bscans?\b|documents|manuscript|engraving|lithograph|\bHAER\b|\b1[89]\d\ds?\b/i
 const firstModern = 2005
+const wantsOld = /\b(?:1\d{3}|200[0-4])\b|histor|vintage|retro|archive|\b(?:old|war)\b/i
 const nameless = /^(?:$|(?:unknown|anonymous|unnamed|author unknown)\b)/i
 
 const hides = /\sstyle=["'][^"']*display:\s*none/i
@@ -197,8 +201,7 @@ function isOld(page: unknown): boolean {
 }
 
 const photosOf = (pages: readonly unknown[], ask: PictureAsk) =>
-  pages
-    .toSorted((left, right) => Number(isOld(left)) - Number(isOld(right)))
+  (wantsOld.test(ask.query) ? pages : pages.toSorted((left, right) => Number(isOld(left)) - Number(isOld(right))))
     .flatMap((page) => photoOf(page) ?? [])
     .filter((photo) => shaped(photo, ask))
 
@@ -206,11 +209,16 @@ function closest(found: PicturesFound, query: string): PicturesFound {
   if (!found.ok) return found
   const words = wordsOf(query)
   const said = ({ alt, page }: Found) => {
-    const text = `${alt} ${decodeURIComponent(page)}`.toLowerCase()
+    const text = `${alt} ${decodeURIComponent(page)}`.normalize("NFC").toLowerCase()
     return words.filter((word) => text.includes(word)).length
   }
   const near = found.photos.filter((photo) => said(photo) >= Math.max(1, words.length - 1))
-  return { ok: true, photos: near.toSorted((left, right) => said(right) - said(left)) }
+  const photos = near
+    .toSorted((left, right) => said(right) - said(left))
+    .map((photo) =>
+      photo.licence.includes(", but") ? photo : { ...photo, licence: `${photo.licence}, ${unreleased}` },
+    )
+  return { ok: true, photos }
 }
 
 export function commonsPictures(
@@ -218,11 +226,25 @@ export function commonsPictures(
   wait = pause,
 ): { readonly world: PictureSource; readonly drawing: PictureSource; readonly given: PictureSource } {
   let asking = 0
+  const waiting: (() => void)[] = []
   let resting: AbortSignal | undefined
   const refusedNow = (): PicturesFound => {
     resting = AbortSignal.timeout(rest)
-    return { ok: false, refusal: "limit" }
+    return tooMany
   }
+  const turn = (over: AbortSignal | undefined) =>
+    new Promise<boolean>((answered) => {
+      const next = () => {
+        over?.removeEventListener("abort", leave)
+        answered(true)
+      }
+      const leave = () => {
+        waiting.splice(waiting.indexOf(next), 1)
+        answered(false)
+      }
+      waiting.push(next)
+      over?.addEventListener("abort", leave, { once: true })
+    })
   const search = async (
     ask: PictureAsk,
     over: AbortSignal | undefined,
@@ -248,12 +270,15 @@ export function commonsPictures(
   const source =
     (rules: readonly (readonly string[])[], written = searchable): PictureSource =>
     async (ask, over) => {
-      if (asking >= atOnce || resting?.aborted === false) return { ok: false, refusal: "limit" }
-      asking += 1
+      if (waiting.length >= mostWaiting || over?.aborted === true || resting?.aborted === false) return tooMany
+      if (asking < atOnce) asking += 1
+      else if (!(await turn(over))) return tooMany
       try {
-        return await search(ask, over, rules, written)
+        return resting?.aborted === false ? tooMany : await search(ask, over, rules, written)
       } finally {
-        asking -= 1
+        const next = waiting.shift()
+        if (next === undefined) asking -= 1
+        else next()
       }
     }
   const anyWord = source([givenAway], (query) => {

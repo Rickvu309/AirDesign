@@ -12,6 +12,7 @@ import {
   searchNet,
   shaped,
   side,
+  unreleased,
   wordsOf,
 } from "./source.js"
 import { unmarked } from "./world.js"
@@ -58,7 +59,7 @@ function photoOf(raw: unknown, text: string): Found | undefined {
     height: image.height,
     alt: title,
     credit: "Photo from ISO Republic",
-    licence: "CC0, but the people and brands in it have not agreed to an ad",
+    licence: `CC0, ${unreleased}`,
     page: page.href,
   }
 }
@@ -80,6 +81,7 @@ export const libraryPhotos =
       return { ok: true, photos: photos.filter((photo) => shaped(photo, ask)) }
     }
     const words = wordsOf(ask.query)
+    if (words.length === 0) return { ok: true, photos: [] }
     const first = await search(words.join(" "))
     if (!first.ok) return first
     const kept = new Map(first.photos.map((photo) => [photo.page, photo]))

@@ -5,9 +5,9 @@ description: "Run before searching for a picture with photos(): stock photos, re
 
 # Find a picture
 
-`photos({ query, from?, page?, style?, orientation?, count? })` finds pictures a person may publish, for business too, and shows them to you on one numbered sheet. Search in one call, look at the sheet, then place your choice in the next. `from` names where to look:
+`photos({ query, from?, page?, style?, orientation?, count? })` finds free pictures a person may publish, for business too, and shows them to you on one numbered sheet. Pictures from a `page` are the exception: see below. Search in one call, look at the sheet, then place your choice in the next. `from` names where to look:
 
-- Left out: stock and real-world photos together, from every free photo library at once. Start here.
+- Left out: stock and real-world photos together. Start here.
 - `"stock"`: people, food, rooms and work, posed and well lit.
 - `"world"`: real, named places, buildings, animals, machines and events, such as `photos({ query: "Long Biên Bridge", from: "world" })`. Use it whenever the slide names something that exists, and for a famous painting: name the work and its painter.
 - `"art"`: paintings, prints, patterns and objects from museums, by subject. A detail of one, cropped large, makes a cover or a background no stock photo can.

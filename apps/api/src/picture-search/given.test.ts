@@ -28,7 +28,7 @@ const commons = (pages: readonly unknown[], asked: Asked[] = []) =>
 const alts = async (found: ReturnType<ReturnType<typeof commons>["given"]>) =>
   photosOf(await found).map(({ alt }) => alt)
 
-describe("stock photos that Unsplash, Pixabay and Pxhere gave to Wikimedia Commons", () => {
+describe("stock photos that Unsplash and Pixabay gave to Wikimedia Commons", () => {
   it("are asked for with any of the words, and come closest match first", async () => {
     const asked: Asked[] = []
     const pages = [
@@ -42,9 +42,11 @@ describe("stock photos that Unsplash, Pixabay and Pxhere gave to Wikimedia Commo
       "Hands on a laptop",
     ])
     const search = asked[0]?.url.searchParams.get("gsrsearch")
-    expect(search).toContain('incategory:"Images from Unsplash|Images from Pixabay|Images from Pxhere"')
+    expect(search).toContain('incategory:"Images from Unsplash|Images from Pixabay"')
     expect(search).toMatch(/ \(hands OR typing OR laptop\)$/)
     expect(asked).toHaveLength(1)
+    const [photo] = photosOf(await commons(pages).given({ ...ask, query: "laptop" }))
+    expect(photo?.licence).toBe("CC0, but the people and brands in it have not agreed to an ad")
   })
 
   it("ask nothing when no word is left to look for", async () => {
@@ -68,6 +70,28 @@ describe("real-world photos", () => {
       "Hanoi market",
       "Hanoi lake",
     ])
+    const old = await alts(commons(pages).world({ ...ask, query: "hanoi 1931" }))
+    expect(old[0]).toBe("Hanoi street 1931")
+  })
+})
+
+describe("many people searching at once", () => {
+  it("wait for their turn, three at a time, instead of being refused", async () => {
+    let now = 0
+    let most = 0
+    const net = fakeNet(() => ({ body: { query: { pages: [file(1, "Hanoi lake")] } } }))
+    const { given } = commonsPictures({
+      resolve: net.resolve,
+      get: async (...sent) => {
+        most = Math.max(most, (now += 1))
+        await new Promise((done) => setTimeout(done, 5))
+        now -= 1
+        return net.get(...sent)
+      },
+    })
+    const found = await Promise.all(Array.from({ length: 8 }, () => alts(given(ask))))
+    expect(found).toEqual(Array.from({ length: 8 }, () => ["Hanoi lake"]))
+    expect(most).toBe(3)
   })
 })
 
@@ -75,7 +99,7 @@ describe("sources asked together", () => {
   const busy = async () => ({ ok: false, refusal: "limit" }) as const
   it("answer while one of them does, and say why when none does", async () => {
     const { world } = commons([file(1, "Hanoi lake")])
-    expect(await alts(together(busy, world)(ask))).toEqual(["Hanoi lake"])
+    expect(await together(busy, world)(ask)).toMatchObject({ ok: true, photos: [{ alt: "Hanoi lake" }], missing: true })
     expect(await together(busy, busy)(ask)).toEqual({ ok: false, refusal: "limit" })
   })
 })

@@ -126,7 +126,11 @@ describe("each source answers only pictures a person may publish, with who made 
     const first = search(ask, over.signal)
     const stuck = [search(ask, over.signal), search(ask, over.signal)]
     await expect.poll(() => calls).toBe(4)
-    expect(await search(ask)).toEqual({ ok: false, refusal: "limit" })
+    const fourth = new AbortController()
+    const waiting = search(ask, fourth.signal)
+    fourth.abort()
+    expect(await waiting).toEqual({ ok: false, refusal: "limit" })
+    expect(calls).toBe(4)
     over.abort()
     expect(photosOf(await first)).toHaveLength(1)
     expect(await Promise.all(stuck)).toEqual([1, 2].map(() => ({ ok: false, refusal: "server" })))
@@ -321,7 +325,9 @@ describe("a search picks its source and shows what it found", () => {
     }
     const busy: PictureSource = async () => ({ ok: false, refusal: "limit" })
     expect(await alts({ stock: finds(at(4), at(1), at(5)), world })).toEqual([4, 1, 2, 5])
+    expect(await alts({ stock: finds(at(1)), world: finds(at(2), at(1)) })).toEqual([1, 2])
     expect(await alts({ stock: finds(), world })).toEqual([1, 2, 3])
+    expect(await alts({ stock: finds(), world: busy })).toBe(false)
     expect(await alts({ world })).toEqual([1, 2, 3])
     expect(await alts({ stock: busy, world })).toEqual([1, 2, 3])
     expect(await alts({ stock: finds(at(4)), world: busy })).toEqual([4])
@@ -375,6 +381,14 @@ describe("a search picks its source and shows what it found", () => {
       [3, 4],
     ])
     expect(calls).toBe(1)
+  })
+
+  it("asks again when a part of the source was missing, instead of keeping the thin answer", async () => {
+    let calls = 0
+    const stock: PictureSource = async () => ({ ok: true, photos: [oneOf(1)], missing: (calls += 1) === 1 })
+    const search = pictureSearch({ stock })
+    for (const _ of [1, 2, 3]) await search.find({ ...ask, from: "stock" })
+    expect(calls).toBe(2)
   })
 
   it("gives up on a slow source or a slow sheet instead of losing the call", async () => {
