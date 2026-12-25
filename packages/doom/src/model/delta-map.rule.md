@@ -1,0 +1,3 @@
+# An undo step holds what its edit changed, not a copy of the deck
+
+Each edit makes the next deck with `deltaOver` in `packages/doom/src/model/delta-map.ts`, and every undo step keeps the deck it started from. Versions share one base map and one log of changes until the log holds about twice the square root of the layers. Reading a version whole makes a flat copy, and only the last four copies in a line of versions are kept, so memory does not wait on garbage collection. `tests/undo-long-session.test.ts` holds the bytes per step, and undo to the first step and back. `packages/doom/src/tests/doom-core.property.test.ts` holds that every version, old or new, answers like a plain map with the same history.

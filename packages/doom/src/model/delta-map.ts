@@ -1,3 +1,4 @@
+const flatsKept = 4
 const gone: unique symbol = Symbol("gone")
 type Held<V> = V | typeof gone
 type Entry<V> = { readonly stamp: number; value: Held<V>; readonly older: Entry<V> | undefined }
@@ -19,6 +20,7 @@ class DeltaMap<K, V extends {} | null> implements Map<K, V> {
   #since: number
   #size: number
   #flat: ReadonlyMap<K, V> | undefined
+  readonly #flats: DeltaMap<K, V>[]
 
   constructor(
     base: ReadonlyMap<K, V>,
@@ -27,6 +29,7 @@ class DeltaMap<K, V extends {} | null> implements Map<K, V> {
     stamp: number,
     since: number,
     size: number,
+    flats: DeltaMap<K, V>[] = [],
   ) {
     this.#base = base
     this.#frozen = frozen
@@ -34,18 +37,19 @@ class DeltaMap<K, V extends {} | null> implements Map<K, V> {
     this.#stamp = stamp
     this.#since = since
     this.#size = size
+    this.#flats = flats
   }
 
   static over<K, V extends {} | null>(below: ReadonlyMap<K, V>): DeltaMap<K, V> {
     if (!(below instanceof DeltaMap)) return new DeltaMap(below, undefined, fresh(), 0, 0, below.size)
-    if (below.#flat !== undefined) return new DeltaMap(below.#flat, undefined, fresh(), 0, 0, below.#size)
     if (below.#stale()) below.#privatize()
     const log = below.#log
     if (below.#stamp !== log.tip)
-      return new DeltaMap(below.#base, below.#frozen, log, below.#stamp, below.#since, below.#size)
-    if (below.#crowded()) return new DeltaMap(below.#merged(), undefined, fresh(), 0, 0, below.#size)
+      return new DeltaMap(below.#base, below.#frozen, log, below.#stamp, below.#since, below.#size, below.#flats)
+    if (below.#crowded())
+      return new DeltaMap(below.#flat ?? below.#merged(), undefined, fresh(), 0, 0, below.#size, below.#flats)
     log.tip += 1
-    return new DeltaMap(below.#base, below.#frozen, log, log.tip, log.writes, below.#size)
+    return new DeltaMap(below.#base, below.#frozen, log, log.tip, log.writes, below.#size, below.#flats)
   }
 
   get size(): number {
@@ -182,9 +186,8 @@ class DeltaMap<K, V extends {} | null> implements Map<K, V> {
   }
 
   #crowded(): boolean {
-    const { entries, writes } = this.#log
-    const spread = this.#frozen === undefined ? entries.size : writes
-    return spread * spread > 4 * this.#base.size || writes > this.#base.size + 64
+    const { writes } = this.#log
+    return writes * writes > 4 * this.#base.size
   }
 
   #rebase(base: ReadonlyMap<K, V>): void {
@@ -215,7 +218,11 @@ class DeltaMap<K, V extends {} | null> implements Map<K, V> {
 
   #flattened(): ReadonlyMap<K, V> {
     if (this.#log.entries.size === 0 && this.#frozen === undefined) return this.#base
-    this.#flat ??= this.#merged()
+    if (this.#flat === undefined) {
+      if (this.#flats.length === flatsKept) this.#flats.shift()!.#flat = undefined
+      this.#flats.push(this)
+      this.#flat = this.#merged()
+    }
     return this.#flat
   }
 
