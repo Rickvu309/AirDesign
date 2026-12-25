@@ -403,6 +403,7 @@ export const readChangeGraph = (root) => {
 }
 
 const jobParts = (job) => {
+  if (job === "journeys / self-host walk") return ["self-host"]
   if (/^journeys(?:$| [(/])/.test(job)) return ["journeys"]
   const check = /^check \(([\w-]+)(?: and ([\w-]+))?(?: \d+\/\d+)?\)$/.exec(job)
   if (check) return check.slice(1).filter(Boolean)
