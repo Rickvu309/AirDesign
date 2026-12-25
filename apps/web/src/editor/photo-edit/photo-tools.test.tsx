@@ -4,7 +4,7 @@ import { testTheme } from "@airdesign/doom/testing"
 import { createDoomDeck, memoryDoomRemote, memoryStorage } from "@airdesign/live"
 import { act, useRef, useState, useSyncExternalStore } from "react"
 import { createRoot, type Root } from "react-dom/client"
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { photoCopy } from "@/copy/photo-copy"
 import type { SlideGeometry } from "@/editing/slide-geometry"
 import type { PhotoAsk } from "./photo-ask"
@@ -39,6 +39,7 @@ const { toldDeck } = await import("../deck-session/index")
 const { PhotoBar } = await import("./index")
 const { photoShown } = await import("./photo-shown")
 const { imageOn } = await import("./photo-on")
+await import("./photo-tools")
 
 const latin = (text: string) => Uint8Array.from(text, (letter) => letter.charCodeAt(0))
 const jpeg = Uint8Array.of(0xff, 0xd8, 0xff, 0xe0, 0, 4, 0, 0, 0xff, 0xd9)
@@ -72,10 +73,6 @@ const stored = (bytes: Uint8Array): StoredPicture => {
   server.bytes.set(asset, bytes)
   return asset
 }
-
-beforeAll(async () => {
-  await import("./photo-tools")
-})
 
 let host: HTMLDivElement
 let root: Root

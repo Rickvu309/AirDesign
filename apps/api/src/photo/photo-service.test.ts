@@ -19,6 +19,7 @@ const closers: (() => void)[] = []
 async function standIn(answer: (res: ServerResponse, req: IncomingMessage) => void, answerMs = 20_000) {
   const heard: Heard[] = []
   const server = createServer((req, res) => {
+    if (req.url === "/health") return void res.end("{}")
     const pieces: Buffer[] = []
     req.on("data", (piece: Buffer) => pieces.push(piece))
     req.on("end", () => {
@@ -104,6 +105,12 @@ describe("photoService", () => {
     const gone = photoService({ url: "http://127.0.0.1:1", secret: "stand-in" }, { wake: 0 })
     expect(await gone.cutOut(jpeg, {})).toEqual({ ok: false, refusal: "service" })
   })
+  it("sends a picture once, even when the service falls over while it works", async () => {
+    const { heard, service } = await standIn((res) => void res.destroy())
+    expect(await service.cutOut(jpeg, {})).toEqual({ ok: false, refusal: "service" })
+    expect(heard).toHaveLength(1)
+  })
+
   it("waits for a service that was asleep to wake, and then sends the picture once", async () => {
     const port = await new Promise<number>((resolve) => {
       const server = createServer().listen(0, "127.0.0.1", () => {
@@ -112,7 +119,8 @@ describe("photoService", () => {
       })
     })
     let heard = 0
-    const server = createServer((_, res) => {
+    const server = createServer((req, res) => {
+      if (req.url === "/health") return void res.end("{}")
       heard += 1
       pictured(res)
     })

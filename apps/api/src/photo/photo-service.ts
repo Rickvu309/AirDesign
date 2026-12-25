@@ -20,23 +20,15 @@ const answerBytes = 100_000_000
 const refusalOf = (status: number) =>
   status === 413 ? "size" : status === 422 ? "subject" : status === 429 || status === 503 ? "busy" : "service"
 
-const asleepCodes = new Set(["ECONNREFUSED", "ECONNRESET", "EHOSTUNREACH", "ENETUNREACH", "ENOTFOUND", "EAI_AGAIN"])
-
-function asleep(error: unknown): boolean {
-  const cause = error instanceof Error ? error.cause : undefined
-  const causes = cause instanceof AggregateError ? cause.errors : [cause]
-  return causes.some((one: unknown) => {
-    const code = one instanceof Error && "code" in one ? String(one.code) : ""
-    return asleepCodes.has(code) || code.startsWith("UND_ERR_CONNECT") || code === "UND_ERR_SOCKET"
-  })
-}
-
-async function woken(ask: () => Promise<Response>, ms: number): Promise<Response> {
+async function awake(health: URL, signal: AbortSignal, ms: number): Promise<void> {
   for (let knocks = Math.floor(ms / knockMs); ; knocks -= 1) {
     try {
-      return await ask()
+      const response = await fetch(health, { redirect: "error", signal })
+      await response.body?.cancel()
+      if (response.ok) return
+      throw new Error(`The photo service answers ${String(response.status)}`)
     } catch (error) {
-      if (knocks <= 0 || !asleep(error)) throw error
+      if (knocks <= 0 || signal.aborted) throw error
       await setTimeout(knockMs)
     }
   }
@@ -57,23 +49,21 @@ export function photoService(
   { url, secret }: { readonly url: string; readonly secret: string },
   { answer = answerMs, wake = wakeMs }: { readonly answer?: number; readonly wake?: number } = {},
 ): PhotoService {
+  const at = (path: string) => new URL(path, url.endsWith("/") ? url : `${url}/`)
   const asked = async (
     path: string,
     init: { readonly body: Blob | FormData; readonly type?: string },
   ): Promise<Served> => {
     try {
       const signal = AbortSignal.timeout(answer)
-      const response = await woken(
-        () =>
-          fetch(new URL(path, url.endsWith("/") ? url : `${url}/`), {
-            method: "POST",
-            headers: { "x-photo-secret": secret, ...(init.type === undefined ? {} : { "content-type": init.type }) },
-            body: init.body,
-            redirect: "error",
-            signal,
-          }),
-        wake,
-      )
+      await awake(at("health"), signal, wake)
+      const response = await fetch(at(path), {
+        method: "POST",
+        headers: { "x-photo-secret": secret, ...(init.type === undefined ? {} : { "content-type": init.type }) },
+        body: init.body,
+        redirect: "error",
+        signal,
+      })
       if (!response.ok) {
         await response.body?.cancel()
         return { ok: false, refusal: refusalOf(response.status) }

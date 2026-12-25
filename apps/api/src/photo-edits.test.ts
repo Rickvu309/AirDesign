@@ -34,6 +34,7 @@ async function cutInTheMiddle(bytes: Buffer): Promise<Buffer> {
 beforeAll(async () => {
   photo = await sharp(haze).resize(600, 400, { fit: "fill" }).jpeg({ quality: 92 }).toBuffer()
   service = createServer((req, res) => {
+    if (req.url === "/health") return void res.end("{}")
     const pieces: Buffer[] = []
     req.on("data", (piece: Buffer) => pieces.push(piece))
     req.on("end", () => {
