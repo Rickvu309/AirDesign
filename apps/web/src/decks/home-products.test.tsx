@@ -28,10 +28,17 @@ const page = await vi.hoisted(async () => {
 })
 
 type Section = "recents" | "all-decks" | "trash"
-type File = { deck: string; name: string; product?: Product; starred?: boolean }
+type File = {
+  deck: string
+  name: string
+  product?: Product
+  starred?: boolean
+  size?: { w: number; h: number }
+  copiedFrom?: string
+}
 
 const paths: Record<Section, string> = { recents: "/", "all-decks": "/all", trash: "/trash" }
-const listed = ({ deck, name, product, starred }: File, at: number) => ({
+const listed = ({ deck, name, product, starred, size, copiedFrom }: File, at: number) => ({
   deck,
   name,
   edited: new Date(Date.UTC(2026, 11, 20 - at)).toISOString(),
@@ -39,6 +46,8 @@ const listed = ({ deck, name, product, starred }: File, at: number) => ({
   trashed: "2026-12-20T00:00:00.000Z",
   starred: starred === true,
   ...(product === undefined ? {} : { product }),
+  ...(size === undefined ? {} : { size }),
+  ...(copiedFrom === undefined ? {} : { copiedFrom }),
   doom: { rev: 1 },
 })
 
@@ -64,6 +73,12 @@ beforeAll(() => {
       const { deck } = JSON.parse(init.body) as { deck: string }
       decks = [...decks, ...trash.filter((each) => each.deck === deck)]
       trash = trash.filter((each) => each.deck !== deck)
+      return Response.json({ ok: true })
+    }
+    if (path.endsWith(deckRoutes.trash.path)) {
+      const { deck } = JSON.parse(init.body) as { deck: string }
+      trash = [...trash, ...decks.filter((each) => each.deck === deck)]
+      decks = decks.filter((each) => each.deck !== deck)
       return Response.json({ ok: true })
     }
     return Response.json({ ok: false, refusal: "gone" })
@@ -313,4 +328,47 @@ it("never says deck to a person who has nothing yet", async () => {
   await show("recents")
   expect(host.textContent).toContain("No files yet")
   expect(words().replaceAll("New deck", "")).not.toMatch(/\bdecks?\b/i)
+})
+
+const square: File = { deck: "ad", name: "Hush One", product: "page", size: { w: 1080, h: 1080 } }
+const sizeOf = (deck: string, w: number, h: number): File => ({
+  deck,
+  name: `Hush One, ${deck}`,
+  product: "page",
+  size: { w, h },
+  copiedFrom: "ad",
+})
+const inSizes = [sizeOf("story", 1080, 1920), sizeOf("wide", 1200, 628), board, square, sizeOf("strip", 728, 90)]
+const everyName = inSizes.map(({ name }) => name)
+
+it("shows an ad and its sizes as one stack in All files, with the first ad on top", async () => {
+  decks = inSizes
+  trash = []
+  await show("all-decks")
+  expect(files()).toEqual(["Hush One", "Board update"])
+  expect(card("Hush One")?.textContent).toContain("4 sizes, edited")
+  expect(card("Hush One")?.querySelector("a")?.getAttribute("href")).toBe("/s/ad?sizes=on")
+  expect(card("Hush One")?.querySelectorAll("[data-wall-sheet]")).toHaveLength(2)
+  expect(card("Board update")?.querySelectorAll("[data-wall-sheet]")).toHaveLength(0)
+  expect(card("Board update")?.querySelector("a")?.getAttribute("href")).toBe("/s/board")
+})
+
+for (const [place, search, mobile] of [
+  ["a search", "?q=hush", false],
+  ["the list", "?view=list", false],
+  ["a phone", "", true],
+] as const)
+  it(`shows each size as its own file in ${place}`, async () => {
+    decks = inSizes
+    trash = []
+    await show("all-decks", search, mobile)
+    const each = search === "?view=list" ? [...host.querySelectorAll('main a[href^="/s/"]')].length : files().length
+    expect(each).toBe(search === "?q=hush" ? 4 : everyName.length)
+  })
+
+it("puts the newest size on top when the first ad is in Trash", async () => {
+  decks = inSizes.filter(({ deck }) => deck !== "ad")
+  trash = [square]
+  await show("all-decks")
+  expect(files()).toEqual(["Hush One, story", "Board update"])
 })

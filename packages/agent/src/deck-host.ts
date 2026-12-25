@@ -29,6 +29,7 @@ type DeckSummary = {
   readonly name: string
   readonly product: doom.Product
   readonly rev: number
+  readonly copiedFrom?: string
 }
 
 export type OpenTab = { readonly deck: DeckId; readonly selection?: TabSelection | undefined }

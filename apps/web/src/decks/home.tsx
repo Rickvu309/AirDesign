@@ -1,11 +1,10 @@
-import { post, answered } from "@/decks/deck-request"
-import { settle, showFailed, showStatus, type ToastId } from "@/components/ui/page-notice"
+import { post } from "@/decks/deck-request"
+import { settle, showFailed } from "@/components/ui/page-notice"
 import { MobileHome } from "@/decks/mobile-home"
 import { deckRoutes } from "@airdesign/catalog"
 import type { Product } from "@airdesign/doom"
 import { dropDeck, starDeck } from "@airdesign/live"
 import { useEffect, useRef, useState } from "react"
-import { toast } from "@/components/ui/toast"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -23,8 +22,7 @@ import { DeckRow, DeckTableHeader, DeckTableSkeleton } from "@/decks/deck-row"
 import { DeckThumbnail } from "@/decks/deck-thumbnail"
 import { renameFile } from "@/decks/rename-file"
 import { deckNotice } from "@/decks/deck-notice"
-import { moveDeck } from "@/decks/move-deck"
-import { MovedToast } from "@/decks/screens/deck-moved-toast"
+import { trashMoves } from "@/decks/trash-moves"
 import { EmptyTrashButton, EmptyTrashDialog, RestoreButton, TrashNote } from "@/decks/screens/trash-list"
 import { deckTime } from "@/copy/deck-time-copy"
 import { addressOf, addressRead, type DeckAddress } from "@/decks/deck-address"
@@ -213,46 +211,7 @@ export function Home({
     keepAddress({ ...address, product: next })
   }
 
-  function onDeck(): boolean {
-    return document.activeElement?.closest("[data-decks-main] article") != null
-  }
-
-  function keepFocus() {
-    const heading = document.querySelector("h1")
-    if (!(heading instanceof HTMLElement)) return
-    heading.tabIndex = -1
-    heading.focus()
-  }
-
-  async function restore(deck: Deck, pointer = false, moved?: ToastId) {
-    const shiftAt = pointer ? window.location.href : undefined
-    const held = onDeck() || document.activeElement?.closest("[data-sonner-toast]") != null
-    const key = `restore-${deck.deck}`
-    if (moved === undefined) settle(key)
-    const pending = showStatus(deckNotice(deck, "restoring"), moved)
-    const ok = await answered(deckRoutes.restore.path, { deck: deck.deck })
-    if (!ok) {
-      showFailed(key, deckNotice(deck, "restoreFailed"), () => void restore(deck), pending)
-      return
-    }
-    showStatus(deckNotice(deck, "restored"), pending, 4000)
-    await refresh(shiftAt)
-    if (held) keepFocus()
-  }
-
-  async function move(deck: Deck, held = onDeck(), pointer = false) {
-    const shiftAt = pointer ? window.location.href : undefined
-    await moveDeck(deck, async (pending) => {
-      await refresh(shiftAt)
-      if (held) keepFocus()
-      toast.notice(
-        (id, close) => <MovedToast deck={deck} onClose={close} onUndo={(pointer) => void restore(deck, pointer, id)} />,
-        {
-          id: pending,
-        },
-      )
-    })
-  }
+  const { move, restore } = trashMoves(refresh)
 
   function star(deck: Deck) {
     const starred = deck.starred !== true
@@ -376,13 +335,13 @@ export function Home({
                   }
                   action={
                     mobile ? undefined : trash ? (
-                      <RestoreButton onClick={(pointer) => void restore(deck, pointer)} />
+                      <RestoreButton onClick={(pointer) => void restore([deck], deck, pointer)} />
                     ) : (
                       <DeckActions
                         name={deck.name}
                         starred={deck.starred === true}
                         onStar={() => star(deck)}
-                        onTrash={(pointer) => void move(deck, true, pointer)}
+                        onTrash={(pointer) => void move([deck], deck, true, pointer)}
                         onMakeTemplate={() => void template.make(deck.deck, productOf(deck))}
                       />
                     )
@@ -395,6 +354,7 @@ export function Home({
       {listing !== null && wall && !noDecks && !allInTrash && (
         <AllFiles
           files={decks}
+          trash={listing.trash}
           query={query}
           mobile={mobile}
           now={now}
@@ -430,7 +390,7 @@ export function Home({
               name={deck.name}
               starred={deck.starred === true}
               onStar={() => star(deck)}
-              onTrash={(pointer) => void move(deck, true, pointer)}
+              onTrash={(pointer) => void move([deck], deck, true, pointer)}
               onMakeTemplate={() => void template.make(deck.deck, productOf(deck))}
             >
               <DeckRow

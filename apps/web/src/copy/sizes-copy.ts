@@ -57,6 +57,9 @@ export const sizesCopy = {
   newWords: "Words changed to fit",
 } as const
 
+export const sizesOf = (number: number, edited?: string) =>
+  edited === undefined ? sizes(number) : `${sizes(number)}, ${edited.charAt(0).toLowerCase()}${edited.slice(1)}`
+export const setOf = (name: string, number: number) => `${name}, ${sizes(number)}`
 export const makeSizes = (number: number) => `Make ${sizes(number)}`
 export const makingSizes = (number: number) => `Making ${sizes(number)}`
 export const readySizes = (number: number) => `${sizes(number)} ready`

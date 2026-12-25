@@ -10,6 +10,8 @@ import { still } from "./spring-loop"
 import { TitleField, type TitleReading } from "./title-field"
 import { createWall, type Placing, type Wall } from "./wall"
 
+type Preview = (box: { readonly width: number; readonly height: number }) => ReactNode
+type WallSheet = { readonly deck: string; readonly ratio: number; readonly preview: Preview }
 export type WallFile = {
   readonly deck: string
   readonly name: string
@@ -19,8 +21,9 @@ export type WallFile = {
   readonly ratio: number
   readonly starred: boolean
   readonly mark?: ((id: string) => ReactNode) | undefined
-  readonly preview: (box: { readonly width: number; readonly height: number }) => ReactNode
+  readonly preview: Preview
   readonly actions?: ReactNode
+  readonly under?: readonly WallSheet[] | undefined
 }
 
 type Boxed = { readonly file: WallFile; readonly width: number; readonly height: number }
@@ -201,6 +204,16 @@ export function FilesWall({
   )
 }
 
+function WallSheetView({ sheet, width, height }: { sheet: WallSheet; width: number; height: number }) {
+  const wide = Math.min(width * 0.72, height * 0.94 * sheet.ratio)
+  const box = { width: wide, height: wide / sheet.ratio }
+  return (
+    <div data-wall-sheet aria-hidden="true" style={box}>
+      {sheet.preview(box)}
+    </div>
+  )
+}
+
 function WallTile({
   file,
   width,
@@ -224,6 +237,7 @@ function WallTile({
 }) {
   const title = useId()
   const marked = useId()
+  const edited = useId()
   const open = useRef<HTMLAnchorElement>(null)
   const size = labelSize(width)
   const [from, to] = file.found ?? [0, 0]
@@ -244,14 +258,18 @@ function WallTile({
           draggable={false}
           data-wall-open
           aria-labelledby={title}
-          aria-describedby={file.mark && marked}
+          aria-describedby={cn(file.mark && marked, file.under && edited) || undefined}
           className="absolute inset-0"
           onKeyDown={(event) => {
             if (event.key !== "F2" || onEdit === undefined) return
             event.preventDefault()
             onEdit()
           }}
-        ></a>
+        >
+          {file.under?.map((sheet) => (
+            <WallSheetView key={sheet.deck} sheet={sheet} width={width} height={height} />
+          ))}
+        </a>
         {file.actions === undefined ? null : <div data-wall-actions>{file.actions}</div>}
       </div>
       <div data-wall-label data-size={size} style={{ width }}>
@@ -279,7 +297,7 @@ function WallTile({
         </h2>
         <div className={cn("flex items-center gap-1 text-muted-foreground", editing && "hidden")}>
           {file.mark?.(marked)}
-          <p>
+          <p id={edited}>
             {file.starred ? <span aria-hidden="true">★ </span> : null}
             {file.starred && file.actions === undefined ? (
               <span className="sr-only">{productCopy.starred} </span>
