@@ -14,7 +14,7 @@ export type PageFound =
   | Extract<Awaited<ReturnType<NonNullable<DeckHost["photos"]>>>, { readonly ok: false }>
 
 const siteAgent = "AirDesign-image-fetch/1"
-const pageWait = 4_000
+const pageWait = 7_000
 const pageCap = 1_500_000
 const pictureWait = 4_000
 const pictureCap = 1_500_000

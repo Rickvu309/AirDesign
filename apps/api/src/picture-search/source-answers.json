@@ -24,7 +24,9 @@
                 "LicenseShortName": {
                   "value": "CC BY 3.0"
                 },
-                "LicenseUrl": { "value": "https://creativecommons.org/licenses/by/3.0" },
+                "LicenseUrl": {
+                  "value": "https://creativecommons.org/licenses/by/3.0"
+                },
                 "Restrictions": {
                   "value": ""
                 }
@@ -92,52 +94,6 @@
         }
       ]
     }
-  },
-  "chicago": {
-    "data": [
-      {
-        "id": 16568,
-        "title": "Water Lilies",
-        "thumbnail": {
-          "width": 8808,
-          "height": 8460,
-          "alt_text": "Painting of a pond seen up close spotted with thickly painted pink and white water lilies and a shadow across the top third of the picture."
-        },
-        "date_display": "1906",
-        "is_public_domain": true,
-        "colorfulness": 27.0599,
-        "artist_title": "Claude Monet",
-        "image_id": "3c27b499-af56-f0d5-93b5-a7f2f1ad5813"
-      },
-      {
-        "id": 87088,
-        "title": "Water Lily Pond",
-        "thumbnail": {
-          "width": 5448,
-          "height": 4845,
-          "alt_text": "Painting of a small pond dense with pink water lilies, their roots visible through the water, a railed footbridge arching over the pond and lush, dark green folliage surrounding it."
-        },
-        "date_display": "1900",
-        "is_public_domain": true,
-        "colorfulness": 21.6039,
-        "artist_title": "Claude Monet",
-        "image_id": "8534685d-1102-e1e3-e194-94f6e925e8b0"
-      },
-      {
-        "id": 97933,
-        "title": "Water Lily Pond",
-        "thumbnail": {
-          "width": 6861,
-          "height": 4426,
-          "alt_text": "A work made of oil on canvas."
-        },
-        "date_display": "1917–19",
-        "is_public_domain": true,
-        "colorfulness": 26.3096,
-        "artist_title": "Claude Monet",
-        "image_id": "7a23ad22-2044-6d7d-6315-9b101dadc559"
-      }
-    ]
   },
   "cleveland": {
     "data": [

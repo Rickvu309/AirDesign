@@ -23,7 +23,13 @@ type Unasked = { readonly ok: false; readonly refusal: "ask"; readonly url: stri
 export type FetchWatch = { readonly may?: (url: URL) => boolean; readonly fetched?: (url: string) => void }
 
 type FetchedBytes =
-  | { readonly ok: true; readonly bytes: Uint8Array; readonly url: URL; readonly status: number }
+  | {
+      readonly ok: true
+      readonly bytes: Uint8Array
+      readonly url: URL
+      readonly status: number
+      readonly length?: number
+    }
   | { readonly ok: false; readonly refusal: FetchRefusal }
   | Unasked
 
@@ -73,7 +79,13 @@ async function fetchedBytes(
     }
     const bytes = await collected(answer, cap, partial)
     if (bytes === null) return refused("size")
-    return { ok: true, bytes, url, status: answer.status }
+    return {
+      ok: true,
+      bytes,
+      url,
+      status: answer.status,
+      ...(answer.length === undefined ? {} : { length: answer.length }),
+    }
   }
   return refused("unreachable")
 }

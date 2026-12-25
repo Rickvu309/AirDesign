@@ -2,13 +2,14 @@ import type { DeckHost, PhotoSource } from "@airdesign/agent"
 import { mediaTypeOf } from "@airdesign/doom"
 
 import { fetchBytes, type FetchWatch } from "../platform/image-fetch.js"
-import { type PinnedNet, pinnedNet } from "../platform/pinned-net.js"
+import type { PinnedNet } from "../platform/pinned-net.js"
 import { imageAddress } from "../platform/web-address.js"
-import { artPictures, chicagoHost, clevelandHost } from "./art.js"
+import { artPictures, clevelandHost } from "./art.js"
 import { libraryHost, libraryPhotos } from "./library.js"
 import { iconHost, iconPictures } from "./icon.js"
+import { metHosts } from "./met.js"
 import { type PageFound, pagePictures } from "./page.js"
-import { byTurns, type Found, near, ranked, saysAny, searchAgent, type Sources, together } from "./source.js"
+import { byTurns, type Found, near, pictureNet, ranked, saysAny, type Sources, together } from "./source.js"
 import { spaceHost, spacePhotos } from "./space.js"
 import { stockHost, stockPhotos } from "./stock.js"
 import { textureHost, texturePictures } from "./texture.js"
@@ -34,7 +35,7 @@ export const searchedHosts: readonly string[] = [
   stockHost,
   libraryHost,
   ...worldHosts,
-  chicagoHost,
+  ...metHosts,
   clevelandHost,
   spaceHost,
   textureHost,
@@ -43,7 +44,6 @@ export const searchedHosts: readonly string[] = [
 
 const previewWait = 4_000
 const previewCap = 1_500_000
-const previewNet = pinnedNet("image/jpeg, image/png, image/webp", searchAgent)
 const mostSearches = 4
 const mostKept = 200
 const mostRanked = 30
@@ -88,7 +88,7 @@ async function within<Value>(promise: Promise<Value>, signal: AbortSignal, other
 
 const noAnswer = { ok: false, refusal: "server" } as const
 
-export function pictureSearch(sources: Sources, net: PinnedNet = previewNet): PictureSearch {
+export function pictureSearch(sources: Sources, net: PinnedNet = pictureNet): PictureSearch {
   const kept = new Map<string, { readonly photos: readonly Found[]; readonly old: AbortSignal }>()
   const from = async (name: PhotoSource, ask: PhotoAsk): Promise<PictureFound> => {
     const source = sources[name]

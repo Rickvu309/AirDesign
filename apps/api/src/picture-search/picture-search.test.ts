@@ -12,7 +12,7 @@ import { texturePictures } from "./texture.js"
 import { commonsPictures } from "./world.js"
 
 const answers = JSON.parse(readFileSync(new URL("./source-answers.json", import.meta.url), "utf8")) as Record<
-  "world" | "chicago" | "cleveland" | "space" | "textures" | "textureFiles",
+  "world" | "cleveland" | "space" | "textures" | "textureFiles",
   unknown
 >
 
@@ -183,63 +183,6 @@ describe("each source answers only pictures a person may publish, with who made 
     expect(asked).toHaveLength(6)
   })
 
-  it("art takes turns between two museums and still answers when one is down", async () => {
-    const both = fakeNet(({ hostname }) => ({
-      body: hostname === "api.artic.edu" ? answers.chicago : answers.cleveland,
-    }))
-    const photos = photosOf(await artPictures(both)(ask))
-    expect(photos.slice(0, 2)).toMatchObject([
-      {
-        credit: "Claude Monet, Water Lilies, 1906. Art Institute of Chicago",
-        licence: "CC0",
-        width: 1686,
-        height: 1619,
-      },
-      {
-        credit:
-          "Kamisaka Sekka (Japanese, 1866–1942), Flowers of a Hundred Worlds (Momoyogusa): Flower-draped Carts, 1909. Cleveland Museum of Art",
-        width: 3400,
-      },
-    ])
-    const one = fakeNet(({ hostname }) =>
-      hostname === "api.artic.edu" ? { status: 503, body: {} } : { body: answers.cleveland },
-    )
-    expect(photosOf(await artPictures(one)(ask))).toHaveLength(2)
-  })
-
-  it("art shows one print of a work, and vessels nobody asked for after the prints", async () => {
-    const work = (
-      id: number,
-      title: string,
-      artwork_type_title: string,
-      artist_title: string | null,
-      width = 2000,
-    ) => ({
-      image_id: "3c27b499-af56-f0d5-93b5-a7f2f1ad5813",
-      thumbnail: { width, height: 500 },
-      is_public_domain: true,
-      colorfulness: 20,
-      id,
-      title,
-      artwork_type_title,
-      artist_title,
-    })
-    const data = [
-      work(1, "Hydria", "Vessel", null),
-      work(4, "Small Wave", "Print", null, 700),
-      work(5, "The Great Wave", "Print", "Katsushika Hokusai", 700),
-      work(2, "The Great Wave", "Print", "Katsushika Hokusai"),
-      work(3, "The Great Wave", "Print", "Katsushika Hokusai"),
-    ]
-    const net = fakeNet(({ hostname }) =>
-      hostname === "api.artic.edu" ? { body: { data } } : { status: 503, body: {} },
-    )
-    const pages = async (query: string) =>
-      photosOf(await artPictures(net)({ ...ask, query })).map(({ page }) => page.replace(/.*\//, ""))
-    expect(await pages("indigo wave")).toEqual(["2", "1"])
-    expect(await pages("greek vessel")).toEqual(["1", "2"])
-  })
-
   it("space takes the largest file a deck can hold and leaves out what is too small or not NASA's", async () => {
     const photos = photosOf(await spacePhotos(fakeNet(() => ({ body: answers.space })))(ask))
     expect(photos).toHaveLength(1)
@@ -250,18 +193,6 @@ describe("each source answers only pictures a person may publish, with who made 
     })
     const owned = JSON.parse(JSON.stringify(answers.space).replaceAll("The Dumbbell nebula", "Copyright A. Person."))
     expect(photosOf(await spacePhotos(fakeNet(() => ({ body: owned })))(ask))).toHaveLength(0)
-  })
-
-  it("art leaves out what a museum has not put in the public domain", async () => {
-    const closed = JSON.parse(
-      JSON.stringify(answers)
-        .replaceAll('"is_public_domain":true', '"is_public_domain":false')
-        .replaceAll("CC0", "Copyrighted"),
-    )
-    const net = fakeNet(({ hostname }) => ({
-      body: hostname === "api.artic.edu" ? closed.chicago : closed.cleveland,
-    }))
-    expect(photosOf(await artPictures(net)(ask))).toEqual([])
   })
 
   it("drawing asks Wikimedia for drawings with the same licences", async () => {
@@ -410,14 +341,10 @@ describe("a search picks its source and shows what it found", () => {
   it("names every host its pictures come from", async () => {
     const placed = [
       ...photosOf(await worldPhotos(fakeNet(() => ({ body: answers.world })))(ask)),
-      ...photosOf(
-        await artPictures(
-          fakeNet(({ hostname }) => ({ body: hostname === "api.artic.edu" ? answers.chicago : answers.cleveland })),
-        )(ask),
-      ),
+      ...photosOf(await artPictures(fakeNet(() => ({ body: answers.cleveland })))(ask)),
       ...photosOf(await spacePhotos(fakeNet(() => ({ body: answers.space })))(ask)),
     ]
-    expect(placed.length).toBeGreaterThan(6)
+    expect(placed.length).toBeGreaterThan(4)
     for (const { image } of placed) expect(searchedHosts).toContain(new URL(image).hostname)
   })
 })
