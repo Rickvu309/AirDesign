@@ -22,7 +22,7 @@ import { changeWrites, linkOf, type ChangeContext } from "./design-changes"
 import { storePicture, useShownPicture } from "../deck-session/index"
 import { nodeModel } from "./design-model"
 import { paintDesc } from "./design-model-fills"
-import { intentWrites, useDeckBlocks } from "../deck-session/index"
+import { pushLook, useDeckBlocks } from "../deck-session/index"
 import { deckColors, templateColors } from "./design-palette"
 import { fillWrite, shownFill } from "./design-values"
 import { SelectionColors } from "./selection-colors-section"
@@ -143,19 +143,13 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
                 onChoose={(id) => {
                   const next = style(id)?.theme
                   if (next === undefined || blocks.held()) return
-                  const compiled = intentWrites(client.view(), [{ op: "variables", theme: next }], {
-                    mint: client.mint,
-                  })
-                  if (compiled !== null) client.push(compiled.writes)
+                  pushLook(client, { theme: next })
                 }}
                 values={doom.deckOf(view).values}
                 onClearValues={() => {
                   const held = doom.deckOf(client.view()).values
                   if (held === undefined || blocks.held()) return
-                  const compiled = intentWrites(client.view(), [{ op: "variables", values: clearedValues(held) }], {
-                    mint: client.mint,
-                  })
-                  if (compiled !== null) client.push(compiled.writes)
+                  pushLook(client, { values: clearedValues(held) })
                 }}
               />
             )
@@ -202,11 +196,7 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
   const readable = brandHex === undefined ? undefined : readableAccent(brandHex, theme)
   const brand = readable === theme.colors.accent1.toLowerCase() ? undefined : readable
   const applyAccent = (accent: doom.Hex) => {
-    if (blocks.held()) return
-    const compiled = intentWrites(client.view(), [{ op: "variables", colors: { accent1: accent } }], {
-      mint: client.mint,
-    })
-    if (compiled !== null) client.push(compiled.writes)
+    if (!blocks.held()) pushLook(client, { colors: { accent1: accent } })
   }
   const words = ids.length === 1 && props.words?.node === only ? props.words : null
   const pictureAlpha = ids.length === 1 ? shownPicture?.alpha : undefined
