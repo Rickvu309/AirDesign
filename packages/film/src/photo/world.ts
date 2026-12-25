@@ -8,7 +8,7 @@ import { cardOf, paperWhite, shade, textureOf } from "./skins.js"
 import type { Solid } from "./solid.js"
 import { allOf, type Sources, wholeOf } from "./sources.js"
 
-const steps = [1, 2, 4, 8]
+const steps = [1, 2, 4, 4, 8]
 const across = 480
 const sharpest = 3072
 const reachAlone = 34
@@ -144,7 +144,8 @@ export async function worldOf(material: Material, sources: Sources): Promise<Sol
   const hidden = textureOf(painted === null ? paintedBehind(photo, land) : drawnTo(painted, sharpest / 2))
   for (const texture of [map, hidden]) texture.wrapS = texture.wrapT = MirroredRepeatWrapping
   const { canvas: paper, inner } = framed(photo)
-  const meshes = steps.map((step) => landMesh(land, reach, step))
+  const made = new Map([...new Set(steps)].map((step) => [step, landMesh(land, reach, step)]))
+  const meshes = steps.map((step) => made.get(step)!)
   const bare = drawnTo(photo, sharpest)
   const risen = maskOf(land, (at) => risenAt(land, at))
   bare.getContext("2d")!.drawImage(risen, 0, 0, bare.width, bare.height)

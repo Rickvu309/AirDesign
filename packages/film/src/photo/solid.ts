@@ -1,10 +1,11 @@
 import { Box3, type BufferGeometry, Vector3 } from "three"
 import type { Material } from "../film.js"
+import type { Act } from "../leap/act.js"
 import { cells, distanceInside, maskOf, outlineOf, softened } from "./distance.js"
 import { bledOver, pictureOf, pixelsOf, type Screen, screenOn } from "./picture.js"
 import { type Card, madePrint, realPrint, skinsOf, type Surface } from "./skins.js"
 import { allOf, type Sources, wholeOf } from "./sources.js"
-import { solidMesh } from "./solid-mesh.js"
+import { solidMeshes } from "./solid-mesh.js"
 
 export type Solid = Surface & {
   readonly meshes: readonly BufferGeometry[]
@@ -13,6 +14,7 @@ export type Solid = Surface & {
   readonly sheet: boolean
   readonly world: Box3 | null
   readonly screen: Screen | null
+  readonly act?: Act
   readonly fit: number
   readonly tall: number
   readonly foot: number
@@ -21,7 +23,6 @@ export type Solid = Surface & {
   readonly free: () => void
 }
 
-const meshSteps = [2, 4, 16, 32]
 const blockShare = 0.995
 const blockRim = 7
 
@@ -110,7 +111,7 @@ export async function solidOf(material: Material, sources: Sources, leaves = fal
   for (const each of [image, deep, photo, hole]) each?.close()
   const bled = bledOver(picture)
   const { free, ...skins } = skinsOf(material, paper, picture, bled, height)
-  const meshes = meshSteps.map((step) => solidMesh(height, outline, step))
+  const meshes = solidMeshes(height, outline)
   return {
     ...skins,
     meshes,

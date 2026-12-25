@@ -84,13 +84,15 @@ describe("reading a film from its file", () => {
     expect(filmOf(readFilm(filmWith()))).toBeNull()
   })
 
-  it("hands over every motion, camera ease and freeze a file can hold", () => {
+  it("hands over every motion, camera ease, freeze and ready-made scene a file can hold", () => {
     const table = { ...actor, clone: { ...actor.clone, n: 40, how: "table" }, move: { ...actor.move, how: "melt" } }
-    const snapped = { ...shot, actors: [table], camera: { ...shot.camera, ease: "snap" }, freeze: 3 }
+    const set = { name: "leap", props: { many: 64, turn: -9 } }
+    const snapped = { ...shot, actors: [table], camera: { ...shot.camera, ease: "snap" }, freeze: 3, set }
     expect(filmOf(readFilm(filmWith(snapped)))!.shots[0]).toMatchObject({
       actors: [{ clone: { how: "table" }, move: { how: "melt" } }],
       camera: { ease: "snap" },
       freeze: 3,
+      set,
     })
   })
 

@@ -132,6 +132,35 @@ test("a photo opens into a world, and stands up out of its own print", async ({ 
   expect(apart(tried.looks[2]!.ground, green)).toBeLessThan(20)
 })
 
+test("a thing leaps out of its photo, leaves a hole, and fills the frame with itself", async ({ page }) => {
+  const leaps: Film = {
+    ...film,
+    shots: [
+      sampleShot({
+        beats: 12,
+        ground: "rgb(250, 200, 30)",
+        floor: true,
+        actors: [sampleActor({ cast: "toy" })],
+        set: { name: "leap", props: { many: 64 } },
+      }),
+    ],
+    material: [{ ...film.material[0]!, id: "toy", made: { cut: "toy" } }],
+  }
+  await openFilmPage(page, built)
+  const tried = await page.evaluate(async (first) => (window as unknown as Tries).filmTries.leap(first), leaps)
+
+  expect(tried.failed).toEqual([])
+  const [lying, landed, crowded] = tried.seen
+  const seen = JSON.stringify(tried.seen)
+  expect(lying!.photo, seen).toBeGreaterThan(0.4)
+  expect(lying!.thing, seen).toBeGreaterThan(0.1)
+  expect(landed!.photo, seen).toBeGreaterThan(0.05)
+  expect(landed!.paper, seen).toBeGreaterThan(lying!.paper * 0.2)
+  expect(landed!.thing, seen).toBeLessThan(lying!.thing)
+  expect(crowded!.thing, seen).toBeGreaterThan(landed!.thing * 2)
+  expect(crowded!.photo, seen).toBeLessThan(0.01)
+})
+
 test("a video plays on a print and on a solid, frame for frame, and holds its last frame", async ({ page }) => {
   const away = sampleActor({ y: 40 })
   const clip: Film = {

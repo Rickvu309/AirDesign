@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { cells, distanceInside, maskOf, outlineOf } from "./distance.js"
-import { solidMesh } from "./solid-mesh.js"
+import { solidMesh, solidMeshes } from "./solid-mesh.js"
 import { allOf } from "./sources.js"
 
 const photo = (high: number) => {
@@ -53,5 +53,28 @@ describe("pictures that load side by side", () => {
     })
     await expect(both).rejects.toThrow("gone")
     expect(order).toEqual(["slow", "dropped slow"])
+  })
+})
+
+describe("the lighter copies of a solid", () => {
+  const shapedAs = (legs: readonly number[], wide: number) => {
+    const data = new Uint8ClampedArray(cells * cells * 4)
+    for (const from of legs)
+      for (let row = 40; row < 470; row++) data.fill(255, (row * cells + from) * 4, (row * cells + from + wide) * 4)
+    const mask = maskOf({ data })
+    const inside = distanceInside(mask)
+    return solidMeshes(
+      inside.map((far) => Math.min(1, far / 7) * 0.2),
+      outlineOf(mask, inside),
+    ).map((mesh) => mesh.getIndex()!.count / 3)
+  }
+
+  it("keep thin legs in a crowd of hundreds, and stay light enough for a crowd of thousands", () => {
+    const [legs, body] = [shapedAs([100, 250, 400], 13), shapedAs([100], 300)]
+    expect(legs[2]!).toBeGreaterThan(1000)
+    for (const sizes of [legs, body]) {
+      expect(sizes[3]!).toBeLessThan(sizes[0]! / 10)
+      expect(sizes[4]!).toBeLessThan(1000)
+    }
   })
 })

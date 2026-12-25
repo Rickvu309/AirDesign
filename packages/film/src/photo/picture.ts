@@ -49,6 +49,13 @@ export function pictureOf(image: ImageBitmap, round: boolean): OffscreenCanvas {
   return canvas
 }
 
+export function pixelsIn(image: CanvasImageSource, width: number, height: number): ImageData {
+  const pen = new OffscreenCanvas(width, height).getContext("2d", { willReadFrequently: true })!
+  pen.imageSmoothingQuality = "high"
+  pen.drawImage(image, 0, 0, width, height)
+  return pen.getImageData(0, 0, width, height)
+}
+
 export function pixelsOf(image: CanvasImageSource, size = cells): ImageData {
   const [, pen] = sheetOf(size)
   pen.drawImage(image, 0, 0, size, size)
@@ -95,7 +102,7 @@ export function reliefOf(picture: OffscreenCanvas): ImageData {
   return relief
 }
 
-const paperWhite = "rgb(251 250 247)"
+export const blankPaper = "rgb(251 250 247)"
 const margin = 0.045
 const longest = 2048
 
@@ -111,7 +118,7 @@ export function framed(image: CanvasImageSource & Sides): Framed {
   const sides = [image.width, image.height].map((side) => Math.round((side + 2 * rim) * scale)) as [number, number]
   const canvas = new OffscreenCanvas(...sides)
   const pen = canvas.getContext("2d")!
-  pen.fillStyle = paperWhite
+  pen.fillStyle = blankPaper
   pen.fillRect(0, 0, ...sides)
   pen.imageSmoothingQuality = "high"
   const [width, height] = [image.width * scale, image.height * scale]
@@ -129,7 +136,7 @@ export function printOf(picture: OffscreenCanvas, paper: string, gone: boolean):
   const inner = print.size - 2 * print.border
   const across = print.size * print.photo
   const from = (print.size - across) / 2
-  pen.fillStyle = paperWhite
+  pen.fillStyle = blankPaper
   pen.fillRect(0, 0, print.size, print.size)
   pen.fillStyle = paper
   pen.fillRect(print.border, print.border, inner, inner)
@@ -137,7 +144,7 @@ export function printOf(picture: OffscreenCanvas, paper: string, gone: boolean):
     const [hole, holePen] = sheetOf(print.size)
     holePen.drawImage(picture, from, from, across, across)
     holePen.globalCompositeOperation = "source-in"
-    holePen.fillStyle = paperWhite
+    holePen.fillStyle = blankPaper
     holePen.fillRect(0, 0, print.size, print.size)
     pen.drawImage(hole, 0, 0)
   } else {

@@ -6,7 +6,7 @@ import { shade, slabs, textureOf } from "./skins.js"
 import type { Solid } from "./solid.js"
 import { type Sources, wholeOf } from "./sources.js"
 
-const steps = [24, 12, 6, 3]
+const steps = [24, 12, 6, 6, 3]
 const paperThick = 0.008
 const blank = 0.004
 
@@ -34,7 +34,7 @@ function bent(shader: Shader) {
   )
 }
 
-function paperMesh(width: number, height: number, step: number): BufferGeometry {
+export function paperMesh(width: number, height: number, step: number): BufferGeometry {
   const places: number[] = []
   const normals: number[] = []
   const colours: number[] = []
