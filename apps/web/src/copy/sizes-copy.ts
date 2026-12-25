@@ -78,6 +78,6 @@ export function sizesRequest(wanted: readonly Wanted[], unfinished: readonly str
   const make =
     wanted.length === 0
       ? []
-      : [`Make this page in ${sizes(wanted.length)}, each one as its own copy of this file: ${list}.`]
+      : [`Make this ad in ${sizes(wanted.length)}, each one as its own copy of this file: ${list}.`]
   return [...finish, ...make, "Follow the every-size guide, and leave this file as it is."].join(" ")
 }
