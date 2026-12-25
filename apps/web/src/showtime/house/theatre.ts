@@ -29,6 +29,7 @@ type Doors = {
 const slowFrame = 0.024
 const crawling = 0.1
 const settling = 20
+const stillRest = 0.25
 const roughest = 0.7
 
 export function openTheatre({ canvas, context, reel, view, pointer, pixels, family }: Doors) {
@@ -59,8 +60,11 @@ export function openTheatre({ canvas, context, reel, view, pointer, pixels, fami
   let quality = Math.min(pixels, lite ? 2 : 1.6)
   let pace = 0
   let seen = 0
+  let rest = 0
+  let drew = false
 
   const size = () => {
+    rest = 0
     const [w, h] = [Math.floor(view.w * quality), Math.floor(view.h * quality)]
     renderer.setPixelRatio(quality)
     renderer.setSize(view.w, view.h, false)
@@ -151,7 +155,11 @@ export function openTheatre({ canvas, context, reel, view, pointer, pixels, fami
       room.airaShadow.set(x, z, s * 0.5, on ? 0.75 * Math.min(1, Math.max(0, 1 - y * 0.8)) : 0)
       const stand = main.group
       room.screenShadow.set(stand.position.x, stand.position.z - 0.1, screen.w * 0.52, stand.visible ? 0.5 : 0)
-      keepPace(dt / reel.speed)
+      if (drew) rest = Math.max(stillRest, dt * 2)
+      if (drew || !still) keepPace(dt / reel.speed)
+      rest -= dt
+      drew = still && rest <= 0
+      if (still && !drew) return
       party.points.visible = dust.points.visible = false
       room.reflect(renderer, camera)
       party.points.visible = party.t.value > 0

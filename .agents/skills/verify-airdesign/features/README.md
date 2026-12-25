@@ -49,7 +49,7 @@ Driving commands are in `../SKILL.md`; `V` is `.agents/skills/verify-airdesign/b
 - [Agent recipes and kit pieces](./agent-recipes.md)
 - [Usage page](./usage-page.md): `usage-page`
 - [Sign in](./sign-in.md): `account-name`, `sign-in-mail`, `sign-in-pages`
+- [Get a first file from the show](./first-show.md): `first-show`
 - [Landing page on a phone](./landing-page.md): `landing-pages`
 - [Join the Pro waitlist](./waitlist.md)
 - [Run it yourself with no outside service](./self-host.md): `outside-hosts`
-- [See the show and get a first file](./first-show.md): `first-show`

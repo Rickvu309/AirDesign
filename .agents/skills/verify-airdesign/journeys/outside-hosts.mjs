@@ -3,6 +3,7 @@ import { expect } from "@playwright/test"
 import { accountCopy, exportCopy, productCopy, settingsCopy, templateCopy } from "../bin/product-copy.mjs"
 import { slowPaint } from "../look/doom-deck.mjs"
 import { connectOutsideAgent } from "./aira-panel.mjs"
+import { leaveShow } from "./first-show.mjs"
 
 export default async function drive(kit) {
   const { page, context, origin, siteOrigin, mailParts, post, oauthRoutes, capture, note } = kit
@@ -28,6 +29,7 @@ export default async function drive(kit) {
   const { code } = await mailParts(email)
   await page.getByLabel("Or enter the 6-digit code").fill(code)
   await expect(page).toHaveURL(`${origin}/`)
+  await leaveShow({ page, expect })
   await page.getByLabel(accountCopy.name, { exact: true }).fill("Stranger")
   await page.getByRole("button", { name: accountCopy.nameContinue, exact: true }).click()
   await page.getByRole("button", { name: productCopy.newDeck }).click()

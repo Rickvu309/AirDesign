@@ -2,6 +2,13 @@ import { accountCopy, homeCopy, showtimeCopy, showtimeTopics } from "../bin/prod
 
 const asked = "why cats run the internet"
 
+export async function leaveShow({ page, expect }) {
+  const show = page.getByRole("dialog", { name: showtimeCopy.title })
+  await expect(show.getByRole("button", { name: showtimeCopy.skip })).toBeVisible({ timeout: 20_000 })
+  await page.keyboard.press("Escape")
+  await expect(show).toHaveCount(0)
+}
+
 export default async function drive(kit) {
   const { page, expect, aira, capture, post, accountRoutes, doomRoutes, note } = kit
   const show = page.getByRole("dialog", { name: showtimeCopy.title })

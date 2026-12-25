@@ -1,4 +1,5 @@
 import { accountCopy } from "../../bin/product-copy.mjs"
+import { leaveShow } from "../../journeys/first-show.mjs"
 
 export default {
   name: "sign-up-name",
@@ -11,6 +12,7 @@ export default {
     await kit.page.locator("[data-code-box][data-active]").waitFor()
     const { code } = await kit.mailParts(email)
     await kit.page.getByLabel("Or enter the 6-digit code").fill(code)
+    await leaveShow(kit)
     await kit.page.getByRole("heading", { name: accountCopy.nameTitle, exact: true }).waitFor()
   },
 }

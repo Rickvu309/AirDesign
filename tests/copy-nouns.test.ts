@@ -16,6 +16,7 @@ const runWithAFileOpen = ["apps/web/src/decks/deck-template.ts", "apps/web/src/a
 
 const onlyADeckShows = [
   "presentCopy",
+  "showtimeCopy",
   "slideSkipCopy",
   "skippedSlides",
   "exportCopy.allSkipped",

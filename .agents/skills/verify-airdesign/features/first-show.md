@@ -1,4 +1,4 @@
-# See the show and get a first file
+# Get a first file from the show
 
 After: sign-in
 

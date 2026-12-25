@@ -75,6 +75,7 @@ const controlKeys: Readonly<Record<string, readonly string[]>> = {
   "apps/web/src/editor/shell/zoom-menu.tsx": ["ArrowDown", "ArrowUp", ...field, "Tab"],
   "apps/web/src/lib/quiet-focus.ts": ["Tab"],
   "apps/web/src/sizes/every-size-board.tsx": ["Escape"],
+  "apps/web/src/showtime/topic-ask.tsx": ["Enter"],
   "apps/web/src/present/use-present.ts": [" ", "Enter", "Tab"],
 }
 
