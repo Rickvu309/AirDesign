@@ -1,6 +1,6 @@
 import type { ServerResponse } from "node:http"
 
-import { deckRoutes, mediaViewRoute, shareRoutes, templateMediaRoute, templateRoutes } from "@airdesign/catalog"
+import { mediaViewRoute, readMediaView, shareRoutes, templateMediaRoute, templateRoutes } from "@airdesign/catalog"
 
 import { accountLimitsOf, type AccountLimits } from "../platform/account-limits.js"
 import type { JsonHttp } from "../platform/json-route.js"
@@ -140,12 +140,11 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
       serve: async (visit) => {
         const email = await http.signedIn(visit)
         if (email === undefined) return
-        const parsed = deckRoutes.media.read(Object.fromEntries(visit.query))
+        const { asked, size } = readMediaView(visit.query)
+        const { stored } = accountLimitsOf(visit.options)
         sendPicture(
           visit.res,
-          parsed.ok
-            ? await mediaView(db(visit), parsed, email, visit.options.originals, accountLimitsOf(visit.options).stored)
-            : undefined,
+          asked.ok ? await mediaView(db(visit), asked, email, visit.options.originals, stored, size) : undefined,
         )
       },
     },

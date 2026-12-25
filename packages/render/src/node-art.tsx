@@ -134,7 +134,7 @@ export const NodeArt = memo(function NodeArt({
                   ...(look.backdrop === undefined ? {} : { backdropFilter: look.backdrop }),
                 }}
               >
-                <PaintLayers fills={node.fills} assetUrl={assetUrl} />
+                <PaintLayers fills={node.fills} assetUrl={assetUrl} box={box} />
               </div>
             )}
           </div>

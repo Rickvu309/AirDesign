@@ -221,8 +221,25 @@ export const deckRoutes = {
 
 export const mediaViewRoute = { path: "/decks/media/view", method: "GET" } as const
 
-export const mediaViewPath = (deck: string, sha256: string): string =>
-  `${mediaViewRoute.path}?deck=${encodeURIComponent(deck)}&sha256=${encodeURIComponent(sha256)}`
+export const photoSizes = { small: { width: 854, height: 480 }, large: { width: 1600, height: 900 } } as const
+
+export type PhotoSize = keyof typeof photoSizes
+
+const isPhotoSize = (name: unknown): name is PhotoSize => name === "small" || name === "large"
+
+export function photoSizeFor(width: number, height: number): PhotoSize | undefined {
+  return (["small", "large"] as const).find(
+    (name) => width <= photoSizes[name].width && height <= photoSizes[name].height,
+  )
+}
+
+export function readMediaView(query: Iterable<readonly [string, string]>) {
+  const { size, ...asked } = Object.fromEntries(query)
+  return { asked: deckRoutes.media.read(asked), size: isPhotoSize(size) ? size : undefined }
+}
+
+export const mediaViewPath = (deck: string, sha256: string, size?: PhotoSize): string =>
+  `${mediaViewRoute.path}?deck=${encodeURIComponent(deck)}&sha256=${encodeURIComponent(sha256)}${size === undefined ? "" : `&size=${size}`}`
 
 export const deckExportRoute = {
   path: "/decks/export",
