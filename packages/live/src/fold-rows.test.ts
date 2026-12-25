@@ -59,7 +59,7 @@ describe("what one landed edit writes to the device", () => {
     expect(foldToJson((await deviceStorage("cost5").read())!.fold!)).toEqual(foldToJson(moved))
   })
 
-  it("writes the whole fold again when another tab wrote an older one in between", async () => {
+  it("keeps the newest fold when another tab wrote an older one in between", async () => {
     const grown = boardOf(2)
     const first = landed(grown.doom, "one", [{ node: grown.ids["0.0"]!, prop: "name", value: "One" }])
     const second = landed(first, "two", [{ node: grown.ids["1.0"]!, prop: "name", value: "Two" }])
