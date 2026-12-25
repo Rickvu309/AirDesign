@@ -9,12 +9,14 @@ import {
   listOf,
   longestName,
   nameOf,
+  near,
   onHost,
   plain,
   type PictureAsk,
   type PicturesFound,
   type PictureSource,
   searchNet,
+  ranked,
   shaped,
   side,
   unreleased,
@@ -201,25 +203,16 @@ function isOld(page: unknown): boolean {
 }
 
 const photosOf = (pages: readonly unknown[], ask: PictureAsk) =>
-  (wantsOld.test(ask.query) ? pages : pages.toSorted((left, right) => Number(isOld(left)) - Number(isOld(right))))
-    .flatMap((page) => photoOf(page) ?? [])
+  pages
+    .flatMap((page) => {
+      const photo = photoOf(page)
+      if (photo === undefined) return []
+      return !wantsOld.test(ask.query) && isOld(page) ? { ...photo, dated: true } : photo
+    })
     .filter((photo) => shaped(photo, ask))
 
-function closest(found: PicturesFound, query: string): PicturesFound {
-  if (!found.ok) return found
-  const words = wordsOf(query)
-  const said = ({ alt, page }: Found) => {
-    const text = `${alt} ${decodeURIComponent(page)}`.normalize("NFC").toLowerCase()
-    return words.filter((word) => text.includes(word)).length
-  }
-  const near = found.photos.filter((photo) => said(photo) >= Math.max(1, words.length - 1))
-  const photos = near
-    .toSorted((left, right) => said(right) - said(left))
-    .map((photo) =>
-      photo.licence.includes(", but") ? photo : { ...photo, licence: `${photo.licence}, ${unreleased}` },
-    )
-  return { ok: true, photos }
-}
+const released = (photo: Found) =>
+  photo.licence.includes(", but") ? photo : { ...photo, licence: `${photo.licence}, ${unreleased}` }
 
 export function commonsPictures(
   net: PinnedNet = searchNet,
@@ -264,7 +257,7 @@ export function commonsPictures(
         continue
       }
       for (const photo of photosOf(answer.pages, ask)) if (!kept.has(photo.page)) kept.set(photo.page, photo)
-      if (kept.size >= ask.count) break
+      if (near([...kept.values()], ask.query).length >= ask.count) break
     }
     return { ok: true, photos: [...kept.values()] }
   }
@@ -286,9 +279,18 @@ export function commonsPictures(
     const words = wordsOf(query)
     return words.length === 0 ? "" : `(${words.join(" OR ")})`
   })
+  const real = source([[...photographs, judgedGood], photographs])
   return {
-    given: async (ask, over) => closest(await anyWord(ask, over), ask.query),
-    world: source([[...photographs, judgedGood], photographs]),
+    given: async (ask, over) => {
+      const found = await anyWord(ask, over)
+      if (!found.ok) return found
+      const photos = near(found.photos, ask.query).filter(({ image }) => /\.jpe?g$/i.test(image))
+      return { ok: true, photos: ranked(photos.map(released), ask.query) }
+    },
+    world: async (ask, over) => {
+      const found = await real(ask, over)
+      return found.ok ? { ...found, photos: ranked(found.photos, ask.query) } : found
+    },
     drawing: source([drawings]),
   }
 }

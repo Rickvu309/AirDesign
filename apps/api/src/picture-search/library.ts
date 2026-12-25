@@ -10,8 +10,10 @@ import {
   type PictureSource,
   type PicturesFound,
   searchNet,
+  ranked,
   shaped,
   side,
+  termsOf,
   unreleased,
   wordsOf,
 } from "./source.js"
@@ -19,18 +21,18 @@ import { unmarked } from "./world.js"
 
 export const libraryHost = "isorepublic.com"
 const asked = "30"
-const enough = 6
+const enough = 3
 const mostShorter = 3
 const longestSide = 5_200
 const shortestSide = 1_400
 
 const pairsOf = (words: readonly string[]) =>
-  words.length < 3 ? [] : words.slice(1).map((word, at) => `${words[at]!} ${word}`)
+  words.length < 3 ? [] : words.slice(1, mostShorter + 1).map((word, at) => `${words[at]!} ${word}`)
 
 function saysWhole(title: string, text: string): boolean {
   const said = wordsOf(title)
   const starts = (word: string) => said.some((each) => each.startsWith(word))
-  const words = wordsOf(text).map((word) => (word.length > 3 ? word.replace(/s$/, "") : word))
+  const words = termsOf(text)
   return words.some(starts) && words.every((word) => starts(word) || !said.some((each) => each.includes(word)))
 }
 
@@ -82,14 +84,18 @@ export const libraryPhotos =
     }
     const words = wordsOf(ask.query)
     if (words.length === 0) return { ok: true, photos: [] }
-    const first = await search(words.join(" "))
-    if (!first.ok) return first
-    const kept = new Map(first.photos.map((photo) => [photo.page, photo]))
-    for (const shorter of [pairsOf(words), words.length < 2 ? [] : words]) {
-      if (kept.size >= Math.min(enough, ask.count)) break
-      const found = await Promise.all(shorter.slice(0, mostShorter).map(search))
-      for (const photo of byTurns(...found.map((each) => (each.ok ? each.photos : []))))
-        if (!kept.has(photo.page)) kept.set(photo.page, photo)
+    const whole = words.join(" ")
+    const alone = words.length < 2 ? [] : words.slice(0, mostShorter)
+    const rounds = words.length < 3 ? [[whole, ...alone]] : [[whole, ...pairsOf(words)], alone]
+    const kept = new Map<string, Found>()
+    let missing = false
+    for (const round of rounds) {
+      if (kept.size >= enough) break
+      const found = await Promise.all(round.map(search))
+      const [refused] = found.filter((each) => !each.ok)
+      if (refused !== undefined && kept.size === 0 && found.every((each) => !each.ok)) return refused
+      missing ||= refused !== undefined
+      for (const photo of byTurns(...found.map((each) => (each.ok ? each.photos : [])))) kept.set(photo.page, photo)
     }
-    return { ok: true, photos: [...kept.values()] }
+    return { ok: true, photos: ranked([...kept.values()], ask.query), missing }
   }

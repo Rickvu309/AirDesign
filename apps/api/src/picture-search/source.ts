@@ -8,7 +8,7 @@ type Asked = Parameters<NonNullable<DeckHost["photos"]>>[0]
 export type PictureAsk = Omit<Asked, "from">
 type Answered = Extract<Awaited<ReturnType<NonNullable<DeckHost["photos"]>>>, { readonly ok: true }>["photos"][number]
 
-export type Found = Omit<Answered, "number"> & { readonly preview: string }
+export type Found = Omit<Answered, "number"> & { readonly preview: string; readonly dated?: boolean }
 export type PicturesFound =
   | { readonly ok: true; readonly photos: readonly Found[]; readonly missing?: boolean }
   | { readonly ok: false; readonly refusal: "limit" | "server" }
@@ -52,6 +52,41 @@ export function byTurns(...lists: readonly (readonly Found[])[]): readonly Found
   const turns = Array.from({ length: longest }, (_, at) => lists.flatMap((list) => list[at] ?? [])).flat()
   const seen = new Set<string>()
   return turns.filter(({ page }) => !seen.has(page) && seen.add(page))
+}
+
+export const termsOf = (text: string) => wordsOf(text).map((word) => (word.length > 3 ? word.replace(/s$/, "") : word))
+
+function fileOf(page: string): string {
+  const name = page.slice(page.lastIndexOf("/", page.length - 2))
+  try {
+    return decodeURIComponent(name)
+  } catch {
+    return name
+  }
+}
+
+const missedBy = ({ alt, page }: Found, terms: readonly string[]) => {
+  const said = wordsOf(`${alt} ${fileOf(page)}`)
+  return terms.filter((term) => !said.some((each) => each.startsWith(term))).length
+}
+
+export function ranked(photos: readonly Found[], query: string): readonly Found[] {
+  const terms = termsOf(query)
+  const before = new Set<string>()
+  return photos
+    .map((photo) => {
+      const same = `${photo.credit} ${photo.alt}`.replace(/\d+/g, "")
+      const again = before.has(same) ? 1 : 0
+      before.add(same)
+      return { photo, place: missedBy(photo, terms) + again + (photo.dated === true ? 2 : 0) }
+    })
+    .toSorted((left, right) => left.place - right.place)
+    .map(({ photo }) => photo)
+}
+
+export function near(photos: readonly Found[], query: string): readonly Found[] {
+  const terms = termsOf(query)
+  return photos.filter((photo) => photo.dated !== true && missedBy(photo, terms) <= terms.length / 2)
 }
 
 export const nameOf = (value: unknown) => plain(value, longestName)
