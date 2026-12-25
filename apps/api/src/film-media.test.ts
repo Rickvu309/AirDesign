@@ -1,12 +1,12 @@
 import { createHash, randomBytes } from "node:crypto"
-import { type DeckId, deckRoutes, shareRoutes } from "@airdesign/catalog"
+import { type DeckId, deckRoutes, shareRoutes, storedPicture } from "@airdesign/catalog"
 import { filmFileLimits, limits } from "@airdesign/doom"
 import { movieFile, mp3File, wavFile } from "@airdesign/doom/testing"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
 
 import { agentHost } from "./doom/agent-host.js"
 import { createDoom } from "./doom/doom-deck.js"
-import { filmRoom } from "./doom/film-media.js"
+import { filmRoom, keepFilmFile } from "./doom/film-media.js"
 import { drainOriginals } from "./doom/original.js"
 import { type Answer, type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
 
@@ -221,6 +221,31 @@ it("keeps one row when two tabs keep the same file at once", async () => {
   stack.store.put(signed.url, bytes, signed.headers)
   const kept = await Promise.all([keep(deck, named(bytes)), keep(deck, named(bytes))])
   expect(kept.map((answer) => answer.ok)).toEqual([true, true])
+  expect(await rows(deck)).toHaveLength(1)
+})
+
+it("answers a tab with the file another tab kept while it was looking for it", async () => {
+  const deck = (await film()) as DeckId
+  const bytes = voice()
+  const signed = await ask(deck, bytes.length, named(bytes))
+  stack.store.put(signed.url, bytes, signed.headers)
+  const late = {
+    query: async (...asked: Parameters<typeof stack.deck.query>) => {
+      if (String(asked[0]).includes("starts_with(key"))
+        expect(await keep(deck, named(bytes))).toMatchObject({ ok: true })
+      return stack.deck.query(...asked)
+    },
+    connect: () => stack.deck.connect(),
+  }
+  const sha256 = storedPicture(named(bytes))
+  const answer = await keepFilmFile(
+    late as unknown as typeof stack.deck,
+    { deck, sha256 },
+    owner.email,
+    stack.store,
+    Number.MAX_SAFE_INTEGER,
+  )
+  expect(answer).toMatchObject({ ok: true, file: { kind: "sound" } })
   expect(await rows(deck)).toHaveLength(1)
 })
 
