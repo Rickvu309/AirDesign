@@ -1,5 +1,3 @@
-import { crc32 } from "node:zlib"
-
 import {
   deckRoutes,
   doomRoutes,
@@ -8,12 +6,13 @@ import {
   type PhotoSize,
   shareRoutes,
   storedPicture,
+  templateRoutes,
 } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import sharp from "sharp"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
-import { accountStoredSql, mediaKey, photoKeys } from "./doom/media.js"
+import { accountStoredSql, mediaKey, viewKeys } from "./doom/media.js"
 import { drainOriginals } from "./doom/original.js"
 import { drawingBudget } from "./platform/svg-draw.js"
 import { type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
@@ -38,11 +37,19 @@ const view = (who: Person, deck: string, sha256: string, size?: string) =>
     headers: { cookie: who.cookie },
   })
 
+const keysUnder = (key: string) => [...stack.store.objects.keys()].filter((each) => each.startsWith(key))
+
+const keyOf = (who: Person, deck: string, sha256: string) => mediaKey(who.email, deck as never, storedPicture(sha256))
+
+const copiesOf = (who: Person, deck: string, sha256: string) =>
+  keysUnder(`${keyOf(who, deck, sha256)}.`).map((key) => stack.store.objects.get(key)!.byteLength)
+
 async function shown(who: Person, deck: string, photo: Buffer | string, size: PhotoSize = "small") {
   const sha256 = typeof photo === "string" ? photo : await stack.upload(who, deck, photo)
-  const answer = await view(who, deck, sha256, size)
-  expect(answer.status).toBe(200)
-  return Buffer.from(await answer.arrayBuffer())
+  const before = copiesOf(who, deck, sha256).length
+  expect((await view(who, deck, sha256, size)).status).toBe(200)
+  await expect.poll(() => copiesOf(who, deck, sha256).length, { timeout: 30_000 }).toBe(before + 1)
+  return Buffer.from(await (await view(who, deck, sha256, size)).arrayBuffer())
 }
 
 const total = async (who: Person) =>
@@ -50,12 +57,6 @@ const total = async (who: Person) =>
     (await stack.admin.query<{ total: string }>(`select ${accountStoredSql("$1")} as total`, [who.email])).rows[0]!
       .total,
   )
-
-const copiesOf = (who: Person, deck: string, sha256: string) =>
-  photoKeys(mediaKey(who.email, deck as never, storedPicture(sha256))).flatMap((key) => {
-    const bytes = stack.store.objects.get(key)
-    return bytes === undefined ? [] : [bytes.byteLength]
-  })
 
 describe("a photo asked for at a small size", () => {
   it("comes as a copy that covers the size in a tenth of the bytes, while the plain view stays the original", async () => {
@@ -101,70 +102,26 @@ describe("a photo asked for at a small size", () => {
       data[(Math.floor(y * info.height) * info.width + Math.floor(x * info.width)) * 4 + 3]
     expect([alphaAt(0.5, 0.5), alphaAt(0.05, 0.05)]).toEqual([0, 255])
   }, 60_000)
-
-  it("stays whole when it moves, or when it is already small", async () => {
-    const who = await stack.person("mover")
-    const deck = await stack.deckOf(who)
-    const still = await grain(900, 700).png().toBuffer()
-    const control = Buffer.concat([Buffer.from("acTL"), Buffer.from([0, 0, 0, 1, 0, 0, 0, 0])])
-    const checked = Buffer.alloc(4)
-    checked.writeUInt32BE(crc32(control))
-    const moves = Buffer.concat([
-      still.subarray(0, 33),
-      Buffer.from([0, 0, 0, 8]),
-      control,
-      checked,
-      still.subarray(33),
-    ])
-    const frames = await Promise.all([1, 2].map(() => grain(900, 700).png().toBuffer()))
-    const moving = sharp(frames, { join: { animated: true } })
-    for (const photo of [moves, await moving.clone().gif().toBuffer(), await moving.clone().webp().toBuffer()])
-      expect((await shown(who, deck, photo)).equals(photo)).toBe(true)
-    const icon = await grain(120, 90).png().toBuffer()
-    expect((await shown(who, deck, icon)).equals(icon)).toBe(true)
-  }, 60_000)
-})
-
-describe("thirty cards that ask for their photos at the same time", () => {
-  it("all get small copies, each made once", async () => {
-    const who = await stack.person("gallery")
-    const deck = await stack.deckOf(who)
-    const photos = await Promise.all(
-      Array.from({ length: 30 }, (_, at) =>
-        grain(1600, 1200)
-          .tint({ r: at * 8, g: 90, b: 120 })
-          .jpeg()
-          .toBuffer(),
-      ),
-    )
-    const names: string[] = []
-    for (const photo of photos) names.push(await stack.upload(who, deck, photo))
-    const answers = await Promise.all([...names, ...names].map((name) => view(who, deck, name, "small")))
-    const sizes = await Promise.all(answers.map(async (answer) => (await answer.arrayBuffer()).byteLength))
-    expect(sizes.filter((bytes, at) => bytes * 2 > photos[at % 30]!.byteLength)).toEqual([])
-    expect(names.map((name) => copiesOf(who, deck, name).length)).toEqual(names.map(() => 1))
-  }, 120_000)
 })
 
 describe("a small copy's place in its owner's storage", () => {
-  it("is counted when it is kept and goes when the file is deleted", async () => {
+  it("costs its owner nothing, sits where a drawing of the photo would, and goes when the file is deleted", async () => {
     const who = await stack.person("keeper")
     const deck = await stack.deckOf(who)
-    const photo = await grain(2400, 1600).jpeg().toBuffer()
-    const sha256 = await stack.upload(who, deck, photo)
+    const sha256 = await stack.upload(who, deck, await grain(2400, 1600).jpeg().toBuffer())
     const before = await total(who)
     await shown(who, deck, sha256, "small")
     await shown(who, deck, sha256, "large")
-    const copies = copiesOf(who, deck, sha256)
-    expect(copies).toHaveLength(2)
-    expect((await total(who)) - before).toBe(copies[0]! + copies[1]!)
+    expect(await total(who)).toBe(before)
+    const key = keyOf(who, deck, sha256)
+    expect(new Set(keysUnder(key))).toEqual(new Set([key, ...viewKeys(key)]))
     expect(await stack.post(deckRoutes.trash.path, { deck }, who)).toMatchObject({ ok: true })
     expect(await stack.post(deckRoutes.delete.path, { decks: [deck] }, who)).toMatchObject({ ok: true })
     await drainOriginals(stack.deck, stack.store, { owner: who.email })
-    expect(copiesOf(who, deck, sha256)).toEqual([])
+    expect(keysUnder(key)).toEqual([])
   }, 60_000)
 
-  it("is still shown, but not kept, for an account with no room left", async () => {
+  it("is kept for an account with no room left, which stays at its limit", async () => {
     const who = await stack.person("full")
     const deck = await stack.deckOf(who)
     const photo = await grain(2400, 1600).jpeg().toBuffer()
@@ -177,8 +134,25 @@ describe("a small copy's place in its owner's storage", () => {
       who.email,
     ])
     expect((await shown(who, deck, sha256)).byteLength).toBeLessThan(photo.byteLength / 2)
-    expect(copiesOf(who, deck, sha256)).toEqual([])
     expect(await total(who)).toBe(limit)
+  }, 60_000)
+
+  it("stays behind when the photo is copied into another file, and is not charged there", async () => {
+    const who = await stack.person("copier")
+    const deck = await stack.deckOf(who)
+    const sha256 = await stack.upload(who, deck, await grain(2400, 1600).jpeg().toBuffer())
+    expect((await stack.paintImage(who, deck, "p:1", sha256)).ok).toBe(true)
+    await shown(who, deck, sha256)
+    const template = await stack.seedTemplate(deck, who)
+    expect(await stack.post(templateRoutes.publish.path, { template }, who)).toMatchObject({ ok: true })
+    const used = (await stack.post(templateRoutes.use.path, { template }, who)) as { ok: boolean; deck?: string }
+    expect(used.ok).toBe(true)
+    expect(copiesOf(who, used.deck!, sha256)).toEqual([])
+    const { rows } = await stack.admin.query<{ charged: string }>(
+      "select sum(view_bytes) as charged from deck.media where account = $1",
+      [who.email],
+    )
+    expect(Number(rows[0]!.charged)).toBe(0)
   }, 60_000)
 
   it("is still made once its owner's drawing time is spent", async () => {

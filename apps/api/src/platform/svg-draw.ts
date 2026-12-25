@@ -254,4 +254,6 @@ export const sizeSvg = (lane: string, bytes: Uint8Array) => shared.size(lane, by
 export const viewSvg = (lane: string, bytes: Uint8Array, side: number, fresh = false) =>
   shared.view(lane, bytes, side, fresh)
 
-export const shrinkRaster = (lane: string, bytes: Uint8Array, room: PixelSize) => shared.shrink(lane, bytes, room)
+const photos = new PictureWorker({ limits: { ...pictureLimits, perLane: 5, anonymous: 5 } })
+
+export const shrinkRaster = (lane: string, bytes: Uint8Array, room: PixelSize) => photos.shrink(lane, bytes, room)

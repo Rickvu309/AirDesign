@@ -54,11 +54,13 @@ delete from deck.original_delete where key in (
 
 const copiesTogether = 8
 
-export type Held = { readonly key: string; readonly sha256: StoredPicture; readonly bytes: number }
-type Copied = Held & { readonly views: number }
+type Placed = { readonly key: string; readonly sha256: StoredPicture; readonly bytes: number }
+export type Held = Placed & { readonly drawn: boolean }
+type Copied = Placed & { readonly views: number }
 type Refused = { readonly ok: false; readonly refusal: "payload" | "storage" | "present" | "missing" | "limit" }
 
-const deckMediaSql = "select sha256, key, bytes from deck.media where deck = $1 and sha256 = any($2::text[])"
+const deckMediaSql =
+  "select sha256, key, bytes, view_bytes > 0 as drawn from deck.media where deck = $1 and sha256 = any($2::text[])"
 
 export const mediaOf =
   (db: Sql, deck: DeckId) =>
@@ -101,7 +103,7 @@ async function copiedViews(store: OriginalStore, from: string, to: string): Prom
   return bytes
 }
 
-export async function dropCopies(db: Sql, copies: readonly Held[], email: string): Promise<void> {
+export async function dropCopies(db: Sql, copies: readonly Placed[], email: string): Promise<void> {
   if (copies.length > 0) await db.query(queueSql, [copies.map((copy) => copy.key), email])
 }
 
@@ -126,7 +128,7 @@ export async function copyObjects(
           key,
           sha256: source.sha256,
           bytes: source.bytes,
-          views: await copiedViews(store, source.key, key),
+          views: source.drawn ? await copiedViews(store, source.key, key) : 0,
         })
       else missing = true
     }

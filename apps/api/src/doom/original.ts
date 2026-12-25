@@ -1,6 +1,6 @@
 import type { OriginalStore } from "../platform/original-store.js"
 import { type Sql, inTransaction } from "../platform/pool.js"
-import { photoKeys, viewKeys } from "./picture-view.js"
+import { viewKeys } from "./picture-view.js"
 
 type Queued = { readonly key: string; readonly expired: boolean; readonly held: boolean }
 
@@ -19,7 +19,7 @@ returning queued.key, expires <= now() as expired,
 async function attempt(store: OriginalStore, row: Queued): Promise<boolean> {
   if (row.held) return true
   try {
-    await Promise.all([row.key, ...viewKeys(row.key), ...photoKeys(row.key)].map((key) => store.delete(key)))
+    await Promise.all([row.key, ...viewKeys(row.key)].map((key) => store.delete(key)))
   } catch {
     process.stderr.write("api original delete failed: storage\n")
     return false

@@ -144,7 +144,7 @@ with published as (
 select id from published`
 
 const sourcesSql = `
-select m.sha256, m.key, m.bytes from deck.media m
+select m.sha256, m.key, m.bytes, m.view_bytes > 0 as drawn from deck.media m
 where m.deck = $1 and m.sha256 = any($2::text[])
   and not exists (select 1 from deck.template_media kept where kept.template_id = $3 and kept.sha256 = m.sha256)`
 
