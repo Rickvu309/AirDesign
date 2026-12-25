@@ -90,7 +90,7 @@ const linkSql = "update deck.doom set link_access = $3, link_role = $4 where id 
 const sharedSql = `
 select d.id, d.name, d.product, d.edited, deck.deck_role(d.id, $1) as role
 from deck.deck_share s join deck.doom d on d.id = s.deck_id
-where s.email = $1 and d.owner <> $1 and d.trashed is null
+where s.email = $1 and d.owner <> $1 and d.trashed is null and d.product = any($2::text[])
 order by d.edited desc, d.id desc
 limit 200`
 
@@ -189,10 +189,10 @@ export async function linkDeck(
   return deckPeople(db, parsed, email, people)
 }
 
-export async function sharedDecks(db: Sql, email: string) {
+export async function sharedDecks(db: Sql, email: string, products: readonly Product[]) {
   const { rows } = await db.query<{ id: DeckId; name: string; edited: Date; role: Invitee; product: Product }>(
     sharedSql,
-    [email],
+    [email, products],
   )
   return {
     ok: true,

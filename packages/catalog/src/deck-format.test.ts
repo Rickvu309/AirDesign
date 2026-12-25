@@ -9,6 +9,7 @@ import {
   guestRoutes,
   olderClient,
   presentRoutes,
+  readableProducts,
   stampFormat,
   stampedFormat,
 } from "./index.js"
@@ -68,6 +69,12 @@ it("names this code's format in one header, and reads a caller's number or none"
     expect(clientFormat(odd)).toBe("none")
 })
 
+it("names a film only to a caller whose code reads one, and a deck or a page to any", () => {
+  expect(readableProducts(String(deckFormat))).toEqual(["deck", "page", "motion"])
+  expect(readableProducts("10")).toEqual(["deck", "page", "motion"])
+  for (const older of ["9", "8", "0", undefined, "one"]) expect(readableProducts(older)).toEqual(["deck", "page"])
+})
+
 it("calls a caller older when it sent no number or a lower one", () => {
   expect(olderClient("none")).toBe(true)
   expect(olderClient(deckFormat - 1)).toBe(true)
@@ -85,6 +92,7 @@ const shapes: Readonly<Record<number, string>> = {
   7: "fb258bdd83d2159b",
   8: "bbb2a7f4f4633d6c",
   9: "29e8a6f8d7f78590",
+  10: "2516a92b884659aa",
 }
 
 function canonical(shape: unknown): unknown {

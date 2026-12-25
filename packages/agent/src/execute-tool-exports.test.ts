@@ -240,6 +240,20 @@ describe("what only Present uses", () => {
     },
   )
 
+  it("refuses each on a film in a film's words, and never sends its person to an export", async () => {
+    const by = agent({ product: "motion" })
+    const { deck, slides } = await by.made()
+    for (const [field, words] of [
+      [fields[0][0], "A film has no Present, so it takes no transition. A share link shows it."],
+      [fields[1][0], "Put the words on the shot as text."],
+      [fields[2][0], "A film has no Present to be skipped in."],
+    ] as const) {
+      const { note } = await by.call(`update({ target: "${slides[0]!}", ${field} })`, deck)
+      expect(note).toContain(words)
+      expect(note).not.toMatch(/export/i)
+    }
+  })
+
   it("lets a page put each back to nothing, and a copied page carries none of them", async () => {
     const by = agent({ product: "page" })
     const { deck, slides } = await by.made()
@@ -257,10 +271,13 @@ describe("what only Present uses", () => {
 
 describe("a present link asked of an agent", () => {
   it("says a page has no Present, open or named by id, and tells a deck's person to use Present", async () => {
-    for (const product of ["page", "deck"] as const) {
+    for (const [product, words] of [
+      ["page", "A page has no Present, so it has no present link, and nothing changed. A share link shows its pages"],
+      ["motion", "A film has no Present, so it has no present link, and nothing changed. A share link shows its shots"],
+      ["deck", "with Present for a present link"],
+    ] as const) {
       const by = agent({ product })
       const { deck } = await by.made()
-      const words = product === "page" ? "A page has no Present" : "with Present for a present link"
       for (const answer of [
         await by.call("presentLink({ on: true })", deck),
         await by.call(`presentLink({ deck: "${deck}", on: true })`),

@@ -202,6 +202,7 @@ function facets(node: Node): readonly RoughDrawing[] {
 
 const roughIn = {
   deck: () => [],
+  motion: () => [],
   page: (doom, slides) =>
     slides.flatMap((slide) =>
       descendantsOf(doom, slide)

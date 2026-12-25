@@ -1,7 +1,7 @@
 import { products } from "@airdesign/doom"
 import { expect, it } from "vitest"
 
-import { deckRoutes, doomRoutes, productDefaults, readCreateDeck } from "./index.js"
+import { deckRoutes, doomRoutes, offeredProducts, productDefaults, readCreateDeck } from "./index.js"
 
 it("holds one row of defaults per product, and Air Deck's says what the app does today", () => {
   expect(Object.keys(productDefaults)).toEqual([...products])
@@ -17,6 +17,13 @@ it("lets a caller make a page, and refuses a word that names no product", () => 
   expect(read({ deck: "a1" })).toEqual({ ok: true, deck: "a1" })
   expect(read({ deck: "a1", product: "page" })).toEqual({ ok: true, deck: "a1", product: "page" })
   expect(read({ deck: "a1", product: "poster" })).toMatchObject({ ok: false })
+})
+
+it("reads a film but offers it to nobody yet, neither a person nor an agent", () => {
+  expect(offeredProducts).toEqual(["deck", "page"])
+  expect(productDefaults.motion).toEqual({ formats: ["wide"], outputs: [], present: false })
+  expect(doomRoutes.create.read({ deck: "a1", product: "motion" })).toMatchObject({ ok: false })
+  expect(readCreateDeck({ product: "motion" })).toMatchObject({ ok: false, field: "product", form: "deck, page" })
 })
 
 it("gives a page its own named sizes", () => {
@@ -83,6 +90,7 @@ it("reads each listed file's product, and a list from before products", () => {
   const row = { deck: "a1", name: "Board", edited: "now", created: "now", doom: { rev: 1 } }
   const answer = (listed: object) => ({ ok: true, account: { email: "a@example.com" }, decks: [listed], trash: [] })
   expect(deckRoutes.list.result(answer({ ...row, product: "page" }))).toMatchObject({ decks: [{ product: "page" }] })
+  expect(deckRoutes.list.result(answer({ ...row, product: "motion" }))).toMatchObject({ ok: true })
   expect(deckRoutes.list.result(answer(row))).toMatchObject({ ok: true })
   expect(deckRoutes.list.result(answer({ ...row, product: 1 }))).toEqual({ ok: false, refusal: "payload" })
 })

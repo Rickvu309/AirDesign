@@ -1,11 +1,13 @@
 import { randomBytes } from "node:crypto"
-import { deckRoutes, doomRoutes, shareRoutes, templateRoutes } from "@airdesign/catalog"
+import { type DeckId, deckRoutes, doomRoutes, formatHeaders, shareRoutes, templateRoutes } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { seededDraw } from "@airdesign/doom/testing"
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
+import { createDoom } from "./doom/doom-deck.js"
 import { startIds } from "./doom/doom-start.js"
+import { ask } from "./testing/harness.js"
 import { type Answer, type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
 
 let stack: SharingStack
@@ -49,8 +51,25 @@ async function openedProduct(deck: string, who = owner) {
   return fold === undefined ? undefined : doom.deckProduct(fold)
 }
 
+async function listFor(who: Person, path: string, headers: Readonly<Record<string, string>> = formatHeaders) {
+  const { json } = await ask(stack.base, "POST", path, {}, who.cookie, headers)
+  return json as {
+    readonly ok: boolean
+    readonly decks: { deck: string; product: string }[]
+    readonly trash?: unknown[]
+  }
+}
+
+async function film(): Promise<string> {
+  const deck = `film${randomBytes(6).toString("hex")}`
+  expect(await createDoom(stack.admin, { deck: deck as DeckId }, owner.email, { product: "motion" })).toMatchObject({
+    ok: true,
+  })
+  return deck
+}
+
 async function answers(deck: string) {
-  const { decks } = await stack.post(deckRoutes.list.path, {}, owner)
+  const { decks } = await listFor(owner, deckRoutes.list.path)
   const state = await call("airdesign_get_app_state", {})
   const read = await call("airdesign_execute", { deck, script: "get()" })
   const listed = (rows: unknown) => (rows as { deck: string; product: string }[]).find((row) => row.deck === deck)
@@ -82,6 +101,57 @@ describe("a file's product on the server", () => {
     expect(await openedProduct(deck, friend)).toBe("page")
     const shared = await stack.post(shareRoutes.shared.path, {}, friend)
     expect(shared.decks).toMatchObject([{ deck, product: "page" }])
+  })
+
+  it("answers motion everywhere for a film, which opens as one blank shot, takes an edit and has no export or Present", async () => {
+    const deck = await film()
+    expect(await answers(deck)).toEqual(everywhere("motion"))
+    const fold = doom.readFold((await stack.post(doomRoutes.open.path, { deck }, owner)).fold)!
+    expect(doom.deckOf(fold).size).toEqual({ w: 1920, h: 1080, product: "motion" })
+    expect(doom.slidesOf(fold).map(({ name }) => name)).toEqual(["Shot 1"])
+    expect(await stack.edit(owner, deck, [{ node: startIds.slide, prop: "name", value: "Opening" }])).toMatchObject({
+      ok: true,
+    })
+    const noted = (script: string) => call("airdesign_execute", { deck, script })
+    expect(await noted('exportDeck({ format: "pdf" })')).toMatchObject({
+      ok: false,
+      note: expect.stringContaining("A film has no export yet."),
+    })
+    expect(await noted("presentLink({ on: true })")).toMatchObject({
+      ok: false,
+      note: expect.stringContaining("A film has no Present"),
+    })
+  })
+
+  it("lets neither a person nor an agent make a film yet", async () => {
+    const deck = `film${randomBytes(6).toString("hex")}`
+    expect(await stack.post(doomRoutes.create.path, { deck, product: "motion" }, owner)).toMatchObject({ ok: false })
+    expect(await call("airdesign_execute", { script: 'createDeck({ product: "motion" })' })).toMatchObject({
+      ok: false,
+      field: "product",
+    })
+  })
+
+  it("leaves a film out of the lists of a tab whose code cannot read one, and keeps the rest", async () => {
+    const page = await fileOf("page")
+    const [kept, trashed] = [await film(), await film()]
+    await stack.post(deckRoutes.trash.path, { deck: trashed }, owner)
+    for (const deck of [page, kept])
+      await stack.post(shareRoutes.share.path, { deck, email: friend.email, role: "can-view" }, owner)
+    const ids = (rows: unknown) => (rows as { deck: string }[]).map(({ deck }) => deck)
+    const home = await listFor(owner, deckRoutes.list.path)
+    expect(ids(home.decks)).toEqual(expect.arrayContaining([page, kept]))
+    expect(ids(home.trash)).toContain(trashed)
+    expect(ids((await listFor(friend, shareRoutes.shared.path)).decks)).toEqual(expect.arrayContaining([page, kept]))
+    for (const headers of [{}, { "x-airdesign-format": "9" }]) {
+      const older = await listFor(owner, deckRoutes.list.path, headers)
+      const products = [...older.decks, ...(older.trash as typeof older.decks)].map(({ product }) => product)
+      expect(ids(older.decks)).toContain(page)
+      expect(products).not.toContain("motion")
+      const shared = ids((await listFor(friend, shareRoutes.shared.path, headers)).decks)
+      expect(shared).toContain(page)
+      expect(shared).not.toContain(kept)
+    }
   })
 
   it("invites a person to a page or a deck by its own word", async () => {

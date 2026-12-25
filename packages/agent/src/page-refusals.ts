@@ -1,21 +1,28 @@
-import { productDefaults } from "@airdesign/catalog"
+import { productDefaults, productNouns } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { refused, type Answer } from "./answer.js"
 
 export const presents = (view: doom.Doom): boolean => productDefaults[doom.deckProduct(view)].present
 
-export const pageHasNoPresent =
-  "A page has no Present, so it has no present link, and nothing changed. A share link shows its pages: tell the person to turn one on in the editor with Share."
+export function noPresentLink(product: doom.Product): string {
+  const { file, unit } = productNouns[product]
+  return `A ${file.one} has no Present, so it has no present link, and nothing changed. A share link shows its ${unit.other}: tell the person to turn one on in the editor with Share.`
+}
 
 type SlideLook = Pick<Extract<doom.Intent, { readonly op: "update" }>, "transition" | "notes" | "skipped">
 
-const reasons = {
-  transition: "A page has no Present, so it takes no transition. It exports as PDF or PNG, and a share link shows it.",
-  notes: "A page has no Present, so it takes no presenter notes. Put the words on the page as text.",
-  skipped:
-    "A page has no Present to be skipped in. To leave one out of an export, name the others in exportDeck({ format, slides }).",
-} as const
+function reasons(product: doom.Product) {
+  const { file, unit } = productNouns[product]
+  const outputs = productDefaults[product].outputs.map((output) => output.toUpperCase()).join(" or ")
+  const shown = outputs === "" ? "A share link shows it." : `It exports as ${outputs}, and a share link shows it.`
+  const left = "To leave one out of an export, name the others in exportDeck({ format, slides })."
+  return {
+    transition: `A ${file.one} has no Present, so it takes no transition. ${shown}`,
+    notes: `A ${file.one} has no Present, so it takes no presenter notes. Put the words on the ${unit.one} as text.`,
+    skipped: `A ${file.one} has no Present to be skipped in.${outputs === "" ? "" : ` ${left}`}`,
+  } as const
+}
 
 export function presentOnlyRefusal(view: doom.Doom, intent: doom.Intent): Answer | undefined {
   if (presents(view)) return undefined
@@ -29,5 +36,5 @@ export function presentOnlyRefusal(view: doom.Doom, intent: doom.Intent): Answer
         : skipped === true
           ? "skipped"
           : undefined
-  return field === undefined ? undefined : refused("field", { field, note: reasons[field] })
+  return field === undefined ? undefined : refused("field", { field, note: reasons(doom.deckProduct(view))[field] })
 }

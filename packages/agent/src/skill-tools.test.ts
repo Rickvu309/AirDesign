@@ -269,15 +269,17 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
   it.each(products)(
     "sends an outside agent that reads a deck's guide beside an open %s to that file's guides",
     async (on) => {
-      const { decks, made } = agent(on === "page" ? productFormats.page[0]!.size : undefined)
+      const { decks, made } = agent(on === "deck" ? undefined : productFormats[on][0]!.size)
       const { deck } = await made()
       const open: DeckHost = { ...decks, openTab: () => ({ deck: deck as never }) as never }
       const noteOf = async (name: string, guided: boolean, host: DeckHost) =>
         (await callTool("airdesign_read_skill", { name }, { ...sessionFor(), guided }, host)).fields.note
-      const sent = { deck: "", page: ` ${openFileNotes.page[0]}` }[on]
+      const sent = { deck: "", page: ` ${openFileNotes.page[0]}`, motion: ` ${openFileNotes.motion[0]}` }[on]
       for (const name of ["air-mode", " air-mode.md ", "new-deck", "compose"])
         expect(await noteOf(name, false, open), name).toBe(`${String(await noteOf(name, false, decks))}${sent}`)
-      for (const name of ["new-page", "page/air-mode", "deck/air-mode"])
+      const pagesOwn = on === "motion" ? sent : ""
+      expect(await noteOf("new-page", false, open)).toBe(`${String(await noteOf("new-page", false, decks))}${pagesOwn}`)
+      for (const name of ["page/air-mode", "deck/air-mode"])
         expect(await noteOf(name, false, open), name).toBe(await noteOf(name, false, decks))
       expect(await noteOf("air-mode", true, open)).toBe(await noteOf("air-mode", true, decks))
       const same = guides(on).find(

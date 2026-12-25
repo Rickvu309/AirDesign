@@ -21,6 +21,7 @@ const spoken = [
 const otherNoun = {
   deck: /(?<!off-|reload the )\bpages?\b/i,
   page: /\b(?:deck|slide)s?\b/i,
+  motion: /\b(?:deck|slide)s?\b/i,
 } as const satisfies Record<Product, RegExp>
 
 async function sampleSources(): Promise<readonly string[]> {

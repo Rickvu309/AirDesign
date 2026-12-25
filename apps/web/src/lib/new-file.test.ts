@@ -15,10 +15,15 @@ it("reads back each page size it writes", () => {
   }
 })
 
-it.each(["?product=book", "?format=portrait", "?product=", "?product=deck&format=a4", "?product=Page"])(
-  "makes a plain deck from %s",
-  (search) => expect(newFileStart(search)).toEqual({ product: "deck" }),
-)
+it.each([
+  "?product=book",
+  "?product=motion",
+  "?product=motion&format=wide",
+  "?format=portrait",
+  "?product=",
+  "?product=deck&format=a4",
+  "?product=Page",
+])("makes a plain deck from %s", (search) => expect(newFileStart(search)).toEqual({ product: "deck" }))
 
 it.each(["?product=page", "?product=page&format=wide", "?product=page&format="])(
   "makes a Portrait page from %s",

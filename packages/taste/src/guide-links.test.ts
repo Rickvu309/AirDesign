@@ -6,18 +6,20 @@ import { guides } from "./index.js"
 
 const consultingCraft = /\bMECE\b|issue.tree|driver.equation|two-by-two|\b2x2\b|matched control|control group|qa-plan/i
 
+const deckPlaybooks = [
+  "add-exhibit",
+  "edit-slides",
+  "from-template",
+  "interior-concept",
+  "new-deck",
+  "redesign-deck",
+  "restyle",
+  "review-deck",
+]
 const playbooks = {
-  deck: [
-    "add-exhibit",
-    "edit-slides",
-    "from-template",
-    "interior-concept",
-    "new-deck",
-    "redesign-deck",
-    "restyle",
-    "review-deck",
-  ],
+  deck: deckPlaybooks,
   page: ["add-exhibit", "edit-slides", "new-ad", "new-page", "restyle", "review-deck"],
+  motion: deckPlaybooks,
 }
 
 describe.each(products)("guide links on a %s", (product) => {

@@ -8,10 +8,12 @@ it("names a file and its units for every product, with a plural for each", () =>
   expect(products.map((product) => Object.values(productNouns[product].file))).toEqual([
     ["deck", "decks"],
     ["page", "pages"],
+    ["film", "films"],
   ])
   expect(products.map((product) => [0, 1, 2].map((count) => fileWords[product].unitsOf(count)))).toEqual([
     ["0 slides", "1 slide", "2 slides"],
     ["0 pages", "1 page", "2 pages"],
+    ["0 shots", "1 shot", "2 shots"],
   ])
 })
 

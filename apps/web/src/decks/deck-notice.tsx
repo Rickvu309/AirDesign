@@ -7,7 +7,7 @@ import "./deck-notice.css"
 
 export type NoticeDeck = Pick<ListedDeck, "deck" | "name" | "doom" | "product">
 
-const slideInsets = { deck: 0, page: 3 } satisfies Record<Product, number>
+const slideInsets = { deck: 0, page: 3, motion: 0 } satisfies Record<Product, number>
 
 type State = "moving" | "moved" | "moveFailed" | "restoring" | "restored" | "restoreFailed" | "renameFailed"
 

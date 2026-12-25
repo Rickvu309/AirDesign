@@ -201,7 +201,7 @@ function styleUnits(): readonly Source[] {
   })
 }
 
-const prefixes = { deck: "", page: "page/" } as const satisfies Readonly<Record<Product, string>>
+const prefixes = { deck: "", page: "page/", motion: "" } as const satisfies Readonly<Record<Product, string>>
 
 export const guideCall = (name: string, product: Product) =>
   `airdesign_read_skill({ name: ${quote(`${prefixes[product]}${name}`)} })`

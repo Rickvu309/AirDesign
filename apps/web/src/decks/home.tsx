@@ -78,6 +78,7 @@ function gridLayout(section: HomeSection, mobile: boolean) {
 const phoneCards = {
   deck: { shape: "aspect-video", inset: 0 },
   page: { shape: "aspect-square", inset: undefined },
+  motion: { shape: "aspect-video", inset: 0 },
 } satisfies Record<Product, { readonly shape: string; readonly inset: number | undefined }>
 
 function previewHeight(section: HomeSection, mobile: boolean, product: Product = "deck") {

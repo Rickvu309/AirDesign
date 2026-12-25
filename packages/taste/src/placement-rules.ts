@@ -7,12 +7,15 @@ import { variablesOf } from "./variables/index.js"
 
 const edgeShare = core["layout.placement.edgeShare"]
 
+const edgeMargins = (h: number): Defaults["margins"] => {
+  const edge = Math.round(h * edgeShare)
+  return { y: edge, h: h - 2 * edge }
+}
+
 const marginsOf = {
-  deck: (h) => {
-    const edge = Math.round(h * edgeShare)
-    return { y: edge, h: h - 2 * edge }
-  },
+  deck: edgeMargins,
   page: (_, body) => body,
+  motion: edgeMargins,
 } satisfies Record<Product, (h: number, body: Defaults["body"]) => Defaults["margins"]>
 
 export const placementRules: PlacementRules = {

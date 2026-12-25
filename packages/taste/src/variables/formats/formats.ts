@@ -64,9 +64,9 @@ const blockFormats = { wide, standard } satisfies Record<FormatName, unknown>
 const blockLayer = (name: FormatName): VariableLayer =>
   Object.assign({}, blockFormats[name], ...blockVariables.map((layers) => layers[name]))
 
-const deckFormat = (name: FormatName): Format => ({
+const wideFormat = (name: FormatName, product: "deck" | "motion"): Format => ({
   name,
-  size: { w: blockFormats[name]["layout.slide.w"], h: blockFormats[name]["layout.slide.h"], product: "deck" },
+  size: { w: blockFormats[name]["layout.slide.w"], h: blockFormats[name]["layout.slide.h"], product },
   variables: blockLayer(name),
 })
 
@@ -98,9 +98,13 @@ function pageFormat(name: string, blocks: FormatName, file: PageFile): PageForma
   }
 }
 
-export const formats: readonly Format[] = [deckFormat("wide"), deckFormat("standard")]
+export const formats: readonly Format[] = [wideFormat("wide", "deck"), wideFormat("standard", "deck")]
 
-export const productFormats: { readonly deck: readonly Format[]; readonly page: readonly PageFormat[] } = {
+export const productFormats: {
+  readonly deck: readonly Format[]
+  readonly page: readonly PageFormat[]
+  readonly motion: readonly Format[]
+} = {
   deck: formats,
   page: [
     pageFormat("portrait", "standard", portrait),
@@ -109,6 +113,7 @@ export const productFormats: { readonly deck: readonly Format[]; readonly page: 
     pageFormat("a4", "standard", a4),
     pageFormat("poster", "wide", poster),
   ],
+  motion: [wideFormat("wide", "motion")],
 } satisfies Record<Product, readonly Format[]>
 
 export const paperOf = ({ w, h, product }: ProductSize): Size | undefined =>

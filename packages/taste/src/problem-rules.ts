@@ -54,6 +54,7 @@ function pageRules(asked: Size): ProblemRules {
 const rulesOf = {
   deck: () => problemRules,
   page: pageRules,
+  motion: () => problemRules,
 } satisfies Record<Product, (size: Size) => ProblemRules>
 
 export const problemRulesOf = (size: ProductSize): ProblemRules => rulesOf[size.product](size)

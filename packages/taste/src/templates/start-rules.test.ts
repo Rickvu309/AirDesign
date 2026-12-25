@@ -20,7 +20,7 @@ const person = { kind: "person", id: "test" } as const
 
 const french: StartLayout = {
   ...starts,
-  deckName: { deck: "Présentation vide", page: "Présentation vide" },
+  deckName: { deck: "Présentation vide", page: "Présentation vide", motion: "Présentation vide" },
   title: { name: "Titre", chars: "Sans titre" },
   subtitle: { name: "Sous-titre", chars: "Sous-titre" },
 }

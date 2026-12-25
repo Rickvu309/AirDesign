@@ -1,4 +1,6 @@
-export const deckFormat = 9
+import { type Product, products } from "@airdesign/doom"
+
+export const deckFormat = 10
 
 export const stampedFormat = 8
 
@@ -27,4 +29,11 @@ export function clientFormat(raw: unknown): ClientFormat {
 
 export function olderClient(format: ClientFormat): boolean {
   return format === "none" || format < deckFormat
+}
+
+const readsProductSince: Readonly<Record<Product, number>> = { deck: 0, page: 0, motion: 10 }
+
+export function readableProducts(raw: unknown): Product[] {
+  const format = clientFormat(raw)
+  return products.filter((product) => readsProductSince[product] <= (format === "none" ? 0 : format))
 }

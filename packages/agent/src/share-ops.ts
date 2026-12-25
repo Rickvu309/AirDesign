@@ -6,7 +6,7 @@ import { refused } from "./answer.js"
 import type { Shared } from "./deck-host.js"
 import { templateMissing, type TemplateOpAnswer } from "./template-ops.js"
 import type { AccountContext, AccountHost } from "./operation.js"
-import { pageHasNoPresent, presents } from "./page-refusals.js"
+import { noPresentLink, presents } from "./page-refusals.js"
 
 const shareOwnerOnly =
   "Only the owner can change who has access, change a template's access, or publish it. Ask the owner to do it."
@@ -27,7 +27,7 @@ async function wideningRefused(host: AccountHost, ask: ShareAsk, open: DeckId | 
   const deck = ask.verb === "presentLink" ? (ask.deck ?? open) : undefined
   const opened = deck === undefined ? undefined : await host.open(deck)
   return opened?.ok === true && !presents(opened.fold)
-    ? refused("field", { note: pageHasNoPresent })
+    ? refused("field", { note: noPresentLink(doom.deckProduct(opened.fold)) })
     : refused("person", { note: personWidens })
 }
 
@@ -69,7 +69,6 @@ function refusedShare(failed: Extract<Shared, { ok: false }>, verb: ShareVerb) {
   if (failed.refusal === "pictures") return refused("limit", { note: firstSlidePictures })
   if (failed.refusal === "nested") return refused("limit", { note: nestedTooDeep })
   if (failed.refusal === "large") return refused("limit", { note: templateTooLarge })
-  if (failed.refusal === "field" && verb === "presentLink") return refused("field", { note: pageHasNoPresent })
   if (failed.refusal === "field") return refused("field", { field: "email", note: notYou })
   if (failed.refusal === "deck") return refused("deck")
   return refused("store")

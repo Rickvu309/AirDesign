@@ -1,3 +1,4 @@
+import { offeredProducts } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { style } from "@airdesign/taste"
 import { sampleDeck, sampleSlides } from "@/samples/sample-slides"
@@ -263,11 +264,11 @@ const minePages: readonly SampleTemplate[] = [
 const listOf = (templates: readonly SampleTemplate[]) => ({ templates, next: undefined })
 
 export const sampleMixedPools: CommunityPools = {
-  explore: { ...listOf([growth, poster, board, launch, report, architecture, sales]), products: doom.products },
+  explore: { ...listOf([growth, poster, board, launch, report, architecture, sales]), products: offeredProducts },
   [poolKey("explore", "deck")]: listOf([growth, board, launch, architecture, sales]),
   [poolKey("explore", "page")]: listOf(pageSamples),
   shared: samplePools.shared,
-  mine: { ...listOf([...minePages, ...mineSamples]), products: doom.products },
+  mine: { ...listOf([...minePages, ...mineSamples]), products: offeredProducts },
   [poolKey("mine", "deck")]: samplePools.mine,
   [poolKey("mine", "page")]: listOf(minePages),
 }

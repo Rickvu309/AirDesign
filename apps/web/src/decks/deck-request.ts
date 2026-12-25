@@ -1,9 +1,11 @@
+import { formatHeaders } from "@airdesign/catalog"
+
 import { signInAddress } from "@/account/sign-in-address"
 
 async function sent(path: string, body: object) {
   const response = await fetch(path, {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", ...formatHeaders },
     body: JSON.stringify(body),
   })
   return { status: response.status, answer: await response.json() }

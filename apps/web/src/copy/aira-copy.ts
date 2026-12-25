@@ -227,6 +227,11 @@ export const airaStarters = {
     deck: ["Sharpen the main message", "Unify the page design", "Strengthen the headline"],
     selection: ["Make this clearer", "Simplify the layout", "Improve the visual hierarchy"],
   },
+  motion: {
+    empty: ["Draft a film from my notes", "Announce a product launch", "Tell our story in five shots"],
+    deck: ["Review the flow of this film", "Unify the shot design", "Strengthen the opening"],
+    selection: ["Make this clearer", "Simplify the layout", "Improve the visual hierarchy"],
+  },
 } as const satisfies Readonly<Record<Product, Starters>>
 
 export const airaFileCopy = forEachProduct(({ file, unit, units, Unit, Units, unitsOf }) => ({

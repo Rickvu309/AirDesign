@@ -37,6 +37,14 @@ export const productWords = {
     allInTrashTitle: "No pages here",
     allInTrashBody: "Your pages are in Trash.",
   },
+  motion: {
+    mark: "Film",
+    filter: "Films",
+    foundOf: (count) => (count === 1 ? "1 film found" : `${counted.format(count)} films found`),
+    noMatchTitleOf: (query) => `No films match “${query}”`,
+    allInTrashTitle: "No films here",
+    allInTrashBody: "Your films are in Trash.",
+  },
 } as const satisfies Readonly<Record<Product, ProductWords>>
 
 export const homeCopy = {

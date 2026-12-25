@@ -18,6 +18,11 @@ it("keeps each one-product guide to the product that names it", () => {
   expect([readBy("look", "page"), readBy("look", "deck")]).toEqual([true, true])
 })
 
+it("gives a film the deck's guides until it has its own", () => {
+  expect(forProduct(text, "motion")).toBe(forProduct(text, "deck"))
+  expect([readBy("new-deck", "motion"), readBy("new-page", "motion")]).toEqual([true, false])
+})
+
 it("takes a passage for one product alone", () => {
   expect(forProduct("A\n{{page}}\nB\n{{end}}\n", "deck")).toBe("A\n")
   expect(forProduct("A\n{{page}}\nB\n{{end}}\n", "page")).toBe("A\nB\n")

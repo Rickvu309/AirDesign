@@ -54,7 +54,7 @@ export {
 } from "./template-script-wire.js"
 export { readShareAsk, shareAskFields, type ShareAsk, type ShareVerb } from "./share-script-wire.js"
 export { fileWords, productNouns } from "./product-nouns.js"
-export { type FileFormat, type FormatOf, productDefaults } from "./products.js"
+export { type FileFormat, type FormatOf, offeredProducts, productDefaults } from "./products.js"
 export { isSlideFormat, readSlideFormat, slideFormats, type SlideFormat } from "./slide-format.js"
 export { readDeckName } from "./deck-name.js"
 export { exportBaseName, exportFormats, isExportFormat, pngName, pngSize, type ExportFormat } from "./export-file.js"
@@ -102,6 +102,7 @@ export {
   formatHeader,
   formatHeaders,
   olderClient,
+  readableProducts,
   stampFormat,
   stampedFormat,
   type Newer,
