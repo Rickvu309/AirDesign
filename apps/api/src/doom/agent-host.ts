@@ -53,7 +53,7 @@ import { byAgent } from "./edit-by.js"
 import type { AgentKey } from "../oauth/agent-key.js"
 import type { PeopleOf, Tell } from "./deck-share.js"
 import { crossing, noteRead, noteTemplates, reachOf, type Reach } from "./agent-reach.js"
-import { searchesOnce, type PhotoSearch } from "../platform/pexels.js"
+import { agentSearch, type PictureSearch } from "../picture-search/picture-search.js"
 
 const measureBudget = 2_500
 
@@ -74,7 +74,7 @@ type AgentHostDeps = {
   readonly originals?: OriginalStore | undefined
   readonly imageNet?: PinnedNet | undefined
   readonly logos?: LogoFinder
-  readonly photos?: PhotoSearch | undefined
+  readonly pictures?: PictureSearch | undefined
   readonly photo?: ((made: (deck: DeckId, asset: StoredPicture) => void) => NonNullable<DeckHost["photo"]>) | undefined
   readonly screenshots?: DeckScreenshots
   readonly screenshotWait?: number | undefined
@@ -338,7 +338,9 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
             shadow: (deck, asset, shade) => holding(photo.shadow(deck, asset, shade)),
           },
         }),
-    ...(deps.photos === undefined ? {} : { photos: searchesOnce(deps.photos) }),
+    ...(deps.pictures === undefined
+      ? {}
+      : { photos: agentSearch(deps.pictures, shots === undefined ? undefined : deckSheet(shots, email)) }),
     uploadLink: async (deck) => {
       try {
         return await imageUploadLink(db, deck, email, deps.origin)

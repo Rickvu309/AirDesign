@@ -357,7 +357,7 @@ Adds Logo.dev to brand logo search. Without it, search uses the bundled logos an
 
 ### PEXELS_API_KEY
 
-Lets agents search Pexels for free stock photos, each with its photographer's credit. Without it, photo search tells the agent it is not set up.
+Lets agents search Pexels for free stock photos, each with its photographer's credit. Without it, photo search still finds real-world photos, museum art, NASA pictures and textures.
 
 - Value: a Pexels API key, such as `your-pexels-key`.
 - Default: `off`.

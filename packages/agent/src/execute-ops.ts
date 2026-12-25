@@ -49,6 +49,7 @@ export type Plan = {
   readonly redraws: Redrawn[]
   readonly names: Map<string, string>
   readonly shots: Shot[]
+  readonly seen: string[]
   wholeDeck: boolean
   shotWidth?: number
   shotLimit?: number
@@ -175,6 +176,7 @@ export function newPlan(
     redraws: [],
     names: new Map(),
     shots: [],
+    seen: [],
     limited: false,
     exports: [],
     wholeDeck: false,

@@ -281,7 +281,7 @@ async function mcpRoute(visit: Visit): Promise<void> {
         originals: options.originals,
         imageNet: options.imageNet,
         logos: countedFinder(visit, called.email),
-        photos: options.photos,
+        pictures: options.pictures,
         photo: agentPhoto(options.photoBench, photoVisit(options, called.email), now),
         accountLimits: options.accountLimits,
         screenshots: options.screenshots,

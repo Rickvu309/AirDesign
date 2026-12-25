@@ -27,8 +27,9 @@ function fixtureAnswer(repo, url) {
 
 export function verifyImages(repo, net) {
   return {
-    resolve: (host) => (host === verifyImageHost ? Promise.resolve([fixtureAddress]) : net.resolve(host)),
-    get: (url, at, signal) =>
-      url.hostname === verifyImageHost ? Promise.resolve(fixtureAnswer(repo, url)) : net.get(url, at, signal),
+    resolve: (host, signal) =>
+      host === verifyImageHost ? Promise.resolve([fixtureAddress]) : net.resolve(host, signal),
+    get: (url, at, signal, headers) =>
+      url.hostname === verifyImageHost ? Promise.resolve(fixtureAnswer(repo, url)) : net.get(url, at, signal, headers),
   }
 }

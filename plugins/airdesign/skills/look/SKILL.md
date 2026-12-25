@@ -89,7 +89,7 @@ Any other outline is a `path`: `d` holds SVG path commands, up to 4,000 characte
 
 ## Pictures and icons
 
-- `fill: { image }` takes an https URL (PNG, JPEG, GIF, WebP, SVG), `brand:<name or domain>` for a logo, or a hash from `get().pictures`. `photos({ query, orientation?, count? })` finds free stock photos; print each photo's `credit` on its slide.
+- `fill: { image }` takes an https URL (PNG, JPEG, GIF, WebP, SVG), `brand:<name or domain>` for a logo, or a hash from `get().pictures`. `photos({ query, from? })` finds photos, art, maps, colour icons and textures; read `pictures` first.
 - `fit`: `fit` (the default, shows all of it), `fill` (covers the box), `crop`, `tile`. `crop: { left?, top?, right?, bottom? }` in percent, 0 to 99. `recolor`: a colour every visible pixel takes, or `"none"`.
 - A picture takes `shape`, `radius`, `stroke`, `opacity`, `effect` and `mask`. A shape, frame or slide can take a picture as its `fill`, to put words over a photo: `{ image, fit: "fill" }` covers it, and `fit` there is `fill`, `fit` or `tile`.
 - With the default `fit` and no `crop`, a picture with no see-through parts on a slide that is not white arrives inside a light card frame; insert returns the card.

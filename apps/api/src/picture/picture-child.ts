@@ -299,7 +299,11 @@ async function sheet(job: SheetJob): Promise<Made> {
     if (image === undefined) {
       context.fillStyle = "silver"
       context.fillRect(x, y + band, width, height)
-    } else context.drawImage(image, x, y + band, width, height)
+    } else {
+      const fit = Math.min(width / image.width, height / image.height)
+      const [wide, high] = [image.width * fit, image.height * fit]
+      context.drawImage(image, x + (width - wide) / 2, y + band + (height - high) / 2, wide, high)
+    }
   }
   for (const quality of sheetLook.qualities) {
     const data = canvas.toBuffer("image/jpeg", quality).toString("base64")

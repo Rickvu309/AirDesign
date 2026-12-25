@@ -1,1 +1,3 @@
-export const pictureHosts: readonly string[] = ["upload.wikimedia.org"]
+import { searchedHosts } from "../picture-search/picture-search.js"
+
+export const pictureHosts: readonly string[] = searchedHosts

@@ -1,0 +1,9 @@
+layer: platform
+dependencies:
+  - packages/doom#runtime
+  - packages/agent#runtime
+  - apps/api/src/platform
+public:
+  - picture-search.ts
+max_public_names: 6
+max_lines: 1100

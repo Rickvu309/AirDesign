@@ -1,0 +1,366 @@
+{
+  "world": {
+    "query": {
+      "pages": [
+        {
+          "title": "File:Street vendor pho ga Hanoi.jpg",
+          "index": 2,
+          "imageinfo": [
+            {
+              "width": 1944,
+              "height": 2592,
+              "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Street_vendor_pho_ga_Hanoi.jpg/1920px-Street_vendor_pho_ga_Hanoi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "thumbwidth": 1920,
+              "thumbheight": 2560,
+              "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Street_vendor_pho_ga_Hanoi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Street_vendor_pho_ga_Hanoi.jpg",
+              "extmetadata": {
+                "ImageDescription": {
+                  "value": "Pho ga sold by a street vendor in Hanoi. Taken Feb 2009"
+                },
+                "Artist": {
+                  "value": "<a href=\"//commons.wikimedia.org/wiki/User:Lan\" title=\"User:Lan\">Lan &amp; Minh</a>"
+                },
+                "LicenseShortName": {
+                  "value": "CC BY 3.0"
+                },
+                "LicenseUrl": { "value": "https://creativecommons.org/licenses/by/3.0" },
+                "Restrictions": {
+                  "value": ""
+                }
+              }
+            }
+          ]
+        },
+        {
+          "title": "File:Rolled food in Hanoi.jpg",
+          "index": 3,
+          "imageinfo": [
+            {
+              "width": 3264,
+              "height": 2448,
+              "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Rolled_food_in_Hanoi.jpg/1920px-Rolled_food_in_Hanoi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "thumbwidth": 1920,
+              "thumbheight": 1440,
+              "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Rolled_food_in_Hanoi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Rolled_food_in_Hanoi.jpg",
+              "extmetadata": {
+                "ImageDescription": {
+                  "value": "&lt;a href=&quot;https://example.com/&quot; rel=&quot;nofollow&quot;&gt;Rolled food&lt;/a&gt; in a restaurant"
+                },
+                "Artist": {
+                  "value": "Sample Author"
+                },
+                "LicenseShortName": {
+                  "value": "CC0"
+                },
+                "Restrictions": {
+                  "value": ""
+                }
+              }
+            }
+          ]
+        },
+        {
+          "title": "File:Share alike.jpg",
+          "index": 1,
+          "imageinfo": [
+            {
+              "width": 1944,
+              "height": 2592,
+              "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Street_vendor_pho_ga_Hanoi.jpg/1920px-Street_vendor_pho_ga_Hanoi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "thumbwidth": 1920,
+              "thumbheight": 2560,
+              "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Street_vendor_pho_ga_Hanoi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+              "descriptionurl": "https://commons.wikimedia.org/wiki/File:Share_alike.jpg",
+              "extmetadata": {
+                "ImageDescription": {
+                  "value": "Pho ga sold by a street vendor in Hanoi. Taken Feb 2009"
+                },
+                "Artist": {
+                  "value": "<a href=\"//commons.wikimedia.org/wiki/User:Lan\" title=\"User:Lan\">Lan &amp; Minh</a>"
+                },
+                "LicenseShortName": {
+                  "value": "CC BY-SA 4.0"
+                },
+                "Restrictions": {
+                  "value": ""
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "chicago": {
+    "data": [
+      {
+        "id": 16568,
+        "title": "Water Lilies",
+        "thumbnail": {
+          "width": 8808,
+          "height": 8460,
+          "alt_text": "Painting of a pond seen up close spotted with thickly painted pink and white water lilies and a shadow across the top third of the picture."
+        },
+        "date_display": "1906",
+        "is_public_domain": true,
+        "colorfulness": 27.0599,
+        "artist_title": "Claude Monet",
+        "image_id": "3c27b499-af56-f0d5-93b5-a7f2f1ad5813"
+      },
+      {
+        "id": 87088,
+        "title": "Water Lily Pond",
+        "thumbnail": {
+          "width": 5448,
+          "height": 4845,
+          "alt_text": "Painting of a small pond dense with pink water lilies, their roots visible through the water, a railed footbridge arching over the pond and lush, dark green folliage surrounding it."
+        },
+        "date_display": "1900",
+        "is_public_domain": true,
+        "colorfulness": 21.6039,
+        "artist_title": "Claude Monet",
+        "image_id": "8534685d-1102-e1e3-e194-94f6e925e8b0"
+      },
+      {
+        "id": 97933,
+        "title": "Water Lily Pond",
+        "thumbnail": {
+          "width": 6861,
+          "height": 4426,
+          "alt_text": "A work made of oil on canvas."
+        },
+        "date_display": "1917–19",
+        "is_public_domain": true,
+        "colorfulness": 26.3096,
+        "artist_title": "Claude Monet",
+        "image_id": "7a23ad22-2044-6d7d-6315-9b101dadc559"
+      }
+    ]
+  },
+  "cleveland": {
+    "data": [
+      {
+        "title": "Flowers of a Hundred Worlds (Momoyogusa): Flower-draped Carts",
+        "creation_date": "1909",
+        "technique": "ink and color on paper",
+        "url": "https://clevelandart.org/art/1989.85.2",
+        "share_license_status": "CC0",
+        "creators": [
+          {
+            "description": "Kamisaka Sekka (Japanese, 1866–1942)"
+          }
+        ],
+        "images": {
+          "web": {
+            "url": "https://openaccess-cdn.clevelandart.org/1989.85.2/1989.85.2_web.jpg",
+            "width": "900",
+            "height": "629",
+            "filesize": "266995",
+            "filename": "1989.85.2_web.jpg"
+          },
+          "print": {
+            "url": "https://openaccess-cdn.clevelandart.org/1989.85.2/1989.85.2_print.jpg",
+            "width": "3400",
+            "height": "2378",
+            "filesize": "2441374",
+            "filename": "1989.85.2_print.jpg"
+          }
+        }
+      },
+      {
+        "title": "Flowers of a Hundred Worlds (Momoyogusa): Chrysanthemum Boy (Kikujidō)",
+        "creation_date": "1909",
+        "technique": "ink and color on paper",
+        "url": "https://clevelandart.org/art/1989.85.20",
+        "share_license_status": "CC0",
+        "creators": [
+          {
+            "description": "Kamisaka Sekka (Japanese, 1866–1942)"
+          }
+        ],
+        "images": {
+          "web": {
+            "url": "https://openaccess-cdn.clevelandart.org/1989.85.20/1989.85.20_web.jpg",
+            "width": "900",
+            "height": "631",
+            "filesize": "225382",
+            "filename": "1989.85.20_web.jpg"
+          },
+          "print": {
+            "url": "https://openaccess-cdn.clevelandart.org/1989.85.20/1989.85.20_print.jpg",
+            "width": "3400",
+            "height": "2385",
+            "filesize": "2252648",
+            "filename": "1989.85.20_print.jpg"
+          }
+        }
+      }
+    ]
+  },
+  "space": {
+    "collection": {
+      "items": [
+        {
+          "data": [
+            {
+              "nasa_id": "PIA14417",
+              "secondary_creator": "NASA/JPL-Caltech",
+              "title": "Weighing in on the Dumbbell Nebula",
+              "description": "The Dumbbell nebula, also known as Messier 27, pumps out infrared light in this image from NASA Spitzer Space Telescope."
+            }
+          ],
+          "links": [
+            {
+              "href": "https://images-assets.nasa.gov/image/PIA14417/PIA14417~medium.jpg",
+              "rel": "alternate",
+              "render": "image",
+              "width": 1280,
+              "size": 161000,
+              "height": 640
+            },
+            {
+              "href": "https://images-assets.nasa.gov/image/PIA14417/PIA14417~small.jpg",
+              "rel": "alternate",
+              "render": "image",
+              "width": 640,
+              "size": 54000,
+              "height": 320
+            },
+            {
+              "href": "https://images-assets.nasa.gov/image/PIA14417/PIA14417~thumb.jpg",
+              "rel": "preview",
+              "render": "image",
+              "width": 640,
+              "size": 54000,
+              "height": 320
+            },
+            {
+              "href": "https://images-assets.nasa.gov/image/PIA14417/PIA14417~orig.jpg",
+              "rel": "canonical",
+              "render": "image",
+              "height": 1400,
+              "width": 2800,
+              "size": 490000
+            }
+          ]
+        },
+        {
+          "data": [
+            {
+              "nasa_id": "PIA04216",
+              "secondary_creator": "NASA/Space Telescope Science Institute",
+              "title": "Ant Nebula",
+              "description": "This image from NASA Hubble Space Telescope image of a celestial object called the Ant Nebula may shed new light on the "
+            }
+          ],
+          "links": [
+            {
+              "href": "https://images-assets.nasa.gov/image/PIA04216/PIA04216~small.jpg",
+              "rel": "alternate",
+              "render": "image",
+              "width": 640,
+              "size": 53000,
+              "height": 422
+            },
+            {
+              "href": "https://images-assets.nasa.gov/image/PIA04216/PIA04216~thumb.jpg",
+              "rel": "preview",
+              "render": "image",
+              "width": 640,
+              "size": 53000,
+              "height": 422
+            },
+            {
+              "href": "https://images-assets.nasa.gov/image/PIA04216/PIA04216~orig.jpg",
+              "rel": "canonical",
+              "render": "image",
+              "height": 708,
+              "width": 1072,
+              "size": 145000
+            }
+          ]
+        },
+        {
+          "data": [
+            {
+              "nasa_id": "GSFC_20171208_Archive_e001465",
+              "title": "Planetary Nebula",
+              "description": "This planetary nebula's simple, graceful appearance is thought to be due to perspective: our view from Earth looking str"
+            }
+          ],
+          "links": [
+            {
+              "href": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001465/GSFC_20171208_Archive_e001465~small.jpg",
+              "rel": "alternate",
+              "render": "image",
+              "width": 626,
+              "size": 20000,
+              "height": 639
+            },
+            {
+              "href": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001465/GSFC_20171208_Archive_e001465~thumb.jpg",
+              "rel": "preview",
+              "render": "image",
+              "width": 626,
+              "size": 20000,
+              "height": 639
+            },
+            {
+              "href": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001465/GSFC_20171208_Archive_e001465~orig.jpg",
+              "rel": "canonical",
+              "render": "image"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "textures": {
+    "oak_veneer_01": {
+      "name": "Oak Veneer 01",
+      "tags": ["veneer", "oak", "grain", "wood grain", "natural wood", "road"],
+      "categories": ["wood", "raw wood", "natural"],
+      "download_count": 437228
+    },
+    "anti_slip_concrete": {
+      "name": "Anti Slip Concrete",
+      "tags": [
+        "rough",
+        "concrete",
+        "antislip",
+        "outdoor",
+        "weathered",
+        "exterior",
+        "scuffed",
+        "chipped",
+        "scratched",
+        "nonslip",
+        "pavement",
+        "rough  ",
+        "coarse"
+      ],
+      "categories": ["floor", "man made", "concrete", "plaster-concrete"],
+      "download_count": 4888
+    }
+  },
+  "textureFiles": {
+    "Diffuse": {
+      "1k": {
+        "jpg": {
+          "size": 641756,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_diff_1k.jpg",
+          "md5": "39a99df4e328d62d74f3122722a64a95"
+        }
+      },
+      "2k": {
+        "jpg": {
+          "size": 2831117,
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_veneer_01/oak_veneer_01_diff_2k.jpg",
+          "md5": "0ad13b8daf8dc00318a437f56e54c484"
+        }
+      }
+    }
+  }
+}

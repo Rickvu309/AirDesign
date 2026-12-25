@@ -373,7 +373,7 @@ export const settings = [
   {
     name: "PEXELS_API_KEY",
     group: "Services",
-    what: "Lets agents search Pexels for free stock photos, each with its photographer's credit. Without it, photo search tells the agent it is not set up.",
+    what: "Lets agents search Pexels for free stock photos, each with its photographer's credit. Without it, photo search still finds real-world photos, museum art, NASA pictures and textures.",
     shape: "a Pexels API key",
     example: "your-pexels-key",
     fallback: "off",

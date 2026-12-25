@@ -27,7 +27,7 @@ import { createSignals, type Signals } from "./signals/signals.js"
 import { watchThread } from "./signals/thread-watch.js"
 import { truthTally } from "./signals/truth-tally.js"
 import { photoService } from "./photo/photo-service.js"
-import { pexelsSearch } from "./platform/pexels.js"
+import { openSources, pictureSearch } from "./picture-search/picture-search.js"
 
 const connectAttemptWait = 2_000
 const workBound = 120_000
@@ -120,6 +120,7 @@ export function startApi(
     },
     held: (hold) => track(undefined, { event: "thread_held", properties: scrubbed(hold) }),
   })
+  const now = Date.now
   const leaving = new Leaving()
   const server = createApi({
     leaving,
@@ -141,7 +142,7 @@ export function startApi(
     ...(front === undefined ? {} : { forwardSecret: front }),
     inviteMails: settings.inviteMails,
     ...(logoDevKey === undefined ? {} : { logoDevKey }),
-    ...(pexelsKey === undefined ? {} : { photos: pexelsSearch(pexelsKey) }),
+    pictures: pictureSearch(openSources(pexelsKey, now)),
     ...(photo === undefined ? {} : { photoService: photoService(photo) }),
     accountLimits,
     aira: {
@@ -229,7 +230,7 @@ export function startApi(
   drainTimer.unref()
 
   const idleTimer = setInterval(() => {
-    endIdleRuns(deck, new Date(Date.now() - runIdle)).catch(() => {
+    endIdleRuns(deck, new Date(now() - runIdle)).catch(() => {
       write("stderr", "api idle runs failed")
     })
   }, 20_000)
