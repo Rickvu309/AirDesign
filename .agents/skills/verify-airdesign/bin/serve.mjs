@@ -44,7 +44,18 @@ function serveOriginal(originals, address, req, res) {
         return
       }
       const { bytes, headers } = originals.served(address)
-      res.writeHead(200, { ...headers, "x-content-type-options": "nosniff" }).end(Buffer.from(bytes))
+      const asked = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? "")
+      const from = Number(asked?.[1] ?? 0)
+      const part = bytes.subarray(from, asked?.[2] ? Number(asked[2]) + 1 : bytes.length)
+      const range = { "content-range": `bytes ${from}-${from + part.length - 1}/${bytes.length}` }
+      res
+        .writeHead(asked === null ? 200 : 206, {
+          ...headers,
+          "x-content-type-options": "nosniff",
+          "accept-ranges": "bytes",
+          ...(asked === null ? {} : range),
+        })
+        .end(Buffer.from(part))
     } catch (error) {
       res.writeHead(req.method === "PUT" ? 412 : 404).end(String(error.message ?? error))
     }

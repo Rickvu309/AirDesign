@@ -25,6 +25,8 @@ Expectation
 Face
 FaceNeeds
 FadeStep
+FilmFault
+FilmFile
 FontFace
 FontWidths
 Geometry
@@ -183,6 +185,8 @@ embeddedPngLimits
 emptyDoom
 expand
 familyOf
+filmFaults
+filmFileLimits
 filmMedia
 firstPiece
 fitShift
@@ -294,6 +298,7 @@ readColor
 readDefinition
 readDefinitionKey
 readEdit
+readFilmFile
 readFold
 readIntent
 readLanded

@@ -28,6 +28,7 @@ beforeAll(async () => {
     },
     originals: {
       read: async () => undefined,
+      part: async () => new Uint8Array(),
       write: async () => true,
       copy: async () => false,
       upload: async () => ({ ...signed, headers: { "content-length": "5" } }),

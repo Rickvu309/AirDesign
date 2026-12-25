@@ -47,6 +47,8 @@ process.on("uncaughtException", crashed)
 process.on("unhandledRejection", crashed)
 
 const routeTable = "/proc/net/route"
+const slowUpload = 3_600_000
+running.server.requestTimeout = slowUpload
 const machine = machineAddresses(existsSync(routeTable) ? readFileSync(routeTable, "utf8") : "")
 const door = {
   web: shelf(fileURLToPath(new URL("../../web/dist", import.meta.url))),
@@ -58,7 +60,7 @@ const door = {
       peerHeaders(machine, settings.forwardSecret ?? "", req.socket.remoteAddress, req.headers),
   },
 }
-const front = createServer((req, res) => serveFront(door, req, res))
+const front = createServer({ requestTimeout: slowUpload }, (req, res) => serveFront(door, req, res))
 
 const frontBound = 3_000
 let stopping = false

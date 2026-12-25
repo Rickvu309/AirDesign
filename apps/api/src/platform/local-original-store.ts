@@ -52,6 +52,12 @@ export class LocalOriginalStore implements OriginalStore {
     return this.objects.get(key)?.slice()
   }
 
+  async part(key: string, at: number, bytes: number): Promise<Uint8Array> {
+    const held = this.objects.get(key)
+    if (held === undefined) throw new Error("storage")
+    return held.slice(at, at + bytes)
+  }
+
   async write(key: string, bytes: Uint8Array): Promise<boolean> {
     if (this.objects.has(key)) return false
     this.objects.set(key, bytes.slice())

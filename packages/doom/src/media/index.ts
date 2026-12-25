@@ -1,4 +1,5 @@
 export { type AcceptedMedia, acceptedMedia, mediaSize } from "./accepted-media.js"
+export { type FilmFault, type FilmFile, filmFaults, filmFileLimits, readFilmFile } from "./film-file.js"
 export { type InkBox, inkBox, inkDrawSize } from "./ink-box.js"
 export { type MediaType, mediaAlpha, mediaTypeOf, mediaTypes, shownRaster } from "./media-bytes.js"
 export { type PixelSize, jpegOrientation } from "./raster-size.js"

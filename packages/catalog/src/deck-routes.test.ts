@@ -82,6 +82,8 @@ it("decodes deleted on every deck route", () => {
     "delete",
     "mediaUpload",
     "media",
+    "filmUpload",
+    "filmKeep",
     "photo",
     "photoRecipe",
   ])
@@ -102,6 +104,13 @@ it("refuses missing and malformed success fields for every deck route", () => {
     delete: [{ ok: true }, { ok: true, deleted: ["bad deck"] }],
     mediaUpload: [{ ok: true }, { ok: true, url: "url", expires: "date", headers: { length: 1 } }],
     media: [{ ok: true }, { ok: true, url: "url", expires: "date", bytes: 1, sha256: "a" }],
+    filmUpload: [{ ok: true }, { ok: true, url: "url", expires: "date" }, { ok: true, file: { kind: "sound" } }],
+    filmKeep: [
+      { ok: true },
+      { ok: true, url: "url", expires: "date", headers: {} },
+      { ok: true, file: { kind: "video", type: "video/mp4", seconds: 1 } },
+      { ok: true, file: { kind: "picture", type: "image/png", seconds: 1 } },
+    ],
     photo: [
       { ok: true },
       { ok: true, asset: "a", recipe: {}, width: 1, height: 1, alpha: false },

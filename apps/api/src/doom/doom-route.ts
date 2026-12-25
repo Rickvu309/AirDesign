@@ -25,6 +25,7 @@ import { canEditDeck } from "./deck-access.js"
 import { byPerson } from "./edit-by.js"
 import { runReads } from "./agent-reach.js"
 import { deleteDecks, listDecks, restoreDeck, starDeck, trashDeck } from "./deck-list.js"
+import { keepFilmFile, uploadFilmFile } from "./film-media.js"
 import { downloadMedia, mediaBytes, uploadMedia } from "./media.js"
 import type { Track } from "../signals/signals.js"
 import type { CountClient } from "./older-clients.js"
@@ -212,6 +213,12 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
     ),
     route(deckRoutes.media, (visit, parsed, email) =>
       downloadMedia(visit.options.deck, parsed, email, visit.options.originals),
+    ),
+    route(deckRoutes.filmUpload, (visit, parsed, email) =>
+      uploadFilmFile(visit.options.deck, parsed, email, visit.options.originals, accountLimitsOf(visit.options).stored),
+    ),
+    route(deckRoutes.filmKeep, (visit, parsed, email) =>
+      keepFilmFile(visit.options.deck, parsed, email, visit.options.originals, accountLimitsOf(visit.options).stored),
     ),
     deckRoute(doomRoutes.create, async (visit, parsed, email) => {
       const read = readStart(parsed)

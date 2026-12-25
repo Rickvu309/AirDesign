@@ -3,8 +3,8 @@ import { fontRevision, fontRoutes } from "@airdesign/fonts"
 
 const sha256 = "a".repeat(64)
 
-function storage(fields: Record<string, unknown>) {
-  return [{ shape: "json" as const, answers: 200, says: '"refusal":"storage"', fields }]
+function storage(fields: Record<string, unknown>, refusal = "storage") {
+  return [{ shape: "json" as const, answers: 200, says: `"refusal":"${refusal}"`, fields }]
 }
 
 export function storageFuzzGood(deck: string) {
@@ -22,6 +22,8 @@ export function storageFuzzGood(deck: string) {
     ],
     "POST /decks/media/upload": storage({ deck, bytes: 4, sha256 }),
     "POST /decks/media": storage({ deck, sha256 }),
+    "POST /decks/film/upload": storage({ deck, bytes: 4, sha256 }, "deck"),
+    "POST /decks/film/keep": storage({ deck, sha256 }, "deck"),
     "POST /decks/photo": storage({ deck, sha256, recipe: { light: "auto" } }),
     "POST /decks/photo/recipe": [{ shape: "json" as const, answers: 200, fields: { deck, sha256 } }],
   }

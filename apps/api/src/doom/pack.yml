@@ -26,6 +26,7 @@ public:
   - doom-start.ts
   - doom-write.ts
   - edit-by.ts
+  - film-media.ts
   - history-backlog.ts
   - history-trim.ts
   - idle-runs.ts

@@ -1,4 +1,4 @@
-import { type Product, limits, products } from "@airdesign/doom"
+import { type FilmFile, type Product, filmFaults, limits, products } from "@airdesign/doom"
 import * as z from "zod/v4"
 import { creditsRoutes } from "./credits-routes.js"
 import { oauthRoutes } from "./oauth-routes.js"
@@ -57,6 +57,7 @@ const wireRefusals = [
   "service",
   "waiting",
   "subject",
+  ...filmFaults,
 ] as const
 
 export type EditRefusal = (typeof editRefusals)[number]
@@ -177,6 +178,21 @@ function uploadAnswer(raw: unknown): raw is Signed & { readonly headers: Readonl
   )
 }
 
+function filmFile(raw: unknown): raw is FilmFile {
+  if (!recordAnswer(raw) || typeof raw.type !== "string" || typeof raw.seconds !== "number") return false
+  return raw.kind === "sound" || (raw.kind === "video" && wholeAnswer(raw.width) && wholeAnswer(raw.height))
+}
+
+function filmAnswer(raw: unknown): raw is { readonly file: FilmFile } {
+  return recordAnswer(raw) && filmFile(raw.file)
+}
+
+function filmUploadAnswer(
+  raw: unknown,
+): raw is { readonly file: FilmFile } | (Signed & { readonly headers: Readonly<Record<string, string>> }) {
+  return filmAnswer(raw) || uploadAnswer(raw)
+}
+
 function mediaAnswer(raw: unknown): raw is Signed & { readonly bytes: number; readonly sha256: string } {
   return (
     signedAnswer(raw) &&
@@ -215,6 +231,8 @@ export const deckRoutes = {
   delete: { path: "/decks/delete", read: readDecks, result: decode(deleteAnswer) },
   mediaUpload: { path: "/decks/media/upload", read: readMediaUpload, result: decode(uploadAnswer) },
   media: { path: "/decks/media", read: readMediaRequest, result: decode(mediaAnswer) },
+  filmUpload: { path: "/decks/film/upload", read: readMediaUpload, result: decode(filmUploadAnswer) },
+  filmKeep: { path: "/decks/film/keep", read: readMediaRequest, result: decode(filmAnswer) },
   photo: { path: "/decks/photo", read: readPhotoEdit, result: decode(photoAnswer) },
   photoRecipe: { path: "/decks/photo/recipe", read: readPhotoAsk, result: decode(recipeAnswer) },
 } as const

@@ -14,6 +14,7 @@ with recursive layers as materialized (
   select n.id, ${picturesIn("fills")} || ${picturesIn("strokes")}
     || case when n.node #>> '{origin,block}' = 'figure'
       then jsonb_path_query_array(n.node, 'strict $.origin.props.parts[*].shape.**.stored ? ${named}', '{}', true)
+      when n.type = 'deck' then jsonb_path_query_array(n.node, 'strict $.film.** ? ${named}', '{}', true)
       else '[]'::jsonb end as pictures
   from deck.doom_node n where n.deck = $1
 ), up(layer, at) as (
