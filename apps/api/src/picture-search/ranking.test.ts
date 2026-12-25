@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { pictureSearch } from "./picture-search.js"
+import { agentSearch, pictureSearch } from "./picture-search.js"
 import { type Found, near, type PictureSource, ranked } from "./source.js"
 import { ask } from "./testing/found.js"
 
@@ -126,6 +126,14 @@ describe("a search puts the photos that fit its words first", () => {
       count: 2,
     })
     expect(oaks.ok && altsOf(oaks.photos)).toContain("Old oak")
+  })
+
+  it("keeps what one source found when the other hangs and the call runs out of time", async () => {
+    const hangs: PictureSource = () => new Promise(() => {})
+    const stock = finds(photo("Seoul street food"))
+    const find = agentSearch(pictureSearch({ stock, world: hangs }), undefined, { call: 1_800, sheet: 100 })
+    const found = await find({ ...ask, query: "vietnam street food", count: 2 })
+    expect(found.ok && found.photos.map(({ alt }) => alt)).toEqual(["Seoul street food"])
   })
 
   it("puts stock photos before real-world ones when both miss a word", async () => {

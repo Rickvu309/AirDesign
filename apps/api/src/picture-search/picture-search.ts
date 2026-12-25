@@ -26,7 +26,7 @@ type PictureFound =
   | Extract<AgentFound, { readonly ok: false }>
 
 export type PictureSearch = {
-  readonly find: (ask: PhotoAsk) => Promise<PictureFound>
+  readonly find: (ask: PhotoAsk, over?: AbortSignal) => Promise<PictureFound>
   readonly page: (ask: PhotoAsk & { readonly page: string }, may: May, over: AbortSignal) => Promise<PageFound>
   readonly preview: (address: string) => Promise<string | undefined>
 }
@@ -48,11 +48,13 @@ const mostSearches = 4
 const mostKept = 200
 const mostRanked = 30
 const patience = 1_500
+const longerPatience = 3_000
 const sourceWait = 5_500
 const lastWord = 300
 const day = 86_400_000
 const sheetWait = 4_000
 const callWait = 14_000
+const lastSecond = 1_000
 const sheetTile = { w: 4, h: 3 } as const
 
 export function openSources(pexelsKey: string | undefined, now: () => number): Sources {
@@ -109,17 +111,21 @@ export function pictureSearch(sources: Sources, net: PinnedNet = pictureNet): Pi
     if (kept.size > mostKept && oldest !== undefined) kept.delete(oldest)
     return { ok: true, from: name, photos }
   }
-  const anywhere = async (ask: PhotoAsk): Promise<PictureFound> => {
+  const anywhere = async (ask: PhotoAsk, over?: AbortSignal): Promise<PictureFound> => {
     const enough = new AbortController()
     const gone = new AbortController()
+    const stop = () => {
+      enough.abort()
+      setTimeout(() => gone.abort(), lastWord).unref()
+    }
+    if (over?.aborted === true) stop()
+    over?.addEventListener("abort", stop, { once: true, signal: enough.signal })
     const asked = async (name: PhotoSource) => {
       const found = await from(name, ask, enough.signal)
-      if (found.ok && found.photos.filter((photo) => saysAll(photo, ask.query)).length >= ask.count)
-        for (const [stop, wait] of [
-          [enough, patience],
-          [gone, patience + lastWord],
-        ] as const)
-          setTimeout(() => stop.abort(), wait).unref()
+      const photos = found.ok ? found.photos : []
+      const isFull = photos.filter((photo) => saysAll(photo, ask.query)).length >= ask.count
+      if (isFull || near(photos, ask.query).length >= ask.count)
+        setTimeout(stop, isFull ? patience : longerPatience).unref()
       return found
     }
     const [stock, world] = await Promise.all([
@@ -135,8 +141,8 @@ export function pictureSearch(sources: Sources, net: PinnedNet = pictureNet): Pi
     return { ok: true, photos: photos.length > 0 ? photos : world.photos }
   }
   return {
-    find: async (ask) => {
-      const found = await (ask.from === undefined ? anywhere(ask) : from(ask.from, ask))
+    find: async (ask, over) => {
+      const found = await (ask.from === undefined ? anywhere(ask, over) : from(ask.from, ask))
       return found.ok ? { ...found, photos: found.photos.slice(0, ask.count) } : found
     },
     page: pagePictures,
@@ -169,13 +175,15 @@ export function agentSearch(
   let used = 0
   let numbered = 0
   let over: AbortSignal | undefined
+  let soonOver: AbortSignal | undefined
   return async (ask) => {
     used += 1
     over ??= AbortSignal.timeout(waits.call)
+    soonOver ??= AbortSignal.timeout(Math.max(0, waits.call - lastSecond))
     if (used > mostSearches || over.aborted) return { ok: false, refusal: "many" }
     const { page } = ask
     const found = await within<PictureFound | PageFound>(
-      page === undefined ? search.find(ask) : search.page({ ...ask, page }, may, over),
+      page === undefined ? search.find(ask, soonOver) : search.page({ ...ask, page }, may, over),
       over,
       noAnswer,
     )
