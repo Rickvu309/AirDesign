@@ -7,15 +7,43 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { deckTime } from "@/copy/deck-time-copy"
 import { editorFileCopy } from "@/copy/editor-copy"
 import { homeCopy } from "@/copy/home-copy"
+import { setOf, sizesOf } from "@/copy/sizes-copy"
 import { nameTooLongOf, productCopy } from "@/copy/product-copy"
 import { deckPath, matchIn, productOf, shapeOf, type ListedDeck, type marker } from "@/decks/deck-listing"
 import { DeckActions } from "@/decks/deck-menu"
 import { BoxedThumbnail } from "@/decks/deck-thumbnail"
 import { FilesWall, type WallFile } from "@/decks/files-wall/files-wall"
 import { ProductMark } from "@/decks/product-mark"
+import { fileSets, type FileSet } from "@/decks/file-sets"
+import { sizesAddressOf } from "@/lib/slide-address"
 import { cn } from "@/lib/class-names"
 
 type File = ListedDeck & { readonly doom: { readonly rev: number } }
+
+type Stack<Listed> = { readonly file: Listed; readonly files: readonly Listed[] }
+
+const alone = <Listed,>(file: Listed): Stack<Listed> => ({ file, files: [file] })
+const stacked = <Listed extends File>({ first, files }: FileSet<Listed>): Stack<Listed>[] => {
+  const file = first ?? files[0]
+  return file === undefined ? [] : [{ file, files }]
+}
+const namedAs = <Listed extends File>({ file, files }: Stack<Listed>): Listed =>
+  files.length === 1 ? file : { ...file, name: setOf(file.name, files.length) }
+const newest = (files: readonly File[]) =>
+  files.reduce((latest, { edited }) => (Date.parse(edited) > Date.parse(latest) ? edited : latest), "1970-01-01")
+
+function sheetsOf<Listed extends File>({ file, files }: Stack<Listed>): readonly Listed[] {
+  const others = files
+    .filter((other) => other !== file && shapeOf(other) > 0.4 && shapeOf(other) < 2.5)
+    .toSorted((one, other) => shapeOf(one) - shapeOf(other))
+  const shown = [others.at(-1), others[0], others[Math.floor(others.length / 2)]]
+  const sheets = new Set(shown.filter((each) => each !== undefined))
+  return sheets.size > 0 ? [...sheets] : files.filter((other) => other !== file).slice(0, 1)
+}
+
+function previewOf(file: File): WallFile["preview"] {
+  return (box) => <BoxedThumbnail deck={file.deck} rev={file.doom.rev} name={file.name} {...box} />
+}
 
 function readName(text: string, file: File | undefined) {
   const name = readDeckName(text)
@@ -60,6 +88,7 @@ export function NoFiles({ mobile, onMake }: { readonly mobile: boolean; readonly
 
 export function AllFiles<Listed extends File>({
   files,
+  trash,
   query,
   mobile,
   now,
@@ -71,45 +100,55 @@ export function AllFiles<Listed extends File>({
   onRename,
 }: {
   readonly files: readonly Listed[]
+  readonly trash: readonly ListedDeck[]
   readonly query: string
   readonly mobile: boolean
   readonly now: () => number
   readonly mark: ReturnType<typeof marker>
   readonly empty: ReactNode
   readonly onStar: (file: Listed) => void
-  readonly onTrash: (file: Listed, focuses: boolean, pointer?: boolean) => Promise<void>
+  readonly onTrash: (files: readonly Listed[], shown: Listed, focuses: boolean, pointer?: boolean) => Promise<void>
   readonly onMakeTemplate: (file: Listed) => void
   readonly onRename: (file: Listed, name: string) => void
 }) {
   const [renaming, setRenaming] = useState<string>()
+  const sets = mobile || query.trim() !== "" ? files.map(alone) : fileSets(files, trash).flatMap(stacked)
   const fileOf = (id: string) => files.find(({ deck }) => deck === id)
   function drop(id: string, to: "trash" | "starred") {
-    const file = fileOf(id)
-    if (file === undefined) return undefined
-    if (to === "trash") return onTrash(file, false)
+    const set = sets.find(({ file }) => file.deck === id)
+    if (set === undefined) return undefined
+    const { file } = set
+    if (to === "trash") return onTrash(set.files, namedAs(set), false)
     if (file.starred !== true) onStar(file)
     return undefined
   }
-  function onWall(file: Listed): WallFile {
-    const time = deckTime(file.edited, now())
+  function onWall(set: Stack<Listed>): WallFile {
+    const { file, files: held } = set
+    const several = held.length > 1
+    const time = deckTime(newest(held), now())
     const made = mark(file)
     const starred = file.starred === true
     return {
       deck: file.deck,
       name: file.name,
       found: matchIn(file.name, query),
-      edited: { long: time.card, short: time.short },
-      href: deckPath(file),
+      edited: several
+        ? { long: sizesOf(held.length, time.card), short: sizesOf(held.length) }
+        : { long: time.card, short: time.short },
+      href: several ? sizesAddressOf(file.deck) : deckPath(file),
       ratio: shapeOf(file),
       starred,
       mark: made && ((id) => <ProductMark id={id} product={made} />),
-      preview: (box) => <BoxedThumbnail deck={file.deck} rev={file.doom.rev} name={file.name} {...box} />,
+      preview: previewOf(file),
+      under: several
+        ? sheetsOf(set).map((sheet) => ({ deck: sheet.deck, ratio: shapeOf(sheet), preview: previewOf(sheet) }))
+        : undefined,
       actions: mobile ? undefined : (
         <DeckActions
-          name={file.name}
+          name={namedAs(set).name}
           starred={starred}
           onStar={() => onStar(file)}
-          onTrash={(pointer) => void onTrash(file, true, pointer)}
+          onTrash={(pointer) => void onTrash(held, namedAs(set), true, pointer)}
           onMakeTemplate={() => onMakeTemplate(file)}
           onRename={() => setRenaming(file.deck)}
         />
@@ -118,7 +157,7 @@ export function AllFiles<Listed extends File>({
   }
   return (
     <FilesWall
-      files={files.map(onWall)}
+      files={sets.map(onWall)}
       query={query}
       narrow={mobile}
       empty={empty}

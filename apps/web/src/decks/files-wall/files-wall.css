@@ -47,6 +47,47 @@
   box-shadow: 0 0 0 1px var(--field-edge);
 }
 
+[data-wall-sheet] {
+  position: absolute;
+  top: -9px;
+  right: 14px;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--line);
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--field-edge);
+  transform: rotate(var(--sheet-turn));
+  transform-origin: 50% 160px;
+  transition: transform 320ms var(--ease-out);
+  --sheet-turn: 3deg;
+  --sheet-fan: translate(9px, -8px) rotate(8deg);
+}
+
+[data-wall-sheet]:nth-of-type(2) {
+  right: auto;
+  left: 14px;
+  --sheet-turn: -3deg;
+  --sheet-fan: translate(-9px, -8px) rotate(-8deg);
+}
+
+[data-wall-sheet]:nth-of-type(3) {
+  right: auto;
+  left: 28%;
+  --sheet-turn: 0.6deg;
+  --sheet-fan: translateY(-14px) rotate(1deg);
+}
+
+[data-lifted] [data-wall-sheet],
+[data-wall-open]:focus-visible [data-wall-sheet] {
+  transform: var(--sheet-fan);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-wall-sheet] {
+    transition: none;
+  }
+}
+
 [data-wall-open] {
   border-radius: 2px;
   -webkit-tap-highlight-color: transparent;

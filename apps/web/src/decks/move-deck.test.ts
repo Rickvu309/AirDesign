@@ -9,6 +9,7 @@ vi.mock("@/components/ui/page-notice", () => ({
   showStatus: () => "pending",
   showFailed: vi.fn(),
 }))
+const plan = { deck: "deck", name: "Plan" }
 afterEach(() => {
   vi.unstubAllGlobals()
   vi.clearAllMocks()
@@ -18,7 +19,7 @@ it("moves the deck through the home route before navigating", async () => {
   const request = vi.fn(async () => Response.json({ ok: true }))
   vi.stubGlobal("fetch", request)
   const navigate = vi.fn()
-  await moveDeck({ deck: "deck", name: "Plan" }, navigate)
+  await moveDeck([plan], plan, navigate)
   expect(request).toHaveBeenCalledWith(
     deckRoutes.trash.path,
     expect.objectContaining({ body: JSON.stringify({ deck: "deck" }) }),
@@ -36,7 +37,7 @@ for (const failure of ["refused", "network"]) {
         : vi.fn(async () => Response.json({ ok: false })),
     )
     const navigate = vi.fn()
-    await moveDeck({ deck: "deck", name: "Plan" }, navigate)
+    await moveDeck([plan], plan, navigate)
     expect(navigate).not.toHaveBeenCalled()
     expect(showFailed).toHaveBeenCalledWith(
       "move-deck",
@@ -46,3 +47,24 @@ for (const failure of ["refused", "network"]) {
     )
   })
 }
+
+it("moves a set together, and tries only the files left behind again", async () => {
+  const story = { deck: "story", name: "Plan, story" }
+  const asked: string[] = []
+  let refuses = true
+  vi.stubGlobal("fetch", async (_: string, { body }: { body: string }) => {
+    const { deck } = JSON.parse(body) as { deck: string }
+    asked.push(deck)
+    return Response.json({ ok: !(refuses && deck === "story") })
+  })
+  const onMoved = vi.fn()
+  const onSome = vi.fn()
+  await moveDeck([plan, story], plan, onMoved, onSome)
+  expect(onSome).toHaveBeenCalledOnce()
+  expect(asked).toEqual(["deck", "story"])
+  expect(onMoved).not.toHaveBeenCalled()
+  refuses = false
+  vi.mocked(showFailed).mock.lastCall?.[2]()
+  await vi.waitFor(() => expect(onMoved).toHaveBeenCalledOnce())
+  expect(asked).toEqual(["deck", "story", "story"])
+})
