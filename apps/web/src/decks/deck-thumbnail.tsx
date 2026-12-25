@@ -3,8 +3,11 @@ import { memo, useEffect, useState } from "react"
 import { DeckInitial } from "@/decks/deck-card"
 import { fittedSlide, usePreviewBox, type Size } from "@/decks/deck-preview"
 import { deckThumbnail, thumbnailWidth, type Thumbnail } from "@/decks/thumbnail-paint"
+import { mendPhotos, photoRoom } from "@/decks/thumbnail-photos"
 import { hairlineShadow } from "@/components/ui/shadows"
 import { cn } from "@/lib/class-names"
+
+const initialAfterMilliseconds = 4000
 
 function ThumbnailPaint({
   deck,
@@ -20,17 +23,26 @@ function ThumbnailPaint({
   inset: number
 }) {
   const [thumbnail, setThumbnail] = useState<Thumbnail | null | undefined>(undefined)
+  const [late, setLate] = useState(false)
+  const room = photoRoom(box.width - inset * 2, box.height - inset * 2, window.devicePixelRatio)
   useEffect(() => {
     let live = true
-    void deckThumbnail(deck, rev).then((painted) => {
-      if (live) setThumbnail(painted)
+    let unmend: (() => void) | undefined
+    const initial = setTimeout(() => setLate(true), initialAfterMilliseconds)
+    void deckThumbnail(deck, rev, room).then((painted) => {
+      clearTimeout(initial)
+      if (!live) return
+      setThumbnail(painted)
+      if (painted !== null) unmend = mendPhotos(painted, setThumbnail)
     })
     return () => {
       live = false
+      clearTimeout(initial)
+      unmend?.()
     }
-  }, [deck, rev])
-  if (thumbnail === undefined) return null
-  if (thumbnail === null) return <DeckInitial name={name} />
+  }, [deck, rev, room])
+  if (thumbnail === undefined && !late) return null
+  if (thumbnail === undefined || thumbnail === null) return <DeckInitial name={name} />
   const { width, height } = fittedSlide(box, thumbnail.size, inset)
   return (
     <div

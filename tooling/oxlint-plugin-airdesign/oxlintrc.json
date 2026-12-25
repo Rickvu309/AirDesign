@@ -57,7 +57,6 @@
           "apps/web/src/copy/feedback-copy.ts": 1,
           "apps/web/src/credits/use-credits.ts": 1,
           "apps/web/src/deck-view/deck-canvas.tsx": 1,
-          "apps/web/src/decks/thumbnail-paint.ts": 2,
           "apps/web/src/editing/paint-frames.ts": 2,
           "apps/web/src/editing/use-slide-screenshots.ts": 2,
           "apps/web/src/editor/canvas-gestures/arrange-keys.ts": 1,
