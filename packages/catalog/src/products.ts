@@ -1,5 +1,6 @@
-import type { Product } from "@airdesign/doom"
+import { type Product, products } from "@airdesign/doom"
 
+import { clientFormat } from "./deck-format.js"
 import { type ExportFormat, exportFormats } from "./export-file.js"
 import { type PageFormat, pageFormats } from "./page-format.js"
 import { type SlideFormat, slideFormats } from "./slide-format.js"
@@ -24,3 +25,10 @@ export const productDefaults = {
 } as const satisfies Readonly<Record<Product, ProductDefaults>>
 
 export type FormatOf<P extends Product> = (typeof productDefaults)[P]["formats"][number]
+
+const readsProductSince: Readonly<Record<Product, number>> = { deck: 0, page: 0, motion: 10 }
+
+export function readableProducts(raw: unknown): Product[] {
+  const format = clientFormat(raw)
+  return products.filter((product) => readsProductSince[product] <= (format === "none" ? 0 : format))
+}
