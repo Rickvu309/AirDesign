@@ -259,18 +259,18 @@ same("a ci run newer than the failed one is the fresh run", newRun.outcome, unde
 const workflow = parse(fs.readFileSync(new URL("../../.github/workflows/ci.yml", import.meta.url), "utf8"))
 const mutationSteps = workflow.jobs.check.steps.filter((step) => step.id?.startsWith("mutation-"))
 same(
-  "mutation is two steps of the source job that never fail it, so ci and land never wait on its verdict",
+  "mutation is two steps of a job of its own that never fail it, so ci and land never wait on its verdict",
   mutationSteps.map((step) => [step.id, step["continue-on-error"], step.if]),
   [
-    ["mutation-faults", true, "!cancelled() && steps.work.outputs.mutation == 'true'"],
-    ["mutation-guards", true, "!cancelled() && steps.work.outputs.mutation == 'true'"],
+    ["mutation-faults", true, "!cancelled() && steps.work.outputs.needed == 'true' && matrix.part == 'mutation'"],
+    ["mutation-guards", true, "!cancelled() && steps.work.outputs.needed == 'true' && matrix.part == 'mutation'"],
   ],
 )
 same(
   "mutation runs only on pull requests, so the push run on main never waits for it",
   workflow.jobs.check.steps
     .find((step) => step.id === "work")
-    .run.includes('[ "$GITHUB_EVENT_NAME" = pull_request ]; then mutation=true'),
+    .run.includes('design | mutation) [ "$GITHUB_EVENT_NAME" = pull_request ] || needed=false'),
   true,
 )
 same(
