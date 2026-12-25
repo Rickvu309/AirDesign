@@ -23,8 +23,9 @@ export function pinPointProblems(
     const key = studioKey(raw)
     let notes = kept.get(key)
     if (!notes) {
-      notes = pinPointNotes(readStudio(raw))
-      kept.keep(key, notes)
+      const shown = readStudio(raw)
+      notes = pinPointNotes(shown)
+      if (shown.missing.length === 0) kept.keep(key, notes)
     }
     return notes.map((says) => ({ node, code: "figure-label-hidden" as const, says }))
   } catch (error) {

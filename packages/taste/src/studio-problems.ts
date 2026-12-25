@@ -33,7 +33,7 @@ function readOf(raw: Readonly<Record<string, unknown>>): Read | undefined {
       : []
     const kinds = parts.map((part) => (typeof part.shape?.kind === "string" ? part.shape.kind : ""))
     const read = studioRead(shown, assembled, kinds)
-    kept.keep(key, read)
+    if (shown.missing.length === 0) kept.keep(key, read)
     return read
   } catch (error) {
     if (error instanceof BlockPropertyError) return undefined
