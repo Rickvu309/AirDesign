@@ -1,8 +1,10 @@
-const flatsKept = 4
+const copiedFreely = 2 ** 17
+const copiesKept = 4
 const gone: unique symbol = Symbol("gone")
 type Held<V> = V | typeof gone
 type Entry<V> = { readonly stamp: number; value: Held<V>; readonly older: Entry<V> | undefined }
 type Log<K, V> = { readonly entries: Map<K, Entry<V>>; tip: number; writes: number }
+type Line<K, V extends {} | null> = { copied: number; readonly copies: DeltaMap<K, V>[] }
 type Frozen<K, V> = { readonly log: Log<K, V>; readonly stamp: number; readonly since: number }
 
 const fresh = <K, V>(): Log<K, V> => ({ entries: new Map(), tip: 0, writes: 0 })
@@ -20,7 +22,7 @@ class DeltaMap<K, V extends {} | null> implements Map<K, V> {
   #since: number
   #size: number
   #flat: ReadonlyMap<K, V> | undefined
-  readonly #flats: DeltaMap<K, V>[]
+  readonly #line: Line<K, V>
 
   constructor(
     base: ReadonlyMap<K, V>,
@@ -29,7 +31,7 @@ class DeltaMap<K, V extends {} | null> implements Map<K, V> {
     stamp: number,
     since: number,
     size: number,
-    flats: DeltaMap<K, V>[] = [],
+    line: Line<K, V> = { copied: 0, copies: [] },
   ) {
     this.#base = base
     this.#frozen = frozen
@@ -37,19 +39,22 @@ class DeltaMap<K, V extends {} | null> implements Map<K, V> {
     this.#stamp = stamp
     this.#since = since
     this.#size = size
-    this.#flats = flats
+    this.#line = line
   }
 
   static over<K, V extends {} | null>(below: ReadonlyMap<K, V>): DeltaMap<K, V> {
     if (!(below instanceof DeltaMap)) return new DeltaMap(below, undefined, fresh(), 0, 0, below.size)
+    const line = below.#line
+    if (below.#flat !== undefined && line.copied < copiedFreely)
+      return new DeltaMap(below.#flat, undefined, fresh(), 0, 0, below.#size, line)
     if (below.#stale()) below.#privatize()
     const log = below.#log
     if (below.#stamp !== log.tip)
-      return new DeltaMap(below.#base, below.#frozen, log, below.#stamp, below.#since, below.#size, below.#flats)
+      return new DeltaMap(below.#base, below.#frozen, log, below.#stamp, below.#since, below.#size, line)
     if (below.#crowded())
-      return new DeltaMap(below.#flat ?? below.#merged(), undefined, fresh(), 0, 0, below.#size, below.#flats)
+      return new DeltaMap(below.#flat ?? below.#merged(), undefined, fresh(), 0, 0, below.#size, line)
     log.tip += 1
-    return new DeltaMap(below.#base, below.#frozen, log, log.tip, log.writes, below.#size, below.#flats)
+    return new DeltaMap(below.#base, below.#frozen, log, log.tip, log.writes, below.#size, line)
   }
 
   get size(): number {
@@ -186,8 +191,9 @@ class DeltaMap<K, V extends {} | null> implements Map<K, V> {
   }
 
   #crowded(): boolean {
-    const { writes } = this.#log
-    return writes * writes > 4 * this.#base.size
+    const { entries, writes } = this.#log
+    const spread = this.#frozen === undefined && this.#flat === undefined ? entries.size : writes
+    return spread * spread > 4 * this.#base.size || writes > this.#base.size + 64
   }
 
   #rebase(base: ReadonlyMap<K, V>): void {
@@ -218,11 +224,14 @@ class DeltaMap<K, V extends {} | null> implements Map<K, V> {
 
   #flattened(): ReadonlyMap<K, V> {
     if (this.#log.entries.size === 0 && this.#frozen === undefined) return this.#base
-    if (this.#flat === undefined) {
-      if (this.#flats.length === flatsKept) this.#flats.shift()!.#flat = undefined
-      this.#flats.push(this)
-      this.#flat = this.#merged()
+    if (this.#flat !== undefined) return this.#flat
+    const line = this.#line
+    line.copied += this.#size
+    if (line.copied >= copiedFreely) {
+      if (line.copies.length === copiesKept) line.copies.shift()!.#flat = undefined
+      line.copies.push(this)
     }
+    this.#flat = this.#merged()
     return this.#flat
   }
 

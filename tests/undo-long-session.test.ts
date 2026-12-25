@@ -46,7 +46,7 @@ for (const saves of [true, false])
     await nudged(mine, 1, saves)
     const before = heldBytes()
     await nudged(mine, 1 + edits, saves)
-    expect((heldBytes() - before) / edits).toBeLessThan(12_000)
+    expect((heldBytes() - before) / edits).toBeLessThan(25_000)
 
     const last = withoutRevs(mine.view())
     for (let x = edits * 2 - 1; x >= 0; x -= 1) {

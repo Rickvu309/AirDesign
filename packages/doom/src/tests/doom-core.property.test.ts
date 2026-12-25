@@ -50,7 +50,7 @@ const valuesOf = (doom: Doom) => JSON.stringify((foldToJson(doom) as { nodes: un
 
 describe("a map derived from another", () => {
   type Command = {
-    readonly op: "set" | "delete" | "derive" | "branch" | "iterate" | "read" | "burst" | "swap"
+    readonly op: "set" | "delete" | "derive" | "branch" | "iterate" | "read" | "burst" | "swap" | "clear"
     readonly key: number
     readonly value: number
   }
@@ -62,14 +62,38 @@ describe("a map derived from another", () => {
       value: fc.nat(99),
     })
 
-  function replay(start: readonly number[], list: readonly Command[], probes: readonly number[]): void {
+  const large = new Map(Array.from({ length: 2 ** 18 }, (_, key) => [key, key]))
+  const starts = {
+    "a short session": (start: ReadonlyMap<number, number>) => deltaOver(start),
+    "a session that has copied its map many times": (start: ReadonlyMap<number, number>) => {
+      const map = deltaOver(large)
+      map.delete(0)
+      expect(map.keys().next().value).toBe(1)
+      map.clear()
+      for (const [key, value] of start) map.set(key, value)
+      return map
+    },
+  }
+
+  function replay(
+    derived: Map<number, number>,
+    start: readonly number[],
+    list: readonly Command[],
+    probes: readonly number[],
+  ): void {
     let model = new Map(start.map((key) => [key, key]))
-    let derived: Map<number, number> = deltaOver(new Map(model))
     const older: Version[] = []
     let other: Version | undefined
     const same = ([map, was]: Version, key: number) => {
       if (map.get(key) !== was.get(key) || map.has(key) !== was.has(key))
         expect([map.get(key), map.has(key)]).toEqual([was.get(key), was.has(key)])
+    }
+    const whole = ([map, was]: Version) => {
+      const each: [number, number][] = []
+      map.forEach((value, key, self) => each.push([key, self === map ? value : -1]))
+      const read = [[...map], [...map.entries()], each, [...map.keys()], [...map.values()], map.size]
+      const want = [[...was], [...was], [...was], [...was.keys()], [...was.values()], was.size]
+      if (!sameValue(read, want)) expect(read).toEqual(want)
     }
     for (const { op, key, value } of list) {
       if (op === "derive") {
@@ -81,7 +105,7 @@ describe("a map derived from another", () => {
         model = new Map(was)
       } else if (op === "read" && older.length > 0) {
         const version = older[value % older.length]!
-        if (key % 2 === 0) expect([...version[0]]).toEqual([...version[1]])
+        if (key % 2 === 0) whole(version)
         for (const probe of [key, ...probes]) same(version, probe)
       } else if (op === "swap" && older.length > 0) {
         const parked: Version = [derived, model]
@@ -100,42 +124,56 @@ describe("a map derived from another", () => {
         derived.set(key, value)
         model.set(key, value)
       } else if (op === "delete") expect(derived.delete(key)).toBe(model.delete(key))
-      else if (op === "iterate") expect([...derived]).toEqual([...model])
+      else if (op === "iterate") whole([derived, model])
+      else if (op === "clear") {
+        derived.clear()
+        model.clear()
+      }
       if (op !== "swap") for (const probe of [key, ...probes]) same([derived, model], probe)
       if (derived.size !== model.size) expect(derived.size).toBe(model.size)
     }
-    expect([...derived.keys()]).toEqual([...model.keys()])
-    expect([...derived.values()]).toEqual([...model.values()])
-    for (const [map, was] of other === undefined ? older : [...older, other])
-      if (map.size !== was.size || !sameValue([...map], [...was])) expect([...map]).toEqual([...was])
+    const versions: Version[] = [...older, ...(other === undefined ? [] : [other]), [derived, model]]
+    for (const order of [versions, versions.toReversed()])
+      for (const version of order) {
+        whole(version)
+        for (const probe of probes) same(version, probe)
+      }
   }
 
-  it("answers get, has, size and its entries in order like a plain map with the same history, and leaves older versions alone", () => {
-    const ops = ["set", "delete", "derive", "branch", "iterate", "read"] as const
-    const commands = fc.array(command(fc.nat(9), ops, [1, 1, 1, 1, 1, 1]), {
-      minLength: 20,
-      maxLength: 120,
-      size: "max",
-    })
-    const probes = Array.from({ length: 10 }, (_, key) => key)
-    fc.assert(fc.property(commands, (list: readonly Command[]) => replay([], list, probes)))
-  })
+  it.each(Object.entries(starts))(
+    "in %s, answers get, has, size and its entries in order like a plain map with the same history, and leaves older versions alone",
+    (_, from) => {
+      const ops = ["set", "delete", "derive", "branch", "iterate", "read", "swap", "clear"] as const
+      const commands = fc.array(command(fc.nat(9), ops, [6, 6, 6, 6, 6, 6, 6, 1]), {
+        minLength: 20,
+        maxLength: 120,
+        size: "max",
+      })
+      const probes = Array.from({ length: 10 }, (_, key) => key)
+      fc.assert(fc.property(commands, (list: readonly Command[]) => replay(from(new Map()), [], list, probes)))
+    },
+  )
 
-  it("stays right over a large map whose versions branch, read old values and rewrite the same keys for a long time", () => {
-    const ops = ["set", "delete", "derive", "branch", "iterate", "read", "burst", "swap"] as const
-    const key = fc.oneof({ arbitrary: fc.nat(4), weight: 8 }, fc.integer({ min: 200, max: 209 }), fc.nat(199))
-    const rare = (each: Command): Command => (each.op === "delete" ? { ...each, key: 100 + (each.key % 110) } : each)
-    const commands = fc.array(command(key, ops, [12, 1, 6, 1, 1, 6, 1, 2]).map(rare), {
-      minLength: 100,
-      maxLength: 300,
-      size: "max",
-    })
-    const start = Array.from({ length: 200 }, (_, key) => key)
-    fc.assert(
-      fc.property(commands, (list: readonly Command[]) => replay(start, list, [0, 1, 2, 150, 200, 201])),
-      { numRuns: 30 },
-    )
-  })
+  it.each(Object.entries(starts))(
+    "in %s, stays right over a large map whose versions branch, read old values and rewrite the same keys for a long time",
+    (_, from) => {
+      const ops = ["set", "delete", "derive", "branch", "iterate", "read", "burst", "swap"] as const
+      const key = fc.oneof({ arbitrary: fc.nat(4), weight: 8 }, fc.integer({ min: 200, max: 209 }), fc.nat(199))
+      const rare = (each: Command): Command => (each.op === "delete" ? { ...each, key: 100 + (each.key % 110) } : each)
+      const commands = fc.array(command(key, ops, [12, 1, 6, 1, 1, 6, 1, 2]).map(rare), {
+        minLength: 100,
+        maxLength: 300,
+        size: "max",
+      })
+      const start = Array.from({ length: 200 }, (_, key) => key)
+      fc.assert(
+        fc.property(commands, (list: readonly Command[]) =>
+          replay(from(new Map(start.map((key) => [key, key]))), start, list, [0, 1, 2, 150, 200, 201]),
+        ),
+        { numRuns: 30 },
+      )
+    },
+  )
 })
 
 describe("landing an edit", () => {
