@@ -6,4 +6,5 @@ export const forEachProduct = <Copy>(
 ): Readonly<Record<Product, Copy>> => ({
   deck: say(fileWords.deck),
   page: say(fileWords.page),
+  motion: say(fileWords.motion),
 })

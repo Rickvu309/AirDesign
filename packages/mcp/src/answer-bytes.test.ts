@@ -163,6 +163,7 @@ const carriedCap = 74_000
 const playbooks = {
   deck: "new-deck",
   page: "new-page",
+  motion: "new-deck",
 } as const satisfies Readonly<Record<Product, string>>
 
 it.each(products)(

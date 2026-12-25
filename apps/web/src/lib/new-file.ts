@@ -1,15 +1,16 @@
-import { type FileFormat, type FormatOf, productDefaults } from "@airdesign/catalog"
+import { type FileFormat, offeredProducts, productDefaults } from "@airdesign/catalog"
 import type { Product } from "@airdesign/doom"
 
 export type NewFile = { readonly product: Product; readonly format?: FileFormat }
 
-function pageFormat(asked: string | null | undefined): FormatOf<"page"> {
-  return productDefaults.page.formats.find((format) => format === asked) ?? productDefaults.page.formats[0]
+function formatOf(product: Product, asked: string | null | undefined): FileFormat {
+  const own: readonly [FileFormat, ...FileFormat[]] = productDefaults[product].formats
+  return own.find((format) => format === asked) ?? own[0]
 }
 
 export function newFilePath({ product, format }: NewFile): string {
   if (product === "deck") return "/s"
-  return `/s?${new URLSearchParams({ product, format: pageFormat(format) }).toString()}`
+  return `/s?${new URLSearchParams({ product, format: formatOf(product, format) }).toString()}`
 }
 
 export function searchAfterNewFile(search: string): string {
@@ -22,7 +23,6 @@ export function searchAfterNewFile(search: string): string {
 
 export function newFileStart(search: string): NewFile {
   const params = new URLSearchParams(search)
-  return params.get("product") === "page"
-    ? { product: "page", format: pageFormat(params.get("format")) }
-    : { product: "deck" }
+  const product = offeredProducts.find((offered) => offered === params.get("product")) ?? "deck"
+  return product === "deck" ? { product } : { product, format: formatOf(product, params.get("format")) }
 }

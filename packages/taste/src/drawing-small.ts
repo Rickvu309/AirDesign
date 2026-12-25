@@ -35,7 +35,7 @@ const facts = counts({
   percent: 100,
 })
 
-const leastShare = { deck: 0.6, page: 0.2 } as const satisfies Readonly<Record<Product, number>>
+const leastShare = { deck: 0.6, page: 0.2, motion: 0.6 } as const satisfies Readonly<Record<Product, number>>
 
 const quarterTurn = {
   deck: () => "Its long side runs down a slide that is wider than tall: give it a quarter turn so it runs across",
@@ -43,6 +43,7 @@ const quarterTurn = {
     w > h
       ? "Its long side runs across free space that is taller than wide: give it a quarter turn so it runs down"
       : "Its long side runs down free space that is wider than tall: give it a quarter turn so it runs across",
+  motion: () => "Its long side runs down a shot that is wider than tall: give it a quarter turn so it runs across",
 } as const satisfies Readonly<Record<Product, (painted: Size) => string>>
 
 const whole = (value: number) => String(Math.round(value))

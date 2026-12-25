@@ -17,4 +17,5 @@ const systemFor = (product: Product) =>
 export const airaSystems = {
   deck: systemFor("deck"),
   page: systemFor("page"),
+  motion: systemFor("motion"),
 } as const satisfies Readonly<Record<Product, string>>

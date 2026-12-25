@@ -223,6 +223,7 @@ function overlapNote(fold: doom.Doom, { node, with: other, area }: Extract<Findi
 const readers = {
   deck: "a room can read",
   page: "a reader can make out at this page's real size",
+  motion: "a viewer can read",
 } as const satisfies Record<doom.Product, string>
 const readerOf = (fold: doom.Doom) => readers[doom.deckOf(fold).size.product]
 

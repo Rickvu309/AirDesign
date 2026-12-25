@@ -50,7 +50,7 @@ const airaWords = {
   running: "still running",
 } satisfies Record<Entry<"aira">["outcome"], string>
 
-const productWords = { deck: "deck", page: "page" } satisfies Record<Entry<"files">["product"], string>
+const productWords = { deck: "deck", page: "page", motion: "film" } satisfies Record<Entry<"files">["product"], string>
 
 const didWords = {
   exported: "Exported a file",

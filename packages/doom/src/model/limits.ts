@@ -1,6 +1,6 @@
 import type { Write } from "./doom.js"
 
-export const products = ["deck", "page"] as const
+export const products = ["deck", "page", "motion"] as const
 export type Product = (typeof products)[number]
 
 export const limits = {

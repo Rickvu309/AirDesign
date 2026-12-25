@@ -1,4 +1,4 @@
-import { isExportFormat, productDefaults } from "@airdesign/catalog"
+import { type ExportFormat, isExportFormat, productDefaults, productNouns } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { refused } from "../answer.js"
@@ -12,7 +12,10 @@ export const exportDeck = defineOperation({
   example: 'exportDeck({ format: "pdf" })',
   run: (at, { format, slides }) => {
     const product = doom.deckProduct(at.view)
-    const outputs = productDefaults[product].outputs
+    const outputs: readonly ExportFormat[] = productDefaults[product].outputs
+    const noun = productNouns[product].file.one
+    if (outputs.length === 0)
+      return at.refuse(refused("field", { field: "format", note: `A ${noun} has no export yet.` }))
     if (!isExportFormat(format))
       return at.refuse(
         refused("field", {
@@ -25,7 +28,7 @@ export const exportDeck = defineOperation({
       return at.refuse(
         refused("field", {
           field: "format",
-          note: `A ${product} does not export as ${format.toUpperCase()}. It exports as ${outputs.map((each) => each.toUpperCase()).join(" or ")}.`,
+          note: `A ${noun} does not export as ${format.toUpperCase()}. It exports as ${outputs.map((each) => each.toUpperCase()).join(" or ")}.`,
         }),
       )
     if (slides !== undefined && (!Array.isArray(slides) || slides.length === 0))

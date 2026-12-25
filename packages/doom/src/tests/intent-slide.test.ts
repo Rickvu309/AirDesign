@@ -76,7 +76,11 @@ describe("slide add", () => {
       const { doom } = doomFromTree({ theme: testTheme, slides: [{ name: "Front", children: [] }] })
       const deck = deckNode(doom)!.id
       const file = land(emptyDoom, [...liveClone(doom).writes, { node: deck, prop: "product", value: product }])
-      const by = { mint: minter(), placement, starts: { ...starts, slideName: { deck: "Diapo", page: "Feuille" } } }
+      const by = {
+        mint: minter(),
+        placement,
+        starts: { ...starts, slideName: { deck: "Diapo", page: "Feuille", motion: "Plan" } },
+      }
       const added = intentWrites(file, [change({ op: "insert", kind: "slide" })], by)
       if (!("after" in added)) throw new Error(JSON.stringify(added))
       return propOf(slidesOf(added.after)[1]!, "name")

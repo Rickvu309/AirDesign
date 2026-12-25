@@ -34,4 +34,5 @@ export const deckViewCopy = {
 export const emptyDeckViewCopy = {
   deck: "No deck to show yet",
   page: "This file has no pages to show.",
+  motion: "This film has no shots to show.",
 } as const satisfies Readonly<Record<Product, string>>

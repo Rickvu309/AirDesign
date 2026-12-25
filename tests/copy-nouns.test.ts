@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs"
 import path from "node:path"
 import { parseSync } from "oxc-parser"
 import { expect, it } from "vitest"
+import { products } from "../packages/doom/src/model/limits.js"
 import { worktreeFiles } from "../tooling/shared/git-files.mjs"
 
 const root = path.resolve(import.meta.dirname, "..")
@@ -63,7 +64,7 @@ function linesOf(file: string, source: string): readonly Line[] {
     if (value.type === "ObjectExpression") {
       const members = value["properties"] as readonly Node[]
       const keys = members.map((each) => (each.type === "Property" ? keyOf(each) : ""))
-      if (names.length === 1 && keys.toSorted().join() === "deck,page")
+      if (names.length === 1 && keys.length > 1 && keys.every((key) => products.some((product) => product === key)))
         return members.forEach((each) => walk(each["value"], names, keyOf(each)))
     }
     if (value.type === "Property") return walk(value["value"], [...names, keyOf(value)], product)
@@ -91,7 +92,7 @@ const nounIn = (words: string) => deckNoun.test(words) || pageNoun.test(words)
 
 const spoken =
   /^(?:aria-(?:label|description|roledescription|valuetext)|title|placeholder|alt|label|description|text|body|action)$/
-const productRead = /\b\w*(?:Copy|Words|Starters)\s*(?:\?\.|\.|\[\s*["'`])\s*(?:deck|page)\b/g
+const productRead = /\b\w*(?:Copy|Words|Starters)\s*(?:\?\.|\.|\[\s*["'`])\s*(?:deck|page|motion)\b/g
 
 function spelledOutIn(file: string, source: string): readonly string[] {
   const found = [...source.matchAll(productRead)].map(
@@ -125,6 +126,7 @@ function faultsIn(copy: readonly Line[], readers: Readonly<Record<string, string
     const said = `${file} ${name}: ${JSON.stringify(words)}`
     if (product === "deck") return pageNoun.test(words) ? [`${said} says page in a deck`] : []
     if (product === "page") return deckNoun.test(words) ? [`${said} says deck or slide in a page file`] : []
+    if (product === "motion") return nounIn(words) ? [`${said} says deck, slide or page in a film`] : []
     if (product === "every")
       return nounIn(words) ? [`${said} spells out a noun. Take it from the words forEachProduct gives`] : []
     if (!nounIn(words) || onlyADeckShows.some((each) => name === each || name.startsWith(`${each}.`))) return []
@@ -168,6 +170,9 @@ it("catches a line that names a product in every place one can be written", () =
   expect(faults('export const a = { deck: { one: "A page" }, page: { one: "A slide" } }')).toEqual([
     'a-copy.ts a.one: "A page" says page in a deck',
     'a-copy.ts a.one: "A slide" says deck or slide in a page file',
+  ])
+  expect(faults('export const a = { deck: { one: "A deck" }, motion: { one: "A slide" } }')).toEqual([
+    'a-copy.ts a.one: "A slide" says deck, slide or page in a film',
   ])
   const plain = "export const a = { add: (n: number) => `Slide ${n}` }"
   expect(faults(plain, { "home.tsx": "a.other" })).toEqual([])

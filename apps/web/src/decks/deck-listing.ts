@@ -60,7 +60,7 @@ export function productOf(file: Made): Product {
   return file.product ?? "deck"
 }
 
-const startShapes = { deck: 16 / 9, page: 4 / 5 } satisfies Record<Product, number>
+const startShapes = { deck: 16 / 9, page: 4 / 5, motion: 16 / 9 } satisfies Record<Product, number>
 
 export function shapeOf(file: Pick<ListedDeck, "product" | "size">): number {
   return file.size === undefined ? startShapes[productOf(file)] : file.size.w / file.size.h

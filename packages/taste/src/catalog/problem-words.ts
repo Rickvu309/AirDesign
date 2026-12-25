@@ -4,7 +4,7 @@ import { quote } from "../tree/index.js"
 
 export const px = (value: number) => `${String(Math.ceil(value))} px`
 
-const sheet = { deck: "slide", page: "page" } as const satisfies Readonly<Record<Product, string>>
+const sheet = { deck: "slide", page: "page", motion: "shot" } as const satisfies Readonly<Record<Product, string>>
 
 function layerName(fold: Doom, id: NodeId): string {
   const name = propOf(fold.nodes.get(id), "name")

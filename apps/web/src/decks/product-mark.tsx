@@ -2,7 +2,9 @@ import type { Product } from "@airdesign/doom"
 import { productWords } from "@/copy/home-copy"
 import { DeckGlyph } from "@/decks/deck-glyph"
 
-const productGlyphs = { deck: "deck", page: "page" } as const satisfies Readonly<Record<Product, string>>
+const productGlyphs = { deck: "deck", page: "page", motion: "film" } as const satisfies Readonly<
+  Record<Product, string>
+>
 
 export function ProductGlyph({ product, size }: { product: Product; size: number }) {
   return <DeckGlyph name={productGlyphs[product]} size={size} />

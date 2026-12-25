@@ -4,6 +4,7 @@ import {
   deckRoutes,
   doomRoutes,
   formatHeader,
+  readableProducts,
   stampFormat,
   viewMedia,
   type DeckId,
@@ -196,7 +197,9 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
       return answered instanceof StreamedJson ? answered : stamped(answered)
     })
   return [
-    route(deckRoutes.list, (visit, _parsed, email) => listDecks(visit.options.deck, email)),
+    route(deckRoutes.list, (visit, _parsed, email) =>
+      listDecks(visit.options.deck, email, readableProducts(visit.req.headers[formatHeader])),
+    ),
     route(deckRoutes.star, (visit, parsed, email) => starDeck(visit.options.deck, parsed, email)),
     route(deckRoutes.trash, (visit, parsed, email) => trashDeck(visit.options.deck, parsed, email)),
     route(deckRoutes.restore, (visit, parsed, email) => restoreDeck(visit.options.deck, parsed, email)),

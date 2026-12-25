@@ -1,15 +1,15 @@
-import { products, readIntent } from "@airdesign/doom"
+import { readIntent } from "@airdesign/doom"
 import * as z from "zod/v4"
 
 import { readDeckName } from "./deck-name.js"
 import { pageFormats } from "./page-format.js"
-import { type FileFormat, productDefaults } from "./products.js"
+import { type FileFormat, offeredProducts, productDefaults } from "./products.js"
 import { refusalCopy } from "./refusal-words.js"
 import { templateIdInput } from "./template-script-wire.js"
 import { deckInput, fieldRefusal, readInput } from "./wire.js"
 
 const forms: Readonly<Record<string, string>> = {
-  product: products.join(", "),
+  product: offeredProducts.join(", "),
   template: "A template id that templates() answered or a /t/<id> link named.",
   from: "A file id that airdesign_get_app_state lists.",
 }
@@ -33,7 +33,7 @@ function sizeFault(size: unknown): string | undefined {
 const readFields = readInput(
   z.strictObject({
     name: z.string().exactOptional(),
-    product: z.enum(products).exactOptional(),
+    product: z.enum(offeredProducts).exactOptional(),
     style: z.string().exactOptional(),
     format: z.unknown().exactOptional(),
     size: z.unknown().exactOptional(),

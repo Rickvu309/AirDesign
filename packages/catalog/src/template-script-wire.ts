@@ -1,6 +1,6 @@
-import { products } from "@airdesign/doom"
 import * as z from "zod/v4"
 
+import { offeredProducts } from "./products.js"
 import { templateScopes } from "./share-wire.js"
 import { deckPattern, fieldRefusalOf, readInput } from "./wire.js"
 
@@ -12,7 +12,7 @@ export type AgentTemplateScope = (typeof agentTemplateScopes)[number]
 const forms = {
   query: `Words to find in a template's name, description or tags, 1 to ${String(agentTemplateLimits.query)} characters.`,
   scope: agentTemplateScopes.join(", "),
-  product: products.join(", "),
+  product: offeredProducts.join(", "),
   limit: `A whole number from 1 to ${String(agentTemplateLimits.page)}.`,
   id: "A template id that templates() answered or a /t/<id> link named.",
 } as const
@@ -25,7 +25,7 @@ export const readTemplatesAsk = readInput(
   z.strictObject({
     query: z.string().trim().min(1).max(agentTemplateLimits.query).exactOptional(),
     scope: z.enum(agentTemplateScopes).exactOptional(),
-    product: z.enum(products).exactOptional(),
+    product: z.enum(offeredProducts).exactOptional(),
     limit: z.number().int().min(1).max(agentTemplateLimits.page).exactOptional(),
   }),
   fieldOf,

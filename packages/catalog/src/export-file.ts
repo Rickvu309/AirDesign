@@ -17,7 +17,7 @@ const canvasArea = 16_777_216
 const canvasSide = 16_384
 
 const printSharpness = 2
-const screenSharpness = { deck: 2, page: 1 } as const satisfies Readonly<Record<Product, number>>
+const screenSharpness = { deck: 2, page: 1, motion: 1 } as const satisfies Readonly<Record<Product, number>>
 
 export function exportBaseName(name: string, product: Product): string {
   const spaced = name.replace(unsafe, " ").replace(/\s+/g, " ").trim()

@@ -1,6 +1,14 @@
-import type { ServerResponse } from "node:http"
+import type { IncomingMessage, ServerResponse } from "node:http"
 
-import { deckRoutes, mediaViewRoute, shareRoutes, templateMediaRoute, templateRoutes } from "@airdesign/catalog"
+import {
+  deckRoutes,
+  formatHeader,
+  mediaViewRoute,
+  readableProducts,
+  shareRoutes,
+  templateMediaRoute,
+  templateRoutes,
+} from "@airdesign/catalog"
 
 import { accountLimitsOf, type AccountLimits } from "../platform/account-limits.js"
 import type { JsonHttp } from "../platform/json-route.js"
@@ -31,6 +39,7 @@ import { templateMediaBytes } from "./template-media.js"
 import { mediaView } from "./media.js"
 
 type ShareVisit = {
+  readonly req: IncomingMessage
   readonly options: {
     readonly deck: Sql
     readonly originals?: OriginalStore | undefined
@@ -70,7 +79,9 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
     ),
     route(shareRoutes.unshare, (visit, parsed, email) => unshareDeck(db(visit), parsed, email, http.people(visit))),
     route(shareRoutes.link, (visit, parsed, email) => linkDeck(db(visit), parsed, email, http.people(visit))),
-    route(shareRoutes.shared, (visit, _parsed, email) => sharedDecks(db(visit), email)),
+    route(shareRoutes.shared, (visit, _parsed, email) =>
+      sharedDecks(db(visit), email, readableProducts(visit.req.headers[formatHeader])),
+    ),
     route(templateRoutes.get, (visit, parsed, email) => getTemplate(db(visit), parsed, email)),
     route(templateRoutes.ofDeck, (visit, parsed, email) => templateOfDeck(db(visit), parsed, email)),
     route(templateRoutes.make, (visit, parsed, email) =>

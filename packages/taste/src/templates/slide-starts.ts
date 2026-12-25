@@ -31,6 +31,7 @@ type ProductStart = {
 export const productStarts: Readonly<Record<Product, ProductStart>> = {
   deck: { first: { name: "Title", writes: titleSlideWrites }, layouts: slideStarts, added: "titleOnly" },
   page: { first: { name: "Page 1", writes: () => [] }, layouts: [], added: "blank" },
+  motion: { first: { name: "Shot 1", writes: () => [] }, layouts: [], added: "blank" },
 }
 
 const author: Author = { kind: "person", id: "slide-start" }

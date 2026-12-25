@@ -55,6 +55,13 @@ export function TemplateOverlays({ mode, exporting }: { readonly mode: TemplateM
   const [shown, setShown] = useState(mode.postExport)
   const product = useOpenProduct()
   const { slides } = exporting.control.target
+  const exportAgain = {
+    headline: exportCopy.againHeadline,
+    action: exportCopy.again,
+    busyAction: exportCopy.exporting,
+    busy: exporting.control.printing !== null,
+    onAct: exporting.exportAgain,
+  }
   const nudge = {
     deck: {
       offered: mode.canMake,
@@ -64,14 +71,8 @@ export function TemplateOverlays({ mode, exporting }: { readonly mode: TemplateM
       busy: mode.making,
       onAct: () => mode.make(),
     },
-    page: {
-      offered: true,
-      headline: exportCopy.againHeadline,
-      action: exportCopy.again,
-      busyAction: exportCopy.exporting,
-      busy: exporting.control.printing !== null,
-      onAct: exporting.exportAgain,
-    },
+    page: { offered: true, ...exportAgain },
+    motion: { offered: false, ...exportAgain },
   }[product] satisfies Readonly<Record<Product, ExportNudge & { readonly offered: boolean }>>[Product]
   const noticed = mode.access === undefined && nudge.offered && (exporting.exported || shown)
   const view = useViewWhile(exporting.control.target.live, noticed)

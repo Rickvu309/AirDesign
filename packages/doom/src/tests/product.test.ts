@@ -46,7 +46,7 @@ const fixed = { refused: "shape", node: deck, prop: "product", field: "product",
 describe("a file's product", () => {
   it("answers deck for a file that holds no word, and the word it was made with otherwise", () => {
     expect(deckProduct(made())).toBe("deck")
-    expect(products.map((product) => deckProduct(made(product)))).toEqual(["deck", "page"])
+    expect(products.map((product) => deckProduct(made(product)))).toEqual(["deck", "page", "motion"])
   })
 
   it("refuses a word that names no product", () => {

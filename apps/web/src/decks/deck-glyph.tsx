@@ -6,6 +6,7 @@ type Glyph =
   | "decks"
   | "deck"
   | "page"
+  | "film"
   | "trash"
   | "gear"
   | "chevron"
@@ -23,6 +24,7 @@ const native: Record<Glyph, number> = {
   decks: 16,
   deck: 15,
   page: 16,
+  film: 16,
   trash: 15,
   gear: 16,
   chevron: 14,
@@ -45,6 +47,19 @@ export function DeckGlyph({ name, size }: { name: Glyph; size?: number }) {
       <svg width={box} height={box} viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <path
           d="M5.1 1.9 H10.9 A1.5 1.5 0 0 1 12.4 3.4 V12.6 A1.5 1.5 0 0 1 10.9 14.1 H5.1 A1.5 1.5 0 0 1 3.6 12.6 V3.4 A1.5 1.5 0 0 1 5.1 1.9 Z M6.2 5 H9.8 M6.2 7.6 H8.4"
+          stroke="currentColor"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    )
+  }
+  if (name === "film") {
+    return (
+      <svg width={box} height={box} viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d="M3.4 3.4 H12.6 A1.5 1.5 0 0 1 14.1 4.9 V11.1 A1.5 1.5 0 0 1 12.6 12.6 H3.4 A1.5 1.5 0 0 1 1.9 11.1 V4.9 A1.5 1.5 0 0 1 3.4 3.4 Z M6.8 6.1 L9.9 8 L6.8 9.9 Z"
           stroke="currentColor"
           strokeWidth="1.2"
           strokeLinecap="round"

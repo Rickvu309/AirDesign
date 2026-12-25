@@ -24,7 +24,7 @@ it("lists a deck stored before products as a deck and leaves its stored document
 
     await applySchema(db)
 
-    expect((await listDecks(db, "a@example.com")).decks).toMatchObject([{ deck: "old", product: "deck" }])
+    expect((await listDecks(db, "a@example.com", ["deck"])).decks).toMatchObject([{ deck: "old", product: "deck" }])
     expect(await listDoom(db, "a@example.com", undefined, 5)).toMatchObject({
       decks: [{ deck: "old", product: "deck" }],
     })

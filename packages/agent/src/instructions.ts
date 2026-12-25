@@ -6,11 +6,13 @@ const bundleFor = (playbook: string) => ["air-mode", playbook, "execute", "look"
 export const bundledGuides = {
   deck: bundleFor("new-deck"),
   page: bundleFor("new-page"),
+  motion: bundleFor("new-deck"),
 } as const satisfies Readonly<Record<Product, readonly string[]>>
 
 export const carriedGuides = {
   deck: bundledGuides.deck,
   page: ["air-mode", "new-ad", "ad", "new-page", "execute", "look"],
+  motion: bundledGuides.motion,
 } as const satisfies Readonly<Record<Product, readonly string[]>>
 
 const listed = (names: readonly string[]) => {
@@ -27,6 +29,10 @@ const openings = {
     "AirDesign makes slide decks and pages. The file open now is a page: a poster, a sheet of paper or a social post, read alone. The tools call the file a deck and the page a slide.",
     "Use airdesign_execute to read and edit it.",
   ],
+  motion: [
+    "AirDesign makes slide decks and pages. The file open now is a film, made of shots. The tools call the film a deck and a shot a slide. The guides are written for decks.",
+    "Use airdesign_execute to read and edit it.",
+  ],
 } as const satisfies Readonly<Record<Product, readonly [string, string]>>
 const closing = [
   "Finish with airdesign_stop_run. airdesign_undo_run undoes or redoes your run.",
@@ -36,6 +42,7 @@ const closing = [
 const others = {
   deck: "Read any other guide with airdesign_read_skill when its case comes up.",
   page: "Read any other guide with airdesign_read_skill when its case comes up, with `page/` before its name, such as `page/compose`, for its wording on a page.",
+  motion: "Read any other guide with airdesign_read_skill when its case comes up.",
 } as const satisfies Readonly<Record<Product, string>>
 
 const noteOn = (product: Product, names: readonly string[]) =>
@@ -86,6 +93,7 @@ export const productNotes = {
   page: [
     "Unless your instructions already hold it, read `new-page` with airdesign_read_skill before you design: it brings every guide a page needs. For an ad, read `new-ad` as well.",
   ],
+  motion: ["It is a film, and its slides are its shots. The guides are written for decks."],
 } as const satisfies Readonly<Record<Product, readonly string[]>>
 
 export const openFileNotes = {
@@ -93,4 +101,5 @@ export const openFileNotes = {
   page: [
     "This is the guide for a deck, and the file open in AirDesign is a page. If the person means that page, read `new-page` instead, and `new-ad` as well for an ad, and put `page/` before the name of any other guide a page has.",
   ],
+  motion: ["The file open in AirDesign is a film, whose slides are its shots, and no guide is written for films yet."],
 } as const satisfies Readonly<Record<Product, readonly string[]>>

@@ -67,7 +67,7 @@ const listSql = `
 select doom.id, name, edited, created, trashed, starred, product, rev, copied_from,
   (root.node #>> '{size,w}')::float8 as width, (root.node #>> '{size,h}')::float8 as height
 from deck.doom left join deck.doom_node root on root.deck = doom.id and root.type = 'deck'
-where owner = $1
+where owner = $1 and product = any($2::text[])
 order by edited desc, created desc, doom.id
 `
 
@@ -103,6 +103,7 @@ function listed(row: ListRow): Listed {
 export async function listDecks(
   db: Sql,
   email: string,
+  products: readonly Product[],
 ): Promise<{
   readonly ok: true
   readonly account: { readonly email: string }
@@ -110,7 +111,7 @@ export async function listDecks(
   readonly trash: ListedTrash[]
 }> {
   await db.query(expireSql, [email])
-  const result = await db.query<ListRow>(listSql, [email])
+  const result = await db.query<ListRow>(listSql, [email, products])
   const decks: Listed[] = []
   const trash: ListedTrash[] = []
   for (const row of result.rows) {
