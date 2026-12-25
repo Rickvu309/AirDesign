@@ -271,8 +271,9 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
         async seedTemplate(deckId, cookie, name) {
           const id = `t${randomBytes(8).toString("hex")}`
           await admin.query(
-            `insert into deck.template (id, deck, owner, author_name, author_handle, name)
-            select $1, $2, email, coalesce(name, ''), handle, $4 from session.account where email = $3`,
+            `insert into deck.template (id, deck, owner, author_name, author_handle, name, product)
+            select $1, $2, email, coalesce(name, ''), handle, $4, (select product from deck.doom where id = $2)
+            from session.account where email = $3`,
             [id, deckId, owners.get(cookie), name],
           )
           return id

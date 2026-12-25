@@ -18,6 +18,17 @@ import { openDoom, openSql } from "./doom-deck.js"
 import { withRoom } from "./deck-room.js"
 import { storedBytes } from "./streamed-open.js"
 import type { RedactTemplate } from "./redact-template.js"
+import {
+  columns,
+  creatorSql,
+  cursorOf,
+  findSql,
+  likePattern,
+  listSql,
+  previewFold,
+  productsSql,
+} from "./template-list-sql.js"
+import { slideTitle } from "./template-slide-title.js"
 import { firstTooLarge, shownTooLarge } from "./template-pictures.js"
 
 export { useTemplate } from "./template-use.js"
@@ -62,10 +73,6 @@ type TemplateRow = {
 
 type ListedRow = TemplateRow & { readonly preview_fold: unknown }
 
-const columns = `t.id, t.deck, t.owner, t.author_name, t.author_handle, t.name, t.description, t.tags, t.visibility,
-  t.slide_count, t.slide_outline, t.theme_summary, t.product, t.use_count, t.published_rev, t.published_at,
-  (select rev from deck.doom where id = t.deck) as rev`
-
 const readableSql = `
 select ${columns} from deck.template t
 where t.id = $1 and deck.can_read_template(t.id, $2) and (t.owner = $2 or t.published_fold is not null)`
@@ -73,50 +80,6 @@ where t.id = $1 and deck.can_read_template(t.id, $2) and (t.owner = $2 or t.publ
 const ofDeckSql = `select ${columns} from deck.template t where t.deck = $1 and deck.deck_role(t.deck, $2) is not null`
 
 const ownedSql = `select ${columns} from deck.template t where t.id = $1 and t.owner = $2`
-
-const at = "coalesce(t.published_at, 'infinity'::timestamptz)"
-const order = `${at} desc, t.id desc`
-const scopes: Readonly<Record<TemplateScope, string>> = {
-  mine: "t.owner = viewer.email",
-  shared: `t.owner <> viewer.email and t.published_fold is not null
-    and exists (select 1 from deck.template_share s where s.template_id = t.id and s.email = viewer.email)`,
-  community: "t.visibility = 'community' and t.published_fold is not null",
-}
-const previewFold = "jsonb_set(t.preview_fold, '{revs}', '{}'::jsonb)"
-const listedColumns = `${columns}, ${previewFold} as preview_fold`
-
-const cursorOf = (scope: TemplateScope) => `
-with viewer as (select $1::text as email)
-select ${at} as at, t.id from deck.template t, viewer where t.id = $2 and ${scopes[scope]}`
-
-const listSql = (scope: TemplateScope) => `
-with cursor as (${cursorOf(scope)})
-select ${listedColumns} from deck.template t, (select $1::text as email) viewer
-where ${scopes[scope]}
-  and ($2::text is null or (${at}, t.id) < (select at, id from cursor))
-order by ${order}
-limit $3`
-
-const findScopes: Readonly<Record<AgentTemplateScope, string>> = {
-  ...scopes,
-  all: `(${scopes.mine}) or (${scopes.shared}) or (${scopes.community})`,
-}
-const findSql = (scope: AgentTemplateScope) => `
-with viewer as (select $1::text as email)
-select ${columns} from deck.template t, viewer
-where (${findScopes[scope]})
-  and ($2::text is null or t.name ilike $2 or t.description ilike $2
-    or exists (select 1 from unnest(t.tags) as tag where tag ilike $2))
-order by ${order}
-limit $3`
-
-const likePattern = (words: string) => `%${words.replace(/[\\%_]/g, (special) => `\\${special}`)}%`
-
-const creatorSql = `
-select ${listedColumns} from deck.template t
-where t.owner = $1 and ${scopes.community}
-order by ${order}
-limit 200`
 
 const publishSql = `
 with published as (
@@ -248,7 +211,12 @@ export async function makeTemplate(
 
 export async function listTemplates(
   db: Sql,
-  parsed: { readonly scope: TemplateScope; readonly after?: string | undefined; readonly limit?: number | undefined },
+  parsed: {
+    readonly scope: TemplateScope
+    readonly product?: doom.Product | undefined
+    readonly after?: string | undefined
+    readonly limit?: number | undefined
+  },
   email: string,
 ) {
   const limit = parsed.limit ?? templateLimits.page
@@ -256,22 +224,36 @@ export async function listTemplates(
     const cursor = await db.query(cursorOf(parsed.scope), [email, parsed.after])
     if (cursor.rows.length === 0) return refused("field")
   }
-  const { rows } = await db.query<ListedRow>(listSql(parsed.scope), [email, parsed.after ?? null, limit])
+  const asked = [email, parsed.after ?? null, limit, parsed.product ?? null]
+  const { rows } = await db.query<ListedRow>(listSql(parsed.scope), asked)
+  const held = await db.query<Pick<TemplateRow, "product">>(productsSql(parsed.scope), [email])
+  const holds = new Set(held.rows.map(({ product }) => product))
   const last = rows.at(-1)
   return {
     ok: true,
     templates: rows.map((row) => listedSummary(row, email)),
+    products: doom.products.filter((product) => holds.has(product)),
     ...(rows.length === limit && last !== undefined ? { next: last.id } : {}),
   } as const
 }
 
 export async function findTemplates(
   db: Sql,
-  asked: { readonly query: string | undefined; readonly scope: AgentTemplateScope; readonly limit: number },
+  asked: {
+    readonly query: string | undefined
+    readonly scope: AgentTemplateScope
+    readonly product: doom.Product | undefined
+    readonly limit: number
+  },
   email: string,
 ) {
   const pattern = asked.query === undefined ? null : likePattern(asked.query)
-  const { rows } = await db.query<TemplateRow>(findSql(asked.scope), [email, pattern, asked.limit])
+  const { rows } = await db.query<TemplateRow>(findSql(asked.scope), [
+    email,
+    pattern,
+    asked.limit,
+    asked.product ?? null,
+  ])
   return { ok: true, templates: rows.map((row) => templateSummary(row, email)) } as const
 }
 
@@ -341,7 +323,8 @@ export async function shareTemplate(
   if (placedRow === undefined) return refused("limit")
   const answer = await templatePeople(db, parsed, email, people)
   if (!placedRow.fresh || !answer.ok) return answer
-  const invite = { kind: "template", id: parsed.template, by: row.author_name, name: row.name } as const
+  const { author_name: by, name, product } = row
+  const invite = { kind: "template", id: parsed.template, by, name, product } as const
   return { ...answer, ...(await inviteOnce(db, email, parsed.email, invite, tell)) }
 }
 
@@ -358,16 +341,6 @@ export async function unshareTemplate(
     parsed.email,
   ])
   return templatePeople(db, parsed, email, people)
-}
-
-const outlineChars = 120
-
-function slideTitle(fold: doom.Doom, slide: doom.Node): string {
-  const titled = doom
-    .descendantsOf(fold, slide.id)
-    .find((node) => doom.propOf(node, "role") === "title" && doom.propOf(node, "text") !== undefined)
-  const chars = doom.propOf(titled, "text")?.chars ?? doom.propOf(slide, "name") ?? ""
-  return [...chars.replace(/\s+/g, " ").trim()].slice(0, outlineChars).join("")
 }
 
 function themeSummaryOf(fold: doom.Doom) {

@@ -54,7 +54,7 @@ export function recentDecks<Deck extends ListedDeck>(decks: readonly Deck[]): De
   return allDecks(decks).slice(0, recentCount)
 }
 
-type Made = { readonly product?: Product }
+type Made = { readonly product?: Product | undefined }
 
 export function productOf(file: Made): Product {
   return file.product ?? "deck"

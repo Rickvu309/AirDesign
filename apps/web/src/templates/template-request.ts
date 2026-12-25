@@ -21,15 +21,24 @@ const scopes: Readonly<Record<CommunityTab, TemplateScope>> = { explore: "commun
 
 const templatePage = 24
 
-export async function listTemplates(tab: CommunityTab, after?: string): Promise<TemplatePage | "restart" | undefined> {
+export async function listTemplates(
+  tab: CommunityTab,
+  product?: doom.Product,
+  after?: string,
+): Promise<TemplatePage | "restart" | undefined> {
   const answer = await ask(templateApi.list, {
     scope: scopes[tab],
     limit: templatePage,
+    ...(product === undefined ? {} : { product }),
     ...(after === undefined ? {} : { after }),
   })
   if (answer?.ok === false && answer.refusal === "field" && after !== undefined) return "restart"
   return answer?.ok === true
-    ? { templates: answer.templates.map((summary) => listedOf(summary, tab)), next: answer.next }
+    ? {
+        templates: answer.templates.map((summary) => listedOf(summary, tab)),
+        next: answer.next,
+        products: answer.products,
+      }
     : undefined
 }
 

@@ -158,10 +158,11 @@ export function memoryDecks(
       const fold = decks.get(read.deck)!
       return { ok: true, deck: read.deck, rev: fold.rev, fold }
     },
-    templates: async ({ query, scope, limit }) => ({
+    templates: async ({ query, scope, product, limit }) => ({
       ok: true,
       templates: templates
         .filter((each) => inScope(each, scope) && found(each, query))
+        .filter(({ fold }) => product === undefined || doom.deckProduct(fold) === product)
         .slice(0, limit)
         .map((each) => each.summary),
     }),

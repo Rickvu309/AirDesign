@@ -91,6 +91,7 @@ export type UndoHost = Pick<DeckHost, "open" | "edit" | "run" | "positionsAt" | 
 type TemplatesAsked = {
   readonly query: string | undefined
   readonly scope: AgentTemplateScope
+  readonly product: doom.Product | undefined
   readonly limit: number
 }
 export type TemplateMissing = { readonly ok: false; readonly refusal: "missing" }

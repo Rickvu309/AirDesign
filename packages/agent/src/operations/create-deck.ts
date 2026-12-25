@@ -15,7 +15,7 @@ async function readCreation(fields: unknown, host: AccountHost): Promise<Creatio
   if (parsed.template !== undefined) {
     const found = await host.template(parsed.template)
     if (found.ok && found.template.publishedRev === null)
-      return refused("field", { field: "template", note: templatePublishFirst })
+      return refused("field", { field: "template", note: templatePublishFirst(found.template.product ?? "deck") })
     if (found.ok) return { start: { name: parsed.name }, template: parsed.template }
     return found.refusal === "missing"
       ? refused("field", { field: "template", note: templateMissing })

@@ -206,7 +206,7 @@ Input:
 | `add-exhibit` | Read when the person gives data, a process or a system to show on a slide. |
 | `air-mode` | AirDesign's way of making slides and pages. Read it before any deck or page work: it sends you to one playbook and holds what every slide needs. |
 | `edit-slides` | Read when the person asks to change one or more named slides. |
-| `from-template` | Read when the person names a template to build a deck from, by its name or its link. |
+| `from-template` | Read when the person names a template to build a deck or a page from, by its name or its link. |
 | `interior-concept` | Read when the person asks for a multi-slide interior concept deck or a client presentation for a home or apartment. |
 | `new-deck` | Read when the person asks for a new deck from a brief, notes, data or a document. |
 | `redesign-deck` | Read when the person hands you an existing deck to fix, tidy, shorten or make look better. |

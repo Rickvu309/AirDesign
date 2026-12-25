@@ -175,7 +175,7 @@ describe("find", () => {
     })
     expect(await found('find({ query: "pitch", kind: "template" })')).toMatchObject({
       found: [],
-      next: "Templates are decks people published: templates({ query }) finds them.",
+      next: "Templates are decks and pages people published: templates({ query }) finds them.",
     })
     expect(await found('find({ query: "label", kind: "part" })')).toMatchObject({
       found: [],

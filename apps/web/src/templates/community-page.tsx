@@ -1,23 +1,38 @@
-import { morePool, type TemplatePage } from "@/templates/template-pages"
-import { useEffect, useState } from "react"
+import * as doom from "@airdesign/doom"
+import { useEffect, useId, useRef, useState } from "react"
 import { signOut } from "@/account/sign-out"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { GlobeIcon, LinkIcon, LockIcon } from "@/components/ui/line-icons"
 import { Skeleton } from "@/components/ui/skeleton"
-import { templateCopy, type GeneralAccess } from "@/copy/template-copy"
+import { type GeneralAccess, templateCopy, templateFileCopy } from "@/copy/template-copy"
 import { DecksShell } from "@/decks/decks-shell"
+import { ProductFilter } from "@/decks/product-filter"
+import { ProductMark } from "@/decks/product-mark"
 import { useShellAccount, type ShellAccount } from "@/decks/shell-account"
 import { cn } from "@/lib/class-names"
+import { useScreenLayout } from "@/lib/screen-layout"
 import {
   authorName,
   avatarTone,
   categoriesIn,
   initialOf,
+  templateMarker,
   templatesMatching,
   type CommunityTab,
   type ListedTemplate,
 } from "@/templates/listed-template"
+import {
+  loadedPool,
+  morePool,
+  poolKey,
+  productShown,
+  productsOfTab,
+  productsToFilter,
+  type CommunityPools,
+  type PoolKey,
+  type TemplatePage,
+} from "@/templates/template-pages"
 import { listTemplates, usePaintStart } from "@/templates/template-request"
 import { templatePaths } from "@/templates/template-routes"
 import { TemplateSlideFrame } from "@/templates/template-slide-frame"
@@ -42,7 +57,16 @@ function AccessBadge({ access }: { readonly access: GeneralAccess }) {
   )
 }
 
-export function TemplateCard({ template, tab }: { readonly template: ListedTemplate; readonly tab: CommunityTab }) {
+export function TemplateCard({
+  template,
+  tab,
+  mark,
+}: {
+  readonly template: ListedTemplate
+  readonly tab: CommunityTab
+  readonly mark?: doom.Product | undefined
+}) {
+  const marked = useId()
   const preview = template.preview
   const person = authorName(template.author)
   return (
@@ -50,15 +74,25 @@ export function TemplateCard({ template, tab }: { readonly template: ListedTempl
       data-template-card={template.id}
       className="group relative flex flex-col rounded-2xl border border-transparent bg-canvas p-1.5 transition-[background-color,box-shadow] duration-150 ease-out hover:bg-white hover:shadow-[0_0_0_1px_var(--black-8),0_4px_12px_-2px_var(--black-6),0_1px_2px_0_var(--black-4)]"
     >
-      <a href={template.href} aria-label={template.name} className="absolute inset-0 rounded-2xl" />
+      <a
+        href={template.href}
+        aria-label={template.name}
+        aria-describedby={mark && marked}
+        className="absolute inset-0 rounded-2xl"
+      />
       <div className="px-2.5 pt-2 pb-2.5">
-        <h2 className="h-5 truncate text-[length:var(--type-dense)] leading-5 font-medium text-foreground">
-          {template.name}
-        </h2>
+        <div className="flex items-center gap-1.5">
+          {mark && <ProductMark id={marked} product={mark} />}
+          <h2 className="h-5 min-w-0 truncate text-[length:var(--type-dense)] leading-5 font-medium text-foreground">
+            {template.name}
+          </h2>
+        </div>
         {tab === "mine" ? (
           <div className="mt-1 flex items-center justify-between gap-2 text-[length:var(--type-caption)] leading-4.5 text-muted-foreground">
             <AccessBadge access={template.access} />
-            <span className="shrink-0 tabular-nums">{templateCopy.slidesCount(template.slideCount)}</span>
+            <span className="shrink-0 tabular-nums">
+              {templateFileCopy[template.product].unitsCount(template.slideCount)}
+            </span>
           </div>
         ) : (
           <div className="mt-0.5 flex h-4.5 items-center justify-between gap-2 text-[length:var(--type-caption)] leading-4.5 text-muted-foreground">
@@ -77,7 +111,7 @@ export function TemplateCard({ template, tab }: { readonly template: ListedTempl
             <span className="shrink-0 tabular-nums">
               {tab === "explore"
                 ? templateCopy.usesCount(template.uses)
-                : templateCopy.slidesCount(template.slideCount)}
+                : templateFileCopy[template.product].unitsCount(template.slideCount)}
             </span>
           </div>
         )}
@@ -120,39 +154,44 @@ function TemplateGridSkeleton({ className }: { readonly className?: string }) {
   )
 }
 
-type CommunityPools = Readonly<Partial<Record<CommunityTab, TemplatePage>>>
-
 export function CommunityView({
-  initialTab = "explore",
+  tab,
+  product,
   onTab,
+  onProduct,
   pools,
-  failed = false,
   tabHref,
   shell,
   onRetry,
   onMore,
-  loadingMore = false,
+  growing = [],
 }: {
-  readonly initialTab?: CommunityTab
-  readonly onTab?: (tab: CommunityTab) => void
+  readonly tab: CommunityTab
+  readonly product?: doom.Product | undefined
+  readonly onTab: (tab: CommunityTab) => void
+  readonly onProduct: (product: doom.Product | undefined) => void
   readonly pools: CommunityPools
-  readonly failed?: boolean
   readonly tabHref: (tab: CommunityTab) => string
   readonly shell?: { readonly account: ShellAccount; readonly onNavigate: (path: string) => void }
   readonly onRetry?: () => void
-  readonly onMore?: (tab: CommunityTab) => void
-  readonly loadingMore?: boolean
+  readonly onMore?: () => void
+  readonly growing?: readonly PoolKey[]
 }) {
-  const [tab, setTab] = useState(initialTab)
   const [category, setCategory] = useState<string>(templateCopy.allCategories)
   const [query, setQuery] = useState("")
 
-  const pool = pools[tab]?.templates ?? []
-  const more = pools[tab]?.next !== undefined
-  const loading = pools[tab] === undefined && !failed
-  const categories = categoriesIn(pool)
-  const visible = templatesMatching(pool, category, query)
-  const filtered = query.trim() !== "" || category !== templateCopy.allCategories
+  const mobile = useScreenLayout() === "aira"
+  const choices = productsToFilter(pools, tab)
+  const chosen = productShown(pools, tab, product)
+  const mark = templateMarker(productsOfTab(pools, tab))
+  const key = poolKey(tab, chosen)
+  const pool = pools[key]
+  const held = loadedPool(pools, key)
+  const templates = held?.templates ?? []
+  const loadingMore = growing.includes(key)
+  const categories = categoriesIn((held ?? loadedPool(pools, tab))?.templates ?? [], category)
+  const visible = templatesMatching(templates, category, query)
+  const filtered = query.trim() !== "" || category !== templateCopy.allCategories || chosen !== undefined
 
   const tabItems: readonly {
     readonly id: CommunityTab
@@ -161,8 +200,13 @@ export function CommunityView({
     readonly count?: string | undefined
   }[] = [
     { id: "explore", label: templateCopy.explore, href: tabHref("explore") },
-    { id: "shared", label: templateCopy.sharedWithYou, href: tabHref("shared"), count: countOf(pools.shared) },
-    { id: "mine", label: templateCopy.yourTemplates, href: tabHref("mine"), count: countOf(pools.mine) },
+    {
+      id: "shared",
+      label: templateCopy.sharedWithYou,
+      href: tabHref("shared"),
+      count: countOf(loadedPool(pools, "shared")),
+    },
+    { id: "mine", label: templateCopy.yourTemplates, href: tabHref("mine"), count: countOf(loadedPool(pools, "mine")) },
   ]
 
   const shellProps =
@@ -180,9 +224,14 @@ export function CommunityView({
       <DecksShell active="community" search={{ value: query, onChange: setQuery }} {...shellProps}>
         <div className="max-w-292">
           <header className="flex items-center justify-between gap-4">
-            <h1 className="h-8 text-[length:var(--type-title)] leading-8 font-medium tracking-page-title text-foreground">
-              {templateCopy.community}
-            </h1>
+            <div className="flex items-center gap-4 max-lg:gap-3">
+              <h1 className="h-8 text-[length:var(--type-title)] leading-8 font-medium tracking-page-title text-foreground">
+                {templateCopy.community}
+              </h1>
+              {choices.length > 1 ? (
+                <ProductFilter products={choices} chosen={chosen} mobile={mobile} onChoose={onProduct} />
+              ) : null}
+            </div>
           </header>
 
           <div className="mt-5 flex items-end justify-between gap-4 border-b border-line">
@@ -200,8 +249,7 @@ export function CommunityView({
                     data-community-tab={item.id}
                     onClick={(event) => {
                       event.preventDefault()
-                      setTab(item.id)
-                      onTab?.(item.id)
+                      onTab(item.id)
                       setCategory(templateCopy.allCategories)
                     }}
                     className={cn(
@@ -247,9 +295,9 @@ export function CommunityView({
             </div>
           ) : null}
 
-          {loading ? (
+          {pool === undefined ? (
             <TemplateGridSkeleton className="mt-6 pb-10" />
-          ) : failed && pools[tab] === undefined ? (
+          ) : pool === "failed" ? (
             <div className="mt-8">
               <Card
                 className="w-full"
@@ -278,6 +326,7 @@ export function CommunityView({
                       onClick={() => {
                         setQuery("")
                         setCategory(templateCopy.allCategories)
+                        onProduct(undefined)
                       }}
                     >
                       {templateCopy.clearFilters}
@@ -290,17 +339,17 @@ export function CommunityView({
             <div className="mt-6 pb-10">
               <div className={templateGrid}>
                 {visible.map((template) => (
-                  <TemplateCard key={template.id} template={template} tab={tab} />
+                  <TemplateCard key={template.id} template={template} tab={tab} mark={mark(template.product)} />
                 ))}
               </div>
-              {more && onMore !== undefined ? (
+              {pool.next !== undefined && onMore !== undefined ? (
                 <div className="mt-6 flex justify-center">
                   <Button
                     variant="outline-field"
                     size="sm"
                     disabled={loadingMore}
                     aria-busy={loadingMore}
-                    onClick={() => onMore(tab)}
+                    onClick={onMore}
                   >
                     {loadingMore ? templateCopy.loadingMore : templateCopy.loadMore}
                   </Button>
@@ -321,55 +370,81 @@ function countOf(page: TemplatePage | undefined): string | undefined {
 
 const communityTabs: readonly CommunityTab[] = ["explore", "shared", "mine"]
 
-function communityTabAt(search: string): CommunityTab {
-  const asked = new URLSearchParams(search).get("tab")
-  return communityTabs.find((tab) => tab === asked) ?? "explore"
+type CommunityAddress = { readonly tab: CommunityTab; readonly product: doom.Product | undefined }
+
+function communityAt(search: string): CommunityAddress {
+  const params = new URLSearchParams(search)
+  return {
+    tab: communityTabs.find((tab) => tab === params.get("tab")) ?? "explore",
+    product: doom.products.find((product) => product === params.get("product")),
+  }
 }
 
-function communityTabPath(tab: CommunityTab): string {
-  return tab === "explore" ? templatePaths.community : `${templatePaths.community}?tab=${tab}`
+function communityPath({ tab, product }: CommunityAddress): string {
+  const params = new URLSearchParams()
+  if (tab !== "explore") params.set("tab", tab)
+  if (product !== undefined) params.set("product", product)
+  const text = params.toString()
+  return text === "" ? templatePaths.community : `${templatePaths.community}?${text}`
 }
 
 export function CommunityPage({ navigate }: { readonly navigate: (path: string) => void }) {
   const account = useShellAccount()
-  const [tab, setTab] = useState(() => communityTabAt(window.location.search))
+  const [address, setAddress] = useState(() => communityAt(window.location.search))
   const [pools, setPools] = useState<CommunityPools>({})
-  const [failed, setFailed] = useState(false)
-  const [loadingMore, setLoadingMore] = useState(false)
-  const load = () => {
-    for (const each of communityTabs)
-      void listTemplates(each).then((page) => {
-        if (page === undefined || page === "restart") setFailed(true)
-        else setPools((was) => ({ ...was, [each]: page }))
-      })
+  const [growing, setGrowing] = useState<readonly PoolKey[]>([])
+  const asked = useRef(new Set<PoolKey>())
+  const { tab } = address
+  const product = productShown(pools, tab, address.product)
+  const held = loadedPool(pools, poolKey(tab, product))
+
+  const load = (tab: CommunityTab, product?: doom.Product) => {
+    const key = poolKey(tab, product)
+    if (asked.current.has(key)) return
+    asked.current.add(key)
+    setPools((was) => ({ ...was, [key]: undefined }))
+    void listTemplates(tab, product).then((page) => {
+      const failed = page === undefined || page === "restart"
+      if (failed) asked.current.delete(key)
+      setPools((was) => ({ ...was, [key]: failed ? "failed" : page }))
+    })
   }
-  useEffect(load, [])
-  usePaintStart(pools[tab]?.templates ?? noTemplates)
+  useEffect(() => {
+    for (const each of communityTabs) load(each)
+  }, [])
+  useEffect(() => {
+    if (product !== undefined) load(tab, product)
+  }, [tab, product])
+  usePaintStart(held?.templates ?? noTemplates)
+
+  const go = (next: CommunityAddress) => {
+    setAddress(next)
+    window.history.replaceState(window.history.state, "", communityPath(next))
+  }
+  const more = () => {
+    if (held?.next === undefined) return
+    const key = poolKey(tab, product)
+    setGrowing((was) => [...was, key])
+    void morePool(held, (after) => listTemplates(tab, product, after)).then((grown) => {
+      setGrowing((was) => was.filter((each) => each !== key))
+      if (grown !== undefined) setPools((was) => ({ ...was, [key]: grown }))
+    })
+  }
   return (
     <CommunityView
-      initialTab={tab}
-      onTab={(next) => {
-        setTab(next)
-        window.history.replaceState(window.history.state, "", communityTabPath(next))
-      }}
-      tabHref={communityTabPath}
+      tab={tab}
+      product={address.product}
+      onTab={(next) => go({ ...address, tab: next })}
+      onProduct={(next) => go({ ...address, product: next })}
+      tabHref={(next) => communityPath({ ...address, tab: next })}
       pools={pools}
-      failed={failed}
       shell={{ account, onNavigate: navigate }}
       onRetry={() => {
-        setFailed(false)
-        load()
+        for (const each of communityTabs) if (pools[each] === "failed") load(each)
+        if (product !== undefined) load(tab, product)
       }}
-      loadingMore={loadingMore}
-      onMore={(each) => {
-        const held = pools[each]
-        if (held?.next === undefined) return
-        setLoadingMore(true)
-        void morePool(held, (after) => listTemplates(each, after)).then((grown) => {
-          setLoadingMore(false)
-          if (grown !== undefined) setPools((was) => ({ ...was, [each]: grown }))
-        })
-      }}
+      growing={growing}
+      onMore={more}
     />
   )
 }

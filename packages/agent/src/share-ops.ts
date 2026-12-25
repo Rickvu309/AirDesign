@@ -12,7 +12,7 @@ const shareOwnerOnly =
   "Only the owner can change who has access, change a template's access, or publish it. Ask the owner to do it."
 
 const personWidens =
-  "Only the person can let more people see a deck or template. They do it in the editor with Share, or with Present for a present link. Nothing changed: tell them what to share and with whom."
+  "Only the person can let more people see a file or template. They do it in the editor with Share, or with Present for a present link. Nothing changed: tell them what to share and with whom."
 
 function widens(ask: ShareAsk): boolean {
   if (ask.verb === "share") return true
@@ -31,8 +31,8 @@ async function wideningRefused(host: AccountHost, ask: ShareAsk, open: DeckId | 
     : refused("person", { note: personWidens })
 }
 
-const whichOne = "Send either deck or template, not both. Leave both out to mean the deck this call opened."
-const needsDeck = "Send deck, or call this with a deck open."
+const whichOne = "Send either deck or template, not both. Leave both out to mean the file this call opened."
+const needsDeck = "Send deck, or call this with a file open."
 const needsRole = 'A deck share needs role: "can-view" or "can-edit".'
 const noRole = "A template has one role, can use, so send no role."
 const notYou = "Share with someone other than the owner."
@@ -40,10 +40,10 @@ const weekUsed =
   "This account has hit this week's Aira limit, and making a template uses Aira. Its weekly usage resets on Monday at 00:00 UTC. Tell the person, and make the template then."
 const madeTooOften = "This account made ten templates in the last hour. Make the next one later."
 const full = `This has reached the most people it can be shared with: ${String(templateLimits.people)}.`
-const nestedTooDeep = `This deck holds layers more than ${String(doom.limits.depth)} frames deep, so no template was made. Move those layers out of their frames or ungroup some frames, then make the template again.`
-const templateTooLarge = `This deck holds more than ${String(Math.round(doom.limits.deckBytes / 1_000_000))} MB of layers, so no template was made, published or used. Continue in a new deck, and tell the person.`
+const nestedTooDeep = `This file holds layers more than ${String(doom.limits.depth)} frames deep, so no template was made. Move those layers out of their frames or ungroup some frames, then make the template again.`
+const templateTooLarge = `This file holds more than ${String(Math.round(doom.limits.deckBytes / 1_000_000))} MB of layers, so no template was made, published or used. Continue in a new file, and tell the person.`
 const firstSlidePictures =
-  "The pictures on the template's first slide add up to more than one full-size picture, which the template gallery shows to everyone who browses it, so nothing was published. Use fewer or smaller pictures on the first slide, then publish again."
+  "The pictures on the template's first slide or page add up to more than one full-size picture. The template gallery shows them to everyone who browses it, so nothing was published. Use fewer or smaller pictures there, then publish again."
 
 function aimed(ask: ShareAsk, open: DeckId | undefined): ShareAsk | string {
   if (ask.verb === "templateAccess" || ask.verb === "publishTemplate") return ask

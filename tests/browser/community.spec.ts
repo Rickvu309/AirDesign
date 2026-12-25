@@ -1,16 +1,20 @@
 import { createHash, randomBytes } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import { expect, type Page } from "@playwright/test"
+import { homeCopy, productWords } from "../../apps/web/src/copy/home-copy"
 import { templateCopy } from "../../apps/web/src/copy/template-copy"
 import * as doom from "../../packages/doom/src/index.ts"
 import { forward, signInBrowser, test, type Stack } from "./api-stack"
 
-type Made = { readonly slides?: number; readonly picture?: boolean }
+const [, pageProduct] = doom.products
+
+type Made = { readonly slides?: number; readonly picture?: boolean; readonly product?: doom.Product }
 
 async function communityTemplate(stack: Stack, author: string, name: string, made: Made = {}): Promise<string> {
   const { deckRoutes, doomRoutes, templateRoutes } = await import("../../packages/catalog/src/index.ts")
   const deck = `community-${randomBytes(6).toString("hex")}`
-  expect((await stack.post(doomRoutes.create.path, { deck }, author)).json.ok).toBe(true)
+  const start = { deck, ...(made.product === undefined ? {} : { product: made.product }) }
+  expect((await stack.post(doomRoutes.create.path, start, author)).json.ok).toBe(true)
   const opened = doom.readFold((await stack.post(doomRoutes.open.path, { deck }, author)).json.fold)
   const slideType = (opened === undefined ? undefined : doom.slidesOf(opened)[0])?.type
   const writes: unknown[] = []
@@ -176,4 +180,46 @@ test("keeps a long template's filmstrip and the whole preview page reachable on 
   const tray = await card.locator(".pointer-events-none").boundingBox()
   const slide = await card.locator("[data-template-slide]").boundingBox()
   expect((slide?.y ?? 0) + (slide?.height ?? 0)).toBeLessThanOrEqual((tray?.y ?? 0) + (tray?.height ?? 0))
+})
+
+test("finds a page template among decks, says it makes a page, and opens a page from it", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const author = await stack.signIn()
+  const deck = await communityTemplate(stack, author, "Board update")
+  const poster = await communityTemplate(stack, author, "Launch poster", { product: pageProduct })
+  const viewer = await stack.signIn()
+  await signInBrowser(context, viewer)
+  await forward(page, stack)
+
+  await page.goto("/community")
+  const deckCard = page.locator(`[data-template-card="${deck}"]`)
+  const pageCard = page.locator(`[data-template-card="${poster}"]`)
+  await expect(deckCard.getByRole("img", { name: productWords.deck.mark })).toBeVisible()
+  await expect(pageCard.getByRole("img", { name: productWords.page.mark })).toBeVisible()
+
+  const filter = page.getByRole("group", { name: homeCopy.filter })
+  await filter.getByRole("button", { name: productWords.page.filter }).click()
+  await expect(pageCard).toBeVisible()
+  await expect(deckCard).toHaveCount(0)
+  await expect(page).toHaveURL(/\/community\?product=page$/)
+  await page.reload()
+  await expect(pageCard).toBeVisible()
+  await expect(deckCard).toHaveCount(0)
+  await filter.getByRole("button", { name: homeCopy.filterAll }).click()
+  await expect(deckCard).toBeVisible()
+  await expect(page).toHaveURL(/\/community$/)
+
+  await pageCard.click()
+  await expect(page).toHaveURL(new RegExp(`/t/${poster}$`))
+  await expect(page.locator("aside [data-product-mark]")).toHaveText(productWords.page.mark)
+  await page.getByRole("button", { name: templateCopy.useTemplate }).click()
+  await expect(page).toHaveURL(/\/s\/[A-Za-z0-9_-]+$/)
+  await page.locator("[data-editor-ready]").waitFor()
+  const made = new URL(page.url()).pathname.slice("/s/".length)
+  const { doomRoutes } = await import("../../packages/catalog/src/index.ts")
+  const opened = doom.readFold((await stack.post(doomRoutes.open.path, { deck: made }, viewer)).json.fold)
+  expect(opened === undefined ? undefined : doom.deckProduct(opened)).toBe(pageProduct)
 })

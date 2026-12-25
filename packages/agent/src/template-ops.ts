@@ -1,4 +1,11 @@
-import { agentTemplateLimits, readTemplateAsk, readTemplatesAsk, type TemplateSummary } from "@airdesign/catalog"
+import {
+  agentTemplateLimits,
+  fileWords,
+  readTemplateAsk,
+  readTemplatesAsk,
+  type TemplateSummary,
+} from "@airdesign/catalog"
+import type { Product } from "@airdesign/doom"
 
 import { hostRefused, refused, type Answer } from "./answer.js"
 import type { AccountHost } from "./operation.js"
@@ -8,11 +15,11 @@ type TemplateVerb = "templates" | "template"
 export const templateMissing =
   "No template with this id is open to you. templates() lists the ones you can use; a Restricted template opens only to the people its owner invites."
 
-export const templatePublishFirst =
-  "This template is not published yet, so no deck can start from it. Publish it from its Share dialog first."
+export const templatePublishFirst = (product: Product): string =>
+  `This template is not published yet, so no ${fileWords[product].file} can start from it. Publish it from its Share dialog first.`
 
 export const templateImagesMissing =
-  "This template's images are missing, so no deck was made. Ask its creator to publish it again."
+  "This template's images are missing, so no file was made. Ask its creator to publish it again."
 
 export type TemplateOpAnswer =
   | { readonly ok: true; readonly value: unknown }
@@ -57,6 +64,7 @@ export async function runTemplateOp(host: AccountHost, verb: TemplateVerb, field
     const found = await host.templates({
       query: asked.query,
       scope: asked.scope ?? "all",
+      product: asked.product,
       limit: asked.limit ?? agentTemplateLimits.shown,
     })
     if (!found.ok) return { ok: false, answer: hostRefused(found) }

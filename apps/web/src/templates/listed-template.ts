@@ -1,6 +1,7 @@
 import { templateMediaPath, type templateRoutes as templateApi } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { templateCopy, type GeneralAccess } from "@/copy/template-copy"
+import { productOf } from "@/decks/deck-listing"
 import { templatePaths } from "@/templates/template-routes"
 
 export type CommunityTab = "explore" | "shared" | "mine"
@@ -23,6 +24,7 @@ export type ListedTemplate = {
   readonly tags: readonly string[]
   readonly access: GeneralAccess
   readonly author: TemplateAuthor
+  readonly product: doom.Product
   readonly uses: number
   readonly slideCount: number
   readonly preview: SlidePreview | undefined
@@ -38,6 +40,7 @@ export function listedOf(summary: TemplateSummary, tab: CommunityTab): ListedTem
     tags: summary.tags,
     access: summary.visibility,
     author: summary.author,
+    product: productOf(summary),
     uses: summary.useCount,
     slideCount: summary.slideCount,
     preview: previewOf(summary),
@@ -83,10 +86,17 @@ function previewOf(summary: TemplateSummary): SlidePreview | undefined {
 const tagged = (template: ListedTemplate, category: string) =>
   template.tags.some((tag) => tag.toLowerCase() === category.toLowerCase())
 
-export function categoriesIn(templates: readonly ListedTemplate[]): readonly string[] {
+export function templateMarker(products: readonly doom.Product[]): (product: doom.Product) => doom.Product | undefined {
+  const marked = products.some((product) => product !== productOf({}))
+  return (product) => (marked ? product : undefined)
+}
+
+export function categoriesIn(templates: readonly ListedTemplate[], chosen?: string): readonly string[] {
   return [
     templateCopy.allCategories,
-    ...templateCopy.categoryNames.filter((category) => templates.some((template) => tagged(template, category))),
+    ...templateCopy.categoryNames.filter(
+      (category) => category === chosen || templates.some((template) => tagged(template, category)),
+    ),
   ]
 }
 

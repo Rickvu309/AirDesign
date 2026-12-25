@@ -168,7 +168,7 @@ export function useShare(deck: string, rev: number, live: boolean, start: { read
       publish: (listing) => publish({ ...listing, visibility: "community" }),
       update: () => publish(),
     }
-  }, [deck])
+  }, [deck, product])
 
   return {
     share: start.share ?? share,

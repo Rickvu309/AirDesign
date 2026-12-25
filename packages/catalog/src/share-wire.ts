@@ -53,6 +53,7 @@ const readTemplate = readInput(z.strictObject({ template: templateInput }), inpu
 const readTemplateList = readInput(
   z.strictObject({
     scope: z.enum(templateScopes),
+    product: z.enum(doom.products).optional(),
     after: templateInput.optional(),
     limit: z.number().int().min(1).max(templateLimits.page).optional(),
   }),
@@ -155,7 +156,11 @@ const templateSummary = z.object({
   preview: z.unknown().optional(),
 })
 const templateOne = z.object({ template: templateSummary })
-const templateList = z.object({ templates: z.array(templateSummary), next: z.string().optional() })
+const templateList = z.object({
+  templates: z.array(templateSummary),
+  products: z.array(z.enum(doom.products)).optional(),
+  next: z.string().optional(),
+})
 const templatePeople = z.object({
   template: z.string(),
   people: z.array(

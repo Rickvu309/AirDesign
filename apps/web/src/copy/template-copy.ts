@@ -24,8 +24,6 @@ export const templateCopy = {
     community: "Community",
   } as const satisfies Record<GeneralAccess, string>,
   useTemplate: "Use template",
-  usingTemplate: "Creating deck…",
-  useFailed: "Unable to create a deck from this template.",
   copyLink: "Copy link",
   linkCopied: "Copied",
   copyProfileLink: "Copy profile link",
@@ -41,12 +39,10 @@ export const templateCopy = {
   categories: "Categories",
   allCategories: "All",
   categoryNames: ["Fundraising", "Board review", "Product", "Architecture", "Sales", "Strategy"] as const,
-  slidesCount: (count: number) => (count === 1 ? "1 slide" : `${counted(count)} slides`),
   usesCount: (count: number) => (count === 1 ? "1 use" : `${counted(count)} uses`),
   usedTimes: (count: number) => (count === 1 ? "Once" : `${counted(count)} times`),
   sharedBy: (name: string) => `Shared by ${name}`,
   backToCommunity: "Community",
-  slidesLabel: "Slides",
   usedLabel: "Used",
   styleLabel: "Style",
   customStyle: "Custom",
@@ -66,7 +62,7 @@ export const templateCopy = {
   emptyTabs: {
     explore: { title: "No community templates yet", body: "Templates people list in Community appear here." },
     shared: { title: "Nothing shared with you yet", body: "Templates people share with you appear here." },
-    mine: { title: "No templates yet", body: "Templates you make from your decks appear here." },
+    mine: { title: "No templates yet", body: "Templates you make from your files appear here." },
   } as const,
   loadFailedTitle: "Unable to load templates",
   loadFailedBody: "Check your connection and try again.",
@@ -127,7 +123,11 @@ export const templateCopy = {
   publishRefused: "Unable to publish the template. Try again.",
 } as const
 
-export const templateFileCopy = forEachProduct(({ file, unit }) => ({
+export const templateFileCopy = forEachProduct(({ file, unit, units, Units }) => ({
+  using: `Creating ${file}…`,
+  useFailed: `Unable to create a ${file} from this template.`,
+  unitsCount: (count: number) => `${counted(count)} ${count === 1 ? unit : units}`,
+  unitsLabel: Units,
   tooLarge: (megabytes: number) =>
     `Unable to make a template, because this ${file} holds more than ${counted(megabytes)} MB of layers. Continue in a new ${file}.`,
   nestedTooDeep: (most: number) =>

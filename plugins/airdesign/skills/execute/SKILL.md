@@ -25,15 +25,15 @@ To copy a file the person owns, start with `createDeck({ from: "<deck id>", name
 
 A template is a deck or page someone published for reuse. These calls work with or without `deck`:
 
-- `templates({ query?, scope?, limit? })` lists templates as `{ id, name, description, tags, author, visibility, product, slides, uses, mine, published }`. `scope` is `mine`, `shared` (invited by their owner), `community` or `all` (the default, all three). `query` finds words in the name, description or tags. `limit` is 1 to 20, 10 by default.
+- `templates({ query?, scope?, product?, limit? })` lists templates as `{ id, name, description, tags, author, visibility, product, slides, uses, mine, published }`. `scope` is `mine`, `shared` (by invitation), `community` or `all` (the default). `product` is `deck` or `page`. `query` searches name, description and tags. `limit` is 1 to 20, 10 by default.
 - `template({ id })` reads one, adding its slide titles as `outline` and its `fonts`, `colors` and `size`. A template shared with Everyone opens by the id in its `/t/<id>` link.
-- `createDeck({ template, name? })` copies a template and its images into a new file. Only `name` goes beside `template`. A template you cannot open, one not yet published, or one whose images are missing is refused, and no deck is made.
+- `createDeck({ template, name? })` copies a template and its images into a new file. Only `name` goes beside `template`. A template you cannot open, one not published, or one whose images are missing is refused, and no file is made.
 
 One script can do both: `createDeck({ template: templates({ query: "pitch" })[0].id })`. Then change the copy's words to the person's content.
 
 ## Share
 
-Only the person, in the editor, lets more people see a deck or template: `share()`, `shareLink` to `everyone`, `presentLink({ on: true })` and a wider template visibility are refused. Owner only; `deck` defaults to the open deck: `people({ deck? })`, `unshare({ deck?, email })`, `shareLink({ deck?, access: "restricted", role })`, `presentLink({ deck?, on: false })`. For a template: `people({ template })`, `unshare({ template, email })`, `templateAccess({ template, visibility: "restricted" })`, `publishTemplate({ template, name?, description?, tags? })`; `makeTemplate({ deck?, keepImages? })` copies the deck as a private template with placeholder words. Edits stay private until the next publish.
+Only the person, in the editor, lets more people see a deck or template: `share()`, `shareLink` to `everyone`, `presentLink({ on: true })` and a wider template visibility are refused. Owner only; `deck` defaults to the open deck: `people({ deck? })`, `unshare({ deck?, email })`, `shareLink({ deck?, access: "restricted", role })`, `presentLink({ deck?, on: false })`. For a template: `people({ template })`, `unshare({ template, email })`, `templateAccess({ template, visibility: "restricted" })`, `publishTemplate({ template, name?, description?, tags? })`; `makeTemplate({ deck?, keepImages? })` copies the file as a private template with placeholder words. Edits stay private until the next publish.
 
 ## The script
 
