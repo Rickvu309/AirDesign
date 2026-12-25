@@ -18,6 +18,7 @@ import {
 
 export const textureHost = "dl.polyhaven.org"
 const listKept = 86_400_000
+const listWait = 2_000
 const textureId = /^[\w-]{1,80}$/
 
 type Texture = { readonly id: string; readonly name: string; readonly words: string; readonly taken: number }
@@ -64,7 +65,7 @@ async function found(net: PinnedNet, { id, name }: Texture, over?: AbortSignal):
   return undefined
 }
 
-export function texturePictures(now: () => number, net: PinnedNet = searchNet): PictureSource {
+export function texturePictures(now: () => number, net: PinnedNet = searchNet, wait = listWait): PictureSource {
   let held: { readonly textures: readonly Texture[]; readonly until: number } | undefined
   let asking: Promise<Listed> | undefined
   const fetched = async (): Promise<Listed> => {
@@ -82,11 +83,18 @@ export function texturePictures(now: () => number, net: PinnedNet = searchNet): 
     })
     return asking
   }
+  const late = async (): Promise<Listed> => {
+    await new Promise((done) => setTimeout(done, wait).unref())
+    return { ok: false, refusal: "server" }
+  }
   return async ({ query, count }, over) => {
     const designs = findDesigns("texture", query, count)
-    const list = await listed()
+    const list = await (designs.length === 0 ? listed() : Promise.race([listed(), late()]))
     const havens = fitting(list.ok ? list.textures : [], query)
-    const chosen = [...havens, ...designs].toSorted((left, right) => right.fit - left.fit).slice(0, count)
+    const chosen = [havens, designs]
+      .flatMap((fitted) => fitted.map((each, rank) => ({ ...each, rank })))
+      .toSorted((left, right) => right.fit - left.fit || left.rank - right.rank)
+      .slice(0, count)
     const photos = await Promise.all(
       chosen.map(({ item }) => ("image" in item ? { ...item, alt: textureName(item.alt) } : found(net, item, over))),
     )

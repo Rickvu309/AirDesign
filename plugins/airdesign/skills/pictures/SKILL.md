@@ -17,7 +17,7 @@ description: "Run before searching for a picture or design material with photos(
 - `"illustration"`: people at work, scenes, ink figures and vintage plants. Give `colors: ["#0f9d58"]` to draw the coloured ones in the deck's accent.
 - `"shape"`: sunbursts, stars, blobs and badges, hand-drawn arrows, circles and underlines, vintage frames, dividers and ornaments. `recolor` gives them any colour. A drawn arrow or circle round the one thing that matters does more than a decoration.
 - `"pattern"`: seamless geometric, floral, Japanese, art deco, Memphis and sunburst patterns, drawn in the colours you give: `photos({ query: "waves", from: "pattern", colors: ["#0b1f3a", "#ff7a59"] })`, the ground first. Each is one large sheet: place it with `fit: "fill"` on a cover, a band or a slide, or `crop` a corner of it for a card. Never put small words on it.
-- `"texture"`: seamless paper, wood, stone, concrete, brick, metal and cloth, always square, for a ground with `fit: "fill"`. The preview shows it on a ball; it is flat when placed.
+- `"texture"`: seamless paper, wood, stone, concrete, brick, metal and cloth, for a ground with `fit: "fill"`. The preview shows it on a ball; it is flat when placed.
 - `"space"`: NASA's pictures of space, Earth and flight. It leaves out what other agencies and companies own, so Hubble and Webb pictures are not in it. Some carry a white strip with a number at the bottom: `crop` it off.
 
 ## From a web page

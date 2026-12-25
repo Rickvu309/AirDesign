@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs"
 import { designAddress, designImage } from "@airdesign/catalog"
 import { limits } from "@airdesign/doom"
 
-import { fetchBytes, nodeNet } from "../platform/image-fetch.js"
+import { fetchBytes, type FetchWatch, nodeNet } from "../platform/image-fetch.js"
 import type { PinnedNet } from "../platform/pinned-net.js"
 import { imageAddress } from "../platform/web-address.js"
 import { inked } from "./colors-art.js"
@@ -117,12 +117,13 @@ export type DesignBytes =
   | { readonly ok: true; readonly bytes: Uint8Array }
   | { readonly ok: false; readonly refusal: "unknown" | "status" | "timeout" }
 
-const fileWait = 8_000
+const filesWait = { sample: 3_500, whole: 10_000 } as const
 
 export async function designBytes(
   name: string,
   look: "sample" | "whole",
   net: PinnedNet = nodeNet,
+  fetched?: FetchWatch["fetched"],
 ): Promise<DesignBytes> {
   const asked = designImage(name)
   const item = asked === undefined || !isSet(asked.set) ? undefined : itemsOf(asked.set).get(asked.slug)
@@ -132,10 +133,13 @@ export async function designBytes(
     return { ok: true, bytes: new TextEncoder().encode(draw(item.pattern, asked.colors)) }
   }
   let refusal: "status" | "timeout" = "status"
-  for (const base of sets[item.set].files) {
+  const files = sets[item.set].files
+  const hosts = new Set(files.map((base) => new URL(base).hostname))
+  const watch = { may: (url: URL) => hosts.has(url.hostname), ...(fetched === undefined ? {} : { fetched }) }
+  for (const base of files) {
     const address = imageAddress(`${base}${item.file.split("/").map(encodeURIComponent).join("/")}`)
     if (address === null) continue
-    const got = await fetchBytes(address, net, { wait: fileWait, cap: limits.media })
+    const got = await fetchBytes(address, net, { wait: filesWait[look] / files.length, cap: limits.media }, watch)
     if (got.ok) return { ok: true, bytes: painted(item, got.bytes, asked.colors) }
     refusal = got.refusal === "timeout" ? "timeout" : "status"
   }

@@ -57,6 +57,12 @@ describe("design material is found by what it shows", () => {
 
   it("answers nothing rather than something that shares no word", () => {
     expect(first("pattern", "quarterly report")).toEqual([])
+    const boards = [
+      { name: "wood", words: "" },
+      { name: "plywood board", words: "wood", taken: 9 },
+      { name: "old plywood board", words: "wood", taken: 90 },
+    ]
+    expect(fitting(boards, "wood").map(({ item }) => item.name)).toEqual(["wood", "old plywood board", "plywood board"])
     expect(fitting([{ name: "wood table", words: "" }], "of the")).toEqual([])
   })
 
@@ -126,6 +132,24 @@ describe("a design's file comes from where the set pins it", () => {
         answering(() => ({ status: 404, body: "" })),
       ),
     ).toBe("status")
+  })
+
+  it("tells who it asked, and never follows a source to another host", async () => {
+    const fetched: string[] = []
+    const net: PinnedNet = answering(() => ({ status: 200, body: "png" }))
+    const away: PinnedNet = {
+      ...net,
+      get: async (url, ...rest) => ({
+        ...(await net.get(url, ...rest)),
+        status: 302,
+        location: "https://evil.example/x",
+      }),
+    }
+    const told = await designBytes("design:dddoodle/arrow-1", "whole", away, (url) => {
+      fetched.push(url)
+    })
+    expect(told).toEqual({ ok: false, refusal: "status" })
+    expect(fetched.map((url) => new URL(url).hostname)).toEqual(["fffuel.co"])
   })
 
   it("asks nobody for a name it does not hold", async () => {

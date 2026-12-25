@@ -1,4 +1,4 @@
-export type Named = { readonly name: string; readonly words: string }
+export type Named = { readonly name: string; readonly words: string; readonly taken?: number }
 
 const kindWords = new Set([
   ..."a an and at by for from in of on or the to with".split(" "),
@@ -104,6 +104,9 @@ export function fitting<Item extends Named>(items: readonly Item[], query: strin
       return { item, fit, length: each.length }
     })
     .filter(({ fit }) => fit >= least)
-    .toSorted((left, right) => right.fit - left.fit || left.length - right.length)
+    .toSorted(
+      (left, right) =>
+        right.fit - left.fit || (right.item.taken ?? 0) - (left.item.taken ?? 0) || left.length - right.length,
+    )
     .map(({ item, fit }) => ({ item, fit }))
 }

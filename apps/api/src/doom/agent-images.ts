@@ -62,7 +62,7 @@ async function fetchedImage(
   const data = dataImageBytes(name)
   if (data !== null) return readImage(data, email)
   if (designImage(name) !== undefined) {
-    const design = await designBytes(name, "whole", images.net)
+    const design = await designBytes(name, "whole", images.net, watch.fetched)
     return design.ok ? readImage(design.bytes, email) : { refusal: design.refusal }
   }
   const brand = brandImage(name)

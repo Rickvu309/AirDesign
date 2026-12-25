@@ -226,6 +226,13 @@ describe("each source answers only pictures a person may publish, with who made 
     expect(asked.filter(({ url }) => url.pathname === "/assets")).toHaveLength(3)
   })
 
+  it("texture answers from its own list when the other site never does", async () => {
+    const hanging = { ...fakeNet(() => ({ body: {} })), get: () => new Promise<never>(() => {}) }
+    const found = await texturePictures(() => 0, hanging, 10)({ ...ask, query: "wood" })
+    expect(found).toMatchObject({ ok: true, missing: true })
+    expect(photosOf(found).length).toBeGreaterThan(0)
+  })
+
   it("texture reads its list once a day and matches the words", async () => {
     let time = 0
     const asked: Asked[] = []
