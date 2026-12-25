@@ -45,6 +45,11 @@ same(
   steps.find((step) => (step.run ?? "").startsWith("pnpm check --part="))?.run,
   "pnpm check --part=${{ matrix.part }}${{ matrix.shard && format(' --shard={0}', matrix.shard) || '' }}",
 )
+same(
+  "only the unit test shards run on Arm; the browser and design jobs stay on the machines their text positions were read on",
+  check["runs-on"],
+  "${{ matrix.part == 'source' && matrix.shard && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}",
+)
 same("each shard is a job of its own name", check.name.includes("matrix.shard"), true)
 same(
   "each job keeps its failed test results under a name of its own",
