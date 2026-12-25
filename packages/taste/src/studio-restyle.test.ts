@@ -14,6 +14,7 @@ vi.mock("./catalog/index.js", async (original) => {
 })
 
 const { block, placementRules, startRules, studioPrints, style, styles } = await import("./index.js")
+const { blockNotes } = await import("./noted-blocks.js")
 const { layOutFromDrafts, layOutFromPrints } = await import("./testing/index.js")
 
 let minted = 0
@@ -98,6 +99,19 @@ it("draws no figure again for a new accent, new colors or the House style, and w
     { theme: house },
   ])
     expect(changed(fold, [{ op: "variables", ...look }]).writes.map(({ prop }) => prop)).toEqual(["theme"])
+  expect(drawn.count).toBe(0)
+})
+
+it("reads a deck's advice without drawing its figures", () => {
+  layOutFromDrafts()
+  const fold = afterRestart(deckWith([37, 38].map(slider)))
+  const drawn = countingDrawings()
+  expect(
+    blockNotes(
+      fold,
+      [...fold.nodes.values()].flatMap(({ id, type }) => (type === "slide" ? [id] : [])),
+    ),
+  ).toEqual([])
   expect(drawn.count).toBe(0)
 })
 
