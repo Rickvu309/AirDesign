@@ -97,6 +97,8 @@ function outward(into: Quaternion, heading: Vector3) {
 
 const fromMiddle = (index: number) => (index % 2 === 1 ? (index + 1) / 2 : -index / 2)
 const highest = 9
+const sheetsHigh = 40
+const sheetStep = 0.012
 
 export type Room = {
   readonly ratio: number
@@ -104,6 +106,7 @@ export type Room = {
   readonly tall: number
   readonly high: number
   readonly fit: number
+  readonly sheet: boolean
 }
 type Clone = Actor["clone"]
 
@@ -129,7 +132,8 @@ export function arrange(into: Spot, clone: Clone, index: number, count: number, 
       const angle = (place / held) * circle + (way * time * 0.16) / (1 + lap * 0.12)
       const wavy = Math.sin(angle * 2 + time * 0.3 + lap) * 0.12 * (1 + lap * 0.6)
       at.set(Math.cos(angle) * radius, wavy, Math.sin(angle) * radius)
-      facing(turn, ahead.set(-Math.sin(angle) * way, 0, Math.cos(angle) * way), 0.35)
+      if (room.sheet) outward(turn, ahead.set(Math.cos(angle), 0, Math.sin(angle)))
+      else facing(turn, ahead.set(-Math.sin(angle) * way, 0, Math.cos(angle) * way), 0.35)
       into.size = 0.62
       return
     }
@@ -204,7 +208,8 @@ export function arrange(into: Spot, clone: Clone, index: number, count: number, 
       const angle = (index * circle) / (14 * finer) + time * 0.12
       const high = (count * 0.9) / (14 * finer * finer)
       at.set(Math.cos(angle) * 1.9, ((index + 0.5) / count - 0.5) * high, Math.sin(angle) * 1.9).multiplyScalar(gap)
-      facing(turn, ahead.set(-Math.sin(angle), 0.12, Math.cos(angle)), 0.2)
+      if (room.sheet) outward(turn, ahead.set(Math.cos(angle), 0, Math.sin(angle)))
+      else facing(turn, ahead.set(-Math.sin(angle), 0.12, Math.cos(angle)), 0.2)
       into.size = 0.6 / finer
       return
     }
@@ -220,6 +225,14 @@ export function arrange(into: Spot, clone: Clone, index: number, count: number, 
       return
     }
     case "stack": {
+      if (room.sheet) {
+        const pile = Math.floor(index / sheetsHigh)
+        const { x, y } = gridOf(Math.ceil(count / sheetsHigh), 1.25, 1.5 * gap, 1.3 * gap)[pile]!
+        into.size = 0.62
+        at.set(x + (dice(index, 26) - 0.5) * 0.12, (index % sheetsHigh) * sheetStep, y + (dice(index, 28) - 0.5) * 0.1)
+        turned(turn, -Math.PI / 2, 0, 0).multiply(roll.setFromAxisAngle(toward, (dice(index, 27) - 0.5) * 0.4))
+        return
+      }
       const { x, y } = gridOf(Math.ceil(count / highest), 1.25, 1.1 * gap, 0.95 * gap)[Math.floor(index / highest)]!
       const level = index % highest
       into.size = 0.62

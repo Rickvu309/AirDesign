@@ -1,21 +1,35 @@
-import type { Shot } from "../film.js"
+import { framesIn, type Scene, type Shot, sizeOf } from "../film.js"
 import { type Later, later } from "../later.js"
 import { cleanCheck } from "../keep/clean.js"
 import type { Piece, Quality } from "../keep/pieces.js"
 import { pressOf } from "../keep/press.js"
 import { yuvOf } from "../keep/yuv.js"
 import { openShow, type Size } from "../light/show.js"
-import { sizeOf } from "../film.js"
 import { openSet } from "../stage/set.js"
 import { wordFace } from "../pose/word-points.js"
-import { castsOf } from "./casts.js"
-import type { FromDrawer, LiveAsk, LookAsk, Scene, StillAsk, ToDrawer } from "./messages.js"
+import { castsOf, type Detail, type Ready } from "./casts.js"
+import type { FromDrawer, LiveAsk, LookAsk, StillAsk, ToDrawer } from "./messages.js"
 import { pauses } from "./pauses.js"
 
 const scales = [1, 0.5, 0.25]
 const sharpening = [8, 24, 64]
 const leastPasses = 2
 const queuedFrames = 3
+const roughFor = ({ width, height, passes }: Quality): Detail => ({
+  whole: false,
+  short: Math.min(540, width, height),
+  passes: Math.min(8, passes),
+})
+let roughly: Detail = { whole: false, short: 540, passes: 8 }
+const closeOf = ({ width, height }: Size, passes: number): Detail => {
+  const short = Math.min(1440, width, height)
+  return short > roughly.short ? { whole: false, short, passes: Math.min(32, Math.max(8, passes)) } : roughly
+}
+const fullOf = ({ width, height, passes }: Quality): Detail => ({
+  whole: true,
+  short: Math.min(1440, width, height),
+  passes: Math.min(32, passes),
+})
 
 const say = (message: FromDrawer, move: Transferable[] = []) => {
   self.postMessage(message, { transfer: move })
@@ -35,8 +49,8 @@ async function media(id: string): Promise<Blob> {
   return waiting.promise
 }
 
-const casts = castsOf(media)
-const set = openSet((material) => casts.of(material))
+const set = openSet()
+const ready = castsOf(media, shownStill)
 const opened = later<undefined>()
 
 let live: LiveAsk | null = null
@@ -58,12 +72,40 @@ const exportWaits = () => awaited && (jobs.length > 0 || wanted.has(running))
 const unpolished = () => rough !== null && !exportWaits()
 const hurried = () => live !== null || stills.length > 0 || looks.length > 0 || unpolished()
 
-async function stageOf(scene: Scene, shot: Shot, size: Size, whole = false) {
+async function stageOf(scene: Scene, shot: Shot, size: Size, detail = roughly) {
+  return set.stageFor(scene, shot, await castFor(scene, shot, detail), size)
+}
+
+async function castFor(scene: Scene, shot: Shot, detail: Detail): Promise<Ready["castFor"]> {
   await opened.promise
-  const missing = await casts.missing(scene.material.filter(({ id }) => shot.actors.some(({ cast }) => cast === id)))
-  if (whole && missing.length > 0) throw new Error(missing.join(", "))
+  const { castFor: found, missing } = await ready(scene, shot, detail)
+  if (detail.whole && missing.length > 0) throw new Error(missing.join(", "))
   for (const reason of missing) say({ kind: "failed", key: null, reason })
-  return set.stageFor(scene, shot, size)
+  return found
+}
+
+let inTurn: Promise<unknown> = Promise.resolve()
+
+async function shownStill(scene: Scene, id: string, beat: number, detail: Detail): Promise<ImageBitmap> {
+  const shot = scene.shown.find((each) => each.id === id)
+  if (shot === undefined) throw new Error("this shot is gone")
+  await opened.promise
+  const { castFor: found, missing } = await ready(scene, shot, detail)
+  if (missing.length > 0) throw new Error(missing.join(", "))
+  const { short, passes } = detail
+  const [width, height] = sizeOf(scene.shape, short)
+  const drawn = inTurn.then(async () => {
+    const stage = set.stageFor(scene, shot, found, { width, height })
+    show.start("shown", stage, Math.floor(framesIn(scene, Math.min(beat, shot.beats)) + 1e-6), { width, height })
+    while (show.passesDone() < passes) {
+      show.more(leastPasses)
+      await pause.untilDrawn()
+    }
+    show.end(null)
+    return canvas.transferToImageBitmap()
+  })
+  inTurn = drawn.catch(() => undefined)
+  return drawn
 }
 
 const scaled = ({ width, height }: Size, by: number): Size => ({
@@ -126,7 +168,7 @@ async function drawLive(ask: LiveAsk, time: Pick<Performance, "now"> = performan
 }
 
 async function drawStill({ scene, id, shot, frame, size, passes }: StillAsk) {
-  const stage = await stageOf(scene, shot, size)
+  const stage = await stageOf(scene, shot, size, closeOf(size, passes))
   show.start("still", stage, frame, size)
   show.more(passes)
   show.end(null)
@@ -196,7 +238,7 @@ async function drawFrame(
   made: NonNullable<typeof film>,
 ): Promise<boolean> {
   const { quality, check, yuv } = made
-  show.start("film", await stageOf(scene, shot, quality, true), frame, quality)
+  show.start("film", await stageOf(scene, shot, quality, fullOf(quality)), frame, quality)
   while (show.passesDone() < quality.passes) {
     show.more(Math.min(2, quality.passes - show.passesDone()))
     await pause.untilDrawn()
@@ -204,7 +246,7 @@ async function drawFrame(
     if (hurried())
       await show.aside(async () => {
         await hurry()
-        return stageOf(scene, shot, quality, true)
+        return stageOf(scene, shot, quality, fullOf(quality))
       })
     const done = show.passesDone()
     if (done < 4 || done === quality.passes || !Number.isInteger(Math.log2(done))) continue
@@ -279,6 +321,7 @@ self.addEventListener("message", ({ data }: MessageEvent<ToDrawer>) => {
       jobs = data.pieces.filter(({ key }) => key !== running)
       spare = new Set(data.spare)
       task = { scene: data.scene, quality: data.quality }
+      roughly = roughFor(data.quality)
       awaited = data.now
       break
     case "live":

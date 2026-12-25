@@ -1,9 +1,7 @@
-import type { Film, Shot } from "../film.js"
+import type { Scene, Shot } from "../film.js"
 import type { Piece, Quality } from "../keep/pieces.js"
 import type { Size } from "../light/show.js"
 import type { Box, Hit } from "../stage/set.js"
-
-export type Scene = Pick<Film, "bpm" | "fps" | "shape" | "material">
 
 export type Seen = { readonly boxes: readonly (Box | null)[]; readonly hit: Hit | null }
 

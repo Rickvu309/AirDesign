@@ -65,6 +65,37 @@ test("a film that is interrupted while it is drawn comes out the same", async ({
   expect(tried.apart).toBeLessThanOrEqual(12)
 })
 
+test("a shot printed inside another shot is drawn there, also two deep", async ({ page }) => {
+  const still = { az: 0, el: 0, far: 3.4, mm: 50, x: 0, y: 0, roll: 0 }
+  const showing = (id: string, cast: string, ground: string) =>
+    sampleShot({
+      id,
+      ground,
+      beats: 0.25,
+      actors: [sampleActor({ cast, form: "print" })],
+      camera: { from: still, to: still, ease: "even" },
+    })
+  const paper = (id: string, from: string) => ({ ...film.material[0]!, id, from: { shot: from, beat: 0 } })
+  const nested: Film = {
+    ...film,
+    shots: [
+      showing("outer", "deep", "rgb(17, 119, 51)"),
+      showing("middle", "near", "rgb(90, 60, 200)"),
+      { ...film.shots[0], ground: "rgb(240, 140, 40)", skipped: true },
+    ],
+    material: [...film.material, paper("near", "first"), paper("deep", "middle")],
+  }
+  await openFilmPage(page, built)
+  const tried = await page.evaluate(async (first) => (window as unknown as Tries).filmTries.printed(first), nested)
+
+  expect(tried.failed).toEqual([])
+  expect(tried.wide!.height).toBeCloseTo(tried.wide!.width, 1)
+  expect(tried.tall!.height).toBeCloseTo(tried.tall!.width, 1)
+  for (const looks of tried.exported) expect(orangeIn(looks), JSON.stringify(tried)).toBeGreaterThan(40)
+  const grounds = tried.exported.map(({ ground }, at) => apart(ground, [green, violet][at]!))
+  expect(Math.max(...grounds), JSON.stringify(tried.exported)).toBeLessThan(10)
+})
+
 test("a frozen shot stands still", async ({ page }) => {
   await openFilmPage(page, built)
   const tried = await page.evaluate(async (first) => (window as unknown as Tries).filmTries.frozen(first), film)

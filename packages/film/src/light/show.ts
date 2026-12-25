@@ -77,7 +77,7 @@ function targetsOf(width: number, height: number) {
   return { width, height, one, sum, depth }
 }
 type Targets = ReturnType<typeof targetsOf>
-type Use = "film" | "live" | "still"
+type Use = "film" | "live" | "still" | "shown"
 type Begun = { readonly stage: Stage; readonly frame: number; readonly targets: Targets; done: number }
 
 export function openShow(canvas: OffscreenCanvas) {

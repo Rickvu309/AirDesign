@@ -5,35 +5,40 @@ type Tempo = Pick<Film, "bpm" | "fps">
 export const framesIn = ({ bpm, fps }: Tempo, beats: number): number => (beats * 60 * fps) / bpm
 export const beatsIn = ({ bpm, fps }: Tempo, frames: number): number => (frames * bpm) / 60 / fps
 
-export const beatsOf = ({ shots }: Film): number => shots.reduce((sum, { beats }) => sum + beats, 0)
+const played = ({ shots }: Film) => shots.filter(({ skipped }) => skipped !== true)
+
+export const beatsOf = (film: Film): number => played(film).reduce((sum, { beats }) => sum + beats, 0)
 
 export const startOf = (film: Film, index: number): number =>
   Math.round(
     framesIn(
       film,
-      film.shots.slice(0, index).reduce((sum, { beats }) => sum + beats, 0),
+      played(film)
+        .slice(0, index)
+        .reduce((sum, { beats }) => sum + beats, 0),
     ),
   )
 
-export const lengthOf = (film: Film): number => startOf(film, film.shots.length)
+export const lengthOf = (film: Film): number => startOf(film, played(film).length)
 
 export function shotAt(film: Film, frame: number): number {
-  const next = film.shots.findIndex((_, index) => frame < startOf(film, index + 1))
-  return next === -1 ? film.shots.length - 1 : next
+  const shots = played(film)
+  const next = shots.findIndex((_, index) => frame < startOf(film, index + 1))
+  return next === -1 ? shots.length - 1 : next
 }
 
 export type FilmPlace = { readonly shot: string; readonly beats: number }
 
 export function placeAt(film: Film, frame: number): FilmPlace {
   const index = shotAt(film, frame)
-  const before = film.shots.slice(0, index).reduce((sum, { beats }) => sum + beats, 0)
-  return { shot: (film.shots[index] ?? film.shots[0]).id, beats: Math.max(0, beatsIn(film, frame) - before) }
+  const shots = played(film)
+  const before = shots.slice(0, index).reduce((sum, { beats }) => sum + beats, 0)
+  return { shot: (shots[index] ?? film.shots[0]).id, beats: Math.max(0, beatsIn(film, frame) - before) }
 }
 
 export function frameAt(film: Film, { shot, beats }: FilmPlace): number | null {
-  const index = film.shots.findIndex(({ id }) => id === shot)
-  const found = film.shots[index]
-  if (found === undefined) return null
+  const index = played(film).findIndex(({ id }) => id === shot)
+  if (index === -1) return null
   const first = startOf(film, index)
   const last = Math.max(first, startOf(film, index + 1) - 1)
   return Math.min(last, Math.round(first + framesIn(film, beats)))

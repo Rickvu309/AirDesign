@@ -1,5 +1,5 @@
 import type { FromDrawer, ToDrawer } from "../work/messages.js"
-import type { Media } from "../photo/solid.js"
+import type { Media } from "../photo/sources.js"
 
 const mostRestarts = 3
 

@@ -12,9 +12,10 @@ import {
   Vector2,
   Vector3,
 } from "three"
-import { type Actor, beatsIn, type Film, type Material, type Shot } from "../film.js"
+import { type Actor, beatsIn, type Film, type Shot } from "../film.js"
 import { type Moment, type Size, smallPicture, type Stage } from "../light/show.js"
 import { aim } from "../light/studio.js"
+import type { Card } from "../photo/skins.js"
 import type { Solid } from "../photo/solid.js"
 import { eyeOf } from "../pose/eye.js"
 import { clamp, dice, mix, radians } from "../pose/numbers.js"
@@ -25,6 +26,7 @@ import { groundOf } from "./ground.js"
 import { signOf } from "./sign.js"
 
 export type Cast = Solid & { readonly wear: readonly Color[] }
+export type CastFor = (actor: Actor) => Cast | undefined
 export type Box = { readonly x: number; readonly y: number; readonly width: number; readonly height: number }
 export type Hit = { readonly slot: number; readonly index: number }
 
@@ -33,7 +35,6 @@ const mostSliced = 400
 const everywhere = 9
 const crowdsHeld = 32
 const levels = [6, 60, 1500]
-const card = 2.3
 
 const levelFor = (count: number, fine: boolean) => {
   const found = levels.findIndex((most) => count <= most)
@@ -42,9 +43,9 @@ const levelFor = (count: number, fine: boolean) => {
 
 type Held = Crowd & { readonly slot: number; readonly cast: Cast }
 
-type Staged = Pick<Film, "bpm" | "fps" | "material">
+type Staged = Pick<Film, "bpm" | "fps">
 
-export function openSet(castIn: (material: Material) => Cast | undefined) {
+export function openSet() {
   const scene = new Scene()
   const ground = groundOf()
   const sign = signOf()
@@ -62,21 +63,15 @@ export function openSet(castIn: (material: Material) => Cast | undefined) {
   const here = spot()
   let wide = 1
   let fine = true
-  let materials: readonly Material[] = []
-
-  const castOf = (id: string) => {
-    const material = materials.find((each) => each.id === id)
-    return material && castIn(material)
-  }
 
   function crowdFor(slot: number, id: string, cast: Cast, level: number | "flesh", need: number): Crowd {
     const key = `${slot}|${id}|${level}`
     const found = crowds.get(key)
     if (found !== undefined && found.cast === cast && found.room >= need) return found
     if (found !== undefined) drop(key, found)
-    const [geometry, surface, shade] =
-      level === "flesh" ? [face, cast.flesh, cast.fleshShade] : [cast.meshes[level]!, cast.skin, cast.skinShade]
-    const made = { ...crowdOf(geometry, surface, shade, 2 ** Math.ceil(Math.log2(Math.max(8, need)))), slot, cast }
+    const geometry = level === "flesh" ? face : cast.meshes[level]!
+    const { skin, shade } = level === "flesh" && cast.flesh !== null ? cast.flesh : cast
+    const made = { ...crowdOf(geometry, skin, shade, 2 ** Math.ceil(Math.log2(Math.max(8, need)))), slot, cast }
     crowds.set(key, made)
     scene.add(made.mesh)
     return made
@@ -109,18 +104,17 @@ export function openSet(castIn: (material: Material) => Cast | undefined) {
     return tint.copy(wear[Math.floor(dice(index, 22) * wear.length)]!)
   }
 
-  function act(shot: Shot, actor: Actor, slot: number, beat: number, ratio: number) {
-    const cast = castOf(actor.cast)
-    if (cast === undefined) return
+  function act(shot: Shot, actor: Actor, slot: number, cast: Cast, beat: number, ratio: number) {
     const pose = poseOf(shot, actor, beat, {
       ratio,
       foot: cast.foot,
       tall: cast.tall,
       high: cast.top - cast.foot,
       fit: cast.fit,
+      sheet: cast.sheet,
     })
     if (pose.count === 0) return
-    const sliced = actor.form === "cuts" && pose.most <= mostSliced
+    const sliced = actor.form === "cuts" && cast.flesh !== null && pose.most <= mostSliced
     const parts = sliced ? pose.most * slabs : pose.most
     const skin = crowdFor(slot, actor.cast, cast, levelFor(sliced ? pose.count * 3 : pose.count, fine), parts)
     const flesh = sliced ? crowdFor(slot, actor.cast, cast, "flesh", parts * 2) : null
@@ -141,13 +135,13 @@ export function openSet(castIn: (material: Material) => Cast | undefined) {
         skin.put(place, -everywhere, everywhere, dress(actor, cast, index))
       }
     }
-    if (pose.print) lay(slot, actor, cast, pose.empty)
+    if (pose.print && cast.card !== null) lay(slot, actor, cast.card, pose.empty)
   }
 
-  function lay(slot: number, actor: Actor, cast: Cast, empty: number) {
+  function lay(slot: number, actor: Actor, { surface, gone, width, height }: Card, empty: number) {
     let print = cards.get(slot)
     if (print === undefined) {
-      print = new Mesh(new BoxGeometry(card, card, 0.012))
+      print = new Mesh(new BoxGeometry(1, 1, 0.012))
       print.castShadow = true
       print.receiveShadow = true
       print.quaternion.copy(flat)
@@ -155,13 +149,13 @@ export function openSet(castIn: (material: Material) => Cast | undefined) {
       scene.add(print)
     }
     print.visible = true
-    print.material = [edge, edge, edge, edge, cast.print, edge]
-    cast.gone.value = empty
-    print.scale.setScalar(actor.size)
+    print.material = [edge, edge, edge, edge, surface, edge]
+    gone.value = empty
+    print.scale.set(width * actor.size, height * actor.size, actor.size)
     print.position.set(actor.x, actor.y + 0.004, actor.z ?? 0)
   }
 
-  function pose(shot: Shot, beat: number, ratio: number, moment: Moment) {
+  function pose(shot: Shot, castFor: CastFor, beat: number, ratio: number, moment: Moment) {
     if (moment.when === "between") {
       for (const crowd of crowds.values()) crowd.between(moment.share)
       return
@@ -170,7 +164,8 @@ export function openSet(castIn: (material: Material) => Cast | undefined) {
     for (const print of cards.values()) print.visible = false
     wide = 2.6
     shot.actors.forEach((actor, slot) => {
-      act(shot, actor, slot, beat, ratio)
+      const cast = castFor(actor)
+      if (cast !== undefined) act(shot, actor, slot, cast, beat, ratio)
     })
     for (const crowd of crowds.values()) crowd.end(moment)
   }
@@ -195,16 +190,15 @@ export function openSet(castIn: (material: Material) => Cast | undefined) {
     ground.position.set(up ? -Math.sin(az) * off : 0, 0, up ? -Math.cos(az) * off : 0)
   }
 
-  function stageFor(film: Staged, shot: Shot, { width, height }: Size): Stage {
+  function stageFor(film: Staged, shot: Shot, castFor: CastFor, { width, height }: Size): Stage {
     const ratio = width / height
     fine = height > smallPicture
-    materials = film.material
     for (const [key, crowd] of crowds) {
       if (crowds.size <= crowdsHeld) break
       drop(key, crowd)
     }
     const [lead] = shot.actors
-    const cast = castOf(lead.cast)
+    const cast = castFor(lead)
     const high = cast === undefined ? 1.05 : (cast.top - cast.foot) * cast.fit * lead.size
     const beatOf = (frame: number) => clamp(beatsIn(film, frame), 0, shot.beats)
     const heldOf = (frame: number) => Math.min(beatOf(frame), shot.freeze ?? shot.beats)
@@ -216,7 +210,7 @@ export function openSet(castIn: (material: Material) => Cast | undefined) {
       ground: shot.ground,
       pose(frame, moment) {
         if (moment.when !== "between") sign.write(shot, beatOf(frame))
-        pose(shot, heldOf(frame), ratio, moment)
+        pose(shot, castFor, heldOf(frame), ratio, moment)
       },
       eye: (frame) => eyeOf(shot, beatOf(frame), ratio, high),
       seen(camera, eye) {
@@ -234,7 +228,7 @@ export function openSet(castIn: (material: Material) => Cast | undefined) {
       const low = new Vector2(Infinity, Infinity)
       const top = new Vector2(-Infinity, -Infinity)
       for (const { mesh, slot: owner, cast } of crowds.values()) {
-        if (owner !== slot || !mesh.visible || mesh.material === cast.flesh) continue
+        if (owner !== slot || !mesh.visible || mesh.material === cast.flesh?.skin) continue
         for (let index = 0; index < mesh.count; index += Math.max(1, Math.floor(mesh.count / 120))) {
           mesh.getMatrixAt(index, place)
           for (let at = 0; at < 8; at++) {
@@ -255,7 +249,7 @@ export function openSet(castIn: (material: Material) => Cast | undefined) {
   function pick(camera: PerspectiveCamera, x: number, y: number): Hit | null {
     const ray = new Raycaster()
     ray.setFromCamera(new Vector2(x * 2 - 1, 1 - y * 2), camera)
-    const shown = [...crowds.values()].filter(({ mesh, cast }) => mesh.visible && mesh.material !== cast.flesh)
+    const shown = [...crowds.values()].filter(({ mesh, cast }) => mesh.visible && mesh.material !== cast.flesh?.skin)
     const [hit] = ray.intersectObjects(shown.map(({ mesh }) => mesh))
     const owner = shown.find(({ mesh }) => mesh === hit?.object)
     return owner === undefined ? null : { slot: owner.slot, index: hit?.instanceId ?? 0 }

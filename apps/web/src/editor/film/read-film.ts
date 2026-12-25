@@ -14,6 +14,7 @@ export type FilmRead = {
   readonly wide: doom.Props["film"] | undefined
   readonly shape: Film["shape"]
   readonly cuts: readonly FilmCut[]
+  readonly inner: readonly FilmCut[]
 }
 
 const firstTempo = 120
@@ -21,7 +22,7 @@ const firstRate = 30
 
 type Kept = doom.FilmShot["actors"][number]
 
-const forms: Readonly<Record<Actor["form"], true>> = { solid: true, cuts: true, photo: true }
+const forms: Readonly<Record<Actor["form"], true>> = { solid: true, cuts: true, photo: true, print: true }
 const drawn = (form: Kept["form"]): form is Actor["form"] => Object.hasOwn(forms, form)
 
 function actorOf({ z, form, ...rest }: Kept): Actor | null {
@@ -50,27 +51,21 @@ function shotFrom(id: doom.NodeId, { beats, actors, camera, ground, floor, word,
 
 type KeptMaterial = ReturnType<typeof doom.materialsOf>[number]
 
-function materialOf([id, { made, face, thick, core, colors }]: KeptMaterial): readonly Material[] {
-  const cut = made?.cut ?? face
-  if (cut === undefined) return []
-  return [
-    {
-      id,
-      cut,
-      thick,
-      colors,
-      ...(made?.depth === undefined ? {} : { depth: made.depth }),
-      ...(face === undefined ? {} : { face }),
-      ...(core === undefined ? {} : { core }),
-    },
-  ]
-}
+const materialOf = ([id, { from, made, face, thick, core, colors }]: KeptMaterial): Material => ({
+  id,
+  from,
+  thick,
+  colors,
+  ...(made === undefined ? {} : { made }),
+  ...(face === undefined ? {} : { face }),
+  ...(core === undefined ? {} : { core }),
+})
 
 const materialsRead = new WeakMap<object, readonly Material[]>()
 
 function materialsIn(wide: FilmRead["wide"]): readonly Material[] {
   if (wide === undefined) return []
-  const read = materialsRead.get(wide) ?? doom.materialsOf(wide).flatMap(materialOf)
+  const read = materialsRead.get(wide) ?? doom.materialsOf(wide).map(materialOf)
   materialsRead.set(wide, read)
   return read
 }
@@ -93,27 +88,35 @@ function cutOf(view: doom.Doom, slide: doom.Node): FilmCut | null {
   return cut
 }
 
-export const readFilm = (view: doom.Doom): FilmRead => ({
-  wide: doom.propOf(doom.deckNode(view), "film"),
-  shape: shapeOf(doom.deckOf(view).size),
-  cuts: doom
-    .slidesOf(view)
-    .filter((slide) => doom.propOf(slide, "skipped") !== true)
-    .map((slide) => cutOf(view, slide))
-    .filter((cut) => cut !== null),
-})
+export function readFilm(view: doom.Doom): FilmRead {
+  const cutsOf = (skipped: boolean) =>
+    doom
+      .slidesOf(view)
+      .filter((slide) => (doom.propOf(slide, "skipped") === true) === skipped)
+      .map((slide) => cutOf(view, slide))
+      .filter((cut) => cut !== null)
+  return {
+    wide: doom.propOf(doom.deckNode(view), "film"),
+    shape: shapeOf(doom.deckOf(view).size),
+    cuts: cutsOf(false),
+    inner: cutsOf(true),
+  }
+}
 
 export const sameFilm = (held: FilmRead, next: FilmRead): boolean =>
-  held.wide === next.wide && held.shape === next.shape && sameIds(held.cuts, next.cuts)
+  held.wide === next.wide &&
+  held.shape === next.shape &&
+  sameIds(held.cuts, next.cuts) &&
+  sameIds(held.inner, next.inner)
 
-export function filmOf({ wide, shape, cuts }: FilmRead): Film | null {
+export function filmOf({ wide, shape, cuts, inner }: FilmRead): Film | null {
   const [first, ...rest] = cuts.map(({ shot }) => shot)
   if (first === undefined) return null
   return {
     shape,
     bpm: wide?.bpm ?? firstTempo,
     fps: wide?.fps ?? firstRate,
-    shots: [first, ...rest],
+    shots: [first, ...rest, ...inner.map(({ shot }) => ({ ...shot, skipped: true }))],
     material: materialsIn(wide),
   }
 }

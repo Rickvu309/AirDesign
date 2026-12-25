@@ -33,6 +33,6 @@ export const sampleFilm = (changes: Partial<Film> = {}): Film => ({
   bpm: 124,
   fps: 24,
   shots: [sampleShot()],
-  material: [{ id: "ball", cut: "ball-picture", thick: 0.9, colors: ["rgb(255, 107, 26)"] }],
+  material: [{ id: "ball", from: { media: "ball-picture" }, thick: 0.9, colors: ["rgb(255, 107, 26)"] }],
   ...changes,
 })

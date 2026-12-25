@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { checkFilm, cutsOf, type Film, lengthOf, sizeOf } from "./film.js"
+import { checkFilm, cutsOf, type Film, lengthOf, type Material, sceneOf, sizeOf } from "./film.js"
 import { sampleActor, sampleFilm, sampleShot } from "./testing/sample-film.js"
 
 const film = (beats: readonly number[], tempo: Partial<Film> = {}): Film => {
@@ -28,6 +28,30 @@ describe("cutting a film into frames", () => {
     const drawn = (beats: readonly number[], at: number) => cutsOf(film(beats))[at]?.drawn
     expect(drawn([5, 3, 4], 1)).toBe(drawn([3, 5, 4], 0))
     expect(drawn([5, 3, 4], 1)).toBe(drawn([4, 5, 3], 2))
+  })
+})
+
+describe("a film whose shots show other shots", () => {
+  const paper: Material = { id: "paper", from: { shot: "inner", beat: 1 }, thick: 0, colors: ["white"] }
+  const inner = sampleShot({ id: "inner", skipped: true })
+  const outer = sampleShot({ id: "outer", beats: 6, actors: [sampleActor({ cast: "paper", form: "print" })] })
+  const [ball] = sampleFilm().material
+
+  it("plays only the shots that are not skipped, and still hands the shown ones over", () => {
+    const shown = sampleFilm({ shots: [inner, outer], material: [ball!, paper] })
+    expect(cutsOf(shown).map(({ shot, at }) => [shot.id, at])).toEqual([["outer", 0]])
+    expect(lengthOf(shown)).toBe(lengthOf(film([6])))
+    expect(sceneOf(shown).shown).toEqual([inner])
+  })
+
+  it("is refused when a shot ends up inside itself", () => {
+    const circle = { ...paper, id: "ball", from: { shot: "outer", beat: 1 } }
+    expect(() => {
+      checkFilm(sampleFilm({ shots: [inner, outer], material: [circle, paper] }))
+    }).toThrow("shows itself")
+    expect(() => {
+      checkFilm(sampleFilm({ shots: [inner, outer], material: [ball!, paper] }))
+    }).not.toThrow()
   })
 })
 

@@ -8,6 +8,18 @@ export function sheetOf(size: number): readonly [OffscreenCanvas, OffscreenCanva
   return [canvas, canvas.getContext("2d", { willReadFrequently: true })!]
 }
 
+export type Sides = { readonly width: number; readonly height: number }
+
+export function within({ width, height }: Sides): Sides {
+  const long = Math.max(width, height)
+  return { width: width / long, height: height / long }
+}
+
+function centred(pen: OffscreenCanvasRenderingContext2D, image: ImageBitmap, size: number) {
+  const { width, height } = within(image)
+  pen.drawImage(image, ((1 - width) / 2) * size, ((1 - height) / 2) * size, width * size, height * size)
+}
+
 export function pictureOf(image: ImageBitmap, round: boolean): OffscreenCanvas {
   const [canvas, pen] = sheetOf(pictureSize)
   if (round) {
@@ -15,7 +27,7 @@ export function pictureOf(image: ImageBitmap, round: boolean): OffscreenCanvas {
     pen.arc(pictureSize / 2, pictureSize / 2, face.radius, 0, Math.PI * 2)
     pen.clip()
     pen.drawImage(image, face.from, face.from, face.across, face.across)
-  } else pen.drawImage(image, 0, 0, pictureSize, pictureSize)
+  } else centred(pen, image, pictureSize)
   return canvas
 }
 
@@ -65,14 +77,32 @@ export function reliefOf(picture: OffscreenCanvas): ImageData {
   return relief
 }
 
+const paperWhite = "rgb(251 250 247)"
+const margin = 0.045
+const longest = 2048
+
+export function framed(image: ImageBitmap): { readonly canvas: OffscreenCanvas; readonly inner: Sides } {
+  const rim = margin * Math.min(image.width, image.height)
+  const scale = Math.min(1, longest / (Math.max(image.width, image.height) + 2 * rim))
+  const sides = [image.width, image.height].map((side) => Math.round((side + 2 * rim) * scale)) as [number, number]
+  const canvas = new OffscreenCanvas(...sides)
+  const pen = canvas.getContext("2d")!
+  pen.fillStyle = paperWhite
+  pen.fillRect(0, 0, ...sides)
+  pen.imageSmoothingQuality = "high"
+  const [width, height] = [image.width * scale, image.height * scale]
+  pen.drawImage(image, rim * scale, rim * scale, width, height)
+  return { canvas, inner: { width: width / sides[0], height: height / sides[1] } }
+}
+
 const print = { size: 1024, border: 46, photo: 0.84 }
 
-export function printOf(picture: OffscreenCanvas, paper: string, white: string, gone: boolean): OffscreenCanvas {
+export function printOf(picture: OffscreenCanvas, paper: string, gone: boolean): OffscreenCanvas {
   const [canvas, pen] = sheetOf(print.size)
   const inner = print.size - 2 * print.border
   const across = print.size * print.photo
   const from = (print.size - across) / 2
-  pen.fillStyle = white
+  pen.fillStyle = paperWhite
   pen.fillRect(0, 0, print.size, print.size)
   pen.fillStyle = paper
   pen.fillRect(print.border, print.border, inner, inner)
@@ -80,7 +110,7 @@ export function printOf(picture: OffscreenCanvas, paper: string, white: string, 
     const [hole, holePen] = sheetOf(print.size)
     holePen.drawImage(picture, from, from, across, across)
     holePen.globalCompositeOperation = "source-in"
-    holePen.fillStyle = white
+    holePen.fillStyle = paperWhite
     holePen.fillRect(0, 0, print.size, print.size)
     pen.drawImage(hole, 0, 0)
   } else {
