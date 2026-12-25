@@ -53,23 +53,16 @@ jobs:
           chromium: ${{ matrix.part != 'source' }}
       - if: matrix.part == 'source'
         uses: ./.github/actions/tla
-      - if: matrix.part == 'source' && matrix.os == 'ubuntu-24.04'
+      - if: matrix.part == 'source'
         uses: ./.github/actions/postgres
-      - if: matrix.part == 'source' && matrix.os != 'ubuntu-24.04'
-        run: |
-          sudo install -d /usr/share/postgresql-common/pgdg
-          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
-          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
-          sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-18
       - run: lscpu | grep -E "Model name|^CPU\(s\)"
-      - run: pnpm check --part=${{ matrix.part }} ${{ matrix.part != 'design' && format('--shard={0}', matrix.shard) || '' }}
+      - run: pnpm run check --part=${{ matrix.part }} ${{ matrix.part != 'design' && format('--shard={0}', matrix.shard) || '' }}
         env:
           AIRDESIGN_UNIT_TESTS: all
           AIRDESIGN_MODEL_CHECK: "false"
           AIRDESIGN_BROWSER_SPECS: "null"
           AIRDESIGN_BENCH_WORKERS: ${{ matrix.workers }}
           AIRDESIGN_BENCH_EXTRA: ${{ matrix.extra }}
-          AIRDESIGN_BROWSER_WORKERS: ${{ matrix.workers }}
       - if: "!cancelled()"
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:

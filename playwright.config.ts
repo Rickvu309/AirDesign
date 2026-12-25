@@ -8,11 +8,15 @@ import { previewOrigin, previewPortPattern, startingPort } from "./tests/browser
 requirePinnedNode()
 
 const start = startingPort(process.cwd(), process.env)
-const workers = workerLimit({
-  cores: availableParallelism(),
-  ci: onCi(process.env),
-  override: process.env[workerOverrideName],
-})
+const benchWorkers = Number(process.env.AIRDESIGN_BENCH_WORKERS ?? 0)
+const workers =
+  benchWorkers > 0
+    ? benchWorkers
+    : workerLimit({
+        cores: availableParallelism(),
+        ci: onCi(process.env),
+        override: process.env[workerOverrideName],
+      })
 
 export default defineConfig({
   testDir: "tests/browser",

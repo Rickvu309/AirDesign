@@ -1,7 +1,19 @@
 set -euo pipefail
 
-server="postgresql-18_18.7-1.pgdg24.04+5_amd64.deb 2cb84cff0a725659c598993990a27227cea22ab69219efaad9600bb01ef54ed3"
-client="libpq5_18.7-1.pgdg24.04+2_amd64.deb c982d16d81c3dacba5b85797af37c5e6b34a73e20ddbbf41a61098276db53a3d"
+case "$(dpkg --print-architecture)" in
+  arm64)
+    server="postgresql-18_18.7-1.pgdg24.04+5_arm64.deb ae3a46fa3a70861d1e8229f59c7c847d410d2b1ea2cf7e7545b054ff8f685d42"
+    client="libpq5_18.7-1.pgdg24.04+2_arm64.deb e353458aa40b7c3dfa70b907941213555b5956f4af0e2d043a6a7213f218729d"
+    ring="liburing2_2.5-1build1_arm64.deb eb386221b1c7a1480c0abdbc8ddb989297a362e3768e4fb541df06757b37929d"
+    ubuntu="http://ports.ubuntu.com/ubuntu-ports"
+    ;;
+  *)
+    server="postgresql-18_18.7-1.pgdg24.04+5_amd64.deb 2cb84cff0a725659c598993990a27227cea22ab69219efaad9600bb01ef54ed3"
+    client="libpq5_18.7-1.pgdg24.04+2_amd64.deb c982d16d81c3dacba5b85797af37c5e6b34a73e20ddbbf41a61098276db53a3d"
+    ring="liburing2_2.5-1build1_amd64.deb c2aef62accee92a06263c3ad4ef46132c13e409b54296c44792a20491830a7b0"
+    ubuntu="http://archive.ubuntu.com/ubuntu"
+    ;;
+esac
 
 root="${PGSQL_ROOT:-$HOME/.local/pgsql-18}"
 if [ -x "$root/usr/lib/postgresql/18/bin/postgres" ]; then
@@ -38,9 +50,9 @@ for entry in "$server" "$client"; do
   dpkg-deb -x "$work/$file" "$root"
 done
 
-liburing="pool/main/libu/liburing/liburing2_2.5-1build1_amd64.deb"
-fetch liburing2.deb "$liburing" http://archive.ubuntu.com/ubuntu https://mirrors.kernel.org/ubuntu https://mirror.math.princeton.edu/pub/ubuntu
-checked "c2aef62accee92a06263c3ad4ef46132c13e409b54296c44792a20491830a7b0" "$work/liburing2.deb"
+read -r file sum <<< "$ring"
+fetch liburing2.deb "pool/main/libu/liburing/$file" "$ubuntu" https://mirrors.kernel.org/ubuntu https://mirror.math.princeton.edu/pub/ubuntu
+checked "$sum" "$work/liburing2.deb"
 dpkg-deb -x "$work/liburing2.deb" "$root"
 
 library="$(dirname "$(find "$root" -name 'libpq.so.5' | head -1)")"
