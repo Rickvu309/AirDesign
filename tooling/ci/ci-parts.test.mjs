@@ -162,7 +162,7 @@ same(
   "${{ !cancelled() && github.event_name != 'push' && (needs.changes.outputs.journeys != 'false' || needs.changes.outputs.self-host == 'true') }}",
 )
 same(
-  "ci tells the journeys job which of its parts run",
+  "ci tells the journeys workflow which of its parts run",
   [journeys.with.journeys, journeys.with["self-host"]],
   ["${{ needs.changes.outputs.journeys }}", "${{ needs.changes.outputs.self-host }}"],
 )
@@ -173,7 +173,9 @@ same("journeys no longer run on push", "push" in journeysFile.on, false)
 same("journeys keep manual dispatch", "workflow_dispatch" in journeysFile.on, true)
 same(
   "journeys no longer open or close main issues",
-  journeysFile.jobs.journeys.steps.some((step) => /red-main|gh issue/.test(step.run ?? "")),
+  Object.values(journeysFile.jobs)
+    .flatMap((job) => job.steps)
+    .some((step) => /red-main|gh issue/.test(step.run ?? "")),
   false,
 )
 
