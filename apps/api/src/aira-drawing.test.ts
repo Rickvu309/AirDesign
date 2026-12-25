@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto"
 
-import { airaContinueRequest, countryHeader, type ModelMessage } from "@airdesign/catalog"
+import { airaContinueRequest, countryHeader, requestAtHeader, type ModelMessage } from "@airdesign/catalog"
 import { guides } from "@airdesign/taste"
 import { allowance, askCeiling } from "@airdesign/usage"
 import { Client } from "pg"
@@ -142,8 +142,9 @@ describe("POST /aira/turn draws with the stronger model", () => {
     const from = replay.calls.length
     return {
       email,
-      send: async (messages: readonly ModelMessage[]) => {
-        const reply = await ask(base, "POST", "/aira/turn", { deck: "airadeck", messages }, cookie, vietnam)
+      send: async (messages: readonly ModelMessage[], headers: Readonly<Record<string, string>> = {}) => {
+        const from = { ...vietnam, ...headers }
+        const reply = await ask(base, "POST", "/aira/turn", { deck: "airadeck", messages }, cookie, from)
         const end: unknown = JSON.parse(reply.text.trim().split("\n").at(-1) ?? "")
         return { status: reply.status, end }
       },
@@ -183,6 +184,21 @@ describe("POST /aira/turn draws with the stronger model", () => {
       },
       ordinary,
     ])
+  })
+
+  it("starts the request the browser names on the ordinary model, and reads the messages when the name is unusable", async () => {
+    const { send, models } = await person()
+    const stoppedThenNew: ModelMessage = {
+      role: "user",
+      content: [...(answers().content as []), { type: "text", text: "Now make a 12-slide sales deck" }],
+    }
+    const messages = [...drawing.slice(0, 2), stoppedThenNew]
+    await send(messages, { [requestAtHeader]: "2" })
+    for (const at of ["0", "1", "9", "-1", "two", ""]) {
+      clock += 1_000
+      await send(messages, { [requestAtHeader]: at })
+    }
+    expect(models()).toEqual([airaModel, strong, strong, strong, strong, strong, strong])
   })
 
   it("sends both models the same system, tools, effort and thinking history", async () => {

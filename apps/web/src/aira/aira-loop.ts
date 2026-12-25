@@ -280,7 +280,7 @@ async function converse(
       pending = ""
       update({ type: "reply-dropped", steps: shownBefore })
     }
-    const turned = await nextTurn(send, ask, chat.deck, context.messages, signal, showTurn, dropped)
+    const turned = await nextTurn(send, ask, chat.deck, context, signal, showTurn, dropped)
     if (turned.kind === "ended") {
       if (turned.end === "stopped") stopped = stopAsk(send, ask)
       update({ type: "end", end: turned.end, usage: turned.usage })

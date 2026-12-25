@@ -209,6 +209,8 @@ const drawingNames: Readonly<Record<string, readonly string[]>> = {
   illustrate: ["draw person", "draw animal"],
 }
 
+const ordinaryIcons = " icon set"
+
 function guideUnits(product: Product): readonly Source[] {
   return guides(product)
     .filter((guide) => guide.name !== "kit" && guide.name !== "execute")
@@ -221,7 +223,10 @@ function guideUnits(product: Product): readonly Source[] {
       },
       names: [guide.name, ...(drawingNames[guide.name] ?? [])],
       words: [
-        [guide.description, weight.evidence],
+        [
+          guide.name === "illustrate" ? guide.description.replace(ordinaryIcons, "") : guide.description,
+          weight.evidence,
+        ],
         ...(Object.hasOwn(drawingNames, guide.name) ? examplesOf(guide.name) : []).map(
           (ask) => [ask, weight.example] as const,
         ),

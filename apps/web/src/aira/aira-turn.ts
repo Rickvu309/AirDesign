@@ -1,4 +1,4 @@
-import { airaRoutes, type ModelMessage, type ReplyBlock } from "@airdesign/catalog"
+import { airaRoutes, requestAtHeader, type ModelMessage, type ReplyBlock } from "@airdesign/catalog"
 import type { AiraEnd, AiraEvent } from "@/aira/aira-loop"
 import { airaLine, bodyLines, weekUsage, type WeekUsage } from "@/aira/aira-wire"
 import { fieldsOf } from "@/lib/fields-of"
@@ -31,11 +31,13 @@ async function refusedTurn(response: Response): Promise<Turned> {
   return { kind: "ended", end: "failed", usage }
 }
 
+type Context = { readonly messages: readonly ModelMessage[]; readonly requestAt: number }
+
 async function takeTurn(
   send: typeof fetch,
   ask: string,
   deck: string,
-  messages: readonly ModelMessage[],
+  { messages, requestAt }: Context,
   signal: AbortSignal,
   update?: (event: AiraEvent) => void,
 ): Promise<Turned> {
@@ -43,7 +45,7 @@ async function takeTurn(
   try {
     const response = await send(airaRoutes.turn.path, {
       method: airaRoutes.turn.method,
-      headers: { "content-type": "application/json" },
+      headers: { "content-type": "application/json", [requestAtHeader]: String(requestAt) },
       body: JSON.stringify({ deck, messages, ask }),
       signal,
     })
@@ -84,14 +86,14 @@ export async function nextTurn(
   send: typeof fetch,
   ask: string,
   deck: string,
-  messages: readonly ModelMessage[],
+  context: Context,
   signal: AbortSignal,
   update?: (event: AiraEvent) => void,
   dropped?: () => void,
 ): Promise<Exclude<Turned, { kind: "wait" | "dropped" }>> {
   let retries = 0
   while (!signal.aborted) {
-    const taken = await takeTurn(send, ask, deck, messages, signal, update)
+    const taken = await takeTurn(send, ask, deck, context, signal, update)
     const stillOpen = retries > 0 && taken.kind === "ended" && taken.end === "turn-open"
     const turned: Turned = stillOpen ? { kind: "dropped", end: "connection-lost", usage: taken.usage } : taken
     if (turned.kind === "replied" || turned.kind === "ended") return turned

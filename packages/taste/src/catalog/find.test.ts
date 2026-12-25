@@ -132,7 +132,16 @@ describe("the fill-the-body guide and the blocks", () => {
 })
 
 it.each(products)("sends each wish for a drawing on a %s to the illustrate guide", (product) => {
-  for (const query of ["illustration", "draw a person", "draw an animal", "illustrate a hand"])
+  for (const query of [
+    "illustration",
+    "draw a person",
+    "draw an animal",
+    "illustrate a hand",
+    "mascot",
+    "draw a character",
+    "illustrated scene",
+    "custom illustrated icon set",
+  ])
     expect(
       findScored(query, product)
         .slice(0, 3)

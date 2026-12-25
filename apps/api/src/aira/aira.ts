@@ -441,6 +441,7 @@ export async function airaTurn(
   country: string | string[] | undefined,
   raw: unknown,
   left: AbortSignal,
+  requestAt?: unknown,
 ): Promise<AiraAnswer | AiraStream> {
   const settings = host.settings
   if (settings === undefined || !settings.on || settings.key === undefined || settings.secret === undefined) {
@@ -466,7 +467,7 @@ export async function airaTurn(
         system: forAdmin(airaSystems[product], host.admin === true),
         tools: airaTools,
         effort: settings.effort ?? airaEffort,
-        draws: drawsNow(parsed.messages),
+        draws: drawsNow(parsed.messages, requestAt),
       },
       followed,
     )

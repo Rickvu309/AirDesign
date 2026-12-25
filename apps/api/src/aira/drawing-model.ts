@@ -30,9 +30,14 @@ function startsRequest(message: ModelMessage): boolean {
   )
 }
 
-export function drawsNow(messages: readonly ModelMessage[]): boolean {
+function requestStart(messages: readonly ModelMessage[], sent: unknown): number {
+  const at = typeof sent === "string" && /^\d{1,3}$/.test(sent) ? Number(sent) : -1
+  return messages[at]?.role === "user" ? at : messages.findLastIndex(startsRequest)
+}
+
+export function drawsNow(messages: readonly ModelMessage[], requestAt?: unknown): boolean {
   return messages
-    .slice(messages.findLastIndex(startsRequest) + 1)
+    .slice(requestStart(messages, requestAt) + 1)
     .some(
       ({ role, content }) =>
         role === "assistant" &&
