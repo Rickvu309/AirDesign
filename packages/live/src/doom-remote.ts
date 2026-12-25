@@ -77,9 +77,9 @@ export async function post(path: string, body: unknown, signal?: AbortSignal, he
   throw new FailedAnswer(`AirDesign's answer was unreadable: ${String(response.status)}`, response.status)
 }
 
-export function httpDoomRemote(): DoomRemote {
-  const edit = answerLimit(post, doomRoutes.edit.path)
-  const since = answerLimit(post, doomRoutes.since.path)
+export function httpDoomRemote(random: () => number = Math.random): DoomRemote {
+  const edit = answerLimit(post, doomRoutes.edit.path, random)
+  const since = answerLimit(post, doomRoutes.since.path, random)
   return {
     create: async (body) => doomRoutes.create.result(await post(doomRoutes.create.path, body)),
     open: async (body) => doomRoutes.open.result(await post(doomRoutes.open.path, body)),
