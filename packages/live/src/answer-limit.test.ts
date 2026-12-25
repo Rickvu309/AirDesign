@@ -113,6 +113,67 @@ describe("a request on a connection that went silent", () => {
   })
 })
 
+describe("the wait after a silence", () => {
+  const waits = async (random: () => number, answers: number) => {
+    const line = { dead: true }
+    network(async () => (line.dead ? silence() : landed()))
+    const remote = httpDoomRemote(random)
+    const send = () => ended(remote.edit({ deck: "d1", edit: editOf(1) }))
+    const grown = [await send(), await send(), await send()]
+    line.dead = false
+    for (let sent = 0; sent < answers; sent += 1) await send()
+    line.dead = true
+    return [...grown, await send()].map((end) => Math.round((end?.ms ?? 0) / 1_000))
+  }
+
+  it.each([
+    [0, [12, 24, 36, 36]],
+    [1, [12, 24, 36, 27]],
+    [2, [12, 24, 36, 20]],
+    [4, [12, 24, 36, 12]],
+  ])("comes down a step with each of %i answers", async (answers, expected) => {
+    const seen = await waits(() => 0, answers)
+    for (const [at, wait] of expected.entries()) expect(Math.abs(seen[at]! - wait)).toBeLessThanOrEqual(1)
+  })
+
+  const stopped = async () =>
+    new Response(new ReadableStream({ start: (stream) => stream.enqueue(new TextEncoder().encode("{")) }))
+
+  it.each([
+    [0, 36, "got no answer", silence],
+    [1, 27, "got no answer", silence],
+    [4, 12, "got no answer", silence],
+    [1, 604, "got answers that stopped", stopped],
+    [4, 262, "got answers that stopped", stopped],
+  ] as const)(
+    "after %i small answers is %i s for a small edit, though six large ones before it %s",
+    async (answers, expected, _, fails) => {
+      const line = { fails: true }
+      network(async () => (line.fails ? fails() : landed()))
+      const remote = httpDoomRemote(() => 0)
+      const send = (letters: number) => ended(remote.edit({ deck: "d1", edit: editOf(letters) }), 40_000_000)
+      for (let tries = 0; tries < 6; tries += 1) await send(950_000)
+      line.fails = false
+      for (let sent = 0; sent < answers; sent += 1) await send(1)
+      line.fails = true
+      expect(Math.abs((await send(1))!.ms / 1_000 - expected)).toBeLessThanOrEqual(2)
+    },
+  )
+
+  it("stays 12 seconds for the first catch-up after a held question went silent", async () => {
+    network(silence)
+    const remote = httpDoomRemote()
+    await ended(remote.since({ deck: "d1", rev: 1, wait: true }))
+    const end = await ended(remote.since({ deck: "d1", rev: 1 }))
+    expect(Math.abs(end!.ms - 12_000)).toBeLessThanOrEqual(1_000)
+  })
+
+  it("differs between tabs that went silent together", async () => {
+    const second = await Promise.all([0, 0.25, 0.5, 0.75].map(async (random) => (await waits(() => random, 0))[1]))
+    expect(new Set(second).size).toBe(4)
+  })
+})
+
 describe("a slow connection that lives", () => {
   const upload =
     (kilobits: number, delay = 600) =>
@@ -139,7 +200,7 @@ describe("a slow connection that lives", () => {
     [1_000, 1, 1],
   ])("lands an edit of %i letters at %i kbit/s by try %i", async (letters, kilobits, tries) => {
     const sent = network(upload(kilobits))
-    const remote = httpDoomRemote()
+    const remote = httpDoomRemote(() => 0)
     const send = () => ended(remote.edit({ deck: "d1", edit: editOf(letters) }), 20_000_000)
     let end = await send()
     while (end?.error !== undefined && sent.length < 20) end = await send()

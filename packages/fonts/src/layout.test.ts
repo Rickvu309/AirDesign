@@ -137,17 +137,25 @@ test("reads a second face while the first face is still loading", async () => {
   }
 })
 
-test("reads an unavailable face again after the backoff", async () => {
+test.each([
+  [
+    "two seconds after storage failed",
+    2_000,
+    "unavailable",
+    async (): Promise<Uint8Array<ArrayBuffer>> => {
+      throw new Error("unavailable")
+    },
+  ],
+  ["a minute after the file came back empty", 60_000, "byte budget", async () => new Uint8Array()],
+] as const)("reads a face again %s three times", async (_when, wait, why, fail) => {
   const layout = await loadFontLayout()
-  const read = vi.fn(async (): Promise<Uint8Array<ArrayBuffer>> => {
-    throw new Error("unavailable")
-  })
-  const asset = { revision: "unavailable-revision", key: "narrow", axes: {}, read }
+  const read = vi.fn<() => Promise<Uint8Array<ArrayBuffer>>>(fail)
+  const asset = { revision: `failed-${String(wait)}`, key: "narrow", axes: {}, read }
   vi.useFakeTimers({ toFake: ["Date"] })
   try {
-    for (let attempt = 0; attempt < 3; attempt++) await expect(layout.prepareFace(asset)).rejects.toThrow("unavailable")
+    for (let attempt = 0; attempt < 3; attempt++) await expect(layout.prepareFace(asset)).rejects.toThrow(why)
     read.mockImplementation(() => readFile(narrow))
-    vi.setSystemTime(Date.now() + 59_999)
+    vi.setSystemTime(Date.now() + wait - 1)
     await expect(layout.prepareFace(asset)).rejects.toThrow("read limit")
     expect(read).toHaveBeenCalledTimes(3)
     vi.setSystemTime(Date.now() + 1)

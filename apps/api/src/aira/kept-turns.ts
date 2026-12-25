@@ -8,6 +8,23 @@ const keptFor = 15 * 60_000
 const keptBytes = 48_000_000
 const keptEach = 4
 
+const wide = /[\u0100-\uffff]/
+
+function memoryOf(messages: readonly unknown[]): number {
+  let bytes = 0
+  const left: unknown[] = [messages]
+  while (left.length > 0) {
+    const value = left.pop()
+    if (typeof value === "string") bytes += 24 + value.length * (wide.test(value) ? 2 : 1)
+    else if (typeof value === "object" && value !== null) {
+      const inner: readonly unknown[] = Object.values(value)
+      bytes += 64 + 8 * inner.length
+      for (const each of inner) left.push(each)
+    }
+  }
+  return bytes
+}
+
 export function openKeptTurns(limits: { readonly keepFor?: number; readonly bytes?: number } = {}) {
   const { keepFor = keptFor, bytes: cap = keptBytes } = limits
   const turns = new Map<string, Kept>()
@@ -21,7 +38,7 @@ export function openKeptTurns(limits: { readonly keepFor?: number; readonly byte
   return {
     keep(id: string, account: string, turn: unknown): string {
       const { messages } = turn as { readonly messages: readonly unknown[] }
-      const bytes = JSON.stringify(messages).length
+      const bytes = memoryOf(messages)
       turns.set(id, { account, messages, bytes })
       held += bytes
       setTimeout(() => drop(id), keepFor).unref()
