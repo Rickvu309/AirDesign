@@ -368,5 +368,6 @@ const ideas: Readonly<Record<IdeaGroup, (shot: Kept) => Ideas>> = {
   camera: () => forCamera,
 }
 
-export const ideasFor = (group: IdeaGroup, shot: Kept, thing: Thing): readonly Idea[] =>
-  ideas[group](shot).map(([name, make]) => ({ name, shot: make(shot, thing) }))
+export function ideasFor(group: IdeaGroup, { set: _set, ...shot }: Kept, thing: Thing): readonly Idea[] {
+  return ideas[group](shot).map(([name, make]) => ({ name, shot: make(shot, thing) }))
+}

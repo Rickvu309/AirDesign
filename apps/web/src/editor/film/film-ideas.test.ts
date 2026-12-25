@@ -37,6 +37,11 @@ describe("the choices for a shot", () => {
       expect([made.beats, made.ground, made.actors[0]!.cast]).toEqual([12, paper, "kite"])
   })
 
+  it("takes the place of a ready-made scene, which would move the thing and the camera itself", () => {
+    for (const { shot: made } of every({ ...first, set: { name: "leap", props: { many: 40 } } }))
+      expect(made.set).toBeUndefined()
+  })
+
   it("can be saved on the longest shot, and on one with as many actors as fit", () => {
     const boat = { ...first.actors[0]!, cast: "boat", at: 1 }
     const full = { ...first, beats: 64, actors: [first.actors[0]!, ...Array.from({ length: 7 }, () => boat)] }
