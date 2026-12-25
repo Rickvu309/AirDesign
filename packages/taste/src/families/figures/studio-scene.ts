@@ -12,6 +12,7 @@ import { type Lens, lensOf, readFraming, seenAt } from "./studio-lens.js"
 import { exact, fail, isRecord } from "./scene-read.js"
 import { readHighlight, readPins } from "./teach.js"
 import { grainOf, type Grain } from "./studio-grain.js"
+import { studioKey } from "./kept-studios.js"
 import { finishes, finishTune, markOf, type Mark } from "./studio-finish.js"
 import { patternSpec, patternOf, patternFinish, type Pattern } from "./studio-patterns.js"
 import { colorOf, readEnvironment } from "./studio-environment.js"
@@ -169,7 +170,7 @@ export type Studio = {
 }
 
 function studioOf(raw: Readonly<Record<string, unknown>>): Studio {
-  const json = JSON.stringify(raw)
+  const json = studioKey(raw)
   const bytes = bytesOf(json)
   const missing = storedMeshesIn(raw.parts).filter(({ sha256 }) => storedMeshOf(sha256) === undefined)
   const key = missing.length ? `${json}\u0000${missing.map(({ sha256 }) => sha256).join(" ")}` : json

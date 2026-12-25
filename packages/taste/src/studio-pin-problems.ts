@@ -1,9 +1,10 @@
 import type { NodeId } from "@airdesign/doom"
 
-import { BlockPropertyError, fixedFacts } from "./tree/index.js"
-import { pinPointNotes, readStudio } from "./families/figures/index.js"
+import { BlockPropertyError, counts } from "./tree/index.js"
+import { keptStudios, pinPointNotes, readStudio, studioKey } from "./families/figures/index.js"
 
-const kept = new Map<string, readonly string[]>()
+const facts = counts({ keptBytes: 4_194_304 })
+const kept = keptStudios<readonly string[]>(facts.keptBytes)
 
 const pointed = (pins: unknown) =>
   Array.isArray(pins) && pins.some((pin: unknown) => typeof pin === "object" && pin !== null && "at" in pin)
@@ -19,12 +20,11 @@ export function pinPointProblems(
       ...Object.fromEntries(Object.entries(defaults).map(([key, { default: value }]) => [key, value])),
       ...given,
     }
-    const key = JSON.stringify(raw)
+    const key = studioKey(raw)
     let notes = kept.get(key)
     if (!notes) {
       notes = pinPointNotes(readStudio(raw))
-      if (kept.size >= fixedFacts.drawingsKeptPerBlock) kept.delete(kept.keys().next().value!)
-      kept.set(key, notes)
+      kept.keep(key, notes)
     }
     return notes.map((says) => ({ node, code: "figure-label-hidden" as const, says }))
   } catch (error) {

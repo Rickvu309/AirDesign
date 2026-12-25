@@ -1,6 +1,7 @@
 import { embeddedPngLimits } from "@airdesign/doom"
-import { BlockPropertyError, type TemplateNode, DrawnAway, drawBlock, fixedFacts } from "../../tree/index.js"
+import { BlockPropertyError, type TemplateNode, DrawnAway, counts, drawBlock } from "../../tree/index.js"
 import { arrange, type Labels } from "./callouts.js"
+import { keptStudios, studioKey } from "./kept-studios.js"
 import { fitted } from "./studio-png.js"
 import { rasterize, reduce } from "./studio-raster.js"
 import { readStudio, type Studio } from "./studio-scene.js"
@@ -132,14 +133,9 @@ type Away = {
   readonly away: (key: string) => boolean
 }
 
-const saved = new Map<string, Printed>()
+const facts = counts({ keptBytes: 33_554_432 })
+const saved = keptStudios<Printed>(facts.keptBytes)
 let awayNow: () => Away | undefined = () => undefined
-
-function keep(key: string, view: Printed) {
-  saved.delete(key)
-  if (saved.size >= fixedFacts.drawingsKeptPerBlock) saved.delete(saved.keys().next().value!)
-  saved.set(key, view)
-}
 
 const unkeyed = ({ kind: _kind, key: _key, ...view }: ReturnType<typeof printed>): Printed => view
 
@@ -152,12 +148,11 @@ export const studioPrints = {
 }
 
 export function keepStudio(drawn: unknown) {
-  if (!isPrint(drawn)) return
-  if (!saved.has(drawn.key)) keep(drawn.key, unkeyed(drawn))
+  if (isPrint(drawn)) saved.keep(drawn.key, unkeyed(drawn))
 }
 
 export function keptStudio(raw: Readonly<Record<string, unknown>>) {
-  const key = JSON.stringify(raw)
+  const key = studioKey(raw)
   const kept = awayNow()?.held(key) ?? saved.get(key)
   return kept && { key, pins: kept.labels, lit: (on: string) => kept.lit.includes(on), measures: kept.measures }
 }
@@ -170,7 +165,7 @@ export function paintStudio(scene: Studio | NonNullable<ReturnType<typeof keptSt
     saved.get(scene.key) ??
     ("faces" in scene && away?.away(scene.key) !== true ? unkeyed(printed(scene)) : undefined)
   if (view === undefined) throw new DrawnAway()
-  keep(scene.key, view)
+  saved.keep(scene.key, view)
   away?.hold(scene.key, view)
   const { asset } = view
   const { callouts, marks, x, y, right, bottom } = compose(view, room, view.measures)
