@@ -5,7 +5,8 @@ dependencies:
   - packages/doom#testing
   - packages/agent#runtime
   - packages/agent#testing
-  - apps/api/src/platform
+  - apps/api/src/platform#runtime
+  - apps/api/src/platform#testing
   - apps/api/src/picture
   - apps/api/src/picture-search
   - apps/api/src/oauth

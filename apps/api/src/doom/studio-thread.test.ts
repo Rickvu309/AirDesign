@@ -4,6 +4,9 @@ import { loadFontLayout } from "@airdesign/fonts"
 import { beforeAll, describe, expect, it } from "vitest"
 
 import { corpusDeck, corpusHost, prelude } from "./testing/findings-corpus.js"
+import { printPlainly } from "../platform/testing/plain-prints.js"
+
+printPlainly()
 
 const bound = 2_000
 

@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { block, blocks, formats, problemRules, styles } from "../../../index.js"
+import { block, formats, problemRules, styles } from "../../../index.js"
 import { sampleOf } from "../../../testing/samples.js"
 import { drawnWith, noted } from "../../../testing/noted.js"
 
@@ -89,13 +89,6 @@ describe("the screenshot block", () => {
     expect(() => placed({ device: "browser", callouts: low })).toThrow(
       /callout 1 runs off the browser screen.*Move y away/,
     )
-  })
-
-  it("holds a phone to 480 by 640 and a desktop screen to 820 by 520", () => {
-    expect(placed({ device: "phone" }).root.sizing).toMatchObject({ minW: 480, minH: 640 })
-    for (const device of ["browser", "laptop", "none"])
-      expect(placed({ device }).root.sizing).toMatchObject({ minW: 820, minH: 520 })
-    expect(blocks().find(({ name }) => name === "screenshot")!.minimum).toEqual({ w: 820, h: 520 })
   })
 
   it("notes more than two callouts and a long one, and draws them until they collide or leave the screen", () => {

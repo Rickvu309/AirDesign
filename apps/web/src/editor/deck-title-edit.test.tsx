@@ -34,18 +34,16 @@ it("offers Trash when its handler is available", () => {
   expect(markup).toContain(productCopy.moveToTrash)
 })
 
-it("puts a normal deck name on its own row, still able to ellipsize", async () => {
+it("puts a normal deck name after the way home, still able to ellipsize", async () => {
   const { SidebarHead } = await import("./slide-list/index")
   const title = "Annual strategy review"
   const markup = renderToStaticMarkup(
     openedAs("deck", <SidebarHead title={title} homeHref="/" onRename={() => undefined} />),
   )
-  expect(markup).not.toContain("minmax(0,1fr)")
   const home = markup.indexOf(`aria-label="${productCopy.goToDecks}"`)
   const name = markup.indexOf(`aria-label="Rename deck: ${title}"`)
   expect(home).toBeGreaterThan(-1)
   expect(name).toBeGreaterThan(home)
-  expect(markup).not.toContain('aria-label="Grid"')
   expect(markup).toContain("truncate")
 })
 

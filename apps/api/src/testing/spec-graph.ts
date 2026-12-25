@@ -91,30 +91,40 @@ export function pathsFrom(graph: Graph, root: (state: SpecState) => boolean): Ma
   return paths
 }
 
+const detour = 2
+
 export function walks(graph: Graph, paths: Map<string, Path>): readonly Path[] {
-  const edges = graph.edges.filter((edge) => edge.action !== "Done")
-  const left = new Set(edges)
-  const covered = (from: string, step: { readonly action: string; readonly to: string }) => {
-    for (const edge of left)
-      if (edge.from === from && edge.action === step.action && edge.to === step.to) left.delete(edge)
+  type Edge = Graph["edges"][number]
+  const leaving = new Map<string, Edge[]>()
+  for (const edge of graph.edges)
+    if (edge.action !== "Done") leaving.set(edge.from, [...(leaving.get(edge.from) ?? []), edge])
+  const from = (id: string) => leaving.get(id) ?? []
+  const left = new Set([...leaving.values()].flat())
+  const covered = (at: string, step: { readonly action: string; readonly to: string }) => {
+    for (const edge of from(at)) if (edge.action === step.action && edge.to === step.to) left.delete(edge)
+  }
+  const toNearest = (start: string): readonly Edge[] => {
+    const seen = new Map<string, readonly Edge[]>([[start, []]])
+    for (const [at, path] of seen) {
+      const next = from(at).find((edge) => left.has(edge))
+      if (next !== undefined) return [...path, next]
+      if (path.length < detour) for (const edge of from(at)) if (!seen.has(edge.to)) seen.set(edge.to, [...path, edge])
+    }
+    return []
   }
   const found: Path[] = []
-  for (const first of edges) {
-    if (!left.has(first)) continue
+  for (const first of left) {
     const path = paths.get(first.from)
     if (path === undefined) throw new Error(`no path to ${first.from}`)
-    const steps = [...path.steps, { action: first.action, to: first.to }]
+    const steps: { action: string; to: string }[] = []
     let at = path.root
-    for (const step of steps) {
+    const take = (step: { readonly action: string; readonly to: string }) => {
       covered(at, step)
+      steps.push({ action: step.action, to: step.to })
       at = step.to
     }
-    for (let next = edges.find((edge) => left.has(edge) && edge.from === at); next !== undefined;) {
-      left.delete(next)
-      steps.push({ action: next.action, to: next.to })
-      at = next.to
-      next = edges.find((edge) => left.has(edge) && edge.from === at)
-    }
+    for (const step of [...path.steps, first]) take(step)
+    for (let next = toNearest(at); next.length > 0; next = toNearest(at)) for (const edge of next) take(edge)
     found.push({ root: path.root, steps })
   }
   return found

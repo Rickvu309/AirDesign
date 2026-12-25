@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { type CharacterSpec, drawCharacter, figureOf } from "./character.js"
 import { characterLayers } from "./layers.js"
-import { type PoseName, poseNames, poses, thingOf } from "./poses.js"
+import { type PoseName, poses, thingOf } from "./poses.js"
 import { sheetBase } from "./testing/sheet.js"
 import { thingNames } from "./things.js"
 
@@ -20,27 +20,6 @@ const heads = (pieces: ReturnType<typeof figureOf>["pieces"]) =>
   pieces.flatMap(({ strokes }) => strokes).filter(({ name }) => name === "Head").length
 
 describe("poses that act with things and each other", () => {
-  it("names the beats manga pages are made of", () => {
-    for (const name of [
-      "ride",
-      "push",
-      "sitOn",
-      "carry",
-      "shoulderBag",
-      "piggyback",
-      "bowDeep",
-      "bowFolded",
-      "confess",
-      "confessLetter",
-      "hug",
-      "holdHands",
-      "kneel",
-      "reachOut",
-      "fallOff",
-    ])
-      expect(poseNames).toContain(name)
-  })
-
   it("puts the rider's hands on the bars, feet on the pedals and seat on the saddle at every turn", () => {
     for (const vehicle of ["bicycle", "scooter", "motorbike"] as const)
       for (const turn of turns) {

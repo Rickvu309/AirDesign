@@ -71,20 +71,24 @@ function extendAligned(value: unknown, previous: number, count: number): unknown
   return value
 }
 
-function most<T>(low: number, high: number, candidate: (count: number) => T | undefined) {
+function most<T>(low: number, high: number, candidate: (count: number) => T | undefined, near = 0) {
   let best: T | undefined
-  while (low <= high) {
-    const middle = low + Math.floor((high - low) / 2)
-    const next = candidate(middle)
-    if (next === undefined) high = middle - 1
+  let fits = low - 1
+  let past = high + 1
+  while (past - fits > 1 + fits * near) {
+    const doubled = best === undefined ? low : fits * 2
+    const at = past > high ? Math.min(high, doubled) : fits + Math.floor((past - fits) / 2)
+    const next = candidate(at)
+    if (next === undefined) past = at
     else {
       best = next
-      low = middle + 1
+      fits = at
     }
   }
   return best
 }
 
+const nearEnough = 1 / 4
 const days = 366
 const year = (label: string) => [label, Array.from({ length: days }, (_, index) => index % 64)]
 const startProps = (entry: Entry): Props => ({
@@ -161,11 +165,16 @@ function expandedText(props: Props, admit: (props: Props) => Props | undefined) 
   for (const [field, value] of Object.entries(props)) {
     const text = textFields.test(field)
     if (sameValue(padded(value, 2, text), value)) continue
-    const admitted = most(2, limits.valueBytes, (added) => {
-      const longer = padded(value, added, text)
-      const candidate = { ...next, [field]: longer }
-      return bytesOf(JSON.stringify(candidate)) >= limits.row ? undefined : admit(candidate)
-    })
+    const admitted = most(
+      2,
+      limits.valueBytes,
+      (added) => {
+        const longer = padded(value, added, text)
+        const candidate = { ...next, [field]: longer }
+        return bytesOf(JSON.stringify(candidate)) >= limits.row ? undefined : admit(candidate)
+      },
+      nearEnough,
+    )
     next = admitted ?? next
   }
   return next
@@ -195,6 +204,6 @@ export function blockUndoInputs(entry: Entry): readonly Request[] {
   const broad = tableColumns(seed, admit)
   const tall = expand(entry, seed, admit)
   const counted = broad === seed ? tall : expand(entry, broad, admit)
-  const candidates = new Set([tall, counted, expandedText(counted, admit)])
+  const candidates = new Set([...(tall === counted ? [] : [tall]), expandedText(counted, admit)])
   return [...candidates].map((props) => ({ props, box }))
 }

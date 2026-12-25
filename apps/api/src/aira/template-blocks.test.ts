@@ -1,9 +1,12 @@
-import { budgeted, printsOf } from "@airdesign/agent"
+import { budgeted, printsAwayNow, printsOf } from "@airdesign/agent"
 import * as doom from "@airdesign/doom"
 import { block, newDeckTheme } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
 import { rebuildLimits, rebuildMs, rebuiltBlockSteps } from "./template-blocks.js"
+import { printPlainly } from "../platform/testing/plain-prints.js"
+
+printPlainly()
 
 const size = { w: 1920, h: 1080, product: "deck" as const }
 const room = { w: 1400, h: 640 }
@@ -154,8 +157,16 @@ describe("rebuilding blocks for a template", () => {
     "rebuilds a studio figure whose print is no longer kept without a step holding the thread 2 s",
     { timeout: 300_000 },
     async () => {
-      const tree = block("figure", eye(155), { theme: newDeckTheme, size, room })
-      for (const turn of [1, 2, 3, 4]) block("figure", eye(155 + turn), { theme: newDeckTheme, size, room })
+      const kept = printsOf("drawing")
+      const drawn = async (azimuth: number): Promise<doom.TreeNode> => {
+        const made = printsAwayNow(() => block("figure", eye(azimuth), { theme: newDeckTheme, size, room }), kept)
+        if ("value" in made) return made.value
+        if ("error" in made) throw made.error
+        await made.warm
+        return drawn(azimuth)
+      }
+      const tree = await drawn(155)
+      for (const turn of [1, 2, 3, 4]) await drawn(155 + turn)
       const saved = doom.doomFromTree({ theme: newDeckTheme, size, slides: [{ children: [tree] }] }).doom
       const steps = rebuiltBlockSteps(saved, half, printsOf("template"))
       let longest = 0

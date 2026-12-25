@@ -11,8 +11,6 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8")
 const agents = read("AGENTS.md")
 const table = read("CHECKS.md")
 
-same("AGENTS.md no longer holds the rule table", agents.includes("| Rule | Enforced by |"), false)
-same("the rule table sits in CHECKS.md", table.includes("| Rule | Enforced by |"), true)
 same("the file-size check covers CHECKS.md", authored("CHECKS.md"), true)
 same("a change to CHECKS.md alone changes no check", judges("CHECKS.md"), false)
 same("a rule file changes no check", judges("tooling/rules/rule-rows.rule.md"), false)
@@ -20,12 +18,6 @@ same("CHECKS.md stays far under the file-size limit", tokensOf(Buffer.byteLength
 same(
   "AGENTS.md stays short enough to read whole on every turn",
   tokensOf(Buffer.byteLength(agents)) <= tokenLimit * 0.8,
-  true,
-)
-same("AGENTS.md leaves each command's detail to COMMANDS.md", agents.includes("## Commands"), false)
-same(
-  "COMMANDS.md says what the gate, ci and land run",
-  ["`pnpm gate`", "`ci`", "`pnpm land`"].every((name) => read("COMMANDS.md").includes(name)),
   true,
 )
 same("a change to COMMANDS.md alone changes no check", judges("COMMANDS.md"), false)

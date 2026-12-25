@@ -120,7 +120,8 @@ describe("the server paints a slide when no tab can", () => {
   }, 60_000)
 
   it("stops a slide that paints past its deadline, then paints the next slide", async () => {
-    const pictures = painter({ ms: pictureLimits.ms })
+    const ms = 2_000
+    const pictures = painter({ ms })
     const words = "Revenue grew in every region we serve this quarter ".repeat(78)
     const slow = deckOf(
       Array.from({ length: 1_400 }, (_, at) => ({
@@ -138,23 +139,23 @@ describe("the server paints a slide when no tab can", () => {
       pictures.paint(request("deck:next", plain.fold, plain.slide, sources())),
     ])
     expect(stopped).toMatchObject({ failure: "refused" })
-    expect((stopped as { note: string }).note).toContain("(painting took over 5 s)")
-    expect(performance.now() - started).toBeLessThan(pictureLimits.ms + 4_000)
+    expect((stopped as { note: string }).note).toContain("(painting took over 2 s)")
+    expect(performance.now() - started).toBeLessThan(ms + 4_000)
     expect((await pixels(next)).format).toBe("jpeg")
   }, 20_000)
 
   it("stops a slide whose painter grows past its memory, and a painter that runs out of heap", async () => {
-    const pictures = painter({ ms: 120_000 })
+    const pictures = painter({ memoryMb: 400, ms: 120_000 })
     const huge = await sharp({
       create: { width: 6_000, height: 6_000, channels: 3, background: { r: 51, g: 102, b: 153 } },
     })
       .png()
       .toBuffer()
-    const names = Array.from({ length: 12 }, (_, at) => String(at).padStart(64, "a"))
+    const names = Array.from({ length: 4 }, (_, at) => String(at).padStart(64, "a"))
     const bomb = deckOf(
       names.map((asset, at) => ({
         type: "shape",
-        props: { box: box(at * 150, 0, 150, 1080), fills: [{ kind: "image", asset, fit: "fill" }] },
+        props: { box: box(at * 450, 0, 450, 1080), fills: [{ kind: "image", asset, fit: "fill" }] },
       })),
     )
     const grown = await pictures.paint(
@@ -166,7 +167,7 @@ describe("the server paints a slide when no tab can", () => {
       ),
     )
     expect(grown).toMatchObject({ failure: "refused" })
-    expect((grown as { note: string }).note).toContain("(painting needed over 1,024 MB)")
+    expect((grown as { note: string }).note).toContain("(painting needed over 400 MB)")
     const plain = deckOf([titled("Heap")])
     const starved = await painter({ heapMb: 4 }).paint(request("deck:heap", plain.fold, plain.slide, sources()))
     expect(starved).toMatchObject({ failure: "refused" })
@@ -426,12 +427,12 @@ describe("the server paints a slide when no tab can", () => {
       })),
     )
     const resident: number[] = []
-    for (let round = 0; round < 10; round += 1) {
+    for (let round = 0; round < 5; round += 1) {
       const shot = await pictures.paint(request(`deck:g${String(round)}`, gradients.fold, gradients.slide, sources()))
       expect((shot as { note: string }).note).toContain("(painting took over 1 s)")
       resident.push(process.memoryUsage.rss())
     }
-    expect(resident.at(-1)! - resident[0]!).toBeLessThan(60_000_000)
+    expect(resident.at(-1)! - resident[0]!).toBeLessThan(27_000_000)
     await Promise.all(painters.map((each) => each.close()))
     await expect.poll(() => childrenOf(process.pid)).toEqual([])
   }, 60_000)

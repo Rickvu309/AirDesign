@@ -1,17 +1,11 @@
 import * as doom from "@airdesign/doom"
 import type { LayoutFace } from "@airdesign/fonts"
-import { block, type Style } from "@airdesign/taste"
+import { block } from "@airdesign/taste"
 import { fontShelf, shelfFolder } from "../../../../../tooling/pdf/font-shelf.mjs"
 import { loadMeasure } from "../bake-measure.js"
 import { FontSource } from "../font-source.js"
 
 const ownCode = { doom, block, loadMeasure, FontSource }
-
-export const looksOf = (styles: readonly Style[]) =>
-  styles.flatMap(({ id, theme, variants }) => [
-    { style: id, theme },
-    ...variants.map(({ name, theme }) => ({ style: `${id}/${name}`, theme })),
-  ])
 
 export type ResolvedText = {
   readonly id: doom.NodeId

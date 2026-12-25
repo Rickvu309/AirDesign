@@ -47,7 +47,6 @@ it("keeps the minute's line and the other events when a send throws, rejects or 
   const tally = truthTally("folder")
   const printed = { invariant: "numbers-follow-data", kind: "printed", block: "bar" }
   const moved = { invariant: "redraw-keeps-hand", kind: "changed", block: "bar" }
-  const picture = { invariant: "picture-named", kind: "folder", block: "none" }
   tally.broken([printed, moved])
   tally.misnamed()
   const sent: unknown[] = []
@@ -72,7 +71,6 @@ it("keeps the minute's line and the other events when a send throws, rejects or 
     { ...printed, kind: "fault", count: 1 },
     { ...moved, kind: "fault", count: 1 },
   ])
-  expect(picture.kind).toBe("folder")
 })
 
 it("runs a check once, counts one fault when it throws or rejects, and lets one that never answers go", async () => {

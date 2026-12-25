@@ -60,11 +60,6 @@ describe("the case card", () => {
         expect(drawn({ cases: [story] }, { theme, size: format.size, w: 560 }).problems).toEqual([])
       })
 
-  it("needs a wider box for two cases than for one", () => {
-    expect(definition.minimum.w).toBe(1160)
-    expect(drawn({ cases: [story] }, { w: 560 }).problems).toEqual([])
-  })
-
   it("reads client, work, then the result, with the figure as the largest text in each case", () => {
     const { layers } = drawn({})
     for (const key of [

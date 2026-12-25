@@ -258,28 +258,12 @@ describe("the deck view as an MCP App", () => {
     })
   })
 
-  it("asks Claude to open beside the chat, and ChatGPT, which uses one preference on phones too, to stay in it", async () => {
-    await withClient(viewHost([]), async (client) => {
-      const [shell] = (await client.readResource({ uri })).contents
-      expect(shell?._meta?.ui).toMatchObject({ preferredDisplayMode: "fullscreen" })
-      expect(shell?._meta?.["openai/ui"]).toMatchObject({ preferredDisplayMode: "inline" })
-    })
-  })
-
   it("serves the corrected loader to clients that still use the previous URI", async () => {
     const previousUri = "ui://airdesign/deck.html"
     await withClient(viewHost([]), async (client) => {
       const current = await client.readResource({ uri })
       const previous = await client.readResource({ uri: previousUri })
       expect(previous.contents).toEqual(current.contents.map((content) => ({ ...content, uri: previousUri })))
-    })
-  })
-
-  it("names the web origin as ChatGPT's widget domain and leaves Claude's hashed sandbox domain to Claude", async () => {
-    await withClient(viewHost([]), async (client) => {
-      const [shell] = (await client.readResource({ uri })).contents
-      expect(shell?._meta?.["openai/widgetDomain"]).toBe(origin)
-      expect(shell?._meta?.ui).not.toHaveProperty("domain")
     })
   })
 

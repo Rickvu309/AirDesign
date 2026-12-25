@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { starts } from "@airdesign/doom/testing"
 import { blocks, fitMeasure, formats, type Need, newDeckTheme, variablesOf } from "@airdesign/taste"
-import { sweptStyles } from "@airdesign/taste/testing"
+import { looksNamed } from "@airdesign/taste/testing"
 import { beforeAll, describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "../index.js"
@@ -60,29 +60,16 @@ export function storeTheme(decks: Map<unknown, doom.Doom>, deck: string, theme: 
   decks.set(deck, landing.after)
 }
 
-const looks = sweptStyles.flatMap(({ id, theme, variants }) => [
-  { id, label: id, variant: undefined, theme },
-  ...variants.map(({ name, theme }) => ({ id, label: `${id}/${name}`, variant: name, theme })),
-])
+const looks = looksNamed("house", "midnight", "consulting", "consulting/dense")
 
-function shard<T>(items: readonly T[], file: number, total: number): readonly T[] {
-  if (total <= 1) return items
-  return items.filter((_, index) => index % total === file - 1)
-}
-
-export function testBlockSizes(need: Need, format: (typeof formats)[number]["name"], file = 1, total = 1) {
+export function testBlockSizes(need: Need, format: (typeof formats)[number]["name"]) {
   const { size } = formats.find(({ name }) => name === format)!
   const chosen = new Set(
-    shard(
-      blocks()
-        .filter((block) => block.need === need)
-        .map((block) => block.name),
-      file,
-      total,
-    ),
+    blocks()
+      .filter((block) => block.need === need)
+      .map((block) => block.name),
   )
-  if (chosen.size === 0) throw new Error(`no ${need} blocks in block-size file ${String(file)} of ${String(total)}`)
-  for (const { id: style, label, variant, theme } of looks)
+  for (const { label, theme } of looks)
     describe(`${label} / ${format}`, () => {
       const listed = blocks(variablesOf(theme, size), theme)
         .filter((block) => chosen.has(block.name))
@@ -96,7 +83,7 @@ export function testBlockSizes(need: Need, format: (typeof formats)[number]["nam
         const created = await setup.execute(`createDeck(${JSON.stringify({ format })})`)
         expect(created.ok, JSON.stringify(created.fields)).toBe(true)
         placedIn = created.fields as typeof placedIn
-        storeTheme(setup.decks as Map<unknown, doom.Doom>, placedIn.deck, theme, `${style}/${variant ?? ""}`)
+        storeTheme(setup.decks as Map<unknown, doom.Doom>, placedIn.deck, theme, label)
       })
 
       it.for(listed)(

@@ -1,9 +1,5 @@
 import { expect, it } from "vitest"
-import { panelOrder, panelSections } from "./panel-order"
-
-it("puts alignment first for a text box", () => {
-  expect(panelOrder.text[0]).toBe("alignment")
-})
+import { panelSections } from "./panel-order"
 
 it("orders each kind's sections", () => {
   expect(panelSections("text")).toEqual(["alignment", "appearance", "text", "link", "textFill"])

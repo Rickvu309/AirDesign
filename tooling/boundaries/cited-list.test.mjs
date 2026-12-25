@@ -66,24 +66,6 @@ same(
   [],
 )
 
-const listed = [
-  "tooling/shared/failed-tests.test.mjs",
-  "tooling/land-follow/land-report.test.mjs",
-  "tooling/boundaries/doom-never-knows.test.mjs",
-  "tooling/check/git-source-checks.test.mjs",
-  "tooling/land-recheck/premerge-recheck.test.mjs",
-  "tooling/land-recheck/verdict-guard.test.mjs",
-  "tooling/red-main/red-main-drill.mjs",
-  "tooling/gate/gate-block-scope.mjs",
-  "tooling/check/check-steps.mjs",
-  "tooling/specs/spec-halves.test.mjs",
-]
-same(
-  "every file this test names is tracked, so a move updates it here",
-  listed.filter((file) => !files.includes(file)),
-  [],
-)
-
 for (const fixtures of [
   "tooling/shared/failed-tests.test.mjs",
   "tooling/land-follow/land-report.test.mjs",

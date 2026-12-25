@@ -1,15 +1,11 @@
 import { pathSegments } from "@airdesign/doom"
 import { createHash } from "node:crypto"
-import { mkdirSync, writeFileSync } from "node:fs"
-import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 import { characterCast } from "./cast.js"
-import { type BuildName, type CharacterSpec, buildNames, drawCharacter } from "./character.js"
+import { buildNames, drawCharacter } from "./character.js"
 import { type FaceName, castFaces, faceNames } from "./face.js"
-import { type HairStyle } from "./hair.js"
 import { drawHead } from "./head.js"
 import type { Stroke } from "./ink.js"
-import { colour, frame, page } from "./testing/sheet-art.js"
 
 const plainHead = {
   eyes: "round" as const,
@@ -112,7 +108,7 @@ describe("a face of one's own", () => {
   it("keeps the chin above the collar", () => {
     for (const face of castFaces)
       for (const turn of [-90, -45, 0, 45, 90]) {
-        const strokes = drawn({ face, expression: "neutral", turn, shot: "waist", hair: false })
+        const strokes = hairlessWaist(face, turn)
         const chin = Math.max(...turnsOf(strokes.find((stroke) => stroke.name === "Head")!.d).map((point) => point.y))
         const collar = Math.min(
           ...pathSegments(strokes.find((stroke) => stroke.name === "Neckline")!.d, true).flatMap((segment) =>
@@ -122,91 +118,6 @@ describe("a face of one's own", () => {
         expect(chin, `${face} ${String(turn)}`).toBeLessThan(collar)
       }
   }, 60_000)
-
-  it("writes the face sheets", async () => {
-    const out = process.env.MANGA_SHEET
-    if (out === undefined) return
-    mkdirSync(out, { recursive: true })
-    const cell = { w: 200, h: 230 }
-    const rows = [
-      ["neutral", 0],
-      ["neutral", 45],
-      ["neutral", 90],
-      ["angry", 0],
-      ["angry", 45],
-      ["angry", 90],
-    ] as const
-    const faces = castFaces
-    const cells = rows.flatMap(([expression, turn], row) =>
-      faces.map((face, column) => ({
-        x: column * cell.w,
-        y: row * cell.h,
-        ...cell,
-        label: row === 0 ? face : "",
-        row: column === 0 ? `${expression} ${String(turn)}` : "",
-        strokes: drawn({ face, expression, turn, shot: "face", hair: false }),
-      })),
-    )
-    writeFileSync(join(out, "faces.png"), await png(sheet(cells, "Eight faces, hair hidden")))
-    const pair = [
-      { face: "soft" as const, turn: 40, x: 0, name: "hero soft" },
-      { face: "sharp" as const, turn: -40, x: 360, name: "rival sharp" },
-    ].map((each) => ({
-      x: each.x,
-      y: 0,
-      w: 360,
-      h: 460,
-      label: each.name,
-      row: "",
-      strokes: drawn({ face: each.face, expression: "determined", turn: each.turn, shot: "bust", hair: false }),
-    }))
-    writeFileSync(join(out, "bust.png"), await png(sheet(pair, "Hero and rival, hair hidden")))
-    const line = (["young", "sharp", "bold", "long"] as const).map((face, column) => ({
-      x: column * 280,
-      y: 0,
-      w: 280,
-      h: 520,
-      label: face,
-      row: "",
-      strokes: drawn({ face, expression: "neutral", turn: 0, shot: "waist", hair: false }),
-    }))
-    writeFileSync(join(out, "lineup.png"), await png(sheet(line, "Four at the waist, hair hidden")))
-    const built = buildNames.flatMap((build, row) =>
-      faces.map((face, column) => ({
-        x: column * 160,
-        y: row * 200,
-        w: 160,
-        h: 200,
-        label: row === 0 ? face : "",
-        row: column === 0 ? build : "",
-        strokes: drawn({ face, expression: "neutral", turn: 0, shot: "face", hair: false, build }),
-      })),
-    )
-    writeFileSync(join(out, "builds.png"), await png(sheet(built, "Faces on every build")))
-    const hairs = ["bob", "short", "undercut", "braid", "bun", "ponytail", "messyMedium", "twinTails"] as const
-    const worn = [0, 45].flatMap((turn, row) =>
-      faces.map((face, column) => ({
-        x: column * cell.w,
-        y: row * cell.h,
-        ...cell,
-        label: face,
-        row: `${hairs[column]} ${String(turn)}`,
-        strokes: drawn({ face, expression: "neutral", turn, shot: "face", hair: true, hairStyle: hairs[column]! }),
-      })),
-    )
-    writeFileSync(join(out, "hair.png"), await png(sheet(worn, "Eight faces, hair on")))
-    const quarter = [30, 40, 50].flatMap((turn, row) =>
-      faces.map((face, column) => ({
-        x: column * cell.w,
-        y: row * cell.h,
-        ...cell,
-        label: row === 0 ? face : "",
-        row: column === 0 ? `turn ${String(turn)}` : "",
-        strokes: drawn({ face, expression: "neutral", turn, shot: "face", hair: false }),
-      })),
-    )
-    writeFileSync(join(out, "quarter.png"), await png(sheet(quarter, "Turns 30, 40 and 50, hair hidden")))
-  }, 120_000)
 })
 
 function turnsOf(d: string): { x: number; y: number; angle: number }[] {
@@ -235,71 +146,17 @@ function turnsOf(d: string): { x: number; y: number; angle: number }[] {
   })
 }
 
-function drawn({
-  face,
-  expression,
-  turn,
-  shot,
-  hair,
-  build = "teen",
-  hairStyle = "bob",
-}: {
-  readonly face: FaceName
-  readonly expression: CharacterSpec["expression"]
-  readonly turn: number
-  readonly shot: CharacterSpec["shot"]
-  readonly hair: boolean
-  readonly build?: BuildName
-  readonly hairStyle?: HairStyle
-}): readonly Stroke[] {
+function hairlessWaist(face: FaceName, turn: number): readonly Stroke[] {
   return drawCharacter(
     {
-      look: { build, hair: hairStyle, eyes: "round", outfit: "casual", hairInk: "black", face },
+      look: { build: "teen", hair: "bob", eyes: "round", outfit: "casual", hairInk: "black", face },
       pose: { name: "stand", joints: {} },
       view: { turn, tilt: 0, lean: 0 },
-      shot,
-      expression,
+      shot: "waist",
+      expression: "neutral",
       gaze: [0, 0],
       marks: [],
     },
-    { w: shot === "face" ? 180 : 320, h: shot === "face" ? 210 : shot === "bust" ? 420 : 480 },
-  ).filter((stroke) => hair || !stroke.name.startsWith("Hair"))
-}
-
-function sheet(
-  cells: readonly {
-    readonly x: number
-    readonly y: number
-    readonly w: number
-    readonly h: number
-    readonly label: string
-    readonly row: string
-    readonly strokes: readonly Stroke[]
-  }[],
-  title: string,
-): string {
-  const w = Math.max(...cells.map((c) => c.x + c.w))
-  const h = Math.max(...cells.map((c) => c.y + c.h)) + 28
-  const body = cells
-    .map((c) => {
-      const y = c.y + 28
-      return `<g><rect x="${String(c.x)}" y="${String(y)}" width="${String(c.w)}" height="${String(c.h)}" fill="${page}" stroke="${frame}"/><g transform="translate(${String(c.x + 8)} ${String(y + 22)})">${c.strokes
-        .map(
-          (s) =>
-            `<path d="${s.d}" fill="${s.fill === undefined ? "none" : colour[s.fill]}" stroke="${s.stroke === undefined ? "none" : colour[s.stroke]}" stroke-width="${String(s.width ?? 0)}" stroke-linejoin="round" stroke-linecap="round"/>`,
-        )
-        .join(
-          "",
-        )}</g><text x="${String(c.x + 8)}" y="${String(y + 16)}" font-size="13" font-family="sans-serif" fill="${colour.ink}">${c.label}</text><text x="${String(c.x + 4)}" y="${String(y + c.h - 8)}" font-size="11" font-family="sans-serif" fill="${colour.shade}">${c.row}</text></g>`
-    })
-    .join("")
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${String(w)}" height="${String(h)}" viewBox="0 0 ${String(w)} ${String(h)}"><rect width="100%" height="100%" fill="${page}"/><text x="8" y="18" font-size="14" font-family="sans-serif" fill="${colour.ink}">${title}</text>${body}</svg>`
-}
-
-async function png(svg: string): Promise<Buffer> {
-  const { createCanvas, loadImage } = await import("@napi-rs/canvas")
-  const image = await loadImage(Buffer.from(svg))
-  const canvas = createCanvas(image.width, image.height)
-  canvas.getContext("2d").drawImage(image, 0, 0)
-  return canvas.toBuffer("image/png")
+    { w: 320, h: 480 },
+  ).filter((stroke) => !stroke.name.startsWith("Hair"))
 }

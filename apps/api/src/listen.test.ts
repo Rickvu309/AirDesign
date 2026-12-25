@@ -6,7 +6,7 @@ import { request } from "node:http"
 import { connect, createServer } from "node:net"
 import os from "node:os"
 import path from "node:path"
-import { afterEach, beforeAll, describe, expect, it } from "vitest"
+import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest"
 
 import { airaRoutes, signInRoutes } from "@airdesign/catalog"
 
@@ -74,6 +74,135 @@ function holdWatch(port: number): Promise<void> {
   })
 }
 
+describe("one started server", () => {
+  const token = randomBytes(16).toString("hex")
+
+  beforeAll(async () => {
+    const info = await postgresInfo()
+    const pool = openPool(info.session, "start-hosts")
+    const email = `hosts${randomBytes(4).toString("hex")}@example.com`
+    try {
+      await pool.query("insert into session.account (email) values ($1)", [email])
+      await pool.query("insert into session.access (token, email, issued) values ($1, $2, now())", [
+        createHash("sha256").update(token).digest("hex"),
+        email,
+      ])
+    } finally {
+      await pool.end()
+    }
+  })
+
+  const statusFor = async (port: number, host: string): Promise<number> =>
+    new Promise((resolve, reject) => {
+      const payload = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" })
+      const req = request(
+        {
+          hostname: "127.0.0.1",
+          port,
+          path: "/mcp",
+          method: "POST",
+          headers: {
+            host,
+            cookie: `airdesign.session=${token}`,
+            "content-type": "application/json",
+            accept: "application/json, text/event-stream",
+            "content-length": String(Buffer.byteLength(payload)),
+          },
+        },
+        (res) => {
+          res.resume()
+          res.on("end", () => resolve(res.statusCode ?? 0))
+        },
+      )
+      req.on("error", reject)
+      req.end(payload)
+    })
+
+  function started(values: Readonly<Record<string, string | undefined>>) {
+    const held: { child?: ChildProcess; port: number; requested: number } = { port: 0, requested: 0 }
+    beforeAll(async () => {
+      const info = await postgresInfo()
+      held.child = spawnEntry(
+        childEnv({
+          SESSION_DATABASE_URL: info.session,
+          DECK_DATABASE_URL: info.deck,
+          LISTEN_DATABASE_URL: info.listen,
+          ...values,
+        }),
+        [`--import=data:text/javascript,${encodeURIComponent(resendStub)}`],
+      )
+      Object.assign(held, await reportedPort(held.child))
+      await untilHealth(held.port, held.child)
+    }, 20_000)
+    afterAll(() => {
+      held.child?.kill("SIGKILL")
+    })
+    return held
+  }
+
+  describe("with an empty cookie domain and no API_HOSTS", () => {
+    const server = started({ PORT: "8123", COOKIE_DOMAIN: "", API_HOSTS: undefined })
+
+    it("asks to listen on the port in PORT", () => {
+      expect(server.requested).toBe(8123)
+    })
+
+    it("answers health", async () => {
+      const health = await ask(`http://127.0.0.1:${String(server.port)}`, "GET", "/health")
+      expect(health.status).toBe(200)
+      expect(health.json).toEqual({ ok: true })
+    })
+
+    it("holds the port it reports, so no other server can take it", async () => {
+      const taker = createServer()
+      const taken = await new Promise<string>((resolve) => {
+        taker.once("error", (error: NodeJS.ErrnoException) => resolve(error.code ?? "none"))
+        taker.listen(server.port, "127.0.0.1", () => resolve("bound"))
+      })
+      taker.close()
+      expect(taken).toBe("EADDRINUSE")
+    })
+
+    it("sends the sign-in mail through resend", async () => {
+      const email = `person${randomBytes(4).toString("hex")}@example.com`
+      const response = await ask(`http://127.0.0.1:${String(server.port)}`, "POST", "/sign-in/email", { email })
+      expect(response.status).toBe(202)
+      expect(response.json).toEqual({ ok: true })
+    })
+
+    it("serves mcp on localhost", async () => {
+      expect(await statusFor(server.port, "localhost")).toBe(200)
+      expect(await statusFor(server.port, "mcp.airdesign.app")).toBe(403)
+    })
+
+    it("exits on SIGINT", async () => {
+      const done = stopped(server.child!)
+      server.child!.kill("SIGINT")
+      expect((await done).code).toBe(0)
+    }, 20_000)
+  })
+
+  describe("with API_HOSTS", () => {
+    const server = started({ API_HOSTS: " MCP.AirDesign.App, ,api.airdesign.app, " })
+
+    it("serves mcp only on the named hosts", async () => {
+      expect(await statusFor(server.port, "mcp.airdesign.app")).toBe(200)
+      expect(await statusFor(server.port, "MCP.AIRDESIGN.APP")).toBe(200)
+      expect(await statusFor(server.port, "api.airdesign.app")).toBe(200)
+      expect(await statusFor(server.port, "localhost")).toBe(403)
+    }, 20_000)
+
+    it("exits on SIGTERM while a request is half sent", async () => {
+      await holdWatch(server.port)
+      const since = Date.now()
+      const done = stopped(server.child!)
+      server.child!.kill("SIGTERM")
+      expect((await done).code).toBe(0)
+      expect(Date.now() - since).toBeLessThan(5000)
+    }, 20_000)
+  })
+})
+
 describe("start entry", () => {
   let child: ChildProcess | undefined
 
@@ -84,136 +213,6 @@ describe("start entry", () => {
     const exited = once(started, "exit")
     started.kill()
     await exited
-  })
-
-  it("starts on a port and answers a sign-in request", async () => {
-    const info = await postgresInfo()
-    const preload = path.join(os.tmpdir(), "airdesign-resend-listen.mjs")
-    await mkdir(path.dirname(preload), { recursive: true })
-    await writeFile(preload, ['globalThis.fetch = async () => new Response("{}", { status: 200 })', ""].join("\n"))
-    const email = `person${randomBytes(4).toString("hex")}@example.com`
-    child = spawnEntry(
-      childEnv({
-        SESSION_DATABASE_URL: info.session,
-        DECK_DATABASE_URL: info.deck,
-        LISTEN_DATABASE_URL: info.listen,
-        RESEND_API_KEY: "test-key",
-        RESEND_FROM: "sign-in@localhost",
-      }),
-      ["--import", preload],
-    )
-    const { port } = await reportedPort(child)
-    await untilHealth(port, child)
-    const response = await ask(`http://127.0.0.1:${String(port)}`, "POST", "/sign-in/email", { email })
-    expect(response.status).toBe(202)
-    expect(response.json).toEqual({ ok: true })
-  }, 20_000)
-
-  it("asks to listen on the port in PORT", async () => {
-    const info = await postgresInfo()
-    child = spawnEntry(
-      childEnv({
-        PORT: "8123",
-        SESSION_DATABASE_URL: info.session,
-        DECK_DATABASE_URL: info.deck,
-        LISTEN_DATABASE_URL: info.listen,
-      }),
-    )
-    const { requested } = await reportedPort(child)
-    expect(requested).toBe(8123)
-  }, 20_000)
-
-  it("holds the port it reports, so no other server can take it", async () => {
-    const info = await postgresInfo()
-    child = spawnEntry(
-      childEnv({
-        SESSION_DATABASE_URL: info.session,
-        DECK_DATABASE_URL: info.deck,
-        LISTEN_DATABASE_URL: info.listen,
-      }),
-    )
-    const { port } = await reportedPort(child)
-    const taker = createServer()
-    const taken = await new Promise<string>((resolve) => {
-      taker.once("error", (error: NodeJS.ErrnoException) => resolve(error.code ?? "none"))
-      taker.listen(port, "127.0.0.1", () => resolve("bound"))
-    })
-    taker.close()
-    expect(taken).toBe("EADDRINUSE")
-  }, 20_000)
-
-  describe("API_HOSTS", () => {
-    const token = randomBytes(16).toString("hex")
-    beforeAll(async () => {
-      const info = await postgresInfo()
-      const pool = openPool(info.session, "start-hosts")
-      const email = `hosts${randomBytes(4).toString("hex")}@example.com`
-      try {
-        await pool.query("insert into session.account (email) values ($1)", [email])
-        await pool.query("insert into session.access (token, email, issued) values ($1, $2, now())", [
-          createHash("sha256").update(token).digest("hex"),
-          email,
-        ])
-      } finally {
-        await pool.end()
-      }
-    })
-
-    const statusFor = async (port: number, host: string): Promise<number> =>
-      new Promise((resolve, reject) => {
-        const payload = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" })
-        const req = request(
-          {
-            hostname: "127.0.0.1",
-            port,
-            path: "/mcp",
-            method: "POST",
-            headers: {
-              host,
-              cookie: `airdesign.session=${token}`,
-              "content-type": "application/json",
-              accept: "application/json, text/event-stream",
-              "content-length": String(Buffer.byteLength(payload)),
-            },
-          },
-          (res) => {
-            res.resume()
-            res.on("end", () => resolve(res.statusCode ?? 0))
-          },
-        )
-        req.on("error", reject)
-        req.end(payload)
-      })
-    const started = async (hosts: string | undefined): Promise<number> => {
-      const info = await postgresInfo()
-      child = spawnEntry(
-        childEnv({
-          SESSION_DATABASE_URL: info.session,
-          DECK_DATABASE_URL: info.deck,
-          LISTEN_DATABASE_URL: info.listen,
-          RESEND_API_KEY: "test-key",
-          RESEND_FROM: "sign-in@localhost",
-          API_HOSTS: hosts,
-        }),
-      )
-      const { port } = await reportedPort(child)
-      await untilHealth(port, child)
-      return port
-    }
-
-    it("serves mcp only on the named hosts", async () => {
-      const port = await started(" MCP.AirDesign.App, ,api.airdesign.app, ")
-      expect(await statusFor(port, "mcp.airdesign.app")).toBe(200)
-      expect(await statusFor(port, "MCP.AIRDESIGN.APP")).toBe(200)
-      expect(await statusFor(port, "api.airdesign.app")).toBe(200)
-      expect(await statusFor(port, "localhost")).toBe(403)
-    }, 20_000)
-
-    it("serves mcp on localhost when the setting is absent", async () => {
-      const port = await started(undefined)
-      expect(await statusFor(port, "localhost")).toBe(200)
-      expect(await statusFor(port, "mcp.airdesign.app")).toBe(403)
-    }, 20_000)
   })
 
   it("answers health when the database cannot be reached", async () => {
@@ -272,62 +271,6 @@ describe("start entry", () => {
     expect(result.stderr).toBe("PORT is not a port: set it to a port number from 1 to 65535, such as 3000.\n")
   }, 20_000)
 
-  it("exits on SIGINT", async () => {
-    const info = await postgresInfo()
-    child = spawnEntry(
-      childEnv({
-        SESSION_DATABASE_URL: info.session,
-        DECK_DATABASE_URL: info.deck,
-        LISTEN_DATABASE_URL: info.listen,
-      }),
-    )
-    const { port } = await reportedPort(child)
-    await untilHealth(port, child)
-    const done = stopped(child)
-    child.kill("SIGINT")
-    const result = await done
-    child = undefined
-    expect(result.code).toBe(0)
-  }, 20_000)
-
-  it("exits on SIGTERM", async () => {
-    const info = await postgresInfo()
-    child = spawnEntry(
-      childEnv({
-        SESSION_DATABASE_URL: info.session,
-        DECK_DATABASE_URL: info.deck,
-        LISTEN_DATABASE_URL: info.listen,
-      }),
-    )
-    const { port } = await reportedPort(child)
-    await untilHealth(port, child)
-    await holdWatch(port)
-    const started = Date.now()
-    const done = stopped(child)
-    child.kill("SIGTERM")
-    const result = await done
-    child = undefined
-    expect(result.code).toBe(0)
-    expect(Date.now() - started).toBeLessThan(5000)
-  }, 20_000)
-
-  it("sends the sign-in mail through resend", async () => {
-    const info = await postgresInfo()
-    const email = `person${randomBytes(4).toString("hex")}@example.com`
-    child = spawnEntry(
-      childEnv({
-        SESSION_DATABASE_URL: info.session,
-        DECK_DATABASE_URL: info.deck,
-        LISTEN_DATABASE_URL: info.listen,
-      }),
-      [`--import=data:text/javascript,${encodeURIComponent(resendStub)}`],
-    )
-    const { port } = await reportedPort(child)
-    await untilHealth(port, child)
-    const response = await ask(`http://127.0.0.1:${String(port)}`, "POST", "/sign-in/email", { email })
-    expect(response.status).toBe(202)
-  }, 20_000)
-
   it("keeps every hosted limit when started with only what Railway sets, never the self-host defaults", async () => {
     const info = await postgresInfo()
     const ownServer = (settings as readonly Setting[]).filter((each) => each.ownServer !== undefined)
@@ -375,23 +318,6 @@ describe("start entry", () => {
       await rm(preload, { force: true })
       await rm(capture, { force: true })
     }
-  }, 20_000)
-
-  it("starts with an empty cookie domain", async () => {
-    const info = await postgresInfo()
-    child = spawnEntry(
-      childEnv({
-        SESSION_DATABASE_URL: info.session,
-        DECK_DATABASE_URL: info.deck,
-        LISTEN_DATABASE_URL: info.listen,
-        COOKIE_DOMAIN: "",
-      }),
-    )
-    const { port } = await reportedPort(child)
-    await untilHealth(port, child)
-    const health = await ask(`http://127.0.0.1:${String(port)}`, "GET", "/health")
-    expect(health.status).toBe(200)
-    expect(health.json).toEqual({ ok: true })
   }, 20_000)
 
   it("sets the cookie domain and link origin from the environment", async () => {

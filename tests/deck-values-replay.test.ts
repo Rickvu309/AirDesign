@@ -113,6 +113,7 @@ function compiled(fold: doom.Doom, intent: doom.Intent): readonly doom.Write[] {
 
 type Held = { readonly edit: doom.Edit; readonly before?: doom.Doom; readonly landed?: doom.Landed }
 type World = { server: doom.Doom; a?: Held; b?: Held; turn: number }
+type Reached = { readonly route: readonly Edge[]; readonly world: World }
 
 function act(world: World, action: string): World {
   const { server } = world
@@ -260,13 +261,13 @@ async function replayed(named: (topic: { name: string }) => boolean, opened: doo
       state.f1 === seen(landedOn(doom.emptyDoom, opened)).f1,
   )
   if (first === undefined) throw new Error("no start state")
-  const paths = new Map<string, Edge[]>([[first[0], []]])
+  const start: World = { server: must(doom.applyEdit(doom.emptyDoom, { ...opened, rev: doom.rev(1) })), turn: 0 }
+  const reached = new Map<string, Reached>([[first[0], { route: [], world: start }]])
   let checked = 0
-  for (const [from, path] of paths) {
+  for (const [from, held] of reached) {
     for (const edge of graph.edges.filter((each) => each.from === from)) {
-      const route = [...path, edge]
-      let world: World = { server: must(doom.applyEdit(doom.emptyDoom, { ...opened, rev: doom.rev(1) })), turn: 0 }
-      for (const each of route) world = act(world, each.action)
+      const route = [...held.route, edge]
+      const world = act(held.world, edge.action)
       const target = graph.states.get(edge.to)!
       const { bound, wanted: _wanted, ...got } = seen(world.server)
       const trail = `${route.map((each) => each.action).join(" ")} -> ${view.state(target)}`
@@ -279,11 +280,11 @@ async function replayed(named: (topic: { name: string }) => boolean, opened: doo
       const reread = doom.readFold(JSON.parse(JSON.stringify(doom.foldToJson(world.server))))
       expect(JSON.stringify(doom.foldToJson(reread!)), trail).toBe(JSON.stringify(doom.foldToJson(world.server)))
       checked += 1
-      if (!paths.has(edge.to)) paths.set(edge.to, route)
+      if (!reached.has(edge.to)) reached.set(edge.to, { route, world })
     }
   }
   expect(checked).toBe(graph.edges.length)
-  expect(paths.size).toBe(graph.states.size)
+  expect(reached.size).toBe(graph.states.size)
 }
 
 it("replays every edge of the deck values model through Doom and the tab's heal", async () => {

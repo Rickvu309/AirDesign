@@ -5,28 +5,38 @@ import { describe, expect, it } from "vitest"
 import { checkLayout, partNamesOf, type TemplateNode } from "./tree/index.js"
 import { isPart } from "./tree/testing.js"
 import { definitions } from "./catalog/block-list.js"
-import { blockDefinitions } from "./catalog/index.js"
-import { block, blockOf, blocks, formats, rebuildOf, style, styles, variablesOf } from "./index.js"
+import { blockDefinitions, drawnAt } from "./catalog/index.js"
+import { block, blockOf, blocks, formats, rebuildOf, style, styles, type Style, variablesOf } from "./index.js"
 import { partVariablesByName, blockVariablesByNeed } from "./variables/testing.js"
 import { type Kit, kitFor, parts } from "./parts/index.js"
 import { problemRules } from "./problem-rules.js"
 import { sampleOf } from "./testing/samples.js"
-import { baseVariables } from "./variables/index.js"
+import { sweptStyles } from "./testing/swept-styles.js"
+import { baseVariables, type Format } from "./variables/index.js"
 
 const wide = formats[0]!.size
 const standard = formats[1]!.size
 const blockCases = blocks()
 
+const placedIn = new Map<string, ReturnType<typeof block>>()
+
+function placed(name: string, { id, theme }: Style, format: Format) {
+  const key = `${name} ${id} ${format.name}`
+  const tree = placedIn.get(key) ?? block(name, {}, { theme, size: format.size })
+  placedIn.set(key, tree)
+  return tree
+}
+
 describe.each([...new Set(blockCases.map(({ need }) => need))])("%s blocks", (need) => {
   const listed = blockCases.filter((block) => block.need === need)
-  const { id, theme } = styles[0]!
-  const neutral = style("neutral")!.theme
+  const look = sweptStyles[0]!
+  const { id, theme } = look
 
   it.each(definitions.filter((definition) => definition.need === need))(
     "builds $name and its declared variants using only parts and layout frames, with unique sibling names",
     ({ name, props, variants }) => {
       const draw = (input: Readonly<Record<string, unknown>>) => block(name, input, { theme, size: wide })
-      expect(draw({})).toMatchObject({ type: "frame", props: { origin: { block: name } } })
+      expect(placed(name, look, formats[0]!)).toMatchObject({ type: "frame", props: { origin: { block: name } } })
       for (const variant of variants) {
         const selectors = Object.entries(props).filter(([, { options }]) => options?.includes(variant))
         expect(selectors, `${name} in ${id} / wide: one property must select "${variant}"`).toHaveLength(1)
@@ -40,8 +50,9 @@ describe.each([...new Set(blockCases.map(({ need }) => need))])("%s blocks", (ne
   it.each(listed)(
     "holds $name's root at the minimum of the layout it draws, no larger than its own box",
     ({ name }) => {
-      for (const { name: format, size } of formats) {
-        const { box, bound, sizing, origin } = block(name, {}, { theme, size }).props as Props
+      for (const drawn of formats) {
+        const { name: format, size } = drawn
+        const { box, bound, sizing, origin } = placed(name, look, drawn).props as Props
         const variables = variablesOf(theme, size)
         const { forms } = blockOf(name, variables, theme)!
         const { minimum } = forms.find(({ form }) => form === (origin.form ?? forms[0]!.form))!
@@ -58,20 +69,24 @@ describe.each([...new Set(blockCases.map(({ need }) => need))])("%s blocks", (ne
   )
 
   it.each(listed)("draws $name using parts and layout frames in a box too narrow for any form", ({ name }) => {
-    expect(() => block(name, {}, { theme: neutral, size: wide, room: { w: 1 } })).not.toThrow()
+    expect(() => block(name, {}, { theme, size: wide, room: { w: 1 } })).not.toThrow()
   })
 })
 
 describe("blocks and parts", () => {
   const estimate = measureWith({})
-  for (const { name: format, size } of formats)
-    for (const { id, theme } of styles)
-      for (const { name, forms } of blocks(variablesOf(theme, size), theme))
-        it(`draws every ${name} layout with no problems at its minimum in ${id} / ${format}`, () => {
-          const { origin } = block(name, {}, { theme, size }).props as Props
+  for (const format of formats)
+    for (const look of sweptStyles)
+      for (const { name, forms } of blocks(variablesOf(look.theme, format.size), look.theme))
+        it(`draws every ${name} layout with no problems at its minimum in ${look.id} / ${format.name}`, () => {
+          const { theme } = look
+          const { size } = format
+          const { origin } = placed(name, look, format).props as Props
+          const fitsWidth = blockDefinitions.get(name)?.fitWidth === true
           for (const { form, minimum } of forms) {
-            const room = blockDefinitions.get(name)?.fitWidth === true ? minimum : {}
-            const { base } = rebuildOf({ ...origin, form }, {}, { theme, size, room })
+            const base = fitsWidth
+              ? rebuildOf({ ...origin, form }, {}, { theme, size, room: minimum }).base
+              : drawnAt({ ...origin, form }, { theme, size }, {}).tree
             const props = base.props as Props
             const shrunk = { ...base, props: { ...props, box: { ...props.box, x: 0, y: 0, ...minimum } } }
             const { doom } = doomFromTree({ theme, size, slides: [{ children: [shrunk] }] })

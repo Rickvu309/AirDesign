@@ -4,7 +4,7 @@ export type PanelKind = "text" | "shape" | "picture" | "icon" | "connector" | "g
 
 type PanelSectionName = SectionName | "selectionColors" | "theme" | "background"
 
-export const panelOrder: Readonly<Record<PanelKind | "slide", readonly PanelSectionName[]>> = {
+const panelOrder: Readonly<Record<PanelKind | "slide", readonly PanelSectionName[]>> = {
   text: ["alignment", "appearance", "text", "link", "textFill"],
   shape: ["alignment", "appearance", "fills", "border", "selectionColors", "geometry"],
   picture: ["alignment", "appearance", "pictureFill", "border"],

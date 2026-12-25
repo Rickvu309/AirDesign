@@ -29,12 +29,12 @@ same(
   "a style-matrix test fails on main's full sweep, so its rerun at green sweeps every style, keeps Vitest's \" > \" between describe and test, and its line pastes into a shell",
   rerunLine(
     rerunCommand({
-      file: "packages/agent/src/block-sizes/prove-wide-3.test.ts",
+      file: "packages/taste/src/block-style-switch/prove-3.test.ts",
       name: "technical / wide > draws gantt (defaults)",
       error: "",
     }),
   ),
-  "AIRDESIGN_STYLES=all node node_modules/vitest/vitest.mjs run packages/agent/src/block-sizes/prove-wide-3.test.ts -t 'technical / wide > draws gantt \\(defaults\\)'",
+  "AIRDESIGN_STYLES=all node node_modules/vitest/vitest.mjs run packages/taste/src/block-style-switch/prove-3.test.ts -t 'technical / wide > draws gantt \\(defaults\\)'",
 )
 same("a browser test reruns alone through the browser build, one worker", rerunCommand(notice).args, [
   "test:browser",

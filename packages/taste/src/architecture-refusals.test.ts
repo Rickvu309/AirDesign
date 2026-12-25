@@ -449,10 +449,8 @@ describe("architecture refusals name the exact change", () => {
 
   it("states the same rules before a send", () => {
     expect(blockGuide("component-view")!.markdown).toContain("List parts in the order the main flow runs")
-    expect(blockGuide("container-view")!.markdown).toContain("is refused with the order to use")
     expect(blockGuide("request-path")!.markdown).toContain(
       'Name every layer differently from every part: a part "Edge" in a layer "Edge" is refused.',
     )
-    expect(blockGuide("hpc-cluster")!.markdown).toContain("refused with the cheapest cut that fits")
   })
 })

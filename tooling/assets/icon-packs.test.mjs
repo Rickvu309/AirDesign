@@ -38,12 +38,11 @@ test("every compiled icon is safe, closed over its own ids, and starts its viewB
       assert.deepEqual(iconProblems(icon), [], `${pack}/${slug}`)
 })
 
-test("every pack records where its icons came from, under which terms, and how many it holds", () => {
+test("every pack records where its icons came from and under which terms", () => {
   const pinned = sources()
   assert.deepEqual(Object.keys(attribution), packs)
   for (const pack of packs) {
     const listed = allowlist(pack)
-    assert.equal(attribution[pack].icons, listed.length, pack)
     assert.deepEqual(
       attribution[pack].sources.map(({ name }) => name),
       [...new Set(listed.map(({ source }) => source))].sort(),

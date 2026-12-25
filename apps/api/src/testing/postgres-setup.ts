@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto"
 import { spawn } from "node:child_process"
 import { access, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from "node:fs/promises"
-import { constants, readFileSync, readlinkSync, realpathSync, watch } from "node:fs"
+import { constants, readFileSync, readlinkSync, realpathSync } from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { setTimeout as pause } from "node:timers/promises"
@@ -9,12 +9,11 @@ import { Client } from "pg"
 
 import { onFreePort } from "./free-port.js"
 import { removeLeftoverClusters } from "./leftover-clusters.js"
+import { clusterFile } from "./published-cluster.js"
 import { createRole } from "../platform/provision.js"
 import { applySchema } from "../platform/schema.js"
 
 export const testWorkerConnections = (cores: number) => Math.max(100, cores * 16)
-
-export const clusterFile = () => path.join(process.cwd(), "node_modules/.cache/airdesign-api-postgres.json")
 
 type Info = {
   readonly dir: string
@@ -296,38 +295,6 @@ export async function publishCluster(file: string, cluster: object): Promise<voi
   const draft = `${file}.${String(process.pid)}.draft`
   await writeFile(draft, `${JSON.stringify(cluster)}\n`)
   await rename(draft, file)
-}
-
-export function publishedCluster<T>(file: string, limitMs: number): Promise<T> {
-  return new Promise<T>((resolve, reject) => {
-    let settled = false
-    const watcher = watch(path.dirname(file), () => look())
-    const timer = setTimeout(
-      () => settle(() => reject(new Error(`No Postgres cluster was published in ${file}.`))),
-      limitMs,
-    )
-    function settle(then: () => void): void {
-      if (settled) return
-      settled = true
-      watcher.close()
-      clearTimeout(timer)
-      then()
-    }
-    function look(): void {
-      readFile(file, "utf8").then(
-        (text) => {
-          const cluster = JSON.parse(text) as T | { readonly error: string }
-          settle(() =>
-            typeof cluster === "object" && cluster !== null && "error" in cluster
-              ? reject(new Error(cluster.error))
-              : resolve(cluster),
-          )
-        },
-        () => undefined,
-      )
-    }
-    look()
-  })
 }
 
 type Held = { users: number; readonly cleared: Promise<void>; readonly starting: Promise<void> }

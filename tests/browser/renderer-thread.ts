@@ -264,6 +264,27 @@ export const keyTaskDumps = (spans: readonly ThreadSpan[]): readonly TaskDump[] 
 export const redrawDumps = (spans: readonly ThreadSpan[], redraws: readonly Redraw[]) =>
   redraws.map((redraw) => ({ timer: taskDump(spans, redraw.timer), paint: taskDump(spans, redraw.paint) }))
 
+export const workBetween = (spans: readonly ThreadSpan[], from: string, to: string): readonly number[] => {
+  const tasks = topTasks(spans)
+  const marks = (message: string) => spans.filter((span) => span.name === "TimeStamp" && span.message === message)
+  const ends = marks(to)
+  return marks(from).map((start, index) => {
+    const end = ends[index]
+    const first = taskHolding(tasks, start)
+    const last = tasks.find((task) => end !== undefined && task.ts + task.dur > end.ts && holdsPaint(spans, task))
+    if (first === undefined || last === undefined) throw new Error(`the trace holds no task from ${from} to ${to}`)
+    return summed(tasks, first.ts, last.ts)
+  })
+}
+
+export const typicalWait = (spans: readonly ThreadSpan[], from: string, to: string): number => {
+  const at = (message: string) =>
+    spans.filter((span) => span.name === "TimeStamp" && span.message === message).map(({ ts }) => ts)
+  const ends = at(to)
+  const waits = at(from).map((start, index) => milliseconds(ends[index]! - start))
+  return waits.toSorted((a, b) => a - b)[Math.floor(waits.length / 2)]!
+}
+
 export const agentArrivalMark = "agent-edit-arrived"
 export const agentRenderMark = "agent-edit-rendered"
 

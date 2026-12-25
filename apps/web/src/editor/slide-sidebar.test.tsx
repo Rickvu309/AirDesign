@@ -80,12 +80,6 @@ describe("slide list", () => {
     expect(entry("1")).toContain("text-quiet")
     expect(entry("1")).not.toContain("text-index")
   })
-
-  it("has no separate actions button on a slide", () => {
-    const html = markup()
-    expect(html).not.toContain("data-slide-actions")
-    expect(html).not.toMatch(/aria-label="Slide \d+ actions"/)
-  })
 })
 
 describe("way home", () => {

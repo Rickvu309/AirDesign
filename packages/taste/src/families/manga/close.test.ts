@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest"
 import { type CharacterSpec, drawCharacter, figureOf, shots } from "./character.js"
 import type { Piece, Stroke } from "./ink.js"
 import { outfitNames } from "./outfits.js"
-import { poseNames } from "./poses.js"
 import { sheetBase } from "./testing/sheet.js"
 
 type Box = readonly [number, number, number, number]
@@ -137,10 +136,6 @@ describe("two hands on one umbrella", () => {
   const both = spec({
     pose: { name: "holdBoth" as CharacterSpec["pose"]["name"], joints: {} },
     holding: { right: "umbrella-open", left: "umbrella-open" },
-  })
-
-  it("has a pose for it", () => {
-    expect(poseNames).toContain("holdBoth")
   })
 
   it("draws the umbrella once with both grips on its shaft", () => {

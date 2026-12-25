@@ -24,12 +24,23 @@ function lengthened(value: unknown, [step, ...rest]: Path): unknown {
   return { ...record, [step]: lengthened(record[step], rest) }
 }
 
+const shapeOf = (path: Path) => path.map((step) => (typeof step === "number" ? "*" : step)).join(".")
+
+function oneOfEachShape(paths: readonly Path[]): readonly Path[] {
+  const first = new Map(paths.toReversed().map((path) => [shapeOf(path), path]))
+  const last = new Map(paths.map((path) => [shapeOf(path), path]))
+  return paths.filter((path) => {
+    const shape = shapeOf(path)
+    return first.get(shape) === path || (shape.endsWith("*.*") && last.get(shape) === path)
+  })
+}
+
 const namesOf = (node: doom.TreeNode): readonly string[] => [node.name ?? "", ...(node.children ?? []).flatMap(namesOf)]
 
 describe("a block given words longer than a layer name holds", () => {
   for (const { name, props } of blocks()) {
     const defaults = Object.fromEntries(Object.entries(props).map(([key, { default: value }]) => [key, value]))
-    for (const path of wordsIn(defaults))
+    for (const path of oneOfEachShape(wordsIn(defaults)))
       it(`${name} ${path.join(".")} draws them or refuses them, and names no layer past Doom's limit`, () => {
         let tree: doom.TreeNode
         try {

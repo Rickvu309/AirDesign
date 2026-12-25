@@ -11,6 +11,9 @@ import {
   type Said,
 } from "./testing/findings-corpus.js"
 import { figureMove, figureOf, pokeMove } from "./testing/figure-follow.js"
+import { printPlainly } from "../platform/testing/plain-prints.js"
+
+printPlainly()
 
 const id = /\b([a-z0-9]+:\d+)\b/
 const ids = (words: string) => [...words.matchAll(new RegExp(id, "g"))].map(([, each]) => each!)

@@ -14,7 +14,7 @@ max_lines: 21460
 layout: ["*.ts", "LICENSE", "furniture.json"]
 door:
   index.ts:
-    paint.ts: [liveFigure, paintFigure, seenAs]
+    paint.ts: [liveFigure, paintFigure, seenAs, sketchFigure]
     depth.ts: [Tally]
     facts.ts: [figureCaps]
     figure-sizes.ts: [markSizes]

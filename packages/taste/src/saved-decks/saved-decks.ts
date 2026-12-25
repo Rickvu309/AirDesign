@@ -153,10 +153,6 @@ export const unpunctuated = (words: string) => plain(words.replace(/[?.!:]$/u, "
 export const shows = (drawn: Drawn, words: string) =>
   shownWords(drawn).some((shown) => shown.includes(unpunctuated(words)))
 
-export const sameDrawing = (saved: Drawn, fresh: Drawn) =>
-  canon(layersOf(saved).map(({ path, node }) => [path, propsOf(saved.fold, node)])) ===
-  canon(layersOf(fresh).map(({ path, node }) => [path, propsOf(fresh.fold, node)]))
-
 type Leaf = { readonly path: readonly (string | number)[]; readonly words: string }
 
 export function leavesOf(value: unknown, at: readonly (string | number)[] = []): readonly Leaf[] {

@@ -15,9 +15,7 @@ it.each([
 })
 
 it("promises PowerPoint only for a deck made with Air Deck", () => {
-  const terms = read("terms")
-  expect(terms).toContain(
+  expect(read("terms")).toContain(
     "export them as PDF or PNG files. A deck made with Air Deck also exports as a PowerPoint file.",
   )
-  expect(terms).not.toContain("PDF, PNG, or PowerPoint files")
 })

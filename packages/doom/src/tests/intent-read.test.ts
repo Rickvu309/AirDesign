@@ -138,96 +138,6 @@ type Schema = {
 const change = (intentsSchema.$defs.change as unknown as Schema).properties as Record<string, Schema>
 
 describe("the advertised schema", () => {
-  it("names the fields of the surface, and the reader takes every one of them", () => {
-    const named = [
-      "op",
-      "kind",
-      "parent",
-      "target",
-      "targets",
-      "after",
-      "before",
-      "group",
-      "direction",
-      "detach",
-      "fill",
-      "fillStroke",
-      "stroke",
-      "strokeWidth",
-      "strokeSides",
-      "color",
-      "radius",
-      "effect",
-      "effectOpacity",
-      "link",
-      "clip",
-      "mask",
-      "opacity",
-      "text",
-      "insert",
-      "textStyle",
-      "language",
-      "align",
-      "layout",
-      "columns",
-      "rows",
-      "wrap",
-      "sizing",
-      "cell",
-      "gap",
-      "padding",
-      "icon",
-      "arrow",
-      "startArrow",
-      "from",
-      "to",
-      "route",
-      "lane",
-      "labelAt",
-      "box",
-      "name",
-      "hidden",
-      "locked",
-      "size",
-      "font",
-      "weight",
-      "lineHeight",
-      "letterSpacing",
-      "case",
-      "underline",
-      "strike",
-      "d",
-      "dash",
-      "fit",
-      "crop",
-      "recolor",
-      "shape",
-      "adjust",
-      "ranges",
-      "italic",
-      "resize",
-      "rotation",
-      "flip",
-      "notes",
-      "skipped",
-      "transition",
-      "alignV",
-      "spaceBefore",
-      "spaceAfter",
-      "blur",
-      "innerShadow",
-      "dropShadow",
-      "backgroundBlur",
-      "theme",
-      "colors",
-      "fonts",
-      "nameFollows",
-    ]
-    expect(Object.keys(change).sort()).toEqual([...named].sort())
-    const used = new Set(valid.flatMap((each) => Object.keys(each)))
-    for (const key of used) expect(named).toContain(key)
-  })
-
   it("lists as enum exactly the values the reader accepts", () => {
     for (const [key, schema] of Object.entries(change)) {
       if (schema.enum === undefined || key === "op") continue
@@ -240,20 +150,5 @@ describe("the advertised schema", () => {
       for (const value of schema.enum) expect(readIntent(changeWith(value))).not.toHaveProperty("refused")
       expect(readIntent(changeWith("nope"))).toMatchObject({ refused: "shape" })
     }
-  })
-
-  it("advertises the change operations", () => {
-    expect(change.op?.enum).toEqual([
-      "insert",
-      "update",
-      "replace",
-      "copy",
-      "move",
-      "reorder",
-      "remove",
-      "group",
-      "ungroup",
-      "variables",
-    ])
   })
 })

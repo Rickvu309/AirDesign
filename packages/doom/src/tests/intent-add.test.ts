@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import type { Intent } from "../intents/index.js"
 import { compileIntent } from "../intents/index.js"
 import { compileIntents } from "../intents/index.js"
-import { agentDeck, apply, build, compiled, firstSlide, lastChild, minter, runName } from "../testing/agent-fixtures.js"
+import { agentDeck, apply, build, compiled, lastChild, minter, runName } from "../testing/agent-fixtures.js"
 import { agent, create, ids } from "../testing/sample-deck.js"
 import { childrenOf, propOf } from "../model/index.js"
 import type { Doom } from "../model/index.js"
@@ -494,9 +494,5 @@ describe("where an add lands", () => {
       field: "box",
     })
     expect(compiled(doom, text({ box: { x: 0, y: 0, w: 10, h: 10 } }), minter("c"))).toBeTruthy()
-  })
-
-  it("puts the first slide's free area to use: the sample slide is the one it adds to", () => {
-    expect(firstSlide(agentDeck())).toBe(slide)
   })
 })

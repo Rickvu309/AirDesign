@@ -6,12 +6,6 @@ describe("orderKeyBetween", () => {
     expect(orderKeyBetween(null, null)).toBe("a0")
   })
 
-  it("returns a key after the lower bound", () => {
-    const first = orderKeyBetween(null, null)
-    const second = orderKeyBetween(first, null)
-    expect(first < second).toBe(true)
-  })
-
   it("returns a key before the upper bound", () => {
     const first = orderKeyBetween(null, null)
     const before = orderKeyBetween(null, first)

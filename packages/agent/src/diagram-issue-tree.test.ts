@@ -1,4 +1,4 @@
-import { blocks, guide, guides } from "@airdesign/taste"
+import { blocks, guide } from "@airdesign/taste"
 import { describe, expect, it } from "vitest"
 
 import {
@@ -200,16 +200,10 @@ describe("the issue tree block", () => {
 
 describe("the diagram guides", () => {
   it("send agents to the issue tree and process flow blocks, and to draw an architecture", () => {
-    const names = guides("deck").map((skill) => skill.name)
     const kit = guide("kit/explain", "deck")?.markdown ?? ""
-    expect(names.filter((name) => name.startsWith("diagrams/"))).toEqual([])
-    for (const name of ["process-flow", "issue-tree", "architecture"]) {
-      expect(names).not.toContain(`diagrams/${name}`)
-    }
     expect(kit).toContain("`process-flow`")
     expect(kit).toContain("`issue-tree`")
     expect(kit).toContain("`kit/architecture-diagrams`")
-    expect(guide("kit/architecture-diagrams", "deck")?.markdown).not.toContain("`architecture`")
     expect(guide("kit/architecture-diagrams", "deck")?.markdown).toContain('airdesign_read_skill({ name: "diagram" })')
   })
 })

@@ -9,6 +9,7 @@ import {
   thumbnailRedraws,
   type ThreadSpan,
   type TraceEvent,
+  workBetween,
 } from "./browser/renderer-thread"
 
 const frameLimit = 20
@@ -346,5 +347,33 @@ describe("an agent edit's paint", () => {
 
   it("fails if the edit never paints", () => {
     expect(() => agentPaintTasks(arrivals)).toThrow("agent edit trace has no paint after the canvas update")
+  })
+})
+
+describe("the work between two marks", () => {
+  const mark = (message: string, ts: number): ThreadSpan => ({ ...span("TimeStamp", ts, 0, 0), message })
+  const typed = [span("RunTask", 0, 5_000, 80_000), mark("typed", 100)]
+  const shown = [span("RunTask", 90_000, 7_000, 9_000), mark("shown", 91_000), span("Paint", 92_000, 300, 300)]
+
+  it("adds thread time from the first mark's task through the paint of the second, never wall time", () => {
+    const later = [span("RunTask", 200_000, 60_000, 60_000)]
+    expect(workBetween([...typed, ...shown, ...later], "typed", "shown")).toEqual([12])
+  })
+
+  it("reads each pair of marks on its own", () => {
+    const again = [
+      span("RunTask", 300_000, 60_000, 60_000),
+      mark("typed", 300_100),
+      mark("shown", 359_000),
+      span("RunTask", 370_000, 2_000, 2_000),
+      span("Paint", 371_000, 300, 300),
+    ]
+    expect(workBetween([...typed, ...shown, ...again], "typed", "shown")).toEqual([12, 62])
+  })
+
+  it("fails if nothing paints after the second mark", () => {
+    expect(() => workBetween([...typed, ...shown.slice(0, 2)], "typed", "shown")).toThrow(
+      "the trace holds no task from typed to shown",
+    )
   })
 })

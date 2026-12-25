@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { clientAddress, documentCap, documentFresh, documentWait, fetchClientDocument } from "./cimd.js"
+import { clientAddress, documentCap, documentWait, fetchClientDocument } from "./cimd.js"
 import { documentBytes, servedDocuments } from "./testing/served-documents.js"
 
 const id = "https://agent.example.com/oauth/client.json"
@@ -59,8 +59,8 @@ describe("fetching a client's metadata document", () => {
     expect(served.asked).toEqual([{ url: id, at: "93.184.216.34" }])
   })
 
-  it("waits three seconds, reads under five kilobytes and stays fresh five minutes", () => {
-    expect([documentWait, documentCap, documentFresh]).toEqual([3_000, 5_120, 300_000])
+  it("waits three seconds and reads under five kilobytes", () => {
+    expect([documentWait, documentCap]).toEqual([3_000, 5_120])
   })
 
   it("refuses an address that is not a client address, without asking", async () => {

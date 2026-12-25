@@ -372,7 +372,7 @@ describe("cursors and HUD labels", () => {
     expect(resizeCursor("top-right", 30)).toBe("ew-resize")
   })
 
-  it("builds a data-URI rotate cursor with outward arrowheads for each corner and rotation", () => {
+  it("builds a data-URI rotate cursor turned for each corner and rotation", () => {
     const corners: readonly Corner[] = ["top-right", "bottom-right", "bottom-left", "top-left"]
     corners.forEach((corner, index) => {
       const value = rotateCursor(corner, 30)
@@ -380,8 +380,6 @@ describe("cursors and HUD labels", () => {
       expect(value).toContain("12 12, grab")
       const decoded = decodeURIComponent(value)
       expect(decoded).toContain(`rotate(${String(index * 90 + 30)} 12 12)`)
-      expect(decoded).toContain("M10.5 6 L8 8.5 L10.5 11")
-      expect(decoded).toContain("M13 13.5 L15.5 16 L18 13.5")
     })
   })
 })

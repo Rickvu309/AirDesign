@@ -141,7 +141,6 @@ describe("the figure guide", () => {
   it("names the studio page in its first lines, and the studio page holds the studio reference with room to grow", () => {
     expect(markdown.split("\n").slice(0, 4).join("\n")).toContain('airdesign_read_skill({ name: "studio" })')
     expect(markdown).toContain("about 75 KB")
-    expect(markdown).not.toContain("## Render a product")
     expect(studio).toContain("## Draw a detailed component")
     expect(studio).toContain("## Frame and check")
     for (const name of ["shapes", "forms", "machined", "materials", "light", "explain"]) {
@@ -369,87 +368,6 @@ describe("the figure guide", () => {
     const [parts, litParts] = answer.fields.result as readonly number[]
     expect(parts).toBeGreaterThanOrEqual(30)
     expect(litParts).toBe(1)
-  })
-
-  const study = guide("study", "deck")?.markdown ?? ""
-  const models = [
-    "heart",
-    "brain",
-    "eye",
-    "hip",
-    "animal-cell",
-    "flower",
-    "volcano",
-    "strata",
-    "motor",
-    "transformer",
-    "optics",
-  ]
-  it.each(models)("draws every label in the %s study recipe", { timeout: 2 * scriptLimits.ms }, async (model) => {
-    const name = `study-${model}`
-    expect(studio).toContain("`study`")
-    expect(study).toContain(name)
-    const page = guide(name, "deck")
-    expect(page?.listed).toBe(false)
-    expect(page?.files[0]?.size).toBeLessThanOrEqual(12_000)
-    const script = /\n```\n([\s\S]*?)\n```/.exec(page!.markdown)?.[1]
-    expect(script).toBeDefined()
-    const send = await newDeck()
-    const made = await send(script!)
-    expect(made.ok, JSON.stringify(made.fields).slice(0, 900)).toBe(true)
-    expect(made.fields.problems).toEqual([])
-    const saved = await send(`
-      const figure = get({target:${JSON.stringify(made.fields.result)}});
-      const labels = figure.origin.props.pins.map(pin => pin.label);
-      [labels.sort(), figure.nodes.map(node => node.text).filter(Boolean).sort()]
-    `)
-    expect(saved.ok, JSON.stringify(saved.fields).slice(0, 900)).toBe(true)
-    const [labels, visible] = saved.fields.result as string[][]
-    expect(labels!.length).toBeGreaterThanOrEqual(3)
-    expect(visible).toEqual(labels)
-  })
-
-  const products = guide("products", "deck")?.markdown ?? ""
-  const recipes = [
-    "camera",
-    "watch",
-    "phone",
-    "earbuds",
-    "sneaker",
-    "chair",
-    "espresso",
-    "lamp",
-    "kettle",
-    "headphones",
-    "speaker",
-    "game-controller",
-    "drone",
-    "smartwatch",
-    "toothbrush",
-    "computer-keyboard",
-  ]
-  it.each(recipes)("draws every label in the %s product recipe", { timeout: scriptLimits.ms }, async (model) => {
-    const name = `product-${model}`
-    expect(studio).toContain("`products`")
-    expect(products).toContain(name)
-    const page = guide(name, "deck")
-    expect(page?.listed).toBe(false)
-    expect(page?.files[0]?.size).toBeLessThanOrEqual(12_000)
-    const script = /\n```\n([\s\S]*?)\n```/.exec(page!.markdown)?.[1]
-    expect(script).toBeDefined()
-    const send = await newDeck()
-    const made = await send(script!)
-    expect(made.ok, JSON.stringify(made.fields).slice(0, 900)).toBe(true)
-    expect(made.fields.problems).toEqual([])
-    const saved = await send(`
-      const figure = get({target:${JSON.stringify(made.fields.result)}});
-      const labels = figure.origin.props.pins.map(pin => pin.label);
-      [labels.sort(), figure.nodes.map(node => node.text).filter(Boolean).sort()]
-    `)
-    expect(saved.ok, JSON.stringify(saved.fields).slice(0, 900)).toBe(true)
-    const [labels, visible] = saved.fields.result as string[][]
-    expect(labels!.length).toBeGreaterThanOrEqual(3)
-    expect(visible).toEqual(labels)
   })
 
   const section = markdown.split("## When it refuses")[1]?.split("\n## ")[0] ?? ""

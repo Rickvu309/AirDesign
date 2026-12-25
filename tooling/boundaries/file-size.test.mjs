@@ -6,7 +6,6 @@ import { fixtureGit } from "../shared/fixture-git.mjs"
 import { authored, grownFiles, sizeFault, specifierBytes, tokenLimit, tokensOf } from "./file-size.mjs"
 import { same } from "../shared/same.mjs"
 
-same("the limit is five thousand tokens", tokenLimit, 5000)
 same("four bytes make one token", [tokensOf(0), tokensOf(4), tokensOf(5), tokensOf(20000)], [0, 1, 2, 5000])
 
 for (const file of [

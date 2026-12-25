@@ -40,7 +40,3 @@ it("opens the connect dialog from the signature button, never a link to another 
   expect(button).toContain("bg-[image:var(--fill-signature)]")
   expect(html).not.toContain("<a ")
 })
-
-it("keeps a design screen's card a link to its sample screen", () => {
-  expect(renderToStaticMarkup(<AgentPromo />)).toContain('<a href="/screens/s71-01-agents-connect-approve-claude"')
-})

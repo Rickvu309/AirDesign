@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest"
 import { scriptLimits } from "./budget.js"
 import { callTool, type DeckHost } from "./index.js"
 import { memoryDecks } from "./testing/memory-decks.js"
+import { drawn as recipe, scriptsOf } from "./testing/recipes.js"
 
 const host: DeckHost = memoryDecks(() => doom.doomFromTree({ theme: testTheme, slides: [] }).doom)
 let calls = 0
@@ -44,7 +45,18 @@ const pages = [
   ["archetype-landform", ["studio", "study", "studio-forms"]],
 ] as const
 
+const flows = [
+  ["archetype-layers", ["Water up", "Sugar down"]],
+  ["archetype-branching", ["Saliva"]],
+] as const
+
 describe("the archetypes", () => {
+  it.each(flows)("draws the flow the title of %s claims", { timeout: scriptLimits.ms }, async (page, names) => {
+    const { problems, props } = await recipe(scriptsOf(page)[0]!)
+    expect(problems).toEqual([])
+    expect(props.parts.filter(({ shape }) => shape.kind === "arrow").map(({ name }) => name)).toEqual(names)
+  })
+
   it.each(pages)("sends a reader to %s from the studio index and the pages that read it", (name, from) => {
     for (const page of from) expect(guide(page, "deck")?.markdown, page).toContain(`\`${name}\``)
     expect(guide(name, "deck")?.listed).toBe(false)

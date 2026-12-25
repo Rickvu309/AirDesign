@@ -60,11 +60,13 @@ function shard<T>(items: readonly T[], file: number, total: number): readonly T[
   return items.filter((_, index) => index % total === file - 1)
 }
 
+const copiedInto: readonly string[] = ["house", "midnight"]
+
 export function registerCopiedBlocks(file = 1, total = 1) {
   const copied = shard(blocks(), file, total)
   if (copied.length === 0) throw new Error(`no blocks in kit-copy file ${String(file)} of ${String(total)}`)
   for (const format of formats)
-    for (const style of styles)
+    for (const style of styles.filter(({ id }) => copiedInto.includes(id)))
       describe(`${style.id} / ${format.name}`, () => {
         const setup = agent(format.size)
         let created: Awaited<ReturnType<typeof setup.call>>

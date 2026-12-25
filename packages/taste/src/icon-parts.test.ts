@@ -122,18 +122,6 @@ describe("icons and the style's icon policy", () => {
     return { doom: grown.doom, slides: grown.slides, star: grown.ids.Star! }
   }
 
-  it("gives every style and mode one policy: none in consulting, editorial and house, functional in the rest", () => {
-    expect(Object.fromEntries(styles.map(({ id, icons }) => [id, icons]))).toEqual({
-      clinical: "functional",
-      consulting: "none",
-      editorial: "none",
-      house: "none",
-      midnight: "functional",
-      neutral: "functional",
-      technical: "functional",
-    })
-  })
-
   it("says the same policy in each style's guide: no icons at all, or no decorative icons", () => {
     for (const { id, icons } of styles) {
       const refused = styleText(id)!

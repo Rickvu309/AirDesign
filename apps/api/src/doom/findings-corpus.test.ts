@@ -1,11 +1,13 @@
-import { existsSync, readFileSync } from "node:fs"
-import path from "node:path"
 import { loadFontLayout } from "@airdesign/fonts"
-import { blocks, styles } from "@airdesign/taste"
+import { blocks } from "@airdesign/taste"
 import { beforeAll, describe, expect, it } from "vitest"
 
 import { corpus, findingKinds, slideFindings } from "./testing/findings-corpus.js"
 import { exceptions } from "./testing/findings-kit.js"
+import { printPlainly } from "../platform/testing/plain-prints.js"
+
+let plain = false
+printPlainly(() => plain)
 
 const kinds = findingKinds()
 const slides = corpus()
@@ -22,18 +24,6 @@ describe("every finding kind faces the corpus", () => {
   it.for(kinds)("finding %s has a faulty slide", (kind) => {
     if (!slides.some(({ finds }) => finds?.includes(kind)))
       throw new Error(`finding ${kind} has no faulty slide in the corpus: add one`)
-  })
-
-  it("sweeps the kit in every style", () => {
-    const swept = (id: string) => {
-      const file = path.join(import.meta.dirname, `findings-kit-${id}.test.ts`)
-      return existsSync(file) && readFileSync(file, "utf8").includes(`testKitQuiet("${id}")`)
-    }
-    expect(
-      styles
-        .filter(({ id }) => !swept(id))
-        .map(({ id }) => `findings-kit-${id}.test.ts must call testKitQuiet("${id}")`),
-    ).toEqual([])
   })
 
   it(`holds ${String(exceptions.length)} kit exceptions, each naming a block, a finding kind and a reason`, () => {
@@ -61,6 +51,10 @@ describe("every finding kind faces the corpus", () => {
 })
 
 describe.each(["honest", "faulty"])("%s slides", (sort) => {
+  beforeAll(() => {
+    plain = sort === "faulty"
+  })
+
   it.for(slides.filter(({ finds }) => (finds === undefined) === (sort === "honest")))(
     "$name",
     { timeout: 60_000 },

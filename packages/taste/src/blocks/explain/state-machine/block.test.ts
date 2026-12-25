@@ -86,11 +86,6 @@ it.each(formats)("fits six states and eight transitions in $name", ({ size }) =>
   expect(lineProblems(grown.doom, doom.resolveSlide(grown.doom, grown.slides[0]!, measure))).toEqual([])
 })
 
-it("reads as UML notation with no key under it", () => {
-  const layers = layersOf("state-machine", styles[0]!.theme, formats[0]!)
-  expect(layers.filter(({ name }) => name.startsWith("Notation key"))).toEqual([])
-})
-
 const litTransitions = (props: object) => {
   const theme = styles[0]!.theme
   const size = formats[0]!.size

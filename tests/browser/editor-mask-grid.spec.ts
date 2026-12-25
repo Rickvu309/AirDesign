@@ -2,7 +2,7 @@ import { expect, type Page } from "@playwright/test"
 import * as doom from "../../packages/doom/src/index.ts"
 import { test } from "./api-stack"
 import { covers } from "./gesture"
-import { landNodes, openEditor, savedNode, selectedIds, slidePoint, spot, type Opened } from "./editor-deck"
+import { landNodes, newDeck, savedNode, selectedIds, slidePoint, spot, type Opened } from "./editor-deck"
 import type { Stack } from "./api-stack"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
@@ -14,6 +14,8 @@ type Rgb = readonly [number, number, number]
 
 const tones = ["accent1", "accent2"] as const
 const slideWide = spot(0, 0, 1920, 1080)
+const columns = 20
+const rows = 15
 const emptyCorner = { x: 1890, y: 1050 }
 let clears = 0
 
@@ -148,19 +150,37 @@ async function pixels(page: Page, spots: readonly { readonly x: number; readonly
 const same = (left: Rgb | null, right: Rgb) =>
   left !== null && left.every((channel, index) => Math.abs(channel - right[index]!) <= 2)
 
+function telling(holders: readonly (string | undefined)[], index: number): boolean {
+  const column = index % columns
+  const row = Math.floor(index / columns)
+  if (column % 4 === 0 && row % 4 === 0) return true
+  const beside = [
+    ...(column > 0 ? [index - 1] : []),
+    ...(column < columns - 1 ? [index + 1] : []),
+    index - columns,
+    index + columns,
+  ]
+  return beside.some((near) => near >= 0 && near < holders.length && holders[near] !== holders[index])
+}
+
 for (const [name, runs] of Object.entries(scenes))
   test(`a click on ${name} selects exactly the layer painted under the pointer`, async ({ page, context, stack }) => {
     covers("select")
-    const opened = await openEditor(page, context, stack)
+    const opened = await newDeck(page, context, stack)
+    await page.goto(`/s/${opened.deck}`)
+    await page.locator("[data-editor-ready]").waitFor()
     const area = runs.flatMap((run) => [run.box, run.content])
     const left = Math.max(0, Math.min(...area.map((box) => box.x)) - 40)
     const top = Math.max(0, Math.min(...area.map((box) => box.y)) - 40)
     const right = Math.min(1880, Math.max(...area.map((box) => box.x + box.w)) + 40)
     const bottom = Math.min(1040, Math.max(...area.map((box) => box.y + box.h)) + 40)
     const grid: { readonly x: number; readonly y: number }[] = []
-    for (let row = 0; row <= 14; row += 1)
-      for (let column = 0; column <= 19; column += 1)
-        grid.push({ x: left + ((right - left) * column) / 19, y: top + ((bottom - top) * row) / 14 })
+    for (let row = 0; row < rows; row += 1)
+      for (let column = 0; column < columns; column += 1)
+        grid.push({
+          x: left + ((right - left) * column) / (columns - 1),
+          y: top + ((bottom - top) * row) / (rows - 1),
+        })
     const screen = await Promise.all(grid.map(async (point) => slidePoint(page, point.x, point.y)))
     const spots = screen.map((point) => ({ x: Math.floor(point.x), y: Math.floor(point.y) }))
 
@@ -183,11 +203,16 @@ for (const [name, runs] of Object.entries(scenes))
     const wrong: string[] = []
     let got: readonly string[] = []
     const seen = new Map<string, number>()
+    const holders = spots.map((_, index) =>
+      outlines[index] === null || painted[index] === null
+        ? undefined
+        : (topFirst.find((layer) => same(layer.reads[index]!, layer.tone))?.id ?? "nothing"),
+    )
     for (const [index, spot] of spots.entries()) {
-      if (outlines[index] === null || painted[index] === null) continue
-      const holder = topFirst.find((layer) => same(layer.reads[index]!, layer.tone))
-      const expected = holder === undefined ? [] : [holder.id]
-      seen.set(holder?.id ?? "nothing", (seen.get(holder?.id ?? "nothing") ?? 0) + 1)
+      const holder = holders[index]
+      if (holder === undefined || !telling(holders, index)) continue
+      const expected = holder === "nothing" ? [] : [holder]
+      seen.set(holder, (seen.get(holder) ?? 0) + 1)
       if (got.length > 0) {
         await page.mouse.click(clear.x, clear.y)
         await expect.poll(() => selectedIds(page)).toEqual([])

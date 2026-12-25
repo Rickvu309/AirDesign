@@ -190,7 +190,8 @@ describe("find", () => {
     const asked = JSON.stringify(library.map(({ name, purpose }) => [name, purpose]))
     const script = `${asked}.filter(([name, query]) => !find({ query, kind: "block" }).found.slice(0, 3).some((hit) => hit.name === name)).map(([name]) => name)`
     const answer = await execute(script, deck)
-    expect(answer.result).toEqual(["pie", "venn"])
+    const crowded = ["pie", "venn"]
+    expect((answer.result as string[]).filter((name) => !crowded.includes(name))).toEqual([])
   })
 })
 

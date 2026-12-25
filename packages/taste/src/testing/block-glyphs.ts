@@ -23,10 +23,25 @@ const codePoints = coverage.codePoints.map((lines) => {
   return points
 })
 const measure = doom.measureWith({})
-const themes = styles.flatMap(({ id, theme, variants }) => [
-  { style: id, theme },
-  ...variants.map(({ name, theme }) => ({ style: `${id}/${name}`, theme })),
-])
+const facesOf = ({ fonts, textStyles }: doom.Theme) =>
+  JSON.stringify([
+    fonts,
+    Object.entries(textStyles).map(([role, { size: _size, lineHeight: _line, tracking: _tracking, ...face }]) => [
+      role,
+      face,
+    ]),
+  ])
+
+const themes = [
+  ...new Map(
+    styles
+      .flatMap(({ id, theme, variants }) => [
+        ...variants.map(({ name, theme }) => ({ style: `${id}/${name}`, theme })),
+        { style: id, theme },
+      ])
+      .map((look) => [facesOf(look.theme), look]),
+  ).values(),
+]
 
 function textTrees(nodes: readonly TemplateNode[]): TemplateNode[] {
   return nodes.flatMap(({ type, name, props, children = [] }) => {

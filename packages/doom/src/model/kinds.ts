@@ -35,7 +35,7 @@ export type ShapeIn<T, K extends keyof T> = K extends keyof T
     ? G
     : never
   : never
-export type GeometryIn<T> = { [K in keyof T]: { readonly kind: K } & ShapeIn<T, K> }[keyof T]
+type GeometryIn<T> = { [K in keyof T]: { readonly kind: K } & ShapeIn<T, K> }[keyof T]
 
 export type TableKind = keyof typeof kinds
 type Shape<K extends TableKind> = ShapeIn<typeof kinds, K>

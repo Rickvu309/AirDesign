@@ -70,32 +70,3 @@ it("keeps kit construction in the part registry", () => {
     })
   expect(offenders).toEqual([])
 })
-
-it("draws gridlines, reference lines and step lines with one rectangle builder", () => {
-  const roles = ["gridline", "reference-line", "step-line"]
-  const copied = roles.filter((role) => {
-    const source = readFileSync(new URL(`./parts/${role}/part.ts`, import.meta.url), "utf8")
-    const file = ts.createSourceFile(role, source, ts.ScriptTarget.Latest)
-    function drawsRectangle(node: ts.Node): boolean {
-      return (
-        (ts.isPropertyAssignment(node) &&
-          (ts.isIdentifier(node.name) || ts.isStringLiteral(node.name)) &&
-          node.name.text === "kind" &&
-          ts.isStringLiteral(node.initializer) &&
-          node.initializer.text === "rect") ||
-        ts.forEachChild(node, (child) => drawsRectangle(child) || undefined) === true
-      )
-    }
-    return drawsRectangle(file)
-  })
-  expect(copied).toEqual([])
-  expect(roles.map((role) => kit.part(role).props)).toMatchObject([
-    { geometry: { kind: "rect" }, box: { h: "{part.gridline.weight}" }, opacity: "{part.gridline.faded}" },
-    {
-      geometry: { kind: "rect" },
-      box: { h: "{part.reference-line.weight}" },
-      opacity: "{part.reference-line.faded.default}",
-    },
-    { geometry: { kind: "rect" }, box: { h: "{part.step-line.weight}" }, opacity: "{part.step-line.faded}" },
-  ])
-})

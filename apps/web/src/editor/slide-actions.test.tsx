@@ -46,14 +46,13 @@ const strip: SlideStrip = {
   thumb: () => null,
 }
 
-it("keeps slide thumbnails free of separate actions buttons", async () => {
+it("keeps each slide one button, so Tab stops once in the slide list", async () => {
   const host = window.document.createElement("div")
   window.document.body.append(host)
   const root = createRoot(host)
   await act(async () => root.render(openedAs("deck", <SlideSidebar title="Deck" strip={strip} />)))
 
   expect(host.querySelectorAll("[data-slide-entry]")).toHaveLength(strip.count)
-  expect(host.querySelectorAll("[data-slide-actions]")).toHaveLength(0)
   expect(host.querySelectorAll("[data-slide-list] button:not([data-slide-entry])")).toHaveLength(0)
 
   await act(async () => root.unmount())

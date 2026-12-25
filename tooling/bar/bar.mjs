@@ -143,7 +143,7 @@ export const labelsFor = (result) => [
   ...(result.lowers ? ["lowers-the-bar"] : []),
 ]
 
-export const longTitleLabel = "long-title"
+const longTitleLabel = "long-title"
 
 export const labelChanges = ({ result, shown, changedFiles, title }) => {
   const long = titleVerdict(title) !== undefined

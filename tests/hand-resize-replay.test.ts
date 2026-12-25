@@ -57,6 +57,8 @@ type World = {
   saved: boolean
 }
 
+type Reached = { readonly route: readonly Edge[]; readonly world: World }
+
 function landed(
   world: World,
   writes: readonly doom.Write[],
@@ -230,13 +232,12 @@ it("replays every edge of the hand resize model through Doom's land, refit, undo
     ([, state]) => state.a === "idle" && state.run === "idle" && state.d === 0 && state.l === "idle",
   )
   if (first === undefined) throw new Error("no start state")
-  const paths = new Map<string, Edge[]>([[first[0], []]])
+  const reached = new Map<string, Reached>([[first[0], { route: [], world: fresh() }]])
   let checked = 0
-  for (const [from, path] of paths) {
+  for (const [from, held] of reached) {
     for (const edge of graph.edges.filter((each) => each.from === from)) {
-      const route = [...path, edge]
-      let world = fresh()
-      for (const each of route) world = act(world, each.action)
+      const route = [...held.route, edge]
+      const world = act(held.world, edge.action)
       const target = graph.states.get(edge.to)!
       const trail = `${route.map((each) => each.action).join(" ")} -> ${view.state(target)}`
       expect(seen(world), trail).toEqual({
@@ -250,9 +251,9 @@ it("replays every edge of the hand resize model through Doom's land, refit, undo
         t: target.t,
       })
       checked += 1
-      if (!paths.has(edge.to)) paths.set(edge.to, route)
+      if (!reached.has(edge.to)) reached.set(edge.to, { route, world })
     }
   }
   expect(checked).toBe(graph.edges.length)
-  expect(paths.size).toBe(graph.states.size)
+  expect(reached.size).toBe(graph.states.size)
 }, 180_000)

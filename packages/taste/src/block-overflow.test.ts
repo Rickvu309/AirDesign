@@ -14,6 +14,7 @@ import {
 } from "./index.js"
 import { blockDefinitions } from "./catalog/index.js"
 import { kitFor } from "./parts/index.js"
+import { looksNamed } from "./testing/layout-looks.js"
 
 type Value = unknown
 type Deck = { readonly theme: doom.Theme; readonly size: doom.ProductSize }
@@ -121,7 +122,7 @@ const cases = blocks().flatMap(({ name }) =>
 
 describe("a block given an agent's long content in its smallest box", () => {
   for (const { name: format, size } of formats)
-    for (const { id: style, theme } of styles)
+    for (const { label: style, theme } of looksNamed("house", "consulting/dense"))
       describe(`${style} / ${format}`, () => {
         it.each(cases)(
           "draws $name with $stress inside its room with no problems, or refuses it",

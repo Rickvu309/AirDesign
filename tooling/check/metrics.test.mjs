@@ -253,7 +253,6 @@ if (!faultyLines.includes("metric known-failures  now 5  goal 0")) throw new Err
 cache(1, 1)
 const fewerTests = await readMetrics(root)
 if (fewerTests.drift.length !== 0) throw new Error(`a removed test must not fail\n${fewerTests.drift.join("\n")}`)
-if (fewerTests.rows.some((row) => row.name === "test-count")) throw new Error("the test count is still a metric")
 
 record(1, 2)
 if (measuredHere({}) !== measures || measuredHere({ AIRDESIGN_UNIT_TESTS: "all" }) !== measures)

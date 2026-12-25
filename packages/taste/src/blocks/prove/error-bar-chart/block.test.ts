@@ -34,8 +34,6 @@ describe("the error bar chart block", () => {
       })
     })
 
-  it("notes more than two series and sets them side by side in the order the note names", () => {})
-
   for (const count of [3, 4])
     it(`notes more than two series and sets them side by side in the order the note names: ${String(count)}`, () => {
       const props = { groups: groups(4, count), seriesNames: shifts(count) }

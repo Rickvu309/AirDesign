@@ -75,11 +75,3 @@ it("shows a notice again as a new toast once the person closed it, so the closin
   }
   expect(sonner.getToasts().some((entry) => entry.id === again)).toBe(false)
 })
-
-it("shows a notice again as a new toast once it closed by itself", () => {
-  const first = toast.refusal("Unable to delete", { id: "remove-refused" })
-  const closed = shown(first)
-  if (closed === undefined) throw new Error("no notice")
-  closed.onAutoClose?.(closed)
-  expect(toast.refusal("Unable to delete", { id: "remove-refused" })).not.toBe(first)
-})

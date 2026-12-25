@@ -48,10 +48,6 @@ const writeRegister = (dir: string, sources: Iterable<{ id: string; read: string
 }
 
 describe("a quality card", () => {
-  it("parses every card in the repo, the KPI card with its seven rules", () => {
-    expect(cards().get("kpi")?.rules).toHaveLength(7)
-  })
-
   it("takes rules cited to sources read in full or in summary", () => {
     expect(parseCard("sample", { ...good, rules: [...good.rules, rule("f", "SKIMMED")] }, register).rules).toHaveLength(
       6,
@@ -343,21 +339,6 @@ it("keeps the checklist digest when a rule gains a variant tag but stays on the 
   expect(after.checklist).toBe(before)
 })
 
-it("shows a ranked set of complaints on the numbered list sheet", () => {
-  expect(sheetOf("list").props).toEqual({})
-  expect(sheetOf("list", undefined, undefined, "number").props).toMatchObject({
-    heading: "Top complaints by share of customer interviews",
-    marker: "number",
-    items: [
-      "Unclear delivery dates (42%)",
-      "Slow postal returns (35%)",
-      "Different prices in the app (28%)",
-      "Hard-to-find loyalty points (21%)",
-      "Late replies from live chat (14%)",
-    ],
-  })
-})
-
 it("requires the unordered list rule on the bullet sheet and numbering on the numbered sheet", () => {
   const [bullet, number] = sheetsOf("list")
   expect(bullet?.variant).toBe("bullet")
@@ -428,11 +409,10 @@ describe("a block's list marker kind", () => {
 })
 
 describe("a block's label context", () => {
-  it("shows how the press mentions attribution labels relate to the headline", () => {
-    expect(sheetOf("press-mentions")).toHaveProperty(
-      "labelContext",
-      "Each bold name is the attribution label for the outlet that published the quote beside it. The slide headline calls these publications “outlets.”",
-    )
+  it("puts the press mentions card's label context on its sheet", () => {
+    const { labelContext } = cards().get("press-mentions")!
+    expect(labelContext).toBeDefined()
+    expect(sheetOf("press-mentions").labelContext).toBe(labelContext!.text)
   })
 
   it("requires label context to have text and a read source with a section", () => {

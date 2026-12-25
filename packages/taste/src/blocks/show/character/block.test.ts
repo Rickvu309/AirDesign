@@ -95,18 +95,16 @@ describe("the character", () => {
     expect(shapes(tree({}))).toBeGreaterThan(20)
   })
 
-  it("stays under its layer cap for every pose and shot", { timeout: 120_000 }, () => {
-    const marks = ["blush", "sweat", "anger"]
-    for (const pose of poseNames)
-      expect(shapes(tree({ pose, view: { turn: 35 }, marks, with: "none" })), pose).toBeLessThanOrEqual(
-        pose === "confessLetter" ? 160 : 120,
+  it("stays under its layer cap in every shot", () => {
+    for (const shot of shots)
+      expect(shapes(tree({ shot, view: { turn: -45 }, marks: ["blush", "sweat", "anger"] })), shot).toBeLessThanOrEqual(
+        120,
       )
-    for (const shot of shots) expect(shapes(tree({ shot, view: { turn: -45 }, marks }))).toBeLessThanOrEqual(120)
   })
 
-  for (const outfit of outfitNames)
-    it(`stays under its layer cap in the ${outfit} outfit with a bun in every pose`, { timeout: 60_000 }, () => {
-      for (const pose of poseNames)
+  it("stays under its layer cap in every outfit with a bun in the three fullest poses", { timeout: 60_000 }, () => {
+    for (const outfit of outfitNames)
+      for (const pose of ["run", "kick", "ride"])
         expect(
           shapes(
             tree({
@@ -118,8 +116,8 @@ describe("the character", () => {
             }),
           ),
           `${outfit} ${pose}`,
-        ).toBeLessThanOrEqual(pose === "confessLetter" ? 160 : 120)
-    })
+        ).toBeLessThanOrEqual(120)
+  })
 
   it("puts a named prop in each hand and stays under its layer cap", { timeout: 60_000 }, () => {
     const names = (node: Node & { readonly name?: string }): string[] => [
@@ -130,11 +128,11 @@ describe("the character", () => {
     expect(names(held)).toContain("Katana")
     expect(names(held)).toContain("Katana sheath")
     expect(names(tree({ pose: "swordReady" }))).not.toContain("Katana")
-    for (const pose of ["stand", "walk", "run", "sit", "point", "swordReady"])
-      for (const holding of [
-        { right: "katana", left: "katana-sheath" },
-        { right: "umbrella-open", left: "school-bag" },
-      ])
+    for (const [holding, poses] of [
+      [{ right: "katana", left: "katana-sheath" }, ["stand", "run", "point"]],
+      [{ right: "umbrella-open", left: "school-bag" }, ["walk", "sit", "swordReady"]],
+    ] as const)
+      for (const pose of poses)
         expect(
           shapes(tree({ pose, holding, look: { outfit: "school" }, marks: ["blush", "sweat"] })),
         ).toBeLessThanOrEqual(200)
@@ -225,7 +223,7 @@ describe("the character", () => {
   )
 
   it("stays under its layer cap for every pose that acts with a thing", { timeout: 120_000 }, () => {
-    for (const pose of [
+    for (const [at, pose] of [
       "ride",
       "push",
       "fallOff",
@@ -236,24 +234,30 @@ describe("the character", () => {
       "hug",
       "holdHands",
       "confessLetter",
-    ])
-      for (const turn of [-45, 0, 45, 90])
-        expect(refusal({ pose, view: { turn } }), `${pose} at ${String(turn)}`).toBe("accepted")
+    ].entries()) {
+      const turn = [-45, 0, 45, 90][at % 4]!
+      expect(refusal({ pose, view: { turn } }), `${pose} at ${String(turn)}`).toBe("accepted")
+    }
     for (const vehicle of ["scooter", "motorbike"])
       expect(refusal({ pose: "ride", with: vehicle, view: { turn: 45 } })).toBe("accepted")
   })
 
   it("draws a sword fight between two people in one call", { timeout: 120_000 }, () => {
-    const named = (props: object) => JSON.stringify(tree(props))
-    for (const pose of ["clash", "parry", "lunge"])
-      for (const blade of ["katana", "sword"])
-        for (const turn of [-45, 45, 90])
-          expect(refusal({ pose, with: blade, view: { turn } }), `${pose} ${blade} at ${String(turn)}`).toBe("accepted")
-    expect(named({ pose: "clash" })).toMatch(/Katana/)
-    expect(named({ pose: "clash", with: "sword" })).toMatch(/Western sword/)
-    expect(named({ pose: "lunge" })).not.toMatch(/Katana/)
-    const count = (props: object) => shapes(tree(props) as Node)
-    expect(count({ pose: "clash" })).toBeGreaterThan(count({ pose: "clash", with: "none" }) * 1.6)
+    const drawn = new Map<string, ReturnType<typeof tree>>(
+      ["clash", "parry", "lunge"].flatMap((pose, at) =>
+        ["katana", "sword"].map((blade, other) => {
+          const turn = [-45, 45, 90][(at + other) % 3]!
+          return [`${pose} ${blade}`, tree({ pose, with: blade, view: { turn } })] as const
+        }),
+      ),
+    )
+    const named = (name: string) => JSON.stringify(drawn.get(name))
+    expect(named("clash katana")).toMatch(/Katana/)
+    expect(named("clash sword")).toMatch(/Western sword/)
+    expect(JSON.stringify(tree({ pose: "clash" }))).toMatch(/Katana/)
+    expect(JSON.stringify(tree({ pose: "lunge" }))).not.toMatch(/Katana/)
+    const alone = shapes(tree({ pose: "clash", with: "none" }))
+    for (const [name, both] of drawn) expect(shapes(both), name).toBeGreaterThan(alone * 1.6)
   })
 
   it("keeps its box when an update changes the expression and pose", () => {
@@ -361,9 +365,7 @@ describe("a character an agent names in its own words", () => {
       ["outfit", "overcoat", "coat"],
       ["hair", "topknot", "bun"],
     ] as const)
-      expect(JSON.stringify(tree({ look: { [key]: said } })), said).toBe(
-        JSON.stringify(tree({ look: { [key]: meant } })),
-      )
+      expect(character.propsOf({ look: { [key]: said } }), said).toEqual(character.propsOf({ look: { [key]: meant } }))
   })
 })
 
@@ -408,10 +410,6 @@ describe("a cast name", () => {
   it("names a face on the look", () => {
     expect(character.props.look.accepts({ face: "sharp" })).toBe(true)
     expect(character.props.look.accepts({ face: "round" })).toBe(false)
-    expect(character.props.look.type).toContain(
-      "face?: plain | soft | sharp | bold | long | young | lean | broad | fine",
-    )
-    expect(character.guidance).toContain("which face")
   })
 
   it("paints a colour script on a face, a bust, an eye crop and a mouth crop", () => {

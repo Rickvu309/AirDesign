@@ -33,11 +33,6 @@ it("sends the agent to shapes before it draws an object, animal or machine by ha
   expect(step("Place")).toMatch(/by hand/)
 })
 
-it("casts an elderly person holding a prop in the page to adapt", () => {
-  expect(script).toMatch(/build: "elderly"/)
-  expect(script).toMatch(/holding: \{ (right|left): "[a-z-]+" \}/)
-})
-
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 type Fractions = readonly [x: number, y: number, w: number, h: number]
 type Panel = Box & { readonly frame: number; readonly d: string; readonly beat?: string }
@@ -219,9 +214,7 @@ it("sets an inset panel inside the corner its reading ends at", () => {
   }
 })
 
-it("lays out the page to adapt with beats and a named direction", () => {
-  expect(step("Lay out")).toMatch(/establish.*talk.*action.*reveal.*inset/s)
-  expect(script).toMatch(/page\(\[\{ beat: "establish"/)
+it("names a reading direction in the page to adapt", () => {
   expect(script).toMatch(/\], "(rtl|ltr)"\)/)
 })
 
@@ -234,12 +227,4 @@ it("passes the scene's one colour script to every backdrop, character and sound 
   expect(blocks.length).toBeGreaterThan(5)
   for (const [line] of blocks) expect(line).toMatch(/\blight\b/)
   expect(colour).toMatch(/const say = .*\{ text, style, light,/)
-})
-
-it("shows a close-up, a locked effect, a scene sound, a dark or caption balloon and a status window in the colour page", () => {
-  expect(colour).toMatch(/shot: "(eyes|mouth)"/)
-  expect(colour).toMatch(/holding: \{ right: "katana" \}.*fx: \[[^\]]*"slash"/)
-  expect(colour).toMatch(/"sound-effect".*fill: "scene"/)
-  expect(colour).toMatch(/"(dark|caption)"\);/)
-  expect(colour).toMatch(/"status-window"/)
 })

@@ -2,7 +2,7 @@ import { expect, type BrowserContext, type Page } from "@playwright/test"
 import { airaStarters } from "../../apps/web/src/copy/aira-copy"
 import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
 import { forward, test, type Stack } from "./api-stack"
-import { openEditor } from "./editor-deck"
+import { newDeck, openEditor } from "./editor-deck"
 
 type Device = {
   readonly name: string
@@ -72,51 +72,37 @@ async function deckOnThirdSlide(page: Page, context: BrowserContext, stack: Stac
   return `${at.pathname}${at.search}`
 }
 
-for (const device of devices)
-  test(`${device.name}, ${String(device.width)}x${String(device.height)}, gets the ${device.layout} layout with nothing to scroll sideways`, async ({
-    page,
-    context,
-    stack,
-  }) => {
-    const opened = await openEditor(page, context, stack)
-    const sized = await deviceContext(context, page, device)
-    try {
-      const tab = await openOn(sized, stack, `/s/${opened.deck}`)
-      await tab.locator(ready[device.layout]).waitFor()
-      await expect(tab.locator(shown[device.layout === "editor" ? "aira" : "editor"])).toHaveCount(0)
-      expect(await sidewaysScroll(tab)).toBeLessThanOrEqual(0)
-    } finally {
-      await sized.close()
-    }
+async function startersWithEvenGaps(tab: Page, height: number) {
+  const aira = tab.locator("[data-phone-aira]")
+  const starters = airaStarters.deck.selection.map((words) => aira.getByRole("button", { name: words }))
+  for (const starter of starters) await expect(starter).toBeVisible()
+  const field = aira.locator("form").filter({ has: tab.locator("textarea") })
+  const boxes = await Promise.all([...starters, field].map((box) => box.boundingBox()))
+  const edges = boxes.map((box) => {
+    if (box === null) throw new Error("no box")
+    return { top: box.y, bottom: box.y + box.height }
   })
+  const gaps = edges.slice(1).map((edge, index) => Math.round(edge.top - (edges[index]?.bottom ?? 0)))
+  expect(gaps).toEqual([8, 8, 8])
+  expect(edges.at(-1)?.bottom).toBeLessThanOrEqual(height)
+}
 
-const uprightTouch = devices.filter((device) => device.touch && device.layout === "aira" && device.width >= 340)
+for (const { name, width, height, touch, layout } of devices)
+  test.describe(() => {
+    test.use({ viewport: { width, height }, hasTouch: touch, isMobile: touch })
 
-for (const device of uprightTouch)
-  test(`${device.name}, ${String(device.width)}x${String(device.height)}, fits the three starters and the Ask Aira field with 8px between them`, async ({
-    page,
-    context,
-    stack,
-  }) => {
-    const address = await deckOnThirdSlide(page, context, stack)
-    const sized = await deviceContext(context, page, device)
-    try {
-      const tab = await openOn(sized, stack, address)
-      const aira = tab.locator("[data-phone-aira]")
-      const starters = airaStarters.deck.selection.map((words) => aira.getByRole("button", { name: words }))
-      for (const starter of starters) await expect(starter).toBeVisible()
-      const field = aira.locator("form").filter({ has: tab.locator("textarea") })
-      const boxes = await Promise.all([...starters, field].map((box) => box.boundingBox()))
-      const edges = boxes.map((box) => {
-        if (box === null) throw new Error("no box")
-        return { top: box.y, bottom: box.y + box.height }
-      })
-      const gaps = edges.slice(1).map((edge, index) => Math.round(edge.top - (edges[index]?.bottom ?? 0)))
-      expect(gaps).toEqual([8, 8, 8])
-      expect(edges.at(-1)?.bottom).toBeLessThanOrEqual(device.height)
-    } finally {
-      await sized.close()
-    }
+    test(`${name}, ${String(width)}x${String(height)}, gets the ${layout} layout with nothing to scroll sideways${layout === "aira" ? ", and fits the three starters and the Ask Aira field with 8px between them" : ""}`, async ({
+      page,
+      context,
+      stack,
+    }) => {
+      const made = await newDeck(page, context, stack)
+      await page.goto(`/s/${made.deck}`)
+      await page.locator(ready[layout]).waitFor()
+      await expect(page.locator(shown[layout === "editor" ? "aira" : "editor"])).toHaveCount(0)
+      expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0)
+      if (layout === "aira") await startersWithEvenGaps(page, height)
+    })
   })
 
 test("folding and unfolding switches the layout in place on the same deck and slide, with the Agent panel open after", async ({

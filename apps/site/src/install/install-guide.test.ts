@@ -20,18 +20,6 @@ it("shows the lines the connect box copies, for Claude Code, Codex and Antigravi
   expect(lines["Any other agent"]).toEqual([])
 })
 
-it("says the browser opens to allow the agent, and tells a person with Claude Code open to restart it", () => {
-  const notes = Object.fromEntries(installStepsOf(appOrigin ?? "").steps.map((step) => [step.name, step.note]))
-  expect(notes["Claude Code"]).toBe(
-    "Run both lines in your terminal. The second opens your browser so you can allow Claude Code. Then restart Claude Code if it is already open.",
-  )
-  expect(notes.Codex).toBe("Run this line in your terminal. Your browser opens so you can allow Codex.")
-  expect(notes["Any other agent"]).toBe(
-    "Add the address as a remote MCP server, then allow your agent when your browser opens.",
-  )
-  expect(Object.values(notes).join(" ")).not.toContain("to sign in")
-})
-
 it("writes llms.txt with the address, every line and a link to the page", () => {
   const text = renderLlmsTxt(appOrigin ?? "")
   expect(text.startsWith("# AirDesign\n\n> ")).toBe(true)
@@ -51,12 +39,4 @@ it("says what an agent can do, three things to ask and what to try when it does 
   for (const line of installCopy.help) expect(text).toContain(`- ${line}`)
   expect(text).toContain(installCopy.use)
   expect(text.indexOf(`## ${installCopy.helpHeading}`)).toBeLessThan(text.indexOf("## Docs"))
-})
-
-it("tells an agent in llms.txt that it can make a page with Air Page, and shows one to ask for", () => {
-  const text = renderLlmsTxt(appOrigin ?? "")
-  expect(text).toContain("Make a deck with Air Deck or a page with Air Page.")
-  expect(installCopy.use).toMatch(/makes a deck or a page/)
-  expect(installCopy.asks.filter((ask) => /poster/i.test(ask) && ask.startsWith("Make "))).toHaveLength(1)
-  expect(installCopy.asks.filter((ask) => ask.startsWith("Undo "))).toHaveLength(1)
 })

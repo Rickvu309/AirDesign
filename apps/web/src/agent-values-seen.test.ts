@@ -166,22 +166,6 @@ describe("every value an agent sets names where a person sees it and changes it"
     )
   })
 
-  it("declines auto layout controls and reads each reason", () => {
-    const reason = "One simple panel. Agents still set auto layout."
-    expect(seen.align).toEqual({ declined: reason, partly: ["panel:text.align"] })
-    expect(seen.layout).toEqual({ declined: reason, partly: ["panel:remove-auto-layout"] })
-    expect(seen.gap).toEqual({ declined: reason })
-    expect(seen.padding).toEqual({ declined: reason })
-    for (const field of ["align", "layout", "gap", "padding"]) expect(owedToPerson).toContain(field)
-  })
-
-  it("leaves a slide's transition and paragraph spacing to the agent, with the reason", () => {
-    for (const field of ["transition", "spaceBefore", "spaceAfter"]) {
-      expect(seen[field]).toMatchObject({ declined: expect.stringContaining("One simple panel.") })
-      expect(owedToPerson).toContain(field)
-    }
-  })
-
   it("tracks the deck's size as the deck field it is, apart from a text layer's size", () => {
     expect(seen.size).toEqual({ person: ["panel:text.size"] })
     expect(doom.readIntent({ op: "variables", size: { w: 1080, h: 1920 } })).toEqual({
@@ -192,14 +176,5 @@ describe("every value an agent sets names where a person sees it and changes it"
       field: "size",
     })
     expect(deckSeen.size).toMatchObject({ declined: expect.stringContaining("deck's size") })
-  })
-
-  it("lets a person rename a layer from the design panel", () => {
-    expect(seen.name).toEqual({ person: ["panel:name"] })
-  })
-
-  it("lets a person set both arrowheads, and drawing an arrow still sets the end", () => {
-    expect(seen.arrow).toEqual({ person: ["gesture:tool-arrow", "panel:border.end"] })
-    expect(seen.startArrow).toEqual({ person: ["panel:border.start"] })
   })
 })

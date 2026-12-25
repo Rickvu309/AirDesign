@@ -1,9 +1,12 @@
 import type { ProductSize } from "@airdesign/doom"
 import { formats, productFormats } from "@airdesign/taste"
-import { describe, expect, it } from "vitest"
+import { layOutFromDrafts, layOutFromPrints } from "@airdesign/taste/testing"
+import { beforeEach, describe, expect, it } from "vitest"
 
 import { scriptLimits } from "./budget.js"
 import { agent } from "./testing/kit-copy.js"
+
+beforeEach(layOutFromDrafts)
 
 const poster = productFormats.page.find(({ name }) => name === "poster")!.size
 const wide = formats[0]!.size
@@ -186,6 +189,7 @@ insert({ parent, kind: "block", block: "figure", box: { x: 200, y: 200, w: 1600,
   })
 
   it("holds eight smooth bodies at 128 segments", async () => {
+    layOutFromPrints()
     const shape = {
       kind: "loft",
       segments: 128,

@@ -3,7 +3,7 @@ import { compileIntent } from "../intents/index.js"
 import type { Reading } from "../intents/index.js"
 import { type NodeId, type Doom, type Write, applyEdit, isRefusal, nodeId, rev } from "../index.js"
 import { agent, once, sampleDeck } from "./sample-deck.js"
-import { childrenOf, slidesOf, type Node } from "../model/index.js"
+import { childrenOf, type Node } from "../model/index.js"
 import { doomFromTree } from "../history/index.js"
 import { titleOnlyWrites } from "./title-placeholders.js"
 import { defaults, placement } from "./placement-rules.js"
@@ -49,8 +49,6 @@ export function compiled(doom: Doom, intent: Intent, mint = minter(), reading: R
 export const build = (doom: Doom, intent: Intent, mint = minter()): Doom => apply(doom, compiled(doom, intent, mint))
 
 export const agentDeck = (): Doom => started(sampleDeck())
-
-export const firstSlide = (doom: Doom): NodeId => slidesOf(doom)[0]!.id
 
 export const lastChild = (doom: Doom, parent: NodeId): Node => childrenOf(doom, parent).at(-1)!
 
