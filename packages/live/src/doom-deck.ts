@@ -24,7 +24,7 @@ import { landRules } from "./land-rules.js"
 import { pressFromLog } from "./press-before.js"
 import { caughtUpTo, offline, reachOf } from "./doom-reach.js"
 import { watchNewer } from "./doom-newer.js"
-import { senderOf } from "./doom-send.js"
+import { judged, senderOf } from "./doom-send.js"
 import { dropNotices, lostBlockEdits, setAsideBy } from "./doom-set-aside.js"
 import { forgetSteps, heldBySteps, joinStep, recordStep, relaySteps, type Step, topStep } from "./doom-steps.js"
 import { statusOf, type DeckStatus } from "./doom-status.js"
@@ -100,7 +100,7 @@ export function connected(
     newer = true
     tell()
   })
-  const send = senderOf(remote, deck, reworks)
+  const sender = senderOf(remote, deck, reworks)
 
   const view = () => projection.read(server, queue).view
 
@@ -310,12 +310,12 @@ export function connected(
       }
       let answer
       try {
-        answer = await send(queue)
+        answer = await sender.send(queue)
       } catch (error) {
         return link.thrown(once, error)
       }
-      if (answer === "alone") continue
-      if (answer.ok || answer.refusal === "edit" || answer.refusal === "size" || answer.refusal === "field") reached()
+      if (sender.undecided(answer)) continue
+      if (judged(answer)) reached()
       if (answer.ok) {
         if (!(await reach(answer.rev).catch(() => false))) return offline
         if (acceptedWithoutRow(head.edit, answer.rev)) queue = landed(queue, once, server.rev)
