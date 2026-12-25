@@ -94,15 +94,16 @@ describe("reading a film from its file", () => {
     })
   })
 
-  it("keeps a shot's place when the player cannot draw what is in it yet", () => {
-    const rolling = { ...actor, move: { ...actor.move, how: "roll" } }
-    const world = { ...actor, form: "world" }
-    const film = filmOf(readFilm(filmWith({ ...shot, actors: [rolling, world] }, { ...shot, actors: [world] }, shot)))!
-    expect(film.shots.map(({ actors }) => actors.map(({ cast, move }) => `${cast} ${move.how}`))).toEqual([
-      ["kite roll"],
-      [" still"],
-      ["kite float"],
-    ])
+  it("hands over every form a shot can have, and the part of a video that plays", () => {
+    const forms = ["solid", "cuts", "photo", "print", "world"]
+    const view = filmWith({
+      ...shot,
+      actors: forms.map((form) => ({ ...actor, form, move: { ...actor.move, how: "still" } })),
+    })
+    const part = { ...kite, frames: { from: 3, to: 40 } }
+    const film = filmOf(readFilm(edited(view, [{ node: deckOf(view), prop: "film.material.kite", value: part }])))!
+    expect(film.shots[0].actors.map(({ form }) => form)).toEqual(forms)
+    expect(film.material[0]!.frames).toEqual({ from: 3, to: 40 })
   })
 
   it("hands over a shot that only shows inside another, outside the film's own time", () => {

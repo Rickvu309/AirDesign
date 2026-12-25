@@ -11,6 +11,7 @@ import {
   NoColorSpace,
   RedFormat,
   SRGBColorSpace,
+  type Texture,
   Vector2,
 } from "three"
 import type { Material } from "../film.js"
@@ -21,7 +22,6 @@ import { framed, printOf, reliefOf, sheetOf, type Sides, within } from "./pictur
 export type Surface = { readonly skin: MeshPhysicalMaterial; readonly shade: MeshDepthMaterial }
 export type Card = {
   readonly surface: MeshPhysicalMaterial
-  readonly gone: { value: number }
   readonly width: number
   readonly height: number
 }
@@ -116,6 +116,25 @@ export function madePrint(picture: OffscreenCanvas, { colors }: Material): Paper
   }
 }
 
+export const paperWhite = 0.78
+
+export const cardOf = (whole: Texture, hole: Texture): MeshPhysicalMaterial =>
+  look({
+    key: "print",
+    map: whole,
+    color: new Color().setScalar(paperWhite),
+    roughness: 0.62,
+    extend(shader) {
+      shader.uniforms.hole = { value: hole }
+      shader.vertexShader = `attribute float gone;\nvarying float vGone;\n${swapped(shader.vertexShader, "#include <begin_vertex>", "#include <begin_vertex>\nvGone = gone;")}`
+      shader.fragmentShader = `varying float vGone;\nuniform sampler2D hole;\n${swapped(
+        shader.fragmentShader,
+        "#include <map_fragment>",
+        "#include <map_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, texture2D(hole, vMapUv).rgb * diffuse, vGone);",
+      )}`
+    },
+  })
+
 export function skinsOf(
   material: Material,
   paper: Paper,
@@ -128,7 +147,6 @@ export function skinsOf(
   const high = heightMap(height)
   const whole = textureOf(paper.whole)
   const hole = textureOf(paper.hole)
-  const gone = { value: 0 }
   const round = material.face !== undefined
   const skin = look({
     key: "skin",
@@ -155,27 +173,14 @@ export function skinsOf(
       "uniform sampler2D height, photo;\nuniform vec3 core;\nuniform float cored;\n",
     ),
   })
-  const print = look({
-    key: "print",
-    map: whole,
-    roughness: 0.62,
-    extend(shader) {
-      shader.uniforms.gone = gone
-      shader.uniforms.hole = { value: hole }
-      shader.fragmentShader = `uniform float gone;\nuniform sampler2D hole;\n${swapped(
-        shader.fragmentShader,
-        "#include <map_fragment>",
-        "#include <map_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, texture2D(hole, vMapUv).rgb, gone);",
-      )}`
-    },
-  })
+  const print = cardOf(whole, hole)
   const skinShade = shade(slabs, "skin-shade")
   const fleshShade = shade(faces({ height: { value: high } }, "", "uniform sampler2D height;\n"), "flesh-shade")
   return {
     skin,
     shade: skinShade,
     flesh: { skin: flesh, shade: fleshShade },
-    card: { surface: print, gone, ...paper.sides },
+    card: { surface: print, ...paper.sides },
     free() {
       for (const held of [skin, skinShade, flesh, fleshShade, print, map, relief, high, whole, hole]) held.dispose()
     },

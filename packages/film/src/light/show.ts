@@ -199,7 +199,7 @@ export function openShow(canvas: OffscreenCanvas) {
     camera.updateMatrixWorld()
     right.setFromMatrixColumn(camera.matrixWorld, 0)
     up.setFromMatrixColumn(camera.matrixWorld, 1)
-    const [across, rise] = disc(spread[0]!, spread[1]!).map((value) => value * lensWidth * eye.focus) as [
+    const [across, rise] = disc(spread[0]!, spread[1]!).map((value) => value * lensWidth * eye.lens * eye.focus) as [
       number,
       number,
     ]
@@ -282,7 +282,7 @@ export function openShow(canvas: OffscreenCanvas) {
   function end(into: WebGLRenderTarget | null) {
     if (on === null) return
     const { stage, frame, targets, done } = on
-    const { focus, degrees } = stage.eye(frame + 0.5)
+    const { focus, degrees, lens } = stage.eye(frame + 0.5)
     const { uniforms } = finish
     uniforms.sum!.value = targets.sum.texture
     uniforms.depth!.value = targets.depth.texture
@@ -290,7 +290,7 @@ export function openShow(canvas: OffscreenCanvas) {
     uniforms.seed!.value = Math.floor(frame) % 997
     uniforms.count!.value = done
     uniforms.focus!.value = focus
-    uniforms.blur!.value = (lensWidth * focus * targets.height * 0.5) / Math.tan((degrees * radians) / 2)
+    uniforms.blur!.value = (lensWidth * lens * focus * targets.height * 0.5) / Math.tan((degrees * radians) / 2)
     if (into === null) renderer.setSize(targets.width, targets.height, false)
     finish.run(into)
   }

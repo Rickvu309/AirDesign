@@ -1,25 +1,50 @@
 import { Color } from "three"
-import type { Actor, Material, Scene, Shot } from "../film.js"
+import { type Actor, beatsIn, type Material, type Scene, type Shot } from "../film.js"
 import { type Looks, looksIn } from "../keep/looks.js"
+import { clipOf, moves } from "../photo/clip.js"
 import { printedOf } from "../photo/print.js"
-import { hasOwnPrint, solidOf } from "../photo/solid.js"
+import { hasOwnPrint, type Solid, solidOf } from "../photo/solid.js"
 import type { Media, Sources } from "../photo/sources.js"
+import { worldOf } from "../photo/world.js"
 import type { Cast, CastFor } from "../stage/set.js"
 
 const mostCasts = 16
+const idleReading = 3
 
 type Making = { readonly coming: Promise<string | null>; cast?: Cast }
 export type Detail = { readonly whole: boolean; readonly short: number; readonly passes: number }
 type Still = (scene: Scene, shot: string, beat: number, detail: Detail) => Promise<ImageBitmap>
-export type Ready = { readonly castFor: CastFor; readonly missing: readonly string[] }
+export type Ready = {
+  readonly castFor: CastFor
+  readonly play: (frame: number) => Promise<void>
+  readonly missing: readonly string[]
+}
 
-type Kind = "print" | "photo" | "solid"
+type Want = { readonly kind: Kind; readonly plays: boolean }
+type Kind = "print" | "photo" | "world" | "solid"
 
-const kindOf = ({ form }: Actor, material: Material): Kind =>
-  form === "print" || (form === "photo" && hasOwnPrint(material)) ? form : "solid"
+const kindOf = ({ form, clone }: Actor, material: Material): Kind =>
+  form === "world"
+    ? clone.how === "one"
+      ? "world"
+      : "print"
+    : form === "print" || (form === "photo" && hasOwnPrint(material))
+      ? form
+      : "solid"
 
-export function castsOf(media: Media, still: Still) {
+const makers: Readonly<Record<Kind, (material: Material, sources: Sources) => Promise<Solid>>> = {
+  print: printedOf,
+  world: worldOf,
+  photo: async (material, sources) => solidOf(material, sources, true),
+  solid: async (material, sources) => solidOf(material, sources, false),
+}
+
+const weightOf = ({ cast }: Making): number => (cast?.world ? 5 : 1)
+
+export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => void) {
   const made = new Map<string, Making>()
+  const files = new Map<string, Blob>()
+  const moving = new Map<string, Promise<boolean>>()
   const looked = new WeakMap<Scene, Looks>()
 
   function looksFor(scene: Scene): Looks {
@@ -28,15 +53,61 @@ export function castsOf(media: Media, still: Still) {
     return looks
   }
 
-  async function make(key: string, material: Material, kind: Kind, sources: Sources): Promise<string | null> {
+  async function fetched(id: string): Promise<Blob> {
+    const file = files.get(id)
+    files.delete(id)
+    return file ?? media(id)
+  }
+
+  async function movesIn(id: string): Promise<boolean> {
+    const looked =
+      moving.get(id) ??
+      (async () => {
+        const file = await media(id)
+        files.set(id, file)
+        return moves(file)
+      })().catch(() => {
+        moving.delete(id)
+        return false
+      })
+    moving.set(id, looked)
+    return looked
+  }
+
+  async function cast(material: Material, { kind, plays }: Want, sources: Sources): Promise<Cast> {
+    const { from, frames } = material
+    const clip = "media" in from && plays ? await clipOf(await fetched(from.media), frames) : null
+    const image: Sources["image"] =
+      clip === null || !("media" in from)
+        ? sources.image
+        : async (id) => (id === from.media ? clip.still() : sources.image(id))
+    const wear = kind === "print" || kind === "world" ? [] : material.colors.map((colour) => new Color(colour))
     try {
-      const cast = await (kind === "print"
-        ? printedOf(material, sources)
-        : solidOf(material, sources, kind === "photo"))
+      const solid = await makers[kind](material, { ...sources, image })
+      const { screen, free } = solid
+      if (screen === null) clip?.rest()
+      return {
+        ...solid,
+        wear,
+        play: async (seconds) => (screen === null ? undefined : clip?.play(screen, seconds)),
+        rest: () => clip?.rest(),
+        free() {
+          clip?.close()
+          free()
+        },
+      }
+    } catch (error) {
+      clip?.close()
+      throw error
+    }
+  }
+
+  async function make(key: string, material: Material, want: Want, sources: Sources): Promise<string | null> {
+    try {
+      const done = await cast(material, want, sources)
       const entry = made.get(key)
-      const wear = kind === "print" ? [] : material.colors.map((colour) => new Color(colour))
-      if (entry === undefined) cast.free()
-      else entry.cast = { ...cast, wear }
+      if (entry === undefined) done.free()
+      else entry.cast = done
       return null
     } catch (error) {
       made.delete(key)
@@ -46,18 +117,27 @@ export function castsOf(media: Media, still: Still) {
 
   function dropOldest(used: ReadonlySet<string>) {
     if ([...made.values()].some(({ cast }) => cast === undefined)) return
-    for (const [key, { cast }] of made) {
-      if (made.size <= mostCasts) return
+    let held = [...made.values()].reduce((sum, making) => sum + weightOf(making), 0)
+    for (const [key, making] of made) {
+      const { cast } = making
+      if (held <= mostCasts) return
       if (used.has(key)) continue
       made.delete(key)
-      cast?.free()
+      held -= weightOf(making)
+      if (cast === undefined) continue
+      dropped(cast)
+      cast.free()
     }
   }
 
-  return async function ready(scene: Scene, { actors }: Shot, detail: Detail): Promise<Ready> {
+  return async function ready(scene: Scene, shot: Shot, detail: Detail): Promise<Ready> {
+    const { actors } = shot
     const looks = looksFor(scene)
     const sources: Sources = {
-      image: async (id) => createImageBitmap(await media(id)),
+      async image(id) {
+        const file = await fetched(id)
+        return createImageBitmap(file)
+      },
       still: async (shot, beat) => still(scene, shot, beat, detail),
     }
     const keys = await Promise.all(
@@ -67,17 +147,26 @@ export function castsOf(media: Media, still: Still) {
         if (material === undefined || look === null) return null
         const kind = kindOf(actor, material)
         const seen = "shot" in material.from ? [detail.short, detail.passes, scene.shape, scene.bpm, scene.fps] : []
-        const key = [kind, look, ...seen].join("|")
-        const making = made.get(key) ?? { coming: make(key, material, kind, sources) }
+        const plays = "media" in material.from && (await movesIn(material.from.media))
+        const key = [kind, look, ...seen, ...(plays ? [actor.at] : [])].join("|")
+        const making = made.get(key) ?? { coming: make(key, material, { kind, plays }, sources) }
         made.delete(key)
         made.set(key, making)
         return { key, making }
       }),
     )
     const missing = await Promise.all(keys.map(async (each) => each?.making.coming))
-    dropOldest(new Set(keys.map((each) => each?.key ?? "")))
+    const used = new Set(keys.map((each) => each?.key ?? ""))
+    const idle = [...made].filter(([key]) => !used.has(key))
+    for (const [, { cast }] of idle.slice(0, -idleReading)) cast?.rest()
+    dropOldest(used)
     return {
       castFor: (actor) => keys[actors.indexOf(actor)]?.making.cast,
+      async play(frame) {
+        const beat = Math.min(beatsIn(scene, frame), shot.beats, shot.freeze ?? Infinity)
+        for (const [slot, { at }] of actors.entries())
+          await keys[slot]?.making.cast?.play(((beat - at) * 60) / scene.bpm)
+      },
       missing: [...new Set(missing.filter((reason) => typeof reason === "string"))],
     }
   }

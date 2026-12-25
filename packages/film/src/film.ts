@@ -1,4 +1,4 @@
-type Form = "solid" | "cuts" | "photo" | "print"
+type Form = "solid" | "cuts" | "photo" | "print" | "world"
 type Pattern =
   | "one"
   | "ring"
@@ -88,6 +88,7 @@ export type Material = {
   readonly id: string
   readonly from: { readonly media: string } | { readonly shot: string; readonly beat: number }
   readonly made?: { readonly cut?: string; readonly empty?: string; readonly depth?: string }
+  readonly frames?: { readonly from: number; readonly to: number }
   readonly face?: string
   readonly thick: number
   readonly core?: string

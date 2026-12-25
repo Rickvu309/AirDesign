@@ -1,7 +1,7 @@
 import { Box3, type BufferGeometry, Vector3 } from "three"
 import type { Material } from "../film.js"
 import { cells, distanceInside, maskOf, outlineOf, softened } from "./distance.js"
-import { bledOver, pictureOf, pixelsOf } from "./picture.js"
+import { bledOver, pictureOf, pixelsOf, type Screen, screenOn } from "./picture.js"
 import { type Card, madePrint, realPrint, skinsOf, type Surface } from "./skins.js"
 import { allOf, type Sources, wholeOf } from "./sources.js"
 import { solidMesh } from "./solid-mesh.js"
@@ -11,6 +11,8 @@ export type Solid = Surface & {
   readonly flesh: Surface | null
   readonly card: Card | null
   readonly sheet: boolean
+  readonly world: Box3 | null
+  readonly screen: Screen | null
   readonly fit: number
   readonly tall: number
   readonly foot: number
@@ -104,13 +106,17 @@ export async function solidOf(material: Material, sources: Sources, leaves = fal
   const { left, right, top, bottom } = extent
   const height = heightOf(inside, mask, extent, material.thick, deep == null ? null : pixelsOf(pictureOf(deep, false)))
   const paper = photo == null || hole == null ? madePrint(picture, material) : realPrint(photo, hole)
+  const sides = { width: image.width, height: image.height }
   for (const each of [image, deep, photo, hole]) each?.close()
-  const { free, ...skins } = skinsOf(material, paper, picture, bledOver(picture), height)
+  const bled = bledOver(picture)
+  const { free, ...skins } = skinsOf(material, paper, picture, bled, height)
   const meshes = meshSteps.map((step) => solidMesh(height, outline, step))
   return {
     ...skins,
     meshes,
     sheet: false,
+    world: null,
+    screen: shaped === undefined ? screenOn(skins.skin.map!, bled, sides) : null,
     fit: Math.min(1, 1.25 / (unit(bottom) - unit(top))),
     tall: (bottom - top) / (right - left),
     foot: -unit(bottom + 1),

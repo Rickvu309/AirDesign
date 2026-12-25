@@ -26,10 +26,7 @@ export type Crowd = {
 function sharing(geometry: BufferGeometry): BufferGeometry {
   const shared = new BufferGeometry()
   shared.setIndex(geometry.getIndex())
-  for (const name of ["position", "normal", "uv"]) {
-    const attribute = geometry.getAttribute(name)
-    if (attribute !== undefined) shared.setAttribute(name, attribute)
-  }
+  for (const [name, attribute] of Object.entries(geometry.attributes)) shared.setAttribute(name, attribute)
   return shared
 }
 

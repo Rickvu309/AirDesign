@@ -1,7 +1,7 @@
 import { Vector3 } from "three"
 import type { CameraFrame, Shot } from "../film.js"
 import { clamp, mix, radians } from "./numbers.js"
-import { standsUp } from "./pose.js"
+import { opensOnto, standsUp } from "./pose.js"
 import { eased, landingOf } from "./timing.js"
 
 export type Eye = {
@@ -11,12 +11,14 @@ export type Eye = {
   readonly degrees: number
   readonly focus: number
   readonly step: number
+  readonly lens: number
 }
 
 const swings: ReadonlySet<keyof CameraFrame> = new Set(["az", "x", "y", "roll"])
+export const windowFar = 2.78
 const crowded = new Set(["wall", "tunnel", "rain"])
 
-function stepBack({ actors: [lead] }: Shot, ratio: number): number {
+export function stepBack({ actors: [lead] }: Shot, ratio: number): number {
   if (crowded.has(lead.clone.how)) return 1
   const fit = ratio >= 1.7 ? 1 : ratio >= 0.95 ? 1.02 : 1.2
   return lead.clone.how === "word" ? fit * 1.08 : fit
@@ -26,6 +28,11 @@ function viewDegrees(mm: number, ratio: number): number {
   const down = 18 / mm / (16 / 9)
   if (ratio >= 1.7) return (2 * Math.atan(down)) / radians
   return ((2 * Math.atan((down * (16 / 9)) / Math.max(ratio, 0.92))) / radians) * (ratio < 1 ? 1 : 0.92)
+}
+
+export function coverOf(shot: Shot, ratio: number, { x, y }: { readonly x: number; readonly y: number }): number {
+  const high = 2 * windowFar * stepBack(shot, ratio) * Math.tan((viewDegrees(50, ratio) * radians) / 2)
+  return Math.max(1, (high * ratio) / (2 * x), high / (2 * y))
 }
 
 export function eyeOf(shot: Shot, beat: number, ratio: number, high: number): Eye {
@@ -52,5 +59,13 @@ export function eyeOf(shot: Shot, beat: number, ratio: number, high: number): Ey
   if (Math.abs(forward.y) > 0.985)
     up.set(Math.sin(az) * Math.sign(forward.y), 0, Math.cos(az) * Math.sign(forward.y)).normalize()
   up.applyAxisAngle(forward, value("roll") * radians)
-  return { at, look, up, degrees: viewDegrees(value("mm"), ratio), focus: Math.max(3, far), step }
+  return {
+    at,
+    look,
+    up,
+    degrees: viewDegrees(value("mm"), ratio),
+    focus: Math.max(3, far),
+    step,
+    lens: opensOnto(lead) ? 0.1 : 1,
+  }
 }

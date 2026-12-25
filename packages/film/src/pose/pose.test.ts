@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import type { Actor } from "../film.js"
 import { sampleActor, sampleShot } from "../testing/sample-film.js"
-import { eyeOf } from "./eye.js"
+import { coverOf, eyeOf } from "./eye.js"
 import { spot } from "./patterns.js"
 import { type Pose, poseOf } from "./pose.js"
 import { eased } from "./timing.js"
@@ -164,6 +164,37 @@ describe("where the things in a shot stand", () => {
       Math.max(...placesOf(poseAt({ clone: crowd("ring", n) }, 1)).map(([x, , z]) => Math.hypot(x!, z!)))
     expect(far(40)).toBeLessThan(8)
     expect(far(600)).toBeLessThan(20)
+  })
+})
+
+describe("a photo world", () => {
+  const waking = sampleActor({ form: "world", move: { how: "wake", amount: 1, every: 1 }, turn: 90, x: 0.4 })
+  const woken = (beat: number) => poseOf(sampleShot({ beats: 8, actors: [waking], floor: true }), waking, beat, body)
+
+  it("lies flat first, then stands up where its print lies", () => {
+    expect([0, 0.5, 2, 3, 6].map((beat) => woken(beat).rise)).toEqual([0, 0, 0.3125, 0.5625, 1])
+    expect([woken(0).empty, woken(6).empty]).toEqual([0, 1])
+    const here = spot()
+    woken(3).place(0, here)
+    expect(here.at.toArray()).toEqual([0.4, 0, 0])
+  })
+
+  it("fills a film of any shape from the camera that took the photo", () => {
+    const opened = sampleShot({ actors: [sampleActor({ form: "world" })] })
+    for (const ratio of [16 / 9, 1, 9 / 16]) {
+      const camera = { az: 0, el: 0, far: 2.78, mm: 50, x: 0, y: 0, roll: 0 }
+      const { at, degrees, lens } = eyeOf(
+        { ...opened, camera: { from: camera, to: camera, ease: "even" } },
+        0,
+        ratio,
+        1,
+      )
+      const high = 2 * at.z * Math.tan((degrees * Math.PI) / 360)
+      const cover = coverOf(opened, ratio, { x: 1, y: 0.75 })
+      expect(high).toBeLessThanOrEqual(1.5 * cover + 1e-9)
+      expect(high * ratio).toBeLessThanOrEqual(2 * cover + 1e-9)
+      expect(lens).toBeLessThan(0.2)
+    }
   })
 })
 

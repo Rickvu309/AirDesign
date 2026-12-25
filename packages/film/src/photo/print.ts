@@ -85,7 +85,7 @@ function paperMesh(width: number, height: number, step: number): BufferGeometry 
 
 export async function printedOf(material: Material, sources: Sources): Promise<Solid> {
   const image = await wholeOf(material, sources)
-  const { canvas } = framed(image)
+  const { canvas, paint } = framed(image)
   image.close()
   const map = textureOf(canvas)
   const scale = 2 / Math.max(canvas.width, canvas.height)
@@ -107,6 +107,8 @@ export async function printedOf(material: Material, sources: Sources): Promise<S
     card: null,
     meshes,
     sheet: true,
+    world: null,
+    screen: { texture: map, paint },
     fit: Math.min(1, 1.25 / height),
     tall: height / width,
     foot: -height / 2,
