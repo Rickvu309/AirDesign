@@ -4,7 +4,7 @@ import { loadAccount, type AccountLoad } from "@/account/account-load"
 import { signOut } from "@/account/sign-out"
 import { nameSentryPerson } from "@/account/sentry-person"
 
-type Profile = { name: string | null; save: (name: string) => void }
+type Profile = { name: string | null; save: (name: string) => void; nameless?: ReactNode }
 const ProfileContext = createContext<Profile | null>(null)
 export function useAccountProfile() {
   return useContext(ProfileContext)
@@ -29,11 +29,12 @@ export function AccountProfile({ children }: { children: ReactNode }) {
     }
     setAccount((current) => (current?.kind === "account" ? { ...current, name } : current))
   }
-  if (account?.kind !== "account" || account.name !== null)
-    return (
-      <ProfileContext value={{ name: account?.kind === "account" ? account.name : null, save }}>
-        {children}
-      </ProfileContext>
-    )
-  return <AccountNamePage email={account.email} onSave={save} onSignOut={() => void signOut()} />
+  const name = account?.kind === "account" ? account.name : null
+  const nameless = account?.kind === "account" && name === null
+  const page = nameless ? (
+    <AccountNamePage email={account.email} onSave={save} onSignOut={() => void signOut()} />
+  ) : null
+  return (
+    <ProfileContext value={{ name, save, ...(page === null ? {} : { nameless: page }) }}>{children}</ProfileContext>
+  )
 }

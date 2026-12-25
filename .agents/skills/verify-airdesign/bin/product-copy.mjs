@@ -76,3 +76,6 @@ export const { settingsCopy } = createRequire(import.meta.url)("../../../../apps
 
 export const { deckViewCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/deck-view-copy.ts")
 export const { presentCopy } = createRequire(import.meta.url)("../../../../apps/web/src/copy/present-copy.ts")
+export const { showtimeCopy, showtimeTopics } = createRequire(import.meta.url)(
+  "../../../../apps/web/src/copy/showtime-copy.ts",
+)

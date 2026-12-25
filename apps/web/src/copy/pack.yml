@@ -52,6 +52,7 @@ public:
   - shape-copy.ts
   - shared-deck-copy.ts
   - shortcut-copy.ts
+  - showtime-copy.ts
   - sizes-copy.ts
   - slide-list-copy.ts
   - slide-notes-copy.ts

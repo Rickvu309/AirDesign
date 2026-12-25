@@ -183,7 +183,7 @@ export function mailsIn(text) {
     .map((line) => JSON.parse(line))
 }
 
-async function signIn(state, email = `verify${randomBytes(4).toString("hex")}@example.com`) {
+async function signIn(state, email = `verify${randomBytes(4).toString("hex")}@example.com`, { nameless = false } = {}) {
   const { signInRoutes, accountRoutes } = await catalog(state)
   const asked = await call(state.origin, signInRoutes.email.method, signInRoutes.email.path, { email })
   if (asked.status !== 202) throw new Error(`sign-in email answered ${String(asked.status)}`)
@@ -203,7 +203,7 @@ async function signIn(state, email = `verify${randomBytes(4).toString("hex")}@ex
     accountRoutes.profile === undefined
       ? undefined
       : await call(state.origin, "POST", accountRoutes.profile.path, {}, signed.cookie)
-  if (profile?.status === 200 && profile.json.account.name === null) {
+  if (!nameless && profile?.status === 200 && profile.json.account.name === null) {
     const named = await call(state.origin, "POST", accountRoutes.name.path, { name: "Verify" }, signed.cookie)
     if (named.status !== 200) throw new Error(`name answered ${String(named.status)}`)
   }
@@ -284,8 +284,8 @@ export async function journeyKit({ run, name, page, context }) {
       const { code, link } = readSignInMail(sent.text)
       return { sent, code, link: link.replace(fakeOrigins.app, state.origin) }
     },
-    async signIn(again) {
-      const { email, cookie, cookies } = await signIn(state, again)
+    async signIn(again, options) {
+      const { email, cookie, cookies } = await signIn(state, again, options)
       await context.addCookies(browserCookies(cookies))
       return { email, cookie }
     },

@@ -14,6 +14,7 @@ import {
   productCopy,
   templateCopy,
 } from "../../.agents/skills/verify-airdesign/bin/product-copy.mjs"
+import { withoutShow } from "../../.agents/skills/verify-airdesign/journeys/first-show.mjs"
 import { keepFailedPage, watch } from "./failed-page.mjs"
 
 const fromApi = createRequire(new URL("../../apps/api/package.json", import.meta.url))
@@ -136,6 +137,7 @@ async function openContext() {
   await opened.addInitScript(() => {
     window.print = () => {}
   })
+  await withoutShow(opened)
   watching = watch(opened)
   return opened
 }

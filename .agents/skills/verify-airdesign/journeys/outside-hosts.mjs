@@ -3,6 +3,7 @@ import { expect } from "@playwright/test"
 import { accountCopy, exportCopy, productCopy, settingsCopy, templateCopy } from "../bin/product-copy.mjs"
 import { slowPaint } from "../look/doom-deck.mjs"
 import { connectOutsideAgent } from "./aira-panel.mjs"
+import { withoutShow } from "./first-show.mjs"
 
 export default async function drive(kit) {
   const { page, context, origin, siteOrigin, mailParts, post, oauthRoutes, capture, note } = kit
@@ -18,6 +19,7 @@ export default async function drive(kit) {
     window.print = () => {}
   })
 
+  await withoutShow(page)
   const email = `outside${Date.now().toString(36)}@example.com`
   await page.goto("/")
   await expect(page).toHaveURL(`${origin}/sign-in?next=%2F`)

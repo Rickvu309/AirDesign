@@ -16,6 +16,7 @@ import { TemplatePreviewPage } from "./templates/template-preview-page"
 import { creatorAt, templateAt, templatePaths } from "./templates/template-routes"
 
 import { AccountProfile } from "./account/account-profile"
+import { FirstShow, type FirstFile } from "./first-show"
 import { signInAddress } from "./account/sign-in-address"
 import { updateMessenger } from "./account/messenger"
 import { messengerRoute } from "./account/messenger-route"
@@ -54,7 +55,7 @@ function currentPath(): string {
   return window.location.pathname.replace(/\/$/, "") || "/"
 }
 
-function AppRoutes() {
+function useRoute() {
   const layout = useScreenLayout()
   const [route, setRoute] = useState(() => ({ path: currentPath(), layout, fromAira: false }))
   const switched = route.layout !== layout
@@ -72,12 +73,19 @@ function AppRoutes() {
     window.addEventListener("popstate", reload)
     return () => window.removeEventListener("popstate", reload)
   }, [])
-  useMessenger(path, messengerRoute(path) && !isOAuthConsentPath(window.location.pathname))
   function navigate(next: string) {
     if (!messengerRoute(new URL(next, window.location.origin).pathname)) updateMessenger(false)
     window.history.pushState(null, "", next)
     setRoute({ path: next, layout, fromAira: false })
   }
+  return { path, layout, fromAira, navigate }
+}
+
+type Route = ReturnType<typeof useRoute>
+
+function AppRoutes({ path, layout, fromAira, navigate, open, onFirstFile }: Route & FirstFile) {
+  const aira = layout === "aira"
+  useMessenger(path, messengerRoute(path) && !isOAuthConsentPath(window.location.pathname))
   const openDeck = useEffectEvent(navigate)
   const home = !aira && (path === "/" || path === "/all")
   const [listed, setListed] = useState(false)
@@ -115,6 +123,7 @@ function AppRoutes() {
           section={homeSection(path)}
           navigate={navigate}
           onListed={() => setListed(true)}
+          {...(onFirstFile === undefined ? {} : { onFirstFile })}
         />
         <PageToaster />
       </>
@@ -145,7 +154,11 @@ function AppRoutes() {
   if (editorPath !== null)
     return (
       <Suspense>
-        <Editor id={editorPath[1] ?? null} start={{ fromAira, sizes: sizesAddressRead(window.location.search) }} />
+        <Editor
+          id={editorPath[1] ?? null}
+          {...(open === undefined ? {} : { open })}
+          start={{ fromAira, sizes: sizesAddressRead(window.location.search) }}
+        />
       </Suspense>
     )
   if (isOAuthConsentPath(window.location.pathname)) return <OAuthAuthorize />
@@ -158,12 +171,25 @@ function AppRoutes() {
   return <NotFoundPage kind="address" />
 }
 
+function Visit() {
+  const route = useRoute()
+  return (
+    <FirstShow path={route.path} wide={route.layout === "editor"} navigate={route.navigate}>
+      {(first) => <AppRoutes {...route} {...first} />}
+    </FirstShow>
+  )
+}
+
+function Unnamed() {
+  return <AppRoutes {...useRoute()} />
+}
+
 export default function App() {
   const path = currentPath()
-  if (path.startsWith("/screens") || isOAuthConsentPath(window.location.pathname)) return <AppRoutes />
+  if (path.startsWith("/screens") || isOAuthConsentPath(window.location.pathname)) return <Unnamed />
   return (
     <AccountProfile>
-      <AppRoutes />
+      <Visit />
     </AccountProfile>
   )
 }

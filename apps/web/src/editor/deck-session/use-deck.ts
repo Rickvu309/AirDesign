@@ -70,6 +70,7 @@ export type OpenOptions = {
   readonly storage?: DoomStorage
   readonly mint?: () => string
   readonly arrived?: (id: string) => void
+  readonly made?: (deck: DoomDeck) => void
   readonly measure?: () => doom.Measure | null
   readonly reload?: () => boolean
 }
@@ -151,6 +152,7 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
       }
       if (fresh) {
         latest.current.arrived?.(deck)
+        latest.current.made?.(opened.deck)
         forgetOpeningDeck(deck)
       }
       void opened.deck.sync()

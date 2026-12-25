@@ -2,6 +2,7 @@ import { setTimeout as delay } from "node:timers/promises"
 import { productCopy, accountCopy } from "../bin/product-copy.mjs"
 import { expect } from "@playwright/test"
 import signUpName from "../look/states/sign-up-name.mjs"
+import { withoutShow } from "./first-show.mjs"
 
 const phone = { width: 390, height: 844 }
 const desktop = { width: 1470, height: 923 }
@@ -48,6 +49,7 @@ async function sitePages(kit, size, address) {
 export default async function drive(kit) {
   const { page, origin, siteOrigin, mailParts, capture, note } = kit
   const address = `look${Date.now().toString(36)}@example.com`
+  await withoutShow(page)
   await sitePages(kit, desktop, address)
   await sitePages(kit, phone, address)
   await page.setViewportSize(desktop)

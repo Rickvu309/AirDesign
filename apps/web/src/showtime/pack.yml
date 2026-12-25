@@ -1,0 +1,14 @@
+layer: feature
+dependencies:
+  - packages/doom#runtime
+  - packages/taste
+  - apps/web/src/account
+  - apps/web/src/components
+  - apps/web/src/copy
+  - apps/web/src/editing
+  - apps/web/src/lib
+  - apps/web/src/motion
+public:
+  - showtime.tsx
+max_public_names: 3
+max_lines: 4530
