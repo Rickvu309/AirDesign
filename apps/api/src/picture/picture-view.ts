@@ -6,7 +6,7 @@ import { type Canvas, GlobalFonts } from "@napi-rs/canvas"
 
 type Size = { readonly w: number; readonly h: number }
 
-const zoomLook = { margin: 0.08, least: 4, thinnest: 1 / 8 } as const
+const zoomLook = { margin: 0.08, least: 4, thinnest: 1 / 8, soft: 1.5 } as const
 const gridLook = { divisions: 8.5, room: 5, steps: [1, 2, 2.5, 5, 10], text: 0.0125, leastText: 11 } as const
 
 const geist = new URL("../../fonts/Geist[wght].ttf", import.meta.url)
@@ -59,8 +59,16 @@ function strokeReach({ geometry, stroke, strokes }: doom.Resolved): number {
   return align === "outside" ? weight : 0
 }
 
+function around(points: readonly { readonly x: number; readonly y: number }[], by: number): ScreenshotArea {
+  const [xs, ys] = [points.map(({ x }) => x), points.map(({ y }) => y)]
+  const [x, y] = [Math.min(...xs) - by, Math.min(...ys) - by]
+  return { x, y, w: Math.max(...xs) + by - x, h: Math.max(...ys) + by - y }
+}
+
+const cornersOf = ({ x, y, w, h }: ScreenshotArea) => [x, x + w].flatMap((x) => [y, y + h].map((y) => ({ x, y })))
+
 function inkOf({ node, at }: NonNullable<ReturnType<typeof placed>>): ScreenshotArea {
-  const { geometry, fills, effects } = node
+  const { geometry, fills, effects, clip, children } = node
   const { w, h } = node.box
   const grown = (by: number, x = 0, y = 0) => ({ x: x - by, y: y - by, w: w + 2 * by, h: h + 2 * by })
   const line = geometry?.kind === "line" ? geometry : undefined
@@ -69,14 +77,14 @@ function inkOf({ node, at }: NonNullable<ReturnType<typeof placed>>): Screenshot
     casts && effect.kind === "dropShadow" ? [grown(Math.max(0, effect.spread) + effect.blur, effect.x, effect.y)] : [],
   )
   const parts = [grown(strokeReach(node)), ...shadows, ...(line?.label === undefined ? [] : [line.label])]
-  const points = parts.flatMap((part) =>
-    [part.x, part.x + part.w].flatMap((x) =>
-      [part.y, part.y + part.h].map((y) => doom.applyMatrix(at.matrix, { x, y })),
-    ),
+  const own = parts.flatMap(cornersOf).map((corner) => doom.applyMatrix(at.matrix, corner))
+  const mask = children.findIndex((child) => child.mask)
+  const open = clip ? [] : mask < 0 ? children : children.slice(0, mask)
+  const inside = open.flatMap((child) =>
+    cornersOf(inkOf({ node: child, at: doom.placeBox(child.id as doom.NodeId, child.box, at) })),
   )
-  const [xs, ys] = [points.map(({ x }) => x), points.map(({ y }) => y)]
-  const [x, y] = [Math.min(...xs), Math.min(...ys)]
-  return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }
+  const soft = effects.map((effect) => (effect.kind === "layerBlur" ? effect.radius * zoomLook.soft : 0))
+  return around([...own, ...inside], Math.max(0, ...soft))
 }
 
 function zoomedOn(

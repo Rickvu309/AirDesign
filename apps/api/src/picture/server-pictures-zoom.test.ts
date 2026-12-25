@@ -164,6 +164,14 @@ describe("a zoomed screenshot", () => {
       },
     }) as doom.TreeNode
 
+  const blurred = (node: doom.TreeNode) =>
+    ({ ...node, props: { ...node.props, effects: [{ kind: "layerBlur", radius: 20 }] } }) as doom.TreeNode
+  const holding = (child: doom.TreeNode): doom.TreeNode => ({
+    type: "frame",
+    props: { box: box(600, 300, 40, 40) },
+    children: [{ ...child, props: { ...child.props, box: box(0, 0, 40, 40) } } as doom.TreeNode],
+  })
+
   it.each([
     ["an arrow of weight 3", line("arrow", 3)],
     ["a line with round ends of weight 12", line("circle", 12)],
@@ -174,6 +182,10 @@ describe("a zoomed screenshot", () => {
     ["a turned 30 px outside stroke", outlined(45)],
     ["a hard shadow far to one side", shadowed(60, -50, 0, 20)],
     ["a soft shadow", shadowed(0, 30, 40, 0)],
+    ["a blurred layer", blurred(shape(box(600, 300, 40, 40)))],
+    ["a group whose child has an outside stroke", holding(outlined(0))],
+    ["a group whose child is blurred", holding(blurred(shape(box(0, 0, 40, 40))))],
+    ["a blurred group", blurred(holding(shape(box(0, 0, 40, 40))))],
   ])("holds all of %s, with clear paper on every side", async (_, node) => {
     const deck = deckOf([node])
     const { row, height, width, grey } = await seen(await paint(deck, { zoom: deck.layers[0]! }))
@@ -184,6 +196,13 @@ describe("a zoomed screenshot", () => {
     ]
     expect(Math.min(...edges)).toBeGreaterThan(235)
     expect(Math.min(...Array.from({ length: height }, (_, y) => Math.min(...row(y))))).toBeLessThan(60)
+  })
+
+  it("fits a frame that clips to the frame, not to what it cuts off", async () => {
+    const frame = holding(outlined(0))
+    const deck = deckOf([{ ...frame, props: { ...frame.props, clip: true, fills: [solid("text")] } } as doom.TreeNode])
+    const { row, height, width } = await seen(await paint(deck, { zoom: deck.layers[0]! }))
+    expect(row(height / 2).filter((grey) => grey < 40).length / width).toBeGreaterThan(0.75)
   })
 
   it("sends an agent to a smaller width only when the picture has too many bytes", async () => {
