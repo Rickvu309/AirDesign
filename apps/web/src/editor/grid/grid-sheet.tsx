@@ -11,6 +11,7 @@ import { GridGroupFrame, type GridGroupHover } from "./grid-group-frame"
 import type { GridCard as Card, GridLayout } from "@/editing/grid-layout"
 import type { GridNumberPlacement } from "./grid-number"
 import type { GridDropBar as DropBar } from "./use-grid-drag"
+import { useStagedSlides } from "./use-staged-slides"
 
 type Point = { readonly x: number; readonly y: number }
 type Spacing = { readonly column: number; readonly group: number; readonly line: number; readonly inset: number }
@@ -117,6 +118,10 @@ export function GridSheet({
 }) {
   const slides = useMemo(() => cards.map((card) => card.id), [cards])
   const views = useSlideViews(view, slides)
+  const staged = useStagedSlides(
+    cards.filter((card) => painted.has(card.index)),
+    current,
+  )
   return (
     <>
       {bands.map((band, number) => {
@@ -152,7 +157,8 @@ export function GridSheet({
                 placement={placement}
                 count={count}
                 view={views[card.index] ?? view}
-                painted={painted.has(card.index)}
+                painted={staged.has(card.id)}
+                waiting={painted.has(card.index) && !staged.has(card.id)}
                 current={card.index === current}
                 selected={selected.has(card.index)}
                 multiple={multiple}

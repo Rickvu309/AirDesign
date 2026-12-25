@@ -359,7 +359,14 @@ it("opens 40 slides with one shell pass and renders only what a selection, an ag
   })
 }, 60_000)
 
-it("re-renders only the Grid card of the slide an agent write changed", async () => {
+it("re-renders only the Grid card of the slide an agent write changed, also while the cards fill", async () => {
+  const waiting = () => host.querySelectorAll("[data-grid-card] [data-fonts-pending]").length
+  const held: FrameRequestCallback[] = []
+  const paint = globalThis.requestAnimationFrame
+  vi.stubGlobal("requestAnimationFrame", (frame: FrameRequestCallback) => held.push(frame))
+  const release = () => {
+    for (const frame of held.splice(0)) frame(performance.now())
+  }
   await act(async () => root?.unmount())
   watching = gridWatched
   const gridDeck = "grid-renders"
@@ -378,20 +385,35 @@ it("re-renders only the Grid card of the slide an agent write changed", async ()
     ),
   )
   expect(host.querySelectorAll("[data-grid-card]")).toHaveLength(40)
-  const [, sixth] = doom.slidesOf(grown.doom).slice(4)
-  const [moved] = doom.childrenOf(grown.doom, sixth!.id)
-  const agentWrite = await rendersOf(() =>
-    remote.edit({
-      deck: gridDeck,
-      edit: {
-        once: "grid-agent-box",
-        author: { kind: "agent", id: "aira", run: "r2" },
-        phase: "start",
-        writes: [{ node: moved!.id, prop: "box", value: box(60) }],
-      },
-    }),
-  )
-  expect(agentWrite).toEqual({ GridCard: 1 })
+  const agentWrite = (at: number, x: number) => {
+    const [moved] = doom.childrenOf(grown.doom, slideIds[at]!)
+    return rendersOf(() =>
+      remote.edit({
+        deck: gridDeck,
+        edit: {
+          once: `grid-agent-box-${String(x)}`,
+          author: { kind: "agent", id: "aira", run: `grid-run-${String(x)}` },
+          phase: "start",
+          writes: [{ node: moved!.id, prop: "box", value: box(x) }],
+        },
+      }),
+    )
+  }
+  const near = waiting()
+  expect(near).toBeGreaterThan(12)
+  expect(await agentWrite(5, 60)).toEqual({ GridCard: 1 })
+  expect({ cards: await rendersOf(release), waiting: waiting() }).toEqual({
+    cards: { GridCard: 4 },
+    waiting: near - 4,
+  })
+  expect(await agentWrite(0, 80)).toEqual({ GridCard: 1 })
+  expect(await agentWrite(5, 100)).toEqual({ GridCard: 1 })
+  vi.stubGlobal("requestAnimationFrame", paint)
+  await vi.waitFor(async () => {
+    await rendersOf(release)
+    expect(waiting()).toBe(0)
+  }, 30_000)
+  expect(await agentWrite(5, 120)).toEqual({ GridCard: 1 })
 }, 60_000)
 
 it.each([

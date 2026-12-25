@@ -1,4 +1,5 @@
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
+import { SlidePaint } from "@airdesign/render"
 import { memo, useState, type CSSProperties, type ReactNode } from "react"
 import { slideListCopy, slideSkipCopy } from "@/copy/slide-list-copy"
 import { slideViewCopy } from "@/copy/slide-view-copy"
@@ -16,6 +17,7 @@ export const GridCard = memo(function GridCard({
   count,
   view,
   painted,
+  waiting,
   current,
   selected,
   multiple,
@@ -39,6 +41,7 @@ export const GridCard = memo(function GridCard({
   readonly count: number
   readonly view: doom.Doom
   readonly painted: boolean
+  readonly waiting: boolean
   readonly current: boolean
   readonly selected: boolean
   readonly multiple: boolean
@@ -112,6 +115,16 @@ export const GridCard = memo(function GridCard({
         >
           {painted && live === undefined ? (
             <Thumb view={view} slide={card.id} width={card.width} assetUrl={assetUrl} />
+          ) : null}
+          {waiting && live === undefined ? (
+            <SlidePaint
+              nodes={[]}
+              background={doom.slideBackground(view, card.id)}
+              size={doom.deckOf(view).size}
+              width={card.width}
+              assetUrl={assetUrl}
+              fontsPending
+            />
           ) : null}
         </span>
         {skipped ? <SkippedSlide /> : null}
