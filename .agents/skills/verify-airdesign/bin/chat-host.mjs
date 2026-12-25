@@ -124,11 +124,15 @@ window.ask = (name, method, params) =>
   })
 window.tearDown = async (name) => {
   const seen = window.host[name]
-  const pending = [...seen.pending]
+  const open = [...seen.pending]
+  const calls = seen.calls.length
   const heard = seen.heard.length
   const cancelled = seen.cancelled.length
   const { id, result } = await window.ask(name, "ui/resource-teardown", { reason: "The person closed the chat" })
-  return { id, result, pending, heard: seen.heard.slice(heard), cancelled: seen.cancelled.slice(cancelled) }
+  const since = seen.heard.slice(heard)
+  const late = since.findIndex((method) => method !== "tools/call")
+  const pending = [...open, ...seen.calls.slice(calls, calls + late).map((each) => each.id)]
+  return { id, result, pending, heard: since.slice(late), cancelled: seen.cancelled.slice(cancelled) }
 }
 window.frameView("view")
 </script>
