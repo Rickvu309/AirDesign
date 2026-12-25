@@ -155,8 +155,9 @@ describe("rebuilding blocks for a template", () => {
     { timeout: 300_000 },
     async () => {
       const tree = block("figure", eye(155), { theme: newDeckTheme, size, room })
-      keptDrawing({ block: "figure", props: {} }, { kind: "print", key: "full", asset: "x".repeat(40_000_000) })
+      for (const turn of [1, 2, 3, 4]) block("figure", eye(155 + turn), { theme: newDeckTheme, size, room })
       const saved = doom.doomFromTree({ theme: newDeckTheme, size, slides: [{ children: [tree] }] }).doom
+      keptDrawing({ block: "figure", props: {} }, { kind: "print", key: "full", asset: "x".repeat(40_000_000) })
       const steps = rebuiltBlockSteps(saved, half, printsOf("template"))
       let longest = 0
       let step = steps.next()

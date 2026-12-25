@@ -29,9 +29,12 @@ it(
   { timeout: 120_000 },
   async () => {
     const painted = drawn(11)
-    keptDrawing({ block: "figure", props: {} }, { kind: "print", key: "full", asset: "x".repeat(40_000_000) })
+    await Promise.all(Array.from({ length: studioPool.size }, (_, at) => printsAway(() => drawn(12 + at), "one")))
     const away = await printsAway(() => drawn(11), "one")
+    keptDrawing({ block: "figure", props: {} }, { kind: "print", key: "full", asset: "x".repeat(40_000_000) })
+    const again = await printsAway(() => drawn(11), "one")
     expect(JSON.stringify(away)).toBe(JSON.stringify(painted))
+    expect(JSON.stringify(again)).toBe(JSON.stringify(painted))
   },
 )
 
