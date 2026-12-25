@@ -21,7 +21,8 @@ export const longestName = 80
 const longestAlt = 200
 export const mostBytes = 9_500_000
 
-export const searchNet = pinnedNet("application/json", "picture-search/1")
+export const searchAgent = "AirDesign/1 (+https://airdesign.app)"
+export const searchNet = pinnedNet("application/json", searchAgent)
 
 export const field = (value: unknown, name: string): unknown =>
   typeof value === "object" && value !== null && name in value ? (value as Record<string, unknown>)[name] : undefined
