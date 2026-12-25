@@ -56,6 +56,7 @@ Under it, one plain line says what the product is and does, large enough to read
 
 - **The product is what the photo shows.** Never draw, add or remove a part of it: no hands on a blank dial, no label, no logo, no missing piece. When the photo argues with the words, change the words or the crop, and say in the reply which photo is needed.
 - See it first. Put it on the page alone, screenshot it, and note its light, its empty ground, where the product stands in percent, and any flaw or other maker's name. Name such a mark in your reply and crop it out if you can.
+- When the photo itself is dull, tinted or leaning, read `photo` and fix that before you take the palette from it. Leave a mood the photographer chose, and keep the product's own colour true. Send the same parts to every copy of the photo on the page, the one in `Cut` too, or the join shows.
 - Cover a box: `insert({ parent, kind: "shape", shape: "rect", radius: 0, stroke: "none", box, fill: { image, fit: "fill" } })`. Use this for every photo that bleeds: on a coloured page a `picture` with neither `fit: "fill"` nor `crop` arrives in a white card. To choose the crop, make the box the photo's own ratio, larger than the page, and place it at a negative `x` or `y` inside a page-sized frame with `clip: true`.
 - Need more ground than the photo has? Enlarge or shift the photo first. Only then extend it, and only from a plain ground: fill the page with the colour at the photo's edge and lay `melt` over the join. Never stretch, mirror or stack copies: the seam shows.
 
