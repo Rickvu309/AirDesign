@@ -58,7 +58,7 @@ export function SharedDeckPage({
   readonly action?: ReactNode
 }) {
   const product = doom.deckProduct(view)
-  const slides = doom.slidesOf(view).map((slide) => slide.id)
+  const slides = doom.slidesOf(view).flatMap((slide) => (doom.propOf(slide, "skipped") === true ? [] : slide.id))
   const [at, setAt] = useState(0)
   const client = useMemo<LiveView>(() => ({ view: () => view, subscribe: () => () => undefined }), [view])
   const present = useDeckPresent(client, slides, at, setAt)

@@ -5,7 +5,7 @@ import * as doom from "@airdesign/doom"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import { openSql } from "./doom-deck.js"
-import { storedMedia } from "./media.js"
+import { type Sent, sentMedia } from "./media.js"
 import { presentFold } from "./present-fold.js"
 import { withRoom } from "./deck-room.js"
 import { storedBytes } from "./streamed-open.js"
@@ -60,7 +60,7 @@ const painted = new Map<DeckId, Painted>()
 const paintedKept = 1_000
 
 function remember(head: ShownHead, fold: doom.Doom): ReadonlySet<string> {
-  const assets = doom.imageAssets(fold)
+  const assets = new Set([...doom.imageAssets(fold), ...doom.filmMedia(fold)])
   painted.delete(head.id)
   painted.set(head.id, { rev: Number(fold.rev), created: head.created.getTime(), assets })
   if (painted.size > paintedKept) painted.delete(painted.keys().next().value!)
@@ -93,9 +93,9 @@ export async function paintedMedia(
   sha256: StoredPicture,
   store: OriginalStore | undefined,
   stores: number,
-): Promise<Uint8Array | undefined | "busy"> {
+): Promise<Sent> {
   if (head === undefined || (await shownAssets(db, head))?.has(sha256) !== true) return undefined
-  return storedMedia(db, head.id, sha256, store, stores)
+  return sentMedia(db, head.id, sha256, store, stores)
 }
 
 export async function presentShow(db: Sql, parsed: { readonly token: string }) {
@@ -110,6 +110,6 @@ export async function presentMedia(
   parsed: { readonly token: string; readonly sha256: StoredPicture },
   store: OriginalStore | undefined,
   stores: number,
-): Promise<Uint8Array | undefined | "busy"> {
+): Promise<Sent> {
   return paintedMedia(db, await shownDeck(db, parsed.token), parsed.sha256, store, stores)
 }

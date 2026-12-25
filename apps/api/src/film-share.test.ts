@@ -1,0 +1,182 @@
+import { createHash, randomBytes } from "node:crypto"
+import {
+  creatorRoutes,
+  type DeckId,
+  deckRoutes,
+  doomRoutes,
+  formatHeader,
+  guestFoldPath,
+  guestMediaPath,
+  shareRoutes,
+  templateMediaPath,
+  templateRoutes,
+} from "@airdesign/catalog"
+import * as doom from "@airdesign/doom"
+import { filmMaterial, filmShot, movieFile, seededDraw, shotWrites, wavFile } from "@airdesign/doom/testing"
+import { afterAll, beforeAll, expect, it } from "vitest"
+
+import { createDoom } from "./doom/doom-deck.js"
+import { startIds } from "./doom/doom-start.js"
+import { ask } from "./testing/harness.js"
+import { type Answer, type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
+
+let stack: SharingStack
+let owner: Person
+let reader: Person
+
+beforeAll(async () => {
+  stack = await sharingStack({ draw: seededDraw(7) })
+  owner = await stack.person("filmowner")
+  reader = await stack.person("filmreader")
+})
+
+afterAll(async () => {
+  await stack.close()
+})
+
+const named = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex")
+const voice = wavFile({ seconds: 1 })
+const video = movieFile([{ role: "vide", codec: "avc1", seconds: 4 }])
+const spare = movieFile([{ role: "vide", codec: "avc1", seconds: 5 }])
+const entry = (name: string, value: unknown) => ({ node: startIds.deck, prop: `film.${name}`, value })
+const from = (bytes: Uint8Array) => ({ ...filmMaterial("0"), from: { media: named(bytes) } })
+const [shown, block, shownBlock] = ["s:9", "f:1", "f:9"].map(doom.nodeId) as [doom.NodeId, doom.NodeId, doom.NodeId]
+
+async function film(): Promise<string> {
+  const deck = `film${randomBytes(6).toString("hex")}`
+  await createDoom(stack.deck, { deck: deck as DeckId }, owner.email, { product: "motion" })
+  for (const bytes of [voice, video, spare]) {
+    const asked = { deck, bytes: bytes.length, sha256: named(bytes) }
+    const signed = await stack.post(deckRoutes.filmUpload.path, asked, owner)
+    stack.store.put(signed.url, bytes, signed.headers)
+    expect(await stack.post(deckRoutes.filmKeep.path, { deck, sha256: named(bytes) }, owner)).toMatchObject({
+      ok: true,
+    })
+  }
+  const drawn = shotWrites(startIds.row, startIds.slide, block, filmShot("screen")).slice(2)
+  expect(
+    await stack.edit(owner, deck, [
+      entry("bpm", 128),
+      entry("material.kite", { ...from(video), name: "Acme kite.mp4" }),
+      entry("material.spare", { ...from(spare), name: "Acme spare.mp4" }),
+      entry("material.screen", { ...filmMaterial("0"), from: { shot: shown, beat: 1 } }),
+      entry("track.voice", { name: "Boss take 3.wav", media: named(voice), at: 0, gain: 1 }),
+      ...drawn,
+      ...shotWrites(startIds.row, shown, shownBlock, filmShot("kite")),
+      { node: shown, prop: "skipped", value: true },
+    ] as never),
+  ).toMatchObject({ ok: true })
+  return deck
+}
+
+const linked = (deck: string, access: "restricted" | "everyone") =>
+  stack.post(shareRoutes.link.path, { deck, access, role: "can-view" }, owner)
+const shots = (view: doom.Doom) =>
+  doom.slidesOf(view).map((slide) => {
+    const at = doom.descendantsOf(view, slide.id).flatMap((node) => doom.shotOf(node) ?? [])
+    return at.map((shot) => ({ ...shot, word: { ...shot.word, text: "" }, actors: shot.actors.length }))
+  })
+const filmOf = (view: doom.Doom) =>
+  doom.propOf(doom.deckNode(view), "film") as unknown as Readonly<Record<string, { from: any; media?: string }>>
+
+it("lets a signed-out guest play a film: its shots, materials, sound and video, and no name of a file", async () => {
+  const deck = await film()
+  await linked(deck, "everyone")
+  const answer = await ask(stack.base, "GET", guestFoldPath(deck))
+  const view = doom.readFold((answer.json as Answer).fold)!
+  const held = filmOf(view)
+  expect(Object.keys(held).sort()).toEqual(["bpm", "material.1", "material.2", "track.1"])
+  const screen = held["material.2"]!.from.shot as doom.NodeId
+  expect(doom.propOf(view.nodes.get(screen), "skipped")).toBe(true)
+  expect(shots(view).flat()).toHaveLength(2)
+  for (const leak of ["Acme", "Boss", "kite", "spare", named(spare), owner.email])
+    expect(answer.text).not.toContain(leak)
+
+  const media = (bytes: Uint8Array) =>
+    fetch(`${stack.base}${guestMediaPath(deck, named(bytes))}`, { redirect: "manual" })
+  for (const bytes of [voice, video]) {
+    const sent = await media(bytes)
+    expect([sent.status, sent.headers.get("cache-control")]).toEqual([302, "no-store"])
+    expect(stack.store.get(sent.headers.get("location")!)).toEqual(bytes)
+  }
+  expect((await media(spare)).status).toBe(404)
+  await stack.edit(owner, deck, [entry("track.voice", null)] as never)
+  expect((await media(voice)).status).toBe(404)
+  await linked(deck, "restricted")
+  expect((await media(video)).status).toBe(404)
+})
+
+async function templateOf(deck: string): Promise<string> {
+  const made = await stack.post(templateRoutes.make.path, { deck, keepImages: true }, owner)
+  expect(made).toMatchObject({ ok: true })
+  const { template } = made.template as { template: string }
+  const published = await stack.post(templateRoutes.publish.path, { template, visibility: "community" }, owner)
+  expect(published).toMatchObject({ ok: true })
+  return template
+}
+
+it("copies a film's template back into a film with the same shots, values, sound and video", async () => {
+  const deck = await film()
+  const template = await templateOf(deck)
+  const media = await fetch(`${stack.base}${templateMediaPath(template, named(video))}`, {
+    redirect: "manual",
+    headers: { cookie: reader.cookie },
+  })
+  expect(stack.store.get(media.headers.get("location")!)).toEqual(video)
+  const preview = await stack.post(templateRoutes.preview.path, { template }, reader)
+  expect(shots(doom.readFold(preview.fold)!).flat()).toHaveLength(2)
+
+  const used = await stack.post(templateRoutes.use.path, { template }, reader)
+  const opened = async (id: string, who: Person) =>
+    doom.readFold((await stack.post(doomRoutes.open.path, { deck: id }, who)).fold)!
+  const [before, after] = [await opened(deck, owner), await opened(used.deck as string, reader)]
+  expect(doom.deckProduct(after)).toBe("motion")
+  expect(shots(after)).toEqual(shots(before))
+  expect([...doom.filmMedia(after)].sort()).toEqual([named(voice), named(video)].sort())
+  expect(filmOf(after)).toMatchObject({ bpm: 128, "track.1": { media: named(voice), at: 0, gain: 1 } })
+  const { rows } = await stack.admin.query<{ kind: string }>(
+    "select film ->> 'kind' as kind from deck.media where deck = $1 order by 1",
+    [used.deck],
+  )
+  expect(rows.map(({ kind }) => kind)).toEqual(["sound", "video"])
+  const read = await stack.post(deckRoutes.media.path, { deck: used.deck, sha256: named(video) }, reader)
+  expect(stack.store.get(read.url)).toEqual(video)
+})
+
+it("stores a film's files under names that say nothing of the person", async () => {
+  const deck = await film()
+  const used = await stack.post(templateRoutes.use.path, { template: await templateOf(deck) }, reader)
+  const { rows } = await stack.admin.query<{ key: string }>("select key from deck.media where deck = any($1)", [
+    [deck, used.deck],
+  ])
+  expect(rows).toHaveLength(5)
+  const people = [owner, reader].map(({ email }) => createHash("sha256").update(email).digest("hex"))
+  for (const { key } of rows) expect(people.some((person) => key.includes(person))).toBe(false)
+})
+
+it("shows a film's template only to a tab that can read it", async () => {
+  const template = await templateOf(await film())
+  const asked = async (path: string, body: object, format: string) => {
+    const reply = await fetch(`${stack.base}${path}`, {
+      method: "POST",
+      headers: { "content-type": "application/json", cookie: owner.cookie, [formatHeader]: format },
+      body: JSON.stringify(body),
+    })
+    return (await reply.json()) as Answer
+  }
+  const [{ handle }] = (await stack.admin.query("select handle from session.account where email = $1", [owner.email]))
+    .rows as [{ handle: string }]
+  for (const [format, shows] of [
+    ["11", true],
+    ["10", false],
+  ] as const) {
+    const community = await asked(templateRoutes.list.path, { scope: "community" }, format)
+    const mine = await asked(templateRoutes.list.path, { scope: "mine" }, format)
+    const creator = await asked(creatorRoutes.profile.path, { handle }, format)
+    for (const { templates } of [community, mine, creator])
+      expect((templates as { template: string }[]).some((each) => each.template === template)).toBe(shows)
+    expect((community.products as string[]).includes("motion")).toBe(shows)
+  }
+  for (const { path } of [templateRoutes.get, templateRoutes.preview, templateRoutes.published])
+    expect((await asked(path, { template }, "10")).format).toBe(11)
+})

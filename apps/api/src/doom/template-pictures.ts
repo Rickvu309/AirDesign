@@ -41,7 +41,7 @@ export async function shownTooLarge(
   if (first === undefined) return false
   return overShown(first, async (sha256) => {
     const bytes = await templateMediaBytes(db, { template, sha256 }, email, store, stores, "card")
-    if (bytes === undefined || bytes === "busy") return undefined
+    if (bytes === undefined || bytes === "busy" || "url" in bytes) return undefined
     return doom.mediaTypeOf(bytes) === "image/svg+xml" ? { width: card, height: card } : doom.mediaSize(bytes)
   })
 }

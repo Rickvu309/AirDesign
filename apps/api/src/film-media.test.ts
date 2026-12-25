@@ -72,6 +72,24 @@ it("keeps a sound and a video once the server has read them, and hands the bytes
   expect(await rows(deck)).toHaveLength(2)
 })
 
+it("gives two editors of one film a place each for the same file", async () => {
+  const deck = await film()
+  const other = await stack.person("filmfriend")
+  await stack.post(shareRoutes.share.path, { deck, email: other.email, role: "can-edit" }, owner)
+  const sound = voice()
+  const wrong = Uint8Array.from(sound).fill(7)
+  const [first, second] = [
+    await ask(deck, sound.length, named(sound), other),
+    await ask(deck, sound.length, named(sound)),
+  ]
+  stack.store.put(first.url, wrong, first.headers)
+  stack.store.put(second.url, sound, second.headers)
+  expect(await keep(deck, named(sound), other)).toMatchObject({ ok: false, refusal: "type" })
+  expect(await keep(deck, named(sound))).toMatchObject({ ok: true })
+  const read = await stack.post(deckRoutes.media.path, { deck, sha256: named(sound) }, owner)
+  expect(stack.store.get(read.url)).toEqual(sound)
+})
+
 it("counts nothing until the file is kept, and removes one that nobody asked to keep", async () => {
   const deck = await film()
   const bytes = voice()
@@ -304,7 +322,8 @@ it("keeps nothing when the sweep took the bytes and another tab asked for them a
     swept.mockRestore()
   }
   expect(await rows(deck)).toEqual([])
-  expect(await waits(key)).toBe(true)
+  const again = await stack.admin.query("select arriving from deck.original_delete where right(key, 64) = $1", [sha256])
+  expect(again.rows).toEqual([{ arriving: true }])
 })
 
 const bring = (deck: string, from: string, sha256s: readonly string[], who = owner) =>

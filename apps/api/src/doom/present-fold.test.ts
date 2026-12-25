@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { filmMaterial } from "@airdesign/doom/testing"
 import { sketchAt } from "@airdesign/taste"
 import { expect, it, vi } from "vitest"
 
@@ -264,12 +265,22 @@ it("leaves the deck's own values out, since every layer already holds the value 
   expect(JSON.stringify(doom.foldToJson(shown))).not.toContain('"values"')
 })
 
-it("leaves out what a film holds, whose names and files only its editors read", () => {
+it("keeps what a film plays, and leaves out a material no shot plays and every name it was given", () => {
   const start = { ...startEdit({ product: "motion" }), rev: doom.rev(1) }
   const film = doom.applyEdit(doom.emptyDoom, start)
   if (doom.isRefusal(film)) throw new Error(JSON.stringify(film))
-  const source = landed(film, [{ node: startIds.deck, prop: "film.music" as never, value: "secret-client" }])
-  expect(JSON.stringify(doom.foldToJson(presentFold(source)!))).not.toContain("secret-client")
+  const write = (entry: string, value: unknown) => ({ node: startIds.deck, prop: `film.${entry}` as never, value })
+  const source = landed(film, [
+    write("music", "deep-house"),
+    write("material.secret-client", { ...filmMaterial("a"), name: "secret-client.png" }),
+    write("track.secret-client", { media: "b".repeat(64), at: 0, gain: 1, name: "secret-client.wav" }),
+  ])
+  const shown = presentFold(source)!
+  expect(doom.propOf(shown.nodes.get(startIds.deck), "film")).toEqual({
+    music: "deep-house",
+    "track.1": { media: "b".repeat(64), at: 0, gain: 1 },
+  })
+  expect(JSON.stringify(doom.foldToJson(shown))).not.toContain("secret-client")
 })
 
 it("leaves out the marks of fields set by hand, which paint nothing and only an editor reads", () => {

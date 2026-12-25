@@ -1,4 +1,5 @@
 import {
+  readableFrom,
   templateLimits,
   type AgentTemplateScope,
   type DeckId,
@@ -91,9 +92,9 @@ with published as (
   where t.id = $1 and t.owner = $2 and exists (select 1 from deck.doom d where d.id = t.deck and d.owner = t.owner)
   returning t.id
 ), kept as (
-  insert into deck.template_media (template_id, sha256, key, bytes, view_bytes)
-  select published.id, m.sha256, m.key, m.bytes, m.views
-  from published, jsonb_to_recordset($14::jsonb) as m(sha256 text, key text, bytes integer, views bigint)
+  insert into deck.template_media (template_id, sha256, key, bytes, view_bytes, film)
+  select published.id, m.sha256, m.key, m.bytes, m.views, m.film
+  from published, jsonb_to_recordset($14::jsonb) as m(sha256 text, key text, bytes integer, views bigint, film jsonb)
   on conflict do nothing
 ), unheld as (
   delete from deck.template_media media using published
@@ -107,7 +108,7 @@ with published as (
 select id from published`
 
 const sourcesSql = `
-select m.sha256, m.key, m.bytes from deck.media m
+select m.sha256, m.key, m.bytes, m.film from deck.media m
 where m.deck = $1 and m.sha256 = any($2::text[])
   and not exists (select 1 from deck.template_media kept where kept.template_id = $3 and kept.sha256 = m.sha256)`
 
@@ -151,12 +152,16 @@ async function owned(db: Sql, template: string, email: string): Promise<Template
 
 export async function getTemplate(db: Sql, parsed: { readonly template: string }, email: string) {
   const row = await readable(db, parsed.template, email)
-  return row === undefined ? refused("missing") : ({ ok: true, template: templateSummary(row, email) } as const)
+  return row === undefined
+    ? refused("missing")
+    : ({ ok: true, template: templateSummary(row, email), ...readableFrom(row.product) } as const)
 }
 
 export async function templateOfDeck(db: Sql, parsed: { readonly deck: DeckId }, email: string) {
   const row = (await db.query<TemplateRow>(ofDeckSql, [parsed.deck, email])).rows[0]
-  return row === undefined ? refused("missing") : ({ ok: true, template: templateSummary(row, email) } as const)
+  return row === undefined
+    ? refused("missing")
+    : ({ ok: true, template: templateSummary(row, email), ...readableFrom(row.product) } as const)
 }
 
 export async function makeTemplate(
@@ -218,15 +223,16 @@ export async function listTemplates(
     readonly limit?: number | undefined
   },
   email: string,
+  reads: readonly doom.Product[],
 ) {
   const limit = parsed.limit ?? templateLimits.page
   if (parsed.after !== undefined) {
     const cursor = await db.query(cursorOf(parsed.scope), [email, parsed.after])
     if (cursor.rows.length === 0) return refused("field")
   }
-  const asked = [email, parsed.after ?? null, limit, parsed.product ?? null]
+  const asked = [email, parsed.after ?? null, limit, parsed.product ?? null, reads]
   const { rows } = await db.query<ListedRow>(listSql(parsed.scope), asked)
-  const held = await db.query<Pick<TemplateRow, "product">>(productsSql(parsed.scope), [email])
+  const held = await db.query<Pick<TemplateRow, "product">>(productsSql(parsed.scope), [email, reads])
   const holds = new Set(held.rows.map(({ product }) => product))
   const last = rows.at(-1)
   return {
@@ -358,6 +364,11 @@ function themeSummaryOf(fold: doom.Doom) {
   }
 }
 
+const firstSlide = (view: doom.Doom, slide: doom.NodeId): doom.Edit =>
+  doom.deckProduct(view) === "motion"
+    ? doom.liveClone(doom.clipping({ view, roots: [slide] }))
+    : doom.slideClone(view, slide)
+
 export async function publishTemplate(
   db: Sql,
   parsed: {
@@ -393,7 +404,7 @@ export async function publishTemplate(
     const preview =
       first === undefined
         ? undefined
-        : doom.applyEdit(doom.emptyDoom, { ...doom.slideClone(clean, first.id), rev: doom.rev(1) })
+        : doom.applyEdit(doom.emptyDoom, { ...firstSlide(clean, first.id), rev: doom.rev(1) })
     if (preview === undefined || doom.isRefusal(preview)) return refused("payload")
     if (await firstTooLarge(db, row.deck, preview, store)) return refused("pictures")
     const author = (await people([email])).get(email)
@@ -435,13 +446,15 @@ export async function publishTemplate(
 const shown = { preview_fold: previewFold, published_fold: "t.published_fold" } as const
 
 const foldSql = (column: "preview_fold" | "published_fold") => `
-select ${shown[column]} as fold from deck.template t
+select ${shown[column]} as fold, t.product from deck.template t
 where t.id = $1 and deck.can_read_template(t.id, $2) and t.${column} is not null`
 
 async function shownFold(db: Sql, column: "preview_fold" | "published_fold", template: string, email: string) {
-  const { rows } = await db.query<{ fold: unknown }>(foldSql(column), [template, email])
-  const fold = rows[0]?.fold as { readonly rev?: unknown } | undefined
-  return fold === undefined ? refused("missing") : ({ ok: true, template, rev: Number(fold.rev), fold } as const)
+  const { rows } = await db.query<{ fold: unknown; product: doom.Product }>(foldSql(column), [template, email])
+  const found = rows[0]
+  if (found === undefined) return refused("missing")
+  const { rev } = found.fold as { readonly rev?: unknown }
+  return { ok: true, template, rev: Number(rev), fold: found.fold, ...readableFrom(found.product) } as const
 }
 
 export async function previewTemplate(db: Sql, parsed: { readonly template: string }, email: string) {
@@ -452,8 +465,8 @@ export async function publishedTemplate(db: Sql, parsed: { readonly template: st
   return shownFold(db, "published_fold", parsed.template, email)
 }
 
-export async function creatorTemplates(db: Sql, owner: string, viewer: string) {
-  const { rows } = await db.query<ListedRow>(creatorSql, [owner])
+export async function creatorTemplates(db: Sql, owner: string, viewer: string, reads: readonly doom.Product[]) {
+  const { rows } = await db.query<ListedRow>(creatorSql, [owner, reads])
   return {
     templates: rows.map((row) => listedSummary(row, viewer)),
     uses: rows.reduce((total, row) => total + row.use_count, 0),
