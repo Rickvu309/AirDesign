@@ -16,6 +16,7 @@ same(
 )
 same("ci-duration is timed after ci passed", ciSteps.indexOf(timing) > 0, true)
 same("a slow or unread ci-duration warns and never fails ci", timing["continue-on-error"], true)
+same("a hung ci-duration stops before the ci job's own limit", timing["timeout-minutes"], 1)
 
 const timed = (minutesAgo, limit) => {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-ci-duration-"))

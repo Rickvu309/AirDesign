@@ -73,7 +73,7 @@ if (steady.rows.find((row) => row.name === "check-duration")?.limit !== 40)
 if (timedMetrics["check-duration"] !== "tooling/check/check.mjs" || "ci-duration" in timedMetrics)
   throw new Error("check-duration is the local check's seconds, timed by tooling/check/check.mjs")
 if (timedOnCi["ci-duration"] !== ".github/workflows/ci.yml" || "check-duration" in timedOnCi)
-  throw new Error("ci-duration is the push run's minutes on main, timed by the ci workflow")
+  throw new Error("ci-duration is the minutes of the run that judged main's commit, timed by the ci workflow")
 if (reportedMetrics["time-to-merge"] !== "tooling/ci/ci-failure-report.mjs")
   throw new Error("time-to-merge is a median the failure report prints")
 if (
