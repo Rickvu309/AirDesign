@@ -29,7 +29,7 @@ const answering = (posts: Readonly<Record<string, readonly unknown[]>>, asked: A
 
 describe("ISO Republic gives free stock photos without a key", () => {
   it("answers the large size, a small one for the sheet, and what the licence leaves open", async () => {
-    const [photo] = photosOf(await answering({ doctor: [post("Doctor&#8217;s Needle")] })({ ...ask, query: "doctor" }))
+    const [photo] = photosOf(await answering({ doctor: [post("Doctor&#x2019;s Needle")] })({ ...ask, query: "doctor" }))
     expect(photo).toEqual({
       image: `${files}/large.jpg`,
       preview: `${files}/small.jpg`,

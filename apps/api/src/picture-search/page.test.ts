@@ -9,7 +9,7 @@ const ask = { query: "", orientation: undefined, count: 9, page: base.href }
 const html = `<!doctype html>
 <meta property="og:image" content="https://cdn.example.com/front.jpg?w=1200&amp;q=80">
 <img src="/logo.png" alt="Logo"><img src="/brand.svg">
-<img class="hero" src="small.jpg" srcset="small.jpg 400w, large.jpg 1600w" alt="Barista&#8217;s hands">
+<img class="hero" src="small.jpg" srcset="small.jpg 400w, large.jpg 1600w" alt="Barista&#x2019;s hands">
 <img src="data:image/gif;base64,R0lGOD" data-src='/lazy.jpg' alt="Oak bar">
 <img src="http://cafe.example.com/open.jpg"><img alt="no address">
 <img src="/tiny.jpg"><img src="/menu/large.jpg">`
@@ -47,7 +47,7 @@ describe("a web page's own pictures", () => {
     ])
     expect(found('<img srcset="/s.jpg 400w,/l.jpg 1600w">')).toEqual(["/l.jpg"])
     expect(found('<img srcset="data:image/gif;base64,R0 1w" data-srcset="/b.jpg 900w">')).toEqual(["/b.jpg"])
-    expect(found('<base href="/shop/"><img src="c.jpg?a=1&#038;b=2"><source src="film.mp4">')).toEqual([
+    expect(found('<base href="/shop/"><img src="c.jpg?a=1&#38;b=2"><source src="film.mp4">')).toEqual([
       "/shop/c.jpg?a=1&b=2",
     ])
   })
