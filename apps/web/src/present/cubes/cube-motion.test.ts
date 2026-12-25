@@ -62,7 +62,7 @@ describe("cubes in motion", () => {
 
   it("starts a flight where each cube was last seen, even mid-build", () => {
     const old = building(scene(8))
-    for (let frame = 0; frame < 50; frame += 1) advance(old, 1 / 60)
+    for (let frame = 0; frame < 64; frame += 1) advance(old, 1 / 60)
     const next = scene(8, { turn: 45, tilt: 40, scale: 18, dx: 640, dy: 420 }, 60)
     const seen = old.motes
       .filter(({ pose }) => pose.size > 0)

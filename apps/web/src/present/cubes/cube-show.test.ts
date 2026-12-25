@@ -66,3 +66,26 @@ it.each(["an edit that leaves no cubes to move", "the end of the show"])(
     expect(held.size).toBe(0)
   },
 )
+
+it("keeps the camera where it was when a click bursts the cubes halfway through a build", () => {
+  let next: FrameRequestCallback = () => undefined
+  vi.stubGlobal("requestAnimationFrame", (call: FrameRequestCallback) => {
+    next = call
+    return 1
+  })
+  const turns: number[] = []
+  const show = new CubeShow(
+    window.document.createElement("div"),
+    { w: 100, h: 100 },
+    { ...painter(), draw: (_swarm, { view: seen }) => void turns.push(seen.turn) },
+  )
+  show.arrive(arrival(), false)
+  for (let frame = 0; frame < 20; frame += 1) next(frame * 16)
+  const before = turns.at(-1)!
+  show.burst([0, 0, 0])
+  next(20 * 16)
+  expect(before).toBeGreaterThan(20)
+  expect(Math.abs(turns.at(-1)! - before)).toBeLessThan(before * 0.12)
+  for (let frame = 21; frame < 300; frame += 1) next(frame * 16)
+  expect(turns.at(-1)).toBeCloseTo(0, 1)
+})

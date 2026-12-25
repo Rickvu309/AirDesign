@@ -33,9 +33,9 @@ export type Scene = { readonly sketch: CubeSketch; readonly placed: Placed }
 export type Swarm = { readonly scene: Scene; motes: Mote[]; clock: number; lasts: number; loose: number }
 
 export const pace = {
-  build: { spread: 0.75, lasts: 0.7 },
-  fly: { spread: 0.45, lasts: 0.85 },
-  drop: { spread: 0.18, lasts: 0.5 },
+  build: { spread: 0.95, lasts: 0.85 },
+  fly: { spread: 0.6, lasts: 1.05 },
+  drop: { spread: 0.22, lasts: 0.6 },
   mend: { spread: 0.35, lasts: 0.75 },
   loose: 1.15,
 } as const

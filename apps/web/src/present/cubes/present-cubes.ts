@@ -68,10 +68,11 @@ export function usePresentCubes(
     const slide = latest.current?.(at)
     const frame = slide === undefined ? undefined : cubeFrame(slide)
     const edited = arrived.current === at
+    const way = at < (arrived.current ?? at) ? -1 : 1
     arrived.current = at
     const still = () => edited || stillPreferred()
     if (root === null || slide === undefined || frame === undefined) {
-      show.current?.arrive(null, slide === undefined || still())
+      show.current?.arrive(null, slide === undefined || still(), way)
       const next = slide === undefined ? undefined : latest.current?.(at + 1)
       if (next !== undefined && cubeFrame(next) !== undefined) void load()
       return
@@ -80,7 +81,7 @@ export function usePresentCubes(
     let stop = () => {}
     const start = (layer: HTMLElement) => {
       const arrival = () => ({ scene: sceneOf(slide, frame, layer), frame, layer })
-      if (show.current !== null) return show.current.arrive(arrival(), still())
+      if (show.current !== null) return show.current.arrive(arrival(), still(), way)
       let late = false
       const reveal = still() ? () => {} : faded(layer, [...frame.drawn, ...frame.said], 0, 0)
       const waiting = window.setTimeout(() => {
@@ -92,7 +93,7 @@ export function usePresentCubes(
         reveal()
       }
       void load().then((made) => {
-        if (open) made?.arrive(arrival(), late || still())
+        if (open) made?.arrive(arrival(), late || still(), way)
         stop()
       })
     }
