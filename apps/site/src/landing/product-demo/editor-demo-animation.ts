@@ -1,3 +1,4 @@
+import { playWhileInView } from "../demo-playback/play-while-in-view"
 import { cursorKeyframes } from "./editor-demo-cursor"
 
 type DemoMotion = "fade" | "rise" | "reveal-up" | "draw"
@@ -25,7 +26,6 @@ const loopMs = 16000
 const resetStartMs = 15250
 const resetDurationMs = 240
 const resetEndMs = resetStartMs + 240 + resetDurationMs
-const visibleInViewThreshold = 0.35
 
 const composerExpandMs = 1400
 const composerCollapseMs = 6160
@@ -478,26 +478,5 @@ export async function playEditorDemoAnimation(demo: Element, pauseButton: HTMLBu
     ...animateAll(demo, "[data-demo-cursor-press]", cursor.press),
   ]
 
-  let inView = false
-  let paused = false
-  const playWhenWanted = () =>
-    animations.forEach((animation) => (inView && !paused ? animation.play() : animation.pause()))
-
-  new IntersectionObserver(
-    ([entry]) => {
-      if (entry === undefined) return
-      inView = entry.isIntersecting
-      playWhenWanted()
-    },
-    { threshold: visibleInViewThreshold },
-  ).observe(demo)
-
-  if (pauseButton) {
-    pauseButton.hidden = false
-    pauseButton.addEventListener("click", () => {
-      paused = !paused
-      pauseButton.setAttribute("aria-pressed", String(paused))
-      playWhenWanted()
-    })
-  }
+  playWhileInView(demo, pauseButton, animations)
 }

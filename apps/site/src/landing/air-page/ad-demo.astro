@@ -1,0 +1,400 @@
+---
+import { adArt } from "./ad-art";
+import { adLetters, cameraTransform, cameraViews, campaignAds, driftedWall, flyingFruit, sizeAds, type AdLayout } from "./ad-wall";
+
+const layouts: readonly AdLayout[] = ["wide", "compact"];
+const at = (x: number, y: number, w: number, h: number) => `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+const cameras = `--drift:${driftedWall};--camera-wide:${cameraTransform(cameraViews.wide.wall)};--camera-compact:${cameraTransform(cameraViews.compact.wall)}`;
+---
+
+<div class="ad-stage" data-ad-demo>
+  <div class="glow" data-ad-part="glow"><img class="full" src={adArt("orange-ground")} alt="" loading="lazy" /></div>
+  <div class="world" data-ad-part="world" style={cameras}>
+    <div data-ad-part="drift">
+      {layouts.map((layout) => (
+        <div data-layout={layout}>
+          {campaignAds[layout].map(({ name, x, y, w, h }) => (
+            <img class="ad" data-ad-campaign src={adArt(name)} alt="" loading="lazy" style={at(x, y, w, h)} />
+          ))}
+          {sizeAds[layout].map(({ name, x, y, w, h }) => (
+            <img class="ad" data-ad-size src={adArt(name)} alt="" loading="lazy" style={at(x, y, w, h)} />
+          ))}
+        </div>
+      ))}
+      <div class="hero">
+        <div class="page">
+          <img class="full" src={adArt("orange-ground")} alt="" loading="lazy" />
+          <img class="hidden-part" data-ad-part="pine" src={adArt("pine")} alt="" loading="lazy" style={at(-99, -84, 306, 499)} />
+          {adLetters.map(({ name, x, w }) => (
+            <img class="hidden-part" data-ad-letter src={adArt(name)} alt="" loading="lazy" style={at(x, 125, w, 380)} />
+          ))}
+          <img class="hidden-part" data-ad-part="lime-back" src={adArt("lime-back")} alt="" loading="lazy" style={at(409, -36, 162, 152)} />
+          <div class="photo hidden-part" data-ad-part="photo">
+            <img src={adArt("photo")} alt="" loading="lazy" style={at(17, -76, 510, 765)} />
+          </div>
+          <i class="scan hidden-part" data-ad-part="scan"></i>
+          <img class="lifted hidden-part" data-ad-part="bottle" src={adArt("bottle")} alt="" loading="lazy" style={at(182, 64, 180, 500)} />
+          <img class="lifted hidden-part" data-ad-part="half" src={adArt("half")} alt="" loading="lazy" style={at(-35, 450, 220, 191)} />
+          <img class="lifted hidden-part" data-ad-part="lime" src={adArt("lime")} alt="" loading="lazy" style={at(345, 465, 125, 128)} />
+          <div class="full hidden-part" data-ad-part="words">
+            <img src={adArt("brand")} alt="" loading="lazy" style={at(28, 32, 97, 42)} />
+            <img src={adArt("price")} alt="" loading="lazy" style={at(210, 589, 77, 60)} />
+            <img src={adArt("offer")} alt="" loading="lazy" style={at(366, 603, 146, 42)} />
+          </div>
+          <img class="full" data-ad-part="finished" src={adArt("juice")} alt="" loading="lazy" />
+        </div>
+        {flyingFruit.map(({ name, w }) => (
+          <img class="hidden-part" data-ad-fruit src={adArt(name)} alt="" loading="lazy" style={`left:${270 - w / 2}px;top:${320 - w / 2}px;width:${w}px`} />
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="chat hidden-part" data-ad-part="chat">
+    <div class="chat-head">
+      <svg data-ad-part="aira" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5.6 21.4 9.6 12.6M18.4 21.4 14.4 12.6" stroke-width="2.3"></path>
+        <path d="M0-4c.43 2.37 1.63 3.57 4 4-2.37.43-3.57 1.63-4 4-.43-2.37-1.63-3.57-4-4 2.37-.43 3.57-1.63 4-4z" fill="currentColor" stroke="none" transform="translate(12 6.1) scale(1.16)"></path>
+        <path class="aira-hands" d="M20.3 7.1v-.8M3.7 13.6v-.1" stroke-width="3.6"></path>
+      </svg>
+      Aira
+    </div>
+    <div class="thread">
+      <div data-ad-part="thread">
+        <p class="said" data-ad-part="ask">A launch ad for Solé, our cold-pressed juice. $4, no added sugar. Make it impossible to ignore.</p>
+        <p class="answer" data-ad-part="answer">I’ll cut the bottle out and let it stand in for the I in SHINE.</p>
+        <p class="said" data-ad-part="change">Love it. Now every size.</p>
+      </div>
+    </div>
+    <div class="composer">
+      <i class="focus" data-ad-part="focus"></i>
+      <i class="focus tall" data-ad-part="tall"></i>
+      <div class="field">
+        <span class="draft" data-ad-part="hint">Ask Aira</span>
+        <span class="draft long" data-ad-draft="ask">A launch ad for Solé, our cold-pressed juice. $4, no added sugar. Make it impossible to ignore.</span>
+        <span class="draft" data-ad-draft="change">Love it. Now every size.</span>
+        <i class="caret" data-ad-part="caret"></i>
+      </div>
+      <span class="send" data-ad-part="send">
+        <i class="send-ready" data-ad-part="ready"></i>
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.75 7.25 8 3l4.25 4.25"></path></svg>
+      </span>
+    </div>
+  </div>
+
+  <div class="cursor hidden-part" data-ad-part="cursor">
+    <svg data-ad-part="press" viewBox="0 0 24 24" width="24" height="24"><path d="M4.04 4.69a.5.5 0 0 1 .65-.65l16 6.5a.5.5 0 0 1-.06.95l-6.12 1.58a2 2 0 0 0-1.44 1.43l-1.58 6.13a.5.5 0 0 1-.95.06z" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+  </div>
+  <div class="veil hidden-part" data-ad-part="veil"></div>
+</div>
+
+<style>
+  .ad-stage {
+    position: absolute;
+    inset: 0;
+    background: var(--canvas);
+  }
+
+  .ad-stage :is(img, i, .glow, .hero, .chat, .cursor, .veil, .send, .draft, .page, .full, .photo) {
+    position: absolute;
+    max-width: none;
+  }
+
+  .hidden-part {
+    opacity: 0;
+  }
+
+  .glow,
+  .full,
+  .page,
+  .photo,
+  .veil {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .glow {
+    overflow: hidden;
+  }
+
+  .glow img {
+    width: 136%;
+    opacity: 0.34;
+    mask-image: radial-gradient(circle at 50% 50%, var(--foreground), transparent 80%);
+  }
+
+  .world {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    transform: var(--camera-wide);
+    transform-origin: 0 0;
+  }
+
+  [data-ad-part="drift"] {
+    transform: var(--drift);
+  }
+
+  [data-layout="compact"] {
+    display: none;
+  }
+
+  .ad {
+    border-radius: 4px;
+    box-shadow: 0 20px 50px -14px var(--black-20);
+  }
+
+  .hero {
+    width: 540px;
+    height: 675px;
+  }
+
+  .page {
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--background);
+    box-shadow:
+      0 0 0 1px var(--black-5),
+      0 28px 64px -14px var(--black-20);
+  }
+
+  .photo img {
+    transform: scale(1.09);
+    transform-origin: 253px 386px;
+  }
+
+  .scan {
+    top: -60px;
+    width: 100%;
+    height: 60px;
+    background: linear-gradient(transparent, var(--white-80) 92%, var(--background));
+  }
+
+  .lifted {
+    filter: drop-shadow(0 18px 18px var(--black-20));
+  }
+
+  [data-ad-part="bottle"] {
+    transform-origin: 90px 246px;
+  }
+
+  .chat {
+    top: 48px;
+    left: 48px;
+    display: flex;
+    width: 404px;
+    height: 604px;
+    flex-direction: column;
+    border-radius: 20px;
+    background: var(--background);
+    box-shadow:
+      0 0 0 1px var(--black-6),
+      0 16px 40px -12px var(--black-12);
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .chat-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 18px 20px 0;
+    font-weight: 600;
+  }
+
+  .chat-head svg {
+    color: var(--primary);
+    transform-origin: 50% 90%;
+  }
+
+  .aira-hands {
+    stroke: var(--aira-hands);
+  }
+
+  .thread {
+    flex: 1;
+    overflow: hidden;
+    padding: 18px 20px 0;
+  }
+
+  .said {
+    width: fit-content;
+    max-width: 316px;
+    margin: 0 0 16px auto;
+    border-radius: 16px;
+    background: var(--accent);
+    padding: 11px 15px;
+  }
+
+  .answer {
+    padding-bottom: 20px;
+  }
+
+  .composer {
+    --line: 26px;
+    position: relative;
+    margin: 14px;
+    border-radius: 18px;
+    box-shadow: 0 0 0 1px var(--input);
+    padding: 17px 60px 17px 18px;
+    line-height: var(--line);
+  }
+
+  .focus {
+    inset: 0;
+    border-radius: inherit;
+    box-shadow:
+      0 0 0 1.5px var(--primary),
+      0 0 0 5px var(--strong-15);
+    opacity: 0;
+  }
+
+  .tall {
+    top: calc(var(--line) * -2);
+    background: var(--background);
+  }
+
+  .field {
+    position: relative;
+    height: var(--line);
+  }
+
+  .draft {
+    inset: 0 0 auto;
+    opacity: 0;
+  }
+
+  .long {
+    inset: auto 0 0;
+  }
+
+  .draft[data-ad-part="hint"] {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+
+  .caret {
+    top: 4px;
+    left: 0;
+    width: 1.5px;
+    height: 18px;
+    background: var(--primary-strong);
+    opacity: 0;
+  }
+
+  .send {
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--background);
+  }
+
+  .send svg {
+    position: relative;
+  }
+
+  .send-ready {
+    inset: 0;
+    background: linear-gradient(var(--primary-top), var(--primary));
+    opacity: 0;
+  }
+
+  .cursor {
+    top: 0;
+    left: 0;
+    width: 24px;
+    height: 24px;
+  }
+
+  .cursor svg {
+    display: block;
+    overflow: visible;
+    transform-origin: 4px 4px;
+    fill: var(--navy);
+    stroke: var(--background);
+    filter: drop-shadow(0 2px 4px var(--black-20));
+  }
+
+  .veil {
+    background: var(--canvas);
+  }
+
+  @media (max-width: 639px) {
+    .ad-stage {
+      right: auto;
+      bottom: auto;
+      width: 358px;
+      height: 590px;
+    }
+
+    .world {
+      transform: var(--camera-compact);
+    }
+
+    [data-layout="wide"] {
+      display: none;
+    }
+
+    [data-layout="compact"] {
+      display: block;
+    }
+
+    .chat {
+      top: auto;
+      bottom: 12px;
+      left: 12px;
+      width: 334px;
+      height: 194px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .chat-head {
+      display: none;
+    }
+
+    .thread {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border-radius: 16px 16px 0 0;
+      padding: 0 14px;
+      mask-image: linear-gradient(transparent, var(--foreground) 28px);
+    }
+
+    .said {
+      max-width: 290px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+      padding: 8px 12px;
+    }
+
+    .answer {
+      padding-bottom: 10px;
+    }
+
+    .composer {
+      --line: 24px;
+      margin: 8px;
+      border-radius: 14px;
+      padding: 12px 50px 12px 14px;
+    }
+
+    .send {
+      right: 8px;
+      bottom: 8px;
+      width: 32px;
+      height: 32px;
+    }
+  }
+</style>
