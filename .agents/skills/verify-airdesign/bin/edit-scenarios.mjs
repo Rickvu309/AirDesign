@@ -34,6 +34,14 @@ export const scenarios = [
     ],
   },
   {
+    name: "agent run and its undo",
+    steps: [
+      ["agent", "rename"],
+      ["a", "type"],
+      ["agent", "undo"],
+    ],
+  },
+  {
     name: "seven edits waiting together over another tab's words, then two undone",
     steps: [
       ["a", "offline"],
@@ -49,14 +57,6 @@ export const scenarios = [
       ["a", "undo"],
       ["a", "undo"],
       ["b", "catchUp"],
-    ],
-  },
-  {
-    name: "agent run and its undo",
-    steps: [
-      ["agent", "rename"],
-      ["a", "type"],
-      ["agent", "undo"],
     ],
   },
   {
