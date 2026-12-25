@@ -245,7 +245,7 @@ export function Home({
   const mark = marker(everyFile)
   const choices = productsIn(everyFile)
   const filters = !trash && choices.length > 1
-  const product = filters ? asked : undefined
+  const product = filters ? choices.find((choice) => choice === asked) : undefined
   const address: DeckAddress = { list: listView, query, product: listing === null ? asked : product }
   function shown(of: Product | undefined): Deck[] {
     const made = of === undefined ? held : held.filter((deck) => productOf(deck) === of)

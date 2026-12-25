@@ -1,4 +1,4 @@
-import { deckRoutes, templateRoutes } from "@airdesign/catalog"
+import { deckFormat, deckRoutes, formatHeader, templateRoutes } from "@airdesign/catalog"
 import type { Product } from "@airdesign/doom"
 import { act } from "react"
 import { createRoot, type Root } from "react-dom/client"
@@ -58,11 +58,13 @@ let decks: File[] = []
 let trash: File[] = []
 let listReady: Promise<void> | undefined
 const opened: string[] = []
+const formats: (string | null)[] = []
 
 beforeAll(() => {
-  vi.stubGlobal("fetch", async (url: string, init: { body: string }) => {
+  vi.stubGlobal("fetch", async (url: string, init: { body: string; headers: HeadersInit }) => {
     const path = String(url)
     if (path.endsWith(deckRoutes.list.path)) {
+      formats.push(new Headers(init.headers).get(formatHeader))
       await listReady
       return Response.json({
         ok: true,
@@ -171,6 +173,22 @@ for (const [layout, search, mobile] of layouts)
     await show("recents", search, mobile)
     expect(["Board update", "Launch poster", "Seed pitch"].map(mark)).toEqual(["Deck", "Page", "Deck"])
   })
+
+it("names the format this code reads when it asks for the list, or the server leaves films out", async () => {
+  formats.length = 0
+  decks = [board]
+  trash = []
+  await show("recents")
+  expect(formats).toEqual([String(deckFormat)])
+})
+
+it("shows every file when the address asks for a product this person has none of", async () => {
+  decks = [board, poster]
+  trash = []
+  await show("all-decks", "?product=motion")
+  expect(files()).toEqual(["Board update", "Launch poster"])
+  expect(chosen()).toBe("All")
+})
 
 for (const [layout, search, mobile] of layouts)
   it(`shows a person with only decks no mark and no filter in ${layout}`, async () => {
