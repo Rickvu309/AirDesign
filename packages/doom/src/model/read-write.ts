@@ -118,6 +118,8 @@ function readValue(key: WriteKey, cell: Cell, raw: unknown): unknown | Refusal {
   }
 }
 
+const shortField = (field: string | undefined) => (field === undefined ? {} : { field: field.slice(0, limits.name) })
+
 const readDroppedEdits = list((raw) => readNodeId(raw) ?? reject(), limits.elements)
 
 export function readWriteIn(raw: unknown, lookup: Lookup): Write | Refusal {
@@ -175,7 +177,7 @@ export function readWriteIn(raw: unknown, lookup: Lookup): Write | Refusal {
     return requiredSet.has(baseProp) ? refuse("shape", node, key) : { ...made, value: null }
   }
   const value = readValue(key, cell, found.value)
-  if (isRefusal(value)) return { ...value, node, prop: key }
+  if (isRefusal(value)) return { ...value, ...shortField(value.field), node, prop: key }
   const room = key === "fills" ? limits.row + embeddedPngLimits.chars : limits.row
   const surelySmall =
     value === null ||

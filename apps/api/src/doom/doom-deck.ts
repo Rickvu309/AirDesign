@@ -280,7 +280,9 @@ export async function editDoom(
     const unreadBack = [...doom.returningRoots(part.nodes, landing.doom.nodes, landed.writes)].filter(
       (root) => !back.includes(root),
     )
-    const shown = [...doom.shownShots(landing.doom, landed.writes).values()].filter((shot) => !back.includes(shot))
+    const shots = [...doom.shownShots(landing.doom, landed.writes).values()]
+    const moved = landed.writes.flatMap(({ node, prop, value }) => (prop === "parent" && value !== null ? [node] : []))
+    const shown = shots.length === 0 ? [] : [...shots, ...moved].filter((node) => !back.includes(node))
     if (unread.length > 0 || unreadBack.length > 0 || shown.length > 0) {
       seeds = [...seeds, ...shown]
       removed = [...removed, ...unread]

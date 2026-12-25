@@ -8,6 +8,7 @@ import {
   integer,
   list,
   matching,
+  mismatch,
   naming,
   object,
   oneOf,
@@ -23,12 +24,16 @@ const idPattern = "[a-z0-9][a-z0-9-]{0,39}"
 const entryPattern = new RegExp(`^(material|track)\\.${idPattern}$`)
 
 export const readFilmName = matching(new RegExp(`^${idPattern}$`), 40, { code: "short-name" })
-const readShotId: Reader<NodeId> = (raw) => readNodeId(raw) ?? wrongForm({ code: "node-id" })
+const readShotId: Reader<NodeId> = describe(
+  (raw) => readNodeId(raw) ?? wrongForm({ code: "node-id" }),
+  () => "slide-id",
+)
 const readBeat = finite(0, 100_000)
 
 const share = finite(0, 1)
 const seconds = finite(0, 36_000)
-const videoFrame = integer(0, 10_000_000)
+const lastFrame = 10_000_000
+const videoFrame = integer(0, lastFrame)
 const readMedia = matching(/^[0-9a-f]{64}$/, 64)
 const readName = words(256, 1)
 
@@ -36,6 +41,17 @@ const rates = [24, 25, 30, 60] as const
 const readRate: Reader<number> = describe(
   (raw) => rates.find((rate) => rate === raw) ?? wrongForm({ code: "one-of", options: rates.map(String) }),
   () => [...rates],
+)
+
+const framesShape = object({ from: videoFrame, to: videoFrame })
+const readFrames: Reader<ReturnType<typeof framesShape>> = describe(
+  (raw) => {
+    const frames = framesShape(raw)
+    return frames.from <= frames.to
+      ? frames
+      : mismatch("to", { code: "integer-range", min: frames.from, max: lastFrame })
+  },
+  () => ({ forward: shapeOf(framesShape) }),
 )
 
 const readMaterial = object(
@@ -49,7 +65,7 @@ const readMaterial = object(
     colors: list(readHex, 8, 1),
   },
   {
-    frames: object({ from: videoFrame, to: videoFrame }),
+    frames: readFrames,
     made: object(
       {},
       { cut: readMedia, empty: readMedia, depth: readMedia, solid: readMedia, by: integer(1, 1_000_000) },

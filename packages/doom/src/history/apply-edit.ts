@@ -6,7 +6,6 @@ import { type Refusal, isRefusal, refuse } from "../model/index.js"
 import type { Landed, Node, Run, Doom, Write } from "../model/index.js"
 import { carryDeck, deckNode, onDeck, parentOf, propOf, siblingOrder, slideOf } from "../model/index.js"
 import { type Counts, carryCounts, countDelta, countsOf, hasDeck, noChange } from "./edit-counts.js"
-import { parentLanding } from "../model/index.js"
 import type { End } from "../model/index.js"
 import { carryAttached, freedInFold } from "./lost-ends.js"
 import { type Theme, themeKeys, withThemeValue } from "../model/index.js"
@@ -24,6 +23,7 @@ import { boundInFold } from "./bound-in-fold.js"
 import { holdsAlready } from "./holds-already.js"
 import { movedUnderRunUndo } from "./run-undo-fence.js"
 import { relinkedOver } from "./link-back.js"
+import { staysDeleted, takesBackDelete } from "./stays-deleted.js"
 import { forgetKept, heldUnder, holdsAny, underDropped } from "./held-under.js"
 
 type Parent = { readonly id: NodeId; readonly at: string }
@@ -40,20 +40,6 @@ type Working = {
   readonly dropped: Set<NodeId>
   readonly kept: Set<NodeId>
   regrouped: boolean
-}
-
-const takesBackDelete = (doom: Doom, write: Write) => parentLanding(doom, [write], write) === "restore"
-
-function staysDeleted(doom: Doom, writes: readonly Write[]): Set<NodeId> {
-  const dropping = new Set<NodeId>()
-  const restoring = new Set<NodeId>()
-  for (const write of writes) {
-    const fate = parentLanding(doom, writes, write)
-    if (fate === "drop") dropping.add(write.node)
-    else if (fate === "restore") restoring.add(write.node)
-  }
-  for (const id of restoring) dropping.delete(id)
-  return dropping
 }
 
 function open(doom: Doom): Working {

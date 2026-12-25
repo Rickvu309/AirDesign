@@ -117,3 +117,24 @@ it("lets go of a circle once a shot is deleted, and refuses the undo that would 
   expect(await edit(undo)).toMatchObject({ ok: true })
   expect(doom.slidesOf(await held())).toHaveLength(2)
 })
+
+it("refuses moving a group that holds a shot into the shot it shows", async () => {
+  const { edit, held, first } = await filmOfTwoShots()
+  const group = "f:4"
+  const under = (parent: string) => ({ id: parent, at: doom.orderKeyBetween(null, null) })
+  const made = await edit([
+    { node: group, prop: "type", value: "frame" },
+    { node: group, prop: "parent", value: under(second) },
+    { node: group, prop: "box", value: { x: 0, y: 0, w: 1920, h: 1080, rotation: 0, flipH: false, flipV: false } },
+    { node: "f:3", prop: "parent", value: under(group) },
+    material("first", first),
+  ])
+  expect(made).toMatchObject({ ok: true })
+  const move = { node: group, prop: "parent", value: under(first) }
+  const tab = await held()
+  expect(
+    doom.applyEdit(tab, { once: "tab", author: person, writes: [move] as never, rev: doom.rev(tab.rev + 1) }),
+  ).toMatchObject({ refused: "cycle" })
+  expect(await edit([move])).toMatchObject(refused)
+  expect(await edit([{ node: startIds.deck, prop: "film.bpm", value: 120 }])).toMatchObject({ ok: true })
+})

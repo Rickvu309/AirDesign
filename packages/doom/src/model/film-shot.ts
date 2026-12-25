@@ -14,7 +14,7 @@ import {
   object,
   oneOf,
   reject,
-  shaped,
+  shapeOf,
   words,
 } from "./read-kit.js"
 
@@ -113,20 +113,23 @@ const actorShape = object(
   { z: finite(-8, 4), sound: readFilmName },
 )
 
-const readActor = shaped((raw: unknown) => {
-  const actor = actorShape(raw)
-  const { form, clone, move } = actor
-  const alone = clone.how === "one"
-  if (alone !== (clone.n === 1))
-    return mismatch("clone.n", { code: "integer-range", min: alone ? 1 : 2, max: alone ? 1 : 20_000 })
-  if ((form === "cuts" || form === "photo") && clone.n > fewClones)
-    return mismatch("clone.n", { code: "integer-range", min: 1, max: fewClones })
-  const leaves = move.how === "out" || move.how === "back"
-  if (leaves && form !== "photo") return mismatch("form", { code: "one-of", options: ["photo"] })
-  if (form === "photo" && !leaves && move.how !== "still")
-    return mismatch("move.how", { code: "one-of", options: ["out", "back", "still"] })
-  return actor
-}, actorShape)
+const readActor = describe(
+  (raw: unknown) => {
+    const actor = actorShape(raw)
+    const { form, clone, move } = actor
+    const alone = clone.how === "one"
+    if (alone !== (clone.n === 1))
+      return mismatch("clone.n", { code: "integer-range", min: alone ? 1 : 2, max: alone ? 1 : 20_000 })
+    if ((form === "cuts" || form === "photo") && clone.n > fewClones)
+      return mismatch("clone.n", { code: "integer-range", min: 1, max: fewClones })
+    const leaves = move.how === "out" || move.how === "back"
+    if (leaves && form !== "photo") return mismatch("form", { code: "one-of", options: ["photo"] })
+    if (form === "photo" && !leaves && move.how !== "still")
+      return mismatch("move.how", { code: "one-of", options: ["out", "back", "still"] })
+    return actor
+  },
+  () => ({ actor: shapeOf(actorShape), alone: "one", few: fewClones, photo: ["out", "back", "still"] }),
+)
 
 const readSetValue = oneOf<string | number | boolean>(boolean, finite(-1_000_000, 1_000_000), letters(200))
 
@@ -139,7 +142,7 @@ const readSetProps: Reader<Readonly<Record<string, string | number | boolean>>> 
       entries.map(([name, value]) => [name, naming(name, () => (readSetProp(name), readSetValue(value)))]),
     )
   },
-  () => ({ set: setProps }),
+  () => ({ set: setProps, name: shapeOf(readSetProp), value: shapeOf(readSetValue) }),
 )
 
 const takeFields = {
@@ -168,15 +171,18 @@ const extraFields = {
 const takeShape = object(takeFields, extraFields)
 
 function timed<T extends ReturnType<typeof takeShape>>(shape: Reader<T>): Reader<T> {
-  return shaped((raw) => {
-    const take = shape(raw)
-    if (!Number.isInteger(take.beats * 2)) return mismatch("beats", { code: "half-beats" })
-    for (const [index, { at }] of take.actors.entries())
-      if (at > take.beats)
-        return mismatch(`actors.${String(index)}.at`, { code: "number-range", min: 0, max: take.beats })
-    if ((take.freeze ?? 0) > take.beats) return mismatch("freeze", { code: "number-range", min: 0, max: take.beats })
-    return take
-  }, shape)
+  return describe(
+    (raw) => {
+      const take = shape(raw)
+      if (!Number.isInteger(take.beats * 2)) return mismatch("beats", { code: "half-beats" })
+      for (const [index, { at }] of take.actors.entries())
+        if (at > take.beats)
+          return mismatch(`actors.${String(index)}.at`, { code: "number-range", min: 0, max: take.beats })
+      if ((take.freeze ?? 0) > take.beats) return mismatch("freeze", { code: "number-range", min: 0, max: take.beats })
+      return take
+    },
+    () => ({ timed: shapeOf(shape), beats: 0.5, within: ["actors.at", "freeze"] }),
+  )
 }
 
 export const readShot = timed(object(takeFields, { ...extraFields, takes: list(timed(takeShape), 3, 1) }))

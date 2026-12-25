@@ -52,17 +52,25 @@ export function shownShots(after: Doom, writes: readonly Write[]): ReadonlyMap<s
   return new Map(materialsOf(film).flatMap(([id, { from }]) => ("shot" in from ? [[id, from.shot] as const] : [])))
 }
 
+function valueRefusal(after: Doom, deck: Node | undefined, { node, prop, value }: Write): Refusal | undefined {
+  if (propOf(deck, "product") !== "motion")
+    return { ...refuse("shape", node, prop), fault: "needs", expect: { code: "film-file" } }
+  const from = (value as { readonly from?: { readonly shot?: NodeId } } | null)?.from
+  const shown = from?.shot === undefined ? undefined : after.nodes.get(from.shot)
+  if (shown === undefined || shown.type === "slide") return undefined
+  return { ...refuse("shape", node, prop), field: "from.shot", fault: "form", expect: { code: "slide" } }
+}
+
 export function filmRefusal(after: Doom, writes: readonly Write[]): Refusal | undefined {
   const deck = deckNode(after)
+  const written = writes.filter(({ prop }) => cellOf(prop).kind === "film")
+  for (const write of written) {
+    const refused = valueRefusal(after, deck, write)
+    if (refused !== undefined) return refused
+  }
   const film = propOf(deck, "film")
   if (deck === undefined || film === undefined) return undefined
-  const written = writes.find(({ prop }) => cellOf(prop).kind === "film")
-  if (written !== undefined) {
-    const { node, prop } = written
-    if (propOf(deck, "product") !== "motion")
-      return { ...refuse("shape", node, prop), fault: "needs", expect: { code: "film-file" } }
-    if (!fitsFilm(film)) return refuse("limit", node, prop)
-  }
+  if (written.length > 0 && !fitsFilm(film)) return refuse("limit", deck.id, written.at(-1)!.prop)
   const looped = shotWithinItself(after, shownShots(after, writes))
   if (looped === undefined) return undefined
   return {

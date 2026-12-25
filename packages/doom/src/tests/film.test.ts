@@ -167,6 +167,8 @@ describe("what a film holds beside its shots", () => {
     ["material.sneaker", { ...material, colors: ["red"] }, "colors.0", "hex"],
     ["material.sneaker", { ...material, src: "m/sneaker.webp" }, "src", "one-of"],
     ["material.sneaker", { ...material, from: { shot: "nowhere", beat: 0 } }, "from.shot", "node-id"],
+    ["material.sneaker", { ...material, frames: { from: 9, to: 1 } }, "frames.to", "integer-range"],
+    ["material.sneaker", { ...material, from: { shot: ids.card, beat: 0 } }, "from.shot", "slide"],
     ["track.voice", { ...track, gain: 3 }, "gain", "number-range"],
     ["track.voice", { ...track, fadeIn: -1 }, "fadeIn", "number-range"],
   ])("refuses film.%s as %j and says why", (entry, value, field, code) => {
@@ -188,11 +190,12 @@ describe("what a film holds beside its shots", () => {
   it("refuses the whole map in one write, a value on a slide, and any value on a deck", () => {
     expect(writing(film(), [{ node: ids.deck, prop: "film", value: { bpm: 120 } }])).toMatchObject({ refused: "shape" })
     expect(writing(film(), [{ ...cell("bpm", 120), node: ids.slide }])).toMatchObject({ refused: "shape" })
-    expect(writing(sampleDeck(), [cell("bpm", 120)])).toMatchObject({
-      refused: "shape",
-      prop: "film.bpm",
-      expect: { code: "film-file" },
-    })
+    for (const value of [120, null])
+      expect(writing(sampleDeck(), [cell("bpm", value)])).toMatchObject({
+        refused: "shape",
+        prop: "film.bpm",
+        expect: { code: "film-file" },
+      })
   })
 
   it("holds 64 materials and 32 tracks, and refuses one more of either", () => {
@@ -227,6 +230,11 @@ describe("a shot", () => {
     const doom = written(film(), shotWrites(ids.slide, full))
     expect(propOf(doom.nodes.get(shotFrames.get(ids.slide)!), "origin")).toEqual({ block: "film/shot", props: full })
     expect(wire(foldToJson(readFold(wire(foldToJson(doom)))!))).toEqual(wire(foldToJson(doom)))
+  })
+
+  it("names a wrong field in at most 200 letters", () => {
+    const refused = placed({ ...shot, ["x".repeat(50_000)]: 1 }) as { field: string }
+    expect(refused.field).toHaveLength(200)
   })
 
   it("leaves the props of every other block as they were", () => {
