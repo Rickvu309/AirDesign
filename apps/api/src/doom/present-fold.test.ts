@@ -135,6 +135,85 @@ it("keeps no words a figure was made with, so an overtyped title or a hidden pin
   )
 })
 
+const plot = doom.nodeId("c:1")
+const path = doom.nodeId("c:2")
+const linear = { kind: "linear", min: 0, max: 1 }
+const cubesPlaced = (props: Readonly<Record<string, unknown>>): doom.Write[] =>
+  [
+    { node: doom.nodeId("b:1"), prop: "origin", value: { block: "cubes", props } },
+    { node: plot, prop: "type", value: "frame" },
+    { node: plot, prop: "parent", value: { id: doom.nodeId("b:1"), at: later(later(first)) } },
+    { node: plot, prop: "box", value: { x: 0, y: 0, w: 1200, h: 600, rotation: 0, flipH: false, flipV: false } },
+    {
+      node: plot,
+      prop: "layout",
+      value: { mode: "plot", x: linear, y: linear, padding: { t: 0, r: 0, b: 0, l: 0 } },
+    },
+    { node: path, prop: "type", value: "shape" },
+    { node: path, prop: "parent", value: { id: plot, at: first } },
+    { node: path, prop: "geometry", value: { kind: "path", d: "M0 0L1 0L1 1Z" } },
+  ] as doom.Write[]
+
+it.each([
+  {
+    shape: "bars",
+    items: [
+      ["Northern region", 3],
+      ["Secret name", 8],
+    ],
+    focus: "Secret name",
+    word: "Secret word",
+  },
+  {
+    shape: "ring",
+    items: [
+      ["Northern region", 3],
+      ["Secret name", 8],
+    ],
+    picture: ["Secret"],
+  },
+  { shape: "part", count: 3, total: 10, word: "Secret word", items: [["Secret name", 1]] },
+  {
+    shape: "bars",
+    items: [
+      ["Asia", 10],
+      ["Europe", 12],
+      ["Other", 40],
+    ],
+  },
+  {
+    shape: "ring",
+    items: [
+      ["Asia", 1240000],
+      ["Europe", 2310500],
+      ["Other", 4000000],
+    ],
+  },
+])("keeps what cubes draw and none of the words they were made with: $shape", (drawn) => {
+  const source = landed(deck(), cubesPlaced({ title: "Secret title", subtitle: "Secret subtitle", turn: 10, ...drawn }))
+  const shown = presentFold(source)!
+  expect(JSON.stringify(doom.foldToJson(shown))).not.toMatch(/Secret|1240000|2310500/)
+  const origin = doom.propOf(shown.nodes.get(doom.nodeId("b:1")), "origin")!
+  const room = { w: 1200, h: 600 }
+  const saved = doom.propOf(source.nodes.get(doom.nodeId("b:1")), "origin")!
+  expect(sketchAt(origin, doom.deckOf(shown), room)).toEqual(sketchAt(saved, doom.deckOf(source), room))
+})
+
+it.each([
+  { what: "a piece hidden", write: { node: path, prop: "hidden", value: true } },
+  { what: "a piece recoloured", write: { node: path, prop: "hand.fills", value: true } },
+  { what: "the whole drawing hidden", write: { node: plot, prop: "hidden", value: true } },
+  { what: "the pieces gone", write: { node: path, prop: "geometry", value: { kind: "rect" } } },
+  { what: "the deck's own cube size", write: { node: startIds.deck, prop: "values.space.100", value: 30 } },
+])("sends no cubes to move when they would not match the drawing: $what", ({ write }) => {
+  const placed = landed(deck(), cubesPlaced({ word: "Layoffs", items: [["Layoffs", 3]] }))
+  const kept = (source: doom.Doom) => doom.propOf(presentFold(source)!.nodes.get(doom.nodeId("b:1")), "origin")
+  expect(kept(placed)).toBeDefined()
+  const source = landed(placed, [write as doom.Write])
+  expect(kept(source)).toBeUndefined()
+  expect(JSON.stringify(doom.foldToJson(presentFold(source)!))).not.toContain("Layoffs")
+})
+
 it("keeps no marks of editing, and no paint that is switched off", () => {
   const hidden = "a".repeat(64)
   const shownAsset = "b".repeat(64)

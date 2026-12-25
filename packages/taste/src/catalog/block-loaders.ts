@@ -226,6 +226,7 @@ export const blockLoaders = {
     "code-block": () => import("../blocks/show/code-block/block.js"),
     contact: () => import("../blocks/show/contact/block.js"),
     conversation: () => import("../blocks/show/conversation/block.js"),
+    cubes: () => import("../blocks/show/cubes/block.js"),
     "customer-quote": () => import("../blocks/show/customer-quote/block.js"),
     "device-showcase": () => import("../blocks/show/device-showcase/block.js"),
     "document-excerpt": () => import("../blocks/show/document-excerpt/block.js"),

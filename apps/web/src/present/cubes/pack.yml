@@ -1,0 +1,10 @@
+layer: feature
+dependencies:
+  - packages/doom#runtime
+  - packages/taste
+  - apps/web/src/lib
+enforce_folder_privacy: true
+public:
+  - present-cubes.ts
+max_public_names: 2
+max_lines: 1120

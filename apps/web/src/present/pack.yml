@@ -7,6 +7,7 @@ dependencies:
   - apps/web/src/copy
   - apps/web/src/editing
   - apps/web/src/lib
+  - apps/web/src/present/cubes
 public:
   - present-button.tsx
   - present-keys.ts

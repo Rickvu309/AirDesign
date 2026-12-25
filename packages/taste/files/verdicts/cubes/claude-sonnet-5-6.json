@@ -1,0 +1,69 @@
+{
+  "block": "cubes",
+  "definition": "sha256:cb1c319d94a2a60001c59f908830970c8188fbe2b35080f220ecca466d9aa9fc",
+  "checklist": "sha256:72e2351dbdd58568d53382627d627d99b0eac36433f7c8890c6ecf9b15144079",
+  "judge": {
+    "vendor": "anthropic",
+    "model": "claude-sonnet-5-6"
+  },
+  "date": "2026-12-24",
+  "images": {
+    "house": "sha256:192c134cbed6e49a4499bc5624457c53573a4bd12b75e5b7168e39b86761dab2"
+  },
+  "answers": {
+    "house": {
+      "cubes-values": {
+        "answer": "yes",
+        "evidence": "Under the four bars the values are printed with their months: 12 March, 18 April, 27 May and 44 June, with the unit 'thousands' in the subtitle."
+      },
+      "cubes-equal": {
+        "answer": "yes",
+        "evidence": "Every bar is 4 cubes wide and 3 deep and they differ in rows (4, 7, 10, 16); front faces narrow slightly from about 97px to 83px, consistent with the shared perspective."
+      },
+      "cubes-one-lit": {
+        "answer": "yes",
+        "evidence": "Only the June bar and its '44 June' label are bright blue; March to May are pale grey with near-black labels."
+      },
+      "cubes-grid": {
+        "answer": "yes",
+        "evidence": "All four bars are built of whole cubes with even white seams, no partial row, and their bottom corners fall on one straight floor line, so nothing floats."
+      },
+      "cubes-one-light": {
+        "answer": "yes",
+        "evidence": "On each bar the top is the lightest, the front mid-toned and the narrow left side darkest, and each casts the same pale shadow back and to the right, longer for taller bars."
+      },
+      "cubes-reads": {
+        "answer": "yes",
+        "evidence": "Four columns stepping up left to right, the last tall one in blue, read at once as a rising bar chart."
+      },
+      "cubes-labels": {
+        "answer": "yes",
+        "evidence": "Value and month sit on a common line below the drawing, centred under their own bars, with white space even beneath the lowest bar (March) and no overlap with any shadow."
+      },
+      "label-identifies-target": {
+        "answer": "yes",
+        "evidence": "Each two-line label is centred under one column and far from its neighbours, so '27 May' can only belong to the third bar."
+      },
+      "label-plain-terms": {
+        "answer": "yes",
+        "evidence": "The bar labels use full month names, and the title's 'by June' uses the same word as the blue bar's label."
+      },
+      "label-bar-category-alignment": {
+        "answer": "n/a",
+        "evidence": "No horizontal bars: four vertical cube columns with the month names centred underneath each one."
+      },
+      "label-new-abbreviations": {
+        "answer": "yes",
+        "evidence": "March, April, May and June are all written out, and the unit is spelled 'thousands' with no invented short form."
+      },
+      "label-contrast": {
+        "answer": "yes",
+        "evidence": "Near-black navy labels on white measure about 17:1, and the blue '44 June' on white about 5.7:1."
+      },
+      "header-contrast": {
+        "answer": "yes",
+        "evidence": "The bold navy title on white measures about 17:1 and the grey subtitle 'Orders per week, thousands' about 6.2:1."
+      }
+    }
+  }
+}

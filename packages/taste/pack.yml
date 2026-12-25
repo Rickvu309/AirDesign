@@ -30,6 +30,7 @@ dependencies:
     packages/taste/src/families/flows,
     packages/taste/src/families/rows,
     packages/taste/src/families/figures,
+    packages/taste/src/families/cubes,
     packages/taste/src/families/ink,
     packages/taste/src/families/effects,
     packages/taste/src/families/face,

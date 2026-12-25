@@ -6,6 +6,7 @@ import { caseCard } from "../../../blocks/show/case-card/testing/measure.js"
 import { codeBlock } from "../../../blocks/show/code-block/testing/measure.js"
 import { contact } from "../../../blocks/show/contact/testing/measure.js"
 import { conversation } from "../../../blocks/show/conversation/testing/measure.js"
+import { cubes } from "../../../blocks/show/cubes/testing/measure.js"
 import { customerQuote } from "../../../blocks/show/customer-quote/testing/measure.js"
 import { deviceShowcase } from "../../../blocks/show/device-showcase/testing/measure.js"
 import { documentExcerpt } from "../../../blocks/show/document-excerpt/testing/measure.js"
@@ -39,6 +40,7 @@ export const show = {
   "code-block": codeBlock,
   contact,
   conversation,
+  cubes,
   "customer-quote": customerQuote,
   "device-showcase": deviceShowcase,
   "document-excerpt": documentExcerpt,

@@ -28,6 +28,7 @@ describe("the taste entry", () => {
       "brandProblems",
       "callBudgetsFrom",
       "castOf",
+      "cubesDrawn",
       "drawingAt",
       "figureProblems",
       "figureWords",

@@ -24,7 +24,24 @@ export type Room = Partial<Pick<Props["box"], "w" | "h">>
 export type Laid = { readonly doom: Doom; readonly drawn: Resolved; readonly variables: Variables }
 type Flat = readonly [number, number]
 export type SketchPaint = { readonly color: string; readonly opacity?: number; readonly weight: number }
+export type CubeSketch = {
+  readonly cubes: readonly { readonly at: readonly [number, number, number]; readonly tone: string }[]
+  readonly view: {
+    readonly centre: readonly [number, number, number]
+    readonly turn: number
+    readonly tilt: number
+    readonly away: number
+    readonly scale: number
+    readonly dx: number
+    readonly dy: number
+  }
+  readonly shear: number
+  readonly seam: SketchPaint
+  readonly shadow: SketchPaint
+  readonly tones: Readonly<Record<string, readonly string[]>>
+}
 export type Sketch = {
+  readonly cubes?: CubeSketch
   readonly bitmap?: {
     readonly pixels: Uint8ClampedArray
     readonly width: number

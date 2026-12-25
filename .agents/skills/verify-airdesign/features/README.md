@@ -30,7 +30,7 @@ Driving commands are in `../SKILL.md`; `V` is `.agents/skills/verify-airdesign/b
 - [Connectors and diagrams](./connector-diagram.md)
 - [Set an element's design from the Design panel](./design-panel.md)
 - [Set a slide's background](./slide-background.md)
-- [Slide commands and Present](./slide-commands.md): `present-guest`
+- [Slide commands and Present](./slide-commands.md): `present-cubes`, `present-guest`
 - [Undo and redo the person's edits](./person-undo.md): `block-round-trip`, `calendar-undo`, `chart-by-hand`
 - [Speaker notes](./speaker-notes.md)
 - [Slide paint](./slide-paint.md): `path-paint`, `path-seams`

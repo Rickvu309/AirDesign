@@ -9,6 +9,7 @@ import { character } from "../../blocks/show/character/block.js"
 import { codeBlock } from "../../blocks/show/code-block/block.js"
 import { contact } from "../../blocks/show/contact/block.js"
 import { conversation } from "../../blocks/show/conversation/block.js"
+import { cubes } from "../../blocks/show/cubes/block.js"
 import { customerQuote } from "../../blocks/show/customer-quote/block.js"
 import { deviceShowcase } from "../../blocks/show/device-showcase/block.js"
 import { documentExcerpt } from "../../blocks/show/document-excerpt/block.js"
@@ -45,6 +46,7 @@ export const show = inNeed("show", [
   codeBlock,
   contact,
   conversation,
+  cubes,
   customerQuote,
   deviceShowcase,
   documentExcerpt,

@@ -1,0 +1,126 @@
+{
+  "name": "cubes",
+  "kind": "block",
+  "exhibits": ["technical-figure"],
+  "layout": "plot",
+  "job": "Use cubes to give a room one thing to remember: a few amounts, shares of one whole, a count out of a total, a word or a small picture, stacked from equal 3D cubes that build themselves in Present. Use bar, pie, waffle or kpi when readers compare values closely or read the deck alone.",
+  "references": [
+    {
+      "title": "Wikipedia, Voxel",
+      "url": "https://en.wikipedia.org/wiki/Voxel",
+      "what was measured": "Lead read 2026-12-24: a value on a regular three-dimensional grid; voxel art is described as 3D art analogous to pixel art. No size was measured."
+    },
+    {
+      "title": "Haroz, Kosara and Franconeri, ISOTYPE Visualization, project page",
+      "url": "https://steveharoz.com/research/isotype/",
+      "what was measured": "Findings read 2026-12-24: stacked units let a reader see length and quantity, charts of them were more engaging, the gain in long-term memory was small, and there was none in speed. No size was measured."
+    },
+    {
+      "title": "Wikipedia, Misleading graph",
+      "url": "https://en.wikipedia.org/wiki/Misleading_graph",
+      "what was measured": "Sections on 3D and on improper scaling of pictograms read 2026-12-24: perspective makes near columns look larger, and scaling a mark in three dimensions cubes its effect. No size was measured."
+    }
+  ],
+  "rules": [
+    {
+      "id": "cubes-values",
+      "rule": "For bars and rings, is every value written beside its name, so no reader has to judge an amount from the drawing?",
+      "source": {
+        "id": "WMISLEADING-3D",
+        "section": "3D: 'The blue column in the front appears larger than the green column in the back due to perspective'"
+      },
+      "basis": "references",
+      "when": "The drawing shows bars or a ring."
+    },
+    {
+      "id": "cubes-equal",
+      "rule": "Are the bars of one drawing equally wide and deep, so only their height differs?",
+      "source": {
+        "id": "WMISLEADING-3D",
+        "section": "Improper scaling: the area or volume of a pictogram is read instead of its height"
+      },
+      "basis": "standard",
+      "when": "The drawing shows bars."
+    },
+    {
+      "id": "cubes-one-lit",
+      "rule": "Does the accent mark the one amount to remember, with the other amounts quieter?",
+      "source": {
+        "id": "HAROZ-ISOTYPE",
+        "section": "AirDesign convention for one lit subject; the page asks that pictures carry data and never distract"
+      },
+      "basis": "convention",
+      "when": "The drawing shows bars or a count out of a total."
+    },
+    {
+      "id": "cubes-grid",
+      "rule": "Is everything built from cubes on one regular grid, with no cube floating or cut without reason?",
+      "source": {
+        "id": "WVOXEL",
+        "section": "Lead: a value on a three-dimensional regular grid"
+      },
+      "basis": "standard"
+    },
+    {
+      "id": "cubes-one-light",
+      "rule": "Is every face lit the same way, with tops lightest and sides darkest, and one shadow on one floor?",
+      "source": {
+        "id": "ANATOMY-CRAFT",
+        "section": "1. Volume: 'sides shaded in four tones, lighter tops'."
+      },
+      "basis": "references"
+    },
+    {
+      "id": "cubes-reads",
+      "rule": "Can a person at the back of a room name the word, picture or shape at a glance?",
+      "source": {
+        "id": "WVOXEL",
+        "section": "Lead: voxel art as 3D art analogous to pixel art"
+      },
+      "basis": "convention"
+    },
+    {
+      "id": "cubes-labels",
+      "rule": "Does every label stand clear of the cubes and their shadow, under its own bar or in one key?",
+      "source": {
+        "id": "ANATOMY-CRAFT",
+        "section": "2. Anti-patterns: 'Text in the drawing'."
+      },
+      "basis": "references",
+      "when": "The drawing has labels."
+    }
+  ],
+  "range": [
+    {
+      "case": "Smallest box, 560 x 400 px (estimate)",
+      "expected": "Four bars, a ring of four parts or a word of six letters. Below it, refuse and name the minimum."
+    },
+    {
+      "case": "Two items",
+      "expected": "Two bars side by side under their own labels."
+    },
+    {
+      "case": "Most items",
+      "expected": "8 bars or ring parts, 100 cubes in a count, 10 letters, or a picture of 24 by 16 cells. Past that, refuse and name a flat block."
+    },
+    {
+      "case": "Long names",
+      "expected": "Names wrap under their own bar, and a name whose longest word is wider than its bar's place is refused."
+    },
+    {
+      "case": "Missing or negative value",
+      "expected": "Refuse and name a bar block, because a cube cannot show a gap."
+    }
+  ],
+  "measures": [
+    {
+      "id": "cubes-fill",
+      "what": "Share of the drawing's height the cubes take",
+      "how": "Divide the height from the top cube to the lowest shadow by the height of the drawing's frame.",
+      "min": 25,
+      "max": 100,
+      "unit": "%",
+      "basis": "AirDesign convention, no published source. The view is fitted to its frame, so wide drawings fill the width first."
+    }
+  ]
+}

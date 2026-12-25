@@ -1,4 +1,5 @@
 import type { Props } from "@airdesign/doom"
+import type { LayerBox } from "@/lib/layer-box"
 
 export type TransitionFrames = {
   readonly incoming: readonly Keyframe[]
@@ -6,14 +7,6 @@ export type TransitionFrames = {
   readonly duration: number
   readonly easing: string
   readonly morph?: true
-}
-
-export type LayerBox = {
-  readonly x: number
-  readonly y: number
-  readonly width: number
-  readonly height: number
-  readonly turn: string
 }
 
 const settle = "cubic-bezier(0.23, 1, 0.32, 1)"

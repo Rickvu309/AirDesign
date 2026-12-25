@@ -8,6 +8,7 @@ public:
   - first-request.ts
   - fields-of.ts
   - gestures.ts
+  - layer-box.ts
   - newer-build.ts
   - open-product.ts
   - page-load.ts
@@ -17,5 +18,5 @@ public:
   - slide-numbering.ts
   - slide-address.ts
   - testing/opened-as.ts
-max_public_names: 59
-max_lines: 940
+max_public_names: 60
+max_lines: 1040
