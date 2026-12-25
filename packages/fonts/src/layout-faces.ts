@@ -17,7 +17,8 @@ type File = {
 
 const instanceLimit = 16
 const readLimit = 3
-const retryAfter = 60_000
+const badFileMilliseconds = 60_000
+const failedReadMilliseconds = 2_000
 const faceKeys = new WeakMap<LayoutFace, { readonly fileId: string; readonly axisKey: string }>()
 
 function keysFor(face: LayoutFace): { readonly fileId: string; readonly axisKey: string } {
@@ -99,7 +100,8 @@ export class LayoutFaces {
       this.failures.delete(key)
       return { bytes, hash }
     } catch (error) {
-      this.failures.set(key, { count: failures + 1, until: Date.now() + retryAfter })
+      const wait = error instanceof FontBudgetError ? badFileMilliseconds : failedReadMilliseconds
+      this.failures.set(key, { count: failures + 1, until: Date.now() + wait })
       throw error
     }
   }
