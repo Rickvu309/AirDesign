@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import { pagePictures, picturesOn } from "./page.js"
 import { agentSearch, pictureSearch } from "./picture-search.js"
 import { type Asked, fakeNet } from "./testing/fake-net.js"
+import { png } from "./testing/found.js"
 
 const base = new URL("https://cafe.example.com/menu/")
 const ask = { query: "", orientation: undefined, count: 9, page: base.href }
@@ -14,14 +15,6 @@ const html = `<!doctype html>
 <img src="http://cafe.example.com/open.jpg"><img alt="no address">
 <img src="/tiny.jpg"><img src="/menu/large.jpg">`
 
-function png(width: number, height: number): Uint8Array {
-  const bytes = Buffer.alloc(33)
-  bytes.set([137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82])
-  bytes.writeUInt32BE(width, 16)
-  bytes.writeUInt32BE(height, 20)
-  bytes.set([8, 6], 24)
-  return bytes
-}
 const pages = (asked: Asked[] = []) => fakeNet(() => ({ body: new TextEncoder().encode(html) }), asked)
 const pictures = fakeNet(({ pathname }) => ({
   body: pathname === "/tiny.jpg" ? png(120, 90) : pathname === "/lazy.jpg" ? png(900, 1200) : png(1600, 900),

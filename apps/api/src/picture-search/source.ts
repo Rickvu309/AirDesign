@@ -18,10 +18,15 @@ export type Sources = Readonly<Partial<Record<PhotoSource, PictureSource>>>
 const searchWait = 7_000
 const answerCap = 1_500_000
 export const longestName = 80
+const leastSide = 1000
+export const isLarge = ({ width, height }: { readonly width: number; readonly height: number }) =>
+  Math.max(width, height) >= leastSide
+export const lined = (...parts: readonly string[]) => parts.filter((part) => part !== "").join(", ")
 const longestAlt = 200
 export const mostBytes = 9_500_000
 
-export const searchAgent = "AirDesign/1 (+https://airdesign.app)"
+const searchAgent = "AirDesign/1 (+https://airdesign.app)"
+export const pictureNet = pinnedNet("image/jpeg, image/png, image/webp", searchAgent)
 export const searchNet = pinnedNet("application/json", searchAgent)
 
 export const field = (value: unknown, name: string): unknown =>
