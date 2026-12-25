@@ -243,7 +243,11 @@ export const generators = [
     check: "unit-tests",
     writes: [exampleFile],
     whole: [exampleFile],
-    inputs: [settingsFile, "apps/api/src/platform/admin-settings-table.ts"],
+    inputs: [
+      settingsFile,
+      "apps/api/src/platform/admin-settings-table.ts",
+      "apps/api/src/platform/aira-settings-table.ts",
+    ],
     command: ["pnpm", "regen", "--only", "env-example"],
     safe: true,
     stale: (ctx) => exampleStale(ctx.root),
