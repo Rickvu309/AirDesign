@@ -57,15 +57,29 @@ const touch = (files, edit = (before) => `${before}\n`) => {
 const outputOf = (lines) =>
   Object.fromEntries(lines.map((line) => [line.slice(0, line.indexOf("=")), line.slice(line.indexOf("=") + 1)]))
 
-const step = (event, actionName = "opened") => {
+const pushed = "c".repeat(40)
+const queueRun = { id: 7, event: "merge_group", head_sha: pushed, conclusion: "success", run_attempt: 1 }
+
+const step = (event, actionName = "opened", queueRuns = []) => {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "airdesign-ci-changes-run-"))
   try {
+    fs.writeFileSync(path.join(temp, "runs.json"), JSON.stringify({ workflow_runs: queueRuns }))
+    fs.writeFileSync(
+      path.join(temp, "gh"),
+      queueRuns === "unreachable"
+        ? "#!/bin/sh\nexit 1\n"
+        : `#!/bin/sh\nfor last; do :; done\nexec jq -r "$last" "${temp}/runs.json"\n`,
+      { mode: 0o755 },
+    )
     const output = path.join(temp, "output")
     const result = spawnSync("bash", ["-c", action.runs.steps[0].run], {
       cwd: repo,
       encoding: "utf8",
       env: {
         ...process.env,
+        PATH: `${temp}:${process.env.PATH}`,
+        GITHUB_REPOSITORY: "a/b",
+        GITHUB_SHA: pushed,
         EVENT_NAME: event,
         EVENT_ACTION: actionName,
         CHECK_JOBS_FILE: checkJobsFile,
@@ -86,6 +100,7 @@ const pullRequestStep = (files) => {
   return step("pull_request")
 }
 
+let reusedPush
 let graph
 const pullRequest = (files) => {
   graph ??= readChangeGraph(repo)
@@ -269,6 +284,28 @@ try {
     )
   same("a push run on main sweeps every style", step("push").styles, "all")
 
+  const reused = step("push", undefined, [queueRun])
+  reusedPush = reused
+  same(
+    "a push of the commit the merge queue passed runs no part and no job",
+    [partsOn(reused), reused.check, reused["unit-tests"]],
+    [[], "[]", "[]"],
+  )
+  for (const [why, runs] of Object.entries({
+    "the queue failed": [{ ...queueRun, conclusion: "failure" }],
+    "the queue is still running": [{ ...queueRun, conclusion: null }],
+    "the queue tested another commit": [{ ...queueRun, head_sha: "d".repeat(40) }],
+    "the queue run was a rerun": [{ ...queueRun, run_attempt: 2 }],
+    "the run was a pull request's": [{ ...queueRun, event: "pull_request" }],
+    "GitHub does not answer": "unreachable",
+  }))
+    same(`a push runs every part when ${why}`, everyPartAndJob(step("push", undefined, runs), why), [ciParts, everyJob])
+  same(
+    "a merge queue run never reuses another run",
+    everyPartAndJob(step("merge_group", undefined, [queueRun]), "merge_group"),
+    [ciParts, everyJob],
+  )
+
   git(repo, "checkout", "-q", "--orphan", "lonely")
   git(repo, "commit", "-q", "--allow-empty", "-m", "no parent")
   same("a diff that cannot be read runs every part", partsOn(step("pull_request")), ciParts)
@@ -433,6 +470,11 @@ same(
     ),
   ),
   false,
+)
+same(
+  "ci passes a push that reuses the merge queue's run",
+  passes(ran(reusedPush, { check: { result: "skipped" }, journeys: { result: "skipped" } }), "push"),
+  true,
 )
 same("ci fails when changes failed", passes(ran(said(all), { changes: { result: "failure", outputs: {} } })), false)
 same(
