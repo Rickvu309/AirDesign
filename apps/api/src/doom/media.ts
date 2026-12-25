@@ -16,7 +16,7 @@ import { anonymousLane } from "../platform/fair-queue.js"
 import { busy, sizeSvg, spent } from "../platform/svg-draw.js"
 import { accountStoredSql } from "./account-room.js"
 import { type ViewSize, drawingBytes, drawingRoom, drawingsOf, keepDrawings, viewOf } from "./picture-view.js"
-import { photoOf } from "./photo-copy.js"
+import { type Original, photoOf, wholeOf } from "./photo-copy.js"
 import { canEditDeck, editorSql } from "./deck-access.js"
 import { pictureReader } from "./picture-reader.js"
 
@@ -205,6 +205,28 @@ export async function dropMedia(
   if (sha256s.length > 0) await db.query(dropSql, [deck, sha256s, email])
 }
 
+function originalOf(
+  db: Sql,
+  row: HeldRow,
+  sha256: StoredPicture,
+  store: OriginalStore,
+  stores: number,
+  size: ViewSize = "full",
+): Original {
+  return {
+    read: async () => namedBytes(await store.read(row.key), sha256, store),
+    show: (stored) =>
+      viewOf(stored, {
+        key: row.key,
+        store,
+        lane: row.account ?? anonymousLane,
+        size,
+        fresh: row.fits,
+        charge: async (bytes) => (await db.query(chargeSql, [row.key, bytes, stores])).rows.length > 0,
+      }),
+  }
+}
+
 export async function storedMedia(
   db: Sql,
   deck: DeckId,
@@ -214,17 +236,9 @@ export async function storedMedia(
   size: ViewSize = "full",
 ): Promise<Uint8Array | undefined | typeof busy> {
   const row = await held(db, deck, sha256)
-  if (row === undefined || store === undefined) return undefined
-  const stored = namedBytes(await store.read(row.key), sha256, store)
-  if (stored === undefined) return undefined
-  return viewOf(stored, {
-    key: row.key,
-    store,
-    lane: row.account ?? anonymousLane,
-    size,
-    fresh: row.fits,
-    charge: async (bytes) => (await db.query(chargeSql, [row.key, bytes, stores])).rows.length > 0,
-  })
+  return row === undefined || store === undefined
+    ? undefined
+    : wholeOf(originalOf(db, row, sha256, store, stores, size))
 }
 
 type StoredSize = PixelSize & { readonly alpha: boolean; readonly vector: boolean }
@@ -294,12 +308,12 @@ export async function mediaView(
   size?: PhotoSize,
 ): Promise<Uint8Array | undefined | typeof busy> {
   if ((await unreadable(db, parsed, email)) !== undefined) return undefined
-  const whole = () => storedMedia(db, parsed.deck, parsed.sha256, store, stores)
-  if (size === undefined) return whole()
+  if (size === undefined) return storedMedia(db, parsed.deck, parsed.sha256, store, stores)
   const row = await held(db, parsed.deck, parsed.sha256)
   if (row === undefined || store === undefined) return undefined
-  return photoOf(whole, {
+  return photoOf(originalOf(db, row, parsed.sha256, store, stores), {
     key: row.key,
+    bytes: row.bytes,
     store,
     lane: row.account ?? anonymousLane,
     size,

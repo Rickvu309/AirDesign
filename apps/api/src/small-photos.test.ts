@@ -12,7 +12,7 @@ import * as doom from "@airdesign/doom"
 import sharp from "sharp"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
-import { accountStoredSql, mediaKey, viewKeys } from "./doom/media.js"
+import { accountStoredSql, keepMedia, mediaKey, viewKeys } from "./doom/media.js"
 import { drainOriginals } from "./doom/original.js"
 import { drawingBudget } from "./platform/svg-draw.js"
 import { type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
@@ -101,6 +101,73 @@ describe("a photo asked for at a small size", () => {
     const alphaAt = (x: number, y: number) =>
       data[(Math.floor(y * info.height) * info.width + Math.floor(x * info.width)) * 4 + 3]
     expect([alphaAt(0.5, 0.5), alphaAt(0.05, 0.05)]).toEqual([0, 255])
+  }, 60_000)
+})
+
+const svg = (lines: number, seed: number) =>
+  Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><rect width="1920" height="1080" fill="white"/>${Array.from({ length: lines }, (_, at) => `<path d="M0 ${String((at * 7 + seed) % 1080)}L1920 ${String((at * 11) % 1080)}" stroke="black" stroke-width="2"/>`).join("")}</svg>`,
+  )
+
+async function readsOf(ask: () => Promise<Response>): Promise<number> {
+  const read = stack.store.read
+  let reads = 0
+  stack.store.read = (key) => {
+    reads += 1
+    return read.call(stack.store, key)
+  }
+  try {
+    expect((await ask()).status).toBe(200)
+  } finally {
+    stack.store.read = read
+  }
+  return reads
+}
+
+describe("a picture that gets no small copy", () => {
+  const sizes = ["large", "small"] as const
+  const asks = [60, 1200].flatMap((lines) =>
+    (["placed by an agent", "uploaded"] as const).flatMap((how) =>
+      [sizes, sizes.toReversed()].map((order) => ({ lines, how, order })),
+    ),
+  )
+
+  it.each(asks)(
+    "shows an SVG of $lines lines, $how, as sharp on a card as on the slide, asked $order",
+    async ({ lines, how, order }) => {
+      const who = await stack.person("drawer")
+      const deck = await stack.deckOf(who)
+      const drawing = svg(lines, asks.length)
+      const kept =
+        how === "uploaded" ? undefined : await keepMedia(stack.deck, deck as never, drawing, who.email, stack.store)
+      if (kept?.ok === false) throw new Error(kept.refusal)
+      const sha256 = kept?.sha256 ?? (await stack.upload(who, deck, drawing))
+      const key = keyOf(who, deck, sha256)
+      const card = stack.store.objects.get(`${key}.card`)
+      const cards = []
+      for (const size of order) cards.push(Buffer.from(await (await view(who, deck, sha256, size)).arrayBuffer()))
+      const slide = Buffer.from(await (await view(who, deck, sha256)).arrayBuffer())
+      expect(await sharp(slide).metadata()).toMatchObject({ format: "png", width: 4096, height: 2304 })
+      expect(cards.map((shown) => shown.equals(slide))).toEqual([true, true])
+      expect(slide.equals(stack.store.objects.get(`${key}.full`)!)).toBe(true)
+      expect(stack.store.objects.get(`${key}.card`)).toEqual(card)
+    },
+    60_000,
+  )
+
+  it("costs no more storage reads than the picture itself, once a large GIF or SVG is known", async () => {
+    const who = await stack.person("reader")
+    const deck = await stack.deckOf(who)
+    const little = await grain(200, 150).jpeg().toBuffer()
+    const pictures = { little, gif: await grain(600, 400).gif().toBuffer(), svg: svg(1200, 3) }
+    expect(Object.values(pictures).map((bytes) => bytes.byteLength > 50_000)).toEqual([false, true, true])
+    for (const [kind, picture] of Object.entries(pictures)) {
+      const sha256 = await stack.upload(who, deck, picture)
+      await view(who, deck, sha256)
+      if (kind !== "little") await view(who, deck, sha256, "small")
+      expect([kind, await readsOf(() => view(who, deck, sha256, "small"))]).toEqual([kind, 1])
+      expect([kind, await readsOf(() => view(who, deck, sha256))]).toEqual([kind, 1])
+    }
   }, 60_000)
 })
 

@@ -16,7 +16,12 @@ const grain = (width: number, height: number, mean = 128) =>
 const lane = "author@example.com"
 
 const shrinking = (store: LocalOriginalStore, key: string, held = true) =>
-  ({ key, store, lane, size: "small", held: async () => held }) as const
+  ({ key, bytes: 1_000_000, store, lane, size: "small", held: async () => held }) as const
+
+const originalOf = (photo: Uint8Array) => ({
+  read: async () => photo,
+  show: async (stored: Uint8Array) => stored,
+})
 
 const smaller = (shown: unknown, photo: Uint8Array) =>
   shown instanceof Uint8Array && shown.byteLength < photo.byteLength / 2
@@ -35,7 +40,11 @@ describe("a small copy never holds a photo back", () => {
     const ask = () =>
       Promise.all(
         photos.map((photo, at) =>
-          photoOf(async () => ((reads += 1), photo), shrinking(store, `media/wall/${String(at)}`), patient),
+          photoOf(
+            { ...originalOf(photo), read: async () => ((reads += 1), photo) },
+            shrinking(store, `media/wall/${String(at)}`),
+            patient,
+          ),
         ),
       )
     const first = await ask()
@@ -51,9 +60,9 @@ describe("a small copy never holds a photo back", () => {
     const store = new LocalOriginalStore()
     const photo = await grain(4000, 3000).jpeg().toBuffer()
     const asked = shrinking(store, "media/slow/photo")
-    expect(await photoOf(async () => photo, asked, 0)).toBe(photo)
+    expect(await photoOf(originalOf(photo), asked, 0)).toBe(photo)
     await expect.poll(() => store.objects.size, { timeout: patient }).toBe(1)
-    expect(smaller(await photoOf(async () => photo, asked, 0), photo)).toBe(true)
+    expect(smaller(await photoOf(originalOf(photo), asked, 0), photo)).toBe(true)
   }, 120_000)
 
   it("sends the original when the copy cannot be kept", async () => {
@@ -63,7 +72,25 @@ describe("a small copy never holds a photo back", () => {
       },
     })
     const photo = await grain(1600, 1200).jpeg().toBuffer()
-    expect(await photoOf(async () => photo, shrinking(store, "media/refused/photo"), patient)).toBe(photo)
+    expect(await photoOf(originalOf(photo), shrinking(store, "media/refused/photo"), patient)).toBe(photo)
+  }, 60_000)
+
+  it("sends the original when the stored copy cannot be read", async () => {
+    const store = Object.assign(new LocalOriginalStore(), {
+      read: async () => {
+        throw new Error("storage")
+      },
+    })
+    const photo = await grain(1600, 1200).jpeg().toBuffer()
+    expect(await photoOf(originalOf(photo), shrinking(store, "media/unread/photo"), 0)).toBe(photo)
+  }, 60_000)
+
+  it("shows nothing for a photo with more pixels than a slide may show, and keeps no copy of it", async () => {
+    const store = new LocalOriginalStore()
+    const photo = await grain(1600, 1200).jpeg().toBuffer()
+    const refused = { ...originalOf(photo), show: async () => undefined }
+    expect(await photoOf(refused, shrinking(store, "media/huge/photo"), patient)).toBeUndefined()
+    expect(store.objects.size).toBe(0)
   }, 60_000)
 
   it("lets an SVG be drawn while photos wait for their copies", async () => {
@@ -77,7 +104,7 @@ describe("a small copy never holds a photo back", () => {
     const photo = await grain(6000, 4000).jpeg().toBuffer()
     const done: string[] = []
     const photos = Array.from({ length: 6 }, async (_, at) => {
-      await photoOf(async () => photo, shrinking(store, `media/queue/${String(at)}`), patient)
+      await photoOf(originalOf(photo), shrinking(store, `media/queue/${String(at)}`), patient)
       done.push("photo")
     })
     const drawn = draw(20).then((view) => {
@@ -93,10 +120,26 @@ describe("a small copy never holds a photo back", () => {
 it("leaves no copy of a photo deleted while its copy was made", async () => {
   const store = new LocalOriginalStore()
   const photo = await grain(1600, 1200).jpeg().toBuffer()
-  expect(smaller(await photoOf(async () => photo, shrinking(store, "media/gone/photo", false), patient), photo)).toBe(
+  expect(smaller(await photoOf(originalOf(photo), shrinking(store, "media/gone/photo", false), patient), photo)).toBe(
     true,
   )
   expect([...store.objects.keys()]).toEqual([])
+}, 60_000)
+
+it("reads a stored copy once, however many people ask for it together and however many photos came before", async () => {
+  const store = new LocalOriginalStore()
+  const copy = await grain(320, 240).webp({ quality: 100 }).toBuffer()
+  const held = Buffer.concat([copy, Buffer.alloc(100_000)])
+  const ask = (at: number) => photoOf(originalOf(held), shrinking(store, `media/crowd/${String(at)}`))
+  for (let at = 0; at < 300; at += 1) {
+    await store.write(`media/crowd/${String(at)}.card`, held)
+    await Promise.all([ask(at), ask(at), ask(at), ask(at)])
+  }
+  store.read = async () => {
+    throw new Error("read again")
+  }
+  expect(await ask(299)).toBeInstanceOf(Uint8Array)
+  expect(await ask(0)).toBeInstanceOf(Uint8Array)
 }, 60_000)
 
 it("keeps a photo whole when it moves, or when it is already small", async () => {
@@ -115,6 +158,12 @@ it("keeps a photo whole when it moves, or when it is already small", async () =>
     await grain(120, 90).png().toBuffer(),
   ]
   for (const [at, whole] of wholes.entries())
-    expect(await photoOf(async () => whole, shrinking(store, `media/whole/${String(at)}`), patient)).toBe(whole)
+    expect(
+      await photoOf(
+        originalOf(whole),
+        { ...shrinking(store, `media/whole/${String(at)}`), bytes: whole.byteLength },
+        patient,
+      ),
+    ).toBe(whole)
   expect(store.objects.size).toBe(0)
 }, 60_000)

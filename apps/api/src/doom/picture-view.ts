@@ -29,8 +29,9 @@ const keptMost = { bytes: 64_000_000, entries: 10_000 }
 let keptBytes = 0
 
 export function keep(name: string, view: Uint8Array | null): Uint8Array | undefined {
+  keptBytes += (view?.byteLength ?? 0) - (kept.get(name)?.byteLength ?? 0)
+  kept.delete(name)
   kept.set(name, view)
-  keptBytes += view?.byteLength ?? 0
   for (const [each, held] of kept) {
     if (keptBytes <= keptMost.bytes && kept.size <= keptMost.entries) break
     kept.delete(each)
