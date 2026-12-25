@@ -62,7 +62,10 @@ describe("real-world photos", () => {
       file(1, "Hanoi street 1931"),
       file(2, "Hanoi market", { DateTimeOriginal: "1972-05-01" }),
       file(3, "Hanoi lake", { Categories: "Scans of maps|Hanoi" }),
-      file(4, "Hanoi bridge", { DateTimeOriginal: "2019-03-02 10:00:00" }),
+      file(4, "Hanoi bridge", {
+        DateTimeOriginal: "2019-03-02 10:00:00",
+        Categories: "Bridges completed in 1902",
+      }),
     ]
     expect(await alts(commons(pages).world(ask))).toEqual([
       "Hanoi bridge",

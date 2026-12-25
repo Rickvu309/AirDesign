@@ -27,7 +27,7 @@ describe("a search puts the photos that fit its words first", () => {
       photo("Hanoi", { page: "https://commons.wikimedia.org/wiki/File:Street_food_stalls_in_Vietnam.jpg" }),
       photo("Vietnam street food 1"),
       photo("Vietnam street food 2"),
-      photo("Vietnam street food market", { dated: true }),
+      photo("Vietnam street food market", { dated: "scan" }),
     ]
     expect(altsOf(ranked(photos, "vietnam street foods"))).toEqual([
       "Hanoi",
@@ -48,16 +48,38 @@ describe("a search puts the photos that fit its words first", () => {
     expect(found?.alt).toBe("Oak")
   })
 
-  it("mixes stock and real-world photos by fit, and shows loose ones only when nothing fits", async () => {
-    const letter = photo("Minutes of a business meeting", { dated: true })
+  it("mixes stock and real-world photos by fit, then fills up with what stock found, and leaves scans out", async () => {
+    const letter = photo("Minutes of a business meeting", { dated: "scan" })
     const stock = finds(photo("Woman at work"), photo("Business Meeting"))
     const mixed = await pictureSearch({ stock, world: finds(letter, photo("Meeting table for business")) }).find({
       ...ask,
       query: "business meeting",
     })
-    expect(mixed.ok && altsOf(mixed.photos)).toEqual(["Business Meeting", "Meeting table for business"])
+    expect(mixed.ok && altsOf(mixed.photos)).toEqual([
+      "Business Meeting",
+      "Meeting table for business",
+      "Woman at work",
+    ])
     const loose = await pictureSearch({ stock, world: finds(letter) }).find({ ...ask, query: "zebra" })
-    expect(loose.ok && altsOf(loose.photos)).toEqual(["Woman at work", "Business Meeting", letter.alt])
+    expect(loose.ok && altsOf(loose.photos)).toEqual(["Woman at work", "Business Meeting"])
+  })
+
+  it("finds a word said exactly before one that only starts the same, and a word inside unspaced writing", () => {
+    expect(altsOf(ranked([photo("Glasgow street"), photo("Market"), photo("Glass"), photo("Mars")], "glass"))[0]).toBe(
+      "Glass",
+    )
+    expect(altsOf(ranked([photo("Market"), photo("Mars")], "mars"))).toEqual(["Mars", "Market"])
+    expect(near([photo("北京咖啡店")], "咖啡店")).toHaveLength(1)
+  })
+
+  it("keeps an old picture that says every word, after the new ones", async () => {
+    const painting = photo("The Starry Night by Van Gogh", { dated: "year" })
+    const world = finds(painting, photo("Night", { dated: "year" }))
+    const found = await pictureSearch({ stock: finds(photo("Starry Night Sky")), world }).find({
+      ...ask,
+      query: "starry night van gogh",
+    })
+    expect(found.ok && altsOf(found.photos)).toEqual(["Starry Night Sky", painting.alt])
   })
 
   it("does not wait long for a slow source once the other has enough", async () => {

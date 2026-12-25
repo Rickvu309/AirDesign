@@ -8,7 +8,7 @@ type Asked = Parameters<NonNullable<DeckHost["photos"]>>[0]
 export type PictureAsk = Omit<Asked, "from">
 type Answered = Extract<Awaited<ReturnType<NonNullable<DeckHost["photos"]>>>, { readonly ok: true }>["photos"][number]
 
-export type Found = Omit<Answered, "number"> & { readonly preview: string; readonly dated?: boolean }
+export type Found = Omit<Answered, "number"> & { readonly preview: string; readonly dated?: "year" | "scan" }
 export type PicturesFound =
   | { readonly ok: true; readonly photos: readonly Found[]; readonly missing?: boolean }
   | { readonly ok: false; readonly refusal: "limit" | "server" }
@@ -65,28 +65,49 @@ function fileOf(page: string): string {
   }
 }
 
-const missedBy = ({ alt, page }: Found, terms: readonly string[]) => {
+const unspaced = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Khmer}\p{Script=Lao}]/u
+const loosely = 0.3
+const later = 2
+
+function missOf(said: readonly string[], word: string): number {
+  const term = termsOf(word)[0] ?? word
+  if (said.some((each) => each === word || each === term || each === `${term}s`)) return 0
+  if (unspaced.test(word)) return said.some((each) => each.includes(word)) ? 0 : 1
+  return said.some((each) => each.startsWith(term)) ? loosely : 1
+}
+
+function fitOf({ alt, page }: Found, query: string) {
   const said = wordsOf(`${alt} ${fileOf(page)}`)
-  return terms.filter((term) => !said.some((each) => each.startsWith(term))).length
+  const misses = wordsOf(query).map((word) => missOf(said, word))
+  return {
+    place: misses.reduce((sum, miss) => sum + miss, 0),
+    missed: misses.filter((miss) => miss === 1).length,
+    asked: misses.length,
+  }
 }
 
 export function ranked(photos: readonly Found[], query: string): readonly Found[] {
-  const terms = termsOf(query)
   const before = new Set<string>()
   return photos
     .map((photo) => {
-      const same = `${photo.credit} ${photo.alt}`.replace(/\d+/g, "")
+      const same = `${photo.credit} ${photo.alt}`.replace(/\(\d+\)|\s\d\d?$/g, "")
       const again = before.has(same) ? 1 : 0
       before.add(same)
-      return { photo, place: missedBy(photo, terms) + again + (photo.dated === true ? 2 : 0) }
+      return { photo, place: fitOf(photo, query).place + again + (photo.dated === undefined ? 0 : later) }
     })
     .toSorted((left, right) => left.place - right.place)
     .map(({ photo }) => photo)
 }
 
-export function near(photos: readonly Found[], query: string): readonly Found[] {
-  const terms = termsOf(query)
-  return photos.filter((photo) => photo.dated !== true && missedBy(photo, terms) <= terms.length / 2)
+export const near = (photos: readonly Found[], query: string): readonly Found[] =>
+  photos.filter((photo) => {
+    const { missed, asked } = fitOf(photo, query)
+    return photo.dated === undefined ? missed <= asked / 2 : photo.dated === "year" && missed === 0
+  })
+
+export const saysAny = (photo: Found, query: string) => {
+  const { missed, asked } = fitOf(photo, query)
+  return missed < asked
 }
 
 export const nameOf = (value: unknown) => plain(value, longestName)

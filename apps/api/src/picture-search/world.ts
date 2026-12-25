@@ -50,7 +50,8 @@ const givenAway = [
   'incategory:"Images from Unsplash|Images from Pixabay"',
   '-incategory:"Images from Unsplash (review needed)"',
 ]
-const old = /black[ -]and[ -]white|\bscans?\b|documents|manuscript|engraving|lithograph|\bHAER\b|\b1[89]\d\ds?\b/i
+const scanned = /black[ -]and[ -]white|\bscans?\b|documents|manuscript|engraving|lithograph|\bHAER\b/i
+const oldYear = /\b1[89]\d\ds?\b/
 const firstModern = 2005
 const wantsOld = /\b(?:1\d{3}|200[0-4])\b|histor|vintage|retro|archive|\b(?:old|war)\b/i
 const nameless = /^(?:$|(?:unknown|anonymous|unnamed|author unknown)\b)/i
@@ -192,14 +193,14 @@ async function commons(
   return { ok: false, refusal: "limit", full: false }
 }
 
-function isOld(page: unknown): boolean {
+function datedOf(page: unknown): Found["dated"] {
   const [info] = listOf(field(page, "imageinfo"))
   const about = (name: string) => plain(field(field(field(info, "extmetadata"), name), "value"), longestMarkup)
+  const kinds = `${titled(field(page, "title"))} ${about("Categories")}`
+  if (scanned.test(kinds)) return "scan"
   const year = /\b\d{4}\b/.exec(about("DateTimeOriginal"))?.[0]
-  return (
-    (year !== undefined && Number(year) < firstModern) ||
-    old.test(`${titled(field(page, "title"))} ${about("Categories")}`)
-  )
+  const isOld = year === undefined ? oldYear.test(kinds) : Number(year) < firstModern
+  return isOld ? "year" : undefined
 }
 
 const photosOf = (pages: readonly unknown[], ask: PictureAsk) =>
@@ -207,7 +208,8 @@ const photosOf = (pages: readonly unknown[], ask: PictureAsk) =>
     .flatMap((page) => {
       const photo = photoOf(page)
       if (photo === undefined) return []
-      return !wantsOld.test(ask.query) && isOld(page) ? { ...photo, dated: true } : photo
+      const dated = wantsOld.test(ask.query) ? undefined : datedOf(page)
+      return dated === undefined ? photo : { ...photo, dated }
     })
     .filter((photo) => shaped(photo, ask))
 
@@ -248,9 +250,11 @@ export function commonsPictures(
     const words = written(ask.query)
     if (words === "") return { ok: true, photos: [] }
     const kept = new Map<string, Found>()
+    let missing = false
     for (const each of rules) {
       const answer = await commons(net, words, each, wait, over)
       if (!answer.ok) {
+        missing = true
         const refused = answer.full ? refusedNow() : ({ ok: false, refusal: answer.refusal } as const)
         if (kept.size > 0) break
         if (answer.full || each === rules.at(-1)) return refused
@@ -259,7 +263,7 @@ export function commonsPictures(
       for (const photo of photosOf(answer.pages, ask)) if (!kept.has(photo.page)) kept.set(photo.page, photo)
       if (near([...kept.values()], ask.query).length >= ask.count) break
     }
-    return { ok: true, photos: [...kept.values()] }
+    return { ok: true, photos: [...kept.values()], missing }
   }
   const source =
     (rules: readonly (readonly string[])[], written = searchable): PictureSource =>

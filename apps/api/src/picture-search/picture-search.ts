@@ -8,7 +8,7 @@ import { artPictures, chicagoHost, clevelandHost } from "./art.js"
 import { libraryHost, libraryPhotos } from "./library.js"
 import { iconHost, iconPictures } from "./icon.js"
 import { type PageFound, pagePictures } from "./page.js"
-import { byTurns, type Found, near, ranked, searchAgent, type Sources, together } from "./source.js"
+import { byTurns, type Found, near, ranked, saysAny, searchAgent, type Sources, together } from "./source.js"
 import { spaceHost, spacePhotos } from "./space.js"
 import { stockHost, stockPhotos } from "./stock.js"
 import { textureHost, texturePictures } from "./texture.js"
@@ -122,9 +122,11 @@ export function pictureSearch(sources: Sources, net: PinnedNet = previewNet): Pi
     ])
     if (!stock.ok || (stock.photos.length === 0 && !world.ok)) return world
     if (!world.ok) return stock
-    const all = byTurns(stock.photos, world.photos)
-    const fitting = near(all, ask.query)
-    return { ok: true, photos: ranked(fitting.length > 0 ? fitting : all, ask.query) }
+    const said = world.photos.filter((photo) => photo.dated === undefined && saysAny(photo, ask.query))
+    const fitting = ranked(near(byTurns(stock.photos, world.photos), ask.query), ask.query)
+    const others = ranked(byTurns(stock.photos, said), ask.query)
+    const photos = byTurns([...fitting, ...others])
+    return { ok: true, photos: photos.length > 0 ? photos : world.photos }
   }
   return {
     find: async (ask) => {

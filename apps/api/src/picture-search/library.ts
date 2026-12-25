@@ -21,7 +21,7 @@ import { unmarked } from "./world.js"
 
 export const libraryHost = "isorepublic.com"
 const asked = "30"
-const enough = 3
+const enough = 6
 const mostShorter = 3
 const longestSide = 5_200
 const shortestSide = 1_400
@@ -90,7 +90,7 @@ export const libraryPhotos =
     const kept = new Map<string, Found>()
     let missing = false
     for (const round of rounds) {
-      if (kept.size >= enough) break
+      if (kept.size >= Math.min(enough, ask.count)) break
       const found = await Promise.all(round.map(search))
       const [refused] = found.filter((each) => !each.ok)
       if (refused !== undefined && kept.size === 0 && found.every((each) => !each.ok)) return refused
