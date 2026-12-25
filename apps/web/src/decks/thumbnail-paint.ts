@@ -1,3 +1,4 @@
+import { mediaViewPath } from "@airdesign/catalog"
 import { httpDoomRemote, openDoomDeck } from "@airdesign/live"
 import * as doom from "@airdesign/doom"
 import { DoomSlide } from "@airdesign/render"
@@ -23,10 +24,13 @@ async function doomAt(deck: string, rev: number): Promise<doom.Doom | null> {
 
 export type Thumbnail = { readonly markup: string; readonly size: { readonly width: number; readonly height: number } }
 
-function paintMarkup(shown: doom.Doom, slide: doom.NodeId): Promise<string | null> {
+const storedPicture = /^[0-9a-f]{64}$/
+
+function paintMarkup(deck: string, shown: doom.Doom, slide: doom.NodeId): Promise<string | null> {
   const host = document.createElement("div")
   const root = createRoot(host)
-  root.render(createElement(DoomSlide, { doom: shown, slide, width: thumbnailWidth }))
+  const assetUrl = (asset: string) => (storedPicture.test(asset) ? mediaViewPath(deck, asset) : undefined)
+  root.render(createElement(DoomSlide, { doom: shown, slide, width: thumbnailWidth, assetUrl }))
   return new Promise((resolve) => {
     const started = Date.now()
     const settle = () => {
@@ -53,7 +57,7 @@ async function paintOnce(deck: string, rev: number): Promise<Thumbnail | null> {
   const shown = await doomAt(deck, rev)
   const slide = shown === null ? undefined : doom.slidesOf(shown)[0]?.id
   if (shown === null || slide === undefined) return null
-  const markup = await paintMarkup(shown, slide)
+  const markup = await paintMarkup(deck, shown, slide)
   const { w, h } = doom.deckOf(shown).size
   return markup === null ? null : { markup, size: { width: w, height: h } }
 }
