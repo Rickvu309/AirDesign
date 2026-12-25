@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http"
 
-import { airaRoutes, countryHeader, readStop } from "@airdesign/catalog"
+import { airaRoutes, countryHeader, readStop, requestAtHeader } from "@airdesign/catalog"
 
 import { airaTurn, airaTurnCap, type AiraLine, type AiraSettings } from "./aira.js"
 import type { Closing } from "./aira-closing.js"
@@ -81,6 +81,7 @@ export function airaRouteList<Visit extends AiraVisit>(http: JsonHttp<Visit>): r
           req.headers[countryHeader],
           signed.raw,
           signal,
+          req.headers[requestAtHeader],
         )
         if ("lines" in answer) await streamLines(res, answer.lines)
         else {

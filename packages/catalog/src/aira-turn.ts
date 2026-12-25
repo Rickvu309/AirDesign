@@ -12,6 +12,7 @@ export const airaTextCap = 8000
 export const airaFileCap = 5
 export const airaSourceBytes = 100_000
 export const airaFilenameCap = 160
+export const requestAtHeader = "x-airdesign-request-at"
 export const airaTargetPrefix = "Selected edit target (stable IDs): "
 export const airaMessageCap = 199
 export const airaScreenshotCap = 10
@@ -19,6 +20,8 @@ export const airaScreenshotBytes = 730_000
 export const airaChatScreenshotCap = 20
 export const airaChatScreenshotBytes = 3 * airaScreenshotBytes
 export const airaNotePrefix = "Note from the app: "
+export const airaContinueRequest =
+  "Continue the request from where you left off. Keep completed edits and resend any unfinished tool call with its full input."
 export const screenshotNotFitted =
   "This slide's screenshot did not fit in one turn. Ask for a screenshot of this slide alone to see it."
 export const screenshotTokenCeiling = 4_784

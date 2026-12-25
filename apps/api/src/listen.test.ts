@@ -333,6 +333,7 @@ describe("start entry", () => {
     const ownServer = (settings as readonly Setting[]).filter((each) => each.ownServer !== undefined)
     expect(ownServer.map(({ name }) => name)).toEqual(
       expect.arrayContaining([
+        "AIRA_DRAWING_MODEL",
         "AIRA_WEEKLY_ALLOWANCE",
         "AIRA_WEEKLY_CEILING",
         "AIRA_COUNTRY_CHECK",

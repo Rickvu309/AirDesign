@@ -21,6 +21,7 @@ import { allowance, usage } from "@airdesign/usage"
 import { airaSystems } from "./aira-systems.js"
 import { airaOffered, capOf, hostedLimits, type AiraLimits } from "./aira-limits.js"
 import { airaMessages } from "./aira-messages.js"
+import { drawsNow, type DrawingModel } from "./drawing-model.js"
 import { ceilingRefusal, sharedSpend } from "./shared-spend.js"
 import {
   readLedger,
@@ -89,6 +90,7 @@ export type AiraSettings = {
   readonly json?: JsonAsk
   readonly log?: (line: string) => void
   readonly model?: string
+  readonly drawing?: DrawingModel | undefined
   readonly effort?: AiraEffort
 }
 
@@ -132,10 +134,11 @@ type Asked = {
   readonly key: string
   readonly transport: Transport
   readonly call: ModelCall
+  readonly drawing?: { readonly rest: () => void; readonly instead: string } | undefined
 }
 
 type Reserved =
-  | { readonly ok: true; readonly ledger: Stored }
+  | { readonly ok: true; readonly ledger: Stored; readonly model: string }
   | { readonly ok: false; readonly refusal: "open" | "allowance" | "newcomers"; readonly ledger: Stored }
   | { readonly ok: false; readonly refusal: "rate"; readonly text: string; readonly retryAfter: number }
 
@@ -155,10 +158,14 @@ function inputCeiling({ system, tools, messages, runContext }: ModelCall): numbe
 async function promptCeiling(
   { count, key }: { readonly count?: TokenCount; readonly key: string },
   call: ModelCall,
+  models: readonly string[],
   signal: AbortSignal,
 ): Promise<number> {
-  const counted = await count?.(call, key, signal)
-  return counted !== undefined && Number.isSafeInteger(counted) && counted > 0 ? counted : inputCeiling(call)
+  for (const model of models) {
+    const counted = await count?.({ ...call, model }, key, signal)
+    if (counted !== undefined && Number.isSafeInteger(counted) && counted > 0) return counted
+  }
+  return inputCeiling(call)
 }
 
 function refuse(status: number, refusal: string, extra: Record<string, unknown> = {}): AiraAnswer {
@@ -246,7 +253,7 @@ async function reserveTurn(
   id: string,
   input: number,
   now: number,
-  model: string,
+  models: readonly [...string[], string],
 ): Promise<Reserved> {
   let completed: TurnCompleted | undefined
   const reserved = await withLock<Reserved>(db, account, async (client) => {
@@ -264,7 +271,7 @@ async function reserveTurn(
     const dropped = stored.open === null ? undefined : await dropStale(client, account, stored.open.turn, now, stored)
     completed = dropped?.completed
     let ledger = turnOver(dropped?.ledger ?? stored, now)
-    const command = {
+    const reserve = (model: string) => ({
       command: "reserve" as const,
       id,
       model,
@@ -272,8 +279,14 @@ async function reserveTurn(
       maxTokens: airaMaxTokens,
       coldPrefix: 0,
       ...noUsage,
-    }
+    })
     const cap = Math.max(0, capOf(settings) - others.mailbox)
+    const fits = (each: string) => {
+      const held = applied(ledger, reserve(each), cap)
+      return held.accepted && ceilingRefusal(settings, held.ledger, ledger, others) === undefined
+    }
+    const model = models.find(fits) ?? models[models.length - 1]!
+    const command = reserve(model)
     let result = applied(ledger, command, cap)
     if (
       !result.accepted &&
@@ -303,7 +316,7 @@ async function reserveTurn(
        values ($1, $2, 'open', $3, $4, $5, $6)`,
       [id, account, input, result.ledger.open?.hold ?? 0, new Date(now), model],
     )
-    return { ok: true, ledger: result.ledger }
+    return { ok: true, ledger: result.ledger, model }
   })
   if (completed !== undefined) track?.(account, completed)
   return reserved
@@ -343,8 +356,28 @@ async function noteRequest(db: Sql, id: string, request: string | null): Promise
   await db.query("update session.aira_turn set request = $2 where id = $1", [id, request])
 }
 
+async function noteModel(db: Sql, id: string, model: string): Promise<void> {
+  await db.query("update session.aira_turn set model = $2 where id = $1 and outcome = 'open'", [id, model])
+}
+
 function writeLine(line: string): void {
   process.stdout.write(`${line}\n`)
+}
+
+async function* modelReply(
+  { db }: AiraHost,
+  { id, key, transport }: Asked,
+  call: ModelCall,
+  { signal, stopped }: Followed,
+): AsyncGenerator<AiraEvent, { readonly opened: ModelOpen; readonly played: Played }> {
+  const sent = !(await stopped())
+  let opened: ModelOpen = { ok: false, request: null, status: 0, type: "api_error", message: "" }
+  if (sent) opened = await transport(call, key, signal).catch(() => opened)
+  await noteRequest(db, id, opened.request)
+  if (opened.ok) return { opened, played: yield* play(opened.events) }
+  if (sent && signal.aborted) return { opened, played: { kind: "dropped", started: null } }
+  const refusal = overloaded(opened.status, opened.type) ? "overloaded" : "unavailable"
+  return { opened, played: { kind: "released", refusal } }
 }
 
 async function* answered(
@@ -353,19 +386,23 @@ async function* answered(
   log: (line: string) => void,
   followed: Followed,
 ): AsyncGenerator<AiraLine> {
-  const { account, id, input } = asked
+  const { account, id, input, drawing } = asked
   const { signal } = followed
   try {
-    const sent = !(await followed.stopped())
-    let opened: ModelOpen = { ok: false, request: null, status: 0, type: "api_error", message: "" }
-    if (sent) opened = await asked.transport(asked.call, asked.key, signal).catch(() => opened)
-    await noteRequest(host.db, id, opened.request)
-    const stopped = sent && signal.aborted
-    const played: Played = opened.ok
-      ? yield* play(opened.events)
-      : stopped
-        ? { kind: "dropped", started: null }
-        : { kind: "released", refusal: overloaded(opened.status, opened.type) ? "overloaded" : "unavailable" }
+    let model = asked.call.model
+    let { opened, played } = yield* modelReply(host, asked, asked.call, followed)
+    const failed = played.kind !== "settled" || played.stop === "refusal"
+    const fellShort = drawing !== undefined && failed && !signal.aborted
+    if (fellShort) {
+      drawing.rest()
+      const why = opened.ok ? (played.kind === "settled" ? "refusal" : played.kind) : `${opened.status} ${opened.type}`
+      log(`aira drawing model ${model} rests after ${why}, turn ${id} goes on with ${drawing.instead}`)
+      if (played.kind === "released") {
+        model = drawing.instead
+        await noteModel(host.db, id, model)
+        ;({ opened, played } = yield* modelReply(host, asked, { ...asked.call, model }, followed))
+      }
+    }
     const ended = host.now()
     const cap = capOf(host.settings)
     let closed: ClosedTurn
@@ -376,9 +413,13 @@ async function* answered(
     const outcome = played.kind === "dropped" && signal.aborted ? "stopped" : played.kind
     log(`aira turn ${id} account ${asked.user} request ${opened.request ?? "none"} outcome ${outcome}`)
     if (closed.charged !== undefined) {
-      host.track?.(account, turnCompleted(outcome, closed.charged, asked.started, ended, asked.call.model))
+      host.track?.(account, turnCompleted(outcome, closed.charged, asked.started, ended, model))
     }
     const usage = weekUsage(closed.ledger, cap)
+    if (fellShort && model !== drawing.instead) {
+      yield { type: "end", ok: false, refusal: "dropped", usage }
+      return
+    }
     if (played.kind === "settled") {
       yield { type: "end", ok: true, stop: played.stop, content: played.content, usage }
       return
@@ -400,6 +441,7 @@ export async function airaTurn(
   country: string | string[] | undefined,
   raw: unknown,
   left: AbortSignal,
+  requestAt?: unknown,
 ): Promise<AiraAnswer | AiraStream> {
   const settings = host.settings
   if (settings === undefined || !settings.on || settings.key === undefined || settings.secret === undefined) {
@@ -425,6 +467,7 @@ export async function airaTurn(
         system: forAdmin(airaSystems[product], host.admin === true),
         tools: airaTools,
         effort: settings.effort ?? airaEffort,
+        draws: drawsNow(parsed.messages, requestAt),
       },
       followed,
     )
@@ -438,14 +481,24 @@ async function admitted(
   host: AiraHost,
   settings: AiraSettings & { readonly key: string; readonly secret: string },
   account: string,
-  turn: Pick<ModelCall, "messages" | "system" | "tools" | "runContext"> & { readonly effort: AiraEffort },
+  turn: Pick<ModelCall, "messages" | "system" | "tools" | "runContext"> & {
+    readonly effort: AiraEffort
+    readonly draws: boolean
+  },
   followed: Followed,
 ): Promise<AiraAnswer | AiraStream> {
   let started = host.now()
   const id = host.mint()
   const user = accountId(settings.secret, account)
+  const ordinary = settings.model ?? airaModel
+  const { drawing } = settings
+  const stronger =
+    drawing !== undefined && turn.draws && drawing.model !== ordinary && !drawing.rests(account, started)
+      ? drawing
+      : undefined
+  const models = [...(stronger === undefined ? [] : [stronger.model]), ordinary] as const
   const call: ModelCall = {
-    model: settings.model ?? airaModel,
+    model: models[0],
     max_tokens: airaMaxTokens,
     system: turn.system,
     tools: turn.tools,
@@ -454,12 +507,12 @@ async function admitted(
     metadata: { user_id: user },
     output_config: { effort: turn.effort },
   }
-  const input = await promptCeiling(settings, call, followed.signal)
-  let reserved = await reserveTurn(host, account, id, input, started, call.model)
+  const input = await promptCeiling(settings, call, models, followed.signal)
+  let reserved = await reserveTurn(host, account, id, input, started, models)
   if (!reserved.ok && reserved.refusal === "open") {
     await host.closing.closed(account, followed)
     started = host.now()
-    reserved = await reserveTurn(host, account, id, input, started, call.model)
+    reserved = await reserveTurn(host, account, id, input, started, models)
   }
   if (!reserved.ok && reserved.refusal === "rate") {
     return { ...refuse(429, "rate", { text: reserved.text }), retryAfter: reserved.retryAfter }
@@ -470,6 +523,18 @@ async function admitted(
       usage: weekUsage(reserved.ledger, capOf(host.settings)),
     })
   }
-  const asked = { account, user, id, input, started, key: settings.key, transport: settings.transport, call }
+  const { model } = reserved
+  const asked = {
+    account,
+    user,
+    id,
+    input,
+    started,
+    key: settings.key,
+    transport: settings.transport,
+    call: { ...call, model },
+    drawing:
+      stronger?.model === model ? { rest: () => stronger.rest(account, host.now()), instead: ordinary } : undefined,
+  }
   return { status: 200, lines: answered(host, asked, settings.log ?? writeLine, followed) }
 }

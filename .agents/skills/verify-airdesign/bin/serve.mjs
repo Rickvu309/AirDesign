@@ -111,6 +111,11 @@ async function startStack(
     "@airdesign/api",
     "aira/anthropic-transport.js",
   )
+  const drawingFile = path.join(apiDist, "aira/drawing-model.js")
+  const drawing =
+    choice.model === undefined && existsSync(drawingFile)
+      ? (await packageBuild(repo, "@airdesign/api", "aira/drawing-model.js")).drawingModel("claude-opus-5-6")
+      : undefined
   const imageNet = existsSync(path.join(apiDist, "platform/image-fetch.js"))
     ? verifyImages(repo, (await packageBuild(repo, "@airdesign/api", "platform/image-fetch.js")).nodeNet)
     : undefined
@@ -198,6 +203,7 @@ async function startStack(
         appendFileSync(airaCounts, `${JSON.stringify({ at: Date.now(), ...counts })}\n`),
       ),
       model: state.aira.model,
+      ...(drawing === undefined ? {} : { drawing }),
       effort: state.aira.effort,
     },
   })

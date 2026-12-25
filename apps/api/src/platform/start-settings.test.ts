@@ -124,6 +124,7 @@ describe("readStartSettings", () => {
         key: undefined,
         secret: undefined,
         model: undefined,
+        drawing: "claude-opus-5-6",
         limits: { allowance: 4_000_000_000, countries: true, ceiling: 200_000_000_000 },
       },
       accountLimits: { logoLookups: 120, decks: 5_000, stored: 20_000_000_000 },

@@ -22,5 +22,33 @@
     "week": ["period"],
     "weekly": ["period"],
     "year": ["period"]
-  }
+  },
+  "plainDrawings": [
+    "arrow",
+    "box",
+    "boxes",
+    "chart",
+    "circle",
+    "diagram",
+    "divider",
+    "flowchart",
+    "funnel",
+    "graph",
+    "icon",
+    "line",
+    "logo",
+    "map",
+    "matrix",
+    "process",
+    "pyramid",
+    "rectangle",
+    "roadmap",
+    "shape",
+    "square",
+    "table",
+    "timeline",
+    "triangle",
+    "underline",
+    "venn"
+  ]
 }

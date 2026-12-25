@@ -7,6 +7,7 @@ import { setDefaultAutoSelectFamilyAttemptTimeout, type Socket } from "node:net"
 
 import { linearFeedback } from "./account/linear-feedback.js"
 import { anthropicCount, anthropicJson, anthropicTransport } from "./aira/anthropic-transport.js"
+import { drawingModel } from "./aira/drawing-model.js"
 import { Leaving } from "./platform/leaving.js"
 import { DeckListen } from "./platform/listen.js"
 import { logSender, sendWithResend, smtpSender, type Sender } from "./platform/mail.js"
@@ -149,6 +150,7 @@ export function startApi(
       secret: aira.secret,
       limits: aira.limits,
       ...(aira.model === undefined ? {} : { model: aira.model }),
+      ...(aira.drawing === undefined ? {} : { drawing: drawingModel(aira.drawing) }),
       transport: anthropicTransport(),
       count: anthropicCount(),
       json: anthropicJson(),

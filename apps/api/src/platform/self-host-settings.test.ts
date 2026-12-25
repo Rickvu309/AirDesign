@@ -98,6 +98,7 @@ describe("readStartSettings for a self-host", () => {
       sentence({ AIRA_WEEKLY_ALLOWANCE: "four" }),
       sentence({ AIRA_COUNTRY_CHECK: "yes" }),
       sentence({ AIRA_MODEL: "claude sonnet" }),
+      sentence({ AIRA_DRAWING_MODEL: "claude opus" }),
       sentence({ FONT_LIBRARY: "maybe" }),
       sentence({ RESEND_API_KEY: undefined, RESEND_FROM: undefined }),
     ]
@@ -127,6 +128,14 @@ describe("readStartSettings for Aira's model and limits", () => {
     expect(readStartSettings({ ...good, AIRA_WEEKLY_ALLOWANCE: "off", AIRA_COUNTRY_CHECK: "off" })).toMatchObject({
       aira: { limits: { allowance: Number.POSITIVE_INFINITY, countries: false } },
     })
+  })
+
+  it("draws with the stronger model unless another is named or it is off", () => {
+    expect(readStartSettings(good)).toMatchObject({ aira: { drawing: "claude-opus-5-6" } })
+    expect(readStartSettings({ ...good, AIRA_DRAWING_MODEL: "claude-opus-5-5" })).toMatchObject({
+      aira: { drawing: "claude-opus-5-5" },
+    })
+    expect(readStartSettings({ ...good, AIRA_DRAWING_MODEL: "off" })).toMatchObject({ aira: { drawing: undefined } })
   })
 
   it("turns the font library off only when asked", () => {

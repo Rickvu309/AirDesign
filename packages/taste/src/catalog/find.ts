@@ -92,6 +92,8 @@ export const wordsOf = (text: string): readonly string[] =>
     .filter((word) => !skipped.has(word))
     .map(stem)
 
+const plainDrawings: ReadonlySet<string> = new Set(findWords.plainDrawings.flatMap(wordsOf))
+
 type Purpose = {
   readonly says: readonly string[]
   readonly needs?: readonly string[]
@@ -206,6 +208,8 @@ export const guideCall = (name: string, product: Product) =>
 
 const drawingGuides = new Set([drawGuide, "illustrate"])
 
+const ordinaryIcons = " icon set"
+
 function guideUnits(product: Product): readonly Source[] {
   return guides(product)
     .filter((guide) => guide.name !== "kit" && guide.name !== "execute")
@@ -218,7 +222,10 @@ function guideUnits(product: Product): readonly Source[] {
       },
       names: guide.name === drawGuide ? [guide.name, ...drawnNames] : [guide.name],
       words: [
-        [guide.description, weight.evidence],
+        [
+          guide.name === "illustrate" ? guide.description.replace(ordinaryIcons, "") : guide.description,
+          weight.evidence,
+        ],
         ...(drawingGuides.has(guide.name) ? examplesOf(guide.name) : []).map((ask) => [ask, weight.example] as const),
         [guide.markdown, weight.body],
       ] as Words,
@@ -271,9 +278,20 @@ type Asked = {
   readonly lifted: ReadonlySet<FindKind>
 }
 
+const settings = new Set(["at", "beside", "in", "on", "under", "with"])
+
+function drawsPlainly(said: readonly string[]): boolean {
+  const at = said.indexOf("draw")
+  if (at < 0) return false
+  const object = said.slice(at + 1)
+  const setting = object.findIndex((word) => settings.has(word))
+  return object.slice(0, setting < 0 ? object.length : setting).some((word) => plainDrawings.has(stem(word)))
+}
+
 function asked(query: string): Asked {
   const said = [...new Set(tokensOf(query.slice(0, queryLength)))]
-  const words = said.filter((word) => !skipped.has(word)).map(stem)
+  const plainly = drawsPlainly(said)
+  const words = said.filter((word) => !skipped.has(word) && !(plainly && word === "draw")).map(stem)
   const terms = [...new Set(words)].map((word) => [
     word,
     ...(Object.hasOwn(synonyms, word) ? synonyms[word]! : []).flatMap(wordsOf),

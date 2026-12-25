@@ -1,6 +1,6 @@
 ---
 name: illustrate
-description: "Run before you draw a picture with `draw`: an illustration of a person, hand, animal, object or scene, an icon set, an illustrated map or a science plate. How to plan, build, light and check it, and eight looks to choose from."
+description: "Run before you draw a picture with `draw`: an illustration of a person, hand, animal, object, character, mascot or scene, a custom illustrated icon set, an illustrated map or a science plate. How to plan, build, light and check it, and eight looks to choose from."
 ---
 
 # Illustrate

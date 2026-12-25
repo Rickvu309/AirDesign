@@ -13,7 +13,7 @@ it("states the Aira model the code really uses", () => {
   expect(fallback("AIRA_MODEL")).toBe(airaModel)
 })
 
-it("reads production's allowance and country check as the hosted limits", () => {
+it("reads production's allowance, country check and drawing model as the hosted ones", () => {
   const read = readStartSettings({
     SESSION_DATABASE_URL: "postgres://session:a@127.0.0.1/api",
     DECK_DATABASE_URL: "postgres://deck:a@127.0.0.1/api",
@@ -22,5 +22,6 @@ it("reads production's allowance and country check as the hosted limits", () => 
     AIRA_COUNTRY_CHECK: "on",
   })
   expect("aira" in read && read.aira.limits).toEqual(hostedLimits)
+  expect("aira" in read && read.aira.drawing).toBe(fallback("AIRA_DRAWING_MODEL"))
   expect(hostedLimits.allowance).toBe(allowance)
 })
