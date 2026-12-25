@@ -238,7 +238,23 @@
     },
     {
       "file": "apps/site/public/og-image.png",
-      "shows": "the site's social preview: a line chart, the AirDesign A mark and a tick, drawn by us"
+      "shows": "the site's social preview: the words Make decks and pages, the AirDesign A mark and Aira's cursor, drawn by us"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/a4.png",
+      "shows": "a sample A4 page for a made-up pump, designed by an agent in AirDesign"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/portrait.png",
+      "shows": "a sample Portrait page for a made-up bakery, designed by an agent in AirDesign"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/square.png",
+      "shows": "a sample Square page for a made-up library reading club, designed by an agent in AirDesign"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/story.png",
+      "shows": "a sample Story page for a made-up trail race, designed by an agent in AirDesign"
     },
     {
       "file": "apps/web/public/apple-touch-icon.png",

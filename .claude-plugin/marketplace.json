@@ -12,7 +12,7 @@
     {
       "name": "airdesign",
       "source": "./plugins/airdesign",
-      "description": "The guides an agent reads to design slide decks with AirDesign, and the AirDesign MCP server.",
+      "description": "The guides an agent reads to design decks with AirDesign, and the AirDesign MCP server that makes and edits decks and pages.",
       "version": "0.1.0",
       "license": "MIT"
     }

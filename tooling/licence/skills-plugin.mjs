@@ -10,7 +10,8 @@ export const guideGroups = ["air-mode", "playbooks", "principles", "procedures",
 const repository = "https://github.com/Rickvu309/AirDesign"
 const slug = "Rickvu309/AirDesign"
 const server = "https://studio.airdesign.app/mcp"
-const description = "The guides an agent reads to design slide decks with AirDesign, and the AirDesign MCP server."
+const description =
+  "The guides an agent reads to design decks with AirDesign, and the AirDesign MCP server that makes and edits decks and pages."
 
 const filesUnder = (root, folder) =>
   fs
@@ -49,7 +50,7 @@ const readme = (version) =>
   [
     "# AirDesign skills",
     "",
-    "The guides an agent reads to design slide decks with AirDesign, packed as an agent plugin. They are the same guides the AirDesign MCP server serves, so your agent knows them before it connects. In Claude Code the plugin also adds the AirDesign MCP server.",
+    "The guides an agent reads to design decks with AirDesign, packed as an agent plugin. They are the same guides the AirDesign MCP server serves, so your agent knows them before it connects. The server also serves the guides for pages. In Claude Code the plugin also adds the AirDesign MCP server.",
     "",
     `Version ${version}, the same as AirDesign's.`,
     "",

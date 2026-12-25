@@ -1,0 +1,25 @@
+---
+import { Image } from "astro:assets";
+import { pageExamples } from "./air-page-examples";
+---
+
+<section id="air-page" class="scroll-mt-6 border-t border-border bg-background py-[72px] lg:pt-[120px] lg:pb-[119px]">
+  <div class="page-column">
+    <h2 class="section-title">Make a page with Air Page.</h2>
+    <p class="section-lead">Show one message on one page, to post or print.</p>
+    <ul class="mt-10 grid grid-cols-2 items-end gap-x-6 gap-y-10 sm:flex lg:mt-[73px] lg:gap-x-8">
+      {pageExamples.map(({ size, picture, alt }) => (
+        <li class="min-w-0 basis-0" style={{ flexGrow: picture.width / picture.height }}>
+          <Image
+            src={picture}
+            alt={alt}
+            widths={[480, 960]}
+            sizes="(min-width: 640px) 30vw, 45vw"
+            class="picture h-auto w-full rounded-[var(--shape-control)] shadow-[0px_0px_0px_1px_var(--black-10),0px_30px_80px_var(--strong-15),0px_4px_12px_var(--navy-5)]"
+          />
+          <p class="pt-4 text-[length:var(--type-section)] font-medium">{size}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

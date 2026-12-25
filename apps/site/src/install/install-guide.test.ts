@@ -52,3 +52,11 @@ it("says what an agent can do, three things to ask and what to try when it does 
   expect(text).toContain(installCopy.use)
   expect(text.indexOf(`## ${installCopy.helpHeading}`)).toBeLessThan(text.indexOf("## Docs"))
 })
+
+it("tells an agent in llms.txt that it can make a page with Air Page, and shows one to ask for", () => {
+  const text = renderLlmsTxt(appOrigin ?? "")
+  expect(text).toContain("Make a deck with Air Deck or a page with Air Page.")
+  expect(installCopy.use).toMatch(/makes a deck or a page/)
+  expect(installCopy.asks.filter((ask) => /poster/i.test(ask) && ask.startsWith("Make "))).toHaveLength(1)
+  expect(installCopy.asks.filter((ask) => ask.startsWith("Undo "))).toHaveLength(1)
+})

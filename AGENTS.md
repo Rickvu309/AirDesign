@@ -1,6 +1,6 @@
 # AirDesign
 
-AirDesign is a deck design app for people and their agents. A person designs slides in the editor; their agent edits the same deck through MCP, or through Aira, the agent inside the app.
+AirDesign is one studio for people and their agents, with two products: Air Deck makes decks and Air Page makes pages. A person designs in the editor; their agent edits the same file through MCP, or through Aira, the agent inside the app.
 
 ## What makes AirDesign special?
 

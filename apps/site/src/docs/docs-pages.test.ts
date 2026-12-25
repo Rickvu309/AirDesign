@@ -8,10 +8,10 @@ const readme = readFileSync(new URL("../../../../README.md", import.meta.url), "
 const walk = readFileSync(new URL("../../../../tests/self-host/walk.sh", import.meta.url), "utf8")
 const shellBlock = (markdown: string) => /```sh\n([\s\S]*?)```/.exec(markdown)?.[1]
 
-it("opens with three doors, for a person, an agent and a developer, and links every other docs page", () => {
+it("opens with four doors, for a deck, a page, an agent and a developer, and links every other docs page", () => {
   const entry = docsPageOf("/docs")?.markdown ?? ""
   const doors = [...entry.matchAll(/^## \[.+\]\((\/docs\/[a-z]+\/)\)$/gm)].map((match) => match[1])
-  expect(doors).toEqual(["/docs/person/", "/docs/agent/", "/docs/developer/"])
+  expect(doors).toEqual(["/docs/person/", "/docs/page/", "/docs/agent/", "/docs/developer/"])
   for (const page of docsPages.filter((each) => each.route !== "/docs"))
     expect(entry, `${page.route} is not linked from the docs entry page`).toContain(`](${page.route}/)`)
 })

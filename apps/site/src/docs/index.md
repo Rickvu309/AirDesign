@@ -1,16 +1,20 @@
 ---
 title: "AirDesign documentation"
-description: "Make a deck, connect your agent, or run AirDesign on your own machine. Pick the door that fits you."
+description: "Make a deck with Air Deck or a page with Air Page, connect your agent, or run AirDesign on your own machine."
 order: 0
 ---
 
 # Docs
 
-AirDesign is a deck design app for people and their agents. Pick the door that fits you.
+AirDesign is one studio where you and your agent design. Make a deck with Air Deck or a page with Air Page.
 
 ## [Make a deck](/docs/person/)
 
-Sign in, ask for the slides you need, and export them.
+Tell a story across slides. Ask for the slides you need, then present or export them.
+
+## [Make a page](/docs/page/)
+
+Show one message on one page, to post or print. Pick a size, ask for the design, then export it.
 
 ## [Connect your agent](/docs/agent/)
 
