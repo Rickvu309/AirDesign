@@ -52,3 +52,18 @@ it("says nothing of art that bleeds past the slide's own edge, and still names w
     expect(answer.fields.result).not.toHaveProperty("left")
   }
 })
+
+it("tells what was cropped in the call's own note when the script returns nothing of it", async () => {
+  const { run } = await canvas()
+  const svg = `<svg viewBox="0 0 100 100"><g id="Mill"><rect x="20" y="-30" width="40" height="80"/></g></svg>`
+  const art = `draw({ parent, svg: ${JSON.stringify(svg)}, box: ${JSON.stringify(inset)} })`
+  const cropped = /A drawing is cut off. "Mill" \(38% past the top\): cropped at the edge of the viewBox/
+  expect((await run(`${art}; "done"`)).fields.note).toMatch(cropped)
+  for (const quiet of [
+    art,
+    `JSON.stringify(${art})`,
+    `print(${art}.left); "done"`,
+    `const { id } = ${art}; remove({ target: id }); "done"`,
+  ])
+    expect((await run(quiet)).fields.note, quiet).not.toMatch(cropped)
+})

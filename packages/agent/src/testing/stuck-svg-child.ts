@@ -8,6 +8,7 @@ const picture = {
   cropped: false,
   space: { viewBox: [0, 0, 1, 1], box: { x: 0, y: 0, w: 1, h: 1 } },
   left: [],
+  cut: [],
 }
 const stuck: Readonly<Record<string, (id: number) => void>> = {
   spin: (id) => {

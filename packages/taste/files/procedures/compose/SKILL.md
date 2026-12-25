@@ -87,7 +87,8 @@ Take `screenshot({ target: page })` and look at it. Keep changing the page until
 - The page is used: nothing small floats in empty space, and empty space is there on purpose.
 - Every word reads where the page is met (`real-size`), and what the reader acts on, such as a date, a price, a place or a link, is easy to find.
 {{end}}
-- Edges line up, gaps repeat, and nothing collides or is cut off.
+- Read the words in the order the eye meets them, largest and brightest first: they make sense in that order.
+- Edges line up, gaps repeat, and nothing collides, almost touches or is cut off. Two texts that say different things, such as a date and a sender, stand farther apart than the lines of one.
 {{deck}}
 - The slide does not look like its neighbours: vary the composition from slide to slide while the look stays one.
 {{page}}

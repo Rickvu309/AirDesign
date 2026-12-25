@@ -36,6 +36,7 @@ Take `screenshot({ target: slide })` of every slide and look at it. Keep changin
 - One thing is seen first, and it is the slide's point. The cover's title is the largest type in the deck.
 - The page is used: nothing small floats in empty space, and empty space is there on purpose. `findings({ target: slide })` lists an `empty-band` advisory when a band of the body is empty; fill it, or keep it when the space is the design.
 - Every word reads from the back of a room: words people must read are 28 pixels or larger, and a caption, an eyebrow, an axis label or a source line goes down to 16.
-- Edges line up, gaps repeat, and nothing collides or is cut off.
+- Read the words in the order the eye meets them, largest and brightest first: they make sense in that order.
+- Edges line up, gaps repeat, and nothing collides, almost touches or is cut off. Two texts that say different things, such as a date and a sender, stand farther apart than the lines of one.
 - The slide does not look like its neighbours: vary the composition from slide to slide while the look stays one.
 - It looks like work an expert designer would sign, not like a default.
