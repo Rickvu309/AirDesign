@@ -72,6 +72,19 @@ A guarded edit lands only right after the fold revision it read, and a retried `
 
 An edit the tab keeps is sent again by the follow loop after a refused or lost read and a lost send, with nothing more from the person and no other tab's edit. Leaves out a refusal that halts sending, a cursor refusal's resync and a fold the tab cannot apply.
 
+## next-edits
+
+Run `pnpm check:specs next-edits`, then `tests/next-edits-replay.test.ts`, which walks every edge through a tab with waiting edits, another person and the server's own landing loop.
+
+- `InOrder`: each edit lands once at most, and in the order the person made them, also when the server goes on landing a request the tab gave up on.
+- `ToldNeverLands`: an edit the person was told was refused never lands.
+- `OnlyStaleIsTold`: only words another person changed first are refused, whatever the server or the connection did.
+- `NothingLost`: once nothing waits, every edit has landed or the person was told of it.
+
+A tab puts the edits that wait behind the first in the same request only after an answer that says the server takes them, so an older server never sees one. A refusal of a request that held more than one edit decides nothing: the tab sends its first edit alone, and that answer decides. `pnpm storm --mix together` hunts with a server that takes them; the other mixes send one edit a request.
+
+Leaves out an undo, a redo and an edit guarded by what it read, which the tab sends alone (`undo-behind`, `read-base`).
+
 ## newer-reload
 
 A tab on older code stops at the first answer newer code stamped, before it reads the deck or an edit in it, and reloads only when no gesture, text edit, agent run or present mode is open and the device holds every unsent edit. It reloads once from a given code: a reload that brings back the same code says so once and stays. No edit is lost, a tab on current code never stops, and every edit lands once the new web bundle ships. Leaves out two tabs, lost answers (follow-retry) and a device that refuses a write.

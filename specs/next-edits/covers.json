@@ -1,0 +1,23 @@
+{
+  "check": "checks-doom.md#next-edits",
+  "covers": [
+    {
+      "file": "packages/live/src/doom-deck.ts",
+      "names": ["connected"],
+      "digest": "909524ee801f",
+      "blob": "72214ad9f48ec130c7ebf3c8aeac6fa435dfacdd"
+    },
+    {
+      "file": "packages/live/src/doom-queue.ts",
+      "names": ["nextAfter"],
+      "digest": "2b9f33d037fb",
+      "blob": "37603f4f80773d8d37e07fb53eb902bc4bead5a3"
+    },
+    {
+      "file": "packages/catalog/src/next-edits.ts",
+      "names": ["landInTurn"],
+      "digest": "8c538d1b90ad",
+      "blob": "708662151d7f58d2651da9b4ac774e99a9c8e800"
+    }
+  ]
+}
