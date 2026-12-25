@@ -155,10 +155,6 @@
       "reason": "the social preview picture: a line chart, the AirDesign A mark and a tick, drawn by us"
     },
     {
-      "file": "apps/site/src/landing/hero/hero-finance-chart-art.astro",
-      "reason": "the landing page's finance line chart, plotted by us"
-    },
-    {
       "file": "apps/site/src/landing/demo-playback/demo-pause-button.astro",
       "reason": "pause and play buttons on a 16 grid, drawn by us for the landing page's demos"
     },
@@ -241,6 +237,38 @@
       "shows": "the site's social preview: the words Make decks and pages, the AirDesign A mark and Aira's cursor, drawn by us"
     },
     {
+      "file": "apps/site/src/landing/air-deck/art/ask.webp",
+      "shows": "a sample slide for Solé, a made-up juice, showing the ask, 1,200 more stores, laid out by an agent in AirDesign with Unsplash photo-1621506289937-a8e4df240d0b"
+    },
+    {
+      "file": "apps/site/src/landing/air-deck/art/cities.webp",
+      "shows": "a sample slide for Solé, a made-up juice, showing a launch plan for five cities, laid out by an agent in AirDesign"
+    },
+    {
+      "file": "apps/site/src/landing/air-deck/art/cover.webp",
+      "shows": "a sample slide for Solé, a made-up juice, showing the cover, laid out by an agent in AirDesign with Unsplash photo-1621506289937-a8e4df240d0b"
+    },
+    {
+      "file": "apps/site/src/landing/air-deck/art/decisions.webp",
+      "shows": "a sample slide for Solé, a made-up juice, showing three decisions, laid out by an agent in AirDesign"
+    },
+    {
+      "file": "apps/site/src/landing/air-deck/art/flavours.webp",
+      "shows": "a sample slide for Solé, a made-up juice, showing sales by flavour as a pie of cut fruit, laid out by an agent in AirDesign with Unsplash photo-1621506289937-a8e4df240d0b"
+    },
+    {
+      "file": "apps/site/src/landing/air-deck/art/fruit.webp",
+      "shows": "a sample slide for Solé, a made-up juice, showing a full picture of the fruit, laid out by an agent in AirDesign with Unsplash photo-1621506289937-a8e4df240d0b"
+    },
+    {
+      "file": "apps/site/src/landing/air-deck/art/money.webp",
+      "shows": "a sample slide for Solé, a made-up juice, showing where the price of a bottle goes, laid out by an agent in AirDesign"
+    },
+    {
+      "file": "apps/site/src/landing/air-deck/art/months.webp",
+      "shows": "a sample slide for Solé, a made-up juice, showing sales by month, laid out by an agent in AirDesign"
+    },
+    {
       "file": "apps/site/src/landing/air-page/art/bottle.webp",
       "shows": "a plain bottle of juice, cut out of Unsplash photo-1621506289937-a8e4df240d0b"
     },
@@ -275,10 +303,6 @@
     {
       "file": "apps/site/src/landing/air-page/art/heel.webp",
       "shows": "a sample ad for Maison Rive, a made-up shoe house, laid out by an agent in AirDesign with Unsplash photo-1543163521-1bf539c55dd2"
-    },
-    {
-      "file": "apps/site/src/landing/air-page/art/juice.webp",
-      "shows": "a sample ad for Solé, a made-up juice, laid out by an agent in AirDesign with Unsplash photo-1621506289937-a8e4df240d0b, photo-1587883012610-e3df17d41270 and photo-1560512823-829485b8bf24"
     },
     {
       "file": "apps/site/src/landing/air-page/art/land.webp",
@@ -323,10 +347,6 @@
     {
       "file": "apps/site/src/landing/air-page/art/offer.webp",
       "shows": "the words Cold-pressed fruit. No added sugar. set in Archivo"
-    },
-    {
-      "file": "apps/site/src/landing/air-page/art/orange-ground.webp",
-      "shows": "a plain orange gradient, drawn by us"
     },
     {
       "file": "apps/site/src/landing/air-page/art/orange.webp",
@@ -375,6 +395,58 @@
     {
       "file": "apps/site/src/landing/air-page/art/sun.webp",
       "shows": "a sample ad for Cala, a made-up sunglasses maker, laid out by an agent in AirDesign with Unsplash photo-1577803645773-f96470509666"
+    },
+    {
+      "file": "apps/site/src/landing/cut-outs/bottle.webp",
+      "shows": "a plain bottle of juice, cut out of Unsplash photo-1621506289937-a8e4df240d0b"
+    },
+    {
+      "file": "apps/site/src/landing/cut-outs/burger.webp",
+      "shows": "a burger, cut out of Unsplash photo-1571091718767-18b5b1457add"
+    },
+    {
+      "file": "apps/site/src/landing/cut-outs/cream.webp",
+      "shows": "a bowl of ice cream, cut out of Unsplash photo-1570197788417-0e82375c9371"
+    },
+    {
+      "file": "apps/site/src/landing/cut-outs/empty-bottle.webp",
+      "shows": "an empty glass bottle, made from the bottle, cut out of Unsplash photo-1621506289937-a8e4df240d0b"
+    },
+    {
+      "file": "apps/site/src/landing/cut-outs/flask.webp",
+      "shows": "a plain steel bottle, cut out of Unsplash photo-1602143407151-7111542de6e8"
+    },
+    {
+      "file": "apps/site/src/landing/cut-outs/glasses.webp",
+      "shows": "a pair of sunglasses, cut out of Unsplash photo-1577803645773-f96470509666"
+    },
+    {
+      "file": "apps/site/src/landing/cut-outs/half.webp",
+      "shows": "half an orange, cut out of Unsplash photo-1560512823-829485b8bf24"
+    },
+    {
+      "file": "apps/site/src/landing/cut-outs/heel.webp",
+      "shows": "a flowered high heel, cut out of Unsplash photo-1543163521-1bf539c55dd2"
+    },
+    {
+      "file": "apps/site/src/landing/cut-outs/lime.webp",
+      "shows": "a slice of lime, cut out of Unsplash photo-1621506289937-a8e4df240d0b"
+    },
+    {
+      "file": "apps/site/src/landing/cut-outs/mango.webp",
+      "shows": "a glass of mango drink, cut out of Unsplash photo-1546173159-315724a31696"
+    },
+    {
+      "file": "apps/site/src/landing/cut-outs/orange.webp",
+      "shows": "a slice of orange, cut out of Unsplash photo-1621506289937-a8e4df240d0b"
+    },
+    {
+      "file": "apps/site/src/landing/cut-outs/passion.webp",
+      "shows": "half a passion fruit, cut out of Unsplash photo-1621506289937-a8e4df240d0b"
+    },
+    {
+      "file": "apps/site/src/landing/cut-outs/shoe.webp",
+      "shows": "a sneaker, cut out of Unsplash photo-1560769629-975ec94e6a86"
     },
     {
       "file": "apps/web/public/apple-touch-icon.png",
@@ -429,6 +501,10 @@
       "shows": "a NASA astronaut's portrait, a US Government work"
     },
     {
+      "file": "tests/browser/fixtures/cliff-beach.jpg",
+      "shows": "a sandy beach with seaweed and stones below a crumbling earth cliff, waves to the right; no company's name, logo or product is in it and no person is in it"
+    },
+    {
       "file": "tests/browser/fixtures/coastal-canopy.png",
       "shows": "a map figure from a PLOS ONE research article, CC BY"
     },
@@ -437,8 +513,28 @@
       "shows": "a map figure from a PLOS ONE research article, CC BY"
     },
     {
+      "file": "tests/browser/fixtures/concrete-armour.jpg",
+      "shows": "interlocking concrete armour units on a bank of rocks above the sea; only cast serial numbers on the concrete, no company's name, logo or product, and no person is in it"
+    },
+    {
       "file": "tests/browser/fixtures/constitution-senate-manual-p569.png",
       "shows": "a page of the US Senate Manual, a US Government document"
+    },
+    {
+      "file": "tests/browser/fixtures/grass-dunes.jpg",
+      "shows": "grass-topped sand dunes behind a flat beach with driftwood under grey cloud; no company's name, logo or product is in it and no person is in it"
+    },
+    {
+      "file": "tests/browser/fixtures/groynes-at-dusk.jpg",
+      "shows": "a row of weathered timber groyne posts running across an empty sand beach at dusk; no company's name, logo or product is in it and no person is in it"
+    },
+    {
+      "file": "tests/browser/fixtures/groynes-in-surf.jpg",
+      "shows": "waves running up a sand beach with lines of groyne posts in the surf and a wooded headland; no company's name, logo or product is in it and no person is in it"
+    },
+    {
+      "file": "tests/browser/fixtures/lighthouse-at-dusk.jpg",
+      "shows": "a brick lighthouse on the end of a rock breakwater at dusk, open water in front; no company's name, logo or product is in it and no person can be recognised"
     },
     {
       "file": "tests/browser/fixtures/orbital-axial.png",
@@ -457,40 +553,16 @@
       "shows": "two green mountains and a yellow sun on blue, drawn by us"
     },
     {
-      "file": "tests/browser/fixtures/warehouse-dispatcher.jpg",
-      "shows": "a generated portrait of a fictional warehouse dispatcher"
-    },
-    {
-      "file": "tests/browser/fixtures/groynes-at-dusk.jpg",
-      "shows": "a row of weathered timber groyne posts running across an empty sand beach at dusk; no company's name, logo or product is in it and no person is in it"
-    },
-    {
       "file": "tests/browser/fixtures/rock-breakwater.jpg",
       "shows": "a rock breakwater with a plain concrete beacon reaching into a calm sea under cloud; no company's name, logo or product is in it and no person is in it"
-    },
-    {
-      "file": "tests/browser/fixtures/grass-dunes.jpg",
-      "shows": "grass-topped sand dunes behind a flat beach with driftwood under grey cloud; no company's name, logo or product is in it and no person is in it"
-    },
-    {
-      "file": "tests/browser/fixtures/lighthouse-at-dusk.jpg",
-      "shows": "a brick lighthouse on the end of a rock breakwater at dusk, open water in front; no company's name, logo or product is in it and no person can be recognised"
-    },
-    {
-      "file": "tests/browser/fixtures/concrete-armour.jpg",
-      "shows": "interlocking concrete armour units on a bank of rocks above the sea; only cast serial numbers on the concrete, no company's name, logo or product, and no person is in it"
     },
     {
       "file": "tests/browser/fixtures/salt-marsh.jpg",
       "shows": "green salt marsh grass around tidal pools under a pale sky, distant trees and houses on the far shore; no company's name, logo or product is in it and no person is in it"
     },
     {
-      "file": "tests/browser/fixtures/groynes-in-surf.jpg",
-      "shows": "waves running up a sand beach with lines of groyne posts in the surf and a wooded headland; no company's name, logo or product is in it and no person is in it"
-    },
-    {
-      "file": "tests/browser/fixtures/cliff-beach.jpg",
-      "shows": "a sandy beach with seaweed and stones below a crumbling earth cliff, waves to the right; no company's name, logo or product is in it and no person is in it"
+      "file": "tests/browser/fixtures/warehouse-dispatcher.jpg",
+      "shows": "a generated portrait of a fictional warehouse dispatcher"
     },
     {
       "file": "tests/fixtures/logos/jpeg-white-box.jpg",
@@ -584,8 +656,6 @@
         "apps/web/src/icons/LICENSE",
         "apps/web/src/components/ui/editor-icons.tsx",
         "apps/web/src/editor/photo-edit/photo-parts.tsx",
-        "apps/site/src/landing/product-demo/editor-demo-art.html",
-        "apps/site/src/landing/air-page/ad-demo.astro",
         "apps/site/src/access/check-email/check-email-card.astro"
       ],
       "fingerprints": [

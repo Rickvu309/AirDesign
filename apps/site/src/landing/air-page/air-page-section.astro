@@ -1,50 +1,70 @@
 ---
-import DemoPauseButton from "../demo-playback/demo-pause-button.astro";
-import AdDemo from "./ad-demo.astro";
+import { adArt } from "./ad-art";
+import "./air-page-art.css";
+import { adLetters, campaignAds, flyingFruit, sizeAds, wallMiddle, type AdLayout } from "./ad-wall";
+
+const layouts: readonly AdLayout[] = ["wide", "compact"];
+const at = (x: number, y: number, w: number, h: number) => `left:${x}px;top:${y}px;width:${w}px;height:${h}px;`;
+const outwards = (layout: AdLayout, x: number, y: number) =>
+  Math.round(Math.hypot(x - wallMiddle[layout].x, y - wallMiddle[layout].y) / 4);
 ---
 
-<section id="air-page" class="scroll-mt-6 border-t border-border bg-background py-[72px] lg:pt-[120px] lg:pb-[119px]">
-  <div class="page-column">
-    <h2 class="section-title">Make a page with Air Page.</h2>
-    <p class="section-lead">Show one message on one page, to post or print.</p>
-    <div class="ad-demo relative mt-10 lg:mt-[73px]">
-      <div
-        class="fit-frame picture rounded-3xl"
-        style="--frame-width: 1248; --frame-height: 700"
-        role="img"
-        aria-label="Ads made in Air Page. In one, a juice bottle stands in for the letter I in the word SHINE. The same ad comes in other sizes, among ads for shoes, food and furniture."
-        data-fit-frame
-      >
-        <div class="fit-frame-content">
-          <AdDemo />
+<section id="air-page" class="air-page" aria-labelledby="air-page-title" data-air-page>
+  <div class="show-pin" data-pin data-step="photo">
+    <h2 id="air-page-title" class="sr-only">Stop the scroll with Air Page.</h2>
+    <div class="aside left" aria-hidden="true">Stop the</div>
+    <div class="aside right" aria-hidden="true">scroll.</div>
+    <div class="picture absolute inset-0" role="img" aria-label="Ads made in Air Page. In one, a juice bottle stands in for the letter I in the word SHINE. The same ad comes in other sizes, among ads for shoes, food and furniture.">
+      <div class="ad-world" data-world>
+        <div class="ad-drift" data-drift>
+          {layouts.map((layout) => (
+            <div data-layout={layout}>
+              {campaignAds[layout].map(({ name, x, y, w, h }) => (
+                <img class="ad campaign" src={adArt(name)} alt="" loading="lazy" style={`${at(x, y, w, h)}--wait:${outwards(layout, x + w / 2, y + h / 2)}ms`} />
+              ))}
+              {sizeAds[layout].map(({ name, x, y, w, h }, index) => (
+                <img class="ad size" src={adArt(name)} alt="" loading="lazy" style={`${at(x, y, w, h)}--from:${270 - x - w / 2}px ${337 - y - h / 2}px;--wait:${index * 80}ms`} />
+              ))}
+            </div>
+          ))}
+          <div class="page">
+            <div class="sheet">
+              <div class="ground"></div>
+              <img class="burst" src={adArt("pine")} alt="" loading="lazy" style={`${at(-99, -84, 306, 499)}--turn:0deg;--from:translate(230px, 330px) rotate(-90deg) scale(0.2)`} />
+              {adLetters.map(({ name, x, w }, index) => (
+                <img class="letter" src={adArt(name)} alt="" loading="lazy" style={`${at(x, 125, w, 380)}--wait:${index * 90}ms`} />
+              ))}
+              <img class="burst" src={adArt("lime-back")} alt="" loading="lazy" style={`${at(409, -36, 162, 152)}--from:translate(-230px, 330px) rotate(-180deg) scale(0.2);--wait:50ms`} />
+              <div class="photo"><img src={adArt("photo")} alt="" loading="lazy" style={at(17, -76, 510, 765)} /></div>
+              <i class="scan"></i>
+              <img class="juice" src={adArt("bottle")} alt="" loading="lazy" style={at(182, 64, 180, 500)} />
+              <img class="burst" src={adArt("half")} alt="" loading="lazy" style={`${at(-35, 450, 220, 191)}--from:translate(200px, -170px) rotate(144deg) scale(0.2);--wait:100ms`} />
+              <img class="burst" src={adArt("lime")} alt="" loading="lazy" style={`${at(345, 465, 125, 128)}--from:translate(-140px, -200px) rotate(-200deg) scale(0.2);--wait:140ms`} />
+              <div class="offer">
+                <img src={adArt("brand")} alt="" loading="lazy" style={at(28, 32, 97, 42)} />
+                <img src={adArt("price")} alt="" loading="lazy" style={at(210, 589, 77, 60)} />
+                <img src={adArt("offer")} alt="" loading="lazy" style={at(366, 603, 146, 42)} />
+              </div>
+            </div>
+            {flyingFruit.map(({ name, w, x, y, scale, turn }, index) => (
+              <img class="fly" src={adArt(name)} alt="" loading="lazy" style={`width:${w}px;--to:translate(${x}px, ${y}px) rotate(${turn}deg) scale(${scale});--wait:${index * 18}ms`} />
+            ))}
+          </div>
         </div>
       </div>
-      <DemoPauseButton label="Pause ad demo" class="absolute top-full right-0 mt-2" />
-      <p class="absolute top-full right-14 left-0 mt-4 text-sm text-muted-foreground">Made-up brands. Photos from Unsplash.</p>
+    </div>
+    <div class="show-captions">
+      <p data-caption>Start with a photo in Air Page.</p>
+      <p data-caption>Ask Aira to cut it out.</p>
+      <p data-caption>Then it’s an ad.</p>
+      <p data-caption>Then it’s every size.</p>
+      <p class="on-wall" data-caption><span class="told-moving">Then it’s every campaign.</span><span class="told-still">Stop the scroll. One photo, every size.</span></p>
     </div>
   </div>
 </section>
 
-<style>
-  @media (max-width: 639px) {
-    .ad-demo {
-      max-width: 440px;
-      margin-inline: auto;
-    }
-
-    .fit-frame {
-      --view-width: 358;
-      --view-height: 590;
-    }
-  }
-</style>
-
 <script>
-  import { playAdDemoAnimation } from "./ad-demo-animation";
+  import { playAdScroll } from "./ad-scroll";
 
-  document
-    .querySelectorAll("[data-ad-demo]")
-    .forEach((demo) =>
-      playAdDemoAnimation(demo, demo.closest("section")?.querySelector<HTMLButtonElement>("[data-demo-pause]") ?? null),
-    );
+  document.querySelectorAll<HTMLElement>("[data-air-page]").forEach(playAdScroll);
 </script>

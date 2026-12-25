@@ -1,14 +1,51 @@
 ---
-import PlanColumns from "../../plans/plan-columns.astro";
+import CheckIcon from "../../site/check-icon.astro";
+import PlanWaitlist from "../../plans/plan-waitlist.astro";
+import { arrangedHeading, plannedHeading, plans } from "../../plans/plans";
+import { cutOut } from "../cut-outs/cut-out";
+import "./pricing-art.css";
+
+const cards = plans.map((plan) => ({
+  plan,
+  id: `plan-${plan.name.toLowerCase()}`,
+  today: plan.features.filter((feature) => !feature.planned && !feature.arranged),
+  later: plan.features.filter((feature) => feature.planned || feature.arranged),
+}));
 ---
 
-<section id="pricing" class="scroll-mt-6 border-t border-border bg-background py-[72px] lg:pt-[120px] lg:pb-[91px]">
-  <div class="page-column flex flex-col items-center text-center">
-    <h2 class="section-title self-stretch">Plans.</h2>
-    <p class="section-lead pt-2">For most people, <span class="max-[560px]:block">the right plan is the one <span class="inline-block">that costs nothing.</span></span></p>
-    <div class="mt-10 flex w-full justify-center">
-      <PlanColumns />
-    </div>
-    <p class="mt-10 text-[length:var(--type-section)] text-quiet lg:mt-12">When Aira is done for the week, your own agent keeps the deck moving.</p>
+<section id="pricing" class="plans" aria-labelledby="pricing-title">
+  <h2 id="pricing-title" class="show-title">Plans.</h2>
+  <p class="show-lead">For most people, <span class="inline-block">the right plan</span> is the one <span class="inline-block">that costs nothing.</span></p>
+  <div class="cards">
+    {cards.map(({ plan, id, today, later }) => (
+      <article id={id} class="card" aria-label={plan.name}>
+        {plan.price === "$0" && (
+          <div class="zero picture" role="img" aria-label={plan.price} data-zero><span>$</span><img src={cutOut("orange")} alt="" loading="lazy" width="860" height="860" data-orange /></div>
+        )}
+        <div class="facts">
+          <h3>{plan.name}</h3>
+          {plan.price !== "$0" && <p class="price">{plan.price}</p>}
+          <p class="note">{plan.note}</p>
+          <ul>{today.map(({ words }) => <li><CheckIcon size={20} weight={2.5} />{words}</li>)}</ul>
+          {later.length > 0 && (
+            <>
+              <h4>{plan.waitlist ? plannedHeading : arrangedHeading}</h4>
+              <ul>{later.map(({ words }) => <li><CheckIcon size={20} weight={2.5} />{words}</li>)}</ul>
+            </>
+          )}
+          <div class="actions">
+            {plan.waitlist && <PlanWaitlist />}
+            {plan.action && <a class="act pressable" href={plan.action.href}>{plan.action.label}</a>}
+            {plan.more && <a class="more" href={plan.more.href}>{plan.more.label}</a>}
+          </div>
+        </div>
+      </article>
+    ))}
   </div>
 </section>
+
+<script>
+  import { rollOrange } from "./orange-roll";
+
+  document.querySelectorAll<HTMLElement>("[data-zero]").forEach(rollOrange);
+</script>

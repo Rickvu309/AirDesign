@@ -173,19 +173,21 @@ for (const path of paths) {
   })
 }
 
-test("the ticker label clears a landscape notch", async ({ page }) => {
+test("the hero's ask box and its button clear a landscape notch", async ({ page }) => {
   await page.setViewportSize({ width: 844, height: 390 })
   const client = await page.context().newCDPSession(page)
   await client.send("Emulation.setSafeAreaInsetsOverride", { insets: { top: 0, right: 47, bottom: 21, left: 47 } })
   await open(page, "/")
-  const label = page.getByText("GOOD DECK", { exact: true })
-  const textLeft = await label.evaluate((element) => {
-    const range = document.createRange()
-    range.selectNodeContents(element)
-    return range.getBoundingClientRect().left
-  })
-  expect(textLeft).toBeGreaterThanOrEqual(47)
-  expect((await label.boundingBox())?.x).toBe(0)
+  const heroEnd = await page.locator("[data-hero]").evaluate((hero) => hero.getBoundingClientRect().bottom)
+  const boxes = await page
+    .locator("[data-hero] [data-dock] :is(a, button, [data-box])")
+    .evaluateAll((parts) => parts.map((part) => part.getBoundingClientRect()).filter(({ width }) => width > 0))
+  expect(boxes.length).toBeGreaterThan(0)
+  for (const { left, right, bottom } of boxes) {
+    expect(left).toBeGreaterThanOrEqual(47)
+    expect(right).toBeLessThanOrEqual(844 - 47)
+    expect(bottom).toBeLessThanOrEqual(heroEnd - 21)
+  }
 })
 
 test("every link and button on the landing page and the sign-in pages is at least 44 by 44 px", async ({ page }) => {
@@ -261,8 +263,8 @@ test("the page takes taps and scrolls like a document", async ({ page }) => {
       bodySelect: style("body").userSelect,
       buttonSelect: style("header a").userSelect,
       buttonAction: style("header a").touchAction,
-      demoSelect: style("[data-fit-frame]").userSelect,
-      demoAction: style("[data-fit-frame]").touchAction,
+      demoSelect: style("[data-hero] .picture").userSelect,
+      demoAction: style("[data-hero] .picture").touchAction,
     }
   })
   expect(read.highlight).toBe("rgba(0, 0, 0, 0)")
@@ -274,9 +276,9 @@ test("the page takes taps and scrolls like a document", async ({ page }) => {
   expect(read.demoAction).not.toBe("none")
 })
 
-test("a finger on the demo scrolls the page past it", async ({ page }) => {
+test("a finger on the poster scrolls the page past it", async ({ page }) => {
   await open(page, "/")
-  const demo = page.locator("[data-fit-frame]").first()
+  const demo = page.locator("[data-poster]")
   await demo.scrollIntoViewIfNeeded()
   let last = Number.NaN
   await expect
@@ -318,15 +320,14 @@ test("pressing a button moves it, and with reduced motion it does not", async ({
   expect(await pressed()).toBe("none")
 })
 
-test("on a phone the demo shows the slide large enough to read, whole and inside its frame", async ({ page }) => {
+test("on a phone the deck shows its first slide large enough to read and whole", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await open(page, "/")
-  const frame = page.locator("#product [data-fit-frame]")
-  const title = frame.getByText("Enterprise drove two thirds of growth since FY21", { exact: true })
+  const title = page.locator("#air-deck").getByText("Nearly nine in ten stores now stock Solé", { exact: true })
   await title.scrollIntoViewIfNeeded()
-  const [outer, words] = await Promise.all([frame.boundingBox(), title.boundingBox()])
+  const words = await title.boundingBox()
   expect(words?.height ?? 0).toBeGreaterThanOrEqual(11)
-  expect(words?.x ?? 0).toBeGreaterThanOrEqual(outer?.x ?? 0)
-  expect((words?.x ?? 0) + (words?.width ?? 0)).toBeLessThanOrEqual((outer?.x ?? 0) + (outer?.width ?? 0))
+  expect(words?.x ?? -1).toBeGreaterThanOrEqual(0)
+  expect((words?.x ?? 0) + (words?.width ?? phone.width)).toBeLessThanOrEqual(phone.width)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(phone.width)
 })

@@ -178,11 +178,11 @@ test("text in the real app meets WCAG AA contrast", () => {
   expect(seen([...swept.keys()], "text-contrast"), "text is below WCAG AA contrast").toEqual([])
 })
 
-test("the landing header keeps its name clear beside the product demo", () => {
-  const landing = ["landing-product-playing", "landing-product-paused", "landing-product-reduced"]
+test("the landing header keeps its name clear over the headline show", () => {
+  const landing = ["landing-show-playing", "landing-show-paused", "landing-show-reduced"]
   expect(
     seen(landing, "overflowing-text"),
-    "the fixed header name is flagged as clipped beside the product demo",
+    "the fixed header name is flagged as clipped over the headline show",
   ).toEqual([])
 })
 
