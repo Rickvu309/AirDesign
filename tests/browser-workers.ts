@@ -13,7 +13,7 @@ const parsedOverride = (override: string | undefined): number | undefined => {
 }
 
 export const workerLimit = ({ cores, ci, override }: WorkerChoice): number | undefined => {
-  if (ci) return undefined
+  if (ci) return parsedOverride(override)
   return parsedOverride(override) ?? Math.max(1, Math.min(workerCap, Math.floor(cores / coresPerWorker)))
 }
 

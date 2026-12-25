@@ -14,7 +14,8 @@ requirePinnedNode()
 const root = import.meta.dirname
 const testFiles = testFilesByProject(root)
 enforceLocalVitestGuard({ root, files: Object.values(testFiles).flat() })
-const maxWorkers = localVitestMaxWorkers()
+const bench = process.env.AIRDESIGN_BENCH_EXTRA
+const maxWorkers = localVitestMaxWorkers() ?? (Number(process.env.AIRDESIGN_BENCH_WORKERS ?? 0) || undefined)
 const commit = spawnSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).stdout?.trim() ?? ""
 const styles = localStyles({ changed: () => localChange(root) })
 if (styles.said !== undefined) console.error(styles.said)
@@ -58,6 +59,8 @@ export default defineConfig({
   test: {
     retry: 0,
     isolate: true,
+    ...(bench === "semi" ? { execArgv: ["--max-semi-space-size=64"] } : {}),
+    ...(bench === "fs" ? { fsModuleCache: true } : {}),
     ...(maxWorkers === undefined ? {} : { maxWorkers }),
     sequence: { sequencer: LongestFirst },
     allowOnly: !process.env.CI,

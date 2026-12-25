@@ -1,0 +1,79 @@
+name: ci-bench
+
+on:
+  push:
+    branches:
+      - claude/project-thread-eikgws
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-bench
+  cancel-in-progress: true
+
+jobs:
+  bench:
+    name: ${{ matrix.part }} ${{ matrix.shard }} ${{ matrix.os }} w${{ matrix.workers }} ${{ matrix.extra }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+        part: [source]
+        shard: [1/9, 5/9, 9/9]
+        workers: ["4"]
+        extra: [none, semi]
+        include:
+          - { os: ubuntu-24.04, part: source, shard: 1/9, workers: "3", extra: none }
+          - { os: ubuntu-24.04, part: source, shard: 5/9, workers: "3", extra: none }
+          - { os: ubuntu-24.04, part: source, shard: 9/9, workers: "3", extra: none }
+          - { os: ubuntu-24.04, part: source, shard: 1/9, workers: "4", extra: fs }
+          - { os: ubuntu-24.04, part: source, shard: 5/9, workers: "4", extra: fs }
+          - { os: ubuntu-24.04, part: source, shard: 9/9, workers: "4", extra: fs }
+          - { os: ubuntu-24.04, part: browser, shard: 3/4, workers: "2", extra: none }
+          - { os: ubuntu-24.04, part: browser, shard: 3/4, workers: "3", extra: none }
+          - { os: ubuntu-24.04, part: browser, shard: 3/4, workers: "4", extra: none }
+          - { os: ubuntu-24.04-arm, part: browser, shard: 3/4, workers: "2", extra: none }
+          - { os: ubuntu-24.04-arm, part: browser, shard: 3/4, workers: "4", extra: none }
+          - { os: ubuntu-24.04, part: design, shard: 1/1, workers: "2", extra: none }
+          - { os: ubuntu-24.04, part: design, shard: 1/1, workers: "4", extra: none }
+          - { os: ubuntu-24.04-arm, part: design, shard: 1/1, workers: "4", extra: none }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/playwright
+        with:
+          chromium: ${{ matrix.part != 'source' }}
+      - if: matrix.part == 'source'
+        uses: ./.github/actions/tla
+      - if: matrix.part == 'source' && matrix.os == 'ubuntu-24.04'
+        uses: ./.github/actions/postgres
+      - if: matrix.part == 'source' && matrix.os != 'ubuntu-24.04'
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-18
+      - run: lscpu | grep -E "Model name|^CPU\(s\)"
+      - run: pnpm check --part=${{ matrix.part }} ${{ matrix.part != 'design' && format('--shard={0}', matrix.shard) || '' }}
+        env:
+          AIRDESIGN_UNIT_TESTS: all
+          AIRDESIGN_MODEL_CHECK: "false"
+          AIRDESIGN_BROWSER_SPECS: "null"
+          AIRDESIGN_BENCH_WORKERS: ${{ matrix.workers }}
+          AIRDESIGN_BENCH_EXTRA: ${{ matrix.extra }}
+          AIRDESIGN_BROWSER_WORKERS: ${{ matrix.workers }}
+      - if: "!cancelled()"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: bench-${{ strategy.job-index }}
+          path: test-results/*.json
+          retention-days: 3
+          if-no-files-found: ignore
