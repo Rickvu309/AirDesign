@@ -227,6 +227,25 @@ test("the header and the hero keep their links 44 px tall at 320 px too", async 
   expect(small).toEqual([])
 })
 
+test("the header name stays whole over every section of the landing page", async ({ page }) => {
+  await open(page, "/")
+  const name = page.locator('header a[href="/"] span')
+  for (const section of ["#air-deck", "#air-page", "#agents", "#pricing"]) {
+    await page.locator(section).evaluate((part) => part.scrollIntoView({ behavior: "instant", block: "start" }))
+    await expect(name).toBeInViewport({ ratio: 1 })
+    const cut = await name.evaluate((word) => {
+      const range = document.createRange()
+      range.selectNodeContents(word)
+      const words = range.getBoundingClientRect()
+      const bar = word.closest("nav")?.getBoundingClientRect()
+      return (
+        bar === undefined || words.left < bar.left || words.right > bar.right || word.scrollWidth > word.clientWidth
+      )
+    })
+    expect(cut, section).toBe(false)
+  }
+})
+
 test("a field takes 16 px text on a touch screen so the page does not zoom", async ({ page }) => {
   for (const path of ["/sign-in", "/sign-in/check"]) {
     await open(page, path)

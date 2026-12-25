@@ -128,6 +128,6 @@ test("the pricing heading text and lead stay in place when Newsreader arrives", 
     }),
   )
   expect(after.leadOffset).toBe(before.leadOffset)
-  expect(Math.abs(after.x - before.x)).toBeLessThanOrEqual(4)
-  expect(Math.abs(after.width - before.width)).toBeLessThanOrEqual(8)
+  expect(Math.abs(after.x - before.x)).toBeLessThanOrEqual(1)
+  expect(Math.abs(after.width - before.width)).toBeLessThanOrEqual(2)
 })

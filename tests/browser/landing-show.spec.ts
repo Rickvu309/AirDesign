@@ -179,11 +179,11 @@ test("a product at the end can be thrown, and comes to rest again", async ({ pag
   const hand = { x: from.x + from.width / 2, y: from.y + from.height / 2 }
   await page.mouse.move(hand.x, hand.y)
   await page.mouse.down()
-  await page.mouse.move(hand.x + 60, hand.y - 300, { steps: 6 })
-  await expect.poll(async () => (await burger.boundingBox())?.y ?? from.y).toBeLessThan(from.y - 150)
+  await page.mouse.move(hand.x, hand.y - 450, { steps: 6 })
+  await expect.poll(async () => (await burger.boundingBox())?.y ?? from.y).toBeLessThan(from.y - 380)
   await page.mouse.up()
   await expect.poll(rested, { timeout: 15_000 }).toBe(true)
-  expect((await burger.boundingBox())?.y ?? 0).toBeGreaterThan(from.y - 150)
+  expect((await burger.boundingBox())?.y ?? 0).toBeGreaterThan(from.y - 330)
 })
 
 test("without scripts the deck, the ads and the poster can still be seen", async ({ browser }) => {

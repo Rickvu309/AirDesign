@@ -12,9 +12,9 @@
 @font-face {
   font-family: "Newsreader Display Fallback";
   src: local("Times New Roman"), local("Liberation Serif");
-  size-adjust: 108%;
-  ascent-override: 68.06%;
-  descent-override: 24.54%;
+  size-adjust: 110%;
+  ascent-override: 66.82%;
+  descent-override: 24.09%;
   line-gap-override: 0%;
 }
 
