@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { sampleDeck } from "@/samples/sample-slides"
 import { describe, expect, it } from "vitest"
-import { clockShown, frameAt, placeAt, rulerStep, shotAt, startOf, steppedBeat } from "./film-time"
+import { beatsOf, clockShown, frameAt, lengthOf, placeAt, rulerStep, shotAt, startOf, steppedBeat } from "./film-time"
 import { lengthLimits, lengthWrites, tempoWrites } from "./film-writes"
 import { filmOf, readFilm, sameFilm } from "./read-film"
 
@@ -75,7 +75,9 @@ describe("reading a film from its file", () => {
     const film = filmOf(readFilm(view))!
     expect(film).toMatchObject({ shape: "16:9", bpm: 124, fps: 30 })
     expect(film.shots.map(({ beats }) => beats)).toEqual([4, 8])
-    expect(film.material).toEqual([{ id: "kite", cut: picture("b"), thick: 0.3, colors: [ink] }])
+    expect(film.material).toEqual([
+      { id: "kite", from: { media: picture("a") }, made: { cut: picture("b") }, thick: 0.3, colors: [ink] },
+    ])
   })
 
   it("has no film while the file has no shot", () => {
@@ -103,10 +105,16 @@ describe("reading a film from its file", () => {
     ])
   })
 
-  it("does not play a shot that only shows inside another", () => {
-    const view = filmWith(shot, { ...shot, beats: 8 })
-    const inside = edited(view, [{ node: doom.slidesOf(view)[1]!.id, prop: "skipped", value: true }])
-    expect(filmOf(readFilm(inside))!.shots.map(({ beats }) => beats)).toEqual([4])
+  it("hands over a shot that only shows inside another, outside the film's own time", () => {
+    const view = filmWith({ ...shot, beats: 8 }, shot)
+    const read = readFilm(edited(view, [{ node: doom.slidesOf(view)[0]!.id, prop: "skipped", value: true }]))
+    const film = filmOf(read)!
+    expect(read.cuts.map(({ slide }) => slide)).toEqual([film.shots[0].id])
+    expect(film.shots.map(({ beats, skipped }) => [beats, skipped])).toEqual([
+      [4, undefined],
+      [8, true],
+    ])
+    expect([beatsOf(film), lengthOf(film), shotAt(film, 500)]).toEqual([4, 60, 0])
   })
 
   it("keeps each shot it has read until that shot changes", () => {

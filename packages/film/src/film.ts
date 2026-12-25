@@ -1,4 +1,4 @@
-type Form = "solid" | "cuts" | "photo"
+type Form = "solid" | "cuts" | "photo" | "print"
 type Pattern =
   | "one"
   | "ring"
@@ -81,12 +81,13 @@ export type Shot = {
   readonly word: { readonly text: string; readonly place: Place; readonly size: number; readonly ink: string }
   readonly freeze?: number
   readonly light: { readonly az: number; readonly el: number; readonly hard: number }
+  readonly skipped?: boolean
 }
 
 export type Material = {
   readonly id: string
-  readonly cut: string
-  readonly depth?: string
+  readonly from: { readonly media: string } | { readonly shot: string; readonly beat: number }
+  readonly made?: { readonly cut?: string; readonly empty?: string; readonly depth?: string }
   readonly face?: string
   readonly thick: number
   readonly core?: string
@@ -101,16 +102,25 @@ export type Film = {
   readonly material: readonly Material[]
 }
 
+export type Scene = Pick<Film, "bpm" | "fps" | "shape" | "material"> & { readonly shown: readonly Shot[] }
+
+export function sceneOf({ bpm, fps, shape, material, shots }: Film): Scene {
+  const shown = new Set(material.flatMap(({ from }) => ("shot" in from ? [from.shot] : [])))
+  return { bpm, fps, shape, material, shown: shots.filter(({ id }) => shown.has(id)) }
+}
+
 export type Cut = { readonly shot: Shot; readonly at: number; readonly frames: number; readonly drawn: number }
 
 type Tempo = Pick<Film, "bpm" | "fps">
 
-const framesIn = ({ bpm, fps }: Tempo, beats: number): number => (beats * 60 * fps) / bpm
+export const framesIn = ({ bpm, fps }: Tempo, beats: number): number => (beats * 60 * fps) / bpm
 export const beatsIn = ({ bpm, fps }: Tempo, frames: number): number => (frames * bpm) / 60 / fps
+
+const played = ({ shots }: Film) => shots.filter(({ skipped }) => skipped !== true)
 
 export function cutsOf(film: Film): Cut[] {
   let beat = 0
-  return film.shots.map((shot) => {
+  return played(film).map((shot) => {
     const at = Math.round(framesIn(film, beat))
     beat += shot.beats
     const frames = Math.round(framesIn(film, beat)) - at
@@ -122,7 +132,7 @@ export const lengthOf = (film: Film): number =>
   Math.round(
     framesIn(
       film,
-      film.shots.reduce((sum, { beats }) => sum + beats, 0),
+      played(film).reduce((sum, { beats }) => sum + beats, 0),
     ),
   )
 
@@ -137,10 +147,29 @@ export function checkShot({ id, beats, actors }: Shot) {
     if (!(clone.n >= 1 && clone.n <= mostClones)) throw new Error(`shot ${id} asks for ${String(clone.n)} clones`)
 }
 
+function checkNoCircle({ material, shots }: Film) {
+  const clear = new Set<string>()
+  const above = new Set<string>()
+  const visit = (id: string) => {
+    if (above.has(id)) throw new Error(`shot ${id} shows itself`)
+    const shot = shots.find((each) => each.id === id)
+    if (shot === undefined || clear.has(id)) return
+    above.add(id)
+    for (const { cast } of shot.actors) {
+      const from = material.find((each) => each.id === cast)?.from
+      if (from !== undefined && "shot" in from) visit(from.shot)
+    }
+    above.delete(id)
+    clear.add(id)
+  }
+  for (const { id } of shots) visit(id)
+}
+
 export function checkFilm(film: Film) {
   const { bpm, fps, shots } = film
   if (!(bpm >= 1 && bpm <= mostTempo && fps >= 1 && fps <= mostRate)) throw new Error("this film has no usable tempo")
   shots.forEach(checkShot)
+  checkNoCircle(film)
   const frames = lengthOf(film)
   if (!(frames >= 1 && frames <= mostMinutes * 60 * fps)) throw new Error("this film is empty or over an hour")
 }

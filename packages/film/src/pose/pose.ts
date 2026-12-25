@@ -1,6 +1,6 @@
 import { Quaternion } from "three"
 import type { Actor, Shot } from "../film.js"
-import { type Beat, movers, type Scene } from "./movers.js"
+import { type Beat, movers, type Scene, upright } from "./movers.js"
 import { mix, outBack, radians, smooth } from "./numbers.js"
 import { arrange, countOf, type Room, spot, type Spot, turned } from "./patterns.js"
 import { accentsOf, landingOf } from "./timing.js"
@@ -17,10 +17,10 @@ export type Pose = {
 
 const absent: Pose = { count: 0, most: 0, print: false, empty: 0, spread: 0, swell: 1, place: () => undefined }
 const flat = new Quaternion()
-const upright: ReadonlySet<string> = new Set(["wall", "sun", "word", "swarm", "sphere", "spiral"])
+const standing: ReadonlySet<string> = new Set(["wall", "sun", "word", "swarm", "sphere", "spiral"])
 
 export const standsUp = ({ actors: [lead], word }: Shot): boolean =>
-  upright.has(lead.clone.how) || word.place === "behind"
+  standing.has(lead.clone.how) || word.place === "behind"
 
 function leavesPaper(into: Spot, beat: number, t: number, life: number, base: Quaternion, { fit }: Room) {
   const lift = smooth((t - 1) / Math.max(1, life - 1.7))
@@ -53,7 +53,7 @@ export function poseOf(shot: Shot, actor: Actor, late: number, body: Room): Pose
   const total = countOf(actor.clone, body)
   const one = actor.clone.how === "one"
   const base = turned(new Quaternion(), actor.tilt * radians, actor.turn * radians, 0)
-  const rest = shot.floor && one && !standsUp(shot) ? -body.foot * body.fit * actor.size : 0
+  const rest = shot.floor && one && !standsUp(shot) ? -body.foot * body.fit * actor.size * upright(actor, body) : 0
   const scene: Scene = { actor, total, room: body, from: spot() }
   const photo = actor.form === "photo"
   const spread =

@@ -1,25 +1,27 @@
 import { Box3, type BufferGeometry, Vector3 } from "three"
 import type { Material } from "../film.js"
-import { cells, distanceInside, softened } from "./distance.js"
+import { cells, distanceInside, maskOf, outlineOf, softened } from "./distance.js"
 import { bledOver, pictureOf, pixelsOf } from "./picture.js"
-import { type Skins, skinsOf } from "./skins.js"
+import { type Card, madePrint, realPrint, skinsOf, type Surface } from "./skins.js"
+import { allOf, type Sources, wholeOf } from "./sources.js"
 import { solidMesh } from "./solid-mesh.js"
 
-export type Solid = Skins & {
+export type Solid = Surface & {
   readonly meshes: readonly BufferGeometry[]
+  readonly flesh: Surface | null
+  readonly card: Card | null
+  readonly sheet: boolean
   readonly fit: number
   readonly tall: number
   readonly foot: number
   readonly top: number
   readonly box: Box3
+  readonly free: () => void
 }
 
-export type Media = (id: string) => Promise<Blob>
-
 const meshSteps = [2, 4, 16, 32]
-const seen = 110
-
-const imageOf = async (media: Media, id: string): Promise<ImageBitmap> => createImageBitmap(await media(id))
+const blockShare = 0.995
+const blockRim = 7
 
 type Extent = { left: number; right: number; top: number; bottom: number; deepest: number }
 
@@ -51,45 +53,64 @@ function reliefFrom(depth: ImageData | null, mask: Uint8Array): (at: number) => 
   return (at) => ((depth.data[at * 4]! - middle) / 255) * 0.3
 }
 
-function heightOf(inside: Float32Array, mask: Uint8Array, thick: number, deepest: number, depth: ImageData | null) {
+function heightOf(
+  inside: Float32Array,
+  mask: Uint8Array,
+  { deepest, left, right, top, bottom }: Extent,
+  thick: number,
+  depth: ImageData | null,
+) {
+  const area = (right - left + 1) * (bottom - top + 1)
+  const block = depth === null && mask.reduce((sum, is) => sum + is, 0) > area * blockShare
   const body = softened(inside, 16)
   const relief = reliefFrom(depth, mask)
-  const rim = Math.max(10, deepest * 0.34)
+  const rim = block ? blockRim : Math.max(10, deepest * 0.34)
   const height = new Float32Array(cells * cells)
   for (let at = 0; at < height.length; at++) {
     if (!mask[at]) continue
     const rise = 1 - Math.min(1, inside[at]! / rim)
     const round = Math.sqrt(1 - rise * rise)
     const full = Math.sqrt(Math.min(1, body[at]! / deepest))
-    height[at] = Math.max(0.004, thick * round * (0.42 + 0.58 * full + relief(at)))
+    height[at] = Math.max(0.004, thick * round * (block ? 1 : 0.42 + 0.58 * full + relief(at)))
   }
   return softened(height, 5).map((high, at) => (mask[at] ? high : 0))
 }
 
 const unit = (at: number) => (at / cells) * 2 - 1
 
-export async function solidOf(material: Material, media: Media): Promise<Solid> {
-  const [image, depthImage] = await Promise.all([
-    imageOf(media, material.face ?? material.cut),
-    material.depth === undefined ? null : imageOf(media, material.depth),
-  ])
-  const picture = pictureOf(image, material.face !== undefined)
-  const { data } = pixelsOf(picture)
-  const mask = Uint8Array.from({ length: cells * cells }, (_, at) => (data[at * 4 + 3]! > seen ? 1 : 0))
+export const hasOwnPrint = ({ made, face }: Material): boolean =>
+  face === undefined && made?.cut !== undefined && made.empty !== undefined
+
+export async function solidOf(material: Material, sources: Sources, leaves = false): Promise<Solid> {
+  const { made = {}, face } = material
+  const { cut, empty, depth } = made
+  const { image: read } = sources
+  const shaped = face ?? cut
+  const [image, deep, photo, hole] = await allOf<readonly [ImageBitmap, ...(ImageBitmap | null)[]]>(
+    [
+      shaped === undefined ? wholeOf(material, sources) : read(shaped),
+      depth === undefined ? null : read(depth),
+      leaves ? wholeOf(material, sources) : null,
+      leaves && empty !== undefined ? read(empty) : null,
+    ],
+    (each) => each?.close(),
+  )
+  const picture = pictureOf(image, face !== undefined)
+  const mask = maskOf(pixelsOf(picture))
   if (!mask.includes(1)) throw new Error("empty picture")
   const inside = distanceInside(mask)
-  const beyond = distanceInside(mask.map((is) => 1 - is))
-  const outline = softened(
-    inside.map((far, at) => (mask[at] ? far - 0.5 : 0.5 - beyond[at]!)),
-    2,
-  )
-  const { left, right, top, bottom, deepest } = extentOf(inside)
-  const height = heightOf(inside, mask, material.thick, deepest, depthImage === null ? null : pixelsOf(depthImage))
-  image.close()
-  depthImage?.close()
+  const outline = outlineOf(mask, inside)
+  const extent = extentOf(inside)
+  const { left, right, top, bottom } = extent
+  const height = heightOf(inside, mask, extent, material.thick, deep == null ? null : pixelsOf(pictureOf(deep, false)))
+  const paper = photo == null || hole == null ? madePrint(picture, material) : realPrint(photo, hole)
+  for (const each of [image, deep, photo, hole]) each?.close()
+  const { free, ...skins } = skinsOf(material, paper, picture, bledOver(picture), height)
+  const meshes = meshSteps.map((step) => solidMesh(height, outline, step))
   return {
-    ...skinsOf(material, picture, bledOver(picture), height),
-    meshes: meshSteps.map((step) => solidMesh(height, outline, step)),
+    ...skins,
+    meshes,
+    sheet: false,
     fit: Math.min(1, 1.25 / (unit(bottom) - unit(top))),
     tall: (bottom - top) / (right - left),
     foot: -unit(bottom + 1),
@@ -98,5 +119,9 @@ export async function solidOf(material: Material, media: Media): Promise<Solid> 
       new Vector3(unit(left), -unit(bottom), -material.thick),
       new Vector3(unit(right), -unit(top), material.thick),
     ),
+    free() {
+      free()
+      for (const mesh of meshes) mesh.dispose()
+    },
   }
 }

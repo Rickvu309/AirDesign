@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import type { Film } from "../film.js"
-import { sampleFilm, sampleShot } from "../testing/sample-film.js"
+import { sampleActor, sampleFilm, sampleShot } from "../testing/sample-film.js"
 import { piecesOf } from "./pieces.js"
 
 const quality = { width: 1920, height: 1080, passes: 64, codec: "avc1.640033", bitsPerPixel: 0.35, letters: "" }
@@ -32,10 +32,26 @@ describe("which pieces of a film must be drawn again", () => {
   it("redraws the shots that use a changed picture, and no other", async () => {
     const before = await keysOf(film)
     const [ball] = film.material
-    const added = { ...ball!, id: "cup", cut: "cup-picture" }
+    const added = { ...ball!, id: "cup", from: { media: "cup-picture" } }
     expect(await keysOf({ ...film, material: [ball!, added] })).toEqual(before)
-    const recut = await keysOf({ ...film, material: [{ ...ball!, cut: "another-picture" }] })
+    const recut = await keysOf({ ...film, material: [{ ...ball!, from: { media: "another-picture" } }] })
     expect(recut.get("first")).not.toEqual(before.get("first"))
+  })
+
+  it("redraws a shot when a shot it shows, however deep, has changed", async () => {
+    const [ball] = film.material
+    const printed = (id: string, shot: string) => ({ ...ball!, id, from: { shot, beat: 1 } })
+    const showing = (id: string, cast: string) => sampleShot({ id, actors: [sampleActor({ cast, form: "print" })] })
+    const deep = (ground: string): Film => ({
+      ...film,
+      shots: [sampleShot({ id: "seed", ground, skipped: true }), showing("middle", "a"), showing("top", "b"), second],
+      material: [ball!, printed("a", "seed"), printed("b", "middle")],
+    })
+    const before = await keysOf(deep("rgb(134, 190, 232)"))
+    const after = await keysOf(deep("rgb(17, 119, 51)"))
+    expect(after.get("second")).toEqual(before.get("second"))
+    expect(before.has("seed")).toBe(false)
+    for (const id of ["middle", "top"]) expect(after.get(id)).not.toEqual(before.get(id))
   })
 
   it("keeps each size apart", async () => {

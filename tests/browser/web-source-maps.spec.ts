@@ -3,6 +3,7 @@ import path from "node:path"
 import { expect, test } from "./deck-test"
 
 const assets = "apps/web/dist/assets"
+const built = /^packages\/[^/]+\/dist\/.*\.js$/
 
 test("web scripts name public source maps whose sources are repo files, packages as TypeScript", async () => {
   const page = await readFile("apps/web/dist/index.html", "utf8")
@@ -11,6 +12,7 @@ test("web scripts name public source maps whose sources are repo files, packages
 
   const repo = path.resolve()
   const mapped = []
+  const faults: string[] = []
   for (const script of (await readdir(assets)).filter((file) => file.endsWith(".js"))) {
     const named = /\/\/# sourceMappingURL=(\S+)\s*$/.exec(await readFile(path.join(assets, script), "utf8"))?.[1]
     if (named === undefined) continue
@@ -20,13 +22,12 @@ test("web scripts name public source maps whose sources are repo files, packages
       sources: string[]
       sourcesContent: (string | null)[]
     }
-    map.sources.forEach((source, index) => {
+    for (const [index, source] of map.sources.entries()) {
       const file = path.relative(repo, path.resolve(assets, source))
-      expect(path.isAbsolute(source), `${script}: ${source}`).toBe(false)
-      expect(file.startsWith(".."), `${script}: ${source}`).toBe(false)
-      expect(file, script).not.toMatch(/^packages\/[^/]+\/dist\/.*\.js$/)
-      expect(map.sourcesContent[index], `${script}: ${source}`).toEqual(expect.any(String))
-    })
+      const traced = !path.isAbsolute(source) && !file.startsWith("..") && !built.test(file)
+      if (!traced || (map.sourcesContent[index] ?? null) === null) faults.push(`${script}: ${source}`)
+    }
   }
+  expect(faults).toEqual([])
   expect(mapped).toContain(entry)
 })

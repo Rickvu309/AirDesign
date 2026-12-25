@@ -6,29 +6,26 @@ import {
   FloatType,
   LinearFilter,
   LinearMipmapLinearFilter,
-  type Material as Surface,
   MeshDepthMaterial,
   type MeshPhysicalMaterial,
   NoColorSpace,
   RedFormat,
   SRGBColorSpace,
-  type Texture,
   Vector2,
 } from "three"
 import type { Material } from "../film.js"
 import { look, type Shader, swapped } from "../light/look.js"
 import { cells } from "./distance.js"
-import { printOf, reliefOf, sheetOf } from "./picture.js"
+import { framed, printOf, reliefOf, sheetOf, type Sides, within } from "./picture.js"
 
-export type Skins = {
-  readonly skin: MeshPhysicalMaterial
-  readonly skinShade: MeshDepthMaterial
-  readonly flesh: MeshPhysicalMaterial
-  readonly fleshShade: MeshDepthMaterial
-  readonly print: MeshPhysicalMaterial
+export type Surface = { readonly skin: MeshPhysicalMaterial; readonly shade: MeshDepthMaterial }
+export type Card = {
+  readonly surface: MeshPhysicalMaterial
   readonly gone: { value: number }
-  readonly free: () => void
+  readonly width: number
+  readonly height: number
 }
+type Skins = Surface & { readonly flesh: Surface; readonly card: Card; readonly free: () => void }
 
 const cutParts = "attribute vec2 cut;\nvarying vec2 vCut;\nvarying vec3 vPlace;\n"
 const cutPieces = "varying vec2 vCut;\nvarying vec3 vPlace;\n"
@@ -39,7 +36,7 @@ function placed(shader: Shader, body: string) {
     cutParts + swapped(shader.vertexShader, "#include <begin_vertex>", `#include <begin_vertex>\n${body}`)
 }
 
-function slabs(shader: Shader) {
+export function slabs(shader: Shader) {
   placed(shader, "vCut = cut; vPlace = position;")
   shader.fragmentShader =
     cutPieces + swapped(shader.fragmentShader, "#include <map_fragment>", `${keepSlab}\n#include <map_fragment>`)
@@ -57,7 +54,7 @@ const faces = (uniforms: Shader["uniforms"], body: string, parts: string) => (sh
     cutPieces + parts + swapped(shader.fragmentShader, "#include <map_fragment>", `${inBody}\n${body}`)
 }
 
-function textureOf(image: OffscreenCanvas, coloured = true): CanvasTexture<OffscreenCanvas> {
+export function textureOf(image: OffscreenCanvas, coloured = true): CanvasTexture<OffscreenCanvas> {
   const texture = new CanvasTexture(image)
   texture.colorSpace = coloured ? SRGBColorSpace : NoColorSpace
   texture.anisotropy = 8
@@ -80,14 +77,13 @@ function canvasOf(pixels: ImageData): OffscreenCanvas {
   return canvas
 }
 
-const shade = (extend: (shader: Shader) => void, key: string) => {
+export const shade = (extend: (shader: Shader) => void, key: string) => {
   const material = new MeshDepthMaterial({ side: DoubleSide })
   material.onBeforeCompile = extend
   material.customProgramCacheKey = () => `film:${key}`
   return material
 }
 
-const paperWhite = "rgb(251 250 247)"
 const shell = `float up = min(texture2D(height, q + vec2(0., .024)).r, texture2D(height, q - vec2(0., .024)).r);
   float rind = max(smoothstep(.034, .028, high - abs(vPlace.z)), smoothstep(.012, .004, up));
   vec3 outer = textureLod(photo, vec2(q.x, 1. - q.y), 2.).rgb;
@@ -95,8 +91,34 @@ const shell = `float up = min(texture2D(height, q + vec2(0., .024)).r, texture2D
   vec3 deep = mix(outer, core, cored) * (.9 + .12 * grain);
   diffuseColor.rgb = mix(deep, mix(vec3(.93), outer, 1. - cored), rind);`
 
+const cardWidth = 2.3
+const photoOnCard = 0.84
+
+type Paper = { readonly whole: OffscreenCanvas; readonly hole: OffscreenCanvas; readonly sides: Sides }
+
+export function realPrint(photo: ImageBitmap, empty: ImageBitmap): Paper {
+  const { canvas: whole, inner } = framed(photo)
+  const { width, height } = within(photo)
+  const across = cardWidth * photoOnCard
+  return {
+    whole,
+    hole: framed(empty).canvas,
+    sides: { width: (width * across) / inner.width, height: (height * across) / inner.height },
+  }
+}
+
+export function madePrint(picture: OffscreenCanvas, { colors }: Material): Paper {
+  const paper = colors[0] ?? "rgb(159 196 214)"
+  return {
+    whole: printOf(picture, paper, false),
+    hole: printOf(picture, paper, true),
+    sides: { width: cardWidth, height: cardWidth },
+  }
+}
+
 export function skinsOf(
   material: Material,
+  paper: Paper,
   picture: OffscreenCanvas,
   bled: OffscreenCanvas,
   height: Float32Array,
@@ -104,9 +126,8 @@ export function skinsOf(
   const map = textureOf(bled)
   const relief = textureOf(canvasOf(reliefOf(picture)), false)
   const high = heightMap(height)
-  const paper = material.colors[0] ?? "rgb(159 196 214)"
-  const whole = textureOf(printOf(picture, paper, paperWhite, false))
-  const hole = textureOf(printOf(picture, paper, paperWhite, true))
+  const whole = textureOf(paper.whole)
+  const hole = textureOf(paper.hole)
   const gone = { value: 0 }
   const round = material.face !== undefined
   const skin = look({
@@ -148,19 +169,15 @@ export function skinsOf(
       )}`
     },
   })
-  const surfaces = {
-    skin,
-    skinShade: shade(slabs, "skin-shade"),
-    flesh,
-    fleshShade: shade(faces({ height: { value: high } }, "", "uniform sampler2D height;\n"), "flesh-shade"),
-    print,
-  }
+  const skinShade = shade(slabs, "skin-shade")
+  const fleshShade = shade(faces({ height: { value: high } }, "", "uniform sampler2D height;\n"), "flesh-shade")
   return {
-    ...surfaces,
-    gone,
+    skin,
+    shade: skinShade,
+    flesh: { skin: flesh, shade: fleshShade },
+    card: { surface: print, gone, ...paper.sides },
     free() {
-      const all: (Surface | Texture)[] = [...Object.values(surfaces), map, relief, high, whole, hole]
-      for (const held of all) held.dispose()
+      for (const held of [skin, skinShade, flesh, fleshShade, print, map, relief, high, whole, hole]) held.dispose()
     },
   }
 }

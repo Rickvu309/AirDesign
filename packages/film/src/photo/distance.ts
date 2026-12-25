@@ -40,6 +40,25 @@ export function distanceInside(mask: Uint8Array): Float32Array {
   return field.map(Math.sqrt)
 }
 
+const rim = 3
+const seen = 110
+
+export function maskOf({ data }: Pick<ImageData, "data">): Uint8Array {
+  return Uint8Array.from({ length: cells * cells }, (_, at) => {
+    const [x, y] = [at % cells, Math.floor(at / cells)]
+    const near = Math.min(x, y, cells - 1 - x, cells - 1 - y)
+    return near >= rim && data[at * 4 + 3]! > seen ? 1 : 0
+  })
+}
+
+export function outlineOf(mask: Uint8Array, inside: Float32Array): Float32Array {
+  const beyond = distanceInside(mask.map((is) => 1 - is))
+  return softened(
+    inside.map((far, at) => (mask[at] ? far - 0.5 : 0.5 - beyond[at]!)),
+    2,
+  )
+}
+
 export function softened(field: Float32Array, rounds: number): Float32Array {
   let from = Float32Array.from(field)
   let into = new Float32Array(cells * cells)

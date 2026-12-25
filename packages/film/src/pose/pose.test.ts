@@ -6,7 +6,7 @@ import { spot } from "./patterns.js"
 import { type Pose, poseOf } from "./pose.js"
 import { eased } from "./timing.js"
 
-const body = { ratio: 16 / 9, foot: -0.9, tall: 1, high: 1.8, fit: 0.7 }
+const body = { ratio: 16 / 9, foot: -0.9, tall: 1, high: 1.8, fit: 0.7, sheet: false }
 const crowds = [
   "ring",
   "rows",
@@ -88,12 +88,29 @@ describe("where the things in a shot stand", () => {
       }
   })
 
+  it("stands a print on its edge, lays a tilted one on the floor, and piles prints up", () => {
+    const sheet = { ...body, foot: -1, high: 2, fit: 0.625, sheet: true }
+    const placed = (changes: Partial<Actor>) => {
+      const actor = sampleActor({ form: "print", ...changes })
+      return placesOf(poseOf(sampleShot({ actors: [actor], floor: true }), actor, 1, sheet))
+    }
+    expect(placed({})[0]![1]).toBeCloseTo(0.625)
+    expect(placed({ tilt: -90 })[0]![1]).toBeCloseTo(0)
+    const heights = placed({ clone: crowd("stack", 30) }).map((place) => place[1]!)
+    for (const how of ["melt", "hop"] as const) {
+      const move = { how, amount: 1, every: 1 }
+      for (const changes of [{ tilt: -90 }, { clone: crowd("stack", 20) }])
+        expect(placed({ move, ...changes })[0]![1]).toBeGreaterThan(-0.01)
+    }
+    for (let level = 1; level < heights.length; level++) expect(heights[level]).toBeGreaterThan(heights[level - 1]!)
+  })
+
   it.each([
     { thing: "a bottle", room: { foot: -1.6, tall: 3, high: 3.2, fit: 0.4 } },
     { thing: "a plate", room: { foot: -0.3, tall: 0.3, high: 0.6, fit: 0.9 } },
   ])("stacks $thing without gaps or overlap", ({ room }) => {
     const actor = sampleActor({ clone: crowd("stack", 9) })
-    const levels = placesOf(poseOf(sampleShot({ actors: [actor] }), actor, 1, { ratio: 16 / 9, ...room }))
+    const levels = placesOf(poseOf(sampleShot({ actors: [actor] }), actor, 1, { ...body, ...room }))
     const high = levels[0]![7]! * room.high
     for (let level = 1; level < 9; level++) {
       const step = levels[level]![1]! - levels[level - 1]![1]!

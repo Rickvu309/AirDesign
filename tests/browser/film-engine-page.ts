@@ -235,5 +235,18 @@ async function frozen(film: Film) {
   return found
 }
 
-export const filmTries = { flow, trouble, interrupted, frozen }
+async function printed(film: Film) {
+  const { opened, failed } = await open(film)
+  const blob = await opened.export()
+  const exported = [await filmLooks(blob, 0.06), await filmLooks(blob, 0.19)]
+  opened.seek(0)
+  const [wide] = await opened.boxes()
+  opened.set({ ...film, shape: "9:16" })
+  await opened.export()
+  const [tall] = await opened.boxes()
+  await opened.close()
+  return { exported, failed, wide, tall }
+}
+
+export const filmTries = { flow, trouble, interrupted, frozen, printed }
 Object.assign(window, { filmTries })

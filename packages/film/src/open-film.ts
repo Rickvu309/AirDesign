@@ -1,10 +1,11 @@
-import { checkFilm, checkShot, type Film, lengthOf, type Shot } from "./film.js"
+import { checkFilm, checkShot, type Film, lengthOf, sceneOf, type Shot } from "./film.js"
 import { join } from "./keep/join.js"
-import { nameOf, type Piece, pieceAt, piecesOf, type Quality } from "./keep/pieces.js"
+import { nameOf } from "./keep/looks.js"
+import { type Piece, pieceAt, piecesOf, type Quality } from "./keep/pieces.js"
 import { keptKeys } from "./keep/store.js"
 import type { Size } from "./light/show.js"
 import { type Later, later } from "./later.js"
-import type { Media } from "./photo/solid.js"
+import type { Media } from "./photo/sources.js"
 import { clockOf } from "./play/clock.js"
 import { drawerOf } from "./play/drawer.js"
 import { qualityFor } from "./play/quality.js"
@@ -188,8 +189,6 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     const whole = all.reduce((sum, { drawn }) => sum + drawn, 0)
     return all.reduce((sum, { key, drawn }) => sum + drawn * (done.has(key) ? 1 : (partly.get(key) ?? 0)), 0) / whole
   }
-
-  const sceneOf = ({ bpm, fps, shape, material }: Film) => ({ bpm, fps, shape, material })
 
   function tellPlayer() {
     askPlayer({

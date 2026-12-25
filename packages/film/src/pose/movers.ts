@@ -21,10 +21,12 @@ const up = new Vector3(0, 1, 0)
 const ahead = new Vector3(0, 0, 1)
 const rounded: ReadonlySet<string> = new Set(["ring", "spiral", "sphere"])
 
+export const upright = ({ tilt }: Actor, { sheet }: Room): number => (sheet ? Math.abs(Math.cos(tilt * radians)) : 1)
+
 function squash(into: Spot, tall: number, { actor, total, room }: Scene) {
   into.tall = tall
-  if (actor.clone.how === "table") return
-  into.at.y += room.foot * room.fit * into.size * (total > 1 ? 1 : actor.size) * (1 - tall)
+  if (actor.clone.how === "table" || (room.sheet && actor.clone.how === "stack")) return
+  into.at.y += room.foot * room.fit * into.size * (total > 1 ? 1 : actor.size * upright(actor, room)) * (1 - tall)
 }
 
 function ownTime(beat: number, every: number) {
