@@ -56,3 +56,14 @@ it("keeps an account's last four turns, and lets the oldest go first when all ac
   kept.keep("a6", "a@example.com", { messages: said("x") })
   expect([holds("b@example.com", "b2"), holds("a@example.com", "a6")]).toEqual([true, true])
 })
+
+it("counts what a conversation takes in memory: two bytes a letter in Vietnamese, and each small list whole", () => {
+  const holdsBoth = (messages: readonly unknown[]) => {
+    const kept = openKeptTurns({ bytes: 10_000 })
+    for (const id of ["1", "2"]) kept.keep(id, "a@example.com", { messages })
+    return kept.whole("a@example.com", tail("1")) !== undefined
+  }
+  expect(holdsBoth(said("a".repeat(3000)))).toBe(true)
+  expect(holdsBoth(said("\u1ea1".repeat(3000)))).toBe(false)
+  expect(holdsBoth([{ role: "assistant", content: Array.from({ length: 200 }, () => [1]) }])).toBe(false)
+})

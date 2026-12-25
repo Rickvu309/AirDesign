@@ -1,24 +1,28 @@
 import { airaRoutes, keptHeader, readTurn, type ModelMessage } from "@airdesign/catalog"
+import { sameValue } from "@airdesign/doom"
 import { expect, it, vi } from "vitest"
 import { airaChat, askAira, type AiraChat } from "@/aira/aira-loop"
 import { call, deck, ended, read, scripted } from "@/aira/testing/aira-loop-script"
 import { openKeptTurns } from "../apps/api/src/aira/kept-turns.js"
 
 const account = "a@example.com"
-const picture = { type: "image", source: { type: "base64", media_type: "image/jpeg", data: "A".repeat(40_000) } }
+const picture = { type: "image", mimeType: "image/jpeg", data: "A".repeat(40_000) }
 const look = (at: number) => call(`call_${String(at)}`, read, { deck, script: `look(${String(at)})` })
 const steps = 20
 
 type Server = { kept: ReturnType<typeof openKeptTurns> | undefined }
 
-function driven(server: Server, before: (at: number) => "lost" | undefined = () => undefined) {
+function driven(server: Server, before: (at: number) => "lost" | undefined = () => undefined, again = 0) {
   const link = scripted(
     [
       ...Array.from({ length: steps }, (_, at) => ({ lines: [ended([look(at)])] })),
       { lines: [ended([{ type: "text" as const, text: "Done." }])] },
+      ...Array.from({ length: again }, (_, at) => ({ lines: [ended([look(steps + at)])] })),
       { lines: [ended([{ type: "text" as const, text: "Done again." }])] },
     ],
-    Array.from({ length: steps }, (_, at) => ({ content: [{ type: "text", text: `Read ${String(at)}` }, picture] })),
+    Array.from({ length: steps + again }, (_, at) => ({
+      content: [{ type: "text", text: `Read ${String(at)}` }, picture],
+    })),
   )
   const prompts: (readonly ModelMessage[])[] = []
   const statuses: number[] = []
@@ -51,8 +55,8 @@ function driven(server: Server, before: (at: number) => "lost" | undefined = () 
   return { ask, prompts, statuses, sent: () => sent }
 }
 
-async function talked(server: Server, before?: Parameters<typeof driven>[1]) {
-  const run = driven(server, before)
+async function talked(server: Server, before?: Parameters<typeof driven>[1], again?: number) {
+  const run = driven(server, before, again)
   const first = await run.ask(airaChat(deck), "Look at every slide")
   const chat = await run.ask(first, "And again")
   expect(chat.exchanges.map(({ end }) => end)).toEqual(["done", "done"])
@@ -66,6 +70,20 @@ it("sends each picture once in a 20-step reply, and the model reads the same byt
   expect(new Set(now.statuses)).toEqual(new Set([200]))
   expect(now.sent()).toBeLessThan(steps * 42_000)
   expect(today.sent() / now.sent()).toBeGreaterThan(8)
+})
+
+it.each([
+  ["passes 20 pictures and its older messages lose theirs", 1],
+  ["grows too long and its older messages are left out", 90],
+])("uploads the conversation again when a chat %s", async (_when, again) => {
+  const today = await talked({ kept: undefined }, undefined, again)
+  const now = await talked({ kept: openKeptTurns() }, undefined, again)
+  const changed = today.prompts.filter((messages, at) =>
+    today.prompts[at - 1]?.some((message, was) => !sameValue(message, messages[was])),
+  )
+  expect(changed.length).toBeGreaterThan(0)
+  expect(JSON.stringify(now.prompts)).toBe(JSON.stringify(today.prompts))
+  expect(new Set(now.statuses)).toEqual(new Set([200]))
 })
 
 it("uploads the whole conversation once more after the API restarts, and the person sees nothing", async () => {
