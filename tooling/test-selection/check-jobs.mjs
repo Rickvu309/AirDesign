@@ -6,9 +6,9 @@ import { readUnitSeconds, unitTestFiles, unitTestsIn } from "./unit-test-files.m
 const wholeSourceJob = (job) =>
   Object.fromEntries(Object.entries(job).filter(([key]) => key !== "shard" && key !== "unitTests"))
 
-export const unitShardBudget = 870
+export const unitShardBudget = 560
 
-export const sourcePartLimit = 9
+export const sourcePartLimit = 16
 
 const unitShardCount = (keys, seconds) => {
   const most = Math.min(Math.max(1, keys.length), sourcePartLimit)

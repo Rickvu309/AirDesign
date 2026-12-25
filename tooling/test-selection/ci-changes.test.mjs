@@ -97,7 +97,7 @@ const jobName = (job) => [job.part, job.also ? `and ${job.also}` : "", job.shard
 const jobsOf = (said) => JSON.parse(said.check).map(jobName)
 const withoutSourceShards = (jobs) => jobs.filter((job) => !/^source \d/.test(job))
 const everyJob = withoutSourceShards(checkJobs.map(jobName))
-const unitShardBound = 900
+const unitShardBound = 580
 const shardsFit = (loads) => loads.length === sourcePartLimit || loads.every((load) => load <= unitShardBound)
 const sourceShardsFit = (said, name) => {
   const selected = unitTestsIn(said["unit-tests"] === "all" ? "all" : JSON.parse(said["unit-tests"]))

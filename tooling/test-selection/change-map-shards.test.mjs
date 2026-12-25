@@ -31,8 +31,8 @@ const oauthChange = {
 const small = timedRepo({ "packages/oauth/src/grant.test.ts": 4, "apps/api/src/grant-route.test.ts": 300 })
 const large = timedRepo({
   "packages/oauth/src/grant.test.ts": 4,
-  "apps/api/src/a.test.ts": 700,
-  "apps/api/src/b.test.ts": 700,
+  "apps/api/src/a.test.ts": 500,
+  "apps/api/src/b.test.ts": 500,
 })
 
 try {
@@ -56,7 +56,7 @@ try {
 }
 
 const recorded = Object.fromEntries(
-  Array.from({ length: 9 }, (_, at) => [`apps/api/src/kept-${String(at)}.test.ts`, unitShardBudget - 10]),
+  Array.from({ length: 16 }, (_, at) => [`apps/api/src/kept-${String(at)}.test.ts`, unitShardBudget - 10]),
 )
 const crowded = timedRepo(recorded)
 try {
@@ -67,9 +67,9 @@ try {
     crowded,
   ).filter((job) => job.shard !== undefined)
   same(
-    "a pull request that adds 40 unrecorded test files, each weighed at its folder's median, still plans nine source parts, the most a pull request's 20 checks hold",
+    "a pull request that adds 40 unrecorded test files, each weighed at its folder's median, still plans no more source parts than the limit",
     [planned.length, planned.at(-1).shard, sourcePartLimit],
-    [9, "9/9", 9],
+    [16, "16/16", 16],
   )
 } finally {
   fs.rmSync(crowded, { recursive: true, force: true })

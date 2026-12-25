@@ -11,7 +11,7 @@ const proof = workflow("block-proof.yml")
 const steps = proof.jobs["block-proof"].steps
 
 same(
-  "the block proof runs only on a push to main, so a pull request still shows its 20 checks",
+  "the block proof runs only on a push to main, so it adds no check to a pull request",
   [Object.keys(proof.on), proof.on.push.branches],
   [["push"], ["main"]],
 )
