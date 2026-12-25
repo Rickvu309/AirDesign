@@ -1,3 +1,4 @@
+import type { DeckStart } from "@airdesign/agent"
 import { type FileFormat, productDefaults } from "@airdesign/catalog"
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
@@ -12,13 +13,6 @@ export const startIds = {
 } as const
 
 export const startAuthor: doom.Author = { kind: "person", id: "airdesign" }
-
-export type DeckStart = {
-  readonly name?: string
-  readonly theme?: doom.Theme
-  readonly format?: FileFormat
-  readonly product?: doom.Product
-}
 
 export function readStart({
   product = "deck",
@@ -35,15 +29,20 @@ export function readStart({
     : ({ ok: true, start: { product, format } } as const)
 }
 
+function formatSize(product: doom.Product, format: FileFormat = productDefaults[product].formats[0]): doom.ProductSize {
+  const own = productFormats[product].find((known) => known.name === format)
+  if (own === undefined) throw new Error(`a ${product} has no format named ${format}`)
+  return own.size
+}
+
 export function startEdit({
   product = "deck",
   name = startRules.deckName[product],
   theme = newDeckTheme,
-  format = productDefaults[product].formats[0],
+  format,
+  size: asked,
 }: DeckStart = {}): doom.Edit {
-  const own = productFormats[product].find((known) => known.name === format)
-  if (own === undefined) throw new Error(`a ${product} has no format named ${format}`)
-  const { size } = own
+  const size = asked === undefined ? formatSize(product, format) : { ...asked, product }
   const { first: start } = productStarts[product]
   const first = orderKeyBetween(null, null)
   const create = (node: doom.NodeId, type: string, parent: doom.NodeId | undefined) => [

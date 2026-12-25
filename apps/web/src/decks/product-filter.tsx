@@ -2,6 +2,7 @@ import type { Product } from "@airdesign/doom"
 import { Button } from "@/components/ui/button"
 import { homeCopy, productWords } from "@/copy/home-copy"
 import { ProductGlyph } from "@/decks/product-mark"
+import { composing } from "@/lib/composing"
 
 export function ProductFilter({
   products,
@@ -25,13 +26,17 @@ export function ProductFilter({
           key={product ?? "all"}
           type="button"
           variant="panel-tab"
-          size={mobile ? "default" : "sm"}
-          className={mobile ? "h-10" : undefined}
+          size={mobile ? "filter-touch" : "filter"}
           aria-pressed={chosen === product}
           onClick={() => onChoose(product)}
+          onKeyDown={(event) => {
+            if (composing(event) || event.key !== "Escape" || chosen === undefined) return
+            event.preventDefault()
+            onChoose(undefined)
+          }}
         >
           {product && (
-            <span className={mobile ? "flex max-[359px]:hidden" : "flex max-lg:hidden"}>
+            <span className={mobile ? "flex max-[374px]:hidden" : "flex max-lg:hidden"}>
               <ProductGlyph product={product} size={14} />
             </span>
           )}

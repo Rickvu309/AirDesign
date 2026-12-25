@@ -3,9 +3,12 @@ import { PromptInput, PromptInputTextarea } from "@/components/ai-elements/promp
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { surfaceShadow } from "@/components/ui/shadows"
+import { homeCopy } from "@/copy/home-copy"
 import { productCopy } from "@/copy/product-copy"
 import { storyIdeasAt } from "@/copy/story-ideas-copy"
 import { cn } from "@/lib/class-names"
+import { FileChoice } from "@/decks/file-choice"
+import { type StartOfRequest, startOfRequest } from "@/decks/request-words/start-of-request"
 import { composing } from "@/lib/composing"
 
 const idea =
@@ -20,9 +23,11 @@ export function DescribeDeck({
   readonly ref?: Ref<HTMLFormElement>
   readonly initial?: string | undefined
   readonly onText?: (text: string) => void
-  readonly onDescribe: (text: string) => void
+  readonly onDescribe: (text: string, file: StartOfRequest) => void
 }) {
   const [text, setText] = useState(initial)
+  const [chosen, setChosen] = useState<StartOfRequest>()
+  const file = chosen ?? startOfRequest(text)
   const [round, setRound] = useState(0)
   const field = useRef<HTMLTextAreaElement>(null)
   const ready = text.trim() !== ""
@@ -31,7 +36,9 @@ export function DescribeDeck({
     onText?.(next)
   }
   function send() {
-    if (ready) onDescribe(text.trim())
+    if (!ready) return
+    const said = text.trim()
+    onDescribe(chosen === undefined ? said : `${said}\n\n${homeCopy.chose[chosen.product]}`, file)
   }
   function onKey(event: KeyboardEvent<HTMLTextAreaElement>) {
     if (composing(event) || event.key !== "Enter" || event.shiftKey) return
@@ -60,7 +67,8 @@ export function DescribeDeck({
           onChange={(event) => write(event.target.value)}
           onKeyDown={onKey}
         />
-        <span className="flex shrink-0 justify-end">
+        <span className="flex shrink-0 items-center justify-between">
+          <FileChoice file={file} onChoose={setChosen} />
           <Button
             type="submit"
             variant="signature"
@@ -82,6 +90,7 @@ export function DescribeDeck({
             className={cn(idea, surfaceShadow)}
             onClick={() => {
               write(each.words)
+              setChosen(undefined)
               field.current?.focus()
             }}
           >

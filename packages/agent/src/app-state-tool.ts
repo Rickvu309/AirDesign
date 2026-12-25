@@ -1,4 +1,4 @@
-import { productVersion, readAppState } from "@airdesign/catalog"
+import { productNouns, productVersion, readAppState } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { answered, hostRefused, refused, type Answer } from "./answer.js"
@@ -40,8 +40,10 @@ export async function appStateTool(raw: unknown, host: DeckHost): Promise<Answer
       : null
   const note =
     openDeck === null
-      ? "No deck is open in AirDesign."
-      : ["A deck is open in AirDesign.", ...productNotes[openDeck.product]].join(" ")
+      ? "No deck or page is open in AirDesign."
+      : [`A ${productNouns[openDeck.product].file.one} is open in AirDesign.`, ...productNotes[openDeck.product]].join(
+          " ",
+        )
   return answered(forAdmin(note, host.admin !== undefined), {
     ok: true,
     decks,

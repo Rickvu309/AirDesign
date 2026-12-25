@@ -104,15 +104,18 @@ it("sends an ad to new-ad and a menu to new-page, and never names new-deck to a 
   expect(page.filter(({ markdown }) => markdown.includes("new-deck")).map(({ name }) => name)).toEqual([])
 })
 
-it("says nothing of pages to a deck", () => {
+it("names pages to a deck only where a file is started, and only the guides that make one", () => {
   const deck = guides("deck")
   const own = new Set(deck.map(({ name }) => name))
   const pageOnly = guides("page").flatMap(({ name }) => (own.has(name) ? [] : [name]))
   expect(pageOnly).toEqual(expect.arrayContaining(["ad", "new-ad", "new-page"]))
-  for (const { name, markdown } of deck)
-    expect(
-      pageOnly.filter((each) => new RegExp(`(?<![\\w-])${each}(?![\\w-])`).test(markdown)),
-      name,
-    ).toEqual([])
-  expect(deck.find(({ name }) => name === "air-mode")!.markdown).not.toMatch(/poster|flyer|social post/i)
+  const told = deck.flatMap(({ name, markdown }) =>
+    pageOnly
+      .filter((each) => markdown.includes(`/${each}\``) || markdown.includes(`\`${each}\``))
+      .map((each) => `${name} names ${each}`),
+  )
+  expect(told.sort()).toEqual(["air-mode names new-ad", "air-mode names new-page", "execute names new-page"])
+  expect(deck.find(({ name }) => name === "air-mode")!.markdown).toContain(
+    "is a page, not a deck → `page/new-page`, before you make the file.",
+  )
 })

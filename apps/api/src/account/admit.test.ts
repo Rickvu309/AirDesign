@@ -24,7 +24,7 @@ describe("admit", () => {
     expect(refused.log).toBe(opened)
     expect(refused.log.events).toHaveLength(5)
     expect(refused.resetsAt).toBe(60_000)
-    expect(refused.text).toBe("Five decks in one minute. The next deck can open in 60 seconds.")
+    expect(refused.text).toBe("Five files in one minute. The next file can open in 60 seconds.")
     const next = admit(opened, "deck", 60_000)
     expect(next.ok).toBe(true)
     if (!next.ok) return

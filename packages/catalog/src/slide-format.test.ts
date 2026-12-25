@@ -25,6 +25,6 @@ it("lets an agent create one deck in a slide format, and names the formats it kn
     refusal: "field",
     field: "format",
     fault: "form",
-    form: "wide, standard",
+    form: 'wide, standard for a deck. square is a page: add product: "page".',
   })
 })

@@ -103,11 +103,11 @@ export const formats: readonly Format[] = [deckFormat("wide"), deckFormat("stand
 export const productFormats: { readonly deck: readonly Format[]; readonly page: readonly PageFormat[] } = {
   deck: formats,
   page: [
+    pageFormat("portrait", "standard", portrait),
+    pageFormat("square", "standard", square),
+    pageFormat("story", "standard", story),
     pageFormat("a4", "standard", a4),
     pageFormat("poster", "wide", poster),
-    pageFormat("square", "standard", square),
-    pageFormat("portrait", "standard", portrait),
-    pageFormat("story", "standard", story),
   ],
 } satisfies Record<Product, readonly Format[]>
 

@@ -9,7 +9,7 @@ import {
 import { limits } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 
-import { definitionRefused } from "@airdesign/agent"
+import { type DeckStart, definitionRefused } from "@airdesign/agent"
 import { inOpenTransaction, inTransaction, isDeckFull, isUniqueViolation, type Sql } from "../platform/pool.js"
 import { chargedSql } from "./account-room.js"
 import { type Part, partOf, partSql, seedsOf } from "./doom-edit-part.js"
@@ -17,7 +17,7 @@ import { nodeRows, writeNodesSql } from "./doom-rows.js"
 import { readRunRecord, readRunTimes } from "./doom-run-record.js"
 import { trimAfterSave } from "./history-trim.js"
 import { positionRows } from "./doom-run-positions.js"
-import { startEdit, type DeckStart } from "./doom-start.js"
+import { startEdit } from "./doom-start.js"
 import { proves, type EditBy } from "./edit-by.js"
 import { type DeckRole, editorSql, mayEdit } from "./deck-access.js"
 
@@ -165,7 +165,8 @@ export async function createDoom(
 ) {
   if ((await readStored(db, parsed.deck, email)) === undefined) {
     if (room !== undefined && !(await room())) return refusal("limit")
-    const format = start.format ?? (await accountFormat(db, email, start.product ?? "deck"))
+    const sized = start.format !== undefined || start.size !== undefined
+    const format = sized ? start.format : await accountFormat(db, email, start.product ?? "deck")
     const edit = { ...startEdit({ ...start, format }), rev: doom.rev(1) }
     const started = doom.applyEdit(doom.emptyDoom, edit)
     if (doom.isRefusal(started)) throw new Error(`the starting doom was refused: ${started.refused}`)

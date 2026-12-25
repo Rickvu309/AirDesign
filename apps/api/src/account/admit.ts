@@ -5,7 +5,7 @@ export type CallerLog = {
 }
 
 type AdmissionText =
-  | `Five decks in one minute. The next deck can open in ${string} seconds.`
+  | `Five files in one minute. The next file can open in ${string} seconds.`
   | `Three hundred tool calls in five minutes. The next tool call can run in ${string} seconds.`
   | `Six hundred tool calls in five minutes from this account's agents. The next tool call can run in ${string} seconds.`
   | `One hundred twenty turns in five minutes. The next turn can start in ${string} seconds.`
@@ -53,7 +53,7 @@ function sentence(kind: LimitKind, now: number, resetsAt: number, account: boole
     return `${String(most)} new brand lookups in one hour. The next lookup can run in ${seconds} seconds.`
   if (account)
     return `Six hundred tool calls in five minutes from this account's agents. The next tool call can run in ${seconds} seconds.`
-  if (kind === "deck") return `Five decks in one minute. The next deck can open in ${seconds} seconds.`
+  if (kind === "deck") return `Five files in one minute. The next file can open in ${seconds} seconds.`
   if (kind === "tool")
     return `Three hundred tool calls in five minutes. The next tool call can run in ${seconds} seconds.`
   if (kind === "template") return `Ten new templates in one hour. The next template can start in ${seconds} seconds.`

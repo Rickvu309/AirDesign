@@ -1,5 +1,5 @@
 import { expect, type Page } from "@playwright/test"
-import { homeCopy } from "../../apps/web/src/copy/home-copy.ts"
+import { homeCopy, pageSizeWords, productWords } from "../../apps/web/src/copy/home-copy.ts"
 import { productCopy } from "../../apps/web/src/copy/product-copy.ts"
 import { forward, signInBrowser, test } from "./api-stack"
 
@@ -33,6 +33,61 @@ test("describing a deck on the Aira page makes a deck and sends the words to Air
   await page.locator("[data-editor-ready]").waitFor()
   await expect(log.getByText(words, { exact: true })).toHaveCount(1)
   expect(sent()).toBe(first)
+})
+
+test("the Aira page shows what the words will make, and a person's own choice wins over the words", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await signInBrowser(context, await stack.signIn())
+  await forward(page, stack)
+  stack.aira({ name: "turn.sse" })
+  await page.goto("/aira")
+  const box = page.getByRole("textbox", { name: productCopy.describeDeck })
+  const makes = (name: string) => page.getByRole("button", { name: homeCopy.makes(name), exact: true })
+  const poster = homeCopy.pageOf(pageSizeWords.poster.name)
+  const square = homeCopy.pageOf(pageSizeWords.square.name)
+  await expect(makes(productWords.deck.mark)).toBeVisible()
+  await box.fill("A poster for the spring fair")
+  await makes(poster).click()
+  await page.getByRole("menuitemradio", { name: productWords.deck.mark, exact: true }).click()
+  await box.fill("A flyer for the spring fair")
+  await makes(productWords.deck.mark).click()
+  await page.getByRole("menuitemradio", { name: pageSizeWords.square.name }).click()
+  await expect(makes(square)).toBeVisible()
+  const asked = page.waitForRequest("**/doom/create")
+  await box.press("Enter")
+  expect((await asked).postDataJSON()).toMatchObject({ format: "square" })
+  await page.locator("[data-editor-ready]").waitFor()
+  const log = page.locator("[data-editor-panel]").getByRole("log")
+  await expect(log.getByText("A flyer for the spring fair")).toBeVisible()
+  await expect(log.getByText(homeCopy.chose.page)).toBeVisible()
+})
+
+test("a new page the network dropped is made on Try again, once, in the size asked for, and Home can still drop it", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await signInBrowser(context, await stack.signIn())
+  await forward(page, stack)
+  const asked: unknown[] = []
+  await page.route("**/doom/create", async (route) => {
+    asked.push(route.request().postDataJSON())
+    await (asked.length === 1 ? route.abort() : route.fallback())
+  })
+  await page.goto("/")
+  await page.getByRole("button", { name: homeCopy.newPage, exact: true }).click()
+  await page.getByRole("menuitem", { name: pageSizeWords.story.name }).click()
+  await expect(page.getByRole("heading", { name: homeCopy.deckFullTitle })).toBeVisible()
+  const made = page.waitForResponse("**/doom/create")
+  await page.getByRole("button", { name: productCopy.payTryAgain }).click()
+  expect(await (await made).json()).toMatchObject({ ok: true, rev: 1 })
+  await page.locator("[data-editor-ready]").waitFor()
+  expect(asked).toEqual([asked[0], asked[0]])
+  expect(asked[0]).toMatchObject({ format: "story" })
+  expect(await listed(page)).toBe(1)
 })
 
 function holdCreate(page: Page) {

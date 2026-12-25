@@ -44,7 +44,7 @@ const blank = () =>
 
 async function world(same: boolean) {
   const decks = memoryDecks(blank)
-  const made = await decks.create(undefined, undefined, undefined, "deck")
+  const made = await decks.create({}, "deck")
   if (!made.ok) throw new Error("no deck")
   const { deck } = made
   const layer = [...made.fold.nodes.values()].find((node) => doom.propOf(node, "name") === "Layer")!.id

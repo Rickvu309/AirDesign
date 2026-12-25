@@ -119,7 +119,11 @@ describe("a file's product on the server", () => {
         expect: { code: "product-fixed" },
       })
       const asked = await call("airdesign_execute", { deck, script: `variables({ product: "${next}" })` })
-      expect(asked.ok).toBe(false)
+      expect(asked).toMatchObject({
+        ok: false,
+        refusal: "field",
+        note: "Nothing landed. Operation 1 (variables) at line 1: variables takes no product. Its fields: style, variant, colors, fonts, values, name, nameFollows, language, size.",
+      })
       expect(await answers(deck)).toEqual(everywhere(product))
     }
   })

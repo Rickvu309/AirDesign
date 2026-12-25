@@ -215,7 +215,7 @@ it("refuses a sixth use in one minute the way it refuses an agent, copying no im
     expect((await stack.post(templateRoutes.use.path, { template }, eager)).ok).toBe(true)
   const objects = stack.store.objects.size
   const refused = await stack.post(templateRoutes.use.path, { template }, eager)
-  expect(refused).toEqual({ ok: false, refusal: "rate", note: expect.stringMatching(/^Five decks in one minute\. /) })
+  expect(refused).toEqual({ ok: false, refusal: "rate", note: expect.stringMatching(/^Five files in one minute\. /) })
   expect(await decksOf(eager)).toBe(5)
   expect(await useCount(template)).toBe(5)
   expect(stack.store.objects.size).toBe(objects)

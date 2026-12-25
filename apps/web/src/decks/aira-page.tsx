@@ -4,8 +4,10 @@ import { Daydream, type DaydreamHandle } from "@/daydream/daydream"
 import { AiraHeadline } from "@/decks/aira-headline"
 import { DecksShell } from "@/decks/decks-shell"
 import { DescribeDeck } from "@/decks/describe-deck"
+import type { StartOfRequest } from "@/decks/request-words/start-of-request"
 import { useShellAccount, type ShellAccount } from "@/decks/shell-account"
 import { handFirstRequest, peekFirstRequest } from "@/lib/first-request"
+import { newFilePath } from "@/lib/new-file"
 
 export function AiraStart({
   account,
@@ -15,7 +17,7 @@ export function AiraStart({
 }: {
   account?: ShellAccount
   initial?: string | undefined
-  onDescribe: (text: string) => void
+  onDescribe: (text: string, file: StartOfRequest) => void
   onNavigate?: (path: string) => void
 }) {
   const [begun, setBegun] = useState(initial.trim() !== "")
@@ -39,8 +41,8 @@ export function AiraStart({
             ref={setBox}
             initial={initial}
             onText={setText}
-            onDescribe={(words) => {
-              onDescribe(words)
+            onDescribe={(words, file) => {
+              onDescribe(words, file)
               daydream.current?.leave()
             }}
           />
@@ -60,9 +62,9 @@ export function AiraPage({ navigate }: { navigate: (path: string) => void }) {
       account={account}
       initial={peekFirstRequest() ?? ""}
       onNavigate={navigate}
-      onDescribe={(text) => {
+      onDescribe={(text, file) => {
         handFirstRequest(text)
-        navigate("/s")
+        navigate(newFilePath(file))
       }}
     />
   )

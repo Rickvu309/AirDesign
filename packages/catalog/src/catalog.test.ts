@@ -60,8 +60,8 @@ describe("projectTools", () => {
     expect(tools.find((tool) => tool.name === "airdesign_get_app_state")).toEqual({
       name: "airdesign_get_app_state",
       op: "get_app_state",
-      title: "List decks",
-      description: "List your decks and see the deck and selection in an open tab or chat view.",
+      title: "List files",
+      description: "List decks and pages, and the file and selection in an open tab or chat.",
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
@@ -72,8 +72,8 @@ describe("projectTools", () => {
 
   it("titles each tool with a short verb a host shows a person", () => {
     expect(Object.fromEntries(projectTools(catalog).map((tool) => [tool.name, tool.title]))).toEqual({
-      airdesign_execute: "Edit deck",
-      airdesign_get_app_state: "List decks",
+      airdesign_execute: "Edit file",
+      airdesign_get_app_state: "List files",
       airdesign_get_style: "Read style",
       airdesign_read_skill: "Read guide",
       airdesign_send_feedback: "Send feedback",

@@ -35,7 +35,11 @@ async function start(remote: DoomRemote, raw: string, how: "create" | "open", op
   const answer =
     how === "open"
       ? await remote.open({ deck: id.deck, ...openAsk(kept?.queue ?? []) })
-      : await remote.create({ deck: id.deck, ...(options.source === undefined ? {} : { source: options.source }) })
+      : await remote.create({
+          deck: id.deck,
+          ...(options.source === undefined ? {} : { source: options.source }),
+          ...options.start,
+        })
   if (!answer.ok && answer.refusal === "deck") await storage.drop().catch(() => undefined)
   if (!answer.ok) return answer.refusal === "edit" ? { ok: false, refusal: "payload" } : answer
   const queue = kept?.queue ?? []

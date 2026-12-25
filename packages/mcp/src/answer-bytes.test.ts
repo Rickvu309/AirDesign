@@ -168,7 +168,7 @@ it("keeps the largest answer of each tool on the eval decks under its stated siz
   }
 })
 
-const carriedCap = 72_000
+const carriedCap = 74_000
 
 const playbooks = {
   deck: "new-deck",

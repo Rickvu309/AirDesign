@@ -110,11 +110,11 @@ describe("a new page file", () => {
     expect([...doom.deckTexts(file)]).toEqual([])
   })
 
-  it("starts at the first page format when none is asked for", () => {
+  it("starts Portrait when no format is asked for", () => {
     expect(startEdit({ product: "page" }).writes).toContainEqual({
       node: startIds.deck,
       prop: "size",
-      value: { w: 1414, h: 2000 },
+      value: { w: 1080, h: 1350 },
     })
   })
 })

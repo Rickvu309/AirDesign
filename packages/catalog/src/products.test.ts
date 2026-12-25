@@ -20,7 +20,7 @@ it("lets a caller make a page, and refuses a word that names no product", () => 
 })
 
 it("gives a page its own named sizes", () => {
-  expect(productDefaults.page.formats).toEqual(["a4", "poster", "square", "portrait", "story"])
+  expect(productDefaults.page.formats).toEqual(["portrait", "square", "story", "a4", "poster"])
   expect(productDefaults.deck.formats).toEqual(["wide", "standard"])
 })
 
@@ -29,9 +29,54 @@ it("lets a page leave as a PDF or a PNG, and never presents it", () => {
   expect(productDefaults["deck"].outputs).toEqual(["pdf", "pptx", "png"])
 })
 
-it("offers an agent no product when it makes a deck", () => {
-  expect(Object.keys(readCreateDeck.input.shape)).not.toContain("product")
-  expect(readCreateDeck({ product: "page" })).toMatchObject({ ok: false })
+it("lets an agent make a page in a named size or its own, and a deck in its own size", () => {
+  for (const format of productDefaults.page.formats)
+    expect(readCreateDeck({ product: "page", format })).toMatchObject({ ok: true, product: "page", format })
+  const size = { w: 820, h: 312 }
+  expect(readCreateDeck({ product: "page", size })).toMatchObject({ ok: true, product: "page", size })
+  expect(readCreateDeck({ size })).toMatchObject({ ok: true, size })
+  expect(readCreateDeck({})).toEqual({ ok: true })
+})
+
+const pixels = "{ w, h } in whole pixels."
+const pageForm = "portrait, square, story, a4, poster"
+const templateNote =
+  "A template brings its own product, style and size: send template without product, style, format or size."
+
+it.each([
+  [{ product: "poster" }, { field: "product", fault: "form", form: "deck, page" }],
+  [
+    { format: "portrait" },
+    { field: "format", form: 'wide, standard for a deck. portrait is a page: add product: "page".' },
+  ],
+  [{ format: "letter" }, { field: "format", form: "wide, standard" }],
+  [{ format: 3 }, { field: "format", form: "wide, standard" }],
+  [
+    { product: "deck", format: "a4" },
+    { field: "format", form: "wide, standard" },
+  ],
+  [
+    { product: "page", format: "wide" },
+    { field: "format", form: pageForm },
+  ],
+  [{ size: { w: 1080.5, h: 1080 } }, { field: "size", form: pixels }],
+  [{ size: { w: 0, h: 1080 } }, { field: "size", form: `${pixels} A number from 1 to 100000.` }],
+  [{ size: { w: 1080, h: 100_001 } }, { field: "size", form: `${pixels} A number from 1 to 100000.` }],
+  [{ size: null }, { field: "size", form: `${pixels} An object.` }],
+  [
+    { product: "page", format: "a4", size: { w: 100, h: 100 } },
+    { field: "size", note: "Send format or size, not both." },
+  ],
+  [
+    { template: "tabc123", product: "page" },
+    { field: "product", note: templateNote },
+  ],
+  [
+    { template: "tabc123", size: { w: 100, h: 100 } },
+    { field: "size", note: templateNote },
+  ],
+])("refuses %j and says what to send", (asked, refusal) => {
+  expect(readCreateDeck(asked)).toMatchObject({ ok: false, refusal: "field", ...refusal })
 })
 
 it("reads each listed file's product, and a list from before products", () => {

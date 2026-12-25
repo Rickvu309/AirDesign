@@ -1,4 +1,4 @@
-import { readExecute, readNamedDeck } from "@airdesign/catalog"
+import { productNouns, readExecute, readNamedDeck } from "@airdesign/catalog"
 import { summaryCut } from "./summary-cut.js"
 import * as doom from "@airdesign/doom"
 
@@ -137,6 +137,7 @@ async function createThenRun(
 ): Promise<Answer> {
   const deck = await makeDeck(creation, once, host)
   if (!("fold" in deck)) return deck
+  const made = productNouns[doom.deckProduct(deck.fold)].file.one
   let passed = false
   const ran = await executeOn(deck, input, agent, once, host, pendingFonts, {
     made: () => !passed && (passed = true),
@@ -148,10 +149,13 @@ async function createThenRun(
       fields: {
         ...ran.fields,
         deck: deck.deck,
-        note: `Made deck ${deck.deck}: send its id, without createDeck. ${note}`,
+        note: `Made ${made} ${deck.deck}: send its id, without createDeck. ${note}`,
       },
     }
-  return { ...ran, fields: { ...(await createdFields(creation, deck)), ...ran.fields, note: `Made the deck. ${note}` } }
+  return {
+    ...ran,
+    fields: { ...(await createdFields(creation, deck)), ...ran.fields, note: `Made the ${made}. ${note}` },
+  }
 }
 
 async function createFromScript(

@@ -39,6 +39,7 @@ door:
     use-canvas-view.ts: [useCanvasView]
     use-deck.ts: [EditorClient, OpenOptions, Opening, useDeckSize, useDoomDeck, useDoomView, useSlideLive]
     use-media-flush.ts: [flushPictures, useMediaFlush]
+    use-new-file.ts: [useNewFile]
     use-pictures.ts: [useDoomPictures]
     use-rebuild-notice.ts: [useRebuildNotice]
 max_public_names: 77

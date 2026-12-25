@@ -9,7 +9,7 @@ const typedA = "Pricing note written offline in tab A"
 const typedB = "Owner note written in tab B"
 const retitledB = "Churn fell in all three regions"
 
-async function secondTab(kit, deck) {
+export async function secondTab(kit, deck) {
   const other = await kit.context.browser().newContext({
     baseURL: kit.origin,
     viewport: kit.page.viewportSize(),

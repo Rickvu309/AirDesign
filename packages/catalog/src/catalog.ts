@@ -64,19 +64,19 @@ export const catalog = {
     description: "Undo your run. Set redo=true to bring it back if no one changed it since.",
   },
   execute: {
-    title: "Edit deck",
+    title: "Edit file",
     kind: "command",
     destructive: true,
     openWorld: true,
     read: readExecute,
     description:
-      'Create, read or edit a deck with JavaScript. Edits land as one undo step. Read airdesign_read_skill with name "execute" for operations and examples.',
+      'Create, read or edit a deck or page with JavaScript. Edits land as one undo step. Read airdesign_read_skill with name "execute" for operations.',
   },
   get_app_state: {
-    title: "List decks",
+    title: "List files",
     kind: "query",
     read: readAppState,
-    description: "List your decks and see the deck and selection in an open tab or chat view.",
+    description: "List decks and pages, and the file and selection in an open tab or chat.",
   },
   get_style: {
     title: "Read style",

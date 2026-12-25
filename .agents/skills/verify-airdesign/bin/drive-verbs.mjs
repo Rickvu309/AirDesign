@@ -138,7 +138,8 @@ async function signedIn(ctx, email = proofAccount) {
 async function openEditor(ctx, address) {
   const { page } = ctx
   await page.goto(address, { timeout: ctx.openTimeout })
-  if (address === "/s") await page.waitForURL((url) => /^\/s\/[^/]+/.test(url.pathname), { timeout: ctx.openTimeout })
+  if (address.split("?")[0] === "/s")
+    await page.waitForURL((url) => /^\/s\/[^/]+/.test(url.pathname), { timeout: ctx.openTimeout })
   const deck = /^\/s\/([^/?#]+)/.exec(new URL(page.url()).pathname)?.[1]
   if (deck === undefined) return `at ${new URL(page.url()).pathname}`
   await deckShown(ctx, deck)
@@ -236,6 +237,10 @@ const verbs = {
     await agent(ctx, `createDeck(${fields})`)
     return openEditor(ctx, `/s/${ctx.deck}`)
   },
+  "new-page": async (ctx, step) => {
+    await signedIn(ctx, ctx.email ?? proofAccount)
+    return openEditor(ctx, `/s?product=page&format=${step.format}`)
+  },
   open: async (ctx, step) => {
     if (step.to === "last") {
       const { last } = recall(ctx)
@@ -269,7 +274,9 @@ const verbs = {
     const { at } = await layer(ctx, step.layer)
     const from = await centre(at)
     const slide = await page.locator("[data-slide-box]").boundingBox()
-    const scale = slide.width / 1920
+    const { fold } = await readDoom(ctx.kit, { deck: ctx.deck, cookie: ctx.cookie })
+    const size = Object.values(fold.nodes).find((node) => node.type === "deck")?.size
+    const scale = slide.width / (size?.w ?? 1920)
     await page.mouse.move(from.x, from.y)
     await page.mouse.down()
     await page.mouse.move(from.x + step.dx * scale, from.y + step.dy * scale, { steps: 8 })

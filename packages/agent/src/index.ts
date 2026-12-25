@@ -6,6 +6,7 @@ export { type Answer, refused } from "./answer.js"
 export { guide, guides } from "@airdesign/taste"
 export {
   type DeckHost,
+  type DeckStart,
   type OpenTab,
   type PhotoSource,
   type Shared,
