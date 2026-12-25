@@ -47,7 +47,7 @@ jobs:
         with:
           check-jobs-file: .github/actions/ci-changes/check-jobs.json
   check:
-    name: check (${{ matrix.part }}${{ matrix.also && format(' and {0}', matrix.also) || '' }}${{ matrix.shard && format(' {0}', matrix.shard) || '' }})
+    name: check (${{ matrix.part }}${{ matrix.shard && format(' {0}', matrix.shard) || '' }})
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.check != '[]' }}
     runs-on: ubuntu-24.04
@@ -59,18 +59,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          fetch-depth: ${{ (matrix.part != 'source' && matrix.part != 'scripts') && 1 || 0 }}
+          fetch-depth: ${{ (matrix.part != 'source' && matrix.part != 'scripts' && matrix.part != 'mutation') && 1 || 0 }}
       - id: work
         env:
           PART: ${{ matrix.part }}
-          SHARD: ${{ matrix.shard }}
         run: |
           needed=true
-          if [ "$PART" = design ] && [ "$GITHUB_EVENT_NAME" != pull_request ]; then needed=false; fi
-          mutation=false
-          if [ "$PART" = source ] && [ -z "$SHARD" ] && [ "$GITHUB_EVENT_NAME" = pull_request ]; then mutation=true; fi
+          case "$PART" in design | mutation) [ "$GITHUB_EVENT_NAME" = pull_request ] || needed=false ;; esac
           echo "needed=$needed" >> "$GITHUB_OUTPUT"
-          echo "mutation=$mutation" >> "$GITHUB_OUTPUT"
       - if: steps.work.outputs.needed == 'true'
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
       - if: steps.work.outputs.needed == 'true'
@@ -80,14 +76,14 @@ jobs:
           cache: pnpm
       - if: steps.work.outputs.needed == 'true'
         run: pnpm install --frozen-lockfile
-      - if: steps.work.outputs.needed == 'true' && (matrix.part != 'scripts' || matrix.also == 'pdf') && !(matrix.part == 'source' && matrix.unitTests == '[]')
+      - if: steps.work.outputs.needed == 'true' && matrix.part != 'scripts' && !(matrix.part == 'source' && matrix.unitTests == '[]')
         uses: ./.github/actions/playwright
         with:
-          chromium: ${{ matrix.part != 'source' }}
+          chromium: ${{ matrix.part != 'source' && matrix.part != 'mutation' }}
           font-layout: ${{ matrix.part == 'browser' && (!matrix.browserSpecs || contains(matrix.browserSpecs, 'tests/browser/font-layout.spec.ts')) }}
-      - if: steps.work.outputs.needed == 'true' && (matrix.part == 'source' || matrix.part == 'scripts')
+      - if: steps.work.outputs.needed == 'true' && (matrix.part == 'source' || matrix.part == 'scripts' || matrix.part == 'mutation')
         uses: ./.github/actions/tla
-      - if: steps.work.outputs.needed == 'true' && matrix.part == 'source'
+      - if: steps.work.outputs.needed == 'true' && (matrix.part == 'source' || matrix.part == 'mutation')
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         continue-on-error: true
         id: work-cache
@@ -95,7 +91,7 @@ jobs:
           path: ~/.cache/airdesign/spec-results
           key: spec-results-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('specs/**') }}
           restore-keys: spec-results-${{ runner.os }}-${{ runner.arch }}-
-      - if: steps.work.outputs.needed == 'true' && (matrix.part != 'scripts' || matrix.also == 'pdf') && (!(matrix.part == 'source' && matrix.unitTests == '[]') || steps.work.outputs.mutation == 'true')
+      - if: steps.work.outputs.needed == 'true' && matrix.part != 'scripts' && !(matrix.part == 'source' && matrix.unitTests == '[]')
         uses: ./.github/actions/postgres
       - if: steps.work.outputs.needed == 'true' && matrix.part == 'source' && !matrix.shard
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
@@ -103,7 +99,7 @@ jobs:
         with:
           path: node_modules/.cache/actionlint
           key: actionlint-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tooling/ci/actionlint.mjs') }}
-      - if: matrix.part != 'pdf' && steps.work.outputs.needed == 'true'
+      - if: matrix.part != 'pdf' && matrix.part != 'mutation' && steps.work.outputs.needed == 'true'
         id: part
         run: pnpm check --part=${{ matrix.part }}${{ matrix.shard && format(' --shard={0}', matrix.shard) || '' }}
         env:
@@ -135,24 +131,24 @@ jobs:
         with:
           path: ~/.cache/airdesign/spec-results
           key: spec-results-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('specs/**') }}
-      - if: "!cancelled() && steps.work.outputs.needed == 'true' && (matrix.part == 'pdf' || matrix.also == 'pdf')"
+      - if: "!cancelled() && steps.work.outputs.needed == 'true' && matrix.part == 'pdf'"
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
-      - if: "!cancelled() && steps.work.outputs.needed == 'true' && (matrix.part == 'pdf' || matrix.also == 'pdf')"
+      - if: "!cancelled() && steps.work.outputs.needed == 'true' && matrix.part == 'pdf'"
         id: pdf-build
         run: pnpm build:browser
-      - if: "!cancelled() && steps.work.outputs.needed == 'true' && (matrix.part == 'pdf' || matrix.also == 'pdf')"
+      - if: "!cancelled() && steps.work.outputs.needed == 'true' && matrix.part == 'pdf'"
         id: pdf
         run: pnpm check:pdf
         env:
           AIRDESIGN_WEB_BUILT: "1"
-      - if: "!cancelled() && steps.work.outputs.needed == 'true' && (matrix.part == 'pdf' || matrix.also == 'pdf')"
+      - if: "!cancelled() && steps.work.outputs.needed == 'true' && matrix.part == 'pdf'"
         id: pdf-parity
         run: pnpm check:pdf-parity --slice=${{ github.run_number }}/4
       - if: "!cancelled() && steps.work.outputs.needed == 'true' && matrix.part == 'design'"
         id: findings
         continue-on-error: true
         run: pnpm check --part=findings
-      - if: "!cancelled() && steps.work.outputs.mutation == 'true'"
+      - if: "!cancelled() && steps.work.outputs.needed == 'true' && matrix.part == 'mutation'"
         id: mutation-faults
         continue-on-error: true
         name: Report planted faults on changed code
@@ -168,7 +164,7 @@ jobs:
             echo "mutation failed, exit $code. Its lines above say why."
             exit "$code"
           fi
-      - if: "!cancelled() && steps.work.outputs.mutation == 'true'"
+      - if: "!cancelled() && steps.work.outputs.needed == 'true' && matrix.part == 'mutation'"
         id: mutation-guards
         continue-on-error: true
         name: Report new tests that pass without their change
@@ -233,7 +229,7 @@ jobs:
           echo "$RESULTS" | jq -e --arg event "$EVENT_NAME" '.changes.outputs as $said
             | (try ($said.check | fromjson) catch null) as $ran
             | .changes.result == "success" and ($ran | type) == "array"
-            and all("source", "scripts", "design", "browser", "pdf"; . as $p | $said[$p] == "false" or any($ran[]; .part == $p or .also == $p))
+            and all("source", "scripts", "design", "browser", "pdf"; . as $p | $said[$p] == "false" or any($ran[]; .part == $p))
             and all(to_entries[]; .value.result == "success" or .value.result == "skipped"
               and (.key == "check" and $ran == []
                 or .key == "journeys" and ($said.journeys == "false" or $event == "push")))' > /dev/null

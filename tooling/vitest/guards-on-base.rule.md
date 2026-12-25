@@ -1,6 +1,6 @@
 # A test a change adds or edits must fail without that change
 
-The `check (source)` job without a shard runs `tooling/vitest/guards-on-base.mjs --base HEAD^1` on every pull request, as its step "Report new tests that pass without their change". It puts back the merge base's product code in place, keeps the pull request's tests, storm and models, and runs:
+The `check (mutation)` job runs `tooling/vitest/guards-on-base.mjs --base HEAD^1` on every pull request, as its step "Report new tests that pass without their change". It puts back the merge base's product code in place, keeps the pull request's tests, storm and models, and runs:
 
 - each test file the pull request adds: at least one of its tests must fail there, or the file must fail to load;
 - each test file it edits, judged by the tests whose lines it adds; a test it adds, or an existing test whose added lines change what it expects (an `expect`, `assert`, `same` or matcher), turns the job red when it passes there, while new words in a test's data or a gold line are printed as not judged;

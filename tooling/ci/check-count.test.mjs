@@ -13,16 +13,16 @@ const same = (name, actual, expected) => {
 }
 
 const over = countVerdict([
-  { file: "ci.yml", rows: 19 },
+  { file: "ci.yml", rows: checkLimit - 1 },
   { file: "extra.yml", rows: 2 },
 ])
-same("21 checks are over the limit", over.total, 21)
+same(`${checkLimit + 1} checks are over the limit`, over.total, checkLimit + 1)
 same(
   "the fault names each workflow's rows and says to fold",
   over.fault,
-  `A pull request shows 21 checks (ci.yml 19, extra.yml 2), over the limit of ${checkLimit}. Fold the new work into an existing job as a step of its own name instead of adding a job, shard or workflow.`,
+  `A pull request shows ${checkLimit + 1} checks (ci.yml ${checkLimit - 1}, extra.yml 2), over the limit of ${checkLimit}. Fold the new work into an existing job as a step of its own name instead of adding a job, shard or workflow.`,
 )
-same("20 checks pass", countVerdict([{ file: "ci.yml", rows: 20 }]), { total: 20 })
+same(`${checkLimit} checks pass`, countVerdict([{ file: "ci.yml", rows: checkLimit }]), { total: checkLimit })
 
 const verdict = countVerdict(pullRequestChecks(root))
 if (verdict.fault !== undefined) {

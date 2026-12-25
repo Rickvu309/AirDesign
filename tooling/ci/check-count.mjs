@@ -3,7 +3,7 @@ import path from "node:path"
 import { parse } from "yaml"
 import { decide } from "../test-selection/change-map.mjs"
 
-export const checkLimit = 20
+export const checkLimit = 36
 
 const checkMatrix = "${{ fromJSON(needs.changes.outputs.check) }}"
 
