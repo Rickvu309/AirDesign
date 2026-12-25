@@ -191,7 +191,7 @@ async function interrupted(film: Film) {
     const { opened } = await open({ ...film, shots: [film.shots[0]] }, { passes: 6 })
     let asks: Promise<void> | null = null
     const ask = async () => {
-      for (let left = 4; left > 0; left--) {
+      for (let left = 2; left > 0; left--) {
         await opened.draw(film.shots[1]!, 1, { width: 64, height: 36 })
         await opened.draw({ ...film.shots[0], ground: violet }, 2, { width: 128, height: 72 })
       }

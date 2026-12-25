@@ -209,6 +209,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
       pieces: left.filter(({ key }, at) => left.findIndex((each) => each.key === key) === at),
       quality: wanted,
       spare: [...pieces, ...(exporting ?? [])].map(({ key }) => key),
+      now: extra !== null,
     })
   }
 

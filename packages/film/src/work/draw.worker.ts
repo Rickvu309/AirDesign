@@ -40,6 +40,8 @@ const set = openSet((material) => casts.of(material))
 const opened = later<undefined>()
 
 let live: LiveAsk | null = null
+type Rough = { readonly ask: LiveAsk; readonly seen: number }
+let rough: Rough | null = null
 const stills: StillAsk[] = []
 const looks: LookAsk[] = []
 let jobs: Piece[] = []
@@ -47,11 +49,14 @@ let wanted = new Set<string>()
 let spare: ReadonlySet<string> = new Set()
 type Work = { readonly scene: Scene; readonly quality: Quality }
 let film: { quality: Quality; yuv: ReturnType<typeof yuvOf>; check: ReturnType<typeof cleanCheck> } | null = null
+let awaited = false
 let working = false
 let running = ""
 const pace = new Map<number, number>()
 
-const hurried = () => live !== null || stills.length > 0 || looks.length > 0
+const exportWaits = () => awaited && (jobs.length > 0 || wanted.has(running))
+const unpolished = () => rough !== null && !exportWaits()
+const hurried = () => live !== null || stills.length > 0 || looks.length > 0 || unpolished()
 
 async function stageOf(scene: Scene, shot: Shot, size: Size, whole = false) {
   await opened.promise
@@ -69,40 +74,55 @@ const scaled = ({ width, height }: Size, by: number): Size => ({
 const scaleFor = (budget: number) =>
   scales.find((scale) => (pace.get(scale) ?? 0) * leastPasses <= budget) ?? scales.at(-1)!
 
-async function drawLive(
-  { scene, shot, frame, shown, size, budget, rests }: LiveAsk,
-  time: Pick<Performance, "now"> = performance,
-) {
-  const scale = scaleFor(budget)
-  const stage = await stageOf(scene, shot, size)
-  const began = time.now()
-  show.start("live", stage, frame, scaled(size, scale))
-  const passes = Math.min(8, Math.max(leastPasses, Math.floor(budget / (pace.get(scale) ?? budget))))
-  show.more(passes)
-  const tell = () => {
-    show.end(null)
-    const image = canvas.transferToImageBitmap()
-    say({ kind: "live", shown, image }, [image])
-  }
-  tell()
-  await pause.untilDrawn()
-  const each = (time.now() - began) / passes
-  pace.set(scale, (pace.get(scale) ?? each) * 0.6 + each * 0.4)
-  if (!rests) return
-  if (scale < 1) show.start("live", stage, frame, size)
+function tellLive(shown: number) {
+  show.end(null)
+  const image = canvas.transferToImageBitmap()
+  say({ kind: "live", shown, image }, [image])
+}
+
+async function sharpen(ask: LiveAsk, seen = 0) {
+  const { scene, shot, shown, size } = ask
   for (const enough of sharpening) {
     while (show.passesDone() < enough) {
       show.more(leastPasses)
       await pause.untilDrawn()
       if (live !== null) return
+      const done = show.passesDone()
+      if (done >= sharpening[0]! && done < sharpening.at(-1)! && exportWaits()) {
+        rough = { ask, seen: Math.max(done, seen) }
+        if (done > seen) tellLive(shown)
+        return
+      }
       if (!hurried()) continue
       await show.aside(async () => {
         await errands()
         return stageOf(scene, shot, size)
       })
     }
-    tell()
+    if (show.passesDone() > seen) tellLive(shown)
   }
+}
+
+async function polish({ ask, seen }: Rough) {
+  show.start("live", await stageOf(ask.scene, ask.shot, ask.size), ask.frame, ask.size)
+  await sharpen(ask, seen)
+}
+
+async function drawLive(ask: LiveAsk, time: Pick<Performance, "now"> = performance) {
+  const { scene, shot, frame, shown, size, budget, rests } = ask
+  const scale = scaleFor(budget)
+  const stage = await stageOf(scene, shot, size)
+  const began = time.now()
+  show.start("live", stage, frame, scaled(size, scale))
+  const passes = Math.min(8, Math.max(leastPasses, Math.floor(budget / (pace.get(scale) ?? budget))))
+  show.more(passes)
+  tellLive(shown)
+  await pause.untilDrawn()
+  const each = (time.now() - began) / passes
+  pace.set(scale, (pace.get(scale) ?? each) * 0.6 + each * 0.4)
+  if (!rests) return
+  if (scale < 1) show.start("live", stage, frame, size)
+  await sharpen(ask)
 }
 
 async function drawStill({ scene, id, shot, frame, size, passes }: StillAsk) {
@@ -141,6 +161,10 @@ async function hurry() {
     live = null
     if (now !== null) await attempt(null, async () => drawLive(now))
     await errands()
+    const left = rough
+    if (left === null || live !== null || exportWaits()) continue
+    rough = null
+    await attempt(null, async () => polish(left))
   }
 }
 
@@ -255,9 +279,11 @@ self.addEventListener("message", ({ data }: MessageEvent<ToDrawer>) => {
       jobs = data.pieces.filter(({ key }) => key !== running)
       spare = new Set(data.spare)
       task = { scene: data.scene, quality: data.quality }
+      awaited = data.now
       break
     case "live":
       live = data.ask
+      rough = null
       break
     case "still":
       stills.push(data.ask)

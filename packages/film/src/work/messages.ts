@@ -41,6 +41,7 @@ export type ToDrawer =
       readonly pieces: readonly Piece[]
       readonly quality: Quality
       readonly spare: readonly string[]
+      readonly now: boolean
     }
   | { readonly kind: "live"; readonly ask: LiveAsk }
   | { readonly kind: "still"; readonly ask: StillAsk }
