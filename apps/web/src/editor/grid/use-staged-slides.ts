@@ -24,14 +24,30 @@ export function useStagedSlides(near: readonly GridCard[], current: number): Rea
   })
   useEffect(() => {
     if (held.all) return
+    let frame = 0
     let turn: ReturnType<typeof setTimeout> | undefined
-    const frame = requestAnimationFrame(() => {
-      turn = setTimeout(drawNext)
-    })
-    return () => {
+    const rest = () => {
       cancelAnimationFrame(frame)
       clearTimeout(turn)
     }
-  }, [held, drawNext])
+    const draw = () => {
+      drawNext()
+      queue()
+    }
+    const later = () => {
+      turn = setTimeout(draw)
+    }
+    const queue = () => {
+      rest()
+      if (document.hidden) later()
+      else frame = requestAnimationFrame(later)
+    }
+    queue()
+    document.addEventListener("visibilitychange", queue)
+    return () => {
+      rest()
+      document.removeEventListener("visibilitychange", queue)
+    }
+  }, [held.all, drawNext])
   return drawn.slides
 }

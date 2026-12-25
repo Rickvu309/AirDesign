@@ -25,6 +25,7 @@ vi.mock("@airdesign/doom", async (original) => {
 
 let root: Root | null = null
 const frames: FrameRequestCallback[] = []
+let hidden = false
 
 beforeAll(async () => {
   const jsdomName = "jsdom"
@@ -34,6 +35,7 @@ beforeAll(async () => {
   const window = new jsdom.JSDOM("<!doctype html><html><body></body></html>", { url: "http://localhost/" }).window
   vi.stubGlobal("window", window)
   vi.stubGlobal("document", window.document)
+  Object.defineProperty(window.document, "hidden", { get: () => hidden })
   vi.stubGlobal("HTMLElement", window.HTMLElement)
   vi.stubGlobal("Element", window.Element)
   vi.stubGlobal("requestAnimationFrame", (frame: FrameRequestCallback) => {
@@ -45,6 +47,7 @@ beforeAll(async () => {
 })
 
 afterEach(async () => {
+  hidden = false
   await act(async () => {
     root?.unmount()
   })
@@ -139,7 +142,7 @@ const grounds = () => numbersOf((thumb) => thumb.querySelector("[data-fonts-pend
 
 async function nextTurn() {
   await act(async () => {
-    for (const frame of frames.splice(0)) frame(0)
+    if (!hidden) for (const frame of frames.splice(0)) frame(0)
     await new Promise((done) => setTimeout(done))
   })
 }
@@ -197,6 +200,89 @@ it("draws nothing more after Grid view closes midway", async () => {
   expect(frames).toEqual([])
   expect(solves.count).toBe(0)
 })
+
+it("keeps drawing the waiting slides while drawn ones leave the view", async () => {
+  const { view } = deck(twelve)
+  await show(view)
+  await nextTurn()
+  for (const frame of frames.splice(0)) frame(0)
+  await show(view, { painted: new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) })
+  await act(async () => new Promise((done) => setTimeout(done)))
+  expect(drawn()).toEqual([2, 3, 4, 5, 6, 7, 8])
+})
+
+it("draws every slide in a tab hidden midway, where no frame comes", async () => {
+  const { view } = deck(twelve)
+  await show(view)
+  await nextTurn()
+  expect(drawn()).toEqual([1, 2, 3, 4])
+  hidden = true
+  await act(async () => document.dispatchEvent(new window.Event("visibilitychange")))
+  for (let turn = 0; turn < 3; turn += 1) await nextTurn()
+  expect(drawn()).toHaveLength(12)
+})
+
+it("fills every slide in view, four a turn, through any deletes, returns, reorders, camera moves and hidden tabs", async () => {
+  const at = fc.nat(15)
+  const step = fc.oneof(
+    fc.record({ kind: fc.constant("turn" as const) }),
+    fc.record({ kind: fc.constant("tab" as const) }),
+    fc.record({ kind: fc.constant("look" as const), from: at, to: at }),
+    fc.record({ kind: fc.constant("delete" as const), slides: fc.uniqueArray(at, { maxLength: 8 }) }),
+    fc.record({
+      kind: fc.constant("place" as const),
+      slides: fc.uniqueArray(at, { maxLength: 8 }),
+      first: fc.boolean(),
+    }),
+  )
+  await fc.assert(
+    fc.asyncProperty(fc.array(step, { maxLength: 12 }), async (steps) => {
+      let { view } = deck(Array.from({ length: 16 }, (_, name) => `slide-${String(name)}`))
+      const slides = doom.slidesOf(view).map((slide) => slide.id)
+      const group = doom.parentOf(view.nodes.get(slides[0]!))!.id
+      let painted: ReadonlySet<number> = new Set(slides.keys())
+      const drawnSlides = () => new Set(drawn().map((number) => doom.slidesOf(view)[number - 1]!.id))
+      const seen = () => numbersOf((thumb) => thumb.childElementCount > 0)
+      const near = () => [...doom.slidesOf(view).keys()].filter((index) => painted.has(index)).map((index) => index + 1)
+      await show(view, { painted })
+      for (const next of steps) {
+        const before = drawnSlides()
+        const unseen = hidden
+        if (next.kind === "turn") await nextTurn()
+        if (next.kind === "tab") {
+          hidden = !hidden
+          await act(async () => document.dispatchEvent(new window.Event("visibilitychange")))
+        }
+        if (next.kind === "look")
+          painted = new Set([...slides.keys()].filter((index) => index >= next.from && index <= next.to))
+        if (next.kind === "delete")
+          view = landed(
+            view,
+            next.slides.map((slide) => ({ node: slides[slide]!, prop: "parent", value: null })),
+          )
+        if (next.kind === "place")
+          for (const slide of next.slides) {
+            const shown = doom.slidesOf(view).filter((each) => each.id !== slides[slide])
+            const key = next.first
+              ? doom.orderKeyBetween(null, doom.parentOf(shown[0])?.at ?? null)
+              : doom.orderKeyBetween(doom.parentOf(shown.at(-1))?.at ?? null, null)
+            view = landed(view, [{ node: slides[slide]!, prop: "parent", value: { id: group, at: key } }])
+          }
+        await show(view, { painted })
+        expect(seen()).toEqual(near())
+        const fresh = [...drawnSlides()].filter((slide) => !before.has(slide)).length
+        expect(fresh).toBeLessThanOrEqual(unseen || hidden ? slides.length : 4)
+      }
+      for (let turn = 0; turn < 5; turn += 1) await nextTurn()
+      expect(drawn()).toEqual(near())
+      expect(frames).toEqual([])
+      hidden = false
+      await act(async () => root?.unmount())
+      root = null
+    }),
+    { numRuns: 40 },
+  )
+}, 60_000)
 
 it("solves each painted slide once, and an edit re-solves only the slide it touched", async () => {
   const { view, ids } = deck()
