@@ -1,0 +1,22 @@
+layer: feature
+dependencies:
+  - packages/doom#runtime
+  - packages/doom#testing
+  - packages/film
+  - apps/web/src/components
+  - apps/web/src/copy
+  - apps/web/src/editing
+  - apps/web/src/editor/deck-session
+  - apps/web/src/editor/grid
+  - apps/web/src/editor/shell
+  - apps/web/src/editor/slide-list
+  - apps/web/src/editor/viewer
+  - apps/web/src/lib
+  - apps/web/src/samples
+enforce_folder_privacy: true
+public: [index.ts]
+door:
+  index.ts:
+    film-screen.tsx: [FilmScreen]
+max_public_names: 2
+max_lines: 1110

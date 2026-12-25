@@ -18,6 +18,7 @@ door:
     grid-selection.ts: [GridPick, pickAll, pickRange, pickToggle, pickedSlides, prunedPick, toggledCurrent]
     screen-fit.ts: [useCompactEditor, useFingerPointer]
     skipped-slide.tsx: [SkippedSlide]
+    save-status.tsx: [LiveSaveStatus]
     slide-keys.ts: [SlideKey]
     slide-list-pick.ts: [PickAt, SetStep, setStepOf, turnedPick]
     slide-menu.tsx: [SlideMenu, SlideMenuAnchor, SlideMenuSet, slideChangeAllowed]

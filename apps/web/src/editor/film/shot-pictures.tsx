@@ -1,0 +1,46 @@
+import type { Film, OpenFilm, Shot } from "@airdesign/film"
+import { useEffect, useRef } from "react"
+import { framesIn } from "./film-time"
+
+const mostPictures = 6
+const ratios: Readonly<Record<Film["shape"], number>> = { "16:9": 16 / 9, "1:1": 1, "9:16": 9 / 16 }
+
+type Wanted = {
+  readonly player: OpenFilm | null
+  readonly film: Film
+  readonly shot: Shot
+  readonly width: number
+  readonly height: number
+}
+
+function Picture({ player, film, shot, width, height, at }: Wanted & { readonly at: number }) {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const scale = Math.min(2, window.devicePixelRatio)
+  const across = Math.round(width * scale)
+  const down = Math.round(height * scale)
+  const { bpm, fps, material } = film
+  useEffect(() => {
+    if (player === null) return
+    let left = false
+    void player.draw(shot, framesIn({ bpm, fps }, shot.beats * at), { width: across, height: down }).then((image) => {
+      if (!left && image !== null) canvas.current?.getContext("2d")?.drawImage(image, 0, 0)
+      image?.close()
+    })
+    return () => {
+      left = true
+    }
+  }, [player, shot, bpm, fps, material, at, across, down])
+  return <canvas ref={canvas} width={across} height={down} className="shrink-0" style={{ width, height }} />
+}
+
+export function ShotPictures({ width, height, ...wanted }: Wanted) {
+  const across = Math.round(height * ratios[wanted.film.shape])
+  const count = Math.min(mostPictures, Math.max(1, Math.ceil(width / across)))
+  return (
+    <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 flex">
+      {Array.from({ length: count }, (_, index) => (
+        <Picture key={index} {...wanted} width={across} height={height} at={(index + 0.5) / count} />
+      ))}
+    </span>
+  )
+}

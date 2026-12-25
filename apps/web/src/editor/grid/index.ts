@@ -1,4 +1,5 @@
 export { EditorGrid, type GridCommands, type GridShownZoom, type GridStart } from "./editor-grid"
+export { editorOwnsKey } from "./editor-key-ownership"
 export { carryOver } from "./grid-carry"
 export { gridBands, gridRanges } from "./grid-drop"
 export { GridSheet } from "./grid-sheet"

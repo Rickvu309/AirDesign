@@ -61,12 +61,14 @@ export function clockOf(time: Pick<Performance, "now"> = performance) {
     },
     async start(seconds: number, end: number): Promise<boolean> {
       const mine = ++turn
+      if (!on) from = seconds
+      until = end
       await wake()
       if (mine !== turn) return false
+      const already = on
       heard = context.state === "running"
-      until = end
       on = true
-      begin(seconds)
+      begin(already ? seconds : from)
       return true
     },
     stop() {
@@ -75,7 +77,8 @@ export function clockOf(time: Pick<Performance, "now"> = performance) {
       on = false
       quiet()
     },
-    seek(seconds: number) {
+    seek(seconds: number, end = until) {
+      until = end
       if (on) begin(seconds)
       else from = seconds
     },

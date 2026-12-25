@@ -27,6 +27,7 @@ FaceNeeds
 FadeStep
 FilmFault
 FilmFile
+FilmShot
 FontFace
 FontWidths
 Geometry
@@ -192,6 +193,7 @@ filmFaults
 filmFileLimits
 filmMedia
 filmMediaIn
+filmWriteKey
 firstPiece
 fitShift
 fitsDeckValues
@@ -250,6 +252,7 @@ lookFieldsOf
 lookNames
 lookWrite
 lostBy
+materialsOf
 mayLeaveDeck
 measureWith
 measureWithLayout
@@ -350,6 +353,7 @@ shapeGeometry
 shapeNames
 shapeProblems
 sharedFilm
+shotBlock
 shotOf
 shownRaster
 shownShots

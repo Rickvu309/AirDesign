@@ -1,0 +1,131 @@
+import * as doom from "@airdesign/doom"
+import type { Film, OpenFilm } from "@airdesign/film"
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import { readViews } from "@/editing/use-asset-urls"
+import { watchedValue } from "../shell/index"
+import { type FilmPlace, frameAt, lengthOf, placeAt } from "./film-time"
+
+type FilmTrouble = "browser" | "closed" | "drawing"
+
+const canPlay = () => typeof VideoEncoder !== "undefined" && typeof OffscreenCanvas !== "undefined"
+
+const pictureOf =
+  (deck: string) =>
+  async (asset: string): Promise<Blob> => {
+    const bytes = (await readViews(deck, [asset])).get(asset)
+    if (bytes === undefined) throw new Error("a picture did not load")
+    return new Blob([new Uint8Array(bytes)], { type: doom.mediaTypeOf(bytes) ?? "" })
+  }
+
+export function useFilmPlayer(deck: string, film: Film | null) {
+  const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null)
+  const [player, setPlayer] = useState<OpenFilm | null>(null)
+  const [trouble, setTrouble] = useState<FilmTrouble | null>(null)
+  const [tries, setTries] = useState(0)
+  const [frame] = useState(() => watchedValue(0))
+  const [playing] = useState(() => watchedValue(false))
+  const latest = useRef(film)
+  const held = useRef<{ readonly frame: number; readonly place: FilmPlace } | null>(null)
+  useLayoutEffect(() => {
+    const was = latest.current
+    latest.current = film
+    if (film === null || player === null) return
+    if (was?.material !== film.material) setTrouble(null)
+    if (was === null || was === film) {
+      player.set(film)
+      return
+    }
+    const at = frame.get()
+    const place = held.current?.frame === at ? held.current.place : placeAt(was, at)
+    const to = frameAt(film, place) ?? Math.min(at, lengthOf(film) - 1)
+    held.current = { frame: to, place }
+    if (to === at) {
+      player.set(film)
+      return
+    }
+    frame.set(to)
+    player.set(film, to)
+  }, [film, player, frame])
+  const holds = film !== null
+  useEffect(() => {
+    const first = latest.current
+    if (canvas === null || first === null) return
+    if (!canPlay()) {
+      setTrouble("browser")
+      return
+    }
+    let left = false
+    let ready = false
+    const opening = import("@airdesign/film").then(({ openFilm }) =>
+      openFilm({
+        film: first,
+        media: pictureOf(deck),
+        canvas,
+        on: (news) => {
+          if (left) return
+          if (news.kind === "frame" && ready) frame.set(news.frame)
+          if (news.kind === "stopped") playing.set(false)
+          if (news.kind === "failed") setTrouble("drawing")
+        },
+      }),
+    )
+    opening.then(
+      (opened) => {
+        if (left) return
+        ready = true
+        opened.seek(frame.get())
+        setPlayer(opened)
+      },
+      () => {
+        if (!left) setTrouble("closed")
+      },
+    )
+    return () => {
+      left = true
+      playing.set(false)
+      setPlayer(null)
+      opening.then(
+        (opened) => opened.close(),
+        () => undefined,
+      )
+    }
+  }, [canvas, deck, holds, tries, frame, playing])
+  const turns = useMemo(() => {
+    let presses = 0
+    const pause = () => {
+      presses++
+      player?.pause()
+      playing.set(false)
+    }
+    const play = async (opened: OpenFilm) => {
+      const press = ++presses
+      playing.set(true)
+      const started = await opened.play().catch(() => false)
+      if (!started && press === presses) playing.set(false)
+    }
+    return {
+      scrub: (to: number) => {
+        pause()
+        player?.seek(to)
+      },
+      toggle: () => {
+        if (playing.get()) pause()
+        else if (player !== null) void play(player)
+      },
+    }
+  }, [player, playing])
+  return {
+    ...turns,
+    player,
+    trouble,
+    frame,
+    playing,
+    setCanvas,
+    retry: () => {
+      setTrouble(null)
+      setTries((was) => was + 1)
+    },
+  }
+}
+
+export type FilmPlayer = ReturnType<typeof useFilmPlayer>
