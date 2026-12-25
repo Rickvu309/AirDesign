@@ -14,6 +14,7 @@ import {
   type TabSelection,
 } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
+import { answerLimits } from "./answer-limit.js"
 import { staleBuild } from "./stale-build.js"
 
 export type DoomRemote = {
@@ -55,32 +56,56 @@ export class FailedAnswer extends TypeError {
   }
 }
 
-export async function post(path: string, body: unknown, signal?: AbortSignal): Promise<unknown> {
+const heardAlong = ({ body, headers }: Response, heard: () => void) =>
+  new Response(
+    body?.pipeThrough(
+      new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({
+        transform(piece, along) {
+          heard()
+          along.enqueue(piece)
+        },
+      }),
+    ),
+    { headers },
+  )
+
+export const post = (path: string, body: unknown, signal?: AbortSignal) => send(path, JSON.stringify(body), signal)
+
+async function send(path: string, body: string, signal?: AbortSignal, heard?: () => void): Promise<unknown> {
   const response = await fetch(path, {
     method: "POST",
     credentials: "same-origin",
     headers: { "content-type": "application/json", ...formatHeaders },
-    body: JSON.stringify(body),
+    body,
     ...(signal === undefined ? {} : { signal }),
   })
   staleBuild.heard(response.headers.get(reloadHeader))
   if (response.status === 401) return { ok: false, refusal: "session" }
   if (response.status >= 500)
     throw new FailedAnswer(`AirDesign did not answer: ${String(response.status)}`, response.status)
-  const answer: unknown = await response.json().catch(() => undefined)
+  heard?.()
+  const answer: unknown = await (heard === undefined ? response : heardAlong(response, heard))
+    .json()
+    .catch(() => undefined)
   if (answer !== undefined) return answer
   throw new FailedAnswer(`AirDesign's answer was unreadable: ${String(response.status)}`, response.status)
 }
 
 export function httpDoomRemote(): DoomRemote {
+  const limited = answerLimits()
+  const ask = (path: string, body: unknown, wait: "quick" | "patient", signal?: AbortSignal) => {
+    const text = JSON.stringify(body)
+    return limited({ path, bytes: doom.bytesOf(text), wait }, signal, (until, heard) => send(path, text, until, heard))
+  }
   return {
-    create: async (body) => doomRoutes.create.result(await post(doomRoutes.create.path, body)),
-    open: async (body) => doomRoutes.open.result(await post(doomRoutes.open.path, body)),
-    edit: async (body) => doomRoutes.edit.result(await post(doomRoutes.edit.path, body)),
-    since: async (body, signal) => doomRoutes.since.result(await post(doomRoutes.since.path, body, signal)),
-    screenshots: async (body) => doomRoutes.screenshots.result(await post(doomRoutes.screenshots.path, body)),
-    run: async (body) => doomRoutes.run.result(await post(doomRoutes.run.path, body)),
-    runs: async (body) => doomRoutes.runs.result(await post(doomRoutes.runs.path, body)),
+    create: async (body) => doomRoutes.create.result(await ask(doomRoutes.create.path, body, "patient")),
+    open: async (body) => doomRoutes.open.result(await ask(doomRoutes.open.path, body, "patient")),
+    edit: async (body) => doomRoutes.edit.result(await ask(doomRoutes.edit.path, body, "quick")),
+    since: async (body, signal) =>
+      doomRoutes.since.result(await ask(doomRoutes.since.path, body, body.wait === true ? "patient" : "quick", signal)),
+    screenshots: async (body) => doomRoutes.screenshots.result(await ask(doomRoutes.screenshots.path, body, "patient")),
+    run: async (body) => doomRoutes.run.result(await ask(doomRoutes.run.path, body, "patient")),
+    runs: async (body) => doomRoutes.runs.result(await ask(doomRoutes.runs.path, body, "patient")),
   }
 }
 

@@ -11,6 +11,7 @@ import { startIds } from "./doom/doom-start.js"
 
 const mails: Mail[] = []
 let base = ""
+let brief = ""
 let admin = new Client()
 let owner = { email: "", cookie: "" }
 let decks = openPool("postgres://deck@127.0.0.1/api")
@@ -26,21 +27,25 @@ beforeAll(async () => {
   const listen = new DeckListen(info.listen)
   admin = new Client({ connectionString: info.admin })
   await admin.connect()
-  const served = await serve({
+  const options = {
     session,
     deck: counted.db,
     listen,
     publicOrigin: "https://app.example",
     siteOrigin: "https://site.example",
-    send: async (mail) => {
+    send: async (mail: Mail) => {
       mails.push(mail)
     },
-  })
+  }
+  const served = await serve(options)
+  const servedBriefly = await serve({ ...options, editorHold: 200 })
   base = served.base
+  brief = servedBriefly.base
   const email = `since${randomBytes(4).toString("hex")}@example.com`
   owner = { email, cookie: await signInByCode(base, mails, email) }
   close = async () => {
     await served.close()
+    await servedBriefly.close()
     await listen.close()
     await Promise.all([session.end(), decks.end(), admin.end()])
   }
@@ -142,5 +147,11 @@ describe("catching up from a revision under load", () => {
     const woken = await Promise.all(waiting)
     expect(woken.map((answer) => answer.edits.length)).toEqual(names.map(() => 1))
     expect(reads()).toBe(2 * held)
+  })
+
+  it("answers a held catch-up with nothing new after a while, so a tab learns that its connection still lives", async () => {
+    const deck = await made()
+    const read = await ask(brief, "POST", doomRoutes.since.path, { deck, rev: 1, wait: true }, owner.cookie)
+    expect(read.json).toMatchObject({ ok: true, rev: 1, edits: [] })
   })
 })

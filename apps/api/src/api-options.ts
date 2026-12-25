@@ -51,6 +51,7 @@ export type ApiOptions = {
   readonly accountLimits?: AccountLimits
   readonly screenshotWait?: number
   readonly viewHold?: number
+  readonly editorHold?: number
   readonly aira?: AiraSettings
   readonly closing?: Closing
   readonly leaving?: Leaving

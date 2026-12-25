@@ -1,0 +1,7 @@
+# Every deck request ends: a tab gives up one that goes unanswered, and never one whose bytes still move at 128 kbit/s
+
+`answerLimits` in `answer-limit.ts` times each request `httpDoomRemote` sends. An edit and a read the tab repeats by itself wait 12 s, plus the time their bytes take at 128 kbit/s. Each one given up doubles the next wait on that route, up to four times, until one is answered, so a slower link still gets through. A held read waits 60 s. So does a request the person would have to ask for again (open, create, undo a run): on a 1.4 Mbit/s link a deck's answer waits 12 s behind the page's own fonts and pictures. Each piece of an answer that arrives starts the wait again. 12 s is past the 10 s Chrome takes to find a dead HTTP/2 connection by its own ping, so a request sent on a dead connection moves to a new one by itself. The server ends a held read that finds nothing at 50 s (`editorHold` in `apps/api/src/doom/doom-route.ts`), so a live connection never reaches the 60 s, and a proxy that cuts a held request at 100 s or later never sees one.
+
+A request given up is a `TypeError` with no status: the tab says it cannot reach AirDesign, keeps the edit, and sends it again. The server knows each edit by its `once`, so one it already took lands once.
+
+`answer-limit.test.ts` holds the waits, a 950,000-byte edit at 0.4 Mbit/s sent in one try, and an edit whose answer was lost stored once. `tests/follow-retry-replay.test.ts` drives a connection that dies with no word at every step of a save.

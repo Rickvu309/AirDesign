@@ -98,3 +98,48 @@ it("keeps waiting out the pause when the browser says it is back but AirDesign s
   stop.abort()
   expect(await following).toBe("stopped")
 })
+
+it("asks at once when a person comes back to a tab whose held read is old, and leaves a fresh one alone", async () => {
+  vi.stubGlobal("addEventListener", network.addEventListener.bind(network))
+  vi.stubGlobal("removeEventListener", network.removeEventListener.bind(network))
+  const page = { visibilityState: "hidden" }
+  vi.stubGlobal("document", page)
+  const shared = memoryDoomRemote(start)
+  const line = { dead: false }
+  const asked: (boolean | undefined)[] = []
+  const remote: DoomRemote = {
+    ...shared,
+    since: (body, signal) => {
+      asked.push(body.wait)
+      const silent = line.dead && body.wait === true
+      if (!silent) return shared.since(body, signal)
+      return new Promise((_, reject) => signal?.addEventListener("abort", () => reject(signal.reason)))
+    },
+  }
+  let clock = 1_000_000
+  const options = { client: "tab", storage: memoryStorage(), now: () => clock }
+  line.dead = true
+  const made = await createDoomDeck(remote, "online", options)
+  if (!made.ok) throw new Error(JSON.stringify(made))
+  const stop = new AbortController()
+  const following = made.deck.follow(stop.signal)
+  await vi.waitFor(() => expect(asked).toEqual([false, true]))
+  const other = { once: "theirs", author: { kind: "person", id: "other" } } as const
+  await shared.edit({ deck: "online", edit: { ...other, writes: [{ node: card, prop: "name", value: "Theirs" }] } })
+
+  const seen = async (state: string) => {
+    page.visibilityState = state
+    network.dispatchEvent(new Event("visibilitychange"))
+    await new Promise((resolve) => setTimeout(resolve, 0))
+  }
+  clock += 5_000
+  await seen("visible")
+  clock += 3_600_000
+  await seen("hidden")
+  expect(asked).toEqual([false, true])
+  await seen("visible")
+  await vi.waitFor(() => expect(asked).toEqual([false, true, false, true]))
+  expect(doom.propOf(made.deck.view().nodes.get(card), "name")).toBe("Theirs")
+  stop.abort()
+  expect(await following).toBe("stopped")
+})
