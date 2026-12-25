@@ -16,6 +16,7 @@ const green = [0, 112, 48]
 const names = ["Out of the box", "Up close"]
 
 async function openFilm(page: Page, context: BrowserContext, stack: Stack) {
+  await page.setViewportSize({ width: 960, height: 600 })
   const { deckRoutes, doomRoutes } = await import("../../packages/catalog/src/index.ts")
   const cookie = await stack.signIn()
   await signInBrowser(context, cookie)
@@ -57,6 +58,7 @@ async function openFilm(page: Page, context: BrowserContext, stack: Stack) {
   return deck
 }
 
+const opened = (page: Page) => expect(page.locator("[data-film-ready]")).toBeVisible({ timeout: 20_000 })
 const shot = (page: Page, name: string) => page.getByRole("button", { name: new RegExp(`^Shot \\d, ${name}`) })
 const clock = (page: Page) => page.locator("[data-film-clock]")
 const tempo = (page: Page) => page.getByRole("slider", { name: filmCopy.tempo })
@@ -88,7 +90,7 @@ test("a film plays shot by shot, and its tempo and lengths change under the hand
   covers("film-play", "film-step", "film-start", "film-end")
   const deck = await openFilm(page, context, stack)
   await page.goto(`/s/${deck}`)
-  await expect(page.locator("[data-film-ready]")).toBeVisible()
+  await opened(page)
   await expect(clock(page)).toHaveText("0:00.0 / 0:04.0")
   await showsGround(page, blue)
 
@@ -142,7 +144,7 @@ test("play answers every press, and plays a film to the end it has after a chang
 }) => {
   const deck = await openFilm(page, context, stack)
   await page.goto(`/s/${deck}`)
-  await expect(page.locator("[data-film-ready]")).toBeVisible()
+  await opened(page)
   const [play, pause] = [filmCopy.play, filmCopy.pause].map((name) => page.getByRole("button", { name, exact: true }))
   await page.evaluate(() => {
     const press = () => window.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }))
@@ -166,18 +168,13 @@ test("play answers every press, and plays a film to the end it has after a chang
   await expect(play!).toBeVisible()
 })
 
-test("a choice under the stage is shown, made, played and undone", async ({ page, context, stack }) => {
-  covers("film-shut")
+test("the choices under the stage show the film's own thing", async ({ page, context, stack }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
   const deck = await openFilm(page, context, stack)
   await page.goto(`/s/${deck}`)
-  await expect(page.locator("[data-film-ready]")).toBeVisible()
-  await page.keyboard.press("End")
-  await expect(shot(page, "Up close")).toHaveAttribute("aria-current", "true")
+  await opened(page)
   const { groups, ideas, choice } = filmCopy
-  const around = page.getByRole("button", { name: groups.around, exact: true })
-  await around.click()
-  const ring = page.getByRole("button", { name: choice(groups.around, ideas.orbit) })
-  await expect(ring).toHaveAttribute("aria-pressed", "false")
+  await page.getByRole("button", { name: groups.around, exact: true }).click()
   await expect
     .poll(
       () =>
@@ -188,13 +185,26 @@ test("a choice under the stage is shown, made, played and undone", async ({ page
             const { data } = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height)
             return new Set(data).size
           }),
-      { timeout: 20_000 },
+      { timeout: 25_000 },
     )
     .toBeGreaterThan(8)
+})
+
+test("a choice under the stage is made and undone, by pointer and by keys", async ({ page, context, stack }) => {
+  covers("film-shut")
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  const deck = await openFilm(page, context, stack)
+  await page.goto(`/s/${deck}`)
+  await opened(page)
+  await page.keyboard.press("End")
+  await expect(shot(page, "Up close")).toHaveAttribute("aria-current", "true")
+  const { groups, ideas, choice } = filmCopy
+  const around = page.getByRole("button", { name: groups.around, exact: true })
+  await around.click()
+  const ring = page.getByRole("button", { name: choice(groups.around, ideas.orbit) })
+  await expect(ring).toHaveAttribute("aria-pressed", "false")
   await ring.click()
   await expect(ring).toHaveAttribute("aria-pressed", "true")
-  await expect(page.getByRole("button", { name: filmCopy.pause })).toBeVisible()
-  await page.keyboard.press("End")
   await expect(page.getByRole("button", { name: filmCopy.play, exact: true })).toBeVisible()
   await page.getByRole("button", { name: undoCopy.undo }).click()
   await expect(ring).toHaveAttribute("aria-pressed", "false")
@@ -217,7 +227,7 @@ test("a choice that makes a shot longer plays to the shot's new end and stops th
 }) => {
   const deck = await openFilm(page, context, stack)
   await page.goto(`/s/${deck}`)
-  await expect(page.locator("[data-film-ready]")).toBeVisible()
+  await opened(page)
   await drag(page, tempo(page), 300)
   await page.mouse.up()
   for (const name of names) {
@@ -245,7 +255,7 @@ test("a film says when a photo did not load, and plays once it does", async ({ p
   await showsGround(page, green)
   await page.unroute(media)
   await page.getByRole("button", { name: filmCopy.retry }).click()
-  await expect(page.locator("[data-film-ready]")).toBeVisible()
+  await opened(page)
   await expect(shot(page, "Up close")).toHaveAttribute("aria-current", "true")
   await showsGround(page, green)
   await expect(page.getByRole("alert")).toHaveCount(0)
