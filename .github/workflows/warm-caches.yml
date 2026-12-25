@@ -1,0 +1,47 @@
+name: warm-caches
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: warm-caches
+  cancel-in-progress: true
+
+jobs:
+  warm-caches:
+    name: warm-caches
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/playwright
+        with:
+          font-layout: true
+      - uses: ./.github/actions/tla
+      - uses: ./.github/actions/postgres
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        continue-on-error: true
+        with:
+          path: node_modules/.cache/actionlint
+          key: actionlint-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tooling/ci/actionlint.mjs') }}
+      - run: node tooling/ci/actionlint.mjs
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        id: specs
+        continue-on-error: true
+        with:
+          path: ~/.cache/airdesign/spec-results
+          key: spec-results-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('specs/**') }}
+          restore-keys: spec-results-${{ runner.os }}-${{ runner.arch }}-
+      - if: steps.specs.outputs.cache-hit != 'true'
+        run: AIRDESIGN_SPEC_CACHE="$HOME/.cache/airdesign/spec-results" pnpm check:specs

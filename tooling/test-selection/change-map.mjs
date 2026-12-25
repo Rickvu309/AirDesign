@@ -152,6 +152,15 @@ const runEverything = (because, readers = []) => ({
   modelSpecs: "all",
 })
 
+const runNothing = {
+  parts: Object.fromEntries(ciParts.map((part) => [part, false])),
+  unitTests: [],
+  browserSpecs: [],
+  journeyNames: [],
+  modelSpecs: [],
+  styles: "",
+}
+
 export const changeMap = (changed, graph, { full = false } = {}) => ({
   ...partsMap(changed, graph, { full }),
   ...stylesFor(changed, { full }),
@@ -459,6 +468,12 @@ const flagValue = (argv, flag) => {
 export const decide = (argv, root) => {
   const jobs = JSON.parse(flagValue(argv, "--jobs") ?? "[]")
   const listed = flagValue(argv, "--paths")
+  const tested = flagValue(argv, "--tested")
+  if (tested !== undefined)
+    return {
+      lines: githubOutput(runNothing, jobs, root),
+      said: [`no part runs: ci run ${tested} of the merge queue passed every part at this commit`],
+    }
   let result
   try {
     const changed = listed === undefined ? null : fs.readFileSync(listed, "utf8").split("\n").filter(Boolean)

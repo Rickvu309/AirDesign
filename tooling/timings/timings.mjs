@@ -87,11 +87,11 @@ const github = (args) => execFileSync("gh", args, { encoding: "utf8", stdio: ["i
 
 const downloadCiUnitSeconds = (root) => {
   const run = github([
-    ..."run list --workflow ci.yml --branch main --event push --status success --limit 1 --json databaseId".split(" "),
+    ..."run list --workflow ci.yml --event merge_group --status success --limit 1 --json databaseId".split(" "),
     "--jq",
     ".[0].databaseId // empty",
   ])
-  if (run === "") return "no passing ci run on main"
+  if (run === "") return "no passing ci run in the merge queue"
   const downloaded = fs.mkdtempSync(path.join(os.tmpdir(), "unit-seconds-"))
   try {
     github(["run", "download", run, "--pattern", "unit-seconds-*", "--dir", downloaded])
