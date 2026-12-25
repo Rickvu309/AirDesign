@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 import sharp from "sharp"
 import { expect, onTestFinished, test, type TestContext } from "vitest"
@@ -7,6 +7,9 @@ import { modelOf, type PhotoAsk } from "./photo-wire.ts"
 import { PhotoWorker } from "./photo-worker.ts"
 
 const models = process.env.PHOTO_MODELS
+const named = JSON.parse(readFileSync(new URL("../models.json", import.meta.url), "utf8")) as readonly {
+  file: string
+}[]
 
 const ball = Buffer.from(
   `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700">
@@ -16,9 +19,9 @@ const ball = Buffer.from(
 )
 
 const pixels = async (ask: PhotoAsk, skip: TestContext["skip"]) => {
-  const model = `${modelOf(ask)}.onnx`
-  if (models === undefined || !existsSync(path.join(models, model)))
-    return skip(`PHOTO_MODELS names no folder with ${model}, which is too large for git`)
+  const files = named.map(({ file }) => file).filter((file) => file.startsWith(`${modelOf(ask)}.`))
+  if (models === undefined || !files.every((file) => existsSync(path.join(models, file))))
+    return skip(`PHOTO_MODELS names no folder with ${files.join(" and ")}, too large for git`)
   const worker = new PhotoWorker({ models, threads: 2, idleMs: 60_000, jobMs: 170_000 })
   onTestFinished(() => worker.stop())
   const done = await worker.ask(ask, new AbortController().signal)

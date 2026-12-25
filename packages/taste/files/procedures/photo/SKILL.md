@@ -24,7 +24,7 @@ Leave it alone when nothing is wrong. A photo that is dark, warm or pale on purp
 - `light`: `"auto"`, or `{ exposure, contrast, warmth, saturation }`, each from -100 to 100. Start within 20.
 - `look`: the id of another picture layer. It sets light and color together, so it needs no `light: "auto"`.
 - `straighten`: degrees from -15 to 15. More than 0 turns the photo clockwise. The edge is cropped in, so no corner is empty.
-- `cutOut`: `true`, `{ subject: "hair" }` when loose hair, fur or feathers make the edge, `{ subject: "glass" }` for glass and other see-through things, or `{ box: { x, y, w, h } }` around the subject when there are several.
+- `cutOut`: `true`, `{ subject: "hair" }` when loose hair, fur or feathers make the edge, and for a plate or bowl of food, `{ subject: "glass" }` for glass and other see-through things, or `{ box: { x, y, w, h } }` around the subject when there are several.
 - `erase`: marks to clear, each `{ box: { x, y, w, h } }` or `{ points: [[x, y], ...], width }`. New marks join the earlier ones.
 - `shadow`: `"left"`, `"right"` or `"above"`, the side the light comes from, or `{ light, strength }` with a strength from 0.3 to 1.5. It adds a layer named after the picture right under it. Use the side the light in the photo comes from, and the same side for every object on the slide.
 
@@ -43,6 +43,6 @@ A shadow does not follow its picture. Move both together with `move({ targets, b
 
 ## Look at the result
 
-Take the screenshot in the same call and check: hair, handles and thin parts are whole, no strip of the old background is left at the edge, the shadow touches the object where it stands, skin and white still look true, and nothing smeared is left where you erased. Fix the part that fails or drop it. If a cut-out loses a part or keeps background, try once with the other of `"auto"` and `"hair"`, or with a box. If it fails again, keep the photo with its background and crop it instead.
+Take the screenshot in the same call and check: hair, handles and thin parts are whole, no strip of the old background is left at the edge, the shadow touches the object where it stands, skin and white still look true, and nothing smeared is left where you erased. Fix the part that fails or drop it. If a cut-out loses a part or keeps background, try once with the other of `cutOut: true` and `{ subject: "hair" }`, or with a box. If it fails again, keep the photo with its background and crop it instead.
 
 If an answer says a photo is still being worked on, send the same call again. If it says a part is not available, use the other parts and tell the person.

@@ -1,28 +1,29 @@
-import { existsSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import { availableParallelism } from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 import { photoServer } from "./photo-server.ts"
 import { PhotoWorker } from "./photo-worker.ts"
-import type { ModelName } from "./photo-wire.ts"
 
 const idleMs = 60_000
 const jobMs = 85_000
 const mostThreads = 8
 
-const names: readonly ModelName[] = ["birefnet", "ben2", "lucida", "lama"]
+const named = JSON.parse(readFileSync(new URL("../models.json", import.meta.url), "utf8")) as readonly {
+  file: string
+}[]
 const models = path.resolve(process.env.PHOTO_MODELS ?? fileURLToPath(new URL("../models", import.meta.url)))
 const secret = process.env.PHOTO_SECRET ?? ""
 const threads = Number(process.env.PHOTO_THREADS ?? Math.min(mostThreads, availableParallelism()))
 const port = Number(process.env.PORT ?? 3100)
 
-const missing = names.filter((name) => !existsSync(path.join(models, `${name}.onnx`)))
+const missing = named.map(({ file }) => file).filter((file) => !existsSync(path.join(models, file)))
 const refusal =
   secret === ""
     ? "PHOTO_SECRET is not set."
     : missing.length > 0
-      ? `No model file for ${missing.join(", ")} in ${models}. Run: pnpm --filter @airdesign/photo models`
+      ? `${models} lacks ${missing.join(", ")}. Run: pnpm --filter @airdesign/photo models`
       : !Number.isInteger(threads) || threads < 1
         ? "PHOTO_THREADS is not a whole number above 0."
         : undefined
