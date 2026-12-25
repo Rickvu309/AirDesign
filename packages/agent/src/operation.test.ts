@@ -142,6 +142,7 @@ function stoppingDeck(): OperationContext {
     node: stop,
     edit: stop,
     step: stop,
+    allOrNothing: stop,
     refuse: stop,
     detached: stop,
     guarded: stop,

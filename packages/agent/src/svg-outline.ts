@@ -62,7 +62,7 @@ function parsedOutline(sheet: SvgSheet, tag: Tag): readonly Segment[] {
   const ry = name === "circle" ? rx : get("ry")
   if (!(rx > 0 && ry > 0)) return []
   const arc = (dx: number, dy: number) => `a${rx} ${ry} 0 0 1 ${dx * rx} ${dy * ry}`
-  return doom.pathSegments(`M${get("cx")} ${get("cy") - ry}${arc(1, 1)}${arc(-1, 1)}${arc(-1, -1)}${arc(1, -1)}Z`)
+  return doom.pathSegments(`M${get("cx") + rx} ${get("cy")}${arc(-1, 1)}${arc(-1, -1)}${arc(1, -1)}${arc(1, 1)}Z`)
 }
 
 export const boxMatrix = ({ x, y, w, h }: Rect): doom.Matrix => [w, 0, 0, h, x, y]

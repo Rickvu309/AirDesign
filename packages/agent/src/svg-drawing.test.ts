@@ -236,15 +236,6 @@ it("keeps mitred and bevelled corners that are asked for", async () => {
   expect((await tall("miter")) - (await tall("bevel"))).toBeCloseTo(20 * Math.SQRT2 - 20 * Math.SQRT1_2, 0)
 })
 
-it("says a dashed stroke takes the deck's own pattern", async () => {
-  const { draw, node } = await board()
-  const { parts, left } = await draw(
-    `<path id="Dash" d="M0 0H200" stroke="teal" stroke-width="4" stroke-dasharray="20 6"/>`,
-  )
-  expect(node(parts.Dash!)).toMatchObject({ stroke: { dash: "dash" } })
-  expect(left).toEqual([expect.stringContaining("AirDesign's own dash or dot pattern")])
-})
-
 it("draws into a nested group from that group's own corner", async () => {
   const { draw, run, box, kids } = await board()
   const { parts } = await draw(`<g id="Nest"><rect x="300" y="200" width="100" height="100"/></g>`)

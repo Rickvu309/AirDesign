@@ -44,7 +44,9 @@ const megabytes = (bytes: number) => (bytes / 1e6).toFixed(1).replace(/\.0$/, ""
 const charsOf = (geometry: doom.Geometry | undefined) =>
   geometry?.kind === "path" ? (geometry.more ?? []).reduce((sum, d) => sum + d.length, geometry.d.length) : 0
 
-export const layersIn = (arts: readonly Art[]): number =>
+type Nested = { readonly children?: readonly Nested[] }
+
+export const layersIn = (arts: readonly Nested[]): number =>
   arts.reduce((sum, art) => sum + 1 + layersIn(art.children ?? []), 0)
 
 type Weighed = Pick<Art, "props"> & { readonly children?: readonly Weighed[] }

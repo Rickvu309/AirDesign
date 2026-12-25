@@ -1,4 +1,5 @@
 import type { FromSvgChild, SvgAsked } from "../svg-child.js"
+import { endWithParent } from "../svg-watch.js"
 
 const send = (message: FromSvgChild) => process.send?.(message)
 const picture = {
@@ -21,7 +22,7 @@ const stuck: Readonly<Record<string, (id: number) => void>> = {
   wait: () => {},
 }
 
-process.on("disconnect", () => process.exit(0))
+endWithParent()
 process.on("message", ({ id, svg }: SvgAsked) => {
   const act = stuck[svg]
   if (act === undefined) send({ id, answer: { made: { ...picture, left: [svg] } } })

@@ -3,7 +3,7 @@ import * as doom from "@airdesign/doom"
 import { refused } from "./answer.js"
 import { gradientFields } from "./gradient-fields.js"
 import type { OperationContext } from "./operation.js"
-import { bytesIn, effectsOf, union } from "./svg-art.js"
+import { bytesIn, effectsOf, layersIn, union } from "./svg-art.js"
 import type { SvgLayer } from "./svg-convert.js"
 import { Parts } from "./svg-parts.js"
 import { convertedAway } from "./svg-pool.js"
@@ -60,6 +60,20 @@ function unlessFull(at: OperationContext, layers: readonly SvgLayer[]): void {
   )
 }
 
+function unlessCrowded(at: OperationContext, layers: readonly SvgLayer[], redraw = false): void {
+  const held = doom.countsOf(at.view).elements
+  const added = layersIn(layers)
+  const { elements } = doom.limits
+  if (held + added <= elements) return
+  const counted = (count: number) => count.toLocaleString("en-US")
+  at.refuse(
+    refused("limit", {
+      field: "svg",
+      note: `The deck holds ${counted(held)} layers and this drawing adds ${counted(added)}, more than the ${counted(elements)} one deck takes, so nothing changed. ${redraw ? "A redraw needs room for the new part before the old one goes. " : ""}Draw it with fewer shapes, or remove layers first.`,
+    }),
+  )
+}
+
 export const refuserOf = (at: OperationContext): Refuser => ({
   refuse: (code, note, field = "svg") => at.refuse(refused(code, { field, note })),
 })
@@ -84,7 +98,7 @@ export async function drawSvg(at: OperationContext, container: doom.Node, asked:
   unlessFull(at, made.layers)
   const left = made.left.length > 0 ? { left: made.left } : {}
   if (spot !== undefined) {
-    const { id, parts } = await redrawn(at, spot, made.layers)
+    const { id, parts } = await at.allOrNothing(() => redrawn(at, spot, made.layers))
     const space = {
       parent: container.id,
       ...(viewBox === undefined ? {} : { viewBox }),
@@ -93,6 +107,7 @@ export async function drawSvg(at: OperationContext, container: doom.Node, asked:
     return { id, parts: parts.all(), space, ...left }
   }
   const drawing = { name: asked.name ?? "Drawing", box: made.box, opacity: 1, children: made.layers }
+  unlessCrowded(at, [drawing])
   const [id] = await at.step({ op: "paste", parent: container.id, piece: treeOf(drawing, 0, 0, made.cropped) })
   at.named(asked.name, [id!])
   const parts = new Parts()
@@ -123,6 +138,7 @@ function redrawSpot(at: OperationContext, container: doom.Node, asked: Asked): S
         note: "Redraw one part with target from parts and the space draw returned: draw({ ...art.space, target: art.parts.Head, svg }). It keeps its name.",
       }),
     )
+  if (at.guarded(old.id)) return at.refuse(refused("person-protected", { field: "target", node: old.id }))
   let [x, y] = [0, 0]
   for (const holder of holders.slice(0, -1)) {
     const box = doom.propOf(holder, "box")
@@ -149,6 +165,7 @@ async function redrawn(at: OperationContext, { old, x, y }: Spot, layers: readon
           note: `It puts ${String(inside.length)} shapes side by side in the redrawn part, and a redraw takes ${String(most)}. Gather them in a few g elements, each with an id.`,
         }),
       )
+    unlessCrowded(at, inside, true)
     if (alone?.id !== undefined && alone.children) parts.add(alone.id, old.id)
     for (const layer of inside) {
       const [id] = await at.step({
@@ -177,6 +194,7 @@ async function redrawn(at: OperationContext, { old, x, y }: Spot, layers: readon
     opacity: 1,
     children: layers,
   }
+  unlessCrowded(at, [whole], true)
   const piece = treeOf({ ...whole, name: label ?? whole.name }, x, y)
   const [made] = await at.step({
     op: "paste",

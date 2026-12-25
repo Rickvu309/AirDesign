@@ -63,6 +63,7 @@ export type IntentSession = {
     measure?: Measure,
   ) => Generator<Bake, IntentStep | IntentRefusal, Measure>
   readonly finish: (measure?: Measure) => IntentEdit | IntentRefusal
+  readonly mark: () => () => void
 }
 
 export function intentSession(doom: Doom, by: EditBy): IntentSession {
@@ -186,7 +187,15 @@ export function intentSession(doom: Doom, by: EditBy): IntentSession {
     const added = [...made, ...filled].sort((one, two) => one.change - two.change)
     return { edit, asked, after: landed, added, droppedEdits: droppedEditsOf(writes) }
   }
-  return { view: () => view, step, finish }
+  function mark(): () => void {
+    const held = { view, emptied }
+    const lists = [intents, writes, asked, ends].map((list) => ({ list, length: list.length }))
+    return () => {
+      ;({ view, emptied } = held)
+      for (const { list, length } of lists) list.length = length
+    }
+  }
+  return { view: () => view, step, finish, mark }
 }
 
 const droppedEditsOf = (writes: readonly Write[]): readonly NodeId[] => [

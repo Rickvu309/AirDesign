@@ -1,5 +1,6 @@
 import { converted, type SvgJob, type SvgPicture } from "./svg-convert.js"
 import type { Refusal, Refuser } from "./svg-sheet.js"
+import { endWithParent } from "./svg-watch.js"
 
 export type SvgAsked = SvgJob & { readonly id: number }
 export type SvgAnswer = { readonly made: SvgPicture } | { readonly refused: Refusal } | { readonly failed: true }
@@ -35,6 +36,6 @@ function answerTo(job: SvgAsked): SvgAnswer {
   }
 }
 
-process.on("disconnect", () => process.exit(0))
+endWithParent()
 process.on("message", (job: SvgAsked) => send({ id: job.id, answer: answerTo(job) }))
 send({ ready: true })

@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 
 import { type Art, grown, pathGeometry, union } from "./svg-art.js"
 import { cutPath, joined, step, widened } from "./svg-cut.js"
+import { dashedStroke } from "./svg-dash.js"
 import { type Paints, paintsOf } from "./svg-fills.js"
 import { glowsWithin } from "./svg-flat.js"
 import { filterOf } from "./svg-filter.js"
@@ -23,7 +24,7 @@ import {
   viewOf,
 } from "./svg-sheet.js"
 import { clippedAfter, filtered, sharedClips, softened } from "./svg-soft.js"
-import { fittedView, numbersOf } from "./svg-values.js"
+import { fittedView } from "./svg-values.js"
 import { bounds, type Segment } from "./path-box.js"
 
 type State = {
@@ -36,7 +37,7 @@ type State = {
 const visibleEnd = 4
 const deepestUse = 64
 const inherited = new Set(
-  "fill fill-opacity fill-rule stroke stroke-width stroke-opacity stroke-dasharray stroke-linecap stroke-linejoin stroke-miterlimit clip-rule color visibility".split(
+  "fill fill-opacity fill-rule stroke stroke-width stroke-opacity stroke-dasharray stroke-dashoffset stroke-linecap stroke-linejoin stroke-miterlimit clip-rule color visibility".split(
     " ",
   ),
 )
@@ -47,15 +48,9 @@ const unheld: Readonly<Record<string, readonly [plain: string, note: string]>> =
 }
 const lostUneven = "a stroke stretched more one way than the other has one even width"
 const lostEnds = 'the stroke has round ends. Write stroke-linecap="butt" or "square" to keep them flat'
-const lostDash = "the stroke uses AirDesign's own dash or dot pattern, with round marks"
+const lostDash = (marks: "flat" | "round") =>
+  `the stroke repeats AirDesign's own dash or dot pattern, with ${marks} marks, not the lengths written`
 const lostDot = "it has no width or height, so nothing is drawn"
-
-function dashOf(sheet: SvgSheet, tag: Tag, look: Tag["look"], width: number): doom.StrokeStyle["dash"] {
-  const steps = numbersOf(look["stroke-dasharray"])
-  if (!steps.some((step) => step > 0)) return "solid"
-  leave(sheet, tag, lostDash)
-  return steps[0]! <= width * 1.2 ? "dot" : "dash"
-}
 
 function subpaths(segments: readonly Segment[]) {
   const parts: Segment[][] = []
@@ -208,7 +203,7 @@ function layerOf(sheet: SvgSheet, { tag, part, segments, rule, fill, stroke, out
               fill: stroke!.paints,
               opacity: 1,
             })
-          : layerOf(sheet, { tag, part: "Stroke", segments, stroke, outline, opacity: 1 })),
+          : layerOf(sheet, { tag, part: "Stroke", segments, stroke, outline, kind, opacity: 1 })),
     ])
   if (filled !== undefined && flat(filled))
     return flatArt(sheet, tag, part, filled, segments, rule, opacity, fill!.gradient!)
@@ -255,11 +250,23 @@ function reachesPast(ink: string, clip: string): boolean {
   )
 }
 
-function shapeArt(sheet: SvgSheet, tag: Tag, { matrix, look, clip }: State, opacity: number): Art[] {
+function dashedArt(sheet: SvgSheet, tag: Tag, state: State, opacity: number, drawn: readonly Segment[]): Art[] {
+  const { look } = state
+  const line = { ...look, fill: "none", "stroke-dasharray": "none", "stroke-linecap": look["stroke-linecap"] ?? "butt" }
+  const body = shapeArt(sheet, tag, { ...state, look: { ...look, stroke: "none" } }, 1)
+  const lines = drawn.length === 0 ? [] : shapeArt(sheet, tag, { ...state, look: line }, 1, drawn)
+  if (body.length === 0 || lines.length === 0) return grouped(tag.id, opacity, [...body, ...lines])
+  const part = (name: string, arts: readonly Art[]) => arts.map((art) => ({ ...art, id: undefined, name }))
+  return grouped(tag.id, opacity, [...part("Fill", body), ...part("Stroke", lines)])
+}
+
+function shapeArt(sheet: SvgSheet, tag: Tag, state: State, opacity: number, arc?: readonly Segment[]): Art[] {
+  const { matrix, look, clip } = state
   if (look.visibility === "hidden" || look.visibility === "collapse" || clip === "") return []
-  const local = outlineOf(sheet, tag)
-  if (local.length === 0) return []
-  const own = bounds(local)
+  const outline = outlineOf(sheet, tag)
+  if (outline.length === 0) return []
+  const local = arc ?? outline
+  const own = bounds(outline)
   if (own === undefined) {
     leave(sheet, tag, lostDot)
     return []
@@ -273,7 +280,9 @@ function shapeArt(sheet: SvgSheet, tag: Tag, { matrix, look, clip }: State, opac
   const fill = tag.name === "line" ? undefined : paintsOf(sheet, tag, look, "fill", matrix, own)
   const paints = width > 0 ? paintsOf(sheet, tag, look, "stroke", matrix, own) : undefined
   const rule = look["fill-rule"]
-  const dash = paints === undefined ? "solid" : dashOf(sheet, tag, look, raw)
+  const { dash, drawn: arcs } =
+    paints === undefined ? { dash: "solid" as const } : dashedStroke(sheet, tag, look, raw, local)
+  if (arcs !== undefined) return dashedArt(sheet, tag, state, opacity, arcs)
   const stroke = paints && {
     paints,
     style: { weight: width, align: "center" as const, dash },
@@ -287,7 +296,7 @@ function shapeArt(sheet: SvgSheet, tag: Tag, { matrix, look, clip }: State, opac
   const inkless = stroke !== undefined && look.stroke!.includes("url(") && [own.w, own.h].includes(0)
   const join = joinOf(look)
   const mitred = join === "miter" && miterOf(sheet, tag, look) >= Math.SQRT2
-  const kind = plainKind(sheet, tag, matrix, stroke === undefined || mitred)
+  const kind = arc === undefined ? plainKind(sheet, tag, matrix, stroke === undefined || mitred) : undefined
   const broad = stroke !== undefined && dash === "solid" && width >= visibleEnd
   const ended = broad && local.some((_, i) => local[i]!.kind !== "close" && (local[i + 1]?.kind ?? "move") === "move")
   const cornered = broad && join !== "round" && kind === undefined
@@ -295,8 +304,10 @@ function shapeArt(sheet: SvgSheet, tag: Tag, { matrix, look, clip }: State, opac
   const plain = !kept && !inkless
   if ((fill === undefined || inside(() => whole)) && (stroke === undefined || (plain && inside(wide)))) {
     if (ended && look["stroke-linecap"] === undefined) leave(sheet, tag, lostEnds)
+    if (dash !== "solid") leave(sheet, tag, lostDash(kind === undefined || dash === "dot" ? "round" : "flat"))
     return layerOf(sheet, { tag, segments, rule, fill, stroke, outline: wide, kind, opacity })
   }
+  if (dash !== "solid") leave(sheet, tag, lostDash("round"))
   const cut = (ink: string, lines = false) =>
     doom.pathSegments(clip === undefined ? ink : cutPath(sheet, tag, ink, clip, { lines }))
   const body = fill && cut(rule === "evenodd" ? joined(sheet, tag, "parity", [whole]) : whole)

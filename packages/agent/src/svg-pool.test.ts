@@ -1,5 +1,9 @@
+import { fork } from "node:child_process"
+import { readFileSync } from "node:fs"
+import { fileURLToPath } from "node:url"
+
 import * as doom from "@airdesign/doom"
-import { expect, it } from "vitest"
+import { expect, it, vi } from "vitest"
 
 import { untilAnswered } from "./hand-back.js"
 import type { SvgJob } from "./svg-convert.js"
@@ -113,3 +117,29 @@ it("stops a real drawing that stays under every count but takes too long", async
   expect(done).toMatchObject({ halted: "time" })
   expect(turns).toBeGreaterThan(100)
 })
+
+const owner = new URL("./testing/svg-pool-owner.ts", import.meta.url)
+const hooks = new URL("../../../apps/api/src/source-hooks.ts", import.meta.url).href
+
+function gone(pid: number): boolean {
+  try {
+    return /^State:\s+Z/m.test(readFileSync(`/proc/${String(pid)}/status`, "utf8"))
+  } catch {
+    return true
+  }
+}
+
+it.runIf(process.platform === "linux").each(["SIGKILL", "exit"] as const)(
+  "ends a converter at full work when its server goes away by %s",
+  async (way) => {
+    const server = fork(fileURLToPath(owner), [], { execArgv: ["--import", hooks] })
+    const converter = await new Promise<number>((resolve, reject) => {
+      server.once("message", (pid) => resolve(Number(pid)))
+      server.once("exit", () => reject(new Error("The server ended early.")))
+    })
+    expect(gone(converter)).toBe(false)
+    if (way === "exit") server.send("exit")
+    else server.kill(way)
+    await vi.waitFor(() => expect(gone(converter)).toBe(true), { timeout: 20_000 })
+  },
+)

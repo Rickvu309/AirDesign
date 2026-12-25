@@ -39,6 +39,9 @@ const [installed = "", inModules] = ownFile.split(/[\\/]node_modules[\\/]/)
 const readable = inModules === undefined ? fileURLToPath(new URL("../../../", import.meta.url)) : installed
 const lookMs = 25
 
+const alive = new Set<ChildProcess>()
+const endAll = () => alive.forEach((child) => child.kill("SIGKILL"))
+
 function residentMb(pid: number | undefined): number {
   try {
     return Number(/VmRSS:\s+(\d+)/.exec(readFileSync(`/proc/${String(pid)}/status`, "utf8"))?.[1] ?? 0) / 1024
@@ -135,17 +138,20 @@ export class SvgPool {
   }
 
   private start(): Seat {
-    const child = fork(fileURLToPath(this.file), [], {
+    const child = fork(fileURLToPath(this.file), [String(process.pid)], {
       execArgv: [
         ...(extname(this.file.pathname) === ".ts" ? ["--import", sourceHooks] : []),
         `--max-old-space-size=${String(this.limits.heapMb)}`,
         "--permission",
+        "--allow-worker",
         `--allow-fs-read=${readable}`,
       ],
       env: {},
       serialization: "advanced",
       stdio: ["ignore", "ignore", "ignore", "ipc"],
     })
+    if (alive.size === 0) process.off("exit", endAll).once("exit", endAll)
+    alive.add(child)
     child.unref()
     child.channel?.unref()
     try {
@@ -167,6 +173,7 @@ export class SvgPool {
     child.on("error", () => this.stop(seat, "lost"))
     child.on("exit", (_code, signal) => {
       clearInterval(looking)
+      alive.delete(child)
       this.stop(seat, signal === "SIGABRT" || signal === "SIGKILL" ? "memory" : "lost")
     })
     this.seats.add(seat)

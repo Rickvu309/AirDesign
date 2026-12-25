@@ -16,6 +16,7 @@ export type OperationContext = {
     intent: Readonly<Record<string, unknown>> & { readonly op: string },
   ) => Promise<readonly doom.NodeId[]>
   readonly step: (intent: Stepped) => Promise<readonly doom.NodeId[]>
+  readonly allOrNothing: <T>(work: () => Promise<T>) => Promise<T>
   readonly refuse: (answer: Answer) => never
   readonly detached: (node: doom.NodeId) => string
   readonly guarded: (node: doom.NodeId) => boolean

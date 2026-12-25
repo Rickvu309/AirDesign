@@ -134,3 +134,71 @@ it("cuts an id too long for a layer's name, keeps what points at it, and says so
   expect(node(parts[names[0]!]!)).toMatchObject({ name: names[0] })
   expect(left).toEqual([expect.stringMatching(/its id is too long/)])
 })
+
+const near = "<rect width='9' height='9' fill='red'/>"
+
+it("leaves the deck as it was when a person changed the part during the run, caught or not", async () => {
+  const { run, view, continued, person } = await canvas()
+  const drawn = await run(`${art}art`)
+  const { parts, space } = drawn.fields.result as { parts: Record<string, string>; space: object }
+  person([{ node: parts.Belt as doom.NodeId, prop: "name", value: "Mine" }])
+  const before = view()
+  for (const target of [parts.Body!, parts.Belt!]) {
+    const redraw = `draw(${JSON.stringify({ ...space, target, svg: `<g id='Body'>${near}${near}</g>` })})`
+    const plain = await continued(drawn.fields.runId, redraw)
+    expect(plain.fields).toMatchObject({ ok: false, refusal: "person-protected", node: target })
+    const caught = await continued(drawn.fields.runId, `try { ${redraw} } catch {}`)
+    expect(caught.ok, JSON.stringify(caught.fields)).toBe(true)
+    expect(view().nodes).toEqual(before.nodes)
+  }
+  const free = await continued(
+    drawn.fields.runId,
+    `draw(${JSON.stringify({ ...space, target: parts.Head, svg: near })}).id`,
+  )
+  expect(free.ok, JSON.stringify(free.fields)).toBe(true)
+})
+
+const rows = (groups: number, each: number) =>
+  `Array.from({length: ${String(groups)}}, (_, g) => "<g id='G" + g + "'>" + Array.from({length: ${String(each)}}, (_, i) => "<rect x='" + i + "' y='" + g + "' width='5' height='9' fill='#" + (100000 + i) + "'/>").join("") + "</g>").join("")`
+
+it("changes nothing when a caught redraw would pass the layers one deck takes", async () => {
+  const { run, view } = await canvas()
+  const made =
+    await run(`const art = draw({parent, svg: "<g id='All'>" + ${rows(24, 100)} + "</g><rect id='Dot' x='900' width='9' height='9'/>"})
+    ;({ art, more: draw({parent, svg: ${rows(24, 100)}}).id })`)
+  expect(made.ok, JSON.stringify(made.fields)).toBe(true)
+  const { art: first } = made.fields.result as { art: { parts: Record<string, string>; space: object } }
+  const before = view()
+  for (const [target, note] of [
+    [
+      first.parts.All!,
+      /this drawing adds 400, more than the 5,000 one deck takes, so nothing changed\. A redraw needs room/,
+    ],
+    [first.parts.Dot!, /this drawing adds 401, more than the 5,000/],
+  ] as const) {
+    const redraw = `draw({...${JSON.stringify(first.space)}, target: "${target}", svg: ${rows(1, 400)}.replace(/<.?g[^>]*>/g, "")})`
+    expect((await run(redraw)).fields.note).toMatch(note)
+    const caught = await run(`try { ${redraw} } catch {}`)
+    expect(caught.ok, JSON.stringify(caught.fields)).toBe(true)
+    expect(view().nodes).toEqual(before.nodes)
+  }
+})
+
+it("takes back what a redraw had placed when a later step of it is refused", async () => {
+  const { run, view } = await canvas()
+  const made = await run(`${art}art`)
+  const { parts, space } = made.fields.result as { parts: Record<string, string>; space: object }
+  const shapes = (count: number) =>
+    Array.from(
+      { length: count },
+      (_, i) => `<rect x='${String(i)}' width='5' height='9' fill='#${String(100000 + i)}'/>`,
+    )
+  const redraw = (count: number) =>
+    `draw(${JSON.stringify({ ...space, target: parts.Head, svg: `<g>${shapes(count).join("")}</g>` })})`
+  const answer = await run(
+    `${redraw(300)}\nlet said = ""\ntry { ${redraw(300)} } catch (error) { said = error.message }\n;(said)`,
+  )
+  expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
+  expect(answer.fields.result).toMatch(/One call makes at most 500 changes/)
+  expect(doom.childrenOf(view(), parts.Head as doom.NodeId)).toHaveLength(300)
+})
