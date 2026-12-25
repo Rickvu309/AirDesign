@@ -3,7 +3,10 @@ import type { Root } from "react-dom/client"
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest"
 import { airaRoutes, mcpRoutes } from "@airdesign/catalog"
 import type { SavedChat } from "@/aira/aira-history"
+import { useChatHistory } from "@/aira/aira-history-hook"
+import { airaChat, type AiraEvent } from "@/aira/aira-loop"
 import { AiraPanel } from "@/aira/aira-panel"
+import { airaStep } from "@/aira/aira-step"
 import { airaCopy } from "@/copy/aira-copy"
 import { openedAs } from "@/lib/testing/opened-as"
 
@@ -163,6 +166,55 @@ it("keeps the last second of text when the page is hidden", async () => {
   await act(async () => document.dispatchEvent(new window.Event("visibilitychange")))
   expect(lastText(put.at(-1))).toMatchObject({ text: "word0 word1 word2 " })
 })
+
+it("keeps the last second of text when the panel goes away", async () => {
+  await send(...words(3))
+  await act(async () => root.unmount())
+  expect(lastText(put.at(-1))).toMatchObject({ text: "word0 word1 word2 " })
+})
+
+it.each(["a new chat starts", "another chat is picked"] as const)(
+  "keeps the last second of text in its own chat when %s",
+  async (leaving) => {
+    const saves = new Map<string, SavedChat>()
+    let history!: ReturnType<typeof useChatHistory>
+    let ids = 0
+    const store = {
+      list: async () => [],
+      put: async (_deck: string, chat: SavedChat) => void saves.set(chat.id, chat),
+      drop: async () => undefined,
+      take: () => [],
+      shelve: () => undefined,
+    }
+    function Chats() {
+      history = useChatHistory({
+        deck: "deck-1",
+        now: () => 1,
+        mint: () => `chat-${String((ids += 1))}`,
+        store,
+        onRestore: () => undefined,
+        empty: () => false,
+      })
+      return null
+    }
+    const chats = createRoot(document.createElement("div"))
+    await act(async () => chats.render(<Chats />))
+    const asked = (text: string) => airaStep(airaChat("deck-1"), { type: "ask", text, target: undefined })
+    const typing: AiraEvent = { type: "text", text: "Last words" }
+    await act(async () => history.follow(asked("First"), { type: "ask" }))
+    if (leaving === "another chat is picked") {
+      await act(async () => history.start())
+      await act(async () => history.follow(asked("Second"), { type: "ask" }))
+    }
+    const left = history.openId
+    await act(async () => history.follow(airaStep(asked("Asked"), typing), typing))
+    await act(async () => (leaving === "a new chat starts" ? history.start() : history.pick("chat-1")))
+    await act(async () => vi.advanceTimersByTimeAsync(1000))
+    expect(history.openId).not.toBe(left)
+    expect([...saves].filter(([, chat]) => lastText(chat) !== undefined).map(([id]) => id)).toEqual([left])
+    await act(async () => chats.unmount())
+  },
+)
 
 it("draws a finished row of steps and a finished text once, however much text follows", async () => {
   const drawn = vi.spyOn(airaCopy, "stepsDone")
