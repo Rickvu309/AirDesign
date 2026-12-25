@@ -36,8 +36,7 @@ export const styleLine = (result) =>
     ? `every style: ${result.stylesBecause}`
     : "styles: House and Midnight; a style, theme, shared part, text layout or old-deck file runs them all"
 
-const sweptSuite =
-  /^packages\/(?:agent\/src\/taste-fitness\/|taste\/src\/(?:block-style-switch\/|quality-cards\/|blocks\.test\.ts$))/
+const sweptSuite = /^packages\/(?:agent\/src\/taste-fitness\/|taste\/src\/(?:block-style-switch\/|blocks\.test\.ts$))/
 
 const stylesNamed = (name) => everyStyle.filter((style) => new RegExp(`(?:^|[\\s/>])${style}(?=[\\s/]|$)`).test(name))
 
