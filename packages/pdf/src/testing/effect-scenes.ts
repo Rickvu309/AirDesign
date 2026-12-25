@@ -375,6 +375,67 @@ const outlineShadows = [
   }),
 ]
 
+const blurred = (radius: number): readonly doom.ResolvedEffect[] => [{ kind: "layerBlur", radius }]
+const glow = [
+  { at: 0, color: sun },
+  { at: 1, color: rose },
+]
+
+const layerBlurs = [
+  node("glow-90", {
+    box: box(80, 60, 420, 300),
+    fills: [gradient(0, glow, "radial")],
+    geometry: { kind: "ellipse" },
+    effects: blurred(90),
+  }),
+  node("glow-180", {
+    box: box(700, 60, 520, 320),
+    fills: [gradient(0, glow, "radial")],
+    geometry: { kind: "ellipse" },
+    effects: blurred(180),
+  }),
+  node("soft-star", {
+    box: box(1500, 80, 280, 260, 25),
+    fills: [solid(sun), gradient(90, two, "linear", 0.6)],
+    strokes: [solid(ink)],
+    stroke: stroke(10),
+    geometry: { kind: "path", d: star },
+    effects: [shadow({ x: 20, y: 40, blur: 10 }), ...blurred(16)],
+  }),
+  node("soft-group", {
+    type: "frame",
+    box: box(100, 560, 480, 360),
+    opacity: 0.6,
+    effects: blurred(24),
+    children: [
+      node("group-a", { box: box(0, 0, 300, 240), fills: [solid(leaf)] }),
+      node("group-b", { box: box(180, 120, 300, 240), fills: [solid(ink)], geometry: { kind: "ellipse" } }),
+    ],
+  }),
+  node("clipping", {
+    type: "frame",
+    box: box(720, 560, 480, 360),
+    fills: [solid(paper)],
+    radius: [48, 48, 48, 48],
+    clip: true,
+    children: [
+      node("clipped-glow", {
+        box: box(-120, -80, 400, 300),
+        fills: [solid(rose)],
+        geometry: { kind: "ellipse" },
+        effects: blurred(60),
+      }),
+      node("thin-ring", {
+        box: box(240, 180, 160, 120),
+        strokes: [solid(ink)],
+        stroke: stroke(3),
+        effects: blurred(4),
+      }),
+    ],
+  }),
+  node("off-slide", { box: box(1500, 700, 900, 800), fills: [gradient(45, many)], effects: blurred(40) }),
+]
+
 const vanishing = (from: doom.Hex, to: doom.Hex): readonly Stop[] => [
   { at: 0, color: from },
   { at: 1, color: to, opacity: 0 },
@@ -454,6 +515,7 @@ export function effectScenes(): Scene[] {
     scene("effect-masks", masks),
     scene("effect-path-fades", pathFades),
     scene("effect-box-shadows", boxShadows, [solid(paper)]),
+    scene("effect-layer-blurs", layerBlurs, [solid(white)]),
     scene("effect-outline-shadows", outlineShadows, [solid(white)]),
   ]
 }

@@ -6,6 +6,18 @@ export type Matrix = readonly [number, number, number, number, number, number]
 
 export type Area = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
+const edgeRoom = 8
+const pixelGrid = 12
+
+export function strokedArea({ x, y, w, h }: Area, weight: number, [, , , , dx, dy]: Matrix): Area {
+  const room = 2 * weight + edgeRoom
+  const low = (edge: number, shift: number) => Math.floor((edge - room + shift) / pixelGrid) * pixelGrid - shift
+  const high = (edge: number, shift: number) => Math.ceil((edge + room + shift) / pixelGrid) * pixelGrid - shift
+  const left = low(x, dx)
+  const top = low(y, dy)
+  return { x: left, y: top, w: high(x + w, dx) - left, h: high(y + h, dy) - top }
+}
+
 export const num = (value: number): string => {
   const rounded = Math.round(value * 1000) / 1000
   return rounded === 0 ? "0" : String(rounded)
@@ -72,7 +84,7 @@ export class Resources {
     return named(this.fonts, ref, "F")
   }
 
-  private form(content: Content, group: string, area = this.everywhere): Ref {
+  private form(content: Content, group: string, area: Area): Ref {
     const ref = this.objects.ref()
     const box = [area.x, area.y, area.x + area.w, area.y + area.h].map(num).join(" ")
     this.objects.stream(
@@ -83,11 +95,11 @@ export class Resources {
     return ref
   }
 
-  group(content: Content): string {
-    return this.xobject(this.form(content, ""))
+  group(content: Content, area = this.everywhere): string {
+    return this.xobject(this.form(content, "", area))
   }
 
-  softMask(kind: "Alpha" | "Luminosity", content: Content, area?: Area): string {
+  softMask(kind: "Alpha" | "Luminosity", content: Content, area = this.everywhere): string {
     const form = this.form(content, kind === "Luminosity" ? " /CS /DeviceRGB" : "", area)
     return this.state(`/SMask << /Type /Mask /S /${kind} /G ${refText(form)} >>`)
   }
@@ -146,10 +158,10 @@ export class Content {
     return this.op(`${rgb(hex)} RG`)
   }
 
-  group(opacity: number, paint: (inner: Content) => void): this {
+  group(opacity: number, paint: (inner: Content) => void, area?: Area): this {
     const inner = new Content(this.resources)
     paint(inner)
-    return this.saved(() => this.alpha(opacity).op(`${this.resources.group(inner)} Do`))
+    return this.saved(() => this.alpha(opacity).op(`${this.resources.group(inner, area)} Do`))
   }
 
   text(): string {

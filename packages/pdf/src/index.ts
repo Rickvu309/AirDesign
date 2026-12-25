@@ -1,2 +1,2 @@
 export { loadSubsetter } from "./subset.js"
-export { writePdf } from "./write-pdf.js"
+export { softLayers, writePdf } from "./write-pdf.js"

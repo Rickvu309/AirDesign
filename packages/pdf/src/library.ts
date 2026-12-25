@@ -9,10 +9,12 @@ import { parseSvg } from "./svg-xml.js"
 
 type ImagePaint = Extract<doom.ResolvedPaint, { kind: "image" }>
 type Filters = ImagePaint["filters"]
+type Written = { readonly ref: Ref; readonly width: number; readonly height: number }
 
 export type Picture = { readonly width: number; readonly height: number } & (
   | { readonly kind: "jpeg"; readonly bytes: Uint8Array; readonly jpeg: Jpeg; readonly pixels?: Pixels }
   | { readonly kind: "pixels"; readonly pixels: Pixels }
+  | { readonly kind: "written"; readonly ref: Ref }
   | { readonly kind: "svg"; readonly art: SvgArt }
 )
 
@@ -79,6 +81,27 @@ async function loadPicture(bytes: Uint8Array, need: Need, input: PdfInput): Prom
   return pixels === undefined ? undefined : { kind: "pixels", pixels, width: pixels.width, height: pixels.height }
 }
 
+export function writeImage(objects: PdfObjects, ref: Ref, { width, height, rgba }: Pixels, smooth: boolean): void {
+  const rgb = new Uint8Array(width * height * 3)
+  const alpha = new Uint8Array(width * height)
+  let opaque = true
+  for (let at = 0; at < width * height; at += 1) {
+    rgb[at * 3] = rgba[at * 4]!
+    rgb[at * 3 + 1] = rgba[at * 4 + 1]!
+    rgb[at * 3 + 2] = rgba[at * 4 + 2]!
+    alpha[at] = rgba[at * 4 + 3]!
+    if (alpha[at] !== 255) opaque = false
+  }
+  const size = `/Width ${String(width)} /Height ${String(height)} /BitsPerComponent 8${smooth ? " /Interpolate true" : ""}`
+  let mask = ""
+  if (!opaque) {
+    const soft = objects.ref()
+    objects.stream(soft, `/Type /XObject /Subtype /Image ${size} /ColorSpace /DeviceGray`, alpha)
+    mask = ` /SMask ${refText(soft)}`
+  }
+  objects.stream(ref, `/Type /XObject /Subtype /Image ${size} /ColorSpace /DeviceRGB${mask}`, rgb)
+}
+
 export class Library {
   readonly objects: PdfObjects
   private readonly pictures: ReadonlyMap<string, Picture>
@@ -102,6 +125,7 @@ export class Library {
   image(asset: string, filters: Filters): Ref | undefined {
     const picture = this.pictures.get(asset)
     if (picture === undefined || picture.kind === "svg") return undefined
+    if (picture.kind === "written") return picture.ref
     const pixels = picture.pixels
     const key = pixels === undefined || filters === undefined ? asset : `${asset} ${JSON.stringify(filters)}`
     const known = this.images.get(key)
@@ -116,34 +140,17 @@ export class Library {
         "/DCTDecode",
         picture.bytes,
       )
-    } else this.writePixels(ref, filtered(pixels!, filters))
+    } else writeImage(this.objects, ref, filtered(pixels!, filters), false)
     this.images.set(key, ref)
     return ref
   }
-
-  private writePixels(ref: Ref, { width, height, rgba }: Pixels): void {
-    const rgb = new Uint8Array(width * height * 3)
-    const alpha = new Uint8Array(width * height)
-    let opaque = true
-    for (let at = 0; at < width * height; at += 1) {
-      rgb[at * 3] = rgba[at * 4]!
-      rgb[at * 3 + 1] = rgba[at * 4 + 1]!
-      rgb[at * 3 + 2] = rgba[at * 4 + 2]!
-      alpha[at] = rgba[at * 4 + 3]!
-      if (alpha[at] !== 255) opaque = false
-    }
-    const size = `/Width ${String(width)} /Height ${String(height)} /BitsPerComponent 8`
-    let mask = ""
-    if (!opaque) {
-      const soft = this.objects.ref()
-      this.objects.stream(soft, `/Type /XObject /Subtype /Image ${size} /ColorSpace /DeviceGray`, alpha)
-      mask = ` /SMask ${refText(soft)}`
-    }
-    this.objects.stream(ref, `/Type /XObject /Subtype /Image ${size} /ColorSpace /DeviceRGB${mask}`, rgb)
-  }
 }
 
-export async function loadLibrary(objects: PdfObjects, input: PdfInput): Promise<Library> {
+export async function loadLibrary(
+  objects: PdfObjects,
+  input: PdfInput,
+  soft: ReadonlyMap<string, Written>,
+): Promise<Library> {
   const needs = new Map<string, Need>()
   const wanted = new Map<string, [string, doom.Hex | undefined]>()
   for (const slide of input.slides) {
@@ -154,6 +161,11 @@ export async function loadLibrary(objects: PdfObjects, input: PdfInput): Promise
   const icons = new Map<string, PdfIcon | null>()
   await Promise.all([
     ...[...needs].map(async ([asset, need]) => {
+      const written = soft.get(asset)
+      if (written !== undefined) {
+        pictures.set(asset, { kind: "written", ...written })
+        return
+      }
       const bytes = doom.embeddedPng(asset) ?? (await input.asset(asset))
       const picture = bytes === undefined ? undefined : await loadPicture(bytes, need, input)
       if (picture !== undefined) pictures.set(asset, picture)

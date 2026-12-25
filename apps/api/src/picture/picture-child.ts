@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url"
 
 import { exportBaseName, pngName, pngSize, type ExportFormat } from "@airdesign/catalog/export-file"
 import * as doom from "@airdesign/doom"
-import { loadSubsetter, writePdf } from "@airdesign/pdf"
+import { loadSubsetter, softLayers, writePdf } from "@airdesign/pdf"
 import type { PptxSlide } from "@airdesign/pptx"
 import { type Canvas, createCanvas, GlobalFonts, loadImage } from "@napi-rs/canvas"
 import { zipSync } from "fflate"
@@ -111,20 +111,29 @@ async function resolved(fold: doom.Doom, slides: readonly doom.NodeId[]) {
   return measured === "fonts" ? "fonts" : nodes
 }
 
-async function pdfOf(fold: doom.Doom, input: Pick<PdfInput, "title" | "slides" | "link" | "paper">) {
+async function inputOf(fold: doom.Doom, input: Pick<PdfInput, "title" | "slides" | "link" | "paper">) {
   const { subsetter } = await loaded()
-  return writePdf({
+  return {
     ...input,
     size: doom.deckOf(fold).size,
     asset,
     icon: paintedIcon,
     decode: decodePicture,
+    raster,
     font: fontBytes,
     subsetter,
-  })
+  }
 }
 
-async function drawn<Drawn>(pdf: Uint8Array, size: Size, canvas: Canvas, take: (canvas: Canvas) => Drawn) {
+const pdfOf = async (...asked: Parameters<typeof inputOf>) => writePdf(await inputOf(...asked))
+
+async function drawn<Drawn>(
+  pdf: Uint8Array,
+  size: Size,
+  canvas: Canvas,
+  take: (canvas: Canvas) => Drawn,
+  background = "white",
+) {
   const { pdfjs } = await loaded()
   const task = pdfjs.getDocument({ data: pdf, verbosity: 0, useSystemFonts: false })
   try {
@@ -136,10 +145,9 @@ async function drawn<Drawn>(pdf: Uint8Array, size: Size, canvas: Canvas, take: (
       const page = await document.getPage(number)
       const viewport = page.getViewport({ scale: width / (size.w * 0.75) })
       context.setTransform(1, 0, 0, 1, 0, 0)
-      context.fillStyle = "white"
+      context.fillStyle = background
       context.fillRect(0, 0, width, height)
-      await page.render({ canvasContext: context as never, canvas: canvas as never, viewport, background: "white" })
-        .promise
+      await page.render({ canvasContext: context as never, canvas: canvas as never, viewport, background }).promise
       pages.push(take(canvas))
       page.cleanup()
     }
@@ -147,6 +155,14 @@ async function drawn<Drawn>(pdf: Uint8Array, size: Size, canvas: Canvas, take: (
   } finally {
     await task.destroy()
   }
+}
+
+const raster: PdfInput["raster"] = async (pdf, size, scale) => {
+  const canvas = createCanvas(Math.round(size.w * scale), Math.round(size.h * scale))
+  const { width, height } = canvas
+  await drawn(pdf, size, canvas, () => undefined, "transparent")
+  const { data } = canvas.getContext("2d").getImageData(0, 0, width, height)
+  return { width, height, rgba: new Uint8Array(data.buffer, data.byteOffset, data.length) }
 }
 
 async function paint(job: PaintJob): Promise<Made> {
@@ -208,10 +224,13 @@ const files: Readonly<Record<ExportFormat, (built: Built) => Promise<Made>>> = {
     bytes: await pdfOf(fold, { ...pdf, paper }),
   }),
   png: pngFile,
-  pptx: async ({ fold, deck, product, slides }) => ({
-    file: `${exportBaseName(deck, product)}.pptx`,
-    bytes: await (await import("./picture-pptx.js")).pptxOf(fold, slides, asset),
-  }),
+  pptx: async ({ fold, deck, product, slides, pdf }) => {
+    const { pptxOf, pngBytes } = await import("./picture-pptx.js")
+    const soft = await softLayers(await inputOf(fold, pdf), pngBytes)
+    const held = async (name: string) => soft.pictures.get(name) ?? asset(name)
+    const shown = slides.map((slide, at) => ({ ...slide, nodes: soft.slides[at]?.nodes ?? slide.nodes }))
+    return { file: `${exportBaseName(deck, product)}.pptx`, bytes: await pptxOf(fold, shown, held) }
+  },
 }
 
 async function exported(job: ExportJob): Promise<Made> {

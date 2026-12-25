@@ -21,6 +21,8 @@ type Decode = (
   size: { readonly w: number; readonly h: number } | undefined,
 ) => Promise<Pixels | undefined>
 
+type Raster = (pdf: Uint8Array, size: { readonly w: number; readonly h: number }, scale: number) => Promise<Pixels>
+
 export type PdfInput = {
   readonly title: string
   readonly size: { readonly w: number; readonly h: number }
@@ -29,6 +31,7 @@ export type PdfInput = {
   readonly asset: (asset: string) => Promise<Uint8Array | undefined>
   readonly icon: (name: string, tint: doom.Hex | undefined) => Promise<PdfIcon | null>
   readonly decode?: Decode
+  readonly raster: Raster
   readonly font: (face: doom.ResolvedFace) => Promise<Uint8Array>
   readonly subsetter: Subsetter
   readonly link: (nodeId: string) => string | undefined

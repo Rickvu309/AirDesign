@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { emptyGrid, erode, type Grid, like } from "./raster.js"
+import { blur, emptyGrid, erode, type Grid, like } from "./raster.js"
 
 function referenceErode(grid: Grid, radius: number): Grid {
   const r = Math.round(radius * grid.scale)
@@ -45,5 +45,42 @@ describe("raster erode", () => {
     for (const radius of [1, 2, 4, 5]) {
       expect(erode(grid, radius).data).toEqual(referenceErode(grid, radius).data)
     }
+  })
+})
+
+function referenceBlur(grid: Grid, size: number, edge: number): Grid {
+  const { width, height } = grid
+  const [low, high] = size % 2 === 1 ? [(size - 1) / 2, (size - 1) / 2] : [size / 2, size / 2 - 1]
+  const passes = size % 2 === 1 ? [low, low, low] : [low, high, low]
+  const spans = size % 2 === 1 ? [size, size, size] : [size, size, size + 1]
+  const pass = (source: Float32Array, across: boolean, before: number, span: number) =>
+    source.map((_, at) => {
+      const [x, y] = [at % width, Math.floor(at / width)]
+      let sum = 0
+      for (let i = -before; i < span - before; i += 1) {
+        const [u, v] = across ? [x + i, y] : [x, y + i]
+        sum += u < 0 || v < 0 || u >= width || v >= height ? edge : source[v * width + u]!
+      }
+      return sum / span
+    })
+  let { data } = grid
+  for (const across of [true, false]) passes.forEach((before, i) => (data = pass(data, across, before, spans[i]!)))
+  return like(grid, data)
+}
+
+describe("raster blur", () => {
+  it("averages three boxes along each row and column, with the edge value outside the picture", () => {
+    const grid = emptyGrid(0, 0, 37, 23, 1)
+    grid.data.forEach((_, at) => (grid.data[at] = ((at * 29) % 97) / 97))
+    for (const [deviation, size] of [
+      [2, 4],
+      [2.5, 5],
+      [16, 30],
+    ] as const)
+      for (const edge of [0, 1]) {
+        const got = blur(grid, deviation, edge).data
+        const want = referenceBlur(grid, size, edge).data
+        expect(Math.max(...got.map((value, at) => Math.abs(value - want[at]!)))).toBeLessThan(1e-5)
+      }
   })
 })

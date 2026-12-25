@@ -10,7 +10,7 @@ type Area = { readonly x: number; readonly y: number; readonly w: number; readon
 const pixelsPerPx = 1.5
 const largest = 4_000_000
 const pixelsPerDeviation = 6
-const reachOf = (shadow: Shadow) => 3 * (shadow.blur / 2) + 2
+export const reachOf = (shadow: Shadow) => 3 * (shadow.blur / 2) + 2
 
 function gridOver(area: Area, margin: number, deviation: number): Grid {
   const w = area.w + 2 * margin

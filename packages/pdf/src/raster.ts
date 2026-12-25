@@ -17,7 +17,7 @@ export function emptyGrid(x: number, y: number, w: number, h: number, scale: num
   return { x, y, scale, width, height, data: new Float32Array(width * height) }
 }
 
-export const like = (grid: Grid, data = new Float32Array(grid.data.length)): Grid => ({ ...grid, data })
+export const like = (grid: Grid, data: Float32Array = new Float32Array(grid.data.length)): Grid => ({ ...grid, data })
 
 function edgesOf(ops: string, grid: Grid, dx: number, dy: number): Edge[] {
   const edges: Edge[] = []
@@ -113,28 +113,39 @@ export function fillPath(grid: Grid, ops: string, alpha = 1, dx = 0, dy = 0): vo
   }
 }
 
-function boxPass(
-  source: Float32Array,
-  target: Float32Array,
-  length: number,
-  stride: number,
-  count: number,
-  step: number,
-  left: number,
-  right: number,
-  edge: number,
-) {
+function boxAcross(grid: Grid, source: Float32Array, target: Float32Array, left: number, right: number, edge: number) {
+  const { width, height } = grid
   const size = left + right + 1
-  const padded = new Float64Array(length + size)
-  for (let line = 0; line < count; line += 1) {
-    const base = line * step
-    padded.fill(edge)
-    for (let i = 0; i < length; i += 1) padded[left + i] = source[base + i * stride]!
+  const padded = new Float64Array(width + size).fill(edge)
+  for (let y = 0; y < height; y += 1) {
+    const base = y * width
+    padded.set(source.subarray(base, base + width), left)
     let sum = 0
     for (let i = 0; i < size; i += 1) sum += padded[i]!
-    for (let i = 0; i < length; i += 1) {
-      target[base + i * stride] = sum / size
+    for (let i = 0; i < width; i += 1) {
+      target[base + i] = sum / size
       sum += padded[i + size]! - padded[i]!
+    }
+  }
+}
+
+function boxDown(grid: Grid, source: Float32Array, target: Float32Array, left: number, right: number, edge: number) {
+  const { width, height } = grid
+  const size = left + right + 1
+  const outside = new Float32Array(width).fill(edge)
+  const row = (at: number) =>
+    at < left || at >= left + height ? outside : source.subarray((at - left) * width, (at - left + 1) * width)
+  const sums = new Float64Array(width)
+  for (let i = 0; i < size; i += 1) {
+    const next = row(i)
+    for (let x = 0; x < width; x += 1) sums[x]! += next[x]!
+  }
+  for (let y = 0; y < height; y += 1) {
+    const [last, next] = [row(y), row(y + size)]
+    const base = y * width
+    for (let x = 0; x < width; x += 1) {
+      target[base + x] = sums[x]! / size
+      sums[x]! += next[x]! - last[x]!
     }
   }
 }
@@ -155,17 +166,13 @@ export function blur(grid: Grid, deviation: number, edge = 0): Grid {
           [d / 2 - 1, d / 2],
           [d / 2, d / 2],
         ]
-  const { width, height } = grid
   let a = Float32Array.from(grid.data)
   let b = new Float32Array(a.length)
-  for (const [left, right] of passes) {
-    boxPass(a, b, width, 1, height, width, left, right, edge)
-    ;[a, b] = [b, a]
-  }
-  for (const [left, right] of passes) {
-    boxPass(a, b, height, width, width, 1, left, right, edge)
-    ;[a, b] = [b, a]
-  }
+  for (const pass of [boxAcross, boxDown])
+    for (const [left, right] of passes) {
+      pass(grid, a, b, left, right, edge)
+      ;[a, b] = [b, a]
+    }
   return like(grid, a)
 }
 

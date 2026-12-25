@@ -1,5 +1,6 @@
 import type * as doom from "@airdesign/doom"
 import type { PdfInput, PdfSlide } from "../input.js"
+import type { Pixels } from "../pixels.js"
 import { writePdf } from "../write-pdf.js"
 import { loadTestFont, testSubsetter } from "./text-fonts.js"
 
@@ -59,6 +60,7 @@ export function input(slides: readonly Partial<PdfSlide>[], extra: Partial<PdfIn
     icon: () => Promise.resolve(null),
     font: loadTestFont,
     subsetter: testSubsetter,
+    raster: testRaster,
     link: () => undefined,
     ...extra,
   }
@@ -69,15 +71,11 @@ export async function openPdf(bytes: Uint8Array) {
   return pdfjs.getDocument({ data: bytes.slice(), verbosity: 0 }).promise
 }
 
-export async function show(
-  nodes: readonly doom.Resolved[],
-  background: readonly doom.ResolvedPaint[] = [],
-  extra: Partial<PdfInput> = {},
-): Promise<Shown> {
-  const bytes = await writePdf(input([{ nodes, background }], extra))
+async function drawn(bytes: Uint8Array, scale: number, background: string): Promise<Pixels> {
   const doc = await openPdf(bytes)
   const page = await doc.getPage(1)
-  const viewport = page.getViewport({ scale: 1 / 0.75 })
+  const viewport = page.getViewport({ scale: scale / 0.75 })
+  const [width, height] = [Math.round(viewport.width), Math.round(viewport.height)]
   const factory = doc.canvasFactory as {
     create: (
       w: number,
@@ -87,16 +85,25 @@ export async function show(
       context: { getImageData: (x: number, y: number, w: number, h: number) => { data: Uint8ClampedArray } }
     }
   }
-  const { canvas, context } = factory.create(viewport.width, viewport.height)
-  await page.render({ canvasContext: context, viewport, canvas } as never).promise
-  const { data } = context.getImageData(0, 0, viewport.width, viewport.height)
+  const { canvas, context } = factory.create(width, height)
+  await page.render({ canvasContext: context, viewport, canvas, background } as never).promise
+  return { width, height, rgba: new Uint8Array(context.getImageData(0, 0, width, height).data) }
+}
+
+export const testRaster: PdfInput["raster"] = (pdf, _size, scale) => drawn(pdf, scale, "transparent")
+
+export async function show(
+  nodes: readonly doom.Resolved[],
+  background: readonly doom.ResolvedPaint[] = [],
+  extra: Partial<PdfInput> = {},
+): Promise<Shown> {
+  const bytes = await writePdf(input([{ nodes, background }], extra))
+  const { width, rgba } = await drawn(bytes, 1, "white")
   return {
     bytes,
     at: (x, y) => {
-      const at = (Math.floor(y) * viewport.width + Math.floor(x)) * 4
-      const alpha = data[at + 3]! / 255
-      const over = (value: number) => Math.round(value * alpha + 255 * (1 - alpha))
-      return [over(data[at]!), over(data[at + 1]!), over(data[at + 2]!)]
+      const at = (Math.floor(y) * width + Math.floor(x)) * 4
+      return [rgba[at]!, rgba[at + 1]!, rgba[at + 2]!]
     },
   }
 }

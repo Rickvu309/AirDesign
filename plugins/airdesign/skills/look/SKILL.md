@@ -35,7 +35,7 @@ This is the whole surface. Every field below is yours to set on any layer, with 
 - `opacity`: 0 to 1.
 - `effect`: `soft`, `lifted`, `glow`, `none`, the theme's three shadows. `effectOpacity`: 0 to 1, how strong that shadow is.
 - `dropShadow` and `innerShadow`: `{ color, x, y, blur, spread, opacity? }` or `"none"`. `x`, `y` and `spread` run -1,000 to 1,000, `blur` 0 to 1,000. A `dropShadow` replaces the drop shadows of `effect`.
-- `blur`: 0 to 1,000, blurs the layer itself. A blurred ellipse with a gradient fill makes a soft glow or a colour wash behind other layers.
+- `blur`: 0 to 1,000, blurs the layer itself, a frame together with its layers. A blurred ellipse with a gradient fill makes a soft glow or a colour wash behind other layers. Screenshots and exported files show it as on screen; there the layer is a picture, so its words cannot be selected or edited.
 - `backgroundBlur`: 0 to 1,000, blurs what lies behind the layer, for frosted glass over a photo. The PDF leaves it out, so give the layer a fill that reads alone.
 - `mask: true` makes a layer the mask of the layers after it in its frame. `clip: true` on a frame cuts its children at its edge.
 

@@ -3,6 +3,8 @@ import { pptxFile, type Picture, type PptxSlide } from "@airdesign/pptx"
 import { iconSvg } from "@airdesign/render/icon-svg"
 import sharp from "sharp"
 
+import type { Decoded } from "./picture-decode.js"
+
 const iconScale = 4
 const drawnSide = 1024
 const jpegQuality = 90
@@ -66,4 +68,12 @@ export async function pptxOf(
   })
   if (unread) throw new Error("asset")
   return file
+}
+
+export async function pngBytes({ width, height, rgba }: Decoded): Promise<Uint8Array> {
+  return new Uint8Array(
+    await sharp(rgba, { raw: { width, height, channels: 4 } })
+      .png()
+      .toBuffer(),
+  )
 }
