@@ -11,6 +11,7 @@
     }
   },
   "files": [
+    "designs",
     "dist",
     "fonts",
     "logos"

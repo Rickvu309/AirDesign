@@ -2,6 +2,8 @@ layer: platform
 dependencies:
   - packages/doom#runtime
   - packages/agent#runtime
+  - packages/catalog
+  - apps/api/src/design-set
   - apps/api/src/platform
 public:
   - picture-search.ts

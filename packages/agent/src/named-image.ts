@@ -1,4 +1,4 @@
-import { brandImage, dataImage, readStoredPicture, type StoredPicture, webImage } from "@airdesign/catalog"
+import { brandImage, dataImage, designImage, readStoredPicture, type StoredPicture, webImage } from "@airdesign/catalog"
 import type { PersonAsk } from "./deck-host.js"
 import * as doom from "@airdesign/doom"
 
@@ -48,7 +48,7 @@ export const imageReasons = {
   size: "the file is 10 MB or more, the image or the pictures inside an SVG are over 40 megapixels, or the SVG is over 1 MB or 10,000 elements or would take a browser too long to draw.",
   timeout: "its server did not send the file within 10 seconds.",
   unknown:
-    "it is not an https address, a data: image, brand:<name or domain>, or an image hash from this deck or uploadLink().",
+    "it is not an https address, a data: image, brand:<name or domain>, a design: name that photos() gave, or an image hash from this deck or uploadLink().",
   absent: "this deck holds no picture with that hash.",
   many: `the call names more than ${String(imagesPerCall)} images. Send the rest in another call.`,
   full: "the deck or this account is at its storage limit. Tell the person.",
@@ -61,7 +61,11 @@ export const imageReasons = {
 } as const satisfies Record<ImageRefusal, string>
 
 const usable = (name: string) =>
-  webImage(name) || dataImage(name) || readStoredPicture(name) !== undefined || brandImage(name) !== undefined
+  webImage(name) ||
+  dataImage(name) ||
+  readStoredPicture(name) !== undefined ||
+  brandImage(name) !== undefined ||
+  designImage(name) !== undefined
 
 const dataHeader = /^data:[^,]{0,200},?/
 

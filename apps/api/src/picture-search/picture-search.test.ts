@@ -216,11 +216,21 @@ describe("each source answers only pictures a person may publish, with who made 
       asked,
     )
     const search = texturePictures(() => 0, net)
-    expect(await search({ ...ask, query: "oak" })).toEqual({ ok: false, refusal: "server" })
+    expect(await search({ ...ask, query: "marshmallow" })).toEqual({ ok: false, refusal: "server" })
+    const without = await search({ ...ask, query: "oak" })
+    expect(without).toMatchObject({ ok: true, missing: true })
+    expect(photosOf(without).map(({ credit }) => credit)).not.toContain("Texture from Poly Haven")
     broken = false
     const together = await Promise.all([1, 2].map(() => search({ ...ask, query: "oak" })))
-    expect(together.map((found) => photosOf(found).length)).toEqual([1, 1])
-    expect(asked.filter(({ url }) => url.pathname === "/assets")).toHaveLength(2)
+    for (const found of together) expect(photosOf(found)[0]?.credit).toBe("Texture from Poly Haven")
+    expect(asked.filter(({ url }) => url.pathname === "/assets")).toHaveLength(3)
+  })
+
+  it("texture answers from its own list when the other site never does", async () => {
+    const hanging = { ...fakeNet(() => ({ body: {} })), get: () => new Promise<never>(() => {}) }
+    const found = await texturePictures(() => 0, hanging, 10)({ ...ask, query: "wood" })
+    expect(found).toMatchObject({ ok: true, missing: true })
+    expect(photosOf(found).length).toBeGreaterThan(0)
   })
 
   it("texture reads its list once a day and matches the words", async () => {
@@ -231,9 +241,14 @@ describe("each source answers only pictures a person may publish, with who made 
       asked,
     )
     const search = texturePictures(() => time, net)
-    expect(photosOf(await search({ ...ask, query: "oak texture" }))).toMatchObject([
-      { width: 2048, height: 2048, credit: "Texture from Poly Haven", page: "https://polyhaven.com/a/oak_veneer_01" },
-    ])
+    const oak = photosOf(await search({ ...ask, query: "oak texture" }))
+    expect(oak[0]).toMatchObject({
+      width: 2048,
+      height: 2048,
+      credit: "Texture from Poly Haven",
+      page: "https://polyhaven.com/a/oak_veneer_01",
+    })
+    expect(oak.slice(1).map(({ credit }) => credit)).toEqual(oak.slice(1).map(() => "Texture from ambientCG"))
     expect(photosOf(await search({ ...ask, query: "marshmallow" }))).toEqual([])
     const lists = () => asked.filter(({ url }) => url.pathname === "/assets").length
     expect(lists()).toBe(1)

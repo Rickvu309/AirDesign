@@ -55,6 +55,20 @@ describe("Aira fetches pictures only from listed hosts or hosts the person named
     expect(asked.slice(sent)).toEqual(["dns upload.wikimedia.org", hop])
   })
 
+  it("places a pattern photos() named without asking anyone, and refuses a design name it does not hold", async () => {
+    const { stack, owner, asked, agentOf, chat } = reach
+    const deck = await stack.deckOf(owner)
+    const aira = await agentOf(owner, "aira")
+    const sent = asked.length
+    const placed = await aira.execute(deck, insertPicture("design:patterns/waves-1?0b1f3a-ff7a59"), chat())
+    expect(placed, JSON.stringify(placed)).toMatchObject({ ok: true })
+    expect(await aira.execute(deck, insertPicture("design:patterns/no-such-thing"), chat())).toMatchObject({
+      ok: false,
+      note: expect.stringContaining("a design: name that photos() gave"),
+    })
+    expect(asked.slice(sent)).toEqual([])
+  })
+
   it("bounds a logo lookup to a brand's own site and asks for anything longer", async () => {
     const { stack, owner, asked, agentOf, chat } = reach
     const deck = await stack.deckOf(owner)

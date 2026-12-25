@@ -1,0 +1,10 @@
+layer: platform
+dependencies:
+  - packages/doom#runtime
+  - packages/catalog
+  - apps/api/src/platform
+public:
+  - design-set.ts
+  - fitting.ts
+max_public_names: 8
+max_lines: 520

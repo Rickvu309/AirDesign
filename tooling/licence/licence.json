@@ -43,6 +43,10 @@
   ],
   "ownArtwork": [
     {
+      "file": "apps/api/designs/drawn.jsonl",
+      "reason": "sunbursts, art deco fans and arches and halftone dots, computed by our own script for the pattern search"
+    },
+    {
       "file": "apps/site/src/access/sign-in/christmas-hat-art.svg",
       "reason": "the Santa hat on the logo of the sign-in page, drawn by us"
     },
@@ -763,6 +767,42 @@
       "name": "ONNX Runtime by Microsoft (https://github.com/microsoft/onnxruntime), whose npm package leaves its licence out, shipped in the photo service",
       "licence": "MIT",
       "files": ["apps/photo/licenses/onnxruntime.txt"]
+    },
+    {
+      "name": "Fluent Emoji by Microsoft (https://github.com/microsoft/fluentui-emoji), names and file paths; each picture is fetched when a person places it",
+      "licence": "MIT",
+      "files": ["apps/api/designs/fluent.tsv", "apps/api/designs/licenses/fluent.txt"]
+    },
+    {
+      "name": "Flowbite Illustrations by Themesberg (https://github.com/themesberg/flowbite-illustrations), names; each picture is fetched when a person places it",
+      "licence": "MIT",
+      "files": ["apps/api/designs/flowbite.tsv", "apps/api/designs/licenses/flowbite.txt"]
+    },
+    {
+      "name": "Coolshapes by realvjy (https://coolshap.es), names; each picture is fetched when a person places it",
+      "licence": "MIT",
+      "files": ["apps/api/designs/coolshapes.tsv", "apps/api/designs/licenses/coolshapes.txt"]
+    },
+    {
+      "name": "Pattern drawings from pattern.monster (https://github.com/catchspider2002/svelte-svg-patterns)",
+      "licence": "MIT",
+      "files": ["apps/api/designs/patterns.jsonl", "apps/api/designs/licenses/patterns.txt"]
+    },
+    {
+      "name": "dddoodle by fffuel (https://fffuel.co/dddoodle/), names; each picture is fetched when a person places it, and its credit is given with it",
+      "licence": "CC-BY-4.0",
+      "files": ["apps/api/designs/dddoodle.tsv"]
+    },
+    {
+      "name": "3dicons (https://3dicons.co), Open Doodles (https://www.opendoodles.com), Transhumans (https://www.transhumans.xyz), vintageart (https://github.com/WelshPixie/vintageart) and ambientCG (https://ambientcg.com), names and file paths; each picture is fetched when a person places it",
+      "licence": "CC0-1.0",
+      "files": [
+        "apps/api/designs/3dicons.tsv",
+        "apps/api/designs/open-doodles.tsv",
+        "apps/api/designs/transhumans.tsv",
+        "apps/api/designs/vintageart.tsv",
+        "apps/api/designs/ambientcg.tsv"
+      ]
     }
   ],
   "contact": "minhquanvu3902@gmail.com",
