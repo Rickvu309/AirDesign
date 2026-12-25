@@ -220,7 +220,7 @@ export const figure = defineBlock({
   advice: "Split a larger machine into two figures, one per assembly.",
   fitWidth: true,
   fitHeight: true,
-  prints: true,
+  prints: ({ studio }) => Object.keys(studio ?? {}).length > 0,
   build: ({ title, subtitle, ...scene }, kit, _form, width, height, unprinted): LayoutFrame => {
     const { studio, ...technical } = scene
     const shown = unprinted === true ? unprintedStudio : (raw: typeof scene) => keptStudio(raw) ?? readStudio(raw)

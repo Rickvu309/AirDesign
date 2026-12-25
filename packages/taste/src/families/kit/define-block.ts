@@ -113,7 +113,7 @@ export type BlockSpec<S extends Schema, F extends string> = {
   readonly leastWhenNarrow?: true
   readonly growsToMinimum?: true
   readonly fill?: (props: Values<S>, kit: Kit) => readonly Kit[]
-  readonly prints?: true
+  readonly prints?: (stored: Readonly<Record<string, unknown>>) => boolean
   readonly build: (
     props: Values<S>,
     kit: Kit,

@@ -14,6 +14,7 @@ vi.mock("./catalog/index.js", async (original) => {
 })
 
 const { block, placementRules, startRules, studioPrints, style, styles } = await import("./index.js")
+const { figure } = await import("./blocks/explain/figure/block.js")
 const { blockNotes } = await import("./noted-blocks.js")
 const { layOutFromDrafts, layOutFromPrints } = await import("./testing/index.js")
 
@@ -122,6 +123,19 @@ it("draws a figure whose labels the new look moves", () => {
   const { writes } = changed(fold, [{ op: "variables", values: { "space.300": 26 } }])
   expect(drawn.count).toBe(1)
   expect(writes.some(({ prop }) => prop === "fills")).toBe(true)
+})
+
+it("builds a figure with no realistic picture once in the old look and once in the new", () => {
+  const builds = vi.spyOn(figure, "build")
+  const technical = { pins: [{ on: "Workpiece", label: "Workpiece" }] }
+  for (const stored of [technical, { ...technical, studio: {} }]) {
+    const fold = deckWith([stored])
+    builds.mockClear()
+    const { writes } = changed(fold, [{ op: "variables", values: { "space.300": 26 } }])
+    expect(writes.length).toBeGreaterThan(1)
+    expect(builds).toHaveBeenCalledTimes(2)
+  }
+  builds.mockRestore()
 })
 
 it("writes for every look what drawing each figure again would write", { timeout: 60_000 }, () => {

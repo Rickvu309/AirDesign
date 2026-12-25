@@ -100,7 +100,7 @@ function restyledNode(
 ): Rebuild {
   if (scalesWithPage(definition, at.deck.size)) return redrawnOnPage(node, origin, at)
   const unchanged = () => restyledNode(node, origin, definition, at, true) === undefined
-  if (definition.prints === true && !unprinted && unchanged()) return undefined
+  if (!unprinted && definition.prints?.(origin.props) === true && unchanged()) return undefined
   const { before, prior, variables, resized, monoChanged } = at
   const { theme, size, values } = at.deck
   const form = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!

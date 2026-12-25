@@ -1,4 +1,4 @@
-import type { TemplateNode } from "../../tree/index.js"
+import { type TemplateNode, drawBlock } from "../../tree/index.js"
 import type { Flat } from "./camera.js"
 import { isRecord } from "./scene-read.js"
 import type { Marked, Stroke } from "./studio-dimensions.js"
@@ -29,11 +29,11 @@ const strokes: readonly Stroke[] = [false, true].map((ends) => ({ from: spot, to
 
 export function unprinted({ pins, measures }: Unprinted, { w, h, pad, labels, dimensions }: Room) {
   const sized = (width: number, height: number) => ({ x: 0, y: 0, w: width, h: height })
-  const layer: TemplateNode = {
+  const layer: TemplateNode = drawBlock({
     type: "shape",
     name: JSON.stringify({ w, h, pad, labels, dimensions }),
     props: { geometry: { kind: "rect" } },
-  }
+  })
   return {
     w,
     h,
