@@ -53,7 +53,7 @@ describe("each source answers only pictures a person may publish, with who made 
       height: 2560,
     })
     expect(photos.map(({ alt }) => alt)).toContain("Rolled food in a restaurant")
-    expect(asked).toHaveLength(2)
+    expect(asked).toHaveLength(1)
   })
 
   const commonsPage = (about: Readonly<Record<string, string>>, path = "/wikipedia/commons/a/ab/Sample.jpg") => ({
@@ -110,46 +110,37 @@ describe("each source answers only pictures a person may publish, with who made 
     )
   })
 
-  it("world answers what one of its two searches found when time runs out, and lets the next search in", async () => {
+  it("world asks three times at once, and lets the next search in when one is stopped", async () => {
     let calls = 0
-    const over = new AbortController()
     const net = fakeNet(() => ({ body: commonsPage({}) }))
-    const slow = {
+    const stuck = {
       ...net,
       get: (...sent: Parameters<typeof net.get>) => {
         calls += 1
-        if (calls === 1) return net.get(...sent)
+        if (calls > 3) return net.get(...sent)
         return new Promise<never>((_, failed) => sent[2].addEventListener("abort", () => failed(sent[2].reason)))
       },
     }
-    const search = worldPhotos(slow)
-    const first = search(ask, over.signal)
-    const stuck = [search(ask, over.signal), search(ask, over.signal)]
-    await expect.poll(() => calls).toBe(4)
+    const search = worldPhotos(stuck)
+    const over = new AbortController()
+    const running = [1, 2, 3].map(() => search(ask, over.signal))
+    await expect.poll(() => calls).toBe(3)
     const fourth = new AbortController()
     const waiting = search(ask, fourth.signal)
     fourth.abort()
     expect(await waiting).toEqual({ ok: false, refusal: "limit" })
-    expect(calls).toBe(4)
+    const fifth = search(ask)
+    expect(calls).toBe(3)
     over.abort()
-    expect(photosOf(await first)).toHaveLength(1)
-    expect(await Promise.all(stuck)).toEqual([
-      { ok: false, refusal: "server" },
-      { ok: false, refusal: "limit" },
-    ])
-    calls = 0
-    const again = new AbortController()
-    const next = search(ask, again.signal)
-    await expect.poll(() => calls).toBe(2)
-    again.abort()
-    expect(photosOf(await next)).toHaveLength(1)
+    expect(await Promise.all(running)).toEqual([1, 2, 3].map(() => ({ ok: false, refusal: "server" })))
+    expect(photosOf(await fifth)).toHaveLength(1)
   })
 
   it("world asks nothing for a while after Wikimedia says it was asked too often", async () => {
     const asked: Asked[] = []
     const search = worldPhotos(fakeNet(() => ({ status: 429, body: {} }), asked))
     for (const _ of [1, 2]) expect(await search(ask)).toEqual({ ok: false, refusal: "limit" })
-    expect(asked).toHaveLength(2)
+    expect(asked).toHaveLength(1)
   })
 
   it("world warns about a person or a mark, and leaves out what other laws limit", async () => {
@@ -175,14 +166,25 @@ describe("each source answers only pictures a person may publish, with who made 
     for (const { url } of asked) expect(url.searchParams.get("gsrsearch")).toMatch(/ phở haswbstatement P275 OR x$/)
   })
 
-  it("world asks again when Wikimedia says its search is busy, and gives up after three tries", async () => {
+  it("world asks again when Wikimedia says its search is busy, and gives up for a while after six tries", async () => {
     let calls = 0
-    const busyOnce = fakeNet(() => ({ body: (calls += 1) <= 2 ? { error: { code: "busy" } } : answers.world }))
+    const busyOnce = fakeNet(() => ({
+      body: (calls += 1) <= 2 ? { error: { code: "cirrussearch-too-busy-error" } } : answers.world,
+    }))
     expect(photosOf(await worldPhotos(busyOnce, 0)(ask))).toHaveLength(2)
     const asked: Asked[] = []
-    const busy = fakeNet(() => ({ body: { error: { code: "busy" } } }), asked)
-    expect(await worldPhotos(busy, 0)(ask)).toEqual({ ok: false, refusal: "limit" })
+    const busy = worldPhotos(
+      fakeNet(() => ({ body: { error: { code: "cirrussearch-too-busy-error" } } }), asked),
+      0,
+    )
+    for (const _ of [1, 2]) expect(await busy(ask)).toEqual({ ok: false, refusal: "limit" })
     expect(asked).toHaveLength(6)
+    const broken = worldPhotos(
+      fakeNet(() => ({ body: { error: { code: "internal" } } }), asked),
+      0,
+    )
+    expect(await broken(ask)).toEqual({ ok: false, refusal: "server" })
+    expect(asked).toHaveLength(9)
   })
 
   it("space takes the largest file a deck can hold and leaves out what is too small or not NASA's", async () => {

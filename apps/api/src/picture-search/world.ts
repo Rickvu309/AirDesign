@@ -19,7 +19,6 @@ import {
   ranked,
   shaped,
   side,
-  together,
   unreleased,
   wordsOf,
 } from "./source.js"
@@ -36,12 +35,12 @@ const tooMany = { ok: false, refusal: "limit" } as const
 const longestCredit = 240
 const longestMarkup = 4_000
 const rest = 60_000
-const tries = 3
-const pause = 600
+const shortRest = 10_000
+const tries = { busy: 6, broken: 3 } as const
+const pause = 500
 
 const openLicences =
   "haswbstatement:P275=Q6938433|P275=Q20007257|P275=Q14947546|P275=Q18810333|P275=Q19125117|P6216=Q19652"
-const judgedGood = "haswbstatement:P6731=Q63348049|P6731=Q63348069|P6731=Q63348040"
 const readable = /^(?:CC0|Public domain|CC BY \d\.\d(?: [a-z]{2})?)$/i
 const cleared = /^(?:personality|trademarked|trademark)$/i
 const photographs = ["filetype:bitmap", `filew:>${String(leastWidth)}`]
@@ -161,7 +160,7 @@ function pagesOf(json: unknown): readonly unknown[] | undefined {
 
 type Paged =
   | { readonly ok: true; readonly pages: readonly unknown[] }
-  | (Extract<PicturesFound, { readonly ok: false }> & { readonly full: boolean })
+  | (Extract<PicturesFound, { readonly ok: false }> & { readonly rest: number })
 
 async function commons(
   net: PinnedNet,
@@ -185,14 +184,16 @@ async function commons(
       "LicenseShortName|LicenseUrl|Artist|Attribution|ImageDescription|Restrictions|DateTimeOriginal|Categories",
     iiextmetadatalanguage: "en",
   })
-  for (let tried = 1; tried <= tries; tried += 1) {
+  let isBusy = false
+  for (let tried = 1; tried <= (isBusy ? tries.busy : tries.broken); tried += 1) {
     if (tried > 1) await paused(wait, undefined, over === undefined ? {} : { signal: over }).catch(() => undefined)
     const answer = await askJson(net, `https://${pageHost}/w/api.php?${query}`, over)
-    if (!answer.ok) return { ...answer, full: answer.refusal === "limit" }
+    if (!answer.ok) return { ...answer, rest: answer.refusal === "limit" ? rest : 0 }
     const pages = pagesOf(answer.json)
     if (pages !== undefined) return { ok: true, pages }
+    isBusy = /busy/.test(String(field(field(answer.json, "error"), "code")))
   }
-  return { ok: false, refusal: "limit", full: false }
+  return isBusy ? { ...tooMany, rest: shortRest } : { ok: false, refusal: "server", rest: 0 }
 }
 
 function datedOf(page: unknown): Found["dated"] {
@@ -226,10 +227,6 @@ export function commonsPictures(
   const waiting: (() => void)[] = []
   let resting: AbortSignal | undefined
   const isResting = () => resting?.aborted === false
-  const refusedNow = (): PicturesFound => {
-    resting = AbortSignal.timeout(rest)
-    return tooMany
-  }
   const turn = (over: AbortSignal | undefined) =>
     new Promise<boolean>((answered) => {
       const next = () => {
@@ -253,7 +250,8 @@ export function commonsPictures(
     if (words === "") return { ok: true, photos: [] }
     const answer = await commons(net, words, rules, wait, over)
     if (answer.ok) return { ok: true, photos: photosOf(answer.pages, ask) }
-    return answer.full ? refusedNow() : { ok: false, refusal: answer.refusal }
+    if (answer.rest > 0 && !isResting()) resting = AbortSignal.timeout(answer.rest)
+    return { ok: false, refusal: answer.refusal }
   }
   const source =
     (rules: readonly string[], written = searchable): PictureSource =>
@@ -273,7 +271,7 @@ export function commonsPictures(
     const words = wordsOf(query)
     return words.length === 0 ? "" : `(${words.join(" OR ")})`
   })
-  const real = together(source([...photographs, judgedGood]), source(photographs))
+  const real = source(photographs)
   return {
     given: async (ask, over) => {
       const found = await anyWord(ask, over)
