@@ -134,9 +134,9 @@ export async function keepFilmFile(
   const shut = await closed(db, asked.deck, email)
   if (shut !== undefined) return shut
   if (store === undefined) return refused("storage")
+  const key = await arrivingKey(db, asked, email)
   const held = await heldFile(db, asked)
   if (held !== undefined) return held
-  const key = await arrivingKey(db, asked, email)
   const size = key === undefined ? undefined : await store.size(key)
   if (key === undefined || size === undefined) return refused("missing")
   const file = await checked(store, key, size, asked.sha256)
