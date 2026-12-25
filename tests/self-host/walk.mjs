@@ -14,7 +14,7 @@ import {
   productCopy,
   templateCopy,
 } from "../../.agents/skills/verify-airdesign/bin/product-copy.mjs"
-import { leaveShow } from "../../.agents/skills/verify-airdesign/journeys/first-show.mjs"
+import { withoutShow } from "../../.agents/skills/verify-airdesign/journeys/first-show.mjs"
 import { keepFailedPage, watch } from "./failed-page.mjs"
 
 const fromApi = createRequire(new URL("../../apps/api/package.json", import.meta.url))
@@ -124,11 +124,7 @@ async function savedDeck(page, deck) {
 }
 
 async function openContext() {
-  const context = await browser.newContext({
-    baseURL: origin,
-    viewport: { width: 1600, height: 1000 },
-    reducedMotion: "reduce",
-  })
+  const context = await browser.newContext({ baseURL: origin, viewport: { width: 1600, height: 1000 } })
   context.on("request", (request) => {
     const url = new URL(request.url())
     if (url.protocol.startsWith("http") && !loopback.has(url.hostname)) outside.push(url.href)
@@ -141,6 +137,7 @@ async function openContext() {
   await opened.addInitScript(() => {
     window.print = () => {}
   })
+  await withoutShow(opened)
   watching = watch(opened)
   return opened
 }
@@ -201,7 +198,6 @@ async function firstVisit(page) {
     await expect(page).toHaveURL(/\/sign-in\b/)
     await page.getByLabel("Email").fill(email)
     await page.getByRole("button", { name: "Continue with email" }).click()
-    await leaveShow({ page, expect })
     await page.getByLabel(accountCopy.name, { exact: true }).fill("Stranger")
     await page.getByRole("button", { name: accountCopy.nameContinue, exact: true }).click()
   })

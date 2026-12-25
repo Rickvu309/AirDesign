@@ -12,8 +12,9 @@ Journey `first-show` walks it from a new account to an open file. `apps/web/src/
 ## Driving it with verify-airdesign
 
 - `kit.signIn(undefined, { nameless: true })` signs in without a name. A plain `signIn()` names the account, so the show never opens.
-- With reduced motion, which the kit sets, each scene shows finished and the show takes about a minute without a graphics card.
+- Without a graphics card the show gives way to the plain name page. The journey hides the missing card from the page. With reduced motion, which the kit sets, each scene shows finished.
+- `withoutShow(page)` gives the plain name page on every machine. Use it in a walk that signs up and tests something else.
 
 ## Gotchas
 
-- With full motion and no graphics card the show finds the computer too slow and gives way to the plain name page. To film it, step the clock that `requestAnimationFrame` passes by 45 ms a frame.
+- To film it with full motion and no graphics card, hide the missing card as the journey does, and step the clock that `requestAnimationFrame` passes by 45 ms a frame.

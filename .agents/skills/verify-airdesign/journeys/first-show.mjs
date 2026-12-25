@@ -2,11 +2,26 @@ import { accountCopy, homeCopy, showtimeCopy, showtimeTopics } from "../bin/prod
 
 const asked = "why cats run the internet"
 
-export async function leaveShow({ page, expect }) {
-  const show = page.getByRole("dialog", { name: showtimeCopy.title })
-  await expect(show.getByRole("button", { name: showtimeCopy.skip })).toBeVisible({ timeout: 20_000 })
-  await page.keyboard.press("Escape")
-  await expect(show).toHaveCount(0)
+export async function withoutShow(page) {
+  await page.addInitScript(() => {
+    const { getContext } = HTMLCanvasElement.prototype
+    HTMLCanvasElement.prototype.getContext = function (kind, ...rest) {
+      return kind === "webgl2" ? null : getContext.call(this, kind, ...rest)
+    }
+  })
+}
+
+async function withGraphicsCard(page) {
+  await page.addInitScript(() => {
+    const { getContext } = HTMLCanvasElement.prototype
+    HTMLCanvasElement.prototype.getContext = function (kind, options) {
+      return getContext.call(this, kind, { ...options, failIfMajorPerformanceCaveat: false })
+    }
+    const { getExtension } = WebGL2RenderingContext.prototype
+    WebGL2RenderingContext.prototype.getExtension = function (name) {
+      return name === "WEBGL_debug_renderer_info" ? null : getExtension.call(this, name)
+    }
+  })
 }
 
 export default async function drive(kit) {
@@ -15,6 +30,7 @@ export default async function drive(kit) {
   const topic = show.getByRole("textbox", { name: showtimeCopy.topic })
   const slow = { timeout: 60_000 }
 
+  await withGraphicsCard(page)
   await page.setViewportSize({ width: 960, height: 600 })
   await kit.signIn(undefined, { nameless: true })
   await page.goto("/")

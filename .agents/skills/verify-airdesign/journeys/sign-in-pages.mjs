@@ -2,7 +2,7 @@ import { setTimeout as delay } from "node:timers/promises"
 import { productCopy, accountCopy } from "../bin/product-copy.mjs"
 import { expect } from "@playwright/test"
 import signUpName from "../look/states/sign-up-name.mjs"
-import { leaveShow } from "./first-show.mjs"
+import { withoutShow } from "./first-show.mjs"
 
 const phone = { width: 390, height: 844 }
 const desktop = { width: 1470, height: 923 }
@@ -49,6 +49,7 @@ async function sitePages(kit, size, address) {
 export default async function drive(kit) {
   const { page, origin, siteOrigin, mailParts, capture, note } = kit
   const address = `look${Date.now().toString(36)}@example.com`
+  await withoutShow(page)
   await sitePages(kit, desktop, address)
   await sitePages(kit, phone, address)
   await page.setViewportSize(desktop)
@@ -57,14 +58,12 @@ export default async function drive(kit) {
   const first = await mailParts(address)
   await (await codeEntry(page)).fill(`${first.code.slice(0, 3)} ${first.code.slice(3)}`)
   await expect(page).toHaveURL(`${origin}/`)
-  await leaveShow({ page, expect })
   await expect(page.getByRole("heading", { name: accountCopy.nameTitle })).toBeVisible()
   await capture("sign-up-name")
   await page.getByLabel(accountCopy.name, { exact: true }).fill("   ")
   await page.getByRole("button", { name: accountCopy.nameContinue, exact: true }).click()
   await expect(page.getByRole("alert")).toHaveText(accountCopy.nameInvalid)
   await page.reload()
-  await leaveShow({ page, expect })
   await expect(page.getByRole("heading", { name: accountCopy.nameTitle })).toBeVisible()
   await page.setViewportSize(phone)
   await capture("sign-up-name-phone")

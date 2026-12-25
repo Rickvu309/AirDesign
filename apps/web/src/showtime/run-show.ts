@@ -1,4 +1,4 @@
-import { openTheatre, type Pointer } from "./house/theatre"
+import { drawnWithoutCard, openTheatre, type Pointer } from "./house/theatre"
 import { startReel, type Reel } from "./reel"
 import type { Parts, ShowBoard } from "./show-state"
 import type { Sound } from "./sound"
@@ -48,9 +48,9 @@ export function runShow(stage: Stage): Running | undefined {
   const context = canvas.getContext("webgl2", {
     antialias: false,
     powerPreference: "high-performance",
-    failIfMajorPerformanceCaveat: !still,
+    failIfMajorPerformanceCaveat: true,
   })
-  if (context === null) return undefined
+  if (context === null || drawnWithoutCard(context)) return undefined
   canvas.setAttribute("aria-hidden", "true")
   host.prepend(canvas)
   const reel = startReel(signal, still)

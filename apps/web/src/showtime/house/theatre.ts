@@ -32,6 +32,12 @@ const settling = 20
 const stillRest = 0.25
 const roughest = 0.7
 
+export function drawnWithoutCard(context: WebGL2RenderingContext): boolean {
+  const named = context.getExtension("WEBGL_debug_renderer_info")
+  if (named === null) return false
+  return /swiftshader|llvmpipe|software|basic render/i.test(String(context.getParameter(named.UNMASKED_RENDERER_WEBGL)))
+}
+
 export function openTheatre({ canvas, context, reel, view, pointer, pixels, family }: Doors) {
   const { still } = reel
   const renderer = new WebGLRenderer({ canvas, context, antialias: false })
@@ -65,6 +71,7 @@ export function openTheatre({ canvas, context, reel, view, pointer, pixels, fami
 
   const size = () => {
     rest = 0
+    drew = false
     const [w, h] = [Math.floor(view.w * quality), Math.floor(view.h * quality)]
     renderer.setPixelRatio(quality)
     renderer.setSize(view.w, view.h, false)
