@@ -20,8 +20,9 @@ door:
     face-writes.ts: [faceWrites, personAbove, shownFace]
     figure-writes.ts: [figureWrites, finishFigures, writeTurn]
     grid-move.ts: [GridMoveSide, gridAnchor, gridMovePlacement, sameGroups]
-    held-undo.ts: [holdUndo]
+    held-undo.ts: [HeldUndo, holdUndo]
     layer-menu.tsx: [LayerMenu]
+    left-deck.ts: [whenLeft]
     notes.tsx: [SlideNotes, notesOf]
     picture-box.ts: [pictureBox]
     block-link.ts: [selectionBlock]
@@ -40,5 +41,5 @@ door:
     use-media-flush.ts: [flushPictures, useMediaFlush]
     use-pictures.ts: [useDoomPictures]
     use-rebuild-notice.ts: [useRebuildNotice]
-max_public_names: 70
-max_lines: 2580
+max_public_names: 77
+max_lines: 2860

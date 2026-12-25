@@ -25,6 +25,9 @@ type Call = {
 }
 
 const settle = () => new Promise<void>((resolve) => setTimeout(resolve))
+const never = () => new Promise<void>(() => undefined)
+const named = (client: { readonly view: () => doom.Doom }, node: doom.NodeId) =>
+  doom.propOf(client.view().nodes.get(node), "name")
 
 const picture = (name: string, asset: string): doom.TreeNode => ({
   type: "shape",
@@ -35,7 +38,13 @@ const picture = (name: string, asset: string): doom.TreeNode => ({
   },
 })
 
-async function desk() {
+type Stubs = {
+  readonly show?: () => Promise<void>
+  readonly upload?: () => Promise<void>
+  readonly recipe?: () => Promise<void>
+}
+
+async function desk({ show = settle, upload = settle, recipe: reading = settle }: Stubs = {}) {
   const grown = doom.doomFromTree({
     theme: testTheme,
     slides: [{ children: [picture("House shadow", other), picture("House", original), picture("Tree", other)] }],
@@ -49,8 +58,14 @@ async function desk() {
   const refused = vi.fn()
   let clock = 0
   const pauses: number[] = []
+  const offline = { now: false }
   const ask: PhotoAsk = {
-    recipe: async (asset) => ({ ok: true, ...(recipes.get(asset) ?? { original: asset, recipe: {} }) }),
+    recipe: async (asset) => {
+      await reading()
+      return offline.now
+        ? { ok: false, refusal: "offline" }
+        : { ok: true, ...(recipes.get(asset) ?? { original: asset, recipe: {} }) }
+    },
     bake: (from, recipe, signal) =>
       new Promise((resolve) => {
         const first = recipes.get(from)?.original ?? from
@@ -59,9 +74,10 @@ async function desk() {
           from,
           recipe,
           signal,
-          answer: async (given = { ok: true, asset }) => {
-            if (given.ok && given.asset !== first) recipes.set(given.asset, { original: first, recipe })
+          answer: async (given = { ok: true, asset, recipe }) => {
+            if (given.ok && given.asset !== first) recipes.set(given.asset, { original: first, recipe: given.recipe })
             resolve(given)
+            await settle()
             await settle()
           },
         })
@@ -70,9 +86,9 @@ async function desk() {
   const photos = openPhotoDesk({
     client,
     ask,
-    show: async () => undefined,
+    show,
     landing: () => undefined,
-    upload: async () => undefined,
+    upload,
     refused,
     now: () => clock,
     pause: async (ms) => {
@@ -83,7 +99,7 @@ async function desk() {
   const node = grown.ids.House!
   const tree = grown.ids.Tree!
   const shown = () => imageOn(client.view(), node)?.asset
-  return { remote, client, photos, calls, refused, node, tree, shown, pauses }
+  return { remote, client, photos, calls, refused, node, tree, shown, pauses, offline }
 }
 
 const light = { part: "light", apply: withLight(100) } as const
@@ -206,23 +222,135 @@ describe("a photo edit on the web", () => {
     expect(shadows()).toHaveLength(1)
   })
 
-  it("stays dropped when an undone photo comes back with redo", async () => {
+  it("stays dropped when a replaced photo comes back with undo", async () => {
     const { client, photos, calls, node, shown } = await desk()
-    const lighting = photos.change({ node, ...light })
-    await settle()
-    await calls[0]!.answer()
-    await lighting
-    const lit = shown()
     const cutting = photos.change({ node, ...cut })
     await settle()
-    client.push([{ node, prop: "name", value: "Home" }])
+    client.push([{ node, prop: "fills", value: [{ kind: "image", asset: other, fit: "fill" }] }])
     client.undo()
-    client.undo()
-    client.redo()
-    expect(shown()).toBe(lit)
-    await calls[1]!.answer()
+    expect(shown()).toBe(original)
+    await calls[0]!.answer()
     expect(await cutting).toBe("dropped")
-    expect(shown()).toBe(lit)
+    expect(shown()).toBe(original)
+  })
+
+  it.each([
+    ["the first read", { recipe: never }, 0, undefined],
+    ["the upload", { upload: never }, 1, { ok: false, refusal: "missing" }],
+    ["the new picture", { show: never }, 1, undefined],
+  ] as const)("gives undo back at once when an edit is cancelled during %s", async (_name, stubs, asked, answer) => {
+    const { client, photos, calls, node, tree } = await desk(stubs)
+    client.push([{ node: tree, prop: "name", value: "Oak" }])
+    void photos.change({ node, ...cut })
+    await settle()
+    await settle()
+    expect(calls).toHaveLength(asked)
+    await calls[0]?.answer(answer)
+    photos.cancel(photos.jobs()[0]!.id)
+    client.undo()
+    expect(named(client, tree)).toBe("Tree")
+  })
+
+  it("steps back through edits in the order they were asked for, landed or still running", async () => {
+    const { client, photos, calls, node, tree, shown } = await desk()
+    const cutting = photos.change({ node: tree, ...cut })
+    await settle()
+    const lighting = photos.change({ node, ...light })
+    await settle()
+    await settle()
+    await calls[1]!.answer()
+    expect(await lighting).toBe("done")
+    client.undo()
+    expect(shown()).toBe(original)
+    expect(photos.jobs()).toHaveLength(1)
+    client.undo()
+    expect(photos.jobs()).toEqual([])
+    await calls[0]!.answer()
+    expect(await cutting).toBe("cancelled")
+  })
+
+  it("stops the newer edit first when an older one lands before it", async () => {
+    const { client, photos, calls, node, tree, shown } = await desk()
+    void photos.change({ node: tree, ...cut })
+    await settle()
+    const lighting = photos.change({ node, ...light })
+    await settle()
+    await settle()
+    await calls[0]!.answer()
+    client.undo()
+    await calls[1]!.answer()
+    expect(await lighting).toBe("cancelled")
+    expect(imageOn(client.view(), tree)?.asset).not.toBe(other)
+    client.undo()
+    expect(imageOn(client.view(), tree)?.asset).toBe(other)
+    expect(shown()).toBe(original)
+  })
+
+  it("lists no edit that changed nothing, and lets one that changed nothing be taken off", async () => {
+    const { photos, calls, node, shown } = await desk()
+    const turned = photos.change({ node, ...turn })
+    await settle()
+    await calls[0]!.answer()
+    await turned
+    const asset = shown()!
+    const lit = photos.change({ node, ...light })
+    await settle()
+    await calls[1]!.answer({ ok: true, asset, recipe: { straighten: 2 } })
+    expect(await lit).toBe("same")
+    expect(photos.known(asset)?.recipe).toEqual({ straighten: 2 })
+    const back = photos.change({ node, part: "straighten", apply: without("straighten") })
+    await settle()
+    await calls[2]!.answer({ ok: true, asset, recipe: {} })
+    expect(await back).toBe("done")
+    expect(photos.known(asset)?.recipe).toEqual({})
+  })
+
+  it("reads a photo's edits again until the server answers", async () => {
+    const { photos, pauses, offline } = await desk()
+    offline.now = true
+    const stop = new AbortController()
+    void photos.follow(original, stop.signal)
+    while (pauses.length < 2) await settle()
+    expect(photos.known(original)).toBeUndefined()
+    offline.now = false
+    await settle()
+    await settle()
+    await settle()
+    expect(photos.known(original)).toEqual({ original, recipe: {} })
+    stop.abort()
+  })
+
+  it("stops a preview once nobody wants it, and keeps one that somebody does", async () => {
+    const { photos, calls } = await desk()
+    const [one, two] = [new AbortController(), new AbortController()]
+    void photos.preview(original, withLight(100), one.signal)
+    void photos.preview(original, withLight(100), two.signal)
+    await settle()
+    await settle()
+    expect(calls).toHaveLength(1)
+    one.abort()
+    expect(calls[0]!.signal.aborted).toBe(false)
+    two.abort()
+    expect(calls[0]!.signal.aborted).toBe(true)
+    void photos.preview(original, withLight(100), new AbortController().signal)
+    await settle()
+    expect(calls).toHaveLength(2)
+  })
+
+  it("stops its edits and previews when the deck is left, and says nothing", async () => {
+    const { client, photos, calls, node, tree, refused } = await desk()
+    client.push([{ node: tree, prop: "name", value: "Oak" }])
+    const cutting = photos.change({ node, ...cut })
+    void photos.preview(original, withLight(100), new AbortController().signal)
+    await settle()
+    await settle()
+    photos.close()
+    expect(calls.map(({ signal }) => signal.aborted)).toEqual([true, true])
+    await calls[0]!.answer()
+    expect(await cutting).toBe("cancelled")
+    expect(refused).not.toHaveBeenCalled()
+    client.undo()
+    expect(named(client, tree)).toBe("Tree")
   })
 
   it("takes the running edit back when undo comes before its result", async () => {

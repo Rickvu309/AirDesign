@@ -13,6 +13,7 @@ door:
   index.ts:
     photo-on.ts: [photoOn]
     photo-shown.ts: [PhotoTurn, liveWrites, usePhotoShown]
+    still-photo.ts: [useStillPhotos]
     photo-tools-seam.tsx: [PhotoBar, PhotoEditList]
-max_public_names: 9
-max_lines: 2890
+max_public_names: 10
+max_lines: 3400

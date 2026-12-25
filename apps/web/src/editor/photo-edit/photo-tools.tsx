@@ -4,8 +4,10 @@ import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useSta
 import { createPortal } from "react-dom"
 import { type Announcement, Announcer } from "@/components/ui/announcer"
 import { photoCopy } from "@/copy/photo-copy"
-import { composing } from "@/lib/composing"
+import { composing, typing } from "@/lib/composing"
 import { useMediaQuery } from "@/lib/screen-layout"
+import { holdUndo } from "../deck-session/index"
+import { type HeldValues, useHeldValues } from "./held-values"
 import { brushSizes, CropBar, EraseBar, LightBar, LookBar, MainBar, type PhotoTool } from "./photo-bars"
 import {
   lightByHand,
@@ -28,7 +30,8 @@ import { photoOn } from "./photo-on"
 import type { BarSize } from "./photo-parts"
 import { markOf, type Stroke, turnedGrowth } from "./photo-shape"
 import { BrushLayer, PhotoSurface, StillPhoto, surfaceBox } from "./photo-surface"
-import { tellPhoto, useKnownPhoto, usePhotoDesk, useStillPhoto } from "./use-photo-desk"
+import { useStillPhoto } from "./still-photo"
+import { tellPhoto, useKnownPhoto, usePhotoDesk } from "./use-photo-desk"
 import { type Box, regionOf, usePhotoPlace } from "./use-photo-place"
 import { useComparing, useLightPreview, useNatural, useTurnPreview } from "./use-photo-preview"
 
@@ -41,22 +44,6 @@ function useSay() {
   const [message, setMessage] = useState<Announcement | null>(null)
   const say = useCallback((text: string) => setMessage((held) => ({ text, odd: !(held?.odd ?? true) })), [])
   return { message, say }
-}
-
-function useHeldValue(saved: number) {
-  const [held, setHeld] = useState<number | null>(null)
-  const latest = useRef(0)
-  return {
-    held,
-    value: held ?? saved,
-    hold: setHeld,
-    settle: async (value: number, ends: Promise<PhotoEnd>) => {
-      const mine = ++latest.current
-      setHeld(value)
-      await ends
-      if (mine === latest.current) setHeld(null)
-    },
-  }
 }
 
 function PlacedBar({
@@ -136,10 +123,22 @@ export function PhotoTools(host: PhotoHost) {
     ;(button ?? first)?.focus({ preventScroll: true })
   }, [tool])
 
-  const [strokes, setStrokes] = useState(noStrokes)
+  const [drawn, setDrawn] = useState<ReadonlyMap<doom.NodeId, readonly Stroke[]>>(new Map())
   const [brush, setBrush] = useState<number>(finger ? brushSizes.finger : brushSizes.pointer)
   const node = photo?.node
-  useEffect(() => setStrokes(noStrokes), [node, tool === "erase"])
+  const strokes = (node === undefined ? undefined : drawn.get(node)) ?? noStrokes
+  const draw = (on: doom.NodeId, change: (held: readonly Stroke[]) => readonly Stroke[]) =>
+    setDrawn((held) => new Map(held).set(on, change(held.get(on) ?? noStrokes)))
+  const lights = useHeldValues<doom.NodeId>()
+  const turns = useHeldValues<doom.NodeId>()
+  useEffect(() => {
+    if (node === undefined) return
+    return () => {
+      draw(node, () => noStrokes)
+      lights.drop(node)
+      turns.drop(node)
+    }
+  }, [node, tool])
 
   const open = (next: PhotoTool) => {
     if (photo === undefined) return
@@ -171,22 +170,28 @@ export function PhotoTools(host: PhotoHost) {
     return end
   }
 
-  const light = useHeldValue(lightShare(recipe))
+  const settle = (
+    values: HeldValues<doom.NodeId>,
+    part: "light" | "straighten",
+    value: number,
+    { same, apply }: { readonly same: boolean; readonly apply: PhotoChange },
+  ) => {
+    if (photo === undefined) return
+    if (same) for (const job of desk.jobs()) if (job.node === photo.node && job.part === part) desk.cancel(job.id)
+    void values.settle(photo.node, value, same ? Promise.resolve() : change(part, apply))
+  }
+  const waitOn = (values: HeldValues<doom.NodeId>) => (drop: () => void) =>
+    holdUndo(client, () => {
+      drop()
+      if (node !== undefined) values.drop(node)
+    })
+  const lightSaved = lightShare(recipe)
   const setLight = (share: number) =>
-    void light.settle(
-      share,
-      share === lightShare(recipe) && recipe.look === undefined
-        ? Promise.resolve<PhotoEnd>("same")
-        : change("light", withLight(share)),
-    )
-  const turn = useHeldValue(recipe.straighten ?? 0)
+    settle(lights, "light", share, { same: share === lightSaved && recipe.look === undefined, apply: withLight(share) })
+  const turnSaved = recipe.straighten ?? 0
+  const turnHeld = node === undefined ? null : turns.shown(node)
   const setTurn = (degrees: number) =>
-    void turn.settle(
-      degrees,
-      degrees === (recipe.straighten ?? 0)
-        ? Promise.resolve<PhotoEnd>("same")
-        : change("straighten", withTurn(degrees)),
-    )
+    settle(turns, "straighten", degrees, { same: degrees === turnSaved, apply: withTurn(degrees) })
 
   const jobs = desk.jobs()
   const cutting = jobs.some((job) => job.node === node && job.part === "cutOut")
@@ -202,20 +207,24 @@ export function PhotoTools(host: PhotoHost) {
     shadow: photo === undefined ? undefined : shadowUnder(view, photo.node),
     load,
   })
+  const lit = tool === "light" ? photo : (photoOn(view, lights.saving().slice(0, 1)) ?? photo)
+  const litKnown = desk.known(lit?.asset)
+  const lightOnly = litKnown !== undefined && !lightByHand(litKnown.recipe)
   useLightPreview({
     client,
     view,
-    photo,
+    photo: lit,
     desk,
-    share: tool === "light" && !comparing && !lightByHand(recipe) ? light.held : null,
-    warm: tool === "light" && !lightByHand(recipe) && !lighting,
+    base: litKnown,
+    share: lit !== undefined && lightOnly && !comparing ? lights.shown(lit.node) : null,
+    warm: tool === "light" && lightOnly && !lighting,
   })
   const turnBase = useTurnPreview({
     client,
     photo,
     desk,
     assetUrl: host.assetUrl,
-    degrees: turn.held,
+    degrees: turnHeld,
     open: tool === "crop",
   })
 
@@ -230,6 +239,7 @@ export function PhotoTools(host: PhotoHost) {
     if (what === "original") return void change("original", () => ({}))
     if (what === "erase" && (recipe.cutOut !== undefined || cutting))
       return tellPhoto(cutting ? photoCopy.waitForCut : photoCopy.cutFirst)
+    if (what === "erase" && known === undefined) return tellPhoto(photoCopy.reading)
     open(what)
     if (what === "light" && known !== undefined && recipe.light === undefined && recipe.look === undefined)
       setLight(100)
@@ -239,7 +249,8 @@ export function PhotoTools(host: PhotoHost) {
   const natural = useNatural(tool === "erase" || (tool === "crop" && phone) ? shownUrl : undefined)
 
   const erase = async () => {
-    if (natural === null || strokes.length === 0 || filling) return
+    if (photo === undefined || natural === null || strokes.length === 0 || filling) return
+    if (known === undefined) return tellPhoto(photoCopy.reading)
     if ((recipe.erase?.length ?? 0) + strokes.length > marksMost) return tellPhoto(photoCopy.tooManyMarks)
     const whole = { width: 1, height: natural.height / natural.width }
     const marks = strokes.map(({ width, points }) =>
@@ -251,7 +262,7 @@ export function PhotoTools(host: PhotoHost) {
       ),
     )
     const end = await change("erase", withErased(marks))
-    if (end === "done" || end === "same") setStrokes(noStrokes)
+    if (end === "done" || end === "same") draw(photo.node, () => noStrokes)
   }
 
   const leaving = useRef({ tool, close })
@@ -260,7 +271,7 @@ export function PhotoTools(host: PhotoHost) {
   })
   useEffect(() => {
     const leave = (event: KeyboardEvent) => {
-      if (composing(event)) return
+      if (composing(event) || typing(event.target)) return
       const now = leaving.current
       if (now.tool === null || event.key !== "Escape") return
       if (document.querySelector('[role="menu"][data-open], [role="dialog"][data-open]') !== null) return
@@ -294,9 +305,10 @@ export function PhotoTools(host: PhotoHost) {
     photo === undefined || under === undefined ? null : tool === "light" ? (
       <LightBar
         {...shared}
-        share={light.value}
-        onShare={light.hold}
+        share={lights.shown(photo.node) ?? lightSaved}
+        onShare={(share) => lights.move(photo.node, share)}
         onRest={setLight}
+        onWait={waitOn(lights)}
         onCompare={setComparing}
         onDone={close}
       />
@@ -316,9 +328,11 @@ export function PhotoTools(host: PhotoHost) {
       <CropBar
         {...shared}
         label={names.crop}
-        degrees={turn.value}
-        onDegrees={turn.hold}
+        degrees={turnHeld ?? turnSaved}
+        off={known === undefined}
+        onDegrees={(degrees) => turns.move(photo.node, degrees)}
         onRest={setTurn}
+        onWait={waitOn(turns)}
         onDone={close}
       />
     ) : tool === "erase" ? (
@@ -328,7 +342,7 @@ export function PhotoTools(host: PhotoHost) {
         filling={filling}
         brush={brush}
         onBrush={setBrush}
-        onClear={() => setStrokes(noStrokes)}
+        onClear={() => draw(photo.node, () => noStrokes)}
         onErase={() => void erase()}
         onDone={close}
       />
@@ -374,15 +388,15 @@ export function PhotoTools(host: PhotoHost) {
               <BrushLayer
                 box={surface}
                 strokes={strokes}
-                onStrokes={setStrokes}
+                onStrokes={(change) => draw(photo.node, change)}
                 brush={brush}
                 filling={filling}
                 onErase={() => void erase()}
                 onSay={say}
               />
             </>
-          ) : turn.held !== null && turnBase !== null ? (
-            <StillPhoto url={turnBase.url} turn={turn.held} growth={turnedGrowth(turnBase.natural, turn.held)} />
+          ) : turnHeld !== null && turnBase !== null ? (
+            <StillPhoto url={turnBase.url} turn={turnHeld} growth={turnedGrowth(turnBase.natural, turnHeld)} />
           ) : (
             <StillPhoto url={shownUrl} />
           )}

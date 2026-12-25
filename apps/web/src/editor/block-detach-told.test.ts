@@ -4,7 +4,7 @@ import { expect, it, vi } from "vitest"
 
 vi.mock("@/components/ui/toast", () => ({ toast: { refusal: () => undefined } }))
 
-const { selectionBlock, toldDeck } = await import("./deck-session/index")
+const { holdUndo, selectionBlock, toldDeck } = await import("./deck-session/index")
 
 const id = doom.nodeId
 const [deckNode, row, slide, chart, plot, bar, other, plain] = [
@@ -99,6 +99,20 @@ it("tells a detach once, by the block's name, and its Undo relinks the block", a
   undo()
   expect(linked(client.view())).toBe(true)
   expect(doom.propOf(client.view().nodes.get(bar), "radius")).toBeUndefined()
+})
+
+it("undoes the detach from its notice while a photo edit still runs, and leaves that edit alone", async () => {
+  const { client, undo } = await opened()
+  client.push([{ node: bar, prop: "radius", value: 4 }])
+  let cancelled = 0
+  holdUndo(client, () => {
+    cancelled += 1
+  })
+  undo()
+  expect(linked(client.view())).toBe(true)
+  expect(cancelled).toBe(0)
+  client.undo()
+  expect(cancelled).toBe(1)
 })
 
 it("closes the notice at the next edit outside the detaching step, so its Undo never undoes a later edit", async () => {

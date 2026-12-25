@@ -9,7 +9,8 @@ import type { PhotoHost } from "./photo-host"
 import { deckPhotos, type PhotoOn } from "./photo-on"
 import { Bar, BarRule, type BarSize, CompareButton, DoneButton, ToolButton } from "./photo-parts"
 import { PhotoSlider, TurnDial } from "./photo-slider"
-import { useStillPhoto } from "./use-photo-desk"
+import { useStillPhotos } from "./still-photo"
+import type { HeldUndo } from "../deck-session/index"
 
 export type PhotoTool = "erase" | "light" | "look" | "crop"
 
@@ -121,12 +122,14 @@ export function LightBar({
   share,
   onShare,
   onRest,
+  onWait,
   onCompare,
   onDone,
 }: Shared & {
   readonly share: number
   readonly onShare: (share: number) => void
   readonly onRest: (share: number) => void
+  readonly onWait: (drop: () => void) => HeldUndo
   readonly onCompare: (on: boolean) => void
   readonly onDone: () => void
 }) {
@@ -143,6 +146,7 @@ export function LightBar({
         size={size}
         onChange={onShare}
         onRest={onRest}
+        onWait={onWait}
       />
       <span className={cn(value, "w-14")}>{lightWords(share)}</span>
     </span>
@@ -173,9 +177,8 @@ function LookChoice({
   readonly picked: boolean
   readonly onPick: () => void
 }) {
-  const still = useStillPhoto(host.client.deck, photo)
   const url = host.assetUrl(photo.asset)
-  if (!still || url === undefined) return null
+  if (url === undefined) return null
   const name = doom.propOf(host.view.nodes.get(photo.node), "name") ?? photoCopy.photoName(at + 1)
   return (
     <Button
@@ -210,16 +213,19 @@ export function LookBar({
   readonly onDone: () => void
 }) {
   const phone = size === "phone"
-  const others = useMemo(
+  const pictures = useMemo(
     () => deckPhotos(host.view).filter(({ asset, node }) => asset !== photo.asset && node !== photo.node),
     [host.view, photo.asset, photo.node],
   )
+  const still = useStillPhotos(host.client.deck, pictures)
+  const others = pictures.filter(({ node }) => still.get(node) === true)
+  const none = pictures.every(({ node }) => still.get(node) === false)
   return (
     <Bar label={photoCopy.look} size={size} arriving={arriving} wrap>
       <span className={phone ? "flex-1 pl-2 font-medium" : "pr-1 pl-2.5 text-[length:var(--type-dense)] font-medium"}>
         {photoCopy.look}
       </span>
-      {others.length === 0 ? (
+      {none ? (
         <span
           className={
             phone
@@ -263,14 +269,18 @@ export function CropBar({
   arriving,
   label,
   degrees,
+  off,
   onDegrees,
   onRest,
+  onWait,
   onDone,
 }: Shared & {
   readonly label: string
   readonly degrees: number
+  readonly off: boolean
   readonly onDegrees: (degrees: number) => void
   readonly onRest: (degrees: number) => void
+  readonly onWait: (drop: () => void) => HeldUndo
   readonly onDone: () => void
 }) {
   const phone = size === "phone"
@@ -283,8 +293,10 @@ export function CropBar({
           value={degrees}
           most={turnMost}
           size={size}
+          off={off}
           onChange={onDegrees}
           onRest={onRest}
+          onWait={onWait}
         />
         <span className={cn(value, "w-12")}>{turnWords(degrees)}</span>
       </span>

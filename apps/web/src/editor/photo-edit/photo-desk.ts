@@ -1,6 +1,6 @@
 import { photoShadowName, type PhotoRecipe, type StoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { type EditorClient, holdUndo, intentWrites } from "../deck-session/index"
+import { type EditorClient, type HeldUndo, holdUndo, intentWrites } from "../deck-session/index"
 import type { PhotoAsk, PhotoRefusal } from "./photo-ask"
 import { type PhotoChange, type PhotoPart, untouched } from "./photo-changes"
 import { imageOn } from "./photo-on"
@@ -15,7 +15,19 @@ export type PhotoJob = {
 export type PhotoEnd = "done" | "same" | "dropped" | "cancelled" | "refused"
 
 type Asked = Pick<PhotoJob, "node" | "part"> & { readonly apply: PhotoChange }
-type Running = PhotoJob & { readonly apply: PhotoChange; from: StoredPicture; stop: AbortController; end?: PhotoEnd }
+type Running = PhotoJob & {
+  readonly apply: PhotoChange
+  from: StoredPicture
+  stop: AbortController
+  hold?: HeldUndo
+  end?: PhotoEnd
+}
+type Preview = {
+  readonly made: Promise<StoredPicture | undefined>
+  readonly stop: AbortController
+  wanted: number
+  done: boolean
+}
 
 type PhotoDeskOptions = {
   readonly client: Pick<EditorClient, "view" | "push" | "subscribe">
@@ -29,6 +41,7 @@ type PhotoDeskOptions = {
 }
 
 const again = 3_000
+const seldom = 30_000
 const patience = 300_000
 const previewsKept = 24
 
@@ -59,7 +72,7 @@ function repaintWrites(
 export function openPhotoDesk({ client, ask, show, landing: passes, upload, refused, now, pause }: PhotoDeskOptions) {
   const known = new Map<StoredPicture, PhotoKnown>()
   const reading = new Map<StoredPicture, ReturnType<PhotoAsk["recipe"]>>()
-  const previews = new Map<string, Promise<StoredPicture | undefined>>()
+  const previews = new Map<string, Preview>()
   const listeners = new Set<() => void>()
   let running: readonly Running[] = []
   let landing: { readonly node: doom.NodeId; readonly asset: StoredPicture } | undefined
@@ -75,6 +88,7 @@ export function openPhotoDesk({ client, ask, show, landing: passes, upload, refu
     if (job.end !== undefined) return
     job.end = end
     job.stop.abort()
+    job.hold?.release()
     running = running.filter((each) => each !== job)
     told()
   }
@@ -104,6 +118,14 @@ export function openPhotoDesk({ client, ask, show, landing: passes, upload, refu
     return answer
   }
 
+  async function follow(asset: StoredPicture, signal: AbortSignal) {
+    for (let wait = again; !signal.aborted; wait = Math.min(seldom, wait * 2)) {
+      const answer = await read(asset)
+      if (answer.ok || answer.refusal === "owner") return
+      await pause(wait, signal)
+    }
+  }
+
   function remember(asset: StoredPicture, made: PhotoKnown) {
     known.set(asset, made)
     told()
@@ -121,9 +143,11 @@ export function openPhotoDesk({ client, ask, show, landing: passes, upload, refu
     running = running.filter((each) => each !== job)
     landing = { node: job.node, asset }
     passes(job.node, job.from, asset)
+    job.hold?.landing()
     try {
       return client.push(made.writes).ok ? "done" : "refused"
     } finally {
+      job.hold?.release()
       look()
       landing = undefined
     }
@@ -156,8 +180,8 @@ export function openPhotoDesk({ client, ask, show, landing: passes, upload, refu
         else await pause(again, stop.signal)
         continue
       }
-      keep(answer.asset, held, recipe)
-      if (answer.asset === from) return "same"
+      keep(answer.asset, held, answer.recipe)
+      if (answer.asset === from) return doom.sameValue(answer.recipe, held.recipe) ? "same" : "done"
       await show(answer.asset)
       if (job.end !== undefined) break
       if (job.from !== from) continue
@@ -174,19 +198,34 @@ export function openPhotoDesk({ client, ask, show, landing: passes, upload, refu
         finish(job, "cancelled")
     const job: Running = { id: next++, node, part, apply, from, started: now(), stop: new AbortController() }
     running = [...running, job]
-    const release = holdUndo(client, () => finish(job, "cancelled"))
+    job.hold = holdUndo(client, () => finish(job, "cancelled"))
     told()
-    const end = await run(job)
-    release()
-    if (running.includes(job)) running = running.filter((each) => each !== job)
-    job.end ??= end
-    told()
-    return end
+    finish(job, await run(job))
+    return job.end!
   }
 
-  async function preview(asset: StoredPicture, apply: PhotoChange): Promise<StoredPicture | undefined> {
+  function wanted(key: string, preview: Preview, signal: AbortSignal) {
+    preview.wanted += 1
+    signal.addEventListener(
+      "abort",
+      () => {
+        preview.wanted -= 1
+        if (preview.wanted > 0 || preview.done) return
+        preview.stop.abort()
+        if (previews.get(key) === preview) previews.delete(key)
+      },
+      { once: true },
+    )
+    return preview.made
+  }
+
+  async function preview(
+    asset: StoredPicture,
+    apply: PhotoChange,
+    signal: AbortSignal,
+  ): Promise<StoredPicture | undefined> {
     const held = await read(asset)
-    if (!held.ok) return undefined
+    if (!held.ok || signal.aborted) return undefined
     const recipe = apply(held.recipe)
     if (Object.keys(recipe).length === 0 || doom.sameValue(recipe, held.recipe)) {
       const plain = doom.sameValue(recipe, held.recipe) ? asset : held.original
@@ -195,19 +234,24 @@ export function openPhotoDesk({ client, ask, show, landing: passes, upload, refu
     }
     const key = JSON.stringify([held.original, recipe])
     const known = previews.get(key)
-    if (known !== undefined) return known
+    if (known !== undefined) return wanted(key, known, signal)
     if (previews.size >= previewsKept) previews.delete(previews.keys().next().value!)
-    const making = ask.bake(asset, recipe, new AbortController().signal).then(async (answer) => {
+    const stop = new AbortController()
+    const made = ask.bake(asset, recipe, stop.signal).then(async (answer) => {
       if (!answer.ok) {
-        previews.delete(key)
+        if (previews.get(key)?.stop === stop) previews.delete(key)
         return undefined
       }
-      keep(answer.asset, held, recipe)
+      keep(answer.asset, held, answer.recipe)
       await show(answer.asset)
       return answer.asset
     })
+    const making: Preview = { made, stop, wanted: 0, done: false }
     previews.set(key, making)
-    return making
+    void made.then(() => {
+      making.done = true
+    })
+    return wanted(key, making, signal)
   }
 
   const leave = client.subscribe(look)
@@ -221,7 +265,7 @@ export function openPhotoDesk({ client, ask, show, landing: passes, upload, refu
     version: () => version,
     jobs: (): readonly PhotoJob[] => running,
     known: (asset: StoredPicture | undefined) => (asset === undefined ? undefined : known.get(asset)),
-    read,
+    follow,
     change,
     original: (node: doom.NodeId) => change({ node, part: "original", apply: untouched }),
     preview,
@@ -231,7 +275,8 @@ export function openPhotoDesk({ client, ask, show, landing: passes, upload, refu
     },
     close: () => {
       leave()
-      for (const job of running) finish(job, "dropped")
+      for (const job of running) finish(job, "cancelled")
+      for (const { stop, done } of previews.values()) if (!done) stop.abort()
     },
   }
 }

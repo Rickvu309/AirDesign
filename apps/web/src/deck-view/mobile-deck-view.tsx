@@ -244,7 +244,7 @@ function AiraLayout({
           ) : null}
         </div>
         {shown === undefined ? null : (
-          <PhonePhoto client={client} view={photo.shown} slide={shown} photo={photo} assets={assets} />
+          <PhonePhoto client={client} view={view} slide={shown} photo={photo} assets={assets} />
         )}
         <div className="flex min-h-0 flex-1 flex-col pb-[env(safe-area-inset-bottom)]" data-phone-aira>
           <div className="mx-auto flex min-h-0 w-full max-w-150 flex-1 flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">

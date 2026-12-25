@@ -1,6 +1,5 @@
 import * as doom from "@airdesign/doom"
 import { arrowOf, gestureFor, releases } from "@/lib/gestures"
-import { typing } from "@/lib/typing-in"
 import { useEffect, useRef } from "react"
 import { zoomKey, type ZoomKey } from "@/editing/canvas-zoom"
 import { editorOwnsKey } from "./editor-key-ownership"
@@ -14,7 +13,7 @@ import { allIn, noSelection, steppedIn, steppedOut, type Selection } from "../de
 import type { SlideGeometry } from "@/editing/slide-geometry"
 import type { Tool } from "../canvas-gestures/index"
 import type { EditorClient } from "../deck-session/index"
-import { composing } from "@/lib/composing"
+import { composing, typing } from "@/lib/composing"
 
 type KeyArgs = {
   readonly client: EditorClient

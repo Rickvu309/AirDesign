@@ -8,7 +8,7 @@ export type PhotoAsk = {
     sha256: StoredPicture,
     recipe: PhotoRecipe,
     signal: AbortSignal,
-  ) => Promise<{ readonly ok: true; readonly asset: StoredPicture } | Refused>
+  ) => Promise<{ readonly ok: true; readonly asset: StoredPicture; readonly recipe: PhotoRecipe } | Refused>
   readonly recipe: (
     sha256: StoredPicture,
   ) => Promise<{ readonly ok: true; readonly original: StoredPicture; readonly recipe: PhotoRecipe } | Refused>

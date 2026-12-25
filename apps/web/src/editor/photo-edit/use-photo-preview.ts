@@ -2,7 +2,7 @@ import type { StoredPicture } from "@airdesign/catalog"
 import type * as doom from "@airdesign/doom"
 import { useEffect, useLayoutEffect, useMemo, useState } from "react"
 import { lightMost, withLight, withTurn } from "./photo-changes"
-import type { PhotoDesk } from "./photo-desk"
+import type { PhotoDesk, PhotoKnown } from "./photo-desk"
 import type { PhotoClient } from "./photo-host"
 import type { PhotoOn } from "./photo-on"
 import { sheetWrites } from "./photo-passage"
@@ -92,24 +92,27 @@ export function useLightPreview({
   view,
   share,
   warm,
-}: On & { readonly view: doom.Doom; readonly share: number | null; readonly warm: boolean }) {
+  base,
+}: On & {
+  readonly view: doom.Doom
+  readonly share: number | null
+  readonly warm: boolean
+  readonly base: PhotoKnown | undefined
+}) {
   const [bases, setBases] = useState<Bases | null>(null)
   const asset = photo?.asset
-  const key = photo?.node ?? ""
+  const key = base === undefined ? "" : JSON.stringify([base.original, withLight(0)(base.recipe)])
   const strong = share !== null && share > 100
   useEffect(() => {
-    if (!warm || asset === undefined) return
-    let current = true
+    if (!warm || asset === undefined || key === "") return
+    const stop = new AbortController()
     for (const each of strong ? [100, lightMost] : [0, 100])
-      void desk.preview(asset, withLight(each)).then((made) => {
-        if (current && made !== undefined)
+      void desk.preview(asset, withLight(each), stop.signal).then((made) => {
+        if (!stop.signal.aborted && made !== undefined)
           setBases((held) => ({ key, made: { ...(held?.key === key ? held.made : {}), [each]: made } }))
       })
-    return () => {
-      current = false
-    }
+    return () => stop.abort()
   }, [warm, strong, desk, asset, key])
-  useEffect(() => setBases(null), [key, warm])
   const made = bases?.key === key ? bases.made : {}
   const [low, high, mix] = strong
     ? [made[100], made[lightMost], ((share ?? 0) - 100) / (lightMost - 100)]
@@ -140,13 +143,11 @@ export function useTurnPreview({
   const { node, asset } = photo ?? {}
   useEffect(() => {
     if (!open || node === undefined || asset === undefined) return
-    let current = true
-    void desk.preview(asset, withTurn(0)).then((made) => {
-      if (current && made !== undefined) setBase({ node, asset: made })
+    const stop = new AbortController()
+    void desk.preview(asset, withTurn(0), stop.signal).then((made) => {
+      if (!stop.signal.aborted && made !== undefined) setBase({ node, asset: made })
     })
-    return () => {
-      current = false
-    }
+    return () => stop.abort()
   }, [open, desk, node, asset])
   const url = open && base !== null && base.node === node ? assetUrl(base.asset) : undefined
   const natural = useNatural(url)

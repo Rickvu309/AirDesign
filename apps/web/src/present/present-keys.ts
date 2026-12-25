@@ -1,5 +1,5 @@
 import { gestureFor } from "@/lib/gestures"
-import { typing } from "@/lib/typing-in"
+import { typing } from "@/lib/composing"
 import { useEffect, useRef } from "react"
 
 type PresentFrom = "first" | "current"

@@ -1,31 +1,41 @@
 import { type KeyboardEvent, type PointerEvent, useEffect, useRef } from "react"
 import { cn } from "@/lib/class-names"
+import type { HeldUndo } from "../deck-session/index"
 import type { BarSize } from "./photo-parts"
 
 const restAfterKeys = 500
 
 const directions: Readonly<Record<string, 1 | -1>> = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }
 
-type Held = { readonly onChange: (value: number) => void; readonly onRest: (value: number) => void }
+type Rests = {
+  readonly onRest: (value: number) => void
+  readonly onWait?: ((drop: () => void) => HeldUndo) | undefined
+}
+type Held = Rests & { readonly onChange: (value: number) => void }
 
-function useRest(onRest: (value: number) => void) {
+function useRest(rests: Rests) {
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
-  const waiting = useRef<number | null>(null)
-  const latest = useRef(onRest)
+  const waiting = useRef<{ readonly value: number; readonly hold: HeldUndo | undefined } | null>(null)
+  const latest = useRef(rests)
   useEffect(() => {
-    latest.current = onRest
+    latest.current = rests
   })
-  const flush = () => {
+  const drop = () => {
     clearTimeout(timer.current)
-    const value = waiting.current
+    waiting.current?.hold?.release()
     waiting.current = null
-    if (value !== null) latest.current(value)
+  }
+  const flush = () => {
+    const rested = waiting.current
+    drop()
+    if (rested !== null) latest.current.onRest(rested.value)
   }
   useEffect(() => () => flush(), [])
   return {
+    drop,
     flush,
     later: (value: number) => {
-      waiting.current = value
+      waiting.current = { value, hold: waiting.current?.hold ?? latest.current.onWait?.(drop) }
       clearTimeout(timer.current)
       timer.current = setTimeout(flush, restAfterKeys)
     },
@@ -60,6 +70,7 @@ export function PhotoSlider({
   narrow = false,
   onChange,
   onRest,
+  onWait,
 }: {
   readonly label: string
   readonly words: string
@@ -72,7 +83,7 @@ export function PhotoSlider({
 } & Held) {
   const rail = useRef<HTMLDivElement>(null)
   const dragging = useRef(false)
-  const rest = useRest(onRest)
+  const rest = useRest({ onRest, onWait })
   const share = `${String(((value - min) / (max - min)) * 100)}%`
   const valueAt = (event: PointerEvent) => {
     const box = rail.current!.getBoundingClientRect()
@@ -98,6 +109,7 @@ export function PhotoSlider({
       onPointerDown={(event) => {
         if (event.button !== 0) return
         event.currentTarget.setPointerCapture(event.pointerId)
+        rest.drop()
         dragging.current = true
         onChange(valueAt(event))
       }}
@@ -160,17 +172,20 @@ export function TurnDial({
   value,
   most,
   size,
+  off,
   onChange,
   onRest,
+  onWait,
 }: {
   readonly label: string
   readonly words: string
   readonly value: number
   readonly most: number
   readonly size: BarSize
+  readonly off: boolean
 } & Held) {
   const drag = useRef<{ readonly x: number; readonly from: number } | null>(null)
-  const rest = useRest(onRest)
+  const rest = useRest({ onRest, onWait })
   const turned = (event: PointerEvent, { x, from }: { readonly x: number; readonly from: number }) => {
     const raw = from - (event.clientX - x) / degreeWidth
     if (Math.abs(raw) < settleAt) return 0
@@ -186,13 +201,15 @@ export function TurnDial({
       aria-valuemax={most}
       aria-valuenow={value}
       aria-valuetext={words}
+      aria-disabled={off || undefined}
       className={cn(
         "relative cursor-ew-resize touch-none rounded-lg",
         size === "phone" ? "h-11 min-w-0 flex-1" : size === "finger" ? "h-11 w-60" : "h-8 w-60",
       )}
       onPointerDown={(event) => {
-        if (event.button !== 0) return
+        if (event.button !== 0 || off) return
         event.currentTarget.setPointerCapture(event.pointerId)
+        rest.drop()
         drag.current = { x: event.clientX, from: value }
       }}
       onPointerMove={(event) => {
@@ -213,6 +230,7 @@ export function TurnDial({
         if (next === null) return
         event.preventDefault()
         event.stopPropagation()
+        if (off) return
         onChange(next)
         rest.later(next)
       }}

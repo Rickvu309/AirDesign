@@ -1,6 +1,6 @@
 import { type PointerEvent, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { photoCopy } from "@/copy/photo-copy"
-import { composing } from "@/lib/composing"
+import { composing, typing } from "@/lib/composing"
 import { arrowOf, gestureFor } from "@/lib/gestures"
 import { lessMotion } from "./photo-passage"
 import type { Stroke } from "./photo-shape"
@@ -115,7 +115,9 @@ export function BrushLayer({
   const layer = useRef<HTMLDivElement>(null)
   const drawing = useRef<number | null>(null)
   const [ring, setRing] = useState<{ readonly x: number; readonly y: number } | null>(null)
-  const [pen, setPen] = useState(false)
+  const [pen, setPen] = useState<number | null>(null)
+  const down = pen === strokes.length && !filling
+  if (pen !== null && !down) setPen(null)
   useLayoutEffect(() => layer.current?.focus({ preventScroll: true }), [])
   useEffect(() => {
     const element = layer.current
@@ -131,7 +133,8 @@ export function BrushLayer({
   useEffect(() => {
     const undo = (event: KeyboardEvent) => {
       const now = latest.current
-      if (composing(event) || now.filling || now.strokes.length === 0 || gestureFor(event, "editor") !== "undo") return
+      if (composing(event) || typing(event.target)) return
+      if (now.filling || now.strokes.length === 0 || gestureFor(event, "editor") !== "undo") return
       event.preventDefault()
       event.stopPropagation()
       now.onStrokes((held) => held.slice(0, -1))
@@ -197,15 +200,15 @@ export function BrushLayer({
           const by = event.shiftKey ? far : near
           const next = kept({ x: at.x + (step.x * by) / box.width, y: at.y + (step.y * by) / box.height })
           setRing(next)
-          if (pen) extend([next])
+          if (down) extend([next])
         } else if (event.key === " ") {
           if (event.repeat) return
           setRing(at)
-          if (!pen) begin(at)
-          setPen(!pen)
-          onSay(pen ? photoCopy.brushUp : photoCopy.brushDown)
+          if (!down) begin(at)
+          setPen(down ? null : strokes.length + 1)
+          onSay(down ? photoCopy.brushUp : photoCopy.brushDown)
         } else {
-          setPen(false)
+          setPen(null)
           onErase()
         }
       }}

@@ -60,6 +60,7 @@ export const photoCopy = {
   cancelled: "Cancelled. The photo is as it was.",
   changedMeanwhile: "The photo changed meanwhile, so it was left as it is",
   same: "Nothing to change was found in this photo",
+  reading: "This photo's edits are still loading. Try again in a moment.",
   cutFirst: "Put the background back to erase",
   waitForCut: "Wait for the cut-out to finish",
   tooManyMarks: "This photo has as many erased places as it can hold",

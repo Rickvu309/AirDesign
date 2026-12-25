@@ -8,7 +8,8 @@ import { lightByHand, lightShare, partOrder, type PhotoPart, without } from "./p
 import type { PhotoClient } from "./photo-host"
 import { photoOn } from "./photo-on"
 import { PhotoIcon } from "./photo-parts"
-import { useKnownPhoto, usePhotoDesk, useStillPhoto } from "./use-photo-desk"
+import { useStillPhoto } from "./still-photo"
+import { useKnownPhoto, usePhotoDesk } from "./use-photo-desk"
 import { useCallback } from "react"
 
 type Row = { readonly part: PhotoPart; readonly name: string; readonly detail: string }
