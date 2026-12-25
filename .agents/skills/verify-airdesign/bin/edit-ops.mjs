@@ -258,6 +258,14 @@ const person = {
     tab.gate.allow = 0
     return { ok: true }
   },
+  loseAnswer: async (tab) => {
+    tab.gate.allow = 1
+    tab.gate.loseAnswer = true
+    await tab.deck.sync().catch(() => undefined)
+    tab.gate.allow = 0
+    tab.gate.dead = false
+    return { ok: true }
+  },
   reload: async (tab, world) => {
     await tab.deck.saved().catch(() => undefined)
     await reloadTab(world, tab.name, world.after[tab.name])

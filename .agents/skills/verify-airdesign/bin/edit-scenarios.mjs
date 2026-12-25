@@ -34,6 +34,20 @@ export const scenarios = [
     ],
   },
   {
+    name: "a connection that dies after the server took the first of three edits, then another tab moves and it undoes",
+    steps: [
+      ["a", "offline"],
+      ["a", "type"],
+      ["a", "move"],
+      ["a", "type"],
+      ["a", "loseAnswer"],
+      ["b", "move"],
+      ["a", "online"],
+      ["a", "undo"],
+      ["b", "catchUp"],
+    ],
+  },
+  {
     name: "agent run and its undo",
     steps: [
       ["agent", "rename"],
