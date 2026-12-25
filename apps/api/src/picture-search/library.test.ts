@@ -38,7 +38,7 @@ describe("ISO Republic gives free stock photos without a key", () => {
       alt: "Doctor’s Needle",
       credit: "Photo from ISO Republic",
       licence: "CC0, but the people and brands in it have not agreed to an ad",
-      page: "https://isorepublic.com/photo/doctor-s-needle/",
+      page: "https://isorepublic.com/photo/doctor-x-s-needle/",
     })
   })
 
