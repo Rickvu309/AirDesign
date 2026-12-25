@@ -99,6 +99,7 @@ export async function drawSvg(at: OperationContext, container: doom.Node, asked:
   const left = made.left.length > 0 ? { left: made.left } : {}
   if (spot !== undefined) {
     const { id, parts } = await at.allOrNothing(() => redrawn(at, spot, made.layers))
+    at.cut(container.id, [])
     at.cut(id, made.cut)
     const space = {
       parent: container.id,

@@ -64,6 +64,7 @@ it("tells what was cropped in the call's own note when the script returns nothin
     `JSON.stringify(${art})`,
     `print(${art}.left); "done"`,
     `const { id } = ${art}; remove({ target: id }); "done"`,
+    `const art = ${art}; draw({ ...art.space, target: art.parts.Mill, svg: '<rect x="20" y="20" width="40" height="40"/>' }); "done"`,
   ])
     expect((await run(quiet)).fields.note, quiet).not.toMatch(cropped)
 })
