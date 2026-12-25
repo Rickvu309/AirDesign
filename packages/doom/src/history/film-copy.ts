@@ -97,6 +97,39 @@ function slideRowOf(view: Doom, id: NodeId): NodeId {
   return parentOf(slide === undefined ? undefined : view.nodes.get(slide))?.id ?? id
 }
 
+const above = (view: Doom, node: Node): Node | undefined => {
+  const parent = parentOf(node)
+  return parent == null ? undefined : view.nodes.get(parent.id)
+}
+
+const bare = (node: Node): Node => ({ id: node.id, rev: node.rev, type: node.type, parent: parentOf(node) }) as Node
+
+export function clipping({ view, roots }: Clipboard): Doom {
+  const materials = new Map(materialsOf(filmOf(view)))
+  const nodes = new Map<NodeId, Node>()
+  const taken = new Set<NodeId>()
+  const waiting = [...roots]
+  for (let root = waiting.pop(); root !== undefined; root = waiting.pop()) {
+    const top = view.nodes.get(root)
+    if (top === undefined || taken.has(root)) continue
+    taken.add(root)
+    for (const node of [top, ...descendantsOf(view, root)]) nodes.set(node.id, node)
+    for (let up = above(view, top); up !== undefined && !nodes.has(up.id); up = above(view, up))
+      nodes.set(up.id, up.type === "deck" ? up : bare(up))
+    for (const cast of castsUnder(view, root)) {
+      const material = materials.get(cast)
+      const shown = material === undefined ? undefined : shotBehind(material)
+      if (shown !== undefined) waiting.push(shown)
+    }
+  }
+  const children = new Map<NodeId, readonly NodeId[]>()
+  for (const [id, all] of view.children) {
+    const left = all.filter((child) => nodes.has(child))
+    if (left.length > 0) children.set(id, left)
+  }
+  return { nodes, children, revs: new Map(), rev: view.rev, onces: new Map(), runs: new Map() }
+}
+
 function renamed(write: Write, names: ReadonlyMap<string, string>): Write {
   const origin = write.prop === "origin" ? (write.value as Props["origin"]) : undefined
   if (origin?.block !== shotBlock) return write

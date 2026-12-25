@@ -21,6 +21,7 @@ export {
 } from "./doom-tree.js"
 export { textGrownPast } from "./edit-limits.js"
 export { embeddedPictures, withStoredPictures } from "./embedded-pictures.js"
+export { clipping } from "./film-copy.js"
 export { filmMedia, filmMediaIn, shownShots } from "./film-rules.js"
 export { freeLineEnds, freedEnds, freedTops, lostBy, mayLeaveDeck } from "./freed-line-ends.js"
 export { type Replaced, type RunEdit, type Undone, invertRun, readRunEdit, replacedBy } from "./invert-run.js"

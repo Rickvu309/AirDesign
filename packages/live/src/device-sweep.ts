@@ -1,6 +1,7 @@
 import { readDeckId } from "@airdesign/catalog"
 import { accountKey, accountRange, deckRange, deleteDatabase, finished, storeName, transaction } from "./device.js"
 import { dropShelvedChats } from "./chat-slot.js"
+import { dropClip } from "./clip.js"
 import { dropShelvedQueue } from "./deck-star.js"
 import { pageShelf, type Shelf } from "./shelf.js"
 
@@ -11,7 +12,9 @@ export async function dropDeck(deck: string, shelf: Shelf | undefined = pageShel
   dropShelvedChats(account, parsed.deck, shelf)
   dropShelvedQueue(account, parsed.deck, shelf)
   const writing = await transaction("readwrite")
-  writing.objectStore(storeName).delete(deckRange(account, parsed.deck))
+  const store = writing.objectStore(storeName)
+  store.delete(deckRange(account, parsed.deck))
+  dropClip(store, account, parsed.deck)
   await finished(writing, () => undefined)
 }
 

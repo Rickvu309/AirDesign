@@ -149,6 +149,7 @@ charsByFace
 childrenOf
 cleanSvg
 clipPath
+clipping
 colorVariable
 colorVars
 combinePaths

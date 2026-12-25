@@ -5,6 +5,7 @@ import {
   type Write,
   applyEdit,
   childrenOf,
+  clipping,
   deckNode,
   filmMediaIn,
   isRefusal,
@@ -215,6 +216,21 @@ it("brings back a material deleted since the copy, and shows the shot that is st
   const [cast] = casts
   expect(filmOf(after)![`material.${cast!}`].from.shot).toBe(slide("shown"))
 })
+
+it.each([["one"], ["shown", "one"]])(
+  "clips a film to what the copied shots need, and pastes the same from the clip: %s",
+  (...copied) => {
+    const from = landed(nested(), [...shotSlide("two", casting("kite"))])
+    const clip = clipping({ view: from, roots: copied.map(slide) })
+    expect(clip.nodes.has(slide("two"))).toBe(false)
+    expect(slidesOf(clip).map(({ id }) => id)).toEqual([slide("one"), slide("shown")])
+    expect(readFold(JSON.parse(JSON.stringify(foldToJson(clip))))?.children).toEqual(clip.children)
+    const start = minted
+    const whole = pasted(from, copied, film(material("kite", made("c")))).writes
+    minted = start
+    expect(pasted(clip, copied, film(material("kite", made("c")))).writes).toEqual(whole)
+  },
+)
 
 it("takes the whole paste back in one undo", () => {
   const into = film(material("kite", made("c")))

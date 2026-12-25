@@ -319,6 +319,7 @@ door:
         hasDeck,
         filmMedia,
         filmMediaIn,
+        clipping,
         shownShots,
         imageAssets,
         land,
