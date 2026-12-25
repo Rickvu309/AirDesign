@@ -72,15 +72,12 @@ export {
 } from "./logo-wire.js"
 
 export { storableText } from "./storable-text.js"
+export { photoSizeFor, photoSizes, photoViewPath, readPhotoSize, type PhotoSize } from "./photo-size.js"
 export {
   deckRoutes,
   deckExportRoute,
   mediaViewPath,
   mediaViewRoute,
-  type PhotoSize,
-  photoSizeFor,
-  photoSizes,
-  readPhotoSize,
   deckPaths,
   oauthPaths,
   signInElsewherePath,

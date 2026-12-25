@@ -7,7 +7,7 @@ import { type Held, cloneDeck } from "./deck-clone.js"
 import { withRoom } from "./deck-room.js"
 
 const templateMediaSql =
-  "select sha256, key, bytes, view_bytes > 0 as drawn from deck.template_media where template_id = $1 and sha256 = any($2::text[])"
+  "select sha256, key, bytes from deck.template_media where template_id = $1 and sha256 = any($2::text[])"
 
 const refused = (refusal: "missing" | "large") => ({ ok: false, refusal }) as const
 

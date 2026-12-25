@@ -1,4 +1,4 @@
-import { mediaViewPath } from "@airdesign/catalog"
+import { mediaViewPath, photoViewPath } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { expect, it, vi } from "vitest"
@@ -81,8 +81,8 @@ const addresses = (thumbnail: Thumbnail | null | undefined) => {
 
 it("asks for each photo at the size its card and its crop show, and for the original when no copy is sharp enough", async () => {
   expect(addresses(await deckThumbnail("ad", 1, 600))).toEqual([
-    mediaViewPath("ad", slidePhoto, "small"),
-    mediaViewPath("ad", cropped, "large"),
+    photoViewPath("ad", slidePhoto, "small"),
+    photoViewPath("ad", cropped, "large"),
     mediaViewPath("ad", tight),
     mediaViewPath("ad", tiled),
   ])

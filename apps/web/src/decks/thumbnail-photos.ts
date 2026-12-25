@@ -1,4 +1,4 @@
-import { mediaViewPath, photoSizeFor } from "@airdesign/catalog"
+import { mediaViewPath, photoSizeFor, photoViewPath } from "@airdesign/catalog"
 import type { Thumbnail } from "@/decks/thumbnail-paint"
 
 const photoStretch = 1.05
@@ -25,7 +25,7 @@ export function photoAddresses(deck: string, slide: Extent, room: number | undef
     const whole = mediaViewPath(deck, asset)
     const size = scale === undefined || shown === undefined ? undefined : photoSizeFor(shown.w * scale, shown.h * scale)
     if (size === undefined) return whole
-    const sized = mediaViewPath(deck, asset, size)
+    const sized = photoViewPath(deck, asset, size)
     photos.set(sized, whole)
     return sized
   }

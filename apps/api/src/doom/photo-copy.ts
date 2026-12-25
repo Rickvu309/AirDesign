@@ -1,4 +1,4 @@
-import { type PhotoSize, photoSizes } from "@airdesign/catalog"
+import { type PhotoSize, photoSizes, readPhotoSize } from "@airdesign/catalog"
 import { mediaTypeOf } from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
@@ -33,7 +33,7 @@ const shrinks = (stored: Uint8Array): boolean => {
   return type !== "image/svg+xml" && type !== "image/gif"
 }
 
-export async function wholeOf({ read, show }: Original): Promise<Shown> {
+async function wholeOf({ read, show }: Original): Promise<Shown> {
   const stored = await read()
   return stored === undefined ? undefined : show(stored)
 }
@@ -92,4 +92,13 @@ export async function photoOf(original: Original, shrinking: Shrinking, wait = c
   const first = await Promise.race([copy, pause(wait)])
   if (first === busy) copyLater(name, original, shrinking)
   return first instanceof Uint8Array ? first : stored
+}
+
+export function shownOf(
+  original: Original,
+  asked: string | undefined,
+  shrinking: Omit<Shrinking, "size">,
+): Promise<Shown> {
+  const size = readPhotoSize(asked)
+  return size === undefined ? wholeOf(original) : photoOf(original, { ...shrinking, size })
 }
