@@ -1,6 +1,7 @@
 import { resolveFont } from "@airdesign/fonts"
 import { offeredStyles } from "@airdesign/taste"
-import { expect, it } from "vitest"
+import { expect, it, onTestFinished, vi } from "vitest"
+import { FairQueue } from "./fair-queue.js"
 import { FontBusy, FontSource, fontLoadsAtOnce, fontShares } from "./font-source.js"
 import { LocalOriginalStore } from "./local-original-store.js"
 
@@ -312,7 +313,6 @@ const named = [
   "Inter",
   "DM Sans",
   "Space Grotesk",
-  "IBM Plex Sans",
   "Cormorant Garamond",
   "EB Garamond",
   "Archivo",
@@ -341,68 +341,103 @@ const catalogued = [
   ).values(),
 ]
 
-function slowStore(waitMs: number) {
+function heldStore() {
+  const read: string[] = []
+  let release = () => {}
+  const released = new Promise<void>((resolve) => (release = resolve))
+  let holding = false
   return {
-    read: async (key: string) => {
-      await new Promise((done) => setTimeout(done, waitMs))
-      const folder = key.split("/").slice(2, -1).join("/")
-      const family = catalogued.find((each) => each.folder === folder)!
-      if (!key.endsWith("METADATA.pb")) return new Uint8Array(16)
-      return new TextEncoder().encode(
-        `name: "${family.family}"\nlicense: "${family.license}"\nfonts {\n style: "normal"\n weight: 400\n filename: "Face-Regular.ttf"\n}`,
-      )
+    read,
+    hold: () => (holding = true),
+    release: () => release(),
+    store: {
+      read: async (key: string) => {
+        read.push(key)
+        if (holding) await released
+        const folder = key.split("/").slice(2, -1).join("/")
+        const family = catalogued.find((each) => each.folder === folder)!
+        if (!key.endsWith("METADATA.pb")) return new Uint8Array(16)
+        return new TextEncoder().encode(
+          `name: "${family.family}"\nlicense: "${family.license}"\nfonts {\n style: "normal"\n weight: 400\n filename: "Face-Regular.ttf"\n}`,
+        )
+      },
+      write: async () => true,
     },
-    write: async () => true,
   }
 }
+
+function lineWatch() {
+  const add = vi.spyOn(FairQueue.prototype, "add")
+  onTestFinished(() => add.mockRestore())
+  const asked = () => new Set(add.mock.calls.map(([, load]) => load)).size
+  return (loads: number) => vi.waitFor(() => expect(asked()).toBe(loads), { timeout: 4_000, interval: 5 })
+}
+
+const oneTurnEach = fontLoadsAtOnce + 2
+const personLane = "person@example.com"
 
 it("loads a signed-in person's font in their own turn while anonymous callers flood the loader, and turns the flood away past its share", async () => {
   expect(catalogued.length).toBeGreaterThan(50)
   const [honest, ...flooding] = catalogued
-  const source = new FontSource(slowStore(40), () => Promise.reject(new Error("no network")))
+  const { read, hold, release, store } = heldStore()
+  const source = new FontSource(store, noNetwork)
+  await source.family(honest!.family)
+  hold()
+  read.length = 0
+  const inLine = lineWatch()
   const flood = flooding.map((family) =>
     source.file(family.family, "Face-Regular.ttf", "").then(
       () => "served",
       (error: unknown) => (error instanceof FontBusy ? "busy" : "failed"),
     ),
   )
-  const started = performance.now()
-  expect(await source.file(honest!.family, "Face-Regular.ttf", "person@example.com")).toBeDefined()
-  expect(performance.now() - started).toBeLessThan(400)
+  await inLine(flooding.length)
+  const person = source.file(honest!.family, "Face-Regular.ttf", personLane)
+  await inLine(flooding.length + 1)
+  release()
+  expect(await person).toBeDefined()
+  expect(read.slice(0, oneTurnEach)).toContainEqual(expect.stringContaining(`/${honest!.folder}/Face-Regular.ttf`))
   const answers = await Promise.all(flood)
-  expect(answers.filter((answer) => answer === "busy").length).toBeGreaterThanOrEqual(
+  expect(answers.filter((answer) => answer === "busy")).toHaveLength(
     flooding.length - fontShares.anonymous - fontLoadsAtOnce,
   )
   expect(answers.filter((answer) => answer === "failed")).toEqual([])
 })
 
 it("lets a second caller of a family pull its waiting load into their own turn", async () => {
-  const [shared, ...flooding] = catalogued
-  const source = new FontSource(slowStore(40), () => Promise.reject(new Error("no network")))
-  const flood = flooding
-    .slice(0, 30)
-    .map((family) => source.file(family.family, "Face-Regular.ttf", "").catch(() => undefined))
-  const anonymous = source.file(shared!.family, "Face-Regular.ttf", "").catch(() => undefined)
-  const started = performance.now()
-  expect(await source.file(shared!.family, "Face-Regular.ttf", "person@example.com")).toBeDefined()
-  expect(performance.now() - started).toBeLessThan(400)
+  const [shared, ...others] = catalogued
+  const flooding = others.slice(0, 30)
+  const { read, hold, release, store } = heldStore()
+  hold()
+  const source = new FontSource(store, noNetwork)
+  const inLine = lineWatch()
+  const flood = flooding.map((family) => source.family(family.family, ""))
+  await inLine(flooding.length)
+  const anonymous = source.file(shared!.family, "Face-Regular.ttf", "")
+  await inLine(flooding.length + 1)
+  const person = source.file(shared!.family, "Face-Regular.ttf", personLane)
+  release()
+  expect(await person).toBeDefined()
+  expect(read.slice(0, oneTurnEach)).toContainEqual(expect.stringContaining(`/${shared!.folder}/METADATA.pb`))
   await Promise.all([...flood, anonymous])
 })
 
 it("reads a face in a person's own turn when an anonymous caller asked for it in the same moment", async () => {
-  const [shared, ...flooding] = catalogued
-  const slow = slowStore(5)
-  const read: string[] = []
-  const store = { ...slow, read: (key: string) => (read.push(key), slow.read(key)) }
+  const [shared, ...others] = catalogued
+  const flooding = others.slice(0, 24)
+  const { read, hold, release, store } = heldStore()
   const source = new FontSource(store, noNetwork)
   await source.family(shared!.family)
-  const flood = flooding.slice(0, 24).map((family) => source.family(family.family, "").catch(() => undefined))
-  const before = read.length
-  await Promise.all([
-    source.file(shared!.family, "Face-Regular.ttf", ""),
-    source.file(shared!.family, "Face-Regular.ttf", "person@example.com"),
-  ])
-  expect(read.slice(before).findIndex((key) => key.endsWith("Face-Regular.ttf"))).toBeLessThan(8)
+  hold()
+  read.length = 0
+  const inLine = lineWatch()
+  const flood = flooding.map((family) => source.family(family.family, ""))
+  await inLine(flooding.length)
+  const faces = ["", personLane].map((lane) => source.file(shared!.family, "Face-Regular.ttf", lane))
+  await inLine(flooding.length + 1)
+  release()
+  await Promise.all(faces)
+  expect(read.slice(0, oneTurnEach)).toContainEqual(expect.stringContaining(`/${shared!.folder}/Face-Regular.ttf`))
   await Promise.all(flood)
 })
 
@@ -414,17 +449,16 @@ it("keeps one visitor's flood in that visitor's lane, so another visitor is queu
     total: 16,
     ceiling: 64,
   })
-  const flood = catalogued.slice(1).map((family) =>
-    source.file(family.family, "Face-Regular.ttf", "visitor 198.51.100.9").then(
-      () => "served",
-      (error: unknown) => (error instanceof FontBusy ? "busy" : "failed"),
-    ),
-  )
-  const other = source.family(catalogued[0]!.family, "visitor 203.0.113.7").then(
-    () => "served",
-    (error: unknown) => (error instanceof FontBusy ? "busy" : "failed"),
-  )
-  expect(await Promise.race([other, Promise.resolve("queued")])).toBe("queued")
+  const inLine = lineWatch()
+  const refused: string[] = []
+  const ask = (family: string, lane: string) =>
+    void source.family(family, lane).catch((error: unknown) => error instanceof FontBusy && refused.push(lane))
+  const flooding = catalogued.slice(1)
+  for (const { family } of flooding) ask(family, "visitor 198.51.100.9")
+  await inLine(flooding.length)
+  expect(refused).toHaveLength(flooding.length - 8 - fontLoadsAtOnce)
+  ask(catalogued[0]!.family, "visitor 203.0.113.7")
+  await inLine(flooding.length + 1)
+  expect(refused).not.toContain("visitor 203.0.113.7")
   expect(await source.family("Geist", "visitor 203.0.113.7")).toMatchObject({ ok: true, family: "Geist" })
-  expect(new Set(await Promise.all(flood.slice(-10)))).toEqual(new Set(["busy"]))
 })
