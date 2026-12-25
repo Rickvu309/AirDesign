@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest"
+import { cutsOf, type Film, lengthOf, sizeOf } from "./film.js"
+import { sampleFilm, sampleShot } from "./testing/sample-film.js"
+
+const film = (beats: readonly number[], tempo: Partial<Film> = {}): Film => {
+  const [first, ...rest] = beats.map((length, at) => sampleShot({ id: `shot-${String(at)}`, beats: length }))
+  return sampleFilm({ shots: [first!, ...rest], ...tempo })
+}
+
+describe("cutting a film into frames", () => {
+  it.each([
+    { bpm: 124, fps: 24 },
+    { bpm: 97, fps: 30 },
+    { bpm: 141, fps: 60 },
+  ])("leaves no gap and no overlap at $bpm beats a minute and $fps frames a second", (tempo) => {
+    const whole = film([5, 4, 0.5, 8, 1.25, 7], tempo)
+    const cuts = cutsOf(whole)
+    let next = 0
+    for (const { at, frames, drawn } of cuts) {
+      expect(at).toBe(next)
+      expect(drawn).toBeGreaterThanOrEqual(frames)
+      next = at + frames
+    }
+    expect(next).toBe(lengthOf(whole))
+  })
+
+  it("draws the same number of frames for a shot wherever it stands", () => {
+    const drawn = (beats: readonly number[], at: number) => cutsOf(film(beats))[at]?.drawn
+    expect(drawn([5, 3, 4], 1)).toBe(drawn([3, 5, 4], 0))
+    expect(drawn([5, 3, 4], 1)).toBe(drawn([4, 5, 3], 2))
+  })
+})
+
+describe("the size of the picture", () => {
+  it.each([
+    { shape: "16:9" as const, short: 1080, size: [1920, 1080] },
+    { shape: "9:16" as const, short: 1080, size: [1080, 1920] },
+    { shape: "1:1" as const, short: 1080, size: [1080, 1080] },
+    { shape: "16:9" as const, short: 2160, size: [3840, 2160] },
+  ])("is $size for $shape at $short", ({ shape, short, size }) => {
+    expect(sizeOf(shape, short)).toEqual(size)
+  })
+})
