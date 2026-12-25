@@ -1,37 +1,33 @@
+import { bytesOf, limits } from "@airdesign/doom"
+
 export const quickMilliseconds = 12_000
 
-const patientMilliseconds = 60_000
+const heldMilliseconds = 85_000
 
 const slowestBytesPerMillisecond = 16
 
-const longestGrowth = 4
+type Post = (path: string, body: unknown, signal: AbortSignal, heard: () => void) => Promise<unknown>
 
-type Sent = { readonly path: string; readonly bytes: number; readonly wait: "quick" | "patient" }
-
-export function answerLimits() {
-  const growth = new Map<string, number>()
-  return async <Answer>(
-    { path, bytes, wait }: Sent,
-    signal: AbortSignal | undefined,
-    ask: (signal: AbortSignal, heard: () => void) => Promise<Answer>,
-  ): Promise<Answer> => {
-    const quick = wait === "quick"
-    const grown = quick ? (growth.get(path) ?? 1) : 1
-    const quiet = (quick ? quickMilliseconds : patientMilliseconds) * grown
+export function answerLimit(post: Post, path: string) {
+  let growth = 1
+  return async (body: object, signal?: AbortSignal): Promise<unknown> => {
+    const held = "wait" in body && body.wait === true
+    const grown = held ? 1 : growth
     const cut = new AbortController()
-    const after = (ms: number) => setTimeout(() => cut.abort(), ms)
-    let timer = after(quiet + (bytes / slowestBytesPerMillisecond) * grown)
+    const after = (quiet: number, bytes: number) =>
+      setTimeout(() => cut.abort(), (quiet + bytes / slowestBytesPerMillisecond) * grown)
+    let timer = after(held ? heldMilliseconds : quickMilliseconds, bytesOf(JSON.stringify(body)))
     const heard = () => {
       clearTimeout(timer)
-      timer = after(quiet)
+      timer = after(quickMilliseconds, limits.body)
     }
     try {
-      const answer = await ask(signal === undefined ? cut.signal : AbortSignal.any([signal, cut.signal]), heard)
-      if (quick) growth.delete(path)
+      const answer = await post(path, body, signal ? AbortSignal.any([signal, cut.signal]) : cut.signal, heard)
+      if (!held) growth = 1
       return answer
     } catch (error) {
       if (!cut.signal.aborted || signal?.aborted === true) throw error
-      if (quick) growth.set(path, Math.min(grown * 2, longestGrowth))
+      if (!held) growth = Math.max(growth, grown * 2)
       throw new TypeError(`AirDesign went quiet: ${path}`)
     } finally {
       clearTimeout(timer)

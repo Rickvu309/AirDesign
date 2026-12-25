@@ -46,14 +46,14 @@ const editOf = (letters: number): doom.Edit => ({
   writes: [{ node: card, prop: "name", value: "a".repeat(letters) }],
 })
 
-async function ended(work: Promise<unknown>) {
+async function ended(work: Promise<unknown>, most = 600_000) {
   const from = Date.now()
   let end: { readonly ms: number; readonly error?: unknown } | undefined
   void work.then(
     () => (end = { ms: Date.now() - from }),
     (error: unknown) => (end = { ms: Date.now() - from, error }),
   )
-  while (end === undefined && Date.now() - from < 900_000) await vi.advanceTimersByTimeAsync(1_000)
+  while (end === undefined && Date.now() - from < most) await vi.advanceTimersByTimeAsync(1_000)
   return end
 }
 
@@ -61,26 +61,35 @@ describe("a request on a connection that went silent", () => {
   it.each([
     ["edit", 12_000],
     ["since", 12_000],
-    ["open", 60_000],
-    ["create", 60_000],
-    ["run", 60_000],
-    ["runs", 60_000],
-  ] as const)("gives up %s as unreached after %i ms, sooner when the tab asks again by itself", async (route, wait) => {
+    ["held", 85_000],
+  ] as const)("gives up %s as unreached after %i ms", async (route, wait) => {
     network(silence)
     const remote = httpDoomRemote()
     const work = {
       edit: () => remote.edit({ deck: "d1", edit: editOf(1) }),
-      open: () => remote.open({ deck: "d1" }),
       since: () => remote.since({ deck: "d1", rev: 1 }),
-      create: () => remote.create({ deck: "d1" }),
-      run: () => remote.run!({ deck: "d1", run: "r" }),
-      runs: () => remote.runs!({ deck: "d1", runs: ["r"] }),
+      held: () => remote.since({ deck: "d1", rev: 1, wait: true }),
     }
     const end = await ended(work[route]())
     expect(end?.error).toBeInstanceOf(TypeError)
     expect(end?.error).not.toHaveProperty("status")
     expect(Math.abs((end?.ms ?? Infinity) - wait)).toBeLessThanOrEqual(1_000)
   })
+
+  it.each(["open", "create", "run", "runs"] as const)(
+    "leaves %s to the browser, which it never cuts",
+    async (route) => {
+      network(silence)
+      const remote = httpDoomRemote()
+      const work = {
+        open: () => remote.open({ deck: "d1" }),
+        create: () => remote.create({ deck: "d1" }),
+        run: () => remote.run!({ deck: "d1", run: "r" }),
+        runs: () => remote.runs!({ deck: "d1", runs: ["r"] }),
+      }
+      expect(await ended(work[route]())).toBeUndefined()
+    },
+  )
 
   it("gives up an answer that stops halfway as unreached, never as a refusal that lasts", async () => {
     network(
@@ -92,28 +101,25 @@ describe("a request on a connection that went silent", () => {
     const end = await ended(httpDoomRemote().edit({ deck: "d1", edit: editOf(1) }))
     expect(end?.error).toBeInstanceOf(TypeError)
     expect(end?.error).not.toHaveProperty("status")
-    expect(end?.ms).toBeLessThanOrEqual(13_000)
+    expect(end?.ms).toBeLessThanOrEqual(75_000)
   })
 
-  it("holds a waiting read past the server's own 50 seconds and gives it up at a minute", async () => {
+  it("holds a waiting read past the server's own 75 seconds", async () => {
     network(async () => {
-      await later(52_000)
+      await later(77_000)
       return Response.json({ ok: true, deck: "d1", rev: 1, edits: [] })
     })
-    const held = await ended(httpDoomRemote().since({ deck: "d1", rev: 1, wait: true }))
-    expect(held).toEqual({ ms: 52_000 })
-    network(silence)
-    const dead = await ended(httpDoomRemote().since({ deck: "d1", rev: 1, wait: true }))
-    expect(dead?.error).toBeInstanceOf(TypeError)
-    expect(Math.abs((dead?.ms ?? 0) - 60_000)).toBeLessThanOrEqual(100)
+    expect(await ended(httpDoomRemote().since({ deck: "d1", rev: 1, wait: true }))).toEqual({ ms: 77_000 })
   })
 })
 
 describe("a slow connection that lives", () => {
-  const upload = (kilobits: number) => async (asked: Asked) => {
-    await later((asked.bytes * 8) / kilobits + 600)
-    return landed()
-  }
+  const upload =
+    (kilobits: number, delay = 600) =>
+    async (asked: Asked) => {
+      await later((asked.bytes * 8) / kilobits + delay)
+      return landed()
+    }
 
   it.each([1, 100_000, 950_000])("lands an edit of %i letters at 0.4 Mbit/s in one try", async (letters) => {
     const sent = network(upload(400))
@@ -121,46 +127,46 @@ describe("a slow connection that lives", () => {
     expect(sent).toHaveLength(1)
   })
 
-  it("waits longer after each edit it gave up, so an answer that needs 40 seconds arrives", async () => {
-    const sent = network(async () => {
-      await later(40_000)
-      return landed()
-    })
+  it.each([
+    [950_000, 30, 600, 3],
+    [950_000, 10, 600, 5],
+    [950_000, 1, 600, 8],
+    [1, 400, 40_000, 3],
+    [1, 400, 600_000, 7],
+  ])("lands an edit of %i letters at %i kbit/s and %i ms delay by try %i", async (letters, kilobits, delay, tries) => {
+    const sent = network(upload(kilobits, delay))
     const remote = httpDoomRemote()
-    const send = () => ended(remote.edit({ deck: "d1", edit: editOf(1) }))
-    expect(await send()).toHaveProperty("error")
-    expect(await send()).toHaveProperty("error")
-    expect(await send()).toEqual({ ms: 40_000 })
-    expect(sent).toHaveLength(3)
+    const send = () => ended(remote.edit({ deck: "d1", edit: editOf(letters) }), 20_000_000)
+    let end = await send()
+    while (end?.error !== undefined && sent.length < 20) end = await send()
+    expect(end).not.toHaveProperty("error")
+    expect(sent).toHaveLength(tries)
   })
 
-  it("opens a deck whose answer waits 45 seconds behind the page's own fonts and pictures", async () => {
-    network(async () => {
-      await later(45_000)
-      return Response.json({ ok: false, refusal: "deck" })
-    })
-    expect(await ended(httpDoomRemote().open({ deck: "d1" }))).toEqual({ ms: 45_000 })
-  })
-
-  it("reads a whole deck for as long as its bytes keep coming", async () => {
-    const answer = JSON.stringify({ ok: false, refusal: "deck" })
-    network(async () => {
-      const bytes = new TextEncoder().encode(answer)
-      let at = 0
+  it("reads the largest answer at 0.4 Mbit/s in one try", async () => {
+    const sent = network(async () => {
+      await later(600)
+      const words = new TextEncoder().encode(
+        JSON.stringify({
+          ok: false,
+          refusal: "deck",
+          why: "a".repeat(999_000),
+        }),
+      )
       return new Response(
         new ReadableStream({
-          async pull(stream) {
-            await later(5_000)
-            stream.enqueue(bytes.slice(at, at + 2))
-            at += 2
-            if (at >= bytes.length) stream.close()
+          async start(stream) {
+            await later((words.length * 8) / 400)
+            stream.enqueue(words)
+            stream.close()
           },
         }),
       )
     })
-    const read = httpDoomRemote().open({ deck: "d1" })
-    expect((await ended(read))?.ms).toBeGreaterThan(60_000)
-    expect(await read).toEqual({ ok: false, refusal: "deck" })
+    const end = await ended(httpDoomRemote().since({ deck: "d1", rev: 1 }))
+    expect(end).not.toHaveProperty("error")
+    expect(end?.ms).toBeGreaterThan(20_000)
+    expect(sent).toHaveLength(1)
   })
 })
 
@@ -176,7 +182,10 @@ it("saves an edit once when the server took it and the answer was lost, and says
   })
   const wire = httpDoomRemote()
   const remote: DoomRemote = { ...shared, edit: wire.edit, since: wire.since }
-  const made = await createDoomDeck(remote, "lost", { client: "me", storage: memoryStorage() })
+  const made = await createDoomDeck(remote, "lost", {
+    client: "me",
+    storage: memoryStorage(),
+  })
   if (!made.ok) throw new Error("open")
   const { deck } = made
   const stop = new AbortController()

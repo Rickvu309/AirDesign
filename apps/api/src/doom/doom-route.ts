@@ -149,7 +149,7 @@ async function keptScreenshots(
 
 const viewHold = 25_000
 
-const editorHold = 50_000
+const editorHold = 75_000
 
 async function answerRead<R extends Read<{ readonly ok: boolean }>>(
   read: R,

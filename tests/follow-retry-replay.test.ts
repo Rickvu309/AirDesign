@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
-import { createDoomDeck, memoryDoomRemote, memoryStorage, type DoomRemote } from "@airdesign/live"
-import type { DoomLanded } from "@airdesign/catalog"
-import { expect, it, vi } from "vitest"
+import { createDoomDeck, httpDoomRemote, memoryDoomRemote, memoryStorage, type DoomRemote } from "@airdesign/live"
+import { doomRoutes, type DoomLanded } from "@airdesign/catalog"
+import { afterEach, expect, it, vi } from "vitest"
 import { topics } from "../tooling/specs/check-specs.mjs"
 import * as view from "../specs/follow-retry/view.mjs"
 import { dumpTopics } from "./spec-dump.js"
@@ -10,8 +10,19 @@ import { parseDot, type Graph } from "./spec-graph.js"
 type State = NonNullable<ReturnType<Graph["states"]["get"]>>
 type Edge = Graph["edges"][number]
 type Settle = "Answer" | "Over" | "Refuse" | "Lose"
-type Read = { readonly wait: boolean; readonly rev: number; quiet: boolean; settle: (how: Settle) => void }
-type Send = { readonly land: () => Promise<DoomLanded>; quiet: boolean; readonly take: () => void; lose: () => void }
+type Read = { readonly wait: boolean; readonly rev: number; quiet: boolean; settle: (how: Settle) => void; cut: Cut }
+type Send = {
+  readonly land: () => Promise<DoomLanded>
+  readonly take: () => void
+  readonly lose: () => void
+  readonly cut: Cut
+  quiet: boolean
+}
+type Cut = () => void
+type Network = {
+  readonly since: DoomRemote["since"]
+  readonly edit: (body: Parameters<DoomRemote["edit"]>[0], signal?: AbortSignal) => Promise<DoomLanded>
+}
 
 const node = doom.nodeId("s:1")
 const start: doom.Edit = {
@@ -23,6 +34,32 @@ const other: doom.Edit = {
   once: "other",
   author: { kind: "person", id: "other" },
   writes: [{ node, prop: "name", value: "Theirs" }],
+}
+
+const shortestLimit = 12_000
+const wait = globalThis.setTimeout
+const unlimited = () => {
+  throw new Error("the tab waits without end on a request that is never answered")
+}
+
+afterEach(() => vi.unstubAllGlobals())
+
+function requests(network: Network, limited: (cut: Cut) => void) {
+  let cut: Cut = unlimited
+  vi.stubGlobal("setTimeout", (run: () => void, ms = 0) => {
+    if (ms < shortestLimit) return wait(run, ms)
+    cut = run
+    queueMicrotask(() => (cut = unlimited))
+    return undefined
+  })
+  vi.stubGlobal("fetch", async (path: string, { body, signal }: { body: string; signal?: AbortSignal }) => {
+    limited(cut)
+    const asked = JSON.parse(body)
+    return Response.json(
+      await (path === doomRoutes.edit.path ? network.edit(asked, signal) : network.since(asked, signal)),
+    )
+  })
+  return httpDoomRemote()
 }
 
 const shown = ({ again: _again, ...rest }: State) => rest
@@ -38,14 +75,14 @@ async function replay(initial: State, route: readonly { readonly edge: Edge; rea
   let deaths = 0
   let took = false
   let head = 0
-  const remote: DoomRemote = {
-    ...shared,
+  let cut: Cut = unlimited
+  const network: Network = {
     since(body, signal) {
-      if (signal === undefined) return shared.since(body)
+      if (body.wait === undefined) return shared.since(body)
       const own = new AbortController()
-      const both = AbortSignal.any([signal, own.signal])
+      const both = AbortSignal.any([...(signal === undefined ? [] : [signal]), own.signal])
       return new Promise((resolve, reject) => {
-        const current: Read = { wait: body.wait === true, rev: body.rev, quiet: false, settle: () => undefined }
+        const current: Read = { wait: body.wait === true, rev: body.rev, quiet: false, settle: () => undefined, cut }
         read = current
         const done = () => {
           if (read === current) read = undefined
@@ -81,8 +118,9 @@ async function replay(initial: State, route: readonly { readonly edge: Edge; rea
         if (current.wait) void forward()
       })
     },
-    edit(body) {
+    edit(body, signal?: AbortSignal) {
       return new Promise((resolve, reject) => {
+        signal?.addEventListener("abort", () => reject(signal.reason))
         const land = async () => {
           const answer = await shared.edit(body)
           if (answer.ok) head = Math.max(head, answer.rev)
@@ -91,6 +129,7 @@ async function replay(initial: State, route: readonly { readonly edge: Edge; rea
         }
         const send: Send = {
           land,
+          cut,
           quiet: false,
           take: () => void land().then(resolve, reject),
           lose: () => reject(new TypeError("Failed to fetch")),
@@ -99,6 +138,8 @@ async function replay(initial: State, route: readonly { readonly edge: Edge; rea
       })
     },
   }
+  const wired = requests(network, (next) => (cut = next))
+  const remote: DoomRemote = { ...shared, since: wired.since, edit: wired.edit }
   const opened = await createDoomDeck(remote, "follow-retry", {
     client: "tab",
     once: () => "mine",
@@ -156,8 +197,8 @@ async function replay(initial: State, route: readonly { readonly edge: Edge; rea
       if (read !== undefined) read.quiet = true
       if (sends[0] !== undefined) sends[0].quiet = true
       if (action === "DieTaken") await sends[0]?.land()
-    } else if (action === "GiveUpRead") read?.settle("Lose")
-    else if (action === "GiveUpSend") sends.shift()?.lose()
+    } else if (action === "GiveUpRead") read?.cut()
+    else if (action === "GiveUpSend") sends.shift()?.cut()
     else if (action === "Other") {
       others += 1
       const landed = await shared.edit({ deck: deck.deck, edit: other })
@@ -169,6 +210,7 @@ async function replay(initial: State, route: readonly { readonly edge: Edge; rea
       fails += 1
       sends.shift()?.lose()
     } else throw new Error(`unknown step ${action}`)
+    await new Promise((heard) => setImmediate(heard))
     await reaches(target, `${view.state(at)} -${action}-> ${view.state(target)}`)
     at = target
   }

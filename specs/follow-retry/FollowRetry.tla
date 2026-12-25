@@ -10,7 +10,7 @@
 \* q says the edit is kept on the device and not yet taken. took says the server has the edit, whether or not the
 \* tab heard: the next read the tab hears brings the edit back (settled), and a second send of it lands nothing.
 \* A connection can die with no word (Die): each request on it, readQuiet and sendQuiet, is never answered. The
-\* server may have taken the edit first. The tab gives each request up after a while (answerLimits in
+\* server may have taken the edit first. The tab gives each request up after a while (answerLimit in
 \* packages/live/src/answer-limit.ts), GiveUpRead and GiveUpSend, which are fair. A later request reaches the server.
 \* The server ends a held read that finds nothing after a while (Over, editorHold in
 \* apps/api/src/doom/doom-route.ts). An older server never does, so Over is not fair.
