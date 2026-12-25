@@ -63,7 +63,9 @@ const waitsBeforeAnotherTry = [2_000, 8_000, 20_000]
 const shelved = async (fonts, family, sleep) => {
   for (const wait of [...waitsBeforeAnotherTry, undefined]) {
     try {
-      return await fonts.family(family)
+      const answer = await fonts.family(family)
+      for (const face of answer.faces ?? []) await fonts.file(family, face.file)
+      return answer
     } catch (error) {
       if (wait === undefined) return { ok: false, refusal: String(error) }
       console.error(`the font ${family} did not download (${String(error)}), trying again in ${wait / 1000} s`)
