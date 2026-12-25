@@ -8,12 +8,10 @@ import {
   dropped,
   healedUnder,
   landed,
-  nextAfter,
   ownedAt,
   queueEditOn,
   readGap,
   relinksOverOthers,
-  sendable,
   settled,
   queueProjection,
   type Queued,
@@ -26,6 +24,7 @@ import { landRules } from "./land-rules.js"
 import { pressFromLog } from "./press-before.js"
 import { caughtUpTo, offline, reachOf } from "./doom-reach.js"
 import { watchNewer } from "./doom-newer.js"
+import { senderOf } from "./doom-send.js"
 import { dropNotices, lostBlockEdits, setAsideBy } from "./doom-set-aside.js"
 import { forgetSteps, heldBySteps, joinStep, recordStep, relaySteps, type Step, topStep } from "./doom-steps.js"
 import { statusOf, type DeckStatus } from "./doom-status.js"
@@ -96,12 +95,12 @@ export function connected(
   let applied = 0
   const edits = () => role === "owner" || role === "can-edit"
   let newer = false
-  let takesNext = false
   const remote = watchNewer(wire, () => {
     if (newer) return
     newer = true
     tell()
   })
+  const send = senderOf(remote, deck, reworks)
 
   const view = () => projection.read(server, queue).view
 
@@ -309,16 +308,13 @@ export function connected(
         await save({ queue })
         continue
       }
-      const next = takesNext ? nextAfter(queue, reworks) : []
-      takesNext = false
       let answer
       try {
-        answer = await remote.edit({ deck, edit: sendable(head), ...(next.length > 0 && { next }) })
+        answer = await send(queue)
       } catch (error) {
         return link.thrown(once, error)
       }
-      if (!answer.ok && next.length > 0) continue
-      takesNext = answer.ok && answer.next === true
+      if (answer === "alone") continue
       if (answer.ok || answer.refusal === "edit" || answer.refusal === "size" || answer.refusal === "field") reached()
       if (answer.ok) {
         if (!(await reach(answer.rev).catch(() => false))) return offline

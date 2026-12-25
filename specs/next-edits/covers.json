@@ -4,8 +4,14 @@
     {
       "file": "packages/live/src/doom-deck.ts",
       "names": ["connected"],
-      "digest": "909524ee801f",
-      "blob": "72214ad9f48ec130c7ebf3c8aeac6fa435dfacdd"
+      "digest": "c10f7c4f2bc7",
+      "blob": "294921d50f8459c794483c0705d7f620bc2571d8"
+    },
+    {
+      "file": "packages/live/src/doom-send.ts",
+      "names": ["senderOf"],
+      "digest": "cc17e938772d",
+      "blob": "0d148ceece59069f2eb401adc51f7893732afeeb"
     },
     {
       "file": "packages/live/src/doom-queue.ts",
