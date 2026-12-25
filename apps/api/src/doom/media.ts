@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto"
 import {
   type DeckId,
-  type PhotoSize,
   type StoredPicture,
   type WireRefusal,
+  readPhotoSize,
   readStoredPicture,
   storedPicture,
 } from "@airdesign/catalog"
@@ -305,9 +305,10 @@ export async function mediaView(
   email: string,
   store: OriginalStore | undefined,
   stores: number,
-  size?: PhotoSize,
+  asked?: string,
 ): Promise<Uint8Array | undefined | typeof busy> {
   if ((await unreadable(db, parsed, email)) !== undefined) return undefined
+  const size = readPhotoSize(asked)
   if (size === undefined) return storedMedia(db, parsed.deck, parsed.sha256, store, stores)
   const row = await held(db, parsed.deck, parsed.sha256)
   if (row === undefined || store === undefined) return undefined

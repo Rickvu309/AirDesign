@@ -80,7 +80,7 @@ export {
   type PhotoSize,
   photoSizeFor,
   photoSizes,
-  readMediaView,
+  readPhotoSize,
   deckPaths,
   oauthPaths,
   signInElsewherePath,
