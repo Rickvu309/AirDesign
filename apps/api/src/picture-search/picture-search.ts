@@ -6,7 +6,7 @@ import { type PinnedNet, pinnedNet } from "../platform/pinned-net.js"
 import { imageAddress } from "../platform/web-address.js"
 import { artPictures, chicagoHost, clevelandHost } from "./art.js"
 import { iconHost, iconPictures } from "./icon.js"
-import type { Found, Sources } from "./source.js"
+import { type Found, searchAgent, type Sources } from "./source.js"
 import { spaceHost, spacePhotos } from "./space.js"
 import { stockHost, stockPhotos } from "./stock.js"
 import { textureHost, texturePictures } from "./texture.js"
@@ -38,7 +38,7 @@ export const searchedHosts: readonly string[] = [
 
 const previewWait = 4_000
 const previewCap = 1_500_000
-const previewNet = pinnedNet("image/jpeg, image/png, image/webp", "picture-search/1")
+const previewNet = pinnedNet("image/jpeg, image/png, image/webp", searchAgent)
 const mostSearches = 4
 const mostKept = 200
 const sourceWait = 5_500
