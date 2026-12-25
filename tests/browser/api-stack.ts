@@ -38,6 +38,7 @@ export type Stack = {
   readonly exhaust: (cookie: string) => Promise<void>
   readonly seedTemplate: (deck: string, cookie: string, name: string) => Promise<string>
   readonly photos: Omit<PhotoSite, "service">
+  readonly serverPaints: (paints: boolean) => void
   readonly originals: {
     put(url: string, bytes: Uint8Array, headers: Readonly<Record<string, string>>): void
     get(url: string): Uint8Array
@@ -140,6 +141,7 @@ async function deployedStack(production: Production): Promise<Stack> {
       refuse: localOnly("photos"),
       asked: localOnly("photos"),
     },
+    serverPaints: localOnly("serverPaints"),
     originals: { put: localOnly("originals"), get: localOnly("originals") },
   }
 }
@@ -171,6 +173,8 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
       const { DeckListen } = await import("../../apps/api/src/platform/listen.js")
       const { createApi } = await import("../../apps/api/src/server.js")
       const { editDoom } = await import("../../apps/api/src/doom/doom-deck.js")
+      const { DeckScreenshots } = await import("../../apps/api/src/doom/deck-screenshots.js")
+      const { PausedPictures } = await import("../../apps/api/src/testing/paused-pictures.js")
       const { standIn } = await import("../../apps/api/src/testing/stand-in.js")
       const { Replay } = await import("../../apps/api/src/testing/aira-replay.js")
       const { readSignInMail } = await import("../../apps/api/src/account/testing/read-sign-in-mail.js")
@@ -203,6 +207,7 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
       const listen = new DeckListen(environment.LISTEN_DATABASE_URL)
       const mails: Mail[] = []
       const replay = new Replay()
+      const pictures = new PausedPictures()
       const { service: photoService, ...photos } = photoSite()
       const server = createApi({
         session,
@@ -219,6 +224,7 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
           log: () => undefined,
         },
         originals,
+        screenshots: new DeckScreenshots(undefined, undefined, pictures),
         photoService,
         logoNet: (await import("./logo-site")).logoSiteNet(),
         fonts: new FontSource(fontShelf(shelfFolder), offShelf),
@@ -268,6 +274,9 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
         release: () => replay.release(),
         originals,
         photos,
+        serverPaints: (paints) => {
+          pictures.paused = !paints
+        },
         async seedTemplate(deckId, cookie, name) {
           const id = `t${randomBytes(8).toString("hex")}`
           await admin.query(

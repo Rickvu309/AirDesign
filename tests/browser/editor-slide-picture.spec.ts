@@ -9,6 +9,9 @@ import { quickWaits, servedRetryWaits } from "./quick-waits"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
+test.beforeEach(({ stack }) => stack.serverPaints(false))
+test.afterEach(({ stack }) => stack.serverPaints(true))
+
 const pictureFile = join(process.cwd(), "tests/browser/fixtures/picture.png")
 
 const words = (text: string) => ({
@@ -62,7 +65,7 @@ async function landTitle(stack: Stack, opened: Opened, id: string, text: string)
   ])
 }
 
-test("an agent reading a Doom deck with picture gets the slide as the open tab painted it, and never an old one as the new one", async ({
+test("an agent reading a Doom deck with picture gets the slide as the open tab painted it when the server cannot, and never an old one as the new one", async ({
   page,
   context,
   stack,
@@ -107,12 +110,14 @@ test("an agent reading a Doom deck with picture gets the slide as the open tab p
   })
   await landTitle(stack, opened, "w:2", "Costs fell")
   await expect(page.locator("[data-slide-box]").getByText("Costs fell")).toBeVisible()
+  stack.serverPaints(true)
   const behind = await read(stack, opened, { slide: opened.slide })
   expect(behind.images, "the server paints the new slide when the tab sends none").toHaveLength(1)
   expect(jpeg(behind.images[0]?.data)).toBe(true)
   expect(behind.images[0]?.data).not.toBe(first.images[0]?.data)
   expect(behind.answer.screenshots).toEqual([opened.slide])
 
+  stack.serverPaints(false)
   blocked = false
   await expect
     .poll(

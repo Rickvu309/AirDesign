@@ -7,6 +7,7 @@ export type PaintJob = {
   readonly width: number
   readonly height: number
   readonly view?: ScreenshotView
+  readonly whole?: true
   readonly bytes: number
 }
 
@@ -33,7 +34,7 @@ export type Asked =
 export type Made =
   | { readonly data: string }
   | { readonly file: string; readonly bytes: Uint8Array }
-  | { readonly failure: "fonts" | "bytes" | "failed" | "outside" }
+  | { readonly failure: "fonts" | "bytes" | "failed" | "outside" | "color font" }
 
 export type FromPainter =
   | { readonly ask: number; readonly question: Asked }

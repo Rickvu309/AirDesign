@@ -7,8 +7,9 @@ import * as doom from "@airdesign/doom"
 import type { PictureSources } from "../picture/server-pictures.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
-import { type DeckScreenshots, shelfOf } from "./deck-screenshots.js"
+import { type DeckScreenshots, type ScreenshotKey, shelfOf } from "./deck-screenshots.js"
 import { storedMedia } from "./media.js"
+import { serverDraws } from "./slide-painter.js"
 
 const tabHeadStart = 3_000
 const tabAnswer = 15_000
@@ -39,31 +40,58 @@ export function deckPainter({
     const keys = slides.map((slide) => ({ slide, key: slideKey(fold, slide) }))
     const usual = Math.min(screenshotWidths.usual, doom.deckOf(fold).size.w)
     const pixels = width ?? usual
-    const whole = pixels === usual && view === undefined
-    const taken = whole ? await shots.take(shelfOf(deck, email), keys, wait, tabAnswer) : "no painter"
-    const tab = taken === "no painter" ? new Map<doom.NodeId, SlideShot>() : taken
-    const unsent = keys.filter(({ slide }) => !tab.has(slide))
-    if (unsent.length === 0) return tab
     const asset = async (sha256: StoredPicture) => {
       const view = await storedMedia(db, deck, sha256, originals, stores)
       return view === "busy" ? undefined : view
     }
     const sources = { fonts, asset }
-    const server = new Map<doom.NodeId, SlideShot>()
-    for (const { slide, key } of unsent)
-      server.set(
+    const onServer = ({ slide, key }: ScreenshotKey, whole = false) =>
+      shots.pictures.paint({
+        account: email,
+        key: [
+          deck,
+          key,
+          pixels,
+          ...(view === undefined ? [] : [JSON.stringify(view)]),
+          ...(whole ? ["whole"] : []),
+        ].join(":"),
+        fold,
         slide,
-        await shots.pictures.paint({
-          account: email,
-          key: [deck, key, pixels, ...(view === undefined ? [] : [JSON.stringify(view)])].join(":"),
-          fold,
-          slide,
-          width: pixels,
-          ...(view === undefined ? {} : { view }),
-          sources,
-        }),
-      )
-    return new Map(keys.map(({ slide }) => [slide, tab.get(slide) ?? server.get(slide)!]))
+        width: pixels,
+        ...(view === undefined ? {} : { view }),
+        ...(whole ? { whole } : {}),
+        sources,
+      })
+    const shelf = shelfOf(deck, email)
+    const usually = pixels === usual && view === undefined
+    const tabFirst = async (asked: readonly ScreenshotKey[]) => {
+      const taken = usually && asked.length > 0 ? await shots.take(shelf, asked, wait, tabAnswer) : "no painter"
+      const shown = new Map(taken === "no painter" ? [] : taken)
+      for (const each of asked) if (!shown.has(each.slide)) shown.set(each.slide, await onServer(each))
+      return shown
+    }
+    const soonest = async (asked: readonly ScreenshotKey[]) => {
+      const shown = new Map<doom.NodeId, SlideShot>()
+      if (asked.length === 0) return shown
+      const ended = new AbortController()
+      const taking = shots.take(shelf, asked, wait, tabAnswer, ended.signal).finally(() => ended.abort())
+      for (const each of asked) {
+        const landed = shots.landed(shelf, each, ended.signal)
+        const server = shots.serverFree() ? onServer(each, true) : landed
+        const first = await Promise.race([landed, server])
+        const shot = typeof first === "string" ? first : ((await landed) ?? (await server))
+        if (typeof shot === "string") shown.set(each.slide, shot)
+        else {
+          const taken = await taking
+          shown.set(each.slide, (taken === "no painter" ? undefined : taken.get(each.slide)) ?? (await onServer(each)))
+        }
+      }
+      ended.abort()
+      return shown
+    }
+    const quick = usually && shots.leased(shelf) ? keys.filter(({ slide }) => serverDraws(fold, slide)) : []
+    const [fast, rest] = await Promise.all([soonest(quick), tabFirst(keys.filter((each) => !quick.includes(each)))])
+    return new Map(slides.map((slide) => [slide, fast.get(slide) ?? rest.get(slide)!]))
   }
 }
 

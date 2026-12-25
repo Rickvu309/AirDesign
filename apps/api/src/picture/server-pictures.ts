@@ -50,6 +50,7 @@ export type PictureRequest = {
   readonly slide: doom.NodeId
   readonly width?: number
   readonly view?: ScreenshotView
+  readonly whole?: true
   readonly sources: PictureSources
 }
 
@@ -164,7 +165,7 @@ export class ServerPictures {
     this.first = first
   }
 
-  paint({ account, key, fold, slide, width: asked, view, sources }: PictureRequest): Promise<ServerShot> {
+  paint({ account, key, fold, slide, width: asked, view, whole: full, sources }: PictureRequest): Promise<ServerShot> {
     const held = this.held.get(key)
     if (held !== undefined) {
       this.held.delete(key)
@@ -184,7 +185,16 @@ export class ServerPictures {
         sources,
         ms: this.limits.ms,
         job: (id, sent) => ({
-          job: { id, ...sent, slide, width, height, ...(view === undefined ? {} : { view }), bytes: screenshotBytes },
+          job: {
+            id,
+            ...sent,
+            slide,
+            width,
+            height,
+            ...(view === undefined ? {} : { view }),
+            ...(full === undefined ? {} : { whole: full }),
+            bytes: screenshotBytes,
+          },
         }),
         done: (made) => {
           if ("data" in made) {

@@ -5,6 +5,9 @@ import { openGrid } from "./grid-deck"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
+test.beforeEach(({ stack }) => stack.serverPaints(false))
+test.afterEach(({ stack }) => stack.serverPaints(true))
+
 test("an agent's first screenshot reaches a tab that is between two catch-ups and gets the screenshot", async ({
   page,
   context,

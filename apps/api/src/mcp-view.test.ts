@@ -8,7 +8,9 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { fontShelf, shelfFolder } from "../../../tooling/pdf/font-shelf.mjs"
 import { FontSource } from "./platform/font-source.js"
+import { DeckScreenshots } from "./doom/deck-screenshots.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
+import { PausedPictures } from "./testing/paused-pictures.js"
 import { DeckListen, openPool, type Mail, type OriginalUpload, type Sql } from "./index.js"
 import { LocalOriginalStore } from "./platform/local-original-store.js"
 
@@ -23,6 +25,7 @@ type Block = { readonly type: string; readonly data?: string }
 
 describe("the deck view in a chat holds the painter lease and answers an agent's screenshot", () => {
   const mails: Mail[] = []
+  const pictures = new PausedPictures()
   let base = ""
   let close = async () => {}
 
@@ -36,6 +39,7 @@ describe("the deck view in a chat holds the painter lease and answers an agent's
       session,
       deck: pool,
       listen,
+      screenshots: new DeckScreenshots(undefined, undefined, pictures),
       screenshotWait: 5_000,
       viewHold: 300,
       originals: store,
@@ -97,6 +101,7 @@ describe("the deck view in a chat holds the painter lease and answers an agent's
 
   it("paints for an agent while the view waits for edits, then answers a quiet wait after its hold", async () => {
     const { agent, app, deck } = await started()
+    pictures.paused = true
     try {
       const opened = (await app.callTool({ name: viewTools.open, arguments: { deck } })).structuredContent as Opened
       expect(opened).toMatchObject({ ok: true, deck })
@@ -129,6 +134,7 @@ describe("the deck view in a chat holds the painter lease and answers an agent's
       ])
       expect(answer.structuredContent).toMatchObject({ ok: true, screenshots: [slide] })
     } finally {
+      pictures.paused = false
       await agent.close()
       await app.close()
     }
