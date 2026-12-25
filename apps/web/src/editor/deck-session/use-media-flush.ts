@@ -15,7 +15,10 @@ export function onPictureRefused(listener: () => void): () => void {
 
 export async function flushPictures(deck: string): Promise<void> {
   const { refused } = await flushMedia(deck)
-  if (refused === 0) return
+  if (refused > 0) pictureRefused(deck)
+}
+
+export function pictureRefused(deck: string): void {
   refusals.set(deck, pictureRefusals(deck) + 1)
   for (const listener of listeners) listener()
 }

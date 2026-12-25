@@ -42,6 +42,7 @@ export {
   duplicateWrites,
   embeddedPictures,
   filmMedia,
+  filmMediaIn,
   freedEnds,
   freedTops,
   hasDeck,

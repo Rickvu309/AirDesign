@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { keepMedia, ownMedia, readMedia } from "@airdesign/live"
+import { bringFilmFiles, keepMedia, ownMedia, readMedia } from "@airdesign/live"
 import { storedModelsIn } from "@airdesign/taste"
 import type { GestureId } from "@/lib/gestures"
 import { flipIntents, ungrouped, wrapped } from "./arrange-intents"
@@ -8,7 +8,7 @@ import { toggleIntents } from "../deck-session/index"
 import { noSelection, type Selection } from "../deck-session/index"
 import type { SlideGeometry } from "@/editing/slide-geometry"
 import type { EditorClient } from "../deck-session/index"
-import { flushPictures } from "../deck-session/index"
+import { flushPictures, pictureRefused } from "../deck-session/index"
 
 type ArrangeContext = {
   readonly client: EditorClient
@@ -57,17 +57,29 @@ async function carried(from: string, into: string, assets: readonly string[]): P
   void flushPictures(into)
 }
 
+async function carriedFilm(from: string, into: string, media: readonly string[]): Promise<readonly string[]> {
+  const { files, refused } = await bringFilmFiles(into, from, media)
+  if (refused) pictureRefused(into)
+  return refused ? [] : media.filter((sha256) => !files.has(sha256))
+}
+
+function copiesFor({ client, view, selection, slide }: ArrangeContext, copy: Held): doom.Copies {
+  const from = { ...copy, sameFile: copy.deck === client.deck }
+  return doom.pasteWrites(from, view, pasteTarget(view, selection, slide), client.mint)
+}
+
 function pasteNow(context: ArrangeContext, copy: Held): void {
-  const { client, view, selection, slide } = context
-  const copies = doom.pasteWrites(copy, view, pasteTarget(view, selection, slide), client.mint)
+  const copies = copiesFor(context, copy)
   landed(context, copies.writes, copies.roots)
 }
 
 function pasteHeld(context: ArrangeContext, copy: Held): void {
   const into = context.client.deck
   const assets = copy.deck === into ? [] : pictures(copy)
-  if (assets.length === 0) return pasteNow(context, copy)
-  void carried(copy.deck, into, assets)
+  const media = copy.deck === into ? [] : doom.filmMediaIn(copiesFor(context, copy).writes)
+  if (assets.length + media.length === 0) return pasteNow(context, copy)
+  void carriedFilm(copy.deck, into, media)
+    .then((left) => carried(copy.deck, into, [...assets, ...left]))
     .catch(() => undefined)
     .then(() => pasteNow({ ...context, view: context.client.view() }, copy))
 }

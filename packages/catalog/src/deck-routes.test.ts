@@ -84,6 +84,7 @@ it("decodes deleted on every deck route", () => {
     "media",
     "filmUpload",
     "filmKeep",
+    "filmBring",
     "photo",
     "photoRecipe",
   ])
@@ -111,6 +112,7 @@ it("refuses missing and malformed success fields for every deck route", () => {
       { ok: true, file: { kind: "video", type: "video/mp4", seconds: 1 } },
       { ok: true, file: { kind: "picture", type: "image/png", seconds: 1 } },
     ],
+    filmBring: [{ ok: true }, { ok: true, files: "a" }, { ok: true, files: ["a"] }],
     photo: [
       { ok: true },
       { ok: true, asset: "a", recipe: {}, width: 1, height: 1, alpha: false },

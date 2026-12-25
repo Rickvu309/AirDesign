@@ -55,8 +55,6 @@ export {
   valueWriteKey,
   withDeckValue,
 } from "./deck-values.js"
-export { type Film, filmWriteKey, fitsFilm, materialsOf, mediaInFilm, withFilmEntry } from "./film.js"
-export { type Shot, castsOf, shotBlock } from "./film-shot.js"
 export { deltaOver } from "./delta-map.js"
 export {
   boxOf,
@@ -94,8 +92,9 @@ export {
   type Write,
   emptyDoom,
 } from "./doom.js"
-export { sha256 } from "./sha256.js"
 export { embeddedPng, embeddedPngLimits } from "./embedded-png.js"
+export { type Shot, castsOf, recast, shotBlock } from "./film-shot.js"
+export { type Film, filmWriteKey, fitsFilm, materialsOf, mediaInFilm, withFilmEntry } from "./film.js"
 export { foldToJson, readFold, readLanded, readRuns, readStoredNode, revsToJson, runsToJson } from "./fold-json.js"
 export {
   type Arrow,
@@ -284,6 +283,7 @@ export {
   type ResolvedRun,
   type ResolvedText,
 } from "./resolved.js"
+export { sha256 } from "./sha256.js"
 export { type Keyed, shiftWrite, siblingKeys } from "./sibling-keys.js"
 export { slideKeyText } from "./slide-key.js"
 export { strokeDash } from "./stroke-dash.js"

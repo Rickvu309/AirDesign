@@ -8,6 +8,7 @@ import {
   fieldRefusal,
   readCapture,
   readDecks,
+  readFilmBring,
   readInput,
   readNoFields,
   readMediaRequest,
@@ -187,6 +188,12 @@ function filmAnswer(raw: unknown): raw is { readonly file: FilmFile } {
   return recordAnswer(raw) && filmFile(raw.file)
 }
 
+function filmBringAnswer(raw: unknown): raw is { readonly files: readonly string[] } {
+  return (
+    recordAnswer(raw) && Array.isArray(raw.files) && raw.files.every((each) => readStoredPicture(each) !== undefined)
+  )
+}
+
 function filmUploadAnswer(
   raw: unknown,
 ): raw is { readonly file: FilmFile } | (Signed & { readonly headers: Readonly<Record<string, string>> }) {
@@ -233,6 +240,7 @@ export const deckRoutes = {
   media: { path: "/decks/media", read: readMediaRequest, result: decode(mediaAnswer) },
   filmUpload: { path: "/decks/film/upload", read: readMediaUpload, result: decode(filmUploadAnswer) },
   filmKeep: { path: "/decks/film/keep", read: readMediaRequest, result: decode(filmAnswer) },
+  filmBring: { path: "/decks/film/bring", read: readFilmBring, result: decode(filmBringAnswer) },
   photo: { path: "/decks/photo", read: readPhotoEdit, result: decode(photoAnswer) },
   photoRecipe: { path: "/decks/photo/recipe", read: readPhotoAsk, result: decode(recipeAnswer) },
 } as const

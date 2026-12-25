@@ -2,7 +2,7 @@ dependencies: []
 enforce_folder_privacy: true
 public: [index.ts]
 max_public_names: 393
-max_lines: 6890
+max_lines: 7590
 door:
   index.ts:
     angle.ts: [readAngle, readRotation, wrapDegrees, wrapRotation]
@@ -48,7 +48,7 @@ door:
         withDeckValue,
       ]
     film.ts: [Film, filmWriteKey, fitsFilm, materialsOf, mediaInFilm, withFilmEntry]
-    film-shot.ts: [Shot, castsOf, shotBlock]
+    film-shot.ts: [Shot, castsOf, recast, shotBlock]
     hand-marks.ts: [blockMark, drawnFresh, handOf, handWriteKey, marksAfter]
     delta-map.ts: [deltaOver]
     doom-walk.ts:

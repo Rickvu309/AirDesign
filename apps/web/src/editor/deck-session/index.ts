@@ -51,7 +51,7 @@ export {
   useDoomView,
   useSlideLive,
 } from "./use-deck.js"
-export { flushPictures, useMediaFlush } from "./use-media-flush.js"
+export { flushPictures, pictureRefusals, pictureRefused, useMediaFlush } from "./use-media-flush.js"
 export { useNewFile } from "./use-new-file.js"
 export { useDoomPictures } from "./use-pictures.js"
 export { useRebuildNotice } from "./use-rebuild-notice.js"

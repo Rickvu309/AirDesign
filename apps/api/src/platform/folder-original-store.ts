@@ -1,6 +1,6 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto"
 import { createReadStream } from "node:fs"
-import { copyFile, link, mkdir, open, readFile, rm, stat, unlink, writeFile } from "node:fs/promises"
+import { copyFile, link, mkdir, open, readFile, rename, rm, stat, unlink, writeFile } from "node:fs/promises"
 import path from "node:path"
 import type { Readable } from "node:stream"
 
@@ -108,13 +108,13 @@ export class FolderOriginalStore implements OriginalStore {
     return this.place(key, (partial) => writeFile(partial, bytes))
   }
 
-  private async place(key: string, fill: (partial: string) => Promise<void>): Promise<boolean> {
+  private async place(key: string, fill: (partial: string) => Promise<void>, put = link): Promise<boolean> {
     const file = this.file(key)
     await mkdir(path.dirname(file), { recursive: true })
     const partial = `${file}.${randomBytes(8).toString("hex")}.partial`
     try {
       await fill(partial)
-      await link(partial, file)
+      await put(partial, file)
       return true
     } catch (error) {
       if (present(error)) return false
@@ -130,7 +130,7 @@ export class FolderOriginalStore implements OriginalStore {
 
   async copy(from: string, to: string): Promise<boolean> {
     try {
-      await this.place(to, (partial) => copyFile(this.file(from), partial))
+      await this.place(to, (partial) => copyFile(this.file(from), partial), rename)
       return true
     } catch (error) {
       if (missing(error)) return false

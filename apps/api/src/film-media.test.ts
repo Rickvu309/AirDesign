@@ -306,3 +306,51 @@ it("keeps nothing when the sweep took the bytes and another tab asked for them a
   expect(await rows(deck)).toEqual([])
   expect(await waits(key)).toBe(true)
 })
+
+const bring = (deck: string, from: string, sha256s: readonly string[], who = owner) =>
+  stack.post(deckRoutes.filmBring.path, { deck, from, sha256s }, who)
+
+it("brings sounds and videos from one film into another, once, and leaves pictures to their own way", async () => {
+  const [from, deck] = [await film(), await film()]
+  const [sound, video] = [voice(), movieFile([{ role: "vide", codec: "avc1", seconds: made + 3 }])]
+  await send(from, sound)
+  await send(from, video)
+  const wanted = [named(sound), named(video)]
+  const picture = "d".repeat(64)
+  await stack.admin.query("insert into deck.media (key, deck, sha256, bytes) values ($1, $2, $3, 9)", [
+    `media/brought/${from}`,
+    from,
+    picture,
+  ])
+  for (let time = 0; time < 2; time += 1) {
+    const answer = await bring(deck, from, [...wanted, picture, "e".repeat(64)])
+    expect([...(answer.files as string[])].sort()).toEqual([...wanted].sort())
+  }
+  const brought = await rows(deck)
+  expect(brought.map((row) => row.sha256).sort()).toEqual([...wanted].sort())
+  for (const row of brought) {
+    expect(stack.store.objects.has(row.key)).toBe(true)
+    expect(await waits(row.key)).toBe(false)
+    expect(row).toMatchObject({ account: owner.email, film: { seconds: expect.any(Number) } })
+  }
+})
+
+it("brings only what the person may read, only into a film they may edit, and nothing past its room", async () => {
+  const [from, deck] = [await film(), await film()]
+  const [used, unused] = [voice(), voice()]
+  await send(from, used)
+  await send(from, unused)
+  await useSound(from, used)
+  const viewer = await stack.person("borrower")
+  const theirs = await film(viewer)
+  expect(await bring(theirs, from, [named(used)], viewer)).toEqual({ ok: false, refusal: "owner" })
+  await stack.post(shareRoutes.share.path, { deck: from, email: viewer.email, role: "can-view" }, owner)
+  expect(await bring(theirs, from, [named(used), named(unused)], viewer)).toEqual({ ok: true, files: [named(used)] })
+  expect(await bring(deck, from, [named(used)], viewer)).toEqual({ ok: false, refusal: "owner" })
+  await stack.admin.query(
+    'insert into deck.media (key, deck, sha256, bytes, film) values ($1, $2, $3, $4, \'{"kind":"video"}\')',
+    [`films/full/${deck}`, deck, "f".repeat(64), filmRoom.deck - 10],
+  )
+  expect(await bring(deck, from, [named(used)])).toEqual({ ok: false, refusal: "limit" })
+  expect(await rows(deck)).toHaveLength(1)
+})

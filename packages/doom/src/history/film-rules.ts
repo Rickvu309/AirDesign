@@ -4,6 +4,7 @@ import {
   cellOf,
   deckNode,
   descendantsOf,
+  type Film,
   filmWriteKey,
   fitsFilm,
   materialsOf,
@@ -15,7 +16,7 @@ import {
   shotBlock,
 } from "../model/index.js"
 
-function shotOf(node: Node): Shot | undefined {
+export function shotOf(node: Node): Shot | undefined {
   const origin = propOf(node, "origin")
   return origin?.block === shotBlock ? (origin.props as unknown as Shot) : undefined
 }
@@ -79,3 +80,13 @@ export function filmRefusal(after: Doom, writes: readonly Write[]): Refusal | un
 }
 
 export const filmMedia = (source: Doom): readonly string[] => mediaInFilm(propOf(deckNode(source), "film"))
+
+export const filmMediaIn = (writes: readonly Write[]): readonly string[] =>
+  mediaInFilm(
+    Object.fromEntries(
+      writes.flatMap(({ prop, value }) => {
+        const cell = cellOf(prop)
+        return cell.kind === "film" && value !== null ? [[cell.entry, value]] : []
+      }),
+    ) as Film,
+  )

@@ -3,7 +3,7 @@ import { movieFile, wavFile } from "@airdesign/doom/testing"
 import { afterEach, beforeEach, expect, it, vi } from "vitest"
 
 import { signInAs } from "./browser-fixtures.js"
-import { placeFilmFile } from "./index.js"
+import { bringFilmFiles, placeFilmFile } from "./index.js"
 import { hex, owned } from "./part.js"
 
 const sound = wavFile({ seconds: 1 })
@@ -100,4 +100,26 @@ it("stops sending when the person stops it", async () => {
     refusal: "offline",
   })
   expect(seen).toHaveLength(2)
+})
+
+it("asks for the files a pasted shot needs, and says when they could not come", async () => {
+  const other = "b".repeat(64)
+  const seen: unknown[] = []
+  const answering = (answer: () => Response) =>
+    vi.stubGlobal("fetch", async (path: string, init?: RequestInit) => {
+      seen.push([path, JSON.parse(String(init?.body))])
+      return answer()
+    })
+  answering(() => Response.json({ ok: true, files: [sha256] }))
+  expect(await bringFilmFiles("into", "from", [])).toEqual({ files: new Set(), refused: false })
+  expect(seen).toEqual([])
+  expect(await bringFilmFiles("into", "from", [sha256, other])).toEqual({ files: new Set([sha256]), refused: false })
+  expect(seen).toEqual([[deckRoutes.filmBring.path, { deck: "into", from: "from", sha256s: [sha256, other] }]])
+  for (const answer of [
+    () => Response.json({ ok: false, refusal: "limit" }),
+    () => new Response("", { status: 500 }),
+  ]) {
+    answering(answer)
+    expect(await bringFilmFiles("into", "from", [sha256])).toEqual({ files: new Set(), refused: true })
+  }
 })

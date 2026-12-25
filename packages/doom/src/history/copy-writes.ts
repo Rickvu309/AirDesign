@@ -6,6 +6,7 @@ import { type OrderKey, orderKeyBetween } from "../model/index.js"
 import type { Props } from "../model/index.js"
 import { type Keyed, shiftWrite, siblingKeys } from "../model/index.js"
 import { propWrites } from "./doom-tree.js"
+import { withMaterials } from "./film-copy.js"
 
 type Slot = NonNullable<Props["parent"]>
 type Mint = (source: NodeId) => NodeId
@@ -18,7 +19,13 @@ export type Copies = {
   readonly made: ReadonlyMap<NodeId, NodeId>
 }
 
-export type Clipboard = { readonly view: Doom; readonly roots: readonly NodeId[] }
+export type Clipboard = {
+  readonly view: Doom
+  readonly roots: readonly NodeId[]
+  readonly sameFile?: boolean
+}
+
+export type Placement = { readonly root: NodeId; readonly slot: Slot }
 
 const slotOf = (view: Doom, id: NodeId): Slot | null => {
   const node = view.nodes.get(id)
@@ -61,11 +68,7 @@ function withRemappedLines(writes: readonly Write[], map: ReadonlyMap<NodeId, No
   })
 }
 
-export function copiesOf(
-  view: Doom,
-  placements: readonly { readonly root: NodeId; readonly slot: Slot }[],
-  mint: Mint,
-): Copies {
+export function copiesOf(view: Doom, placements: readonly Placement[], mint: Mint): Copies {
   const map = new Map<NodeId, NodeId>()
   const writes: Write[] = []
   for (const { root, slot } of placements) copyTree(view, root, slot, mint, map, writes)
@@ -150,7 +153,9 @@ export function pasteWrites(clipboard: Clipboard, into: Doom, parent: NodeId, mi
     after = orderKeyBetween(after, null)
     return { root, slot: { id: parent, at: after } }
   })
-  const copies = copiesOf(clipboard.view, placements, mint)
+  const copies = withMaterials(clipboard, into, parent, copiesOf(clipboard.view, placements, mint), (placement) =>
+    copiesOf(clipboard.view, [placement], mint),
+  )
   const held = propOf(deckNode(into), "definitions")
   const given = propOf(deckNode(clipboard.view), "definitions")
   const travels = (write: Write) => {

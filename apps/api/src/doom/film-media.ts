@@ -1,11 +1,13 @@
 import { createHash } from "node:crypto"
 import type { DeckId, StoredPicture, WireRefusal } from "@airdesign/catalog"
-import { type FilmFile, filmFileLimits, readFilmFile } from "@airdesign/doom"
+import { type FilmFault, type FilmFile, filmFileLimits, readFilmFile } from "@airdesign/doom"
 
 import { filmsFolder, type OriginalStore, originalLifetime } from "../platform/original-store.js"
 import { type Sql, withLock } from "../platform/pool.js"
 import { accountStoredSql } from "./account-room.js"
 import { canEditDeck, editorSql } from "./deck-access.js"
+import { mediaOf } from "./deck-clone.js"
+import { pictureReader } from "./picture-reader.js"
 
 const refused = (refusal: WireRefusal) => ({ ok: false as const, refusal })
 
@@ -74,6 +76,13 @@ async function fits(db: Sql, deck: DeckId, email: string, bytes: number, stores:
   return rows[0]?.fits === true
 }
 
+async function expected(db: Sql, key: string, email: string): Promise<boolean> {
+  const waits = await withLock(db, `films:${email}`, (client) =>
+    client.query(waitSql, [key, email, filmRoom.waits, filmRoom.waiting]),
+  )
+  return waits.rows.length > 0
+}
+
 export async function uploadFilmFile(
   db: Sql,
   asked: Asked & { readonly bytes: number },
@@ -89,10 +98,7 @@ export async function uploadFilmFile(
   if (asked.bytes < 1 || asked.bytes > filmFileLimits.video) return refused("size")
   if (!(await fits(db, asked.deck, email, asked.bytes, stores))) return refused("limit")
   const key = keyOf(email, asked)
-  const waits = await withLock(db, `films:${email}`, (client) =>
-    client.query(waitSql, [key, email, filmRoom.waits, filmRoom.waiting]),
-  )
-  if (waits.rows.length === 0) return refused("waiting")
+  if (!(await expected(db, key, email))) return refused("waiting")
   return { ok: true as const, ...(await store.upload(key, asked.bytes)) }
 }
 
@@ -126,6 +132,19 @@ export async function keepFilmFile(
   const size = await store.size(key)
   if (size === undefined) return refused("missing")
   const file = await checked(store, key, size, asked.sha256)
+  return landed(db, asked, email, store, stores, size, file)
+}
+
+function landed(
+  db: Sql,
+  asked: Asked,
+  email: string,
+  store: OriginalStore,
+  stores: number,
+  size: number,
+  file: FilmFile | FilmFault,
+) {
+  const key = keyOf(email, asked)
   return withLock(db, `films:${asked.deck}`, async (client) => {
     const already = await heldFile(client, asked)
     if (already !== undefined) return already
@@ -142,4 +161,32 @@ export async function keepFilmFile(
     const kept = await client.query(keepSql, [key, asked.deck, asked.sha256, size, email, JSON.stringify(file)])
     return kept.rows.length === 0 ? refused("missing") : { ok: true as const, file }
   })
+}
+
+export async function bringFilmFiles(
+  db: Sql,
+  { deck, from, sha256s }: { readonly deck: DeckId; readonly from: DeckId; readonly sha256s: readonly StoredPicture[] },
+  email: string,
+  store: OriginalStore | undefined,
+  stores: number,
+) {
+  const shut = await closed(db, deck, email)
+  if (shut !== undefined) return shut
+  if (store === undefined) return refused("storage")
+  const reads = await pictureReader(db, from, email)
+  if (reads === undefined) return refused("owner")
+  const files = (await mediaOf(db, from)(sha256s.filter(reads))).filter(({ film }) => film !== null)
+  const here = new Set((await mediaOf(db, deck)(files.map(({ sha256 }) => sha256))).map(({ sha256 }) => sha256))
+  const wanted = files.filter(({ sha256 }) => !here.has(sha256))
+  const bytes = wanted.reduce((sum, file) => sum + file.bytes, 0)
+  if (wanted.length > 0 && !(await fits(db, deck, email, bytes, stores))) return refused("limit")
+  for (const file of wanted) {
+    const asked = { deck, sha256: file.sha256 }
+    const key = keyOf(email, asked)
+    if (!(await expected(db, key, email))) return refused("waiting")
+    if (!(await store.copy(file.key, key))) return refused("missing")
+    const kept = await landed(db, asked, email, store, stores, file.bytes, file.film as FilmFile)
+    if (!kept.ok) return kept
+  }
+  return { ok: true as const, files: files.map(({ sha256 }) => sha256) }
 }
