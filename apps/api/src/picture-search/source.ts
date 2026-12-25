@@ -73,6 +73,7 @@ function fileOf(page: string): string {
 const unspaced = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Khmer}\p{Script=Lao}]/u
 const loosely = 0.3
 const later = { year: 0.9, scan: 2 } as const
+const behind = 0.5
 
 const unaccented = (text: string) =>
   text
@@ -98,14 +99,17 @@ function fitOf({ alt, page }: Found, query: string) {
   }
 }
 
-export function ranked(photos: readonly Found[], query: string): readonly Found[] {
+export function ranked(photos: readonly Found[], query: string, second: readonly Found[] = []): readonly Found[] {
+  const waits = new Set(second)
   const before = new Set<string>()
   return photos
     .map((photo) => {
       const same = `${photo.credit} ${photo.alt}`.replace(/\(\d+\)|\s\d\d?$/g, "")
       const again = before.has(same) ? 1 : 0
       before.add(same)
-      return { photo, place: fitOf(photo, query).place + again + (photo.dated === undefined ? 0 : later[photo.dated]) }
+      const { place, missed } = fitOf(photo, query)
+      const old = photo.dated === undefined ? 0 : later[photo.dated]
+      return { photo, place: place + again + old + (missed > 0 && waits.has(photo) ? behind : 0) }
     })
     .toSorted((left, right) => left.place - right.place)
     .map(({ photo }) => photo)
@@ -116,6 +120,8 @@ export const near = (photos: readonly Found[], query: string): readonly Found[] 
     const { missed, asked } = fitOf(photo, query)
     return photo.dated === undefined ? missed <= asked / 2 : photo.dated === "year" && missed === 0
   })
+
+export const saysAll = (photo: Found, query: string) => photo.dated === undefined && fitOf(photo, query).missed === 0
 
 export const saysAny = (photo: Found, query: string) => {
   const { missed, asked } = fitOf(photo, query)
