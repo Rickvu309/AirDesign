@@ -6,6 +6,7 @@ import { designCopy } from "@/copy/design-copy"
 import { refusalCopy, refusalFileCopy } from "@/copy/editor-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { blockName, detachedBlocks, unlinkedBlocks } from "./block-link"
+import { cancelHeld, releaseHeld } from "./held-undo"
 import { tellDetach, type DetachTell } from "./detach-told"
 
 export function refusalText(view: doom.Doom, refusal: doom.Refusal): string {
@@ -80,6 +81,7 @@ export function toldDeck(
         return pushed
       }
       if ("unchanged" in pushed) return pushed
+      releaseHeld(wrapped)
       const step = options?.step
       if (shown !== null && (step === undefined || shown.step !== step)) hide()
       const [cut] = detachedBlocks(before, deck.view(), writes)
@@ -93,6 +95,7 @@ export function toldDeck(
       return pushed
     },
     undo() {
+      if (cancelHeld(wrapped)) return { ok: false, reason: "nothing" }
       return turnedOver(() => deck.undo(), refusalCopy.undoChanged)
     },
     redo() {

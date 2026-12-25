@@ -20,6 +20,7 @@ door:
     face-writes.ts: [faceWrites, personAbove, shownFace]
     figure-writes.ts: [figureWrites, finishFigures, writeTurn]
     grid-move.ts: [GridMoveSide, gridAnchor, gridMovePlacement, sameGroups]
+    held-undo.ts: [holdUndo]
     layer-menu.tsx: [LayerMenu]
     notes.tsx: [SlideNotes, notesOf]
     picture-box.ts: [pictureBox]

@@ -21,6 +21,8 @@ export type PhotoRecipe = {
   readonly erase?: readonly PhotoMark[]
 }
 
+export const photoShadowName = (photo: string | undefined): string => `${photo ?? "Photo"} shadow`
+
 const photoLimits = { straighten: 15, marks: 40, points: 400 } as const
 
 const fraction = z.number().min(0).max(1)

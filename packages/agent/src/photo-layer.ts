@@ -1,3 +1,4 @@
+import { photoShadowName } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import type { TraceCrop } from "./deck-host.js"
@@ -12,7 +13,7 @@ export function shownImage(node: doom.Node): Image | undefined {
   return shown.findLast((paint): paint is Image & doom.Paint => paint.kind === "image")
 }
 
-export const shadowName = (picture: doom.Node) => [doom.propOf(picture, "name") ?? "Photo", "shadow"].join(" ")
+export const shadowName = (picture: doom.Node) => photoShadowName(doom.propOf(picture, "name"))
 
 export const isShadow = (layer: doom.Node, picture: doom.Node) => doom.propOf(layer, "name") === shadowName(picture)
 
