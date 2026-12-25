@@ -34,7 +34,7 @@ In a deck, the slides that show how a thing works are the ones people came for. 
 
 ## Draw a subject
 
-A technical drawing → `figure`. A drawn person, animal, object, character, mascot, scene or custom illustrated icon set asked for → `illustrate`, not ordinary icons, charts or diagrams. A realistic product, room, building, cutaway or mechanism → `studio`, the index of every archetype and its topics. When the deck launches or pitches a physical product, read `products` and the recipe it names before the first slide, and draw the product with `figure`, not from flat shapes. Recipes by subject: `products`, `mechanisms`, `construction`, `study` for science, and `manga` for comics. A whole home → `home`. A floor plan → `plan`. A logo, photo or screen the material names → `show-the-real-thing`.
+A technical drawing → `figure`. A requested drawing (person, animal, object, mascot, scene, illustrated icon set) → `illustrate`, not plain icons or charts. A realistic product, room, building, cutaway or mechanism → `studio`, the index of every archetype and its topics. When the deck launches or pitches a physical product, read `products` and the recipe it names before the first slide, and draw the product with `figure`, not from flat shapes. Recipes by subject: `products`, `mechanisms`, `construction`, `study` for science, and `manga` for comics. A whole home → `home`. A floor plan → `plan`. A logo, photo or screen the material names → `show-the-real-thing`.
 
 ## House voice
 
