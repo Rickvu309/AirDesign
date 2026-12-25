@@ -1,0 +1,187 @@
+import { type Film, lengthOf, type OpenFilm, openFilm } from "../../packages/film/src/index.ts"
+
+type Colour = readonly number[]
+type Looks = { readonly ground: Colour; readonly middle: Colour }
+type Source = Parameters<typeof openFilm>[0]
+
+const rate = 48_000
+export const clickAt = 0.15
+const violet = "rgb(90, 60, 200)"
+
+const orange = async () => {
+  const picture = new OffscreenCanvas(256, 256)
+  const pen = picture.getContext("2d")!
+  pen.fillStyle = "rgb(240, 140, 40)"
+  pen.arc(128, 128, 120, 0, Math.PI * 2)
+  pen.fill()
+  return picture.convertToBlob()
+}
+
+const looksOf = (picture: CanvasImageSource, width: number, height: number): Looks => {
+  const read = new OffscreenCanvas(width, height).getContext("2d")!
+  read.drawImage(picture, 0, 0, width, height)
+  const at = (x: number, y: number) => [...read.getImageData(Math.floor(x), Math.floor(y), 1, 1).data.slice(0, 3)]
+  return { ground: at(4, 4), middle: at(width / 2, height / 2) }
+}
+
+async function filmLooks(blob: Blob, seconds: number): Promise<Looks> {
+  const video = document.createElement("video")
+  video.muted = true
+  video.src = URL.createObjectURL(blob)
+  await new Promise((resolve) => (video.onloadeddata = resolve))
+  const sought = new Promise((resolve) => video.requestVideoFrameCallback(resolve))
+  video.currentTime = seconds
+  await sought
+  return looksOf(video, video.videoWidth, video.videoHeight)
+}
+
+const near = (colour: Colour, wanted: Colour) => colour.every((value, at) => Math.abs(value - wanted[at]!) < 12)
+
+async function shows(canvas: HTMLCanvasElement, ground: Colour): Promise<Looks> {
+  return new Promise((resolve) => {
+    const look = () => {
+      const looks = looksOf(canvas, canvas.width, canvas.height)
+      if (near(looks.ground, ground)) resolve(looks)
+      else requestAnimationFrame(look)
+    }
+    look()
+  })
+}
+
+const ends = async (work: Promise<unknown>): Promise<string> =>
+  work.then(
+    () => "done",
+    (error: unknown) => String(error),
+  )
+
+async function open(film: Film, more: Partial<Source> = {}) {
+  const canvas = document.querySelector("canvas")!
+  canvas.width = 256
+  canvas.height = 144
+  const failed: string[] = []
+  const opened = await openFilm({
+    film,
+    canvas,
+    short: 72,
+    passes: 2,
+    media: orange,
+    on(news) {
+      if ("reason" in news) failed.push(news.reason)
+    },
+    ...more,
+  })
+  return { canvas, failed, opened }
+}
+
+const recoloured = (film: Film): Film => ({ ...film, shots: [film.shots[0], { ...film.shots[1]!, ground: violet }] })
+
+async function shareFirst(opened: OpenFilm) {
+  const shares: number[] = []
+  const blob = await opened.export({ onProgress: (share) => shares.push(share) })
+  return { blob, share: shares[0] ?? -1 }
+}
+
+async function flow(film: Film) {
+  let stopped = () => {}
+  const end = new Promise<void>((resolve) => (stopped = resolve))
+  const { canvas, failed, opened } = await open(film, {
+    async sound(now) {
+      const length = Math.round((lengthOf(now) / now.fps) * rate)
+      const buffer = new AudioBuffer({ length, numberOfChannels: 2, sampleRate: rate })
+      for (const channel of [0, 1]) buffer.getChannelData(channel).fill(0.9, clickAt * rate, clickAt * rate + 48)
+      return buffer
+    },
+    on(news) {
+      if ("reason" in news) failed.push(news.reason)
+      if (news.kind === "stopped") stopped()
+    },
+  })
+  const one = await shareFirst(opened)
+
+  canvas.getContext("2d")!.fillRect(0, 0, canvas.width, canvas.height)
+  await opened.play(0)
+  const started = await shows(canvas, [134, 190, 232])
+  await end
+  const finished = await shows(canvas, [17, 119, 51])
+
+  opened.set(recoloured(film))
+  const again = shareFirst(opened)
+  opened.set(film)
+  const two = await again
+  const heard = await new OfflineAudioContext(2, rate, rate).decodeAudioData(await two.blob.arrayBuffer())
+  const click = heard.getChannelData(0).findIndex((value) => Math.abs(value) > 0.45)
+  await opened.close()
+  return {
+    failed,
+    length: lengthOf(film),
+    shares: [one.share, two.share],
+    played: [started, finished],
+    exported: [
+      await filmLooks(one.blob, 0.06),
+      await filmLooks(one.blob, 0.19),
+      await filmLooks(two.blob, 0.06),
+      await filmLooks(two.blob, 0.19),
+    ],
+    click: click / rate,
+  }
+}
+
+async function trouble(film: Film) {
+  let online = false
+  const { canvas, opened } = await open(film, {
+    async media() {
+      if (!online) throw new Error("offline")
+      return orange()
+    },
+  })
+  const offline = await ends(opened.export())
+  online = true
+  const back = await filmLooks((await shareFirst(opened)).blob, 0.06)
+
+  opened.set(recoloured(film))
+  opened.seek(4)
+  const boxes = await opened.boxes()
+  const sought = await shows(canvas, [90, 60, 200])
+
+  let asking = true
+  const asks = (async () => {
+    while (asking) {
+      await opened.pick(0.5, 0.5)
+      await new Promise(requestAnimationFrame)
+    }
+  })()
+  opened.set({ ...film, bpm: 100 })
+  const busy = await ends(opened.export())
+  asking = false
+  await asks
+
+  const stop = new AbortController()
+  opened.set({ ...film, shots: [{ ...film.shots[0], ground: violet }, film.shots[1]!] })
+  const stoppedExport = ends(opened.export({ signal: stop.signal }))
+  const second = await ends(opened.export())
+  stop.abort(new Error("changed my mind"))
+  const stopped = await stoppedExport
+
+  const last = ends(opened.export())
+  const still = opened.draw(film.shots[0], 0, { width: 64, height: 36 })
+  await opened.close()
+  await opened.close()
+  return {
+    offline,
+    back,
+    boxes: boxes.length,
+    sought,
+    busy,
+    second,
+    stopped,
+    closed: [
+      await last,
+      await still,
+      await ends(opened.export()),
+      await opened.draw(film.shots[0], 0, { width: 8, height: 8 }),
+    ],
+  }
+}
+
+export const filmTries = { flow, trouble }
+Object.assign(window, { filmTries })

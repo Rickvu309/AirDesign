@@ -1,0 +1,116 @@
+type Form = "solid" | "cuts" | "photo"
+type Pattern = "one" | "ring" | "rows" | "sun" | "wall" | "tunnel" | "word" | "swarm" | "rain"
+type Move = "still" | "float" | "spin" | "flip" | "wave" | "double" | "burst" | "gather" | "drop" | "out" | "back"
+export type Ease = "glide" | "push" | "whip" | "even"
+export type Place = "none" | "behind" | "front" | "floor"
+
+export type CameraFrame = {
+  readonly az: number
+  readonly el: number
+  readonly far: number
+  readonly mm: number
+  readonly x: number
+  readonly y: number
+  readonly roll: number
+}
+
+export type Actor = {
+  readonly cast: string
+  readonly form: Form
+  readonly clone: {
+    readonly n: number
+    readonly how: Pattern
+    readonly gap: number
+    readonly word: string
+    readonly dress: number
+  }
+  readonly move: { readonly how: Move; readonly amount: number; readonly every: number }
+  readonly size: number
+  readonly turn: number
+  readonly tilt: number
+  readonly x: number
+  readonly y: number
+  readonly z?: number
+  readonly at: number
+}
+
+export type Shot = {
+  readonly id: string
+  readonly beats: number
+  readonly actors: readonly [Actor, ...Actor[]]
+  readonly camera: { readonly from: CameraFrame; readonly to: CameraFrame; readonly ease: Ease }
+  readonly ground: string
+  readonly floor: boolean
+  readonly word: { readonly text: string; readonly place: Place; readonly size: number; readonly ink: string }
+  readonly light: { readonly az: number; readonly el: number; readonly hard: number }
+}
+
+export type Material = {
+  readonly id: string
+  readonly cut: string
+  readonly depth?: string
+  readonly face?: string
+  readonly thick: number
+  readonly core?: string
+  readonly colors: readonly string[]
+}
+
+export type Film = {
+  readonly shape: "16:9" | "1:1" | "9:16"
+  readonly bpm: number
+  readonly fps: number
+  readonly shots: readonly [Shot, ...Shot[]]
+  readonly material: readonly Material[]
+}
+
+export type Cut = { readonly shot: Shot; readonly at: number; readonly frames: number; readonly drawn: number }
+
+type Tempo = Pick<Film, "bpm" | "fps">
+
+const framesIn = ({ bpm, fps }: Tempo, beats: number): number => (beats * 60 * fps) / bpm
+export const beatsIn = ({ bpm, fps }: Tempo, frames: number): number => (frames * bpm) / 60 / fps
+
+export function cutsOf(film: Film): Cut[] {
+  let beat = 0
+  return film.shots.map((shot) => {
+    const at = Math.round(framesIn(film, beat))
+    beat += shot.beats
+    const frames = Math.round(framesIn(film, beat)) - at
+    return { shot, at, frames, drawn: Math.max(frames, Math.ceil(framesIn(film, shot.beats) - 1e-6)) }
+  })
+}
+
+export const lengthOf = (film: Film): number =>
+  Math.round(
+    framesIn(
+      film,
+      film.shots.reduce((sum, { beats }) => sum + beats, 0),
+    ),
+  )
+
+const mostClones = 20_000
+const mostMinutes = 60
+const mostTempo = 400
+const mostRate = 120
+
+export function checkShot({ id, beats, actors }: Shot) {
+  if (!(beats > 0)) throw new Error(`shot ${id} has no length`)
+  for (const { clone } of actors)
+    if (!(clone.n >= 1 && clone.n <= mostClones)) throw new Error(`shot ${id} asks for ${String(clone.n)} clones`)
+}
+
+export function checkFilm(film: Film) {
+  const { bpm, fps, shots } = film
+  if (!(bpm >= 1 && bpm <= mostTempo && fps >= 1 && fps <= mostRate)) throw new Error("this film has no usable tempo")
+  shots.forEach(checkShot)
+  const frames = lengthOf(film)
+  if (!(frames >= 1 && frames <= mostMinutes * 60 * fps)) throw new Error("this film is empty or over an hour")
+}
+
+const ratios = { "16:9": [16, 9], "1:1": [1, 1], "9:16": [9, 16] } as const
+
+export function sizeOf(shape: Film["shape"], short: number): readonly [number, number] {
+  const [across, down] = ratios[shape]
+  const unit = short / Math.min(across, down)
+  return [Math.round((across * unit) / 8) * 8, Math.round((down * unit) / 2) * 2]
+}

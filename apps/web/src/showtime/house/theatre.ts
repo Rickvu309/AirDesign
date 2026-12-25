@@ -73,8 +73,7 @@ export function openTheatre({ canvas, context, reel, view, pointer, pixels, fami
     rest = 0
     drew = false
     const [w, h] = [Math.floor(view.w * quality), Math.floor(view.h * quality)]
-    renderer.setPixelRatio(quality)
-    renderer.setSize(view.w, view.h, false)
+    renderer.setSize(w, h, false)
     lens.size(w, h)
     room.size(w, h)
     dust.dpr.value = (h / 800) * 1.6

@@ -1,0 +1,288 @@
+import {
+  Color,
+  DepthTexture,
+  DirectionalLight,
+  FloatType,
+  HalfFloatType,
+  LinearFilter,
+  LinearSRGBColorSpace,
+  NearestFilter,
+  NoToneMapping,
+  PCFShadowMap,
+  PerspectiveCamera,
+  PMREMGenerator,
+  type Scene,
+  SpotLight,
+  Vector2,
+  Vector3,
+  WebGLRenderer,
+  WebGLRenderTarget,
+} from "three"
+import type { Eye } from "../pose/eye.js"
+import { fract, radians } from "../pose/numbers.js"
+import { addShader, depthShader, finishShader, passes } from "./passes.js"
+import { studioOf, whiteRoom } from "./studio.js"
+
+export type Moment =
+  | { readonly when: "alone" | "open" | "close" }
+  | { readonly when: "between"; readonly share: number }
+
+export type Size = { readonly width: number; readonly height: number }
+
+export type Stage = {
+  readonly scene: Scene
+  readonly ground: string
+  readonly pose: (frame: number, moment: Moment) => void
+  readonly eye: (frame: number) => Eye
+  readonly seen: (camera: PerspectiveCamera, eye: Eye) => void
+  readonly reach: () => { readonly at: Vector3; readonly radius: number }
+  readonly lamp: { readonly toward: Vector3; readonly wide: number }
+}
+
+const sky = 3
+const shadowPixels = { small: 1024, large: 2048 }
+export const smallPicture = 480
+const lampPower = 2
+const lensWidth = 0.0065
+const grain = 0.012
+const shutterOpen = 0.5
+const heldSizes = 3
+
+const rooted = (() => {
+  let x = 2
+  for (let round = 0; round < 40; round++) x = (1 + x) ** (1 / 7)
+  return Array.from({ length: 6 }, (_, at) => fract((1 / x) ** (at + 1)))
+})()
+
+function halves(index: number): number {
+  let value = 0
+  for (let rest = index, share = 0.5; rest > 0; rest >>= 1, share /= 2) if (rest & 1) value += share
+  return value
+}
+
+const disc = (u: number, v: number): readonly [number, number] => {
+  const out = Math.sqrt(u)
+  return [out * Math.cos(v * 2 * Math.PI), out * Math.sin(v * 2 * Math.PI)]
+}
+
+const centred = (value: number) => fract(value + 0.5) - 0.5
+
+function targetsOf(width: number, height: number) {
+  const exact = { minFilter: NearestFilter, magFilter: NearestFilter } as const
+  const one = new WebGLRenderTarget(width, height, { type: HalfFloatType, ...exact })
+  one.depthTexture = new DepthTexture(width, height, FloatType)
+  const bare = { type: FloatType, depthBuffer: false } as const
+  const sum = new WebGLRenderTarget(width, height, { ...bare, minFilter: LinearFilter, magFilter: LinearFilter })
+  const depth = new WebGLRenderTarget(width, height, { ...bare, ...exact })
+  return { width, height, one, sum, depth }
+}
+type Targets = ReturnType<typeof targetsOf>
+
+export function openShow(canvas: OffscreenCanvas) {
+  const renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" })
+  renderer.setPixelRatio(1)
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.type = PCFShadowMap
+  renderer.toneMapping = NoToneMapping
+  renderer.outputColorSpace = LinearSRGBColorSpace
+  const draw = passes(renderer)
+  const studio = studioOf(whiteRoom)
+  const prefilter = new PMREMGenerator(renderer)
+  const room = prefilter.fromEquirectangular(studio.texture).texture
+  prefilter.dispose()
+  const add = draw.over(addShader, { picture: null }, true)
+  const keepDepth = draw.over(depthShader, { depth: null, near: 0, far: 1 })
+  const finish = draw.over(finishShader, {
+    sum: null,
+    depth: null,
+    pixel: new Vector2(),
+    seed: 0,
+    blur: 0,
+    focus: 1,
+    count: 1,
+    grain,
+  })
+  const lights = Array.from({ length: sky }, () => {
+    const light = new DirectionalLight()
+    light.castShadow = true
+    light.shadow.radius = 5
+    light.shadow.bias = -0.0012
+    return light
+  })
+  const lamp = new SpotLight()
+  lamp.castShadow = true
+  lamp.shadow.radius = 2
+  lamp.shadow.bias = -0.0005
+  lamp.penumbra = 0.4
+  const camera = new PerspectiveCamera()
+  const right = new Vector3()
+  const up = new Vector3()
+  const away = new Vector3()
+  const side = new Vector3()
+  const top = new Vector3()
+  const upright = new Vector3(0, 1, 0)
+  const held = new Map<string, Targets>()
+  let on: { stage: Stage; frame: number; targets: Targets; done: number } | null = null
+  let glided = false
+
+  function targetsFor(width: number, height: number): Targets {
+    const key = `${width}x${height}`
+    const found = held.get(key) ?? targetsOf(width, height)
+    held.delete(key)
+    held.set(key, found)
+    for (const [old, targets] of held) {
+      if (held.size <= heldSizes) break
+      for (const target of [targets.one, targets.sum, targets.depth]) target.dispose()
+      held.delete(old)
+    }
+    return found
+  }
+
+  function sizeShadows(height: number) {
+    const pixels = height <= smallPicture ? shadowPixels.small : shadowPixels.large
+    for (const { shadow } of [...lights, lamp]) {
+      if (shadow.mapSize.x === pixels) continue
+      shadow.mapSize.set(pixels, pixels)
+      shadow.map?.dispose()
+      shadow.map = null
+    }
+  }
+
+  function hang({ reach, lamp: { toward, wide } }: Stage, pass: number, spread: readonly number[]) {
+    const { at, radius } = reach()
+    lights.forEach((light, index) => {
+      const turn = pass * sky + index + 1
+      light.intensity =
+        studio.sample(fract(0.5 + turn * 0.7548776662466927), fract(0.5 + turn * 0.5698402909980532), away) / sky
+      light.position.copy(at).addScaledVector(away, radius * 2)
+      light.target.position.copy(at)
+      light.target.updateMatrixWorld()
+      const view = light.shadow.camera
+      view.left = view.bottom = -radius
+      view.right = view.top = radius
+      view.near = 0
+      view.far = radius * 4
+      view.updateProjectionMatrix()
+    })
+    const far = radius * 5
+    const [across, rise] = disc(spread[4]!, spread[5]!)
+    side.crossVectors(toward, upright).normalize()
+    top.crossVectors(side, toward)
+    lamp.position
+      .copy(at)
+      .addScaledVector(toward, far)
+      .addScaledVector(side, across * far * wide)
+      .addScaledVector(top, rise * far * wide)
+    lamp.target.position.copy(at)
+    lamp.target.updateMatrixWorld()
+    lamp.intensity = lampPower * far * far
+    lamp.angle = Math.atan(0.42)
+    lamp.shadow.focus = Math.atan(0.21) / Math.atan(0.42)
+    lamp.shadow.camera.near = far - radius * 1.6
+    lamp.shadow.camera.far = far + radius * 1.6
+    lamp.shadow.camera.updateProjectionMatrix()
+  }
+
+  function aimCamera(eye: Eye, spread: readonly number[], { width, height }: Size) {
+    camera.near = Math.max(0.02, eye.focus * 0.02)
+    camera.far = 120
+    camera.fov = eye.degrees
+    camera.aspect = width / height
+    camera.updateProjectionMatrix()
+    camera.position.copy(eye.at)
+    camera.up.copy(eye.up)
+    camera.lookAt(eye.look)
+    camera.updateMatrixWorld()
+    right.setFromMatrixColumn(camera.matrixWorld, 0)
+    up.setFromMatrixColumn(camera.matrixWorld, 1)
+    const [across, rise] = disc(spread[0]!, spread[1]!).map((value) => value * lensWidth * eye.focus) as [
+      number,
+      number,
+    ]
+    camera.position.addScaledVector(right, across).addScaledVector(up, rise)
+    camera.updateMatrixWorld()
+    const { elements } = camera.projectionMatrix
+    elements[8] = (-elements[0]! * across) / eye.focus + (centred(spread[2]!) * 2) / width
+    elements[9] = (-elements[5]! * rise) / eye.focus + (centred(spread[3]!) * 2) / height
+    camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
+  }
+
+  function start(stage: Stage, frame: number, width: number, height: number) {
+    const { scene } = stage
+    if (scene.environment !== room) {
+      scene.environment = room
+      scene.add(...lights, ...lights.map(({ target }) => target), lamp, lamp.target)
+    }
+    scene.background = new Color(stage.ground)
+    sizeShadows(height)
+    const targets = targetsFor(width, height)
+    renderer.setRenderTarget(targets.sum)
+    renderer.setClearColor(0, 0)
+    renderer.clear()
+    on = { stage, frame, targets, done: 0 }
+    glided = false
+  }
+
+  function more(count: number) {
+    if (on === null) return
+    const { stage, frame, targets } = on
+    const middle = frame + 0.5
+    if (!glided && on.done + count > 2) {
+      stage.pose(middle - shutterOpen / 2, { when: "open" })
+      stage.pose(middle + shutterOpen / 2, { when: "close" })
+      glided = true
+    }
+    for (let last = on.done + count; on.done < last; on.done++) {
+      const pass = on.done
+      const share = fract(halves(pass) + 0.5)
+      const at = middle + (share - 0.5) * shutterOpen
+      const spread = rooted.map((root) => fract(pass * root))
+      stage.pose(at, glided ? { when: "between", share } : { when: "alone" })
+      const eye = stage.eye(at)
+      aimCamera(eye, spread, targets)
+      stage.seen(camera, eye)
+      hang(stage, pass, spread)
+      renderer.setRenderTarget(targets.one)
+      renderer.render(stage.scene, camera)
+      renderer.autoClear = false
+      add.uniforms.picture!.value = targets.one.texture
+      add.run(targets.sum)
+      if (pass === 0) {
+        Object.assign(keepDepth.uniforms, {
+          depth: { value: targets.one.depthTexture },
+          near: { value: camera.near },
+          far: { value: camera.far },
+        })
+        keepDepth.run(targets.depth)
+      }
+      renderer.autoClear = true
+    }
+  }
+
+  function end(into: WebGLRenderTarget | null) {
+    if (on === null) return
+    const { stage, frame, targets, done } = on
+    const { focus, degrees } = stage.eye(frame + 0.5)
+    const { uniforms } = finish
+    uniforms.sum!.value = targets.sum.texture
+    uniforms.depth!.value = targets.depth.texture
+    ;(uniforms.pixel!.value as Vector2).set(1 / targets.width, 1 / targets.height)
+    uniforms.seed!.value = Math.floor(frame) % 997
+    uniforms.count!.value = done
+    uniforms.focus!.value = focus
+    uniforms.blur!.value = (lensWidth * focus * targets.height * 0.5) / Math.tan((degrees * radians) / 2)
+    if (into === null) renderer.setSize(targets.width, targets.height, false)
+    finish.run(into)
+  }
+
+  function still(stage: Stage, frame: number, size: Size) {
+    const eye = stage.eye(frame + 0.5)
+    aimCamera(eye, [0, 0, 0, 0], size)
+    stage.seen(camera, eye)
+    return camera
+  }
+
+  return { renderer, still, draw, start, more, end, passesDone: () => on?.done ?? 0 }
+}
+
+export type Show = ReturnType<typeof openShow>
