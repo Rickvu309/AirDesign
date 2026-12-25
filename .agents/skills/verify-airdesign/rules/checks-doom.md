@@ -81,7 +81,7 @@ Run `pnpm check:specs next-edits`, then `tests/next-edits-replay.test.ts`, which
 - `OnlyStaleIsTold`: only words another person changed first are refused, whatever the server or the connection did.
 - `NothingLost`: once nothing waits, every edit has landed or the person was told of it.
 
-A tab puts the edits that wait behind the first in the same request only after an answer that says the server takes them, so an older server never sees one. A refusal of a request that held more than one edit decides nothing: the tab sends its first edit alone, and that answer decides. `pnpm storm --mix together` hunts with a server that takes them; the other mixes send one edit a request.
+A tab puts the edits that wait behind the first in the same request only straight after an answer that says the server takes them and the catch-up behind it, so an older server never sees one and the first request after any pause holds one edit. A refusal of a request that held more than one edit decides nothing: the tab sends its first edit alone, and that answer decides. `pnpm storm --mix together` hunts with a server that takes them; the other mixes send one edit a request.
 
 Leaves out an undo, a redo and an edit guarded by what it read, which the tab sends alone (`undo-behind`, `read-base`).
 

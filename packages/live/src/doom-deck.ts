@@ -100,7 +100,6 @@ export function connected(
     newer = true
     tell()
   })
-  const sender = senderOf(remote, deck, reworks)
 
   const view = () => projection.read(server, queue).view
 
@@ -276,6 +275,7 @@ export function connected(
   }
 
   async function drain(): Promise<Synced> {
+    const sender = senderOf(remote, deck, reworks)
     for (;;) {
       if (newer) return { ok: false, reason: "blocked", refusal: "newer" }
       const head = queue[0]

@@ -129,6 +129,27 @@ describe("edits that wait together", () => {
     expect(opened.mine.notices()).toEqual([])
   })
 
+  it("sends one edit first after a failed catch-up, and catches up with the others before it sends more", async () => {
+    const opened = await room()
+    const { line, sent, mine, theirs } = opened
+    line.off = true
+    moves(opened, 6)
+    line.fault = async (_, land) => {
+      const answer = await land()
+      line.off = true
+      return answer
+    }
+    expect(await opened.back()).toEqual({ ok: false, reason: "offline" })
+    expect(sent.bodies.map(({ next }) => next?.length ?? 0)).toEqual([0])
+    expect(mine.pending()).toHaveLength(6)
+    line.fault = undefined
+    expect(theirs.push([{ node: title, prop: "name", value: "Theirs" }]).ok).toBe(true)
+    await theirs.sync()
+    expect(await opened.back()).toEqual({ ok: true })
+    expect(sent.bodies.map(({ next }) => next?.length ?? 0)).toEqual([0, 4])
+    expect(await opened.landed()).toHaveLength(7)
+  })
+
   it("sends no list past 60 KB, so a slow link always finishes one", async () => {
     const opened = await room()
     opened.line.off = true
