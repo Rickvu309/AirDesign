@@ -82,7 +82,7 @@ export const pageMetadata: Record<SiteRoute, PageMetadata> = {
     route: "/privacy",
     indexable: true,
     title: "AirDesign Privacy Policy",
-    description: "How AirDesign handles your email, decks, uploaded files, and Aira turns.",
+    description: "How AirDesign handles your email, decks, pages, uploaded files, and Aira turns.",
   },
   "/terms": {
     route: "/terms",
