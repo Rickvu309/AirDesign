@@ -1,0 +1,185 @@
+import { createHash, randomBytes } from "node:crypto"
+import { readFile } from "node:fs/promises"
+import { expect, type BrowserContext, type Page } from "@playwright/test"
+import * as doom from "../../packages/doom/src/index.ts"
+import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
+import { productCopy } from "../../apps/web/src/copy/product-copy.ts"
+import { undoCopy } from "../../apps/web/src/copy/undo-copy.ts"
+import { sampleActor, sampleShot } from "../../packages/film/src/testing/sample-film.ts"
+import { forward, signInBrowser, type Stack, test } from "./api-stack"
+import { landProps, serveOriginals } from "./editor-deck"
+import { filmGrounds } from "./film-editor-art"
+import { covers } from "./gesture"
+
+const blue = [128, 192, 240]
+const green = [0, 112, 48]
+const names = ["Out of the box", "Up close"]
+
+async function openFilm(page: Page, context: BrowserContext, stack: Stack) {
+  const { deckRoutes, doomRoutes } = await import("../../packages/catalog/src/index.ts")
+  const cookie = await stack.signIn()
+  await signInBrowser(context, cookie)
+  await forward(page, stack)
+  await serveOriginals(page, stack.originals)
+  const deck = `film${randomBytes(6).toString("hex")}`
+  await stack.createFilm(deck, cookie)
+  const bytes = await readFile("tests/fixtures/logos/png-dark-transparent.png")
+  const sha256 = createHash("sha256").update(bytes).digest("hex")
+  const signed = (await stack.post(deckRoutes.mediaUpload.path, { deck, bytes: bytes.length, sha256 }, cookie))
+    .json as { readonly url: string; readonly headers: Record<string, string> }
+  stack.originals.put(signed.url, new Uint8Array(bytes), signed.headers)
+  const view = doom.readFold((await stack.post(doomRoutes.open.path, { deck }, cookie)).json.fold)!
+  const file = { deck, cookie }
+  const [first] = doom.slidesOf(view)
+  const place = doom.parentOf(first!)!
+  for (const [index, name] of names.entries()) {
+    const slide = index === 0 ? first!.id : "sh:2"
+    const { id: _, ...shot } = sampleShot({ ground: filmGrounds[index]!, actors: [sampleActor({ cast: "box" })] })
+    const props = { ...shot, word: { ...shot.word, ink: filmGrounds[0] }, sound: "hit" }
+    const parent = { id: place.id, at: doom.orderKeyBetween(place.at, null) }
+    await landProps(stack, file, slide, { ...(index === 0 ? {} : { type: "slide", parent }), name })
+    await landProps(stack, file, `fr:${String(index)}`, {
+      type: "frame",
+      parent: { id: slide, at: doom.orderKeyBetween(null, null) },
+      box: { x: 0, y: 0, w: 1920, h: 1080, rotation: 0, flipH: false, flipV: false },
+      origin: { block: "film/shot", props },
+    })
+  }
+  await landProps(stack, file, doom.deckNode(view)!.id, {
+    "film.material.box": {
+      name: "Box",
+      from: { media: sha256 },
+      made: { cut: sha256 },
+      thick: 0.4,
+      colors: [filmGrounds[0]],
+    },
+  })
+  return deck
+}
+
+const shot = (page: Page, name: string) => page.getByRole("button", { name: new RegExp(`^Shot \\d, ${name}`) })
+const clock = (page: Page) => page.locator("[data-film-clock]")
+const tempo = (page: Page) => page.getByRole("slider", { name: filmCopy.tempo })
+const corner = (page: Page) =>
+  page.locator("[data-film-stage]").evaluate((canvas: HTMLCanvasElement) => {
+    const [red, green, blue] = canvas.getContext("2d")!.getImageData(8, 8, 1, 1).data
+    return [red!, green!, blue!]
+  })
+const showsGround = (page: Page, wanted: readonly number[]) =>
+  expect
+    .poll(async () => Math.max(...(await corner(page)).map((value, at) => Math.abs(value - wanted[at]!))), {
+      timeout: 20_000,
+    })
+    .toBeLessThan(24)
+
+async function drag(page: Page, from: ReturnType<Page["locator"]>, dx: number) {
+  const box = (await from.boundingBox())!
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x + dx, y, { steps: 4 })
+}
+
+test("a film plays shot by shot, and its tempo and lengths change under the hand and stay", async ({
+  page,
+  context,
+  stack,
+}) => {
+  covers("film-play", "film-step", "film-start", "film-end")
+  const deck = await openFilm(page, context, stack)
+  await page.goto(`/s/${deck}`)
+  await expect(page.locator("[data-film-ready]")).toBeVisible()
+  await expect(clock(page)).toHaveText("0:00.0 / 0:04.0")
+  await showsGround(page, blue)
+
+  await page.keyboard.press("End")
+  await expect(shot(page, "Up close")).toHaveAttribute("aria-current", "true")
+  await showsGround(page, green)
+  await page.keyboard.press("Home")
+  await page.keyboard.press("ArrowRight")
+  await expect(clock(page)).toHaveText("0:00.5 / 0:04.0")
+  await page.keyboard.press(" ")
+  await expect(page.getByRole("button", { name: filmCopy.pause })).toBeVisible()
+  await expect(shot(page, "Up close")).toHaveAttribute("aria-current", "true")
+  await page.keyboard.press(" ")
+  await expect(page.getByRole("button", { name: filmCopy.play })).toBeVisible()
+
+  await shot(page, "Up close").focus()
+  await page.keyboard.press("Enter")
+  await expect(clock(page)).toHaveText("0:02.0 / 0:04.0")
+  await drag(page, tempo(page), -180)
+  await expect(clock(page)).toHaveText("0:04.0 / 0:08.0")
+  await page.mouse.up()
+  await expect(tempo(page)).toHaveAttribute("aria-valuenow", "60")
+  await showsGround(page, green)
+
+  const length = page.getByRole("slider", { name: filmCopy.length("Out of the box") })
+  const { width } = (await shot(page, "Out of the box").boundingBox())!
+  await drag(page, length, width / 2)
+  await expect(length).toHaveAttribute("aria-valuetext", filmCopy.beats(6))
+  await page.keyboard.press("Escape")
+  await expect(length).toHaveAttribute("aria-valuetext", filmCopy.beats(4))
+  await page.mouse.up()
+  await drag(page, length, width / 2)
+  await page.mouse.up()
+  await expect(clock(page)).toHaveText("0:06.0 / 0:10.0")
+  await page.getByRole("button", { name: undoCopy.undo }).click()
+  await expect(length).toHaveAttribute("aria-valuetext", filmCopy.beats(4))
+  await page.getByRole("button", { name: undoCopy.undo }).click()
+  await expect(clock(page)).toHaveText("0:02.0 / 0:04.0")
+  await page.getByRole("button", { name: undoCopy.redo }).click()
+  await expect(clock(page)).toHaveText("0:04.0 / 0:08.0")
+  await expect(page.getByRole("status").filter({ hasText: productCopy.saved })).toBeAttached()
+
+  await page.reload()
+  await expect(clock(page)).toHaveText("0:00.0 / 0:08.0")
+})
+
+test("play answers every press, and plays a film to the end it has after a change", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const deck = await openFilm(page, context, stack)
+  await page.goto(`/s/${deck}`)
+  await expect(page.locator("[data-film-ready]")).toBeVisible()
+  const [play, pause] = [filmCopy.play, filmCopy.pause].map((name) => page.getByRole("button", { name, exact: true }))
+  await page.evaluate(() => {
+    const press = () => window.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }))
+    press()
+    press()
+  })
+  await expect(play!).toBeVisible()
+
+  await tempo(page).focus()
+  await page.keyboard.press(" ")
+  await expect(pause!).toBeVisible()
+  await page.keyboard.press("Shift+ArrowDown")
+  await expect(clock(page)).toContainText("/ 0:04.3")
+  await expect(play!).toBeVisible({ timeout: 15_000 })
+  await expect(clock(page)).toHaveText("0:04.3 / 0:04.3")
+
+  await page.keyboard.press("Tab")
+  await expect(page.getByRole("button", { name: undoCopy.undo })).toBeFocused()
+  await page.keyboard.press(" ")
+  await expect(tempo(page)).toHaveAttribute("aria-valuenow", "120")
+  await expect(play!).toBeVisible()
+})
+
+test("a film says when a photo did not load, and plays once it does", async ({ page, context, stack }) => {
+  const { deckRoutes } = await import("../../packages/catalog/src/index.ts")
+  const deck = await openFilm(page, context, stack)
+  const media = (url: URL) => url.pathname === deckRoutes.media.path
+  await page.route(media, (route) => route.abort())
+  await page.goto(`/s/${deck}`)
+  await expect(page.getByRole("alert")).toContainText(filmCopy.drawing)
+  await showsGround(page, blue)
+  await page.keyboard.press("End")
+  await showsGround(page, green)
+  await page.unroute(media)
+  await page.getByRole("button", { name: filmCopy.retry }).click()
+  await expect(page.locator("[data-film-ready]")).toBeVisible()
+  await expect(shot(page, "Up close")).toHaveAttribute("aria-current", "true")
+  await showsGround(page, green)
+  await expect(page.getByRole("alert")).toHaveCount(0)
+})

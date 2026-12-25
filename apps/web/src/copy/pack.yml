@@ -36,6 +36,7 @@ public:
   - export-copy.ts
   - feedback-copy.ts
   - fill-copy.ts
+  - film-copy.ts
   - format-copy.ts
   - geometry-copy.ts
   - home-copy.ts

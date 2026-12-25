@@ -20,6 +20,7 @@ export {
 } from "./grid-selection"
 export { useCompactEditor, useFingerPointer } from "./screen-fit"
 export { SkippedSlide } from "./skipped-slide"
+export { LiveSaveStatus } from "./save-status"
 export { type SlideKey } from "./slide-keys"
 export { type PickAt, type SetStep, setStepOf, turnedPick } from "./slide-list-pick"
 export { SlideMenu, type SlideMenuAnchor, type SlideMenuSet, slideChangeAllowed } from "./slide-menu"

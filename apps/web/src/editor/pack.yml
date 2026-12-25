@@ -25,6 +25,7 @@ dependencies:
     apps/web/src/editor/grid,
     apps/web/src/editor/shell,
     apps/web/src/editor/photo-edit,
+    apps/web/src/editor/film,
   ]
 public:
   - editor.tsx

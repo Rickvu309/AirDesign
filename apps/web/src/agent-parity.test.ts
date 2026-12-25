@@ -48,6 +48,10 @@ const viewOnly = new Set([
   "show-erase",
   "show-stop",
   "show-presenter",
+  "film-play",
+  "film-step",
+  "film-start",
+  "film-end",
 ])
 
 const manualPanel = new Set([

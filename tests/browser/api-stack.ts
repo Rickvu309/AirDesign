@@ -36,6 +36,7 @@ export type Stack = {
   readonly hold: () => Promise<void>
   readonly release: () => void
   readonly exhaust: (cookie: string) => Promise<void>
+  readonly createFilm: (deck: string, cookie: string) => Promise<void>
   readonly seedTemplate: (deck: string, cookie: string, name: string) => Promise<string>
   readonly photos: Omit<PhotoSite, "service">
   readonly serverPaints: (paints: boolean) => void
@@ -130,6 +131,7 @@ async function deployedStack(production: Production): Promise<Stack> {
     signIn: async () => cookie,
     emailOf: localOnly("emailOf"),
     signInMail: localOnly("signInMail"),
+    createFilm: localOnly("createFilm"),
     seedTemplate: localOnly("seedTemplate"),
     aira: localOnly("aira"),
     hold: localOnly("hold"),
@@ -172,7 +174,7 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
       const { openPool } = await import("../../apps/api/src/platform/pool.js")
       const { DeckListen } = await import("../../apps/api/src/platform/listen.js")
       const { createApi } = await import("../../apps/api/src/server.js")
-      const { editDoom } = await import("../../apps/api/src/doom/doom-deck.js")
+      const { createDoom, editDoom } = await import("../../apps/api/src/doom/doom-deck.js")
       const { DeckScreenshots } = await import("../../apps/api/src/doom/deck-screenshots.js")
       const { PausedPictures } = await import("../../apps/api/src/testing/paused-pictures.js")
       const { standIn } = await import("../../apps/api/src/testing/stand-in.js")
@@ -276,6 +278,9 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
         photos,
         serverPaints: (paints) => {
           pictures.paused = !paints
+        },
+        createFilm: async (deckId, cookie) => {
+          await createDoom(deck, { deck: deckId as never }, owners.get(cookie) ?? "", { product: "motion" })
         },
         async seedTemplate(deckId, cookie, name) {
           const id = `t${randomBytes(8).toString("hex")}`

@@ -55,7 +55,8 @@ door:
     use-changed-state.ts: [useChangedState]
     use-current-slide.ts: [useCurrentSlide]
     use-slide-ids.ts: [useSlideIds]
-    watched.ts: [watchedValue]
+    watched.ts: [useWatchedValue, watchedValue]
+    history-buttons.tsx: [HistoryButtons]
     zoom-menu.tsx: [ZoomMenu]
 max_public_names: 40
 max_lines: 3960

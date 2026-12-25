@@ -11,6 +11,7 @@ type Where =
   | "show"
   | "armed"
   | "crop"
+  | "film"
 
 type Chord = {
   readonly mod?: true
@@ -367,6 +368,10 @@ export const gestures = [
   { id: "show-go", group: "present", keys: [{ key: "Enter" }], where: ["show"] },
   { id: "show-erase", group: "present", keys: [{ key: "Backspace" }], where: ["show"] },
   { id: "show-stop", group: "present", keys: [{ key: "Escape" }], where: ["show"] },
+  { id: "film-play", group: "present", keys: [{ key: " " }], where: ["film"] },
+  { id: "film-step", group: "present", keys: [{ key: "ArrowLeft" }, { key: "ArrowRight" }], where: ["film"] },
+  { id: "film-start", group: "present", keys: [{ key: "Home" }], where: ["film"] },
+  { id: "film-end", group: "present", keys: [{ key: "End" }], where: ["film"] },
   { id: "show-presenter", group: "present", keys: [{ key: "p" }], where: ["show"] },
 ] as const satisfies readonly GestureRow[]
 

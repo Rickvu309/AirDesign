@@ -16,7 +16,7 @@ import {
   shotBlock,
 } from "../model/index.js"
 
-export function shotOf(node: Node): Shot | undefined {
+export function shotOf(node: Node | undefined): Shot | undefined {
   const origin = propOf(node, "origin")
   return origin?.block === shotBlock ? (origin.props as unknown as Shot) : undefined
 }

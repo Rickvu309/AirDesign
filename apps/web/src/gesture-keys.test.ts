@@ -57,6 +57,7 @@ const controlKeys: Readonly<Record<string, readonly string[]>> = {
   "apps/web/src/design/custom-color.tsx": [...list, ...field],
   "apps/web/src/editing/grid-layout.ts": list,
   "apps/web/src/export/share-controls.tsx": field,
+  "apps/web/src/editor/film/use-drag-value.ts": ["Escape", "Meta"],
   "apps/web/src/editor/shell/actions-highlight.ts": arrows,
   "apps/web/src/editor/photo-edit/photo-parts.tsx": [" ", "Enter"],
   "apps/web/src/editor/photo-edit/photo-slider.tsx": list,

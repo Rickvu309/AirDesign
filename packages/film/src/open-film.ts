@@ -33,8 +33,8 @@ type ExportWish = {
   readonly onProgress?: (share: number) => void
 }
 export type OpenFilm = {
-  readonly set: (film: Film) => void
-  readonly play: (from?: number, to?: number) => Promise<void>
+  readonly set: (film: Film, frame?: number) => void
+  readonly play: (from?: number, to?: number) => Promise<boolean>
   readonly pause: () => void
   readonly seek: (frame: number) => void
   readonly touch: (frame: number) => void
@@ -121,7 +121,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     player.postMessage(message)
   }
 
-  const frameNow = () => Math.min(last - 1, Math.max(0, clock.at() * film.fps))
+  const frameNow = () => Math.min(last - 1, Math.max(0, clock.at() * film.fps + 1e-6))
 
   function paint(image: ImageBitmap | VideoFrame) {
     pen!.drawImage(image, 0, 0, canvas.width, canvas.height)
@@ -258,6 +258,8 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     else requestAnimationFrame(tick)
   }
   let ends = 0
+  let toEnd = true
+  let wished: number | null = null
 
   function remix(wait: number) {
     if (sound === undefined) return
@@ -283,13 +285,15 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     const wanted = next.shape === film.shape && next.fps === film.fps ? quality : await madeAt(next, short)
     const cut = await piecesOf(next, wanted)
     if (mine !== edit || over !== null) return
-    const at = frameNow() / next.fps
+    const at = (wished ?? frameNow()) / next.fps
     film = next
     quality = wanted
     pieces = cut
     last = lengthOf(next)
-    ends = Math.min(ends, last / next.fps)
-    if (!clock.playing()) clock.seek(Math.min(at, (last - 1) / next.fps))
+    const ended = ends
+    ends = toEnd ? last / next.fps : Math.min(ends, last / next.fps)
+    if (wished !== null || ends !== ended || !clock.playing()) clock.seek(Math.min(at, (last - 1) / next.fps), ends)
+    wished = null
     tellPlayer()
     show(true)
     on({ kind: "ready", share: shareOf(pieces) })
@@ -382,12 +386,13 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   remix(0)
 
   return {
-    set(next) {
+    set(next, frame) {
       if (over !== null) {
         on({ kind: "failed", reason: over })
         return
       }
       newest = next
+      if (frame !== undefined) wished = frame
       set(next).catch((error: unknown) => {
         on({ kind: "failed", reason: String(error) })
       })
@@ -395,12 +400,15 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     },
     async play(from = frameNow() >= last - 1 ? 0 : frameNow(), to = last) {
       ends = to / film.fps
+      toEnd = to >= last
       const already = clock.playing()
       const started = await clock.start(from / film.fps, ends)
       if (started && !already) requestAnimationFrame(tick)
+      return started
     },
     pause: stop,
     seek(frame) {
+      wished = null
       clock.seek(Math.min(last - 1, Math.max(0, frame)) / film.fps)
       show(true)
     },
