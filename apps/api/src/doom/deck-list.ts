@@ -11,6 +11,7 @@ type Listed = {
   readonly starred: boolean
   readonly product: Product
   readonly size?: { readonly w: number; readonly h: number }
+  readonly copiedFrom?: string
   readonly doom: { readonly rev: number }
 }
 
@@ -26,6 +27,7 @@ type ListRow = {
   readonly product: Product
   readonly width: number | null
   readonly height: number | null
+  readonly copied_from: string | null
   readonly rev: number
 }
 
@@ -62,7 +64,7 @@ const expireSql = deletedDoomSql("owner = $1 and trashed < now() - interval '30 
 const deleteSql = deletedDoomSql("owner = $1 and id = any($2::text[]) and trashed is not null")
 
 const listSql = `
-select doom.id, name, edited, created, trashed, starred, product, rev,
+select doom.id, name, edited, created, trashed, starred, product, rev, copied_from,
   (root.node #>> '{size,w}')::float8 as width, (root.node #>> '{size,h}')::float8 as height
 from deck.doom left join deck.doom_node root on root.deck = doom.id and root.type = 'deck'
 where owner = $1
@@ -93,6 +95,7 @@ function listed(row: ListRow): Listed {
     starred: row.starred,
     product: row.product,
     ...(row.width === null || row.height === null ? {} : { size: { w: row.width, h: row.height } }),
+    ...(row.copied_from === null ? {} : { copiedFrom: row.copied_from }),
     doom: { rev: row.rev },
   }
 }

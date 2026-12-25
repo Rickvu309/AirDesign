@@ -100,6 +100,7 @@ type Listed = {
   readonly starred?: boolean
   readonly product?: Product
   readonly size?: { readonly w: number; readonly h: number }
+  readonly copiedFrom?: string
   readonly doom: { readonly rev: number }
 }
 type ListedTrash = Listed & { readonly trashed: string }
@@ -118,6 +119,7 @@ function listed(raw: unknown): raw is Listed & Record<string, unknown> {
     (raw.starred === undefined || typeof raw.starred === "boolean") &&
     (raw.product === undefined || products.some((product) => product === raw.product)) &&
     (raw.size === undefined || sizeAnswer(raw.size)) &&
+    (raw.copiedFrom === undefined || typeof raw.copiedFrom === "string") &&
     recordAnswer(raw.doom) &&
     wholeAnswer(raw.doom.rev)
   )

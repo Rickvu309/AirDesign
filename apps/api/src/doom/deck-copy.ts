@@ -39,6 +39,7 @@ export async function copyDeck(
       store,
       { fold, media: mediaOf(db, from) },
       { deck: to, email, name, room: by.room },
+      { copied: from },
     )
     if (cloned.ok || cloned.refusal === "present") return { ok: true, fresh: cloned.ok }
     return refused(cloned.refusal === "missing" ? "images" : cloned.refusal)

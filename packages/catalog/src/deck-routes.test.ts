@@ -16,9 +16,9 @@ it("checks each list and media field independently", () => {
   expect(deckRoutes.list.result({ ...listed, decks: [{ ...row, doom: "yes" }] })).toEqual(payload)
   expect(deckRoutes.list.result({ ...listed, decks: [{ ...row, doom: true }] })).toEqual(payload)
   expect(deckRoutes.list.result({ ...listed, decks: [{ ...row, doom: { rev: -1 } }] })).toEqual(payload)
-  const sized = { ...listed, decks: [{ ...row, size: { w: 1080, h: 1920 } }] }
+  const sized = { ...listed, decks: [{ ...row, size: { w: 1080, h: 1920 }, copiedFrom: "deck" }] }
   expect(deckRoutes.list.result(sized)).toEqual(sized)
-  const wrong = { deck: "bad deck", name: 1, edited: null, created: 1, size: { w: 1080, h: 0 } }
+  const wrong = { deck: "bad deck", name: 1, edited: null, created: 1, size: { w: 1080, h: 0 }, copiedFrom: 1 }
   for (const [field, value] of Object.entries(wrong)) {
     expect(deckRoutes.list.result({ ...listed, decks: [{ ...row, [field]: value }] })).toEqual(payload)
     expect(deckRoutes.list.result({ ...listed, trash: [{ ...listed.trash[0], [field]: value }] })).toEqual(payload)
