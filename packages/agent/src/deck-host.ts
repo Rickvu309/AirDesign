@@ -13,6 +13,7 @@ import type {
   FeedbackResult,
   PhotoRecipe,
   person,
+  ScreenshotView,
   SlideFormat,
   StoredPicture,
   TabSelection,
@@ -57,7 +58,15 @@ export type RunLog = {
   readonly undone?: DoomUndoneTurn
 }
 
-export type SlideShot = string | { readonly failure: "fonts" } | { readonly failure: "refused"; readonly note: string }
+export type SlideShot =
+  | string
+  | { readonly failure: "fonts" }
+  | { readonly failure: "refused"; readonly note: string; readonly viewOnly?: true }
+
+export type Shot = {
+  readonly slide: doom.NodeId
+  readonly view?: ScreenshotView & { readonly width: number }
+}
 
 type ExportAsk = { readonly format: ExportFormat; readonly slides: readonly doom.NodeId[] }
 
@@ -232,6 +241,7 @@ export type DeckHost = {
     fold: doom.Doom,
     slides: readonly doom.NodeId[],
     width?: number,
+    view?: ScreenshotView,
   ) => Promise<ReadonlyMap<doom.NodeId, SlideShot> | "no painter">
   readonly exportDeck?: (deck: DeckId, fold: doom.Doom, ask: ExportAsk) => Promise<Exported>
   readonly sheet?: (

@@ -1,2 +1,2 @@
-- `screenshot({ target, width?, limit? })` shows the slide holding `target` once the edit lands, up to 4 a call, or `limit` up to 10; `width` 320-1920, default 1280.
-- `screenshot()` adds the whole deck on numbered contact sheets, up to 25 slides a sheet; `width` and `limit` apply only with a `target`.
+- `screenshot({ target, zoom?, grid?, width?, limit? })` shows the slide holding `target` once the edit lands, up to 4 a call, or `limit` up to 10; `width` 320-1920, default 1280. Check a drawing's joints and small parts with `zoom: true`, which fills the picture with `target`, or `zoom: { x, y, w, h }`, an area in slide pixels (a nested layer's `box` from `get` counts from its parent, not the slide: use `zoom: true` for it); `grid: true` rules numbered slide pixels over it.
+- `screenshot()` adds the whole deck on numbered contact sheets, up to 25 slides a sheet.

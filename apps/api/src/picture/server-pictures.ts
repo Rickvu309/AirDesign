@@ -3,7 +3,13 @@ import { readFileSync, realpathSync, writeFileSync } from "node:fs"
 import { extname } from "node:path"
 import { fileURLToPath } from "node:url"
 
-import { readStoredPicture, screenshotBytes, type ExportFormat, type StoredPicture } from "@airdesign/catalog"
+import {
+  readStoredPicture,
+  screenshotBytes,
+  type ExportFormat,
+  type ScreenshotView,
+  type StoredPicture,
+} from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { paperOf } from "@airdesign/taste"
 
@@ -32,7 +38,10 @@ export type PictureSources = {
   readonly asset: (sha256: StoredPicture) => Promise<Uint8Array | undefined>
 }
 
-type ServerShot = string | { readonly failure: "fonts" } | { readonly failure: "refused"; readonly note: string }
+type ServerShot =
+  | string
+  | { readonly failure: "fonts" }
+  | { readonly failure: "refused"; readonly note: string; readonly viewOnly?: true }
 
 export type PictureRequest = {
   readonly account: string
@@ -40,6 +49,7 @@ export type PictureRequest = {
   readonly fold: doom.Doom
   readonly slide: doom.NodeId
   readonly width?: number
+  readonly view?: ScreenshotView
   readonly sources: PictureSources
 }
 
@@ -84,8 +94,28 @@ const unpainted = (slide: doom.NodeId): ServerShot => ({
   failure: "refused",
   note: `No screenshot of ${slide}: the server could not paint it without an open AirDesign tab. ${getInstead}`,
 })
-const shotHalted = (slide: doom.NodeId, why: Halt): ServerShot =>
-  why === "busy" ? busy(slide) : why === "lost" ? unpainted(slide) : heavy(slide, why.heavy)
+const outside = (layer: string): ServerShot => ({
+  failure: "refused",
+  viewOnly: true,
+  note: `No screenshot of ${layer}: no part of it shows on the slide. Use get for its box, or take the whole slide.`,
+})
+const oversized = (slide: doom.NodeId): ServerShot => ({
+  failure: "refused",
+  viewOnly: true,
+  note: `No screenshot of ${slide}: the picture is too detailed for the size limit. Ask for a smaller width.`,
+})
+const unviewed = (slide: doom.NodeId, why: Exclude<Halt, "busy">): ServerShot => ({
+  failure: "refused",
+  note: `No zoomed or ruled screenshot of ${slide}: ${why === "lost" ? "the server could not paint it" : `it is too heavy for the server to paint (${why.heavy})`}. Use get for measured boxes and problems, or take the whole slide while it is open in an AirDesign tab.`,
+})
+const shotHalted = (slide: doom.NodeId, why: Halt, view: ScreenshotView | undefined): ServerShot =>
+  why === "busy"
+    ? busy(slide)
+    : view !== undefined
+      ? unviewed(slide, why)
+      : why === "lost"
+        ? unpainted(slide)
+        : heavy(slide, why.heavy)
 const exportHalted = (why: Halt): ServerExport =>
   why === "busy" ? { failure: "busy" } : why === "lost" ? { failure: "failed" } : { failure: "heavy", why: why.heavy }
 const exportMade = (made: Made): ServerExport =>
@@ -134,7 +164,7 @@ export class ServerPictures {
     this.first = first
   }
 
-  paint({ account, key, fold, slide, width: asked, sources }: PictureRequest): Promise<ServerShot> {
+  paint({ account, key, fold, slide, width: asked, view, sources }: PictureRequest): Promise<ServerShot> {
     const held = this.held.get(key)
     if (held !== undefined) {
       this.held.delete(key)
@@ -144,22 +174,29 @@ export class ServerPictures {
     if (this.full(account)) return Promise.resolve(busy(slide))
     const { size } = doom.deckOf(fold)
     const scale = Math.min(1, (asked ?? this.limits.width) / size.w, this.limits.height / size.h)
-    const width = Math.max(1, Math.round(size.w * scale))
-    const height = Math.max(1, Math.min(this.limits.height, Math.ceil((width * size.h) / size.w)))
+    const whole = Math.max(1, Math.round(size.w * scale))
+    const width = view?.zoom === undefined ? whole : (asked ?? this.limits.width)
+    const height = Math.max(1, Math.min(this.limits.height, Math.ceil((whole * size.h) / size.w)))
     return new Promise((resolve) =>
       this.queue({
         account,
         fold,
         sources,
         ms: this.limits.ms,
-        job: (id, sent) => ({ job: { id, ...sent, slide, width, height, bytes: screenshotBytes } }),
+        job: (id, sent) => ({
+          job: { id, ...sent, slide, width, height, ...(view === undefined ? {} : { view }), bytes: screenshotBytes },
+        }),
         done: (made) => {
           if ("data" in made) {
             this.keep(key, made.data)
             resolve(made.data)
-          } else resolve("failure" in made && made.failure === "fonts" ? { failure: "fonts" } : unpainted(slide))
+          } else if ("failure" in made && made.failure === "fonts") resolve({ failure: "fonts" })
+          else if ("failure" in made && made.failure === "outside")
+            resolve(outside(typeof view?.zoom === "string" ? view.zoom : slide))
+          else if ("failure" in made && made.failure === "bytes") resolve(oversized(slide))
+          else resolve(shotHalted(slide, "lost", view))
         },
-        halt: (why) => resolve(shotHalted(slide, why)),
+        halt: (why) => resolve(shotHalted(slide, why, view)),
       }),
     )
   }

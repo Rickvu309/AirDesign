@@ -9,7 +9,7 @@ import { planImages } from "./plan-images.js"
 import { grownResize, resizedBelowMinimum, resizedPastFit } from "./box-minimum.js"
 import { imagesPerCall, laidAheadChars } from "./budget.js"
 import { budgeted, CallRefused, charged, handBackIfDrawn, owedRest, unlessRefused } from "./call-budget.js"
-import type { DeckHost, Opened, Traced } from "./deck-host.js"
+import type { DeckHost, Opened, Shot, Traced } from "./deck-host.js"
 import { withCatalogFonts } from "./font-names.js"
 import { withKnownIcons } from "./icon-names.js"
 import { measuredSteps } from "./land-edit.js"
@@ -48,7 +48,7 @@ export type Plan = {
   readonly changedWrites: Set<doom.Write>
   readonly redraws: Redrawn[]
   readonly names: Map<string, string>
-  readonly shots: doom.NodeId[]
+  readonly shots: Shot[]
   wholeDeck: boolean
   shotWidth?: number
   shotLimit?: number
@@ -421,9 +421,10 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
         [node, ...doom.descendantsOf(plan.view, node).map(({ id }) => id)].some((id) => held.has(id))
       )
     },
-    screenshot: (slide, width, limit) => {
-      if (!plan.shots.includes(slide)) plan.shots.push(slide)
-      plan.shotWidth = Math.max(width, plan.shotWidth ?? width)
+    screenshot: (slide, width, limit, view) => {
+      const shot: Shot = view === undefined ? { slide } : { slide, view: { ...view, width } }
+      if (!plan.shots.some((each) => doom.sameValue(each, shot))) plan.shots.push(shot)
+      if (view === undefined) plan.shotWidth = Math.max(width, plan.shotWidth ?? width)
       if (limit !== undefined) plan.shotLimit = Math.max(limit, plan.shotLimit ?? 0)
     },
     exportDeck: (format, slides) => {

@@ -3,8 +3,8 @@ import { summaryCut } from "./summary-cut.js"
 import * as doom from "@airdesign/doom"
 
 import { answered, doomRefused, hostRefused, refused, told, type Answer } from "./answer.js"
-import { mostAsked, resultChars, shotsPerCall } from "./budget.js"
-import { contactSheets, shotsWithDeck } from "./contact-sheets.js"
+import { screenshots } from "./asked-screenshots.js"
+import { mostAsked, resultChars } from "./budget.js"
 import { resultOf } from "./script-result.js"
 import { readAnswer } from "./deck-read.js"
 import { wordsAhead } from "./agent-read.js"
@@ -89,59 +89,6 @@ function landRefused(plan: Plan, refusal: doom.IntentRefusal, rev: number): Answ
   return nothingLanded(
     operation === undefined ? answer.fields : opRefusal(plan, operation.op, operation.verb, answer.fields).fields,
   )
-}
-
-async function screenshots(plan: Plan, host: DeckHost) {
-  const images: string[] = []
-  const shown: string[] = []
-  const notes: string[] = []
-  const sheets: string[][] = []
-  if (plan.shots.length === 0 && !plan.wholeDeck) return { images, shown, notes, sheets }
-  const now = await host.open(plan.opened.deck)
-  if (!now.ok || host.screenshots === undefined)
-    return { images, shown, sheets, notes: ["No screenshots: the deck could not be painted."] }
-  const most = plan.shotLimit ?? shotsPerCall
-  const asked = plan.shots.slice(0, most)
-  const wanted = asked.filter((slide) => doom.onDeck(now.fold.nodes, slide))
-  for (const slide of asked)
-    if (!wanted.includes(slide)) notes.push(`No screenshot of ${slide}: it is no longer on the deck.`)
-  if (plan.shots.length > asked.length)
-    notes.push(`Screenshots of the first ${String(most)} slides asked for only. Ask for the rest in another call.`)
-  const deck = plan.wholeDeck ? doom.slidesOf(now.fold).map(({ id }) => id) : []
-  if (wanted.length === 0 && deck.length === 0) return { images, shown, notes, sheets }
-  const { shots, sheeted } = await shotsWithDeck(host.screenshots, now, wanted, deck, plan.shotWidth)
-  if (shots === "no painter" || sheeted === "no painter")
-    return {
-      images,
-      shown,
-      sheets,
-      status: "no-painter",
-      notes: [
-        ...notes,
-        "No screenshots: screenshots come from an AirDesign tab with this deck open, and none is open. Use get for measured boxes and problems, or ask the person to open the deck.",
-      ],
-    }
-  const waiting: string[] = []
-  for (const slide of wanted) {
-    const shot = shots.get(slide)
-    if (typeof shot === "string") {
-      images.push(shot)
-      shown.push(slide)
-    } else if (shot === undefined) waiting.push(slide)
-    else if (shot.failure === "refused") notes.push(shot.note)
-    else notes.push(`A font could not load for ${slide}, so it has no screenshot.`)
-  }
-  if (waiting.length > 0)
-    notes.push(
-      `No screenshot of ${waiting.join(", ")} yet: the open AirDesign tab did not paint it in time. Use get for measured boxes and problems.`,
-    )
-  if (deck.length > 0) {
-    const laid = await contactSheets(host, now.fold, deck, sheeted)
-    images.push(...laid.images)
-    sheets.push(...laid.sheets)
-    notes.push(...laid.notes)
-  }
-  return { images, shown, notes, sheets, rev: now.rev }
 }
 
 function leadOf(landed: Landed | undefined, { shared, account }: Pick<Plan, "shared" | "account">): string {

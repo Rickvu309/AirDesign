@@ -35,11 +35,12 @@ export function deckPainter({
   originals,
   stores,
 }: Painting): NonNullable<DeckHost["screenshots"]> {
-  return async (deck, fold, slides, width) => {
+  return async (deck, fold, slides, width, view) => {
     const keys = slides.map((slide) => ({ slide, key: slideKey(fold, slide) }))
     const usual = Math.min(screenshotWidths.usual, doom.deckOf(fold).size.w)
     const pixels = width ?? usual
-    const taken = pixels === usual ? await shots.take(shelfOf(deck, email), keys, wait, tabAnswer) : "no painter"
+    const whole = pixels === usual && view === undefined
+    const taken = whole ? await shots.take(shelfOf(deck, email), keys, wait, tabAnswer) : "no painter"
     const tab = taken === "no painter" ? new Map<doom.NodeId, SlideShot>() : taken
     const unsent = keys.filter(({ slide }) => !tab.has(slide))
     if (unsent.length === 0) return tab
@@ -54,10 +55,11 @@ export function deckPainter({
         slide,
         await shots.pictures.paint({
           account: email,
-          key: `${deck}:${key}:${String(pixels)}`,
+          key: [deck, key, pixels, ...(view === undefined ? [] : [JSON.stringify(view)])].join(":"),
           fold,
           slide,
           width: pixels,
+          ...(view === undefined ? {} : { view }),
           sources,
         }),
       )

@@ -68,5 +68,5 @@ it("asks for a slide id in place of a wildcard role", async () => {
 it("screenshots the slide holding the targeted role", async () => {
   const { plan, slide } = planned("title")
   await runOperation(plan, "screenshot", { target: `${slide}.title` })
-  expect(plan.shots).toEqual([slide])
+  expect(plan.shots).toEqual([{ slide }])
 })

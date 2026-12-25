@@ -178,6 +178,8 @@ export {
   screenshotType,
   screenshotWidths,
   sheetBytes,
+  type ScreenshotArea,
+  type ScreenshotView,
   type SlideScreenshots,
 } from "./slide-screenshots-wire.js"
 
