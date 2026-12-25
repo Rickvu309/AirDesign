@@ -24,6 +24,7 @@ door:
     studio-print.ts: [printFallbacks]
     studio-pin-point.ts: [pinPointNotes]
     studio.ts: [drawStudio, keepStudio, keptStudio, paintStudio, placeStudio, studioPrints]
+    studio-unprinted.ts: [unprintedStudio]
     checks.ts: [FigureProblem, figureProblems]
     studio-dimensions.ts: [Marked]
     studio-checks.ts: [studioRead]

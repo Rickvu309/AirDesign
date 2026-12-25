@@ -11,6 +11,7 @@ export { type GridMoveSide, gridAnchor, gridMovePlacement, sameGroups } from "./
 export { type HeldUndo, holdUndo } from "./held-undo.js"
 export { LayerMenu } from "./layer-menu.js"
 export { whenLeft } from "./left-deck.js"
+export { pushLook } from "./look-writes.js"
 export { SlideNotes, notesOf } from "./notes.js"
 export { pictureBox } from "./picture-box.js"
 export { refusalText, tellRefusal, toldDeck } from "./refusal-told.js"

@@ -23,6 +23,7 @@ door:
     held-undo.ts: [HeldUndo, holdUndo]
     layer-menu.tsx: [LayerMenu]
     left-deck.ts: [whenLeft]
+    look-writes.ts: [pushLook]
     notes.tsx: [SlideNotes, notesOf]
     picture-box.ts: [pictureBox]
     block-link.ts: [selectionBlock]

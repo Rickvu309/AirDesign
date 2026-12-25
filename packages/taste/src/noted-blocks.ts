@@ -27,7 +27,9 @@ function notesAt(origin: Props["origin"], look: Look): readonly BlockNote[] {
   let notes: readonly BlockNote[] = []
   try {
     notes = notesOf(() =>
-      withinBudget(definition.name, () => definition.build(savedProps(definition, origin), kit, form)),
+      withinBudget(definition.name, () =>
+        definition.build(savedProps(definition, origin), kit, form, undefined, undefined, true),
+      ),
     )
   } catch (error) {
     if (!(error instanceof BlockPropertyError)) throw error

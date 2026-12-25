@@ -9,6 +9,7 @@ export { readStudio, type Studio } from "./studio-scene.js"
 export { printFallbacks } from "./studio-print.js"
 export { pinPointNotes } from "./studio-pin-point.js"
 export { drawStudio, keepStudio, keptStudio, paintStudio, placeStudio, studioPrints } from "./studio.js"
+export { unprintedStudio } from "./studio-unprinted.js"
 export type { Marked } from "./studio-dimensions.js"
 export { studioRead } from "./studio-checks.js"
 export {
