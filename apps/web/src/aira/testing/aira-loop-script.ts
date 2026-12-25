@@ -55,6 +55,7 @@ export function scripted(
     onTool?: () => void
     onStop?: () => Promise<void>
     holdTools?: true
+    closedAt?: number
     stopped?: (body: Record<string, unknown>) => unknown
   } = {},
 ) {
@@ -87,7 +88,8 @@ export function scripted(
           init?.signal?.addEventListener("abort", () => reject(new DOMException("stopped", "AbortError")))
         })
       }
-      const reply = params.name === stop ? { structuredContent: { ok: true } } : (replies.shift() ?? {})
+      const reply =
+        params.name === stop ? { structuredContent: { ok: true, rev: hooks.closedAt } } : (replies.shift() ?? {})
       const text = reply.text ?? JSON.stringify(reply.structuredContent ?? {})
       const result = { content: [{ type: "text", text }], ...reply }
       return new Response(`event: message\ndata: ${JSON.stringify({ jsonrpc: "2.0", id: body.id, result })}\n\n`)

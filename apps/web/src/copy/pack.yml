@@ -52,6 +52,7 @@ public:
   - shape-copy.ts
   - shared-deck-copy.ts
   - shortcut-copy.ts
+  - sizes-copy.ts
   - slide-list-copy.ts
   - slide-notes-copy.ts
   - slide-view-copy.ts
@@ -61,4 +62,4 @@ public:
   - undo-copy.ts
   - usage-copy.ts
 max_public_names: 315
-max_lines: 3920
+max_lines: 4350

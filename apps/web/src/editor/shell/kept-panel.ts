@@ -49,17 +49,17 @@ export function keptOpen(view: PanelView, compact = false): boolean {
   }
 }
 
-export function useKeptOpen(view: PanelView, compact: boolean): [boolean, (open: boolean) => void] {
+export function useKeptOpen(view: PanelView, compact: boolean): [boolean, (open: boolean, on?: PanelView) => void] {
   const [opens, setOpens] = useState(() => ({ slides: keptOpen("slides", compact), grid: keptOpen("grid", compact) }))
   return [
     opens[view],
-    (open) => {
+    (open, on = view) => {
       try {
-        localStorage.setItem(storedOpen(view), open ? "open" : "closed")
+        localStorage.setItem(storedOpen(on), open ? "open" : "closed")
       } catch {
         void 0
       }
-      setOpens((held) => ({ ...held, [view]: open }))
+      setOpens((held) => ({ ...held, [on]: open }))
     },
   ]
 }

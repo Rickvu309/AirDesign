@@ -22,12 +22,15 @@ public:
   - deck-glyph.tsx
   - deck-request.ts
   - deck-template.ts
+  - deck-thumbnail.tsx
   - decks-screens.tsx
   - decks-shell.tsx
   - delete-account.tsx
   - discard-opening.ts
+  - file-sets.ts
   - home.tsx
   - not-found-page.tsx
   - shell-account.ts
-max_public_names: 31
-max_lines: 4050
+  - thumbnail-paint.ts
+max_public_names: 43
+max_lines: 4500

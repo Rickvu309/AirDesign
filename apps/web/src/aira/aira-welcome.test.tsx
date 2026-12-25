@@ -25,6 +25,14 @@ describe("Aira's welcome", () => {
     }
   })
 
+  it("puts the starter the editor adds first", () => {
+    const starter = { label: "Make it in every size", onPick: () => undefined }
+    const markup = renderToStaticMarkup(
+      openedAs("page", <AiraWelcome context="deck" starter={starter} onStarter={() => undefined} />),
+    )
+    expect(shownText(markup).slice(2)).toEqual([starter.label, ...airaStarters.page.deck])
+  })
+
   it("says Aira is off on this server and how it is turned on, with no starters", () => {
     const markup = renderToStaticMarkup(openedAs("deck", <AiraWelcome off onStarter={() => undefined} />))
     expect(shownText(markup)).toEqual([productCopy.agentName, `${airaCopy.offHere} ${airaFileCopy.deck.offHereBody}`])

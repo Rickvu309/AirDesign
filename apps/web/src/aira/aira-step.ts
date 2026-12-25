@@ -1,10 +1,14 @@
 import { airaAskTool, airaPlanTool } from "@airdesign/catalog"
 import type { FontIssue } from "@/aira/aira-answers"
 import { calledSteps } from "@/aira/aira-called-steps"
-import type { AiraChat, AiraEvent, AiraExchange, AiraStep, ToolState } from "@/aira/aira-loop"
+import type { AiraChat, AiraEvent, AiraExchange, AiraStep, OtherFile, ToolState } from "@/aira/aira-loop"
 
 export function withRun(runs: readonly string[], run: string | undefined): readonly string[] {
   return run === undefined || runs.includes(run) ? runs : [...runs, run]
+}
+
+function withOther(others: readonly OtherFile[] | undefined, other: OtherFile): readonly OtherFile[] {
+  return [...(others ?? []).filter(({ run }) => run !== other.run), other]
 }
 
 function changeLast(chat: AiraChat, change: (exchange: AiraExchange) => AiraExchange): AiraChat {
@@ -133,12 +137,13 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
       return changeLast(next, (last) => ({ ...last, steps: calledSteps(last.steps, event.content) }))
     }
     case "answered": {
-      const { answer, run, state, refusal, fontIssue, bakedLayouts } = event
+      const { answer, run, other, state, refusal, fontIssue, bakedLayouts } = event
       const next = { ...chat, answers: [...chat.answers, answer] }
       return changeLast(next, (last) => ({
         ...last,
         steps: settled(last.steps, answer.tool_use_id, state, refusal, fontIssue, bakedLayouts),
         runs: withRun(last.runs, run),
+        ...(other === undefined ? {} : { others: withOther(last.others, other) }),
       }))
     }
     case "plan-checking":
@@ -156,7 +161,14 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
       return changeLast(chat, (last) => ({
         ...last,
         steps: settled(last.steps, event.id, "done", undefined),
-        runs: withRun(last.runs, event.run),
+        ...(event.deck === chat.deck
+          ? { runs: withRun(last.runs, event.run) }
+          : { others: withOther(last.others, { deck: event.deck, run: event.run, rev: 0 }) }),
+      }))
+    case "left":
+      return changeLast(chat, (last) => ({
+        ...last,
+        others: (last.others ?? []).map((other) => (other.run === event.run ? { ...other, rev: event.rev } : other)),
       }))
     case "end": {
       const next = event.usage === undefined ? chat : { ...chat, usage: event.usage }

@@ -147,6 +147,17 @@ describe("a saved chat", () => {
     expect(readSavedChat(stored, deck)?.exchanges[0]?.steps).toEqual(chat.exchanges[0]?.steps)
   })
 
+  it("keeps which other files a request worked on", () => {
+    const chat = doneChat()
+    const others = [
+      { deck: "story", run: "run2", rev: 3 },
+      { deck: "feed", run: "run3", rev: 4, closed: true as const },
+    ]
+    const exchanges = chat.exchanges.map((exchange) => ({ ...exchange, others }))
+    const kept = readSavedChat(JSON.parse(JSON.stringify(saved({ ...chat, exchanges }))), deck)
+    expect(kept?.exchanges[0]?.others).toEqual(others)
+  })
+
   it("keeps the first ask whole, the title from it, the steps, the runs, and no usage", () => {
     const kept = saved({ ...doneChat(), usage: { used: 1, allowed: 2, resets: "2026-11-16T00:00:00.000Z" } })
     expect(kept).toMatchObject({ id: "c1", deck, title: asked, asked, started: 1_000, updated: 2_000 })

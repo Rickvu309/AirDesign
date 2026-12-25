@@ -33,9 +33,10 @@ import { useAiraFileDrop } from "@/aira/use-aira-file-drop"
 import type { Attachment } from "@/aira/aira-attachments"
 import { useAiraFiles } from "@/aira/use-aira-files"
 import { askToNotify, canAskToNotify, isLongRun, notifyFinished } from "@/aira/aira-notice"
-import { keepDraft, keptDraft } from "@/aira/aira-draft"
+import { useKeptDraft } from "@/aira/aira-draft"
 import { useOpenProduct } from "@/lib/open-product"
 import type { AiraStart } from "@/aira/aira-start"
+import { airaNow, useAiraNow, useAiraRemote, type AiraReach } from "@/aira/aira-remote"
 
 const headControl = "outline-hidden active:translate-y-0"
 
@@ -59,6 +60,9 @@ export function AiraPanel({
   welcome = "centered",
   onFinishedAway,
   runs,
+  remote,
+  onNow,
+  starter,
 }: {
   deck: string
   hidden: boolean
@@ -79,10 +83,10 @@ export function AiraPanel({
   welcome?: WelcomePlace
   onFinishedAway?: () => void
   runs?: ShownRuns
-}) {
+} & AiraReach) {
   const product = useOpenProduct()
   const [chat, setChat] = useState(() => start.chat ?? airaChat(deck))
-  const [draft, setDraft] = useState(() => start.draft ?? keptDraft(deck))
+  const [draft, setDraft] = useKeptDraft(deck, start.draft)
   const attached = useAiraFiles(start.files ?? [], () => field.current?.focus())
   const [queued, setQueued] = useState<readonly QueuedRequest[]>(start.queued ?? [])
   const selection = selected ?? start.target
@@ -117,9 +121,7 @@ export function AiraPanel({
   useEffect(() => {
     onWorking?.(working)
   }, [working, onWorking])
-  useEffect(() => {
-    keepDraft(deck, draft)
-  }, [deck, draft])
+  useAiraNow(airaNow(chat.exchanges, answering, !busy && queued.length === 0), onNow)
   const {
     usage,
     available,
@@ -305,6 +307,8 @@ export function AiraPanel({
     }
   }, [loaded, online, start.request])
 
+  useAiraRemote(remote, { ask, setDraft, field, stopper })
+
   function retry(request?: string) {
     if (busy || blocked !== undefined) return
     const now = latest.current
@@ -442,6 +446,7 @@ export function AiraPanel({
           notOffered={notOffered}
           context={target !== undefined ? "selection" : hasSlides ? "deck" : "empty"}
           place={welcome}
+          starter={starter}
           onStarter={(text) => {
             setDraft(text)
             field.current?.focus()

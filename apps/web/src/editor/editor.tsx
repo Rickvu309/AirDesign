@@ -4,7 +4,6 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { peekFirstRequest } from "@/lib/first-request"
 import { replaceDeckAddress } from "@/lib/slide-address"
 import { TemplateOverlays, templatePills, useTemplateMode, useTemplateStart } from "./shell/index"
-import { zoomRanges } from "@/editing/canvas-zoom"
 import { HeadRow, HeadRule, PanelHead } from "./slide-list/index"
 import { ExportControl } from "@/export/export-control"
 import { useExport, usePrintKeyHeld } from "@/export/export-flow"
@@ -16,7 +15,6 @@ import { useCanvasRoom } from "./shell/index"
 import { useChangedState } from "./shell/index"
 import { watchedValue } from "./shell/index"
 import { useCompactEditor, useFingerPointer } from "./slide-list/index"
-import { ZoomMenu } from "./shell/index"
 import { idleRun } from "./shell/index"
 import { EditorToolbar } from "./shell/index"
 import { EditorToaster } from "./deck-session/index"
@@ -34,10 +32,9 @@ import { AiraDeckPanel } from "@/aira/aira-deck-panel"
 import { DesignPanel } from "./design-panel/index"
 import { DoomCanvas, type CanvasCommands } from "./shell/index"
 import type { CaretWords } from "./text/index"
-import { EditorGrid, type GridCommands } from "./grid/index"
+import { EditorGrid } from "./grid/index"
 import { GridLiveCanvas } from "./shell/index"
 import { SlideNotes } from "./deck-session/index"
-import { useGridShown } from "./shell/index"
 import { useViewOnly, ViewedSidebar, ViewedSlide, ViewOnlyMark } from "./viewer/index"
 import { DeckPresentLayer, useDeckPresent } from "./viewer/index"
 import { PresentSplit } from "./shell/index"
@@ -46,6 +43,8 @@ import { typingPreview } from "./deck-session/index"
 import { noSelection, type Selection } from "./deck-session/index"
 import { useCurrentSlide } from "./shell/index"
 import { useDoomSlice } from "@/lib/doom-slice"
+import { useGridZoom } from "./use-grid-zoom"
+import { useEditorSizes } from "./use-editor-sizes"
 import { usePanelToggleFocus } from "./use-panel-toggle-focus"
 import { useDeckAssetUrls, useDeckMeasure, useDeckStoredMeshes } from "./shell/index"
 import { OpeningPage } from "./shell/index"
@@ -100,15 +99,11 @@ function Editing({
     client.reportSelection(grid || slide === undefined ? undefined : { slide, ids: selection.ids })
   }, [client, grid, slide, selection.ids])
   const [leftGrid, setLeftGrid] = useState(false)
-  const [gridShown, onGridShown] = useGridShown()
-  const gridCommands = useRef<GridCommands | null>(null)
+  const gridZoom = useGridZoom()
   const liveGrid = useRef(false)
   const returnLive = useRef(false)
   const gridBegin = useRef<(() => void) | null>(null)
   const [gridRun, setGridRun] = useState(idleRun)
-  const onGridCommands = useCallback((next: GridCommands | null) => {
-    gridCommands.current = next
-  }, [])
   const closeGrid = () => {
     returnLive.current = liveGrid.current
     setGrid(false)
@@ -139,7 +134,26 @@ function Editing({
   const presentButton = useRef<HTMLButtonElement>(null)
   const canvas = useCanvasRoom()
   const size = useDeckSize(client)
-  const presentable = productDefaults[useOpenProduct()].present
+  const product = useOpenProduct()
+  const presentable = productDefaults[product].present
+  const title = useDoomSlice(client, deckName)
+  const { sizing, ...every } = useEditorSizes({
+    client,
+    id,
+    product,
+    size,
+    start,
+    viewOnly,
+    aira,
+    onAgent: () => pickPanel("agent"),
+    onOpening: () => {
+      setGrid(false)
+      setSelection(noSelection)
+      setCropping(null)
+      setTool("move")
+    },
+    onShown: () => setOpen(true, "slides"),
+  })
   const choose = (next: doom.NodeId) => {
     if (next !== slide) {
       setSelection(noSelection)
@@ -179,14 +193,18 @@ function Editing({
     choose(id)
     aira.pickSlide(id)
   }
-  useSlideStepKeys({ slides, current: slide, paused: grid || selection.ids.length > 0, onCurrent: chooseTarget })
+  useSlideStepKeys({
+    slides,
+    current: slide,
+    paused: grid || sizing || selection.ids.length > 0,
+    onCurrent: chooseTarget,
+  })
   const startPresent = useLatestCallback(present.start)
   const onAiraSlide = useLatestCallback((next: doom.NodeId) => {
     choose(next)
     if (grid) closeGrid()
   })
   const onLinkWords = useCallback((link: string | null) => commands.current.linkWords(link), [])
-  const title = useDoomSlice(client, deckName)
   const finishAiraAway = useAiraTabTitle(title)
   const exporting = useExport(
     {
@@ -227,18 +245,10 @@ function Editing({
       ) : (
         <PanelToggle open={open} working={airaWorking} onOpen={openPanel} />
       )}
+      {every.button}
       {presentable ? <PresentSplit ref={presentButton} deck={id} start={startPresent} at={strip.current} /> : null}
       <ExportControl flow={exporting} deck={id} live={shareLive} start={start} onMakeTemplate={mode.fromShare} />
     </span>
-  )
-  const gridZoomMenu = (
-    <ZoomMenu
-      range={zoomRanges.grid}
-      zoom={gridShown.fit ? "fit" : gridShown.percent}
-      percent={gridShown.percent}
-      onZoom={(next) => gridCommands.current?.zoomTo(next)}
-      {...(gridShown.selection ? { onSelection: () => gridCommands.current?.zoomSelection() } : {})}
-    />
   )
   const templatePill = templatePills(mode, exporting)
   const canvasProps = {
@@ -293,7 +303,7 @@ function Editing({
             right={
               panelHidden ? (
                 <>
-                  {gridZoomMenu}
+                  {gridZoom.menu}
                   <HeadRule />
                   {headActions}
                 </>
@@ -320,8 +330,8 @@ function Editing({
               />
             }
             assetUrl={assets.assetUrl}
-            onShown={onGridShown}
-            onCommands={onGridCommands}
+            onShown={gridZoom.onShown}
+            onCommands={gridZoom.onCommands}
             selection={selection.ids}
             onSelection={setSelection}
             onEditing={onGridEditing}
@@ -349,6 +359,7 @@ function Editing({
                       onSelect: (index) => {
                         const id = slides[index]
                         if (id !== undefined) chooseTarget(id)
+                        every.close()
                       },
                       onSelection: aira.onStripPicks,
                     }}
@@ -359,6 +370,7 @@ function Editing({
                     arrival={{ caught: client.caught, still: `${slide ?? ""} ${String(scale)}` }}
                     onGrid={() => {
                       if (!returnLive.current) setSelection(noSelection)
+                      every.close()
                       setGrid(true)
                     }}
                   />
@@ -370,50 +382,51 @@ function Editing({
             {templatePill("head")}
             {panelHidden ? (
               <HeadRow ref={canvas.onHead}>
-                {viewOnly ? null : slidesZoomMenu}
+                {viewOnly || sizing ? null : slidesZoomMenu}
                 {viewOnly ? null : <HeadRule />}
                 {headActions}
               </HeadRow>
             ) : null}
             <div ref={canvas.onCanvas} className="@container relative min-h-0 min-w-0 flex-1" data-editor-canvas>
               <TemplateOverlays mode={mode} exporting={exporting} />
-              {slide === undefined ? null : (
-                <Roomed canvas={canvas} zoom={zoom} size={size}>
-                  {({ measured, room, fit, scale }) =>
-                    measured.room === null ? null : viewOnly ? (
-                      <ViewedSlide
-                        client={client}
-                        slide={slide}
-                        slideNumber={slideNumber(strip.current)}
-                        room={room}
-                        canvas={measured}
-                        assetUrl={assets.assetUrl}
-                      />
-                    ) : (
-                      <DoomCanvas
-                        {...canvasProps}
-                        slide={slide}
-                        slideNumber={slideNumber(strip.current)}
-                        zoom={zoom}
-                        scale={scale}
-                        room={fit}
-                        viewport={{ w: measured.width, h: measured.height }}
-                        edges={{ head: measured.head, overlay: measured.overlay }}
-                        onZoom={setZoom}
-                        toolbarHost={toolbarHost}
-                        notice={notice}
-                        {...(start.editing === undefined ? {} : { editing: start.editing })}
-                      />
-                    )
-                  }
-                </Roomed>
-              )}
+              {every.board ??
+                (slide === undefined ? null : (
+                  <Roomed canvas={canvas} zoom={zoom} size={size}>
+                    {({ measured, room, fit, scale }) =>
+                      measured.room === null ? null : viewOnly ? (
+                        <ViewedSlide
+                          client={client}
+                          slide={slide}
+                          slideNumber={slideNumber(strip.current)}
+                          room={room}
+                          canvas={measured}
+                          assetUrl={assets.assetUrl}
+                        />
+                      ) : (
+                        <DoomCanvas
+                          {...canvasProps}
+                          slide={slide}
+                          slideNumber={slideNumber(strip.current)}
+                          zoom={zoom}
+                          scale={scale}
+                          room={fit}
+                          viewport={{ w: measured.width, h: measured.height }}
+                          edges={{ head: measured.head, overlay: measured.overlay }}
+                          onZoom={setZoom}
+                          toolbarHost={toolbarHost}
+                          notice={notice}
+                          {...(start.editing === undefined ? {} : { editing: start.editing })}
+                        />
+                      )
+                    }
+                  </Roomed>
+                ))}
               <div
                 ref={canvas.onOverlay}
                 data-canvas-overlay
                 className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center pb-4"
               >
-                {slide === undefined || !presentable ? null : (
+                {slide === undefined || !presentable || sizing ? null : (
                   <Roomed canvas={canvas} zoom={zoom} size={size}>
                     {({ notes }) => <SlideNotes client={client} slide={slide} readOnly={viewOnly} width={notes} />}
                   </Roomed>
@@ -428,10 +441,10 @@ function Editing({
         <div className={panelHidden ? "hidden" : "contents"}>
           <ResizablePanel panel={panel} compact={compact}>
             <PanelHead>
-              {panelHidden ? null : grid ? gridZoomMenu : slidesZoomMenu}
+              {panelHidden || sizing ? null : grid ? gridZoom.menu : slidesZoomMenu}
               {panelHidden ? null : headActions}
             </PanelHead>
-            <div className={cn("flex min-h-0 flex-1 flex-col", panel === "agent" ? null : "hidden")}>
+            <div className={cn("flex min-h-0 flex-1 flex-col", panel === "agent" && !sizing ? null : "hidden")}>
               <AiraDeckPanel
                 deck={client}
                 editingRuns={editingRuns}
@@ -443,10 +456,12 @@ function Editing({
                 onSlide={onAiraSlide}
                 onWorking={setAiraWorking}
                 onFinishedAway={finishAiraAway}
+                {...every.aira}
                 {...(start.aira === undefined ? {} : { start: start.aira })}
               />
             </div>
-            {panel === "design" && slide !== undefined ? (
+            {every.panel}
+            {!sizing && panel === "design" && slide !== undefined ? (
               <DesignPanel
                 deck={id}
                 client={client}

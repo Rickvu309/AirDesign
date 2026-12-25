@@ -170,6 +170,9 @@ export const airaCopy = {
     "turn-open": { title: "Another Aira reply is in progress", hint: "Wait for the other reply to finish." },
     "cut-off": { title: "Aira's reply was cut off", hint: "" },
   },
+  othersKept: "The other files Aira worked on keep their changes so far.",
+  failedOthersKept:
+    "Aira's reply didn't come through. The other files Aira worked on keep their changes so far. Try again to go on.",
   noEdits: "Aira made no edits for this request.",
   retry: "Try again",
   continueReply: "Continue request",
