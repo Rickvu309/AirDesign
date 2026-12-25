@@ -18,6 +18,7 @@ const droppedOnce = [
   "pipeline.transfer",
   "api-example.requestField",
   "api-example.responseField",
+  "cubes.word",
 ]
 
 const textFields = blocks().flatMap(({ name }) =>

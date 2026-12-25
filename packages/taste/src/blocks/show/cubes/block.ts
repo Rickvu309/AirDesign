@@ -50,6 +50,7 @@ import { defineBlock } from "../../../families/kit/index.js"
 
 const shapes = ["bars", "ring", "part", "word", "picture"] as const
 const whole = counts({ percent: 100, count: 7, of: 10 })
+const shapeOf = { word: "word", picture: "picture", count: "part", total: "part" } as const
 const spread: readonly Tone[] = ["accent2", "accent3", "accent4", "accent5", "accent6"]
 
 type Given = {
@@ -294,6 +295,18 @@ const tones: readonly Tone[] = [
   "accent6",
 ]
 
+function checkInput(raw: unknown): void {
+  if (typeof raw !== "object" || raw === null) return
+  const given = raw as Readonly<Record<string, unknown>>
+  if (given["shape"] !== undefined) return
+  for (const [field, shape] of Object.entries(shapeOf))
+    if (given[field] !== undefined)
+      throw new BlockPropertyError(
+        field,
+        `cubes: give shape ${JSON.stringify(shape)} with ${field}. Without a shape, cubes draw items as bars`,
+      )
+}
+
 export const cubes = defineBlock({
   name: "cubes",
   evidence: ["A share or count out of a whole"],
@@ -346,6 +359,7 @@ export const cubes = defineBlock({
       (value) => Math.abs(value) <= f.turnLimit,
     ),
   },
+  checkInput,
   variants: [],
   advice: "Show fewer items, or use a bar block.",
   fitWidth: true,
