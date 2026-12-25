@@ -62,13 +62,13 @@ describe("a map derived from another", () => {
       value: fc.nat(99),
     })
 
-  const large = new Map(Array.from({ length: 2 ** 18 }, (_, key) => [key, key]))
+  const worn = deltaOver(new Map(Array.from({ length: 2 ** 18 }, (_, key) => [key, key])))
+  worn.delete(0)
+  expect(worn.keys().next().value).toBe(1)
   const starts = {
     "a short session": (start: ReadonlyMap<number, number>) => deltaOver(start),
     "a session that has copied its map many times": (start: ReadonlyMap<number, number>) => {
-      const map = deltaOver(large)
-      map.delete(0)
-      expect(map.keys().next().value).toBe(1)
+      const map = deltaOver(worn)
       map.clear()
       for (const [key, value] of start) map.set(key, value)
       return map
@@ -89,11 +89,26 @@ describe("a map derived from another", () => {
         expect([map.get(key), map.has(key)]).toEqual([was.get(key), was.has(key)])
     }
     const whole = ([map, was]: Version) => {
-      const each: [number, number][] = []
-      map.forEach((value, key, self) => each.push([key, self === map ? value : -1]))
-      const read = [[...map], [...map.entries()], each, [...map.keys()], [...map.values()], map.size]
-      const want = [[...was], [...was], [...was], [...was.keys()], [...was.values()], was.size]
-      if (!sameValue(read, want)) expect(read).toEqual(want)
+      const [entries, keys, values] = [map.entries(), map.keys(), map.values()]
+      const seen: unknown[] = []
+      map.forEach((value, key, self) => seen.push(key, value, self === map))
+      let at = 0
+      let right = map.size === was.size && seen.length === was.size * 3
+      for (const [key, value] of was) {
+        const entry = entries.next().value
+        right &&= entry?.[0] === key && entry[1] === value
+        right &&= keys.next().value === key && values.next().value === value
+        right &&= seen[at] === key && seen[at + 1] === value && seen[at + 2] === true
+        at += 3
+      }
+      if (!right || !entries.next().done || !keys.next().done || !values.next().done)
+        expect([[...map], [...map.keys()], [...map.values()], map.size, seen.length]).toEqual([
+          [...was],
+          [...was.keys()],
+          [...was.values()],
+          was.size,
+          was.size * 3,
+        ])
     }
     for (const { op, key, value } of list) {
       if (op === "derive") {

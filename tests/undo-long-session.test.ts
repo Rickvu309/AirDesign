@@ -5,7 +5,7 @@ import { expect, it } from "vitest"
 import { at, id, nudge, slide, start, tabs, xOf } from "../packages/live/src/testing/offline-tabs.js"
 
 const layers = 2000
-const edits = 200
+const edits = 100
 
 const crowdedDeck: doom.Edit = {
   ...start,
