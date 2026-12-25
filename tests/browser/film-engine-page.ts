@@ -333,24 +333,34 @@ async function video(clip: Film, film: Film) {
   return { looks, exported, failed }
 }
 
+const breaks = `const real = OffscreenCanvas.prototype.transferToImageBitmap
+let pictures = 0
+OffscreenCanvas.prototype.transferToImageBitmap = function () {
+  if (++pictures === 3) this.getContext("webgl2").getExtension("WEBGL_lose_context").loseContext()
+  return real.call(this)
+}`
+
+const scriptOf = (code: string) => URL.createObjectURL(new Blob([code], { type: "text/javascript" }))
+
 async function dropped(film: Film) {
-  const workers: Worker[] = []
   const Real = window.Worker
+  let workers = 0
   window.Worker = class extends Real {
-    constructor(...from: ConstructorParameters<typeof Worker>) {
-      super(...from)
-      workers.push(this)
+    constructor(url: string | URL, options?: WorkerOptions) {
+      const whole = new URL(url, location.href).href
+      const first = `import ${JSON.stringify(scriptOf(breaks))}\nimport ${JSON.stringify(whole)}`
+      super(workers++ === 0 ? scriptOf(first) : whole, options)
     }
   }
-  const { opened } = await open(film)
-  const asked = opened.draw(film.shots[0], 0, { width: 64, height: 36 })
-  const boxes = opened.boxes()
-  workers[0]!.dispatchEvent(new ErrorEvent("error", { message: "the graphics card stopped" }))
-  const still = await asked
+  const { opened, failed } = await open(film)
+  const stills = await Promise.all(
+    [0, 1, 2, 3, 4].map(async (frame) => opened.draw(film.shots[0], frame, { width: 64, height: 36 })),
+  )
   const found = {
-    workers: workers.length,
-    looks: still === null ? null : looksOf(still, 64, 36),
-    boxes: (await boxes).length,
+    workers,
+    failed,
+    looks: stills.map((still) => (still === null ? null : looksOf(still, 64, 36))),
+    boxes: (await opened.boxes()).length,
   }
   window.Worker = Real
   await opened.close()

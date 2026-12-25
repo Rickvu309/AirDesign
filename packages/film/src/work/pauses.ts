@@ -9,12 +9,18 @@ export function pauses(gl: WebGL2RenderingContext, time: Pick<Performance, "now"
       waiting.push(resolve)
       channel.port2.postMessage(0)
     })
+  let deaf = false
   const until = async (over: () => boolean) => {
+    if (deaf) {
+      gl.finish()
+      return
+    }
     const begun = time.now()
     do {
       await turn()
       if (over()) return
     } while (time.now() - begun < patience)
+    deaf = true
     gl.finish()
   }
   return {

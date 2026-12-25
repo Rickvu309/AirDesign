@@ -96,13 +96,15 @@ test("a shot printed inside another shot is drawn there, also two deep", async (
   expect(Math.max(...grounds), JSON.stringify(tried.exported)).toBeLessThan(10)
 })
 
-test("a picture asked for while the drawing stops still comes once it starts again", async ({ page }) => {
+test("pictures asked for when the graphics card drops out all come once it is back", async ({ page }) => {
   await openFilmPage(page, built)
   const tried = await page.evaluate(async (first) => (window as unknown as Tries).filmTries.dropped(first), film)
 
   expect(tried.workers).toBe(3)
+  expect(tried.failed).toEqual([])
   expect(tried.boxes).toBe(1)
-  expect(orangeIn(tried.looks!)).toBeGreaterThan(40)
+  for (const looks of tried.looks)
+    expect(looks === null ? 0 : orangeIn(looks), JSON.stringify(tried)).toBeGreaterThan(40)
 })
 
 test("a frozen shot stands still", async ({ page }) => {
