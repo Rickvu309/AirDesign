@@ -214,6 +214,7 @@ test("a choice under the stage is made and undone, by pointer and by keys", asyn
   await page.keyboard.press("Tab")
   await page.keyboard.press("Tab")
   await page.keyboard.press("Tab")
+  await page.keyboard.press("Tab")
   await expect(page.getByRole("button", { name: choice(groups.around, ideas.floor) })).toBeFocused()
   await page.keyboard.press("Escape")
   await expect(ring).toHaveCount(0)
@@ -243,6 +244,97 @@ test("a choice that makes a shot longer plays to the shot's new end and stops th
   await expect(clock(page)).toHaveText("0:01.2 / 0:01.5", { timeout: 15_000 })
   await expect(page.getByRole("button", { name: filmCopy.play, exact: true })).toBeVisible()
   await expect(shot(page, "Out of the box")).toHaveAttribute("aria-current", "true")
+})
+
+const takesOf = (page: Page) => {
+  const view = page.getByRole("group", { name: filmCopy.sideBySide })
+  const tiles = view.getByRole("button")
+  const names = async () => {
+    await expect(tiles).toHaveCount(4)
+    return tiles.evaluateAll((all) => all.map((tile) => tile.getAttribute("aria-label")!.replace(/^.*: /, "")))
+  }
+  return { open: page.getByRole("button", { name: new RegExp(`^${filmCopy.takes}`) }), view, tiles, names }
+}
+
+test("four takes of a shot are drawn side by side", async ({ page, context, stack }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  const deck = await openFilm(page, context, stack)
+  await page.goto(`/s/${deck}`)
+  await opened(page)
+  const { open, tiles } = takesOf(page)
+  await open.click()
+  await expect(tiles).toHaveCount(4)
+  await expect
+    .poll(
+      () =>
+        tiles
+          .nth(1)
+          .locator("canvas")
+          .evaluate((canvas: HTMLCanvasElement) => {
+            const { data } = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height)
+            return new Set(data).size
+          }),
+      { timeout: 25_000 },
+    )
+    .toBeGreaterThan(8)
+})
+
+test("a take picked by its number plays and trades places with the shot", async ({ page, context, stack }) => {
+  covers("film-take")
+  const deck = await openFilm(page, context, stack)
+  await page.goto(`/s/${deck}`)
+  await opened(page)
+  const { open, view, names } = takesOf(page)
+  await open.click()
+  const [plays, second, third, fourth] = await names()
+  await page.keyboard.press("2")
+  await expect(view).toHaveCount(0)
+  await expect(page.getByRole("button", { name: filmCopy.pause })).toBeVisible()
+  await expect(open).toBeFocused()
+  await page.keyboard.press("Home")
+  await open.click()
+  expect(await names()).toEqual([second, plays, third, fourth])
+})
+
+test("the takes not picked are kept, new ones take their place, and undo brings them back", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  const deck = await openFilm(page, context, stack)
+  await page.goto(`/s/${deck}`)
+  await opened(page)
+  await page.keyboard.press("End")
+  await expect(shot(page, "Up close")).toHaveAttribute("aria-current", "true")
+  const { open, view, tiles, names } = takesOf(page)
+  await open.click()
+  const [plays, second, third, fourth] = await names()
+  await page.keyboard.press("2")
+  await expect(view).toHaveCount(0)
+  await open.click()
+  await page.getByRole("button", { name: filmCopy.newTakes }).click()
+  await expect(tiles.nth(2)).not.toHaveAccessibleName(filmCopy.take(3, third!))
+  await expect(tiles.nth(1)).toHaveAccessibleName(filmCopy.take(2, plays!))
+  await tiles.first().focus()
+  await page.keyboard.press("Backspace")
+  await page.keyboard.press("Escape")
+  await expect(view).toHaveCount(0)
+  await expect(shot(page, "Up close")).toBeVisible()
+  await page.getByRole("button", { name: undoCopy.undo }).click()
+  await open.click()
+  expect(await names()).toEqual([plays, second, third, fourth])
+  await page.keyboard.press("Backspace")
+  await tiles.nth(2).click()
+  await expect(view).toHaveCount(0)
+  await open.click()
+  expect(await names()).toEqual([third, second, plays, fourth])
+  await tempo(page).press("Shift+ArrowDown")
+  await expect(tempo(page)).not.toHaveAttribute("aria-valuenow", "120")
+  expect(await names()).toEqual([third, second, plays, fourth])
+  await page.keyboard.press("Home")
+  await expect(shot(page, "Out of the box")).toHaveAttribute("aria-current", "true")
+  await expect(view).toHaveCount(0)
 })
 
 test("a shot is carried to a new place, copied and deleted, and the playhead stays with it", async ({
@@ -321,6 +413,8 @@ test("a film says when a photo did not load, and plays once it does", async ({ p
   await showsGround(page, blue)
   await page.keyboard.press("End")
   await showsGround(page, green)
+  await page.getByRole("button", { name: filmCopy.takes }).click()
+  await expect(page.getByRole("group", { name: filmCopy.sideBySide })).toBeVisible()
   await page.unroute(media)
   await page.getByRole("button", { name: filmCopy.retry }).click()
   await opened(page)

@@ -61,6 +61,11 @@ export const filmCopy = {
     hold: "Hold",
   },
   groups: { animate: "Animate", around: "Build around", clone: "Clone", camera: "Camera" },
+  takes: "Takes",
+  newTakes: "New takes",
+  sideBySide: "Takes of this shot",
+  take: (number: number, name: string | null) =>
+    name === null ? `Take ${String(number)}` : `Take ${String(number)}: ${name}`,
   tools: "What the shot does",
   choice: (group: string, name: string) => `${group}: ${name}`,
 } as const

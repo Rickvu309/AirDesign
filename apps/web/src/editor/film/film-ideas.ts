@@ -10,7 +10,7 @@ type Eye = Camera["from"]
 export type Thing = { readonly name: string; readonly colors: readonly doom.Hex[] }
 
 export type IdeaGroup = keyof typeof filmCopy.groups
-type IdeaName = keyof typeof filmCopy.ideas
+export type IdeaName = keyof typeof filmCopy.ideas
 export type Idea = { readonly name: IdeaName; readonly shot: Kept }
 type Make = (shot: Kept, thing: Thing) => Kept
 type Ideas = readonly (readonly [IdeaName, Make])[]

@@ -5,7 +5,7 @@ import type { FilmPlayer } from "./use-film-player"
 import { ratios } from "./shot-pictures"
 import { useRoom } from "./use-room"
 
-const edge = { side: 28, top: 68 } as const
+export const edge = { side: 28, top: 68 } as const
 const mostPixels = 1920
 
 function fitted(room: { readonly width: number; readonly height: number }, shape: Film["shape"], below: number) {
