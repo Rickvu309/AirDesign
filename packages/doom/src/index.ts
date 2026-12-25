@@ -45,6 +45,7 @@ export {
   freedTops,
   hasDeck,
   filmMedia,
+  shownShots,
   imageAssets,
   land,
   landEdit,

@@ -8,6 +8,7 @@ import {
   fitsFilm,
   materialsOf,
   mediaInFilm,
+  onDeck,
   propOf,
   refuse,
   type Shot,
@@ -28,7 +29,7 @@ function shotWithinItself(film: Doom, behind: ReadonlyMap<string, NodeId>): stri
       const shot = shotOf(node)
       for (const cast of shot === undefined ? [] : castsOf(shot)) {
         const shown = behind.get(cast)
-        if (shown === undefined || outside.has(shown)) continue
+        if (shown === undefined || outside.has(shown) || !onDeck(film.nodes, shown)) continue
         const found = within.has(shown) ? cast : shows(shown)
         if (found !== undefined) return found
       }
@@ -38,10 +39,17 @@ function shotWithinItself(film: Doom, behind: ReadonlyMap<string, NodeId>): stri
     return undefined
   }
   for (const slide of behind.values()) {
-    const found = outside.has(slide) ? undefined : shows(slide)
+    const found = outside.has(slide) || !onDeck(film.nodes, slide) ? undefined : shows(slide)
     if (found !== undefined) return found
   }
   return undefined
+}
+
+export function shownShots(after: Doom, writes: readonly Write[]): ReadonlyMap<string, NodeId> {
+  const film = propOf(deckNode(after), "film")
+  const mayShow = ({ prop }: Write) => prop === "origin" || prop === "parent" || cellOf(prop).kind === "film"
+  if (film === undefined || !writes.some(mayShow)) return new Map()
+  return new Map(materialsOf(film).flatMap(([id, { from }]) => ("shot" in from ? [[id, from.shot] as const] : [])))
 }
 
 export function filmRefusal(after: Doom, writes: readonly Write[]): Refusal | undefined {
@@ -54,11 +62,8 @@ export function filmRefusal(after: Doom, writes: readonly Write[]): Refusal | un
     if (propOf(deck, "product") !== "motion")
       return { ...refuse("shape", node, prop), fault: "needs", expect: { code: "film-file" } }
     if (!fitsFilm(film)) return refuse("limit", node, prop)
-  } else if (!writes.some(({ prop }) => prop === "origin" || prop === "parent")) return undefined
-  const behind = new Map(
-    materialsOf(film).flatMap(([id, { from }]) => ("shot" in from ? [[id, from.shot] as const] : [])),
-  )
-  const looped = behind.size === 0 ? undefined : shotWithinItself(after, behind)
+  }
+  const looped = shotWithinItself(after, shownShots(after, writes))
   if (looped === undefined) return undefined
   return {
     ...refuse("cycle", deck.id, filmWriteKey(`material.${looped}`)),

@@ -12,7 +12,7 @@ door:
     doom-tree.ts: [Grown, Tree, TreeNode, TreeRefused, TreeSlide, doomFromTree, sizeWrites]
     edit-limits.ts: [textGrownPast]
     embedded-pictures.ts: [embeddedPictures, withStoredPictures]
-    film-rules.ts: [filmMedia]
+    film-rules.ts: [filmMedia, shownShots]
     freed-line-ends.ts: [freeLineEnds, freedEnds, freedTops, lostBy, mayLeaveDeck]
     invert-run.ts: [Replaced, RunEdit, Undone, invertRun, readRunEdit, replacedBy]
     invert.ts: [invert]

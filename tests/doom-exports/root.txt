@@ -339,6 +339,7 @@ shapeGeometry
 shapeNames
 shapeProblems
 shownRaster
+shownShots
 siblingOrder
 simplifyPath
 siteSpot
