@@ -101,7 +101,7 @@ describe("a request on a connection that went silent", () => {
     const end = await ended(httpDoomRemote().edit({ deck: "d1", edit: editOf(1) }))
     expect(end?.error).toBeInstanceOf(TypeError)
     expect(end?.error).not.toHaveProperty("status")
-    expect(end?.ms).toBeLessThanOrEqual(75_000)
+    expect(end?.ms).toBeLessThanOrEqual(263_000)
   })
 
   it("holds a waiting read past the server's own 75 seconds", async () => {
@@ -121,16 +121,21 @@ describe("a slow connection that lives", () => {
       return landed()
     }
 
-  it.each([1, 100_000, 950_000])("lands an edit of %i letters at 0.4 Mbit/s in one try", async (letters) => {
-    const sent = network(upload(400))
+  it.each([
+    [1, 400],
+    [100_000, 400],
+    [950_000, 400],
+    [950_000, 40],
+  ])("lands an edit of %i letters at %i kbit/s in one try", async (letters, kilobits) => {
+    const sent = network(upload(kilobits))
     expect(await ended(httpDoomRemote().edit({ deck: "d1", edit: editOf(letters) }))).not.toHaveProperty("error")
     expect(sent).toHaveLength(1)
   })
 
   it.each([
-    [950_000, 30, 600, 3],
-    [950_000, 10, 600, 5],
-    [950_000, 1, 600, 8],
+    [950_000, 30, 600, 2],
+    [950_000, 10, 600, 3],
+    [950_000, 1, 600, 6],
     [1, 400, 40_000, 3],
     [1, 400, 600_000, 7],
   ])("lands an edit of %i letters at %i kbit/s and %i ms delay by try %i", async (letters, kilobits, delay, tries) => {

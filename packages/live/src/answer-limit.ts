@@ -4,7 +4,7 @@ export const quickMilliseconds = 12_000
 
 const heldMilliseconds = 85_000
 
-const slowestBytesPerMillisecond = 16
+const slowestBytesPerMillisecond = 4
 
 type Post = (path: string, body: unknown, signal: AbortSignal, heard: () => void) => Promise<unknown>
 
