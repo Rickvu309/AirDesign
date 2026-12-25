@@ -31,8 +31,8 @@ const oauthChange = {
 const small = timedRepo({ "packages/oauth/src/grant.test.ts": 4, "apps/api/src/grant-route.test.ts": 300 })
 const large = timedRepo({
   "packages/oauth/src/grant.test.ts": 4,
-  "apps/api/src/a.test.ts": 500,
-  "apps/api/src/b.test.ts": 500,
+  "apps/api/src/a.test.ts": unitShardBudget - 60,
+  "apps/api/src/b.test.ts": unitShardBudget - 60,
 })
 
 try {
