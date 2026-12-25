@@ -175,7 +175,7 @@ export function BrushLayer({
       tabIndex={0}
       aria-label={photoCopy.brushArea}
       data-photo-brush=""
-      className="absolute inset-0 touch-none outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className="absolute inset-0 touch-none"
       style={{ cursor: filling ? "default" : "none" }}
       onPointerDown={(event) => {
         if (event.button !== 0 || filling || drawing.current !== null) return
