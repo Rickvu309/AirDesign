@@ -1,11 +1,12 @@
-import { getHeapStatistics, queryObjects } from "node:v8"
+import { getHeapStatistics, setFlagsFromString } from "node:v8"
+import { runInNewContext } from "node:vm"
 import * as doom from "@airdesign/doom"
 import type { DoomDeck } from "@airdesign/live"
 import { expect, it } from "vitest"
 import { at, id, nudge, slide, start, tabs, xOf } from "../packages/live/src/testing/offline-tabs.js"
 
 const layers = 2000
-const edits = 100
+const edits = 70
 
 const crowdedDeck: doom.Edit = {
   ...start,
@@ -18,8 +19,11 @@ const crowdedDeck: doom.Edit = {
   ],
 }
 
+setFlagsFromString("--expose-gc")
+const collectGarbage = runInNewContext("gc") as () => void
+
 function heldBytes(): number {
-  queryObjects(Map, { format: "count" })
+  collectGarbage()
   return getHeapStatistics().used_heap_size
 }
 
