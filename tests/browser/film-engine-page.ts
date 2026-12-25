@@ -183,5 +183,57 @@ async function trouble(film: Film) {
   }
 }
 
-export const filmTries = { flow, trouble }
+async function interrupted(film: Film) {
+  const files: Uint8Array[] = []
+  for (const busy of [false, true]) {
+    const root = await navigator.storage.getDirectory()
+    await root.removeEntry("airdesign-films", { recursive: true }).catch(() => undefined)
+    const { opened } = await open({ ...film, shots: [film.shots[0]] }, { passes: 6 })
+    let asks: Promise<void> | null = null
+    const ask = async () => {
+      for (let left = 2; left > 0; left--) {
+        await opened.draw(film.shots[1]!, 1, { width: 64, height: 36 })
+        await opened.draw({ ...film.shots[0], ground: violet }, 2, { width: 128, height: 72 })
+      }
+    }
+    const blob = await opened.export({
+      onProgress(share) {
+        if (busy && share > 0) asks ??= ask()
+      },
+    })
+    files.push(new Uint8Array(await blob.arrayBuffer()))
+    await asks
+    await opened.close()
+  }
+  const [calm, busy] = files
+  return { sizes: files.map(({ length }) => length), apart: calm!.filter((byte, at) => byte !== busy![at]).length }
+}
+
+async function frozen(film: Film) {
+  const { opened } = await open(film)
+  const { actors, camera } = film.shots[0]
+  const { from } = camera
+  const circling = { ...actors[0], move: { how: "orbit" as const, amount: 1, every: 1 } }
+  const stands: Film["shots"][0] = {
+    ...film.shots[0],
+    actors: [circling],
+    beats: 4,
+    camera: { from, to: from, ease: "even" as const },
+  }
+  const middleAt = async (shot: Film["shots"][0], frame: number) => {
+    const picture = await opened.draw(shot, frame, { width: 64, height: 36 }, 2)
+    const read = new OffscreenCanvas(64, 36).getContext("2d")!
+    read.drawImage(picture!, 0, 0)
+    return [...read.getImageData(20, 8, 24, 20).data]
+  }
+  const apart = async (shot: Film["shots"][0]) => {
+    const [early, late] = [await middleAt(shot, 6), await middleAt(shot, 30)]
+    return early.reduce((sum, value, at) => sum + Math.abs(value - late[at]!), 0) / early.length
+  }
+  const found = { still: await apart({ ...stands, freeze: 0.25 }), moving: await apart(stands) }
+  await opened.close()
+  return found
+}
+
+export const filmTries = { flow, trouble, interrupted, frozen }
 Object.assign(window, { filmTries })

@@ -1,7 +1,44 @@
 type Form = "solid" | "cuts" | "photo"
-type Pattern = "one" | "ring" | "rows" | "sun" | "wall" | "tunnel" | "word" | "swarm" | "rain"
-type Move = "still" | "float" | "spin" | "flip" | "wave" | "double" | "burst" | "gather" | "drop" | "out" | "back"
-export type Ease = "glide" | "push" | "whip" | "even"
+type Pattern =
+  | "one"
+  | "ring"
+  | "rows"
+  | "sun"
+  | "wall"
+  | "tunnel"
+  | "word"
+  | "swarm"
+  | "rain"
+  | "spiral"
+  | "stack"
+  | "sphere"
+  | "line"
+  | "table"
+  | "avalanche"
+export type Move =
+  | "still"
+  | "float"
+  | "spin"
+  | "flip"
+  | "wave"
+  | "double"
+  | "burst"
+  | "gather"
+  | "drop"
+  | "out"
+  | "back"
+  | "wake"
+  | "roll"
+  | "melt"
+  | "chase"
+  | "shake"
+  | "open"
+  | "assemble"
+  | "beat"
+  | "orbit"
+  | "hop"
+  | "turn"
+export type Ease = "glide" | "push" | "whip" | "even" | "snap" | "spring"
 export type Place = "none" | "behind" | "front" | "floor"
 
 export type CameraFrame = {
@@ -42,6 +79,7 @@ export type Shot = {
   readonly ground: string
   readonly floor: boolean
   readonly word: { readonly text: string; readonly place: Place; readonly size: number; readonly ink: string }
+  readonly freeze?: number
   readonly light: { readonly az: number; readonly el: number; readonly hard: number }
 }
 

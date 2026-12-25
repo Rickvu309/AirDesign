@@ -112,7 +112,13 @@ export function openSet(castIn: (material: Material) => Cast | undefined) {
   function act(shot: Shot, actor: Actor, slot: number, beat: number, ratio: number) {
     const cast = castOf(actor.cast)
     if (cast === undefined) return
-    const pose = poseOf(shot, actor, beat, { ratio, foot: cast.foot, tall: cast.tall, fit: cast.fit })
+    const pose = poseOf(shot, actor, beat, {
+      ratio,
+      foot: cast.foot,
+      tall: cast.tall,
+      high: cast.top - cast.foot,
+      fit: cast.fit,
+    })
     if (pose.count === 0) return
     const sliced = actor.form === "cuts" && pose.most <= mostSliced
     const parts = sliced ? pose.most * slabs : pose.most
@@ -123,7 +129,15 @@ export function openSet(castIn: (material: Material) => Cast | undefined) {
       wide = Math.max(wide, Math.hypot(here.at.x - actor.x, here.at.y - actor.y, here.at.z * 0.8) + 1.3 * actor.size)
       if (flesh !== null) slice(actor, cast, pose, skin, flesh)
       else {
-        place.compose(here.at, here.turn, scale.set(here.size, here.size, here.size * pose.swell))
+        place.compose(
+          here.at,
+          here.turn,
+          scale.set(
+            here.size / Math.sqrt(here.tall),
+            here.size * here.tall,
+            (here.size * pose.swell) / Math.sqrt(here.tall),
+          ),
+        )
         skin.put(place, -everywhere, everywhere, dress(actor, cast, index))
       }
     }
@@ -167,7 +181,16 @@ export function openSet(castIn: (material: Material) => Cast | undefined) {
     ground.material.opacity = mix(0.5, 0.72, light.hard)
     const az = ((from.az + to.az) / 2) * radians
     const { how } = lead.clone
-    const off = how === "one" ? 1.17 * lead.size : how === "word" ? 0.5 : how === "swarm" ? 7 : 0.62
+    const off =
+      how === "one"
+        ? 1.17 * lead.size
+        : how === "word"
+          ? 0.5
+          : how === "swarm"
+            ? 7
+            : how === "sphere" || how === "spiral"
+              ? 3.4
+              : 0.62
     ground.rotation.set(up ? 0 : -Math.PI / 2, up ? az : 0, 0)
     ground.position.set(up ? -Math.sin(az) * off : 0, 0, up ? -Math.cos(az) * off : 0)
   }
@@ -184,6 +207,7 @@ export function openSet(castIn: (material: Material) => Cast | undefined) {
     const cast = castOf(lead.cast)
     const high = cast === undefined ? 1.05 : (cast.top - cast.foot) * cast.fit * lead.size
     const beatOf = (frame: number) => clamp(beatsIn(film, frame), 0, shot.beats)
+    const heldOf = (frame: number) => Math.min(beatOf(frame), shot.freeze ?? shot.beats)
     const looking = new Vector3()
     let far = 5
     hangGround(shot, standsUp(shot))
@@ -192,7 +216,7 @@ export function openSet(castIn: (material: Material) => Cast | undefined) {
       ground: shot.ground,
       pose(frame, moment) {
         if (moment.when !== "between") sign.write(shot, beatOf(frame))
-        pose(shot, beatOf(frame), ratio, moment)
+        pose(shot, heldOf(frame), ratio, moment)
       },
       eye: (frame) => eyeOf(shot, beatOf(frame), ratio, high),
       seen(camera, eye) {

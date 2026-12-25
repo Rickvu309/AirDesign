@@ -13,6 +13,7 @@ export type Eye = {
   readonly step: number
 }
 
+const swings: ReadonlySet<keyof CameraFrame> = new Set(["az", "x", "y", "roll"])
 const crowded = new Set(["wall", "tunnel", "rain"])
 
 function stepBack({ actors: [lead] }: Shot, ratio: number): number {
@@ -30,10 +31,11 @@ function viewDegrees(mm: number, ratio: number): number {
 export function eyeOf(shot: Shot, beat: number, ratio: number, high: number): Eye {
   const { from, to, ease } = shot.camera
   const t = eased(ease, clamp(beat / shot.beats))
-  const value = (key: keyof CameraFrame) => mix(from[key], to[key], t)
+  const value = (key: keyof CameraFrame) => mix(from[key], to[key], swings.has(key) ? t : Math.min(1, t))
   const [lead] = shot.actors
   const land = landingOf({ move: lead.move, beats: Math.max(0.25, shot.beats - lead.at) })
-  const past = land === null ? -1 : beat - lead.at - land
+  const lands = land === null || lead.at + land > (shot.freeze ?? shot.beats) ? Infinity : lead.at + land
+  const past = beat - lands
   const jolt = past >= 0 ? Math.exp(-past * 5.5) * 0.01 * value("far") : 0
   const step = stepBack(shot, ratio)
   const alone = shot.floor && lead.clone.how === "one" && !standsUp(shot)

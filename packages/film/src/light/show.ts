@@ -77,6 +77,8 @@ function targetsOf(width: number, height: number) {
   return { width, height, one, sum, depth }
 }
 type Targets = ReturnType<typeof targetsOf>
+type Use = "film" | "live" | "still"
+type Begun = { readonly stage: Stage; readonly frame: number; readonly targets: Targets; done: number }
 
 export function openShow(canvas: OffscreenCanvas) {
   const renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" })
@@ -122,16 +124,18 @@ export function openShow(canvas: OffscreenCanvas) {
   const top = new Vector3()
   const upright = new Vector3(0, 1, 0)
   const held = new Map<string, Targets>()
-  let on: { stage: Stage; frame: number; targets: Targets; done: number } | null = null
+  let on: Begun | null = null
+  const resting = new Set<Targets>()
   let glided = false
 
-  function targetsFor(width: number, height: number): Targets {
-    const key = `${width}x${height}`
+  function targetsFor(use: Use, width: number, height: number): Targets {
+    const key = `${use} ${width}x${height}`
     const found = held.get(key) ?? targetsOf(width, height)
     held.delete(key)
     held.set(key, found)
     for (const [old, targets] of held) {
       if (held.size <= heldSizes) break
+      if (resting.has(targets)) continue
       for (const target of [targets.one, targets.sum, targets.depth]) target.dispose()
       held.delete(old)
     }
@@ -207,20 +211,36 @@ export function openShow(canvas: OffscreenCanvas) {
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
   }
 
-  function start(stage: Stage, frame: number, width: number, height: number) {
-    const { scene } = stage
+  function dress({ scene, ground }: Stage, height: number) {
     if (scene.environment !== room) {
       scene.environment = room
       scene.add(...lights, ...lights.map(({ target }) => target), lamp, lamp.target)
     }
-    scene.background = new Color(stage.ground)
+    scene.background = new Color(ground)
     sizeShadows(height)
-    const targets = targetsFor(width, height)
+    glided = false
+  }
+
+  function start(use: Use, stage: Stage, frame: number, { width, height }: Size) {
+    dress(stage, height)
+    const targets = targetsFor(use, width, height)
     renderer.setRenderTarget(targets.sum)
     renderer.setClearColor(0, 0)
     renderer.clear()
     on = { stage, frame, targets, done: 0 }
-    glided = false
+  }
+
+  async function aside(work: () => Promise<Stage>) {
+    const begun = on
+    if (begun !== null) resting.add(begun.targets)
+    try {
+      const stage = await work()
+      if (begun === null) return
+      dress(stage, begun.targets.height)
+      on = { ...begun, stage }
+    } finally {
+      if (begun !== null) resting.delete(begun.targets)
+    }
   }
 
   function more(count: number) {
@@ -282,7 +302,7 @@ export function openShow(canvas: OffscreenCanvas) {
     return camera
   }
 
-  return { renderer, still, draw, start, more, end, passesDone: () => on?.done ?? 0 }
+  return { renderer, still, draw, start, aside, more, end, passesDone: () => on?.done ?? 0 }
 }
 
 export type Show = ReturnType<typeof openShow>
