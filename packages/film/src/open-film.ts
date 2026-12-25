@@ -1,6 +1,6 @@
-import { type Film, lengthOf, type Shot } from "./film.js"
+import { checkFilm, type Film, lengthOf, type Shot } from "./film.js"
 import { join } from "./keep/join.js"
-import { type Piece, pieceAt, piecesOf, type Quality } from "./keep/pieces.js"
+import { nameOf, type Piece, pieceAt, piecesOf, type Quality } from "./keep/pieces.js"
 import { keptKeys } from "./keep/store.js"
 import type { Size } from "./light/show.js"
 import { type Later, later } from "./later.js"
@@ -63,15 +63,21 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   const pen = canvas.getContext("2d", { alpha: false })
   if (pen === null) throw new Error("no canvas")
   let { film } = source
-  let quality: Quality = await qualityFor(film, short, most)
+  checkFilm(film)
+  const letters = face === null ? "" : await nameOf(face)
+  const madeAt = async (of: Film, at: number) => qualityFor(of, at, most, letters)
+  let quality: Quality = await madeAt(film, short)
+  let newest = film
   let pieces: readonly Piece[] = []
   const done = await keptKeys()
   const clock = clockOf()
   let edit = 0
   let asked = 0
+  let asks = 0
   let shownAt = -1
   let last = lengthOf(film)
-  let closed = false
+  let over: string | null = null
+  let exporting: readonly Piece[] | null = null
   let mode: "live" | "kept" = "live"
   let drawing = false
   let settling: ReturnType<typeof setTimeout> | undefined
@@ -83,15 +89,33 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   const stills = new Map<number, (image: ImageBitmap | null) => void>()
   const looks = new Map<number, (seen: Seen) => void>()
 
-  const drawer = drawerOf({ media, face }, heardDrawer, () => {
+  function settleAsks() {
     for (const settle of stills.values()) settle(null)
     for (const settle of looks.values()) settle({ boxes: [], hit: null })
     stills.clear()
     looks.clear()
     drawing = false
-    drawRest()
-    show(true)
-  })
+  }
+
+  function finish(reason: string) {
+    over ??= reason
+    settleAsks()
+    waiting?.whole.reject(new Error(reason))
+  }
+
+  const drawer = drawerOf(
+    { media, face },
+    heardDrawer,
+    () => {
+      settleAsks()
+      drawRest()
+      show(true)
+    },
+    (reason) => {
+      finish(reason)
+      on({ kind: "failed", reason })
+    },
+  )
   const player = new Worker(new URL("./work/play.worker.js", import.meta.url), { type: "module" })
   const askPlayer = (message: ToPlayer) => {
     player.postMessage(message)
@@ -131,7 +155,8 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
         break
       case "failed":
         drawing = false
-        if (message.key !== null) waiting?.whole.reject(new Error(message.reason))
+        if (message.key !== null && waiting?.left.has(message.key) === true)
+          waiting.whole.reject(new Error(message.reason))
         on({ kind: "failed", reason: message.reason })
         return
     }
@@ -155,6 +180,10 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     }
   })
 
+  player.addEventListener("error", ({ message }) => {
+    on({ kind: "failed", reason: message })
+  })
+
   function shareOf(all: readonly Piece[]): number {
     const whole = all.reduce((sum, { drawn }) => sum + drawn, 0)
     return all.reduce((sum, { key, drawn }) => sum + drawn * (done.has(key) ? 1 : (partly.get(key) ?? 0)), 0) / whole
@@ -174,7 +203,13 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     const far = ({ at, frames }: Piece) => (at + frames > now ? at - now : last + at)
     const { film: from, pieces: all, quality: wanted } = extra ?? { film, pieces, quality }
     const left = all.filter(({ key }) => !done.has(key)).sort((a, b) => far(a) - far(b))
-    drawer.ask({ kind: "pieces", scene: sceneOf(from), pieces: left, quality: wanted })
+    drawer.ask({
+      kind: "pieces",
+      scene: sceneOf(from),
+      pieces: left.filter(({ key }, at) => left.findIndex((each) => each.key === key) === at),
+      quality: wanted,
+      spare: [...pieces, ...(exporting ?? [])].map(({ key }) => key),
+    })
   }
 
   function show(again = false) {
@@ -208,14 +243,15 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   }
 
   function stop() {
-    if (!clock.playing()) return
+    const was = clock.playing()
     clock.stop()
+    if (!was) return
     on({ kind: "stopped", frame: Math.floor(frameNow()) })
     show(true)
   }
 
   function tick() {
-    if (closed || !clock.playing()) return
+    if (!clock.playing()) return
     show()
     if (clock.at() >= ends) stop()
     else requestAnimationFrame(tick)
@@ -231,7 +267,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
       mixing = mine
       mine.then(
         (mixed) => {
-          if (mixing === mine && !closed) clock.use(mixed)
+          if (mixing === mine && over === null) clock.use(mixed)
         },
         (error: unknown) => {
           on({ kind: "failed", reason: String(error) })
@@ -242,9 +278,10 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
 
   async function set(next: Film) {
     const mine = ++edit
-    const wanted = next.shape === film.shape && next.fps === film.fps ? quality : await qualityFor(next, short, most)
+    checkFilm(next)
+    const wanted = next.shape === film.shape && next.fps === film.fps ? quality : await madeAt(next, short)
     const cut = await piecesOf(next, wanted)
-    if (mine !== edit || closed) return
+    if (mine !== edit || over !== null) return
     const at = frameNow() / next.fps
     film = next
     quality = wanted
@@ -262,8 +299,8 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   async function look(x: number, y: number): Promise<Seen> {
     const frame = Math.floor(frameNow())
     const piece = pieceAt(pieces, frame)
-    if (piece === undefined) return { boxes: [], hit: null }
-    const id = ++asked
+    if (piece === undefined || over !== null) return { boxes: [], hit: null }
+    const id = ++asks
     const { promise, resolve } = later<Seen>()
     looks.set(id, resolve)
     drawer.ask({
@@ -273,49 +310,76 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     return promise
   }
 
-  async function exported({ short: wish = short, signal, onProgress = () => undefined }: ExportWish = {}) {
-    await setting
-    signal?.throwIfAborted()
-    if (extra !== null) throw new Error("the film is being exported already")
-    const now = film
-    const wanted = wish === short ? quality : await qualityFor(now, wish, most)
-    const all = await piecesOf(now, wanted)
-    const whole = later<undefined>()
+  async function drawnFor(now: Film, all: readonly Piece[], wanted: Quality, wish: ExportWish) {
+    const { signal, onProgress = () => undefined } = wish
     const held = await keptKeys()
     for (const { key } of all) if (!held.has(key)) done.delete(key)
     const left = new Set(all.filter(({ key }) => !done.has(key)).map(({ key }) => key))
     const tell = () => {
       onProgress(shareOf(all))
     }
+    signal?.throwIfAborted()
+    tell()
+    if (left.size === 0) return
+    if (over !== null) throw new Error(over)
+    const whole = later<undefined>()
     const halt = () => {
       whole.reject(signal?.reason)
     }
     signal?.addEventListener("abort", halt)
+    waiting = { left, whole, tell }
+    extra = { film: now, pieces: all, quality: wanted }
     try {
-      tell()
-      if (left.size > 0) {
-        waiting = { left, whole, tell }
-        extra = { film: now, pieces: all, quality: wanted }
-        drawRest()
-        await whole.promise
-      }
-      const mixed = sound === undefined ? null : await sound(now, clock.context)
-      return await join(all, now.fps, mixed, signal)
+      drawRest()
+      await whole.promise
     } finally {
       signal?.removeEventListener("abort", halt)
       waiting = null
       extra = null
-      if (left.size > 0 && !closed) drawRest()
+      if (over === null) drawRest()
     }
   }
 
-  let setting = set(film)
-  await setting
+  async function exported(wish: ExportWish = {}) {
+    if (over !== null) throw new Error(over)
+    if (exporting !== null) throw new Error("the film is being exported already")
+    exporting = []
+    const now = newest
+    try {
+      checkFilm(now)
+      const wanted = await madeAt(now, wish.short ?? short)
+      const all = await piecesOf(now, wanted)
+      exporting = all
+      await drawnFor(now, all, wanted, wish)
+      const mixed = sound === undefined ? null : await sound(now, clock.context)
+      return await join(all, now.fps, mixed, wish.signal)
+    } finally {
+      exporting = null
+    }
+  }
+
+  async function close() {
+    finish("the film is closed")
+    clearTimeout(settling)
+    clearTimeout(hushed)
+    drawer.close()
+    player.terminate()
+    await clock.close()
+  }
+
+  try {
+    await set(film)
+  } catch (error) {
+    await close()
+    throw error
+  }
   remix(0)
 
   return {
     set(next) {
-      setting = set(next).catch((error: unknown) => {
+      if (over !== null) return
+      newest = next
+      set(next).catch((error: unknown) => {
         on({ kind: "failed", reason: String(error) })
       })
       remix(quietly)
@@ -323,8 +387,8 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     async play(from = frameNow() >= last - 1 ? 0 : frameNow(), to = last) {
       ends = to / film.fps
       const already = clock.playing()
-      await clock.start(from / film.fps, ends)
-      if (!already) requestAnimationFrame(tick)
+      const started = await clock.start(from / film.fps, ends)
+      if (started && !already) requestAnimationFrame(tick)
     },
     pause: stop,
     seek(frame) {
@@ -337,22 +401,16 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     frame: frameNow,
     playing: clock.playing,
     async draw(shot, frame, size, passes = 4) {
-      const id = ++asked
+      if (over !== null) return null
+      const id = ++asks
       const { promise, resolve } = later<ImageBitmap | null>()
       stills.set(id, resolve)
-      drawer.ask({ kind: "still", ask: { scene: sceneOf(film), id, shot, frame, size, passes } })
+      drawer.ask({ kind: "still", ask: { scene: sceneOf(newest), id, shot, frame, size, passes } })
       return promise
     },
     boxes: async () => (await look(-1, -1)).boxes,
     pick: async (x, y) => (await look(x, y)).hit,
     export: exported,
-    async close() {
-      closed = true
-      clearTimeout(settling)
-      clearTimeout(hushed)
-      drawer.close()
-      player.terminate()
-      await clock.close()
-    },
+    close,
   }
 }

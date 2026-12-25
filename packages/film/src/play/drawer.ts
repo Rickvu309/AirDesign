@@ -12,6 +12,7 @@ export function drawerOf(
   { media, face }: { readonly media: Media; readonly face: ArrayBuffer | null },
   hear: (message: Exclude<FromDrawer, { kind: "media" | "lost" }>) => void,
   again: () => void,
+  over: (reason: string) => void,
 ): Drawer {
   let restarts = 0
   let worker = start()
@@ -34,7 +35,7 @@ export function drawerOf(
           void send(data.id, made).catch(() => undefined)
           return
         case "lost":
-          restart()
+          restart("the graphics card stopped")
           return
         case "ready":
           restarts = 0
@@ -45,16 +46,16 @@ export function drawerOf(
       }
     })
     made.addEventListener("error", ({ message }) => {
-      if (made === worker) hear({ kind: "failed", key: null, reason: message })
+      if (made === worker) restart(message)
     })
     made.postMessage({ kind: "open", face } satisfies ToDrawer)
     return made
   }
 
-  function restart() {
+  function restart(reason: string) {
     worker.terminate()
     if (++restarts > mostRestarts) {
-      hear({ kind: "failed", key: null, reason: "the graphics card stopped" })
+      over(reason)
       return
     }
     worker = start()

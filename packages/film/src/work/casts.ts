@@ -5,9 +5,9 @@ import type { Cast } from "../stage/set.js"
 
 const mostCasts = 16
 
-type Making = { readonly coming: Promise<void>; cast?: Cast }
+type Making = { readonly coming: Promise<string | null>; cast?: Cast }
 
-export function castsOf(media: Media, failed: (reason: string) => void) {
+export function castsOf(media: Media) {
   const made = new Map<string, Making>()
   const keys = new WeakMap<Material, string>()
 
@@ -17,15 +17,16 @@ export function castsOf(media: Media, failed: (reason: string) => void) {
     return key
   }
 
-  async function make(key: string, material: Material) {
+  async function make(key: string, material: Material): Promise<string | null> {
     try {
       const solid = await solidOf(material, media)
       const entry = made.get(key)
       if (entry === undefined) solid.free()
       else entry.cast = { ...solid, wear: material.colors.map((colour) => new Color(colour)) }
+      return null
     } catch (error) {
       made.delete(key)
-      failed(`${material.id}: ${String(error)}`)
+      return `${material.id}: ${String(error)}`
     }
   }
 
@@ -41,7 +42,7 @@ export function castsOf(media: Media, failed: (reason: string) => void) {
 
   return {
     of: (material: Material): Cast | undefined => made.get(keyOf(material))?.cast,
-    async ready(materials: readonly Material[]) {
+    async missing(materials: readonly Material[]): Promise<readonly string[]> {
       const used = new Set(materials.map(keyOf))
       const coming = materials.map((material) => {
         const key = keyOf(material)
@@ -51,7 +52,7 @@ export function castsOf(media: Media, failed: (reason: string) => void) {
         return making.coming
       })
       dropOldest(used)
-      await Promise.all(coming)
+      return (await Promise.all(coming)).filter((reason) => reason !== null)
     },
   }
 }

@@ -88,6 +88,19 @@ export const lengthOf = (film: Film): number =>
     ),
   )
 
+const mostClones = 20_000
+const mostMinutes = 60
+
+export function checkFilm(film: Film) {
+  const frames = lengthOf(film)
+  if (!(frames >= 1 && frames <= mostMinutes * 60 * film.fps)) throw new Error("this film is empty or over an hour")
+  for (const { id, beats, actors } of film.shots) {
+    if (!(beats > 0)) throw new Error(`shot ${id} has no length`)
+    for (const { clone } of actors)
+      if (!(clone.n >= 1 && clone.n <= mostClones)) throw new Error(`shot ${id} asks for ${String(clone.n)} clones`)
+  }
+}
+
 const ratios = { "16:9": [16, 9], "1:1": [1, 1], "9:16": [9, 16] } as const
 
 export function sizeOf(shape: Film["shape"], short: number): readonly [number, number] {

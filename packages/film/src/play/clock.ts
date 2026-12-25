@@ -14,6 +14,7 @@ export function clockOf(time: Pick<Performance, "now"> = performance) {
   let began = 0
   let until = Infinity
   let on = false
+  let turn = 0
 
   const now = () =>
     heard ? context.currentTime - Math.min(mostLatency, context.outputLatency || 0) : time.now() / 1000
@@ -47,7 +48,7 @@ export function clockOf(time: Pick<Performance, "now"> = performance) {
     if (context.state === "running") return
     const waited = later<undefined>()
     setTimeout(waited.resolve, wakes)
-    await Promise.race([context.resume(), waited.promise])
+    await Promise.race([context.resume().catch(() => undefined), waited.promise])
   }
 
   return {
@@ -58,14 +59,18 @@ export function clockOf(time: Pick<Performance, "now"> = performance) {
       sound = next
       if (on) begin(at())
     },
-    async start(seconds: number, end: number) {
+    async start(seconds: number, end: number): Promise<boolean> {
+      const mine = ++turn
       await wake()
+      if (mine !== turn) return false
       heard = context.state === "running"
       until = end
       on = true
       begin(seconds)
+      return true
     },
     stop() {
+      turn++
       from = at()
       on = false
       quiet()
@@ -86,6 +91,8 @@ export function clockOf(time: Pick<Performance, "now"> = performance) {
       source.start(start, seconds, 0.12)
     },
     async close() {
+      turn++
+      on = false
       quiet()
       await context.close()
     },

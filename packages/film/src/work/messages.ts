@@ -35,7 +35,13 @@ export type LookAsk = {
 
 export type ToDrawer =
   | { readonly kind: "open"; readonly face: ArrayBuffer | null }
-  | { readonly kind: "pieces"; readonly scene: Scene; readonly pieces: readonly Piece[]; readonly quality: Quality }
+  | {
+      readonly kind: "pieces"
+      readonly scene: Scene
+      readonly pieces: readonly Piece[]
+      readonly quality: Quality
+      readonly spare: readonly string[]
+    }
   | { readonly kind: "live"; readonly ask: LiveAsk }
   | { readonly kind: "still"; readonly ask: StillAsk }
   | { readonly kind: "look"; readonly ask: LookAsk }

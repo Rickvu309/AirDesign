@@ -3,7 +3,7 @@ import type { Film } from "../film.js"
 import { sampleFilm, sampleShot } from "../testing/sample-film.js"
 import { piecesOf } from "./pieces.js"
 
-const quality = { width: 1920, height: 1080, passes: 64, codec: "avc1.640033", bitsPerPixel: 0.35 }
+const quality = { width: 1920, height: 1080, passes: 64, codec: "avc1.640033", bitsPerPixel: 0.35, letters: "" }
 const first = sampleShot({ id: "first", beats: 5 })
 const second = sampleShot({ id: "second", beats: 9, ground: "rgb(255, 107, 26)" })
 const film = sampleFilm({ shots: [first, second] })
@@ -41,6 +41,11 @@ describe("which pieces of a film must be drawn again", () => {
   it("keeps each size apart", async () => {
     const small = await keysOf(film, { ...quality, width: 1280, height: 720 })
     expect(small.get("first")).not.toEqual((await keysOf(film)).get("first"))
+  })
+
+  it("keeps films with other lettering apart", async () => {
+    const lettered = await keysOf(film, { ...quality, letters: "another-face" })
+    expect(lettered.get("first")).not.toEqual((await keysOf(film)).get("first"))
   })
 
   it("covers every frame once, in pieces of at most two seconds", async () => {

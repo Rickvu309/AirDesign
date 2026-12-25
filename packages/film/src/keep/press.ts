@@ -53,11 +53,11 @@ export function pressOf({ codec, width, height, bitsPerPixel }: Quality, fps: nu
       encoder.encode(frame, { keyFrame: index % fps === 0 })
       frame.close()
     },
-    async finish(key: string) {
+    async finish(key: string, spare: ReadonlySet<string>) {
       await encoder.flush()
       sound()
       encoder.close()
-      await keep(key, { ...shape, width, height, sizes, keys, times }, chunks)
+      await keep(key, { ...shape, width, height, sizes, keys, times }, chunks, spare)
     },
     drop() {
       if (encoder.state !== "closed") encoder.close()

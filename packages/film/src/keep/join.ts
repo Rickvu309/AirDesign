@@ -53,11 +53,22 @@ function shifted(sound: AudioBuffer, late: number): AudioBuffer {
   return early
 }
 
-let choosing: Promise<{ readonly codec: AudioCodec; readonly late: number }> | null = null
+type Voice = { readonly codec: AudioCodec; readonly late: number }
+let choosing: Promise<Voice> | null = null
 
-async function chosen() {
+async function chosen(): Promise<Voice> {
   const native = await canEncodeAudio("aac", { numberOfChannels: 2, sampleRate: rate, bitrate: soundBits })
-  return native ? ({ codec: "aac", late: await lateness("aac") } as const) : ({ codec: "opus", late: 0 } as const)
+  return native ? { codec: "aac", late: await lateness("aac") } : { codec: "opus", late: 0 }
+}
+
+async function voiceOf(): Promise<Voice> {
+  choosing ??= chosen()
+  try {
+    return await choosing
+  } catch (error) {
+    choosing = null
+    throw error
+  }
 }
 
 export async function join(
@@ -69,7 +80,7 @@ export async function join(
   const target = new BufferTarget()
   const output = new Output({ format: new Mp4OutputFormat({ fastStart: "in-memory" }), target })
   let video: EncodedVideoPacketSource | null = null
-  const voice = sound === null ? null : await (choosing ??= chosen())
+  const voice = sound === null ? null : await voiceOf()
   const track = voice === null ? null : new AudioBufferSource({ codec: voice.codec, bitrate: soundBits })
   let sequence = 0
   for (const piece of pieces) {

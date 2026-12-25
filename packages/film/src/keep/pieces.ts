@@ -9,6 +9,7 @@ export type Quality = {
   readonly passes: number
   readonly codec: string
   readonly bitsPerPixel: number
+  readonly letters: string
 }
 export type Piece = {
   readonly key: string
@@ -22,16 +23,17 @@ export type Piece = {
 const hex = (bytes: ArrayBuffer) =>
   [...new Uint8Array(bytes).slice(0, 16)].map((byte) => byte.toString(16).padStart(2, "0")).join("")
 
-const keyOf = async (parts: unknown): Promise<string> =>
-  hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(parts))))
+export const nameOf = async (bytes: BufferSource): Promise<string> => hex(await crypto.subtle.digest("SHA-256", bytes))
+
+const keyOf = async (parts: unknown): Promise<string> => nameOf(new TextEncoder().encode(JSON.stringify(parts)))
 
 const looksOf = ({ cut, depth, face, thick, core, colors }: Material) => [cut, depth, face, thick, core, colors]
 
 export async function piecesOf(film: Film, quality: Quality): Promise<Piece[]> {
   const { bpm, fps, material } = film
   const step = pieceSeconds * fps
-  const { width, height, passes, codec, bitsPerPixel } = quality
-  const same = [engineVersion, bpm, fps, width, height, passes, codec, bitsPerPixel]
+  const { width, height, passes, codec, bitsPerPixel, letters } = quality
+  const same = [engineVersion, bpm, fps, width, height, passes, codec, bitsPerPixel, letters]
   const all = cutsOf(film).map(async ({ shot, at, frames, drawn }) => {
     const { id: _, ...drawing } = shot
     const used = shot.actors.map(({ cast }) => material.find(({ id }) => id === cast)).map((is) => is && looksOf(is))

@@ -23,6 +23,7 @@ const folder = "airdesign-films"
 const shelf = "pieces"
 const mostBytes = 6 * 2 ** 30
 const shareOfDisk = 0.4
+const mostShelved = 300
 
 const directory = async () => (await navigator.storage.getDirectory()).getDirectoryHandle(folder, { create: true })
 
@@ -90,7 +91,7 @@ async function writeFile(key: string, mark: Bytes, rest: readonly Bytes[]) {
   }
 }
 
-async function makeRoom(): Promise<void> {
+async function makeRoom(spare: ReadonlySet<string>): Promise<void> {
   const { quota = mostBytes } = await navigator.storage.estimate()
   const files: { name: string; size: number; used: number }[] = []
   const held = await directory()
@@ -102,23 +103,37 @@ async function makeRoom(): Promise<void> {
   let total = files.reduce((sum, { size }) => sum + size, 0)
   for (const { name, size } of files.sort((a, b) => a.used - b.used)) {
     if (total <= Math.min(mostBytes, quota * shareOfDisk)) return
+    if (spare.has(name)) continue
     await held.removeEntry(name)
     total -= size
   }
 }
 
-export async function keep(key: string, head: Head, chunks: readonly Bytes[]): Promise<void> {
+async function clearShelf(spare: ReadonlySet<string>): Promise<void> {
+  const keys = await asked("readonly", (store) => store.getAllKeys())
+  const old = keys.filter((key) => !spare.has(String(key))).slice(0, Math.max(0, keys.length - mostShelved))
+  for (const key of old) await asked("readwrite", (store) => store.delete(key))
+}
+
+export async function keep(
+  key: string,
+  head: Head,
+  chunks: readonly Bytes[],
+  spare: ReadonlySet<string>,
+): Promise<void> {
   const words = new TextEncoder().encode(JSON.stringify(head))
   const mark = lengthMark(words.length)
   const rest = [words, ...chunks]
   try {
     await writeFile(key, mark, rest)
-    await makeRoom()
   } catch (error) {
     if (error instanceof DOMException && error.name === "QuotaExceededError") throw error
     const whole = new Uint8Array(await new Blob([mark, ...rest]).arrayBuffer())
     await asked("readwrite", (store) => store.put(whole, key))
+    await clearShelf(spare)
+    return
   }
+  await makeRoom(spare).catch(() => undefined)
 }
 
 async function fromFile(key: string): Promise<Kept | null> {

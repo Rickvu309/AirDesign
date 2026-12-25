@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { cutsOf, type Film, lengthOf, sizeOf } from "./film.js"
-import { sampleFilm, sampleShot } from "./testing/sample-film.js"
+import { checkFilm, cutsOf, type Film, lengthOf, sizeOf } from "./film.js"
+import { sampleActor, sampleFilm, sampleShot } from "./testing/sample-film.js"
 
 const film = (beats: readonly number[], tempo: Partial<Film> = {}): Film => {
   const [first, ...rest] = beats.map((length, at) => sampleShot({ id: `shot-${String(at)}`, beats: length }))
@@ -39,5 +39,30 @@ describe("the size of the picture", () => {
     { shape: "16:9" as const, short: 2160, size: [3840, 2160] },
   ])("is $size for $shape at $short", ({ shape, short, size }) => {
     expect(sizeOf(shape, short)).toEqual(size)
+  })
+})
+
+describe("a film that would freeze the tab", () => {
+  const cloned = (n: number) => {
+    const actor = sampleActor()
+    return sampleFilm({ shots: [sampleShot({ actors: [{ ...actor, clone: { ...actor.clone, n } }] })] })
+  }
+
+  it("is refused for its length or its clones", () => {
+    expect(() => {
+      checkFilm(film([400_000]))
+    }).toThrow("over an hour")
+    expect(() => {
+      checkFilm(film([4, -1]))
+    }).toThrow("no length")
+    expect(() => {
+      checkFilm(cloned(20_001))
+    }).toThrow("clones")
+  })
+
+  it("is let through at the most the saved format allows", () => {
+    expect(() => {
+      checkFilm(cloned(20_000))
+    }).not.toThrow()
   })
 })

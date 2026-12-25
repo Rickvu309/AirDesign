@@ -35,9 +35,7 @@ async function media(id: string): Promise<Blob> {
   return waiting.promise
 }
 
-const casts = castsOf(media, (reason) => {
-  say({ kind: "failed", key: null, reason })
-})
+const casts = castsOf(media)
 const set = openSet((material) => casts.of(material))
 const opened = later<undefined>()
 
@@ -46,6 +44,7 @@ const stills: StillAsk[] = []
 const looks: LookAsk[] = []
 let jobs: Piece[] = []
 let wanted = new Set<string>()
+let spare: ReadonlySet<string> = new Set()
 type Work = { readonly scene: Scene; readonly quality: Quality }
 let film: { quality: Quality; yuv: ReturnType<typeof yuvOf>; check: ReturnType<typeof cleanCheck> } | null = null
 let working = false
@@ -54,9 +53,11 @@ const pace = new Map<number, number>()
 
 const hurried = () => live !== null || stills.length > 0 || looks.length > 0
 
-async function stageOf(scene: Scene, shot: Shot, size: Size) {
+async function stageOf(scene: Scene, shot: Shot, size: Size, whole = false) {
   await opened.promise
-  await casts.ready(scene.material.filter(({ id }) => shot.actors.some(({ cast }) => cast === id)))
+  const missing = await casts.missing(scene.material.filter(({ id }) => shot.actors.some(({ cast }) => cast === id)))
+  if (whole && missing.length > 0) throw new Error(missing.join(", "))
+  for (const reason of missing) say({ kind: "failed", key: null, reason })
   return set.stageFor(scene, shot, size)
 }
 
@@ -74,7 +75,7 @@ async function drawLive(
 ) {
   const scale = scaleFor(budget)
   const { width, height } = scaled(size, scale)
-  const stage = await stageOf(scene, shot, size)
+  let stage = await stageOf(scene, shot, size)
   const began = time.now()
   show.start(stage, frame, width, height)
   const passes = Math.min(8, Math.max(leastPasses, Math.floor(budget / (pace.get(scale) ?? budget))))
@@ -94,7 +95,11 @@ async function drawLive(
     while (show.passesDone() < enough) {
       show.more(leastPasses)
       await pause.untilDrawn()
-      if (hurried()) return
+      if (live !== null) return
+      if (!hurried()) continue
+      await errands()
+      stage = await stageOf(scene, shot, size)
+      show.start(stage, frame, size.width, size.height)
     }
     tell()
   }
@@ -118,22 +123,24 @@ async function find({ scene, id, shot, frame, x, y }: LookAsk) {
   say({ kind: "looked", id, seen: { boxes: set.boxes(shot, camera), hit: set.pick(camera, x, y) } })
 }
 
-async function hurry() {
-  while (hurried()) {
+async function errands() {
+  while (looks.length > 0 || stills.length > 0) {
     const look = looks.shift()
-    if (look !== undefined) {
-      await attempt(null, async () => find(look))
-      continue
-    }
-    const now = live
-    live = null
-    if (now !== null) {
-      await attempt(null, async () => drawLive(now))
-      continue
-    }
+    if (look !== undefined && !(await attempt(null, async () => find(look))))
+      say({ kind: "looked", id: look.id, seen: { boxes: [], hit: null } })
+    if (live !== null) return
     const still = stills.shift()
     if (still !== undefined && !(await attempt(null, async () => drawStill(still))))
       say({ kind: "still", id: still.id, image: null })
+  }
+}
+
+async function hurry() {
+  while (hurried()) {
+    const now = live
+    live = null
+    if (now !== null) await attempt(null, async () => drawLive(now))
+    await errands()
   }
 }
 
@@ -165,7 +172,7 @@ async function drawFrame(
   made: NonNullable<typeof film>,
 ): Promise<boolean> {
   const { quality, check, yuv } = made
-  let stage = await stageOf(scene, shot, quality)
+  let stage = await stageOf(scene, shot, quality, true)
   show.start(stage, frame, quality.width, quality.height)
   while (show.passesDone() < quality.passes) {
     show.more(Math.min(2, quality.passes - show.passesDone()))
@@ -173,7 +180,7 @@ async function drawFrame(
     if (!wanted.has(key)) return false
     if (hurried()) {
       await hurry()
-      stage = await stageOf(scene, shot, quality)
+      stage = await stageOf(scene, shot, quality, true)
       show.start(stage, frame, quality.width, quality.height)
       continue
     }
@@ -199,7 +206,7 @@ async function drawPiece(piece: Piece, { scene, quality }: Work) {
       while (press.waiting() > queuedFrames) await pause.turn()
       say({ kind: "drawn", key: piece.key, done: (index + 1) / piece.drawn })
     }
-    await press.finish(piece.key)
+    await press.finish(piece.key, spare)
     say({ kind: "ready", key: piece.key })
   } finally {
     press.drop()
@@ -226,7 +233,9 @@ async function work() {
 
 async function open(face: ArrayBuffer | null) {
   if (face !== null)
-    (self as unknown as { readonly fonts: FontFaceSet }).fonts.add(await new FontFace(wordFace, face).load())
+    (self as unknown as { readonly fonts: FontFaceSet }).fonts.add(
+      await new FontFace(wordFace, face, { weight: "100 900" }).load(),
+    )
   opened.resolve(undefined)
 }
 
@@ -246,6 +255,7 @@ self.addEventListener("message", ({ data }: MessageEvent<ToDrawer>) => {
     case "pieces":
       wanted = new Set(data.pieces.map(({ key }) => key))
       jobs = data.pieces.filter(({ key }) => key !== running)
+      spare = new Set(data.spare)
       task = { scene: data.scene, quality: data.quality }
       break
     case "live":

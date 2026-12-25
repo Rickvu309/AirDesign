@@ -34,7 +34,9 @@ async function load({ key }: Playable): Promise<Kept | null> {
     if (loaded.size <= keptOpen) break
     loaded.delete(old)
   }
-  return found
+  const held = await found
+  if (held === null) loaded.delete(key)
+  return held
 }
 
 function reset() {
