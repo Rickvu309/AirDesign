@@ -9,8 +9,9 @@ import { shortDigest } from "./stored-mesh.js"
 import type { Flat } from "./camera.js"
 import { type Reach, extremes, inside, markOut } from "./studio-dimensions.js"
 import type { Measure } from "./studio-measure.js"
+import { type Unprinted, unprinted } from "./studio-unprinted.js"
 
-type Room = {
+export type Room = {
   w: number
   h: number
   pad: number
@@ -157,7 +158,8 @@ export function keptStudio(raw: Readonly<Record<string, unknown>>) {
   return kept && { key, pins: kept.labels, lit: (on: string) => kept.lit.includes(on), measures: kept.measures }
 }
 
-export function paintStudio(scene: Studio | NonNullable<ReturnType<typeof keptStudio>>, room: Room) {
+export function paintStudio(scene: Studio | NonNullable<ReturnType<typeof keptStudio>> | Unprinted, room: Room) {
+  if ("dimensions" in scene) return unprinted(scene, room)
   if ("missing" in scene) loaded(scene)
   const away = awayNow()
   const view =

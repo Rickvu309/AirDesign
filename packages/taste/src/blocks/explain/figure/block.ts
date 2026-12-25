@@ -30,6 +30,7 @@ import {
   readScene,
   seenAs,
   stepLabels,
+  unprintedStudio,
 } from "../../../families/figures/index.js"
 import { viseCamera, viseGroups, viseParts } from "./sample.js"
 import { dimensionLayers } from "./dimension-layers.js"
@@ -219,9 +220,11 @@ export const figure = defineBlock({
   advice: "Split a larger machine into two figures, one per assembly.",
   fitWidth: true,
   fitHeight: true,
-  build: ({ title, subtitle, ...scene }, kit, _form, width, height): LayoutFrame => {
+  prints: true,
+  build: ({ title, subtitle, ...scene }, kit, _form, width, height, unprinted): LayoutFrame => {
     const { studio, ...technical } = scene
-    const read = Object.keys(studio).length ? (keptStudio(scene) ?? readStudio(scene)) : readScene(technical)
+    const shown = unprinted === true ? unprintedStudio : (raw: typeof scene) => keptStudio(raw) ?? readStudio(raw)
+    const read = Object.keys(studio).length ? shown(scene) : readScene(technical)
     const gap = kit.number("{space.300}")
     const w = width ?? kit.number("{layout.region.body.w}")
     const { h: minH } = leastOf({ title, subtitle, pins: scene.pins }, kit, w < twoSided(kit) ? 1 : 2)

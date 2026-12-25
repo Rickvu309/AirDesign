@@ -113,7 +113,15 @@ export type BlockSpec<S extends Schema, F extends string> = {
   readonly leastWhenNarrow?: true
   readonly growsToMinimum?: true
   readonly fill?: (props: Values<S>, kit: Kit) => readonly Kit[]
-  readonly build: (props: Values<S>, kit: Kit, form: F, width?: number, height?: number) => LayoutFrame | PartNode
+  readonly prints?: true
+  readonly build: (
+    props: Values<S>,
+    kit: Kit,
+    form: F,
+    width?: number,
+    height?: number,
+    unprinted?: boolean,
+  ) => LayoutFrame | PartNode
   readonly advice?: string
   readonly fitNotes?: readonly string[]
   readonly bodyWidthAdvice?: { readonly field: keyof S & string; readonly note: string }
@@ -143,6 +151,7 @@ export interface BlockDefinition<S extends Schema, F extends string> extends Omi
     form?: string,
     width?: number,
     height?: number,
+    unprinted?: boolean,
   ): { readonly frame: TemplateNode; readonly props: Values<S>; readonly chosenForm: string | undefined }
 }
 
@@ -202,14 +211,14 @@ export function defineBlock<const S extends Schema, const F extends string = "de
         return minimumFor(form, props, kit)
       })
     },
-    build(raw: unknown, kit: Kit, form = forms[0]!, width?: number, height?: number) {
-      return withinBudget(definition.name, () => oneDrawing(() => built(raw, kit, form, width, height)))
+    build(raw: unknown, kit: Kit, form = forms[0]!, width?: number, height?: number, unprinted?: boolean) {
+      return withinBudget(definition.name, () => oneDrawing(() => built(raw, kit, form, width, height, unprinted)))
     },
   }
-  const built = (raw: unknown, kit: Kit, form: string, width?: number, height?: number) => {
+  const built = (raw: unknown, kit: Kit, form: string, width?: number, height?: number, unprinted?: boolean) => {
     layerMade()
     const props = read(raw)
-    const draw = (given: Values<S>) => definition.build(given, kit, form as F, width, height)
+    const draw = (given: Values<S>) => definition.build(given, kit, form as F, width, height, unprinted)
     const drawn = noted(noteKey(definition.name, props), () => named(raw, props, draw))
     if (drawn.type !== "frame") throw new Error(`${definition.name}: a block's root is a frame`)
     checkLayout(drawn)

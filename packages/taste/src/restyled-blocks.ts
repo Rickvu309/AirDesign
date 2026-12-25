@@ -77,6 +77,9 @@ type Restyle = {
 }
 
 type Definition = NonNullable<ReturnType<typeof definitionNamed>>
+type Rebuild =
+  | { readonly op: "rebuild"; readonly target: Node["id"]; readonly base: TreeNode; readonly next: TreeNode }
+  | undefined
 
 function redrawnOnPage(node: Node, origin: Props["origin"], { before, variables, deck }: Restyle) {
   const held = propOf(node, "box")
@@ -88,8 +91,16 @@ function redrawnOnPage(node: Node, origin: Props["origin"], { before, variables,
   return sameValue(base, next) ? undefined : { op: "rebuild" as const, target: node.id, base, next }
 }
 
-function restyledNode(node: Node, origin: Props["origin"], definition: Definition, at: Restyle) {
+function restyledNode(
+  node: Node,
+  origin: Props["origin"],
+  definition: Definition,
+  at: Restyle,
+  unprinted = false,
+): Rebuild {
   if (scalesWithPage(definition, at.deck.size)) return redrawnOnPage(node, origin, at)
+  const unchanged = () => restyledNode(node, origin, definition, at, true) === undefined
+  if (definition.prints === true && !unprinted && unchanged()) return undefined
   const { before, prior, variables, resized, monoChanged } = at
   const { theme, size, values } = at.deck
   const form = origin.form !== undefined && definition.forms.includes(origin.form) ? origin.form : definition.forms[0]!
@@ -110,6 +121,7 @@ function restyledNode(node: Node, origin: Props["origin"], definition: Definitio
       form,
       fitWidth ? held?.w : undefined,
       fitHeight ? held?.h : undefined,
+      unprinted,
     )
   } catch (error) {
     if (error instanceof BlockPropertyError) return undefined
@@ -143,6 +155,7 @@ function restyledNode(node: Node, origin: Props["origin"], definition: Definitio
     nextForm,
     fitWidth ? room?.w : undefined,
     fitHeight ? room?.h : undefined,
+    unprinted,
   )
   const hugs = propOf(node, "sizing")?.h === "hug"
   const heldRoom = roomOfLayer(node)
@@ -166,8 +179,6 @@ function restyledNode(node: Node, origin: Props["origin"], definition: Definitio
     next: refit ? withRefit(rebuilt, node, room, fitWidth) : rebuilt,
   }
 }
-
-type Rebuild = ReturnType<typeof restyledNode>
 
 export function* restyleSteps(
   fold: Doom,
