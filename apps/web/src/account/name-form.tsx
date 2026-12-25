@@ -1,9 +1,10 @@
 import { useId, useRef, useState } from "react"
 import { Loader2Icon } from "lucide-react"
-import { accountNameLimit, accountRoutes, readAccountName } from "@airdesign/catalog"
+import { accountNameLimit } from "@airdesign/catalog"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/class-names"
+import { saveAccountName } from "@/account/save-account-name"
 import { accountCopy } from "@/copy/account-copy"
 
 export function NameForm({
@@ -26,30 +27,19 @@ export function NameForm({
   const loading = name === null
   const unchanged = !joining && value.trim() === name
   async function save() {
-    const parsed = readAccountName({ name: value })
-    if (!parsed.ok) {
-      setError(accountCopy.nameInvalid)
-      input.current?.focus()
-      return
-    }
     setBusy(true)
     setError("")
     setSaved(false)
-    try {
-      const response = await fetch(accountRoutes.name.path, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name: parsed.name }),
-      })
-      if (!response.ok) throw new Error("name")
-      setValue(parsed.name)
-      onSave(parsed.name)
+    const done = await saveAccountName(value)
+    setBusy(false)
+    if (done.ok) {
+      setValue(done.name)
+      onSave(done.name)
       setSaved(true)
-    } catch {
-      setError(accountCopy.nameFailed)
-    } finally {
-      setBusy(false)
+      return
     }
+    setError(done.why === "invalid" ? accountCopy.nameInvalid : accountCopy.nameFailed)
+    if (done.why === "invalid") input.current?.focus()
   }
   return (
     <form

@@ -1,0 +1,13 @@
+.showtime {
+  --show-ink: #ffffff;
+  --show-soft: #cfe0f2;
+  --show-dim: #ffffff8c;
+  --show-shade: #020812;
+  --show-shade-soft: #020812cc;
+  --show-chip: #0d1e33e6;
+  --show-chip-edge: #ffffff2e;
+  --show-late: #ffb3b3;
+  --show-lids: #02040a;
+  --show-rule: #b8c6d3;
+  --show-hint: #5f707e;
+}

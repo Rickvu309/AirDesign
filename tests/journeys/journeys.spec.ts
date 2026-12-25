@@ -43,6 +43,7 @@ const slowJourneys = new Map([
   ["calendar-undo", "Two calendar undo and redo cycles and a PDF export"],
   ["aira-resume", "Three interrupted builds, each resumed and checked row by row"],
   ["present-cubes", "Waits for the cubes to move in full five times, drawn without a graphics card"],
+  ["first-show", "Plays the show from the name to the open file, drawn without a graphics card"],
   ["chat-deck-view", "Waits out the view's real 2, 4 and 8 second retry backoff"],
 ])
 
@@ -57,6 +58,7 @@ test.describe.serial("journeys that play recorded Aira streams, one at a time", 
     "aira-unplanned-check",
     "execute-agent",
     "calendar-undo",
+    "first-show",
   ]) {
     test(name, async ({ page, context }) => {
       test.slow(slowJourneys.has(name), slowJourneys.get(name))

@@ -113,12 +113,14 @@ export function Home({
   now = Date.now,
   mobile = false,
   navigate,
+  onFirstFile = () => navigate("/s"),
   onListed,
 }: {
   section?: HomeSection
   now?: () => number
   mobile?: boolean
   navigate: (path: string) => void
+  onFirstFile?: () => void
   onListed?: () => void
 }) {
   const trash = section === "trash"
@@ -343,9 +345,7 @@ export function Home({
       {loading && wall && <AllFilesSkeleton mobile={mobile} />}
       {loading && !wall && (!listView || trash) && <DeckGridSkeleton section={section} mobile={mobile} />}
       {loading && listView && !trash && <DeckTableSkeleton />}
-      {noDecks && (
-        <NoFiles mobile={mobile} onMake={section === "all-decks" && !mobile ? () => navigate("/s") : undefined} />
-      )}
+      {noDecks && <NoFiles mobile={mobile} onMake={section === "all-decks" && !mobile ? onFirstFile : undefined} />}
       {listing !== null && showGrid && !wall && !noDecks && !noMatch && !allInTrash && (
         <DeckGrid ref={grid} className={gridLayout(section, mobile)}>
           {!listView || trash
