@@ -128,11 +128,15 @@ export function segments(exchange: AiraExchange): Segment[] {
   const found: Segment[] = [
     { from: "user", text: exchange.asked, files: exchange.files, target: exchange.target, pickedUp: exchange.pickedUp },
   ]
+  let reply: AiraStep[] | undefined
   for (const step of exchange.steps) {
-    const last = found.at(-1)
-    if (step.kind === "added") found.push({ from: "user", text: step.text, target: step.target, pickedUp: true })
-    else if (last?.from === "assistant") found[found.length - 1] = { from: "assistant", steps: [...last.steps, step] }
-    else found.push({ from: "assistant", steps: [step] })
+    if (step.kind === "added") {
+      found.push({ from: "user", text: step.text, target: step.target, pickedUp: true })
+      reply = undefined
+    } else if (reply === undefined) {
+      reply = [step]
+      found.push({ from: "assistant", steps: reply })
+    } else reply.push(step)
   }
   return found
 }

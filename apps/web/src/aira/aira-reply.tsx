@@ -1,8 +1,8 @@
 import { undoStaysNote } from "@airdesign/catalog"
-import { limits } from "@airdesign/doom"
+import { limits, sameValue } from "@airdesign/doom"
 import { agentRunsCopy } from "@/copy/agent-runs-copy"
 import { cn } from "@/lib/class-names"
-import { Fragment, type ReactNode } from "react"
+import { Fragment, memo, type ReactNode } from "react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { StepReason, StepsRow } from "@/aira/aira-steps-row"
 import { Message, MessageResponse } from "@/components/ai-elements/message"
@@ -29,19 +29,15 @@ import type { Product } from "@airdesign/doom"
 const cardBody = "text-[length:var(--type-dense)] leading-[1.5] text-quiet"
 const interrupted: Partial<Record<AiraEnd, { readonly title: string; readonly hint: string }>> = airaCopy.interrupted
 
-function PieceView({
-  piece,
-  activeTool,
-  inking,
-  nib,
-  onAnswer,
-}: {
-  piece: ReplyPiece
-  activeTool: string | undefined
-  inking: boolean
-  nib: boolean
-  onAnswer: ((id: string, text: string) => void) | undefined
-}) {
+type PieceProps = {
+  readonly piece: ReplyPiece
+  readonly activeTool: string | undefined
+  readonly inking: boolean
+  readonly nib: boolean
+  readonly onAnswer: ((id: string, text: string) => void) | undefined
+}
+
+const PieceView = memo(function PieceView({ piece, activeTool, inking, nib, onAnswer }: PieceProps) {
   if (piece.kind === "question") return <AiraQuestionCard step={piece} onAnswer={onAnswer} />
   if (piece.kind === "steps") return <StepsRow row={piece} activeTool={activeTool} />
   return (
@@ -49,7 +45,7 @@ function PieceView({
       {piece.text}
     </MessageResponse>
   )
-}
+}, sameValue)
 
 function UndoLink({ onUndo }: { onUndo: (() => void) | undefined }) {
   return (
@@ -506,6 +502,10 @@ export function ExchangeView({
           return <Asked key={index} text={part.text} files={part.files} target={part.target} pickedUp={part.pickedUp} />
         const pieces = replyPieces(product, part.steps)
         const planned = index === planAt ? plan : null
+        const writing =
+          exchange.end === "working" && index === parts.length - 1
+            ? pieces.findLastIndex((piece) => piece.kind === "text")
+            : -1
         const planAfter = planned !== null && pieces[0]?.kind === "text" ? 1 : 0
         return (
           <Message key={index} from="assistant">
@@ -514,14 +514,9 @@ export function ExchangeView({
                 {at === planAfter ? planned : null}
                 <PieceView
                   piece={piece}
-                  activeTool={activeTool}
-                  inking={exchange.end === "working"}
-                  nib={
-                    exchange.end === "working" &&
-                    phase === "writing" &&
-                    index === parts.length - 1 &&
-                    at === pieces.length - 1
-                  }
+                  activeTool={piece.kind === "steps" && piece.running?.id === activeTool ? activeTool : undefined}
+                  inking={at === writing}
+                  nib={at === writing && phase === "writing" && at === pieces.length - 1}
                   onAnswer={onAnswer}
                 />
               </Fragment>
