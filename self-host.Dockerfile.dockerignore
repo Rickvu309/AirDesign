@@ -11,3 +11,4 @@ data
 test-results
 playwright-report
 blob-report
+compose.override.yaml

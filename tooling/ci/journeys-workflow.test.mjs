@@ -17,6 +17,7 @@ const read = (file) => parse(fs.readFileSync(path.join(root, file), "utf8"))
 const ci = read(".github/workflows/ci.yml")
 const journeysFile = read(".github/workflows/journeys.yml")
 const job = journeysFile.jobs.journeys
+const walkJob = journeysFile.jobs.walk
 const run = job.steps.find((step) => step.run === "pnpm test:journeys")
 
 same(
@@ -29,22 +30,34 @@ same(
   Object.keys(journeysFile.on.workflow_call.inputs),
   ["journey-names", "journeys", "self-host"],
 )
-same("the journeys run in one job of one name", [job.strategy, job.name], [undefined, "journeys"])
-same("the journey runner gets the selected names", run.env.JOURNEYS_CHANGED, "${{ inputs.journey-names }}")
-same("the journey runner takes no shard", "JOURNEYS_SHARD" in run.env, false)
-same("the journeys run only when changes reach them", run.if, "inputs.journeys != 'false'")
+const shards = ["1/3", "2/3", "3/3"]
 same(
-  "a failed journey keeps its test results",
+  "every journey runs in three shards, and named journeys run in one job",
+  [job.strategy.matrix.shard, job.strategy["fail-fast"], job.name],
+  [
+    `\${{ fromJSON(inputs.journey-names == '' && '${JSON.stringify(shards)}' || '["1/1"]') }}`,
+    false,
+    "journeys${{ matrix.shard != '1/1' && format(' ({0})', matrix.shard) || '' }}",
+  ],
+)
+same(
+  "the journey runner gets the selected names and its shard",
+  [run.env.JOURNEYS_CHANGED, run.env.JOURNEYS_SHARD],
+  ["${{ inputs.journey-names }}", "${{ matrix.shard }}"],
+)
+same("the journeys run only when changes reach them", job.if, "inputs.journeys != 'false'")
+same(
+  "each failed shard keeps its test results under its own name",
   job.steps.find((step) => step.if === "failure()").with.name,
-  "test-results-journeys",
+  "test-results-journeys-${{ strategy.job-index }}",
 )
-const walk = job.steps.find((step) => step.uses === "./.github/actions/self-host-walk")
+const walk = walkJob.steps.find((step) => step.uses === "./.github/actions/self-host-walk")
 same(
-  "the self-host walk runs after the journeys, only when the change reaches the image, and blocks only a merge queue run",
-  [walk?.if, walk?.["continue-on-error"], job.steps.indexOf(walk) > job.steps.indexOf(run)],
-  ["!cancelled() && inputs.self-host == 'true'", "${{ github.event_name != 'merge_group' }}", true],
+  "the self-host walk runs beside the journeys, only when the change reaches the image, and blocks only a merge queue run",
+  [walkJob.if, walkJob.needs, walk?.id, walk?.["continue-on-error"]],
+  ["inputs.self-host == 'true'", undefined, "walk", "${{ github.event_name != 'merge_group' }}"],
 )
-const told = job.steps.find((step) => (step.if ?? "").includes("steps.walk.outcome == 'failure'"))
+const told = walkJob.steps.find((step) => (step.if ?? "").includes("steps.walk.outcome == 'failure'"))
 same("a failed walk is reported by its own name", told?.run.includes("::error title=self-host walk::"), true)
 same(
   "a merge queue run starts ci, and bar passes it without reading a pull request",

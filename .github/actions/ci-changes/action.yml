@@ -1,5 +1,5 @@
 name: ci-changes
-description: Says which ci parts this change can affect. A new or updated pull request maps its diff. Reopened pull requests and other events select every part.
+description: Says which ci parts this change can affect. A new or updated pull request maps its diff. A push to main that the merge queue already tested at the same commit selects no part. Reopened pull requests and other events select every part.
 inputs:
   check-jobs-file:
     description: Path to the JSON list of check jobs.
@@ -46,6 +46,7 @@ runs:
         EVENT_NAME: ${{ github.event_name }}
         EVENT_ACTION: ${{ github.event.action }}
         CHECK_JOBS_FILE: ${{ inputs.check-jobs-file }}
+        GH_TOKEN: ${{ github.token }}
       run: |
         set -uo pipefail
         check_jobs=$(<"$CHECK_JOBS_FILE") || exit 1
@@ -53,6 +54,11 @@ runs:
           node tooling/test-selection/change-map.mjs --jobs "$check_jobs" "$@" | tee -a "$GITHUB_OUTPUT"
           exit "${PIPESTATUS[0]}"
         }
+        if [ "$EVENT_NAME" = push ]; then
+          tested=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?event=merge_group&head_sha=$GITHUB_SHA&per_page=10" \
+            --jq '[.workflow_runs[] | select(.head_sha == env.GITHUB_SHA and .event == "merge_group" and .conclusion == "success" and .run_attempt == 1) | .id][0] // empty') || tested=""
+          if [[ "$tested" =~ ^[0-9]+$ ]]; then decide --tested "$tested"; fi
+        fi
         if [ "$EVENT_NAME" != pull_request ] || [ "$EVENT_ACTION" = reopened ]; then
           decide --full
         fi
