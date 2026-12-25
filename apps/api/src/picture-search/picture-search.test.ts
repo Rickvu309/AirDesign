@@ -166,14 +166,25 @@ describe("each source answers only pictures a person may publish, with who made 
     for (const { url } of asked) expect(url.searchParams.get("gsrsearch")).toMatch(/ phở haswbstatement P275 OR x$/)
   })
 
-  it("world asks again when Wikimedia says its search is busy, and gives up after six tries", async () => {
+  it("world asks again when Wikimedia says its search is busy, and gives up for a while after six tries", async () => {
     let calls = 0
-    const busyOnce = fakeNet(() => ({ body: (calls += 1) <= 2 ? { error: { code: "busy" } } : answers.world }))
+    const busyOnce = fakeNet(() => ({
+      body: (calls += 1) <= 2 ? { error: { code: "cirrussearch-too-busy-error" } } : answers.world,
+    }))
     expect(photosOf(await worldPhotos(busyOnce, 0)(ask))).toHaveLength(2)
     const asked: Asked[] = []
-    const busy = fakeNet(() => ({ body: { error: { code: "busy" } } }), asked)
-    expect(await worldPhotos(busy, 0)(ask)).toEqual({ ok: false, refusal: "limit" })
+    const busy = worldPhotos(
+      fakeNet(() => ({ body: { error: { code: "cirrussearch-too-busy-error" } } }), asked),
+      0,
+    )
+    for (const _ of [1, 2]) expect(await busy(ask)).toEqual({ ok: false, refusal: "limit" })
     expect(asked).toHaveLength(6)
+    const broken = worldPhotos(
+      fakeNet(() => ({ body: { error: { code: "internal" } } }), asked),
+      0,
+    )
+    expect(await broken(ask)).toEqual({ ok: false, refusal: "server" })
+    expect(asked).toHaveLength(9)
   })
 
   it("space takes the largest file a deck can hold and leaves out what is too small or not NASA's", async () => {
