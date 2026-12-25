@@ -243,7 +243,8 @@ jobs:
             gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "ci passed on main at ${GITHUB_SHA::7}. $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           fi
       - name: ci-duration
-        if: github.event_name == 'push'
+        if: github.event_name == 'merge_group' || github.event_name == 'push' && needs.changes.outputs.check != '[]'
+        timeout-minutes: 1
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
