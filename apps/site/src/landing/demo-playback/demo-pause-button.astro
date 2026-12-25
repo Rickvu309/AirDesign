@@ -1,13 +1,14 @@
 ---
 interface Props {
   class?: string;
+  label: string;
 }
 ---
 
 <button
   type="button"
   class:list={["touch-target pressable group rounded-full", Astro.props.class]}
-  aria-label="Pause demo"
+  aria-label={Astro.props.label}
   aria-pressed="false"
   data-demo-pause
   hidden

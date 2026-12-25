@@ -133,7 +133,7 @@ test("with reduced motion the demo holds still and offers no pause button", asyn
   await enterView(page)
   await painted(page)
   expect(await playStates(page)).toEqual([])
-  await expect(page.locator("[data-demo-pause]")).toBeHidden()
+  await expect(page.locator("#product [data-demo-pause]")).toBeHidden()
 })
 
 function headerPillOverlap(page: Page) {

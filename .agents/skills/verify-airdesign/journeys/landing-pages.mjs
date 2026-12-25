@@ -49,7 +49,7 @@ async function pausesAds(kit) {
   await kit.page.emulateMedia({ reducedMotion: "no-preference" })
   await openAt(kit, desktop)
   await scrollTo(kit.page, "#air-page")
-  const pause = kit.page.locator("#air-page").getByRole("button", { name: "Pause demo" })
+  const pause = kit.page.locator("#air-page").getByRole("button", { name: "Pause ad demo" })
   await pause.click()
   await expect(pause).toHaveAttribute("aria-pressed", "true")
   await pause.click()
