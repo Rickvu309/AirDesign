@@ -6,7 +6,7 @@ import { type Canvas, GlobalFonts } from "@napi-rs/canvas"
 
 type Size = { readonly w: number; readonly h: number }
 
-const zoomLook = { margin: 0.08, least: 4, thinnest: 1 / 8, soft: 1.5 } as const
+const zoomLook = { margin: 0.08, least: 4, thinnest: 1 / 8, soft: 1.5, tall: 1.4 } as const
 const gridLook = { divisions: 8.5, room: 5, steps: [1, 2, 2.5, 5, 10], text: 0.0125, leastText: 11 } as const
 
 const geist = new URL("../../fonts/Geist[wght].ttf", import.meta.url)
@@ -51,11 +51,8 @@ function placed(
 function strokeReach({ geometry, stroke, strokes }: doom.Resolved): number {
   if (stroke === null || strokes.length === 0 || stroke.sides !== undefined) return 0
   const { weight, align } = stroke
-  if (geometry?.kind === "line")
-    return Math.max(
-      ...geometry.arrows.map((kind) => (weight + (kind === "none" ? 0 : doom.arrowhead(kind, weight).width)) / 2),
-    )
-  if (geometry?.kind === "path" || align === "center") return weight / 2
+  if (geometry?.kind === "preset") return align === "inside" ? 0 : weight * (align === "outside" ? 4 : 2)
+  if (geometry?.kind === "line" || geometry?.kind === "path" || align === "center") return weight / 2
   return align === "outside" ? weight : 0
 }
 
@@ -67,19 +64,58 @@ function around(points: readonly { readonly x: number; readonly y: number }[], b
 
 const cornersOf = ({ x, y, w, h }: ScreenshotArea) => [x, x + w].flatMap((x) => [y, y + h].map((y) => ({ x, y })))
 
+const grown = ({ x, y, w, h }: ScreenshotArea, by: number) => ({ x: x - by, y: y - by, w: w + 2 * by, h: h + 2 * by })
+
+function outlined(node: doom.Resolved): ScreenshotArea {
+  const { fill, stroke } = doom.outlineOf(node)
+  const drawn = node.geometry?.kind === "preset" ? [fill ?? "", ...stroke] : node.strokes.length > 0 ? stroke : []
+  const points = drawn
+    .flatMap((d) => doom.pathSegments(d))
+    .flatMap((part) => (part.kind === "close" ? [] : part.kind === "cubic" ? [part.c1, part.c2, part.to] : [part.to]))
+  return around([{ x: 0, y: 0 }, { x: node.box.w, y: node.box.h }, ...points], 0)
+}
+
+function shadowed({ geometry, fills, effects, box }: doom.Resolved): readonly ScreenshotArea[] {
+  if (fills.length === 0 || geometry?.kind === "line") return []
+  const chained = geometry?.kind === "path" || geometry?.kind === "preset"
+  let from: ScreenshotArea = { x: 0, y: 0, w: box.w, h: box.h }
+  return effects.flatMap((effect) => {
+    if (effect.kind !== "dropShadow") return []
+    const { x, y, w, h } = grown(from, Math.max(0, effect.spread) + effect.blur)
+    const cast = { x: x + effect.x, y: y + effect.y, w, h }
+    if (chained) from = around([from, cast].flatMap(cornersOf), 0)
+    return [cast]
+  })
+}
+
+function lineEnds({ geometry, stroke, strokes }: doom.Resolved): readonly ScreenshotArea[] {
+  if (geometry?.kind !== "line") return []
+  const heads =
+    stroke === null || strokes.length === 0 ? [] : doom.placeArrowheads(geometry, stroke.weight, (point) => point)
+  return [...heads.map(({ box }) => box), ...(geometry.label === undefined ? [] : [geometry.label])]
+}
+
+function worded({ text }: doom.Resolved): readonly ScreenshotArea[] {
+  if (text === null || text.overflow === "clip") return []
+  return text.lines.map((line) => {
+    const free = { left: 0, justify: 0, center: (line.w - line.ink) / 2, right: line.w - line.ink }[line.align]
+    const start = line.x + free
+    const left = Math.min(start, line.label?.x ?? start)
+    const em = Math.max(0, ...line.runs.map(({ size }) => size))
+    const spare = Math.max(0, em * zoomLook.tall - line.h) / 2
+    return { x: left, y: line.y - spare, w: start + line.ink - left, h: line.h + 2 * spare }
+  })
+}
+
 function inkOf({ node, at }: NonNullable<ReturnType<typeof placed>>): ScreenshotArea {
-  const { geometry, fills, effects, clip, children } = node
-  const { w, h } = node.box
-  const grown = (by: number, x = 0, y = 0) => ({ x: x - by, y: y - by, w: w + 2 * by, h: h + 2 * by })
-  const line = geometry?.kind === "line" ? geometry : undefined
-  const casts = fills.length > 0 && line === undefined
-  const shadows = effects.flatMap((effect) =>
-    casts && effect.kind === "dropShadow" ? [grown(Math.max(0, effect.spread) + effect.blur, effect.x, effect.y)] : [],
-  )
-  const parts = [grown(strokeReach(node)), ...shadows, ...(line?.label === undefined ? [] : [line.label])]
-  const own = parts.flatMap(cornersOf).map((corner) => doom.applyMatrix(at.matrix, corner))
+  const { effects, clip, children } = node
+  const flip = doom.artMatrix(doom.identityMatrix, { ...node.box, x: 0, y: 0, rotation: 0 })
+  const art = [grown(outlined(node), strokeReach(node)), ...shadowed(node), ...lineEnds(node)]
+    .flatMap(cornersOf)
+    .map((corner) => doom.applyMatrix(flip, corner))
+  const own = [...art, ...worded(node).flatMap(cornersOf)].map((corner) => doom.applyMatrix(at.matrix, corner))
   const mask = children.findIndex((child) => child.mask)
-  const open = clip ? [] : mask < 0 ? children : children.slice(0, mask)
+  const open = clip ? [] : children.filter((child, order) => child.mask || mask < 0 || order < mask)
   const inside = open.flatMap((child) =>
     cornersOf(inkOf({ node: child, at: doom.placeBox(child.id as doom.NodeId, child.box, at) })),
   )

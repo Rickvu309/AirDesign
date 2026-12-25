@@ -172,6 +172,34 @@ describe("a zoomed screenshot", () => {
     children: [{ ...child, props: { ...child.props, box: box(0, 0, 40, 40) } } as doom.TreeNode],
   })
 
+  const pointed = (name: string, align: "center" | "outside") =>
+    ({
+      type: "shape",
+      props: {
+        box: box(600, 300, 80, 80),
+        geometry: { kind: "preset", name },
+        fills: [solid("text")],
+        strokes: [solid("text")],
+        stroke: { weight: 8, align, dash: "solid" },
+      },
+    }) as doom.TreeNode
+  const flipped = (node: doom.TreeNode) =>
+    ({
+      ...node,
+      props: { ...node.props, box: { ...box(600, 300, 40, 40), flipH: true, flipV: true } },
+    }) as doom.TreeNode
+  const formed = (geometry: object, props: object) =>
+    ({ type: "shape", props: { box: box(600, 300, 80, 80), geometry, ...props } }) as doom.TreeNode
+  const twice = [0, 1].map(() => ({ kind: "dropShadow", color: { var: "text" }, x: 50, y: 40, blur: 0, spread: 0 }))
+  const masked: doom.TreeNode = {
+    type: "frame",
+    props: { box: box(600, 300, 40, 40) },
+    children: [
+      { ...shape(box(-30, -20, 120, 90)), props: { ...shape(box(-30, -20, 120, 90)).props, mask: true } },
+      shape(box(-100, -100, 300, 300)),
+    ] as doom.TreeNode[],
+  }
+
   it.each([
     ["an arrow of weight 3", line("arrow", 3)],
     ["a line with round ends of weight 12", line("circle", 12)],
@@ -185,6 +213,31 @@ describe("a zoomed screenshot", () => {
     ["a blurred layer", blurred(shape(box(600, 300, 40, 40)))],
     ["a group whose child has an outside stroke", holding(outlined(0))],
     ["a group whose child is blurred", holding(blurred(shape(box(0, 0, 40, 40))))],
+    ["a flipped layer with a shadow to one side", flipped(shadowed(30, 30, 0, 0))],
+    ["a star with a centered stroke", pointed("star5", "center")],
+    ["a star with an outside stroke", pointed("star5", "outside")],
+    ["a triangle with an outside stroke", pointed("triangle", "outside")],
+    ["a frame whose mask is larger than it", masked],
+    [
+      "a callout whose tail leaves its box",
+      formed({ kind: "preset", name: "wedgeRectCallout" }, { fills: [solid("text")] }),
+    ],
+    [
+      "a stroked path that leaves its box",
+      formed(
+        { kind: "path", d: "M-0.5 -0.4L1.5 0.5L0 1.4Z" },
+        { fills: [], strokes: [solid("text")], stroke: { weight: 8, align: "center", dash: "solid" } },
+      ),
+    ],
+    ["a star with two shadows", formed({ kind: "preset", name: "star5" }, { fills: [solid("text")], effects: twice })],
+    ["a short line with heavy crow's feet", line("one-or-many", 30)],
+    [
+      "words that run past their box",
+      formed(
+        { kind: "rect" },
+        { text: { ...doom.textFromMarkdown("Incomprehensibilities", "title"), resize: "fixed", wrap: "none" } },
+      ),
+    ],
     ["a blurred group", blurred(holding(shape(box(0, 0, 40, 40))))],
   ])("holds all of %s, with clear paper on every side", async (_, node) => {
     const deck = deckOf([node])
