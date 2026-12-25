@@ -16,6 +16,7 @@ import { handleFeedback } from "./handle-feedback.js"
 import { icons } from "./icons.js"
 import { importModel } from "./import-model.js"
 import { insert } from "./insert.js"
+import { looks } from "./looks.js"
 import { makeTemplate } from "./make-template.js"
 import { move } from "./move.js"
 import { palettes } from "./palettes.js"
@@ -59,6 +60,7 @@ export const operations = {
   icons,
   importModel,
   insert,
+  looks,
   makeTemplate,
   move,
   palettes,

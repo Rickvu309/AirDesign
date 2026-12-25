@@ -12,7 +12,7 @@ description: "Run before designing: everything a layer and a page can take in `a
 {{deck}}
 This is the whole surface. Every field below is yours to set on any layer, with raw values, whenever the design wants it. Sizes are pixels on the deck's slide: 1920 by 1080 for 16:9, 1440 by 1080 for 4:3. A field a kind does not take is refused with the list of fields it does take.
 {{page}}
-This is the whole surface. Every field below is yours to set on any layer, with raw values, whenever the design wants it. Sizes are pixels on the page, whose size is `get().size`. The operations call a page a slide, and it takes every field a slide does. A field a kind does not take is refused with the list of fields it does take.
+Every field below is yours to set on any layer, with raw values, whenever the design wants it. Sizes are pixels on the page, whose size is `get().size`. The operations call a page a slide, and it takes every field a slide does. A field a kind does not take is refused with the list of fields it does take.
 {{end}}
 
 ## Layer kinds and their fields
@@ -31,7 +31,7 @@ This is the whole surface. Every field below is yours to set on any layer, with 
 - Theme names: `text`, `background`, `text2`, `background2`, `accent1`, `accent2`, `accent3`, `accent4`, `accent5`, `accent6`, `link`, and the signed colours `positive`, `negative`, `total`. A theme name follows the deck when its theme changes.
 - A tint of a theme name: `+1` to `+100` lightens, `-1` to `-100` darkens, such as `accent1+70` or `text-20`.
 - Any colour as `#rrggbb`.
-- `variables({ colors: { accent1: "#0b3d2e", background: "#f6f1e7", ... } })` sets the deck's own palette, so the whole deck takes your colours. `palettes({ query: "calm spa" })` finds ready ones by mood, subject or colour, each with `colors` to pass straight in.
+- `variables({ colors: { accent1, background, text, ... } })` sets the deck's own palette, so the whole deck takes your colours. `looks({ query })` gives whole directions. `palettes({ query: "calm spa" })` finds ready ones by mood, subject or colour, each with `colors` to pass straight in.
 
 ## Paint
 
@@ -59,7 +59,7 @@ This is the whole surface. Every field below is yours to set on any layer, with 
 {{end}}
 - Or set type directly, on top of a text style or without one:
   - `size`: 1 to 2,000.
-  - `font`: any Google Fonts family by its name, 1,950 of them, such as `Inter`, `Fraunces`, `Space Grotesk`, `Instrument Serif`, `Bricolage Grotesque`, `Playfair Display`, `IBM Plex Sans`, `JetBrains Mono`, `Anton`, `Bebas Neue`. `fonts({ query: "elegant serif vietnamese" })` finds them by feel, kind and language. `variables({ fonts: { heading, body } })` sets the deck's two families.
+  - `font`: any Google Fonts family by its name. `fonts({ query: "elegant serif vietnamese" })` finds them by feel, kind and language. `variables({ fonts: { heading, body } })` sets the deck's two families.
   - `weight`: `Thin`, `ExtraLight`, `Light`, `Regular`, `Medium`, `SemiBold`, `Bold`, `ExtraBold`, `Black`.
   - `lineHeight`: 0.5 to 5, a multiple of the size. `letterSpacing`: -100 to 100 pixels.
   - `case`: `none`, `upper`, `lower`, `title`. `italic`, `underline`, `strike`: true or false.

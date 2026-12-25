@@ -65,9 +65,9 @@ The page is `PW` by `PH`. `L`, `T`, `W` and `H` hold its safe area: words stay i
 {{end}}
 
 {{deck}}
-Before the first slide, choose a direction that fits this sender and this reader, and write it down in a comment: the two font families, the palette (background, ink, one or two accents), the scale of the type, the character of the shapes (square or round, ruled or filled, flat or lifted), and one recurring motif. `fonts({ query })` and `palettes({ query })` find candidates by feel. Set it with `variables({ colors, fonts })` so every slide shares it. A deck whose look could belong to any sender has not been designed yet.
+Before the first slide, choose a direction that fits this sender and this reader, and write it down in a comment: the two font families, the palette (background, ink, one or two accents), the scale of the type, the character of the shapes (square or round, ruled or filled, flat or lifted), and one recurring motif. `looks({ query })` gives whole directions to start from, and `fonts({ query })` and `palettes({ query })` find more by feel. Set it with `variables({ colors, fonts })` so every slide shares it. A deck whose look could belong to any sender has not been designed yet.
 {{page}}
-Before the first layer, choose a direction that fits this sender and this reader, and write it down in a comment: the idea, the two font families, the palette (background, ink, one or two accents), the three sizes of type, and the character of the shapes (square or round, ruled or filled, flat or lifted). `fonts({ query })` and `palettes({ query })` find candidates by feel. A page whose look could belong to any sender has not been designed yet.
+Before the first layer, choose a direction that fits this sender and this reader, and write it down in a comment: the idea, the two font families, the palette (background, ink, one or two accents), the three sizes of type, and the character of the shapes (square or round, ruled or filled, flat or lifted). `looks({ query })` gives whole directions to start from, and `fonts({ query })` and `palettes({ query })` find more by feel. A page whose look could belong to any sender has not been designed yet.
 {{end}}
 
 ## Judge it as a designer

@@ -22,8 +22,10 @@ const idle = new Set(
 const longestQuery = 300
 const mostWords = 16
 
+export const asRead = (query: string) => query.slice(0, longestQuery).normalize("NFC")
+
 export const plain = (query: string) =>
-  query.slice(0, longestQuery).toLowerCase().normalize("NFD").replaceAll(/\p{M}/gu, "").replaceAll("đ", "d")
+  asRead(query).toLowerCase().normalize("NFD").replaceAll(/\p{M}/gu, "").replaceAll("đ", "d")
 
 const formsOf = (word: string): Word =>
   word.endsWith("ies") && word.length > 5
