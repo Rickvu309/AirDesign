@@ -3,8 +3,8 @@ enforce_public_types: true
 public:
   runtime: [src/index.ts]
   testing: [src/testing/index.ts]
-max_public_names: 399
-max_lines: 420
+max_public_names: 444
+max_lines: 470
 door:
   src/index.ts:
     src/model/index.ts:
@@ -375,12 +375,16 @@ door:
     src/media/index.ts:
       [
         AcceptedMedia,
+        FilmFault,
+        FilmFile,
         MarkupElement,
         MarkupFault,
         MediaType,
         PixelSize,
         acceptedMedia,
         cleanSvg,
+        filmFaults,
+        filmFileLimits,
         inkBox,
         inkDrawSize,
         jpegOrientation,
@@ -388,6 +392,7 @@ door:
         mediaSize,
         mediaTypeOf,
         mediaTypes,
+        readFilmFile,
         readMarkup,
         shownRaster,
         svgSignature,

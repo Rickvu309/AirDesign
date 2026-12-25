@@ -1,6 +1,8 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto"
-import { link, mkdir, readFile, rm, stat, unlink, writeFile } from "node:fs/promises"
+import { createReadStream } from "node:fs"
+import { copyFile, link, mkdir, open, readFile, rm, stat, unlink, writeFile } from "node:fs/promises"
 import path from "node:path"
+import type { Readable } from "node:stream"
 
 import {
   originalHeaders,
@@ -88,12 +90,30 @@ export class FolderOriginalStore implements OriginalStore {
     }
   }
 
-  async create(key: string, bytes: Uint8Array): Promise<boolean> {
+  async part(key: string, at: number, bytes: number): Promise<Uint8Array> {
+    const file = await open(this.file(key))
+    try {
+      const { buffer, bytesRead } = await file.read(new Uint8Array(bytes), 0, bytes, at)
+      return buffer.subarray(0, bytesRead)
+    } finally {
+      await file.close()
+    }
+  }
+
+  stream(key: string, from: number, to: number): Readable {
+    return createReadStream(this.file(key), { start: from, end: to })
+  }
+
+  async create(key: string, bytes: Uint8Array | Readable): Promise<boolean> {
+    return this.place(key, (partial) => writeFile(partial, bytes))
+  }
+
+  private async place(key: string, fill: (partial: string) => Promise<void>): Promise<boolean> {
     const file = this.file(key)
     await mkdir(path.dirname(file), { recursive: true })
     const partial = `${file}.${randomBytes(8).toString("hex")}.partial`
-    await writeFile(partial, bytes)
     try {
+      await fill(partial)
       await link(partial, file)
       return true
     } catch (error) {
@@ -109,10 +129,13 @@ export class FolderOriginalStore implements OriginalStore {
   }
 
   async copy(from: string, to: string): Promise<boolean> {
-    const bytes = await this.read(from)
-    if (bytes === undefined) return false
-    await this.create(to, bytes)
-    return true
+    try {
+      await this.place(to, (partial) => copyFile(this.file(from), partial))
+      return true
+    } catch (error) {
+      if (missing(error)) return false
+      throw error
+    }
   }
 
   async upload(key: string, bytes: number): Promise<OriginalUpload> {

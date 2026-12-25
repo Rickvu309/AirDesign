@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import { mkdtempSync, rmSync } from "node:fs"
+import { mkdtempSync, readdirSync, rmSync } from "node:fs"
 import { createServer, type Server } from "node:http"
 import { tmpdir } from "node:os"
 import path from "node:path"
@@ -125,6 +125,38 @@ describe("the /files route", () => {
     expect((await put(picture.replace("1", "2"))).status).toBe(400)
     expect(await store.read(key)).toBeUndefined()
     expect((await put(picture)).status).toBe(200)
+  })
+
+  it("takes a film's file of any kind past the picture limit, whole and under its own name, and serves any part of it", async () => {
+    const root = folder()
+    const store = new FolderOriginalStore(root, origin)
+    const base = await served(store)
+    const film = Buffer.alloc(filesRoute.cap + 1_000, "sound")
+    const filmKey = `films/0f/deck-1/${named(film)}`
+    const upload = await store.upload(filmKey, film.length)
+    const put = (body: Buffer) =>
+      fetch(moved(upload.url, base), { method: "PUT", headers: { "if-none-match": "*" }, body: new Uint8Array(body) })
+    expect((await put(film.subarray(1))).status).toBe(400)
+    expect((await put(Buffer.alloc(film.length, "other"))).status).toBe(400)
+    expect(readdirSync(path.join(root, "films/0f/deck-1"))).toEqual([])
+    expect((await put(film)).status).toBe(200)
+    expect((await put(film)).status).toBe(412)
+    const address = moved((await store.download(filmKey)).url, base)
+    const part = async (range: string) => {
+      const answer = await fetch(address, { headers: { range } })
+      return [answer.status, answer.headers.get("content-range"), await answer.text()]
+    }
+    const size = String(film.length)
+    expect(await part("bytes=5-9")).toEqual([206, `bytes 5-9/${size}`, "sound"])
+    expect(await part(`bytes=${String(film.length - 5)}-`)).toEqual([
+      206,
+      `bytes ${String(film.length - 5)}-${String(film.length - 1)}/${size}`,
+      "sound",
+    ])
+    expect((await part("bytes=5-2")).slice(0, 2)).toEqual([200, null])
+    expect((await part(`bytes=${size}-`)).slice(0, 2)).toEqual([416, `bytes */${size}`])
+    expect(Buffer.from(await (await fetch(address)).arrayBuffer()).equals(film)).toBe(true)
+    expect(Buffer.from(await store.part(filmKey, 5, 5)).toString()).toBe("sound")
   })
 
   it("refuses an address it did not sign, and a missing file", async () => {

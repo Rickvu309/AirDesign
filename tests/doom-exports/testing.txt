@@ -1,4 +1,5 @@
 CorpusDeck
+FilmTrack
 IntentColor
 LogoFile
 Run
@@ -27,8 +28,11 @@ invert
 invertRun
 logoCorpus
 minter
+movieFile
+mp3File
 nameFromTitleWrites
 notesText
+oggFile
 placeSlide
 placement
 privacyCorpus
@@ -40,3 +44,4 @@ testTheme
 textHeight
 themeProblems
 variableCategories
+wavFile

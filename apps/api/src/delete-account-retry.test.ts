@@ -14,6 +14,7 @@ const store = new LocalOriginalStore()
 let broken = false
 const originals: OriginalStore = {
   read: async () => undefined,
+  part: (key, at, bytes) => store.part(key, at, bytes),
   write: async () => true,
   copy: async () => false,
   upload: (key, bytes) => store.upload(key, bytes),

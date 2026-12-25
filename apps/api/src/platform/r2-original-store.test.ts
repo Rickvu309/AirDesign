@@ -158,3 +158,14 @@ it.for([
   expect(url.searchParams.get("response-content-type")).toBe("application/octet-stream")
   expect(url.searchParams.get("response-content-disposition")).toBe("attachment")
 })
+
+it("reads one part of an object, and fails when storage sends the whole of it instead", async () => {
+  const fetched = vi.fn(async (request: Request) =>
+    request.url.includes("part") ? new Response("sound", { status: 206 }) : new Response("everything", { status: 200 }),
+  )
+  vi.stubGlobal("fetch", fetched)
+  const store = new R2OriginalStore(settings, now)
+  expect(new TextDecoder().decode(await store.part("part", 5, 5))).toBe("sound")
+  expect(fetched.mock.calls[0]?.[0].headers.get("range")).toBe("bytes=5-9")
+  await expect(store.part("whole", 5, 5)).rejects.toThrow("storage")
+})

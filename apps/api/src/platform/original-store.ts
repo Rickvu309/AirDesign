@@ -7,6 +7,7 @@ export type OriginalUpload = SignedOriginal & { readonly headers: Readonly<Recor
 
 export interface OriginalStore {
   read(key: string): Promise<Uint8Array | undefined>
+  part(key: string, at: number, bytes: number): Promise<Uint8Array>
   write(key: string, bytes: Uint8Array): Promise<boolean>
   copy(from: string, to: string): Promise<boolean>
   upload(key: string, bytes: number): Promise<OriginalUpload>
@@ -17,6 +18,7 @@ export interface OriginalStore {
 }
 
 export const originalLifetime = 15 * 60 * 1000
+export const filmsFolder = "films/"
 
 export function originalHeaders(bytes: number): Readonly<Record<string, string>> {
   return { "content-length": String(bytes), "if-none-match": "*" }

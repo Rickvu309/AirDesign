@@ -58,6 +58,18 @@ export class R2OriginalStore implements OriginalStore {
     return new Uint8Array(await response.arrayBuffer())
   }
 
+  async part(key: string, at: number, bytes: number): Promise<Uint8Array> {
+    const response = await this.signer.fetch(this.address(key), {
+      headers: { range: `bytes=${String(at)}-${String(at + bytes - 1)}` },
+      signal: AbortSignal.timeout(30_000),
+    })
+    if (response.status !== 206) {
+      await response.body?.cancel()
+      throw new Error("storage")
+    }
+    return new Uint8Array(await response.arrayBuffer())
+  }
+
   async write(key: string, bytes: Uint8Array): Promise<boolean> {
     const response = await this.signer.fetch(this.address(key), {
       method: "PUT",

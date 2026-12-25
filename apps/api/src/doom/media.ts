@@ -16,7 +16,7 @@ export { accountStoredSql } from "./account-room.js"
 export { type ViewSize, drawingRoom, viewKeys, viewSides } from "./picture-view.js"
 
 type MediaRow = { readonly key: string; readonly bytes: number }
-type HeldRow = MediaRow & { readonly account: string | null; readonly fits: boolean }
+type HeldRow = MediaRow & { readonly account: string | null; readonly fits: boolean; readonly film: boolean }
 
 const refused = (refusal: WireRefusal) => ({ ok: false as const, refusal })
 
@@ -24,7 +24,7 @@ const insertSql = `
 with live as (
   select id from deck.doom where id = $1 and ${editorSql("id", "$2")} for share
 ), held as (
-  select coalesce(sum(bytes), 0) as total from deck.media where deck = $1
+  select coalesce(sum(bytes), 0) as total from deck.media where deck = $1 and film is null
 ), account as (
   select ${accountStoredSql("$2")} as total
 ), inserted as (
@@ -38,7 +38,8 @@ with live as (
 )
 select key, bytes from inserted`
 
-const heldSql = "select key, bytes, account, fits from deck.media where deck = $1 and sha256 = $2"
+const heldSql =
+  "select key, bytes, account, fits, film is not null as film from deck.media where deck = $1 and sha256 = $2"
 
 const chargeSql = `
 update deck.media drawn set view_bytes = greatest(drawn.view_bytes + $2, 0)
@@ -92,6 +93,11 @@ export function mediaKey(email: string, deck: DeckId, sha256: StoredPicture): st
 
 async function held(db: Sql, deck: DeckId, sha256: StoredPicture): Promise<HeldRow | undefined> {
   return (await db.query<HeldRow>(heldSql, [deck, sha256])).rows[0]
+}
+
+async function heldPicture(db: Sql, deck: DeckId, sha256: StoredPicture): Promise<HeldRow | undefined> {
+  const row = await held(db, deck, sha256)
+  return row?.film === true ? undefined : row
 }
 
 type Placed = {
@@ -205,7 +211,7 @@ export async function storedMedia(
   stores: number,
   size: ViewSize = "full",
 ): Promise<Uint8Array | undefined | typeof busy> {
-  const row = await held(db, deck, sha256)
+  const row = await heldPicture(db, deck, sha256)
   if (row === undefined || store === undefined) return undefined
   const stored = namedBytes(await store.read(row.key), sha256, store)
   if (stored === undefined) return undefined
@@ -230,7 +236,7 @@ export async function storedPixelSize(
   sha256: StoredPicture,
   store: OriginalStore | undefined,
 ): Promise<StoredSize | null | undefined> {
-  const row = await held(db, deck, sha256)
+  const row = await heldPicture(db, deck, sha256)
   if (row === undefined || store === undefined) return undefined
   const known = pixelSizes.get(row.key)
   if (known !== undefined) return known
@@ -256,7 +262,7 @@ export async function heldBytes(
   const found = new Map<string, Uint8Array>()
   if (store === undefined) return found
   for (const sha256 of sha256s.flatMap((each) => readStoredPicture(each) ?? [])) {
-    const row = await held(db, deck, sha256)
+    const row = await heldPicture(db, deck, sha256)
     const bytes = row === undefined ? undefined : namedBytes(await store.read(row.key), sha256, store)
     if (bytes !== undefined) found.set(sha256, bytes)
   }

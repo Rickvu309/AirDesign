@@ -4,6 +4,7 @@
   "packages/doom/src/layout/place-slide.ts#placeSlide": "Doom's testing door hands it to the tests that compare the editor's placement with Doom's; no product code calls it.",
   "packages/doom/src/redact/redact-growth.ts#overflowsOf": "Tests compare the overflow check with and without line labels; product code drives overflowsSteps through laidOut.",
   "packages/doom/src/redact/redact-secrets.ts#secretsOf": "Tests read the secrets a deck's text holds; product code drives secretsSteps through redactDeckSteps.",
+  "packages/live/src/film-media.ts": "Puts a sound or a video into a film. Air Motion's editor, which is not offered yet, will call it (AIR-260).",
   "packages/live/src/fold-rows.ts#doomNodeKey": "Tests read and write a deck's storage rows by this key; product code builds the key through rowKey.",
   "packages/taste/src/blocks/explain/capability-map/sample.ts#bankPoster": "A poster the block's own tests read for a check; no product code reads it.",
   "packages/taste/src/blocks/explain/data-mesh/sample.ts#retailPoster": "A poster the block's own tests read for a check; no product code reads it.",

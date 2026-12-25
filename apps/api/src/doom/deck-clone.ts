@@ -23,9 +23,9 @@ landed as (select id from inserted),
 written as (${writeNodesSql.replace("$NODES", "$8")}),
 ${chargedSql("inserted", "$2", "octet_length($7::jsonb::text)")},
 copied as (
-  insert into deck.media (key, deck, sha256, bytes, account, view_bytes)
-  select m.key, landed.id, m.sha256, m.bytes, $2, m.views
-  from landed, jsonb_to_recordset($9::jsonb) as m(key text, sha256 text, bytes integer, views bigint)
+  insert into deck.media (key, deck, sha256, bytes, account, view_bytes, film)
+  select m.key, landed.id, m.sha256, m.bytes, $2, m.views, m.film
+  from landed, jsonb_to_recordset($9::jsonb) as m(key text, sha256 text, bytes integer, views bigint, film jsonb)
 ),
 used as (
   update deck.template set use_count = use_count + 1 where id = $10 and exists (select 1 from inserted)
@@ -54,11 +54,16 @@ delete from deck.original_delete where key in (
 
 const copiesTogether = 8
 
-export type Held = { readonly key: string; readonly sha256: StoredPicture; readonly bytes: number }
+export type Held = {
+  readonly key: string
+  readonly sha256: StoredPicture
+  readonly bytes: number
+  readonly film?: unknown
+}
 type Copied = Held & { readonly views: number }
 type Refused = { readonly ok: false; readonly refusal: "payload" | "storage" | "present" | "missing" | "limit" }
 
-const deckMediaSql = "select sha256, key, bytes from deck.media where deck = $1 and sha256 = any($2::text[])"
+const deckMediaSql = "select sha256, key, bytes, film from deck.media where deck = $1 and sha256 = any($2::text[])"
 
 export const mediaOf =
   (db: Sql, deck: DeckId) =>
@@ -126,6 +131,7 @@ export async function copyObjects(
           key,
           sha256: source.sha256,
           bytes: source.bytes,
+          film: source.film ?? null,
           views: await copiedViews(store, source.key, key),
         })
       else missing = true
