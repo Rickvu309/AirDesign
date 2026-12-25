@@ -1,5 +1,4 @@
 import { createHash } from "node:crypto"
-import { setTimeout as pause } from "node:timers/promises"
 
 import type { DeckHost, SlideShot } from "@airdesign/agent"
 import { screenshotWidths, sheetBytes, type StoredPicture } from "@airdesign/catalog"
@@ -10,9 +9,8 @@ import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import { type DeckScreenshots, type ScreenshotKey, shelfOf } from "./deck-screenshots.js"
 import { storedMedia } from "./media.js"
-import { painterFor } from "./slide-painter.js"
+import { serverDraws } from "./slide-painter.js"
 
-const serverHeadStart = 300
 const tabHeadStart = 3_000
 const tabAnswer = 15_000
 
@@ -47,67 +45,53 @@ export function deckPainter({
       return view === "busy" ? undefined : view
     }
     const sources = { fonts, asset }
-    const onServer = ({ slide, key }: ScreenshotKey, over?: AbortSignal) =>
+    const onServer = ({ slide, key }: ScreenshotKey, whole = false) =>
       shots.pictures.paint({
         account: email,
-        key: [deck, key, pixels, ...(view === undefined ? [] : [JSON.stringify(view)])].join(":"),
+        key: [
+          deck,
+          key,
+          pixels,
+          ...(view === undefined ? [] : [JSON.stringify(view)]),
+          ...(whole ? ["whole"] : []),
+        ].join(":"),
         fold,
         slide,
         width: pixels,
         ...(view === undefined ? {} : { view }),
+        ...(whole ? { whole } : {}),
         sources,
-        over,
       })
-    const taken = new Map<doom.NodeId, SlideShot>()
-    if (pixels !== usual || view !== undefined) {
-      for (const each of keys) taken.set(each.slide, await onServer(each))
-      return taken
-    }
     const shelf = shelfOf(deck, email)
-    const answered = new AbortController()
-    let asking: { readonly taken: ReturnType<typeof shots.take>; readonly late: Promise<undefined> } | undefined
-    const askTab = (left: readonly ScreenshotKey[]) =>
-      (asking ??= {
-        taken: shots.take(shelf, left, wait, tabAnswer, answered.signal).finally(() => answered.abort()),
-        late: pause(wait, undefined),
-      })
-    const paint = async (each: ScreenshotKey, left: readonly ScreenshotKey[], over: AbortSignal) => {
-      const landed = () => shots.landed(shelf, each, answered.signal)
-      const sent = shots.fresh(shelf, each.slide, each.key)
-      if (sent !== undefined) return sent
-      const painter = painterFor(fold, each.slide)
-      if (painter !== "server") {
-        const { late } = askTab(left)
-        const first = await (painter === "tab" ? landed() : Promise.race([landed(), late]))
-        if (first !== undefined) return first
-      }
-      const painting = onServer(each, over)
-      if (asking === undefined) {
-        const alone = await Promise.race([painting, pause(serverHeadStart)])
-        if (typeof alone === "string") return alone
-      }
-      const { taken: said } = askTab(left)
-      const first = await Promise.race([painting, landed()])
-      if (typeof first === "string") {
-        const tabLost = !answered.signal.aborted && shots.fresh(shelf, each.slide, each.key) === undefined
-        if (painter === "photo" && tabLost) shots.hush(shelf)
-        return first
-      }
-      const [server, late] = await Promise.all([painting, landed()])
-      if (late !== undefined || typeof server === "string") return late ?? server
-      const tab = await said
-      return (tab === "no painter" ? undefined : tab.get(each.slide)) ?? server
+    const usually = pixels === usual && view === undefined
+    const tabFirst = async (asked: readonly ScreenshotKey[]) => {
+      const taken = usually && asked.length > 0 ? await shots.take(shelf, asked, wait, tabAnswer) : "no painter"
+      const shown = new Map(taken === "no painter" ? [] : taken)
+      for (const each of asked) if (!shown.has(each.slide)) shown.set(each.slide, await onServer(each))
+      return shown
     }
-    try {
-      for (const [at, each] of keys.entries()) {
-        const over = new AbortController()
-        taken.set(each.slide, await paint(each, keys.slice(at), over.signal))
-        over.abort()
+    const soonest = async (asked: readonly ScreenshotKey[]) => {
+      const shown = new Map<doom.NodeId, SlideShot>()
+      if (asked.length === 0) return shown
+      const ended = new AbortController()
+      const taking = shots.take(shelf, asked, wait, tabAnswer, ended.signal).finally(() => ended.abort())
+      for (const each of asked) {
+        const landed = shots.landed(shelf, each, ended.signal)
+        const server = shots.serverFree() ? onServer(each, true) : landed
+        const first = await Promise.race([landed, server])
+        const shot = typeof first === "string" ? first : ((await landed) ?? (await server))
+        if (typeof shot === "string") shown.set(each.slide, shot)
+        else {
+          const taken = await taking
+          shown.set(each.slide, (taken === "no painter" ? undefined : taken.get(each.slide)) ?? (await onServer(each)))
+        }
       }
-      return taken
-    } finally {
-      answered.abort()
+      ended.abort()
+      return shown
     }
+    const quick = usually && shots.leased(shelf) ? keys.filter(({ slide }) => serverDraws(fold, slide)) : []
+    const [fast, rest] = await Promise.all([soonest(quick), tabFirst(keys.filter((each) => !quick.includes(each)))])
+    return new Map(slides.map((slide) => [slide, fast.get(slide) ?? rest.get(slide)!]))
   }
 }
 

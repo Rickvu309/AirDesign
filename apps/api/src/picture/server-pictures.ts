@@ -50,8 +50,8 @@ export type PictureRequest = {
   readonly slide: doom.NodeId
   readonly width?: number
   readonly view?: ScreenshotView
+  readonly whole?: true
   readonly sources: PictureSources
-  readonly over?: AbortSignal | undefined
 }
 
 type ExportRequest = {
@@ -74,7 +74,6 @@ type Work = {
   readonly fold?: doom.Doom
   readonly sources?: PictureSources
   readonly ms: number
-  readonly over?: AbortSignal | undefined
   readonly job: (id: number, sent: { readonly fold?: unknown }) => ToPainter
   readonly done: (made: Made) => void
   readonly halt: (why: Halt) => void
@@ -166,7 +165,7 @@ export class ServerPictures {
     this.first = first
   }
 
-  paint({ account, key, fold, slide, width: asked, view, sources, over }: PictureRequest): Promise<ServerShot> {
+  paint({ account, key, fold, slide, width: asked, view, whole: full, sources }: PictureRequest): Promise<ServerShot> {
     const held = this.held.get(key)
     if (held !== undefined) {
       this.held.delete(key)
@@ -185,9 +184,17 @@ export class ServerPictures {
         fold,
         sources,
         ms: this.limits.ms,
-        over,
         job: (id, sent) => ({
-          job: { id, ...sent, slide, width, height, ...(view === undefined ? {} : { view }), bytes: screenshotBytes },
+          job: {
+            id,
+            ...sent,
+            slide,
+            width,
+            height,
+            ...(view === undefined ? {} : { view }),
+            ...(full === undefined ? {} : { whole: full }),
+            bytes: screenshotBytes,
+          },
         }),
         done: (made) => {
           if ("data" in made) {
@@ -245,15 +252,11 @@ export class ServerPictures {
 
   private queue(work: Work): void {
     const id = this.nextId++
-    const leave = () => {
+    const late = setTimeout(() => {
       const at = this.waiting.findIndex((job) => job.id === id)
-      if (at === -1) return
-      clearTimeout(late)
-      this.waiting.splice(at, 1)
+      if (at !== -1) this.waiting.splice(at, 1)
       work.halt("busy")
-    }
-    const late = setTimeout(leave, this.limits.waitMs)
-    work.over?.addEventListener("abort", leave, { once: true })
+    }, this.limits.waitMs)
     this.waiting.push({ ...work, id, late })
     this.pump()
   }

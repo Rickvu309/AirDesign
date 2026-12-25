@@ -4,7 +4,7 @@ import { createRequire } from "node:module"
 import type { ScreenshotArea } from "@airdesign/catalog"
 import { exportBaseName, pngName, pngSize, type ExportFormat } from "@airdesign/catalog/export-file"
 import * as doom from "@airdesign/doom"
-import { loadSubsetter, softLayers, writePdf } from "@airdesign/pdf"
+import { loadSubsetter, losesColor, softLayers, writePdf } from "@airdesign/pdf"
 import type { PptxSlide } from "@airdesign/pptx"
 import { type Canvas, createCanvas, loadImage } from "@napi-rs/canvas"
 import { zipSync } from "fflate"
@@ -171,6 +171,19 @@ function fitted({ w, h }: ScreenshotArea, long: number) {
   return { width: Math.max(1, Math.round(w * scale)), height: Math.max(1, Math.round(h * scale)) }
 }
 
+const facesOf = (nodes: readonly doom.Resolved[]): readonly doom.ResolvedFace[] =>
+  nodes.flatMap(({ text, children }) => [
+    ...(text?.lines ?? []).flatMap(({ runs, label }) =>
+      [...runs, ...(label === undefined ? [] : [label.run])].flatMap(({ face }) => (face === undefined ? [] : [face])),
+    ),
+    ...facesOf(children),
+  ])
+
+async function colorFont(nodes: readonly doom.Resolved[]): Promise<boolean> {
+  const faces = new Map(facesOf(nodes).map((face) => [face.family, face]))
+  return (await Promise.all([...faces.values()].map(fontBytes))).some(losesColor)
+}
+
 async function paint(job: PaintJob): Promise<Made> {
   const fold = foldOf(job.fold)
   const slide = job.slide as doom.NodeId
@@ -178,6 +191,7 @@ async function paint(job: PaintJob): Promise<Made> {
   if (nodes === "fonts") return { failure: "fonts" }
   const area = areaOf(job.view?.zoom, nodes[0] ?? [], doom.deckOf(fold).size)
   if (area === undefined) return { failure: "outside" }
+  if (job.whole === true && (await colorFont(nodes[0] ?? []))) return { failure: "color font" }
   const { width, height } = job.view?.zoom === undefined ? job : fitted(area, job.width)
   const pdf = await pdfOf(fold, {
     title: "",

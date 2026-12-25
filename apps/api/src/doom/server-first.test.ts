@@ -15,8 +15,23 @@ type Shot = Awaited<ReturnType<ServerPictures["paint"]>>
 
 class HeldPictures extends ServerPictures {
   readonly paints: { readonly request: PictureRequest; readonly answer: (shot: Shot) => void }[] = []
+  private unanswered = 0
+
   override paint(request: PictureRequest): Promise<Shot> {
-    return new Promise((answer) => this.paints.push({ request, answer }))
+    this.unanswered += 1
+    return new Promise((resolve) =>
+      this.paints.push({
+        request,
+        answer: (shot) => {
+          this.unanswered -= 1
+          resolve(shot)
+        },
+      }),
+    )
+  }
+
+  override painting(): number {
+    return this.unanswered
   }
 }
 
@@ -26,14 +41,47 @@ const email = "one@example.com"
 const id = "deck" as Parameters<ReturnType<typeof deckPainter>>[0]
 const shelf = shelfOf(id, email)
 
+const fonts = new FontSource(undefined, async () => {
+  throw new Error("no network in this test")
+})
+const sources = { fonts, asset: async () => undefined }
+
 const plain = {}
 const withPhoto = { fills: [photo] }
-const frosted = { effects: [{ kind: "backgroundBlur", radius: 20 }] } as const
-const emoji = { text: doom.textFromMarkdown("Launch 🚀", "heading") }
+const blurred = { kind: "backgroundBlur", radius: 20 } as const
+const shadow = { x: 0, y: 4, blur: 8, spread: 0, color: "#000000", opacity: 0.4 } as const
+const stops = [
+  { at: 0, color: "#ff0000" },
+  { at: 1, color: "#0000ff" },
+] as const
+const stroke = { weight: 4, align: "center", dash: "solid" } as const
+
+const effects = {
+  dropShadow: ["server", { ...shadow, kind: "dropShadow" }],
+  innerShadow: ["server", { ...shadow, kind: "innerShadow" }],
+  layerBlur: ["server", { kind: "layerBlur", radius: 8 }],
+  backgroundBlur: ["tab", blurred],
+} satisfies { readonly [Kind in doom.Effect["kind"]]: readonly ["server" | "tab", doom.Effect & { kind: Kind }] }
+
+const paints = {
+  solid: ["server", { kind: "solid", color: "#ff0000" }],
+  gradient: ["server", { kind: "gradient", shape: "linear", angle: 90, stops }],
+  image: ["tab", photo],
+} satisfies { readonly [Kind in doom.Paint["kind"]]: readonly ["server" | "tab", doom.Paint & { kind: Kind }] }
+
+const looks = [
+  ...Object.entries(effects).map(([kind, [painter, effect]]) => [kind, painter, { effects: [effect] }] as const),
+  ...Object.entries(paints).flatMap(([kind, [painter, paint]]) => [
+    [`${kind} fill`, painter, { fills: [paint] }] as const,
+    [`${kind} stroke`, painter, { strokes: [paint], stroke }] as const,
+  ]),
+  ["theme style without a background blur", "server", { effects: "soft" }] as const,
+  ["theme style with a background blur", "tab", { effects: "glow" }] as const,
+]
 
 function opened(looks: readonly object[], wait = 5_000) {
   const { doom: fold, slides } = doom.doomFromTree({
-    theme: testTheme,
+    theme: { ...testTheme, effectStyles: { ...testTheme.effectStyles, glow: [blurred] } },
     slides: looks.map((look, at) => ({
       children: [
         {
@@ -57,9 +105,7 @@ function opened(looks: readonly object[], wait = 5_000) {
     email,
     shots,
     wait,
-    fonts: new FontSource(undefined, async () => {
-      throw new Error("no network in this test")
-    }),
+    fonts: sources.fonts,
     originals: undefined,
     stores: 1,
   })
@@ -68,9 +114,10 @@ function opened(looks: readonly object[], wait = 5_000) {
     server,
     wanted: () => shots.wantedAmong(shelf, slides),
     told: () => shots.wanted(shelf),
-    tabSays: () => shots.keep(shelf, 1, { keys, images: [] }),
     tabSends: (at: number, data: string) =>
       shots.keep(shelf, 1, { keys, images: [{ ...keys[at]!, type: "image/jpeg", data }] }),
+    exportDeck: () => shots.exports.exportDeck({ account: email, fold, format: "pdf", slides, sources }),
+    close: () => shots.exports.close(),
     take: async (view?: ScreenshotView) => {
       const taken = await screenshots(id, fold, slides, undefined, view)
       if (taken === "no painter") throw new Error(taken)
@@ -80,85 +127,95 @@ function opened(looks: readonly object[], wait = 5_000) {
   }
 }
 
-it("gives an agent the server's picture without asking the open tab to paint", async () => {
-  const { server, take, told } = opened([plain, plain])
+it("gives an agent the server's picture when it is first, and then stops asking the open tab", async () => {
+  const { server, take, wanted, slides } = opened([plain, plain])
   const taking = take()
+  expect(wanted()).toEqual(slides)
   for (const [at, data] of ["first", "second"].entries()) {
     await expect.poll(() => server.paints.length).toBe(at + 1)
     server.paints[at]!.answer(data)
   }
   expect(await taking).toEqual(["first", "second"])
-  expect(told()).toBe(false)
+  expect(wanted()).toEqual([])
 })
 
-it("asks the open tab for a slide the server refuses, and gives the refusal when the tab sends nothing", async () => {
+it("gives an agent the open tab's picture when it is first, so a slow or stuck server costs nothing", async () => {
+  const { server, take, wanted, tabSends, slides } = opened([plain, plain])
+  const taking = take()
+  expect(wanted()).toEqual(slides)
+  expect(server.paints).toHaveLength(1)
+  tabSends(0, "tab")
+  tabSends(1, "tab too")
+  expect(await taking).toEqual(["tab", "tab too"])
+  expect(server.paints).toHaveLength(1)
+})
+
+it("adds nothing to a server that is painting for another agent or exporting a deck, and waits for the open tab as before", async () => {
+  const painting = opened([plain])
+  void painting.server.paint({} as PictureRequest)
+  const beside = painting.take()
+  expect(painting.wanted()).toEqual(painting.slides)
+  painting.tabSends(0, "tab")
+  expect(await beside).toEqual(["tab"])
+  expect(painting.server.paints).toHaveLength(1)
+
+  const exporting = opened([plain])
+  void exporting.exportDeck()
+  const during = exporting.take()
+  expect(exporting.wanted()).toEqual(exporting.slides)
+  exporting.tabSends(0, "tab")
+  expect(await during).toEqual(["tab"])
+  expect(exporting.server.paints).toHaveLength(0)
+  await exporting.close()
+})
+
+it("waits for the open tab when the server refuses, then asks the server for what it can draw", async () => {
   const deck = opened([plain])
   const taking = deck.take()
   deck.server.paints[0]!.answer(refused)
-  await expect.poll(deck.wanted).toEqual(deck.slides)
   deck.tabSends(0, "tab")
   expect(await taking).toEqual(["tab"])
   const alone = opened([plain], 10)
   const unanswered = alone.take()
   alone.server.paints[0]!.answer(refused)
+  await expect.poll(() => alone.server.paints.length).toBe(2)
+  expect(alone.server.paints.map(({ request }) => request.whole)).toEqual([true, undefined])
+  alone.server.paints[1]!.answer(refused)
   expect(await unanswered).toEqual([refused])
 })
 
-it("asks the open tab for every slide left once the server is slow, takes the first picture of each, and drops the paint that lost", async () => {
-  const { server, take, wanted, tabSends, slides } = opened([plain, plain])
+it.each(looks)("takes a slide with a %s from the %s", async (_, painter, look) => {
+  const { server, take, wanted, tabSends, slides } = opened([look])
   const taking = take()
-  await expect.poll(wanted).toEqual(slides)
-  expect(server.paints[0]!.request.over?.aborted).toBe(false)
-  tabSends(0, "tab")
-  await expect.poll(() => server.paints.length).toBe(2)
-  expect(server.paints[0]!.request.over?.aborted).toBe(true)
-  server.paints[1]!.answer("server")
-  expect(await taking).toEqual(["tab", "server"])
-  expect(wanted()).toEqual([])
-})
-
-it("leaves a photo to the open tab, so its paint holds up no other agent", async () => {
-  const { server, take, wanted, tabSends, slides } = opened([withPhoto])
-  const taking = take()
-  await expect.poll(wanted).toEqual(slides)
+  expect(wanted()).toEqual(slides)
+  expect(server.paints).toHaveLength(painter === "server" ? 1 : 0)
   tabSends(0, "tab")
   expect(await taking).toEqual(["tab"])
-  expect(server.paints).toHaveLength(0)
 })
 
-it("paints a photo on the server once the open tab is late, though that tab said it was painting, and then does not wait for that tab again until it answers", async () => {
-  const { server, take, tabSays, tabSends, wanted, slides } = opened([withPhoto], 50)
-  const late = take()
-  await expect.poll(wanted).toEqual(slides)
-  tabSays()
+it("asks the open tab only for the photo slide of a deck once the server has painted the others", async () => {
+  const { server, take, wanted, tabSends, slides } = opened([plain, withPhoto])
+  const taking = take()
+  expect(wanted()).toEqual(slides)
+  server.paints[0]!.answer("server")
+  await expect.poll(wanted).toEqual([slides[1]])
+  tabSends(1, "tab")
+  expect(await taking).toEqual(["server", "tab"])
+  expect(server.paints).toHaveLength(1)
+})
+
+it("paints a photo on the server when the open tab sends nothing, and takes it from that tab again as soon as it answers", async () => {
+  const { server, take, tabSends, told } = opened([withPhoto], 10)
+  const first = take()
   await expect.poll(() => server.paints.length).toBe(1)
   server.paints[0]!.answer("server")
-  expect(await late).toEqual(["server"])
-  const next = take()
-  await new Promise((resolve) => setImmediate(resolve))
-  expect(server.paints).toHaveLength(2)
+  expect(await first).toEqual(["server"])
+  const inSilence = take()
+  await expect.poll(() => server.paints.length).toBe(2)
+  expect(told()).toBe(true)
   server.paints[1]!.answer("again")
-  expect(await next).toEqual(["again"])
+  expect(await inSilence).toEqual(["again"])
   tabSends(0, "tab")
   expect(await take()).toEqual(["tab"])
+  expect(server.paints).toHaveLength(2)
 })
-
-it.each([
-  ["frosted glass", frosted],
-  ["a color emoji", emoji],
-])(
-  "waits for the open tab's picture of %s, which the server draws without, and paints when no tab sends it",
-  async (_, look) => {
-    const { server, take, wanted, tabSends, slides } = opened([look])
-    const taking = take()
-    await expect.poll(wanted).toEqual(slides)
-    expect(server.paints).toHaveLength(0)
-    tabSends(0, "tab")
-    expect(await taking).toEqual(["tab"])
-    const alone = opened([look], 10)
-    const unsent = alone.take()
-    await expect.poll(() => alone.server.paints.length).toBe(1)
-    alone.server.paints[0]!.answer("server")
-    expect(await unsent).toEqual(["server"])
-  },
-)

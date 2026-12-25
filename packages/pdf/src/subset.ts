@@ -35,25 +35,15 @@ type Subset = {
 export type Subsetter = (font: Uint8Array, glyphs: Iterable<number>, axes: Axes) => Subset
 
 const dropTableSet = 3
-const unused = [
-  "GSUB",
-  "GPOS",
-  "GDEF",
-  "BASE",
-  "JSTF",
-  "MATH",
-  "kern",
-  "STAT",
-  "COLR",
-  "CPAL",
-  "SVG ",
-  "CBDT",
-  "CBLC",
-  "sbix",
-  "DSIG",
-]
+const colorTables = ["COLR", "CPAL", "SVG ", "CBDT", "CBLC", "sbix"]
+const unused = ["GSUB", "GPOS", "GDEF", "BASE", "JSTF", "MATH", "kern", "STAT", "DSIG", ...colorTables]
 
 const tagOf = (tag: string) => [...tag].reduce((value, char) => ((value << 8) | char.charCodeAt(0)) >>> 0, 0)
+
+export function losesColor(font: Uint8Array): boolean {
+  const { tables } = readSfnt(font)
+  return colorTables.some((tag) => tables.has(tag))
+}
 
 export async function loadSubsetter(wasm: BufferSource | WebAssembly.Module): Promise<Subsetter> {
   const instance =

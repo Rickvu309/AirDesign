@@ -1,24 +1,15 @@
 import * as doom from "@airdesign/doom"
 
-const colorEmoji = /\p{Emoji_Presentation}|\p{Emoji}\ufe0f|\ufe0f?\u20e3/u
+const effectsDrawn: ReadonlySet<string> = new Set(["dropShadow", "innerShadow", "layerBlur"])
+const paintsDrawn: ReadonlySet<string> = new Set(["solid", "gradient"])
 
-type Drawn = {
-  readonly fills?: readonly doom.Paint[]
-  readonly strokes?: readonly doom.Paint[]
-  readonly effects?: readonly { readonly kind: string }[]
-  readonly text?: { readonly chars: string }
-}
-
-export function painterFor(fold: doom.Doom, slide: doom.NodeId): "server" | "photo" | "tab" {
-  const nodes = [fold.nodes.get(slide), ...doom.descendantsOf(fold, slide)] as readonly (Drawn | undefined)[]
-  if (
-    nodes.some(
-      (node) =>
-        node?.effects?.some(({ kind }) => kind === "backgroundBlur") === true ||
-        colorEmoji.test(node?.text?.chars ?? ""),
-    )
-  )
-    return "tab"
-  const pictured = (paints: readonly doom.Paint[] = []) => paints.some(({ kind }) => kind === "image")
-  return nodes.some((node) => pictured(node?.fills) || pictured(node?.strokes)) ? "photo" : "server"
+export function serverDraws(fold: doom.Doom, slide: doom.NodeId): boolean {
+  const { effectStyles } = doom.deckOf(fold).theme
+  return [slide, ...doom.descendantsOf(fold, slide).map(({ id }) => id)].every((id) => {
+    const node = fold.nodes.get(id)
+    const paints = [...(doom.propOf(node, "fills") ?? []), ...(doom.propOf(node, "strokes") ?? [])]
+    const own = doom.propOf(node, "effects") ?? []
+    const effects = typeof own === "string" ? effectStyles[own] : own
+    return paints.every(({ kind }) => paintsDrawn.has(kind)) && effects.every(({ kind }) => effectsDrawn.has(kind))
+  })
 }

@@ -7,12 +7,11 @@ import {
 import type { SlideShot } from "@airdesign/agent"
 import type { NodeId } from "@airdesign/doom"
 
-import { pictureLimits, ServerPictures } from "../picture/server-pictures.js"
+import { ServerPictures } from "../picture/server-pictures.js"
 
 const screenshotsCap = 200_000_000
 export const leaseGrace = 5_000
 export const silentFor = 60_000
-const picturesWarmFor = 600_000
 
 export type Shelf = string & { readonly shelf: unique symbol }
 
@@ -68,11 +67,7 @@ export class DeckScreenshots {
   readonly pictures: ServerPictures
   readonly exports: ServerPictures
 
-  constructor(
-    cap = screenshotsCap,
-    now: () => number = Date.now,
-    pictures = new ServerPictures({ ...pictureLimits, idleMs: picturesWarmFor }),
-  ) {
+  constructor(cap = screenshotsCap, now: () => number = Date.now, pictures = new ServerPictures()) {
     this.pictures = pictures
     this.exports = new ServerPictures(undefined, undefined, pictures)
     this.cap = cap
@@ -166,8 +161,8 @@ export class DeckScreenshots {
     return until !== undefined && until > this.now()
   }
 
-  hush(shelf: Shelf): void {
-    this.silent.set(shelf, this.now() + silentFor)
+  serverFree(): boolean {
+    return this.pictures.painting() + this.exports.painting() === 0
   }
 
   lease(shelf: Shelf, signal: AbortSignal, gone: AbortSignal): Promise<boolean> {
@@ -230,7 +225,7 @@ export class DeckScreenshots {
         if (!until.aborted) until = heard
         taken = current()
       }
-      if (taken.size === 0 && !over.aborted) this.hush(shelf)
+      if (taken.size === 0 && !over.aborted) this.silent.set(shelf, this.now() + silentFor)
       return taken
     } finally {
       release()
