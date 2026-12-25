@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { loadBlocks } from "@airdesign/taste/browser"
-import { type RefObject, useEffect, useLayoutEffect, useRef } from "react"
+import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { arrowOf, gestureFor } from "@/lib/gestures"
 import { wayTo } from "@/present/cubes/cube-camera"
 import { faded } from "@/present/cubes/cube-fade"
@@ -24,7 +24,10 @@ export function usePresentCubes(
   stage: RefObject<HTMLElement | null>,
   at: number,
   shown: ((index: number) => ShownSlide | undefined) | undefined,
-) {
+  sound: boolean,
+): boolean {
+  const [offered, setOffered] = useState(false)
+  const wanted = useRef(sound)
   const latest = useRef(shown)
   const show = useRef<CubeShow | null>(null)
   const asked = useRef<Promise<CubeShow | null> | null>(null)
@@ -34,7 +37,9 @@ export function usePresentCubes(
   const mark = slideNow === undefined ? "" : cubeMark(slideNow)
   useLayoutEffect(() => {
     latest.current = shown
+    wanted.current = sound
   })
+  useEffect(() => show.current?.listen(sound), [sound])
   useEffect(
     () => () => {
       show.current?.end()
@@ -59,6 +64,8 @@ export function usePresentCubes(
           const host = root.querySelector<HTMLElement>("[data-present-cubes]")
           if (host === null || asked.current !== asking) return null
           show.current = cubeShow(host, { w, h }) ?? null
+          show.current?.listen(wanted.current)
+          setOffered(show.current !== null && !stillPreferred() && typeof AudioContext === "function")
           return show.current
         },
         () => null,
@@ -174,4 +181,5 @@ export function usePresentCubes(
       window.removeEventListener("keydown", key, true)
     }
   }, [stage, at, mark])
+  return offered
 }

@@ -69,7 +69,22 @@ export default async function drive(kit) {
   await page.getByRole("button", { name: presentCopy.present, exact: true }).click()
   await ready(page)
   await watched(page)
-  await page.keyboard.press("ArrowRight")
+  await page.mouse.move(300, 300)
+  await page.getByRole("button", { name: presentCopy.soundOn }).click()
+  await expect(page.getByRole("button", { name: presentCopy.soundOff })).toBeVisible()
+  await slideIs(page, 1, "the sound button stays on the slide")
+  await page.keyboard.press("p")
+  await page.keyboard.press("p")
+  await expect(
+    page.getByRole("button", { name: presentCopy.soundOff }),
+    "presenter view keeps the sound on",
+  ).toBeVisible(settled)
+  await ready(page)
+  await page.getByRole("button", { name: presentCopy.soundOff }).click()
+  await page.getByRole("button", { name: presentCopy.soundOn }).click()
+  await watched(page)
+  await page.keyboard.press("Space")
+  await slideIs(page, 2, "Space goes on after a click on the sound button")
   await did(page, "build")
   await capture("cubes-building")
   await rested(page)
@@ -110,6 +125,12 @@ export default async function drive(kit) {
   await did(page, "drop")
   await rested(page)
   await capture("cubes-gone")
+  await page.keyboard.press("Escape")
+  await page.getByRole("button", { name: presentCopy.present, exact: true }).click()
+  await page.keyboard.press("ArrowLeft")
+  await ready(page)
+  await page.mouse.move(300, 300)
+  await expect(page.getByRole("button", { name: presentCopy.soundOn }), "every show starts silent").toBeVisible(settled)
   await page.keyboard.press("Escape")
   note(
     "The cubes built, burst on a click, turned on a drag, flew into the next slide and fell away before a slide without any.",

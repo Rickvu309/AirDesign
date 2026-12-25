@@ -152,3 +152,75 @@ it("is hit where the camera shows the cubes, not where they will stand", () => {
     expect(show.hit(x + 40, y)).toBeNull()
   }
 })
+
+function listening() {
+  const heard = { started: 0, faded: 0, closed: 0 }
+  const param = () => ({
+    setValueAtTime: () => undefined,
+    linearRampToValueAtTime: () => undefined,
+    exponentialRampToValueAtTime: () => undefined,
+    setTargetAtTime: () => (heard.faded += 1),
+  })
+  const node = () => ({
+    gain: param(),
+    frequency: param(),
+    Q: param(),
+    connect: (next: unknown) => next,
+    disconnect: () => undefined,
+    start: () => (heard.started += 1),
+    stop: () => undefined,
+  })
+  vi.stubGlobal(
+    "AudioContext",
+    class {
+      readonly sampleRate = 8
+      readonly currentTime = 0
+      readonly destination = {}
+      createBuffer = () => ({ getChannelData: () => new Float32Array(8) })
+      createGain = node
+      createOscillator = node
+      createBufferSource = node
+      createBiquadFilter = node
+      resume = () => Promise.resolve()
+      close = () => Promise.resolve((heard.closed += 1))
+    },
+  )
+  return heard
+}
+
+it("stays silent until sound is turned on, then plays each move and falls quiet with it", () => {
+  const heard = listening()
+  const { show, run } = filming()
+  show.arrive(arrival(), false)
+  run(300)
+  expect(heard.started).toBe(0)
+  show.listen(true)
+  show.arrive(arrival(), false)
+  run(1)
+  const flown = heard.started
+  expect(flown).toBeGreaterThan(0)
+  show.burst([0, 0, 0])
+  expect(heard.started).toBeGreaterThan(flown)
+  const faded = heard.faded
+  run(300)
+  expect(heard.faded).toBeGreaterThan(faded)
+})
+
+it.each(["sound is turned off", "the show ends"])("fades out before it closes when %s halfway through", (how) => {
+  vi.useFakeTimers()
+  try {
+    window.setTimeout = setTimeout as unknown as typeof window.setTimeout
+    const heard = listening()
+    const { show, run } = filming()
+    show.listen(true)
+    show.arrive(arrival(), false)
+    run(10)
+    if (how === "the show ends") show.end()
+    else show.listen(false)
+    expect(heard).toMatchObject({ faded: 1, closed: 0 })
+    vi.advanceTimersByTime(1000)
+    expect(heard.closed).toBe(1)
+  } finally {
+    vi.useRealTimers()
+  }
+})

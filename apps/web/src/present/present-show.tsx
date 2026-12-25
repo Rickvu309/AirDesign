@@ -30,6 +30,8 @@ type PresentShowProps = {
   readonly morphOf?: (from: number, to: number) => LayerPairs
   readonly onFollow?: (point: { readonly x: number; readonly y: number; readonly show: Element }) => boolean
   readonly shownOf?: (index: number) => ShownSlide | undefined
+  readonly sound?: boolean
+  readonly onSound?: (on: boolean) => void
 }
 
 function held(event: MouseEvent) {
@@ -56,7 +58,9 @@ export function EndOfDeck({ small = false, kept = false }: { small?: boolean; ke
   )
 }
 
-function ShowControls(props: PresentShowProps) {
+type SoundSwitch = { readonly on: boolean; readonly flip: (event: MouseEvent) => void }
+
+function ShowControls({ sound, ...props }: Omit<PresentShowProps, "sound"> & { readonly sound: SoundSwitch | null }) {
   return (
     <div
       data-show-controls
@@ -97,6 +101,13 @@ function ShowControls(props: PresentShowProps) {
           label={presentCopy.stop}
           keys="Esc"
           {...(props.onStop === undefined ? {} : { onClick: props.onStop })}
+        />
+      )}
+      {sound === null ? null : (
+        <StageButton
+          icon={sound.on ? "sound" : "soundOff"}
+          label={sound.on ? presentCopy.soundOff : presentCopy.soundOn}
+          onClick={sound.flip}
         />
       )}
     </div>
@@ -143,7 +154,13 @@ export function PresentShow(props: PresentShowProps) {
     focusOnOpen(node)
   }, [])
   const notice = usePresentTurns(stage, props.ended ? -1 : props.at, props.shownOf)
-  usePresentCubes(stage, props.ended ? -1 : props.at, props.shownOf)
+  const on = props.sound === true
+  const offered = usePresentCubes(stage, props.ended ? -1 : props.at, props.shownOf, on)
+  const flip = (event: MouseEvent) => {
+    props.onSound?.(!on)
+    if (event.detail > 0) focusOnOpen(stage.current)
+  }
+  const sound = offered ? { on, flip } : null
   const step = props.ended ? props.onStop : props.onNext
   const onStage =
     step === undefined
@@ -184,14 +201,14 @@ export function PresentShow(props: PresentShowProps) {
         <div data-present-cubes className="pointer-events-none absolute inset-0 z-10" />
         {props.ended || props.typed === "" ? null : <GoTo typed={props.typed} />}
         {props.ended || notice === null ? null : <TurnNotice message={notice} />}
-        {props.ended ? null : <ShowControls {...props} />}
+        {props.ended ? null : <ShowControls {...props} sound={sound} />}
       </FittedSlide>
       {props.ended ? (
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-stage">
           <EndOfDeck kept={props.kept === true} />
         </div>
       ) : null}
-      {props.ended ? <ShowControls {...props} /> : null}
+      {props.ended ? <ShowControls {...props} sound={sound} /> : null}
       <p className="sr-only" aria-live="polite">
         {said}
       </p>

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import type { MouseEvent, ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import { fitWidth, type SlideSize } from "@/editing/canvas-zoom"
 import { EditorIcon, type EditorIconName } from "@/components/ui/editor-icons"
@@ -17,7 +17,7 @@ export function StageButton({
   icon: EditorIconName
   label: string
   keys?: string
-  onClick?: () => void
+  onClick?: (event: MouseEvent) => void
   large?: boolean
 }) {
   return (

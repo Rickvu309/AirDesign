@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { createPortal } from "react-dom"
 import type { SlideSize } from "@/editing/canvas-zoom"
 import { PresentShow } from "@/present/present-show"
@@ -27,6 +28,8 @@ export function PresentLayer({
   shownOf?: (index: number) => ShownSlide | undefined
 }) {
   const { show } = present
+  const [sound, setSound] = useState(false)
+  if (show === null && sound) setSound(false)
   if (show === null || size === null) return null
   const shown = { title, count, size, paint, kept: present.kept }
   const moves = {
@@ -60,6 +63,8 @@ export function PresentLayer({
       ended={show.ended}
       onPresenter={() => present.step("presenter")}
       onWake={present.wake}
+      sound={sound}
+      onSound={setSound}
       transitionOf={present.transitionOf}
       morphOf={present.morphOf}
       {...(onFollow === undefined ? {} : { onFollow })}
