@@ -426,7 +426,7 @@ export function createApi(given: ApiOptions): Server {
     leaving: given.leaving ?? new Leaving(),
     calls: new AgentCalls(given.deck, given.now ?? Date.now),
     followers: new DeckFollowers(given.now ?? Date.now),
-    screenshots: new DeckScreenshots(),
+    screenshots: given.screenshots ?? new DeckScreenshots(),
     decks: new DeckCache(),
     photoBench: new PhotoBench(given.photoService),
     track,

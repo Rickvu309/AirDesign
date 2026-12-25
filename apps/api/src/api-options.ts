@@ -6,6 +6,7 @@ import type { FeedbackSender } from "./account/linear-feedback.js"
 import type { IntercomSecrets } from "./account/intercom-token.js"
 import type { AiraSettings } from "./aira/aira.js"
 import type { Closing } from "./aira/aira-closing.js"
+import type { DeckScreenshots } from "./doom/deck-screenshots.js"
 import type { FontSource } from "./platform/font-source.js"
 import type { Leaving } from "./platform/leaving.js"
 import type { DeckListen } from "./platform/listen.js"
@@ -49,6 +50,7 @@ export type ApiOptions = {
   readonly pictures?: PictureSearch
   readonly photoService?: PhotoService
   readonly accountLimits?: AccountLimits
+  readonly screenshots?: DeckScreenshots
   readonly screenshotWait?: number
   readonly viewHold?: number
   readonly aira?: AiraSettings

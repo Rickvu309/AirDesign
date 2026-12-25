@@ -7,17 +7,18 @@ import {
 import type { SlideShot } from "@airdesign/agent"
 import type { NodeId } from "@airdesign/doom"
 
-import { ServerPictures } from "../picture/server-pictures.js"
+import { pictureLimits, ServerPictures } from "../picture/server-pictures.js"
 
 const screenshotsCap = 200_000_000
 export const leaseGrace = 5_000
 export const silentFor = 60_000
+const picturesWarmFor = 600_000
 
 export type Shelf = string & { readonly shelf: unique symbol }
 
 export const shelfOf = (deck: DeckId, account: string) => `${deck}\n${account}` as Shelf
 
-type ScreenshotKey = { readonly slide: NodeId; readonly key: string }
+export type ScreenshotKey = { readonly slide: NodeId; readonly key: string }
 
 type Taken = ReadonlyMap<NodeId, SlideShot>
 
@@ -64,10 +65,16 @@ export class DeckScreenshots {
   private bytes = 0
   private readonly cap: number
   private readonly now: () => number
-  readonly pictures = new ServerPictures()
-  readonly exports = new ServerPictures(undefined, undefined, this.pictures)
+  readonly pictures: ServerPictures
+  readonly exports: ServerPictures
 
-  constructor(cap = screenshotsCap, now: () => number = Date.now) {
+  constructor(
+    cap = screenshotsCap,
+    now: () => number = Date.now,
+    pictures = new ServerPictures({ ...pictureLimits, idleMs: picturesWarmFor }),
+  ) {
+    this.pictures = pictures
+    this.exports = new ServerPictures(undefined, undefined, pictures)
     this.cap = cap
     this.now = now
   }
@@ -191,6 +198,7 @@ export class DeckScreenshots {
     slides: readonly ScreenshotKey[],
     wait: number,
     answered = wait,
+    over: AbortSignal = new AbortController().signal,
   ): Promise<Taken | "no painter"> {
     if (!this.leased(shelf)) return "no painter"
     if (this.quiet(shelf)) {
@@ -209,8 +217,8 @@ export class DeckScreenshots {
       )
     let taken = current()
     if (taken.size === slides.length) return taken
-    const heard = AbortSignal.timeout(Math.max(wait, answered))
-    let until = AbortSignal.timeout(wait)
+    const heard = AbortSignal.any([over, AbortSignal.timeout(Math.max(wait, answered))])
+    let until = AbortSignal.any([over, AbortSignal.timeout(wait)])
     const release = this.want(shelf, slides)
     try {
       while (taken.size < slides.length && !until.aborted) {
@@ -218,10 +226,18 @@ export class DeckScreenshots {
         if (!until.aborted) until = heard
         taken = current()
       }
-      if (taken.size === 0) this.silent.set(shelf, this.now() + silentFor)
+      if (taken.size === 0 && !over.aborted) this.silent.set(shelf, this.now() + silentFor)
       return taken
     } finally {
       release()
+    }
+  }
+
+  async landed(shelf: Shelf, { slide, key }: ScreenshotKey, over: AbortSignal): Promise<string | undefined> {
+    for (;;) {
+      const data = this.fresh(shelf, slide, key)
+      if (data !== undefined || over.aborted) return data
+      await this.wait(shelf, over)
     }
   }
 

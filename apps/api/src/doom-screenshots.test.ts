@@ -4,11 +4,13 @@ import { createHash, randomBytes } from "node:crypto"
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import * as doom from "@airdesign/doom"
 import sharp from "sharp"
-import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest"
 
 import { fontShelf, shelfFolder } from "../../../tooling/pdf/font-shelf.mjs"
 import { FontSource } from "./platform/font-source.js"
+import { DeckScreenshots } from "./doom/deck-screenshots.js"
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
+import { PausedPictures } from "./testing/paused-pictures.js"
 import { DeckListen, openPool, type Mail, type Sql } from "./index.js"
 
 const origins = { publicOrigin: "https://app.example", siteOrigin: "https://site.example" }
@@ -20,6 +22,7 @@ type Pictured = { readonly ok: boolean; readonly refusal?: string; readonly miss
 
 describe("an open tab sends the screenshot of each slide of a Doom deck, and an agent reads it", () => {
   const mails: Mail[] = []
+  const pictures = new PausedPictures()
   let base = ""
   let pool: Sql = openPool("postgres://deck@127.0.0.1/api")
   let close = async () => {}
@@ -34,6 +37,7 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
       session,
       deck: pool,
       listen,
+      screenshots: new DeckScreenshots(undefined, undefined, pictures),
       screenshotWait: 150,
       fonts: new FontSource(fontShelf(shelfFolder)),
       send: async (mail) => void mails.push(mail),
@@ -45,6 +49,10 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
       await session.end()
       await pool.end()
     }
+  })
+
+  beforeEach(() => {
+    pictures.paused = false
   })
 
   afterAll(async () => {
@@ -87,6 +95,7 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
   const followed = (deck: string, rev: number, cookie: string) => send(deck, rev, { keys: [], images: [] }, cookie)
 
   it("asks the tab for no screenshot until an agent reads, then names the slides the agent asked for and gives it the current one", async () => {
+    pictures.paused = true
     const { cookie, client, made } = await opened()
     try {
       const { rev, keyOf, slides } = await keysOf(made.deck, cookie)
@@ -117,6 +126,7 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
   })
 
   it("reports a font failure for the current slide and accepts a later capture of the same revision", async () => {
+    pictures.paused = true
     const { cookie, client, made } = await opened()
     try {
       const { rev, keyOf, slides } = await keysOf(made.deck, cookie)
@@ -144,6 +154,7 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
   })
 
   it("tells a tab that is following the deck, in its held catch-up, that an agent asked for screenshots", async () => {
+    pictures.paused = true
     const { cookie, client, made } = await opened()
     try {
       const { rev, slides } = await keysOf(made.deck, cookie)
@@ -166,6 +177,7 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
   })
 
   it("tells a tab that was between two catch-ups when an agent asked, in its next catch-up, once", async () => {
+    pictures.paused = true
     const { cookie, client, made } = await opened()
     try {
       const { rev, slides } = await keysOf(made.deck, cookie)
@@ -184,7 +196,7 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
     }
   })
 
-  it("waits a moment for a screenshot on its way, then paints the slide on the server when the tab sends none", async () => {
+  it("paints the slide on the server when the open tab holds only an older picture of it", async () => {
     const { cookie, client, made } = await opened()
     try {
       const { rev, slides } = await keysOf(made.deck, cookie)
@@ -194,9 +206,7 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
         images: [{ slide, key: "f".repeat(64), type: "image/jpeg", data: shot }],
       }
       expect((await send(made.deck, rev, stale, cookie)).json).toMatchObject({ ok: true })
-      const started = Date.now()
       const answer = await read(client, made.deck, { slide })
-      expect(Date.now() - started).toBeGreaterThanOrEqual(100)
       expect(answer.structuredContent).toMatchObject({ ok: true, screenshots: [slide] })
       expect((answer.structuredContent as { note: string }).note).not.toContain("No screenshot")
       const images = (answer.content as readonly Block[]).filter((block) => block.type === "image")
@@ -210,6 +220,7 @@ describe("an open tab sends the screenshot of each slide of a Doom deck, and an 
   })
 
   it("picks up a screenshot that lands while the agent waits", async () => {
+    pictures.paused = true
     const { cookie, client, made } = await opened()
     try {
       const { rev, keyOf, slides } = await keysOf(made.deck, cookie)
