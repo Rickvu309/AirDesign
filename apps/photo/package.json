@@ -1,0 +1,30 @@
+{
+  "name": "@airdesign/photo",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "licenses",
+    "models.json",
+    "birefnet.onnx.br",
+    "fetch-models.mjs"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "models": "node fetch-models.mjs",
+    "start": "node --enable-source-maps dist/start.js",
+    "lint": "oxlint",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "onnxruntime-node": "1.31.1",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "oxlint": "^1.90.0",
+    "typescript": "catalog:"
+  }
+}

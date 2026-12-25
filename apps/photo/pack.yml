@@ -1,0 +1,17 @@
+layer: app
+metadata:
+  purpose: The photo service, which cuts a subject out of a photo and erases things from it apart from the API.
+public: []
+max_public_names: 0
+max_lines: 1110
+layout:
+  - birefnet.onnx.br
+  - Dockerfile
+  - Dockerfile.dockerignore
+  - fetch-models.mjs
+  - licenses/*.txt
+  - models.json
+  - package.json
+  - tsconfig.json
+  - src/*.ts
+  - src/testing/*.ts

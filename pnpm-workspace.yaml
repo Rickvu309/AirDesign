@@ -9,6 +9,7 @@ catalog:
 allowBuilds:
   core-js: false
   esbuild: true
+  onnxruntime-node: false
   workerd: true
 
 packageExtensions:

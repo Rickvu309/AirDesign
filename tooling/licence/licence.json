@@ -501,6 +501,36 @@
       "name": "Pale blue clouds photo on the credits waitlist, by Cuvii on Unsplash (https://unsplash.com/photos/soft-white-clouds-against-a-pale-blue-sky-dmQhktXQ0ew)",
       "licence": "Unsplash License",
       "files": ["apps/web/src/credits/waitlist-clouds.jpg"]
+    },
+    {
+      "name": "Multi-level foreground estimation from PyMatting (https://github.com/pymatting/pymatting), ported to TypeScript for clean cut-out edges",
+      "licence": "MIT",
+      "files": ["apps/photo/src/foreground.ts", "apps/photo/licenses/pymatting.txt"]
+    },
+    {
+      "name": "BiRefNet model by Zheng Peng (https://huggingface.co/ZhengPeng7/BiRefNet), its weights fetched when the photo service is built, its graph exported from the same files",
+      "licence": "MIT",
+      "files": ["apps/photo/birefnet.onnx.br", "apps/photo/licenses/BiRefNet.txt"]
+    },
+    {
+      "name": "BEN2 base model by Prama LLC (https://huggingface.co/PramaLLC/BEN2), fetched when the photo service is built",
+      "licence": "MIT",
+      "files": ["apps/photo/licenses/BEN2.txt"]
+    },
+    {
+      "name": "Lucida model by Ege Orcun (https://huggingface.co/egeorcun/lucida), tuned from BiRefNet by Zheng Peng (https://github.com/ZhengPeng7/BiRefNet), trained in part on ToonOut (CC BY 4.0, https://huggingface.co/datasets/joelseytre/toonout), in the ONNX file converted by Pink Pixel (https://huggingface.co/PinkPixel/lucida-onnx), fetched when the photo service is built",
+      "licence": "MIT, Apache-2.0 for the conversion",
+      "files": ["apps/photo/licenses/Lucida.txt", "apps/photo/licenses/BiRefNet.txt"]
+    },
+    {
+      "name": "LaMa model by Samsung Research (https://github.com/advimman/lama), in the ONNX file converted by Carve (https://huggingface.co/Carve/LaMa-ONNX), fetched when the photo service is built",
+      "licence": "Apache-2.0",
+      "files": ["apps/photo/licenses/LaMa.txt"]
+    },
+    {
+      "name": "ONNX Runtime by Microsoft (https://github.com/microsoft/onnxruntime), whose npm package leaves its licence out, shipped in the photo service",
+      "licence": "MIT",
+      "files": ["apps/photo/licenses/onnxruntime.txt"]
     }
   ],
   "contact": "minhquanvu3902@gmail.com",
