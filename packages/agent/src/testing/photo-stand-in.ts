@@ -14,10 +14,11 @@ export function photoStandIn(): PhotoStandIn {
       new Map(assets.flatMap((asset) => (made.has(asset) ? [[asset, made.get(asset)!.recipe] as const] : []))),
     bake: async (_deck, asset, recipe) => {
       const original = made.get(asset)?.original ?? asset
-      if (Object.keys(recipe).length === 0) return { ok: true, asset: original, ...size, alpha: false, same: true }
+      if (Object.keys(recipe).length === 0)
+        return { ok: true, asset: original, recipe, ...size, alpha: false, same: true }
       const baked = storedPicture((made.size + 160).toString(16).padStart(2, "0").repeat(32))
       made.set(baked, { original, recipe })
-      return { ok: true, asset: baked, ...size, alpha: recipe.cutOut !== undefined, same: false }
+      return { ok: true, asset: baked, recipe, ...size, alpha: recipe.cutOut !== undefined, same: false }
     },
     shadow: async (_deck, _asset, shade) => {
       shades.push(shade)

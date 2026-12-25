@@ -44,7 +44,7 @@ import { resourceChallenge } from "./oauth/discovery.js"
 import { doomRouteList, doomViewHost } from "./doom/doom-route.js"
 import { shareRouteList } from "./doom/share-route.js"
 import { PhotoBench, photoBudget } from "./photo/photo-bench.js"
-import { agentPhoto, photoRoute } from "./photo/photo-host.js"
+import { agentPhoto, photoRecipeRoute, photoRoute } from "./photo/photo-host.js"
 import { accountLimitsOf } from "./platform/account-limits.js"
 import { presentRouteList } from "./doom/present-route.js"
 import { clientCounter, type CountClient } from "./doom/older-clients.js"
@@ -353,6 +353,7 @@ export const routes: readonly Route[] = [
   intercomTokenHttp(http),
   ...doomRouteList(http),
   photoRoute(http, ({ options }: Visit, email) => ({ bench: options.photoBench, photo: photoVisit(options, email) })),
+  photoRecipeRoute(http, ({ options }: Visit) => options.deck),
   logoRoute(http, countedFinder),
   ...shareRouteList({
     ...http,

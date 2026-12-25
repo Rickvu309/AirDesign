@@ -148,6 +148,7 @@ export type PhotoEdited =
   | {
       readonly ok: true
       readonly asset: StoredPicture
+      readonly recipe: PhotoRecipe
       readonly width: number
       readonly height: number
       readonly alpha: boolean

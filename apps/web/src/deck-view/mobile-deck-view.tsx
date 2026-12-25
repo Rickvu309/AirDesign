@@ -33,6 +33,7 @@ import { reloadOnce, useNewerReload } from "@/lib/newer-build"
 import { usePageMark } from "@/lib/page-mark"
 import { DeckSaveLine } from "./deck-save-line"
 import { GuestPage } from "@/editor/guest-page"
+import { PhonePhoto, usePhonePhoto } from "@/editor/phone-photo"
 import { PhoneSlideGrid } from "./phone-slide-grid"
 import { roundButton, SlidePager } from "./slide-pager"
 import { useSlideArrival } from "./use-slide-arrival"
@@ -107,7 +108,8 @@ function AiraLayout({
   const product = doom.deckProduct(view)
   const [working, setWorking] = useState(false)
   const stuck = useNewerReload(client, working)
-  const { assetUrl } = useAssetUrls(client.deck, view)
+  const assets = useAssetUrls(client.deck, view)
+  const { assetUrl } = assets
   useSlideScreenshots(client, assetUrl)
   const slides = useMemo(() => doom.slidesOf(view).map((slide) => slide.id), [view])
   const [grid, setGrid] = useState(false)
@@ -124,6 +126,7 @@ function AiraLayout({
     slides.findIndex((slide) => slide === chosen),
   )
   const shown = slides[at]
+  const photo = usePhonePhoto(client, view, shown)
   const { size } = doom.deckOf(view)
   const width = room === null ? 0 : fitWidth(room, size, 0, 16)
   const name = doom.deckName(view)
@@ -210,14 +213,15 @@ function AiraLayout({
             {shown === undefined ? (
               <p className="self-center text-sm text-muted-foreground">{emptyDeckViewCopy[product]}</p>
             ) : width > 0 ? (
-              <div className="relative">
+              <div ref={photo.slideBox} className="relative">
                 <ViewSlide
-                  view={view}
+                  view={photo.shown}
                   slide={shown}
                   width={width}
                   assetUrl={assetUrl}
-                  picked={[]}
-                  onPick={undefined}
+                  picked={photo.picked}
+                  onPick={photo.onPick}
+                  pickFrom={photo.pickFrom}
                   className="rounded-xs shadow-[0_0_0_1px_var(--black-10),0_3px_8px_var(--black-5)]"
                 />
                 <div ref={glow} aria-hidden="true" data-slide-glow className="pointer-events-none absolute inset-0" />
@@ -239,6 +243,9 @@ function AiraLayout({
             </p>
           ) : null}
         </div>
+        {shown === undefined ? null : (
+          <PhonePhoto client={client} view={view} slide={shown} photo={photo} assets={assets} />
+        )}
         <div className="flex min-h-0 flex-1 flex-col pb-[env(safe-area-inset-bottom)]" data-phone-aira>
           <div className="mx-auto flex min-h-0 w-full max-w-150 flex-1 flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
             <AiraDeckPanel

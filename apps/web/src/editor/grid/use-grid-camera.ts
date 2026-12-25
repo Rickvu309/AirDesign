@@ -26,8 +26,7 @@ import {
   type GridCamera,
   type GridView,
 } from "@/editing/grid-camera"
-import { typing } from "./use-canvas-keys"
-import { composing } from "@/lib/composing"
+import { composing, typing } from "@/lib/composing"
 
 const settleAfter = 180
 

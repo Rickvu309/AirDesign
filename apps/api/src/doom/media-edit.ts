@@ -34,6 +34,17 @@ export async function keepPhotoEdit(db: Sql, deck: DeckId, sha256: StoredPicture
   await db.query(keepSql, [deck, sha256, edit.original, JSON.stringify(edit.recipe)])
 }
 
+export async function photoRecipe(
+  db: Sql,
+  { deck, sha256, email }: { readonly deck: DeckId; readonly sha256: StoredPicture; readonly email: string },
+) {
+  if (!(await canEditDeck(db, email, deck))) return { ok: false, refusal: "owner" } as const
+  return {
+    ok: true,
+    ...((await photoEdits(db, deck, [sha256])).get(sha256) ?? { original: sha256, recipe: {} }),
+  } as const
+}
+
 export async function openPhoto(
   db: Sql,
   { deck, sha256, email }: { readonly deck: DeckId; readonly sha256: StoredPicture; readonly email: string },
@@ -42,9 +53,9 @@ export async function openPhoto(
 ) {
   if (!(await canEditDeck(db, email, deck))) return { ok: false, refusal: "owner" } as const
   if (store === undefined) return { ok: false, refusal: "storage" } as const
-  const original = (await photoEdits(db, deck, [sha256])).get(sha256)?.original ?? sha256
-  const held = await heldBytes(db, deck, like === undefined ? [original] : [original, like], store)
-  const bytes = held.get(original)
-  if (bytes === undefined || (like !== undefined && !held.has(like))) return { ok: false, refusal: "missing" } as const
-  return { ok: true, original, bytes, like: like === undefined ? undefined : held.get(like) } as const
+  const { original, recipe } = (await photoEdits(db, deck, [sha256])).get(sha256) ?? { original: sha256, recipe: {} }
+  const found = await heldBytes(db, deck, like === undefined ? [original] : [original, like], store)
+  const bytes = found.get(original)
+  if (bytes === undefined || (like !== undefined && !found.has(like))) return { ok: false, refusal: "missing" } as const
+  return { ok: true, original, held: recipe, bytes, like: like === undefined ? undefined : found.get(like) } as const
 }

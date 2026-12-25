@@ -18,6 +18,7 @@ import { loadDeckBlocks } from "./deck-blocks"
 import { finishFigures } from "./figure-writes"
 import { storedWrites } from "./stored-pictures"
 import { tellDetach } from "./detach-told"
+import { leaveDeck } from "./left-deck"
 import { tellRefusal, toldDeck } from "./refusal-told"
 
 export type EditorClient = Pick<
@@ -170,6 +171,7 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
       stop.signal.addEventListener("abort", unheard)
       if (!current || gone) return
       const told = toldDeck(opened.deck, tellRefusal, tellDetach, finishFigures)
+      stop.signal.addEventListener("abort", () => leaveDeck(told))
       finishFigures(told)
       setOpening({ status: "ready", deck: told, id: deck })
     }, failed)

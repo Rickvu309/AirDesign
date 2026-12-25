@@ -16,9 +16,10 @@ const picture = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 
 const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3])
 const closers: (() => void)[] = []
 
-async function standIn(answer: (res: ServerResponse, req: IncomingMessage) => void, ms?: number) {
+async function standIn(answer: (res: ServerResponse, req: IncomingMessage) => void, answerMs = 20_000) {
   const heard: Heard[] = []
   const server = createServer((req, res) => {
+    if (req.url === "/health") return void res.end("{}")
     const pieces: Buffer[] = []
     req.on("data", (piece: Buffer) => pieces.push(piece))
     req.on("end", () => {
@@ -37,7 +38,7 @@ async function standIn(answer: (res: ServerResponse, req: IncomingMessage) => vo
     server.close()
   })
   const url = `http://127.0.0.1:${String((server.address() as AddressInfo).port)}`
-  return { heard, service: photoService({ url, secret: "stand-in" }, ms) }
+  return { heard, service: photoService({ url, secret: "stand-in" }, { answer: answerMs }) }
 }
 
 const pictured = (res: ServerResponse) => void res.writeHead(200, { "content-type": "image/png" }).end(picture)
@@ -101,7 +102,32 @@ describe("photoService", () => {
     expect(await silent.service.cutOut(jpeg, {})).toEqual({ ok: false, refusal: "service" })
     const stalled = await standIn((res) => void res.writeHead(200).write(picture), 150)
     expect(await stalled.service.cutOut(jpeg, {})).toEqual({ ok: false, refusal: "service" })
-    const gone = photoService({ url: "http://127.0.0.1:1", secret: "stand-in" }, 500)
+    const gone = photoService({ url: "http://127.0.0.1:1", secret: "stand-in" }, { wake: 0 })
     expect(await gone.cutOut(jpeg, {})).toEqual({ ok: false, refusal: "service" })
+  })
+  it("sends a picture once, even when the service falls over while it works", async () => {
+    const { heard, service } = await standIn((res) => void res.destroy())
+    expect(await service.cutOut(jpeg, {})).toEqual({ ok: false, refusal: "service" })
+    expect(heard).toHaveLength(1)
+  })
+
+  it("waits for a service that was asleep to wake, and then sends the picture once", async () => {
+    const port = await new Promise<number>((resolve) => {
+      const server = createServer().listen(0, "127.0.0.1", () => {
+        const { port } = server.address() as AddressInfo
+        server.close(() => resolve(port))
+      })
+    })
+    let heard = 0
+    const server = createServer((req, res) => {
+      if (req.url === "/health") return void res.end("{}")
+      heard += 1
+      pictured(res)
+    })
+    closers.push(() => void server.close())
+    const asked = photoService({ url: `http://127.0.0.1:${String(port)}`, secret: "stand-in" }).cutOut(jpeg, {})
+    setTimeout(() => server.listen(port, "127.0.0.1"), 700)
+    expect(await asked).toEqual({ ok: true, bytes: picture })
+    expect(heard).toBe(1)
   })
 })

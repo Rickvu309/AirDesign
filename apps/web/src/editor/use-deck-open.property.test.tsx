@@ -23,7 +23,7 @@ for (const [name, value] of Object.entries({
   vi.stubGlobal(name, value)
 
 const { createRoot } = await import("react-dom/client")
-const { useDoomDeck } = await import("./deck-session/index")
+const { useDoomDeck, whenLeft } = await import("./deck-session/index")
 
 afterAll(() => {
   vi.unstubAllGlobals()
@@ -125,3 +125,26 @@ it.each(answers.map((answer) => [JSON.stringify(answer), answer] as const))(
     await act(async () => root.unmount())
   },
 )
+
+it("tells work that still runs when the deck is left", async () => {
+  const memory = memoryDoomRemote(start)
+  const deck = crypto.randomUUID()
+  await memory.create({ deck })
+  const storage = memoryStorage()
+  let opening: Opening = { status: "loading" }
+  function Probe() {
+    opening = useDoomDeck(deck, { remote: memory, storage, measure: () => null, reload: () => false })
+    return null
+  }
+  const root = createRoot(window.document.createElement("div"))
+  await act(async () => root.render(<Probe />))
+  await settle()
+  const left = vi.fn()
+  const opened = opening as Opening
+  if (opened.status !== "ready") throw new Error(opened.status)
+  whenLeft(opened.deck, left)
+  await act(async () => root.render(<Probe />))
+  expect(left).not.toHaveBeenCalled()
+  await act(async () => root.unmount())
+  expect(left).toHaveBeenCalledOnce()
+})

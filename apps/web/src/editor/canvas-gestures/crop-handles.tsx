@@ -1,13 +1,15 @@
 import { useId } from "react"
 import * as doom from "@airdesign/doom"
-import { cropShown, imageArea, type CropGrip } from "./crop-drag"
+import { type Area, cropShown, imageArea, type CropGrip } from "./crop-drag"
 import { ScreenSized } from "./screen-sized"
 import { apply, type Placed, type Point } from "@/editing/slide-geometry"
+import type { PhotoTurn } from "../photo-edit/index"
 import { resizeCursor, type ResizeGrip } from "./transform-math"
 
 export type CropTarget = {
   readonly node: doom.NodeId
   readonly natural: { readonly width: number; readonly height: number } | null
+  readonly turn?: PhotoTurn | null
 }
 
 const edge = "var(--primary-strong)"
@@ -54,6 +56,21 @@ function cornerPath(x: number, y: number): string {
   return `M${String((x === 0 ? 1 : -1) * leg)},0H0V${String((y === 0 ? 1 : -1) * leg)}`
 }
 
+function TurnedPicture({ turn, area }: { readonly turn: PhotoTurn; readonly area: Area }) {
+  const { url, degrees, growth, natural } = turn
+  const [w, h] = [natural.width, natural.height]
+  const place = `translate(${String(area.x)} ${String(area.y)}) scale(${String(area.width / w)} ${String(area.height / h)})`
+  return (
+    <image
+      href={url}
+      width={w}
+      height={h}
+      preserveAspectRatio="none"
+      transform={`${place} translate(${String(w / 2)} ${String(h / 2)}) rotate(${String(degrees)}) scale(${String(growth)}) translate(${String(-w / 2)} ${String(-h / 2)})`}
+    />
+  )
+}
+
 export function CropHandles({
   placed,
   view,
@@ -79,10 +96,23 @@ export function CropHandles({
     const at = apply(placed.matrix, { x: x * w, y: y * h })
     return { x: at.x * scale, y: at.y * scale }
   }
+  const turn = target.turn?.node === target.node ? target.turn : null
   const gripReach = cropGripReach(Math.abs(w * scale), Math.abs(h * scale))
   const hitShort = Math.min(reach, gripReach * 2)
   return (
     <g data-crop-handles="">
+      {turn === null ? null : (
+        <g transform={`matrix(${[a, b, c, d, e, f].map((value) => String(value * scale)).join(" ")})`}>
+          <clipPath id={`${clip}-turn`}>
+            <rect width={w} height={h} />
+          </clipPath>
+          <g clipPath={`url(#${clip}-turn)`} data-crop-turn={turn.degrees}>
+            <g transform={mirror}>
+              <TurnedPicture turn={turn} area={image} />
+            </g>
+          </g>
+        </g>
+      )}
       {url === undefined ? null : (
         <g transform={`matrix(${[a, b, c, d, e, f].map((value) => String(value * scale)).join(" ")})`}>
           <clipPath id={clip}>
@@ -90,6 +120,11 @@ export function CropHandles({
           </clipPath>
           <g clipPath={`url(#${clip})`}>
             <g transform={mirror}>
+              {turn === null ? null : (
+                <g opacity={0.45}>
+                  <TurnedPicture turn={turn} area={image} />
+                </g>
+              )}
               <image
                 data-grip="crop-move"
                 href={url}
@@ -98,7 +133,7 @@ export function CropHandles({
                 width={image.width}
                 height={image.height}
                 preserveAspectRatio="none"
-                opacity={0.45}
+                opacity={turn === null ? 0.45 : 0}
                 style={{ pointerEvents: "all", cursor: "move" }}
               />
             </g>

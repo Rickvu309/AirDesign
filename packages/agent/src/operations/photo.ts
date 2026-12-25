@@ -170,7 +170,7 @@ export const photo = defineOperation({
       })
     const old = shadowOf(at.view, layer)
     const reshaped = (["straighten", "cutOut", "erase"] as const).some(
-      (part) => !doom.sameValue(before[part] ?? null, recipe[part] ?? null),
+      (part) => !doom.sameValue(before[part] ?? null, baked.recipe[part] ?? null),
     )
     const drop = old !== undefined && (back || (wasCut && !cut) || off(shadow) || shade !== undefined)
     if (drop) await at.edit({ op: "remove", targets: [old.id] })
@@ -178,14 +178,16 @@ export const photo = defineOperation({
     const notes = [
       ...(baked.same && Object.keys(recipe).length > 0
         ? ["Nothing to change was found, so the photo is the original."]
-        : []),
+        : !doom.sameValue(baked.recipe, recipe)
+          ? ["Nothing to change was found, so the photo is as it was."]
+          : []),
       ...(old !== undefined && !drop && reshaped
         ? ["The shadow still has the old shape. Send shadow again to redraw it."]
         : []),
     ]
     return {
       id: layer.id,
-      photo: baked.same ? {} : recipe,
+      photo: baked.recipe,
       ...(under === undefined ? {} : { shadow: under }),
       ...(notes.length === 0 ? {} : { note: notes.join(" ") }),
     }

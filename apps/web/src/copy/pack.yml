@@ -46,6 +46,7 @@ public:
   - page-load-copy.ts
   - picture-copy.ts
   - present-copy.ts
+  - photo-copy.ts
   - product-copy.ts
   - selection-colors-copy.ts
   - settings-copy.ts

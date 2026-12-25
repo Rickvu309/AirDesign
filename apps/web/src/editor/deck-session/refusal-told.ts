@@ -6,6 +6,7 @@ import { designCopy } from "@/copy/design-copy"
 import { refusalCopy, refusalFileCopy } from "@/copy/editor-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { blockName, detachedBlocks, unlinkedBlocks } from "./block-link"
+import { cancelHeld, stepBackToHeld, stepOverHeld } from "./held-undo"
 import { tellDetach, type DetachTell } from "./detach-told"
 
 export function refusalText(view: doom.Doom, refusal: doom.Refusal): string {
@@ -44,6 +45,7 @@ export function toldDeck(
 ): DoomDeck {
   const told = (refusal: doom.Refusal) => tell(refusalText(deck.view(), refusal))
   let shown: { readonly step: string | undefined } | null = null
+  let stepped: string | undefined
   const hide = () => {
     if (shown === null) return
     shown = null
@@ -70,6 +72,12 @@ export function toldDeck(
     if (turned.ok) turnedFrom(wrapped, { before, once: turned.once })
     return turned
   }
+  const takeBack = () => {
+    stepped = undefined
+    const turned = turnedOver(() => deck.undo(), refusalCopy.undoChanged)
+    if (turned.ok || turned.reason !== "refused") stepBackToHeld(wrapped, !turned.ok && turned.reason === "nothing")
+    return turned
+  }
   const wrapped: DoomDeck = {
     ...deck,
     push(writes, options) {
@@ -81,22 +89,27 @@ export function toldDeck(
       }
       if ("unchanged" in pushed) return pushed
       const step = options?.step
+      if (options?.follows === undefined && (step === undefined || step !== stepped)) stepOverHeld(wrapped)
+      stepped = step
       if (shown !== null && (step === undefined || shown.step !== step)) hide()
       const [cut] = detachedBlocks(before, deck.view(), writes)
       if (cut !== undefined) {
         shown = { step }
         detach.show(blockName(before, cut), () => {
           hide()
-          wrapped.undo()
+          takeBack()
         })
       }
       return pushed
     },
     undo() {
-      return turnedOver(() => deck.undo(), refusalCopy.undoChanged)
+      return cancelHeld(wrapped) ? { ok: false, reason: "nothing" } : takeBack()
     },
     redo() {
-      return turnedOver(() => deck.redo(), refusalCopy.redoChanged)
+      stepped = undefined
+      const turned = turnedOver(() => deck.redo(), refusalCopy.redoChanged)
+      if (turned.ok) stepOverHeld(wrapped)
+      return turned
     },
   }
   return wrapped

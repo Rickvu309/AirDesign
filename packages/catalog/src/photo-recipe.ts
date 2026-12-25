@@ -11,13 +11,17 @@ export type PhotoMark =
   | { readonly box: PhotoBox }
   | { readonly points: readonly (readonly [number, number])[]; readonly width: number }
 
+export const autoLightMost = 160
+
 export type PhotoRecipe = {
   readonly straighten?: number
-  readonly light?: "auto" | { readonly [Slider in PhotoSlider]?: number }
+  readonly light?: "auto" | ({ readonly auto?: number } & { readonly [Slider in PhotoSlider]?: number })
   readonly look?: { readonly like: StoredPicture }
   readonly cutOut?: { readonly subject?: "auto" | "hair" | "glass"; readonly box?: PhotoBox }
   readonly erase?: readonly PhotoMark[]
 }
+
+export const photoShadowName = (photo: string | undefined): string => `${photo ?? "Photo"} shadow`
 
 const photoLimits = { straighten: 15, marks: 40, points: 400 } as const
 
@@ -46,7 +50,13 @@ const photoRecipeInput = z.strictObject({
   light: z
     .union([
       z.literal("auto"),
-      z.strictObject({ exposure: slider, contrast: slider, warmth: slider, saturation: slider }),
+      z.strictObject({
+        auto: z.number().min(0).max(autoLightMost).exactOptional(),
+        exposure: slider,
+        contrast: slider,
+        warmth: slider,
+        saturation: slider,
+      }),
     ])
     .exactOptional(),
   look: z.strictObject({ like: storedPictureInput }).exactOptional(),
@@ -58,7 +68,8 @@ const photoRecipeInput = z.strictObject({
 
 export const photoForms = {
   straighten: "Degrees from -15 to 15. More than 0 turns the picture clockwise.",
-  light: '"auto", or { exposure, contrast, warmth, saturation }, each from -100 to 100.',
+  light:
+    '"auto", or { exposure, contrast, warmth, saturation }, each from -100 to 100, and auto from 0 to 160, how much of the automatic light to use, where 100 is "auto".',
   look: "{ like: the hash of another picture in this deck }.",
   cutOut:
     '{ subject: "auto", "hair" or "glass", box: { x, y, w, h } around the subject }, both optional, the box in fractions of the picture from 0 to 1.',
@@ -66,13 +77,18 @@ export const photoForms = {
     "A list of up to 40 marks, each { box: { x, y, w, h } } or { points: [[x, y], ...], width }, in fractions of the original picture from 0 to 1.",
 } as const satisfies Record<keyof PhotoRecipe, string>
 
+function settledLight(light: PhotoRecipe["light"]): PhotoRecipe["light"] {
+  if (typeof light !== "object") return light
+  const moved = Object.entries(light).filter(([, value]) => value !== 0)
+  if (moved.length === 0) return undefined
+  return moved.length === 1 && light.auto === 100 ? "auto" : Object.fromEntries(moved)
+}
+
 const settled = ({ straighten, light, look, cutOut, erase }: PhotoRecipe): PhotoRecipe => {
-  const moved =
-    typeof light === "object" ? Object.fromEntries(Object.entries(light).filter(([, value]) => value !== 0)) : light
-  const lit = moved !== undefined && (moved === "auto" || Object.keys(moved).length > 0)
+  const lit = settledLight(light)
   return {
     ...(straighten === undefined || straighten === 0 ? {} : { straighten }),
-    ...(lit ? { light: moved } : {}),
+    ...(lit === undefined ? {} : { light: lit }),
     ...(look === undefined ? {} : { look }),
     ...(cutOut === undefined ? {} : { cutOut: cutOut.subject === "auto" ? withoutSubject(cutOut) : cutOut }),
     ...(erase === undefined || erase.length === 0 ? {} : { erase }),
@@ -102,3 +118,5 @@ export const readPhotoEdit = Object.assign(
   },
   { input: photoInput },
 )
+
+export const readPhotoAsk = readInput(z.strictObject({ deck: deckInput, sha256: storedPictureInput }), inputRefusal)

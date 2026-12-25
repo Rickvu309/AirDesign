@@ -2,7 +2,7 @@ import { type Product, limits, products } from "@airdesign/doom"
 import * as z from "zod/v4"
 import { creditsRoutes } from "./credits-routes.js"
 import { oauthRoutes } from "./oauth-routes.js"
-import { readPhotoEdit } from "./photo-recipe.js"
+import { type PhotoRecipe, readPhotoAsk, readPhotoEdit, readPhotoRecipe } from "./photo-recipe.js"
 import { readStoredPicture, type StoredPicture } from "./stored-picture.js"
 import {
   fieldRefusal,
@@ -188,6 +188,7 @@ function mediaAnswer(raw: unknown): raw is Signed & { readonly bytes: number; re
 
 function photoAnswer(raw: unknown): raw is {
   readonly asset: StoredPicture
+  readonly recipe: PhotoRecipe
   readonly width: number
   readonly height: number
   readonly alpha: boolean
@@ -195,10 +196,15 @@ function photoAnswer(raw: unknown): raw is {
   return (
     recordAnswer(raw) &&
     readStoredPicture(raw.asset) !== undefined &&
+    readPhotoRecipe(raw.recipe).ok &&
     wholeAnswer(raw.width) &&
     wholeAnswer(raw.height) &&
     typeof raw.alpha === "boolean"
   )
+}
+
+function recipeAnswer(raw: unknown): raw is { readonly original: StoredPicture; readonly recipe: PhotoRecipe } {
+  return recordAnswer(raw) && readStoredPicture(raw.original) !== undefined && readPhotoRecipe(raw.recipe).ok
 }
 
 export const deckRoutes = {
@@ -210,6 +216,7 @@ export const deckRoutes = {
   mediaUpload: { path: "/decks/media/upload", read: readMediaUpload, result: decode(uploadAnswer) },
   media: { path: "/decks/media", read: readMediaRequest, result: decode(mediaAnswer) },
   photo: { path: "/decks/photo", read: readPhotoEdit, result: decode(photoAnswer) },
+  photoRecipe: { path: "/decks/photo/recipe", read: readPhotoAsk, result: decode(recipeAnswer) },
 } as const
 
 export const mediaViewRoute = { path: "/decks/media/view", method: "GET" } as const

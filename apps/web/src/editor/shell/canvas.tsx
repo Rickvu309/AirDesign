@@ -11,6 +11,7 @@ import type { AssetUrls } from "@/editing/use-asset-urls"
 import { useHeldFigures } from "@/editing/use-held-figures"
 import { useDoomPictures } from "../deck-session/index"
 import { cropModeWrites, croppedPaint } from "../canvas-gestures/index"
+import { liveWrites, usePhotoShown } from "../photo-edit/index"
 import { usePictureNatural } from "./use-picture-natural"
 import { anchorOffset, type ZoomAnchor } from "./canvas-anchor"
 import { useCanvasPinch } from "./canvas-pinch"
@@ -134,8 +135,11 @@ export function DoomCanvas(props: CanvasProps) {
   const caret = session === null || words === null ? null : { ...words, node: session.node }
   const caretKey = caret === null ? "" : JSON.stringify(caret)
   useEffect(() => onWords?.(caret), [onWords, caretKey])
+  const photo = usePhotoShown(client)
   const shown = useMemo(() => {
+    const photoWrites = liveWrites(view, photo)
     const edits = [
+      ...(photoWrites.length === 0 ? [] : [{ once: "photo-preview", author, writes: photoWrites }]),
       ...(preview === null ? [] : [{ once: "preview", author, writes: preview.writes }]),
       ...(text.preview.length === 0 ? [] : [{ once: "text-preview", author, writes: text.preview }]),
     ]
@@ -143,7 +147,7 @@ export function DoomCanvas(props: CanvasProps) {
     const shown = doom.viewOf(view, edits)
     deckLocale(shown, { before: view, writes: edits.flatMap((edit) => edit.writes) })
     return shown
-  }, [view, preview, text.preview])
+  }, [view, preview, text.preview, photo])
   const painted = useDoomSlide(shown, slide, 1)
   const geometry = useMemo(() => (painted.nodes === null ? emptyGeometry : geometryOf(painted.nodes)), [painted.nodes])
   const current = kept(selection, geometry)
@@ -329,7 +333,12 @@ export function DoomCanvas(props: CanvasProps) {
   const cropAsset = cropNode === null ? undefined : croppedPaint(view, cropNode)?.asset
   const cropUrl = cropAsset === undefined ? undefined : pictures.assetUrl(cropAsset)
   const natural = usePictureNatural(cropUrl)
-  const crop = cropNode === null ? null : { node: cropNode, natural }
+  const crop = cropNode === null ? null : { node: cropNode, natural, turn: photo.turn }
+
+  const startCrop = (id: doom.NodeId) => {
+    client.push(cropModeWrites(view, id))
+    onCropping(id)
+  }
 
   const pointer = useCanvasPointer({
     stage,
@@ -353,10 +362,7 @@ export function DoomCanvas(props: CanvasProps) {
     setMarquee,
     setHover,
     crop,
-    onCrop: (id) => {
-      client.push(cropModeWrites(view, id))
-      onCropping(id)
-    },
+    onCrop: startCrop,
     onCropEnd: () => onCropping(null),
     slide,
     setFlight,
@@ -494,6 +500,9 @@ export function DoomCanvas(props: CanvasProps) {
       marquee={marquee}
       crop={crop}
       cropUrl={cropUrl}
+      onCrop={startCrop}
+      onCropEnd={() => onCropping(null)}
+      keepUrl={props.assets.keepUrl}
       onPointerDown={(event) => {
         if (event.pointerType === "touch" && event.isPrimary) beforeTouch.current = current
         if (!pinches || !pinch.down(event)) pointer.down(event)

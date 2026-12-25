@@ -34,6 +34,7 @@ async function cutInTheMiddle(bytes: Buffer): Promise<Buffer> {
 beforeAll(async () => {
   photo = await sharp(haze).resize(600, 400, { fit: "fill" }).jpeg({ quality: 92 }).toBuffer()
   service = createServer((req, res) => {
+    if (req.url === "/health") return void res.end("{}")
     const pieces: Buffer[] = []
     req.on("data", (piece: Buffer) => pieces.push(piece))
     req.on("end", () => {
@@ -183,6 +184,28 @@ describe("the route a tab edits a photo with", () => {
     expect(back.asset).toBe(original)
   }, 60_000)
 
+  it("lists no edit that changed nothing, and takes one off when the picture stays the same", async () => {
+    const { owner, deck, original, run, id } = await opened()
+    const ask = (sha256: string, recipe: object) => stack.post(deckRoutes.photo.path, { deck, sha256, recipe }, owner)
+    const read = async (sha256: string) =>
+      (await stack.post(deckRoutes.photoRecipe.path, { deck, sha256 }, owner)).recipe
+    const turned = await ask(original, { straighten: 2 })
+    expect(turned.recipe).toEqual({ straighten: 2 })
+    const faint = { exposure: 0.01 }
+    const lit = await ask(turned.asset, { straighten: 2, light: faint })
+    expect(lit).toMatchObject({ asset: turned.asset, recipe: { straighten: 2 } })
+    expect(await read(turned.asset)).toEqual({ straighten: 2 })
+    await run(`photo({ target: "${id}", straighten: 2 })`)
+    const told = await run(`photo({ target: "${id}", light: { exposure: 0.01 } })`)
+    expect(told.result).toMatchObject({ photo: { straighten: 2 }, note: expect.stringContaining("Nothing to change") })
+
+    const both = await ask(original, { straighten: 3, light: faint })
+    expect(await read(both.asset)).toEqual({ straighten: 3, light: faint })
+    const less = await ask(both.asset, { straighten: 3 })
+    expect(less).toMatchObject({ asset: both.asset, recipe: { straighten: 3 } })
+    expect(await read(both.asset)).toEqual({ straighten: 3 })
+  }, 60_000)
+
   it("answers an editor, and refuses a viewer and a stranger", async () => {
     const { owner, deck, original } = await opened()
     const [editor, viewer, stranger] = [
@@ -195,6 +218,17 @@ describe("the route a tab edits a photo with", () => {
     const asked = (who: Person) => stack.post(deckRoutes.photo.path, { deck, sha256: original, recipe }, who)
     expect((await asked(editor)).ok).toBe(true)
     for (const who of [viewer, stranger]) expect(await asked(who)).toMatchObject({ ok: false, refusal: "owner" })
+  }, 60_000)
+
+  it("reads the original and the recipe of an edited photo back, for people who can edit only", async () => {
+    const { owner, deck, original } = await opened()
+    const viewer = await stack.person("viewer")
+    await stack.post(shareRoutes.share.path, { deck, email: viewer.email, role: "can-view" }, owner)
+    const made = await stack.post(deckRoutes.photo.path, { deck, sha256: original, recipe }, owner)
+    const read = (sha256: string, who: Person) => stack.post(deckRoutes.photoRecipe.path, { deck, sha256 }, who)
+    expect(await read(made.asset, owner)).toEqual({ ok: true, original, recipe })
+    expect(await read(original, owner)).toEqual({ ok: true, original, recipe: {} })
+    expect(await read(made.asset, viewer)).toMatchObject({ ok: false, refusal: "owner" })
   }, 60_000)
 
   it("keeps an original in storage while an edit of it is in the deck", async () => {

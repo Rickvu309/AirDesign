@@ -7,6 +7,9 @@ const outline =
 const ghost =
   "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50"
 
+const photoTool =
+  "border-0 text-foreground transition-[background-color,color,opacity,scale] duration-150 ease-out hover:bg-line/60 active:not-aria-[haspopup]:translate-y-0 motion-safe:active:scale-[0.97] aria-disabled:opacity-40 aria-disabled:hover:bg-transparent aria-pressed:bg-pressed aria-pressed:text-pressed-foreground aria-pressed:hover:bg-pressed"
+
 const buttonVariants = cva(
   "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow,opacity,transform] outline-none select-none active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:not-aria-busy:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
@@ -71,6 +74,12 @@ const buttonVariants = cva(
         muted: "border-0 text-muted-foreground hover:bg-canvas hover:text-foreground",
         "tag-remove":
           "rounded-full border-0 font-normal text-faint transition-colors duration-150 hover:bg-line hover:text-foreground active:translate-y-0",
+        "photo-tool": photoTool,
+        "photo-hold": cn(photoTool, "touch-none"),
+        "photo-done":
+          "bg-primary-strong text-primary-foreground hover:bg-strong-hover active:translate-y-0 motion-safe:active:scale-[0.97] aria-disabled:bg-line aria-disabled:text-quiet aria-disabled:hover:bg-line",
+        "photo-choice":
+          "overflow-hidden rounded-md border-0 active:not-aria-[haspopup]:translate-y-0 aria-pressed:shadow-[0_0_0_2px_var(--background),0_0_0_4px_var(--ring)]",
         "editable-label":
           "block truncate rounded-md border-0 text-left text-[length:inherit] text-foreground hover:bg-black/4 active:not-aria-[haspopup]:translate-y-0",
       },
@@ -120,6 +129,15 @@ const buttonVariants = cva(
           "h-9 gap-1.5 ps-3 pe-3.5 text-[length:var(--type-dense)] leading-ui-tight active:not-aria-[haspopup]:translate-y-0 motion-safe:transition-[transform,background-color,color,box-shadow,filter] motion-safe:duration-150 motion-safe:ease-out enabled:active:scale-[0.96]",
         "sm-press":
           "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[length:var(--type-dense)] active:not-aria-[haspopup]:translate-y-0 motion-safe:transition-[transform,background-color,color,box-shadow,filter] motion-safe:duration-150 motion-safe:ease-out enabled:active:scale-[0.96]",
+        "photo-tool": "h-8 gap-1.5 ps-2 pe-2.5 text-[length:var(--type-dense)]",
+        "photo-touch": "h-11 gap-1.5 px-3 text-[length:var(--type-dense)]",
+        "photo-square": "size-8 p-0",
+        "photo-square-touch": "size-11 p-0",
+        "photo-tall": "h-13 flex-col gap-1 p-0 text-[length:var(--type-badge)] leading-ui-tight",
+        "photo-done-touch": "h-11 px-4 text-[length:var(--type-dense)]",
+        "photo-choice": "h-10 w-13 p-0",
+        "photo-chip": "h-6 rounded-full px-2.5 text-xs",
+        "photo-chip-touch": "h-9 rounded-full px-3 text-xs",
         bare: "h-auto p-0",
         "template-pill": "h-8 ps-2.5 pe-3",
         "notice-cta":

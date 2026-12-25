@@ -13,7 +13,7 @@ import { allIn, noSelection, steppedIn, steppedOut, type Selection } from "../de
 import type { SlideGeometry } from "@/editing/slide-geometry"
 import type { Tool } from "../canvas-gestures/index"
 import type { EditorClient } from "../deck-session/index"
-import { composing } from "@/lib/composing"
+import { composing, typing } from "@/lib/composing"
 
 type KeyArgs = {
   readonly client: EditorClient
@@ -47,12 +47,6 @@ const toolOf = {
 
 const nudge = 1
 const nudgeFar = 10
-
-export function typing(target: EventTarget | null): boolean {
-  return (
-    target instanceof HTMLElement && (target.isContentEditable || target.closest("input, textarea, select") !== null)
-  )
-}
 
 function live(args: KeyArgs): KeyArgs {
   const now = args.client.view()

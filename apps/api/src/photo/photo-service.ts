@@ -1,3 +1,5 @@
+import { setTimeout } from "node:timers/promises"
+
 import type { PhotoRecipe } from "@airdesign/catalog"
 import { mediaTypeOf } from "@airdesign/doom"
 
@@ -10,11 +12,27 @@ export type PhotoService = {
   readonly erase: (upright: Uint8Array, mask: Uint8Array) => Promise<Served>
 }
 
-const answerMs = 90_000
+const answerMs = 180_000
+const wakeMs = 20_000
+const knockMs = 500
 const answerBytes = 100_000_000
 
 const refusalOf = (status: number) =>
   status === 413 ? "size" : status === 422 ? "subject" : status === 429 || status === 503 ? "busy" : "service"
+
+async function awake(health: URL, signal: AbortSignal, ms: number): Promise<void> {
+  for (let knocks = Math.floor(ms / knockMs); ; knocks -= 1) {
+    try {
+      const response = await fetch(health, { redirect: "error", signal })
+      await response.body?.cancel()
+      if (response.ok) return
+      throw new Error(`The photo service answers ${String(response.status)}`)
+    } catch (error) {
+      if (knocks <= 0 || signal.aborted) throw error
+      await setTimeout(knockMs)
+    }
+  }
+}
 
 async function bytesOf(response: Response): Promise<Uint8Array | undefined> {
   const pieces: Uint8Array[] = []
@@ -29,19 +47,22 @@ async function bytesOf(response: Response): Promise<Uint8Array | undefined> {
 
 export function photoService(
   { url, secret }: { readonly url: string; readonly secret: string },
-  ms = answerMs,
+  { answer = answerMs, wake = wakeMs }: { readonly answer?: number; readonly wake?: number } = {},
 ): PhotoService {
+  const at = (path: string) => new URL(path, url.endsWith("/") ? url : `${url}/`)
   const asked = async (
     path: string,
     init: { readonly body: Blob | FormData; readonly type?: string },
   ): Promise<Served> => {
     try {
-      const response = await fetch(new URL(path, url.endsWith("/") ? url : `${url}/`), {
+      const signal = AbortSignal.timeout(answer)
+      await awake(at("health"), signal, wake)
+      const response = await fetch(at(path), {
         method: "POST",
         headers: { "x-photo-secret": secret, ...(init.type === undefined ? {} : { "content-type": init.type }) },
         body: init.body,
         redirect: "error",
-        signal: AbortSignal.timeout(ms),
+        signal,
       })
       if (!response.ok) {
         await response.body?.cancel()

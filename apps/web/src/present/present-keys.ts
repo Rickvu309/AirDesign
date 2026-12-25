@@ -1,12 +1,8 @@
 import { gestureFor } from "@/lib/gestures"
+import { typing } from "@/lib/composing"
 import { useEffect, useRef } from "react"
 
 type PresentFrom = "first" | "current"
-
-function field(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false
-  return target.isContentEditable || target.closest("input, textarea, select") !== null
-}
 
 export function presentKey(event: {
   readonly key: string
@@ -36,7 +32,7 @@ export function usePresentKeys(working: boolean, onKey: (from: PresentFrom) => v
         ctrlKey: event.ctrlKey,
         altKey: event.altKey,
         shiftKey: event.shiftKey,
-        field: field(event.target),
+        field: typing(event.target),
       })
       if (from === null) return
       event.preventDefault()
