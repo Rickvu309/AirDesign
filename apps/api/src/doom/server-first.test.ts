@@ -49,10 +49,10 @@ const sources = { fonts, asset: async () => undefined }
 const plain = {}
 const withPhoto = { fills: [photo] }
 const blurred = { kind: "backgroundBlur", radius: 20 } as const
-const shadow = { x: 0, y: 4, blur: 8, spread: 0, color: "#000000", opacity: 0.4 } as const
+const shadow = { x: 0, y: 4, blur: 8, spread: 0, color: { var: "text" }, opacity: 0.4 } as const
 const stops = [
-  { at: 0, color: "#ff0000" },
-  { at: 1, color: "#0000ff" },
+  { at: 0, color: { var: "accent1" } },
+  { at: 1, color: { var: "accent2" } },
 ] as const
 const stroke = { weight: 4, align: "center", dash: "solid" } as const
 
@@ -64,7 +64,7 @@ const effects = {
 } satisfies { readonly [Kind in doom.Effect["kind"]]: readonly ["server" | "tab", doom.Effect & { kind: Kind }] }
 
 const paints = {
-  solid: ["server", { kind: "solid", color: "#ff0000" }],
+  solid: ["server", { kind: "solid", color: { var: "accent1" } }],
   gradient: ["server", { kind: "gradient", shape: "linear", angle: 90, stops }],
   image: ["tab", photo],
 } satisfies { readonly [Kind in doom.Paint["kind"]]: readonly ["server" | "tab", doom.Paint & { kind: Kind }] }

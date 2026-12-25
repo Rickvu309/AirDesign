@@ -3,9 +3,9 @@ import { expect, it } from "vitest"
 import { losesColor } from "./subset.js"
 
 function fontWith(...tags: readonly string[]): Uint8Array {
-  const bytes = Buffer.alloc(12 + 16 * tags.length)
-  bytes.writeUInt16BE(tags.length, 4)
-  for (const [at, tag] of tags.entries()) bytes.write(tag, 12 + 16 * at)
+  const bytes = new Uint8Array(12 + 16 * tags.length)
+  new DataView(bytes.buffer).setUint16(4, tags.length)
+  for (const [at, tag] of tags.entries()) bytes.set(new TextEncoder().encode(tag), 12 + 16 * at)
   return bytes
 }
 
