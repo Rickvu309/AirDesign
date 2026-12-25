@@ -7,7 +7,7 @@ import { type Paints, paintsOf } from "./svg-fills.js"
 import { glowsWithin } from "./svg-flat.js"
 import { filterOf } from "./svg-filter.js"
 import type { Gradient, Painted } from "./svg-paint.js"
-import { boxOutline, clipOf, mapped, outlineOf, radiiOf } from "./svg-outline.js"
+import { boxOutline, clipOf, mapped, outlineOf, radiiOf, sectorOf } from "./svg-outline.js"
 import {
   defined,
   leave,
@@ -106,6 +106,7 @@ function strokeOutline(
   segments: readonly Segment[],
   width: number,
   look: Tag["look"],
+  matrix: doom.Matrix,
 ): string {
   const join = joinOf(look)
   const miterLimit = miterOf(sheet, tag, look)
@@ -116,7 +117,8 @@ function strokeOutline(
       const again = part.slice(1, 2).filter(({ kind }) => kind !== "close")
       const line = closed ? [...part.slice(0, -1), { kind: "line" as const, to: first.to }, ...again] : part
       const cap = closed && bounds(part) !== undefined ? "butt" : ((look["stroke-linecap"] ?? "butt") as "butt")
-      return widened(sheet, tag, doom.segmentsPath(line), width, { join, cap, miterLimit })
+      const sector = cap === "butt" ? sectorOf(sheet, tag, matrix, part, width) : undefined
+      return sector ?? widened(sheet, tag, doom.segmentsPath(line), width, { join, cap, miterLimit })
     })
     .join("")
 }
@@ -290,7 +292,7 @@ function shapeArt(sheet: SvgSheet, tag: Tag, state: State, opacity: number, arc?
   if (stroke && (a * a + b * b + c * c + d * d) / (2 * area) > 1.02) leave(sheet, tag, lostUneven)
   const whole = doom.segmentsPath(segments)
   let outlined: string | undefined
-  const wide = () => (outlined ??= strokeOutline(sheet, tag, segments, width, look))
+  const wide = () => (outlined ??= strokeOutline(sheet, tag, segments, width, look, matrix))
   const inside = (ink: () => string) =>
     clip === undefined || (!reachesPast(ink(), clip) && cutPath(sheet, tag, ink(), clip, { keep: "outside" }) === "")
   const inkless = stroke !== undefined && look.stroke!.includes("url(") && [own.w, own.h].includes(0)

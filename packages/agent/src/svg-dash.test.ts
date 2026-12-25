@@ -67,6 +67,35 @@ it("keeps the ends of a wide ring flat unless they are asked to be round, and it
   ])
 })
 
+it.each([10, 25, 73])("draws a straight progress bar at %i% to its written length", async (percent) => {
+  const line = `x1="100" y1="200" x2="900" y2="200" stroke="teal" stroke-width="4" pathLength="100"`
+  const { box } = await drawn(
+    `<line id="Bar" ${line} stroke-dasharray="${String(percent)} 100"/>
+    <line id="Later" ${line} transform="translate(0 100)" stroke-dasharray="${String(percent)} 100" stroke-dashoffset="-20"/>`,
+  )
+  expect(box("Bar")).toEqual(at(100, 198, percent * 8, 4))
+  expect(box("Later")).toEqual(at(260, 298, Math.min(percent, 80) * 8, 4))
+})
+
+it("cuts a pie of four dashed slices along its radii, with no gap or overlap", async () => {
+  const slices = [0, 1, 2, 3].map(
+    (i) =>
+      `<circle id="S${String(i)}" cx="500" cy="500" r="40" fill="none" stroke="teal" stroke-width="80" pathLength="100" stroke-linecap="butt" stroke-dasharray="25 75" stroke-dashoffset="${String(-25 * i)}"/>`,
+  )
+  const { box } = await drawn(slices.join(""))
+  const corners = [
+    [500, 500],
+    [420, 500],
+    [420, 420],
+    [500, 420],
+  ] as const
+  corners.forEach(([x, y], i) => {
+    const slice = box(`S${String(i)}`)
+    for (const [side, value] of Object.entries({ x, y, w: 80, h: 80 }))
+      expect(slice[side as "x"], `S${String(i)} ${side}`).toBeCloseTo(value, 1)
+  })
+})
+
 it("draws a full ring whole, and none of an empty one", async () => {
   const full = await drawn(ring("100 100", `stroke-width="8" pathLength="100"`))
   expect(full.layer("Ring")).toMatchObject({ geometry: { kind: "ellipse" }, stroke: { dash: "solid" } })

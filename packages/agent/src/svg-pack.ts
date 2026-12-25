@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 
 import { type Art, over, pathGeometry } from "./svg-art.js"
 import { guessing } from "./svg-cut.js"
-import { mapped } from "./svg-outline.js"
+import { mapped, reversed } from "./svg-outline.js"
 import type { Rect } from "./svg-paint.js"
 import type { SvgSheet } from "./svg-sheet.js"
 import type { Segment } from "./path-box.js"
@@ -58,15 +58,6 @@ function crosses(ring: readonly doom.Point[]): boolean {
     }
     return false
   })
-}
-
-function reversed(segments: readonly Segment[]): readonly Segment[] {
-  const drawn = segments.flatMap((s) => (s.kind === "close" ? [] : [s]))
-  const back = drawn.slice(1).map((s, i): Segment => {
-    const { to } = drawn[i]!
-    return s.kind === "cubic" ? { kind: "cubic", c1: s.c2, c2: s.c1, to } : { kind: "line", to }
-  })
-  return [{ kind: "move", to: drawn.at(-1)!.to }, ...back.toReversed(), { kind: "close" }]
 }
 
 function outlineOf({ box, props }: Art): readonly Segment[] {

@@ -154,6 +154,19 @@ describe("offsetPath", () => {
       }
   })
 
+  it("ends a wide curve square to the curve itself, not to its first flat piece", () => {
+    const arc = "M100 0A100 60 0 0 1 0 60"
+    const wide = (cap: "butt" | "square") =>
+      subpathsOf(pathSegments(offsetPath(arc, 20, { cap, tolerance: 0.5, ribbons: true })), 0.1).flatMap(
+        (s) => s.points,
+      )
+    const [butt, square] = [wide("butt"), wide("square")]
+    expect(Math.min(...butt.map(({ x }) => x))).toBeCloseTo(0, 1)
+    expect(Math.min(...butt.map(({ y }) => y))).toBeCloseTo(0, 1)
+    expect(Math.min(...square.map(({ x }) => x))).toBeCloseTo(-20, 1)
+    expect(Math.min(...square.map(({ y }) => y))).toBeCloseTo(-20, 1)
+  })
+
   it("outlines a stroke far shorter than its width as a full dot", () => {
     const dot = (d: string, half: number) => subpathsOf(pathSegments(offsetPath(d, half)), 1e-3).map((s) => s.points)
     expect(windingAt(dot("M0 0L0 2.2569870805622116e-7L0 0L0 5e-324", 1.1284934287603332), { x: 0, y: 0 })).not.toBe(0)

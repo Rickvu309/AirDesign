@@ -63,6 +63,7 @@ function smoothBends(
   closed: boolean,
   half: number,
   tolerance: number,
+  aims: Subpath["aims"],
 ): (Point | undefined)[] {
   const count = dirs.length
   const bends: (Point | undefined)[] = points.map(() => undefined)
@@ -70,6 +71,18 @@ function smoothBends(
     const [a, b] = [points[i]!, points[(i + 1) % points.length]!]
     return Math.hypot(b.x - a.x, b.y - a.y)
   })
+  for (const [aim, i, side] of closed
+    ? []
+    : ([
+        [aims?.[0], 0, 0],
+        [aims?.[1], count, count - 1],
+      ] as const)) {
+    const dot = aim === undefined ? 0 : aim.x * dirs[side]!.x + aim.y * dirs[side]!.y
+    const lost = half * Math.sqrt(1 / (dot * dot) - 1)
+    if (aim === undefined || dot <= 0 || !(lost < room[side]!)) continue
+    room[side]! -= lost
+    bends[i] = { x: -aim.y, y: aim.x }
+  }
   for (let i = closed ? 0 : 1; i < count; i++) {
     const before = (i + count - 1) % count
     const [d1, d2] = [dirs[before]!, dirs[i]!]
@@ -84,6 +97,8 @@ function smoothBends(
   }
   return bends
 }
+
+const aheadOf = (bend: Point | undefined, d: Point) => (bend === undefined ? d : { x: bend.y, y: -bend.x })
 
 function edgeAt(p: Point, d: Point, bend: Point | undefined, half: number): readonly [Point, Point] {
   const normal = bend ?? { x: -d.y, y: d.x }
@@ -131,7 +146,7 @@ export function band(
       const length = Math.hypot(b.x - a.x, b.y - a.y)
       return { x: (b.x - a.x) / length, y: (b.y - a.y) / length }
     })
-    const bends = ribbons ? smoothBends(points, dirs, closed, half, tolerance) : []
+    const bends = ribbons ? smoothBends(points, dirs, closed, half, tolerance, line.aims) : []
     for (let i = 0; i < count;) {
       const first = i
       const ribbon = [edgeAt(points[i]!, dirs[i]!, bends[i], half)]
@@ -148,10 +163,10 @@ export function band(
       place(i)
     }
     if (!closed) {
-      const back = dirs[0]!
+      const back = aheadOf(bends[0], dirs[0]!)
       cap(out, points[0]!, { x: -back.x, y: -back.y }, half, ends.cap, tolerance)
       place(0)
-      cap(out, points.at(-1)!, dirs.at(-1)!, half, ends.cap, tolerance)
+      cap(out, points.at(-1)!, aheadOf(bends[count], dirs.at(-1)!), half, ends.cap, tolerance)
       place(count - 1)
     }
     passed += count

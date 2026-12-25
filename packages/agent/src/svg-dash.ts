@@ -67,7 +67,9 @@ function linesOf(segments: readonly Segment[]): readonly Line[] {
     if (segment.kind === "move") continue
     const to = segment.kind === "close" ? start : segment.to
     const curve =
-      segment.kind === "cubic" ? curveOf([pen, segment.c1, segment.c2, to], false) : curveOf([pen, pen, to, to], true)
+      segment.kind === "cubic"
+        ? curveOf([pen, segment.c1, segment.c2, to], false)
+        : curveOf([pen, between(pen, to, 1 / 3), between(pen, to, 2 / 3), to], true)
     if (curve.ends.at(-1)! > 0) curves.push(curve)
     pen = to
   }

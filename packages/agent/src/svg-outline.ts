@@ -16,6 +16,35 @@ export const mapped = (segments: readonly Segment[], matrix: doom.Matrix): Segme
         : { kind: s.kind, to: p(s.to) }
   })
 
+export function reversed(segments: readonly Segment[]): readonly Segment[] {
+  const drawn = segments.flatMap((s) => (s.kind === "close" ? [] : [s]))
+  const back = drawn.slice(1).map((s, i): Segment => {
+    const { to } = drawn[i]!
+    return s.kind === "cubic" ? { kind: "cubic", c1: s.c2, c2: s.c1, to } : { kind: "line", to }
+  })
+  return [{ kind: "move", to: drawn.at(-1)!.to }, ...back.toReversed(), { kind: "close" }]
+}
+
+export function sectorOf(
+  sheet: SvgSheet,
+  tag: Tag,
+  matrix: doom.Matrix,
+  arc: readonly Segment[],
+  width: number,
+): string | undefined {
+  const [a, b, c, d] = matrix
+  const even = Math.abs(a * c + b * d) + Math.abs(a * a + b * b - c * c - d * d) < 1e-6 * (a * a + b * b)
+  if (tag.name !== "circle" || !even || arc.at(-1)?.kind === "close") return undefined
+  const { x, y } = doom.applyMatrix(matrix, { x: measure(sheet, tag, "cx"), y: measure(sheet, tag, "cy") })
+  const wide = width / 2 / (measure(sheet, tag, "r") * Math.hypot(a, b))
+  if (wide > 1 + 1e-6) return undefined
+  const scaled = (k: number) => mapped(arc, [k, 0, 0, k, x - k * x, y - k * y])
+  const [turn, ...back] = reversed(scaled(1 - wide))
+  return turn?.kind === "move"
+    ? doom.segmentsPath([...scaled(1 + wide), { kind: "line", to: turn.to }, ...back])
+    : undefined
+}
+
 export function radiiOf(sheet: SvgSheet, tag: Tag): readonly [number, number] {
   const [w, h] = [measure(sheet, tag, "width"), measure(sheet, tag, "height")]
   const rx = measure(sheet, tag, "rx", measure(sheet, tag, "ry"))
