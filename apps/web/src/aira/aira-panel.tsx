@@ -157,12 +157,7 @@ export function AiraPanel({
 
   const malformed = last?.end === "malformed"
 
-  useEffect(
-    () => () => {
-      stopper.current?.abort()
-    },
-    [],
-  )
+  useEffect(() => () => stopper.current?.abort(), [])
 
   useEffect(() => {
     function moved(event: FocusEvent) {
@@ -232,7 +227,8 @@ export function AiraPanel({
       signal: controller.signal,
       show: (next, event) => {
         if (stopper.current !== controller) return
-        shown(next)
+        display(next)
+        history.follow(next, event)
         if (event !== undefined) setActivity((previous) => airaActivityAfter(previous, event))
         if (event?.type === "end" && event.end === "done" && document.hidden && isLongRun(next.exchanges.at(-1)?.run)) {
           onFinishedAway?.()
@@ -387,7 +383,7 @@ export function AiraPanel({
     shown({ ...picked, usage: latest.current.usage })
   }
 
-  const agent = (
+  return (
     <div ref={panel} className="relative flex min-h-0 flex-1 flex-col" hidden={hidden} data-aira-panel {...transfer}>
       <div data-slot="conversation-head" className="flex h-11 shrink-0 items-center justify-between gap-2 pr-3 pl-3">
         <span className="flex min-w-0 flex-1">
@@ -541,5 +537,4 @@ export function AiraPanel({
       <AiraStage scene={airaScene(chat, activity, answering, draft)} />
     </div>
   )
-  return agent
 }

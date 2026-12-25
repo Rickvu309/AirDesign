@@ -1,6 +1,6 @@
 import { dropChats, readChats, shelveChats, takeShelvedChats, writeChat } from "@airdesign/live"
 import { useEffect, useRef, useState } from "react"
-import type { AiraChat } from "@/aira/aira-loop"
+import type { AiraChat, AiraEvent } from "@/aira/aira-loop"
 import {
   droppedChats,
   newestOfEach,
@@ -27,6 +27,10 @@ export const deviceChats: ChatStore = {
   take: (deck) => takeShelvedChats(deck),
   shelve: (deck, chats) => shelveChats(deck, chats),
 }
+
+const saveEvery = 1000
+
+type Pending = { readonly chat: AiraChat; readonly timer: ReturnType<typeof setTimeout> }
 
 type Open = { readonly id: string; readonly started: number }
 
@@ -58,6 +62,8 @@ export function useChatHistory({
   const restore = useRef(onRestore)
   const isEmpty = useRef(empty)
   const keep = useRef<(chat: SavedChat) => void>(() => undefined)
+  const pending = useRef<Pending | undefined>(undefined)
+  const settle = useRef<() => void>(() => undefined)
 
   useEffect(() => {
     restore.current = onRestore
@@ -103,9 +109,18 @@ export function useChatHistory({
   })
 
   useEffect(() => {
-    const hide = () => store.shelve(deck, [...unwritten.current.values()])
+    const save = () => settle.current()
+    const hide = () => {
+      save()
+      store.shelve(deck, [...unwritten.current.values()])
+    }
     window.addEventListener("pagehide", hide)
-    return () => window.removeEventListener("pagehide", hide)
+    document.addEventListener("visibilitychange", save)
+    return () => {
+      save()
+      window.removeEventListener("pagehide", hide)
+      document.removeEventListener("visibilitychange", save)
+    }
   }, [deck, store])
 
   useEffect(() => {
@@ -136,7 +151,19 @@ export function useChatHistory({
     }
   }, [deck, store])
 
+  function savePending() {
+    if (pending.current !== undefined) remember(pending.current.chat)
+  }
+
+  function follow(chat: AiraChat, event?: Pick<AiraEvent, "type">) {
+    if (event?.type !== "text") return remember(chat)
+    const timer = pending.current?.timer ?? setTimeout(() => settle.current(), saveEvery)
+    pending.current = { chat, timer }
+  }
+
   function remember(chat: AiraChat, notifyAsked = false) {
+    clearTimeout(pending.current?.timer)
+    pending.current = undefined
     if (chat.exchanges.length === 0) return
     const current = open.current ?? { id: mint(), started: now() }
     if (open.current === null) opened(current)
@@ -154,11 +181,17 @@ export function useChatHistory({
     queued(saved)
   }
 
+  useEffect(() => {
+    settle.current = savePending
+  })
+
   function start() {
+    savePending()
     opened({ id: mint(), started: now() })
   }
 
   function pick(id: string): AiraChat | undefined {
+    savePending()
     const found = kept.current.find((chat) => chat.id === id)
     if (found === undefined) return undefined
     opened({ id: found.id, started: found.started })
@@ -167,5 +200,5 @@ export function useChatHistory({
 
   const current = chats.find((chat) => chat.id === openId)
   const conversation = () => open.current ?? undefined
-  return { chats, current, openId, conversation, remember, start, pick }
+  return { chats, current, openId, conversation, follow, remember, start, pick }
 }
