@@ -83,6 +83,8 @@ describe("ISO Republic gives free stock photos without a key", () => {
       await answering({ team: [post("Steam Train"), post("Teamwork")] })({ ...ask, query: "team" }),
     )
     expect(photos.map(({ alt }) => alt)).toEqual(["Teamwork"])
+    const plural = answering({ doctors: [post("Doctor Needle")] })
+    expect(photosOf(await plural({ ...ask, query: "doctors" }))).toHaveLength(1)
     const search = answering({ "cà phê": [post("Photographer Camera")] })
     expect(photosOf(await search({ ...ask, query: "cà phê" }))).toEqual([])
   })

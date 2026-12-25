@@ -30,7 +30,7 @@ const pairsOf = (words: readonly string[]) =>
 function saysWhole(title: string, text: string): boolean {
   const said = wordsOf(title)
   const starts = (word: string) => said.some((each) => each.startsWith(word))
-  const words = wordsOf(text)
+  const words = wordsOf(text).map((word) => (word.length > 3 ? word.replace(/s$/, "") : word))
   return words.some(starts) && words.every((word) => starts(word) || !said.some((each) => each.includes(word)))
 }
 

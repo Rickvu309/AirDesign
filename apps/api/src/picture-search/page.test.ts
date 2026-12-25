@@ -46,6 +46,7 @@ describe("a web page's own pictures", () => {
       "/catalogo/iconic-chair.jpg",
     ])
     expect(found('<img srcset="/s.jpg 400w,/l.jpg 1600w">')).toEqual(["/l.jpg"])
+    expect(found('<img srcset="/s.jpg 1x,/m.jpg 1.5x,/l.jpg 2x">')).toEqual(["/l.jpg"])
     expect(found('<img srcset="data:image/gif;base64,R0 1w" data-srcset="/b.jpg 900w">')).toEqual(["/b.jpg"])
     expect(found('<base href="/shop/"><img src="c.jpg?a=1&#38;b=2"><source src="film.mp4">')).toEqual([
       "/shop/c.jpg?a=1&b=2",

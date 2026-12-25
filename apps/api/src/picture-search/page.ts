@@ -55,7 +55,7 @@ const tagsOf = (html: string): readonly Tag[] =>
     }))
 
 function widest(srcset: string | undefined): string | undefined {
-  const sizes = (srcset ?? "").split(/,\s|(?<=\s\d+[wx]),/).map((each) => {
+  const sizes = (srcset ?? "").split(/,\s|(?<=\s[\d.]+[wx]),/).map((each) => {
     const [address = "", size = ""] = each.trim().split(/\s/)
     return { address, size: Number.parseFloat(size) || 0 }
   })
