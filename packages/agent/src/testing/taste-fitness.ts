@@ -1,7 +1,7 @@
 import { readDeckId, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
-import { blocks, fitMeasure, formats, pieces, problemRules, type Need } from "@airdesign/taste"
+import { fitMeasure, formats, pieces, problemRules } from "@airdesign/taste"
 import { sweptStyles } from "@airdesign/taste/testing"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
@@ -122,8 +122,8 @@ async function drawn(look: Look, { draw }: Drawing, size: doom.Props["size"]) {
   return { problems: () => problemNotes(drawnFold), restyled }
 }
 
-function testWide(drawings: readonly Drawing[], sourceLooks: readonly Look[]) {
-  for (const look of sourceLooks)
+function testWide(drawings: readonly Drawing[]) {
+  for (const look of looks)
     for (const drawing of drawings)
       describe(`${drawing.name}, ${look.label}`, { concurrent: false }, () => {
         let placed: Awaited<ReturnType<typeof drawn>> | undefined
@@ -151,59 +151,21 @@ function testWide(drawings: readonly Drawing[], sourceLooks: readonly Look[]) {
       })
 }
 
-type StyleRange = {
-  readonly after?: string
-  readonly through?: string
-  readonly file?: number
-  readonly total?: number
-}
-
-function shard<T>(items: readonly T[], file: number, total: number): readonly T[] {
-  if (total <= 1) return items
-  return items.filter((_, index) => index % total === file - 1)
-}
-
-export function testBlocks(need: Need, { after, through, file = 1, total = 1 }: StyleRange = {}) {
-  const drawings = shard(
-    blocks()
-      .filter((block) => block.need === need)
-      .map(({ name, ...listed }) => ({
-        name: `block ${name}`,
-        draw: (slide: string) =>
-          `insert({ kind: "block", block: "${name}", parent: "${slide}", box: ${listed.fills === "slide" ? "{ x: 0, y: 0 }" : "{ x: 120, y: 280 }"} })`,
-      })),
-    file,
-    total,
-  )
-  if (drawings.length === 0)
-    throw new Error(`no ${need} blocks in taste-fitness file ${String(file)} of ${String(total)}`)
-
-  const sourceLooks = looks.filter(
-    ({ style }) => (after === undefined || style > after) && (through === undefined || style <= through),
-  )
-  if (sourceLooks.length === 0)
-    it.skip(
-      `${need} blocks in these styles run only in the full sweep: pnpm test:all-styles packages/agent/src/taste-fitness/${need}`,
-    )
-  testWide(drawings, sourceLooks)
-}
-
 export function testKitPieces() {
   const drawings = pieces().map(({ name }) => ({
     name: `kit/${name}`,
     draw: (slide: string) => `copy({ from: "kit/${name}", parent: "${slide}", box: { x: 120, y: 120 } })`,
   }))
 
-  it("finds pieces and blocks to judge", () => {
+  it("finds pieces to judge", () => {
     expect(drawings.length).toBeGreaterThan(0)
-    expect(blocks().length).toBeGreaterThan(0)
   })
 
   it("switches between looks whose text sizes differ", () => {
     expect(sizedLooks.length).toBeGreaterThan(sweptStyles.length)
   })
 
-  testWide(drawings, looks)
+  testWide(drawings)
 
   describe("every kit piece draws clean on a 4:3 slide in every style and variant", () => {
     const placed = new Map<string, readonly string[]>()

@@ -169,16 +169,6 @@ describe("landing-zone", () => {
   })
 })
 
-it("draws no key and no second list of guardrail numbers", () => {
-  const theme = styles[0]!.theme
-  const size = formats[0]!.size
-  const tree = block("landing-zone", {}, { theme, size })
-  const { doom: drawn } = doom.doomFromTree({ theme, size, slides: [{ children: [tree] }] })
-  const names = [...drawn.nodes.values()].map((node) => doom.propOf(node, "name") ?? "")
-  expect(names.filter((name) => /^(Key|Line key|Mark key)$/u.test(name))).toEqual([])
-  expect(names.filter((name) => name.startsWith("Applies: "))).toEqual([])
-})
-
 const litReach = (props: object) => {
   const theme = styles[0]!.theme
   const size = formats[0]!.size

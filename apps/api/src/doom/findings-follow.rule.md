@@ -1,6 +1,6 @@
 # Following a finding's fix never raises another finding
 
-`findings-follow.test.ts` builds every faulty slide in `findings-corpus/*.yml`, then for each finding it got, builds the slide again and applies exactly the call that finding's words name, and reads the findings again. It fails when:
+`findings-follow.test.ts` builds every faulty slide in `findings-corpus/*.yml`, then for each finding it got, builds the slide again and applies exactly the call that finding's words name, and reads the findings again. The print worker answers with blank pictures (`printPlainly`), as no finding reads a print's pixels. It fails when:
 
 - a finding appears on a layer or slide that had no finding of that kind before;
 - an `empty-band` fix leaves a `body-gap` on its slide;

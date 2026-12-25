@@ -6,6 +6,9 @@ import { beforeAll, expect, it } from "vitest"
 import { layoutChecked } from "@airdesign/agent/testing/evals"
 
 import { corpus, findingKinds, slideFindings } from "./testing/findings-corpus.js"
+import { printPlainly } from "../platform/testing/plain-prints.js"
+
+printPlainly()
 
 const most = 7_900
 const bytes = (chars: string) => new TextEncoder().encode(chars).length

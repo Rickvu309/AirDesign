@@ -1,10 +1,7 @@
-import { readFileSync } from "node:fs"
 import { type ColorVar, type Hex, type Theme } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { styleOf, styles, styleText } from "./index.js"
 
-const textStyleNames = ["display", "bigNumber", "title", "heading", "body", "body2", "caption", "label"]
-const effectStyleNames = ["soft", "lifted", "glow"]
 const backgrounds = ["background", "background2"] as const satisfies readonly ColorVar[]
 const seriesAccents = ["accent1", "accent2", "accent3", "accent4", "accent5", "accent6"] as const
 
@@ -20,12 +17,6 @@ function contrast(one: Hex, two: Hex): number {
   const [dark, light] = [luminance(one), luminance(two)].sort((a, b) => a - b)
   return (light! + 0.05) / (dark! + 0.05)
 }
-
-const styleFile = (id: string) =>
-  JSON.parse(readFileSync(`packages/taste/files/procedures/choose-style/styles/${id}.json`, "utf8")) as {
-    readonly textStyles?: object
-    readonly effectStyles?: object
-  }
 
 function parameterSection(id: string): string {
   return styleText(id)!
@@ -59,12 +50,6 @@ const looks = styles.flatMap((style) => [
 ])
 
 describe("style tokens", () => {
-  it.each(styles)("defines every text style and effect style in $name's own file", ({ id }) => {
-    const file = styleFile(id)
-    expect(Object.keys(file.textStyles ?? {}).sort()).toEqual([...textStyleNames].sort())
-    expect(Object.keys(file.effectStyles ?? {}).sort()).toEqual([...effectStyleNames].sort())
-  })
-
   it.each(looks)("sets no text under 24 px in $label", ({ theme }) => {
     for (const [name, textStyle] of Object.entries(theme.textStyles))
       expect(textStyle.size, name).toBeGreaterThanOrEqual(24)

@@ -79,5 +79,4 @@ it("asks Aira to judge a screenshot of every changed slide itself and keeps the 
   expect(system).toContain("Finish only when every changed slide is one you would hand over.")
   expect(system).toContain("airdesign_plan is optional")
   expect(system).toContain("look at each row's slide through the plan's check")
-  expect(system).not.toContain("Check each slide right after building it")
 })

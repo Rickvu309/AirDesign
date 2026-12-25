@@ -13,6 +13,6 @@ export async function stylesBox(name: string): Promise<Box> {
     "Styles",
     "the painted checks",
     found.map((what) => ({ what })),
-    "every judged style and its variants, both slide sizes, at minimum, default and 1.5x, painted with offline fonts: quiet",
+    "every style and variant, both slide sizes, at minimum, default and 1.5x, painted with offline fonts: quiet",
   )
 }

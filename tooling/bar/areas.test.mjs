@@ -1,5 +1,4 @@
-import fs from "node:fs"
-import { areaMap, areasOf } from "./areas.mjs"
+import { areasOf } from "./areas.mjs"
 import { same } from "../shared/same.mjs"
 
 const cases = [
@@ -54,17 +53,5 @@ same(
   ["editor", "aira", "tooling"],
 )
 same("no files give no areas", areasOf([]), [])
-
-const names = Object.keys(areaMap)
-same("the map names the eight areas", names, [
-  "editor",
-  "aira",
-  "deck-home",
-  "sign-in",
-  "core",
-  "verify",
-  "specs",
-  "tooling",
-])
 
 console.log("areas tests passed")

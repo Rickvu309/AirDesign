@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import { parse } from "yaml"
 import { audit, classesIn, classesOf, failureClass, formatMetric, report } from "./ci-failure-report.mjs"
-import { alarmAction, attemptId, countIn, falseStopBudget, falseStopLine } from "./ci-failure-report.mjs"
+import { alarmAction, attemptId, countIn, falseStopLine } from "./ci-failure-report.mjs"
 import { falseStops, lastMerged, lostMinutes, median, mergeMinutes, mergedLimit } from "./ci-failure-report.mjs"
 import { rankLosses, repeatRebaseLines, repeatRebases, stopLine } from "./ci-failure-report.mjs"
 import { runClasses } from "./ci-failure-report.mjs"
@@ -148,7 +148,6 @@ same(
   3,
 )
 
-same("the budget", falseStopBudget, 1)
 const open = (count) => ({ number: "7", texts: ["other", falseStopLine({ count, read: 20 })] })
 same("within budget with no issue", alarmAction(1, undefined), "none")
 same("over budget with no issue", alarmAction(2, undefined), "open")
@@ -268,8 +267,6 @@ const late = formatMetric("time-to-merge", 50.04, 45)
 same("the metric line prints its limit", late.line, "metric time-to-merge  now 50.0  limit 45")
 same("over the limit warns with both numbers", late.over, "time-to-merge is 50 and its limit is 45. Make it faster.")
 same("at the limit does not warn", formatMetric("time-to-merge", 45, 45).over, undefined)
-const recorded = JSON.parse(fs.readFileSync(new URL("../../metrics.json", import.meta.url), "utf8"))
-same("the median has a limit", recorded["time-to-merge"].limit, 45)
 
 const calls = []
 failedJobLogs({

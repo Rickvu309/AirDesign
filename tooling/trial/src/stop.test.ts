@@ -1,5 +1,5 @@
 import { spawn, type ChildProcess } from "node:child_process"
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { setTimeout as sleep } from "node:timers/promises"
@@ -107,6 +107,5 @@ describe("trial stop", () => {
     const line = `${String(process.pid)} ${startOf(process.pid)!}`
     expect(holderOf(`${line}\n`)).toEqual({ pid: process.pid, start: startOf(process.pid) })
     expect(holderOf(`${String(process.pid)}\n`)).toEqual({ pid: process.pid, start: undefined })
-    expect(readFileSync("/proc/self/stat", "utf8")).toContain(String(process.pid))
   })
 })

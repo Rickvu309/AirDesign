@@ -8,13 +8,15 @@ import {
   type Deck,
   type Drawn,
   type Feed,
+  canon,
+  charsOf,
   leavesOf,
   measure,
   placedFresh,
+  plain,
   rebuilt,
   restyled,
   restyledTo,
-  sameDrawing,
   savedDecks,
   shows,
   slideOnly,
@@ -97,7 +99,7 @@ export function testExpectedFaults() {
   })
 }
 
-function blocksOf(deck: Saved, opened: doom.Doom) {
+function drawnBlocks(deck: Saved, opened: doom.Doom) {
   const look = doom.deckOf(opened)
   return doom.slidesOf(opened).flatMap((slide) => {
     const alone = once(() => slideOnly(deck.stored.fold, slide.id))
@@ -106,21 +108,61 @@ function blocksOf(deck: Saved, opened: doom.Doom) {
       if (origin === undefined) return []
       const { w, h } = doom.propOf(root, "box")!
       const room = { w, h }
+      const fed = textFeeds({ fold: opened, root }, origin.props)
       return [
         {
           root,
           origin,
           room,
           look,
+          judgedFeeds: oneOfEachKind(fed.feeds, deck.stored.format),
           before: once((): Drawn => ({ fold: alone(), root: alone().nodes.get(root.id)! })),
           today: once(() => placedFresh(origin.block, origin.props, look, room)),
-          ...textFeeds({ fold: opened, root }, origin.props),
+          ...fed,
         },
       ]
     })
   })
 }
-type Block = ReturnType<typeof blocksOf>[number]
+type Block = ReturnType<typeof drawnBlocks>[number]
+
+const blocksOfDeck = new Map<Saved, readonly Block[]>()
+
+function blocksOf(deck: Saved, opened: doom.Doom): readonly Block[] {
+  const found = blocksOfDeck.get(deck) ?? drawnBlocks(deck, opened)
+  blocksOfDeck.set(deck, found)
+  return found
+}
+
+const kindOf = ({ path: at, words, layer: { node } }: Feed) =>
+  canon([
+    at.map((step) => (typeof step === "number" ? "item" : step)),
+    node.type,
+    doom.propOf(node, "bound") ?? {},
+    doom.propOf(node, "text")?.style,
+    plain(charsOf(node)!) === plain(words),
+  ])
+
+function oneOfEachKind(feeds: readonly Feed[], format: string): readonly Feed[] {
+  const at = format === "wide" ? 0 : -1
+  const kinds = new Map<string, Feed[]>()
+  for (const feed of feeds) kinds.set(kindOf(feed), [...(kinds.get(kindOf(feed)) ?? []), feed])
+  return [...kinds.values()].map((alike) => alike.at(at)!)
+}
+
+function testListedCasesRun(decks: readonly Saved[]) {
+  it("judges every case expected-faults.json lists for these decks", () => {
+    const cases = new Set<string>()
+    for (const deck of decks) {
+      for (const { origin, feeds, judgedFeeds } of blocksOfDeck.get(deck) ?? []) {
+        for (const question of ["data change", "style switch"]) cases.add(caseKey(question, origin.block, deck))
+        for (const feed of [...feeds.slice(0, 1), ...judgedFeeds]) cases.add(propKey(origin.block, deck, feed.path))
+      }
+    }
+    const listed = Object.keys(expected).filter((key) => cases.has(key.split(", at ")[0]!))
+    expect(listed.filter((key) => !cases.has(key))).toEqual([])
+  })
+}
 
 function testPropChanges(deck: Saved, block: Block, feeds: readonly Feed[]) {
   const { origin, look, room } = block
@@ -159,7 +201,12 @@ function testLaterProps(decks: readonly Saved[]) {
     const opened = doom.readFold(deck.stored.fold)
     if (opened === undefined) continue
     describe(`${deck.label}, every prop after the first`, () => {
-      for (const block of blocksOf(deck, opened)) testPropChanges(deck, block, block.feeds.slice(1))
+      for (const block of blocksOf(deck, opened))
+        testPropChanges(
+          deck,
+          block,
+          block.judgedFeeds.filter((feed) => feed !== block.feeds[0]),
+        )
     })
   }
 }
@@ -182,20 +229,15 @@ export function testSavedDecks(decks: readonly Saved[], props: "first" | "every"
         const { origin, root, room } = block
 
         const change = caseKey("data change", origin.block, deck)
-        it(change, ({ task }) => {
+        it(change, () => {
           const today = block.today()
-          if (typeof today === "string") {
-            Object.assign(task.meta, { savedDeck: { older: true } })
-            return judged(change, [`refused rebuild: ${today}`])
-          }
-          Object.assign(task.meta, { savedDeck: { older: !sameDrawing(block.before(), today) } })
-          return judged(change, [])
+          judged(change, typeof today === "string" ? [`refused rebuild: ${today}`] : [])
         })
         for (const { path: at, why } of block.skips) {
           const key = propKey(origin.block, deck, at)
           it(key, ({ skip }) => skipped(key, skip, why))
         }
-        testPropChanges(deck, block, props === "first" ? block.feeds.slice(0, 1) : block.feeds)
+        testPropChanges(deck, block, props === "first" ? block.feeds.slice(0, 1) : block.judgedFeeds)
 
         const switching = caseKey("style switch", origin.block, deck)
         it(switching, () => {
@@ -222,4 +264,5 @@ export function testFullPart(part: number, of: number) {
   const mine = (decks: readonly Saved[]) => decks.filter((_, index) => index % of === part - 1)
   testSavedDecks(mine(rest), "every")
   testLaterProps(mine(sample))
+  testListedCasesRun([...mine(rest), ...mine(sample)])
 }

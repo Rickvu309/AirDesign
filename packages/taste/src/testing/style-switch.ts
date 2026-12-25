@@ -31,6 +31,15 @@ const families = sweptStyles.map(({ id, theme, variants }) => ({
 }))
 const looks = families.flatMap(({ base, variants }) => [base, ...variants])
 const baseLooks = families.map(({ base }) => base)
+const sizedLooks = families.flatMap(({ base, variants }) => [
+  base,
+  ...variants.filter(({ theme }) => !doom.sameValue(theme.textStyles, base.theme.textStyles)),
+])
+const hub = baseLooks.find(({ id }) => id === "midnight")!
+const destinationsOf = (from: Look) => {
+  const next = baseLooks[(baseLooks.indexOf(from) + 1) % baseLooks.length]!
+  return baseLooks.filter((to) => to !== from && (from === hub || to === hub || to === next))
+}
 const blocksWithSeparateSwitchTests: ReadonlySet<string> = new Set([
   "calendar",
   "calendar-heat-map",
@@ -183,6 +192,7 @@ function testBlockSwitches(names: readonly string[]) {
     const sizes = sample.size === "poster" ? formats.filter((each) => each.name === "wide") : formats
     const placements = new Map<string, Placed>()
     const rebuilds = new Map<string, Rebuild>()
+    const rebuiltFrom = new Set<Placed>()
 
     const placementKey = ({ id }: Look, size: doom.Props["size"]) => `${id} ${String(size.w)}x${String(size.h)}`
     const placed = (look: Look, size: doom.Props["size"]) => placements.get(placementKey(look, size))!
@@ -205,12 +215,15 @@ function testBlockSwitches(names: readonly string[]) {
 
     afterAll(() => {
       placements.clear()
+      rebuiltFrom.clear()
       rebuilds.clear()
     })
 
     const expectSwitched = (from: Placed, after: doom.Doom, fresh: Placed, label: string) => {
       expectPainted(after, fresh, from, name, label)
       expectFresh(after, fresh, name, label)
+      if (rebuiltFrom.has(fresh)) return
+      rebuiltFrom.add(fresh)
       expectFresh(rebuilt(after, name, rebuilds), fresh, name, `${label}, rebuilt`)
     }
 
@@ -233,7 +246,7 @@ function testBlockSwitches(names: readonly string[]) {
         afterAll(() => baseSwitches.clear())
 
         for (const from of baseLooks) {
-          const destinations = baseLooks.filter((to) => to !== from)
+          const destinations = destinationsOf(from)
           if (blocksWithSeparateSwitchTests.has(name)) {
             for (const to of destinations)
               it(`matches fresh placement after ${from.id} switches to ${to.id}`, () =>
@@ -245,7 +258,7 @@ function testBlockSwitches(names: readonly string[]) {
                 destinations.map((to) => switchLook(from, to)),
               )
             })
-            it(`matches fresh placement after ${from.id} switches to every other base style`, () => {
+            it(`matches fresh placement after ${from.id} switches to the next base style and to and from midnight`, () => {
               for (const switched of baseSwitches.get(from)!) expectLook(switched)
             })
           }
@@ -261,7 +274,7 @@ function testBlockSwitches(names: readonly string[]) {
       })
 
       for (const to of sizes.filter((each) => each !== format)) {
-        it.each(looks)(`matches fresh placement after $id switches from ${formatName} to ${to.name}`, (look) => {
+        it.each(sizedLooks)(`matches fresh placement after $id switches from ${formatName} to ${to.name}`, (look) => {
           const from = placed(look, size)
           expectSwitched(
             from,

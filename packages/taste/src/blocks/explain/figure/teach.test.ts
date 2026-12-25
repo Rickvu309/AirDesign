@@ -144,7 +144,7 @@ describe("a figure a person studies", () => {
   })
 
   it(
-    "never refuses on height when its own header grows, in every style on a wide or a standard slide",
+    "never refuses on height under a long header, in every style on a wide or a standard slide",
     { timeout: 120_000 },
     () => {
       const long =
@@ -152,10 +152,9 @@ describe("a figure a person studies", () => {
       for (const scene of [viseScene, pumpScene])
         for (const { theme } of styles)
           for (const { size } of formats)
-            for (const title of [pumpScene.title, long])
-              expect(() =>
-                block("figure", { ...scene, title, subtitle: pumpScene.subtitle }, { theme, size }),
-              ).not.toThrow()
+            expect(() =>
+              block("figure", { ...scene, title: long, subtitle: pumpScene.subtitle }, { theme, size }),
+            ).not.toThrow()
     },
   )
 
@@ -251,8 +250,9 @@ describe("a figure a person studies", () => {
       const answer = refusal({ pins, ...props })
       if (answer !== "accepted") refused.push(`${JSON.stringify(props)}: ${answer}`)
     }
-    for (let azimuth = -180; azimuth < 180; azimuth += 15)
-      for (const elevation of [10, 45, 80]) draw({ camera: { azimuth, elevation } })
+    for (let turn = 0; turn < 24; turn++)
+      for (const elevation of turn % 2 === 0 ? [10, 80] : [45])
+        draw({ camera: { azimuth: turn * 15 - 180, elevation } })
     for (let step = 0; step <= 20; step++) draw({ pose: { apart: step / 20 } })
     expect(refused).toEqual([])
   })

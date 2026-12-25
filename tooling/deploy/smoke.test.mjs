@@ -243,7 +243,6 @@ same("the deck id fits the deck id pattern", /^[A-Za-z0-9_-]{1,64}$/.test(deckId
 same("the deck id is not the bare word smoke", deckIdFor(token) === "smoke", false)
 same("the deck id does not carry the token", deckIdFor(token).includes(token), false)
 same("the deck id follows the token", deckIdFor(token) === deckIdFor("another-token"), false)
-same("the deck id is stable", deckIdFor(token), deckIdFor(token))
 
 function fakeWeb(behaviour = {}) {
   let origin = ""

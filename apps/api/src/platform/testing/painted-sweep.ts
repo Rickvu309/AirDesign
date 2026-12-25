@@ -1,11 +1,12 @@
 import * as doom from "@airdesign/doom"
-import { blockOf, blocks, formats, problemRules, styles, variablesOf } from "@airdesign/taste"
-import { numberUnitPairs } from "@airdesign/taste/testing"
-import { blockPainter, looksOf, resolvedTexts, type ResolvedText } from "./painted-block.js"
+import { blockOf, blocks, formats, problemRules, variablesOf } from "@airdesign/taste"
+import { layoutLooks, numberUnitPairs, recolouredLooks } from "@airdesign/taste/testing"
+import { blockPainter, resolvedTexts, type ResolvedText } from "./painted-block.js"
 
 const paint = blockPainter()
 const estimate = doom.measureWith({})
-export const looks = looksOf(styles)
+const named = ({ label, theme }: (typeof layoutLooks)[number]) => ({ style: label, theme })
+export const looks = layoutLooks.map(named)
 
 type Dimensions = Pick<doom.Props["box"], "w" | "h">
 type Block = ReturnType<typeof blocks>[number]
@@ -71,16 +72,18 @@ export async function findingsAt({
   return { box, findings }
 }
 
-const decks = looks.flatMap(({ style, theme }) =>
-  formats.map((format) => ({ style, theme, format, variables: variablesOf(theme, format.size) })),
-)
+const decksIn = (all: typeof looks, sizes: "every size" | "its own size") =>
+  all.flatMap(({ style, theme }) =>
+    formats.map((format) => ({ style, theme, format, sizes, variables: variablesOf(theme, format.size) })),
+  )
+const decks = [...decksIn(looks, "every size"), ...decksIn(recolouredLooks.map(named), "its own size")]
 
 export async function paintedSweep(
   name: string,
   announce: (message: string) => Promise<unknown>,
 ): Promise<readonly string[]> {
   const findings: string[] = []
-  for (const { style, theme, format, variables } of decks) {
+  for (const { style, theme, format, sizes, variables } of decks) {
     const entry: Block | undefined = blockOf(name, variables, theme)
     if (entry === undefined) throw new Error(`${name} is not listed`)
     const region = entry.fills === "slide" ? "layout.slide" : "layout.region.body"
@@ -102,6 +105,7 @@ export async function paintedSweep(
         }
       }
       const own = await draw("default")
+      if (sizes === "its own size") continue
       await draw("minimum", minimum)
       if (own === undefined) continue
       const wanted = { w: own.w * 1.5, h: own.h * 1.5 }

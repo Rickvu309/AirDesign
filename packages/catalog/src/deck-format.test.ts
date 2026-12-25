@@ -52,27 +52,6 @@ it("stamps an answer with the format the server serves, which this code already 
   expect(doomRoutes.edit.result(stampFormat({ ok: true, deck, rev: 2 }))).toEqual({ ok: true, deck, rev: 2 })
 })
 
-it("stamps above format 3, so a tab on code that reads only 3 refuses the answer and reloads, and a tab that reads the stamp does not", () => {
-  const stamped = stampFormat({ ok: true, deck, rev: 2 })
-  expect(stamped.format).toBeGreaterThan(3)
-  expect(stamped.format).toBeLessThanOrEqual(deckFormat)
-  expect(doomRoutes.edit.result(stamped)).toEqual({ ok: true, deck, rev: 2 })
-})
-
-it("stamps above format 4, so a tab on code that reads marks without writing them refuses the answer and reloads, and a tab that writes them does not", () => {
-  const stamped = stampFormat({ ok: true, deck, rev: 2 })
-  expect(stamped.format).toBeGreaterThan(4)
-  expect(stamped.format).toBeLessThanOrEqual(deckFormat)
-  expect(doomRoutes.edit.result(stamped)).toEqual({ ok: true, deck, rev: 2 })
-})
-
-it("stamps above format 5, so a tab on code that cannot read an opacity mark refuses the answer and reloads, and a tab that reads it does not", () => {
-  const stamped = stampFormat({ ok: true, deck, rev: 2 })
-  expect(stamped.format).toBeGreaterThan(5)
-  expect(stamped.format).toBeLessThanOrEqual(deckFormat)
-  expect(doomRoutes.edit.result(stamped)).toEqual({ ok: true, deck, rev: 2 })
-})
-
 it("stamps above format 7, so a tab on code that cannot read a file's product refuses the answer and reloads, and a tab that reads it does not", () => {
   const stamped = stampFormat({ ok: true, deck, rev: 2 })
   expect(stamped.format).toBeGreaterThan(7)

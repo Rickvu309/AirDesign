@@ -43,6 +43,6 @@ public:
       settings-table.ts,
       start-settings.ts,
     ]
-  testing: [testing/migrations.ts, testing/painted-sweep.ts]
+  testing: [testing/migrations.ts, testing/painted-sweep.ts, testing/plain-prints.ts]
 max_public_names: 178
 max_lines: 7050

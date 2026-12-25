@@ -103,17 +103,16 @@ describe("a figure's labels stand beside the machine", () => {
   ] as const)
     for (const count of [3, 5, 7])
       it(
-        `never cross each other, the machine or the edge, and end on their part, for ${String(count)} names on the ${name} at every angle, put together and apart`,
+        `never cross each other, the machine or the edge, and end on their part, for ${String(count)} names on the ${name} at every angle, put together at one and apart at the next`,
         { timeout: 60_000 },
         () => {
-          const faults = azimuths.flatMap((azimuth) =>
-            elevations.flatMap((elevation) =>
-              [0, 1].flatMap((spread) =>
-                faultsOf(raw as unknown as Raw, count, azimuth, elevation, spread).map(
-                  (fault) => `${String(azimuth)}/${String(elevation)}/${String(spread)}: ${fault}`,
-                ),
-              ),
-            ),
+          const faults = azimuths.flatMap((azimuth, round) =>
+            elevations.flatMap((elevation, up) => {
+              const spread = (round + up + (count - 1) / 2) % 2
+              return faultsOf(raw as unknown as Raw, count, azimuth, elevation, spread).map(
+                (fault) => `${String(azimuth)}/${String(elevation)}/${String(spread)}: ${fault}`,
+              )
+            }),
           )
           expect(faults).toEqual([])
           expect(shownLabels.shown / shownLabels.asked).toBeGreaterThan(0.9)

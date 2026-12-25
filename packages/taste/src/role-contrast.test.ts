@@ -231,14 +231,6 @@ function sequentialSteps(lightness: readonly number[]) {
 }
 
 describe("ramps and series colours", () => {
-  it("rejects sequential ramps with a crowded, repeated or backwards step", () => {
-    expect(sequentialSteps([0, 25, 50, 75, 100])).toEqual([])
-    expect(sequentialSteps([100, 75, 50, 25, 0])).toEqual([])
-    expect(sequentialSteps([0, 25, 26, 75, 100])).toEqual(["bins 2–3: 1.00 ΔL*"])
-    expect(sequentialSteps([0, 25, 25, 75, 100])).toEqual(["bins 2–3: 0.00 ΔL*"])
-    expect(sequentialSteps([0, 50, 25, 75, 100])).toEqual(["bins 2–3: -25.00 ΔL*"])
-  })
-
   it.each(looks)(
     "keeps every sequential ramp monotonic with at least 8 ΔL* between bins in $label",
     ({ theme, size }) => {

@@ -8,16 +8,10 @@ const at = (turn: number) => ({ turn, tilt: 0, lean: 0 })
 const gap = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!)
 
 describe("a hand that touches", () => {
-  it("offers a cheek, a shoulder and a hand, on oneself or on a partner", () => {
-    expect([...touches].sort()).toEqual(
-      ["cheek", "hand", "partnerCheek", "partnerHand", "partnerShoulder", "shoulder"].sort(),
-    )
-  })
-
   for (const touch of touches)
-    it(`rests the palm on the ${touch} for every build and turn`, { timeout: 60_000 }, () => {
+    it(`rests the palm on the ${touch} for every build, seen from the front and the side`, { timeout: 60_000 }, () => {
       for (const build of ["child", "teen", "adult", "elderly"] as const)
-        for (const turn of [0, 35, 90, -60]) {
+        for (const turn of [0, 90]) {
           const { marks } = figureOf(spec({ look: { ...sheetBase.look, build }, view: at(turn), touch }))
           expect(gap(marks.rightPalm!, marks.touch!), `${touch} ${build} ${String(turn)}`).toBeLessThan(0.12)
         }

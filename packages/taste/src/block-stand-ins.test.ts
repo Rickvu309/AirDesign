@@ -30,6 +30,10 @@ const leaves = (value: Json, at: Path = []): readonly Path[] => {
 }
 
 const shapeOf = (path: Path) => path.map((step) => (typeof step === "number" ? "*" : step)).join(".")
+const edgeCells = (paths: readonly Path[]) => {
+  const rows = [...new Set(paths.map((path) => path.at(-2)))]
+  return paths.filter((path) => path.at(-1) === 0 || path.at(-2) === rows[0] || path.at(-2) === rows.at(-1))
+}
 const same = (one: Path, two: Path) => one.length === two.length && one.every((step, at) => step === two[at])
 
 const rewritten = (value: Json, change: (node: Json, at: Path) => Json): Json => {
@@ -64,7 +68,7 @@ const variantsOf = (name: string, sample: Json): readonly Variant[] => {
     const every = { shape, props: blanked(sample, matching) }
     if (matching.length === 1) return [every]
     const cells = shape.endsWith("*.*")
-      ? matching.map((path) => ({ shape: `${shape} at ${path.join(".")}`, props: blanked(sample, [path]) }))
+      ? edgeCells(matching).map((path) => ({ shape: `${shape} at ${path.join(".")}`, props: blanked(sample, [path]) }))
       : [{ shape: `${shape} (first)`, props: blanked(sample, matching.slice(0, 1)) }]
     return [every, ...cells]
   })
@@ -76,7 +80,7 @@ const variantsOf = (name: string, sample: Json): readonly Variant[] => {
         }))
       : [],
   )
-  return [...byShape, ...optional]
+  return [...new Map([...optional, ...byShape].map((variant) => [JSON.stringify(variant.props), variant])).values()]
 }
 
 const drawnText = (node: doom.TreeNode): readonly string[] => {

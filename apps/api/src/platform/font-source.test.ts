@@ -1,4 +1,5 @@
 import { resolveFont } from "@airdesign/fonts"
+import { offeredStyles } from "@airdesign/taste"
 import { expect, it } from "vitest"
 import { FontBusy, FontSource, fontLoadsAtOnce, fontShares } from "./font-source.js"
 import { LocalOriginalStore } from "./local-original-store.js"
@@ -168,7 +169,6 @@ it("loads at most a few font files at once, so many asked families cannot hold m
 })
 
 it("with the font library off, serves every family an offered style names from the copy the image carries, and refuses the rest without a request", async () => {
-  const { offeredStyles } = await import("@airdesign/taste")
   const source = new FontSource(new LocalOriginalStore(), null)
   for (const family of new Set(offeredStyles.flatMap(({ theme }) => Object.values(theme.fonts)))) {
     const answer = await source.family(family)

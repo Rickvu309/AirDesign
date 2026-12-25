@@ -1,4 +1,4 @@
-import { paintFigure, type Scene } from "../../../../families/figures/index.js"
+import { type Scene, sketchFigure } from "../../../../families/figures/index.js"
 
 type Flat = readonly [number, number]
 type Point = readonly [number, number, number]
@@ -27,8 +27,10 @@ export const room = {
   marks: { tail: 0.2, dot: 0.18 },
 }
 
-export const azimuths = Array.from({ length: 24 }, (_, at) => at * 15 - 172.5)
-export const elevations = [10, 25, 40, 60, 80]
+const elevations = [10, 25, 40, 60, 80]
+export const angles = Array.from({ length: 24 }, (_, at) => at).flatMap((at) =>
+  elevations.filter((_, up) => (at + up) % 2 === 0).map((elevation) => [at * 15 - 172.5, elevation] as const),
+)
 
 function camera(azimuth: number, elevation: number) {
   const [sinA, cosA, sinE, cosE] = [
@@ -58,8 +60,28 @@ function span(solid: Solid, start: Point, step: Point): readonly [number, number
   return high - low > 1e-6 ? [low, high] : undefined
 }
 
+function coveredFront(
+  under: Solid,
+  over: Solid,
+  [x0, y0, x1, y1]: readonly [number, number, number, number],
+  view: ReturnType<typeof camera>,
+  grid: number,
+): boolean {
+  let covered = false
+  for (let gx = 0; gx < grid; gx += 1)
+    for (let gy = 0; gy < grid; gy += 1) {
+      const start = view.origin([x0 + ((x1 - x0) * (gx + 0.5)) / grid, y0 + ((y1 - y0) * (gy + 0.5)) / grid])
+      const near = span(under, start, view.toward)
+      const far = near && span(over, start, view.toward)
+      if (near === undefined || far === undefined) continue
+      if (near[1] <= far[1]) return false
+      covered = true
+    }
+  return covered
+}
+
 export function misordered(scene: Scene, azimuth: number, elevation: number, grid = 12): readonly string[] {
-  const { solids } = paintFigure({ ...scene, camera: { azimuth, elevation } }, room)
+  const { solids } = sketchFigure({ ...scene, camera: { azimuth, elevation } }, room, undefined, { rough: true })
   const view = camera(azimuth, elevation)
   const boxes = solids.map(({ points }) => {
     const flat = points.map(view.screen)
@@ -76,20 +98,8 @@ export function misordered(scene: Scene, azimuth: number, elevation: number, gri
       const [bx0, by0, bx1, by1] = boxes[j]!
       const [x0, y0, x1, y1] = [Math.max(ax0, bx0), Math.max(ay0, by0), Math.min(ax1, bx1), Math.min(ay1, by1)]
       if (x1 - x0 < 1e-6 || y1 - y0 < 1e-6) continue
-      const fronts = new Set<boolean>()
-      for (let gx = 0; gx < grid; gx += 1)
-        for (let gy = 0; gy < grid; gy += 1) {
-          const start = view.origin([x0 + ((x1 - x0) * (gx + 0.5)) / grid, y0 + ((y1 - y0) * (gy + 0.5)) / grid])
-          const first = span(a, start, view.toward)
-          const second = span(b, start, view.toward)
-          if (first !== undefined && second !== undefined) fronts.add(first[1] > second[1])
-        }
-      if (fronts.size !== 1) continue
-      const [front, back, frontAt, backAt] = fronts.has(true) ? [a, b, i, j] : [b, a, j, i]
-      if (frontAt < backAt)
-        faults.push(
-          `${front.name} drawn under ${back.name} at azimuth ${String(azimuth)}, elevation ${String(elevation)}`,
-        )
+      if (coveredFront(a, b, [x0, y0, x1, y1], view, grid))
+        faults.push(`${a.name} drawn under ${b.name} at azimuth ${String(azimuth)}, elevation ${String(elevation)}`)
     }
   return faults
 }

@@ -4,7 +4,8 @@ dependencies:
   - packages/agent#runtime
   - apps/api/src/account
   - apps/api/src/doom
-  - apps/api/src/platform
+  - apps/api/src/platform#runtime
+  - apps/api/src/platform#testing
   - apps/api/src/usage
 public:
   - aira-counts.ts

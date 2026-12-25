@@ -4,11 +4,6 @@ import { plans } from "./plans"
 
 const licence = JSON.parse(readFileSync(new URL("../../../../tooling/licence/licence.json", import.meta.url), "utf8"))
 
-it("shows three plans by the owner's names and no Team plan", () => {
-  expect(plans.map((plan) => plan.name)).toEqual(["Free", "Pro", "Enterprise"])
-  expect(JSON.stringify(plans)).not.toMatch(/\bteam plan\b/i)
-})
-
 it("shows no price for Pro, sells nothing and offers the waitlist in its place", () => {
   const pro = plans[1]!
   expect(pro.price).toBe("Not yet")
@@ -35,10 +30,6 @@ it("offers PowerPoint and present for decks only", () => {
   expect(words).toContain("Design decks and pages in the full editor")
   expect(words).toContain("Export to PDF and PNG, and decks to PowerPoint")
   expect(words).toContain("Share a link to view or edit, or present a deck")
-})
-
-it("offers your own agent in Free", () => {
-  expect(plans[0]!.features.map((feature) => feature.words)).toContain("Bring your own agent, like Claude or Codex")
 })
 
 it("ends Enterprise in a mail link to the holder's contact from the licence config, with no address printed", () => {

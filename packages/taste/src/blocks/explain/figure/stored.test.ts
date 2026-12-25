@@ -46,6 +46,8 @@ const refusal = (props: Record<string, unknown>) => {
 const sketched = (props: Record<string, unknown>) =>
   sketchAt({ block: "figure", props } as doom.Props["origin"], deck, { w: 600, h: 400 })
 
+const live = (props: Record<string, unknown>) => Buffer.from(sketched(props)!.bitmap!.pixels)
+
 describe("a figure part whose mesh is stored once by its digest", { timeout: 60_000 }, () => {
   it("draws the same picture as the mesh given inline, once the deck's stored model is loaded", () => {
     const ring = importedRing(5)
@@ -60,12 +62,12 @@ describe("a figure part whose mesh is stored once by its digest", { timeout: 60_
   it("turns live with a placeholder while the stored model is not loaded, and with the model once it is", () => {
     const ring = importedRing(7)
     const stored = sceneOf(ring, { kind: "mesh", stored: ring.sha256 })
-    const waiting = sketched(stored)?.bitmap
-    expect(waiting?.pixels.some((value) => value !== 0)).toBe(true)
+    const waiting = live(stored)
+    expect(waiting.some((value) => value !== 0)).toBe(true)
     keepStoredMesh(ring.sha256, ring.bytes)
-    const loaded = sketched(stored)?.bitmap
-    expect(loaded?.pixels).not.toEqual(waiting?.pixels)
-    expect(loaded?.pixels).toEqual(sketched(sceneOf(ring, { kind: "mesh", data: ring.data }))?.bitmap?.pixels)
+    const loaded = live(stored)
+    expect(loaded.equals(waiting)).toBe(false)
+    expect(loaded.equals(live(sceneOf(ring, { kind: "mesh", data: ring.data })))).toBe(true)
   })
 
   it("keeps the drawing when the missing stored model sits inside a boolean", () => {
@@ -118,7 +120,7 @@ describe("a figure part whose mesh is stored once by its digest", { timeout: 60_
     ])
     expect(JSON.stringify(stored).length).toBeLessThan(JSON.stringify(twin).length - 2 * ring.data.length + 400)
     expect(waitingMeshesOf(stored)).toEqual([])
-    expect(picture(stored)).toBe(picture(twin))
+    expect(live(stored).equals(live(twin))).toBe(true)
   })
 
   it("keeps a small mesh, a mesh it could not store and bytes that are no mesh, inline", async () => {

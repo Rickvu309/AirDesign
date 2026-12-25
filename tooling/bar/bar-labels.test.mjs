@@ -1,10 +1,9 @@
-import { labelChanges, longTitleLabel } from "./bar.mjs"
+import { labelChanges } from "./bar.mjs"
 import { same } from "../shared/same.mjs"
 
 const quiet = { listed: false, lowers: false }
 const hidden = { needed: false }
 
-same("the label is long-title", longTitleLabel, "long-title")
 same(
   "a pull request gets its areas and keeps no stale long-title or before-after label",
   labelChanges({

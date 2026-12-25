@@ -28,7 +28,6 @@ describe("wall elevations", () => {
       expect(index).toContain("`archetype-elevation`")
       expect(index.indexOf("`archetype-elevation`")).toBeLessThan(index.indexOf("`archetype-room`"))
     }
-    expect(scripts()).toHaveLength(1)
   })
 
   it.each(["elevation", "wall elevation", "joinery", "altar wall", "mặt đứng nội thất"])(

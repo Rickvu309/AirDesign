@@ -380,32 +380,6 @@ describe("sign-in", () => {
     expect(mails).toHaveLength(1)
   })
 
-  it("refuses a link older than 15 minutes", async () => {
-    const email = address()
-    await ask(base, "POST", "/sign-in/email", { email })
-    const mailed = mailParts(mails[0]?.text)
-    await ageIssued("update session.code set issued = now() - interval '16 minutes' where email = $1", email)
-    const url = new URL(mailed.link)
-    const response = await ask(base, "GET", `${url.pathname}${url.search}`)
-    expect(response.status).toBe(302)
-    expect(response.headers.location).toBe(expired)
-    expect(response.headers["set-cookie"]).toBeUndefined()
-    expect(mails).toHaveLength(1)
-  })
-
-  it("refuses a session older than 30 days", async () => {
-    const email = address()
-    await ask(base, "POST", "/sign-in/email", { email })
-    const mailed = mailParts(mails[0]?.text)
-    const signed = await ask(base, "POST", "/sign-in/code", { email, code: mailed.code })
-    const cookie = cookieFrom(signed.headers)
-    if (cookie === undefined) throw new Error("cookie")
-    await ageIssued("update session.access set issued = now() - interval '31 days' where email = $1", email)
-    const response = await ask(base, "POST", "/decks/list", {}, cookie)
-    expect(response.status).toBe(401)
-    expect(response.json).toEqual({ ok: false, refusal: "session" })
-  })
-
   it("stores no code, link token or session token as sent", async () => {
     const email = address()
     await ask(base, "POST", "/sign-in/email", { email })

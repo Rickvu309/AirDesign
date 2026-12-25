@@ -2,18 +2,19 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import { blocksByNeed } from "../catalog/block-list.js"
 import type { Need } from "../variables/index.js"
-import { formats, style, styles, type Style } from "../index.js"
+import { formats, style, type Style } from "../index.js"
 import { cards, sheetVariantsOf } from "./cards.js"
 import { layersOf } from "./layers.js"
 import { measures } from "./measures/index.js"
 import { sampleOf, variantsOf } from "./samples.js"
+import { sweptStyles } from "./swept-styles.js"
 import { verdictsOf } from "./verdicts.js"
 
 const round = (value: number) => Math.round(value * 1000) / 1000
 
 function testMeasures(name: string, all: ReturnType<typeof cards>, look?: Style) {
-  const looks = look === undefined ? styles : [look]
-  const where = look === undefined ? "in every style and format" : `in ${look.id} in every format`
+  const looks = look === undefined ? sweptStyles : [look]
+  const where = look === undefined ? "in every swept style and format" : `in ${look.id} in every format`
   describe(name, () => {
     const card = all.get(name)
     const code = measures[name] ?? {}

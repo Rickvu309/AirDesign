@@ -1,19 +1,15 @@
-import { afterEach, describe, expect, expectTypeOf, it, vi } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 import type { Intent } from "../intents/index.js"
 import { agentDeck, build, compiled, lastChild, minter } from "../testing/agent-fixtures.js"
 import { ids } from "../testing/sample-deck.js"
 import {
   type Doom,
-  type GeometryIn,
-  type KindRecord,
   type Node,
   type ShapeIn,
   type TableKind,
   holdsText,
   kindOf,
   kinds,
-  matching,
-  object,
   propOf,
   readGeometry,
 } from "../model/index.js"
@@ -151,23 +147,5 @@ describe("the kind table", () => {
     expect(given.length).toBeGreaterThan(0)
     for (const geometry of given) expect(geometry).toEqual({ name: "aws/lambda" })
     expect(propOf(changed.after.nodes.get(made.id)!, "geometry")).toEqual({ kind: "icon", name: "aws/lambda" })
-  })
-
-  it("types a second kind whose geometry is not icon's", () => {
-    type Badge = { readonly label: string; readonly size: string }
-    const badge = {
-      geometry: object({ label: matching(/^.+$/, 40), size: matching(/^[a-z]+$/, 8) }),
-      fields: ["text"] as const,
-      ownArt: false,
-      insert: (kit) => ({ look: kit.look, box: kit.box(kit.area(), 24), geometry: { label: "new", size: "s" } }),
-      update: (geometry) => ({ geometry }),
-    } satisfies KindRecord<Badge>
-    const table = { ...kinds, badge }
-    expectTypeOf<ShapeIn<typeof table, "badge">>().toEqualTypeOf<Badge>()
-    expectTypeOf<ShapeIn<typeof table, "icon" | "badge">>().toEqualTypeOf<{ readonly name: string } | Badge>()
-    expectTypeOf<GeometryIn<typeof table>>().toEqualTypeOf<
-      ({ readonly kind: "icon" } & { readonly name: string }) | ({ readonly kind: "badge" } & Badge)
-    >()
-    expect(badge.geometry({ label: "Beta", size: "s" })).toEqual({ label: "Beta", size: "s" })
   })
 })

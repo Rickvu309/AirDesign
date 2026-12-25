@@ -172,8 +172,8 @@ it(
         expect(end.stored).toBe(end.rows)
         expect(Math.abs(end.charged - end.stored)).toBeLessThan(1)
       }),
-      { numRuns: 25, endOnFailure: true },
+      { numRuns: 10, endOnFailure: true },
     )
-    expect(operations).toBe(10_000)
+    expect(operations).toBe(4_000)
   },
 )

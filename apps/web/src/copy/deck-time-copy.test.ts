@@ -67,13 +67,6 @@ it("rejects an invalid timestamp", () => {
 })
 
 it.each([
-  ["2025-11-11T12:00:00Z", "Nov 11, 2025"],
-  ["2024-11-11T12:00:00Z", "Nov 11, 2024"],
-])("distinguishes created dates in other years for %s", (iso, created) => {
-  expect(deckTime(iso, now).created).toBe(created)
-})
-
-it.each([
   [0, "Just now"],
   [1 / 24, "1h ago"],
   [1, "1d ago"],

@@ -76,9 +76,9 @@ describe("two blades in a clash", () => {
     { pose: "lunge", with: "sword", title: "Western sword" },
   ] as const
 
-  for (const duel of duels)
-    it(`crosses at one point at every turn in ${duel.pose} with a ${duel.with}`, { timeout: 30_000 }, () => {
-      for (const turn of around) {
+  for (const [place, duel] of duels.entries())
+    it(`crosses at one point all the way round in ${duel.pose} with a ${duel.with}`, { timeout: 30_000 }, () => {
+      for (const turn of around.filter((_, at) => at % 2 === place % 2)) {
         const { pieces } = figureOf(spec({ pose: { name: duel.pose, joints: {} }, with: duel.with, view: at(turn) }))
         const blades = heldPieces(pieces, duel.title).map(({ strokes }) => pointsOf(strokes[0]!.d))
         expect(blades, `blades at ${String(turn)}`).toHaveLength(2)
@@ -112,9 +112,13 @@ describe("falling off a bicycle", () => {
     ["rightHip", "rightKnee", "rightAnkle", "rightToe"],
   ] as const
 
-  it("keeps every limb clear of every other limb at every turn", { timeout: 30_000 }, () => {
-    for (const turn of half) {
-      const { marks } = figureOf(spec({ pose: { name: "fallOff", joints: {} }, view: at(turn) }))
+  const falls = half.map((turn) => ({
+    turn,
+    marks: figureOf(spec({ pose: { name: "fallOff", joints: {} }, view: at(turn) })).marks,
+  }))
+
+  it("keeps every limb clear of every other limb at every turn", () => {
+    for (const { turn, marks } of falls) {
       const lines = limbs.map((limb) => limb.map((joint) => marks[joint]!))
       for (let i = 0; i < lines.length; i++)
         for (let k = i + 1; k < lines.length; k++)
@@ -124,9 +128,8 @@ describe("falling off a bicycle", () => {
     }
   })
 
-  it("throws the body clear of the bicycle tipping under it", { timeout: 30_000 }, () => {
-    for (const turn of half) {
-      const { marks } = figureOf(spec({ pose: { name: "fallOff", joints: {} }, view: at(turn) }))
+  it("throws the body clear of the bicycle tipping under it", () => {
+    for (const { turn, marks } of falls) {
       const ground = marks.ground![1]
       for (const joint of ["head", "chest", "pelvis"])
         expect(marks[joint]![1], `${joint} at ${String(turn)}`).toBeLessThan(ground - 1)
@@ -144,10 +147,11 @@ describe("an open umbrella held in the hand", () => {
     { pose: { name: "stand", joints: {} }, holding: { left: "umbrella-open" } },
   ]
   const shaft = strokeIndex("umbrella-open", "Shaft")
+  const stretchers = strokeIndex("umbrella-open", "Stretchers")
 
   for (const hold of holds)
     it(
-      `keeps the shaft off the face at every turn in ${hold.pose!.name} with the ${Object.keys(hold.holding!).join(" and ")} hand`,
+      `keeps the shaft off the face at every turn, and the stretchers at every turn that shows it, in ${hold.pose!.name} with the ${Object.keys(hold.holding!).join(" and ")} hand`,
       { timeout: 30_000 },
       () => {
         for (const turn of around) {
@@ -161,42 +165,20 @@ describe("an open umbrella held in the hand", () => {
           ]
           const [umbrella] = heldPieces(pieces, "Umbrella open")
           const line = pointsOf(umbrella!.strokes[shaft]!.d)
-          expect(meetings(line, face).length + line.filter((p) => inside(p, face)).length, `turn ${String(turn)}`).toBe(
-            0,
-          )
-        }
-      },
-    )
-
-  for (const hold of holds)
-    it(
-      `keeps the stretchers off the face at every turn that shows it in ${hold.pose!.name} with the ${Object.keys(hold.holding!).join(" and ")} hand`,
-      { timeout: 30_000 },
-      () => {
-        const stretchers = strokeIndex("umbrella-open", "Stretchers")
-        for (const turn of around.filter((each) => Math.abs(each) <= 90)) {
-          const { pieces, marks } = figureOf(spec({ ...hold, view: at(turn) }))
-          const [hx, hy] = marks.face!
-          const face: readonly Flat[] = [
-            [hx - 0.4, hy - 0.5],
-            [hx + 0.4, hy - 0.5],
-            [hx + 0.4, hy + 0.55],
-            [hx - 0.4, hy + 0.55],
-          ]
-          const [umbrella] = heldPieces(pieces, "Umbrella open")
-          const ribs = umbrella!.strokes.filter(({ d }) => d === umbrella!.strokes[stretchers]?.d)
-          const spokes = ribs.flatMap(({ d }) =>
-            d
-              .split("M")
-              .filter(Boolean)
-              .map((one) => pointsOf("M" + one)),
-          )
+          expect(
+            meetings(line, face).length + line.filter((p) => inside(p, face)).length,
+            `shaft at turn ${String(turn)}`,
+          ).toBe(0)
+          if (Math.abs(turn) > 90) continue
+          const spokes = umbrella!.strokes[stretchers]!.d.split("M")
+            .filter(Boolean)
+            .map((one) => pointsOf("M" + one))
           for (const spoke of spokes)
             expect(
               edgesOf(spoke)
                 .slice(0, -1)
                 .flatMap((edge) => meetings([...edge], face)).length + spoke.filter((p) => inside(p, face)).length,
-              `turn ${String(turn)}`,
+              `stretchers at turn ${String(turn)}`,
             ).toBe(0)
         }
       },

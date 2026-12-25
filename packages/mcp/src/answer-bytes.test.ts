@@ -18,11 +18,13 @@ async function largestAnswers(kitPageNames: Iterable<string>): Promise<{
   readonly styleSizes: Readonly<Record<string, number>>
   readonly skillIndex: Answer
   readonly skillDetails: readonly SkillDetail[]
+  readonly executeSizes: readonly number[]
 }> {
   const largest: Record<string, number> = {}
   const largestCalls: Record<string, unknown> = {}
   const styleSizes: Record<string, number> = {}
   const skillDetails: SkillDetail[] = []
+  const executeSizes: number[] = []
   let calls = 0
   const session: Session = { agent: "eval", guided: true, mint: () => `call${String((calls += 1))}` }
   const call = async (decks: ReturnType<typeof memoryDecks>, name: string, raw: unknown) => {
@@ -39,8 +41,11 @@ async function largestAnswers(kitPageNames: Iterable<string>): Promise<{
       const start = row.task.deck()
       const decks = memoryDecks(() => start, new Map([[evalDeckId, start]]))
       const runs = new Set<string>()
+      calls = 0
       for (const step of attempt) {
         const answer = await call(decks, step.name, step.raw)
+        if (attempt === row.reference && step.name === "airdesign_execute")
+          executeSizes.push(Buffer.byteLength(JSON.stringify(answer.fields)))
         if (typeof answer.fields.runId === "string") runs.add(answer.fields.runId)
       }
       await call(decks, "airdesign_get_app_state", {})
@@ -72,7 +77,7 @@ async function largestAnswers(kitPageNames: Iterable<string>): Promise<{
     const answer = await call(decks, "airdesign_get_style", { name })
     styleSizes[name] = sizeOf(answer)
   }
-  return { largest, largestCalls, styleSizes, skillIndex, skillDetails }
+  return { largest, largestCalls, styleSizes, skillIndex, skillDetails, executeSizes }
 }
 
 const statedBytes = {
@@ -131,23 +136,8 @@ async function kitPages() {
   return { map, pages: new Map([...needs, ...families]), familyCounts }
 }
 
-async function executeFieldBytes(): Promise<readonly number[]> {
-  const sizes: number[] = []
-  for (const row of suite) {
-    let calls = 0
-    const session: Session = { agent: "eval", mint: () => `call${String((calls += 1))}` }
-    const start = row.task.deck()
-    const decks = memoryDecks(() => start, new Map([[evalDeckId, start]]))
-    for (const step of row.reference) {
-      const answer = await callTool(step.name, step.raw, session, decks)
-      if (step.name === "airdesign_execute") sizes.push(Buffer.byteLength(JSON.stringify(answer.fields)))
-    }
-  }
-  return sizes
-}
-
 const kit = await kitPages()
-const [measured, executeSizes] = await Promise.all([largestAnswers(kit.pages.keys()), executeFieldBytes()])
+const measured = await largestAnswers(kit.pages.keys())
 
 it("keeps the largest answer of each tool on the eval decks under its stated size", () => {
   expect(JSON.stringify(encode(measured.skillIndex))).not.toContain("principles/")
@@ -260,6 +250,6 @@ it("fits each need and family's planned blocks and a fifth more at the longest e
 
 it("keeps the mean execute answer of the eval references 15% under its 340.82 bytes before answers were trimmed", () => {
   const steps = suite.flatMap(({ reference }) => reference).filter(({ name }) => name === "airdesign_execute")
-  expect(executeSizes).toHaveLength(steps.length)
-  expect(executeSizes.reduce((sum, size) => sum + size, 0) / executeSizes.length).toBeLessThanOrEqual(340.82 * 0.85)
+  expect(measured.executeSizes).toHaveLength(steps.length)
+  expect(measured.executeSizes.reduce((sum, size) => sum + size, 0) / steps.length).toBeLessThanOrEqual(340.82 * 0.85)
 })

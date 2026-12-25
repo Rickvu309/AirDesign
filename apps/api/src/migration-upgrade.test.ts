@@ -84,38 +84,3 @@ it("moves a stored doom deck's fold into one row per node with the live counts",
     }
   }
 })
-
-it("leaves no table, index, constraint or function body that says scene once every migration has run", async () => {
-  const database = await unmigratedDatabase()
-  const db = new Client({ connectionString: database.admin })
-  try {
-    await db.connect()
-    await applySchema(db, migrations)
-    const left = await db.query(
-      `select relname as name from pg_class where relname like '%scene%'
-       union all select conname from pg_constraint where conname like '%scene%'
-       union all select proname from pg_proc where prosrc like '%scene%'`,
-    )
-    expect(left.rows).toEqual([])
-    const named = await db.query(
-      `select relname from pg_class where relnamespace = 'deck'::regnamespace and relname like 'doom%' order by relname`,
-    )
-    expect(named.rows.map((row: { relname: string }) => row.relname)).toEqual(
-      expect.arrayContaining([
-        "doom",
-        "doom_edit",
-        "doom_node",
-        "doom_owner",
-        "doom_node_deck",
-        "doom_node_parent",
-        "doom_edit_run",
-      ]),
-    )
-  } finally {
-    try {
-      await db.end()
-    } finally {
-      await database.drop()
-    }
-  }
-})

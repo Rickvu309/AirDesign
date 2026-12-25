@@ -143,8 +143,6 @@ export {
 } from "./kind-fields.js"
 export { lineIcon } from "./kind-icon.js"
 export {
-  type GeometryIn,
-  type KindRecord,
   type ShapeIn,
   type TableGeometry,
   type TableKind,

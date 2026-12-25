@@ -4,7 +4,7 @@ import { readClient, readRegistration, saveClient, type Client, type Registratio
 
 export const documentWait = 3_000
 export const documentCap = 5_120
-export const documentFresh = 300_000
+const documentFresh = 300_000
 
 const longestAddress = 2048
 

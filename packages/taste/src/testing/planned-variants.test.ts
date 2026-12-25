@@ -5,22 +5,6 @@ import { layersOf } from "./layers.js"
 import { processFlow } from "../blocks/explain/process-flow/testing/measure.js"
 import { variantsOf } from "./samples.js"
 
-const planned: readonly (readonly [string, string])[] = [
-  ["kpi", "row"],
-  ["bar", "grouped"],
-  ["bar", "stacked"],
-  ["column", "grouped"],
-  ["stacked-column", "100%"],
-  ["pie", "donut"],
-  ["process-flow", "chevron"],
-  ["comparison", "versus"],
-  ["list", "number"],
-]
-
-it("declares every planned variant", () => {
-  expect(planned.filter(([block, variant]) => !variantsOf(block).includes(variant))).toEqual([])
-})
-
 function namedVariants(all: ReturnType<typeof cards>) {
   const expected = new Map<string, Set<string>>()
   for (const [name, card] of all) {

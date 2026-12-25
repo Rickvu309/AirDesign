@@ -181,8 +181,11 @@ function stopped(graph: Graph, from: string, action: string, found: SpecState) {
 export async function replayHistoryTrim(graph: Graph, db: Pool, email: string, stopEvery = false) {
   const failures: string[] = []
   const actions = new Set<string>()
+  const trims = ({ from, to, action }: Graph["edges"][number]) =>
+    lands(action) && graph.states.get(from)!.tr !== graph.states.get(to)!.tr
+  const wanted = stopEvery ? graph.edges.filter(trims) : graph.edges
   const left = walks(
-    graph,
+    { ...graph, edges: wanted },
     pathsFrom(graph, (state: SpecState) => state.n === 0),
   ).values()
   let edges = 0
@@ -215,5 +218,5 @@ export async function replayHistoryTrim(graph: Graph, db: Pool, email: string, s
     }
   }
   await Promise.all(Array.from({ length: 4 }, worker))
-  return { failures, edges, actions: [...actions].sort() }
+  return { failures, edges, wanted: wanted.length, actions: [...actions].sort() }
 }

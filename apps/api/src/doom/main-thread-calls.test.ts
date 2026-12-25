@@ -238,12 +238,8 @@ const textShape = {
   draws: true,
 }
 
-async function measured(
-  send: (call: ReturnType<typeof caller>, deck: string) => Promise<Answered>,
-  steps: number,
-  count = frames,
-) {
-  const { host } = corpusHost(style, new Map([[made.deck, made.fold]]))
+async function plantedOn(steps: number, count: number) {
+  const { host, memory } = corpusHost(style, new Map([[made.deck, made.fold]]))
   const plant = await host.edit(
     made.deck as never,
     {
@@ -253,6 +249,25 @@ async function measured(
     } as never,
   )
   if (!plant.ok) throw new Error(JSON.stringify(plant))
+  return { host, fold: [...memory.decks.values()][0]! }
+}
+
+const seenBefore = new Map<number, doom.Doom>()
+
+async function hostAt(steps: number, count: number, fresh: boolean) {
+  const known = fresh ? undefined : seenBefore.get(steps)
+  if (known !== undefined) return corpusHost(style, new Map([[made.deck, known]])).host
+  const { host, fold } = await plantedOn(steps, count)
+  if (!fresh) seenBefore.set(steps, fold)
+  return host
+}
+
+async function measured(
+  send: (call: ReturnType<typeof caller>, deck: string) => Promise<Answered>,
+  steps: number,
+  { count = frames, fresh = true }: { readonly count?: number; readonly fresh?: boolean } = {},
+) {
+  const host = await hostAt(steps, count, fresh)
   const other = corpusHost(style)
   const second = caller(other.host, "second")
   await second("airdesign_execute", { script: `createDeck({ style: "${style}" })` })
@@ -274,6 +289,7 @@ async function swept({ verb, steps, most }: { readonly verb: string; readonly st
   const { longest, waits, result } = await measured(
     (call, deck) => call("airdesign_execute", { deck, script: `const slide = "${made.slide}"\n${script}` }),
     steps,
+    { fresh: declared !== own },
   )
   const said = `${verb} ${result.ok ? "landed" : String(result.note)}`
   expect(longest, said).toBeLessThan(most)
@@ -323,7 +339,7 @@ it.for(shapes.flatMap((shape) => [1, frames].map((count) => ({ ...shape, count }
     const { longest, result } = await measured(
       (call, deck) => call("airdesign_execute", { deck, script: `findings({ target: "${made.slide}" })` }),
       steps,
-      count,
+      { count },
     )
     const said = JSON.stringify(result)
     expect(longest, said.slice(0, 400)).toBeLessThan(most)

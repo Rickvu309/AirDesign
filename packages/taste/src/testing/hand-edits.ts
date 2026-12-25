@@ -100,6 +100,21 @@ function refusedOr<T>(draw: () => T): T | undefined {
   }
 }
 
+let drawnOf = ""
+const drawnFolds = new Map<string, doom.Doom | undefined>()
+
+function drawnOrRefused(name: string, props: object, room?: Room): doom.Doom | undefined {
+  if (drawnOf !== name) drawnFolds.clear()
+  drawnOf = name
+  const key = JSON.stringify([props, room])
+  if (!drawnFolds.has(key))
+    drawnFolds.set(
+      key,
+      refusedOr(() => placed(name, props, room)),
+    )
+  return drawnFolds.get(key)
+}
+
 type Change = {
   readonly change: string
   readonly base: readonly unknown[]
@@ -243,10 +258,10 @@ export function checkHandEdit(
   const { base, next } = change
   if ("moved" in change && change.moved.length === 0) return false
   const props = (items: readonly unknown[]) => ({ ...fixture, [key]: items })
-  const before = refusedOr(() => placed(name, props(base)))
+  const before = drawnOrRefused(name, props(base))
   if (before === undefined) return false
   const { w, h } = doom.propOf(rootOf(before), "box")!
-  const fresh = refusedOr(() => placed(name, props(next), { w, h }))
+  const fresh = drawnOrRefused(name, props(next), { w, h })
   if (fresh === undefined) return false
   if ("labels" in change) {
     const words = change.labels.find(

@@ -1,7 +1,7 @@
 import fc from "fast-check"
 import { describe, expect, it } from "vitest"
 
-import { balancedLogos, logoBox, logoSpread } from "./logo-balance.js"
+import { balancedLogos, logoBox } from "./logo-balance.js"
 
 const cell = (x: number, w = 240, h = 120) => ({ x, y: 0, w, h })
 const area = ({ w, h }: { readonly w: number; readonly h: number }) => w * h
@@ -58,10 +58,6 @@ describe("balancedLogos", () => {
 
   it("lets one logo fill its cell", () => {
     expect(balancedLogos([{ ratio: 4, cell: cell(0, 400, 200) }])).toEqual([{ x: 0, y: 50, w: 400, h: 100 }])
-  })
-
-  it("shares at most the spread over the logo that fits least", () => {
-    expect(logoSpread).toBeLessThan(1.4)
   })
 })
 

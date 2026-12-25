@@ -2,7 +2,7 @@ import { createHash, randomBytes } from "node:crypto"
 
 import { type DeckId, deckRoutes, mediaViewPath, storedPicture, templateRoutes } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest"
 
 import { startIds } from "./doom/doom-start.js"
 import { accountStoredSql, drawingRoom, keepMedia, mediaKey, storedMedia, viewKeys } from "./doom/media.js"
@@ -233,7 +233,16 @@ describe("a first drawing of a new picture spends its uploader's drawing time", 
     drawingBudget.spend(who.email, 24 * 3_600_000)
     const view = (logo: Buffer) =>
       fetch(new URL(mediaViewPath(deck, sha(logo)), stack.base), { headers: { cookie: who.cookie } })
-    expect((await view(fresh)).status).toBe(503)
+    const later = globalThis.setTimeout
+    const step = 250
+    let steps = 0
+    const paused = vi.spyOn(globalThis, "setTimeout").mockImplementation(((run: () => void, ms?: number) => {
+      if (ms !== step) return later(run, ms)
+      steps += 1
+      return later(run, 0)
+    }) as typeof setTimeout)
+    expect((await view(fresh).finally(() => paused.mockRestore())).status).toBe(503)
+    expect((steps * step) / 1_000).toBeCloseTo(30, 0)
     const old = await view(before)
     expect(old.status).toBe(200)
     expect(old.headers.get("content-type")).toBe("image/png")

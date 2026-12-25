@@ -224,13 +224,6 @@ describe("text layer", () => {
     expect(prop(heading, "words", "text")?.style).toBe("heading")
     expect(prop(heading, "words", "text")?.spans[0]?.size).toBeUndefined()
   })
-
-  it("shows the weight Bold when the style is bold", () => {
-    const titled = write(["words"], find(model, "text", "style"), "title")
-    expect(find(modelOf("words", titled), "text", "weight").value).toBe(
-      theme.textStyles.title.weight >= 600 ? "Bold" : "Regular",
-    )
-  })
 })
 
 describe("shape layer", () => {

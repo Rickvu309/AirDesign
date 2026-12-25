@@ -29,7 +29,7 @@ it(
   { timeout: 120_000 },
   async () => {
     const painted = drawn(11)
-    await Promise.all([12, 13, 14, 15].map((other) => printsAway(() => drawn(other), "one")))
+    await Promise.all(Array.from({ length: studioPool.size }, (_, at) => printsAway(() => drawn(12 + at), "one")))
     const away = await printsAway(() => drawn(11), "one")
     expect(JSON.stringify(away)).toBe(JSON.stringify(painted))
   },

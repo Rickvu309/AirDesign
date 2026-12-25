@@ -6,7 +6,8 @@ import path from "node:path"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { Client } from "pg"
 import { sharedCluster } from "./harness.js"
-import { publishCluster, publishedCluster, startOwnedEmptyCluster, testWorkerConnections } from "./postgres-setup.js"
+import { publishCluster, startOwnedEmptyCluster, testWorkerConnections } from "./postgres-setup.js"
+import { publishedCluster } from "./published-cluster.js"
 
 const folders: string[] = []
 

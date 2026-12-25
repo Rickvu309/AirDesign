@@ -83,8 +83,6 @@ describe("survival curve", () => {
       expect(curve!.problems()).toEqual([])
     })
 
-  it("notes more than eight risk times and prints every one", () => {})
-
   for (const count of [9, 16])
     it(`notes more than eight risk times and prints every one: ${String(count)}`, () => {
       const riskTimes = Array.from({ length: count }, (_, at) => at * 3)

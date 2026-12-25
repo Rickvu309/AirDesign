@@ -104,10 +104,6 @@ describe("every control kind a field uses", () => {
     expect(controlKinds.filter((kind) => !specs.includes(kind) && !notInDoomPanel.includes(kind))).toEqual([])
   })
 
-  it("lists a kind as missing from Doom's design panel only while it has no browser spec", () => {
-    expect(notInDoomPanel.filter((kind) => specs.includes(kind))).toEqual([])
-  })
-
   it("names no spec or component for a kind outside the closed list", () => {
     const known: readonly string[] = controlKinds
     expect(specs.filter((kind) => !known.includes(kind))).toEqual([])

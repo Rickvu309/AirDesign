@@ -1,5 +1,5 @@
 import { grownKits } from "../../../families/services/index.js"
-import { filled, items, keysOf, names, text } from "../../../tree/index.js"
+import { filled, items, keysOf, names, quote, text } from "../../../tree/index.js"
 import type { Child, LayoutFrame } from "../../../tree/index.js"
 import type { Kit } from "../../../parts/index.js"
 import { type RouteTable, vpcName, vpcRange, vpcSubnets, vpcSubtitle, vpcTiers, vpcTitle, vpcZones } from "./sample.js"
@@ -61,7 +61,7 @@ function litTables(tables: readonly RouteTable[], focus: string): ReadonlySet<st
   return found === undefined
     ? refuse(
         "focus",
-        `light one route table by its name: ${tables.map(({ name }) => `"${name.trim()}"`).join(", ")}, or none`,
+        `light one route table by its name: ${tables.map(({ name }) => quote(name.trim())).join(", ")}, or none`,
       )
     : new Set([named])
 }

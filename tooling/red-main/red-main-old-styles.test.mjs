@@ -15,7 +15,7 @@ import { sweepOnlyStyles } from "../test-selection/style-sweep.mjs"
 
 const green = "1".repeat(40)
 const culprit = "2".repeat(40)
-const file = "packages/agent/src/block-sizes/state-wide.test.ts"
+const file = "packages/taste/src/block-style-switch/state.test.ts"
 history.commits[green] = { title: "Hold the takeaways gap", files: [] }
 history.commits[culprit] = {
   title: "Size the takeaways badge by its figure",

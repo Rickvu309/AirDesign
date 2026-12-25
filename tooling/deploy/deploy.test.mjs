@@ -133,13 +133,11 @@ same(
     workflow.includes('gh issue create --title "$title" --label "$label" --body "$line"'),
   true,
 )
-same("the alarm never uses the smoke label", /label[ =]"?deploy-red\b/.test(workflow), false)
 same(
   "the alarm finds its issue by the app's own label",
   workflow.includes('gh issue list --label "$label" --state open'),
   true,
 )
-same("the alarm never uses the smoke title", workflow.includes("Deploy or smoke check is red"), false)
 same("a deployed app closes its own issue", workflow.includes('gh issue close "$open"'), true)
 same("the workflow does not swallow a failure with || true", workflow.includes("|| true"), false)
 

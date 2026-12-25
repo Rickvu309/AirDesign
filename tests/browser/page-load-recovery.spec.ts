@@ -2,7 +2,8 @@ import { expect, type Page } from "@playwright/test"
 import { pageLoadCopy } from "../../apps/web/src/copy/page-load-copy"
 import { productCopy } from "../../apps/web/src/copy/product-copy"
 import { test } from "./api-stack"
-import { clickSlide, openEditor, savedNode } from "./editor-deck"
+import { clickSlide, newDeck, openEditor, savedNode } from "./editor-deck"
+import { quickWaits } from "./quick-waits"
 
 type Box = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
@@ -10,7 +11,10 @@ test.use({ viewport: { width: 1440, height: 900 } })
 
 const chunk = (name: string) => new RegExp(`/assets/${name}-[\\w-]{8}\\.js$`)
 const editorChunk = chunk("editor")
+const retryWaits = [300, 500, 1_000, 2_000, 5_000]
 const nextEntry = "/assets/next-build-entry.js"
+
+test.beforeEach(({ page }) => quickWaits(page, retryWaits))
 
 const failure = (page: Page) => page.getByRole("alert").filter({ hasText: pageLoadCopy.failed })
 const reloadButton = (page: Page) => page.getByRole("button", { name: productCopy.reload, exact: true })
@@ -44,7 +48,7 @@ function untilReload(page: Page, gate: { limit: number; hits: number }) {
 }
 
 async function deploy(page: Page, path: string, servedOld = 0) {
-  const own = await page.evaluate(() => document.querySelector('script[type="module"][src]')?.getAttribute("src") ?? "")
+  const own = /<script type="module"[^>]* src="([^"]+)"/.exec(await (await page.request.get(path)).text())?.[1] ?? ""
   expect(own).toMatch(/^\/assets\/index-/)
   await page.route(nextEntry, async (route) => {
     const original = await route.fetch({ url: new URL(own, route.request().url()).href })
@@ -72,11 +76,11 @@ test("a network blip while the editor loads is retried and the editor opens with
   context,
   stack,
 }) => {
-  await openEditor(page, context, stack)
+  const opened = await newDeck(page, context, stack)
   const seen = loads(page)
   const gate = await cut(page, editorChunk, 2)
-  await page.reload()
-  await page.locator("[data-editor-ready]").waitFor()
+  await page.goto(`/s/${opened.deck}`)
+  await page.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
   expect(gate.hits).toBe(2)
   expect(seen.count).toBe(1)
   await expect(failure(page)).toHaveCount(0)
@@ -106,7 +110,7 @@ test("an editor file a new build replaced reloads the tab once into the new buil
   context,
   stack,
 }) => {
-  const opened = await openEditor(page, context, stack)
+  const opened = await newDeck(page, context, stack)
   const path = `/s/${opened.deck}`
   await deploy(page, path, 1)
   const gate = await cut(page, editorChunk, Infinity, "gone")
@@ -125,7 +129,7 @@ test("a new build that is itself missing the editor reloads once, then says so i
   context,
   stack,
 }) => {
-  const opened = await openEditor(page, context, stack)
+  const opened = await newDeck(page, context, stack)
   const path = `/s/${opened.deck}`
   await deploy(page, path, 1)
   const gate = await cut(page, editorChunk, Infinity, "gone")
@@ -182,7 +186,7 @@ for (const surface of [
     context,
     stack,
   }) => {
-    await openEditor(page, context, stack)
+    await newDeck(page, context, stack)
     await page.setViewportSize({ width: surface.width, height: 844 })
     const gate = await cut(page, chunk(surface.file), Infinity)
     const seen = loads(page)
@@ -198,7 +202,7 @@ test("a tab that cannot keep its one-reload mark never reloads and says so inste
   context,
   stack,
 }) => {
-  const opened = await openEditor(page, context, stack)
+  const opened = await newDeck(page, context, stack)
   await page.addInitScript(() => {
     Object.defineProperty(window, "sessionStorage", {
       get: () => {
@@ -221,7 +225,7 @@ test("a page whose first script stays out of reach tries three more times, then 
   context,
   stack,
 }) => {
-  const opened = await openEditor(page, context, stack)
+  const opened = await newDeck(page, context, stack)
   const gate = await cut(page, chunk("index"), Infinity)
   await page.goto(`/s/${opened.deck}`)
   await expect(failure(page)).toBeVisible({ timeout: 20_000 })
@@ -233,7 +237,7 @@ test("a page whose first script stays out of reach tries three more times, then 
   await expect(page.getByText(pageLoadCopy.failed)).toBeHidden()
 })
 
-const styled = (page: Page) => page.evaluate(() => getComputedStyle(document.body).fontFamily.includes("Inter"))
+const styled = (page: Page) => expect(page.locator("body")).toHaveCSS("font-family", /Inter/)
 const entryStyle = /\/assets\/index-[\w-]{8}\.css$/
 
 for (const missing of [
@@ -245,12 +249,12 @@ for (const missing of [
     context,
     stack,
   }) => {
-    const opened = await openEditor(page, context, stack)
+    const opened = await newDeck(page, context, stack)
     for (const _ of ["one release", "the next release"]) {
       const gate = await cut(page, missing.file, 2, "gone")
       await page.goto(`/s/${opened.deck}`)
       await expect.poll(() => gate.hits).toBe(2)
-      await expect.poll(() => styled(page)).toBe(true)
+      await styled(page)
       await page.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
       await expect(failure(page)).toHaveCount(0)
       expect(await page.evaluate(() => sessionStorage.getItem("airdesign.first-load-tries"))).toBeNull()
@@ -262,7 +266,7 @@ test("a first style sheet that fails once the first script is ready to run still
   context,
   stack,
 }) => {
-  const opened = await openEditor(page, context, stack)
+  const opened = await newDeck(page, context, stack)
   const late = { left: 2, served: 0 }
   await page.route(
     (url) => entryStyle.test(url.pathname),
@@ -285,7 +289,7 @@ test("a first style sheet that fails once the first script is ready to run still
   )
   await page.goto(`/s/${opened.deck}`, { waitUntil: "commit" })
   await expect.poll(() => late.served, { timeout: 15_000 }).toBe(3)
-  await expect.poll(() => styled(page)).toBe(true)
+  await styled(page)
   await page.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
   await expect(failure(page)).toHaveCount(0)
 })
@@ -295,7 +299,7 @@ test("a page whose first style sheet stays out of reach hides the unstyled app a
   context,
   stack,
 }) => {
-  const opened = await openEditor(page, context, stack)
+  const opened = await newDeck(page, context, stack)
   const gate = await cut(page, entryStyle, Infinity, "gone")
   await page.goto(`/s/${opened.deck}`)
   await expect(failure(page)).toBeVisible({ timeout: 20_000 })
@@ -309,9 +313,9 @@ test("a script something else adds to an open page and cannot load leaves the pa
   context,
   stack,
 }) => {
-  const opened = await openEditor(page, context, stack)
+  const opened = await newDeck(page, context, stack)
   const seen = loads(page)
-  await page.reload()
+  await page.goto(`/s/${opened.deck}`)
   await page.locator(`[data-editor-ready="${opened.deck}"]`).waitFor()
   await page.evaluate(
     () =>
@@ -334,7 +338,7 @@ test("a page whose first script cannot load while the computer is offline says s
   context,
   stack,
 }) => {
-  const opened = await openEditor(page, context, stack)
+  const opened = await newDeck(page, context, stack)
   await page.addInitScript(() => Object.defineProperty(navigator, "onLine", { get: () => false }))
   const gate = await cut(page, chunk("index"), Infinity)
   await page.goto(`/s/${opened.deck}`)
@@ -343,7 +347,7 @@ test("a page whose first script cannot load while the computer is offline says s
 })
 
 test("a slow first script never shows the failure while it is still on its way", async ({ page, context, stack }) => {
-  const opened = await openEditor(page, context, stack)
+  const opened = await newDeck(page, context, stack)
   const held = { release: () => undefined as void, asked: false }
   const released = new Promise<void>((done) => {
     held.release = done

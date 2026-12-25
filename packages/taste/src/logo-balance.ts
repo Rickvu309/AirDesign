@@ -1,7 +1,7 @@
 type Size = { readonly w: number; readonly h: number }
 type Box = Size & { readonly x: number; readonly y: number }
 
-export const logoSpread = 1.3
+const logoSpread = 1.3
 
 export function logoBox(ratio: number, room: Size, area: number): Size {
   const w = Math.sqrt(area * ratio)

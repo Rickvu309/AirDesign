@@ -128,12 +128,6 @@ describe("the status line", () => {
     expect(marks(markup)).not.toContain("progress")
   })
 
-  it("never adds a note under the status line on a long request", () => {
-    const markup = view(exchange([], "working"), "waiting")
-    expect(markup).not.toContain("data-aira-slow")
-    expect(Object.keys(airaCopy)).not.toContain("slow")
-  })
-
   it("fades the phase words in the first time, without a roll", () => {
     const markup = view(exchange([], "working"), "waiting")
     expect(markup).toMatch(/class="aira-phase-roll[^"]*"[^>]*>.*Thinking/u)

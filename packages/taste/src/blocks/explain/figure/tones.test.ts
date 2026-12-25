@@ -31,12 +31,11 @@ const over = (under: doom.Hex, fills: readonly Fill[], theme: doom.Theme) =>
       .join("")}` as doom.Hex
   }, under)
 
-const looks = styles.flatMap(({ id, theme, variants }) =>
-  [
-    { name: id, theme },
-    ...variants.map((variant) => ({ name: `${id} ${variant.name}`, theme: variant.theme })),
-  ].flatMap((look) => formats.map((format) => ({ ...look, name: `${look.name}, ${format.name}`, size: format.size }))),
-)
+const { size } = formats[0]!
+const looks = styles.flatMap(({ id, theme, variants }) => [
+  { name: id, theme, size },
+  ...variants.map((variant) => ({ name: `${id} ${variant.name}`, theme: variant.theme, size })),
+])
 
 type Solid = { readonly name: string; readonly kind: string; readonly tone: string; readonly on?: string }
 const round = new Set(["turned", "ball", "pipe"])
@@ -93,15 +92,11 @@ describe("a figure's face tones", () => {
   })
 
   it.each([0, 0.1, 2])("keeps faces distinct on dark slides with a finish of %s", (finish) => {
-    const look = looks.find(({ name }) => name.startsWith("midnight,"))!
+    const look = looks.find(({ name }) => name === "midnight")!
     const parts = facesOf(look, viseScene, viseParts as readonly Solid[], { "sizing.figure.finish.subject": finish })
     const jaw = parts.find(({ name }) => name === "Moving jaw")!
     expect(jaw.sides.length).toBeGreaterThan(0)
     for (const side of jaw.sides) expect(lightness(jaw.top) - lightness(side)).toBeGreaterThan(leastStep)
-  })
-
-  it("covers every style, variant and format", () => {
-    expect(looks).toHaveLength(32)
   })
 
   for (const look of looks)

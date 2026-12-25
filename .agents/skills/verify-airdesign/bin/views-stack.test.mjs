@@ -70,7 +70,7 @@ it("fails the side, with the reason, when its stack does not start, and leaves n
   expect(side.error).toMatch(/^head fake stack did not start: launch at .+ failed/)
   expect(side.manifest).toBeUndefined()
   const pids = existsSync(path.join(home, "fake-postgres.pids"))
-    ? readFileSync(path.join(home, "fake-postgres.pids"), "utf8").trim().split("\n").map(Number)
+    ? [...readFileSync(path.join(home, "fake-postgres.pids"), "utf8").matchAll(/^\d+$/gm)].map(Number)
     : []
   expect(pids.every((pid) => !alive(pid))).toBe(true)
   const scratch = path.join(home, "tmp", "verify-airdesign-scratch")

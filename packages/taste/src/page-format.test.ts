@@ -91,7 +91,8 @@ describe("a page in a named format", () => {
   })
 
   const parts = [0, 1, 2, 3] as const
-  const sweeps = pages.flatMap(({ name, size }) => parts.map((part) => ({ name, size, part })))
+  const shortestOfEachWidth = pages.filter(({ name }) => name !== "portrait" && name !== "story")
+  const sweeps = shortestOfEachWidth.flatMap(({ name, size }) => parts.map((part) => ({ name, size, part })))
   it.each(sweeps)("keeps each block placed by region inside $name, or refuses it: part $part", ({ size, part }) => {
     const { body } = regions(size)
     const swept = blocks(variablesOf(theme, size), theme).filter((_, at) => at % parts.length === part)

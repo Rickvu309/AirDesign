@@ -85,7 +85,6 @@ const size = doom.deckOf(view).size
 const layers = ["words", "card", "rule", "star", "photo", "panel"] as const
 const id = (name: string) => built.ids[name]!
 
-const writesNothingOnDoom: readonly string[] = []
 const paintsNothing: readonly string[] = ["link.target", "text.alignV"]
 const personOnlyOnDoom: readonly string[] = ["link"]
 
@@ -204,7 +203,7 @@ function controlProblems(name: string, control: PanelControl, agent: ReadonlySet
   })
   const landing = landings.find((each) => !doom.sameValue(painted(each.after), painted(view))) ?? landings[0]
   if (landing === undefined) {
-    if (!writesNothingOnDoom.includes(key)) problems.push({ control: named, missing: "write" })
+    problems.push({ control: named, missing: "write" })
     return problems
   }
   const { writes } = landing
@@ -238,54 +237,5 @@ const found = parityProblems()
 describe("every control of Doom's design panel reaches every layer", () => {
   it("has its words, writes the layer, paints the change, undoes to the same layer, and is open to an agent", () => {
     expect(found).toEqual([])
-  })
-
-  it("walks every option and case word of a field's kind for its copy", () => {
-    const desc: Desc = {
-      kind: "union",
-      cases: { none: { kind: "mark" }, preset: { kind: "choice", options: ["dash", "dot"] } },
-      plain: "preset",
-    }
-    expect(optionWords(desc)).toEqual(["none", "preset", "dash", "dot"])
-  })
-
-  it("offers no control that writes nothing on Doom", () => {
-    expect(writesNothingOnDoom).toEqual([])
-  })
-
-  it("names a control as writing nothing on Doom only while it writes nothing", () => {
-    const writing = layers.flatMap((name) =>
-      controlsOf(name).filter((control) => {
-        const key = `${control.trait}.${control.field}`
-        const context = { view, ids: [id(name)], geometry, size, slides: [slide] }
-        return (
-          writesNothingOnDoom.includes(key) &&
-          candidates(control).some((value) => changeWrites(context, control, value).length > 0)
-        )
-      }),
-    )
-    expect(writing).toEqual([])
-  })
-
-  it("names a control as painting nothing only while its write changes no paint", () => {
-    const painting = layers.flatMap((name) =>
-      controlsOf(name).filter((control) => {
-        const key = `${control.trait}.${control.field}`
-        const context = { view, ids: [id(name)], geometry, size, slides: [slide] }
-        return (
-          paintsNothing.includes(key) &&
-          candidates(control).some((value) => {
-            const landing = landedBy(changeWrites(context, control, value))
-            return landing !== null && !doom.sameValue(painted(landing.after), painted(view))
-          })
-        )
-      }),
-    )
-    expect(painting).toEqual([])
-  })
-
-  it("names a property as the person's alone only while no intent writes it", () => {
-    const open = layers.flatMap((name) => [...agentProps(name)].filter((prop) => personOnlyOnDoom.includes(prop)))
-    expect(open).toEqual([])
   })
 })

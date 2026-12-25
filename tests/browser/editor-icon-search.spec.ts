@@ -4,6 +4,7 @@ import { corpusAliases } from "../../packages/catalog/src/testing/icon-corpus.ts
 import { test } from "./api-stack"
 import { covers } from "./gesture"
 import { openEditor, savedNode, selectedIds, type Opened } from "./editor-deck"
+import { tracedSpans, typicalWait, workBetween } from "./renderer-thread"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
@@ -23,33 +24,38 @@ const topIcons = (page: Page) =>
     .locator("[data-actions-group='icons'] [role='option']")
     .evaluateAll((options) => options.slice(0, 3).map((option) => option.getAttribute("data-icon")))
 
-async function paintedAfterTyping(page: Page, words: string, expected: string): Promise<number> {
-  const timing = page.evaluate(
-    ({ expected: wanted }) =>
-      new Promise<number>((resolve) => {
+const typedMark = "icons-typed"
+const shownMark = "icons-shown"
+
+async function typeUntilShown(page: Page, words: string, expected: string): Promise<void> {
+  const shown = page.evaluate(
+    ({ wanted, typedMark, shownMark }) =>
+      new Promise<void>((resolve) => {
         const field = document.querySelector<HTMLInputElement>("[data-actions-panel] input")!
         field.addEventListener(
           "input",
           () => {
-            const typed = performance.now()
+            console.timeStamp(typedMark)
             const look = () => {
               const top = [...document.querySelectorAll("[data-actions-group='icons'] [role='option']")].slice(0, 3)
               const found = top.find((option) => option.getAttribute("data-icon") === wanted)
-              if (found?.querySelector("svg") != null) resolve(performance.now() - typed)
-              else requestAnimationFrame(look)
+              if (found?.querySelector("svg") != null) {
+                console.timeStamp(shownMark)
+                requestAnimationFrame(() => resolve())
+              } else requestAnimationFrame(look)
             }
             look()
           },
           { once: true },
         )
       }),
-    { expected },
+    { wanted: expected, typedMark, shownMark },
   )
   await page.locator("[data-actions-panel] input").fill(words)
-  return timing
+  await shown
 }
 
-test("Actions finds every corpus alias in its top three icons and paints them within 50 ms of the keystroke, and only opening it fetches the search", async ({
+test("Actions finds every corpus alias in its top three icons and paints them with under 50 ms of work after the keystroke, and only opening it fetches the search", async ({
   page,
   context,
   stack,
@@ -67,13 +73,16 @@ test("Actions finds every corpus alias in its top three icons and paints them wi
     await expect(page.locator(`[data-icon^='${pack}/'] svg`).first()).toBeVisible()
   }
   await packs.getByRole("button", { name: editorCopy.packTabs.all }).click()
-  const times: number[] = []
-  for (const [words, expected] of Object.entries(corpusAliases)) {
-    times.push(await paintedAfterTyping(page, words, expected))
-    expect(await topIcons(page), words).toContain(expected)
-  }
-  test.info().annotations.push({ type: "keystroke to painted ms", description: times.map(Math.round).join(", ") })
-  expect(Math.max(...times)).toBeLessThan(50)
+  const spans = await tracedSpans(await context.newCDPSession(page), async () => {
+    for (const [words, expected] of Object.entries(corpusAliases)) {
+      await typeUntilShown(page, words, expected)
+      expect(await topIcons(page), words).toContain(expected)
+    }
+  })
+  const work = workBetween(spans, typedMark, shownMark)
+  expect(work).toHaveLength(Object.keys(corpusAliases).length)
+  expect(Math.max(...work), "main-thread work from a keystroke to its painted icons, in ms").toBeLessThan(50)
+  expect(typicalWait(spans, typedMark, shownMark), "the middle wait for the icons, in ms").toBeLessThan(50)
 })
 
 test("a pack tab narrows the icons, and an AWS and a tech icon land in their own colours with one undo step each", async ({

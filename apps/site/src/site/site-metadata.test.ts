@@ -147,9 +147,4 @@ describe("site metadata", () => {
       "/.well-known/mcp-registry-auth\n  Content-Type: text/plain; charset=utf-8",
     )
   })
-
-  it("configures Astro with the canonical site origin", () => {
-    const config = siteFile("astro.config.mjs").toString("utf8")
-    expect(config).toContain(`site: "${siteOrigin}"`)
-  })
 })

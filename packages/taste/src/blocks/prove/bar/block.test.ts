@@ -35,8 +35,6 @@ describe("grouped and stacked bars", () => {
       })
   }
 
-  it("notes a single series and draws it", () => {})
-
   for (const [name, variant] of [
     ["bar", "grouped"],
     ["bar", "stacked"],

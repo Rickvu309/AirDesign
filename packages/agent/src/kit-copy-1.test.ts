@@ -128,7 +128,7 @@ describe("copy from the kit", () => {
 })
 
 describe("insert and update a block", () => {
-  registerCopiedBlocks(1, 4)
+  registerCopiedBlocks(1, 2)
 
   it.each([
     { block: "driver-equation", w: 840, form: "result below", own: "layout.region.body.w" },

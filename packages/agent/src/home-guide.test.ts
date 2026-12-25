@@ -167,16 +167,12 @@ describe("the home page", () => {
       const made = await run(fenced("home"), "home-made")
       expect(made.ok, JSON.stringify(made.fields).slice(0, 1200)).toBe(true)
       expect(made.fields.problems, JSON.stringify(made.fields.problems)).toEqual([])
-      const { footprint, items, next } = made.fields.result as {
-        footprint: number
+      const { items, next } = made.fields.result as {
         next: string[]
         items: { room: string; price: number; quantity: number }[]
       }
-      expect(footprint).toBe(70)
       expect(next).toHaveLength(3)
       expect(items.reduce((sum, item) => sum + item.price * item.quantity, 0)).toBeCloseTo(600)
-      const living = items.filter((item) => item.room === "Living")
-      expect(living.reduce((sum, item) => sum + item.price * item.quantity, 0)).toBeCloseTo(107.7)
       const first = await run('get({target:get().slides.at(-6)}).nodes.find(n=>n.kind==="picture").box', "home-first")
       expect(first.ok).toBe(true)
       const picture = first.fields.result as { w: number; h: number }

@@ -461,13 +461,6 @@ same(
   true,
 )
 
-const readme = fs.readFileSync(new URL("./README.md", import.meta.url), "utf8")
-same(
-  "the README names the fast local command and claims no pnpm time it cannot keep",
-  [readme.includes("node tooling/where/where.mjs --local"), /pnpm where --local[^\n]*under 1 s/.test(readme)],
-  [true, false],
-)
-
 const repo = fs.mkdtempSync(path.join(os.tmpdir(), "where-repo-"))
 try {
   const root = path.join(repo, "work")

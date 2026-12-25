@@ -175,27 +175,36 @@ it("replays every edge of the deck values run model through the agent's tools an
     ([, state]) => state.r1 === "none" && state.r2 === "none" && state.look === "none" && state.p === "idle",
   )
   if (first === undefined) throw new Error("no start state")
-  const paths = new Map<string, Edge[]>([[first[0], []]])
   const startFold = must(doom.applyEdit(doom.emptyDoom, { ...start, rev: doom.rev(1) }))
-  let checked = 0
-  for (const [from, path] of paths) {
-    for (const edge of graph.edges.filter((each) => each.from === from)) {
-      const route = [...path, edge]
+  const from = new Map<string, Edge[]>()
+  for (const edge of graph.edges) from.set(edge.from, [...(from.get(edge.from) ?? []), edge])
+  const paths = new Map<string, readonly Edge[]>([[first[0], []]])
+  for (const [at, path] of paths)
+    for (const edge of from.get(at) ?? []) if (!paths.has(edge.to)) paths.set(edge.to, [...path, edge])
+  const left = new Set(graph.edges)
+  const next = (at: string) => from.get(at)?.find((edge) => left.has(edge))
+  for (const [at, path] of paths) {
+    for (const unwalked of from.get(at) ?? []) {
+      if (!left.has(unwalked)) continue
       const world: World = {
         decks: memoryDecks(() => startFold, new Map([[evalDeckId, startFold]])),
         runs: {},
         turn: 0,
       }
-      for (const each of route) await act(world, each.action)
-      const target: State = graph.states.get(edge.to)!
-      const { bound, ...got } = seen(fold(world))
-      const trail = `${route.map((each) => each.action).join(" ")} -> ${view.state(target)}`
-      expect(got, trail).toEqual({ s: target.s, z: target.z, v: target.v, f1: target.f1, f3: target.f3 })
-      expect(bound, trail).toEqual({ radius: "radius.card", "box.w": "layout.region.body.w" })
-      checked += 1
-      if (!paths.has(edge.to)) paths.set(edge.to, route)
+      const walked: string[] = []
+      const ahead = [...path, unwalked]
+      for (let edge = ahead.shift(); edge !== undefined; edge = ahead.shift() ?? next(edge.to)) {
+        await act(world, edge.action)
+        walked.push(edge.action)
+        const target: State = graph.states.get(edge.to)!
+        const { bound, ...got } = seen(fold(world))
+        const trail = `${walked.join(" ")} -> ${view.state(target)}`
+        expect(got, trail).toEqual({ s: target.s, z: target.z, v: target.v, f1: target.f1, f3: target.f3 })
+        expect(bound, trail).toEqual({ radius: "radius.card", "box.w": "layout.region.body.w" })
+        left.delete(edge)
+      }
     }
   }
-  expect(checked).toBe(graph.edges.length)
+  expect(left.size).toBe(0)
   expect(paths.size).toBe(graph.states.size)
 }, 600_000)

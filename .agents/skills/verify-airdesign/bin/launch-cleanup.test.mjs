@@ -48,7 +48,7 @@ function newHome(onTestFinished) {
 
 function postgresPids(home) {
   const file = path.join(home, "fake-postgres.pids")
-  return existsSync(file) ? readFileSync(file, "utf8").trim().split("\n").map(Number) : []
+  return existsSync(file) ? [...readFileSync(file, "utf8").matchAll(/^\d+$/gm)].map(Number) : []
 }
 
 function strays(home) {

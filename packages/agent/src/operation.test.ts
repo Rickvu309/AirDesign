@@ -62,43 +62,7 @@ const script = (operation: Any, text: string) => (deckless(operation) ? text : `
 const calling = (operation: Any, id: DeckId, text: string) =>
   deckless(operation) ? { script: text } : { deck: id, script: text }
 
-const scriptOrder = [
-  "insert",
-  "copy",
-  "update",
-  "replace",
-  "move",
-  "remove",
-  "group",
-  "ungroup",
-  "balance",
-  "variables",
-  "get",
-  "icons",
-  "screenshot",
-  "templates",
-  "template",
-  "people",
-  "share",
-  "unshare",
-  "shareLink",
-  "templateAccess",
-  "publishTemplate",
-  "makeTemplate",
-  "presentLink",
-  "uploadLink",
-  "createDeck",
-]
-
 describe("the operations a script holds", () => {
-  it("are listed to the script in the order they had before operations were files", async () => {
-    const { call, deck } = agent()
-    const answer = await call("execute", { deck: await deck(), script: "Object.keys(globalThis)" })
-    const listed = answer.fields.result as string[]
-    expect(listed.filter((name) => scriptOrder.includes(name))).toEqual(scriptOrder)
-    expect(scriptFunctions.slice(0, scriptOrder.length)).toEqual(scriptOrder)
-  })
-
   it("each have one name, so no file takes over another operation", () => {
     expect(verbs.filter((verb, at) => verbs.indexOf(verb) !== at)).toEqual([])
   })

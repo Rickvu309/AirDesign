@@ -41,35 +41,47 @@ const held = (faults: string[], name: string, what: string, build: () => void) =
   if (ms >= heldMs) faults.push(`${name} with ${what} held the thread ${String(ms)} ms`)
 }
 
-const refusalOf = (faults: string[], name: string) => (field: string, value: unknown) => {
-  let said: string | undefined
+type Counted = ReturnType<typeof stepsOf>
+type Tried = (what: string, props: Readonly<Record<string, unknown>>) => Counted
+
+const triedOnce = (faults: string[], name: string): Tried => {
+  const tried = new Map<string, Counted>()
+  return (what, props) => {
+    const key = JSON.stringify(props)
+    const before = tried.get(key)
+    if (before !== undefined) return before
+    held(faults, name, what, () => {
+      tried.set(
+        key,
+        stepsOf(name, () => block(name, props, { theme, size })),
+      )
+    })
+    return tried.get(key)!
+  }
+}
+
+const refusalOf = (tried: Tried) => (field: string, value: unknown) => {
   const amount = Array.isArray(value)
     ? `${String(value.length)} items`
     : `${String(JSON.stringify(value).length)} bytes`
-  held(faults, name, `${field} at ${amount}`, () => {
-    try {
-      block(name, { [field]: value }, { theme, size })
-    } catch (error) {
-      if (!(error instanceof BlockPropertyError)) said = String(error)
-      else if (!(error instanceof BuildBudgetError) && (error.field.startsWith(field) || error.field === "props"))
-        said = error.message
-    }
-  })
-  return said
+  const { refused } = tried(`${field} at ${amount}`, { [field]: value })
+  if (refused === undefined) return undefined
+  if (!(refused instanceof BlockPropertyError)) return String(refused)
+  if (refused instanceof BuildBudgetError) return undefined
+  return refused.field.startsWith(field) || refused.field === "props" ? refused.message : undefined
 }
 
 port.on("message", (name: string) => {
   const definition = blockDefinitions.get(name)!
   const faults: string[] = []
-  for (const { name: what, props } of capsOf(definition.props, refusalOf(faults, name))) {
-    let counted: ReturnType<typeof stepsOf> | undefined
-    held(faults, name, what, () => {
-      counted = stepsOf(name, () => block(name, props, { theme, size }))
-    })
-    const { work, refused } = counted!
+  const tried = triedOnce(faults, name)
+  for (const { name: what, props } of capsOf(definition.props, refusalOf(tried))) {
+    const { work, refused } = tried(what, props)
     if (refused instanceof BuildBudgetError) {
       if (!refused.message.startsWith(`${name}: `)) faults.push(`${name} with ${what} was refused without its name`)
     } else if (work >= buildSteps * 0.6) faults.push(`${name} with ${what} took ${String(work)} steps`)
   }
   port.postMessage({ kind: "done", faults })
 })
+
+port.postMessage({ kind: "loaded", names: [...blockDefinitions.keys()] })

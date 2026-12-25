@@ -9,7 +9,7 @@ import { overLimit } from "../check/metrics.mjs"
 const pullListLimit = 100
 
 export const mergedLimit = 20
-export const falseStopBudget = 1
+const falseStopBudget = 1
 
 const formerStepNames = new Map([
   ["copy-literals", "copy-in-tests"],

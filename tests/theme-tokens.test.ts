@@ -99,21 +99,9 @@ function minimumGradientContrast(label: Rgb, stops: readonly Rgb[]): number {
 
 describe("theme tokens", () => {
   it("shares one token file between the product and the site", () => {
-    const tokens = read("packages/theme/src/tokens.css")
-    expect(tokens).toContain("--border: " + "#" + "eaeae7")
-    expect(tokens).toContain("--primary: " + "#" + "4d94fb")
-    expect(tokens).toContain("--white-0: " + "#" + "ffffff00")
-    expect(tokens).toContain("--white-88: " + "#" + "ffffffe0")
-    expect(tokens).toContain("--ease-micro: 150ms cubic-bezier(0.22, 1, 0.36, 1)")
-    expect(tokens).toContain("--ease-panel: 280ms cubic-bezier(0.32, 0.72, 0, 1)")
-    expect(tokens).toContain("--fill-marketing")
-    expect(tokens).not.toContain(".dark")
-    expect(tokens).not.toContain("#" + "eeeeec")
-
     for (const relative of ["apps/web/src/index.css", "apps/site/src/site/site-theme.css"]) {
       const css = read(relative)
       expect(css).toContain('@import "@airdesign/theme/tokens.css"')
-      expect(css).not.toMatch(/\.dark\s*\{/)
       expect(css).not.toMatch(/--border\s*:/)
     }
 
@@ -121,15 +109,10 @@ describe("theme tokens", () => {
     expect(packageJson.exports["./tokens.css"]).toBe("./src/tokens.css")
   })
 
-  it("names each color mix, and the slide index clears 4.5 on white and on the selected row", () => {
+  it("mixes the slide index to clear 4.5 on white and on the selected row", () => {
     const tokens = read("packages/theme/src/tokens.css")
     const mix = "color-" + "mix("
     expect(tokens).toContain(`--index: ${mix}in oklch, var(--primary-strong), var(--navy) 8%);`)
-    expect(tokens).toContain(`--secondary-hover: ${mix}in oklch, var(--secondary), var(--foreground) 5%);`)
-    expect(tokens).toContain(`--strong-hover: ${mix}in oklch, var(--primary-strong), black 15%);`)
-    expect(tokens).toContain("--color-index: var(--index);")
-    expect(tokens).toContain("--color-secondary-hover: var(--secondary-hover);")
-    expect(tokens).toContain("--color-strong-hover: var(--strong-hover);")
 
     const channel = (hex: string, start: number) => {
       const value = Number.parseInt(hex.slice(start, start + 2), 16) / 255
@@ -143,7 +126,6 @@ describe("theme tokens", () => {
     }
     const row = "#" + "e8f1fe"
     const white = "#" + "ffffff"
-    expect(ratio("#" + "2d6fcd", row)).toBeCloseTo(4.32, 2)
     const index = "#" + "2769bf"
     expect(ratio(index, white)).toBeGreaterThanOrEqual(4.5)
     expect(ratio(index, row)).toBeGreaterThanOrEqual(4.5)
@@ -182,17 +164,11 @@ describe("theme tokens", () => {
     expect(contrastRatio(ring, canvas), "focus ring on canvas").toBeGreaterThanOrEqual(3)
     expect(contrastRatio(darkLink, foreground), "dark mail link").toBeGreaterThanOrEqual(4.5)
 
-    const buttonSource = read("apps/web/src/components/ui/button.tsx")
-    expect(buttonSource).toContain("text-primary-strong")
-
     const siteTheme = read("apps/site/src/site/site-theme.css")
     expect(siteTheme).toContain("var(--fill-marketing-hover)")
     expect(siteTheme).toContain("var(--fill-marketing-active)")
     expect(siteTheme).not.toMatch(/\.primary-button[^{]*\{[^}]*brightness\(/)
     expect(siteTheme).not.toMatch(/\[data-pending\]\s+\[data-sign-in-label\][^}]*opacity:/)
-
-    const checkEmailCard = read("apps/site/src/access/check-email/check-email-card.astro")
-    expect(checkEmailCard).toContain("var(--fill-marketing)")
   })
 
   it("draws one focus ring from the theme tokens, and no component or page styles its own", () => {

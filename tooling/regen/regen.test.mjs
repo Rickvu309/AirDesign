@@ -199,11 +199,3 @@ test("a missing base names the ref that was given, and fetch advice only for a r
     fs.rmSync(root, { recursive: true, force: true })
   }
 })
-
-test("the README says where to run it and why, and what pnpm does to the lockfile first", () => {
-  const readme = fs.readFileSync(path.join(import.meta.dirname, "README.md"), "utf8")
-  assert.match(readme, /Run it from the repo root/)
-  assert.match(readme, /pnpm -w regen/)
-  assert.match(readme, /nearest `package\.json`/)
-  assert.match(readme, /pnpm runs its own install before a script/)
-})

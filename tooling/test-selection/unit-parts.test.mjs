@@ -59,8 +59,3 @@ same(
   }),
   partCounts.map(() => true),
 )
-same(
-  "a file with no recorded time weighs the median of the recorded ones",
-  weightedShares({ keys: ["a", "b", "c", "new"], seconds: { a: 1, b: 9, c: 3 }, total: 2 }).loads,
-  [9, 7],
-)

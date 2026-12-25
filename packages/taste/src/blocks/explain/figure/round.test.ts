@@ -4,7 +4,7 @@ import { BlockPropertyError } from "../../../tree/index.js"
 import { figureCaps, paintFigure, readScene } from "../../../families/figures/index.js"
 import { pumpScene } from "./testing/pump.js"
 import { hardScenes, machineScene } from "./testing/rounds.js"
-import { azimuths, elevations, misordered, room } from "./testing/zbuffer.js"
+import { angles, misordered, room } from "./testing/zbuffer.js"
 
 type Raw = Record<string, unknown>
 
@@ -52,13 +52,11 @@ describe("round parts and pipes", () => {
   for (const [name, raw] of Object.entries(scenes))
     for (const apart of [0, 1])
       it(
-        `paints the ${name} scene ${apart === 0 ? "assembled" : "taken apart"} back to front at 24 azimuths and 5 elevations`,
+        `paints the ${name} scene ${apart === 0 ? "assembled" : "taken apart"} back to front from ${String(angles.length)} angles`,
         { timeout: 240_000 },
         () => {
           const scene = readScene({ ...(raw as Raw), pose: { apart } })
-          const faults = azimuths.flatMap((azimuth) =>
-            elevations.flatMap((elevation) => misordered(scene, azimuth, elevation)),
-          )
+          const faults = angles.flatMap(([azimuth, elevation]) => misordered(scene, azimuth, elevation))
           expect(faults).toEqual([])
         },
       )

@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { loadFontLayout } from "@airdesign/fonts"
-import { BlockPropertyError, block, blocks, formats, guide, rebuildOf, styles, variablesOf } from "@airdesign/taste"
+import { BlockPropertyError, block, blocks, formats, guide, rebuildOf, variablesOf } from "@airdesign/taste"
+import { looksNamed } from "@airdesign/taste/testing"
 import { beforeAll, describe, expect, it } from "vitest"
 import { bakeMeasure } from "./bake-measure.js"
 import { FontSource } from "./font-source.js"
@@ -59,7 +60,7 @@ describe("architecture blocks painted with the served fonts", () => {
   })
 
   for (const { name: format, size } of formats)
-    for (const { id, theme: own } of styles)
+    for (const { label: id, theme: own } of looksNamed("house", "midnight", "clinical", "consulting/dense"))
       for (const { name, forms } of blocks(variablesOf(own, size), own).filter(({ name }) => architecture.has(name)))
         it(`breaks no word inside a card in ${name} in ${id} / ${format}`, async () => {
           if (skips.has(name)) return

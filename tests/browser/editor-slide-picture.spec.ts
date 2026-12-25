@@ -5,6 +5,7 @@ import { slideListCopy } from "../../apps/web/src/copy/slide-list-copy"
 import { expect, type Page } from "@playwright/test"
 import { test, type Stack } from "./api-stack"
 import { accent, landNodes, openEditor, savedSlides, serveOriginals, spot, type Opened } from "./editor-deck"
+import { quickWaits, servedRetryWaits } from "./quick-waits"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
@@ -185,6 +186,7 @@ test("the first agent screenshot includes text in a freshly loaded font", async 
 })
 
 test("a font failure is reported only for the requested slide using that font", async ({ page, context, stack }) => {
+  await quickWaits(page, servedRetryWaits)
   const opened = await openEditor(page, context, stack)
   await page.getByRole("button", { name: slideListCopy.deck.addSlide }).click()
   await expect.poll(async () => (await savedSlides(stack, opened)).length).toBe(2)

@@ -49,6 +49,7 @@ function longest<T>(
   make: (count: number) => T,
   most: number,
   least = 1,
+  slack = 0,
 ): T | undefined {
   if (!accepts(make(least))) return undefined
   let low = least
@@ -58,7 +59,7 @@ function longest<T>(
     high *= 2
   }
   high = Math.min(high, most + 1)
-  while (high - low > 1) {
+  while (high - low > Math.max(1, low * slack)) {
     const middle = Math.floor((low + high) / 2)
     if (accepts(make(middle))) low = middle
     else high = middle
@@ -70,7 +71,12 @@ const accepted = (property: Field) => (value: Value) => property.accepts(value)
 
 export type Refusal = (field: string, value: Value) => string | undefined
 
-export function mostItems(property: Field, refusal: Refusal = () => undefined, field = ""): Value | undefined {
+export function mostItems(
+  property: Field,
+  refusal: Refusal = () => undefined,
+  field = "",
+  slack = 0,
+): Value | undefined {
   const fallback = property.default as Value
   if (!Array.isArray(fallback) || fallback.length === 0) return undefined
   const drawn = (value: Value) => property.accepts(value) && refusal(field, value) === undefined
@@ -83,7 +89,7 @@ export function mostItems(property: Field, refusal: Refusal = () => undefined, f
   const items = copied(from)
   const found = longest(accepted(property), items, 4_000, fallback.length) as readonly Value[] | undefined
   if (found === undefined || drawn(found)) return found
-  return longest(drawn, items, found.length, fallback.length)
+  return longest(drawn, items, found.length, fallback.length, slack)
 }
 
 const isText = (property: Field) =>
@@ -108,8 +114,13 @@ export function largestNumber(property: Field): Value | undefined {
 
 export type CapsCase = { readonly name: string; readonly props: Props }
 
+const nearMost = 1 / 8
+
 const finders = [
-  ["at its most items", mostItems],
+  [
+    "at its most items",
+    (property: Field, refusal?: Refusal, field?: string) => mostItems(property, refusal, field, nearMost),
+  ],
   ["at its longest", longestText],
   ["as one long word", longestWord],
   ["at its largest", largestNumber],

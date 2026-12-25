@@ -126,69 +126,88 @@ const health: { readonly [name: string]: HealthServices } = {
   "nothing connected": sampleHealthServicesOff,
 }
 
-for (const [size, viewport] of Object.entries(sizes))
-  for (const [name, services] of Object.entries(health))
-    test(`the Health page holds still while ${name} arrives on a ${size} screen`, async ({ page }) => {
-      await page.setViewportSize(viewport)
-      const held = heldReply()
-      await page.route("**/admin/data/**", async (route) => {
-        const path = new URL(route.request().url()).pathname
-        const { service, view } = route.request().postDataJSON() as { service: keyof HealthServices; view?: string }
-        if (path.endsWith("/overview")) return route.fulfill({ json: sampleOverview })
-        if (path.endsWith("/health")) return route.fulfill({ json: sampleHealth })
-        if (view !== "health") return route.fulfill({ json: answersOf(sampleServices)[service] as object })
-        await held.promise
-        return route.fulfill({ json: services[service].source })
-      })
-      await page.goto("/admin/health")
-      await expect(page.getByText(adminHealthCopy.checking).first()).toBeVisible()
-      const above = async () =>
-        (await places(page)).filter((each) => !each.includes(adminHealthCopy.services) && !each.includes("SECTION"))
-      const before = await above()
-      held.release()
-      await expect(page.getByText(adminHealthCopy.checking)).toHaveCount(0)
-      expect(await above()).toEqual(before)
-    })
+type Size = keyof typeof sizes
 
-for (const [size, viewport] of Object.entries(sizes)) {
-  for (const [name, services] of Object.entries(states))
-    test(`the overview's numbers show first and ${name} moves nothing on a ${size} screen`, async ({ page }) => {
-      await page.setViewportSize(viewport)
-      const release = await serveAdmin(page, services)
-      release.overview()
-      await page.goto("/admin")
-      await expect(page.getByText(adminBarsTitle(true))).toBeVisible()
-      await expect(page.locator("[data-service] [aria-busy]")).toHaveCount(5)
-      const before = await places(page)
-      release.services()
-      await expect(page.locator("[data-source-state=waiting]")).toHaveCount(0)
-      await expect(page.locator("[data-service] [aria-busy]")).toHaveCount(0)
-      expect(await places(page)).toEqual(before)
-    })
+async function placesOnEverySize(page: Page): Promise<Record<Size, string[]>> {
+  const found = { desktop: [] as string[], small: [] as string[], phone: [] as string[] }
+  for (const [size, viewport] of Object.entries(sizes)) {
+    await page.setViewportSize(viewport)
+    await expect(page.locator("aside")).toHaveCount(size === "phone" ? 0 : 1)
+    await page.evaluate(() => new Promise((settled) => requestAnimationFrame(() => requestAnimationFrame(settled))))
+    found[size as Size] = await places(page)
+  }
+  return found
+}
 
-  test(`a person's page holds still around the timeline while its services answer on a ${size} screen`, async ({
+const everySize = (found: Record<Size, string[]>, keep: (all: string[], size: Size) => string[]) => ({
+  desktop: keep(found.desktop, "desktop"),
+  small: keep(found.small, "small"),
+  phone: keep(found.phone, "phone"),
+})
+
+for (const [name, services] of Object.entries(health))
+  test(`the Health page holds still while ${name} arrives, on a desktop, a small and a phone screen`, async ({
     page,
   }) => {
-    await page.setViewportSize(viewport)
-    const release = await serveAdmin(page, states["a full answer"]!, {
-      ...answersOf(samplePersonServices),
+    const held = heldReply()
+    await page.route("**/admin/data/**", async (route) => {
+      const path = new URL(route.request().url()).pathname
+      const { service, view } = route.request().postDataJSON() as { service: keyof HealthServices; view?: string }
+      if (path.endsWith("/overview")) return route.fulfill({ json: sampleOverview })
+      if (path.endsWith("/health")) return route.fulfill({ json: sampleHealth })
+      if (view !== "health") return route.fulfill({ json: answersOf(sampleServices)[service] as object })
+      await held.promise
+      return route.fulfill({ json: services[service].source })
     })
+    await page.goto("/admin/health")
+    await expect(page.getByText(adminHealthCopy.checking).first()).toBeVisible()
+    const above = async () =>
+      everySize(await placesOnEverySize(page), (all) =>
+        all.filter((each) => !each.includes(adminHealthCopy.services) && !each.includes("SECTION")),
+      )
+    const before = await above()
+    held.release()
+    await expect(page.getByText(adminHealthCopy.checking)).toHaveCount(0)
+    expect(await above()).toEqual(before)
+  })
+
+for (const [name, services] of Object.entries(states))
+  test(`the overview's numbers show first and ${name} moves nothing, on a desktop, a small and a phone screen`, async ({
+    page,
+  }) => {
+    const release = await serveAdmin(page, services)
     release.overview()
-    await page.goto("/admin/people/ana%40example.com")
-    await expect(page.getByText("Claude Code edited 1 file")).toBeVisible()
-    const before = await places(page)
+    await page.goto("/admin")
+    await expect(page.getByText(adminBarsTitle(true))).toBeVisible()
+    await expect(page.locator("[data-service] [aria-busy]")).toHaveCount(5)
+    const before = await placesOnEverySize(page)
     release.services()
-    await expect(page.getByText(timelineCopy.opensReplay)).toHaveCount(2)
-    const still = (all: string[]) =>
+    await expect(page.locator("[data-source-state=waiting]")).toHaveCount(0)
+    await expect(page.locator("[data-service] [aria-busy]")).toHaveCount(0)
+    expect(await placesOnEverySize(page)).toEqual(before)
+  })
+
+test("a person's page holds still around the timeline while its services answer, on a desktop, a small and a phone screen", async ({
+  page,
+}) => {
+  const release = await serveAdmin(page, states["a full answer"]!)
+  release.overview()
+  await page.goto("/admin/people/ana%40example.com")
+  await expect(page.getByText("Claude Code edited 1 file")).toBeVisible()
+  const still = async () =>
+    everySize(await placesOnEverySize(page), (all, size) =>
       size === "phone"
         ? all.slice(
             0,
             all.findIndex((each) => each.includes(timelineCopy.timeline)),
           )
-        : all.filter((each) => !each.includes(timelineCopy.timeline) && !/ SECTION .*,0$/.test(each))
-    expect(still(await places(page))).toEqual(still(before))
-  })
-}
+        : all.filter((each) => !each.includes(timelineCopy.timeline) && !/ SECTION .*,0$/.test(each)),
+    )
+  const before = await still()
+  release.services()
+  await expect(page.getByText(timelineCopy.opensReplay)).toHaveCount(2)
+  expect(await still()).toEqual(before)
+})
 
 const longCode = { words: long, count: 9, before: 9, agents: [long, long] }
 const longUse = {
@@ -212,23 +231,21 @@ const agentStates = {
   unreachable: sampleAgentUseUnreachable,
 }
 
-for (const [size, viewport] of Object.entries(sizes))
-  for (const [name, use] of Object.entries(agentStates))
-    test(`the connected agents show first and hold still when PostHog is ${name} on a ${size} screen`, async ({
-      page,
-    }) => {
-      await page.setViewportSize(viewport)
-      const release = await serveAdmin(page, { ...answersOf(sampleServices), agents: use.source })
-      release.overview()
-      await page.goto("/admin/agents")
-      await expect(page.getByRole("heading", { name: adminAgentsCopy.connected })).toBeVisible()
-      const before = await places(page)
-      release.services()
-      await expect(page.locator("main [aria-busy=true]")).toHaveCount(0)
-      const after = (await places(page)).slice(0, -1)
-      expect(after.length).toBeGreaterThan(0)
-      expect(before.slice(0, after.length)).toEqual(after)
-    })
+for (const [name, use] of Object.entries(agentStates))
+  test(`the connected agents show first and hold still when PostHog is ${name}, on a desktop, a small and a phone screen`, async ({
+    page,
+  }) => {
+    const release = await serveAdmin(page, { ...answersOf(sampleServices), agents: use.source })
+    release.overview()
+    await page.goto("/admin/agents")
+    await expect(page.getByRole("heading", { name: adminAgentsCopy.connected })).toBeVisible()
+    const before = await placesOnEverySize(page)
+    release.services()
+    await expect(page.locator("main [aria-busy=true]")).toHaveCount(0)
+    const after = everySize(await placesOnEverySize(page), (all) => all.slice(0, -1))
+    for (const all of Object.values(after)) expect(all.length).toBeGreaterThan(0)
+    expect(everySize(before, (all, size) => all.slice(0, after[size].length))).toEqual(after)
+  })
 
 test("people open while the overview is still asked", async ({ page }) => {
   const release = await serveAdmin(page, answersOf(sampleServices))

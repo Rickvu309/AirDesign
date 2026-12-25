@@ -5,7 +5,7 @@ import { measure } from "../testing/doom-fixtures-art.js"
 import { doomFromTree } from "../history/index.js"
 import { isRefusal } from "../index.js"
 import { resolveSlide } from "../layout/index.js"
-import { hex, ids, sampleDeck, tryLand } from "../testing/sample-deck.js"
+import { ids, sampleDeck, tryLand } from "../testing/sample-deck.js"
 import { textFromMarkdown } from "../model/index.js"
 import { testTheme } from "../testing/theme.js"
 
@@ -33,10 +33,6 @@ describe("a deck's theme", () => {
     const { positive: _positive, ...noPositive } = testTheme.colors
     expect(() => readTheme({ ...testTheme, textStyles: noDisplay })).toThrow()
     expect(() => readTheme({ ...testTheme, colors: noPositive })).toThrow()
-  })
-
-  it("preserves the fallback art", () => {
-    expect(testTheme).toMatchObject({ colors: { accent1: hex(0x0b3a6f) }, fonts: { heading: "Inter" } })
   })
 
   it("refuses to unset a deck's theme, so no deck falls back to the default scale", () => {

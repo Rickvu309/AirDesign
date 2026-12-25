@@ -2,7 +2,6 @@ export const fillCopy = {
   section: "Fill",
   box: "Box fill",
   value: "Fill",
-  reset: "Reset fill",
 } as const
 
 export const fillWords = {

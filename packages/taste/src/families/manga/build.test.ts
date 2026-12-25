@@ -1,6 +1,6 @@
 import { pathSegments } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { type CharacterSpec, buildNames, figureOf } from "./character.js"
+import { type CharacterSpec, figureOf } from "./character.js"
 import type { PoseName } from "./poses.js"
 import { sheetBase } from "./testing/sheet.js"
 
@@ -23,10 +23,6 @@ const waistOf = (build: Build) => {
 }
 
 describe("the elderly build", () => {
-  it("is a build beside the others", () => {
-    expect(buildNames).toEqual(["child", "teen", "adult", "elderly"])
-  })
-
   it("stands shorter than the teen", () => {
     const height = (build: Build) => {
       const { marks } = figure(build, 0)

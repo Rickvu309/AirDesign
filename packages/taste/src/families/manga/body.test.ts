@@ -2,6 +2,7 @@ import { combinePaths, pathIslands, pathLimit, pathSegments } from "@airdesign/d
 import { describe, expect, it } from "vitest"
 import { characterLayers } from "./layers.js"
 import { type CharacterSpec, drawCharacter, figureOf } from "./character.js"
+import { inked } from "./ink.js"
 import type { Flat } from "./view.js"
 import { outfitNames, outfitOf } from "./outfits.js"
 import { sheetBase } from "./testing/sheet.js"
@@ -18,6 +19,19 @@ const posed = (name: CharacterSpec["pose"]["name"], turn: number, outfit: Charac
 const poseNames = ["stand", "run", "sit", "point", "punch", "armsCrossed"] as const
 const turns = [-45, 0, 35, 90, 180] as const
 const outfits = outfitNames
+const cases = outfits.flatMap((outfit, wearing) =>
+  poseNames.flatMap((name, posing) =>
+    turns
+      .filter((turn, at) => name === "run" || turn === 35 || at === (wearing + posing) % turns.length)
+      .map((turn) => ({ outfit, name, turn, said: `${outfit} ${name} ${String(turn)}` })),
+  ),
+)
+const dressed = new Map<string, ReturnType<typeof figureOf>>()
+const dressedAt = ({ outfit, name, turn, said }: (typeof cases)[number]) => {
+  const figure = dressed.get(said) ?? figureOf(posed(name, turn, outfit))
+  dressed.set(said, figure)
+  return figure
+}
 const contours = (d: string) => pathSegments(d).filter((segment) => segment.kind === "move").length
 const ring = (d: string): Flat[] =>
   pathSegments(d).flatMap((segment) => (segment.kind === "close" ? [] : [[segment.to.x, segment.to.y] as Flat]))
@@ -54,41 +68,36 @@ const leaning = (shadow: string, volume: string) => {
 }
 
 describe("the body", () => {
-  it("puts both shoulder points inside the outline of the top at every turn", { timeout: 120_000 }, () => {
-    for (const outfit of outfits)
-      for (const name of poseNames)
-        for (const turn of turns) {
-          const { pieces, marks } = figureOf(posed(name, turn, outfit))
-          const top = pieces.flatMap((piece) => piece.strokes).find((stroke) => stroke.name === "Chest")!
-          for (const side of ["left", "right"] as const)
-            expect(holds(top.d, marks[`${side}Shoulder`]!), `${outfit} ${name} ${turn} ${side}`).toBe(true)
-        }
+  it("puts both shoulder points inside the outline of the top as a figure turns", { timeout: 120_000 }, () => {
+    for (const each of cases) {
+      const { pieces, marks } = dressedAt(each)
+      const top = pieces.flatMap((piece) => piece.strokes).find((stroke) => stroke.name === "Chest")!
+      for (const side of ["left", "right"] as const)
+        expect(holds(top.d, marks[`${side}Shoulder`]!), `${each.said} ${side}`).toBe(true)
+    }
   })
 
   it("draws each bare limb chain and each garment as one outline", { timeout: 120_000 }, () => {
-    for (const outfit of outfits)
-      for (const name of poseNames)
-        for (const turn of turns) {
-          const strokes = drawCharacter(posed(name, turn, outfit), box)
-          const garments = [
-            "Chest",
-            "Hips",
-            ...["Left", "Right"].flatMap((side) => [`${side} forearm`, `${side} sleeve`, `${side} shin`]),
-            ...(outfitOf(outfit).clothes.bottom?.kind === "skirt" ? ["Skirt"] : []),
-          ]
-          for (const part of garments) {
-            const found = strokes.filter((stroke) => stroke.name === part && stroke.fill !== undefined)
-            const covered =
-              outfitOf(outfit).clothes.bottom?.kind === "trousers" &&
-              part.endsWith("shin") &&
-              found.every(({ d }) => contours(d) === 0)
-            if (covered) continue
-            expect(found.length, `${outfit} ${name} ${turn} ${part}`).toBe(1)
-            expect(contours(found[0]!.d), `${outfit} ${name} ${turn} ${part}`).toBe(1)
-          }
-          for (const part of ["upper arm", "thigh", "Waist"])
-            expect(strokes.some((stroke) => stroke.name.endsWith(part))).toBe(false)
-        }
+    for (const each of cases) {
+      const strokes = inked(dressedAt(each).pieces, { contour: 0.02, interior: 0.008 })
+      const { bottom } = outfitOf(each.outfit).clothes
+      const garments = [
+        "Chest",
+        "Hips",
+        ...["Left", "Right"].flatMap((side) => [`${side} forearm`, `${side} sleeve`, `${side} shin`]),
+        ...(bottom?.kind === "skirt" ? ["Skirt"] : []),
+      ]
+      for (const part of garments) {
+        const found = strokes.filter((stroke) => stroke.name === part && stroke.fill !== undefined)
+        const covered =
+          bottom?.kind === "trousers" && part.endsWith("shin") && found.every(({ d }) => contours(d) === 0)
+        if (covered) continue
+        expect(found.length, `${each.said} ${part}`).toBe(1)
+        expect(contours(found[0]!.d), `${each.said} ${part}`).toBe(1)
+      }
+      for (const part of ["upper arm", "thigh", "Waist"])
+        expect(strokes.some((stroke) => stroke.name.endsWith(part))).toBe(false)
+    }
   })
 
   it("hangs both open coat tails below the knees at every turn", () => {

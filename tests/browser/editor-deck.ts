@@ -42,19 +42,29 @@ export async function openEditor(
   return { deck, cookie, slide: slide.id, page }
 }
 
-export async function openPageFile(page: Page, context: BrowserContext, stack: Stack, format: string) {
+export async function newDeck(
+  page: Page,
+  context: BrowserContext,
+  stack: Stack,
+  start: Readonly<Record<string, string>> = {},
+) {
   const { doomRoutes } = await catalog()
   const cookie = await stack.signIn()
   await signInBrowser(context, cookie)
   await forward(page, stack)
-  const deck = `page${randomBytes(6).toString("hex")}`
-  expect((await stack.post(doomRoutes.create.path, { deck, product: "page", format }, cookie)).json.ok).toBe(true)
-  await page.goto(`/s/${deck}`)
-  await page.locator("[data-editor-ready]").waitFor()
+  const deck = `made${randomBytes(6).toString("hex")}`
+  expect((await stack.post(doomRoutes.create.path, { deck, ...start }, cookie)).json.ok).toBe(true)
   const fold = doom.readFold((await stack.post(doomRoutes.open.path, { deck }, cookie)).json.fold)
   const slide = fold === undefined ? undefined : doom.slidesOf(fold)[0]
-  if (fold === undefined || slide === undefined) throw new Error("no page")
+  if (fold === undefined || slide === undefined) throw new Error("no slide")
   return { deck, cookie, slide: slide.id, page, theme: doom.deckOf(fold).theme }
+}
+
+export async function openPageFile(page: Page, context: BrowserContext, stack: Stack, format: string) {
+  const opened = await newDeck(page, context, stack, { product: "page", format })
+  await page.goto(`/s/${opened.deck}`)
+  await page.locator("[data-editor-ready]").waitFor()
+  return opened
 }
 
 type Made = {

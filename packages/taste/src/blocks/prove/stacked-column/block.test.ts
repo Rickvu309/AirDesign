@@ -197,8 +197,6 @@ describe("the stacked column block", () => {
       }
     })
 
-  it("notes one column or more than twenty, draws them, and thins the names that would touch", () => {})
-
   for (const count of [1, 21, 40])
     it(`notes one column or more than twenty, draws them, and thins the names that would touch: ${String(count)}`, () => {
       const periods = Array.from({ length: count }, (_, i) => String(2000 + i))

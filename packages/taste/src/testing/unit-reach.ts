@@ -7,7 +7,7 @@ import { variableLayersOf, variablesOf } from "../variables/index.js"
 import { sheetVariantsOf } from "./cards.js"
 import { partSamples } from "./part-samples/index.js"
 import { sampleOf } from "./samples.js"
-import { drawUnit, type Look, looks, samplesOf, units } from "./units.js"
+import { drawUnit, type Look, looks, samplesOf, type Unit, units } from "./units.js"
 
 export type Uses = {
   readonly parts: ReadonlyMap<string, ReadonlySet<string>>
@@ -51,7 +51,10 @@ function placedParts(unit: string, look: Look, into: Set<string>): void {
       }
 }
 
-export function unitUses(chosen: readonly Look[] = looks()): Uses {
+export function unitUses(
+  chosen: readonly Look[] = looks(),
+  drawn: (unit: Unit, data: readonly unknown[]) => void = () => {},
+): Uses {
   const placed = new Map<string, Set<string>>()
   const readBy = new Map<string, Set<string>>()
   const reads = { current: new Set<string>() }
@@ -63,7 +66,10 @@ export function unitUses(chosen: readonly Look[] = looks()): Uses {
       reads.current = new Set()
       for (const look of chosen) {
         placedParts(unit.id, look, into)
-        for (const sample of samplesOf(unit)) drawUnit(unit, look, sample)
+        drawn(
+          unit,
+          samplesOf(unit).map((sample) => drawUnit(unit, look, sample).data),
+        )
       }
       if (unit.kind === "block" || unit.kind === "part") placed.set(unit.id, into)
       for (const name of reads.current) readBy.set(name, (readBy.get(name) ?? new Set()).add(unit.id))
