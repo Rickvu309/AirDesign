@@ -163,18 +163,22 @@ export function byHand(sliders: Exclude<NonNullable<PhotoRecipe["light"]>, "auto
   }
 }
 
+const partly = (grade: Grade, share: number): Grade =>
+  grade === untouched || share === 1 ? grade : { ...grade, share }
+
 export function gradesOf(
   recipe: Pick<PhotoRecipe, "light" | "look">,
   judged: Pixels,
   like: Pixels | undefined,
 ): readonly Grade[] {
   const { light } = recipe
+  const share = light === "auto" ? 1 : (light?.auto ?? 0) / 100
   const small = shrunk(judged, judgedSide)
   const first =
     like !== undefined
       ? lookMatched(small, shrunk(like, judgedSide))
-      : light === "auto"
-        ? autoLight(small).grade
+      : share > 0
+        ? partly(autoLight(small).grade, share)
         : untouched
   const grades = [first, typeof light === "object" ? byHand(light) : untouched]
   return grades.filter((grade) => grade !== untouched)

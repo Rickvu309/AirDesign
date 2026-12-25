@@ -37,8 +37,16 @@ describe("a photo recipe", () => {
     expect(recipeOf({ cutOut: { subject: "auto" } })).toEqual({ cutOut: {} })
   })
 
+  test("keeps how much of the automatic light to use, and reads all of it as auto", () => {
+    expect(recipeOf({ light: { auto: 40 } })).toEqual({ light: { auto: 40 } })
+    expect(recipeOf({ light: { auto: 100, warmth: 0 } })).toEqual({ light: "auto" })
+    expect(recipeOf({ light: { auto: 100, warmth: 5 } })).toEqual({ light: { auto: 100, warmth: 5 } })
+    expect(recipeOf({ light: { auto: 0 } })).toEqual({})
+  })
+
   test.each([
     ["straighten", { straighten: 16 }],
+    ["light", { light: { auto: 161 } }],
     ["light", { light: { exposure: 101 } }],
     ["light", { light: "bright" }],
     ["look", { look: { like: "not a hash" } }],

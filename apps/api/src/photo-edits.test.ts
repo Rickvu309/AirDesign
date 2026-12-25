@@ -197,6 +197,17 @@ describe("the route a tab edits a photo with", () => {
     for (const who of [viewer, stranger]) expect(await asked(who)).toMatchObject({ ok: false, refusal: "owner" })
   }, 60_000)
 
+  it("reads the original and the recipe of an edited photo back, for people who can edit only", async () => {
+    const { owner, deck, original } = await opened()
+    const viewer = await stack.person("viewer")
+    await stack.post(shareRoutes.share.path, { deck, email: viewer.email, role: "can-view" }, owner)
+    const made = await stack.post(deckRoutes.photo.path, { deck, sha256: original, recipe }, owner)
+    const read = (sha256: string, who: Person) => stack.post(deckRoutes.photoRecipe.path, { deck, sha256 }, who)
+    expect(await read(made.asset, owner)).toEqual({ ok: true, original, recipe })
+    expect(await read(original, owner)).toEqual({ ok: true, original, recipe: {} })
+    expect(await read(made.asset, viewer)).toMatchObject({ ok: false, refusal: "owner" })
+  }, 60_000)
+
   it("keeps an original in storage while an edit of it is in the deck", async () => {
     const { owner, deck, original, bytesOf } = await opened()
     await stack.post(deckRoutes.photo.path, { deck, sha256: original, recipe }, owner)

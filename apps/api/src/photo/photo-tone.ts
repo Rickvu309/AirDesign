@@ -14,6 +14,7 @@ export type Grade = {
   readonly vibrance: number
   readonly chroma: number
   readonly curve?: Knots
+  readonly share?: number
 }
 
 export const untouched: Grade = {
@@ -99,7 +100,10 @@ function grading(grade: Grade): (rgb: Triple) => Triple {
     const skin = smooth(15, 30, hue) * (1 - smooth(75, 95, hue)) * smooth(0.02, 0.05, c)
     const strong = grade.saturation * (1 + grade.vibrance * (1 - smooth(0.05, 0.17, c)))
     const strength = follow * (1 + (strong - 1) * (1 - 0.65 * skin)) * grade.chroma
-    return shownColor(lit, x * strength, y * strength)
+    const shown = shownColor(lit, x * strength, y * strength)
+    if (grade.share === undefined) return shown
+    const { share } = grade
+    return shown.map((value, channel) => clamp(rgb[channel]! + (value - rgb[channel]!) * share, 0, 1)) as Triple
   }
 }
 

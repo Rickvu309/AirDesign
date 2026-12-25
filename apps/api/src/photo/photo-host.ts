@@ -1,7 +1,8 @@
 import type { DeckHost } from "@airdesign/agent"
 import { type DeckId, deckRoutes, type StoredPicture } from "@airdesign/catalog"
 
-import { photoEdits } from "../doom/media-edit.js"
+import { photoEdits, photoRecipe } from "../doom/media-edit.js"
+import type { Sql } from "../platform/pool.js"
 import type { JsonHttp, PostRoute } from "../platform/json-route.js"
 import { type PhotoBench, type PhotoRefused, photoRefusals, type PhotoVisit } from "./photo-bench.js"
 
@@ -47,6 +48,10 @@ export function photoRoute<Visit>(
     const { asset, width, height, alpha } = baked
     return { ok: true, asset, width, height, alpha }
   })
+}
+
+export function photoRecipeRoute<Visit>({ jsonRoute }: JsonHttp<Visit>, db: (visit: Visit) => Sql): PostRoute<Visit> {
+  return jsonRoute(deckRoutes.photoRecipe, (visit, asked, email) => photoRecipe(db(visit), { ...asked, email }))
 }
 
 const wire: Partial<Record<PhotoRefused["refusal"], { readonly ok: false; readonly refusal: "busy" }>> = {

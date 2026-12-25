@@ -34,6 +34,17 @@ export async function keepPhotoEdit(db: Sql, deck: DeckId, sha256: StoredPicture
   await db.query(keepSql, [deck, sha256, edit.original, JSON.stringify(edit.recipe)])
 }
 
+export async function photoRecipe(
+  db: Sql,
+  { deck, sha256, email }: { readonly deck: DeckId; readonly sha256: StoredPicture; readonly email: string },
+) {
+  if (!(await canEditDeck(db, email, deck))) return { ok: false, refusal: "owner" } as const
+  return {
+    ok: true,
+    ...((await photoEdits(db, deck, [sha256])).get(sha256) ?? { original: sha256, recipe: {} }),
+  } as const
+}
+
 export async function openPhoto(
   db: Sql,
   { deck, sha256, email }: { readonly deck: DeckId; readonly sha256: StoredPicture; readonly email: string },

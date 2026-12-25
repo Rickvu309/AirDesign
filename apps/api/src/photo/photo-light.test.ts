@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs"
+import type { PhotoRecipe } from "@airdesign/catalog"
 import sharp from "sharp"
 import { describe, expect, test } from "vitest"
 
-import { autoLight, byHand, lookMatched } from "./photo-light.js"
+import { autoLight, byHand, gradesOf, lookMatched } from "./photo-light.js"
 import type { Pixels } from "./photo-pixels.js"
 import { type Grade, tableOf, tablePoints } from "./photo-tone.js"
 
@@ -71,6 +72,32 @@ describe.each(["warm", "haze", "product"] as const)("the %s scene", (name) => {
     near(grade.curve!.to, wanted.curve[1], half)
     expect(Math.abs(grade.saturation - wanted.saturation)).toBeLessThan(2 * half)
     sameTable(grade, wanted.table, 4 * half)
+  })
+})
+
+describe("a part of the automatic light", () => {
+  const tableFor = async (recipe: Pick<PhotoRecipe, "light">) =>
+    tableOf(gradesOf(recipe, await scene("haze"), undefined))
+
+  test("moves every color in a straight line from the photo through the automatic light", async () => {
+    const [none, half, all, more] = await Promise.all([
+      tableFor({}),
+      tableFor({ light: { auto: 50 } }),
+      tableFor({ light: "auto" }),
+      tableFor({ light: { auto: 160 } }),
+    ])
+    for (let at = 0; at < all.length; at += 97) {
+      expect(half[at]).toBeCloseTo((none[at]! + all[at]!) / 2, 5)
+      expect(more[at]).toBeCloseTo(Math.min(1, Math.max(0, none[at]! + (all[at]! - none[at]!) * 1.6)), 5)
+    }
+  })
+
+  test("comes before the sliders set by hand", async () => {
+    const small = await scene("haze")
+    expect(gradesOf({ light: { auto: 100, exposure: 20 } }, small, undefined)).toEqual([
+      ...gradesOf({ light: "auto" }, small, undefined),
+      byHand({ exposure: 20 }),
+    ])
   })
 })
 
