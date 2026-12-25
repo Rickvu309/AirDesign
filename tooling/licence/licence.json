@@ -159,8 +159,8 @@
       "reason": "the landing page's finance line chart, plotted by us"
     },
     {
-      "file": "apps/site/src/landing/product-demo/product-demo-section.astro",
-      "reason": "pause and play buttons on a 16 grid, drawn by us for the product demo"
+      "file": "apps/site/src/landing/demo-playback/demo-pause-button.astro",
+      "reason": "pause and play buttons on a 16 grid, drawn by us for the landing page's demos"
     },
     {
       "file": "apps/web/src/samples/slides/chart-marks.ts",
@@ -241,20 +241,140 @@
       "shows": "the site's social preview: the words Make decks and pages, the AirDesign A mark and Aira's cursor, drawn by us"
     },
     {
-      "file": "apps/site/src/landing/air-page/a4.png",
-      "shows": "a sample A4 page for a made-up pump, designed by an agent in AirDesign"
+      "file": "apps/site/src/landing/air-page/art/bottle.webp",
+      "shows": "a plain bottle of juice, cut out of Unsplash photo-1621506289937-a8e4df240d0b"
     },
     {
-      "file": "apps/site/src/landing/air-page/portrait.png",
-      "shows": "a sample Portrait page for a made-up bakery, designed by an agent in AirDesign"
+      "file": "apps/site/src/landing/air-page/art/brand.webp",
+      "shows": "the made-up brand name Solé set in Archivo"
     },
     {
-      "file": "apps/site/src/landing/air-page/square.png",
-      "shows": "a sample Square page for a made-up library reading club, designed by an agent in AirDesign"
+      "file": "apps/site/src/landing/air-page/art/burger.webp",
+      "shows": "a sample ad for Smokestack, a made-up burger bar, laid out by an agent in AirDesign with Unsplash photo-1571091718767-18b5b1457add"
     },
     {
-      "file": "apps/site/src/landing/air-page/story.png",
-      "shows": "a sample Story page for a made-up trail race, designed by an agent in AirDesign"
+      "file": "apps/site/src/landing/air-page/art/cake.webp",
+      "shows": "a sample ad for Sure, a made-up cake shop, laid out by an agent in AirDesign with Unsplash photo-1578985545062-69928b1d9587"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/cream.webp",
+      "shows": "a sample ad for Dolly’s, a made-up ice cream shop, laid out by an agent in AirDesign with Unsplash photo-1570197788417-0e82375c9371"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/drip.webp",
+      "shows": "a sample ad for Nocturne, a made-up dessert bar, laid out by an agent in AirDesign with Unsplash photo-1551024506-0bccd828d307"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/flask.webp",
+      "shows": "a sample ad for fjell, a made-up steel bottle, laid out by an agent in AirDesign with Unsplash photo-1602143407151-7111542de6e8"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/half.webp",
+      "shows": "half an orange, cut out of Unsplash photo-1560512823-829485b8bf24"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/heel.webp",
+      "shows": "a sample ad for Maison Rive, a made-up shoe house, laid out by an agent in AirDesign with Unsplash photo-1543163521-1bf539c55dd2"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/juice.webp",
+      "shows": "a sample ad for Solé, a made-up juice, laid out by an agent in AirDesign with Unsplash photo-1621506289937-a8e4df240d0b, photo-1587883012610-e3df17d41270 and photo-1560512823-829485b8bf24"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/land.webp",
+      "shows": "a sample ad for Solé, a made-up juice, laid out by an agent in AirDesign with Unsplash photo-1621506289937-a8e4df240d0b, photo-1587883012610-e3df17d41270 and photo-1560512823-829485b8bf24, in a wide size"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/lead.webp",
+      "shows": "a sample ad for Solé, a made-up juice, laid out by an agent in AirDesign with Unsplash photo-1621506289937-a8e4df240d0b, photo-1587883012610-e3df17d41270 and photo-1560512823-829485b8bf24, in a long banner size"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/lemon.webp",
+      "shows": "a piece of lemon, cut out of Unsplash photo-1621506289937-a8e4df240d0b"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/letter-e.webp",
+      "shows": "the letter E set in Anton"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/letter-h.webp",
+      "shows": "the letter H set in Anton"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/letter-n.webp",
+      "shows": "the letter N set in Anton"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/letter-s.webp",
+      "shows": "the letter S set in Anton"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/lime-back.webp",
+      "shows": "a blurred slice of lime, cut out of Unsplash photo-1621506289937-a8e4df240d0b"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/lime.webp",
+      "shows": "a slice of lime, cut out of Unsplash photo-1621506289937-a8e4df240d0b"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/mango.webp",
+      "shows": "a sample ad for Slurp, a made-up mango ice, laid out by an agent in AirDesign with Unsplash photo-1546173159-315724a31696"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/offer.webp",
+      "shows": "the words Cold-pressed fruit. No added sugar. set in Archivo"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/orange-ground.webp",
+      "shows": "a plain orange gradient, drawn by us"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/orange.webp",
+      "shows": "a slice of orange, cut out of Unsplash photo-1621506289937-a8e4df240d0b"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/passion.webp",
+      "shows": "half a passion fruit, cut out of Unsplash photo-1621506289937-a8e4df240d0b"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/photo.webp",
+      "shows": "a plain bottle of juice among cut fruit, Unsplash photo-1621506289937-a8e4df240d0b"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/pine.webp",
+      "shows": "a blurred half pineapple, cut out of Unsplash photo-1587883012610-e3df17d41270"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/price.webp",
+      "shows": "the price $4 set in Archivo"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/shoe.webp",
+      "shows": "a sample ad for offbeat, a made-up shoe, laid out by an agent in AirDesign with Unsplash photo-1560769629-975ec94e6a86"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/sky.webp",
+      "shows": "a sample ad for Solé, a made-up juice, laid out by an agent in AirDesign with Unsplash photo-1621506289937-a8e4df240d0b and photo-1560512823-829485b8bf24, in a tall banner size"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/sofa.webp",
+      "shows": "a sample ad for Moss & Co, a made-up sofa maker, laid out by an agent in AirDesign with Unsplash photo-1555041469-a586c61ea9bc"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/spritz.webp",
+      "shows": "a sample ad for Alba, a made-up bar, laid out by an agent in AirDesign with Unsplash photo-1560512823-829485b8bf24"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/square.webp",
+      "shows": "a sample ad for Solé, a made-up juice, laid out by an agent in AirDesign with Unsplash photo-1621506289937-a8e4df240d0b, photo-1587883012610-e3df17d41270 and photo-1560512823-829485b8bf24, square"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/story.webp",
+      "shows": "a sample ad for Solé, a made-up juice, laid out by an agent in AirDesign with Unsplash photo-1621506289937-a8e4df240d0b, photo-1587883012610-e3df17d41270 and photo-1560512823-829485b8bf24, in Story size"
+    },
+    {
+      "file": "apps/site/src/landing/air-page/art/sun.webp",
+      "shows": "a sample ad for Cala, a made-up sunglasses maker, laid out by an agent in AirDesign with Unsplash photo-1577803645773-f96470509666"
     },
     {
       "file": "apps/web/public/apple-touch-icon.png",
@@ -465,6 +585,7 @@
         "apps/web/src/components/ui/editor-icons.tsx",
         "apps/web/src/editor/photo-edit/photo-parts.tsx",
         "apps/site/src/landing/product-demo/editor-demo-art.html",
+        "apps/site/src/landing/air-page/ad-demo.astro",
         "apps/site/src/access/check-email/check-email-card.astro"
       ],
       "fingerprints": [
