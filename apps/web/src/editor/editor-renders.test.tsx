@@ -102,6 +102,7 @@ const runCards = new Map([
 ])
 const watchedHooks = ["useSlideStrip", "useSlideViews", "useAgentSlide"]
 const gridWatched = new Set(["GridCard"])
+const layersWatched = new Set(["NodeArt"])
 let watching = watched
 
 function counted(fiber: Fiber, counts: Map<string, number>): void {
@@ -168,6 +169,7 @@ beforeAll(async () => {
     scrollIntoView: { value: () => undefined },
     scrollTo: { value: () => undefined },
     setPointerCapture: { value: () => undefined },
+    hasPointerCapture: { value: () => false },
   })
   Object.defineProperty(browser, "matchMedia", {
     value: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
@@ -392,6 +394,81 @@ it("re-renders only the Grid card of the slide an agent write changed", async ()
     }),
   )
   expect(agentWrite).toEqual({ GridCard: 1 })
+}, 60_000)
+
+it("paints only the layer an edit changed, once in the canvas and once in the thumbnail", async () => {
+  await act(async () => root?.unmount())
+  watching = layersWatched
+  vi.stubGlobal("FontFace", class {})
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      readonly seen: (entries: readonly object[]) => void
+      constructor(seen: (entries: readonly object[]) => void) {
+        this.seen = seen
+      }
+      observe(target: Element) {
+        this.seen([{ target, isIntersecting: true }])
+      }
+      unobserve() {}
+      disconnect() {}
+    },
+  )
+  Object.defineProperty(browser.document, "fonts", { configurable: true, value: new Set() })
+  const crowded = doom.doomFromTree({
+    theme: testTheme,
+    slides: [{ children: Array.from({ length: 30 }, (_, at) => shape(at * 60)) }],
+  })
+  const [slide] = doom.slidesOf(crowded.doom)
+  const layers = doom.childrenOf(crowded.doom, slide!.id)
+  const crowdedDeck = "layer-renders"
+  const remote = memoryDoomRemote(crowded.edit)
+  expect((await remote.create({ deck: crowdedDeck })).ok).toBe(true)
+  const { Editor } = await import("./editor")
+  host = browser.document.createElement("div")
+  browser.document.body.append(host)
+  const shown = createRoot(host)
+  root = shown
+  await rendersOf(() =>
+    shown.render(
+      <Profiler id="editor" onRender={() => counted(rootFiber(), counts)}>
+        <Editor id={crowdedDeck} open={{ remote, storage: memoryStorage() }} start={{ panel: "design" }} />
+      </Profiler>,
+    ),
+  )
+  expect(host.querySelector("[data-design-panel]")).not.toBeNull()
+  expect(host.querySelectorAll(`[data-node="${layers[7]!.id}"]`)).toHaveLength(2)
+  const otherTab = (x: number) =>
+    rendersOf(() =>
+      remote.edit({
+        deck: crowdedDeck,
+        edit: {
+          once: `other-tab-${String(x)}`,
+          author: { kind: "person", id: "other" },
+          writes: [{ node: layers[7]!.id, prop: "box", value: box(x) }],
+        },
+      }),
+    )
+  expect(await otherTab(0)).toEqual({ NodeArt: 2 })
+  expect(await otherTab(10)).toEqual({ NodeArt: 2 })
+
+  const paper = host.querySelector<HTMLElement>("[data-slide-box]")!.parentElement!
+  const scale = Number.parseFloat(paper.style.width) / doom.deckOf(crowded.doom).size.w
+  const click = (type: string, buttons: number) =>
+    host.querySelector("[data-canvas-stage]")!.dispatchEvent(
+      new browser.MouseEvent(type, {
+        bubbles: true,
+        cancelable: true,
+        buttons,
+        clientX: 1900 * scale,
+        clientY: 100 * scale,
+      }),
+    )
+  await rendersOf(() => click("pointerdown", 1))
+  await rendersOf(() => click("pointerup", 0))
+  expect(host.querySelectorAll("[data-selection-outline]")).toHaveLength(1)
+  expect(await rendersOf(() => press("ArrowRight"))).toEqual({ NodeArt: 2 })
+  expect(await rendersOf(() => press("z", { code: "KeyZ", ctrlKey: true }))).toEqual({ NodeArt: 2 })
 }, 60_000)
 
 it.each([

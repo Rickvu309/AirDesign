@@ -4,6 +4,24 @@ import { label, measure, plainTheme, spot, words } from "../testing/doom-fixture
 import { doomFromTree } from "../history/index.js"
 
 describe("solveLayout from one solve to the next", () => {
+  it("measures an untouched layer once for each view when two views take turns", () => {
+    const grown = doomFromTree({
+      theme: plainTheme,
+      slides: [{ children: [label("t", "aaaa bbbb cccc", { box: spot(0, 0, 100, 5) }, { resize: "height" })] }],
+    })
+    const calls = [0, 0]
+    const views = calls.map((_, view): typeof measure => (...args) => {
+      calls[view]! += 1
+      return measure(...args)
+    })
+    const solve = () => views.map((view) => solveLayout(grown.doom, grown.slides[0]!, view))
+    const first = solve()
+    const measured = [...calls]
+    expect(measured.every((count) => count > 0)).toBe(true)
+    expect(solve()).toEqual(first)
+    expect(calls).toEqual(measured)
+  })
+
   it("measures an untouched layer once, and again when its text changes", () => {
     const grown = doomFromTree({
       theme: plainTheme,

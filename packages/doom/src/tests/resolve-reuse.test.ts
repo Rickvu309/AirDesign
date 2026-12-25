@@ -63,6 +63,19 @@ it("gives back the same group when only a node outside it changed, and a new one
   expect(byId(inside, ids.one!)).toBe(byId(before, ids.one!))
 })
 
+it("gives each of three views its own untouched nodes back when they take turns on one slide", () => {
+  const { doom, slide, ids } = board()
+  const views = [measureWith({}), measureWith({}), measureWith({})]
+  const before = views.map((measure) => resolveSlide(doom, slide, measure))
+  const edited = retyped(doom, ids.one!, "First!")
+  const after = views.map((measure) => resolveSlide(edited, slide, measure))
+  for (const [view, nodes] of after.entries()) {
+    expect(byId(nodes, ids.one!)).not.toBe(byId(before[view]!, ids.one!))
+    expect(byId(nodes, ids.two!)).toBe(byId(before[view]!, ids.two!))
+    expect(byId(nodes, ids.group!)).toBe(byId(before[view]!, ids.group!))
+  }
+})
+
 it("resolves again when the measure changes, and when the theme changes", () => {
   const { doom, slide, ids } = board()
   const before = resolveSlide(doom, slide, measureWith({}))

@@ -1,3 +1,4 @@
+import { keptByMeasure } from "./kept-by-measure.js"
 import type { NodeId } from "../model/index.js"
 import type { Measure } from "./measure.js"
 import type { Node } from "../model/index.js"
@@ -8,9 +9,9 @@ export type Size = { readonly w: number; readonly h: number; readonly fit?: Grou
 
 export type LayoutMeasure = (...args: [...Parameters<Measure>, NodeId]) => ReturnType<Measure>
 
-type Kept = { readonly measure: LayoutMeasure; readonly theme: Theme; readonly sizes: Map<string, Size> }
+type Kept = { readonly theme: Theme; readonly sizes: Map<string, Size> }
 
-const kept = new WeakMap<Node, Kept>()
+const keptFor = keptByMeasure<Kept>()
 
 export function keptLeafSize(
   node: Node,
@@ -19,9 +20,10 @@ export function keptLeafSize(
   key: string,
   size: (measure: LayoutMeasure) => Size,
 ): Size {
+  const kept = keptFor(measure)
   let held = kept.get(node)
-  if (held === undefined || held.measure !== measure || held.theme !== theme) {
-    held = { measure, theme, sizes: new Map() }
+  if (held === undefined || held.theme !== theme) {
+    held = { theme, sizes: new Map() }
     kept.set(node, held)
   }
   const known = held.sizes.get(key)

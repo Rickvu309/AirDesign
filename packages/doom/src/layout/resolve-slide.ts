@@ -5,6 +5,7 @@ import { childrenOf, parentOf } from "../model/index.js"
 import type { Rect } from "../model/index.js"
 import { placeArrowheads, type PlacedArrowhead } from "./layout-arrowheads.js"
 import { windowOn } from "./layout-line-crossing.js"
+import { keptByMeasure } from "./kept-by-measure.js"
 import { apply, artMatrix, boxMatrix, contentMatrix, identity, invert, multiply, type Matrix } from "../model/index.js"
 import { lineRoute, routeSpots, type LineRoute } from "./line-ends.js"
 import { bendRadius } from "./route-segments.js"
@@ -27,6 +28,7 @@ type Context = {
   readonly doom: Doom
   readonly theme: Theme
   readonly measure: Measure
+  readonly kept: WeakMap<Node, Kept>
   readonly boxes: ReadonlyMap<NodeId, LayoutBox>
   readonly routes: Map<NodeId, LineRoute>
   readonly heads: (unturn: Matrix) => readonly PlacedArrowhead[]
@@ -251,13 +253,12 @@ function shapeGeometry(geometry: Props["geometry"] | undefined, box: Box): Resol
 
 type Kept = {
   readonly theme: Theme
-  readonly measure: Measure
   readonly box: LayoutBox
   readonly children: readonly Resolved[]
   readonly resolved: Resolved
 }
 
-const kept = new WeakMap<Node, Kept>()
+const keptFor = keptByMeasure<Kept>()
 
 const sameBox = (left: LayoutBox, right: LayoutBox) =>
   left.x === right.x &&
@@ -282,19 +283,18 @@ function resolveNode(context: Context, node: Node, box: LayoutBox, parent: Matri
   const children = context.doom.children.has(node.id)
     ? nodesOf(context, node.id, contentMatrix(boxMatrix(parent, box), box), depth + 1)
     : []
-  const before = kept.get(node)
+  const before = context.kept.get(node)
   if (
     before !== undefined &&
     !reads(node) &&
     before.theme === theme &&
-    before.measure === context.measure &&
     sameBox(before.box, box) &&
     sameList(before.children, children)
   )
     return before.resolved
   const resolved = resolveFresh(context, node, box, children, parent)
   const waiting = resolved.text?.lines.some((line) => line.pending) === true
-  if (!reads(node) && !waiting) kept.set(node, { theme, measure: context.measure, box, children, resolved })
+  if (!reads(node) && !waiting) context.kept.set(node, { theme, box, children, resolved })
   return resolved
 }
 
@@ -433,6 +433,7 @@ function contextOf(
     doom,
     theme,
     measure,
+    kept: keptFor(measure),
     boxes,
     routes: new Map(),
     plates: [],

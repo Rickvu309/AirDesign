@@ -100,17 +100,19 @@ const wide = {
 }
 const arrived = (count: number) => (count % 2 === 0 ? doom.measureWith({}) : doom.measureWith({ Inter: wide }))
 
-it("paints the newest deck after any edits, font arrivals and undos, the same as a fresh paint", () => {
+it("paints the newest deck in every view after any edits, font arrivals and undos, the same as a fresh paint", () => {
   fc.assert(
     fc.property(fc.array(step, { minLength: 1, maxLength: 10 }), (steps) => {
       const start = opened()
       let view = start.view
-      let measure = doom.measureWith({})
+      const views = (measure: doom.Measure): doom.Measure[] =>
+        Array.from({ length: 3 }, () => (text, theme, width, fit) => measure(text, theme, width, fit))
+      let measures = views(doom.measureWith({}))
       let arrivals = 0
       const made: doom.Doom[] = []
-      doom.resolveSlide(view, start.slide, measure)
+      for (const measure of measures) doom.resolveSlide(view, start.slide, measure)
       for (const each of steps) {
-        if (each.kind === "fonts") measure = arrived(++arrivals)
+        if (each.kind === "fonts") measures = views(arrived(++arrivals))
         else if (each.kind === "undo") view = made.pop() ?? view
         else {
           const writes = writesOf(view, start.ids, each)
@@ -118,8 +120,9 @@ it("paints the newest deck after any edits, font arrivals and undos, the same as
           made.push(view)
           view = landed(view, writes)
         }
-        const painted = doom.resolveSlide(view, start.slide, measure)
-        expect(painted).toEqual(doom.resolveSlide(fresh(view), start.slide, measure))
+        const painted = measures.map((measure) => doom.resolveSlide(view, start.slide, measure))
+        const again = doom.resolveSlide(fresh(view), start.slide, measures[0]!)
+        for (const each of painted) expect(each).toEqual(again)
       }
     }),
     { numRuns: 120 },
