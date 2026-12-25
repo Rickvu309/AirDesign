@@ -27,18 +27,16 @@ const onlyOn = (step, part) => (step.if ?? "").includes(`matrix.part == '${part}
 const checkJobsFile = workflow.jobs.changes.steps.find((step) => step.id === "map").with["check-jobs-file"]
 const entries = JSON.parse(fs.readFileSync(path.join(root, checkJobsFile), "utf8"))
 same(
-  "the check job runs the source part, the scripts part with the pdf part, and the browser tests in four shards, beside the design job; the change map counts the source shards",
+  "the check job runs the source, mutation, scripts and pdf parts each in a job of its own, and the browser tests in eight shards, beside the design job; the change map counts the source shards",
   entries
     .filter((entry) => entry.part !== "design")
-    .map((entry) =>
-      [entry.part, entry.also ? `and ${entry.also}` : "", entry.shard ?? ""].join(" ").replace(/ +/g, " ").trim(),
-    ),
-  ["source", "scripts and pdf", "browser 1/4", "browser 2/4", "browser 3/4", "browser 4/4"],
+    .map((entry) => [entry.part, entry.shard].filter(Boolean).join(" ")),
+  ["source", "mutation", "scripts", "pdf", ...Array.from({ length: 8 }, (_, at) => `browser ${String(at + 1)}/8`)],
 )
 same(
-  "a job that holds two parts is named by both",
+  "each job is named by its part and shard",
   check.name,
-  "check (${{ matrix.part }}${{ matrix.also && format(' and {0}', matrix.also) || '' }}${{ matrix.shard && format(' {0}', matrix.shard) || '' }})",
+  "check (${{ matrix.part }}${{ matrix.shard && format(' {0}', matrix.shard) || '' }})",
 )
 same(
   "pnpm check gets the shard of its browser part",
@@ -112,9 +110,9 @@ same(
 const partCheck = steps.filter((step) => (step.run ?? "").startsWith("pnpm check --part=${{"))
 same("one step runs pnpm check for the job's part", partCheck.length, 1)
 same(
-  "the pdf part does not run pnpm check, and other parts run only when needed",
+  "the pdf and mutation parts do not run pnpm check, and other parts run only when needed",
   partCheck[0].if,
-  "matrix.part != 'pdf' && steps.work.outputs.needed == 'true'",
+  "matrix.part != 'pdf' && matrix.part != 'mutation' && steps.work.outputs.needed == 'true'",
 )
 
 const work = steps.find((step) => step.id === "work")
@@ -210,35 +208,25 @@ same(
   true,
 )
 for (const event of ["pull_request", "merge_group", "push"]) {
-  for (const part of ["source", "scripts", "design", "browser", "pdf"]) {
-    for (const shard of ["", "1/4"]) {
-      const needed = part !== "design" || event === "pull_request"
-      const mutation = part === "source" && shard === "" && event === "pull_request"
-      same(
-        `${event} ${part} ${shard} needed=${needed} mutation=${mutation}`,
-        execute(work.run, { GITHUB_EVENT_NAME: event, PART: part, SHARD: shard }),
-        { status: 0, output: `needed=${needed}\nmutation=${mutation}` },
-      )
-    }
+  for (const part of ["source", "mutation", "scripts", "design", "browser", "pdf"]) {
+    const needed = (part !== "design" && part !== "mutation") || event === "pull_request"
+    same(`${event} ${part} needed=${needed}`, execute(work.run, { GITHUB_EVENT_NAME: event, PART: part }), {
+      status: 0,
+      output: `needed=${needed}`,
+    })
   }
 }
 const named = (name) => steps.find((step) => step.name === name)
 same(
-  "mutation runs in the source job without a shard, after its checks, and blocks nothing in ci",
+  "mutation runs in a job of its own on a pull request, and blocks nothing in ci",
   ["Report planted faults on changed code", "Report new tests that pass without their change"].map((name) => [
     named(name)?.if,
     named(name)?.["continue-on-error"],
-    steps.indexOf(named(name)) > steps.indexOf(partCheck[0]),
   ]),
   [
-    ["!cancelled() && steps.work.outputs.mutation == 'true'", true, true],
-    ["!cancelled() && steps.work.outputs.mutation == 'true'", true, true],
+    ["!cancelled() && steps.work.outputs.needed == 'true' && matrix.part == 'mutation'", true],
+    ["!cancelled() && steps.work.outputs.needed == 'true' && matrix.part == 'mutation'", true],
   ],
-)
-same(
-  "the pdf steps run even when the scripts part beside them failed",
-  steps.filter((step) => onlyOn(step, "pdf")).every((step) => step.if.startsWith("!cancelled() && ")),
-  true,
 )
 const report = named("Report each part")
 same(
@@ -265,9 +253,9 @@ const depthFor = (part) =>
       .replaceAll("!===", "!==")}`,
   )()
 same(
-  "the source and scripts parts read the whole history for commit-authors, linear-branch and timings; the others take one commit",
-  ["source", "scripts", "browser", "design", "pdf"].map(depthFor),
-  [0, 0, 1, 1, 1],
+  "the source, scripts and mutation parts read the whole history for commit-authors, linear-branch, timings and the merge base; the others take one commit",
+  ["source", "scripts", "mutation", "browser", "design", "pdf"].map(depthFor),
+  [0, 0, 0, 1, 1, 1],
 )
 if (failures > 0) process.exit(1)
 console.log("ci-parts: all assertions passed")

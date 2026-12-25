@@ -93,7 +93,7 @@ const pullRequest = (files) => {
 }
 
 const partsOn = (said) => ciParts.filter((part) => said[part] === "true")
-const jobName = (job) => [job.part, job.also ? `and ${job.also}` : "", job.shard ?? ""].filter(Boolean).join(" ")
+const jobName = (job) => [job.part, job.shard].filter(Boolean).join(" ")
 const jobsOf = (said) => JSON.parse(said.check).map(jobName)
 const withoutSourceShards = (jobs) => jobs.filter((job) => !/^source \d/.test(job))
 const everyJob = withoutSourceShards(checkJobs.map(jobName))
@@ -117,9 +117,9 @@ try {
   const docs = pullRequestStep(["COMMANDS.md"])
   same("the step and the map agree on a glossary row", pullRequest(["COMMANDS.md"]), docs)
   same(
-    "895aee5b4, a glossary row, runs only source and scripts, with no unit test folder and no model check",
+    "895aee5b4, a glossary row, runs only source, mutation and scripts, with no unit test folder and no model check",
     [partsOn(docs), jobsOf(docs), docs["unit-tests"], docs["model-check"]],
-    [["source", "scripts"], ["source", "scripts"], "[]", "false"],
+    [["source", "scripts"], ["source", "mutation", "scripts"], "[]", "false"],
   )
   const reopened = step("pull_request", "reopened")
   same(
@@ -186,7 +186,7 @@ try {
   same(
     "69807ec35, one browser spec, runs one browser job and skips the PDF check",
     [partsOn(spec), jobsOf(spec), JSON.parse(spec.check).at(-1).browserSpecs, spec["unit-tests"]],
-    [["source", "browser"], ["source", "browser"], ["tests/browser/editor-presenting.spec.ts"], "[]"],
+    [["source", "browser"], ["source", "mutation", "browser"], ["tests/browser/editor-presenting.spec.ts"], "[]"],
   )
 
   const pdf = pullRequest(["tests/browser/export-pdf.spec.ts"])
@@ -200,7 +200,7 @@ try {
   same(
     "a browser helper runs its importing specs and skips the other browser and PDF work",
     [partsOn(fixture), jobsOf(fixture), JSON.parse(fixture.check).at(-1).browserSpecs],
-    [["source", "browser"], ["source", "browser"], ["tests/browser/font-widths.spec.ts"]],
+    [["source", "browser"], ["source", "mutation", "browser"], ["tests/browser/font-widths.spec.ts"]],
   )
 
   for (const file of ["launch.ts", "deck-test.ts", "api-stack.ts", "font-preview.mjs", "preview-server.mjs"]) {
@@ -208,7 +208,7 @@ try {
     same(
       `${file} runs the full browser matrix`,
       jobsOf(shared).filter((job) => job.startsWith("browser")),
-      ["browser 1/4", "browser 2/4", "browser 3/4", "browser 4/4"],
+      everyJob.filter((job) => job.startsWith("browser")),
     )
     same(`${file} also reaches PDF`, shared.pdf, "true")
   }
@@ -308,7 +308,7 @@ same(
 )
 same(
   "every check job names a part the map decides",
-  checkJobs.every((job) => ciParts.includes(job.part)),
+  checkJobs.every((job) => ciParts.includes(job.when ?? job.part)),
   true,
 )
 const partCheck = check.steps.find((step) => (step.run ?? "").startsWith("pnpm check --part="))
@@ -390,19 +390,16 @@ same(
     ran(
       said(
         all,
-        checkJobs.map(({ also, ...job }) => job),
+        checkJobs.filter((job) => job.part !== "pdf"),
       ),
     ),
   ),
   false,
 )
 same(
-  "ci passes PDF run in the scripts job, and PDF alone in a job of its own part",
-  [
-    passes(ran(said({ ...all, pdf: "true" }))),
-    passes(ran(said({ source: "true", pdf: "true" }, [{ part: "source" }, { part: "pdf" }]))),
-  ],
-  [true, true],
+  "ci passes when the only parts that ran are the ones changes asked for",
+  passes(ran(said({ source: "true", pdf: "true" }, [{ part: "source" }, { part: "pdf" }]))),
+  true,
 )
 same(
   "ci fails skipped journeys that changes said must run",

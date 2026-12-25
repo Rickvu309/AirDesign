@@ -34,12 +34,10 @@ const narrowedSourceJobs = (active, unitTests, root) => {
   return active.flatMap((job, index) => (job.part === "source" ? (index === firstSource ? narrowed : []) : [job]))
 }
 
-const activeJob = (parts) => (job) => {
-  if (job.also === undefined) return parts[job.part] === true ? [job] : []
-  const { also, ...alone } = job
-  if (parts[job.part] === true) return [parts[also] === true ? job : alone]
-  return parts[also] === true ? [{ ...alone, part: also }] : []
-}
+const activeJob =
+  (parts) =>
+  ({ when, ...job }) =>
+    parts[when ?? job.part] === true ? [job] : []
 
 export const checkJobsFor = (result, jobs, root = path.resolve(import.meta.dirname, "..", "..")) => {
   const active = narrowedSourceJobs(jobs.flatMap(activeJob(result.parts)), result.unitTests, root)
