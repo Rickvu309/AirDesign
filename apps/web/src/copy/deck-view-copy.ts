@@ -15,6 +15,7 @@ export const deckViewCopy = {
   fullscreen: "Fullscreen",
   look: "View",
   zoomLevel: (percent: number) => `${String(percent)}%`,
+  editPhoto: (at: number, name?: string) => `Edit ${name ?? `photo ${String(at)}`}`,
   selectedLayer: "Selected layer",
   selectedLayerNamed: (name: string) => `Selected layer ${name}`,
   layersSelected: (count: number) => (count === 1 ? "1 layer" : `${String(count)} layers`),

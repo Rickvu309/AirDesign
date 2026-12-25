@@ -17,6 +17,7 @@ import type { Rect, Selection } from "../deck-session/index"
 import type { ShapesShown } from "./shape-tool"
 import { useFingerPointer } from "../slide-list/index"
 import { slideFrame } from "../viewer/index"
+import { PhotoBar, type PhotoTurn } from "../photo-edit/index"
 import type { SlideGeometry } from "@/editing/slide-geometry"
 import { TextHost } from "../text/index"
 import { ThinNoticeView, type ThinNotice } from "../deck-session/index"
@@ -68,6 +69,9 @@ export function CanvasStage({
   marquee,
   crop,
   cropUrl,
+  onCrop,
+  onCropEnd,
+  keepUrl,
   onPointerDown,
   onPointerMove,
   onPointerUp,
@@ -127,8 +131,12 @@ export function CanvasStage({
   readonly crop: {
     readonly node: doom.NodeId
     readonly natural: { readonly width: number; readonly height: number } | null
+    readonly turn: PhotoTurn | null
   } | null
   readonly cropUrl: string | undefined
+  readonly onCrop: (id: doom.NodeId) => void
+  readonly onCropEnd: () => void
+  readonly keepUrl: (asset: string, bytes: Uint8Array) => void
   readonly onPointerDown: (event: PointerEvent<HTMLDivElement>) => void
   readonly onPointerMove: (event: PointerEvent<HTMLDivElement>) => void
   readonly onPointerUp: (event: PointerEvent<HTMLDivElement>) => void
@@ -304,6 +312,20 @@ export function CanvasStage({
           </div>
         </div>
       </div>
+      {session === null ? (
+        <PhotoBar
+          client={client}
+          view={view}
+          slide={slide}
+          geometry={geometry}
+          selected={selected.ids}
+          slideBox={slideBox}
+          assetUrl={assetUrl}
+          keepUrl={keepUrl}
+          quiet={preview !== null || flight !== null || marquee !== null}
+          crop={{ on: crop !== null, start: onCrop, end: onCropEnd }}
+        />
+      ) : null}
       <ThinNoticeView notice={pictureNotice ?? (textRefused ? "text-refused" : notice)} onTryAgain={onTryAgain} />
       {toolbarHost === null ? null : (
         <Portaled host={toolbarHost}>

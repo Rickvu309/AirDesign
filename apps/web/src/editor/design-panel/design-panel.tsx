@@ -39,6 +39,7 @@ import { FigureRow } from "./figure-row"
 import type { EditorClient } from "../deck-session/index"
 import { sameIds, useDoomSlice } from "@/lib/doom-slice"
 import type { CaretWords } from "../text/index"
+import { PhotoEditList, photoOn } from "../photo-edit/index"
 import { useOpenProduct } from "@/lib/open-product"
 
 type Props = {
@@ -242,6 +243,7 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
         }
       />
     ) : null
+  const photo = photoOn(view, ids)
   const figureRow =
     figure === undefined ? null : <FigureRow client={client} view={view} block={figure} palette={palette} />
   const faceRow = person === undefined ? null : <FaceRow client={client} view={view} block={person} palette={palette} />
@@ -266,11 +268,12 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
         <ElementTitleActions onMatch={undefined} model={model} onReplace={(_node, file) => replaceImage(ids, file)} />
       }
       afterTitle={
-        removeLayout === null && figureRow === null && faceRow === null ? null : (
+        removeLayout === null && figureRow === null && faceRow === null && photo === undefined ? null : (
           <>
             {removeLayout}
             {figureRow}
             {faceRow}
+            <PhotoEditList client={client} view={view} ids={ids} />
           </>
         )
       }

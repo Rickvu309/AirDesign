@@ -1,0 +1,18 @@
+layer: feature
+dependencies:
+  - apps/web/src/components
+  - apps/web/src/copy
+  - apps/web/src/editing
+  - apps/web/src/editor/deck-session
+  - apps/web/src/lib
+  - packages/doom#runtime
+  - packages/doom#testing
+enforce_folder_privacy: true
+public: [index.ts]
+door:
+  index.ts:
+    photo-on.ts: [photoOn]
+    photo-shown.ts: [PhotoTurn, liveWrites, usePhotoShown]
+    photo-tools-seam.tsx: [PhotoBar, PhotoEditList]
+max_public_names: 9
+max_lines: 2890

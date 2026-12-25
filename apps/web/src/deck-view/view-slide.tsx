@@ -71,6 +71,7 @@ export function ViewSlide({
   assetUrl,
   picked,
   onPick,
+  pickFrom = ([outermost]) => outermost ?? null,
   className,
 }: {
   readonly view: doom.Doom
@@ -79,6 +80,7 @@ export function ViewSlide({
   readonly assetUrl: (name: string) => string | undefined
   readonly picked: readonly doom.NodeId[]
   readonly onPick: ((layers: readonly doom.NodeId[]) => void) | undefined
+  readonly pickFrom?: (chain: readonly doom.NodeId[]) => doom.NodeId | null
   readonly className?: string | false
 }) {
   const painted = useDoomSlide(view, slide)
@@ -90,7 +92,8 @@ export function ViewSlide({
   const layerAt = (event: PointerEvent<HTMLElement> | MouseEvent<HTMLElement>) => {
     const box = event.currentTarget.getBoundingClientRect()
     const at = { x: (event.clientX - box.left) / scale, y: (event.clientY - box.top) / scale }
-    return hitChain(geometry.roots, at, 4.5 / scale, (id) => doom.lockedIn(view, id))?.[0]?.id ?? null
+    const chain = hitChain(geometry.roots, at, 4.5 / scale, (id) => doom.lockedIn(view, id)) ?? []
+    return pickFrom(chain.map((placed) => placed.id))
   }
   const chosen = picked.flatMap((id) => geometry.byId.get(id) ?? [])
   const hover = hovered === null || picked.includes(hovered) ? undefined : geometry.byId.get(hovered)

@@ -423,6 +423,7 @@
       "files": [
         "apps/web/src/icons/LICENSE",
         "apps/web/src/components/ui/editor-icons.tsx",
+        "apps/web/src/editor/photo-edit/photo-parts.tsx",
         "apps/site/src/landing/product-demo/editor-demo-art.html",
         "apps/site/src/access/check-email/check-email-card.astro"
       ],
