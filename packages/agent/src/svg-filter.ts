@@ -113,7 +113,7 @@ function stepOf(sheet: SvgSheet, tag: Tag, step: Tag, input: (name: string | und
 }
 
 const pixels = (word: string) => (word.endsWith("%") ? undefined : lengthOf(word, 0, 0))
-const calls = /([a-z-]+)\(((?:[^()]|\([^()]*\))*)\)/gi
+const call = /^([a-z-]+)\(((?:[^()]|\([^()]*\))*)\)$/i
 
 function shadowOf(sheet: SvgSheet, tag: Tag, inside: string): Copy {
   const words = inside.match(/[^\s(]+(?:\([^)]*\))?/g) ?? []
@@ -137,19 +137,15 @@ function calledOf(sheet: SvgSheet, tag: Tag, raw: string): Filter {
       tag,
       `draw cannot hold filter ${quote(raw)}. Give one blur(4) or drop-shadow(0 4 8 black), or point filter at a <filter> in defs. ${allowed}`,
     )
-  if (raw.replace(calls, "").trim() !== "") return no()
-  let copy: Copy | undefined
-  for (const [, name, inside] of raw.matchAll(calls)) {
-    if (copy !== undefined) return no()
-    if (name!.toLowerCase() === "drop-shadow") copy = shadowOf(sheet, tag, inside!)
-    else if (name!.toLowerCase() === "blur") {
-      const deviation = pixels(inside!.trim() || "0")
-      if (deviation === undefined || deviation < 0)
-        return refuse(sheet.at, tag, `Give filter as blur with one length of 0 or more, not ${quote(raw)}.`)
-      copy = { ...itself, deviation: [deviation, deviation] }
-    } else return no()
-  }
-  if (copy === undefined) return no()
+  const [, name = "", inside = ""] = call.exec(raw) ?? []
+  let copy: Copy
+  if (name.toLowerCase() === "drop-shadow") copy = shadowOf(sheet, tag, inside)
+  else if (name.toLowerCase() === "blur") {
+    const deviation = pixels(inside.trim() || "0")
+    if (deviation === undefined || deviation < 0)
+      return refuse(sheet.at, tag, `Give filter as blur with one length of 0 or more, not ${quote(raw)}.`)
+    copy = { ...itself, deviation: [deviation, deviation] }
+  } else return no()
   const shadow = copy.color !== undefined
   return { tag, copies: (shadow || !plain(copy)) && copy.alpha > 0 ? [copy] : [], onTop: shadow || plain(copy) }
 }
