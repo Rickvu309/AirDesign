@@ -86,16 +86,21 @@ export function createWall(root: HTMLElement, hands: Hands) {
     return !tile.stale
   }
 
-  function tileFor(deck: string) {
-    const kept = tiles.get(deck)
-    if (kept?.article.isConnected) return kept
-    const article = [...root.querySelectorAll<HTMLElement>("article[data-deck]")].find(
-      (each) => each.dataset["deck"] === deck,
+  function measured(rows: readonly Row<Box>[]) {
+    const articles = new Map(
+      Array.from(root.querySelectorAll<HTMLElement>("article[data-deck]"), (each) => [each.dataset["deck"], each]),
     )
-    if (article === undefined) return undefined
-    const tile = createTile(article, deck, onDraw)
-    tiles.set(deck, tile)
-    return tile
+    return rows.map(({ items, height }) => ({
+      height,
+      row: items.flatMap(({ deck, width }) => {
+        const article = articles.get(deck)
+        if (article === undefined) return []
+        const kept = tiles.get(deck)
+        const tile = kept?.article === article ? kept : createTile(article, deck, onDraw)
+        tiles.set(deck, tile)
+        return [{ tile, width, words: tile.label.offsetHeight }]
+      }),
+    }))
   }
 
   function spread(line: number) {
@@ -148,22 +153,20 @@ export function createWall(root: HTMLElement, hands: Hands) {
     if (held === undefined) lift(undefined)
     const shown = new Set<string>()
     let top = 0
-    lines = rows.map(({ items, height }, line) => {
+    lines = measured(rows).map(({ row, height }, line) => {
       let left = 0
-      const row = items.flatMap((box) => {
-        const tile = tileFor(box.deck)
-        if (tile === undefined) return []
-        shown.add(box.deck)
+      for (const { tile, width: wide, words } of row) {
+        shown.add(tile.deck)
         const { at } = tile.move
-        if (tile.placed && !tile.leaving && box.width !== tile.width) {
-          at.size *= tile.width / box.width
+        if (tile.placed && !tile.leaving && wide !== tile.width) {
+          at.size *= tile.width / wide
           at.y += tile.height - height
         }
         const arriving = !tile.placed || tile.leaving
-        Object.assign(tile, { line, x: left, y: top, width: box.width, height })
+        Object.assign(tile, { line, x: left, y: top, width: wide, height })
         Object.assign(tile, { placed: true, leaving: false })
-        const tall = height + tile.label.offsetHeight
-        Object.assign(tile.article.style, { left: px(left), top: px(top), width: px(box.width), height: px(tall) })
+        const tall = height + words
+        Object.assign(tile.article.style, { left: px(left), top: px(top), width: px(wide), height: px(tall) })
         const goal = { x: left, y: top, turn: 0, size: 1, dip: 0, seen: 1 }
         if (arriving) {
           const drops = how === "change"
@@ -176,11 +179,10 @@ export function createWall(root: HTMLElement, hands: Hands) {
           for (const key of ["x", "y", "turn", "size", "dip", "seen"] as const) tile.move.speed[key] = 0
           tile.move.to(goal, how === "start" ? { now: true } : drops ? { beats: 2.3, damping: 0.52 } : { beats: 3.2 })
         } else tile.move.to(goal, { beats: 2.9, damping: 0.78, now: how === "resize" })
-        left += box.width + gapOf(narrow)
-        return [tile]
-      })
-      top += height + labelRoom + Math.max(0, ...row.map(({ label }) => label.offsetHeight))
-      return row
+        left += wide + gapOf(narrow)
+      }
+      top += height + labelRoom + Math.max(0, ...row.map(({ words }) => words))
+      return row.map(({ tile }) => tile)
     })
     root.style.height = px(Math.max(0, top - labelRoom))
     for (const [deck, tile] of tiles) if (!shown.has(deck)) leave(tile)
