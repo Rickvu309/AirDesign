@@ -60,6 +60,14 @@ describe("cubes in motion", () => {
     expect(new Set(places).size).toBe(to)
   })
 
+  it("builds a wide row in the same time as a tall stack", () => {
+    const wide = scene(24)
+    const cubes = wide.sketch.cubes.map(({ at: [x], tone }) => ({ at: [0, x, 0] as const, tone }))
+    const across = wide.sketch.cubes.map((each, at) => ({ ...each, at: [at, 0, 0] as const }))
+    const lasts = [cubes, across].map((each) => building({ ...wide, sketch: { ...wide.sketch, cubes: each } }).lasts)
+    expect(Math.max(...lasts)).toBeLessThanOrEqual(pace.build.spread + pace.build.lasts)
+  })
+
   it("starts a flight where each cube was last seen, even mid-build", () => {
     const old = building(scene(8))
     for (let frame = 0; frame < 64; frame += 1) advance(old, 1 / 60)

@@ -37,6 +37,7 @@ export class CubeShow {
   #swing = atRest()
   #way: Way = 1
   #left: Shot = held
+  #cut = false
   readonly #hidden = new Map<HTMLElement, () => void>()
   readonly #quiet = new Map<HTMLElement, () => void>()
   #frame = 0
@@ -69,10 +70,12 @@ export class CubeShow {
     }
     const go = () => {
       const from = old === null ? null : { ...old.swarm, scene: { ...old.swarm.scene, placed: this.#placed(old) } }
+      const cut = this.#act !== "still"
       if (old !== null) this.#hide(old)
       this.#swing = atRest()
       this.#left = held
       this.#way = way
+      this.#cut = cut
       if (next === null || scene === undefined) {
         this.#act = "drop"
         this.#on = { ...old!, swarm: dropping(from!) }
@@ -159,7 +162,7 @@ export class CubeShow {
   }
 
   #shot({ clock, lasts }: Swarm): Shot {
-    return joined(shotAt(this.#act, lasts === 0 ? 1 : Math.min(1, clock / lasts), this.#way), this.#left)
+    return joined(shotAt(this.#act, lasts === 0 ? 1 : Math.min(1, clock / lasts), this.#way, this.#cut), this.#left)
   }
 
   #hide({ layer, frame }: Arrival) {

@@ -86,7 +86,7 @@ export function resting(scene: Scene): Swarm {
 
 export function building(scene: Scene): Swarm {
   const swarm = resting(scene)
-  const [tall, wide] = [0, 1].map((side) => Math.max(1, ...swarm.motes.map(({ home }) => home.at[side as 0 | 1])))
+  const [wide, tall] = [0, 1].map((side) => Math.max(1, ...swarm.motes.map(({ home }) => home.at[side as 0 | 1])))
   const reach = scene.sketch.view.away / 3
   for (const [seed, mote] of swarm.motes.entries()) {
     const [x, y, z] = mote.home.at
