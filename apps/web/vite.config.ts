@@ -186,7 +186,7 @@ export default defineConfig(({ command }) => ({
                 groups: [
                   {
                     name: "skeleton",
-                    test: /\/apps\/web\/src\/components\/ui\/skeleton\.tsx$/,
+                    test: /\/(?:apps\/web\/src\/components\/ui\/(?:skeleton|shadows|airdesign-mark(?:-art)?)|packages\/catalog\/dist\/(?:share-wire|slide-format))\.[jt]sx?$/,
                     includeDependenciesRecursively: false,
                   },
                   {
