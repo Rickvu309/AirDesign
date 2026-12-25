@@ -110,7 +110,7 @@ describe("each source answers only pictures a person may publish, with who made 
     )
   })
 
-  it("world answers what its first search found when time runs out, and lets the next search in", async () => {
+  it("world answers what one of its two searches found when time runs out, and lets the next search in", async () => {
     let calls = 0
     const over = new AbortController()
     const net = fakeNet(() => ({ body: commonsPage({}) }))
@@ -133,7 +133,10 @@ describe("each source answers only pictures a person may publish, with who made 
     expect(calls).toBe(4)
     over.abort()
     expect(photosOf(await first)).toHaveLength(1)
-    expect(await Promise.all(stuck)).toEqual([1, 2].map(() => ({ ok: false, refusal: "server" })))
+    expect(await Promise.all(stuck)).toEqual([
+      { ok: false, refusal: "server" },
+      { ok: false, refusal: "limit" },
+    ])
     calls = 0
     const again = new AbortController()
     const next = search(ask, again.signal)
@@ -145,9 +148,8 @@ describe("each source answers only pictures a person may publish, with who made 
   it("world asks nothing for a while after Wikimedia says it was asked too often", async () => {
     const asked: Asked[] = []
     const search = worldPhotos(fakeNet(() => ({ status: 429, body: {} }), asked))
-    expect(await search(ask)).toEqual({ ok: false, refusal: "limit" })
-    expect(await search(ask)).toEqual({ ok: false, refusal: "limit" })
-    expect(asked).toHaveLength(1)
+    for (const _ of [1, 2]) expect(await search(ask)).toEqual({ ok: false, refusal: "limit" })
+    expect(asked).toHaveLength(2)
   })
 
   it("world warns about a person or a mark, and leaves out what other laws limit", async () => {

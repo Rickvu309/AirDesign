@@ -19,6 +19,7 @@ import {
   ranked,
   shaped,
   side,
+  together,
   unreleased,
   wordsOf,
 } from "./source.js"
@@ -30,7 +31,7 @@ const previewWidth = 500
 const leastWidth = 1200
 const asked = 40
 const atOnce = 3
-const mostWaiting = 12
+const mostWaiting = 18
 const tooMany = { ok: false, refusal: "limit" } as const
 const longestCredit = 240
 const longestMarkup = 4_000
@@ -245,29 +246,17 @@ export function commonsPictures(
   const search = async (
     ask: PictureAsk,
     over: AbortSignal | undefined,
-    rules: readonly (readonly string[])[],
+    rules: readonly string[],
     written: (query: string) => string,
   ): Promise<PicturesFound> => {
     const words = written(ask.query)
     if (words === "") return { ok: true, photos: [] }
-    const kept = new Map<string, Found>()
-    let missing = false
-    for (const each of rules) {
-      const answer = await commons(net, words, each, wait, over)
-      if (!answer.ok) {
-        missing = true
-        const refused = answer.full ? refusedNow() : ({ ok: false, refusal: answer.refusal } as const)
-        if (kept.size > 0) break
-        if (answer.full || each === rules.at(-1)) return refused
-        continue
-      }
-      for (const photo of photosOf(answer.pages, ask)) if (!kept.has(photo.page)) kept.set(photo.page, photo)
-      if (near([...kept.values()], ask.query).length >= ask.count) break
-    }
-    return { ok: true, photos: [...kept.values()], missing }
+    const answer = await commons(net, words, rules, wait, over)
+    if (answer.ok) return { ok: true, photos: photosOf(answer.pages, ask) }
+    return answer.full ? refusedNow() : { ok: false, refusal: answer.refusal }
   }
   const source =
-    (rules: readonly (readonly string[])[], written = searchable): PictureSource =>
+    (rules: readonly string[], written = searchable): PictureSource =>
     async (ask, over) => {
       if (waiting.length >= mostWaiting || over?.aborted === true || isResting()) return tooMany
       if (asking < atOnce) asking += 1
@@ -280,11 +269,11 @@ export function commonsPictures(
         else next()
       }
     }
-  const anyWord = source([givenAway], (query) => {
+  const anyWord = source(givenAway, (query) => {
     const words = wordsOf(query)
     return words.length === 0 ? "" : `(${words.join(" OR ")})`
   })
-  const real = source([[...photographs, judgedGood], photographs])
+  const real = together(source([...photographs, judgedGood]), source(photographs))
   return {
     given: async (ask, over) => {
       const found = await anyWord(ask, over)
@@ -296,6 +285,6 @@ export function commonsPictures(
       const found = await real(ask, over)
       return found.ok ? { ...found, photos: ranked(found.photos, ask.query) } : found
     },
-    drawing: source([drawings]),
+    drawing: source(drawings),
   }
 }

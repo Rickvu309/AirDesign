@@ -51,7 +51,7 @@ function photoOf(raw: unknown, text: string): Found | undefined {
   const image = ["2048x2048", "full"]
     .map((name) => sizeOf(field(sizes, name)))
     .find((size) => size !== undefined && Math.max(size.width, size.height) <= longestSide)
-  const preview = sizeOf(field(sizes, "medium_large")) ?? sizeOf(field(sizes, "medium"))
+  const preview = sizeOf(field(sizes, "medium")) ?? sizeOf(field(sizes, "medium_large"))
   if (page === undefined || image === undefined || preview === undefined || !saysWhole(title, text)) return undefined
   if (Math.max(image.width, image.height) < shortestSide) return undefined
   return {

@@ -9,7 +9,7 @@ import { libraryHost, libraryPhotos } from "./library.js"
 import { iconHost, iconPictures } from "./icon.js"
 import { metHosts } from "./met.js"
 import { type PageFound, pagePictures } from "./page.js"
-import { byTurns, type Found, near, pictureNet, ranked, saysAny, type Sources, together } from "./source.js"
+import { byTurns, type Found, near, pictureNet, ranked, saysAll, saysAny, type Sources, together } from "./source.js"
 import { spaceHost, spacePhotos } from "./space.js"
 import { stockHost, stockPhotos } from "./stock.js"
 import { textureHost, texturePictures } from "./texture.js"
@@ -90,14 +90,15 @@ const noAnswer = { ok: false, refusal: "server" } as const
 
 export function pictureSearch(sources: Sources, net: PinnedNet = pictureNet): PictureSearch {
   const kept = new Map<string, { readonly photos: readonly Found[]; readonly old: AbortSignal }>()
-  const from = async (name: PhotoSource, ask: PhotoAsk): Promise<PictureFound> => {
+  const from = async (name: PhotoSource, ask: PhotoAsk, enough?: AbortSignal): Promise<PictureFound> => {
     const source = sources[name]
     if (source === undefined) return { ok: false, refusal: "setup" }
     const key = JSON.stringify([name, ask.query.toLowerCase(), ask.orientation, ask.style, ask.count])
     const before = kept.get(key)
     if (before?.old.aborted === false) return { ok: true, from: name, photos: before.photos }
+    const late = AbortSignal.timeout(sourceWait)
     const found = await within(
-      source(ask, AbortSignal.timeout(sourceWait)),
+      source(ask, enough === undefined ? late : AbortSignal.any([late, enough])),
       AbortSignal.timeout(sourceWait + lastWord),
       noAnswer,
     )
@@ -110,21 +111,26 @@ export function pictureSearch(sources: Sources, net: PinnedNet = pictureNet): Pi
   }
   const anywhere = async (ask: PhotoAsk): Promise<PictureFound> => {
     const enough = new AbortController()
+    const gone = new AbortController()
     const asked = async (name: PhotoSource) => {
-      const found = await from(name, ask)
-      if (found.ok && near(found.photos, ask.query).length >= ask.count)
-        setTimeout(() => enough.abort(), patience).unref()
+      const found = await from(name, ask, enough.signal)
+      if (found.ok && found.photos.filter((photo) => saysAll(photo, ask.query)).length >= ask.count)
+        for (const [stop, wait] of [
+          [enough, patience],
+          [gone, patience + lastWord],
+        ] as const)
+          setTimeout(() => stop.abort(), wait).unref()
       return found
     }
     const [stock, world] = await Promise.all([
-      within(asked("stock"), enough.signal, noAnswer),
-      within(asked("world"), enough.signal, noAnswer),
+      within(asked("stock"), gone.signal, noAnswer),
+      within(asked("world"), gone.signal, noAnswer),
     ])
     if (!stock.ok || (stock.photos.length === 0 && !world.ok)) return world
     if (!world.ok) return stock
     const said = world.photos.filter((photo) => photo.dated === undefined && saysAny(photo, ask.query))
-    const fitting = ranked(near(byTurns(stock.photos, world.photos), ask.query), ask.query)
-    const others = ranked(byTurns(stock.photos, said), ask.query)
+    const fitting = ranked(near(byTurns(stock.photos, world.photos), ask.query), ask.query, world.photos)
+    const others = ranked(byTurns(stock.photos, said), ask.query, said)
     const photos = byTurns([...fitting, ...others])
     return { ok: true, photos: photos.length > 0 ? photos : world.photos }
   }
