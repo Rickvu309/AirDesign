@@ -1,15 +1,14 @@
 import type { KeyboardEvent as ReactKeyboardEvent } from "react"
 import { composing } from "@/lib/composing"
 
+const overlay = '[role="menu"], [data-slot="popover-content"], [role="dialog"], [role="alertdialog"]'
+
 export function editorOwnsKey(event: KeyboardEvent | ReactKeyboardEvent): boolean {
-  if (document.querySelector("[data-editor-frame][inert], dialog[open]") !== null) return false
-  const overlays = [
-    ...document.querySelectorAll<HTMLElement>(
-      '[role="menu"][data-open], [data-slot="popover-content"][data-open], [role="dialog"][data-open], [role="alertdialog"][data-open]',
-    ),
-  ]
-  const overlay = overlays.at(-1)
-  if (overlay === undefined) return true
+  if (document.querySelector("[data-editor-frame][inert]") !== null) return false
+  if (document.querySelector("dialog[open]") !== null) return false
+  const overlays = [...document.querySelectorAll<HTMLElement>("[data-open]")].filter((open) => open.matches(overlay))
+  const top = overlays.at(-1)
+  if (top === undefined) return true
   const target = event.target
   if (target instanceof Node && overlays.some((popup) => popup.contains(target))) return false
   const native = "nativeEvent" in event ? event.nativeEvent : event
@@ -18,8 +17,6 @@ export function editorOwnsKey(event: KeyboardEvent | ReactKeyboardEvent): boolea
   native.stopImmediatePropagation()
   if (composing(event)) return false
   if (event.key === "Escape")
-    overlay.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "Escape", code: "Escape", bubbles: true, cancelable: true }),
-    )
+    top.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", code: "Escape", bubbles: true, cancelable: true }))
   return false
 }
