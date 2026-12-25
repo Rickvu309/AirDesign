@@ -26,8 +26,15 @@ it("marks every Pro feature planned, since none is built", () => {
   for (const feature of [...plans[0]!.features, ...plans[2]!.features]) expect(feature.planned).toBeFalsy()
 })
 
-it("states no Aira allowance in decks", () => {
-  expect(JSON.stringify(plans)).not.toMatch(/decks? a (month|week)|\$4\b/)
+it("states no Aira allowance in decks or pages", () => {
+  expect(JSON.stringify(plans)).not.toMatch(/(decks?|pages?) a (month|week)|\$4\b/)
+})
+
+it("offers PowerPoint and present for decks only", () => {
+  const words = plans[0]!.features.map((feature) => feature.words)
+  expect(words).toContain("Design decks and pages in the full editor")
+  expect(words).toContain("Export to PDF and PNG, and decks to PowerPoint")
+  expect(words).toContain("Share a link to view or edit, or present a deck")
 })
 
 it("offers your own agent in Free", () => {

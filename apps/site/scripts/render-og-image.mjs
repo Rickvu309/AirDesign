@@ -28,7 +28,7 @@ const ghostStyles = ghosts
   .join("\n      ")
 
 const ghostMarkup = ghosts
-  .map(({ cls }) => `<div class="ghost ${cls}"><span class="word">slides.</span></div>`)
+  .map(({ cls }) => `<div class="ghost ${cls}"><span class="word">pages.</span></div>`)
   .join("\n              ")
 
 const html = `<!doctype html>
@@ -116,7 +116,7 @@ const html = `<!doctype html>
       }
       .word {
         font-family: "Newsreader Variable", Georgia, serif;
-        font-size: 130px;
+        font-size: 94px;
         font-weight: 400;
         line-height: 0.96;
         letter-spacing: -0.038em;
@@ -150,8 +150,8 @@ const html = `<!doctype html>
       .snap-guide {
         position: absolute;
         left: -340px;
-        right: -180px;
-        bottom: 43px;
+        right: -61px;
+        bottom: 38px;
         border-top: 1px solid var(--snap-guide);
         opacity: 0.65;
       }
@@ -227,7 +227,7 @@ const html = `<!doctype html>
       <div class="stage">
         <div class="row">
           <div class="snap-guide"></div>
-          <span class="word">Make</span>
+          <span class="word">Make decks and</span>
           <div class="slot">
             ${ghostMarkup}
             <div class="active-box">
@@ -236,7 +236,7 @@ const html = `<!doctype html>
               <span class="handle" style="right:-6px;top:-6px;"></span>
               <span class="handle" style="left:-6px;bottom:-6px;"></span>
               <span class="handle" style="right:-6px;bottom:-6px;"></span>
-              <span class="word">slides.</span>
+              <span class="word">pages.</span>
               <div class="cursor-anchor">
                 <svg class="cursor-arrow" viewBox="0 0 24 26" width="24" height="26" fill="var(--primary-strong)" stroke="var(--background)" stroke-width="1.7" stroke-linejoin="round">
                   <path d="M2 2 22 16 11.5 16.5 6 25Z" />
@@ -248,7 +248,7 @@ const html = `<!doctype html>
         </div>
       </div>
 
-      <div class="foot">Slides made with your agent. Free forever.</div>
+      <div class="foot">AirDesign is one studio where you and your agent design. Free forever.</div>
     </div>
   </body>
 </html>`

@@ -10,7 +10,7 @@ export const socialCard = {
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "AirDesign: Make slides. Aira snaps the headline straight onto the baseline. Slides made with your agent. Free forever.",
+  alt: "AirDesign: Make decks and pages. Aira snaps the headline straight onto the baseline. AirDesign is one studio where you and your agent design. Free forever.",
 } as const
 
 const organizationLogo = `${siteOrigin}/apple-touch-icon.png`
@@ -44,19 +44,19 @@ export const pageMetadata: Record<SiteRoute, PageMetadata> = {
   "/": {
     route: "/",
     indexable: true,
-    title: "AirDesign: free AI deck design with Aira, Claude and Codex",
+    title: "AirDesign: free AI deck and page design with Claude and Codex",
     description:
-      "Create clear decks fast with Aira, Claude, or Codex over MCP. Free to use, with slide editing in the browser and PDF, PNG and PowerPoint export.",
-    shareTitle: "AirDesign: free AI deck design",
+      "Make a deck with Air Deck or a page with Air Page, free in your browser. Work with Aira, Claude or Codex. Export to PDF and PNG, or a deck to PowerPoint.",
+    shareTitle: "AirDesign: free AI deck and page design",
     shareDescription:
-      "So clear the CEO puts the phone down. Build decks with Aira, Claude, or Codex and export to PDF for free.",
+      "So clear the CEO puts the phone down. Make a deck or a page with Aira, Claude, or Codex and export to PDF for free.",
   },
   "/sign-in": {
     route: "/sign-in",
     indexable: true,
     title: "Sign in to AirDesign",
     description:
-      "Sign in or create your free AirDesign account with your email to build decks with Aira, Claude, or Codex.",
+      "Sign in or create your free AirDesign account with your email to make decks and pages with Aira, Claude, or Codex.",
     shareTitle: "Sign in to AirDesign",
     shareDescription: "Sign in or create your free AirDesign account with your email.",
   },

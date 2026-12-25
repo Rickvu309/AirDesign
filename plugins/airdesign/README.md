@@ -1,6 +1,6 @@
 # AirDesign skills
 
-The guides an agent reads to design slide decks with AirDesign, packed as an agent plugin. They are the same guides the AirDesign MCP server serves, so your agent knows them before it connects. In Claude Code the plugin also adds the AirDesign MCP server.
+The guides an agent reads to design decks with AirDesign, packed as an agent plugin. They are the same guides the AirDesign MCP server serves, so your agent knows them before it connects. The server also serves the guides for pages. In Claude Code the plugin also adds the AirDesign MCP server.
 
 Version 0.1.0, the same as AirDesign's.
 

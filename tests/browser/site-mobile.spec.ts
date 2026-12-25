@@ -22,6 +22,7 @@ const paths = [
   "/mcp",
   "/docs",
   "/docs/person",
+  "/docs/page",
   "/docs/agent",
   "/docs/developer",
   "/docs/tools",

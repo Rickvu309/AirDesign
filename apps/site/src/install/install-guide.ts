@@ -6,16 +6,17 @@ export const installPageUrl = canonicalUrlFor(installPagePath)
 
 export const installCopy = {
   heading: "AirDesign MCP server",
-  about: "AirDesign is a free deck design app. Your agent makes and edits your decks through its MCP server.",
+  about:
+    "AirDesign is one studio where you and your agent design. Make a deck with Air Deck or a page with Air Page. It is free, and your agent works in it through its MCP server.",
   addressLabel: "MCP address",
   transport: "It is a remote MCP server over HTTP. You sign in with your browser, and there is no API key.",
   useHeading: "What your agent can do",
-  use: "Your agent lists your decks, makes a deck from your notes, edits any slide and can undo its own work. Every edit lands in your AirDesign deck, where you can see it and change it.",
+  use: "Your agent lists your files, makes a deck or a page from your notes, edits any slide or page and can undo its own work. Every edit lands in your AirDesign file, where you can see it and change it.",
   askHeading: "Things to ask",
   asks: [
     "Make a 6-slide quarterly business review for a coffee subscription company: revenue by month, three wins, risks, and the plan for next quarter. Use sample numbers.",
-    "Add a slide after the wins with an architecture diagram of how orders flow: web shop, API, Postgres database, job queue and a worker that books shipping.",
-    "Undo the diagram slide you just added.",
+    "Make an A3 poster for a coffee tasting: Saturday at 10:00, 12 Harbour Street, free entry. Make the date the largest thing on the page.",
+    "Undo the last change you made to the poster.",
   ],
   helpHeading: "If it does not work",
   help: [

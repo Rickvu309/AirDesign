@@ -1,8 +1,11 @@
 # AirDesign
 
-AirDesign is a deck design app for people and their agents. You design slides in the editor, and your agent edits the same deck through MCP or through Aira, the agent inside the app.
+AirDesign is one studio where you and your agent design. Make a deck with Air Deck or a page with Air Page.
 
-It is for people who make slides with an AI agent, such as Claude Code or Codex, and want to see and change every slide the agent makes.
+- **Air Deck:** Tell a story across slides.
+- **Air Page:** Show one message on one page, to post or print.
+
+You design in the editor, and your agent edits the same file through MCP or through Aira, the agent inside the app. It is for people who design with an AI agent, such as Claude Code or Codex, and want to see and change everything the agent makes.
 
 ![The AirDesign editor with a revenue chart on a slide, beside Aira's chat that made it](docs/images/editor-and-aira.png)
 
@@ -30,8 +33,8 @@ Settings go in a `.env` file beside `compose.yaml`; [`.env.example`](.env.exampl
 
 - About 250 blocks, from column charts and waterfalls to process flows and system maps. Each is built from ordinary layers you can still edit.
 - A 3D figure block that shows a real machine as named parts.
-- Export to PDF, PNG and PowerPoint.
-- Present mode, and a present link that someone can open without an account.
+- **A deck** is 16:9 or 4:3. It exports to PDF, PowerPoint and PNG. It has a present mode, and a present link that someone can open without an account.
+- **A page** is A4, Poster (A3), Square, Portrait or Story, and an agent can set a custom size. It exports to PNG and PDF. A share link shows it, and one file may hold several pages of the same size.
 - Undo of an agent's whole run, from the chat or by the agent itself.
 
 ## Licence

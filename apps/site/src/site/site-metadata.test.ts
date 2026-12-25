@@ -37,6 +37,7 @@ describe("site metadata", () => {
       "/enterprise",
       "/docs",
       "/docs/person",
+      "/docs/page",
       "/docs/agent",
       "/docs/developer",
       "/docs/tools",
@@ -57,6 +58,21 @@ describe("site metadata", () => {
     }
     expect(titles.size).toBe(routes.length)
     expect(descriptions.size).toBe(routes.length)
+  })
+
+  it("names both a deck and a page to a search result, a share card and structured data", () => {
+    const home = pageMetadata["/"]
+    const graph = (structuredDataFor("/") as { "@graph": { description?: string }[] })["@graph"]
+    const described = graph.flatMap(({ description }) => (description === undefined ? [] : [description]))
+    expect(described).toHaveLength(2)
+    for (const words of [
+      `${home.title} ${home.description}`,
+      `${home.shareTitle} ${home.shareDescription}`,
+      ...described,
+    ]) {
+      expect(words).toMatch(/\bdeck\b/i)
+      expect(words).toMatch(/\bpage\b/i)
+    }
   })
 
   it("marks transactional sign-in states as non-indexable", () => {
