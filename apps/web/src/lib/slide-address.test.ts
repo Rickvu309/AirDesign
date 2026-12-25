@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest"
-import { deckAddressOf, replaceDeckAddress, slideAddressOf, slideAddressRead } from "./slide-address"
+import {
+  deckAddressOf,
+  keepSizesAddress,
+  replaceDeckAddress,
+  sizesAddressOf,
+  sizesAddressRead,
+  slideAddressOf,
+  slideAddressRead,
+} from "./slide-address"
 
 describe("the slide in the editor address", () => {
   it("reads the slide id from node-id", () => {
@@ -37,5 +45,17 @@ describe("the slide in the editor address", () => {
     expect(slideAddressOf({ pathname: "/s/abc", search: "?a=1&node-id=a:1", hash: "#x" }, "a:3")).toBe(
       "/s/abc?a=1&node-id=a%3A3#x",
     )
+  })
+
+  it("opens a page on its sizes, and keeps the rest of the address when they open and close", () => {
+    const address = sizesAddressOf("ad")
+    expect(sizesAddressRead(new URL(address, "http://localhost").search)).toBe(true)
+    expect(sizesAddressRead("?sizes=")).toBe(false)
+    const written: string[] = []
+    const history = { state: 1, replaceState: (_: unknown, _title: string, url: string) => void written.push(url) }
+    keepSizesAddress(history, { pathname: "/s/ad", search: "?node-id=a%3A3", hash: "#x" }, true)
+    keepSizesAddress(history, { pathname: "/s/ad", search: "?node-id=a%3A3&sizes=on", hash: "" }, false)
+    keepSizesAddress(history, { pathname: "/s/ad", search: "", hash: "" }, false)
+    expect(written).toEqual(["/s/ad?node-id=a%3A3&sizes=on#x", "/s/ad?node-id=a%3A3"])
   })
 })

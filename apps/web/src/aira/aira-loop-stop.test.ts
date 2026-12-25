@@ -20,10 +20,11 @@ describe("Aira's loop when Stop comes while a tool call is still waiting for the
     return { done, link }
   }
 
-  async function stoppedBeforeAnswer(landed: boolean) {
+  async function stoppedBeforeAnswer(landed: boolean, sent = editCall) {
     const stopping = new AbortController()
-    const link = scripted([{ lines: [ended([editCall])] }, { lines: [ended([{ type: "text", text: "Ok" }])] }], [], {
+    const link = scripted([{ lines: [ended([sent])] }, { lines: [ended([{ type: "text", text: "Ok" }])] }], [], {
       holdTools: true,
+      closedAt: 9,
       stopped: (body) => (landed && body.call !== undefined ? { ok: true, runId: "run-1" } : { ok: true }),
     })
     const shown: AiraChat[] = []
@@ -62,6 +63,15 @@ describe("Aira's loop when Stop comes while a tool call is still waiting for the
     expect(await undoExchange(done, 0, async () => ({ kept: [], left: [], waiting: [], undone: true }))).toMatchObject({
       exchanges: [{ end: "undone" }],
     })
+  })
+
+  it("cuts an edit to another file on that file, and closes its run there without offering Undo here", async () => {
+    const { first, link } = await stoppedBeforeAnswer(true, call("call_1", edit, { deck: "story", script: "" }))
+    const done = await first
+    expect(stopsSent(link)).toEqual([{ ask: "ask-1", call: { deck: "story", once: "ask-1-1" } }])
+    expect(done.exchanges[0]).toMatchObject({ runs: [], others: [{ deck: "story", run: "run-1", rev: 9 }] })
+    const closing = link.sent.at(-1)?.body.params as { arguments: Record<string, unknown> }
+    expect(closing.arguments).toEqual({ deck: "story", runId: "run-1" })
   })
 
   it("offers no Undo and stops no run when the stop finds the cut edit had not landed", async () => {

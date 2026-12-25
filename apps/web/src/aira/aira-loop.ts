@@ -36,10 +36,10 @@ import {
   type SlideMarks,
 } from "@/aira/aira-run"
 import type { Attachment } from "@/aira/aira-attachments"
-import type { AiraChat, AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-chat"
+import type { AiraChat, AiraEnd, AiraExchange, AiraStep, OtherFile, ToolState } from "@/aira/aira-chat"
 import type { Product } from "@airdesign/doom"
 
-export type { AiraChat, AiraEnd, AiraExchange, AiraStep, ToolState } from "@/aira/aira-chat"
+export type { AiraChat, AiraEnd, AiraExchange, AiraStep, OtherFile, ToolState } from "@/aira/aira-chat"
 
 export type AiraEvent =
   | ({
@@ -74,11 +74,13 @@ export type AiraEvent =
       readonly answer: ToolAnswer
       readonly state: ToolState
       readonly run: string | undefined
+      readonly other?: OtherFile | undefined
       readonly refusal?: string | undefined
       readonly bakedLayouts?: readonly string[] | undefined
       readonly fontIssue?: FontIssue | undefined
     }
-  | { readonly type: "landed"; readonly run: string; readonly id: string }
+  | { readonly type: "landed"; readonly run: string; readonly id: string; readonly deck: string }
+  | { readonly type: "left"; readonly run: string; readonly rev: number }
   | { readonly type: "end"; readonly end: AiraEnd; readonly usage?: WeekUsage | undefined; readonly pageClosed?: true }
   | ({ readonly type: "undone" | "undo-stays"; readonly exchange: number } & UndoStays)
   | { readonly type: "undo-refused"; readonly exchange: number }
@@ -145,9 +147,15 @@ function continues(chat: AiraChat, before: AiraChat): boolean {
   )
 }
 
+function runsOf(exchange: AiraExchange | undefined): readonly string[] {
+  return [...(exchange?.runs ?? []), ...(exchange?.others ?? []).map(({ run }) => run)]
+}
+
 function landedIn(exchange: AiraExchange, before: AiraExchange | undefined): AiraExchange {
   const runs = (before?.runs ?? []).reduce(withRun, exchange.runs)
-  return runs === exchange.runs ? exchange : { ...exchange, runs }
+  const others = before?.others ?? exchange.others
+  if (runs === exchange.runs && others === exchange.others) return exchange
+  return { ...exchange, runs, ...(others === undefined ? {} : { others }) }
 }
 
 export function askAira(
@@ -232,14 +240,14 @@ async function converse(
     options.show(chat)
   }
   let sent = opening
-  const closed = new Set<string>(first.type === "retry" ? (chat.exchanges.at(-1)?.runs ?? []) : [])
+  const closed = new Set<string>(first.type === "retry" ? runsOf(chat.exchanges.at(-1)) : [])
   let rpc = 1
   let landedRev = 0
   let cutOutput = 0
   let pushedAt: string | undefined
   const progress = () => `${String(checkedCount(chat.exchanges.at(-1)?.run))} ${String(landedRev)} ${String(cutOutput)}`
   let stopped: Promise<unknown> = Promise.resolve()
-  let cut: { readonly once: string; readonly id: string } | undefined
+  let cut: { readonly once: string; readonly id: string; readonly deck: string } | undefined
   const checked: CheckedMarks = new WeakMap()
   const allowed = new Set<string>()
   const said = () => personSaid(chat, options.conversation?.(), allowed)
@@ -380,14 +388,23 @@ async function converse(
       }
       const runId = call.input.runId
       if (called.ok && call.name === stopTool && typeof runId === "string") closed.add(runId)
-      if (called.cut !== undefined) cut = { once: called.cut, id: call.id }
+      if (called.cut !== undefined) {
+        const { deck } = call.input
+        cut = { once: called.cut, id: call.id, deck: typeof deck === "string" ? deck : chat.deck }
+      }
       if (called.landed?.deck === chat.deck) landedRev = Math.max(landedRev, called.landed.rev)
+      const { landed, run: landedRun } = called
+      const other =
+        landed !== undefined && landedRun !== undefined && landed.deck !== chat.deck
+          ? { ...landed, run: landedRun, ...(call.name === stopTool ? { closed: true as const } : {}) }
+          : undefined
       const state = called.stopped === true ? "stopped" : called.ok ? "done" : "refused"
       update({
         type: "answered",
         answer: called.answer,
         state,
-        run: called.run,
+        run: other === undefined ? landedRun : undefined,
+        other,
         refusal: called.refusal,
         fontIssue: called.fontIssue,
         bakedLayouts: called.bakedLayouts,
@@ -412,10 +429,18 @@ async function converse(
     const instruction = more ?? (capped ? { text: continueRequest } : undefined)
     sent = userMessage(chat.answers, instruction)
   }
-  const landed = cut === undefined ? undefined : await stopAsk(send, ask, { deck: chat.deck, once: cut.once })
-  if (landed !== undefined && cut !== undefined) update({ type: "landed", run: landed, id: cut.id })
+  const landed = cut === undefined ? undefined : await stopAsk(send, ask, { deck: cut.deck, once: cut.once })
+  if (landed !== undefined && cut !== undefined) update({ type: "landed", run: landed, id: cut.id, deck: cut.deck })
   const open = (chat.exchanges.at(-1)?.runs ?? []).filter((runId) => !closed.has(runId))
-  await Promise.all([stopped, closeRuns(send, chat.deck, open, rpc)])
+  const others = (chat.exchanges.at(-1)?.others ?? []).filter(({ run }) => !closed.has(run))
+  const closing = async () => {
+    await closeRuns(send, chat.deck, open, rpc)
+    for (const [at, { deck, run }] of others.entries()) {
+      const rev = await closeRuns(send, deck, [run], rpc + open.length + at)
+      if (rev !== undefined) update({ type: "left", run, rev })
+    }
+  }
+  await Promise.all([stopped, closing()])
   return chat
 }
 

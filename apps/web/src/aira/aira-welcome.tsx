@@ -7,18 +7,21 @@ import { useOpenProduct } from "@/lib/open-product"
 import type { Product } from "@airdesign/doom"
 
 export type WelcomePlace = "centered" | "docked"
+export type WelcomeStarter = { readonly label: string; readonly onPick: () => void }
 
 export function AiraWelcome({
   off = false,
   notOffered = false,
   context = "empty",
   place = "centered",
+  starter,
   onStarter,
 }: {
   off?: boolean
   notOffered?: boolean
   context?: keyof (typeof airaStarters)[Product]
   place?: WelcomePlace
+  starter?: WelcomeStarter | undefined
   onStarter: (text: string) => void
 }) {
   const product = useOpenProduct()
@@ -30,9 +33,12 @@ export function AiraWelcome({
   const starters =
     off || notOffered
       ? null
-      : airaStarters[product][context].map((text) => (
+      : [
+          ...(starter === undefined ? [] : [starter]),
+          ...airaStarters[product][context].map((label) => ({ label, onPick: () => onStarter(label) })),
+        ].map(({ label, onPick }) => (
           <Button
-            key={text}
+            key={label}
             type="button"
             variant="outline"
             size="wrap-dense"
@@ -42,9 +48,9 @@ export function AiraWelcome({
                 : "justify-between gap-2 active:translate-y-0"
             }
             data-aira-chip
-            onClick={() => onStarter(text)}
+            onClick={onPick}
           >
-            {text}
+            {label}
             <EditorIcon name="arrowr" size={13} tone="quiet" />
           </Button>
         ))

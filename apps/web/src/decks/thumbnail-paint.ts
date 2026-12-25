@@ -22,9 +22,22 @@ async function doomAt(deck: string, rev: number): Promise<doom.Doom | null> {
   return opened.deck.view()
 }
 
-export type Thumbnail = { readonly markup: string; readonly size: { readonly width: number; readonly height: number } }
+export type Words = ReadonlyMap<string, string>
+export type Thumbnail = {
+  readonly markup: string
+  readonly size: { readonly width: number; readonly height: number }
+  readonly words?: Words
+}
 
 const storedPicture = /^[0-9a-f]{64}$/
+
+function wordsOn(shown: doom.Doom): Words {
+  const words = [...shown.nodes.values()].flatMap((node): [string, string][] => {
+    const chars = "text" in node && typeof node.text === "object" ? node.text.chars.trim() : ""
+    return chars === "" ? [] : [[node.id, chars]]
+  })
+  return new Map(words)
+}
 
 function paintMarkup(deck: string, shown: doom.Doom, slide: doom.NodeId): Promise<string | null> {
   const host = document.createElement("div")
@@ -59,7 +72,7 @@ async function paintOnce(deck: string, rev: number): Promise<Thumbnail | null> {
   if (shown === null || slide === undefined) return null
   const markup = await paintMarkup(deck, shown, slide)
   const { w, h } = doom.deckOf(shown).size
-  return markup === null ? null : { markup, size: { width: w, height: h } }
+  return markup === null ? null : { markup, size: { width: w, height: h }, words: wordsOn(shown) }
 }
 
 export type Paint = (deck: string, rev: number) => Promise<Thumbnail | null>

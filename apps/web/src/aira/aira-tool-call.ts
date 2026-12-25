@@ -83,12 +83,20 @@ export async function callTool(
   }
 }
 
-export async function closeRuns(send: typeof fetch, deck: string, runs: readonly string[], rpc: number): Promise<void> {
+export async function closeRuns(
+  send: typeof fetch,
+  deck: string,
+  runs: readonly string[],
+  rpc: number,
+): Promise<number | undefined> {
+  let rev: number | undefined
   for (const [index, runId] of runs.entries()) {
     try {
-      await sendTool(send, rpc + index, stopTool, { deck, runId })
+      const { fields } = await sendTool(send, rpc + index, stopTool, { deck, runId })
+      if (typeof fields?.rev === "number") rev = fields.rev
     } catch {
       continue
     }
   }
+  return rev
 }

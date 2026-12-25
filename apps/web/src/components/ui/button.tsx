@@ -17,6 +17,12 @@ const buttonVariants = cva(
         signature:
           "border-0 bg-[image:var(--fill-signature)] text-primary-foreground shadow-[inset_0_1px_0_var(--white-35),0_2px_6px_var(--strong-20)] transition-[filter,transform] hover:brightness-[1.06] active:brightness-[0.94] data-invalid:opacity-50",
         outline: cn("border-border", outline),
+        "outline-toggle": cn(
+          "border-border aria-pressed:border-primary aria-pressed:bg-blue-tint aria-pressed:text-primary-strong",
+          outline,
+        ),
+        "list-row":
+          "text-start text-[length:var(--type-dense)] font-normal whitespace-normal hover:bg-canvas active:not-aria-[haspopup]:translate-y-0 disabled:not-aria-busy:opacity-100 aria-current:bg-blue-tint",
         "outline-field": cn("border-field-edge", outline),
         "panel-outline": cn("border-border font-normal aria-disabled:opacity-50", outline),
         secondary:

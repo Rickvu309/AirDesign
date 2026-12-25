@@ -1,0 +1,16 @@
+layer: feature
+dependencies:
+  - packages/doom#runtime
+  - packages/doom#testing
+  - apps/web/src/aira
+  - apps/web/src/components
+  - apps/web/src/copy
+  - apps/web/src/decks
+  - apps/web/src/lib
+public:
+  - every-size-board.tsx
+  - every-size-button.tsx
+  - every-size-panel.tsx
+  - use-every-size.ts
+max_public_names: 7
+max_lines: 1000

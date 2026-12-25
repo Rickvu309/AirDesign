@@ -257,6 +257,7 @@ function cardOf(
   onNewChat: (() => void) | undefined,
 ): ReactNode | null {
   const undoable = exchange.runs.length > 0
+  const elsewhere = (exchange.others?.length ?? 0) > 0
   const interruption = interrupted[exchange.end]
   const limited = exchange.end === "out-of-usage" || exchange.end === "newcomers"
   if (interruption !== undefined || limited) {
@@ -265,7 +266,9 @@ function cardOf(
       ? airaFileCopy[product].editsUnconfirmed
       : undoable
         ? airaFileCopy[product].editsKept
-        : airaCopy.noEdits
+        : elsewhere
+          ? airaCopy.othersKept
+          : airaCopy.noEdits
     if (exchange.end === "newcomers") return <NewcomersCard resets={resets} edits={edits} />
     if (interruption === undefined) return <LimitCard resets={resets} edits={edits} />
     return (
@@ -317,7 +320,11 @@ function cardOf(
     )
   }
   if (exchange.end === "failed") {
-    const body = undoable ? airaCopy.failedKept : airaFileCopy[product].failedNothing
+    const body = undoable
+      ? airaCopy.failedKept
+      : elsewhere
+        ? airaCopy.failedOthersKept
+        : airaFileCopy[product].failedNothing
     return <FailedCard title={airaCopy.failedTitle} body={body} onUndo={onUndo} onRetry={onRetry} />
   }
   if (exchange.end === "done" && refusedLast(exchange.steps)) {

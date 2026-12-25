@@ -13,11 +13,12 @@ public:
   - aira-deck-panel.tsx
   - aira-figure.ts
   - aira-loop.ts
+  - aira-remote.ts
   - aira-start.ts
   - aira-target.ts
   - aira-undo.ts
   - aira-usage.ts
   - layer-label.ts
   - usage-load.ts
-max_public_names: 32
+max_public_names: 38
 max_lines: 6320

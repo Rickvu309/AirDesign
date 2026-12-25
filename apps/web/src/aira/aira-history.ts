@@ -27,6 +27,7 @@ import {
   type AiraEnd,
   type AiraExchange,
   type AiraStep,
+  type OtherFile,
   type ToolState,
 } from "@/aira/aira-loop"
 
@@ -289,6 +290,7 @@ function readExchange(raw: unknown): AiraExchange | undefined {
   const later = names(exchange.later)
   const left = names(exchange.left)
   const waiting = names(exchange.waiting)
+  const others = readOthers(exchange.others)
   const run = readAiraRun(exchange.run)
   const files = readFiles(exchange.files)
   const target = readAiraTarget(exchange.target)
@@ -309,7 +311,17 @@ function readExchange(raw: unknown): AiraExchange | undefined {
     ...(later.length === 0 ? {} : { later }),
     ...(left.length === 0 ? {} : { left }),
     ...(waiting.length === 0 ? {} : { waiting }),
+    ...(others.length === 0 ? {} : { others }),
   }
+}
+
+function readOthers(raw: unknown): readonly OtherFile[] {
+  if (!Array.isArray(raw)) return []
+  return raw.flatMap((value): OtherFile[] => {
+    const { deck, run, rev, closed } = fieldsOf(value) ?? {}
+    if (typeof deck !== "string" || typeof run !== "string" || typeof rev !== "number") return []
+    return [{ deck, run, rev, ...(closed === true ? { closed } : {}) }]
+  })
 }
 
 function readFiles(raw: unknown): readonly AttachmentDetails[] {

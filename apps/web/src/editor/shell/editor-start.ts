@@ -24,4 +24,5 @@ export type EditorStart = {
   readonly viewOnly?: boolean
   readonly grid?: GridStart
   readonly fromAira?: boolean
+  readonly sizes?: boolean
 }

@@ -9,6 +9,7 @@ export type ListedDeck = {
   readonly starred?: boolean
   readonly product?: Product
   readonly size?: { readonly w: number; readonly h: number }
+  readonly copiedFrom?: string
   readonly doom?: { readonly rev: number }
 }
 

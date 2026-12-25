@@ -1,12 +1,13 @@
 import * as doom from "@airdesign/doom"
 import type { DoomDeck } from "@airdesign/live"
 import { pendingDoomFonts, sameSlideView } from "@airdesign/render"
-import { memo, useCallback, useMemo, type ComponentType } from "react"
+import { memo, useCallback, useMemo, type ComponentType, type RefObject } from "react"
 import type { AiraTarget } from "@/aira/aira-target"
 import { AiraPanel } from "@/aira/aira-panel"
+import type { AiraNow, AiraRemote } from "@/aira/aira-remote"
 import type { AiraStart } from "@/aira/aira-start"
 import type { RunSlides } from "@/aira/aira-run-views"
-import type { WelcomePlace } from "@/aira/aira-welcome"
+import type { WelcomePlace, WelcomeStarter } from "@/aira/aira-welcome"
 import type { EditingRuns } from "@/editing/use-editing-now"
 import { useDoomSlice, type LiveView } from "@/lib/doom-slice"
 import { undoAgentRun } from "./agent-undo"
@@ -52,6 +53,9 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
   onFinishedAway,
   slides = [],
   onSlide,
+  remote,
+  onNow,
+  starter,
 }: {
   readonly deck: Pick<
     DoomDeck,
@@ -68,6 +72,9 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
   readonly onFinishedAway?: () => void
   readonly slides?: readonly doom.NodeId[]
   readonly onSlide?: (slide: doom.NodeId) => void
+  readonly remote?: RefObject<AiraRemote | null>
+  readonly onNow?: (now: AiraNow) => void
+  readonly starter?: WelcomeStarter | undefined
 }) {
   const undo = useMemo(() => undoAgentRun(deck), [deck])
   const runSlides = useMemo((): RunSlides => {
@@ -107,6 +114,9 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
       {...(start === undefined ? {} : { start })}
       {...(onWorking === undefined ? {} : { onWorking })}
       {...(onFinishedAway === undefined ? {} : { onFinishedAway })}
+      {...(remote === undefined ? {} : { remote })}
+      {...(onNow === undefined ? {} : { onNow })}
+      {...(starter === undefined ? {} : { starter })}
     />
   )
 })

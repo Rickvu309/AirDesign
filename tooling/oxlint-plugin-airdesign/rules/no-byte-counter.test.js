@@ -202,3 +202,9 @@ expectAccepts(
   `export function send(text: string, socket: { write(bytes: Uint8Array): void }): number {\n  const bytes = new TextEncoder().encode(text)\n  socket.write(bytes)\n  return bytes.length\n}\n`,
   rule,
 )
+expectAccepts(
+  "a loop that takes size out of each item passes",
+  source,
+  `export function widest(items: readonly { size: number }[]): number {\n  let most = 0\n  for (const { size } of items) most = Math.max(most, size)\n  return most\n}\n`,
+  rule,
+)

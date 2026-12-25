@@ -1,0 +1,78 @@
+import { useEffect, useImperativeHandle, type Dispatch, type RefObject, type SetStateAction } from "react"
+import type { WelcomeStarter } from "@/aira/aira-welcome"
+import type { AiraEnd, AiraExchange, OtherFile } from "@/aira/aira-chat"
+
+export type AiraRemote = {
+  readonly ask: (text: string) => boolean
+  readonly write: (text: string) => void
+  readonly stop: () => void
+}
+
+export type AiraNow = {
+  readonly count: number
+  readonly asked?: string | undefined
+  readonly end?: AiraEnd | undefined
+  readonly answering: boolean
+  readonly settled: boolean
+  readonly others: readonly OtherFile[]
+  readonly unfinished: readonly OtherFile[]
+}
+
+const whole: ReadonlySet<AiraEnd> = new Set(["working", "done", "undone"])
+
+function unfinishedIn(exchanges: readonly AiraExchange[]): readonly OtherFile[] {
+  const left = new Map<string, OtherFile>()
+  for (const { others = [], end } of exchanges) {
+    for (const { deck } of others) left.delete(deck)
+    const last = others.at(-1)
+    if (last !== undefined && last.closed !== true && !whole.has(end)) left.set(last.deck, last)
+  }
+  return [...left.values()]
+}
+
+export const airaNow = (exchanges: readonly AiraExchange[], answering: boolean, settled: boolean): AiraNow => ({
+  count: exchanges.length,
+  asked: exchanges.at(-1)?.asked,
+  end: exchanges.at(-1)?.end,
+  answering,
+  settled,
+  others: exchanges.at(-1)?.others ?? [],
+  unfinished: unfinishedIn(exchanges),
+})
+
+export type AiraReach = {
+  readonly remote?: RefObject<AiraRemote | null>
+  readonly onNow?: (now: AiraNow) => void
+  readonly starter?: WelcomeStarter
+}
+
+export function useAiraNow(now: AiraNow, onNow: AiraReach["onNow"]) {
+  const shown = JSON.stringify(now)
+  useEffect(() => {
+    onNow?.(JSON.parse(shown) as AiraNow)
+  }, [shown, onNow])
+}
+
+export function useAiraRemote(
+  remote: AiraReach["remote"],
+  {
+    ask,
+    setDraft,
+    field,
+    stopper,
+  }: {
+    readonly ask: (text: string) => boolean
+    readonly setDraft: Dispatch<SetStateAction<string>>
+    readonly field: RefObject<HTMLTextAreaElement | null>
+    readonly stopper: RefObject<AbortController | null>
+  },
+) {
+  useImperativeHandle(remote, () => ({
+    ask: (text) => ask(text),
+    write: (text) => {
+      setDraft((held) => (held.trim() === "" ? text : `${held}\n\n${text}`))
+      requestAnimationFrame(() => field.current?.focus())
+    },
+    stop: () => stopper.current?.abort(),
+  }))
+}

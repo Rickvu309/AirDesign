@@ -107,6 +107,7 @@ const rule = {
 
     return {
       VariableDeclarator(node) {
+        if (node.init == null) return
         if (node.id.type === "ObjectPattern") {
           pending.push({
             node,
@@ -115,7 +116,7 @@ const rule = {
           })
           return
         }
-        if (node.id.type !== "Identifier" || node.init == null) return
+        if (node.id.type !== "Identifier") return
         if (isNew(node.init, "TextEncoder")) encoders.add(node.id.name)
         if (isNew(node.init, "Blob")) blobs.add(node.id.name)
         pending.push({

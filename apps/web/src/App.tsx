@@ -1,3 +1,4 @@
+import { sizesAddressRead } from "@/lib/slide-address"
 import { loadFontLayout } from "@airdesign/fonts"
 import { Suspense, useEffect, useEffectEvent, useState } from "react"
 import { OAuthAuthorize } from "./connect/oauth-authorize"
@@ -144,7 +145,7 @@ function AppRoutes() {
   if (editorPath !== null)
     return (
       <Suspense>
-        <Editor id={editorPath[1] ?? null} start={fromAira ? { fromAira } : undefined} />
+        <Editor id={editorPath[1] ?? null} start={{ fromAira, sizes: sizesAddressRead(window.location.search) }} />
       </Suspense>
     )
   if (isOAuthConsentPath(window.location.pathname)) return <OAuthAuthorize />

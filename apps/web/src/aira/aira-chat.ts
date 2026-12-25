@@ -47,6 +47,8 @@ export type AiraEnd =
   | "malformed"
   | "undone"
 
+export type OtherFile = { readonly deck: string; readonly run: string; readonly rev: number; readonly closed?: true }
+
 export type AiraExchange = {
   readonly asked: string
   readonly target?: AiraTarget | undefined
@@ -58,6 +60,7 @@ export type AiraExchange = {
   readonly end: AiraEnd
   readonly pageClosed?: true
   readonly runs: readonly string[]
+  readonly others?: readonly OtherFile[]
   readonly undoRefused?: true
   readonly undoFailed?: true | "size" | "expired"
   readonly kept?: readonly string[]
