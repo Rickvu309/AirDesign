@@ -7,6 +7,7 @@ import {
   reloadStamp,
   visitorAddressHeader,
 } from "@airdesign/catalog"
+import { fontRoutes } from "@airdesign/fonts"
 
 type Env = {
   API_ORIGIN?: string
@@ -25,6 +26,8 @@ function sameText(given: string, expected: string): boolean {
 }
 
 type Visit = Request & { cf?: { country?: unknown } }
+
+const keptAtTheEdge = { cf: { cacheEverything: true, cacheTtlByStatus: { "201-599": -1 } } }
 
 const adminHost = "admin."
 
@@ -70,7 +73,11 @@ export default {
     }
     const country = request.cf?.country
     if (typeof country === "string") forwarded.headers.set(countryHeader, country)
-    const answer = await fetch(forwarded, { redirect: "manual", signal: request.signal })
+    const answer = await fetch(forwarded, {
+      redirect: "manual",
+      signal: request.signal,
+      ...(request.method === "GET" && url.pathname === fontRoutes.file.path ? keptAtTheEdge : {}),
+    })
     const stamped = new Response(answer.body, answer)
     stamped.headers.set(reloadHeader, String(reloadStamp))
     return stamped

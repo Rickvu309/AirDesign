@@ -103,7 +103,7 @@ export function startApi(
     "Georgia",
     ...styles.flatMap(({ theme }) => Object.values(theme.fonts)),
   ])
-  for (const font of usualFonts) void fonts.family(font).catch(() => undefined)
+  for (const font of usualFonts) void fonts.warm(font).catch(() => undefined)
   const track = createSignals({ ...signals, secret: aira.secret, commit })
   const watch = watchThread({
     cpu: () => {

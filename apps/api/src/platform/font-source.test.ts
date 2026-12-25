@@ -21,13 +21,100 @@ it("fetches each licensed family once, stores it and serves it after a restart",
   const [first, second] = await Promise.all([source.family("Montserrat"), source.family("montserrat")])
   expect(first).toEqual(second)
   expect(first).toMatchObject({ ok: true, family: "Montserrat", license: "OFL" })
+  expect(fetched).toHaveLength(1)
+  for (const file of ["Montserrat-Regular.ttf", "OFL.txt"]) await source.file("Montserrat", file)
   expect(fetched).toHaveLength(3)
   const restarted = new FontSource(store, network)
   expect(await restarted.family("Montserrat")).toEqual(first)
+  expect(await restarted.file("Montserrat", "Montserrat-Regular.ttf")).toHaveLength(5)
   expect(fetched).toHaveLength(3)
   expect(await restarted.family("Montserat")).toEqual({ ok: false, refusal: "unknown", family: "Montserat" })
   expect(await restarted.file("Montserrat", "../../private")).toBeUndefined()
   expect(fetched).toHaveLength(3)
+})
+
+const weights = [100, 200, 300, 400, 500, 600, 700, 800, 900]
+const eighteenFaces = new TextEncoder().encode(
+  `name: "Poppins"\nlicense: "OFL"\n${weights
+    .flatMap((weight) =>
+      ["normal", "italic"].map(
+        (style) =>
+          `fonts {\n style: "${style}"\n weight: ${String(weight)}\n filename: "Poppins-${String(weight)}-${style}.ttf"\n}`,
+      ),
+    )
+    .join("\n")}`,
+)
+
+function poppinsStore() {
+  const read: string[] = []
+  return {
+    read,
+    store: {
+      read: async (key: string) => {
+        read.push(key.split("/").at(-1)!)
+        return key.endsWith("METADATA.pb") ? eighteenFaces : new Uint8Array([0, 1, 0, 0])
+      },
+      write: async () => true,
+    },
+  }
+}
+
+const noNetwork = () => Promise.reject(new Error("no network"))
+
+it("names a family's faces after one read, and reads a face only when it is asked for", async () => {
+  const { read, store } = poppinsStore()
+  const source = new FontSource(store, noNetwork)
+  const answer = await source.family("Poppins")
+  expect(answer.ok && answer.faces).toHaveLength(18)
+  expect(read).toEqual(["METADATA.pb"])
+  await source.file("Poppins", "Poppins-400-normal.ttf")
+  expect(read).toEqual(["METADATA.pb", "Poppins-400-normal.ttf"])
+})
+
+it("keeps one place in a visitor's queue for each family, so five whole families at once are all served", async () => {
+  const families = catalogued.slice(0, 5)
+  const store = {
+    read: async (key: string) => {
+      await new Promise((done) => setTimeout(done, 1))
+      const family = families.find((each) => key.includes(`/${each.folder}/`))!
+      if (!key.endsWith("METADATA.pb")) return new Uint8Array([0, 1, 0, 0])
+      return Buffer.from(
+        Buffer.from(eighteenFaces)
+          .toString()
+          .replace('name: "Poppins"', `name: "${family.family}"`)
+          .replace('license: "OFL"', `license: "${family.license}"`),
+      )
+    },
+    write: async () => true,
+  }
+  const source = new FontSource(store, noNetwork)
+  const served = await Promise.all(
+    families.map(async ({ family }) => {
+      const answer = await source.family(family, "")
+      if (!answer.ok) throw new Error(family)
+      return Promise.all(answer.faces.map((face) => source.file(family, face.file, "")))
+    }),
+  )
+  expect(served.flat().filter((bytes) => bytes?.byteLength === 4)).toHaveLength(90)
+})
+
+it("holds every face of a family the server warms, so the first reader waits for none", async () => {
+  const { read, store } = poppinsStore()
+  const source = new FontSource(store, noNetwork)
+  await source.warm("Poppins")
+  expect(new Set(read).size).toBe(19)
+  await source.file("Poppins", "Poppins-900-italic.ttf")
+  expect(read).toHaveLength(19)
+})
+
+it("with the font library off, offers a stored family only when every face of it is stored", async () => {
+  const { store } = poppinsStore()
+  const part = {
+    ...store,
+    read: async (key: string) => (key.endsWith("Poppins-900-italic.ttf") ? undefined : store.read(key)),
+  }
+  expect(await new FontSource(store, null).family("Poppins")).toMatchObject({ ok: true })
+  expect(await new FontSource(part, null).family("Poppins")).toEqual({ ok: false, refusal: "off", family: "Poppins" })
 })
 
 it("serves a static named face under its own typeface with independent italic", async () => {
@@ -88,7 +175,7 @@ it("serves a variable family's named face pinned to its weight, or to the neares
   })
 })
 
-it("serves font files from memory once a family has been read", async () => {
+it("serves font files from memory once a family has been warmed", async () => {
   const stored = new LocalOriginalStore()
   let reads = 0
   const store = {
@@ -105,9 +192,8 @@ it("serves font files from memory once a family has been read", async () => {
       )
     return new Response(new Uint8Array([0, 1, 0, 0, 3]))
   }
-  await new FontSource(store, network).family("Montserrat")
   const source = new FontSource(store, network)
-  await source.family("Montserrat")
+  await source.warm("Montserrat")
   const before = reads
   const files = await Promise.all([1, 2, 3, 4].map(() => source.file("Montserrat", "Montserrat-Regular.ttf")))
   expect(files.map((file) => [...(file ?? [])])).toEqual(Array(4).fill([0, 1, 0, 0, 3]))
@@ -301,6 +387,23 @@ it("lets a second caller of a family pull its waiting load into their own turn",
   expect(await source.file(shared!.family, "Face-Regular.ttf", "person@example.com")).toBeDefined()
   expect(performance.now() - started).toBeLessThan(400)
   await Promise.all([...flood, anonymous])
+})
+
+it("reads a face in a person's own turn when an anonymous caller asked for it in the same moment", async () => {
+  const [shared, ...flooding] = catalogued
+  const slow = slowStore(5)
+  const read: string[] = []
+  const store = { ...slow, read: (key: string) => (read.push(key), slow.read(key)) }
+  const source = new FontSource(store, noNetwork)
+  await source.family(shared!.family)
+  const flood = flooding.slice(0, 24).map((family) => source.family(family.family, "").catch(() => undefined))
+  const before = read.length
+  await Promise.all([
+    source.file(shared!.family, "Face-Regular.ttf", ""),
+    source.file(shared!.family, "Face-Regular.ttf", "person@example.com"),
+  ])
+  expect(read.slice(before).findIndex((key) => key.endsWith("Face-Regular.ttf"))).toBeLessThan(8)
+  await Promise.all(flood)
 })
 
 it("keeps one visitor's flood in that visitor's lane, so another visitor is queued, not refused, and bundled fonts answer at once", async () => {

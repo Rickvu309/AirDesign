@@ -34,6 +34,7 @@ export const serverLane = "server"
 export class FontBusy extends Error {}
 
 type Ticket = { started: boolean; readonly run: () => void }
+type HeldFile = { bytes: Promise<Buffer>; size: number; readonly lanes: Set<string>; ticket?: Ticket }
 const localFaces: Readonly<Record<string, readonly FontFile[]>> = {
   "Liberation Sans Narrow": [
     { file: "LiberationSansNarrow-Regular.ttf", style: "normal", weight: "400" },
@@ -57,8 +58,9 @@ export class FontSource {
   private readonly store: FontStore | undefined
   private readonly network: typeof fetch | null
   private readonly budget: number
-  private readonly held = new Map<string, { bytes: Promise<Buffer>; size: number; ticket?: Ticket }>()
+  private readonly held = new Map<string, HeldFile>()
   private heldBytes = 0
+  private readonly turns = new Map<string, Promise<unknown>>()
   private loading = 0
   private readonly queued: FairQueue<Ticket>
 
@@ -104,22 +106,25 @@ export class FontSource {
     return added
   }
 
+  private join(held: HeldFile, lanes: Iterable<string>): void {
+    const added = [...lanes].filter((lane) => !held.lanes.has(lane))
+    for (const lane of added) held.lanes.add(lane)
+    this.joined(held.ticket, added)
+  }
+
   private asset(family: FontFamily, file: string, lanes: Iterable<string>): Promise<Buffer> {
     const key = `${family.folder}/${file}`
     const found = this.held.get(key)
     if (found !== undefined) {
       this.held.delete(key)
       this.held.set(key, found)
-      this.joined(found.ticket, lanes)
+      this.join(found, lanes)
       return found.bytes
     }
-    const entry: { bytes: Promise<Buffer>; size: number; ticket?: Ticket } = {
-      bytes: Promise.resolve(Buffer.alloc(0)),
-      size: 0,
-    }
+    const entry: HeldFile = { bytes: Promise.resolve(Buffer.alloc(0)), size: 0, lanes: new Set(lanes) }
     entry.bytes = this.carried(family, file).then((near) => {
       if (near !== undefined) return near
-      const gated = this.gated(lanes, () => this.load(family, file))
+      const gated = this.gated(entry.lanes, () => this.load(family, file))
       if (gated.ticket !== undefined) entry.ticket = gated.ticket
       return gated.bytes
     })
@@ -194,8 +199,8 @@ export class FontSource {
     if (family.folder === "local") return localFaces[family.family] ?? []
     const metadata = (await this.asset(family, "METADATA.pb", lanes)).toString("utf8")
     const faces = fontFaces(family, metadata)
-    await this.asset(family, family.notice, lanes)
-    for (const face of faces) await this.asset(family, face.file, lanes)
+    if (this.network === null)
+      for (const file of [family.notice, ...faces.map((face) => face.file)]) await this.asset(family, file, lanes)
     return faces
   }
 
@@ -204,7 +209,7 @@ export class FontSource {
     if (pending !== undefined) {
       if (!pending.lanes.has(lane)) {
         pending.lanes.add(lane)
-        for (const [key, held] of this.held) if (key.startsWith(`${family.folder}/`)) this.joined(held.ticket, [lane])
+        for (const [key, held] of this.held) if (key.startsWith(`${family.folder}/`)) this.join(held, [lane])
       }
       return pending.faces
     }
@@ -245,6 +250,11 @@ export class FontSource {
     } as const
   }
 
+  async warm(name: string): Promise<void> {
+    const answer = await this.family(name)
+    if (answer.ok) for (const face of answer.faces) await this.file(name, face.file)
+  }
+
   async file(name: string, file: string, lane: string = serverLane): Promise<Buffer | undefined> {
     const family = resolveFont(name)
     if (family === undefined) return undefined
@@ -254,6 +264,13 @@ export class FontSource {
     })
     if (faces === undefined) return undefined
     if (file !== family.notice && !faces.some((face) => face.file === file)) return undefined
-    return this.asset(family, file, [lane])
+    if (this.held.has(`${family.folder}/${file}`)) return this.asset(family, file, [lane])
+    const turn = `${lane}/${family.folder}`
+    const bytes = (this.turns.get(turn) ?? Promise.resolve()).then(() => this.asset(family, file, [lane]))
+    const over = Promise.allSettled([bytes]).then(() => {
+      if (this.turns.get(turn) === over) this.turns.delete(turn)
+    })
+    this.turns.set(turn, over)
+    return bytes
   }
 }

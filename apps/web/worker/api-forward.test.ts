@@ -212,6 +212,25 @@ describe("API forwarding", () => {
     expect(assets).toEqual([])
   })
 
+  it("lets the edge keep a found font file, and never an error or any other answer", async () => {
+    const asked = vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response("answer"))
+    const kept: string[] = []
+    try {
+      for (const path of browserApiPaths)
+        for (const method of ["GET", "POST"]) {
+          await worker.fetch(new Request(`https://example.com${path}?family=Inter`, { method }), env())
+          const options = asked.mock.lastCall?.[1]
+          if (options === undefined || !("cf" in options)) continue
+          kept.push(`${method} ${path}`)
+          expect(options.cf).toEqual({ cacheEverything: true, cacheTtlByStatus: { "201-599": -1 } })
+        }
+      expect(asked).toHaveBeenCalledTimes(browserApiPaths.length * 2)
+    } finally {
+      asked.mockRestore()
+    }
+    expect(kept).toEqual(["GET /fonts/file"])
+  })
+
   it("stamps every answer it forwards with the reload stamp of the build it serves, and leaves assets alone", async () => {
     const answer = await worker.fetch(
       new Request(`https://example.com${deckRoutes.star.path}`, { method: "POST" }),
