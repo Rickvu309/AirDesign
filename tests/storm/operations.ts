@@ -1,4 +1,4 @@
-export const mixes = ["blocks", "plain", "values"] as const
+export const mixes = ["blocks", "plain", "values", "together"] as const
 
 export type Mix = (typeof mixes)[number]
 

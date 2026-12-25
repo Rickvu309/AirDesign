@@ -12,7 +12,7 @@ export const fixedSeedsFile = "tooling/storm/pr-seeds.json"
 
 export const fixedSeeds = JSON.parse(fs.readFileSync(path.join(root, fixedSeedsFile), "utf8"))
 
-export const mixes = ["blocks", "plain", "values"]
+export const mixes = ["blocks", "plain", "values", "together"]
 
 export const defaultOut = path.join(os.homedir(), ".cache", "airdesign", "storm")
 

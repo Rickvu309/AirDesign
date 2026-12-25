@@ -51,17 +51,21 @@ export function measured(world, remote) {
   return {
     ...remote,
     async edit(body) {
-      const bytes = Buffer.byteLength(JSON.stringify(body))
+      const request = Buffer.byteLength(JSON.stringify(body))
       const started = performance.now()
       const landed = await remote.edit(body)
-      world.landings.push({
-        once: body.edit.once,
-        writes: body.edit.writes.length,
-        rows: new Set(body.edit.writes.map((write) => write.node)).size,
-        bytes,
-        ms: performance.now() - started,
-        ok: landed.ok,
-      })
+      const edits = [body.edit, ...(body.next ?? []).map((each) => each.edit)]
+      const ms = (performance.now() - started) / edits.length
+      for (const edit of edits)
+        world.landings.push({
+          once: edit.once,
+          writes: edit.writes.length,
+          rows: new Set(edit.writes.map((write) => write.node)).size,
+          bytes: Buffer.byteLength(JSON.stringify({ deck: body.deck, edit })),
+          request,
+          ms,
+          ok: landed.ok,
+        })
       return landed
     },
   }
