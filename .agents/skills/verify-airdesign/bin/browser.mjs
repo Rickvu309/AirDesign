@@ -60,7 +60,11 @@ export async function settle(page) {
   await page.locator("[data-fonts-pending]").first().waitFor({ state: "detached" })
   await page.evaluate(async () => {
     await document.fonts.ready
-    await Promise.all([...document.images].map((image) => image.decode().catch(() => undefined)))
+    const shown = [...document.images].filter((image) => {
+      const { top, bottom, width } = image.getBoundingClientRect()
+      return image.loading !== "lazy" || (width > 0 && bottom > 0 && top < innerHeight)
+    })
+    await Promise.all(shown.map((image) => image.decode().catch(() => undefined)))
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
   })
 }

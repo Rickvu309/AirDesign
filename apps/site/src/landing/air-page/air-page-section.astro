@@ -1,25 +1,50 @@
 ---
-import { Image } from "astro:assets";
-import { pageExamples } from "./air-page-examples";
+import DemoPauseButton from "../demo-playback/demo-pause-button.astro";
+import AdDemo from "./ad-demo.astro";
 ---
 
 <section id="air-page" class="scroll-mt-6 border-t border-border bg-background py-[72px] lg:pt-[120px] lg:pb-[119px]">
   <div class="page-column">
     <h2 class="section-title">Make a page with Air Page.</h2>
     <p class="section-lead">Show one message on one page, to post or print.</p>
-    <ul class="mt-10 grid grid-cols-2 items-end gap-x-6 gap-y-10 sm:flex lg:mt-[73px] lg:gap-x-8">
-      {pageExamples.map(({ size, picture, alt }) => (
-        <li class="min-w-0 basis-0" style={{ flexGrow: picture.width / picture.height }}>
-          <Image
-            src={picture}
-            alt={alt}
-            widths={[480, 960]}
-            sizes="(min-width: 640px) 30vw, 45vw"
-            class="picture h-auto w-full rounded-[var(--shape-control)] shadow-[0px_0px_0px_1px_var(--black-10),0px_30px_80px_var(--strong-15),0px_4px_12px_var(--navy-5)]"
-          />
-          <p class="pt-4 text-[length:var(--type-section)] font-medium">{size}</p>
-        </li>
-      ))}
-    </ul>
+    <div class="ad-demo relative mt-10 lg:mt-[73px]">
+      <div
+        class="fit-frame picture rounded-3xl"
+        style="--frame-width: 1248; --frame-height: 700"
+        role="img"
+        aria-label="Ads made in Air Page. In one, a juice bottle stands in for the letter I in the word SHINE. The same ad comes in other sizes, among ads for shoes, food and furniture."
+        data-fit-frame
+      >
+        <div class="fit-frame-content">
+          <AdDemo />
+        </div>
+      </div>
+      <DemoPauseButton class="absolute top-full right-0 mt-2" />
+      <p class="absolute top-full right-14 left-0 mt-4 text-sm text-muted-foreground">Made-up brands. Photos from Unsplash.</p>
+    </div>
   </div>
 </section>
+
+<style>
+  @media (max-width: 639px) {
+    .ad-demo {
+      max-width: 440px;
+      margin-inline: auto;
+    }
+
+    .fit-frame {
+      --view-width: 358;
+      --view-height: 590;
+    }
+  }
+</style>
+
+<script>
+  import { playAdDemoAnimation } from "./ad-demo-animation";
+
+  document
+    .querySelectorAll("[data-ad-demo]")
+    .forEach((demo) =>
+      playAdDemoAnimation(demo, demo.closest("section")?.querySelector<HTMLButtonElement>("[data-demo-pause]") ?? null),
+    );
+</script>

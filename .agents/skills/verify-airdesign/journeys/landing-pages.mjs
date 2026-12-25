@@ -30,24 +30,40 @@ async function seesBothProducts(page) {
   await expect(line).toBeInViewport({ ratio: 1 })
 }
 
-async function seesPageExamples(page) {
+async function seesAds(page) {
   const section = page.locator("#air-page")
   await expect(section.getByRole("heading", { level: 2 })).toContainText("Air Page")
-  await expect(section.getByRole("listitem").filter({ has: page.getByRole("img") })).toHaveCount(4)
-  for (const picture of await section.getByRole("img").all()) {
-    await picture.scrollIntoViewIfNeeded()
-    await expect.poll(() => picture.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0)
-  }
-  await scrollTo(page, "#air-page")
+  await expect(section.getByRole("img", { name: "Ads made in Air Page" })).toBeVisible()
+  await expect
+    .poll(() =>
+      section
+        .locator("img")
+        .evaluateAll((images) =>
+          images.filter((image) => image.getClientRects().length > 0).every((image) => image.naturalWidth > 0),
+        ),
+    )
+    .toBe(true)
+}
+
+async function pausesAds(kit) {
+  await kit.page.emulateMedia({ reducedMotion: "no-preference" })
+  await openAt(kit, desktop)
+  await scrollTo(kit.page, "#air-page")
+  const pause = kit.page.locator("#air-page").getByRole("button", { name: "Pause demo" })
+  await pause.click()
+  await expect(pause).toHaveAttribute("aria-pressed", "true")
+  await pause.click()
+  await expect(pause).toHaveAttribute("aria-pressed", "false")
 }
 
 export default async function drive(kit) {
   const { page, siteOrigin, capture, note } = kit
+  await pausesAds(kit)
   await openAt(kit, desktop)
   await seesBothProducts(page)
   await capture("landing-hero")
   await scrollTo(page, "#air-page")
-  await seesPageExamples(page)
+  await seesAds(page)
   await expect(page.locator("[data-nav-tabs] [aria-current]")).toHaveAttribute("href", "#product")
   await capture("landing-air-page")
   await openAt(kit, landscape)
@@ -61,7 +77,7 @@ export default async function drive(kit) {
   await expect(page.locator("#product")).toContainText("Air Deck")
   await capture("landing-product-phone")
   await scrollTo(page, "#air-page")
-  await seesPageExamples(page)
+  await seesAds(page)
   await capture("landing-air-page-phone")
   await scrollTo(page, "#agents")
   await capture("landing-agents-phone")
