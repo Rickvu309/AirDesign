@@ -17,29 +17,10 @@ import {
   slidesOf,
 } from "../index.js"
 import { foldToJson, orderKeyBetween } from "../model/index.js"
+import { filmMaterial as made, filmMediaId as media, filmShot as casting, shotWrites } from "../testing/film-fixture.js"
 import { invert } from "../testing/index.js"
-import { box, hex, ids, once, person, place, sampleDeck } from "../testing/sample-deck.js"
+import { box, ids, once, person, place, sampleDeck } from "../testing/sample-deck.js"
 
-const media = (digit: string) => digit.repeat(64)
-const camera = { az: 0, el: 10, far: 4, mm: 50, x: 0, y: 0, roll: 0 }
-const actor = (cast: string) => ({
-  cast,
-  form: "solid",
-  clone: { n: 1, how: "one", gap: 1, word: "", dress: 0 },
-  move: { how: "spin", amount: 1, every: 4 },
-  ...{ size: 1, turn: 0, tilt: 0, x: 0, y: 0, at: 0 },
-})
-const casting = (...casts: string[]) => ({
-  beats: 4,
-  actors: casts.map(actor),
-  camera: { from: camera, to: camera, ease: "push" },
-  ground: hex(7),
-  floor: true,
-  word: { text: "KITE", place: "behind", size: 0.9, ink: hex(9) },
-  light: { az: -38, el: 48, hard: 0.7 },
-  sound: "hit",
-})
-const made = (digit: string) => ({ name: "Kite", from: { media: media(digit) }, thick: 0.3, colors: [hex(1)] })
 const showing = (shot: NodeId) => ({ ...made("0"), from: { shot, beat: 1 } })
 const material = (id: string, value: unknown): Write => ({
   node: ids.deck,
@@ -50,14 +31,7 @@ const material = (id: string, value: unknown): Write => ({
 const shots = ["one", "two", "shown"]
 const slide = (name: string) => nodeId(`s:${String(shots.indexOf(name))}`)
 const block = (name: string) => nodeId(`f:${String(shots.indexOf(name))}`)
-const shotSlide = (name: string, shot: unknown): Write[] => [
-  { node: slide(name), prop: "type", value: "slide" },
-  { node: slide(name), prop: "parent", value: place(ids.row) },
-  { node: block(name), prop: "type", value: "frame" },
-  { node: block(name), prop: "parent", value: place(slide(name)) },
-  { node: block(name), prop: "box", value: box(0) },
-  { node: block(name), prop: "origin", value: { block: "film/shot", props: shot } },
-]
+const shotSlide = (name: string, shot: unknown): Write[] => shotWrites(ids.row, slide(name), block(name), shot)
 
 const edited = (view: Doom, writes: readonly Write[]) => ({
   once: once(),

@@ -71,8 +71,7 @@ it("names this code's format in one header, and reads a caller's number or none"
 
 it("names a film only to a caller whose code reads one, and a deck or a page to any", () => {
   expect(readableProducts(String(deckFormat))).toEqual(["deck", "page", "motion"])
-  expect(readableProducts("10")).toEqual(["deck", "page", "motion"])
-  for (const older of ["9", "8", "0", undefined, "one"]) expect(readableProducts(older)).toEqual(["deck", "page"])
+  for (const older of ["10", "9", "8", "0", undefined, "one"]) expect(readableProducts(older)).toEqual(["deck", "page"])
 })
 
 it("calls a caller older when it sent no number or a lower one", () => {

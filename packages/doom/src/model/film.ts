@@ -146,10 +146,11 @@ const held = <T>(film: Film | undefined, kind: "material" | "track"): readonly (
   )
 
 export const materialsOf = (film: Film | undefined) => held<Material>(film, "material")
+export const tracksOf = (film: Film | undefined) => held<Track>(film, "track")
 
 export const fitsFilm = (film: Film): boolean =>
   materialsOf(film).length <= filmLimits.materials &&
-  held<Track>(film, "track").length <= filmLimits.tracks &&
+  tracksOf(film).length <= filmLimits.tracks &&
   JSON.stringify(film).length <= filmLimits.bytes
 
 export function mediaInFilm(film: Film | undefined): readonly string[] {
@@ -162,6 +163,6 @@ export function mediaInFilm(film: Film | undefined): readonly string[] {
     face,
     peel,
   ])
-  const sounds = held<Track>(film, "track").map(([, { media }]) => media)
+  const sounds = tracksOf(film).map(([, { media }]) => media)
   return [...pictures, ...sounds].filter((media) => media !== undefined)
 }

@@ -1,7 +1,7 @@
-import { applyEdit } from "../history/index.js"
+import { applyEdit, sharedFilm, shotOf } from "../history/index.js"
 import { deckNode, descendantsOf, parentOf, propOf, slidesOf } from "../model/index.js"
 import { type Author, type Doom, type Node, type Write, emptyDoom } from "../model/index.js"
-import { type DeckValues, valueCells } from "../model/index.js"
+import { type DeckValues, type Film, filmWriteKey, valueCells } from "../model/index.js"
 import { type NodeId, readNodeId, rev } from "../model/index.js"
 import type { ProblemRules } from "../findings/index.js"
 import { limits } from "../model/index.js"
@@ -11,9 +11,10 @@ import type { Geometry } from "../model/index.js"
 import type { Layout, PlotPlace } from "../model/index.js"
 import { type Axes, axisPlace, dataPath, rescaleOf } from "./redact-chart.js"
 import { freshIds } from "./fresh-ids.js"
+import { reworded } from "./redact-shot.js"
 import { type Laid, grownTexts, laidOut } from "./redact-growth.js"
 import type { Bound, NodeType, PropName } from "../model/index.js"
-import type { Theme } from "../model/index.js"
+import type { Props, Theme } from "../model/index.js"
 import { isRefusal } from "../model/index.js"
 import { type Secrets, fitsName, fitsPart, leaks, secretsSteps } from "./redact-secrets.js"
 import {
@@ -224,7 +225,10 @@ type Plan = {
   readonly axes: (frame: NodeId) => Axes
   readonly kit: ReadonlySet<NodeId>
   readonly path: (node: NodeId, d: string) => string
+  readonly film: ReturnType<typeof sharedFilm>
 }
+
+type Origin = Props["origin"]
 
 type Field = {
   readonly plan: Plan
@@ -315,6 +319,17 @@ function plottedFrame(doom: Doom, node: Node): boolean {
   return parent != null && propOf(doom.nodes.get(parent.id), "layout")?.mode === "plot"
 }
 
+const originRule = (origin: Origin, { plan, node }: Field): Origin | undefined => {
+  const shot = shotOf(node)
+  if (shot === undefined) return undefined
+  let index = 0
+  const props = reworded(plan.film.shot(shot), (chars) => {
+    index += 1
+    return needsPlaceholder(chars) ? plan.fallback(node.id, index, chars) : chars
+  })
+  return { ...origin, props: props as unknown as Origin["props"] }
+}
+
 export const redactionRules = {
   type: "structure",
   parent: "structure",
@@ -348,12 +363,12 @@ export const redactionRules = {
   product: "keep",
   nameFollows: "keep",
   language: "keep",
-  origin: "drop",
+  origin: originRule,
   bound: boundRule,
   hand: "drop",
   definitions: "drop",
   values: "keep",
-  film: "drop",
+  film: (_film: Film, { plan }: Field) => plan.film.film,
 } as const satisfies { readonly [K in PropName]: FieldRule }
 
 function redactedValue(field: Field, prop: string, value: unknown): unknown {
@@ -390,6 +405,7 @@ function planOf(
     accepted,
     untitled: options.vocabulary.untitled,
     kit: kitNodes(source),
+    film: sharedFilm(source, { files: options.keepImages }),
     draw: options.draw,
     variables: options.variables,
     fonts: options.fonts,
@@ -436,6 +452,9 @@ function* writesOf(plan: Plan, stages: ReadonlyMap<NodeId, number>): Generator<v
       if (value === undefined && !(prop === "name" && node.type === "deck")) continue
       const redacted = redactedValue(field, prop, value)
       if (redacted !== undefined && prop === "values") writes.push(...valueCells(node.id, redacted as DeckValues))
+      else if (redacted !== undefined && prop === "film")
+        for (const [entry, held] of Object.entries(redacted as Film))
+          writes.push({ node: node.id, prop: filmWriteKey(entry), value: held })
       else if (redacted !== undefined) writes.push({ node: node.id, prop: prop as Write["prop"], value: redacted })
     }
     if (propOf(node, "text") !== undefined) yield

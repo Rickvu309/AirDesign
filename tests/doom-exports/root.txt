@@ -78,6 +78,7 @@ Placeholder
 PlaceholderVocabulary
 Placeholders
 PlacementRules
+Playing
 Point
 Pressed
 ProblemRules
@@ -104,6 +105,7 @@ RunEdit
 RunTurn
 Scaling
 Secrets
+SharedFilm
 Sides
 Site
 SlideContent
@@ -291,6 +293,8 @@ pictureProblems
 placeArrowheads
 placeBox
 placesOf
+playedTake
+playing
 presetHolds
 presetOutline
 products
@@ -345,6 +349,8 @@ sha256
 shapeGeometry
 shapeNames
 shapeProblems
+sharedFilm
+shotOf
 shownRaster
 shownShots
 siblingOrder

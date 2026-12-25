@@ -21,6 +21,8 @@ corpus
 defaults
 elementsOnDeck
 embeddedPngArt
+filmMaterial
+filmShot
 foldToJson
 freeLineEnds
 ids
@@ -38,6 +40,7 @@ placement
 privacyCorpus
 seededDraw
 sharedFoldJson
+shotWrites
 slideOf
 starts
 testTheme

@@ -25,11 +25,13 @@ select ${listedColumns} from deck.template t, (select $1::text as email) viewer
 where ${scopes[scope]}
   and ($2::text is null or (${at}, t.id) < (select at, id from cursor))
   and ($4::text is null or t.product = $4)
+  and t.product = any($5::text[])
 order by ${order}
 limit $3`
 
 export const productsSql = (scope: TemplateScope) => `
-select distinct t.product from deck.template t, (select $1::text as email) viewer where ${scopes[scope]}`
+select distinct t.product from deck.template t, (select $1::text as email) viewer
+where ${scopes[scope]} and t.product = any($2::text[])`
 
 const findScopes: Readonly<Record<AgentTemplateScope, string>> = {
   ...scopes,
@@ -49,6 +51,6 @@ export const likePattern = (words: string) => `%${words.replace(/[\\%_]/g, (spec
 
 export const creatorSql = `
 select ${listedColumns} from deck.template t
-where t.owner = $1 and ${scopes.community}
+where t.owner = $1 and ${scopes.community} and t.product = any($2::text[])
 order by ${order}
 limit 200`

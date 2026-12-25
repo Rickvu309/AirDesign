@@ -4,6 +4,7 @@ import * as doom from "@airdesign/doom"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import type { PeopleOf } from "./deck-share.js"
+import type { Sent } from "./media.js"
 import { paintedMedia, type ShownHead, shownFold } from "./present-link.js"
 
 type Role = "can-view" | "can-edit"
@@ -32,6 +33,6 @@ export async function guestMedia(
   parsed: { readonly deck: DeckId; readonly sha256: StoredPicture },
   store: OriginalStore | undefined,
   stores: number,
-): Promise<Uint8Array | undefined | "busy"> {
+): Promise<Sent> {
   return paintedMedia(db, await guestDeck(db, parsed.deck), parsed.sha256, store, stores)
 }

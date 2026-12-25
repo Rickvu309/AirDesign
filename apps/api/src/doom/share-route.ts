@@ -93,7 +93,9 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
         room: (bytes) => roomForDeck(db(visit), email, accountLimitsOf(visit.options), bytes),
       }),
     ),
-    route(templateRoutes.list, (visit, parsed, email) => listTemplates(db(visit), parsed, email)),
+    route(templateRoutes.list, (visit, parsed, email) =>
+      listTemplates(db(visit), parsed, email, readableProducts(visit.req.headers[formatHeader])),
+    ),
     route(templateRoutes.visibility, (visit, parsed, email) =>
       setTemplateVisibility(db(visit), parsed, email, visit.options.originals, accountLimitsOf(visit.options).stored),
     ),
