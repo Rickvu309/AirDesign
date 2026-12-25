@@ -1,0 +1,17 @@
+{
+  "check": "checks-doom.md#stored-copy",
+  "covers": [
+    {
+      "file": "packages/live/src/fold-rows.ts",
+      "names": ["writeFoldRows", "addsUp", "rowsAfter"],
+      "digest": "8892e54107f7",
+      "blob": "a5d29024bbb539fc3f33df4119ae09f36af5bef4"
+    },
+    {
+      "file": "packages/live/src/doom-storage.ts",
+      "names": ["deviceStorage"],
+      "digest": "883eb3525b0b",
+      "blob": "e687b6106938bc9a09e9a64d9c60d297b5400f7d"
+    }
+  ]
+}

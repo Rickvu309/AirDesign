@@ -72,6 +72,10 @@ A guarded edit lands only right after the fold revision it read, and a retried `
 
 An edit the tab keeps is sent again by the follow loop after a refused or lost read and a lost send, with nothing more from the person and no other tab's edit. Leaves out a refusal that halts sending, a cursor refusal's resync and a fold the tab cannot apply.
 
+## stored-copy
+
+Two tabs of one browser keep one copy of a deck on the device, each catching up by any number of edits and saving in any order, and either may freeze, close or reload before its save commits. The copy is always one revision, never moves back to an older one, and the person's edit is always either unsent on the device or in the copy, so an offline reload shows it. A tab that is behind leaves the copy; a tab that is ahead writes only the rows changed since the copy's revision. Leaves out a copy whose rows do not add up, a tab that opens the deck from the server, layers saved in another key order and an older app version (`packages/live/src/fold-rows-tabs.test.ts`), and the save's order against the page going away (`packages/live/src/device-pagehide.test.ts`).
+
 ## newer-reload
 
 A tab on older code stops at the first answer newer code stamped, before it reads the deck or an edit in it, and reloads only when no gesture, text edit, agent run or present mode is open and the device holds every unsent edit. It reloads once from a given code: a reload that brings back the same code says so once and stays. No edit is lost, a tab on current code never stops, and every edit lands once the new web bundle ships. Leaves out two tabs, lost answers (follow-retry) and a device that refuses a write.
