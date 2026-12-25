@@ -4,7 +4,10 @@ import { accent, landNodes, openEditor, spot } from "./editor-deck"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
-test("a tab in the background answers an agent's screenshot without waiting to be seen", async ({
+test.beforeEach(({ stack }) => stack.serverPaints(false))
+test.afterEach(({ stack }) => stack.serverPaints(true))
+
+test("a tab in the background answers a screenshot the server cannot paint without waiting to be seen", async ({
   page,
   context,
   stack,
