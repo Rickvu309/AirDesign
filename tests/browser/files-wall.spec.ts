@@ -4,6 +4,8 @@ import { productCopy, starOf } from "../../apps/web/src/copy/product-copy"
 import { test, forward, signInBrowser } from "./api-stack"
 import { landProps } from "./editor-deck"
 
+const plenty = 300
+
 const names = [
   "Harbor coffee, spring launch",
   "q3_pricing_strategy_FINAL_final_v7_really_final_with_comments",
@@ -34,7 +36,7 @@ async function openFiles(page: Page, stack: Stack) {
   await expect(page.locator("article[data-deck]")).toHaveCount(names.length)
   const file = (name: string) =>
     page.locator("article[data-deck]").filter({ has: page.getByRole("heading", { name, exact: true }) })
-  return { files, file, editPath: doomRoutes.edit.path }
+  return { files, file, cookie, editPath: doomRoutes.edit.path }
 }
 
 const collisions = (page: Page) =>
@@ -188,4 +190,53 @@ test("each file on All files keeps its link, its star and its actions within rea
   await page.keyboard.press("Enter")
   await expect(page.locator("[data-file-drop='starred']").getByRole("link", { name: "Night trains" })).toBeVisible()
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(homeCopy.allFiles)
+})
+
+async function openPlenty(page: Page, stack: Stack) {
+  const { cookie } = await openFiles(page, stack)
+  const { deckRoutes } = await import("../../packages/catalog/src/index.ts")
+  const { json } = await stack.post(deckRoutes.list.path, {}, cookie)
+  const listed = json["decks"] as { deck: string }[]
+  const copies = Array.from({ length: plenty - listed.length }, (_, index) => ({
+    ...listed[0],
+    deck: `copy-${String(index)}`,
+    name: `Tram ${String(index)}`,
+    edited: new Date(Date.UTC(2026, 0, 1) - index * 60_000).toISOString(),
+  }))
+  await page.route(`**${deckRoutes.list.path}`, (route) =>
+    route.fulfill({ json: { ...json, decks: [...listed, ...copies] } }),
+  )
+  const device = await page.context().newCDPSession(page)
+  await device.send("Performance.enable", { timeDomain: "threadTicks" })
+  const layouts = async () =>
+    (await device.send("Performance.getMetrics")).metrics.find(({ name }) => name === "LayoutCount")?.value ?? 0
+  await page.reload()
+  await expect(page.locator("article[data-deck]")).toHaveCount(plenty)
+  return { layouts, last: page.locator("article[data-deck]").last() }
+}
+
+test("hundreds of files open without a layout for each file, and every title is on the page at once", async ({
+  page,
+  stack,
+}) => {
+  const { layouts } = await openPlenty(page, stack)
+  await expect(page.locator("[data-deck-thumbnail]").first()).toBeVisible()
+  expect(await layouts()).toBeLessThan(plenty / 2)
+  await expect(page.locator("[data-files-wall]").getByRole("heading")).toHaveCount(plenty)
+  await expect(page.locator("[data-files-wall]").getByRole("link")).toHaveCount(plenty)
+  expect(await page.locator("[data-wall-actions]").count()).toBeLessThan(plenty / 2)
+})
+
+test("a file far down All files has its star and its actions as soon as a person gets to it", async ({
+  page,
+  stack,
+}) => {
+  const { last } = await openPlenty(page, stack)
+  await expect(last.locator("[data-wall-actions]")).toHaveCount(0)
+  await last.getByRole("link").focus()
+  await page.keyboard.press("Tab")
+  await expect(last.getByRole("button").first()).toBeFocused()
+  await page.keyboard.press("Tab")
+  await expect(last.getByRole("button").last()).toBeFocused()
+  await expect(last).toBeInViewport()
 })

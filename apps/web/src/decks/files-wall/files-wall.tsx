@@ -4,7 +4,8 @@ import { productCopy } from "@/copy/product-copy"
 import { cn } from "@/lib/class-names"
 import { startCarrying } from "./carry"
 import "./files-wall.css"
-import { labelSize, rowsOf } from "./rows"
+import { useReached } from "./reached"
+import { belowRow, labelSize, rowsOf } from "./rows"
 import type { Runner } from "./runner"
 import { still } from "./spring-loop"
 import { TitleField, type TitleReading } from "./title-field"
@@ -69,6 +70,13 @@ export function FilesWall({
     [files, width, room.height, narrow, searching],
   )
   const boxes = rows.flatMap(({ items, height }) => items.map((file) => ({ file, height, width: height * file.ratio })))
+  const first = new Set<string>()
+  let top = 0
+  for (const { items, height } of rows) {
+    if (top >= room.height) break
+    for (const { deck } of items) first.add(deck)
+    top += height + belowRow
+  }
   const shown = boxes.map(({ file }) => file.deck).join(" ")
   const [last, setLast] = useState({ shown, boxes })
   if (last.shown !== shown) {
@@ -186,6 +194,7 @@ export function FilesWall({
             width={wide}
             height={height}
             gone={gone}
+            first={first.has(file.deck)}
             editing={!gone && renaming === file.deck}
             onEdit={onRename === undefined ? undefined : () => onRenaming?.(file.deck)}
             readName={(text) => readName(file.deck, text)}
@@ -219,6 +228,7 @@ function WallTile({
   width,
   height,
   gone,
+  first,
   editing,
   onEdit,
   onTyped,
@@ -229,6 +239,7 @@ function WallTile({
   readonly width: number
   readonly height: number
   readonly gone: boolean
+  readonly first: boolean
   readonly editing: boolean
   readonly onEdit: (() => void) | undefined
   readonly onTyped: (field: HTMLInputElement) => void
@@ -239,10 +250,15 @@ function WallTile({
   const marked = useId()
   const edited = useId()
   const open = useRef<HTMLAnchorElement>(null)
+  const article = useRef<HTMLElement>(null)
+  const [reached, reach] = useReached(article)
+  const filled = first || reached
   const size = labelSize(width)
   const [from, to] = file.found ?? [0, 0]
   return (
     <article
+      ref={article}
+      onFocus={reach}
       data-deck={file.deck}
       data-renaming={editing ? "" : undefined}
       inert={gone}
@@ -250,7 +266,7 @@ function WallTile({
     >
       <div data-wall-art style={{ width, height }}>
         <div data-wall-paper className="size-full overflow-hidden bg-line">
-          {file.preview({ width, height })}
+          {filled ? file.preview({ width, height }) : null}
         </div>
         <a
           ref={open}
@@ -266,11 +282,11 @@ function WallTile({
             onEdit()
           }}
         >
-          {file.under?.map((sheet) => (
-            <WallSheetView key={sheet.deck} sheet={sheet} width={width} height={height} />
-          ))}
+          {filled
+            ? file.under?.map((sheet) => <WallSheetView key={sheet.deck} sheet={sheet} width={width} height={height} />)
+            : null}
         </a>
-        {file.actions === undefined ? null : <div data-wall-actions>{file.actions}</div>}
+        {file.actions === undefined || !filled ? null : <div data-wall-actions>{file.actions}</div>}
       </div>
       <div data-wall-label data-size={size} style={{ width }}>
         {editing ? (
