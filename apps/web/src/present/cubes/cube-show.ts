@@ -1,3 +1,4 @@
+import { type Shot, type Way, eased, filmed, held, joined, shotAt } from "@/present/cubes/cube-camera"
 import { faded } from "@/present/cubes/cube-fade"
 import type { CubeFrame } from "@/present/cubes/cube-frame"
 import {
@@ -16,7 +17,7 @@ import type { Placed, Vec } from "@/present/cubes/cube-space"
 
 export type Arrival = { readonly scene: Scene | undefined; readonly frame: CubeFrame; readonly layer: HTMLElement }
 type Size = { readonly w: number; readonly h: number }
-type Act = "build" | "fly" | "drop" | "burst" | "still"
+type Act = "build" | "fly" | "drop" | "burst" | "swung" | "still"
 type On = Arrival & { swarm: Swarm }
 type Swing = { turn: number; tilt: number; speed: number; held: boolean; wait: number; snaps: boolean }
 
@@ -34,6 +35,9 @@ export class CubeShow {
   #act: Act = "still"
   #waiting: { readonly layer: HTMLElement; readonly go: () => void } | null = null
   #swing = atRest()
+  #way: Way = 1
+  #left: Shot = held
+  #cut = false
   readonly #hidden = new Map<HTMLElement, () => void>()
   readonly #quiet = new Map<HTMLElement, () => void>()
   #frame = 0
@@ -47,7 +51,7 @@ export class CubeShow {
     host.append(painter.canvas)
   }
 
-  arrive(next: Arrival | null, quiet: boolean) {
+  arrive(next: Arrival | null, quiet: boolean, way: Way = 1) {
     const still = quiet || this.#painter.lost()
     for (const each of [this.#hidden, this.#quiet])
       for (const layer of each.keys()) if (!layer.isConnected) each.delete(layer)
@@ -66,8 +70,12 @@ export class CubeShow {
     }
     const go = () => {
       const from = old === null ? null : { ...old.swarm, scene: { ...old.swarm.scene, placed: this.#placed(old) } }
+      const cut = this.#act !== "still"
       if (old !== null) this.#hide(old)
       this.#swing = atRest()
+      this.#left = held
+      this.#way = way
+      this.#cut = cut
       if (next === null || scene === undefined) {
         this.#act = "drop"
         this.#on = { ...old!, swarm: dropping(from!) }
@@ -89,6 +97,7 @@ export class CubeShow {
   burst(from: Vec) {
     if (this.#on === null) return
     this.#hide(this.#on)
+    this.#left = this.#shot(this.#on.swarm)
     this.#act = "burst"
     burst(this.#on.swarm, from)
     this.#run()
@@ -103,6 +112,7 @@ export class CubeShow {
   }
 
   swing(dx: number, dy: number, seconds: number) {
+    if (this.#act === "still") this.#act = "swung"
     const swing = this.#swing
     const turned = -dx * swinging.perPixel
     swing.turn += turned
@@ -148,7 +158,11 @@ export class CubeShow {
   #placed({ swarm }: On): Placed {
     const { view, x, y } = swarm.scene.placed
     const { turn, tilt } = this.#swing
-    return { view: { ...view, turn: view.turn + turn, tilt: view.tilt + tilt }, x, y }
+    return filmed({ view: { ...view, turn: view.turn + turn, tilt: view.tilt + tilt }, x, y }, this.#shot(swarm))
+  }
+
+  #shot({ clock, lasts }: Swarm): Shot {
+    return joined(shotAt(this.#act, lasts === 0 ? 1 : Math.min(1, clock / lasts), this.#way, this.#cut), this.#left)
   }
 
   #hide({ layer, frame }: Arrival) {
@@ -170,6 +184,7 @@ export class CubeShow {
 
   #settle() {
     this.#act = "still"
+    this.#left = held
     this.#host.dataset.cubesLive = this.#act
     this.#waiting = null
     this.#last = null
@@ -220,6 +235,7 @@ export class CubeShow {
       return
     }
     const moving = advance(on.swarm, seconds)
+    this.#left = eased(this.#left, seconds)
     const swinging = this.#swung(seconds)
     if (!moving && !swinging && this.#waiting === null) {
       if (this.#act === "drop") this.#on = null
