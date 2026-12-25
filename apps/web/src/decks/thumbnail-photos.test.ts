@@ -128,7 +128,7 @@ it("shows the original in place of a copy the server does not have, and asks aga
   vi.stubGlobal("Image", Probe)
   vi.stubGlobal("navigator", line)
   vi.stubGlobal("window", page)
-  const [one, two] = [slidePhoto, cropped].map((asset) => mediaViewPath("ad", asset, "small")) as [string, string]
+  const [one, two] = [slidePhoto, cropped].map((asset) => photoViewPath("ad", asset, "small")) as [string, string]
   const markup = [one, two].map((url) => `<i style="background:url(${url.replaceAll("&", "&amp;")})"></i>`).join("")
   const photos = new Map([one, two].map((url) => [url, url.replace("&size=small", "")]))
   let shown: Thumbnail = { markup, size: { width: 1, height: 1 }, photos }

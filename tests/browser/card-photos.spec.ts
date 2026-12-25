@@ -7,7 +7,7 @@ import { landOffScreen, spot } from "./editor-deck"
 type Stack = Parameters<typeof forward>[1]
 
 async function photoFile(page: Page, stack: Stack) {
-  const { deckRoutes, doomRoutes, mediaViewPath } = await import("../../packages/catalog/src/index.ts")
+  const { deckRoutes, doomRoutes, mediaViewPath, photoViewPath } = await import("../../packages/catalog/src/index.ts")
   const cookie = await stack.signIn()
   await signInBrowser(page.context(), cookie)
   await forward(page, stack)
@@ -23,7 +23,7 @@ async function photoFile(page: Page, stack: Stack) {
     { id: "p:1", type: "shape", parent: "s:3", props: { box: spot(160, 400, 500, 500), fills } },
   ])
   return {
-    small: mediaViewPath(deck, sha256, "small"),
+    small: photoViewPath(deck, sha256, "small"),
     original: mediaViewPath(deck, sha256),
     shown: () =>
       page
