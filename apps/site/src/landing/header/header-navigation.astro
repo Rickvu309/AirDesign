@@ -2,14 +2,15 @@
 import AirdesignMark from "../../site/airdesign-mark.astro";
 
 const tabs = [
-  { id: "product", label: "Product" },
+  { id: "air-deck", label: "Air Deck" },
+  { id: "air-page", label: "Air Page" },
   { id: "agents", label: "Agents" },
   { id: "pricing", label: "Pricing" },
 ];
 ---
 
 <header class="edge-inline pointer-events-none fixed inset-x-0 top-[max(1.25rem,env(safe-area-inset-top,0px))] z-50 flex justify-center">
-  <nav class="pointer-events-auto flex h-14 items-center gap-3 rounded-full bg-[var(--white-80)] pr-2 pl-5 sm:gap-6 shadow-[0px_0px_0px_1px_var(--navy-8),0px_10px_30px_var(--navy-10),0px_2px_6px_var(--navy-5),inset_0px_1px_0px_var(--background)] backdrop-blur-sm" aria-label="Main">
+  <nav class="pointer-events-auto flex h-14 items-center gap-3 rounded-full bg-background pr-2 pl-5 sm:gap-6 shadow-[0px_0px_0px_1px_var(--navy-8),0px_10px_30px_var(--navy-10),0px_2px_6px_var(--navy-5)]" aria-label="Main">
     <a href="/" class="touch-target pressable gap-2.5">
       <AirdesignMark size={22} />
       <span class="text-[length:var(--type-section)] font-semibold tracking-[-0.3px] max-[359px]:sr-only">AirDesign</span>

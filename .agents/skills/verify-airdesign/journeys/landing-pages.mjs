@@ -24,15 +24,9 @@ async function openAt(kit, size) {
   await expect(kit.page.getByRole("heading", { level: 1 })).toHaveText("Clarity is the edge.")
 }
 
-async function seesBothProducts(page) {
-  const line = page.getByText("Make a deck with Air Deck or a page with Air Page.")
-  await expect(line).toContainText("AirDesign is one studio where you and your agent design.")
-  await expect(line).toBeInViewport({ ratio: 1 })
-}
-
 async function seesAds(page) {
   const section = page.locator("#air-page")
-  await expect(section.getByRole("heading", { level: 2 })).toContainText("Air Page")
+  await expect(section.getByRole("heading", { level: 2 })).toHaveText("Stop the scroll with Air Page.")
   await expect(section.getByRole("img", { name: "Ads made in Air Page" })).toBeVisible()
   await expect
     .poll(() =>
@@ -45,11 +39,11 @@ async function seesAds(page) {
     .toBe(true)
 }
 
-async function pausesAds(kit) {
+async function pausesAgents(kit) {
   await kit.page.emulateMedia({ reducedMotion: "no-preference" })
   await openAt(kit, desktop)
-  await scrollTo(kit.page, "#air-page")
-  const pause = kit.page.locator("#air-page").getByRole("button", { name: "Pause ad demo" })
+  await scrollTo(kit.page, "#agents")
+  const pause = kit.page.locator("#agents").getByRole("button", { name: "Pause the agents" })
   await pause.click()
   await expect(pause).toHaveAttribute("aria-pressed", "true")
   await pause.click()
@@ -58,24 +52,22 @@ async function pausesAds(kit) {
 
 export default async function drive(kit) {
   const { page, siteOrigin, capture, note } = kit
-  await pausesAds(kit)
+  await pausesAgents(kit)
   await openAt(kit, desktop)
-  await seesBothProducts(page)
   await capture("landing-hero")
   await scrollTo(page, "#air-page")
   await seesAds(page)
-  await expect(page.locator("[data-nav-tabs] [aria-current]")).toHaveAttribute("href", "#product")
+  await expect(page.locator("[data-nav-tabs] [aria-current]")).toHaveAttribute("href", "#air-page")
   await capture("landing-air-page")
   await openAt(kit, landscape)
   await capture("landing-hero-landscape")
   await openAt(kit, narrow)
   await capture("landing-hero-narrow")
   await openAt(kit, phone)
-  await seesBothProducts(page)
   await capture("landing-hero-phone")
-  await scrollTo(page, "#product")
-  await expect(page.locator("#product")).toContainText("Air Deck")
-  await capture("landing-product-phone")
+  await scrollTo(page, "#air-deck")
+  await expect(page.locator("#air-deck")).toContainText("Air Deck")
+  await capture("landing-air-deck-phone")
   await scrollTo(page, "#air-page")
   await seesAds(page)
   await capture("landing-air-page-phone")

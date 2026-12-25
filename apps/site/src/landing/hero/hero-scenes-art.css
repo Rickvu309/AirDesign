@@ -1,0 +1,280 @@
+.hero .picture > svg,
+.hero .scene {
+  position: absolute;
+}
+
+.hero .scene {
+  inset: 0;
+  overflow: clip;
+  visibility: hidden;
+}
+
+.hero .words {
+  position: absolute;
+  inset-inline: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hero .words i {
+  display: inline-block;
+  font-style: normal;
+  will-change: transform;
+}
+
+.hero .scene img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  height: auto;
+  will-change: transform;
+}
+
+.hero .sun {
+  background-color: #ffd21f;
+  color: #1836b8;
+  visibility: visible;
+}
+
+.hero .sun .words {
+  top: 15cqh;
+  font: 900 min(16.6cqw, 33cqh) / 0.86 var(--sample-sans);
+  font-stretch: 112%;
+  letter-spacing: -0.065em;
+}
+
+.hero .sharp {
+  clip-path: url("#hero-lens");
+}
+
+.hero .kick {
+  background: linear-gradient(160deg, #ff2f63, #ff6a3d 70%, #ff9c42) #ff2f63;
+  color: #ffffff;
+}
+
+.hero .kick .words {
+  top: 12cqh;
+  font: 900 min(14.2cqw, 29cqh) / 0.84 var(--sample-sans);
+  font-stretch: 125%;
+  letter-spacing: -0.06em;
+}
+
+.hero .bite {
+  background-color: #140604;
+  color: #ffb51f;
+}
+
+.hero .bite .words {
+  font: 400 min(24cqw, 37cqh) / 1 var(--sample-tall);
+  letter-spacing: -0.01em;
+  transform-origin: 50% 100%;
+}
+
+.hero .bite .first {
+  top: 8.5cqh;
+}
+
+.hero .bite .second {
+  top: 44cqh;
+  color: #ffffff;
+  font-size: min(14.8cqw, 27cqh);
+}
+
+.hero .gap {
+  display: inline-block;
+  width: min(34cqw, 55cqh);
+}
+
+.hero .couture {
+  background-color: #ff8fb8;
+  color: #0b2f7a;
+}
+
+.hero .couture .words {
+  font: 500 min(15.4cqw, 28cqh) / 0.9 var(--sample-couture);
+  letter-spacing: -0.055em;
+}
+
+.hero .couture .first {
+  top: 13cqh;
+  padding-left: 5cqw;
+  text-align: left;
+}
+
+.hero .couture .second {
+  top: 44cqh;
+  padding-right: 7cqw;
+  font-size: min(18.4cqw, 33cqh);
+  text-align: right;
+  transform-origin: 78% 100%;
+}
+
+.hero .board {
+  background-color: #ffffff;
+  color: #1a1a1a;
+}
+
+.hero .board .words {
+  top: 17cqh;
+  font:
+    400 min(12.4cqw, 26cqh) / 1 "Newsreader Display",
+    "Newsreader Display Fallback",
+    serif;
+  letter-spacing: -0.05em;
+}
+
+.hero .board .words br {
+  display: none;
+}
+
+.hero .board > svg {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 62cqh;
+}
+
+.hero .remark {
+  position: absolute;
+  top: 40%;
+  right: 9%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 18px 0 8px;
+  border-radius: 99px;
+  background-color: #ffffff;
+  box-shadow:
+    0 0 0 1px rgb(15 36 51 / 0.08),
+    0 12px 26px -8px rgb(15 36 51 / 0.24);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hero .remark b {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background-color: #2d6fcd;
+  color: #ffffff;
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  .hero .sun .words {
+    top: 17cqh;
+    font-size: 19.8cqw;
+  }
+
+  .hero .kick .words {
+    top: 15cqh;
+    font-size: 17.4cqw;
+  }
+
+  .hero .bite .words {
+    font-size: 27cqw;
+  }
+
+  .hero .bite .first {
+    top: 12cqh;
+  }
+
+  .hero .bite .second {
+    top: 52cqh;
+    font-size: 21cqw;
+  }
+
+  .hero .gap {
+    width: 0.24em;
+  }
+
+  .hero .couture .words {
+    font-size: 21.5cqw;
+  }
+
+  .hero .couture .first,
+  .hero .couture .second {
+    padding: 0;
+    text-align: center;
+  }
+
+  .hero .couture .first {
+    top: 14cqh;
+  }
+
+  .hero .couture .second {
+    top: 25cqh;
+    font-size: 23cqw;
+  }
+
+  .hero .board .words {
+    top: 17cqh;
+    font-size: 19.5cqw;
+    line-height: 0.92;
+    white-space: normal;
+  }
+
+  .hero .board .words br {
+    display: inline;
+  }
+
+  .hero .board > svg {
+    height: 66cqh;
+  }
+
+  .hero .remark {
+    top: 45%;
+    right: auto;
+    left: 16px;
+  }
+}
+
+@media (max-height: 479px) and (orientation: landscape) {
+  .hero .words,
+  .hero .scene img {
+    translate: 0 34px;
+  }
+
+  .hero .sun .words {
+    font-size: min(16.6cqw, 24cqh);
+  }
+
+  .hero .kick .words {
+    font-size: min(14.2cqw, 23cqh);
+  }
+
+  .hero .bite .words {
+    font-size: min(24cqw, 30cqh);
+  }
+
+  .hero .bite .second {
+    top: 40cqh;
+    font-size: min(14.8cqw, 23cqh);
+  }
+
+  .hero .couture .words {
+    font-size: min(15.4cqw, 24cqh);
+  }
+
+  .hero .couture .second {
+    top: 36cqh;
+    font-size: min(18.4cqw, 27cqh);
+  }
+
+  .hero .board .words {
+    top: 10cqh;
+    font-size: min(12.4cqw, 24cqh);
+  }
+}
+
+@media (max-width: 380px) {
+  .hero .remark {
+    gap: 8px;
+    padding-right: 14px;
+    font-size: 13px;
+  }
+}

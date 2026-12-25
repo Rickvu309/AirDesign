@@ -16,6 +16,11 @@ function sectionIdOf(link: HTMLAnchorElement): string {
   return link.hash.slice(1)
 }
 
+function isPassed(link: HTMLAnchorElement): boolean {
+  const section = document.getElementById(sectionIdOf(link))
+  return section !== null && section.getBoundingClientRect().bottom < innerHeight / 2
+}
+
 function markActive(links: HTMLAnchorElement[], activeLink: HTMLAnchorElement): void {
   links.forEach((link) => {
     const isActive = link === activeLink
@@ -76,7 +81,8 @@ export async function highlightActiveSection(tabs: HTMLElement): Promise<void> {
           sectionsInBand.delete(entry.target.id)
         }
       })
-      const nextLink = links.findLast((link) => sectionsInBand.has(sectionIdOf(link))) ?? firstLink
+      const nextLink =
+        links.findLast((link) => sectionsInBand.has(sectionIdOf(link))) ?? links.findLast(isPassed) ?? firstLink
       if (nextLink === activeLink) {
         return
       }

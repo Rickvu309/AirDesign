@@ -1,0 +1,88 @@
+@import "@fontsource/anton/latin-400.css";
+@import "@fontsource-variable/archivo/standard.css";
+@import "@fontsource-variable/bodoni-moda/opsz.css";
+
+@font-face {
+  font-family: "Newsreader Display";
+  src: url("@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader Display Fallback";
+  src: local("Times New Roman"), local("Liberation Serif");
+  size-adjust: 110%;
+  ascent-override: 66.82%;
+  descent-override: 24.09%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --sample-sans: "Archivo Variable", "Arial Black", sans-serif;
+  --sample-tall: "Anton", "Impact", sans-serif;
+  --sample-couture: "Bodoni Moda Variable", "Didot", serif;
+  --show-out: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --show-spring: cubic-bezier(0.16, 1.28, 0.34, 1);
+  --show-swing: cubic-bezier(0.72, 0, 0.12, 1);
+}
+
+.show-title {
+  font-family: "Newsreader Display", "Newsreader Display Fallback", serif;
+  font-size: clamp(3.5rem, 10.4vw, 11rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.show-lead {
+  font-size: clamp(1.125rem, 1.6vw, 1.4375rem);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.show-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+
+.show-captions {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 6;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  padding: 0 20px max(30px, env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  pointer-events: none;
+}
+
+.show-captions p {
+  grid-area: 1 / 1;
+  font-family: "Newsreader Display", "Newsreader Display Fallback", serif;
+  font-size: clamp(1.625rem, 2.9vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 300ms,
+    transform 500ms var(--show-out);
+}
+
+.show-captions p[data-on] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .show-captions p {
+    transition: none;
+  }
+}

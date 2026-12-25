@@ -41,12 +41,6 @@
   }
 }
 
-@keyframes ticker-run {
-  to {
-    transform: translateX(calc(-100% / 3));
-  }
-}
-
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -157,40 +151,6 @@
     -webkit-touch-callout: none;
   }
 
-  .status-pill {
-    display: inline-flex;
-    height: 52px;
-    align-items: center;
-    gap: 12px;
-    border-radius: 9999px;
-    background-color: var(--background);
-    box-shadow:
-      0 0 0 1px var(--navy-8),
-      0 14px 34px var(--strong-18),
-      0 2px 6px var(--navy-6);
-    padding-left: 6px;
-    padding-right: 20px;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: -0.2px;
-    white-space: nowrap;
-  }
-
-  .status-pill-check {
-    display: flex;
-    width: 40px;
-    height: 40px;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    border-radius: 9999px;
-    background-image: var(--fill-marketing);
-    box-shadow:
-      inset 0 1px 0 var(--white-40),
-      0 0 0 1px var(--fill-marketing-bottom);
-    color: var(--primary-foreground);
-  }
-
   .nav-tabs {
     height: calc(var(--space-32) + var(--space-8));
   }
@@ -254,53 +214,7 @@
     opacity: 1;
   }
 
-  .fit-frame {
-    position: relative;
-    aspect-ratio: var(--view-width, var(--frame-width)) / var(--view-height, var(--frame-height));
-    overflow: clip;
-  }
-
-  .fit-frame-content {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: calc(var(--frame-width) * 1px);
-    height: calc(var(--frame-height) * 1px);
-    transform: scale(var(--fit, 1)) translate(calc(var(--view-x, 0) * -1px), calc(var(--view-y, 0) * -1px));
-    transform-origin: 0 0;
-  }
-
-  @media (max-width: 639px) {
-    .fit-frame-slide {
-      --view-x: 222;
-      --view-y: 58;
-      --view-width: 714;
-      --view-height: 414;
-    }
-  }
-
-  .ticker-track {
-    animation: ticker-run 60s linear infinite;
-  }
-
-  .ticker-track[data-paused] {
-    animation-play-state: paused;
-  }
-
-  .ticker-pause-play,
-  .ticker-pause[aria-pressed="true"] .ticker-pause-bars {
-    display: none;
-  }
-
-  .ticker-pause[aria-pressed="true"] .ticker-pause-play {
-    display: block;
-  }
-
   @media (hover: hover) and (pointer: fine) {
-    .ticker-track:hover {
-      animation-play-state: paused;
-    }
-
     .primary-button:not(.signature-button):not(:disabled):hover {
       --button-edge: var(--fill-marketing-hover-bottom);
       background-image: var(--fill-marketing-hover);
@@ -347,14 +261,6 @@
     .text-link:active,
     .pressable:active {
       transform: none;
-    }
-
-    .ticker-track {
-      animation: none;
-    }
-
-    .ticker-pause {
-      display: none;
     }
   }
 
@@ -596,84 +502,4 @@
 
 [data-sign-in-form] button:disabled {
   cursor: wait;
-}
-
-@keyframes hero-chart-draw {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes hero-chart-mark {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes hero-chart-pill {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-chart-draw {
-    animation: hero-chart-draw var(--ease-travel) both;
-    animation-duration: 1200ms;
-  }
-
-  .hero-chart-annotation {
-    animation: hero-chart-mark var(--ease-micro) 600ms both;
-    animation-duration: 300ms;
-  }
-
-  .hero-chart-pill {
-    animation-name: hero-chart-pill;
-  }
-}
-
-.hero-landing {
-  overflow: clip;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-landing {
-    overflow: visible;
-  }
-
-  .ticker-bar {
-    height: 2.5rem;
-    overflow: visible;
-    padding-top: 0;
-    border-top-color: var(--steel);
-    background-color: var(--background);
-  }
-
-  .ticker-bar::before {
-    content: none;
-  }
-
-  .ticker-track {
-    min-width: 0;
-    flex: 1 1 0%;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-  }
-
-  .ticker-track::-webkit-scrollbar {
-    display: none;
-  }
-
-  .ticker-track > [aria-hidden="true"] {
-    display: none;
-  }
 }

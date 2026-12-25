@@ -1,18 +1,15 @@
 ---
 import { footerLinks } from "../../site/footer-links";
 import AirdesignMark from "../../site/airdesign-mark.astro";
-
+import "./footer-art.css";
 ---
 
-<footer class="border-t border-border bg-background">
-  <div class="page-column flex flex-col gap-5 pt-10 pb-[max(2.5rem,env(safe-area-inset-bottom,0px))] xl:h-[119px] xl:flex-row xl:items-center xl:justify-between xl:py-0">
-    <div class="flex shrink-0 items-center gap-2.5">
-      <AirdesignMark size={20} />
-      <span class="text-[length:var(--type-body)] font-semibold">AirDesign</span>
-      <span class="text-[length:var(--type-body)] text-quiet">Clarity is the edge.</span>
-    </div>
-    <nav class="-mx-2 flex flex-wrap items-center gap-x-3" aria-label="Footer">
-      {footerLinks.map((link) => <a href={link.href} class="text-link touch-target px-2 text-[length:var(--type-dense)] text-muted-foreground">{link.label}</a>)}
-    </nav>
+<footer class="landing-footer">
+  <div class="about">
+    <div class="flex items-center gap-2.5 font-semibold"><AirdesignMark size={22} onDark />AirDesign</div>
+    <p>The brands and numbers on this page are made up. The photos are from Unsplash.</p>
   </div>
+  <nav class="-mx-2 flex flex-wrap items-center gap-x-3" aria-label="Footer">
+    {footerLinks.map((link) => <a href={link.href} class="touch-target pressable px-2">{link.label}</a>)}
+  </nav>
 </footer>

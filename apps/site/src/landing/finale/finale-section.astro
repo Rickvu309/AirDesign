@@ -1,0 +1,22 @@
+---
+import { cutOut } from "../cut-outs/cut-out";
+import "./finale-art.css";
+import { toys } from "./toys";
+---
+
+<section class="finale" aria-labelledby="finale-title" data-finale>
+  <div class="say">
+    <h2 id="finale-title" class="show-title">Your turn.</h2>
+    <a class="begin pressable" href="/sign-in" data-begin>Start free</a>
+    <p data-hint>Or throw something.</p>
+  </div>
+  <div aria-hidden="true">
+    {toys.map(({ picture }) => <img class="toy picture" src={cutOut(picture)} alt="" loading="lazy" draggable="false" data-toy />)}
+  </div>
+</section>
+
+<script>
+  import { playFinale } from "./finale";
+
+  document.querySelectorAll<HTMLElement>("[data-finale]").forEach(playFinale);
+</script>

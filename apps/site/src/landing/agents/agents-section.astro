@@ -1,103 +1,57 @@
 ---
-import { claudeLogo, openAiLogo } from "./agent-brand-logos";
-import { chartCaption, chartYear, connector, segmentColors } from "./agents-section-art";
-import AirdesignMark from "../../site/airdesign-mark.astro";
-
-const years = [
-  { year: "FY21", segments: [0.9, 1.2, 0.9] },
-  { year: "FY22", segments: [1.3, 1.2, 0.9] },
-  { year: "FY23", segments: [1.9, 1.3, 0.9] },
-  { year: "FY24", segments: [2.6, 1.4, 1.0] },
-  { year: "FY25E", segments: [3.5, 1.6, 1.2] },
-];
-const pixelsPerMillion = 21;
-const barBaseline = 232;
-
-const columns = years.map(({ year, segments }, yearIndex) => {
-  let top = barBaseline;
-  const bars = segments.map((millions, segmentIndex) => {
-    const height = Math.round(millions * pixelsPerMillion);
-    top -= height;
-    return { top, height, color: segmentColors[segmentIndex] };
-  });
-  return { year, left: 44 + yearIndex * 84, bars };
-});
-
-const agentCapClass =
-  "flex h-16 w-[248px] items-center gap-3.5 rounded-full bg-background pr-6 pl-2.5 text-[length:var(--type-section)] font-semibold tracking-[-0.2px] whitespace-nowrap shadow-[0px_0px_0px_1px_var(--navy-8),0px_8px_24px_var(--navy-4)] lg:absolute lg:left-0";
-const agentTileClass = "flex size-11 shrink-0 items-center justify-center rounded-full";
+import { cutOut } from "../cut-outs/cut-out";
+import DemoPauseButton from "../demo-playback/demo-pause-button.astro";
+import "./agents-art.css";
+import { agents, posterCapHeight, posterLines } from "./poster-art";
 ---
 
-<section id="agents" class="scroll-mt-6 border-t border-border bg-background py-[72px] lg:pt-[120px] lg:pb-[119px]">
-  <div class="page-column">
-    <h2 class="section-title max-[335px]:text-[clamp(2.625rem,13.25vw,2.75rem)]">Bring any agent.</h2>
-    <p class="section-lead">Claude, Codex or your own. Work however you like.</p>
-
-    <div class="agents-frame picture mt-10 lg:mt-[97px]" data-fit-frame style="--frame-width: 1248; --frame-height: 360">
-      <div class="agents-stage flex flex-col items-center gap-4">
-        <svg class="absolute top-0 left-0 hidden lg:block" viewBox="0 0 1248 360" width="1248" height="360" fill="none" aria-hidden="true">
-          <path d="M248 60 C 390 60, 380 180, 500 180" stroke={connector} stroke-width="1.5"></path>
-          <path d="M248 180 L 500 180" stroke={connector} stroke-width="1.5"></path>
-          <path d="M248 300 C 390 300, 380 180, 500 180" stroke={connector} stroke-width="1.5"></path>
-          <path d="M700 180 L 768 180" stroke={connector} stroke-width="1.5"></path>
-          <circle cx="768" cy="180" r="3.5" fill={connector}></circle>
-        </svg>
-
-        <div class:list={[agentCapClass, "lg:top-[28px]"]}>
-          <span class:list={[agentTileClass, "bg-background text-[var(--claude)] shadow-[inset_0px_0px_0px_1px_var(--mist-edge)]"]}><span class="block size-[var(--space-24)]" set:html={claudeLogo} /></span>
-          Claude
-        </div>
-        <div class:list={[agentCapClass, "lg:top-[148px]"]}>
-          <span class:list={[agentTileClass, "bg-[var(--foreground)] text-white"]}><span class="block size-[var(--space-24)]" set:html={openAiLogo} /></span>
-          Codex
-        </div>
-        <div class:list={[agentCapClass, "lg:top-[268px]"]}>
-          <span class:list={[agentTileClass, "bg-[var(--mist)] text-[var(--foreground)]"]}>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"></path></svg>
+<section id="agents" class="agents" aria-labelledby="agents-title" data-agents>
+  <div class="wrap">
+    <div>
+      <h2 id="agents-title" class="show-title">Bring any agent.</h2>
+      <p class="show-lead">Claude, Codex or your own, all on the same page. Switch one on and watch it work.</p>
+      {agents.map(({ key, name, ask, color, logo }) => (
+        <button class="agent" type="button" aria-pressed="false" style={`--agent:${color}`} data-agent={key}>
+          <span class="mark" aria-hidden="true">
+            {logo === undefined ? (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"></path></svg>
+            ) : <Fragment set:html={logo} />}
           </span>
-          Your agent
+          <span><strong>{name}</strong><span class="asked">{ask}</span></span>
+          <span class="switch"></span>
+        </button>
+      ))}
+      <a class="how" href="/mcp">Connect an agent</a>
+    </div>
+    <div class="poster-side">
+      <div class="poster picture" role="img" aria-label="A poster for a steel bottle that says STILL COLD TOMORROW. Three agents edit it: one turns it hot, one puts it in Spanish and one adds the price." data-poster>
+        <div class="art">
+          <div class="heat"></div>
+          {posterLines.map((line) => (
+            <div class="line">
+              {line.map(({ words, left, width, when }) => (
+                <svg viewBox={`${left} ${-posterCapHeight} ${width} ${posterCapHeight}`} preserveAspectRatio="none" data-when={when} data-off={when.includes("hot") || when.includes("spanish") ? "" : undefined}><text>{words}</text></svg>
+              ))}
+            </div>
+          ))}
+          <img class="flask" src={cutOut("flask")} alt="" loading="lazy" width="380" height="1171" />
+          <div class="foot"><span>fjell</span><small data-when="english">Steel bottle</small><small data-when="spanish" data-off="">Botella de acero</small></div>
         </div>
-
-        <div class="flex h-[72px] w-[200px] items-center justify-center gap-3 rounded-full bg-background text-[19px] font-semibold tracking-[-0.3px] whitespace-nowrap shadow-[0px_0px_0px_1px_var(--strong-25),0px_14px_34px_var(--strong-18),0px_2px_6px_var(--navy-6)] lg:absolute lg:top-[144px] lg:left-[500px]">
-          <AirdesignMark size={28} />
-          AirDesign
-        </div>
-
-        <div class="fit-frame w-full max-w-[480px] rounded-[var(--shape-control)] bg-background shadow-[0px_0px_0px_1px_var(--black-10),0px_30px_80px_var(--strong-15),0px_4px_12px_var(--navy-5)] lg:absolute lg:top-[45px] lg:left-[768px] lg:w-[480px]" data-fit-frame style="--frame-width: 480; --frame-height: 270">
-          <div class="fit-frame-content overflow-clip rounded-[var(--shape-control)]">
-            <span class="absolute top-6 left-7 text-[19px] font-semibold tracking-[-0.3px] whitespace-nowrap text-navy">Enterprise carried the quarter</span>
-            <span class="absolute top-[52px] left-7 text-[length:var(--type-caption)] whitespace-nowrap" style={{ color: chartCaption }}>Revenue by customer segment, $M. Sample data.</span>
-            {columns.map((column) => (
-              <>
-                {column.bars.map((bar) => (
-                  <div class="absolute w-12" style={{ left: `${column.left}px`, top: `${bar.top}px`, height: `${bar.height}px`, backgroundColor: bar.color }} />
-                ))}
-                <span class="absolute top-[238px] flex w-12 justify-center text-[9px] whitespace-nowrap" style={{ left: `${column.left}px`, color: chartYear }}>{column.year}</span>
-              </>
-            ))}
+        <div class="tag">$32</div>
+        {agents.map(({ key, name, color }) => (
+          <div class="cursor" style={`--agent:${color}`} data-cursor={key}>
+            <svg viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.6L10 20z" stroke-width="1.6" stroke-linejoin="round"></path></svg>
+            <b>{name}</b>
           </div>
-        </div>
+        ))}
       </div>
+      <DemoPauseButton label="Pause the agents" class="agents-pause" />
     </div>
   </div>
 </section>
 
-<style>
-  @media (min-width: 1024px) {
-    .agents-frame {
-      position: relative;
-      aspect-ratio: var(--frame-width) / var(--frame-height);
-    }
+<script>
+  import { playAgentsPoster } from "./agents-poster";
 
-    .agents-stage {
-      position: absolute;
-      top: 0;
-      left: 0;
-      display: block;
-      width: 1248px;
-      height: 360px;
-      transform: scale(var(--fit, 1));
-      transform-origin: 0 0;
-    }
-  }
-</style>
+  document.querySelectorAll<HTMLElement>("[data-agents]").forEach(playAgentsPoster);
+</script>

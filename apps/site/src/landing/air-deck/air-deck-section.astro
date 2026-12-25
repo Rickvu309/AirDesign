@@ -1,0 +1,45 @@
+---
+import { cutOut } from "../cut-outs/cut-out";
+import "./air-deck-art.css";
+import { slidePicture, slidePictures, storesByYear } from "./deck-art";
+---
+
+<section id="air-deck" class="air-deck" aria-labelledby="air-deck-title" data-air-deck>
+  <div class="show-pin" data-pin>
+    <div class="opening" data-opening>
+      <h2 id="air-deck-title" class="show-title">Win the room.</h2>
+      <p class="show-lead">Tell Aira what the meeting is for. Air Deck builds the slides.</p>
+    </div>
+    <div class="picture absolute inset-0" role="img" aria-label="A sample deck made in Air Deck: nine slides that ask a board to put a juice called Solé in 1,200 more stores. One slide shows the share of stores as juice bottles, filled from 12% to 88%.">
+      <div class="deck-world" data-world>
+        <div class="slide chart" data-slide>
+          <h3>Nearly nine in ten stores now stock Solé</h3>
+          <p class="sub">Share of stores in our area that stock Solé, %</p>
+          {storesByYear.map(({ year, share }, index) => (
+            <div class="bottle" style={`left:${70 + index * 172}px`}>
+              <img src={cutOut("empty-bottle")} alt="" loading="lazy" width="440" height="1221" />
+              <img src={cutOut("bottle")} alt="" loading="lazy" width="440" height="1221" data-juice />
+              <b data-share={share}>{share}</b>
+              <em>{year}</em>
+            </div>
+          ))}
+          <div class="rise" data-rise><strong>+76</strong><span>points in four years</span></div>
+          <p class="source">Source: Solé sales data. Sample data.</p>
+        </div>
+        {slidePictures.map((name) => (
+          <img class="slide" src={slidePicture(name)} alt="" loading="lazy" width="960" height="540" data-slide />
+        ))}
+      </div>
+    </div>
+    <div class="show-captions">
+      <p data-caption="chart">The numbers become the picture.</p>
+      <p data-caption="deck"><span class="told-still">Win the room. The</span><span class="told-moving">And the</span> whole deck is ready to present.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { playDeckScroll } from "./deck-scroll";
+
+  document.querySelectorAll<HTMLElement>("[data-air-deck]").forEach(playDeckScroll);
+</script>

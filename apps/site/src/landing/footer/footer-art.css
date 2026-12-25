@@ -1,0 +1,23 @@
+.landing-footer {
+  --focus-ring: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #111111;
+  color: #ffffff;
+  padding: 24px max(clamp(20px, 3.4vw, 48px), env(safe-area-inset-right, 0px))
+    max(24px, env(safe-area-inset-bottom, 0px)) max(clamp(20px, 3.4vw, 48px), env(safe-area-inset-left, 0px));
+  font-size: 14.5px;
+}
+
+.landing-footer .about {
+  display: grid;
+  gap: 4px;
+}
+
+.landing-footer p {
+  color: #b9bdc0;
+  font-size: 13.5px;
+}

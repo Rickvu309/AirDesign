@@ -1,31 +1,27 @@
 ---
 import AgentsSection from "../landing/agents/agents-section.astro";
+import AirDeckSection from "../landing/air-deck/air-deck-section.astro";
 import AirPageSection from "../landing/air-page/air-page-section.astro";
+import FinaleSection from "../landing/finale/finale-section.astro";
 import FooterSection from "../landing/footer/footer-section.astro";
 import HeaderNavigation from "../landing/header/header-navigation.astro";
+import { openingColor } from "../landing/hero/hero-scenes-art";
 import HeroSection from "../landing/hero/hero-section.astro";
+import "../landing/landing-art.css";
 import PricingSection from "../landing/pricing/pricing-section.astro";
-import ProductDemoSection from "../landing/product-demo/product-demo-section.astro";
 import SiteDocument from "../site/site-document.astro";
+import "../landing/without-script-art.css";
 ---
 
-<SiteDocument route="/">
+<SiteDocument route="/" topColor={openingColor}>
   <HeaderNavigation />
   <main>
     <HeroSection />
-    <ProductDemoSection />
+    <AirDeckSection />
     <AirPageSection />
     <AgentsSection />
     <PricingSection />
+    <FinaleSection />
   </main>
   <FooterSection />
-  <script is:inline>
-    document.querySelectorAll("[data-fit-frame]").forEach((frame) => {
-      const naturalWidth = Number(frame.style.getPropertyValue("--frame-width"));
-      new ResizeObserver(() => {
-        const viewWidth = Number(getComputedStyle(frame).getPropertyValue("--view-width")) || naturalWidth;
-        frame.style.setProperty("--fit", String(frame.clientWidth / viewWidth));
-      }).observe(frame);
-    });
-  </script>
 </SiteDocument>

@@ -152,16 +152,18 @@ async function gradientContrast(page: Page, selector: string, labelSelector?: st
   }, labelSelector ?? null)
 }
 
-test("all three landing calls to action use the app signature gradient", async ({ page }) => {
+test("the header and the hero use the app signature gradient, and every way in leads to sign-in", async ({ page }) => {
   await page.setViewportSize({ width: 1470, height: 923 })
   await page.goto(`${site.origin}/`)
   const callsToAction = page.locator("a.primary-button")
-  await expect(callsToAction).toHaveCount(3)
+  await expect(callsToAction).toHaveCount(2)
+  await expect(page.locator("[data-begin]")).toHaveAttribute("href", "/sign-in")
   for (const button of await callsToAction.all()) {
+    await expect(button).toHaveAttribute("href", "/sign-in")
     await expect(button).toHaveCSS("background-image", "linear-gradient(rgb(147, 184, 239) 0%, rgb(77, 148, 251) 100%)")
   }
 
-  const hero = page.locator("section.hero-landing a.primary-button")
+  const hero = page.locator("main a.primary-button")
   await hero.hover()
   await expect(hero).toHaveCSS("filter", "brightness(1.06)")
   await page.mouse.down()

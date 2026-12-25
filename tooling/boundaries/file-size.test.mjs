@@ -25,7 +25,6 @@ for (const file of [
   "pnpm-lock.yaml",
   "metrics.json",
   "scripts/pptx-fixtures/clean.pptx",
-  "apps/site/src/landing/product-demo/editor-demo-art.html",
   "apps/web/src/editor/revenue-slide-art.ts",
   "apps/site/public/mark.svg",
   "packages/doom/src/index.ts",

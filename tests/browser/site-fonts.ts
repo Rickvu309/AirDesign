@@ -3,6 +3,7 @@ import { expect, type Page } from "@playwright/test"
 const fonts = {
   geist: { file: /\/geist-latin-wght-normal\.[^.]+\.woff2$/, family: "Geist Variable" },
   newsreader: { file: /\/newsreader-latin-wght-normal\.[^.]+\.woff2$/, family: "Newsreader Variable" },
+  newsreaderDisplay: { file: /\/newsreader-latin-opsz-normal\.[^.]+\.woff2$/, family: "Newsreader Display" },
 }
 
 export async function duringFontSwap<T>(

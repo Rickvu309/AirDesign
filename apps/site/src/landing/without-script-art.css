@@ -1,0 +1,74 @@
+@media (scripting: none) {
+  .hero .chips,
+  .agents .switch,
+  .agents .cursor,
+  .show-captions,
+  .air-deck .chart,
+  .ad-world .page,
+  .ad-world .size,
+  .ad-world [data-layout="compact"],
+  .ad-world .campaign:nth-child(n + 13) {
+    display: none;
+  }
+
+  .air-deck,
+  .air-page {
+    height: auto;
+  }
+
+  .show-pin {
+    position: relative;
+    height: auto;
+    padding: 150px 5vw 90px;
+    text-align: center;
+  }
+
+  .show-pin > .picture,
+  .air-deck .opening,
+  .deck-world,
+  .ad-world,
+  .ad-drift,
+  .air-page .aside {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+
+  .air-deck .opening {
+    padding: 0;
+  }
+
+  .air-page .aside {
+    display: inline-block;
+    margin: 0 0.1em;
+  }
+
+  .deck-world {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 60px;
+  }
+
+  .air-deck .slide {
+    position: static;
+    width: 100%;
+    height: auto;
+    visibility: visible;
+  }
+
+  .ad-world [data-layout="wide"] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 120px;
+    zoom: 0.5;
+  }
+
+  .ad-world .campaign {
+    position: static;
+    opacity: 1;
+    scale: 1;
+  }
+}

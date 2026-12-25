@@ -1,0 +1,13 @@
+<svg class="hero-aira" viewBox="0 0 24 24" aria-hidden="true" data-hero-aira>
+  <g fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round">
+    <path data-leg d="M9.4 10.2 4.5 21.4"></path>
+    <path data-leg d="M14.6 10.2 19.5 21.4"></path>
+  </g>
+  <path data-star fill="var(--primary)" transform="translate(12 5.6)" d="M0-4c.43 2.37 1.63 3.57 4 4-2.37.43-3.57 1.63-4 4-.43-2.37-1.63-3.57-4-4 2.37-.43 3.57-1.63 4-4z"></path>
+  {["translate(3.7 11.5) rotate(118)", "translate(20.4 3.8) rotate(-72)"].map((transform) => (
+    <g data-hand transform={transform} fill="none" stroke="var(--aira-hands)" stroke-linecap="round">
+      <path d="M-.33 0H.8" stroke-width="3.1"></path>
+      <path d="M-.56-.47.32-2" stroke-width="1.46"></path>
+    </g>
+  ))}
+</svg>
