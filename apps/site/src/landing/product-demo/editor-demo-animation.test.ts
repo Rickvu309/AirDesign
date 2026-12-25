@@ -6,6 +6,9 @@ type JsdomModule = {
   JSDOM: new (html: string) => { readonly window: Window & typeof globalThis }
 }
 
+const jsdomName = "jsdom"
+const { JSDOM } = (await import(jsdomName)) as JsdomModule
+
 interface RecordedAnimation {
   element: Element
   keyframes: Keyframe[]
@@ -38,8 +41,6 @@ function present<T>(value: T | undefined, what: string): T {
 }
 
 async function demoFixture(reducedMotion: boolean) {
-  const jsdomName = "jsdom"
-  const { JSDOM } = (await import(jsdomName)) as JsdomModule
   const markup = await readFile(new URL("./editor-demo-art.html", import.meta.url), "utf8")
   const tokens = await readFile(new URL("../../../../../packages/theme/src/tokens.css", import.meta.url), "utf8")
   const easeTokens = new Map(
