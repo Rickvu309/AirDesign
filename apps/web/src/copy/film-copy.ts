@@ -6,6 +6,7 @@ export const filmCopy = {
   tempo: "Tempo",
   bpm: "bpm",
   timeline: "Timeline",
+  actions: "Shot actions",
   stage: "Film",
   empty: "This film has no shots yet.",
   browser: "This browser can't play films. Open this film in the latest Chrome, Edge or Safari.",

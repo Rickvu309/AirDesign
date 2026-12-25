@@ -19,7 +19,7 @@ door:
     screen-fit.ts: [useCompactEditor, useFingerPointer]
     skipped-slide.tsx: [SkippedSlide]
     save-status.tsx: [LiveSaveStatus]
-    slide-keys.ts: [SlideKey]
+    slide-keys.ts: [SlideKey, slideChangeOf]
     slide-list-pick.ts: [PickAt, SetStep, setStepOf, turnedPick]
     slide-menu.tsx: [SlideMenu, SlideMenuAnchor, SlideMenuSet, slideChangeAllowed]
     slide-set-actions.ts: [setMoveAt, slideSetAction]
@@ -27,5 +27,5 @@ door:
     template-pill.tsx: [PillLine, TemplateModePill, pillClear, pillFit]
     use-latest-callback.ts: [useLatestCallback]
     use-slide-strip.tsx: [EditorStrip, addAfterKey, useSlideStrip]
-max_public_names: 48
-max_lines: 3030
+max_public_names: 49
+max_lines: 3040

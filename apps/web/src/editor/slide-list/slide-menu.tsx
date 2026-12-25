@@ -23,6 +23,8 @@ export const slideMenuKeys: Record<
   },
 }
 
+const acrossLabels = { up: slideMenuCopy.moveLeft, down: slideMenuCopy.moveRight }
+
 const order: readonly SlideKey[] = ["clone", "remove", "up", "down"]
 
 export type SlideMenuSet = {
@@ -52,6 +54,7 @@ export const SlideMenu = memo(function SlideMenu({
   set,
   pointer = false,
   onOpen,
+  across = false,
   children,
 }: {
   anchor: SlideMenuAnchor
@@ -65,6 +68,7 @@ export const SlideMenu = memo(function SlideMenu({
   set?: SlideMenuSet | undefined
   pointer?: boolean
   onOpen?: () => void
+  across?: boolean
   children?: ReactNode
 }) {
   const product = useOpenProduct()
@@ -119,7 +123,12 @@ export const SlideMenu = memo(function SlideMenu({
           </DropdownMenuItem>
         )}
         {set === undefined ? (
-          <SlideMenuRows index={index} count={count} onChoose={onChoose} />
+          <SlideMenuRows
+            index={index}
+            count={count}
+            onChoose={onChoose}
+            {...(across ? { labels: acrossLabels } : {})}
+          />
         ) : (
           <SlideMenuRows
             index={index}
@@ -158,7 +167,7 @@ function SlideMenuRows({
   count: number
   onChoose: (change: SlideKey) => void
   allowed?: (change: SlideKey) => boolean
-  labels?: Record<SlideKey, string>
+  labels?: Partial<Record<SlideKey, string>>
 }) {
   return order.map((change) => (
     <DropdownMenuItem

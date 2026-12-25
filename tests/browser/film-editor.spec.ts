@@ -4,6 +4,7 @@ import { expect, type BrowserContext, type Page } from "@playwright/test"
 import * as doom from "../../packages/doom/src/index.ts"
 import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
 import { productCopy } from "../../apps/web/src/copy/product-copy.ts"
+import { slideListCopy, slideMenuCopy } from "../../apps/web/src/copy/slide-list-copy.ts"
 import { undoCopy } from "../../apps/web/src/copy/undo-copy.ts"
 import { sampleActor, sampleShot } from "../../packages/film/src/testing/sample-film.ts"
 import { forward, signInBrowser, type Stack, test } from "./api-stack"
@@ -75,9 +76,9 @@ const showsGround = (page: Page, wanted: readonly number[]) =>
     .toBeLessThan(24)
 
 async function drag(page: Page, from: ReturnType<Page["locator"]>, dx: number) {
+  await from.hover()
   const box = (await from.boundingBox())!
   const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
-  await page.mouse.move(x, y)
   await page.mouse.down()
   await page.mouse.move(x + dx, y, { steps: 4 })
 }
@@ -234,6 +235,7 @@ test("a choice that makes a shot longer plays to the shot's new end and stops th
     await page.getByRole("slider", { name: filmCopy.length(name) }).focus()
     for (let beats = 4; beats > 1; beats--) await page.keyboard.press("ArrowDown")
   }
+  await page.keyboard.press("Home")
   await expect(clock(page)).toHaveText("0:00.0 / 0:00.6")
   const { groups, ideas, choice } = filmCopy
   await page.getByRole("button", { name: groups.animate, exact: true }).click()
@@ -241,6 +243,72 @@ test("a choice that makes a shot longer plays to the shot's new end and stops th
   await expect(clock(page)).toHaveText("0:01.2 / 0:01.5", { timeout: 15_000 })
   await expect(page.getByRole("button", { name: filmCopy.play, exact: true })).toBeVisible()
   await expect(shot(page, "Out of the box")).toHaveAttribute("aria-current", "true")
+})
+
+test("a shot is carried to a new place, copied and deleted, and the playhead stays with it", async ({
+  page,
+  context,
+  stack,
+}) => {
+  covers("slide-duplicate", "slide-delete", "slide-up", "slide-down")
+  const deck = await openFilm(page, context, stack)
+  await page.goto(`/s/${deck}`)
+  await opened(page)
+  const tiles = page.locator("[data-film-shot] > button")
+  const order = (...wanted: readonly string[]) =>
+    expect
+      .poll(() => tiles.evaluateAll((all) => all.map((tile) => tile.getAttribute("aria-label"))))
+      .toEqual(wanted.map((name, at) => filmCopy.shot(at + 1, name, 4)))
+  const [box, close] = ["Out of the box", "Up close"] as const
+  await order(box, close)
+  const { width } = (await shot(page, box).boundingBox())!
+
+  await drag(page, shot(page, box), width)
+  await page.keyboard.press("Escape")
+  await page.mouse.up()
+  await order(box, close)
+  await drag(page, shot(page, box), width)
+  await page.mouse.up()
+  await order(close, box)
+  await expect(shot(page, box)).toHaveAttribute("aria-current", "true")
+  await expect(clock(page)).toHaveText(/^0:0(2\.9|3\.0) /)
+  await page.keyboard.press("ControlOrMeta+BracketLeft")
+  await order(box, close)
+  await page.keyboard.press("ControlOrMeta+BracketRight")
+  await order(close, box)
+
+  await page.keyboard.press("ControlOrMeta+d")
+  await order(close, box, box)
+  await expect(tiles.last()).toHaveAttribute("aria-current", "true")
+  await expect(clock(page)).toHaveText("0:04.0 / 0:06.0")
+  await shot(page, close).click({ button: "right" })
+  await page.getByRole("menuitem", { name: slideMenuCopy.moveRight }).click()
+  await order(box, close, box)
+  await expect(shot(page, close)).toBeFocused()
+  await page.getByRole("button", { name: filmCopy.actions }).click()
+  await page.getByRole("menuitem", { name: slideMenuCopy.delete }).click()
+  await order(box, box)
+  await page.keyboard.press("Backspace")
+  await order(box)
+  await page.keyboard.press("Backspace")
+  await expect(page.getByText(slideListCopy.motion.lastSlide)).toBeVisible()
+  await order(box)
+  for (let undone = 0; undone < 2; undone++) await page.getByRole("button", { name: undoCopy.undo }).click()
+  await order(box, close, box)
+  await showsGround(page, blue)
+
+  await page.keyboard.press("Tab")
+  await tiles.first().focus()
+  await page.keyboard.press("Tab")
+  await page.keyboard.press("Backspace")
+  await order(box, close, box)
+  await page.keyboard.press("Tab")
+  await expect(shot(page, close)).toBeFocused()
+  await expect(shot(page, close)).toHaveAttribute("aria-current", "true")
+  await page.keyboard.press("Backspace")
+  await order(box, box)
+  await expect(tiles.last()).toBeFocused()
+  await expect(tiles.last()).toHaveAttribute("aria-current", "true")
 })
 
 test("a film says when a photo did not load, and plays once it does", async ({ page, context, stack }) => {

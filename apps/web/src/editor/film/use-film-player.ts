@@ -106,7 +106,15 @@ export function useFilmPlayer(deck: string, film: Film | null) {
     return {
       scrub: (to: number) => {
         pause()
-        player?.seek(to)
+        if (player === null) frame.set(to)
+        else player.seek(to)
+      },
+      land: (changed: Film, index: number) => {
+        pause()
+        const to = startOf(changed, index)
+        held.current = { frame: to, place: { shot: (changed.shots[index] ?? changed.shots[0]).id, beats: 0 } }
+        frame.set(to)
+        player?.set(changed, to)
       },
       show: (changed: Film, index: number) => {
         if (player === null) return
@@ -118,7 +126,7 @@ export function useFilmPlayer(deck: string, film: Film | null) {
         else if (player !== null) void play(player)
       },
     }
-  }, [player, playing])
+  }, [player, playing, frame])
   return {
     ...turns,
     player,

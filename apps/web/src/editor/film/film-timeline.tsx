@@ -4,18 +4,24 @@ import { EditorIcon } from "@/components/ui/editor-icons"
 import { Button } from "@/components/ui/button"
 import { filmCopy } from "@/copy/film-copy"
 import { cn } from "@/lib/class-names"
+import { gestureFor } from "@/lib/gestures"
 import { HistoryButtons, useWatchedValue } from "../shell/index"
 import { beatsIn, beatsOf, clockShown, framesIn, lengthOf, rulerStep, shotAt, startOf } from "./film-time"
 import { bounded, lengthLimits, tempoLimits } from "./film-writes"
 import type { FilmCut } from "./read-film"
 import { ShotPictures } from "./shot-pictures"
 import { useDragValue } from "./use-drag-value"
+import { startsOf, startsWhile } from "./shot-order"
 import type { FilmPlayer } from "./use-film-player"
+import type { ShotMenu } from "./use-shot-menu"
+import type { ShotMoving } from "./use-shot-move"
+import { calm } from "./idea-tray"
 import { useRoom } from "./use-room"
 
 const leastBeat = 14
 const tileHeight = 80
 const tempoPixels = 3
+const settle = { duration: 180, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
 
 export type FilmDraft =
   | { readonly kind: "tempo"; readonly bpm: number }
@@ -77,7 +83,13 @@ function Transport({
   onDraft,
   onTempo,
   onHistory,
-}: Omit<Edits, "onLength"> & { readonly film: Film; readonly player: FilmPlayer; readonly readOnly: boolean }) {
+  onMenu,
+}: Omit<Edits, "onLength"> & {
+  readonly film: Film
+  readonly player: FilmPlayer
+  readonly readOnly: boolean
+  readonly onMenu: (opener: HTMLElement) => void
+}) {
   const playing = useWatchedValue(player.playing)
   return (
     <div className="flex h-12 shrink-0 items-center gap-3 px-3">
@@ -96,6 +108,16 @@ function Transport({
       {readOnly ? null : (
         <span className="ml-auto flex items-center">
           <HistoryButtons onHistory={onHistory} className="text-quiet" />
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label={filmCopy.actions}
+            aria-haspopup="menu"
+            onClick={(event) => onMenu(event.currentTarget)}
+          >
+            <EditorIcon name="more" />
+          </Button>
         </span>
       )}
     </div>
@@ -182,6 +204,8 @@ export function FilmTimeline({
   player,
   span,
   readOnly,
+  moving,
+  shotMenu,
   ...edits
 }: Edits & {
   readonly cuts: readonly FilmCut[]
@@ -190,6 +214,8 @@ export function FilmTimeline({
   readonly player: FilmPlayer
   readonly span: number | null
   readonly readOnly: boolean
+  readonly moving: ShotMoving
+  readonly shotMenu: ShotMenu
 }) {
   const [room, setHost] = useRoom()
   const scroller = useRef<HTMLDivElement>(null)
@@ -213,14 +239,39 @@ export function FilmTimeline({
     const track = event.currentTarget.getBoundingClientRect()
     player.scrub(framesIn(shown, (event.clientX - track.left) / beatWidth))
   }
-  let start = 0
+  const lengths = cuts.map((cut, index) => shown.shots[index]?.beats ?? cut.shot.beats)
+  const starts = startsOf(lengths)
+  const carried = cuts.findIndex(({ slide }) => slide === moving.move?.slide)
+  const lefts = moving.move === null || carried === -1 ? starts : startsWhile(lengths, carried, moving.move.beat)
+  const last = useRef<{ readonly tile: HTMLElement; readonly left: number } | null>(null)
+  useLayoutEffect(() => {
+    const track = scroller.current?.querySelector("[data-film-carried]")
+    if (track instanceof HTMLElement) {
+      last.current = { tile: track, left: (lefts[carried] ?? 0) * beatWidth }
+      return
+    }
+    const was = last.current
+    last.current = null
+    if (was === null || calm()) return
+    const by = was.left - was.tile.offsetLeft
+    was.tile.animate([{ transform: `translateX(${String(by)}px)` }, { transform: "none" }], settle)
+  })
   return (
     <section
       aria-label={filmCopy.timeline}
       className="flex shrink-0 flex-col border-t border-line bg-white pb-3"
       data-film-timeline
     >
-      <Transport film={shown} player={player} readOnly={readOnly} {...edits} />
+      <Transport
+        film={shown}
+        player={player}
+        readOnly={readOnly}
+        onMenu={(opener) => {
+          const cut = cuts[current]
+          if (cut !== undefined) shotMenu.openFrom(cut.slide, opener)
+        }}
+        {...edits}
+      />
       <div ref={scroller} className="overflow-x-auto overflow-y-hidden px-3">
         <div ref={setHost}>
           <div
@@ -228,32 +279,54 @@ export function FilmTimeline({
             style={{ width: total * beatWidth }}
             onPointerDown={(event) => {
               touched.current = event.pointerType === "touch"
-              const onShot = event.target instanceof Element && event.target.closest("[data-film-shot]") !== null
-              if (event.button !== 0 || (touched.current && onShot)) return
+              const tile = event.target instanceof Element ? event.target.closest("[data-film-shot]") : null
+              if (event.button !== 0 || (touched.current && tile !== null)) return
               event.currentTarget.setPointerCapture(event.pointerId)
               seekTo(event)
+              const slide = cuts.find((cut) => cut.slide === tile?.getAttribute("data-film-shot"))?.slide
+              if (readOnly || tile === null || slide === undefined || scroller.current === null) return
+              moving.take(event, { slide, tile, beatWidth, strip: scroller.current })
             }}
             onPointerMove={(event) => {
-              if (event.currentTarget.hasPointerCapture(event.pointerId)) seekTo(event)
+              if (!event.currentTarget.hasPointerCapture(event.pointerId)) return
+              if (!moving.carry(event, beatWidth)) seekTo(event)
             }}
+            onPointerUp={moving.drop}
+            onPointerCancel={moving.cancel}
+            onLostPointerCapture={moving.cancel}
           >
             <Ruler beats={total} beatWidth={beatWidth} />
             <ol className="relative touch-pan-x" style={{ height: tileHeight }}>
               {cuts.map((cut, index) => {
-                const beats = shown.shots[index]?.beats ?? cut.shot.beats
-                const left = start * beatWidth
+                const beats = lengths[index] ?? 0
+                const left = (starts[index] ?? 0) * beatWidth
                 const width = beats * beatWidth - 2
-                start += beats
+                const shift = (lefts[index] ?? 0) * beatWidth - left
                 const name = cut.name === "" ? filmCopy.unnamed(index + 1) : cut.name
                 return (
                   <li
                     key={cut.slide}
                     data-film-shot={cut.slide}
+                    data-film-carried={index === carried ? "" : undefined}
                     className={cn(
                       "group/tile absolute inset-y-0 rounded-md",
                       index === current ? "shadow-[0_0_0_2px_var(--primary)]" : null,
+                      carried === -1
+                        ? null
+                        : index === carried
+                          ? "z-20 cursor-grabbing shadow-[0_0_0_2px_var(--primary),0_8px_20px_var(--black-20)]"
+                          : "transition-transform duration-200 ease-out motion-reduce:transition-none",
                     )}
-                    style={{ left, width }}
+                    style={{ left, width, ...(carried === -1 ? {} : { transform: `translateX(${String(shift)}px)` }) }}
+                    onFocus={(event) => {
+                      if (index !== current && event.target.matches(":focus-visible"))
+                        player.scrub(startOf(shown, index))
+                    }}
+                    onContextMenu={(event) => {
+                      if (readOnly) return
+                      if (index !== current) player.scrub(startOf(shown, index))
+                      shotMenu.openAt(cut.slide, event)
+                    }}
                   >
                     <Button
                       type="button"
@@ -263,6 +336,9 @@ export function FilmTimeline({
                       aria-current={index === current ? "true" : undefined}
                       className="absolute inset-0"
                       style={{ backgroundColor: cut.shot.ground }}
+                      onKeyUp={(event) => {
+                        if (gestureFor(event, "film") === "film-play") event.preventDefault()
+                      }}
                       onClick={(event) => {
                         if (event.detail === 0 || touched.current) player.scrub(startOf(shown, index))
                       }}
@@ -298,7 +374,7 @@ export function FilmTimeline({
                 )
               })}
             </ol>
-            <Playhead film={shown} player={player} beatWidth={beatWidth} />
+            {carried === -1 ? <Playhead film={shown} player={player} beatWidth={beatWidth} /> : null}
           </div>
         </div>
       </div>
