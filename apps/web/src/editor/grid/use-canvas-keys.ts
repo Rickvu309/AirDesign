@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { arrowOf, gestureFor, releases } from "@/lib/gestures"
+import { typing } from "@/lib/typing-in"
 import { useEffect, useRef } from "react"
 import { zoomKey, type ZoomKey } from "@/editing/canvas-zoom"
 import { editorOwnsKey } from "./editor-key-ownership"
@@ -47,12 +48,6 @@ const toolOf = {
 
 const nudge = 1
 const nudgeFar = 10
-
-export function typing(target: EventTarget | null): boolean {
-  return (
-    target instanceof HTMLElement && (target.isContentEditable || target.closest("input, textarea, select") !== null)
-  )
-}
 
 function live(args: KeyArgs): KeyArgs {
   const now = args.client.view()

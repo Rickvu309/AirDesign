@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { gestureFor } from "@/lib/gestures"
 import { useEffect, useRef } from "react"
 import { editorOwnsKey } from "./editor-key-ownership"
-import { typing } from "./use-canvas-keys"
+import { typing } from "@/lib/typing-in"
 import { composing } from "@/lib/composing"
 
 export function useSlideStepKeys(args: {

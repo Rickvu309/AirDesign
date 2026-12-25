@@ -17,6 +17,7 @@ public:
   - screen-layout.ts
   - slide-numbering.ts
   - slide-address.ts
+  - typing-in.ts
   - testing/opened-as.ts
 max_public_names: 60
 max_lines: 1040

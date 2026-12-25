@@ -20,7 +20,7 @@ import { noSelection, type Selection } from "../deck-session/index"
 import { aroundPlaced, geometryOf, type SlideGeometry } from "@/editing/slide-geometry"
 import { gestureFor } from "@/lib/gestures"
 import type { CanvasHandoff } from "../canvas-gestures/index"
-import { typing } from "./use-canvas-keys"
+import { typing } from "@/lib/typing-in"
 import { composing } from "@/lib/composing"
 import { useOpenProduct } from "@/lib/open-product"
 
