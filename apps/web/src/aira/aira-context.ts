@@ -3,6 +3,7 @@ import {
   projectTools,
   airaAskTool,
   airaBodyCap,
+  airaContinueRequest,
   airaMessageCap,
   airaPlanTool,
   airaWordBytes,
@@ -28,8 +29,6 @@ const referenceTools = new Set(
 type IndexedMessage = { readonly at: number; readonly message: ModelMessage }
 
 const resultTooLarge = "This tool result was too large to send. Read the deck in smaller pieces."
-export const continueRequest =
-  "Continue the request from where you left off. Keep completed edits and resend any unfinished tool call with its full input."
 
 const carryOn =
   "Do not repeat or answer this note. Carry on with the request, and end your turn only when it is finished or you need the person."
@@ -64,10 +63,12 @@ function hasInstructions(message: ModelMessage): boolean {
   return (
     message.role === "user" &&
     (typeof message.content === "string"
-      ? message.content !== continueRequest
+      ? message.content !== airaContinueRequest
       : message.content.some(
           (block) =>
-            block.type !== "tool_result" && !isNote(block) && (block.type !== "text" || block.text !== continueRequest),
+            block.type !== "tool_result" &&
+            !isNote(block) &&
+            (block.type !== "text" || block.text !== airaContinueRequest),
         ))
   )
 }

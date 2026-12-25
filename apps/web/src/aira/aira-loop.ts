@@ -1,5 +1,6 @@
 import {
   airaAskTool,
+  airaContinueRequest,
   airaPlanTool,
   airaRoutes,
   readAiraQuestion,
@@ -15,7 +16,7 @@ import { type WeekUsage } from "@/aira/aira-wire"
 import type { UndoStays } from "@airdesign/catalog"
 import { fieldsOf } from "@/lib/fields-of"
 import { nextTurn } from "@/aira/aira-turn"
-import { continueRequest, conversationContext, userMessage } from "@/aira/aira-context"
+import { conversationContext, userMessage } from "@/aira/aira-context"
 import { airaStep, withRun } from "@/aira/aira-step"
 import { callTool, closeRuns, stopTool } from "@/aira/aira-tool-call"
 import { personQuestion, personSaid, type Conversation } from "@/aira/aira-person"
@@ -184,8 +185,9 @@ export function retryAira(start: AiraChat, options: AskOptions, request?: string
   const inProgress = start.requestAt !== undefined && start.requestAt < start.history.length && last?.end !== "done"
   const resume = last?.end === "cut-off" ? start.history.length > 0 : !waiting && inProgress
   const retry = waiting && start.openingSources === undefined ? undefined : asked
-  const text = request ?? (resume ? continueRequest : retry)
-  const opening = text === undefined ? undefined : { text, target: text === continueRequest ? undefined : last?.target }
+  const text = request ?? (resume ? airaContinueRequest : retry)
+  const opening =
+    text === undefined ? undefined : { text, target: text === airaContinueRequest ? undefined : last?.target }
   return converse(start, { type: "retry" }, userMessage(start.answers, opening, start.openingSources), options)
 }
 
@@ -426,7 +428,7 @@ async function converse(
     if (capped) pushedAt = progress()
     const more = options.added?.()
     if (more !== undefined) update({ type: "add", ...more })
-    const instruction = more ?? (capped ? { text: continueRequest } : undefined)
+    const instruction = more ?? (capped ? { text: airaContinueRequest } : undefined)
     sent = userMessage(chat.answers, instruction)
   }
   const landed = cut === undefined ? undefined : await stopAsk(send, ask, { deck: cut.deck, once: cut.once })

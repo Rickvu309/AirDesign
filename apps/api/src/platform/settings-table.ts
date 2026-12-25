@@ -261,6 +261,16 @@ export const settings = [
     readBy: ["start"],
   },
   {
+    name: "AIRA_DRAWING_MODEL",
+    group: "Aira",
+    what: "The Claude model Aira moves to for the rest of a request once it starts an illustration. Off draws with AIRA_MODEL. When this model cannot answer, Aira goes on with AIRA_MODEL.",
+    shape: "a Claude model id, or off",
+    example: "claude-opus-5-6",
+    fallback: "claude-opus-5-6",
+    ownServer: "off",
+    readBy: ["start"],
+  },
+  {
     name: "ANTHROPIC_BASE_URL",
     group: "Aira",
     what: "Sends Aira's model calls to this address instead of Anthropic's. The Anthropic SDK reads it. The server there must pass on the anthropic-beta header.",

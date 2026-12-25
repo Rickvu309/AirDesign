@@ -18,6 +18,7 @@ const charges = {
   "claude-haiku-5-5": 412 * 100 + 57 * 500 + 200 * 125 + 100 * 10,
   "claude-sonnet-5-6": 412 * 2_000 + 57 * 10_000 + 200 * 2_500 + 100 * 100,
   "claude-opus-5-5": 412 * 4_000 + 57 * 20_000 + 200 * 5_000 + 100 * 200,
+  "claude-opus-5-6": 412 * 4_000 + 57 * 20_000 + 200 * 5_000 + 100 * 200,
 }
 type Model = keyof typeof charges
 const models = Object.keys(charges) as Model[]

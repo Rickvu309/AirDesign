@@ -7,6 +7,7 @@ export {
   airaFilenameCap,
   airaInputBytes,
   airaMessageCap,
+  airaContinueRequest,
   airaNotePrefix,
   airaSourceBytes,
   airaTargetPrefix,

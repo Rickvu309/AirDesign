@@ -140,3 +140,20 @@ it.each(products)("sends each wish for a drawing on a %s to the illustrate guide
       query,
     ).toContain("illustrate")
 })
+
+it.each(products)("leads each wish for an icon, a shape or a chart on a %s to another guide first", (product) => {
+  for (const query of [
+    "draw an icon",
+    "icon set",
+    "draw a small arrow",
+    "draw a circle",
+    "draw a line",
+    "draw a chart",
+  ])
+    expect(
+      findScored(query, product)
+        .slice(0, 3)
+        .map(({ unit }) => unit.name),
+      query,
+    ).not.toContain("illustrate")
+})

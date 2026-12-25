@@ -86,6 +86,7 @@ type StartSettings = {
     readonly key: string | undefined
     readonly secret: string | undefined
     readonly model: string | undefined
+    readonly drawing: string | undefined
     readonly limits: { readonly allowance: number; readonly countries: boolean; readonly ceiling: number }
   }
   readonly signals: {
@@ -115,6 +116,7 @@ function onOff(env: Environment, name: SettingName, fallback: boolean): boolean 
 
 const hostedAllowance = "4"
 const hostedCeiling = "200"
+const hostedDrawingModel = "claude-opus-5-6"
 
 function dollars(env: Environment, name: "AIRA_WEEKLY_ALLOWANCE" | "AIRA_WEEKLY_CEILING", hosted: string) {
   const text = value(env, name) ?? hosted
@@ -313,9 +315,11 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
   if (typeof ceiling !== "number") return ceiling
   const limits = accountLimits(env)
   if ("refusal" in limits) return limits
+  const modelId = /^[A-Za-z0-9][A-Za-z0-9._:@/-]*$/
   const model = value(env, "AIRA_MODEL")
-  if (model !== undefined && !/^[A-Za-z0-9][A-Za-z0-9._:@/-]*$/.test(model))
-    return refusal("AIRA_MODEL", "is not a model id")
+  if (model !== undefined && !modelId.test(model)) return refusal("AIRA_MODEL", "is not a model id")
+  const drawing = value(env, "AIRA_DRAWING_MODEL") ?? hostedDrawingModel
+  if (!modelId.test(drawing)) return refusal("AIRA_DRAWING_MODEL", "is not a model id")
   const airaKey = value(env, "AIRA_ANTHROPIC_KEY")
   const airaSecret = value(env, "AIRA_USER_SECRET")
   const airaOn = airaState !== "off" && airaKey !== undefined
@@ -370,7 +374,14 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
     photo,
     accountLimits: limits,
     compareFontLayout: value(env, "NODE_ENV") === "development" && value(env, "AIRDESIGN_COMPARE_FONT_LAYOUT") === "1",
-    aira: { on: airaOn, key: airaKey, secret: airaSecret, model, limits: { allowance, countries, ceiling } },
+    aira: {
+      on: airaOn,
+      key: airaKey,
+      secret: airaSecret,
+      model,
+      drawing: drawing === "off" ? undefined : drawing,
+      limits: { allowance, countries, ceiling },
+    },
     signals: {
       key: value(env, "POSTHOG_KEY"),
       host: value(env, "POSTHOG_HOST"),
