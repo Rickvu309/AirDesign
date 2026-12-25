@@ -6,6 +6,7 @@ import type { AddressInfo } from "node:net"
 import { dirname } from "node:path"
 import { expect, type BrowserContext, type Page } from "@playwright/test"
 import type { Script } from "../../apps/api/src/testing/aira-replay.ts"
+import type { PhotoSite } from "../../apps/api/src/testing/photo-site.ts"
 import { watchRequests } from "../request-timeline.ts"
 import { test as base } from "./deck-test.ts"
 import { sessionCookie, type Production } from "./production.ts"
@@ -36,6 +37,7 @@ export type Stack = {
   readonly release: () => void
   readonly exhaust: (cookie: string) => Promise<void>
   readonly seedTemplate: (deck: string, cookie: string, name: string) => Promise<string>
+  readonly photos: Omit<PhotoSite, "service">
   readonly originals: {
     put(url: string, bytes: Uint8Array, headers: Readonly<Record<string, string>>): void
     get(url: string): Uint8Array
@@ -132,6 +134,12 @@ async function deployedStack(production: Production): Promise<Stack> {
     hold: localOnly("hold"),
     release: localOnly("release"),
     exhaust: localOnly("exhaust"),
+    photos: {
+      hold: localOnly("photos"),
+      release: localOnly("photos"),
+      refuse: localOnly("photos"),
+      asked: localOnly("photos"),
+    },
     originals: { put: localOnly("originals"), get: localOnly("originals") },
   }
 }
@@ -166,6 +174,7 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
       const { standIn } = await import("../../apps/api/src/testing/stand-in.js")
       const { Replay } = await import("../../apps/api/src/testing/aira-replay.js")
       const { readSignInMail } = await import("../../apps/api/src/account/testing/read-sign-in-mail.js")
+      const { photoSite } = await import("../../apps/api/src/testing/photo-site.js")
       const { mcpRoutes, signInRoutes, accountRoutes } = await import("../../packages/catalog/src/index.ts")
       const { LocalOriginalStore } = await import("../../apps/api/src/platform/local-original-store.js")
       const originals = new LocalOriginalStore(Date.now, "https://original.test")
@@ -194,6 +203,7 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
       const listen = new DeckListen(environment.LISTEN_DATABASE_URL)
       const mails: Mail[] = []
       const replay = new Replay()
+      const { service: photoService, ...photos } = photoSite()
       const server = createApi({
         session,
         deck,
@@ -209,6 +219,7 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
           log: () => undefined,
         },
         originals,
+        photoService,
         logoNet: (await import("./logo-site")).logoSiteNet(),
         fonts: new FontSource(fontShelf(shelfFolder), offShelf),
         send: async (mail) => {
@@ -256,6 +267,7 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
         hold: () => replay.hold(),
         release: () => replay.release(),
         originals,
+        photos,
         async seedTemplate(deckId, cookie, name) {
           const id = `t${randomBytes(8).toString("hex")}`
           await admin.query(
