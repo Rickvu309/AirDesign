@@ -51,7 +51,7 @@ function tab(remote: DoomRemote): Tab {
     },
     edit: async (body) => {
       cut()
-      spy.sent.push(body.edit.once)
+      for (const { edit } of [body, ...(body.next ?? [])]) spy.sent.push(edit.once)
       return remote.edit(body)
     },
   }

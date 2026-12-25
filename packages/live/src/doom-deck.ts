@@ -8,6 +8,7 @@ import {
   dropped,
   healedUnder,
   landed,
+  nextAfter,
   ownedAt,
   queueEditOn,
   readGap,
@@ -95,6 +96,7 @@ export function connected(
   let applied = 0
   const edits = () => role === "owner" || role === "can-edit"
   let newer = false
+  let takesNext = false
   const remote = watchNewer(wire, () => {
     if (newer) return
     newer = true
@@ -307,12 +309,16 @@ export function connected(
         await save({ queue })
         continue
       }
+      const next = takesNext ? nextAfter(queue, reworks) : []
+      takesNext = false
       let answer
       try {
-        answer = await remote.edit({ deck, edit: sendable(head) })
+        answer = await remote.edit({ deck, edit: sendable(head), ...(next.length > 0 && { next }) })
       } catch (error) {
         return link.thrown(once, error)
       }
+      if (!answer.ok && next.length > 0) continue
+      takesNext = answer.ok && answer.next === true
       if (answer.ok || answer.refusal === "edit" || answer.refusal === "size" || answer.refusal === "field") reached()
       if (answer.ok) {
         if (!(await reach(answer.rev).catch(() => false))) return offline

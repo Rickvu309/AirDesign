@@ -61,7 +61,7 @@ function spied(remote: DoomRemote): Spied {
     edit: async (body) => {
       if (spy.offline || spy.blockEdits) throw new TypeError("offline")
       spy.beforeSend?.()
-      spy.sent.push(JSON.parse(JSON.stringify(body.edit)) as doom.Edit)
+      for (const { edit } of [body, ...(body.next ?? [])]) spy.sent.push(JSON.parse(JSON.stringify(edit)) as doom.Edit)
       const answer = await remote.edit(body)
       if (spy.loseNextAnswer) {
         spy.loseNextAnswer = false

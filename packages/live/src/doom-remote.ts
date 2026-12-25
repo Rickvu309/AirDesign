@@ -2,6 +2,7 @@ import {
   readDeckId,
   doomRoutes,
   formatHeaders,
+  landInTurn,
   reloadHeader,
   type DeckId,
   type DoomCaught,
@@ -11,6 +12,7 @@ import {
   type DoomRan,
   type DoomRunTimes,
   type FileFormat,
+  type NextEdit,
   type SlideScreenshots,
   type TabSelection,
 } from "@airdesign/catalog"
@@ -28,7 +30,11 @@ export type DoomRemote = {
     readonly after?: number
     readonly held?: readonly string[]
   }): Promise<DoomOpened>
-  edit(body: { readonly deck: string; readonly edit: doom.Edit }): Promise<DoomLanded>
+  edit(body: {
+    readonly deck: string
+    readonly edit: doom.Edit
+    readonly next?: readonly NextEdit<doom.Edit>[]
+  }): Promise<DoomLanded>
   since(
     body: {
       readonly deck: string
@@ -160,30 +166,31 @@ export function memoryDoomRemote(
       const stored = id.ok ? decks.get(id.deck) : undefined
       return id.ok && stored !== undefined ? opened(id.deck, asked(stored.fold, body)) : refusal("deck")
     },
-    async edit(body) {
-      const id = readDeckId(body.deck)
-      const stored = id.ok ? decks.get(id.deck) : undefined
-      if (!id.ok || stored === undefined) return refusal("deck")
-      const accepted = stored.fold.onces.get(body.edit.once)
-      if (accepted !== undefined) return { ok: true, deck: id.deck, rev: accepted }
-      const read = doom.readEdit(wire(body.edit), stored.fold)
-      if (doom.isRefusal(read)) return { ok: false, refusal: "edit", ...read }
-      const landed = { ...doom.completedEdit(stored.fold, read), rev: doom.rev(stored.fold.rev + 1) }
-      const landing = doom.landEdit(stored.fold, landed, {
-        accepting: true,
-        counts: () => doom.countsOf(stored.fold),
-        deck: () => doom.hasDeck(stored.fold),
-      })
-      if (doom.isRefusal(landing)) return { ok: false, refusal: "edit", ...landing }
-      const next = landing.doom
-      if (next === stored.fold) return { ok: true, deck: id.deck, rev: next.rev }
-      if ((read.author.kind === "agent" && read.author.run !== undefined) || read.runUndo !== undefined)
-        stored.replaced.set(landed.rev, doom.replacedBy(stored.fold, landed))
-      stored.fold = next
-      stored.log.push(landed)
-      wake(stored)
-      return { ok: true, deck: id.deck, rev: landed.rev }
-    },
+    edit: (body) =>
+      landInTurn(body.edit, body.next ?? [], async (edit): Promise<DoomLanded> => {
+        const id = readDeckId(body.deck)
+        const stored = id.ok ? decks.get(id.deck) : undefined
+        if (!id.ok || stored === undefined) return refusal("deck")
+        const accepted = stored.fold.onces.get(edit.once as string)
+        if (accepted !== undefined) return { ok: true, deck: id.deck, rev: accepted }
+        const read = doom.readEdit(wire(edit), stored.fold)
+        if (doom.isRefusal(read)) return { ok: false, refusal: "edit", ...read }
+        const landed = { ...doom.completedEdit(stored.fold, read), rev: doom.rev(stored.fold.rev + 1) }
+        const landing = doom.landEdit(stored.fold, landed, {
+          accepting: true,
+          counts: () => doom.countsOf(stored.fold),
+          deck: () => doom.hasDeck(stored.fold),
+        })
+        if (doom.isRefusal(landing)) return { ok: false, refusal: "edit", ...landing }
+        const next = landing.doom
+        if (next === stored.fold) return { ok: true, deck: id.deck, rev: next.rev }
+        if ((read.author.kind === "agent" && read.author.run !== undefined) || read.runUndo !== undefined)
+          stored.replaced.set(landed.rev, doom.replacedBy(stored.fold, landed))
+        stored.fold = next
+        stored.log.push(landed)
+        wake(stored)
+        return { ok: true, deck: id.deck, rev: landed.rev }
+      }),
     async run(body) {
       const id = readDeckId(body.deck)
       const stored = id.ok ? decks.get(id.deck) : undefined
