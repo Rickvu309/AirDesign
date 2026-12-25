@@ -13,6 +13,7 @@ export function pauses(gl: WebGL2RenderingContext, time: Pick<Performance, "now"
   const until = async (over: () => boolean) => {
     if (deaf) {
       gl.finish()
+      await turn()
       return
     }
     const begun = time.now()

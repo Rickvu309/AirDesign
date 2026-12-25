@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 import { beatsOf, clockShown, frameAt, lengthOf, placeAt, rulerStep, shotAt, startOf, steppedBeat } from "./film-time"
 import { lengthLimits, lengthWrites, tempoWrites } from "./film-writes"
 import { filmOf, readFilm, sameFilm } from "./read-film"
-import { actor, deckOf, edited, filmWith, ink, picture, shot } from "./testing/film-file"
+import { actor, deckOf, edited, filmWith, ink, kite, picture, shot } from "./testing/film-file"
 
 describe("reading a film from its file", () => {
   it("gives the shots in the order of the slides, with their tempo and their pictures", () => {

@@ -26,7 +26,13 @@ export const shot = {
   light: { az: -38, el: 48, hard: 0.7 },
   sound: "hit",
 }
-const kite = { name: "Kite", from: { media: picture("a") }, made: { cut: picture("b") }, thick: 0.3, colors: [ink] }
+export const kite = {
+  name: "Kite",
+  from: { media: picture("a") },
+  made: { cut: picture("b") },
+  thick: 0.3,
+  colors: [ink],
+}
 const person = { kind: "person", id: "one" } as const
 
 export function edited(view: doom.Doom, writes: readonly object[]): doom.Doom {
