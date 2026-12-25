@@ -312,16 +312,20 @@ describe("each source answers only pictures a person may publish, with who made 
 })
 
 describe("a search picks its source and shows what it found", () => {
-  it("uses stock photos when they are set up, and real-world photos when they are not, fail or find nothing", async () => {
-    const world = finds(oneOf(1))
-    const from = async (stock: PictureSource | undefined) => {
-      const found = await pictureSearch({ ...(stock === undefined ? {} : { stock }), world }).find(ask)
-      return found.ok && found.from
+  it("asks stock and real-world photos at once, and answers with the one that found some when the other fails", async () => {
+    const at = (number: number) => ({ ...oneOf(number), page: `https://www.pexels.com/photo/${String(number)}/` })
+    const world = finds(at(1), at(2), at(3))
+    const alts = async (sources: Parameters<typeof pictureSearch>[0]) => {
+      const found = await pictureSearch(sources).find({ ...ask, count: 4 })
+      return found.ok && found.photos.map(({ page }) => Number(page.split("/").at(-2)))
     }
-    expect(await from(finds(oneOf(2)))).toBe("stock")
-    expect(await from(undefined)).toBe("world")
-    expect(await from(finds())).toBe("world")
-    expect(await from(async () => ({ ok: false, refusal: "limit" }))).toBe("world")
+    const busy: PictureSource = async () => ({ ok: false, refusal: "limit" })
+    expect(await alts({ stock: finds(at(4), at(1), at(5)), world })).toEqual([4, 1, 2, 5])
+    expect(await alts({ stock: finds(), world })).toEqual([1, 2, 3])
+    expect(await alts({ world })).toEqual([1, 2, 3])
+    expect(await alts({ stock: busy, world })).toEqual([1, 2, 3])
+    expect(await alts({ stock: finds(at(4)), world: busy })).toEqual([4])
+    expect(await pictureSearch({ stock: busy, world: busy }).find(ask)).toEqual({ ok: false, refusal: "limit" })
     expect(await pictureSearch({ world }).find({ ...ask, from: "stock" })).toEqual({ ok: false, refusal: "setup" })
   })
 

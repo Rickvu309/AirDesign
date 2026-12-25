@@ -53,14 +53,14 @@ describe("photos() finds stock photos that carry their photographer's credit", (
     expect(answer.fields.note).toBe("The script did not change the deck.")
   })
 
-  it("works with no deck open, and asks for six photos by default", async () => {
+  it("works with no deck open, and asks for nine photos by default", async () => {
     const asked: PhotoAsk[] = []
     const answer = await answering({ ok: true, from: "stock", photos: [] }, asked)(
       'photos({ query: "terrazzo" })',
       null,
     )
     expect(answer.ok).toBe(true)
-    expect(asked).toEqual([{ query: "terrazzo", from: undefined, orientation: undefined, count: 6 }])
+    expect(asked).toEqual([{ query: "terrazzo", from: undefined, orientation: undefined, count: 9 }])
     expect(answer.fields.result.note).toContain("Nothing matched")
   })
 
@@ -85,7 +85,7 @@ describe("photos() finds stock photos that carry their photographer's credit", (
     expect(asked[0]?.from).toBe("art")
     const answer = await answering({ ok: false, refusal: "setup" })('photos({ query: "oak", from: "stock" })')
     expect(answer.fields.result).toMatchObject({ photos: [], refusal: "setup" })
-    expect(answer.fields.result.note).toContain('Leave from out, or use "world"')
+    expect(answer.fields.result.note).toContain("Leave from out, or name another")
   })
 
   it("says how to place an icon, with one style for the whole deck", async () => {
@@ -160,7 +160,7 @@ describe("photos() finds stock photos that carry their photographer's credit", (
     ['photos({ query: "oak", orientation: "wide" })', "orientation", "Name landscape, portrait, square"],
     ['photos({ query: "oak", count: 13 })', "count", "from 1 to 12"],
     ['photos({ query: "oak", count: 1.5 })', "count", "from 1 to 12"],
-    ['photos({ query: "oak", size: "large" })', "size", "Its fields: query, from, style, orientation, count."],
+    ['photos({ query: "oak", size: "large" })', "size", "Its fields: query, from, page, style, orientation, count."],
     ['photos({ query: "oak", from: "icon", style: "neon" })', "style", "name clay, 3d"],
     ['photos({ query: "oak", from: "art", style: "clay" })', "style", "only"],
     ['photos({ query: "oak", from: "flickr" })', "from", "museums"],

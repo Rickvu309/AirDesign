@@ -37,6 +37,17 @@ export const side = (value: unknown) => {
 export const plain = (value: unknown, most: number) =>
   typeof value === "string" ? [...value.replace(/\s+/g, " ").trim()].slice(0, most).join("") : ""
 
+const joining = new Set(["a", "an", "and", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with"])
+
+export const wordsOf = (text: string): readonly string[] =>
+  (text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? []).filter((word) => !joining.has(word))
+
+export function byTurns(...lists: readonly (readonly Found[])[]): readonly Found[] {
+  const longest = Math.max(0, ...lists.map((list) => list.length))
+  const turns = Array.from({ length: longest }, (_, at) => lists.flatMap((list) => list[at] ?? [])).flat()
+  return [...new Map(turns.toReversed().map((photo) => [photo.page, photo])).values()].toReversed()
+}
+
 export const nameOf = (value: unknown) => plain(value, longestName)
 export const altOf = (value: unknown) => plain(value, longestAlt)
 
@@ -83,3 +94,12 @@ export async function askJson(
     return { ok: false, refusal: "server" }
   }
 }
+
+export const together =
+  (...sources: readonly PictureSource[]): PictureSource =>
+  async (ask, over) => {
+    const found = await Promise.all(sources.map((source) => source(ask, over)))
+    const [first] = found
+    if (first !== undefined && found.every((each) => !each.ok)) return first
+    return { ok: true, photos: byTurns(...found.map((each) => (each.ok ? each.photos : []))) }
+  }

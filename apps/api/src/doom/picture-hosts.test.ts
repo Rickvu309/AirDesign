@@ -5,6 +5,7 @@ import { personPictures } from "./agent-images.js"
 describe("Aira places a picture its search found without asking the person", () => {
   it.each([
     "https://images.pexels.com/photos/1/a.jpeg",
+    "https://isorepublic.com/wp-content/uploads/2020/01/a-2048x1365.jpg",
     "https://upload.wikimedia.org/wikipedia/commons/a/ab/A.jpg",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/A.jpg/1920px-A.jpg",
     "https://www.artic.edu/iiif/2/a/full/1686,/0/default.jpg",

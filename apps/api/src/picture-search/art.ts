@@ -2,6 +2,7 @@ import type { PinnedNet } from "../platform/pinned-net.js"
 import {
   altOf,
   askJson,
+  byTurns,
   field,
   type Found,
   listOf,
@@ -125,11 +126,6 @@ async function cleveland(net: PinnedNet, { query }: PictureAsk, over?: AbortSign
   if (!answer.ok) return answer
   return { ok: true, photos: listOf(field(answer.json, "data")).flatMap((raw) => fromCleveland(raw) ?? []) }
 }
-
-const byTurns = <Item>(left: readonly Item[], right: readonly Item[]): readonly Item[] =>
-  Array.from({ length: Math.max(left.length, right.length) }, (_, at) => [left[at], right[at]])
-    .flat()
-    .filter((item) => item !== undefined)
 
 export const artPictures =
   (net: PinnedNet = searchNet): PictureSource =>
