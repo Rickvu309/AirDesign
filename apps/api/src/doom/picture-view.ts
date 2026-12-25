@@ -22,19 +22,30 @@ type Viewing = {
   readonly charge?: (bytes: number) => Promise<boolean>
 }
 
+export type Shown = Uint8Array | undefined | typeof busy
+
 const kept = new Map<string, Uint8Array | null>()
 const keptMost = { bytes: 64_000_000, entries: 10_000 }
 let keptBytes = 0
 
-function keep(name: string, view: Uint8Array | null): Uint8Array | undefined {
+export function keep(name: string, view: Uint8Array | null): Uint8Array | undefined {
+  keptBytes += (view?.byteLength ?? 0) - (kept.get(name)?.byteLength ?? 0)
+  kept.delete(name)
   kept.set(name, view)
-  keptBytes += view?.byteLength ?? 0
   for (const [each, held] of kept) {
     if (keptBytes <= keptMost.bytes && kept.size <= keptMost.entries) break
     kept.delete(each)
     keptBytes -= held?.byteLength ?? 0
   }
   return view ?? undefined
+}
+
+export function recent(name: string): Uint8Array | null | undefined {
+  const known = kept.get(name)
+  if (known === undefined) return undefined
+  kept.delete(name)
+  kept.set(name, known)
+  return known
 }
 
 const viewWait = { tries: 120, step: 250, bytes: 64_000_000 }
@@ -61,7 +72,7 @@ async function drawn(lane: string, stored: Uint8Array, size: ViewSize, fresh: bo
   return made === undefined || "refusal" in made ? undefined : made.bytes
 }
 
-async function made(name: string, stored: Uint8Array, viewing: Viewing): Promise<Uint8Array | undefined | typeof busy> {
+async function made(name: string, stored: Uint8Array, viewing: Viewing): Promise<Shown> {
   const durable = await viewing.store.read(name)
   if (durable !== undefined) return keep(name, durable)
   const bytes = await drawn(viewing.lane, stored, viewing.size, viewing.fresh === true)
@@ -74,9 +85,15 @@ async function made(name: string, stored: Uint8Array, viewing: Viewing): Promise
   return keep(name, bytes)
 }
 
-const making = new Map<string, Promise<Uint8Array | undefined | typeof busy>>()
+const making = new Map<string, Promise<unknown>>()
 
-export async function viewOf(stored: Uint8Array, viewing: Viewing): Promise<Uint8Array | undefined | typeof busy> {
+export function once<Made extends Shown>(name: string, make: () => Promise<Made>): Promise<Made> {
+  const started = (making.get(name) as Promise<Made> | undefined) ?? make().finally(() => making.delete(name))
+  making.set(name, started)
+  return started
+}
+
+export async function viewOf(stored: Uint8Array, viewing: Viewing): Promise<Shown> {
   const type = mediaTypeOf(stored)
   if (type === null) return undefined
   if (type !== "image/svg+xml") {
@@ -85,17 +102,8 @@ export async function viewOf(stored: Uint8Array, viewing: Viewing): Promise<Uint
   }
   if (stored.byteLength > limits.svgBytes) return undefined
   const name = `${viewing.key}.${viewing.size}`
-  const known = kept.get(name)
-  if (known !== undefined) {
-    kept.delete(name)
-    kept.set(name, known)
-    return known ?? undefined
-  }
-  const pending = making.get(name)
-  if (pending !== undefined) return pending
-  const started = made(name, stored, viewing).finally(() => making.delete(name))
-  making.set(name, started)
-  return started
+  const known = recent(name)
+  return known === undefined ? once(name, () => made(name, stored, viewing)) : (known ?? undefined)
 }
 
 type Drawings = ReadonlyMap<ViewSize, Uint8Array>

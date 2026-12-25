@@ -5,7 +5,9 @@ import { withOpacity } from "./node-effects.js"
 type Paint = doom.ResolvedPaint
 type Gradient = Extract<Paint, { kind: "gradient" }>
 
-export type AssetUrl = (asset: string) => string | undefined
+type Extent = { readonly w: number; readonly h: number }
+
+export type AssetUrl = (asset: string, shown?: Extent) => string | undefined
 
 export const shownAsset = (assetUrl: AssetUrl, asset: string): string | undefined =>
   doom.embeddedPng(asset) === null ? assetUrl(asset) : asset
@@ -67,7 +69,12 @@ function recolored(look: CSSProperties, recolor: string): CSSProperties {
   }
 }
 
-export function paintLook(paint: Paint, assetUrl: AssetUrl): CSSProperties | null {
+function shownWhole({ fit, crop }: Extract<Paint, { kind: "image" }>, box: Extent | undefined): Extent | undefined {
+  if (fit === "tile" || box === undefined) return undefined
+  return fit === "crop" && crop !== undefined ? { w: box.w / crop.w, h: box.h / crop.h } : box
+}
+
+export function paintLook(paint: Paint, assetUrl: AssetUrl, box?: Extent): CSSProperties | null {
   if (paint.kind === "solid") return { background: paint.color }
   if (paint.kind === "gradient")
     return {
@@ -76,17 +83,21 @@ export function paintLook(paint: Paint, assetUrl: AssetUrl): CSSProperties | nul
           ? `radial-gradient(${radialText(paint)}, ${stopText(paint.stops)})`
           : `linear-gradient(${String(paint.angle + 90)}deg, ${stopText(paint.stops)})`,
     }
-  const url = shownAsset(assetUrl, paint.asset)
+  const url = shownAsset((asset) => assetUrl(asset, shownWhole(paint, box)), paint.asset)
   if (url === undefined) return null
   const look = imageLook(paint, url)
   return paint.recolor === undefined ? look : recolored(look, paint.recolor)
 }
 
-export function PaintLayers(props: { readonly fills: readonly Paint[]; readonly assetUrl: AssetUrl }) {
+export function PaintLayers(props: {
+  readonly fills: readonly Paint[]
+  readonly assetUrl: AssetUrl
+  readonly box: Extent
+}) {
   return (
     <>
       {props.fills.map((paint, at) => {
-        const look = paintLook(paint, props.assetUrl)
+        const look = paintLook(paint, props.assetUrl, props.box)
         if (look === null) return null
         return (
           <div

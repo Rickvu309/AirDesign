@@ -111,7 +111,20 @@ async function view(asked: Asked<"view">): Promise<PictureDone> {
   return { id: asked.id, kind: "png", bytes: bytesOf(png), width, height }
 }
 
-const jobs = { draw: drawn, cut, accept, size, view } as const
+const profileMost = 4_096
+
+async function shrink(asked: Asked<"shrink">): Promise<PictureDone> {
+  const read = () => sharp(asked.bytes, { limitInputPixels: asked.pixels })
+  const { pages = 1, space, icc } = await read().metadata()
+  if (pages > 1 || Buffer.from(asked.bytes.buffer, asked.bytes.byteOffset, asked.bytes.length).includes("acTL"))
+    return { id: asked.id, whole: true }
+  const fitted = read().autoOrient().resize(asked.width, asked.height, { fit: "outside", withoutEnlargement: true })
+  const wide = space === "srgb" && icc !== undefined && icc.length <= profileMost
+  const small = await (wide ? fitted.keepIccProfile() : fitted).webp({ quality: 80, effort: 2 }).toBuffer()
+  return { id: asked.id, small: bytesOf(small) }
+}
+
+const jobs = { draw: drawn, cut, accept, size, view, shrink } as const
 
 const read: ReadonlySet<PictureAsked["op"]> = new Set(["accept", "size", "view"])
 

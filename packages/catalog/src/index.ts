@@ -74,6 +74,7 @@ export {
 } from "./logo-wire.js"
 
 export { storableText } from "./storable-text.js"
+export { photoSizeFor, photoSizes, photoViewPath, readPhotoSize, type PhotoSize } from "./photo-size.js"
 export {
   deckRoutes,
   deckExportRoute,

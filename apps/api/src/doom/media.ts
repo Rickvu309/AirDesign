@@ -9,6 +9,7 @@ import { anonymousLane } from "../platform/fair-queue.js"
 import { busy, sizeSvg, spent } from "../platform/svg-draw.js"
 import { accountStoredSql } from "./account-room.js"
 import { type ViewSize, drawingBytes, drawingRoom, drawingsOf, keepDrawings, viewOf } from "./picture-view.js"
+import { type Original, shownOf } from "./photo-copy.js"
 import { canEditDeck, editorSql } from "./deck-access.js"
 import { pictureReader } from "./picture-reader.js"
 
@@ -210,18 +211,25 @@ export async function storedMedia(
   store: OriginalStore | undefined,
   stores: number,
   size: ViewSize = "full",
+  asked?: string,
 ): Promise<Uint8Array | undefined | typeof busy> {
   const row = await heldPicture(db, deck, sha256)
   if (row === undefined || store === undefined) return undefined
-  const stored = namedBytes(await store.read(row.key), sha256, store)
-  if (stored === undefined) return undefined
-  return viewOf(stored, {
-    key: row.key,
-    store,
-    lane: row.account ?? anonymousLane,
-    size,
-    fresh: row.fits,
-    charge: async (bytes) => (await db.query(chargeSql, [row.key, bytes, stores])).rows.length > 0,
+  const viewing = { key: row.key, store, lane: row.account ?? anonymousLane }
+  const original: Original = {
+    read: async () => namedBytes(await store.read(row.key), sha256, store),
+    show: (stored) =>
+      viewOf(stored, {
+        ...viewing,
+        size,
+        fresh: row.fits,
+        charge: async (bytes) => (await db.query(chargeSql, [row.key, bytes, stores])).rows.length > 0,
+      }),
+  }
+  return shownOf(original, asked, {
+    ...viewing,
+    bytes: row.bytes,
+    held: async () => (await held(db, deck, sha256)) !== undefined,
   })
 }
 
@@ -289,9 +297,10 @@ export async function mediaView(
   email: string,
   store: OriginalStore | undefined,
   stores: number,
+  asked?: string,
 ): Promise<Uint8Array | undefined | typeof busy> {
   if ((await unreadable(db, parsed, email)) !== undefined) return undefined
-  return storedMedia(db, parsed.deck, parsed.sha256, store, stores)
+  return storedMedia(db, parsed.deck, parsed.sha256, store, stores, "full", asked)
 }
 
 export async function mediaBytes(

@@ -52,7 +52,7 @@ export function SlidePaint(props: {
         }}
       >
         <div style={{ position: "absolute", inset: 0 }}>
-          <PaintLayers fills={props.background} assetUrl={assetUrl} />
+          <PaintLayers fills={props.background} assetUrl={assetUrl} box={size} />
         </div>
         <MaskedChildren
           nodes={props.nodes}

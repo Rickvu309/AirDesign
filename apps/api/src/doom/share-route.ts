@@ -151,12 +151,12 @@ export function shareRouteList<Visit extends ShareVisit>(http: ShareHttp<Visit>)
       serve: async (visit) => {
         const email = await http.signedIn(visit)
         if (email === undefined) return
-        const parsed = deckRoutes.media.read(Object.fromEntries(visit.query))
+        const { size, ...asked } = Object.fromEntries(visit.query)
+        const parsed = deckRoutes.media.read(asked)
+        const { stored } = accountLimitsOf(visit.options)
         sendPicture(
           visit.res,
-          parsed.ok
-            ? await mediaView(db(visit), parsed, email, visit.options.originals, accountLimitsOf(visit.options).stored)
-            : undefined,
+          parsed.ok ? await mediaView(db(visit), parsed, email, visit.options.originals, stored, size) : undefined,
         )
       },
     },

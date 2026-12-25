@@ -2,7 +2,7 @@ import { type ChildProcess, fork } from "node:child_process"
 import { realpathSync } from "node:fs"
 import { extname } from "node:path"
 import { fileURLToPath } from "node:url"
-import { type inkBox, limits } from "@airdesign/doom"
+import { type inkBox, limits, type PixelSize } from "@airdesign/doom"
 
 import { DrawingBudget, type Budget, type Hold } from "./drawing-budget.js"
 
@@ -44,9 +44,12 @@ export type PictureAsk =
   | { readonly op: "accept"; readonly bytes: Uint8Array }
   | { readonly op: "size"; readonly bytes: Uint8Array }
   | { readonly op: "view"; readonly bytes: Uint8Array; readonly side: number }
+  | { readonly op: "shrink"; readonly bytes: Uint8Array; readonly width: number; readonly height: number }
   | { readonly op: "photo"; readonly photo: unknown }
 
-type Done = Drawn | Cut | Accepted | Viewed | { readonly photo: unknown }
+type Shrunk = { readonly whole: true } | { readonly small: Uint8Array }
+
+type Done = Shrunk | Drawn | Cut | Accepted | Viewed | { readonly photo: unknown }
 
 export type PictureDone = { readonly id: number } & (Done | { readonly failed: true })
 
@@ -134,6 +137,10 @@ export class PictureWorker {
 
   view(lane: string, bytes: Uint8Array, side: number, fresh = false): Promise<Viewed | undefined | Turned> {
     return this.asked(lane, { op: "view", bytes, side }, fresh) as Promise<Viewed | undefined | Turned>
+  }
+
+  shrink(lane: string, bytes: Uint8Array, room: PixelSize): Promise<Shrunk | undefined | typeof busy> {
+    return this.asked(lane, { op: "shrink", bytes, ...room }, false) as Promise<Shrunk | undefined | typeof busy>
   }
 
   async photo<Answer>(lane: string, photo: unknown): Promise<Answer | undefined | Turned> {
@@ -246,3 +253,7 @@ export const sizeSvg = (lane: string, bytes: Uint8Array) => shared.size(lane, by
 
 export const viewSvg = (lane: string, bytes: Uint8Array, side: number, fresh = false) =>
   shared.view(lane, bytes, side, fresh)
+
+const photos = new PictureWorker({ limits: { ...pictureLimits, perLane: 5, anonymous: 5 } })
+
+export const shrinkRaster = (lane: string, bytes: Uint8Array, room: PixelSize) => photos.shrink(lane, bytes, room)

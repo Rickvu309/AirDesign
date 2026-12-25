@@ -7,7 +7,7 @@ import { chargedSql } from "./account-room.js"
 import { nodeRows, writeNodesSql } from "./doom-rows.js"
 import { deckMedia } from "./deck-media.js"
 import { digestOf, mediaKey } from "./media.js"
-import { viewKeys } from "./picture-view.js"
+import { viewCopier } from "./view-copier.js"
 
 const cloneSql = `
 with inserted as (
@@ -98,14 +98,6 @@ type CloneFor =
 export const copiedBytes = (copies: readonly Copied[]): number =>
   copies.reduce((sum, copy) => sum + copy.bytes + copy.views, 0)
 
-async function copiedViews(store: OriginalStore, from: string, to: string): Promise<number> {
-  const into = viewKeys(to)
-  let bytes = 0
-  for (const [at, view] of viewKeys(from).entries())
-    if (await store.copy(view, into[at]!)) bytes += (await store.size(into[at]!)) ?? 0
-  return bytes
-}
-
 export async function dropCopies(db: Sql, copies: readonly Held[], email: string): Promise<void> {
   if (copies.length > 0) await db.query(queueSql, [copies.map((copy) => copy.key), email])
 }
@@ -121,6 +113,7 @@ export async function copyObjects(
   if (store === undefined) return { ok: false, refusal: "storage" }
   await db.query(unqueueSql, [sources.map((source) => keyOf(source.sha256))])
   const copied: Copied[] = []
+  const copiedViews = await viewCopier(db, sources)
   const queue = [...sources]
   let missing = false
   const worker = async () => {
