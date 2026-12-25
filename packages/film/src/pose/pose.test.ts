@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest"
 import type { Actor } from "../film.js"
 import { sampleActor, sampleShot } from "../testing/sample-film.js"
+import { eyeOf } from "./eye.js"
 import { spot } from "./patterns.js"
 import { type Pose, poseOf } from "./pose.js"
 import { eased } from "./timing.js"
 
-const body = { ratio: 16 / 9, foot: -0.9, tall: 1, fit: 0.7 }
+const body = { ratio: 16 / 9, foot: -0.9, tall: 1, high: 1.8, fit: 0.7 }
 const crowds = [
   "ring",
   "rows",
@@ -67,6 +68,46 @@ describe("where the things in a shot stand", () => {
     },
   )
 
+  it.each(moves.filter((move) => move !== "still"))("moves something with %s", (move) => {
+    const at = (how: (typeof moves)[number], beat: number) =>
+      placesOf(poseAt({ clone: crowd("rows", 12), move: { how, amount: 1, every: 1 } }, beat))
+    const beats = [0.2, 0.7, 1.3, 2.6]
+    expect(beats.map((beat) => at(move, beat))).not.toEqual(beats.map((beat) => at("still", beat)))
+  })
+
+  it.each(["wave", "flip", "chase", "hop", "orbit", "turn"] as const)("never jumps with %s on fast beats", (how) => {
+    for (const pattern of ["rows", "line", "wall"] as const)
+      for (const every of [0.25, 0.5, 1]) {
+        const at = (beat: number) =>
+          placesOf(poseAt({ clone: crowd(pattern, 40), move: { how, amount: 1, every } }, beat))
+        for (let next = every; next < 4; next += every) {
+          const before = at(next - 1e-5)
+          for (const [index, place] of at(next + 1e-5).entries())
+            for (const axis of [0, 1, 2]) expect(Math.abs(place[axis]! - before[index]![axis]!)).toBeLessThan(0.02)
+        }
+      }
+  })
+
+  it.each([
+    { thing: "a bottle", room: { foot: -1.6, tall: 3, high: 3.2, fit: 0.4 } },
+    { thing: "a plate", room: { foot: -0.3, tall: 0.3, high: 0.6, fit: 0.9 } },
+  ])("stacks $thing without gaps or overlap", ({ room }) => {
+    const actor = sampleActor({ clone: crowd("stack", 9) })
+    const levels = placesOf(poseOf(sampleShot({ actors: [actor] }), actor, 1, { ratio: 16 / 9, ...room }))
+    const high = levels[0]![7]! * room.high
+    for (let level = 1; level < 9; level++) {
+      const step = levels[level]![1]! - levels[level - 1]![1]!
+      expect(step / high).toBeGreaterThan(0.95)
+      expect(step / high).toBeLessThan(1.01)
+    }
+  })
+
+  it("keeps an avalanche on the ground", () => {
+    for (const beat of [0, 1.5, 3.7])
+      for (const place of placesOf(poseAt({ clone: crowd("avalanche", 200) }, beat)))
+        expect(place[1]! + body.foot * place[7]!).toBeGreaterThan(-0.02)
+  })
+
   it("gives the same place each time it is asked, so a frame can be drawn alone", () => {
     const changes = { clone: crowd("swarm", 60), move: { how: "float" as const, amount: 1, every: 2 } }
     const later = placesOf(poseAt(changes, 2.25))
@@ -110,6 +151,25 @@ describe("where the things in a shot stand", () => {
 })
 
 describe("the camera's way", () => {
+  it("does not swing over the top or into the thing with spring", () => {
+    const from = { az: 0, el: 0, far: 12, mm: 120, x: 0, y: 0, roll: 0 }
+    const shot = sampleShot({ camera: { from, to: { ...from, el: 86, far: 2, mm: 18 }, ease: "spring" } })
+    for (let beat = 0; beat <= shot.beats; beat += 0.05) {
+      const { at, look, up, degrees } = eyeOf(shot, beat, 16 / 9, 1)
+      expect(at.distanceTo(look)).toBeGreaterThan(1.9)
+      expect(up.y).toBeGreaterThanOrEqual(0)
+      expect(degrees).toBeLessThan(70)
+    }
+  })
+
+  it("does not shake for a landing the freeze has stopped", () => {
+    const actor = sampleActor({ move: { how: "drop", amount: 1, every: 9 } })
+    const shot = sampleShot({ actors: [actor] })
+    const looks = (frozen: typeof shot) => eyeOf(frozen, 1.1, 16 / 9, 1).look.toArray()
+    expect(looks({ ...shot, freeze: 0.5 })).toEqual(looks({ ...shot, actors: [sampleActor()] }))
+    expect(looks(shot)).not.toEqual(looks({ ...shot, freeze: 0.5 }))
+  })
+
   it.each(["glide", "push", "whip", "even", "snap", "spring"] as const)(
     "starts and ends on its marks with %s",
     (how) => {

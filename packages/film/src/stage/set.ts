@@ -112,7 +112,13 @@ export function openSet(castIn: (material: Material) => Cast | undefined) {
   function act(shot: Shot, actor: Actor, slot: number, beat: number, ratio: number) {
     const cast = castOf(actor.cast)
     if (cast === undefined) return
-    const pose = poseOf(shot, actor, beat, { ratio, foot: cast.foot, tall: cast.tall, fit: cast.fit })
+    const pose = poseOf(shot, actor, beat, {
+      ratio,
+      foot: cast.foot,
+      tall: cast.tall,
+      high: cast.top - cast.foot,
+      fit: cast.fit,
+    })
     if (pose.count === 0) return
     const sliced = actor.form === "cuts" && pose.most <= mostSliced
     const parts = sliced ? pose.most * slabs : pose.most
@@ -209,7 +215,7 @@ export function openSet(castIn: (material: Material) => Cast | undefined) {
       scene,
       ground: shot.ground,
       pose(frame, moment) {
-        if (moment.when !== "between") sign.write(shot, heldOf(frame))
+        if (moment.when !== "between") sign.write(shot, beatOf(frame))
         pose(shot, heldOf(frame), ratio, moment)
       },
       eye: (frame) => eyeOf(shot, beatOf(frame), ratio, high),

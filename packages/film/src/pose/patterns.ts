@@ -98,7 +98,13 @@ function outward(into: Quaternion, heading: Vector3) {
 const fromMiddle = (index: number) => (index % 2 === 1 ? (index + 1) / 2 : -index / 2)
 const highest = 9
 
-export type Room = { readonly ratio: number; readonly foot: number; readonly tall: number; readonly fit: number }
+export type Room = {
+  readonly ratio: number
+  readonly foot: number
+  readonly tall: number
+  readonly high: number
+  readonly fit: number
+}
 type Clone = Actor["clone"]
 
 export const countOf = ({ how, n, word }: Clone, { ratio, tall }: Room): number => {
@@ -217,7 +223,11 @@ export function arrange(into: Spot, clone: Clone, index: number, count: number, 
       const { x, y } = gridOf(Math.ceil(count / highest), 1.25, 1.1 * gap, 0.95 * gap)[Math.floor(index / highest)]!
       const level = index % highest
       into.size = 0.62
-      at.set(x + (dice(index, 26) - 0.5) * 0.05, level * room.tall * 0.62 * 0.98 - room.foot * room.fit * 0.62, y)
+      at.set(
+        x + (dice(index, 26) - 0.5) * 0.05,
+        level * room.high * room.fit * 0.62 * 0.98 - room.foot * room.fit * 0.62,
+        y,
+      )
       turned(turn, 0, (dice(index, 27) - 0.5) * 0.5, 0)
       return
     }
@@ -239,7 +249,7 @@ export function arrange(into: Spot, clone: Clone, index: number, count: number, 
       into.size = (0.3 + 0.32 * dice(index, 35)) * Math.min(1, Math.min(down, 1 - down) * 14)
       at.set(
         (dice(index, 36) - 0.5) * (5 + 6 * down) * gap * Math.max(0.6, room.ratio / 1.78),
-        5.4 * (1 - down) ** 1.6 - 0.6 + bounce,
+        5.4 * (1 - down) ** 1.6 - room.foot * room.fit * into.size + bounce,
         -9 + 13 * down,
       )
       turned(turn, down * 22 + index, dice(index, 37) * circle, (dice(index, 38) - 0.5) * 2)

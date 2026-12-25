@@ -56,3 +56,18 @@ test("a film recovers from a picture that did not load, and nothing waits foreve
   expect(tried.stopped).toContain("changed my mind")
   expect(tried.closed).toEqual(["Error: the film is closed", null, "Error: the film is closed", null])
 })
+
+test("a film that is interrupted while it is drawn comes out the same", async ({ page }) => {
+  await openFilmPage(page, built)
+  const tried = await page.evaluate(async (first) => (window as unknown as Tries).filmTries.interrupted(first), film)
+
+  expect(tried.sizes[0]).toBe(tried.sizes[1])
+  expect(tried.apart).toBeLessThanOrEqual(12)
+})
+
+test("a frozen shot stands still", async ({ page }) => {
+  await openFilmPage(page, built)
+  const tried = await page.evaluate(async (first) => (window as unknown as Tries).filmTries.frozen(first), film)
+
+  expect(tried.moving).toBeGreaterThan(tried.still * 3)
+})

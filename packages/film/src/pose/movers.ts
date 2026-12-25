@@ -1,6 +1,6 @@
 import { Quaternion, Vector3 } from "three"
 import type { Actor, Move } from "../film.js"
-import { circle, clamp, dice, mix, outBack, outQuint, smooth } from "./numbers.js"
+import { circle, clamp, dice, mix, outBack, outQuint, radians, smooth } from "./numbers.js"
 import { arrange, flock, type Room, type Spot, turned } from "./patterns.js"
 
 export type Beat = {
@@ -23,11 +23,18 @@ const rounded: ReadonlySet<string> = new Set(["ring", "spiral", "sphere"])
 
 function squash(into: Spot, tall: number, { actor, total, room }: Scene) {
   into.tall = tall
+  if (actor.clone.how === "table") return
   into.at.y += room.foot * room.fit * into.size * (total > 1 ? 1 : actor.size) * (1 - tall)
+}
+
+function ownTime(beat: number, every: number) {
+  const round = Math.floor(beat / every)
+  return round < 0 ? { round: 0, since: 0 } : { round, since: beat - round * every }
 }
 
 function circleRound({ at, turn }: Spot, angle: number, radius: number) {
   if (at.lengthSq() < 1e-6) at.z = radius
+  if (radius === 0) return
   at.applyAxisAngle(up, angle)
   turn.premultiply(spin.setFromAxisAngle(up, angle))
 }
@@ -51,15 +58,17 @@ export const movers: Readonly<Record<Exclude<Move, "still" | "out" | "back">, Mo
     const turns = hit - 1 + outQuint((since - late) / Math.min(every, 1.2)) + drift
     turn.multiply(turned(spin, 0, amount * Math.PI * turns, 0))
   },
-  flip({ at, turn }, _index, { hit, since, amount }) {
+  flip({ at, turn }, _index, { beat, every, amount }) {
     const late = clamp((at.x * 0.6 + at.y * 0.4) * 0.07 + 0.35, 0, 0.8)
-    const through = (since - late) / 0.7
+    const { round, since } = ownTime(beat - late, every)
+    const through = since / Math.min(every, 0.7)
     at.z += Math.sin(clamp(through) * Math.PI) * 0.7 * amount
-    turn.premultiply(spin.setFromAxisAngle(up, Math.PI * (hit + smooth(through))))
+    turn.premultiply(spin.setFromAxisAngle(up, Math.PI * (round + smooth(through))))
   },
-  wave({ at, turn }, _index, { since, amount }, { actor }) {
+  wave({ at, turn }, _index, { beat, every, amount }, { actor }) {
     const rows = actor.clone.how === "rows"
-    const passed = (since - (rows ? Math.hypot(at.x, at.z) : at.x + at.y * 0.5) * 0.09) / 0.95
+    const late = (rows ? Math.hypot(at.x, at.z) : Math.max(0, at.x + at.y * 0.5 + 4)) * 0.09
+    const passed = ownTime(beat - late, every).since / Math.min(every, 0.95)
     if (passed <= 0 || passed >= 1) return
     const lift = Math.sin(passed * Math.PI)
     if (rows) {
@@ -123,10 +132,12 @@ export const movers: Readonly<Record<Exclude<Move, "still" | "out" | "back">, Mo
     at.y += Math.sin(stir * Math.PI) * 0.22 * amount
     turn.multiply(turned(spin, 0, Math.sin(stir * circle) * 0.3 * amount, (dice(index, 18) - 0.5) * (1 - stir) * 0.2))
   },
-  roll({ at, turn, size }, index, { beat, life, every, amount }, { total }) {
-    const late = total > 1 ? dice(index, 19) * 0.5 : 0
-    const left = (1 - clamp((beat - late) / Math.min(life, Math.max(1, every * 2)))) ** 3 * 6 * amount
-    at.x -= left
+  roll({ at, turn, size }, index, { beat, life, every, amount }, { actor, total }) {
+    const late = total > 1 ? dice(index, 19) * Math.min(0.5, life * 0.25) : 0
+    const left = (1 - clamp((beat - late) / Math.min(life - late, Math.max(1, every * 2)))) ** 3 * 6 * amount
+    const heading = total > 1 ? 0 : actor.turn * radians
+    at.x -= left * Math.cos(heading)
+    at.z += left * Math.sin(heading)
     turn.premultiply(spin.setFromAxisAngle(ahead, left / Math.max(0.1, 0.5 * size)))
   },
   melt(into, index, { beat, life, amount }, scene) {
@@ -136,14 +147,15 @@ export const movers: Readonly<Record<Exclude<Move, "still" | "out" | "back">, Mo
   },
   chase(into, _index, { hit, since, every, beat, amount }, { actor, total }) {
     if (total === 1) {
-      circleRound(into, (circle * beat) / (4 * every), 1.1)
+      circleRound(into, (circle * beat) / (4 * every), 1.1 * amount)
       return
     }
     if (rounded.has(actor.clone.how)) {
       circleRound(into, (hit + smooth(since / Math.min(every, 0.8))) * 0.5 * amount, 1)
       return
     }
-    const passed = clamp((since - (into.at.x + 6) * 0.05) / 0.5)
+    const own = ownTime(beat - Math.max(0, into.at.x + 6) * 0.05, every).since
+    const passed = clamp(own / Math.min(every, 0.5))
     const dash = Math.sin(passed * Math.PI) * amount
     into.at.x += dash * 0.5
     into.at.z += dash * 0.4
@@ -167,7 +179,7 @@ export const movers: Readonly<Record<Exclude<Move, "still" | "out" | "back">, Mo
     const starts = (total > 1 ? index / (total - 1) : 1) * (arrives - each)
     const t = clamp((beat - starts) / each)
     const angle = dice(index, 21) * circle
-    from.at.set(Math.cos(angle) * 7, (dice(index, 22) - 0.4) * 7, 3 - dice(index, 23) * 9).multiplyScalar(amount)
+    from.at.set(Math.cos(angle) * 7, dice(index, 22) * 7, 3 - dice(index, 23) * 9).multiplyScalar(amount)
     const near = outBack(t, 0.7)
     into.at.addScaledVector(from.at, 1 - near)
     into.turn.multiply(turned(spin, (1 - near) * 4 * (dice(index, 24) - 0.5), (1 - near) * 5, 0))
@@ -180,7 +192,7 @@ export const movers: Readonly<Record<Exclude<Move, "still" | "out" | "back">, Mo
     circleRound(into, (circle * beat) / (4 * every), 1.4 * amount)
   },
   hop(into, index, { since, every, amount }, scene) {
-    const late = scene.total > 1 ? dice(index, 25) * 0.2 * every : 0
+    const late = scene.total > 1 ? dice(index, 25) * 0.1 * every : 0
     const long = Math.min(0.9, every * 0.8)
     const t = (since - late) / long
     if (t < 0) return
@@ -188,7 +200,7 @@ export const movers: Readonly<Record<Exclude<Move, "still" | "out" | "back">, Mo
       into.at.y += 4 * t * (1 - t) * 0.7 * amount
       return
     }
-    const settle = (since - late - long) * 9
+    const settle = (since - late - long) * Math.max(9, Math.PI / (every - late - long))
     squash(into, 1 - Math.exp(-settle * 0.6) * Math.sin(Math.min(settle, Math.PI)) * 0.2 * clamp(amount), scene)
   },
   turn({ turn }, _index, { beat, every, amount }) {

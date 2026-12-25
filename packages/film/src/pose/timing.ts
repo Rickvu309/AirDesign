@@ -25,7 +25,7 @@ const curves: Readonly<Record<Ease, (t: number) => number>> = {
   whip: (t) => (t < 0.5 ? 16 * t ** 5 : 1 - 16 * (1 - t) ** 5),
   even: (t) => t,
   snap: (t) => 1 - (1 - t) ** 6,
-  spring: (t) => 1 - Math.exp(-5 * t) * Math.cos(2.5 * Math.PI * t),
+  spring: (t) => 1 - Math.exp(-6.5 * t) * Math.cos(2.5 * Math.PI * t),
 }
 
 export const eased = (how: Ease, t: number): number => curves[how](t)
