@@ -51,6 +51,7 @@ test("a film recovers from a picture that did not load, and nothing waits foreve
   expect(orangeIn(tried.back)).toBeGreaterThan(40)
   expect(tried.boxes).toBe(1)
   expect(orangeIn(tried.sought)).toBeGreaterThan(40)
+  expect(tried.busy).toBe("done")
   expect(tried.second).toContain("already")
   expect(tried.stopped).toContain("changed my mind")
   expect(tried.closed).toEqual(["Error: the film is closed", null, "Error: the film is closed", null])

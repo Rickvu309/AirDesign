@@ -56,6 +56,9 @@ describe("a film that would freeze the tab", () => {
       checkFilm(film([4, -1]))
     }).toThrow("no length")
     expect(() => {
+      checkFilm(film([64], { bpm: 1e9 }))
+    }).toThrow("tempo")
+    expect(() => {
       checkFilm(cloned(20_001))
     }).toThrow("clones")
   })

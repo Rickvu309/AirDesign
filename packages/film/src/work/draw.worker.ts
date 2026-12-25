@@ -91,12 +91,14 @@ async function drawLive(
   pace.set(scale, (pace.get(scale) ?? each) * 0.6 + each * 0.4)
   if (!rests) return
   if (scale < 1) show.start(stage, frame, size.width, size.height)
+  let paused = false
   for (const enough of sharpening) {
     while (show.passesDone() < enough) {
       show.more(leastPasses)
       await pause.untilDrawn()
       if (live !== null) return
-      if (!hurried()) continue
+      if (!hurried() || paused) continue
+      paused = true
       await errands()
       stage = await stageOf(scene, shot, size)
       show.start(stage, frame, size.width, size.height)
@@ -172,13 +174,15 @@ async function drawFrame(
   made: NonNullable<typeof film>,
 ): Promise<boolean> {
   const { quality, check, yuv } = made
+  let paused = false
   let stage = await stageOf(scene, shot, quality, true)
   show.start(stage, frame, quality.width, quality.height)
   while (show.passesDone() < quality.passes) {
     show.more(Math.min(2, quality.passes - show.passesDone()))
     await pause.untilDrawn()
     if (!wanted.has(key)) return false
-    if (hurried()) {
+    if (live !== null || (hurried() && !paused)) {
+      paused = true
       await hurry()
       stage = await stageOf(scene, shot, quality, true)
       show.start(stage, frame, quality.width, quality.height)

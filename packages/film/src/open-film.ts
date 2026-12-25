@@ -1,4 +1,4 @@
-import { checkFilm, type Film, lengthOf, type Shot } from "./film.js"
+import { checkFilm, checkShot, type Film, lengthOf, type Shot } from "./film.js"
 import { join } from "./keep/join.js"
 import { nameOf, type Piece, pieceAt, piecesOf, type Quality } from "./keep/pieces.js"
 import { keptKeys } from "./keep/store.js"
@@ -277,8 +277,8 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   }
 
   async function set(next: Film) {
-    const mine = ++edit
     checkFilm(next)
+    const mine = ++edit
     const wanted = next.shape === film.shape && next.fps === film.fps ? quality : await madeAt(next, short)
     const cut = await piecesOf(next, wanted)
     if (mine !== edit || over !== null) return
@@ -320,7 +320,10 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     }
     signal?.throwIfAborted()
     tell()
-    if (left.size === 0) return
+    if (left.size === 0) {
+      drawRest()
+      return
+    }
     if (over !== null) throw new Error(over)
     const whole = later<undefined>()
     const halt = () => {
@@ -358,13 +361,15 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     }
   }
 
+  let closing: Promise<void> | null = null
   async function close() {
     finish("the film is closed")
     clearTimeout(settling)
     clearTimeout(hushed)
     drawer.close()
     player.terminate()
-    await clock.close()
+    closing ??= clock.close()
+    await closing
   }
 
   try {
@@ -377,7 +382,10 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
 
   return {
     set(next) {
-      if (over !== null) return
+      if (over !== null) {
+        on({ kind: "failed", reason: over })
+        return
+      }
       newest = next
       set(next).catch((error: unknown) => {
         on({ kind: "failed", reason: String(error) })
@@ -402,6 +410,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     playing: clock.playing,
     async draw(shot, frame, size, passes = 4) {
       if (over !== null) return null
+      checkShot(shot)
       const id = ++asks
       const { promise, resolve } = later<ImageBitmap | null>()
       stills.set(id, resolve)

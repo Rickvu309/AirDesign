@@ -90,15 +90,21 @@ export const lengthOf = (film: Film): number =>
 
 const mostClones = 20_000
 const mostMinutes = 60
+const mostTempo = 400
+const mostRate = 120
+
+export function checkShot({ id, beats, actors }: Shot) {
+  if (!(beats > 0)) throw new Error(`shot ${id} has no length`)
+  for (const { clone } of actors)
+    if (!(clone.n >= 1 && clone.n <= mostClones)) throw new Error(`shot ${id} asks for ${String(clone.n)} clones`)
+}
 
 export function checkFilm(film: Film) {
+  const { bpm, fps, shots } = film
+  if (!(bpm >= 1 && bpm <= mostTempo && fps >= 1 && fps <= mostRate)) throw new Error("this film has no usable tempo")
+  shots.forEach(checkShot)
   const frames = lengthOf(film)
-  if (!(frames >= 1 && frames <= mostMinutes * 60 * film.fps)) throw new Error("this film is empty or over an hour")
-  for (const { id, beats, actors } of film.shots) {
-    if (!(beats > 0)) throw new Error(`shot ${id} has no length`)
-    for (const { clone } of actors)
-      if (!(clone.n >= 1 && clone.n <= mostClones)) throw new Error(`shot ${id} asks for ${String(clone.n)} clones`)
-  }
+  if (!(frames >= 1 && frames <= mostMinutes * 60 * fps)) throw new Error("this film is empty or over an hour")
 }
 
 const ratios = { "16:9": [16, 9], "1:1": [1, 1], "9:16": [9, 16] } as const

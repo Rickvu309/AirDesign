@@ -143,6 +143,18 @@ async function trouble(film: Film) {
   const boxes = await opened.boxes()
   const sought = await shows(canvas, [90, 60, 200])
 
+  let asking = true
+  const asks = (async () => {
+    while (asking) {
+      await opened.pick(0.5, 0.5)
+      await new Promise(requestAnimationFrame)
+    }
+  })()
+  opened.set({ ...film, bpm: 100 })
+  const busy = await ends(opened.export())
+  asking = false
+  await asks
+
   const stop = new AbortController()
   opened.set({ ...film, shots: [{ ...film.shots[0], ground: violet }, film.shots[1]!] })
   const stoppedExport = ends(opened.export({ signal: stop.signal }))
@@ -153,11 +165,13 @@ async function trouble(film: Film) {
   const last = ends(opened.export())
   const still = opened.draw(film.shots[0], 0, { width: 64, height: 36 })
   await opened.close()
+  await opened.close()
   return {
     offline,
     back,
     boxes: boxes.length,
     sought,
+    busy,
     second,
     stopped,
     closed: [
