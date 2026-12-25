@@ -8,6 +8,7 @@ export {
   airaInputBytes,
   airaMessageCap,
   airaContinueRequest,
+  keptHeader,
   requestAtHeader,
   airaNotePrefix,
   airaSourceBytes,

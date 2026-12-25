@@ -1,9 +1,10 @@
 import type { IncomingMessage, ServerResponse } from "node:http"
 
-import { airaRoutes, countryHeader, readStop, requestAtHeader } from "@airdesign/catalog"
+import { airaRoutes, countryHeader, keptHeader, readStop, requestAtHeader } from "@airdesign/catalog"
 
 import { airaTurn, airaTurnCap, type AiraLine, type AiraSettings } from "./aira.js"
 import type { Closing } from "./aira-closing.js"
+import { openKeptTurns } from "./kept-turns.js"
 import type { JsonHttp } from "../platform/json-route.js"
 import type { Sql } from "../platform/pool.js"
 import { productFor } from "../doom/doom-deck.js"
@@ -36,9 +37,13 @@ function leftEarly(res: ServerResponse): AbortSignal {
   return left.signal
 }
 
-async function streamLines(res: ServerResponse, lines: AsyncIterable<AiraLine>): Promise<void> {
+async function streamLines(res: ServerResponse, lines: AsyncIterable<AiraLine>, kept: string): Promise<void> {
   if (!res.destroyed) {
-    res.writeHead(200, { "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store" })
+    res.writeHead(200, {
+      "content-type": "application/x-ndjson; charset=utf-8",
+      "cache-control": "no-store",
+      [keptHeader]: kept,
+    })
   }
   for await (const line of lines) {
     if (!res.destroyed && !res.writableEnded) res.write(`${JSON.stringify(line)}\n`)
@@ -55,6 +60,7 @@ type AiraServed<Visit> = {
 }
 
 export function airaRouteList<Visit extends AiraVisit>(http: JsonHttp<Visit>): readonly AiraServed<Visit>[] {
+  const kept = openKeptTurns()
   return [
     {
       method: "POST",
@@ -66,6 +72,11 @@ export function airaRouteList<Visit extends AiraVisit>(http: JsonHttp<Visit>): r
         const signal = leftEarly(res)
         const signed = await http.signedJson(visit)
         if (signed === undefined) return
+        const turn = kept.whole(signed.email, signed.raw)
+        if (turn === undefined) {
+          http.sendJson(res, 412, { ok: false, refusal: "after" })
+          return
+        }
         const answer = await airaTurn(
           {
             settings: options.aira,
@@ -79,11 +90,11 @@ export function airaRouteList<Visit extends AiraVisit>(http: JsonHttp<Visit>): r
           },
           signed.email,
           req.headers[countryHeader],
-          signed.raw,
+          turn,
           signal,
           req.headers[requestAtHeader],
         )
-        if ("lines" in answer) await streamLines(res, answer.lines)
+        if ("lines" in answer) await streamLines(res, answer.lines, kept.keep(mint(), signed.email, turn))
         else {
           if (answer.retryAfter !== undefined) res.setHeader("retry-after", answer.retryAfter)
           http.sendJson(res, answer.status, answer.body)
