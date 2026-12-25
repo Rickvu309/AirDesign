@@ -15,7 +15,7 @@ export const totals = (landings) => ({
   rows: landings.reduce((sum, each) => sum + each.rows, 0),
   bytes: landings.reduce((sum, each) => sum + each.bytes, 0),
   ms: Math.round(landings.reduce((sum, each) => sum + each.ms, 0)),
-  largest: Math.max(0, ...landings.map((each) => each.bytes)),
+  largest: Math.max(0, ...landings.map((each) => each.request ?? each.bytes)),
   refused: landings.filter((each) => !each.ok).length,
 })
 

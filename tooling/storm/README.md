@@ -7,7 +7,7 @@ pnpm storm                  # the fixed seeds in tooling/storm/pr-seeds.json and
 pnpm storm --minutes <n>    # hunt for n minutes from a random seed it prints (0.5 is half a minute)
 pnpm storm --seeds <n>      # hunt n seeds of each mix from a random seed it prints
 pnpm storm --from <seed>    # with --minutes or --seeds, start the hunt at this seed
-pnpm storm --mix <mix>      # run only blocks or only plain seeds
+pnpm storm --mix <mix>      # run one mix: blocks, plain, values, or together, where a tab sends its waiting edits in one request
 pnpm storm --seed <n>       # replay one seed and save its draws (add --mix plain for a plain seed)
 pnpm storm --replay <file>  # replay a saved trace
 pnpm storm --fault <id>     # replay the trace of one entry in tests/storm/faults.json

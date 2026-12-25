@@ -9,6 +9,7 @@ import {
   viewMedia,
   type DeckId,
   type TabSelection,
+  landInTurn,
 } from "@airdesign/catalog"
 
 import { type DeckScreenshots, shelfOf } from "./deck-screenshots.js"
@@ -237,13 +238,15 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
     }),
     deckRoute(doomRoutes.open, (visit, parsed, email) => openedDoom(visit.options.deck, parsed, email)),
     deckRoute(doomRoutes.edit, (visit, parsed, email) =>
-      editDoom(
-        visit.options.deck,
-        parsed,
-        byPerson(email),
-        undefined,
-        accountLimitsOf(visit.options).stored,
-        visit.options.trimHistory,
+      landInTurn(parsed.edit, parsed.next ?? [], (edit) =>
+        editDoom(
+          visit.options.deck,
+          { deck: parsed.deck, edit },
+          byPerson(email),
+          undefined,
+          accountLimitsOf(visit.options).stored,
+          visit.options.trimHistory,
+        ),
       ),
     ),
     deckRoute(doomRoutes.screenshots, (visit, parsed, email) => keptScreenshots(visit.options, parsed, email)),

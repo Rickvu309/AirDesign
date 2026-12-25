@@ -1,3 +1,4 @@
+import { landInTurn } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { danglingLink } from "./stray-entries.js"
 import { runsDiff } from "./runs-diff.js"
@@ -77,7 +78,14 @@ export async function storm(options: Options): Promise<Outcome> {
     found(seen)
     throw new Stop()
   }
-  const server = watched(schedule.count, memoryDoomRemote(start), ledger, found, options.plant)
+  const server = watched(
+    schedule.count,
+    memoryDoomRemote(start),
+    ledger,
+    found,
+    options.plant,
+    options.mix === "together",
+  )
   if (!(await server.create({ deck: deckName })).ok) throw new Error("The storm deck could not be created.")
   const crowd = crowdOf(schedule, server, names, found, ledger)
   const agent = cast.has("agent") ? agentOf(schedule, server, ledger) : undefined
@@ -456,24 +464,32 @@ function watched(
   ledger: Ledger,
   found: (seen: Omit<Finding, "step">) => void,
   plant: Plant | undefined,
+  together: boolean,
 ): DoomRemote {
   return {
     ...server,
-    edit(sent) {
-      const before = server.open({ deck: sent.deck })
-      const planted =
-        plant === undefined
-          ? undefined
-          : before.then((was) => (was.ok ? { ...sent, edit: plant(sent.edit, was.fold, ledger) } : sent))
-      const answer = planted === undefined ? server.edit(sent) : planted.then((body) => server.edit(body))
-      const after =
-        planted === undefined ? server.open({ deck: sent.deck }) : answer.then(() => server.open({ deck: sent.deck }))
-      const body = planted ?? Promise.resolve(sent)
-      return Promise.all([before, answer, after, body]).then(([was, landed, now, edited]) => {
-        if (landed.ok && was.ok && now.ok && now.fold.rev > was.fold.rev)
-          checkLanding(count, ledger, edited.edit, now.fold.rev, was.fold, now.fold, found)
-        return landed
-      })
-    },
+    edit: together
+      ? ({ deck, edit, next = [] }) => {
+          if (next.length > 0) count("list-sent")
+          return landInTurn(edit, next, (one) => land({ deck, edit: one as doom.Edit }))
+        }
+      : land,
+  }
+
+  function land(sent: { readonly deck: string; readonly edit: doom.Edit }) {
+    const before = server.open({ deck: sent.deck })
+    const planted =
+      plant === undefined
+        ? undefined
+        : before.then((was) => (was.ok ? { ...sent, edit: plant(sent.edit, was.fold, ledger) } : sent))
+    const answer = planted === undefined ? server.edit(sent) : planted.then((body) => server.edit(body))
+    const after =
+      planted === undefined ? server.open({ deck: sent.deck }) : answer.then(() => server.open({ deck: sent.deck }))
+    const body = planted ?? Promise.resolve(sent)
+    return Promise.all([before, answer, after, body]).then(([was, landed, now, edited]) => {
+      if (landed.ok && was.ok && now.ok && now.fold.rev > was.fold.rev)
+        checkLanding(count, ledger, edited.edit, now.fold.rev, was.fold, now.fold, found)
+      return landed.ok ? { ok: landed.ok, deck: landed.deck, rev: landed.rev } : landed
+    })
   }
 }

@@ -1,3 +1,4 @@
+import { nextEditsLimit, type NextEdit } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 export type KeptPress = {
@@ -201,6 +202,23 @@ export function acceptedWithoutRow(edit: doom.Edit, rev: number): boolean {
 export function sendable(queued: Queued): doom.Edit {
   if (queued.after.some((once) => once !== null)) throw new Error("a base still names a queued edit")
   return queued.edit
+}
+
+const nextBytes = 60_000
+
+export function nextAfter(queue: readonly Queued[], reworks: Reworks): readonly NextEdit<doom.Edit>[] {
+  const named = new Set<string | null>([null])
+  const together: NextEdit<doom.Edit>[] = []
+  let bytes = 0
+  for (const { edit, after, pressed } of queue) {
+    if (edit.readBase !== undefined || pressed !== undefined || reworks(edit.once)) break
+    if (together.length > nextEditsLimit || !after.every((once) => named.has(once))) break
+    bytes += doom.bytesOf(JSON.stringify(edit))
+    if (bytes > nextBytes) break
+    named.add(edit.once)
+    together.push({ edit, after })
+  }
+  return together.slice(1)
 }
 
 export function landed(queue: readonly Queued[], once: string, rev: doom.Rev): Queued[] {

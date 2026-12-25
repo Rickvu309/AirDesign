@@ -56,6 +56,24 @@ export const scenarios = [
     ],
   },
   {
+    name: "seven edits waiting together over another tab's words, then two undone",
+    steps: [
+      ["a", "offline"],
+      ["a", "move"],
+      ["a", "type"],
+      ["a", "type"],
+      ["a", "move"],
+      ["a", "setRadius"],
+      ["a", "move"],
+      ["a", "setRadius"],
+      ["b", "type"],
+      ["a", "online"],
+      ["a", "undo"],
+      ["a", "undo"],
+      ["b", "catchUp"],
+    ],
+  },
+  {
     name: "agent run undone from the tab",
     steps: [
       ["agent", "rename"],

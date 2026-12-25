@@ -3,6 +3,7 @@ import * as doom from "@airdesign/doom"
 import * as z from "zod/v4"
 
 import { newerAnswer, newerFormat } from "./deck-format.js"
+import { nextInput } from "./next-edits.js"
 import { readSlideScreenshots, type SlideScreenshots } from "./slide-screenshots-wire.js"
 import {
   type DeckId,
@@ -51,7 +52,7 @@ export type DoomOpened = DoomResult<{
   readonly fold: doom.Doom
   readonly role?: "owner" | "can-edit" | "can-view"
 }>
-export type DoomLanded = DoomResult<{ readonly deck: DeckId; readonly rev: number }>
+export type DoomLanded = DoomResult<{ readonly deck: DeckId; readonly rev: number; readonly next?: true }>
 export type DoomScreenshotsKept = DoomResult<{ readonly deck: DeckId; readonly missing: readonly doom.NodeId[] }>
 export type DoomCaught = DoomResult<{
   readonly deck: DeckId
@@ -90,8 +91,10 @@ const payload: DoomRefusal = { ok: false, refusal: "payload" }
 const again: DoomRefusal = { ok: false, refusal: "server" }
 const refusedKinds: readonly string[] = doom.refusalKinds
 
+const editInput = z.record(z.string(), z.unknown())
+
 export const readDoomEdit = readInput(
-  z.strictObject({ deck: deckInput, edit: z.record(z.string(), z.unknown()) }),
+  z.strictObject({ deck: deckInput, edit: editInput, next: nextInput(editInput).optional() }),
   inputRefusal,
 )
 
@@ -209,7 +212,9 @@ const opened = decode((body, deck) => {
   return role === undefined ? { deck, rev: body.rev, fold } : { deck, rev: body.rev, fold, role }
 })
 
-const landed = decode((body, deck) => (whole(body.rev) ? { deck, rev: body.rev } : undefined))
+const landed = decode((body, deck) =>
+  whole(body.rev) ? { deck, rev: body.rev, ...(body.next === true ? { next: true as const } : {}) } : undefined,
+)
 
 const caught = decode((body, deck) =>
   whole(body.rev) && Array.isArray(body.edits)

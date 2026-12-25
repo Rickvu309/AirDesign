@@ -135,6 +135,7 @@ export {
   type DoomRefusal,
   type TabSelection,
 } from "./doom-wire.js"
+export { landInTurn, nextEditsLimit, type NextEdit } from "./next-edits.js"
 export {
   readApprovalRequest,
   readBearer,

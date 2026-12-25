@@ -346,7 +346,7 @@ for (const interleave of [false, true]) {
         },
         cookie,
       )
-      expect(other.json).toEqual(catalog.stampFormat({ ok: true, deck, rev: 2 }))
+      expect(other.json).toEqual(catalog.stampFormat({ ok: true, deck, rev: 2, next: true }))
     }
     offline = false
     const reopened = await openDoomDeck(remote, deck, { storage })

@@ -73,9 +73,11 @@ describe("an edit with a read base", () => {
   it("checks the base of an empty edit without writing a row", async () => {
     const deck = await made()
     const command = { ...edit([]), readBase: 1 }
-    expect((await post("edit", { deck, edit: command })).json).toEqual(stampFormat({ ok: true, deck, rev: 1 }))
+    expect((await post("edit", { deck, edit: command })).json).toEqual(
+      stampFormat({ ok: true, deck, rev: 1, next: true }),
+    )
     expect((await logOf(deck)).edits).toEqual([])
-    expect((await send(deck, rename("Later"))).json).toEqual(stampFormat({ ok: true, deck, rev: 2 }))
+    expect((await send(deck, rename("Later"))).json).toEqual(stampFormat({ ok: true, deck, rev: 2, next: true }))
     expect((await post("edit", { deck, edit: command })).json).toEqual({
       format: stampedFormat,
       ok: false,
@@ -88,8 +90,8 @@ describe("an edit with a read base", () => {
     const deck = await made()
     const command = { ...edit(rename("Prepared")), readBase: 1 }
     const first = await post("edit", { deck, edit: command })
-    expect(first.json).toEqual(stampFormat({ ok: true, deck, rev: 2 }))
-    expect((await send(deck, rename("Later"))).json).toEqual(stampFormat({ ok: true, deck, rev: 3 }))
+    expect(first.json).toEqual(stampFormat({ ok: true, deck, rev: 2, next: true }))
+    expect((await send(deck, rename("Later"))).json).toEqual(stampFormat({ ok: true, deck, rev: 3, next: true }))
     expect((await post("edit", { deck, edit: command }, stranger)).json).toEqual({
       format: stampedFormat,
       ok: false,
@@ -118,6 +120,7 @@ describe("an edit with a read base", () => {
         ok: true,
         deck,
         rev: 2,
+        next: true,
       })
     } finally {
       write.release()
@@ -144,8 +147,14 @@ describe("an edit with a read base", () => {
       refused: "shape",
     })
     const landed = await post("edit", { deck, edit: first })
-    expect(landed.json).toEqual({ ok: true, deck, rev: 2, format: stampedFormat })
-    expect((await post("edit", { deck, edit: second })).json).toEqual({ ok: true, deck, rev: 3, format: stampedFormat })
+    expect(landed.json).toEqual({ ok: true, deck, rev: 2, next: true, format: stampedFormat })
+    expect((await post("edit", { deck, edit: second })).json).toEqual({
+      ok: true,
+      deck,
+      rev: 3,
+      next: true,
+      format: stampedFormat,
+    })
     expect(doom.deckName(await foldOf(deck))).toBe("Second")
   })
 })

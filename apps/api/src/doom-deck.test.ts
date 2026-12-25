@@ -170,7 +170,7 @@ describe("an edit", () => {
   it("lands at the next revision and reads back, in the fold and in the log", async () => {
     const deck = await made()
     const landed = await send(deck, rename("Quarterly"))
-    expect(landed.json).toEqual(stampFormat({ ok: true, deck, rev: 2 }))
+    expect(landed.json).toEqual(stampFormat({ ok: true, deck, rev: 2, next: true }))
     const fold = await foldOf(deck)
     expect(fold.rev).toBe(2)
     expect(fold.nodes.get(startIds.deck)).toMatchObject({ name: "Quarterly" })
@@ -208,7 +208,7 @@ describe("an edit", () => {
     const deck = await made()
     const first = await send(deck, rename("Once"), "same-once")
     const second = await send(deck, rename("Once"), "same-once")
-    expect(first.json).toEqual(stampFormat({ ok: true, deck, rev: 2 }))
+    expect(first.json).toEqual(stampFormat({ ok: true, deck, rev: 2, next: true }))
     expect(second.json).toEqual(first.json)
     const other = await send(deck, rename("Other"), "next-once")
     expect(other.json).toMatchObject({ rev: 3 })
