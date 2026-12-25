@@ -1,6 +1,7 @@
 import { limits, type Point } from "@airdesign/doom"
 import { charged } from "./call-budget.js"
-import { packPasses, type Segment } from "./vector-path.js"
+import type { Segment } from "./path-box.js"
+import { packPasses } from "./vector-path.js"
 
 const kinds = ["dots", "diamonds", "stipple", "dashes", "hatch", "crosshatch", "speed"]
 const keys = ["kind", "pitch", "width", "endWidth", "angle"]

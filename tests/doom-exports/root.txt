@@ -48,6 +48,8 @@ Layout
 LayoutProblem
 Limits
 ListedRun
+MarkupElement
+MarkupFault
 Matrix
 Measure
 MeasureLayout
@@ -250,6 +252,7 @@ misbinding
 missingGlyphsIn
 mixedStop
 moveToSlide
+multiplyMatrix
 namedColor
 noPlaceholders
 nodeId
@@ -294,6 +297,7 @@ readFold
 readIntent
 readLanded
 readLinkAddress
+readMarkup
 readNodeId
 readRunEdit
 readRunTurn

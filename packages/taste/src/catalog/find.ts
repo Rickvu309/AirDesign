@@ -204,6 +204,8 @@ const prefixes = { deck: "", page: "page/" } as const satisfies Readonly<Record<
 export const guideCall = (name: string, product: Product) =>
   `airdesign_read_skill({ name: ${quote(`${prefixes[product]}${name}`)} })`
 
+const drawingGuides = new Set([drawGuide, "illustrate"])
+
 function guideUnits(product: Product): readonly Source[] {
   return guides(product)
     .filter((guide) => guide.name !== "kit" && guide.name !== "execute")
@@ -217,7 +219,7 @@ function guideUnits(product: Product): readonly Source[] {
       names: guide.name === drawGuide ? [guide.name, ...drawnNames] : [guide.name],
       words: [
         [guide.description, weight.evidence],
-        ...(guide.name === drawGuide ? examplesOf(drawGuide) : []).map((ask) => [ask, weight.example] as const),
+        ...(drawingGuides.has(guide.name) ? examplesOf(guide.name) : []).map((ask) => [ask, weight.example] as const),
         [guide.markdown, weight.body],
       ] as Words,
     }))
@@ -353,7 +355,7 @@ const tierOf = (unit: Unit, kind: FindKind | undefined, lifted: ReadonlySet<Find
   kind !== undefined ||
   unit.kind === "block" ||
   unit.kind === "piece" ||
-  unit.name === drawGuide ||
+  drawingGuides.has(unit.name) ||
   lifted.has(unit.kind)
     ? 0
     : 1

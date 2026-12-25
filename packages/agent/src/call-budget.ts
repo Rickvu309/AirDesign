@@ -2,6 +2,8 @@ import { AsyncLocalStorage } from "node:async_hooks"
 import { callBudgetsFrom, CallBudgetError } from "@airdesign/taste"
 
 import { callDrawing } from "./budget.js"
+import { unlessAnswered } from "./hand-back.js"
+import { threadMs } from "./thread-ms.js"
 
 type Limits = { readonly stretchMs: number; readonly callMs: number }
 type Call = {
@@ -16,11 +18,6 @@ type Call = {
 }
 
 const calls = new AsyncLocalStorage<Call>()
-
-export const threadMs = (): number => {
-  const { user, system } = process.threadCpuUsage()
-  return (user + system) / 1000
-}
 
 const callRefusal =
   "Drawing its blocks would hold the shared server too long, so name fewer targets or make a smaller change and send the rest in another call."
@@ -95,6 +92,7 @@ export async function owedRest(): Promise<void> {
 }
 
 export async function handBackIfDrawn(): Promise<void> {
+  unlessAnswered()
   const call = calls.getStore()
   if (call?.open !== true || call.stretch <= 0) return
   const drew = call.stretch
@@ -102,4 +100,5 @@ export async function handBackIfDrawn(): Promise<void> {
   if (drew >= longStretch) owed = Promise.all([owed, rest])
   await rest
   await owedRest()
+  unlessAnswered()
 }

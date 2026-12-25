@@ -135,12 +135,14 @@ const stop = () => {
 function stoppingDeck(): OperationContext {
   const view = started()
   return {
+    account: "anna@example.com",
     view,
     product: "deck",
     opened: { ok: true, deck: "deck" as DeckId, rev: view.rev, fold: view },
     node: stop,
     edit: stop,
     step: stop,
+    allOrNothing: stop,
     refuse: stop,
     detached: stop,
     guarded: stop,

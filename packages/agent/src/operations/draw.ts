@@ -9,41 +9,15 @@ import { penDrawing } from "../vector-pen.js"
 import { emptyTone, readTone, toneLayers } from "../vector-tone.js"
 import { traceLayers } from "../vector-trace.js"
 import { shapedLayers } from "../vector-ops.js"
+import { drawSvg, refuserOf } from "../svg-place.js"
+import { placement } from "../svg-space.js"
 
 type Fields = Record<string, unknown>
 const object = (v: unknown): v is Fields => typeof v === "object" && v !== null && !Array.isArray(v)
-const sides = ["x", "y", "w", "h"]
 const looks = new Set(["name", "fill", "stroke", "strokeWidth", "dash", "opacity", "fillStroke"])
 
 function invalid(at: OperationContext, field: string, note: string): never {
   return at.refuse(refused("field", { field, note }))
-}
-
-function placement(at: OperationContext, viewBox: unknown, box: unknown) {
-  if (viewBox === undefined && box === undefined) return { x: 0, y: 0, scale: 1 }
-  if (
-    !Array.isArray(viewBox) ||
-    viewBox.length !== 4 ||
-    !viewBox.every(Number.isFinite) ||
-    viewBox[2] <= 0 ||
-    viewBox[3] <= 0
-  )
-    return invalid(
-      at,
-      "viewBox",
-      "To fit the drawing, give viewBox as [x, y, width, height] with positive width and height.",
-    )
-  if (
-    !object(box) ||
-    Object.keys(box).some((key) => !sides.includes(key)) ||
-    !sides.every((k) => Number.isFinite(box[k]))
-  )
-    return invalid(at, "box", "Give the destination box as {x, y, w, h}.")
-  const { x, y, w, h } = box as Record<"x" | "y" | "w" | "h", number>
-  if (w <= 0 || h <= 0) return invalid(at, "box", "Give the destination box a positive width and height.")
-  const [left, top, width, height] = viewBox
-  const scale = Math.min(w / width, h / height)
-  return { x: x + (w - width * scale) / 2 - left * scale, y: y + (h - height * scale) / 2 - top * scale, scale }
 }
 
 async function inkLayers(at: OperationContext, field: string, item: unknown, scale: number) {
@@ -207,20 +181,28 @@ async function inkLayers(at: OperationContext, field: string, item: unknown, sca
 const pictured = (fill: unknown): boolean =>
   Array.isArray(fill) ? fill.some(pictured) : typeof fill === "object" && fill !== null && "image" in fill
 
+const shortName = (name: unknown): name is string =>
+  typeof name === "string" && name.trim() !== "" && doom.bytesOf(name) <= doom.limits.name
+
 export const draw = defineOperation({
   name: "draw",
-  fields: ["parent", "paths", "viewBox", "box", "name"],
+  fields: ["parent", "paths", "svg", "target", "viewBox", "box", "name"],
   writes: true,
   example:
     'draw({ parent: slide, paths: [{ d: "M100 250Q200 100 300 250Z", fill: "accent1" }, { points: [[100,250,0],[200,175,12],[300,250,0]], fill: "text" }] })',
-  run: async (at, { parent, paths, viewBox, box, name }) => {
+  run: async (at, { parent, paths, svg, target, viewBox, box, name }) => {
     const container = at.node(parent, "parent")
     const into = container.id
-    const { x, y, scale } = placement(at, viewBox, box)
+    if (svg !== undefined) {
+      if (paths !== undefined) return invalid(at, "svg", "Give svg or paths, one of them.")
+      if (name !== undefined && !shortName(name)) return invalid(at, "name", "Give the drawing a short name.")
+      return drawSvg(at, container, { svg, viewBox, box, name, target })
+    }
+    if (target !== undefined) return invalid(at, "target", "Give target beside svg, or inside the one path to redraw.")
+    const { x, y, scale } = placement(refuserOf(at), viewBox, box)
     if (!Array.isArray(paths) || !paths.length || paths.length > doom.limits.elements)
       return invalid(at, "paths", "Give a nonempty list of paths in paint order, back to front.")
-    if (name !== undefined && (typeof name !== "string" || !name.trim() || name.length > doom.limits.name))
-      return invalid(at, "name", "Give the drawing a short name.")
+    if (name !== undefined && !shortName(name)) return invalid(at, "name", "Give the drawing a short name.")
     const { theme, size, values } = doom.deckOf(at.view)
     const defaults = placementRules.defaults(theme, size, values)
     const children: { name?: string; props: Partial<doom.Props> & { box: doom.Box } }[] = []

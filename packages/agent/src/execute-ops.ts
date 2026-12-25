@@ -313,6 +313,26 @@ async function step(plan: Plan, op: number, verb: Verb, intent: doom.Intent, ask
   return stepped.added
 }
 
+async function allOrNothing<T>(plan: Plan, work: () => Promise<T>): Promise<T> {
+  const undo = plan.session.mark()
+  const { view, intents, redraws } = plan
+  const [steps, told] = [intents.length, redraws.length]
+  const [changed, detached] = [new Set(plan.changedWrites), new Map(plan.detached)]
+  try {
+    return await work()
+  } catch (error) {
+    undo()
+    plan.view = view
+    intents.length = plan.intentOps.length = steps
+    redraws.length = told
+    plan.changedWrites.clear()
+    for (const write of changed) plan.changedWrites.add(write)
+    plan.detached.clear()
+    for (const [node, op] of detached) plan.detached.set(node, op)
+    throw error
+  }
+}
+
 async function compile(
   plan: Plan,
   op: number,
@@ -394,6 +414,7 @@ function viewed(plan: Plan): Opened {
 
 export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext {
   return {
+    account: plan.host.account,
     get view() {
       return plan.view
     },
@@ -412,6 +433,7 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
         )
       return step(plan, op, verb, intent)
     },
+    allOrNothing: (work) => allOrNothing(plan, work),
     refuse: (answer) => stop(plan, op, verb, answer),
     detached: (node) => detachedNote(plan.detached, node),
     guarded: (node) => {

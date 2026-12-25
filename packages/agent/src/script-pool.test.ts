@@ -3,8 +3,9 @@ import { availableParallelism } from "node:os"
 import { beforeAll, describe, expect, it, vi } from "vitest"
 
 import { resultChars, scriptLimits } from "./budget.js"
-import { handBack } from "./hand-back.js"
-import { scriptPool, type Operation } from "./script-pool.js"
+import { handBack, watching } from "./hand-back.js"
+import { scriptPool, type Operation, type ScriptEnd } from "./script-pool.js"
+import { stopped } from "./script-stop.js"
 
 const echo: Operation = async (verb, fields) =>
   verb === "refuse" ? { ok: false, message: "Operation 1 (refuse): no." } : { ok: true, value: { verb, fields } }
@@ -143,6 +144,34 @@ describe("script pool", () => {
     const looping = await runScript("while (true) {}", "account-c", 300)
     expect(looping).toMatchObject({ ok: false, stop: "time" })
     expect(looping).not.toHaveProperty("working")
+  })
+
+  it("names the slowest part of a drawing the time cap stopped, and forgets it for the next operation", async () => {
+    const drawing: Operation = async (verb) => {
+      if (verb === "refuse") {
+        watching()?.slowest('<path id="Coast"> (900 ms of drawing)')
+        return { ok: true, value: verb }
+      }
+      await new Promise((resolve) => setTimeout(resolve, 600))
+      return { ok: true, value: verb }
+    }
+    const stuck: Operation = async (verb) => {
+      watching()?.slowest('<path id="Coast"> (900 ms of drawing)')
+      await new Promise((resolve) => setTimeout(resolve, 600))
+      return { ok: true, value: verb }
+    }
+    const end = await scripts.run({ account: "account-e", script: "insert({})", operation: stuck, ms: 300 })
+    expect(end).toMatchObject({ stop: "time", working: "insert", slowest: '<path id="Coast"> (900 ms of drawing)' })
+    const { fields } = stopped({ ops: 1 }, end as Extract<ScriptEnd, { ok: false }>, "")
+    expect(fields.note).toContain('Its slowest part so far was <path id="Coast"> (900 ms of drawing)')
+    const later = await scripts.run({
+      account: "account-e",
+      script: "refuse({})\ninsert({})",
+      operation: drawing,
+      ms: 300,
+    })
+    expect(later).toMatchObject({ stop: "time", working: "insert" })
+    expect(later).not.toHaveProperty("slowest")
   })
 
   it("keeps waiting for an operation's answer when the wake for the last answer lands late, over and over", async () => {

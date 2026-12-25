@@ -1,5 +1,5 @@
 import type { Point } from "../model/index.js"
-import type { PathSegment } from "./flatten.js"
+import { free, type PathSegment, type Spend } from "./flatten.js"
 
 const cornerCos = Math.cos((50 * Math.PI) / 180)
 
@@ -99,7 +99,8 @@ function straight(points: readonly Point[], tolerance: number) {
   return points.every((p) => Math.abs((b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)) / length <= tolerance)
 }
 
-function fitRun(points: readonly Point[], t1: Point, t2: Point, tolerance: number, out: PathSegment[]) {
+function fitRun(points: readonly Point[], t1: Point, t2: Point, tolerance: number, out: PathSegment[], spend: Spend) {
+  spend(400 * points.length)
   const last = points.at(-1)!
   if (points.length === 2 || straight(points, tolerance)) {
     out.push({ kind: "line", to: last })
@@ -110,6 +111,7 @@ function fitRun(points: readonly Point[], t1: Point, t2: Point, tolerance: numbe
   let { error, at } = worst(points, c, u)
   const limit = tolerance * tolerance
   for (let round = 0; error > limit && error < limit * 16 && round < 4; round++) {
+    spend(600 * points.length)
     u = u.map((t, i) => newton(c, points[i]!, t))
     c = generate(points, u, t1, t2)
     ;({ error, at } = worst(points, c, u))
@@ -119,15 +121,16 @@ function fitRun(points: readonly Point[], t1: Point, t2: Point, tolerance: numbe
     return
   }
   const middle = unit(sub(points[at - 1]!, points[at + 1]!))
-  fitRun(points.slice(0, at + 1), t1, middle, tolerance, out)
-  fitRun(points.slice(at), times(middle, -1), t2, tolerance, out)
+  fitRun(points.slice(0, at + 1), t1, middle, tolerance, out, spend)
+  fitRun(points.slice(at), times(middle, -1), t2, tolerance, out, spend)
 }
 
 function corner(a: Point, b: Point, c: Point) {
   return dot(unit(sub(b, a)), unit(sub(c, b))) < cornerCos
 }
 
-export function fitted(raw: readonly Point[], closed: boolean, tolerance: number): PathSegment[] {
+export function fitted(raw: readonly Point[], closed: boolean, tolerance: number, spend: Spend = free): PathSegment[] {
+  spend(200 * raw.length)
   const points = raw.filter((p, i) => i === 0 || p.x !== raw[i - 1]!.x || p.y !== raw[i - 1]!.y)
   if (closed && points.length > 1 && points[0]!.x === points.at(-1)!.x && points[0]!.y === points.at(-1)!.y)
     points.pop()
@@ -151,7 +154,7 @@ export function fitted(raw: readonly Point[], closed: boolean, tolerance: number
     const run = loop.slice(from, i + 1)
     const t1 = smooth && from === 0 ? unit(sub(loop[1]!, loop.at(-2)!)) : unit(sub(run[1]!, run[0]!))
     const t2 = smooth && i === loop.length - 1 ? times(t1, -1) : unit(sub(run.at(-2)!, run.at(-1)!))
-    fitRun(run, t1, t2, tolerance, out)
+    fitRun(run, t1, t2, tolerance, out, spend)
     from = i
   }
   if (closed) {

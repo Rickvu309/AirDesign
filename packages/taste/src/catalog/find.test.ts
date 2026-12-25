@@ -1,3 +1,4 @@
+import { products } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import { needs } from "../variables/index.js"
@@ -128,4 +129,14 @@ describe("the fill-the-body guide and the blocks", () => {
     const shown = shownOf(findScored(query, "deck"), 5)
     expect(shown.map(({ unit }) => unit.name)).not.toContain("fill-the-body")
   })
+})
+
+it.each(products)("sends each wish for a drawing on a %s to the illustrate guide", (product) => {
+  for (const query of ["illustration", "draw a person", "draw an animal", "illustrate a hand"])
+    expect(
+      findScored(query, product)
+        .slice(0, 3)
+        .map(({ unit }) => unit.name),
+      query,
+    ).toContain("illustrate")
 })

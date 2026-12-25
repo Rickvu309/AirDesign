@@ -47,6 +47,7 @@ import { mapRect, type Spin, turn } from "./layout-spins.js"
 import type { ShapeRules } from "./slide-shape.js"
 import { type SafeArea, type SafeInsets, safeAreas, type Drawn } from "./safe-areas.js"
 import { filled, inkOf, painted, paintedArea } from "./layout-paint.js"
+import { drawnParts } from "./drawn-parts.js"
 import { type Hides, judgeKids, type Placed } from "./layout-overlaps.js"
 import { apartFrom, bottom, clipped, contains, crossing, expanded, right, union } from "./layout-rects.js"
 
@@ -199,6 +200,7 @@ function place(
       : own !== null
         ? union(shownOf(own, view))
         : union(laid.flatMap((kid) => (kid.content === null ? kid.inks : [kid.content])))
+  const parts = drawnParts(slide, node, laid)
   const uncut = union(own ?? laid.flatMap((kid) => kid.uncut ?? [])) ?? union(ownInk)
   const bounds = node.clip ? frame : (union([frame, ...ownInk, ...laid.map((kid) => kid.bounds)]) ?? frame)
   if (slide.rules.safe !== undefined && shown) {
@@ -212,7 +214,7 @@ function place(
     for (const spilt of heldSpills(slide.doom, id, box, laid))
       slide.found.push({ code: "overflow", node: id, ...spilt })
   const worded = ownInk.length > 0 || laid.some((kid) => kid.worded)
-  return { node, box, inks, content, uncut, bounds, worded, painted: slide.backings.length }
+  return { node, box, inks, content, uncut, parts, bounds, worded, painted: slide.backings.length }
 }
 
 function placeRule(slide: Slide, id: NodeId, node: Resolved, box: Rect, chain: readonly Spin[]): void {

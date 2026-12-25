@@ -52,6 +52,7 @@ dependencies:
 public:
   runtime: [src/index.ts]
   browser: [src/browser.ts]
+  words: [src/words.ts]
   testing: [src/testing/index.ts]
 max_public_names: 120
 max_lines: 83740

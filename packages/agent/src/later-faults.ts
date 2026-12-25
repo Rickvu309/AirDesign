@@ -83,7 +83,8 @@ export async function laterFaults(
     ms: scriptLimits.ms / 2,
     operation: async (verb, fields) => {
       const account = operationOf(verb)?.deck
-      if ((account !== undefined && account !== "none") || leansOnRefused(fields)) {
+      const known = plan.ops + 1 === first
+      if (known || (account !== undefined && account !== "none") || leansOnRefused(fields)) {
         plan.ops += 1
         return { ok: true, standIn: true }
       }
@@ -98,7 +99,7 @@ export async function laterFaults(
       const refusal = plan.refused
       delete plan.refused
       if (answer.ok) return answer
-      if (refusal !== undefined && refusal.op !== first)
+      if (refusal !== undefined)
         faults.push({
           op: refusal.op,
           verb: typeof refusal.answer.verb === "string" ? refusal.answer.verb : verb,

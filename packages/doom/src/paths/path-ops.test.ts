@@ -124,6 +124,49 @@ describe("offsetPath", () => {
     expect(reversals).toEqual([])
   })
 
+  it("outlines a wide stroke along a rough coast in little work", () => {
+    const spots = Array.from({ length: 120 }, (_, i) => {
+      const [turn, reach] = [(i * Math.PI) / 60, 330 + 26 * Math.sin(i * 2.4)]
+      return { x: 600 + 1.6 * reach * Math.cos(turn), y: 400 + reach * Math.sin(turn) }
+    })
+    const spot = (i: number) => spots[(i + 120) % 120]!
+    const lean = (i: number, k: number) =>
+      `${spot(i).x + ((spot(i + 1).x - spot(i - 1).x) * k) / 6} ${spot(i).y + ((spot(i + 1).y - spot(i - 1).y) * k) / 6}`
+    const curves = spots.map((_, i) => `C${lean(i, 1)} ${lean(i + 1, -1)} ${spot(i + 1).x} ${spot(i + 1).y}`)
+    const coast = `M${spot(0).x} ${spot(0).y}${curves.join("")}`
+    let work = 0
+    const outline = offsetPath(coast, 60, { tolerance: 0.6, ribbons: true, spend: (more) => void (work += more) })
+    expect(work).toBeLessThan(400_000_000)
+    const rings = subpathsOf(pathSegments(outline), 0.1).map((s) => s.points)
+    expect(windingAt(rings, { x: 600 + 1.6 * 330, y: 400 })).not.toBe(0)
+    expect(windingAt(rings, { x: 600, y: 400 })).toBe(0)
+  })
+
+  it("outlines the same shape from ribbons as from single pieces, whatever the joins", () => {
+    const wave = "M0 0C40 -60 80 60 120 0S200 60 240 0L300 90C250 160 220 60 160 120S40 90 0 160"
+    for (const join of ["round", "miter", "bevel"] as const)
+      for (const half of [2, 9, 40]) {
+        const [plain, ribbon] = [false, true].map((ribbons) =>
+          offsetPath(wave, half, { join, tolerance: 0.02, ribbons }),
+        )
+        const apart = pathArea(combinePaths("exclude", [plain!, ribbon!], 0.002))
+        expect(apart / pathArea(plain!), `${join} ${String(half)}`).toBeLessThan(0.01)
+      }
+  })
+
+  it("ends a wide curve square to the curve itself, not to its first flat piece", () => {
+    const arc = "M100 0A100 60 0 0 1 0 60"
+    const wide = (cap: "butt" | "square") =>
+      subpathsOf(pathSegments(offsetPath(arc, 20, { cap, tolerance: 0.5, ribbons: true })), 0.1).flatMap(
+        (s) => s.points,
+      )
+    const [butt, square] = [wide("butt"), wide("square")]
+    expect(Math.min(...butt.map(({ x }) => x))).toBeCloseTo(0, 1)
+    expect(Math.min(...butt.map(({ y }) => y))).toBeCloseTo(0, 1)
+    expect(Math.min(...square.map(({ x }) => x))).toBeCloseTo(-20, 1)
+    expect(Math.min(...square.map(({ y }) => y))).toBeCloseTo(-20, 1)
+  })
+
   it("outlines a stroke far shorter than its width as a full dot", () => {
     const dot = (d: string, half: number) => subpathsOf(pathSegments(offsetPath(d, half)), 1e-3).map((s) => s.points)
     expect(windingAt(dot("M0 0L0 2.2569870805622116e-7L0 0L0 5e-324", 1.1284934287603332), { x: 0, y: 0 })).not.toBe(0)
@@ -172,5 +215,39 @@ describe("offsetPath at a coarse tolerance", () => {
     const torso =
       "M0.27594 -4.93835L0.24323 -4.81415L0.26131 -4.60262L0.19694 -4.30063L0.20384 -4.15713L0.19214 -3.61592L0.31394 -3.08127L-0.32941 -3.06196L-0.25369 -3.5885L-0.29841 -4.11091L-0.30005 -4.28709L-0.37018 -4.57147C-0.39114 -4.69192 -0.35357 -4.76687 -0.44874 -4.85212C-0.26222 -4.88685 -0.2319 -5.06352 -0.10833 -5.08514C0.04694 -5.1123 0.12602 -4.93828 0.27594 -4.93835Z"
     expect(offsetPath(torso, 0.09, { tolerance: 0.012 })).not.toBe("")
+  })
+})
+
+describe("the work a caller can count", () => {
+  const chords = (count: number, reach: number) => {
+    const spot = (i: number) =>
+      `${(reach * (1 + Math.cos(i * 2.6))).toFixed(1)} ${(reach * (1 + Math.sin(i * 2.6))).toFixed(1)}`
+    return `M${spot(0)}${Array.from({ length: count }, (_, i) => `L${spot(i + 1)}`).join("")}`
+  }
+  const counted = (run: (spend: (work: number) => void) => unknown) => {
+    let work = 0
+    run((more) => void (work += more))
+    return work
+  }
+  const box = square(0, 0, 1_000)
+
+  it.each([
+    ["clipPath", (d: string, spend: (work: number) => void) => clipPath(`${d}Z`, box, { spend })],
+    ["offsetPath", (d: string, spend: (work: number) => void) => offsetPath(d, 9, { tolerance: 0.6, spend })],
+    ["combinePaths", (d: string, spend: (work: number) => void) => combinePaths("union", [`${d}Z`, box], 0.1, spend)],
+  ])("grows with the crossings, not with the points, in %s", (_, run) => {
+    const [few, many] = [30, 120].map((lines) => counted((spend) => run(chords(lines, 500), spend)))
+    expect(many! / few!).toBeGreaterThan(8)
+  })
+
+  it("stops in the middle when the caller has had enough", () => {
+    let work = 0
+    const most = 1_000_000
+    const spend = (more: number) => {
+      work += more
+      if (work > most) throw new Error("Enough.")
+    }
+    expect(() => clipPath(`${chords(2_000, 500)}Z`, box, { spend })).toThrow("Enough.")
+    expect(work).toBeLessThan(5 * most)
   })
 })
