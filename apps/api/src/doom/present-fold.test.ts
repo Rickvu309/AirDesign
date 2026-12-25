@@ -206,7 +206,7 @@ it.each([
   { what: "the pieces gone", write: { node: path, prop: "geometry", value: { kind: "rect" } } },
   { what: "the deck's own cube size", write: { node: startIds.deck, prop: "values.space.100", value: 30 } },
 ])("sends no cubes to move when they would not match the drawing: $what", ({ write }) => {
-  const placed = landed(deck(), cubesPlaced({ word: "Layoffs", items: [["Layoffs", 3]] }))
+  const placed = landed(deck(), cubesPlaced({ shape: "bars", word: "Layoffs", items: [["Layoffs", 3]] }))
   const kept = (source: doom.Doom) => doom.propOf(presentFold(source)!.nodes.get(doom.nodeId("b:1")), "origin")
   expect(kept(placed)).toBeDefined()
   const source = landed(placed, [write as doom.Write])

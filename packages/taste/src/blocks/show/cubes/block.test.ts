@@ -1,10 +1,14 @@
+import type { Props, TreeNode } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
+import { block, rebuildOf } from "../../../catalog/index.js"
+import { formats, styles } from "../../../index.js"
 import { drawn } from "../../../testing/drawn-chart.js"
 import { refusal } from "../../../testing/refusal.js"
 import { ringSteps } from "../../../families/cubes/index.js"
 
 const named = (names: readonly string[]) => names.map((name, at) => [name, at + 1])
+const originOf = ({ props }: TreeNode) => (props as Props).origin
 
 describe("the cubes", () => {
   it.each([
@@ -102,7 +106,22 @@ describe("the cubes", () => {
     ["picture", { shape: "picture", picture: ["1z1"] }],
     ["picture", { shape: "picture", picture: ["1".repeat(25)] }],
     ["turn", { turn: 61 }],
+    ["word", { word: "Launch" }],
+    ["word", { word: "Launch", items: named(["North"]) }],
+    ["picture", { picture: ["1"] }],
+    ["count", { count: 3, total: 8 }],
+    ["total", { total: 8 }],
   ])("refuses what cubes cannot draw and names %s", (field, props) => {
     expect(refusal("cubes", props)).toMatchObject({ field })
+  })
+
+  it("places a copy and takes edits after its shape changed, though it still holds the word", () => {
+    const deck = { theme: styles[0]!.theme, size: formats[0]!.size, room: { w: 1200, h: 600 } }
+    const word = originOf(block("cubes", { shape: "word", word: "Launch" }, deck))
+    const bars = originOf(rebuildOf(word, { shape: "bars" }, deck).next)
+    expect(bars.props).toMatchObject({ shape: "bars", word: "Launch" })
+    expect(() => block("cubes", bars.props, deck)).not.toThrow()
+    for (const sent of [{ shape: "word" }, { title: "New" }, bars.props])
+      expect(() => rebuildOf(bars, sent, deck)).not.toThrow()
   })
 })
