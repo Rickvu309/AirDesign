@@ -333,6 +333,17 @@ describe("a shot shown inside another", () => {
     expect(writing(reused, back)).toMatchObject({ refused: "cycle" })
   })
 
+  it("refuses a shown shot that turns out to be a frame, and judges only what the edit leaves", () => {
+    const late = shotFrames.get(ids.slide)!
+    const doom = written(film(), [cellFor("late", late)])
+    expect(writing(doom, shotWrites(ids.slide, casting("late")))).toMatchObject({
+      refused: "shape",
+      prop: "film.material.late",
+      expect: { code: "slide" },
+    })
+    expect(isRefusal(writing(film(), [cellFor("late", ids.card), cell("material.late", null)]))).toBe(false)
+  })
+
   it("keeps an actor whose material someone else deleted", () => {
     const doom = written(film(), [cell("material.sneaker", material), ...shotWrites(ids.slide, shot)])
     expect(isRefusal(writing(doom, [cell("material.sneaker", null)]))).toBe(false)

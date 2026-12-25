@@ -138,3 +138,10 @@ it("refuses moving a group that holds a shot into the shot it shows", async () =
   expect(await edit([move])).toMatchObject(refused)
   expect(await edit([{ node: startIds.deck, prop: "film.bpm", value: 120 }])).toMatchObject({ ok: true })
 })
+
+it("judges a shown frame by what the edit leaves, as a tab that holds the whole film does", async () => {
+  const { edit } = await filmOfTwoShots()
+  const wrong = material("late", "f:2")
+  expect(await edit([wrong, { ...wrong, value: null }])).toMatchObject({ ok: true })
+  expect(await edit([wrong])).toMatchObject({ ok: false, refused: "shape", expect: { code: "slide" } })
+})
