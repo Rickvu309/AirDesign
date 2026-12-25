@@ -133,13 +133,12 @@ describe("a slow connection that lives", () => {
   })
 
   it.each([
-    [950_000, 30, 600, 2],
-    [950_000, 10, 600, 3],
-    [950_000, 1, 600, 6],
-    [1, 400, 40_000, 3],
-    [1, 400, 600_000, 7],
-  ])("lands an edit of %i letters at %i kbit/s and %i ms delay by try %i", async (letters, kilobits, delay, tries) => {
-    const sent = network(upload(kilobits, delay))
+    [950_000, 30, 2],
+    [950_000, 10, 3],
+    [950_000, 1, 6],
+    [1_000, 1, 1],
+  ])("lands an edit of %i letters at %i kbit/s by try %i", async (letters, kilobits, tries) => {
+    const sent = network(upload(kilobits))
     const remote = httpDoomRemote()
     const send = () => ended(remote.edit({ deck: "d1", edit: editOf(letters) }), 20_000_000)
     let end = await send()
@@ -174,6 +173,41 @@ describe("a slow connection that lives", () => {
     expect(sent).toHaveLength(1)
   })
 })
+
+it.each([60, 300, 900])(
+  "saves within 70 seconds of a silent line coming back after %i seconds, though the person kept editing",
+  async (outage) => {
+    const shared = memoryDoomRemote(start)
+    const line = { dead: false }
+    network(async ({ path, body, signal }) => {
+      if (line.dead) return silence()
+      return Response.json(await (path.endsWith("/edit") ? shared.edit(body) : shared.since(body, signal)))
+    })
+    const wire = httpDoomRemote()
+    const made = await createDoomDeck({ ...shared, edit: wire.edit, since: wire.since }, "dark", {
+      client: "me",
+      storage: memoryStorage(),
+    })
+    if (!made.ok) throw new Error("open")
+    const { deck } = made
+    const stop = new AbortController()
+    const following = deck.follow(stop.signal)
+    await vi.advanceTimersByTimeAsync(1_000)
+    line.dead = true
+    for (let second = 0; second < outage; second += 20) {
+      deck.push([{ node: card, prop: "name", value: `Typed at ${second}` }])
+      await vi.advanceTimersByTimeAsync(20_000)
+    }
+    expect(deck.pending()).not.toEqual([])
+    line.dead = false
+    await vi.advanceTimersByTimeAsync(70_000)
+    expect(deck.status()).toEqual({ kind: "saved" })
+    const stored = await shared.open({ deck: "dark" })
+    expect(stored.ok && doom.propOf(stored.fold.nodes.get(card), "name")).toBe(`Typed at ${outage - 20}`)
+    stop.abort()
+    await following
+  },
+)
 
 it("saves an edit once when the server took it and the answer was lost, and says it cannot reach AirDesign meanwhile", async () => {
   const shared = memoryDoomRemote(start)

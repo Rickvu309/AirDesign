@@ -143,3 +143,39 @@ it("asks at once when a person comes back to a tab whose held read is old, and l
   stop.abort()
   expect(await following).toBe("stopped")
 })
+
+it("lets a catch-up that is still arriving finish when a person comes back to the tab", async () => {
+  vi.stubGlobal("addEventListener", network.addEventListener.bind(network))
+  vi.stubGlobal("removeEventListener", network.removeEventListener.bind(network))
+  vi.stubGlobal("document", { visibilityState: "visible" })
+  const shared = memoryDoomRemote(start)
+  const asked: { readonly wait: boolean | undefined; readonly signal: AbortSignal | undefined }[] = []
+  let arrive = () => {}
+  const arrived = new Promise<void>((resolve) => (arrive = resolve))
+  const remote: DoomRemote = {
+    ...shared,
+    since: async (body, signal) => {
+      asked.push({ wait: body.wait, signal })
+      if (body.wait !== true) await arrived
+      return shared.since(body, signal)
+    },
+  }
+  let clock = 1_000_000
+  const made = await createDoomDeck(remote, "online", { client: "tab", storage: memoryStorage(), now: () => clock })
+  if (!made.ok) throw new Error(JSON.stringify(made))
+  const other = { once: "theirs", author: { kind: "person", id: "other" } } as const
+  await shared.edit({ deck: "online", edit: { ...other, writes: [{ node: card, prop: "name", value: "Theirs" }] } })
+  const stop = new AbortController()
+  const following = made.deck.follow(stop.signal)
+  await vi.waitFor(() => expect(asked).toHaveLength(1))
+  for (let back = 0; back < 3; back += 1) {
+    clock += 20_000
+    network.dispatchEvent(new Event("visibilitychange"))
+  }
+  expect(asked[0]?.signal?.aborted).toBe(false)
+  arrive()
+  await vi.waitFor(() => expect(asked.map(({ wait }) => wait)).toEqual([false, true]))
+  expect(doom.propOf(made.deck.view().nodes.get(card), "name")).toBe("Theirs")
+  stop.abort()
+  expect(await following).toBe("stopped")
+})

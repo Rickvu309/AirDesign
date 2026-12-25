@@ -4,8 +4,8 @@
     {
       "file": "packages/live/src/doom-follow.ts",
       "names": ["followDoom"],
-      "digest": "2d12fffa9e10",
-      "blob": "6f7d5c1e462d3e8bf8740f544738cdc85ce3ff57"
+      "digest": "6aa8536e1625",
+      "blob": "97a53a6835d30f4629e52b95e4620d67e328a712"
     },
     {
       "file": "packages/live/src/doom-deck.ts",
@@ -22,8 +22,8 @@
     {
       "file": "packages/live/src/answer-limit.ts",
       "names": ["answerLimit"],
-      "digest": "c9a2ee51eda2",
-      "blob": "c15831a95faec41d424d398f233d07afc2cb0b91"
+      "digest": "7b4b633bc080",
+      "blob": "69f12be89aa7fdbcc27ee0ddcf7d9f9b7630f5db"
     }
   ]
 }

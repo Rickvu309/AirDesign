@@ -70,14 +70,15 @@ export function followDoom({
     let wait = false
     let retry = retryMilliseconds
     let back = new AbortController()
-    const online = () => {
+    const askNow = (request: AbortController | undefined) => {
       wait = false
       back.abort()
-      held?.abort(askAgain)
+      request?.abort(askAgain)
     }
+    const online = () => askNow(held)
     let asked = now()
     const seen = () => {
-      if (globalThis.document?.visibilityState === "visible" && now() - asked > quickMilliseconds) online()
+      if (globalThis.document?.visibilityState === "visible" && now() - asked > quickMilliseconds) askNow(waiting)
     }
     globalThis.addEventListener?.("online", online, { signal })
     globalThis.addEventListener?.("visibilitychange", seen, { signal })
