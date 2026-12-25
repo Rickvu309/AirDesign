@@ -92,6 +92,8 @@ export const wordsOf = (text: string): readonly string[] =>
     .filter((word) => !skipped.has(word))
     .map(stem)
 
+const plainDrawings: ReadonlySet<string> = new Set(findWords.plainDrawings.flatMap(wordsOf))
+
 type Purpose = {
   readonly says: readonly string[]
   readonly needs?: readonly string[]
@@ -204,10 +206,7 @@ const prefixes = { deck: "", page: "page/" } as const satisfies Readonly<Record<
 export const guideCall = (name: string, product: Product) =>
   `airdesign_read_skill({ name: ${quote(`${prefixes[product]}${name}`)} })`
 
-const drawingNames: Readonly<Record<string, readonly string[]>> = {
-  [drawGuide]: drawnNames,
-  illustrate: ["draw person", "draw animal"],
-}
+const drawingGuides = new Set([drawGuide, "illustrate"])
 
 const ordinaryIcons = " icon set"
 
@@ -221,15 +220,13 @@ function guideUnits(product: Product): readonly Source[] {
         for: guide.description,
         use: guideCall(guide.name, product),
       },
-      names: [guide.name, ...(drawingNames[guide.name] ?? [])],
+      names: guide.name === drawGuide ? [guide.name, ...drawnNames] : [guide.name],
       words: [
         [
           guide.name === "illustrate" ? guide.description.replace(ordinaryIcons, "") : guide.description,
           weight.evidence,
         ],
-        ...(Object.hasOwn(drawingNames, guide.name) ? examplesOf(guide.name) : []).map(
-          (ask) => [ask, weight.example] as const,
-        ),
+        ...(drawingGuides.has(guide.name) ? examplesOf(guide.name) : []).map((ask) => [ask, weight.example] as const),
         [guide.markdown, weight.body],
       ] as Words,
     }))
@@ -281,9 +278,20 @@ type Asked = {
   readonly lifted: ReadonlySet<FindKind>
 }
 
+const settings = new Set(["at", "beside", "in", "on", "under", "with"])
+
+function drawsPlainly(said: readonly string[]): boolean {
+  const at = said.indexOf("draw")
+  if (at < 0) return false
+  const object = said.slice(at + 1)
+  const setting = object.findIndex((word) => settings.has(word))
+  return object.slice(0, setting < 0 ? object.length : setting).some((word) => plainDrawings.has(stem(word)))
+}
+
 function asked(query: string): Asked {
   const said = [...new Set(tokensOf(query.slice(0, queryLength)))]
-  const words = said.filter((word) => !skipped.has(word)).map(stem)
+  const plainly = drawsPlainly(said)
+  const words = said.filter((word) => !skipped.has(word) && !(plainly && word === "draw")).map(stem)
   const terms = [...new Set(words)].map((word) => [
     word,
     ...(Object.hasOwn(synonyms, word) ? synonyms[word]! : []).flatMap(wordsOf),
@@ -365,7 +373,7 @@ const tierOf = (unit: Unit, kind: FindKind | undefined, lifted: ReadonlySet<Find
   kind !== undefined ||
   unit.kind === "block" ||
   unit.kind === "piece" ||
-  Object.hasOwn(drawingNames, unit.name) ||
+  drawingGuides.has(unit.name) ||
   lifted.has(unit.kind)
     ? 0
     : 1

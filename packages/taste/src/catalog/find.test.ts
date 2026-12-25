@@ -36,6 +36,10 @@ describe("find's index", () => {
     expect(dead).toEqual([])
   })
 
+  it("keeps each plain drawing one word", () => {
+    expect(findWords.plainDrawings.filter((word) => wordsOf(word).length !== 1)).toEqual([])
+  })
+
   it("answers the same order every time", () => {
     const once = findScored("compare two options side by side", "deck").map(({ unit }) => unit.name)
     expect(findScored("compare two options side by side", "deck").map(({ unit }) => unit.name)).toEqual(once)
@@ -131,6 +135,19 @@ describe("the fill-the-body guide and the blocks", () => {
   })
 })
 
+it.each(products)("puts the illustrate guide first for each picture to draw on a %s", (product) => {
+  for (const query of [
+    "draw a tree",
+    "draw a scene of a market",
+    "draw a cat",
+    "draw a scene",
+    "draw a person at a table",
+    "draw a cat in a box",
+    "custom illustrated icon set",
+  ])
+    expect(findScored(query, product)[0]?.unit.name, query).toBe("illustrate")
+})
+
 it.each(products)("sends each wish for a drawing on a %s to the illustrate guide", (product) => {
   for (const query of [
     "illustration",
@@ -158,6 +175,19 @@ it.each(products)("leads each wish for an icon, a shape or a chart on a %s to an
     "draw a circle",
     "draw a line",
     "draw a chart",
+    "draw a graph",
+    "draw a diagram",
+    "draw a table",
+    "draw a box",
+    "draw boxes",
+    "draw a map",
+    "draw a shape",
+    "draw a square",
+    "draw a funnel",
+    "draw a matrix",
+    "draw a timeline",
+    "draw an underline",
+    "draw a logo",
   ])
     expect(
       findScored(query, product)
