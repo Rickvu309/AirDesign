@@ -7,7 +7,7 @@ import type { PhotoJob } from "./photo-desk"
 import type { Box } from "./use-photo-place"
 
 const quietFor = 900
-const usual = { cutOut: 40, erase: 25 } as const
+const usual = { cutOut: 15, erase: 10 } as const
 const longest = 20
 const radius = 6.5
 const around = 2 * Math.PI * radius

@@ -6,9 +6,9 @@ import { editRows } from "./photo-edits"
 
 it("a slow edit counts down in fives, then says it is almost done, then still working", () => {
   const { cutOut } = photoCopy.doing
-  expect([0, 12, 38, 100].map((seconds) => chipWords("cutOut", seconds))).toEqual([
-    photoCopy.about(cutOut, 40),
-    photoCopy.about(cutOut, 30),
+  expect([0, 7, 14, 100].map((seconds) => chipWords("cutOut", seconds))).toEqual([
+    photoCopy.about(cutOut, 15),
+    photoCopy.about(cutOut, 10),
     photoCopy.almost(cutOut),
     photoCopy.still(cutOut),
   ])

@@ -16,7 +16,7 @@ const picture = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 
 const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3])
 const closers: (() => void)[] = []
 
-async function standIn(answer: (res: ServerResponse, req: IncomingMessage) => void, ms?: number) {
+async function standIn(answer: (res: ServerResponse, req: IncomingMessage) => void, answerMs = 20_000) {
   const heard: Heard[] = []
   const server = createServer((req, res) => {
     const pieces: Buffer[] = []
@@ -37,7 +37,7 @@ async function standIn(answer: (res: ServerResponse, req: IncomingMessage) => vo
     server.close()
   })
   const url = `http://127.0.0.1:${String((server.address() as AddressInfo).port)}`
-  return { heard, service: photoService({ url, secret: "stand-in" }, { answer: ms }) }
+  return { heard, service: photoService({ url, secret: "stand-in" }, { answer: answerMs }) }
 }
 
 const pictured = (res: ServerResponse) => void res.writeHead(200, { "content-type": "image/png" }).end(picture)
