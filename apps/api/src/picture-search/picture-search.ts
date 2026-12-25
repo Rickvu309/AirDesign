@@ -1,12 +1,14 @@
 import type { DeckHost, PhotoSource } from "@airdesign/agent"
 import { mediaTypeOf } from "@airdesign/doom"
 
-import { fetchBytes } from "../platform/image-fetch.js"
+import { fetchBytes, type FetchWatch } from "../platform/image-fetch.js"
 import { type PinnedNet, pinnedNet } from "../platform/pinned-net.js"
 import { imageAddress } from "../platform/web-address.js"
 import { artPictures, chicagoHost, clevelandHost } from "./art.js"
+import { libraryHost, libraryPhotos } from "./library.js"
 import { iconHost, iconPictures } from "./icon.js"
-import { type Found, searchAgent, type Sources } from "./source.js"
+import { type PageFound, pagePictures } from "./page.js"
+import { byTurns, type Found, searchAgent, type Sources, together } from "./source.js"
 import { spaceHost, spacePhotos } from "./space.js"
 import { stockHost, stockPhotos } from "./stock.js"
 import { textureHost, texturePictures } from "./texture.js"
@@ -15,19 +17,22 @@ import { commonsPictures, worldHosts } from "./world.js"
 type AgentSearch = NonNullable<DeckHost["photos"]>
 type PhotoAsk = Parameters<AgentSearch>[0]
 type AgentFound = Awaited<ReturnType<AgentSearch>>
+type May = FetchWatch["may"]
 type Sheet = NonNullable<DeckHost["sheet"]>
 
 type PictureFound =
-  | { readonly ok: true; readonly from: PhotoSource; readonly photos: readonly Found[] }
+  | { readonly ok: true; readonly from?: PhotoSource; readonly photos: readonly Found[] }
   | Extract<AgentFound, { readonly ok: false }>
 
 export type PictureSearch = {
   readonly find: (ask: PhotoAsk) => Promise<PictureFound>
+  readonly page: (ask: PhotoAsk & { readonly page: string }, may: May, over: AbortSignal) => Promise<PageFound>
   readonly preview: (address: string) => Promise<string | undefined>
 }
 
 export const searchedHosts: readonly string[] = [
   stockHost,
+  libraryHost,
   ...worldHosts,
   chicagoHost,
   clevelandHost,
@@ -49,9 +54,11 @@ const callWait = 14_000
 const sheetTile = { w: 4, h: 3 } as const
 
 export function openSources(pexelsKey: string | undefined, now: () => number): Sources {
+  const { given, ...commons } = commonsPictures()
+  const free = [libraryPhotos(), given]
   return {
-    ...(pexelsKey === undefined ? {} : { stock: stockPhotos(pexelsKey) }),
-    ...commonsPictures(),
+    stock: together(...(pexelsKey === undefined ? free : [stockPhotos(pexelsKey), ...free])),
+    ...commons,
     icon: iconPictures(),
     art: artPictures(),
     space: spacePhotos(),
@@ -94,7 +101,7 @@ export function pictureSearch(sources: Sources, net: PinnedNet = previewNet): Pi
     )
     if (!found.ok) return found
     const photos = found.photos.slice(0, ask.count)
-    if (photos.length > 0) kept.set(key, { photos, old: AbortSignal.timeout(day) })
+    if (photos.length > 0 && found.missing !== true) kept.set(key, { photos, old: AbortSignal.timeout(day) })
     const [oldest] = kept.keys()
     if (kept.size > mostKept && oldest !== undefined) kept.delete(oldest)
     return { ok: true, from: name, photos }
@@ -102,20 +109,25 @@ export function pictureSearch(sources: Sources, net: PinnedNet = previewNet): Pi
   return {
     find: async (ask) => {
       if (ask.from !== undefined) return from(ask.from, ask)
-      const stock = await from("stock", ask)
-      return stock.ok && stock.photos.length > 0 ? stock : from("world", ask)
+      const [stock, world] = await Promise.all([from("stock", ask), from("world", ask)])
+      if (!stock.ok || (stock.photos.length === 0 && !world.ok)) return world
+      if (!world.ok) return stock
+      return { ok: true, photos: byTurns(stock.photos, world.photos).slice(0, ask.count) }
     },
+    page: pagePictures,
     preview: (address) => previewOf(net, address),
   }
 }
 
+type Shown = Found & { readonly shot?: string }
+
 async function sheetOf(
   search: PictureSearch,
-  photos: readonly Found[],
+  photos: readonly Shown[],
   first: number,
   sheet: Sheet,
 ): Promise<string | undefined> {
-  const shots = await Promise.all(photos.map(({ preview }) => search.preview(preview)))
+  const shots = await Promise.all(photos.map(({ preview, shot }) => shot ?? search.preview(preview)))
   if (shots.every((shot) => shot === undefined)) return undefined
   return sheet(
     sheetTile,
@@ -127,6 +139,7 @@ export function agentSearch(
   search: PictureSearch,
   sheet: Sheet | undefined,
   waits: { readonly call: number; readonly sheet: number } = { call: callWait, sheet: sheetWait },
+  may?: May,
 ): AgentSearch {
   let used = 0
   let numbered = 0
@@ -135,20 +148,27 @@ export function agentSearch(
     used += 1
     over ??= AbortSignal.timeout(waits.call)
     if (used > mostSearches || over.aborted) return { ok: false, refusal: "many" }
-    const found = await within(search.find(ask), over, noAnswer)
+    const { page } = ask
+    const found = await within<PictureFound | PageFound>(
+      page === undefined ? search.find(ask) : search.page({ ...ask, page }, may, over),
+      over,
+      noAnswer,
+    )
     if (!found.ok) return found
+    const shown: readonly Shown[] = found.photos.slice(0, ask.count)
     const first = numbered + 1
-    numbered += found.photos.length
+    numbered += shown.length
     const soon = AbortSignal.any([over, AbortSignal.timeout(waits.sheet)])
     const seen =
-      sheet === undefined || found.photos.length === 0
+      sheet === undefined || shown.length === 0
         ? undefined
         : await within(
-            sheetOf(search, found.photos, first, sheet).catch(() => undefined),
+            sheetOf(search, shown, first, sheet).catch(() => undefined),
             soon,
             undefined,
           )
-    const photos = found.photos.map(({ preview: _preview, ...photo }, at) => ({ number: first + at, ...photo }))
-    return { ok: true, from: found.from, photos, ...(seen === undefined ? {} : { sheet: seen }) }
+    const photos = shown.map(({ preview: _preview, shot: _shot, ...photo }, at) => ({ number: first + at, ...photo }))
+    const from = "from" in found ? found.from : undefined
+    return { ok: true, ...(from === undefined ? {} : { from }), photos, ...(seen === undefined ? {} : { sheet: seen }) }
   }
 }

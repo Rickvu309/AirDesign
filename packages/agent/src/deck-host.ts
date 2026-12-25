@@ -141,6 +141,7 @@ export const iconStyles = [
 export type PhotoAsk = {
   readonly query: string
   readonly from?: PhotoSource | undefined
+  readonly page?: string | undefined
   readonly style?: (typeof iconStyles)[number] | undefined
   readonly orientation: "landscape" | "portrait" | "square" | undefined
   readonly count: number
@@ -158,8 +159,9 @@ export type Photo = {
 }
 
 export type PhotosFound =
-  | { readonly ok: true; readonly from: PhotoSource; readonly photos: readonly Photo[]; readonly sheet?: string }
-  | { readonly ok: false; readonly refusal: "limit" | "many" | "server" | "setup" }
+  | { readonly ok: true; readonly from?: PhotoSource; readonly photos: readonly Photo[]; readonly sheet?: string }
+  | { readonly ok: false; readonly refusal: "address" | "limit" | "many" | "server" | "setup" }
+  | { readonly ok: false; readonly refusal: "ask"; readonly ask: PersonAsk }
 
 export type TraceCrop = Pick<doom.Box, "x" | "y" | "w" | "h">
 

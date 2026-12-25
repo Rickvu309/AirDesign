@@ -173,6 +173,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
           },
           deps.reach.said(),
         )
+  const pictureRule = () => (deps.reach?.aira === true ? personPictures(deps.reach.said()) : undefined)
   const madeHere = async (answer: ReturnType<typeof opened>) => {
     const reach = reachNow()
     if (answer.ok && reach !== undefined) await noteRead(db, reach, [answer.deck], true, true)
@@ -280,10 +281,8 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
         ),
       )
     }),
-    images: async (deck, names) => {
-      const rule = deps.reach?.aira === true ? personPictures(deps.reach.said()) : undefined
-      return holding(storedImages(db, deck, email, names, images, (sha256) => freshOf(deck).add(sha256), rule))
-    },
+    images: async (deck, names) =>
+      holding(storedImages(db, deck, email, names, images, (sha256) => freshOf(deck).add(sha256), pictureRule())),
     models: {
       keep: async (deck, bytes) => {
         try {
@@ -331,7 +330,14 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
         }),
     ...(deps.pictures === undefined
       ? {}
-      : { photos: agentSearch(deps.pictures, shots === undefined ? undefined : deckSheet(shots, email)) }),
+      : {
+          photos: agentSearch(
+            deps.pictures,
+            shots === undefined ? undefined : deckSheet(shots, email),
+            undefined,
+            (url) => pictureRule()?.may(url) !== false,
+          ),
+        }),
     uploadLink: async (deck) => {
       try {
         return await imageUploadLink(db, deck, email, deps.origin)

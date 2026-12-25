@@ -53,6 +53,7 @@ function foundOf(style: Style, name: string): Found {
 }
 
 const drawnAs: Readonly<Record<string, readonly string[]>> = {
+  bicycle: ["bike"],
   "chat bubble": ["message circle"],
   "speech bubble": ["message circle"],
   money: ["coins", "banknote"],

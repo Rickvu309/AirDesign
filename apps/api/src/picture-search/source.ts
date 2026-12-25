@@ -10,7 +10,7 @@ type Answered = Extract<Awaited<ReturnType<NonNullable<DeckHost["photos"]>>>, { 
 
 export type Found = Omit<Answered, "number"> & { readonly preview: string }
 export type PicturesFound =
-  | { readonly ok: true; readonly photos: readonly Found[] }
+  | { readonly ok: true; readonly photos: readonly Found[]; readonly missing?: boolean }
   | { readonly ok: false; readonly refusal: "limit" | "server" }
 export type PictureSource = (ask: PictureAsk, over?: AbortSignal) => Promise<PicturesFound>
 export type Sources = Readonly<Partial<Record<PhotoSource, PictureSource>>>
@@ -37,6 +37,23 @@ export const side = (value: unknown) => {
 export const plain = (value: unknown, most: number) =>
   typeof value === "string" ? [...value.replace(/\s+/g, " ").trim()].slice(0, most).join("") : ""
 
+const joining = new Set(["a", "an", "and", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with"])
+
+export const wordsOf = (text: string): readonly string[] =>
+  (
+    text
+      .normalize("NFC")
+      .toLowerCase()
+      .match(/[\p{L}\p{M}\p{N}]+/gu) ?? []
+  ).filter((word) => !joining.has(word))
+
+export function byTurns(...lists: readonly (readonly Found[])[]): readonly Found[] {
+  const longest = Math.max(0, ...lists.map((list) => list.length))
+  const turns = Array.from({ length: longest }, (_, at) => lists.flatMap((list) => list[at] ?? [])).flat()
+  const seen = new Set<string>()
+  return turns.filter(({ page }) => !seen.has(page) && seen.add(page))
+}
+
 export const nameOf = (value: unknown) => plain(value, longestName)
 export const altOf = (value: unknown) => plain(value, longestAlt)
 
@@ -46,6 +63,7 @@ export function onHost(raw: unknown, host: string): URL | undefined {
   return url.protocol === "https:" && url.hostname === host ? url : undefined
 }
 
+export const unreleased = "but the people and brands in it have not agreed to an ad"
 const nearSquare = 1.2
 
 export function shaped({ width, height }: { readonly width: number; readonly height: number }, ask: PictureAsk) {
@@ -83,3 +101,16 @@ export async function askJson(
     return { ok: false, refusal: "server" }
   }
 }
+
+export const together =
+  (...sources: readonly PictureSource[]): PictureSource =>
+  async (ask, over) => {
+    const found = await Promise.all(sources.map((source) => source(ask, over)))
+    const [first] = found
+    if (first !== undefined && found.every((each) => !each.ok)) return first
+    return {
+      ok: true,
+      photos: byTurns(...found.map((each) => (each.ok ? each.photos : []))),
+      missing: found.some((each) => !each.ok || each.missing === true),
+    }
+  }

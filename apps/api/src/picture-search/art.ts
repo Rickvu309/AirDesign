@@ -2,6 +2,7 @@ import type { PinnedNet } from "../platform/pinned-net.js"
 import {
   altOf,
   askJson,
+  byTurns,
   field,
   type Found,
   listOf,
@@ -11,6 +12,7 @@ import {
   type PictureAsk,
   type PicturesFound,
   type PictureSource,
+  searchAgent,
   searchNet,
   shaped,
   side,
@@ -98,7 +100,9 @@ async function chicago(net: PinnedNet, { query }: PictureAsk, over?: AbortSignal
     fields: "id,title,artist_title,date_display,image_id,artwork_type_title,thumbnail,is_public_domain,colorfulness",
     limit: asked,
   })
-  const answer = await askJson(net, `https://api.artic.edu/api/v1/artworks/search?${search}`, over)
+  const answer = await askJson(net, `https://api.artic.edu/api/v1/artworks/search?${search}`, over, {
+    "AIC-User-Agent": searchAgent,
+  })
   if (!answer.ok) return answer
   const words = query.toLowerCase().split(/\s+/)
   const works = listOf(field(answer.json, "data")).flatMap((raw) => fromChicago(raw, words) ?? [])
@@ -122,11 +126,6 @@ async function cleveland(net: PinnedNet, { query }: PictureAsk, over?: AbortSign
   if (!answer.ok) return answer
   return { ok: true, photos: listOf(field(answer.json, "data")).flatMap((raw) => fromCleveland(raw) ?? []) }
 }
-
-const byTurns = <Item>(left: readonly Item[], right: readonly Item[]): readonly Item[] =>
-  Array.from({ length: Math.max(left.length, right.length) }, (_, at) => [left[at], right[at]])
-    .flat()
-    .filter((item) => item !== undefined)
 
 export const artPictures =
   (net: PinnedNet = searchNet): PictureSource =>

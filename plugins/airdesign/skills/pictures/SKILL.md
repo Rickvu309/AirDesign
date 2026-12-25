@@ -5,16 +5,20 @@ description: "Run before searching for a picture with photos(): stock photos, re
 
 # Find a picture
 
-`photos({ query, from?, style?, orientation?, count? })` finds pictures a person may publish, for business too, and shows them to you on one numbered sheet. Search in one call, look at the sheet, then place your choice in the next. `from` names where to look:
+`photos({ query, from?, page?, style?, orientation?, count? })` finds free pictures a person may publish, for business too, and shows them to you on one numbered sheet. Pictures from a `page` are the exception: see below. Search in one call, look at the sheet, then place your choice in the next. `from` names where to look:
 
-- Left out: stock photos, or real-world photos when this server has no stock.
+- Left out: stock and real-world photos together. Start here.
 - `"stock"`: people, food, rooms and work, posed and well lit.
-- `"world"`: real, named places, buildings, animals, machines and events, such as `photos({ query: "Long Biên Bridge", from: "world" })`. Use it whenever the slide names something that exists.
-- `"art"`: paintings, prints, patterns and objects from museums. A detail of one, cropped large, makes a cover or a background no stock photo can.
+- `"world"`: real, named places, buildings, animals, machines and events, such as `photos({ query: "Long Biên Bridge", from: "world" })`. Use it whenever the slide names something that exists, and for a famous painting: name the work and its painter.
+- `"art"`: paintings, prints, patterns and objects from museums, by subject. A detail of one, cropped large, makes a cover or a background no stock photo can.
 - `"drawing"`: maps, flags, diagrams and signs, such as `photos({ query: "vietnam map", from: "drawing" })`. Check that a map shows the borders and names the person would expect.
 - `"icon"`: colour icons, each subject drawn in the same styles: clay, 3d, glass, gradient, pastel, plush, bauhaus, comic, chrome, emoji, duotone and solid. Ask once without `style` to see a subject in each, pick the style that suits the deck, then name it in every later search, such as `photos({ query: "shield", from: "icon", style: "clay" })`. Use them large, as a card's or a slide's picture. For small line icons beside text use `icons`. Duotone and solid come in black: colour them with `recolor`.
 - `"space"`: NASA's pictures of space, Earth and flight. It leaves out what other agencies and companies own, so Hubble and Webb pictures are not in it. Some carry a white strip with a number at the bottom: `crop` it off.
 - `"texture"`: seamless wood, stone, concrete, brick, metal and cloth, always square, for a ground with `fit: "tile"` or `"fill"`.
+
+## From a web page
+
+`photos({ page: "https://example.com/menu" })` shows the pictures on one web page, such as the site of the person's own shop, hotel or product; add `query` to put the ones that match first. Nobody has checked their rights. Place one only when the site is the person's own, or they say they may use it. Otherwise look, then search for one like it.
 
 ## What to type
 

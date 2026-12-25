@@ -17,6 +17,8 @@ import {
   searchNet,
   shaped,
   side,
+  unreleased,
+  wordsOf,
 } from "./source.js"
 
 export const worldHosts = ["upload.wikimedia.org", "thumb.wikimedia.org"] as const
@@ -26,6 +28,8 @@ const previewWidth = 500
 const leastWidth = 1200
 const asked = 40
 const atOnce = 3
+const mostWaiting = 12
+const tooMany = { ok: false, refusal: "limit" } as const
 const longestCredit = 240
 const longestMarkup = 4_000
 const rest = 60_000
@@ -39,6 +43,14 @@ const readable = /^(?:CC0|Public domain|CC BY \d\.\d(?: [a-z]{2})?)$/i
 const cleared = /^(?:personality|trademarked|trademark)$/i
 const photographs = ["filetype:bitmap", `filew:>${String(leastWidth)}`]
 const drawings = ["filetype:drawing"]
+const givenAway = [
+  ...photographs,
+  'incategory:"Images from Unsplash|Images from Pixabay"',
+  '-incategory:"Images from Unsplash (review needed)"',
+]
+const old = /black[ -]and[ -]white|\bscans?\b|documents|manuscript|engraving|lithograph|\bHAER\b|\b1[89]\d\ds?\b/i
+const firstModern = 2005
+const wantsOld = /\b(?:1\d{3}|200[0-4])\b|histor|vintage|retro|archive|\b(?:old|war)\b/i
 const nameless = /^(?:$|(?:unknown|anonymous|unnamed|author unknown)\b)/i
 
 const hides = /\sstyle=["'][^"']*display:\s*none/i
@@ -69,7 +81,7 @@ function textOf(html: string): string {
   return kept.join("")
 }
 
-const unmarked = (html: unknown) =>
+export const unmarked = (html: unknown) =>
   typeof html !== "string"
     ? ""
     : textOf(
@@ -164,7 +176,8 @@ async function commons(
     prop: "imageinfo",
     iiprop: "url|size|extmetadata",
     iiurlwidth: String(shownWidth),
-    iiextmetadatafilter: "LicenseShortName|LicenseUrl|Artist|Attribution|ImageDescription|Restrictions",
+    iiextmetadatafilter:
+      "LicenseShortName|LicenseUrl|Artist|Attribution|ImageDescription|Restrictions|DateTimeOriginal|Categories",
     iiextmetadatalanguage: "en",
   })
   for (let tried = 1; tried <= tries; tried += 1) {
@@ -177,25 +190,69 @@ async function commons(
   return { ok: false, refusal: "limit", full: false }
 }
 
+function isOld(page: unknown): boolean {
+  const [info] = listOf(field(page, "imageinfo"))
+  const about = (name: string) => plain(field(field(field(info, "extmetadata"), name), "value"), longestMarkup)
+  const year = /\b\d{4}\b/.exec(about("DateTimeOriginal"))?.[0]
+  return (
+    (year !== undefined && Number(year) < firstModern) ||
+    old.test(`${titled(field(page, "title"))} ${about("Categories")}`)
+  )
+}
+
 const photosOf = (pages: readonly unknown[], ask: PictureAsk) =>
-  pages.flatMap((page) => photoOf(page) ?? []).filter((photo) => shaped(photo, ask))
+  (wantsOld.test(ask.query) ? pages : pages.toSorted((left, right) => Number(isOld(left)) - Number(isOld(right))))
+    .flatMap((page) => photoOf(page) ?? [])
+    .filter((photo) => shaped(photo, ask))
+
+function closest(found: PicturesFound, query: string): PicturesFound {
+  if (!found.ok) return found
+  const words = wordsOf(query)
+  const said = ({ alt, page }: Found) => {
+    const text = `${alt} ${decodeURIComponent(page)}`.normalize("NFC").toLowerCase()
+    return words.filter((word) => text.includes(word)).length
+  }
+  const near = found.photos.filter((photo) => said(photo) >= Math.max(1, words.length - 1))
+  const photos = near
+    .toSorted((left, right) => said(right) - said(left))
+    .map((photo) =>
+      photo.licence.includes(", but") ? photo : { ...photo, licence: `${photo.licence}, ${unreleased}` },
+    )
+  return { ok: true, photos }
+}
 
 export function commonsPictures(
   net: PinnedNet = searchNet,
   wait = pause,
-): { readonly world: PictureSource; readonly drawing: PictureSource } {
+): { readonly world: PictureSource; readonly drawing: PictureSource; readonly given: PictureSource } {
   let asking = 0
+  const waiting: (() => void)[] = []
   let resting: AbortSignal | undefined
+  const isResting = () => resting?.aborted === false
   const refusedNow = (): PicturesFound => {
     resting = AbortSignal.timeout(rest)
-    return { ok: false, refusal: "limit" }
+    return tooMany
   }
+  const turn = (over: AbortSignal | undefined) =>
+    new Promise<boolean>((answered) => {
+      const next = () => {
+        over?.removeEventListener("abort", leave)
+        answered(true)
+      }
+      const leave = () => {
+        waiting.splice(waiting.indexOf(next), 1)
+        answered(false)
+      }
+      waiting.push(next)
+      over?.addEventListener("abort", leave, { once: true })
+    })
   const search = async (
     ask: PictureAsk,
     over: AbortSignal | undefined,
     rules: readonly (readonly string[])[],
+    written: (query: string) => string,
   ): Promise<PicturesFound> => {
-    const words = searchable(ask.query)
+    const words = written(ask.query)
     if (words === "") return { ok: true, photos: [] }
     const kept = new Map<string, Found>()
     for (const each of rules) {
@@ -212,15 +269,26 @@ export function commonsPictures(
     return { ok: true, photos: [...kept.values()] }
   }
   const source =
-    (...rules: readonly (readonly string[])[]): PictureSource =>
+    (rules: readonly (readonly string[])[], written = searchable): PictureSource =>
     async (ask, over) => {
-      if (asking >= atOnce || resting?.aborted === false) return { ok: false, refusal: "limit" }
-      asking += 1
+      if (waiting.length >= mostWaiting || over?.aborted === true || isResting()) return tooMany
+      if (asking < atOnce) asking += 1
+      else if (!(await turn(over))) return tooMany
       try {
-        return await search(ask, over, rules)
+        return isResting() ? tooMany : await search(ask, over, rules, written)
       } finally {
-        asking -= 1
+        const next = waiting.shift()
+        if (next === undefined) asking -= 1
+        else next()
       }
     }
-  return { world: source([...photographs, judgedGood], photographs), drawing: source(drawings) }
+  const anyWord = source([givenAway], (query) => {
+    const words = wordsOf(query)
+    return words.length === 0 ? "" : `(${words.join(" OR ")})`
+  })
+  return {
+    given: async (ask, over) => closest(await anyWord(ask, over), ask.query),
+    world: source([[...photographs, judgedGood], photographs]),
+    drawing: source([drawings]),
+  }
 }
