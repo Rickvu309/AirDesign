@@ -13,6 +13,7 @@ export const airaFileCap = 5
 export const airaSourceBytes = 100_000
 export const airaFilenameCap = 160
 export const requestAtHeader = "x-airdesign-request-at"
+export const keptHeader = "x-airdesign-kept"
 export const airaTargetPrefix = "Selected edit target (stable IDs): "
 export const airaMessageCap = 199
 export const airaScreenshotCap = 10

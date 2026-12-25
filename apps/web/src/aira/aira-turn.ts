@@ -1,4 +1,4 @@
-import { airaRoutes, requestAtHeader, type ModelMessage, type ReplyBlock } from "@airdesign/catalog"
+import { airaRoutes, keptHeader, requestAtHeader, type ModelMessage, type ReplyBlock } from "@airdesign/catalog"
 import type { AiraEnd, AiraEvent } from "@/aira/aira-loop"
 import { airaLine, bodyLines, weekUsage, type WeekUsage } from "@/aira/aira-wire"
 import { fieldsOf } from "@/lib/fields-of"
@@ -33,6 +33,19 @@ async function refusedTurn(response: Response): Promise<Turned> {
 
 type Context = { readonly messages: readonly ModelMessage[]; readonly requestAt: number }
 
+const keptTurns = new WeakMap<ModelMessage, { readonly after: string; readonly messages: readonly ModelMessage[] }>()
+
+function sinceKept(messages: readonly ModelMessage[]) {
+  for (const last of [messages.at(-1), messages.at(-3)]) {
+    const kept = last === undefined ? undefined : keptTurns.get(last)
+    if (kept?.messages.every((message, at) => message === messages[at]) === true)
+      return { after: kept.after, messages: messages.slice(kept.messages.length) }
+  }
+  return undefined
+}
+
+const notKept: ReadonlySet<number> = new Set([400, 412])
+
 async function takeTurn(
   send: typeof fetch,
   ask: string,
@@ -43,13 +56,20 @@ async function takeTurn(
 ): Promise<Turned> {
   const cut: Turned = { kind: "dropped", end: "connection-lost" }
   try {
-    const response = await send(airaRoutes.turn.path, {
-      method: airaRoutes.turn.method,
-      headers: { "content-type": "application/json", [requestAtHeader]: String(requestAt) },
-      body: JSON.stringify({ deck, messages, ask }),
-      signal,
-    })
+    const post = (body: { readonly after?: string; readonly messages: readonly ModelMessage[] }) =>
+      send(airaRoutes.turn.path, {
+        method: airaRoutes.turn.method,
+        headers: { "content-type": "application/json", [requestAtHeader]: String(requestAt) },
+        body: JSON.stringify({ deck, ...body, ask }),
+        signal,
+      })
+    const since = sinceKept(messages)
+    let response = await post(since ?? { messages })
+    if (since !== undefined && notKept.has(response.status)) response = await post({ messages })
     if (response.status !== 200 || response.body === null) return await refusedTurn(response)
+    const after = response.headers.get(keptHeader)
+    const last = messages.at(-1)
+    if (after !== null && last !== undefined) keptTurns.set(last, { after, messages })
     for await (const text of bodyLines(response.body)) {
       const line = airaLine(text)
       if (line === undefined) continue
