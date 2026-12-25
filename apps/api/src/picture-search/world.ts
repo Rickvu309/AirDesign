@@ -228,6 +228,7 @@ export function commonsPictures(
   let asking = 0
   const waiting: (() => void)[] = []
   let resting: AbortSignal | undefined
+  const isResting = () => resting?.aborted === false
   const refusedNow = (): PicturesFound => {
     resting = AbortSignal.timeout(rest)
     return tooMany
@@ -270,11 +271,11 @@ export function commonsPictures(
   const source =
     (rules: readonly (readonly string[])[], written = searchable): PictureSource =>
     async (ask, over) => {
-      if (waiting.length >= mostWaiting || over?.aborted === true || resting?.aborted === false) return tooMany
+      if (waiting.length >= mostWaiting || over?.aborted === true || isResting()) return tooMany
       if (asking < atOnce) asking += 1
       else if (!(await turn(over))) return tooMany
       try {
-        return resting?.aborted === false ? tooMany : await search(ask, over, rules, written)
+        return isResting() ? tooMany : await search(ask, over, rules, written)
       } finally {
         const next = waiting.shift()
         if (next === undefined) asking -= 1

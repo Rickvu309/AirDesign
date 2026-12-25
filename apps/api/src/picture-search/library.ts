@@ -29,9 +29,9 @@ const pairsOf = (words: readonly string[]) =>
 
 function saysWhole(title: string, text: string): boolean {
   const said = wordsOf(title)
-  return wordsOf(text).every(
-    (word) => said.some((each) => each.startsWith(word)) || !said.some((each) => each.includes(word)),
-  )
+  const starts = (word: string) => said.some((each) => each.startsWith(word))
+  const words = wordsOf(text)
+  return words.some(starts) && words.every((word) => starts(word) || !said.some((each) => each.includes(word)))
 }
 
 function sizeOf(raw: unknown) {

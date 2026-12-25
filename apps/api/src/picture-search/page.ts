@@ -25,8 +25,15 @@ const leastSide = 500
 const pageNet = pinnedNet("text/html", siteAgent)
 const pictureNet = pinnedNet("image/jpeg, image/png, image/webp", siteAgent)
 
-const notPhotos =
-  /\.(?:svg|gif|ico)$|(?:^|[^a-z])(?:logo|sprite|avatar|favicon|placeholder|captcha)(?:[^a-z][^/]*)?\.\w+$/i
+const drawn = /\.(?:svg|gif|ico)$/i
+const marks = new Set(["logo", "logos", "sprite", "avatar", "favicon", "placeholder", "captcha"])
+const notPhoto = (path: string) =>
+  drawn.test(path) ||
+  path
+    .slice(path.lastIndexOf("/"))
+    .toLowerCase()
+    .split(/[^a-z]/)
+    .some((word) => marks.has(word))
 const attribute = /(?<![\w:-])([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/g
 const lead = new Set(["og:image", "og:image:url", "og:image:secure_url", "twitter:image"])
 
@@ -75,7 +82,7 @@ export function picturesOn(html: string, base: URL): readonly Named[] {
     const raw = name === "meta" ? (leads ? about.get("content") : undefined) : addressOf(tag)
     if (raw === undefined || name === "base" || !URL.canParse(raw, from.href)) continue
     const { href, protocol, pathname } = new URL(raw, from.href)
-    if (protocol !== "https:" || notPhotos.test(pathname)) continue
+    if (protocol !== "https:" || notPhoto(pathname)) continue
     ;(leads ? first : rest).push({ url: href, alt: altOf(unmarked(about.get("alt"))) })
   }
   const byAddress = new Map<string, Named>()

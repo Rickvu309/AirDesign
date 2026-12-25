@@ -78,11 +78,13 @@ describe("ISO Republic gives free stock photos without a key", () => {
     ])
   })
 
-  it("leaves out a photo whose title holds a word only inside another", async () => {
+  it("leaves out a photo whose title says none of the words, or one only inside another", async () => {
     const photos = photosOf(
       await answering({ team: [post("Steam Train"), post("Teamwork")] })({ ...ask, query: "team" }),
     )
     expect(photos.map(({ alt }) => alt)).toEqual(["Teamwork"])
+    const search = answering({ "cà phê": [post("Photographer Camera")] })
+    expect(photosOf(await search({ ...ask, query: "cà phê" }))).toEqual([])
   })
 
   it("asks nothing when no word is left to look for", async () => {
