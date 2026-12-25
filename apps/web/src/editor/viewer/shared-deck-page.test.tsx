@@ -56,6 +56,22 @@ async function shown(props: { view?: doom.Doom; line?: string; action?: React.Re
   }
 }
 
+it("steps past a shot that is only there for a material to show", async () => {
+  const { doom: film } = doom.doomFromTree({
+    theme: testTheme,
+    slides: [
+      { name: "One", children: [] },
+      { name: "Shown", props: { skipped: true }, children: [] },
+    ],
+  })
+  const page = await shown({ view: film })
+  try {
+    expect(page.position()).toBe(sharedDeckCopy.counter(1, 1))
+  } finally {
+    await page.close()
+  }
+})
+
 it("shows the name, the line and the action, steps with the arrows and presents from that slide", async () => {
   const line = sharedFileCopy.deck.sharedToEdit("Ada Lindqvist")
   const page = await shown({ line, action: <a href="/sign-in">{sharedDeckCopy.signIn}</a> })

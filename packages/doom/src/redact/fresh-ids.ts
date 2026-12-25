@@ -1,4 +1,4 @@
-import type { Node, Write } from "../model/index.js"
+import { cellOf, type Node, type Write } from "../model/index.js"
 import type { Geometry } from "../model/index.js"
 import { type NodeId, readNodeId } from "../model/index.js"
 import type { Draw } from "./placeholder-words.js"
@@ -33,6 +33,11 @@ export function freshIds(
       const line = given as Extract<Geometry, { kind: "line" }>
       const end = (at: typeof line.start) => ("node" in at ? { ...at, node: id(at.node) } : at)
       return { ...line, start: end(line.start), end: end(line.end) }
+    }
+    if (cellOf(write.prop).kind === "film" && typeof given === "object") {
+      const held = given as { readonly from?: { readonly shot?: NodeId }; readonly shot?: NodeId }
+      const from = held.from?.shot === undefined ? {} : { from: { ...held.from, shot: id(held.from.shot) } }
+      return { ...held, ...from, ...(held.shot === undefined ? {} : { shot: id(held.shot) }) }
     }
     return given
   }

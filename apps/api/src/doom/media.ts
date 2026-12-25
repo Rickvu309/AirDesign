@@ -2,7 +2,7 @@ import { createHash } from "node:crypto"
 import { type DeckId, type StoredPicture, type WireRefusal, readStoredPicture, storedPicture } from "@airdesign/catalog"
 import { type PixelSize, limits, mediaAlpha, mediaSize, mediaTypeOf } from "@airdesign/doom"
 
-import type { OriginalStore } from "../platform/original-store.js"
+import { filmsFolder, type OriginalStore } from "../platform/original-store.js"
 import { type Sql, withLock } from "../platform/pool.js"
 import { quietly } from "../signals/truth-tally.js"
 import { anonymousLane } from "../platform/fair-queue.js"
@@ -92,6 +92,10 @@ export function mediaKey(email: string, deck: DeckId, sha256: StoredPicture): st
   return `media/${createHash("sha256").update(email).digest("hex")}/${deck}/${sha256}`
 }
 
+export function filmKey(deck: DeckId, sha256: StoredPicture, by: string): string {
+  return `${filmsFolder}${deck}/${by}/${sha256}`
+}
+
 async function held(db: Sql, deck: DeckId, sha256: StoredPicture): Promise<HeldRow | undefined> {
   return (await db.query<HeldRow>(heldSql, [deck, sha256])).rows[0]
 }
@@ -100,6 +104,8 @@ async function heldPicture(db: Sql, deck: DeckId, sha256: StoredPicture): Promis
   const row = await held(db, deck, sha256)
   return row?.film === true ? undefined : row
 }
+
+export type Sent = Uint8Array | { readonly url: string } | undefined | typeof busy
 
 type Placed = {
   readonly deck: DeckId
@@ -204,16 +210,16 @@ export async function dropMedia(
   if (sha256s.length > 0) await db.query(dropSql, [deck, sha256s, email])
 }
 
-export async function storedMedia(
+async function pictureIn(
   db: Sql,
   deck: DeckId,
+  row: HeldRow | undefined,
   sha256: StoredPicture,
   store: OriginalStore | undefined,
   stores: number,
   size: ViewSize = "full",
   asked?: string,
 ): Promise<Uint8Array | undefined | typeof busy> {
-  const row = await heldPicture(db, deck, sha256)
   if (row === undefined || store === undefined) return undefined
   const viewing = { key: row.key, store, lane: row.account ?? anonymousLane }
   const original: Original = {
@@ -231,6 +237,29 @@ export async function storedMedia(
     bytes: row.bytes,
     held: async () => (await held(db, deck, sha256)) !== undefined,
   })
+}
+
+export async function storedMedia(
+  db: Sql,
+  deck: DeckId,
+  sha256: StoredPicture,
+  store: OriginalStore | undefined,
+  stores: number,
+  size: ViewSize = "full",
+  asked?: string,
+): Promise<Uint8Array | undefined | typeof busy> {
+  return pictureIn(db, deck, await heldPicture(db, deck, sha256), sha256, store, stores, size, asked)
+}
+
+export async function sentMedia(
+  db: Sql,
+  deck: DeckId,
+  sha256: StoredPicture,
+  store: OriginalStore | undefined,
+  stores: number,
+): Promise<Sent> {
+  const row = await held(db, deck, sha256)
+  return row?.film === true ? store?.download(row.key) : pictureIn(db, deck, row, sha256, store, stores)
 }
 
 type StoredSize = PixelSize & { readonly alpha: boolean; readonly vector: boolean }

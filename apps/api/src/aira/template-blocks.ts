@@ -47,12 +47,18 @@ function jittered(value: unknown, draw: doom.Draw, factor: number | undefined): 
   return value
 }
 
+const blocksOf = (source: doom.Doom) => {
+  const film = doom.deckProduct(source) === "motion"
+  return (node: doom.Node) => doom.propOf(node, "origin") !== undefined && !(film && doom.shotOf(node) !== undefined)
+}
+
 function outermost(source: doom.Doom): readonly doom.Node[] {
   const deck = [...source.nodes.values()].find((node) => node.type === "deck")
   if (deck === undefined) return []
+  const isBlock = blocksOf(source)
   const found: doom.Node[] = []
   const visit = (node: doom.Node) => {
-    if (doom.propOf(node, "origin") !== undefined) found.push(node)
+    if (isBlock(node)) found.push(node)
     else for (const child of doom.childrenOf(source, node.id)) visit(child)
   }
   visit(deck)
@@ -72,15 +78,14 @@ export function* rebuiltBlockSteps(
   const { theme, size, values } = doom.deckOf(source)
   let minted = 0
   const mint = () => doom.nodeId(`kb:${String((minted += 1))}`)
+  const isBlock = blocksOf(source)
   let view = source
   const landed = (once: string, writes: readonly doom.Write[]) =>
     doom.applyEdit(view, { once, author: rebuilder, writes, rev: doom.rev(view.rev + 1) })
   const detached = (nodes: readonly doom.Node[]): doom.Doom => {
     const first = nodes[0]
     if (first === undefined) return view
-    const linked = nodes.flatMap((node) =>
-      [node, ...doom.descendantsOf(view, node.id)].filter((each) => doom.propOf(each, "origin")),
-    )
+    const linked = nodes.flatMap((node) => [node, ...doom.descendantsOf(view, node.id)].filter(isBlock))
     const plain = landed(
       `detach-${first.id}`,
       linked.map((each) => ({ node: each.id, prop: "origin", value: null })),

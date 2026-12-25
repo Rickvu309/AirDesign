@@ -9,5 +9,5 @@ public:
   - src/product-nouns.ts
   - src/testing/icon-corpus.ts
   - src/undo-copy.ts
-max_public_names: 360
+max_public_names: 397
 max_lines: 6550

@@ -4,6 +4,14 @@ import { cubesDrawn } from "@airdesign/taste"
 const shown = (node: doom.Node): boolean =>
   doom.propOf(node, "hidden") !== true && (node.type !== "slide" || doom.propOf(node, "skipped") !== true)
 
+type Film = doom.SharedFilm & Pick<doom.Playing, "slides">
+
+function playedFilm(source: doom.Doom, deck: doom.Node): Film | undefined {
+  if (doom.propOf(deck, "product") !== "motion") return undefined
+  const only = doom.playing(source)
+  return { ...doom.sharedFilm(source, { only }), slides: only.slides }
+}
+
 type Unpainted = {
   notes?: unknown
   skipped?: unknown
@@ -42,7 +50,9 @@ function turnedScene(origin: doom.Props["origin"]): doom.Props["origin"] | undef
   return { ...origin, props: placed === undefined ? scene : { ...scene, pins: placed } }
 }
 
-function liveScene(source: doom.Doom, block: doom.NodeId, origin: doom.Props["origin"]) {
+function liveScene(source: doom.Doom, node: doom.Node, origin: doom.Props["origin"], film: Film | undefined) {
+  const [block, shot] = [node.id, doom.shotOf(node)]
+  if (shot !== undefined) return film && { ...origin, props: film.shot(doom.playedTake(shot)) }
   if (origin.block !== "cubes") return turnedScene(origin)
   const room = cubeRoom(source, block)
   return room === undefined ? undefined : cubesDrawn(origin, doom.deckOf(source), room)
@@ -50,12 +60,17 @@ function liveScene(source: doom.Doom, block: doom.NodeId, origin: doom.Props["or
 
 const seen = (paints: readonly doom.Paint[] | undefined) => paints?.filter((paint) => paint.visible !== false)
 
-function painted(source: doom.Doom, node: doom.Node, named: (name: unknown) => unknown): doom.Node {
+function painted(
+  source: doom.Doom,
+  node: doom.Node,
+  named: (name: unknown) => unknown,
+  film: Film | undefined,
+): doom.Node {
   const {
     name,
     bound: _bound,
     notes: _notes,
-    skipped: _skipped,
+    skipped,
     origin,
     definitions: _definitions,
     values: _values,
@@ -67,11 +82,13 @@ function painted(source: doom.Doom, node: doom.Node, named: (name: unknown) => u
     strokes,
     ...kept
   } = node as doom.Node & Unpainted
-  const scene = origin === undefined ? undefined : liveScene(source, node.id, origin as doom.Props["origin"])
+  const scene = origin === undefined ? undefined : liveScene(source, node, origin as doom.Props["origin"], film)
   const [shownFills, shownStrokes] = [seen(fills), seen(strokes)]
   return {
     ...kept,
     ...(name === undefined ? {} : { name: named(name) }),
+    ...(film?.slides.has(node.id) === true && skipped === true ? { skipped } : {}),
+    ...(node.type === "deck" && film?.film !== undefined ? { film: film.film } : {}),
     ...(shownFills === undefined ? {} : { fills: shownFills }),
     ...(shownStrokes === undefined ? {} : { strokes: shownStrokes }),
     ...(scene === undefined ? {} : { origin: scene }),
@@ -93,10 +110,11 @@ export function presentFold(source: doom.Doom): doom.Doom | undefined {
   const deck = [...source.nodes.values()].find((node) => node.type === "deck")
   if (deck === undefined) return undefined
   const placeholder = placeholders()
-  const nodes = new Map<doom.NodeId, doom.Node>([[deck.id, painted(source, deck, (name) => name)]])
+  const film = playedFilm(source, deck)
+  const nodes = new Map<doom.NodeId, doom.Node>([[deck.id, painted(source, deck, (name) => name, film)]])
   const children = new Map<doom.NodeId, doom.NodeId[]>()
   const enter = (parent: doom.NodeId, inFigure: boolean) => {
-    const kept = doom.childrenOf(source, parent).filter(shown)
+    const kept = doom.childrenOf(source, parent).filter((node) => shown(node) || film?.slides.has(node.id) === true)
     if (kept.length > 0)
       children.set(
         parent,
@@ -112,7 +130,7 @@ export function presentFold(source: doom.Doom): doom.Doom | undefined {
       continue
     }
     top.at += 1
-    nodes.set(child.id, painted(source, child, top.inFigure ? (name) => name : placeholder))
+    nodes.set(child.id, painted(source, child, top.inFigure ? (name) => name : placeholder, film))
     waiting.push(enter(child.id, top.inFigure || doom.propOf(child, "origin")?.block === "figure"))
   }
   return { rev: source.rev, nodes, children, revs: new Map(), onces: new Map(), runs: new Map() }

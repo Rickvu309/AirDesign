@@ -6,7 +6,7 @@ import type { Sql } from "../platform/pool.js"
 import { chargedSql } from "./account-room.js"
 import { nodeRows, writeNodesSql } from "./doom-rows.js"
 import { deckMedia } from "./deck-media.js"
-import { digestOf, mediaKey } from "./media.js"
+import { digestOf, filmKey, mediaKey } from "./media.js"
 import { viewCopier } from "./view-copier.js"
 
 const cloneSql = `
@@ -213,7 +213,9 @@ export async function cloneDeck(
   const sources = await from.media(
     [...deckMedia(landed)].flatMap((asset) => (names.has(asset) ? [] : (readStoredPicture(asset) ?? []))),
   )
-  const keyOf = (sha: StoredPicture) => mediaKey(into.email, into.deck, sha)
+  const films = new Set(sources.flatMap(({ sha256, film }) => ((film ?? null) === null ? [] : sha256)))
+  const keyOf = (sha: StoredPicture) =>
+    films.has(sha) ? filmKey(into.deck, sha, "copy") : mediaKey(into.email, into.deck, sha)
   const held = await copyObjects(db, store, sources, keyOf, into.email)
   if (!Array.isArray(held)) return held as Refused
   const copied: readonly Copied[] = [...held, ...(await writeDrawn(db, store, drawn, keyOf, into.email, held))]

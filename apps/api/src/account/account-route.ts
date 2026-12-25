@@ -3,12 +3,14 @@ import type { IncomingMessage, ServerResponse } from "node:http"
 import {
   accountRoutes,
   creatorRoutes,
+  formatHeader,
   readAccountName,
   readEmail,
   readGrantId,
   readNoFields,
   readSessionCookie,
   readSlideFormat,
+  readableProducts,
   signOutRoutes,
 } from "@airdesign/catalog"
 
@@ -150,7 +152,12 @@ async function creatorProfile<Visit extends AccountVisit>(http: AccountHttp<Visi
     http.sendJson(visit.res, 200, { ok: false, refusal: "missing" })
     return
   }
-  const listed = await creatorTemplates(visit.options.deck, creator.email, session.email)
+  const listed = await creatorTemplates(
+    visit.options.deck,
+    creator.email,
+    session.email,
+    readableProducts(visit.req.headers[formatHeader]),
+  )
   http.sendJson(visit.res, 200, {
     ok: true,
     creator: {
