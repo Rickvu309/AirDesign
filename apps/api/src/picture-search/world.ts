@@ -19,7 +19,6 @@ import {
   ranked,
   shaped,
   side,
-  together,
   unreleased,
   wordsOf,
 } from "./source.js"
@@ -36,12 +35,11 @@ const tooMany = { ok: false, refusal: "limit" } as const
 const longestCredit = 240
 const longestMarkup = 4_000
 const rest = 60_000
-const tries = 3
-const pause = 600
+const tries = 6
+const pause = 500
 
 const openLicences =
   "haswbstatement:P275=Q6938433|P275=Q20007257|P275=Q14947546|P275=Q18810333|P275=Q19125117|P6216=Q19652"
-const judgedGood = "haswbstatement:P6731=Q63348049|P6731=Q63348069|P6731=Q63348040"
 const readable = /^(?:CC0|Public domain|CC BY \d\.\d(?: [a-z]{2})?)$/i
 const cleared = /^(?:personality|trademarked|trademark)$/i
 const photographs = ["filetype:bitmap", `filew:>${String(leastWidth)}`]
@@ -273,7 +271,7 @@ export function commonsPictures(
     const words = wordsOf(query)
     return words.length === 0 ? "" : `(${words.join(" OR ")})`
   })
-  const real = together(source([...photographs, judgedGood]), source(photographs))
+  const real = source(photographs)
   return {
     given: async (ask, over) => {
       const found = await anyWord(ask, over)
