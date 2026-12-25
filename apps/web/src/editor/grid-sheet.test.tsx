@@ -255,11 +255,15 @@ it("fills every slide in view, four a turn, through any deletes, returns, reorde
         }
         if (next.kind === "look")
           painted = new Set([...slides.keys()].filter((index) => index >= next.from && index <= next.to))
-        if (next.kind === "delete")
+        if (next.kind === "delete") {
+          const showing = doom.slidesOf(view).map((slide) => slide.id)
+          const named = showing.filter((id) => next.slides.some((slide) => slides[slide] === id))
+          const gone = named.length === showing.length ? named.slice(1) : named
           view = landed(
             view,
-            next.slides.map((slide) => ({ node: slides[slide]!, prop: "parent", value: null })),
+            gone.map((node) => ({ node, prop: "parent", value: null })),
           )
+        }
         if (next.kind === "place")
           for (const slide of next.slides) {
             const shown = doom.slidesOf(view).filter((each) => each.id !== slides[slide])
