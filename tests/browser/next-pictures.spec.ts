@@ -30,7 +30,7 @@ for (const link of ["present", "guest"] as const)
         readonly headers: Record<string, string>
       }
       stack.originals.put(signed.url, new Uint8Array(bytes), signed.headers)
-      const recolor = at === 2 ? { recolor: "#ff0000" } : {}
+      const recolor = at === 2 ? { recolor: { var: "text2" } } : {}
       const fills = [{ kind: "image", asset: sha256, fit: "fill", ...recolor }]
       const props = { box: spot(160, 200, 900, 600), fills }
       await landOffScreen(stack, owner, [{ id: `p:${String(at)}`, type: "shape", parent: slide, props }])

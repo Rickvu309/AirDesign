@@ -177,7 +177,7 @@ it("asks for backgrounds and pictures inside groups, and leaves out hidden layer
 })
 
 it("asks for a recolored picture the way its mask does, so the browser downloads it once", async () => {
-  const masked = layer("b", { fills: [image("b", { recolor: "#ff0000" })] })
+  const masked = layer("b", { fills: [image("b", { recolor: { var: "text2" } })] })
   await show(
     doom.doomFromTree({ theme: testTheme, slides: [{ children: [layer("a"), masked] }, { children: [layer("c")] }] })
       .doom,
