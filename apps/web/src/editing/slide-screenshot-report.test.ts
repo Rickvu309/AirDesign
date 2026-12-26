@@ -40,12 +40,13 @@ describe("reporting the screenshots of a deck's slides", () => {
     const { view, slides } = twoSlides()
     const server = recorder((index) => (index === 0 ? slides : index === 1 ? [slides[1]!] : []))
     const painted: string[] = []
+    const moments = [{ beat: 0, things: [null], letters: [] }]
     await reportSlideScreenshots({
       view,
       send: server.send,
       capture: async (slide) => {
         painted.push(slide)
-        return `data-${slide}`
+        return slide === slides[0] ? `data-${slide}` : { data: `data-${slide}`, moments }
       },
       ready: () => true,
       current: () => true,
@@ -55,7 +56,7 @@ describe("reporting the screenshots of a deck's slides", () => {
     expect(server.sent[1]!.images).toEqual([
       { slide: slides[0], key: await slideKey(view, slides[0]!), type: "image/jpeg", data: `data-${slides[0]}` },
     ])
-    expect(server.sent[2]!.images[0]).toMatchObject({ slide: slides[1] })
+    expect(server.sent[2]!.images[0]).toMatchObject({ slide: slides[1], data: `data-${slides[1]}`, moments })
   })
 
   it("paints nothing for a slide whose picture bytes are not on this device yet, and moves on", async () => {

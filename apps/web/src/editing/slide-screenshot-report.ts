@@ -1,4 +1,4 @@
-import { screenshotType, type SlideScreenshots } from "@airdesign/catalog"
+import { screenshotType, type ShotMoment, type SlideScreenshots } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 const assetPattern = /^[0-9a-f]{64}$/
@@ -26,7 +26,11 @@ export function unresolvedAssets(
   return [...found]
 }
 
-export type SlideCapture = string | { readonly failure: "fonts" } | null
+export type SlideCapture =
+  | string
+  | { readonly data: string; readonly moments: readonly ShotMoment[] }
+  | { readonly failure: "fonts" }
+  | null
 
 export async function reportSlideScreenshots(args: {
   readonly view: doom.Doom
@@ -49,8 +53,10 @@ export async function reportSlideScreenshots(args: {
     if (data === null || !current()) continue
     const key = keys.find((each) => each.slide === slide)?.key
     if (key === undefined) continue
-    if (typeof data === "string") missing = await send({ keys, images: [{ slide, key, type: screenshotType, data }] })
-    else {
+    if (typeof data === "string" || "data" in data) {
+      const image = typeof data === "string" ? { data } : data
+      missing = await send({ keys, images: [{ slide, key, type: screenshotType, ...image }] })
+    } else {
       fontFailed = true
       missing = await send({ keys, images: [], fontFailures: [{ slide, key }] })
     }

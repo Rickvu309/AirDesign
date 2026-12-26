@@ -202,6 +202,7 @@ export {
   type ScreenshotView,
   type SlideScreenshots,
 } from "./slide-screenshots-wire.js"
+export { type ShotMoment, type StandingBox } from "./shot-stands.js"
 
 export { mcpRoutes, oauthAuthorizePath, onceMeta, pendingFontsMeta, readOnce } from "./mcp-routes.js"
 export { person } from "./person-ask.js"

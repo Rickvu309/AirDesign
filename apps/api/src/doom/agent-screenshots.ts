@@ -99,6 +99,10 @@ export function deckPainter({
   }
 }
 
+export function deckMoments(shots: DeckScreenshots, email: string): NonNullable<DeckHost["moments"]> {
+  return (deck, fold, slide) => shots.moments(shelfOf(deck, email), { slide, key: slideKey(fold, slide) })
+}
+
 export function deckSheet(shots: DeckScreenshots, email: string, large = false): NonNullable<DeckHost["sheet"]> {
   return (size, tiles) =>
     shots.pictures.sheet({
