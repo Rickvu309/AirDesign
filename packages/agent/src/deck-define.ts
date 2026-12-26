@@ -10,7 +10,7 @@ type Slot = Readonly<Record<string, unknown>>
 
 const slug = /^[a-z][a-z0-9-]{0,62}$/
 const most = 24
-const dropped = new Set(["id", "rev", "type", "parent", "name", "origin"])
+const dropped = new Set(["id", "rev", "type", "parent", "name", "origin", "motion"])
 
 class Refused extends Error {
   readonly fault: Fault

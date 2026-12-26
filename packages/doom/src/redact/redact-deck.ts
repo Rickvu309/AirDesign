@@ -334,7 +334,9 @@ const motionRule = (motion: Motion, { plan, node }: Field): Motion => {
   let index = 0
   const pose = <P extends Pose>({ count: _count, text, ...kept }: P) => {
     index += 1
-    return { ...kept, ...(text === undefined ? {} : { text: plan.fallback(node.id, index, text) }) }
+    if (text === undefined) return kept
+    const words = plan.fallback(node.id, -index, text)
+    return { ...kept, text: shortened(words, Math.min(1, 400 / words.length)) }
   }
   return {
     ...motion,

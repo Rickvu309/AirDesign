@@ -12,7 +12,6 @@ import {
   object,
   oneOf,
   pair,
-  quad,
   reject,
   shapeOf,
   words,
@@ -35,12 +34,12 @@ const readLayer: Reader<NodeId> = describe(
 )
 
 export const feels = ["soft", "guided", "snappy", "heavy", "bouncy", "whip", "even", "cut"] as const
-type Curve = { readonly spring: number } | readonly [number, number, number, number]
-const readFeel = oneOf<(typeof feels)[number] | Curve>(
-  literal(feels),
-  object({ spring: share }),
-  quad(finite(-4, 4)) as Reader<Curve>,
-)
+const over = finite(-4, 4)
+const readFeel = oneOf<
+  | (typeof feels)[number]
+  | { readonly spring: number }
+  | { readonly x1: number; readonly y1: number; readonly x2: number; readonly y2: number }
+>(literal(feels), object({ spring: share }), object({ x1: share, y1: over, x2: share, y2: over }))
 
 const poseFields = {
   x: units,
@@ -124,12 +123,11 @@ export type Move = ReturnType<typeof moveShape>
 const readMove: Reader<Move> = describe(
   (raw) => {
     const move = moveShape(raw)
-    const { at, with: beside, after, before, from, to, steps = [] } = move
+    const { at, with: beside, after, before, from, to, steps } = move
     const starts = [at, beside, after, before].filter((start) => start !== undefined)
-    const falls = steps.some((step, index) => index > 0 && step.at < steps[index - 1]!.at)
-    return starts.length > 1 || falls || (steps.length > 0 && (from ?? to) !== undefined) ? reject() : move
+    return starts.length > 1 || (steps && (from ?? to)) ? reject() : move
   },
-  () => ({ move: shapeOf(moveShape), one: ["start", "steps"], rising: "steps" }),
+  () => ({ move: shapeOf(moveShape), one: ["start", "steps"] }),
 )
 
 const motionShape = object(

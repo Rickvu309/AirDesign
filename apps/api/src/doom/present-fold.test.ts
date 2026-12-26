@@ -283,13 +283,14 @@ it("keeps what a film plays, and leaves out a material no shot plays and every n
   expect(JSON.stringify(doom.foldToJson(shown))).not.toContain("secret-client")
 })
 
-it("sends how a film's layers move and how long its slides last, and neither from a deck", () => {
+it("sends how a film's layers move, except on words that are gone, and how long its slides last, and neither from a deck", () => {
   const moves = [{ id: 1, at: 1, from: { opacity: 0 } }]
+  const gone = { id: 2, part: { words: "Globex" }, to: { text: "Initech" } }
   const block = doom.nodeId("b:9")
   const writes = [
     { node: block, prop: "type", value: "frame" },
     { node: block, prop: "parent", value: { id: startIds.slide, at: later(first) } },
-    { node: block, prop: "motion", value: { moves } },
+    { node: block, prop: "motion", value: { moves: [...moves, gone] } },
     { node: startIds.slide, prop: "timing", value: { beats: 4 } },
   ] as const
   const shownOf = (source: doom.Doom) => {

@@ -34,7 +34,7 @@ const slotOf = (view: Doom, id: NodeId): Slot | null => {
 
 const siblingsOf = (view: Doom, parent: NodeId): readonly NodeId[] => view.children.get(parent) ?? []
 
-function remapped(end: End, map: ReadonlyMap<NodeId, NodeId>): End {
+function remapped(end: End, map: Renamed): End {
   return "node" in end ? { ...end, node: map.get(end.node) ?? end.node } : end
 }
 
@@ -55,26 +55,28 @@ function copyTree(view: Doom, root: NodeId, slot: Slot, mint: Mint, map: Map<Nod
   }
 }
 
-export function remappedValue(prop: string, value: unknown, map: ReadonlyMap<NodeId, NodeId>): unknown {
+type Renamed = Pick<ReadonlyMap<NodeId, NodeId>, "get">
+
+export function remappedValue(prop: string, value: unknown, map: Renamed): unknown {
   if (prop === "motion" || prop === "timing") return amongLayers(value, (id) => map.get(id) ?? id)
   const line = value as Geometry
   if (prop !== "geometry" || line.kind !== "line") return value
   return { ...line, start: remapped(line.start, map), end: remapped(line.end, map) }
 }
 
-function withRemappedLines(writes: readonly Write[], map: ReadonlyMap<NodeId, NodeId>): readonly Write[] {
+function withRemappedLines(writes: readonly Write[], map: Renamed): readonly Write[] {
   return writes.map((write) => {
     const value = remappedValue(write.prop, write.value, map)
     return value === write.value ? write : { ...write, value }
   })
 }
 
-export function copiesOf(view: Doom, placements: readonly Placement[], mint: Mint): Copies {
+export function copiesOf(view: Doom, placements: readonly Placement[], mint: Mint, away = false): Copies {
   const map = new Map<NodeId, NodeId>()
   const writes: Write[] = []
   for (const { root, slot } of placements) copyTree(view, root, slot, mint, map, writes)
   return {
-    writes: withRemappedLines(writes, map),
+    writes: withRemappedLines(writes, away ? { get: (id) => map.get(id) ?? mint(id) } : map),
     roots: placements.flatMap(({ root }) => map.get(root) ?? []),
     made: map,
   }
@@ -154,8 +156,9 @@ export function pasteWrites(clipboard: Clipboard, into: Doom, parent: NodeId, mi
     after = orderKeyBetween(after, null)
     return { root, slot: { id: parent, at: after } }
   })
-  const copies = withMaterials(clipboard, into, parent, copiesOf(clipboard.view, placements, mint), (placement) =>
-    copiesOf(clipboard.view, [placement], mint),
+  const away = clipboard.sameFile === false
+  const copies = withMaterials(clipboard, into, parent, copiesOf(clipboard.view, placements, mint, away), (placement) =>
+    copiesOf(clipboard.view, [placement], mint, away),
   )
   const held = propOf(deckNode(into), "definitions")
   const given = propOf(deckNode(clipboard.view), "definitions")

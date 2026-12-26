@@ -24,7 +24,7 @@ type Unpainted = {
   hand?: unknown
   locked?: unknown
   nameFollows?: unknown
-  motion?: unknown
+  motion?: doom.Props["motion"]
   timing?: unknown
   fills?: readonly doom.Paint[]
   strokes?: readonly doom.Paint[]
@@ -58,6 +58,12 @@ function liveScene(source: doom.Doom, node: doom.Node, origin: doom.Props["origi
   if (origin.block !== "cubes") return turnedScene(origin)
   const room = cubeRoom(source, block)
   return room === undefined ? undefined : cubesDrawn(origin, doom.deckOf(source), room)
+}
+
+const playedMotion = (node: doom.Node, motion: doom.Props["motion"]) => {
+  const said = doom.propOf(node, "text")?.chars ?? ""
+  const holds = (words: string, nth: number) => said.split(words).length > nth
+  return { ...motion, moves: motion.moves.filter(({ part }) => part === undefined || holds(part.words, part.nth ?? 1)) }
 }
 
 const seen = (paints: readonly doom.Paint[] | undefined) => paints?.filter((paint) => paint.visible !== false)
@@ -96,7 +102,7 @@ function painted(
     ...(shownFills === undefined ? {} : { fills: shownFills }),
     ...(shownStrokes === undefined ? {} : { strokes: shownStrokes }),
     ...(scene === undefined ? {} : { origin: scene }),
-    ...(film === undefined || motion === undefined ? {} : { motion }),
+    ...(film === undefined || motion === undefined ? {} : { motion: playedMotion(node, motion) }),
     ...(film === undefined || timing === undefined ? {} : { timing }),
   } as doom.Node
 }

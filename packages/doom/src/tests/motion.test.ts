@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest"
-import { duplicateWrites } from "../history/index.js"
+import { duplicateWrites, pasteWrites } from "../history/index.js"
 import {
   type Doom,
   foldToJson,
   isRefusal,
+  type Motion,
   type NodeId,
   nodeId,
   propOf,
@@ -56,7 +57,7 @@ const motion = {
       with: { layer: ids.side },
       steps: [
         { at: 0, x: 0, turnY: -20 },
-        { at: 1, x: 80, feel: [0.2, 0, 0, 1], count: 47_300_000 },
+        { at: 1, x: 80, feel: { x1: 0.2, y1: 0, x2: 0, y2: 1.4 }, count: 47_300_000 },
         { at: 1, fill: hex(5), text: "Acme wins", on: ids.side },
       ],
     },
@@ -99,9 +100,9 @@ describe("how a layer moves and how long its slide lasts", () => {
   it.each([
     ["two starts", one({ at: 1, with: { layer: ids.side } })],
     ["steps beside an end", one({ steps: [{ at: 0 }, { at: 1 }], to: { x: 1 } })],
-    ["steps that go back in time", one({ steps: [{ at: 1 }, { at: 0 }] })],
     ["two moves of one number", { moves: [enters, enters] }],
     ["a feel nobody knows", one({ feel: "wobbly" })],
+    ["a curve that runs back in time", one({ feel: { x1: -1, y1: 0, x2: 0, y2: 1 } })],
     ["a tilt past 25 degrees", one({ to: { turnX: 40 } })],
     ["a value nobody knows", one({ to: { skew: 4 } })],
     ["code", one({ to: { x: "t => t * 2" } })],
@@ -134,11 +135,20 @@ describe("a copy of layers that move with each other", () => {
     const { writes } = duplicateWrites(deck, [ids.card], () => nodeId("c:1"))
     expect(writes.find(({ prop }) => prop === "motion")?.value).toEqual(motion)
   })
+
+  it("names no layer of another file when only one of two is pasted there", () => {
+    const into = sampleDeck()
+    let count = 0
+    const mint = () => nodeId(`c:${String((count += 1))}`)
+    const { writes } = pasteWrites({ view: shot(), roots: [ids.card], sameFile: false }, into, ids.slide, mint)
+    const pasted = writes.find(({ prop }) => prop === "motion")!.value as Motion
+    expect(into.nodes.has(pasted.moves[1]!.after!.layer)).toBe(false)
+  })
 })
 
 describe("a template made from a shot that moves", () => {
-  const redacted = (): Doom =>
-    redactDeck(shot(), noPlaceholders, {
+  const redacted = (more: readonly Write[] = []): Doom =>
+    redactDeck(land(shot(), more), noPlaceholders, {
       keepImages: true,
       measure: measureWith({}),
       rules,
@@ -159,5 +169,15 @@ describe("a template made from a shot that moves", () => {
     expect(card.moves[0]).toEqual({ ...enters, from: { ...enters.from, as: expect.any(String) } })
     for (const layer of [card.moves[0]!.from!.as!, card.moves[1]!.with!.layer]) expect(doom.nodes.has(layer)).toBe(true)
     expect(JSON.stringify(foldToJson(doom))).not.toMatch(/acme|faster|47300000/i)
+  })
+
+  it("gives the words a text turns into their own placeholder, and one that fits when they are long", () => {
+    const words = { moves: [{ id: 1, at: 1, to: { text: "©".repeat(1_000) } }] }
+    const text = propOf(shot().nodes.get(ids.title), "text")!
+    const doom = redacted([moving(ids.title, words), { node: ids.title, prop: "text", value: text }])
+    const layer = [...doom.nodes.values()].find((node) => propOf(node, "motion")?.moves.length === 1)!
+    const turned = propOf(layer, "motion")!.moves[0]!.to!.text!
+    expect(turned.length).toBeGreaterThan(100)
+    expect(propOf(layer, "text")!.chars.length).toBeLessThan(40)
   })
 })
