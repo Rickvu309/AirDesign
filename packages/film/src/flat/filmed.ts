@@ -5,7 +5,7 @@ import { meaner, type Moment, noticed, stepsFor } from "./mean.js"
 import type { Mover } from "./motion.js"
 import { posed } from "./posed.js"
 import type { reacher } from "./reach.js"
-import { movedBy, smearer, travels, type Way } from "./smear.js"
+import { movedBy, smearer, squeezes, travels, type Way } from "./smear.js"
 
 export type At = {
   readonly layer: Layer
@@ -25,6 +25,7 @@ type Window = {
 }
 
 const calm = 0.12
+const smoothly = 64
 
 export const inGroup = (at: At, layer: Layer): At => ({ ...at, layer, under: [...(at.under ?? []), at.layer] })
 
@@ -83,7 +84,8 @@ export function filmer(mover: Mover, { reachOf, furthest }: ReturnType<typeof re
 
   function exactly(at: At, way: Way, nodes: readonly Resolved[], draw: Drawing) {
     const { way: _, ...still } = at
-    const steps = stepsFor(farthest(nodes, way), moment.most)
+    const most = moment.most > 1 ? Math.min(smoothly, moment.most * 8) : 1
+    const steps = stepsFor(farthest(nodes, way), most)
     copies = Math.max(copies, steps)
     if (steps === 1) {
       draw(still)
@@ -106,7 +108,7 @@ export function filmer(mover: Mover, { reachOf, furthest }: ReturnType<typeof re
     if (way === undefined || rests(own, reachIn(all, way))) return false
     const world = farthest(nodes, within)
     if (world < noticed) return false
-    if (farthest(nodes, heldBy(own, within)) > world * calm) {
+    if (squeezes(own, moment) || farthest(nodes, heldBy(own, within)) > world * calm) {
       exactly(at, way, all, draw)
       return true
     }
@@ -124,6 +126,7 @@ export function filmer(mover: Mover, { reachOf, furthest }: ReturnType<typeof re
     copies: () => copies,
     exactly,
     farthest,
+    moment: () => moment,
     reachIn,
     rests,
     rides,

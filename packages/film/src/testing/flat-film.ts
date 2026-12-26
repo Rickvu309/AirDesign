@@ -257,3 +257,47 @@ export const takenOut = (): Film<FilmShot> => ({
   ],
   material: [],
 })
+
+export function fastLetters(typeface: Typeface, mask: 0 | 1): FlatShot {
+  const said = laidText(typeface, [["ill till"]], { id: "said", size: 300, color: hexOf([28, 27, 25]), wide: 1700 })
+  const keys = [
+    { at: 0.8, x: 2400, mask },
+    { at: 1.2, x: 0, mask, ease: "even" as const },
+  ]
+  return {
+    id: "fast",
+    beats: 2,
+    size,
+    ground: solid(hexOf([255, 255, 255])),
+    layers: [placed(said, 120, 300)],
+    camera: [{ at: 0, ...whole }],
+    motion: { said: [{ by: "letter", each: 0.02, keys }] },
+  }
+}
+
+export const shrinkingInGroup = (): FlatShot => ({
+  id: "shrinks",
+  beats: 2,
+  size,
+  ground: solid(hexOf([255, 255, 255])),
+  layers: [
+    layer("group", [200, 200, 1200, 400], {
+      opacity: 0.5,
+      children: [
+        layer("bar", [0, 0, 1200, 400], { fills: [solid(hexOf([0, 0, 0]))] }),
+        layer("tag", [0, 420, 60, 60], { fills: [solid(hexOf([0, 0, 0]))] }),
+      ],
+    }),
+  ],
+  camera: [{ at: 0, ...whole }],
+  motion: {
+    bar: [
+      {
+        keys: [
+          { at: 0.9, w: 1200 },
+          { at: 1.1, w: 200, ease: "even" },
+        ],
+      },
+    ],
+  },
+})

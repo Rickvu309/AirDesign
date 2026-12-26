@@ -23,6 +23,7 @@ import {
   zoomOf,
 } from "./geometry.js"
 import { joiningFades } from "./fades.js"
+import { trailer, type Trails } from "./trails.js"
 import { lettering, uncover, within } from "./lettering.js"
 import { grounder } from "./grounds.js"
 import { type Moment, noticed } from "./mean.js"
@@ -80,6 +81,7 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
   const reaches = reacher({ mover, piecesOf, ...(bodies === undefined ? {} : { bodies }) })
   const { reachOf } = reaches
   const film = filmer(mover, reaches, pool)
+  const trailsOf = trailer({ mover, piecesOf })
   const { exactly, smeared, standing, windowed } = film
 
   function paintOwn(at: At, one: Posed) {
@@ -133,7 +135,25 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
 
   let away: ReadonlySet<string> = new Set()
 
+  function trailsFor(source: Resolved, way: Way): Trails | null {
+    if (source.children.length > 0 || hasBody(source) || mover.type(source.id).length === 0) return null
+    const own = standing(source, way)
+    if (!film.turns(own)) return null
+    const { open, close } = film.moment()
+    const [first, last] = [mover.now(source.id, open), mover.now(source.id, close)]
+    if (first.body < 1 || last.body < 1) return null
+    const edged =
+      first.reveal < 1 ||
+      source.text?.overflow === "clip" ||
+      piecesOf(posed(source, last, identityMatrix).node, (open + close) / 2).some(({ clip }) => clip !== undefined)
+    const { w, h } = source.box
+    const reach = around(cornersIn(own((open + close) / 2), { x: 0, y: 0, w, h }))
+    if (edged && (first.w !== last.w || first.h !== last.h || !film.rests(own, reach))) return null
+    return trailsOf(source, way, film.moment())
+  }
+
   function filmed(at: At, way: Way, source: Resolved): boolean {
+    if (trailsFor(source, way) !== null) return false
     const own = standing(source, way)
     const glass = living.has(source.id) && glazed(source)
     if (!glass && film.turns(own)) {
@@ -160,6 +180,14 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
     const { way } = at
     if (way === undefined) {
       paintOwn(at, one)
+      return
+    }
+    const trails = trailsFor(source, way)
+    if (trails !== null) {
+      const letters = (piece: At, trail: Way, reach: Region, draw: Drawing) => {
+        smeared({ ...piece, way: trail }, trail, reach, draw)
+      }
+      paintText({ ...at, trails, smeared: letters }, one.node, one.now, one.matrix)
       return
     }
     const own = standing(source, way)

@@ -1,38 +1,47 @@
-import { invertMatrix, multiplyMatrix } from "@airdesign/doom"
+import { identityMatrix, invertMatrix, multiplyMatrix } from "@airdesign/doom"
 import { type Layer, lay, type Region, setMatrix, type Sheets } from "./brush.js"
 import { average } from "./effects.js"
 import { around, cornersIn, grown, joined, type Matrix, shared } from "./geometry.js"
-import { type Moment, noticed, stepsFor } from "./mean.js"
+import { type Moment, noticed } from "./mean.js"
 
 export type Way = (beat: number) => Matrix
 
 const apart = 1
 const mostSteps = 256
-const redrawn = 4
+const redraws = 4
+const loosely = 1.5
+const finest = 6
+const least = 0.25
 const alike = 1e-3
 const straight = 1e-9
-const wavers = 0.1
+const wavers = 0.025
 
 const determinant = ([a, b, c, d]: Matrix) => a * d - b * c
 
-type Moved = { readonly whole: Matrix; readonly at: (share: number) => Matrix; readonly most: number }
+type Moved = (share: number) => Matrix
 
-export function movedBy(way: Way, { open, close, most }: Moment): Moved | null {
+export function movedBy(way: Way, { open, close }: Moment): Moved | null {
   const beatAt = (share: number) => (open + close) / 2 + (close - open) * share
   const [first, middle] = [way(open), way(beatAt(0))]
   if (Math.min(Math.abs(determinant(first)), Math.abs(determinant(middle))) < straight) return null
   const back = invertMatrix(middle)
   const known = new Map<number, Matrix>()
-  const at = (share: number) => {
+  return (share) => {
     const found = known.get(share) ?? multiplyMatrix(way(beatAt(share)), back)
     known.set(share, found)
     return found
   }
-  return { whole: multiplyMatrix(way(close), invertMatrix(first)), at, most }
 }
 
 const keepsShape = ([a, b, c, d]: Matrix) =>
   Math.hypot(a, b) > straight && Math.abs(a - d) < alike && Math.abs(b + c) < alike
+
+export function squeezes(way: Way, { open, close }: Moment): boolean {
+  const [first, middle, last] = [open, (open + close) / 2, close].map(way) as [Matrix, Matrix, Matrix]
+  const steady = (other: Matrix) =>
+    Math.abs(determinant(other)) > straight && keepsShape(multiplyMatrix(other, invertMatrix(first)))
+  return Math.abs(determinant(first)) <= straight || !steady(middle) || !steady(last)
+}
 
 function shareOf([a, b, , , x, y]: Matrix, share: number): Matrix {
   const [long, turn] = [Math.hypot(a, b) ** share, Math.atan2(b, a) * share]
@@ -51,63 +60,76 @@ function gapOf(one: Matrix, other: Matrix, region: Region): number {
   return Math.max(...cornersIn(one, region).map(({ x, y }, at) => Math.hypot(x - ends[at]!.x, y - ends[at]!.y)))
 }
 
-const travelOf = ({ at }: Moved, region: Region) =>
+const travelOf = (at: Moved, region: Region) =>
   Math.max(...looks.map((share) => gapOf(at(share), at(looks[0]), region)))
 
-const windingOf = ({ at }: Moved, region: Region) =>
-  looks.slice(1).reduce<number>((sum, share, before) => sum + gapOf(at(share), at(looks[before]!), region), 0)
+type Leg = { readonly middle: Matrix; readonly along: Matrix; readonly steps: number }
+type Legs = Leg | readonly [Legs, Legs]
 
-const steady = ({ whole, at }: Moved, region: Region, travel: number) =>
-  keepsShape(whole) &&
-  looks.every((share) => gapOf(at(share), shareOf(whole, share), region) <= Math.max(0.75, travel * wavers))
+function legsOf(at: Moved, reach: Region): Legs {
+  const go = (from: number, long: number, deep: number): Legs => {
+    const middle = at(from + long / 2)
+    const placeAt = (share: number) => at(from + long * (0.5 + share))
+    const travel = Math.max(...looks.map((share) => gapOf(placeAt(share), placeAt(looks[0]), reach)))
+    if (travel <= (deep === 0 ? noticed : apart)) return { middle, along: identityMatrix, steps: 1 }
+    const start = placeAt(looks[0])
+    const along = Math.abs(determinant(start)) < straight ? null : multiplyMatrix(placeAt(0.5), invertMatrix(start))
+    const slack = Math.max(least, travel * wavers)
+    const squeezed = along !== null && !keepsShape(along)
+    const even =
+      along !== null &&
+      !squeezed &&
+      looks.every((share) => gapOf(placeAt(share), multiplyMatrix(shareOf(along, share), middle), reach) <= slack)
+    if (even)
+      return { middle, along, steps: 2 ** Math.ceil(Math.log2(Math.min(mostSteps, Math.max(2, travel / apart)))) }
+    if (deep >= finest || (squeezed && travel <= loosely)) return { middle, along: identityMatrix, steps: 1 }
+    return [go(from, long / 2, deep + 1), go(from + long / 2, long / 2, deep + 1)]
+  }
+  return go(-0.5, 1, 0)
+}
 
-const sameAs = (one: Matrix, other: Matrix) => one.every((part, at) => Math.abs(part - other[at]!) < 1e-6)
+const each = (legs: Legs): readonly Leg[] => ("steps" in legs ? [legs] : [...each(legs[0]), ...each(legs[1])])
 
 export function smearer(pool: Sheets) {
   return function smear(onto: Layer, reach: Region, moved: Moved, draw: (into: Layer, before: Matrix) => void): number {
-    const direct = travelOf(moved, reach)
-    const even = steady(moved, reach, direct)
-    const travel = even ? direct : windingOf(moved, reach)
-    const place = even ? (share: number) => shareOf(moved.whole, share) : moved.at
-    const under = (share: number, area: Region) => around(cornersIn(place(share), area))
-    const doublings = even
-      ? Math.ceil(Math.log2(Math.min(mostSteps, Math.max(2, travel / apart))))
-      : Math.log2(stepsFor(Math.max(noticed, travel), moved.most))
-    const steps = 2 ** doublings
-    const redraws = !even || steps <= redrawn
-    const seen = redraws ? onto.region : joined(onto.region, around(cornersIn(shareOf(moved.whole, -1), onto.region)))
-    const region = shared(grown(looks.map((share) => under(share, reach)).reduce(joined), 2), grown(seen, 4))
+    const legs = legsOf(moved, reach)
+    const all = each(legs)
+    const shifted = all.map(({ along }) => around(cornersIn(shareOf(along, -1), onto.region)))
+    const filled = all.flatMap(({ middle, along }) =>
+      looks.map((share) => around(cornersIn(multiplyMatrix(shareOf(along, share), middle), reach))),
+    )
+    const region = shared(grown(filled.reduce(joined), 2), grown(shifted.reduce(joined, onto.region), 4))
     if (region.w <= 0 || region.h <= 0) return 1
     const copyAt = (before: Matrix): Layer => {
       const copy = pool.take(region)
       draw(copy, before)
       return copy
     }
-    const averaged = (places: readonly Matrix[]): Layer => {
-      if (places.every((each) => sameAs(each, places[0]!))) return copyAt(places[0]!)
-      const half = places.length / 2
-      const [early, late] = [averaged(places.slice(0, half)), averaged(places.slice(half))]
+    const halved = (early: Layer, late: Layer): Layer => {
       average(early, late, 0.5)
       pool.give(late)
       return early
     }
-    const smearedOut = (): Layer => {
-      const total = copyAt(place((1 - steps) / (2 * steps)))
-      for (let at = 0; at < doublings; at++) {
+    const alongLeg = ({ middle, along, steps }: Leg): Layer => {
+      const placed = (at: number) => copyAt(multiplyMatrix(shareOf(along, (at + 0.5) / steps - 0.5), middle))
+      const redrawn = (from: number, count: number): Layer =>
+        count === 1 ? placed(from) : halved(redrawn(from, count / 2), redrawn(from + count / 2, count / 2))
+      if (steps <= redraws) return redrawn(0, steps)
+      let total = placed(0)
+      for (let far = 1; far < steps; far *= 2) {
         const later = pool.take(region)
-        setMatrix(later.brush, shareOf(moved.whole, 2 ** at / steps), region)
+        setMatrix(later.brush, shareOf(along, far / steps), region)
         later.brush.drawImage(total.sheet, 0, 0, region.w, region.h, region.x, region.y, region.w, region.h)
-        average(total, later, 0.5)
-        pool.give(later)
+        total = halved(total, later)
       }
       return total
     }
-    const total = redraws
-      ? averaged(Array.from({ length: steps }, (_, at) => place((at + 0.5) / steps - 0.5)))
-      : smearedOut()
+    const averaged = (part: Legs): Layer =>
+      "steps" in part ? alongLeg(part) : halved(averaged(part[0]), averaged(part[1]))
+    const total = averaged(legs)
     lay(onto, total, onto.brush.globalAlpha)
     pool.give(total)
-    return steps
+    return all.reduce((sum, { steps }) => sum + steps, 0)
   }
 }
 

@@ -154,14 +154,6 @@ export function shadower({ path }: Tools, { take, give }: Sheets) {
   return { drops, inners, soften }
 }
 
-export function halve({ brush, region: { w, h } }: Layer, { sheet }: Layer) {
-  brush.save()
-  brush.setTransform(1, 0, 0, 1, 0, 0)
-  brush.globalAlpha = 0.5
-  brush.drawImage(sheet, 0, 0, w, h, 0, 0, w, h)
-  brush.restore()
-}
-
 export function average({ brush, region: { w, h } }: Layer, { sheet }: Layer, share: number, [x, y] = [0, 0]) {
   brush.save()
   brush.setTransform(1, 0, 0, 1, 0, 0)
