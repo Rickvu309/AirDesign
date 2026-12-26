@@ -14,15 +14,15 @@ export function assetsIn(view: doom.Doom): readonly string[] {
   return [...found]
 }
 
-export function assetsShown(view: doom.Doom, slide?: doom.NodeId): ReadonlySet<string> {
-  const found = new Set<string>()
-  const waiting: (doom.Node | undefined)[] = [slide === undefined ? doom.deckNode(view) : view.nodes.get(slide)]
-  for (let node = waiting.pop(); node !== undefined; node = waiting.pop()) {
-    if (doom.propOf(node, "hidden") === true) continue
-    for (const paint of doom.propOf(node, "fills") ?? [])
-      if (paint.kind === "image" && paint.visible !== false && sha.test(paint.asset)) found.add(paint.asset)
-    waiting.push(...doom.childrenOf(view, node.id))
-  }
+export function assetsShown(
+  view: doom.Doom,
+  from: doom.Node | undefined = doom.deckNode(view),
+  found = new Set<string>(),
+): ReadonlySet<string> {
+  if (from === undefined || doom.propOf(from, "hidden") === true) return found
+  for (const paint of doom.propOf(from, "fills") ?? [])
+    if (paint.kind === "image" && paint.visible !== false && sha.test(paint.asset)) found.add(paint.asset)
+  for (const child of doom.childrenOf(view, from.id)) assetsShown(view, child, found)
   return found
 }
 

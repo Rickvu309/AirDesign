@@ -11,14 +11,8 @@ type Pictures = Map<string, HTMLImageElement>
 const savesData = () =>
   (navigator as { readonly connection?: { readonly saveData?: boolean } }).connection?.saveData === true
 
-const recoloredIn = (view: doom.Doom) =>
-  new Set(
-    [...view.nodes.values()].flatMap((node) =>
-      (doom.propOf(node, "fills") ?? []).flatMap((paint) =>
-        paint.kind === "image" && paint.recolor !== undefined ? paint.asset : [],
-      ),
-    ),
-  )
+const recolored = (node: doom.Node) =>
+  (doom.propOf(node, "fills") ?? []).flatMap((paint) => (paint.kind === "image" && paint.recolor ? paint.asset : []))
 
 function arrived(held: Pictures, url: string, priority: "auto" | "low", masks: ReadonlySet<string>): Promise<boolean> {
   const known = held.get(url)
@@ -57,13 +51,11 @@ export function useNextPictures(
     if (savesData()) return
     const held = pictures.current
     const films = new Set(doom.filmMedia(view))
-    const wanted = slides
-      .slice(at, at + 1 + ahead)
-      .map((slide) =>
-        [...assetsShown(view, slide)].flatMap((asset) => (films.has(asset) ? [] : (assetUrl(asset) ?? []))),
-      )
+    const urlOf = (asset: string) => (films.has(asset) ? [] : (assetUrl(asset) ?? []))
+    const coming = slides.slice(at, at + 1 + ahead)
+    const wanted = coming.map((slide) => [...assetsShown(view, view.nodes.get(slide)!)].flatMap(urlOf))
     const near = wanted.flat()
-    const masks = new Set([...recoloredIn(view)].flatMap((asset) => assetUrl(asset) ?? []))
+    const masks = new Set([...view.nodes.values()].flatMap(recolored).flatMap(urlOf))
     let current = true
     const load = async () => {
       for (const [step, urls] of wanted.entries()) {
