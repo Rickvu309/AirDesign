@@ -7,7 +7,7 @@ import { createRoot, type Root } from "react-dom/client"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { photoCopy } from "@/copy/photo-copy"
 import type { SlideGeometry } from "@/editing/slide-geometry"
-import type { PhotoAsk } from "./photo-ask"
+import type { PhotoAsk } from "./photo-on"
 
 type Bake = {
   readonly from: StoredPicture
@@ -25,7 +25,10 @@ const server = vi.hoisted(() => ({
 vi.mock("@/components/ui/toast", () => ({
   toast: { refusal: (text: string) => void server.told.push(text), dismiss: () => undefined },
 }))
-vi.mock("./photo-ask", () => ({ photoAsk: () => server.ask! }))
+vi.mock("./photo-on", async (actual) => ({
+  ...(await actual<typeof import("./photo-on")>()),
+  photoAsk: () => server.ask!,
+}))
 vi.mock("@airdesign/live", async (actual) => ({
   ...(await actual<typeof import("@airdesign/live")>()),
   readMedia: async (_deck: string, hashes: readonly string[], arrived?: (hash: string, bytes: Uint8Array) => void) => {

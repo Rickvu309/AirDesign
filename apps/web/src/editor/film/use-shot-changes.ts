@@ -67,5 +67,5 @@ export function useShotChanges(client: EditorClient, cuts: readonly FilmCut[], l
       if (cuts[place] !== undefined) move(index, place)
     }
   }
-  return { said, move, change }
+  return { said, say, move, change }
 }

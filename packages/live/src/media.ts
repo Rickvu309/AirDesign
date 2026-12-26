@@ -47,14 +47,19 @@ async function partOf(sha256: string): Promise<Uint8Array | "refused" | "failed"
   }
 }
 
-async function sendMedia(deck: string, sha256: string, drawing?: AbortSignal): Promise<"sent" | "refused" | "failed"> {
+async function sendMedia(
+  deck: string,
+  sha256: string,
+  signal?: AbortSignal,
+  drawn = false,
+): Promise<"sent" | "refused" | "failed"> {
   const bytes = await partOf(sha256)
   if (typeof bytes === "string") return bytes
   const signed = deckRoutes.mediaUpload.result(
     await post(
       deckRoutes.mediaUpload.path,
-      { deck, bytes: bytes.byteLength, sha256, ...(drawing === undefined ? {} : { drawn: true }) },
-      drawing,
+      { deck, bytes: bytes.byteLength, sha256, ...(drawn ? { drawn } : {}) },
+      signal,
     ),
   )
   if (!signed.ok) return lastingRefusals.has(signed.refusal) ? "refused" : "failed"
@@ -65,15 +70,20 @@ async function sendMedia(deck: string, sha256: string, drawing?: AbortSignal): P
     method: "PUT",
     headers,
     body: owned(bytes),
-    ...(drawing === undefined ? {} : { signal: drawing }),
+    ...(signal === undefined ? {} : { signal }),
   })
   return put.ok || put.status === 412 ? "sent" : "failed"
 }
 
-export async function placeMedia(deck: string, bytes: Uint8Array, signal: AbortSignal): Promise<string | undefined> {
+export async function placeMedia(
+  deck: string,
+  bytes: Uint8Array,
+  signal: AbortSignal,
+  whose: "own" | "drawn" = "drawn",
+): Promise<string | undefined> {
   const sha256 = await putPart(bytes)
   await listed(heldKey(deck), sha256)
-  return (await sendMedia(deck, sha256, signal)) === "sent" ? sha256 : undefined
+  return (await sendMedia(deck, sha256, signal, whose === "drawn")) === "sent" ? sha256 : undefined
 }
 
 export async function flushMedia(deck: string): Promise<{ readonly ok: boolean; readonly refused: number }> {

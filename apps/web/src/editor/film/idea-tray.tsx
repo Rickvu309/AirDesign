@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import type { Film } from "@airdesign/film"
-import { LayoutGrid, Layers2, Orbit, Spline, Video } from "lucide-react"
+import { Image, LayoutGrid, Layers2, Orbit, Spline, Video } from "lucide-react"
 import { type RefObject, useCallback, useId, useMemo, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { floatShadow, surfaceShadow } from "@/components/ui/shadows"
@@ -8,12 +8,15 @@ import { filmCopy } from "@/copy/film-copy"
 import { cn } from "@/lib/class-names"
 import { type Idea, type IdeaGroup, ideasFor, type Thing } from "./film-ideas"
 import { MovingShot, quickPasses } from "./moving-shot"
+import type { Material } from "./film-photos"
 import { roomForNew } from "./film-takes"
-import { type FilmCut, shotFrom } from "./read-film"
+import { PhotoRow, PhotoTools } from "./photo-tray"
+import { type FilmCut, type FilmRead, shotFrom } from "./read-film"
 import { ratios } from "./shot-pictures"
+import type { FilmPhotos } from "./use-film-photos"
 import type { FilmPlayer } from "./use-film-player"
 
-export type FilmTool = IdeaGroup | "takes"
+export type FilmTool = IdeaGroup | "takes" | "photos"
 
 export const trayHeight = 94
 export const barHeight = 40
@@ -123,9 +126,14 @@ function Row({
   )
 }
 
+const divider = <span aria-hidden="true" className="mx-1 h-4 w-px bg-line" />
+
 export function IdeaTray({
   open,
   opener,
+  deck,
+  read,
+  photos,
   cut,
   thing,
   film,
@@ -133,14 +141,28 @@ export function IdeaTray({
   onOpen,
   onAgain,
   onPick,
-}: Choosing & {
+}: Omit<Choosing, "thing"> & {
   readonly open: FilmTool | null
   readonly opener: RefObject<HTMLButtonElement | null>
+  readonly deck: string
+  readonly read: FilmRead
+  readonly photos: FilmPhotos
+  readonly thing: Material | undefined
   readonly onOpen: (tool: FilmTool | null) => void
   readonly onAgain: () => void
 }) {
   const row = useId()
   const saved = (cut.kept.takes?.length ?? 0) + 1
+  const lead = cut.kept.actors[0]?.cast
+  const button = (tool: FilmTool, hasRow = true) => ({
+    ref: open === tool ? opener : null,
+    type: "button" as const,
+    variant: "film-tool" as const,
+    size: "dense" as const,
+    "aria-expanded": open === tool,
+    "aria-controls": hasRow && open === tool ? row : undefined,
+    onClick: () => onOpen(open === tool ? null : tool),
+  })
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-3 flex flex-col-reverse items-center gap-2 px-3">
       <div
@@ -150,41 +172,43 @@ export function IdeaTray({
         className={cn("pointer-events-auto flex items-center gap-0.5 rounded-xl bg-white p-1", surfaceShadow)}
         style={{ height: barHeight }}
       >
-        {groups.map(({ group, Icon }) => (
-          <Button
-            key={group}
-            ref={open === group ? opener : null}
-            type="button"
-            variant="film-tool"
-            size="dense"
-            aria-expanded={open === group}
-            aria-controls={open === group ? row : undefined}
-            onClick={() => onOpen(open === group ? null : group)}
-          >
-            <Icon aria-hidden="true" />
-            {filmCopy.groups[group]}
-          </Button>
-        ))}
-        <span aria-hidden="true" className="mx-1 h-4 w-px bg-line" />
-        <Button
-          ref={open === "takes" ? opener : null}
-          type="button"
-          variant="film-tool"
-          size="dense"
-          aria-expanded={open === "takes"}
-          onClick={() => onOpen(open === "takes" ? null : "takes")}
-        >
-          <LayoutGrid aria-hidden="true" />
-          {filmCopy.takes}
-          {saved === 1 ? null : <span className="tabular-nums opacity-70">{saved}</span>}
+        <Button {...button("photos")}>
+          <Image aria-hidden="true" />
+          {filmCopy.photos.title}
         </Button>
-        {open === "takes" && roomForNew(cut.kept, thing) ? (
-          <Button type="button" variant="film-tool" size="dense" onClick={onAgain}>
-            {filmCopy.newTakes}
-          </Button>
+        {open === "photos" && thing !== undefined && lead !== undefined ? (
+          <PhotoTools
+            cuts={read.cuts}
+            lead={{ id: lead, material: thing }}
+            photos={photos}
+            onUsed={() => opener.current?.focus()}
+          />
         ) : null}
+        {thing === undefined ? null : (
+          <>
+            {divider}
+            {groups.map(({ group, Icon }) => (
+              <Button key={group} {...button(group)}>
+                <Icon aria-hidden="true" />
+                {filmCopy.groups[group]}
+              </Button>
+            ))}
+            {divider}
+            <Button {...button("takes", false)}>
+              <LayoutGrid aria-hidden="true" />
+              {filmCopy.takes}
+              {saved === 1 ? null : <span className="tabular-nums opacity-70">{saved}</span>}
+            </Button>
+            {open === "takes" && roomForNew(cut.kept, thing) ? (
+              <Button type="button" variant="film-tool" size="dense" onClick={onAgain}>
+                {filmCopy.newTakes}
+              </Button>
+            ) : null}
+          </>
+        )}
       </div>
-      {open === null || open === "takes" ? null : (
+      {open === "photos" ? <PhotoRow id={row} deck={deck} cut={cut} wide={read.wide} photos={photos} /> : null}
+      {open === null || open === "takes" || open === "photos" || thing === undefined ? null : (
         <Row key={open} id={row} group={open} {...{ cut, thing, film, player, onPick }} />
       )}
     </div>

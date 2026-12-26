@@ -11,7 +11,7 @@ enforce_folder_privacy: true
 public: [index.ts]
 door:
   index.ts:
-    photo-on.ts: [photoOn]
+    photo-on.ts: [photoAsk, photoOn]
     photo-shown.ts: [PhotoTurn, liveWrites, usePhotoShown]
     still-photo.ts: [useStillPhotos]
     photo-tools-seam.tsx: [PhotoBar, PhotoEditList]

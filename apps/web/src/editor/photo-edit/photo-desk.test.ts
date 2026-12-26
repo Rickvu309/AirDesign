@@ -3,7 +3,7 @@ import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { createDoomDeck, openDoomDeck, memoryDoomRemote, memoryStorage } from "@airdesign/live"
 import { describe, expect, it, vi } from "vitest"
-import type { PhotoAsk } from "./photo-ask"
+import type { PhotoAsk } from "./photo-on"
 import { withCut, withErased, withLight, without, withTurn } from "./photo-changes"
 
 vi.mock("@/components/ui/toast", () => ({ toast: { refusal: () => undefined, dismiss: () => undefined } }))
