@@ -287,11 +287,19 @@ async function exported(job: ExportJob): Promise<Made> {
   })
 }
 
-const sheetLook = { area: 90_000, columns: 5, gap: 24, band: 36, numbers: 22, qualities: [80, 65, 50] } as const
+const sheetLook = {
+  area: 90_000,
+  large: 360_000,
+  columns: 5,
+  gap: 24,
+  band: 36,
+  numbers: 22,
+  qualities: [80, 65, 50],
+} as const
 
 async function sheet(job: SheetJob): Promise<Made> {
   const { gap, band } = sheetLook
-  const scale = Math.sqrt(sheetLook.area / (job.size.w * job.size.h))
+  const scale = Math.sqrt((job.large === true ? sheetLook.large : sheetLook.area) / (job.size.w * job.size.h))
   const width = Math.max(1, Math.round(job.size.w * scale))
   const height = Math.max(1, Math.round(job.size.h * scale))
   const columns = Math.min(sheetLook.columns, job.tiles.length)

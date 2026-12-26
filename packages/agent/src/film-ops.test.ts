@@ -25,10 +25,13 @@ async function opened(extra: Partial<DeckHost> = {}) {
     ...extra,
   }
   let calls = 0
+  const pictures: string[] = []
   const session: Session = { agent: "aira", mint: () => `minted${String(calls)}` }
   const call = async (args: unknown) => {
     session.once = `call${String((calls += 1))}`
-    return (await callTool("airdesign_execute", args, session, host)).fields as Record<string, any>
+    const answer = await callTool("airdesign_execute", args, session, host)
+    pictures.push(...(answer.screenshots ?? []))
+    return answer.fields as Record<string, any>
   }
   const deck = (await call({ script: "createDeck()" })).deck as DeckId
   const run = (script: string) => call({ deck, script })
@@ -37,7 +40,7 @@ async function opened(extra: Partial<DeckHost> = {}) {
     expect(answer.ok, JSON.stringify(answer)).toBe(true)
     return answer
   }
-  return { run, landed, fold: () => decks.decks.get(deck)! }
+  return { run, landed, pictures, fold: () => decks.decks.get(deck)! }
 }
 
 const photo = 'const photo = insert({ kind: "photo", name: "Kite", image: "brand:stripe.com", cutOut: true })\n'
@@ -344,6 +347,23 @@ it("stops a shot and lets it go on, and says when an actor comes too late for th
     ok: false,
     note: expect.stringContaining("thaw"),
   })
+})
+
+it("shows an agent a photo, what was lifted out of it and its sides", async () => {
+  const asked: (readonly string[])[] = []
+  const look = async (_deck: DeckId, shown: readonly string[]) => {
+    asked.push(shown)
+    return "seen"
+  }
+  const { pictures, landed } = await opened({ look })
+  const { result } = await landed(`const photo = insert({ kind: "photo", image: "brand:acme.example",
+    sides: [{ image: "brand:figma.com", turn: 90 }] })
+    screenshot({ target: photo })`)
+  expect(result).toContain("from 90 degrees")
+  expect(asked).toEqual([[expect.any(String), expect.any(String), expect.any(String)]])
+  expect(pictures).toEqual(["seen"])
+  const { run } = await opened({ look: async () => undefined })
+  expect(await run(`${photo}; screenshot({ target: photo })`)).toMatchObject({ ok: false, verb: "screenshot" })
 })
 
 it("leaves a photo that came without a background as thick as it is, whatever cutOut says", async () => {

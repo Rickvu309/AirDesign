@@ -474,6 +474,12 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
     images: (names, field) => fetched(plan, op, verb, names, field),
     ...modelsOf(plan),
     ...photoOf(plan),
+    look: async (pictures) => {
+      const image = await plan.host.look?.(plan.opened.deck, pictures)
+      if (image === undefined)
+        stop(plan, op, verb, refused("field", { note: "The photo could not be shown. Ask again in a few seconds." }))
+      else plan.seen.push(image)
+    },
     traceImage: async (asset, size, crop) => {
       if (plan.traced >= tracesPerCall[doom.deckProduct(plan.view) === "motion" ? "film" : "deck"]) return "many"
       plan.traced += 1

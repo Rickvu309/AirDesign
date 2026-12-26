@@ -385,6 +385,21 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
             stores: limits.stored,
           }),
           sheet: deckSheet(shots, email),
+          look: async (deck, pictures) => {
+            try {
+              const views = await Promise.all(
+                pictures.map((sha256) => mediaView(db, { deck, sha256 }, email, deps.originals, limits.stored)),
+              )
+              const tiles = views.map((bytes, at) => ({
+                number: at + 1,
+                shot: bytes === undefined || bytes === busy ? undefined : Buffer.from(bytes).toString("base64"),
+              }))
+              if (tiles.every(({ shot }) => shot === undefined)) return undefined
+              return await deckSheet(shots, email, true)({ w: 1, h: 1 }, tiles)
+            } catch {
+              return undefined
+            }
+          },
         }),
     ...on(db, deps.decks),
     withUndo: (deck, undo) => guarded(() => withDoomWrite(db, deck, email, (client) => undo(on(client))))(),

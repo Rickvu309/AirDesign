@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto"
 import { type DeckId, storedPicture } from "@airdesign/catalog"
 import sharp from "sharp"
-import { expect, it } from "vitest"
+import { afterAll, expect, it } from "vitest"
+import { pictureLimits, ServerPictures } from "../picture/server-pictures.js"
 import { LocalOriginalStore } from "../platform/local-original-store.js"
 import type { Sql } from "../platform/pool.js"
 import { agentHost } from "./agent-host.js"
@@ -57,10 +58,15 @@ const db = {
   },
 } as unknown as Sql
 
+const painter = new ServerPictures(pictureLimits)
+afterAll(async () => painter.close())
+
 function host() {
   const originals = new LocalOriginalStore()
   for (const [hash, bytes] of pictures) originals.objects.set(keyOf(hash), new Uint8Array(bytes))
-  return agentHost({ deck: db, email, originals } as unknown as Parameters<typeof agentHost>[0])
+  return agentHost({ deck: db, email, originals, screenshots: { pictures: painter } } as unknown as Parameters<
+    typeof agentHost
+  >[0])
 }
 
 it("traces a picture stored in the agent's own deck into pixels that fit the asked square", async () => {
@@ -134,4 +140,19 @@ it("traces nothing for a panel outside the picture or not whole pixels, the same
   expect(await traces.traceImage!(mine, unknown, 64, { x: 0, y: 0, w: 10, h: 10 })).toBeUndefined()
   const whole = await traces.traceImage!(mine, halved, 64, { x: 0, y: 0, w: 200, h: 100 })
   expect(whole).toMatchObject({ width: 64, height: 32 })
+}, 60_000)
+
+it("shows an agent the photos of its own deck side by side, upright, and none it cannot read", async () => {
+  const hosts = host()
+  const shown = await hosts.look!(mine, [halved, rotated, unknown])
+  if (shown === undefined) throw Error("expected a picture")
+  const { data, info } = await sharp(Buffer.from(shown, "base64")).raw().toBuffer({ resolveWithObject: true })
+  expect([info.width, info.height]).toEqual([24 + 3 * 624, 24 + 36 + 624])
+  const light = (x: number, y: number) => data[(y * info.width + x) * info.channels]!
+  expect(light(24 + 150, 360)).toBeLessThan(15)
+  expect(light(24 + 450, 360)).toBeGreaterThan(240)
+  expect(light(648 + 300, 210)).toBeGreaterThan(240)
+  expect(light(648 + 300, 510)).toBeLessThan(15)
+  expect(await hosts.look!(theirs, [sha256])).toBeUndefined()
+  expect(await hosts.look!(mine, [unknown])).toBeUndefined()
 }, 60_000)

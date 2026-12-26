@@ -5,6 +5,7 @@ import { filmMusic } from "@airdesign/taste"
 import {
   type Fields,
   insertPhoto,
+  lookAt,
   listed,
   only,
   photosIn,
@@ -254,8 +255,10 @@ const screenshot = defineOperation({
   fields: ["target"],
   open: {},
   example: "screenshot({ target: shot })",
-  run: (at, { target, ...rest }) => {
+  run: async (at, { target, ...rest }) => {
     only(at, rest, ["target"], "screenshot")
+    const photo = typeof target === "string" ? photosIn(at.view).get(target) : undefined
+    if (photo !== undefined) return lookAt(at, photo)
     if (target === undefined) at.sheet()
     else at.screenshot(shotNode(at, target), screenshotWidths.usual)
     return "Each picture shows a shot at four moments, left to right, then down: its first frame, a third, two thirds, its last frame."

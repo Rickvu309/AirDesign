@@ -63,7 +63,7 @@ insert({
 - **Nothing is still for longer than a beat.** The camera creeps, the product lands, or the light crosses. A creep is 8 to 14 degrees or a tenth of the distance over the shot, never zero.
 - **One big mover per shot.** When the crowd dances, the camera glides. When the camera flies, the crowd holds.
 - **A solid is made from one photo, seen from the front.** Keep `az` within 15 degrees of 0, and 10 when it fills the picture. From higher than 20 degrees a lone product looks like a paper cut. Crowds may be seen from 40.
-- **Two photos make a body.** Photos of one product from other sides belong together: `update({ target: front, sides: [{ photo: other, turn: 90 }] })`. `turn` is where each was taken from: 90 its right side, 180 its back, -90 its left. With a photo from the side the camera may go all the way round. With the front and the back alone it may too, but only inside a fast turn. Look at the photos before you build, and join what is the same product.
+- **Two photos make a body.** Photos of one product from other sides belong together: `update({ target: front, sides: [{ photo: other, turn: 90 }] })`. `turn` is where each was taken from: 90 its right side, 180 its back, -90 its left. With a photo from the side the camera may go all the way round. With the front and the back alone it may too, but only inside a fast turn. `screenshot({ target: photo })` shows a photo and the product lifted out of it: look at each before you build, and join what is the same product.
 - **Real, never dressed up.** No glow, sparkle, smoke, flare or spinning for its own sake. If you froze the frame, it should hang on a wall as a poster.
 
 **Changing and ordering**

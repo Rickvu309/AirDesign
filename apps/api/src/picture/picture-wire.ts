@@ -24,6 +24,7 @@ export type SheetJob = {
   readonly tiles: readonly { readonly number: number; readonly data?: string }[]
   readonly size: { readonly w: number; readonly h: number }
   readonly bytes: number
+  readonly large?: boolean | undefined
 }
 
 export type Asked =
