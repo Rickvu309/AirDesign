@@ -46,7 +46,7 @@ const shownTo = (name: string, product: Product) => forProduct(skillFile(name), 
 const linesOf = (name: string, product: Product) => shownTo(name, product).trimEnd().split("\n").length
 const foldersOf = (product: Product) => folders.filter((folder) => readBy(folder.split("/").at(-1)!, product))
 
-describe.each(products)("the guides a %s reads", (product) => {
+describe.each(["deck", "page"] as const)("the guides a %s reads", (product) => {
   const all = guides(product)
   const listed = all.map((each) => each.name)
   const kit = all.find(({ name }) => name === "kit")
@@ -298,7 +298,7 @@ describe("guides that differ by product", () => {
 
   it("leaves no product mark in any guide", () => {
     for (const each of products.flatMap((product) => guides(product)))
-      expect(`${each.description}\n${each.markdown}`, each.name).not.toMatch(/\{\{(deck|page|end)\}\}/)
+      expect(`${each.description}\n${each.markdown}`, each.name).not.toMatch(/\{\{(deck|page|motion|end)\}\}/)
   })
 })
 

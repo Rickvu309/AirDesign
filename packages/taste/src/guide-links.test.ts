@@ -6,23 +6,22 @@ import { guides } from "./index.js"
 
 const consultingCraft = /\bMECE\b|issue.tree|driver.equation|two-by-two|\b2x2\b|matched control|control group|qa-plan/i
 
-const deckPlaybooks = [
-  "add-exhibit",
-  "edit-slides",
-  "from-template",
-  "interior-concept",
-  "new-deck",
-  "redesign-deck",
-  "restyle",
-  "review-deck",
-]
 const playbooks = {
-  deck: deckPlaybooks,
+  deck: [
+    "add-exhibit",
+    "edit-slides",
+    "from-template",
+    "interior-concept",
+    "new-deck",
+    "redesign-deck",
+    "restyle",
+    "review-deck",
+  ],
   page: ["add-exhibit", "edit-slides", "new-ad", "new-page", "restyle", "review-deck"],
-  motion: deckPlaybooks,
 }
+const slideProducts = ["deck", "page"] as const
 
-describe.each(products)("guide links on a %s", (product) => {
+describe.each(slideProducts)("guide links on a %s", (product) => {
   const all = guides(product)
   const byName = new Map(all.map((each) => [each.name, each]))
   const names = new Set(byName.keys())
@@ -95,6 +94,13 @@ describe.each(products)("guide links on a %s", (product) => {
     for (const each of all.filter((guide) => guide.folder !== "principles"))
       expect(each.markdown, each.name).not.toMatch(consultingCraft)
   })
+})
+
+it("leads a film from new-film to each of its other guides", () => {
+  const film = guides("motion")
+  const [first, ...others] = [...film].sort((one) => (one.name === "new-film" ? -1 : 1))
+  expect(first!.folder).toBe("playbooks")
+  for (const { name } of others) expect(first!.markdown).toContain(`\`${name}\``)
 })
 
 it("sends an ad to new-ad and a menu to new-page, and never names new-deck to a page", () => {

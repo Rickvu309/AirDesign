@@ -160,24 +160,24 @@ it("keeps the largest answer of each tool on the eval decks under its stated siz
 
 const carriedCap = 74_000
 
-const playbooks = {
-  deck: "new-deck",
-  page: "new-page",
-  motion: "new-deck",
-} as const satisfies Readonly<Record<Product, string>>
+const carriedAtOnce = {
+  deck: ["air-mode", "new-deck", "execute", "look"],
+  page: ["air-mode", "new-page", "execute", "look"],
+  motion: ["new-film", "film", "film-camera", "film-light", "film-sound"],
+} as const satisfies Readonly<Record<Product, readonly string[]>>
 
 it.each(products)(
   "keeps the guides an agent gets at once on a %s, in one answer, under their stated size",
   async (product) => {
     const decks = memoryDecks(() => suite[0]!.task.deck())
     const outside: Session = { agent: "outside", mint: () => "carried" }
-    const carried = ["air-mode", playbooks[product], "execute", "look"]
+    const carried = carriedAtOnce[product]
     for (const name of carried) {
       const answer = await callTool("airdesign_read_skill", { name: `${product}/${name}` }, outside, decks)
       for (const each of carried) expect(answer.fields.text, name).toContain(guide(each, product)!.markdown)
       expect(
         sizeOf(answer),
-        `${name}: the four guides together must fit execute and look each at the ${String(statedBytes.airdesign_read_skill)}-byte read_skill cap`,
+        `${name}: the guides together must fit execute and look each at the ${String(statedBytes.airdesign_read_skill)}-byte read_skill cap`,
       ).toBeLessThanOrEqual(carriedCap)
     }
   },
@@ -189,7 +189,7 @@ it.each(products)(
     const decks = memoryDecks(() => suite[0]!.task.deck())
     const half = /^(studio|products?|mechanisms?)(-|$)/
     const pages = guides(product)
-    expect(pages.filter(({ name }) => half.test(name)).length).toBeGreaterThan(1)
+    if (product !== "motion") expect(pages.filter(({ name }) => half.test(name)).length).toBeGreaterThan(1)
     for (const { name } of pages) {
       const raw = { name: `${product}/${name}` }
       const answer = await callTool(

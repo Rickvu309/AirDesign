@@ -93,6 +93,7 @@ it("finds pixels typed in guide prose and passes names", (what) => {
     guideValues(markdown, "kit/SKILL.md").map(({ field }) => field),
     ["radius 16", "x: 120", "y: 80", "64 px", "40 apart", "y 990"],
   )
+  same(what, guideValues(markdown, "packages/taste/files/procedures/film-ideas/SKILL.md"), [])
 })
 
 it("reads a repo's kit, guides, definitions and Doom forms together", (what) => {

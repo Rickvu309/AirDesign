@@ -3,7 +3,7 @@ import * as doom from "@airdesign/doom"
 import { inkArt } from "./film-ink-art.js"
 
 export const filmMusic = ["juice", "midnight", "parade"] as const
-export const filmSounds = ["hit", "slice", "glass", "flutter", "rise", "drop", "breath"] as const
+export const filmSounds = ["none", "hit", "slice", "glass", "flutter", "rise", "drop", "breath"] as const
 export const filmSets = ["avalanche", "leap", "round"] as const
 
 const painted = /^(.+)-p([0-9a-f]{6})$/

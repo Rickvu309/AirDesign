@@ -97,7 +97,7 @@ export async function readSkillBeside(raw: unknown, host: DeckHost): Promise<Ans
   }
   const opened = bare === name && name !== adminGuide && differs() ? await host.open(tab.deck) : undefined
   const open = opened?.ok === true ? deckProduct(opened.fold) : read
-  if (open === read) return answer
+  if (open === read || guide(name, open)?.markdown === guide(name, read)?.markdown) return answer
   return answered([answer.fields.note, ...openFileNotes[open]].join(" "), answer.fields)
 }
 

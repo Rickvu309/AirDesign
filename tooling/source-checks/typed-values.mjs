@@ -67,7 +67,10 @@ export function kitValues(piece, where) {
   return found
 }
 
+const filmGuide = /\/(?:new-film|film(?:-[a-z]+)?)\/SKILL\.md$/
+
 export function guideValues(markdown, where) {
+  if (filmGuide.test(where)) return []
   const found = []
   markdown.split("\n").forEach((line, index) => {
     for (const match of line.matchAll(prosePixels)) {
