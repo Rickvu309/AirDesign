@@ -48,14 +48,22 @@ export function stitched<S extends { readonly at: number }>(stops: readonly S[],
 
 type Line = (t: number) => Point
 
+function reachOf(stops: Gradient["stops"], shape: Gradient["shape"]): readonly [number, number] {
+  const sharpEdge = stops[1]!.at === 0 || stops.at(-2)!.at === 1
+  if (!sharpEdge) return [0, 1]
+  return shape === "radial" ? [0, 2] : [-1, 2]
+}
+
 function shadingOf(gradient: Gradient, line: Line, space: "RGB" | "Gray"): string {
   const stops = placed(doom.straightStops(gradient.stops))
+  const [from, to] = reachOf(stops, gradient.shape)
+  const spread = stops.map((stop) => ({ ...stop, at: (stop.at - from) / (to - from) }))
   const value = (stop: (typeof stops)[number]) => (space === "RGB" ? rgb(stop.color) : num(stop.opacity ?? 1))
-  const domain = `/Function ${stitched(stops, value)} /Extend [true true]`
+  const domain = `/Function ${stitched(spread, value)} /Extend [true true]`
   if (gradient.shape === "radial")
-    return `<< /ShadingType 3 /ColorSpace /Device${space} /Coords [0.5 0.5 0 0.5 0.5 0.5] ${domain} >>`
-  const [ax, ay] = line(0)
-  const [bx, by] = line(1)
+    return `<< /ShadingType 3 /ColorSpace /Device${space} /Coords [0.5 0.5 0 0.5 0.5 ${fine(to / 2)}] ${domain} >>`
+  const [ax, ay] = line(from)
+  const [bx, by] = line(to)
   return `<< /ShadingType 2 /ColorSpace /Device${space} /Coords [${[ax, ay, bx, by].map(fine).join(" ")}] ${domain} >>`
 }
 

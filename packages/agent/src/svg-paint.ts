@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 
+import { nearLight } from "./svg-far-light.js"
 import { fadeOf, type Fade } from "./svg-flat.js"
 import type { SvgSheet } from "./svg-sheet.js"
 import { hexOf, type Ink } from "./svg-values.js"
@@ -40,7 +41,7 @@ export type Painted = {
 }
 
 const most = 16
-const furthestCenter = 10
+export const furthestCenter = 10
 const widestRadius = 100
 const rings = 12
 const spokes = 24
@@ -241,14 +242,17 @@ function linearPaint(
 const rounded = (value: number, digits: number) => Math.round(value * 10 ** digits) / 10 ** digits
 
 export function gradientPaint(
-  gradient: Gradient,
-  { theme, fades: exactFades }: Pick<SvgSheet, "theme" | "fades">,
+  drawn: Gradient,
+  { theme, fades: fieldsRead }: Pick<SvgSheet, "theme" | "fades">,
   tight: Rect,
   points: readonly doom.Point[],
   alpha: number,
   stroked: boolean,
   dashed: boolean,
 ): Painted {
+  const near = fieldsRead && drawn.kind === "radial" ? nearLight(drawn, tight) : drawn
+  const gradient = near ?? drawn
+  const exactFades = fieldsRead && near !== undefined
   const [a, b, c, d] = gradient.matrix
   const flat = Math.abs(a * d - b * c) < 1e-12
   const last = gradient.stops.at(-1)!
@@ -291,9 +295,9 @@ export function gradientPaint(
     ...(opacity < 0.998 ? { opacity } : {}),
   }
   if (fades && !dashed) return { paint, fade: fadeOf(gradient, theme, tight, alpha), lost }
-  if (exactFades || gradient.kind === "linear" || dashed || huge || near(made.box, tight)) return { paint, lost }
+  if (exactFades || gradient.kind === "linear" || dashed || huge || alike(made.box, tight)) return { paint, lost }
   return { paint, box: made.box, lost }
 }
 
-const near = (box: Rect, tight: Rect) =>
+const alike = (box: Rect, tight: Rect) =>
   (["x", "y", "w", "h"] as const).every((side) => Math.abs(box[side] - tight[side]) < 0.01 * Math.max(tight.w, tight.h))

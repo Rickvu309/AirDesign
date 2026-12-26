@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { testTheme } from "@airdesign/doom/testing"
 import { expect, it, vi } from "vitest"
 import { canvas } from "./testing/draw-canvas.js"
 import { black, grey, twoFifths, white } from "./testing/svg-colors-art.js"
@@ -107,4 +108,22 @@ it.each([
   const { fill, left } = await painted(defs, shape)
   expect(left).toEqual([expect.stringMatching(/"g".*rings/)])
   expect(fill).toMatchObject({ kind: "gradient", shape: "radial" })
+})
+
+const farLight = `<radialGradient id="g" gradientUnits="userSpaceOnUse" cx="1000" cy="0" r="1250">${stops}</radialGradient>`
+
+it("shades a small shape far from a light by how far it sits, not by the nearest light a fill can hold", async () => {
+  const { fill, left } = await painted(farLight, `<rect width="20" height="20" y="-10" fill="url(#g)"/>`)
+  expect(fill).toMatchObject({ kind: "gradient", shape: "linear", angle: 180 })
+  const [near, far] = (fill as Extract<doom.Paint, { kind: "gradient" }>).stops.map(
+    ({ color }) => doom.channels(doom.resolveColor(color, testTheme))[0],
+  )
+  expect(near).toBeCloseTo((980 / 1250) * 255, -0.5)
+  expect(far).toBeCloseTo((1000 / 1250) * 255, -0.5)
+  expect(left).toBeUndefined()
+})
+
+it("keeps a round light on a long thin shape that bends too much for a straight one", async () => {
+  const { layer } = await painted(farLight, `<rect width="2000" height="4" y="100" fill="url(#g)"/>`)
+  expect(layer.type).toBe("frame")
 })

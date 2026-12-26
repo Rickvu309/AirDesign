@@ -77,3 +77,17 @@ it("casts an outline's shadow only as strong as the fill above it", async () => 
   expect(near(at(100, 85), [128, 128, 128], 12)).toBe(true)
   expect(near(at(197, 85), [255, 255, 255], 12)).toBe(true)
 })
+
+it("keeps the last colour past a radial edge where two stops meet", async () => {
+  const stops: Gradient["stops"] = [
+    { at: 0, color: redHex },
+    { at: 1, color: blackHex, opacity: 0.5 },
+    { at: 1, color: blueHex },
+  ]
+  const spot = fade({ shape: "radial", stops, radius: { x: 0.2, y: 0.4 } })
+  const { at } = await show([node("spot", { box: box(0, 0, 200, 100), fills: [spot] })])
+  expect(near(at(101, 50), [255, 0, 0], 16)).toBe(true)
+  expect(near(at(136, 50), [140, 128, 128], 20)).toBe(true)
+  expect(at(150, 50)).toEqual([0, 0, 255])
+  expect(at(5, 5)).toEqual([0, 0, 255])
+})
