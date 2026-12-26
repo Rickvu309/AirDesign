@@ -5,6 +5,7 @@ import { encodeScreenshot } from "@/editing/slide-screenshots"
 import { framesIn } from "./film-time"
 import { filmOf, readFilm } from "./read-film"
 import { ratios } from "./shot-pictures"
+import { askStill } from "./still-line"
 
 const across = 2
 const moments = across * across
@@ -29,7 +30,9 @@ export async function shotSheet(
   pen.fillRect(0, 0, canvas.width, canvas.height)
   const last = Math.max(0, Math.ceil(framesIn(film, shot.beats)) - 1)
   for (let at = 0; at < moments; at += 1) {
-    const image = await player.draw(shot, Math.round((last * at) / (moments - 1)), { width, height }, passes)
+    const moment = Math.round((last * at) / (moments - 1))
+    const { image: drawn } = askStill(player, [shot, moment, { width, height }, passes], true)
+    const image = await drawn
     if (image === null) return null
     pen.drawImage(image, (at % across) * (width + gap), Math.floor(at / across) * (height + gap))
     image.close()

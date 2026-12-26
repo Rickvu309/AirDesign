@@ -1,6 +1,7 @@
 import type { Film, OpenFilm, Shot } from "@airdesign/film"
 import { useEffect, useRef } from "react"
 import { framesIn } from "./film-time"
+import { askStill } from "./still-line"
 
 const mostPictures = 6
 export const ratios: Readonly<Record<Film["shape"], number>> = { "16:9": 16 / 9, "1:1": 1, "9:16": 9 / 16 }
@@ -22,12 +23,15 @@ export function ShotPicture({ player, film, shot, width, height, at }: Wanted & 
   useEffect(() => {
     if (player === null) return
     let left = false
-    void player.draw(shot, framesIn({ bpm, fps }, shot.beats * at), { width: across, height: down }).then((image) => {
+    const moment = framesIn({ bpm, fps }, shot.beats * at)
+    const still = askStill(player, [shot, moment, { width: across, height: down }])
+    void still.image.then((image) => {
       if (!left && image !== null) canvas.current?.getContext("2d")?.drawImage(image, 0, 0)
       image?.close()
     })
     return () => {
       left = true
+      still.leave()
     }
   }, [player, shot, bpm, fps, material, at, across, down])
   return <canvas ref={canvas} width={across} height={down} className="shrink-0" style={{ width, height }} />
