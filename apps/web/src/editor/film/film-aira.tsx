@@ -12,14 +12,17 @@ import { ratios, ShotPicture } from "./shot-pictures"
 import type { FilmPhotos } from "./use-film-photos"
 import type { EditingRuns } from "@/editing/use-editing-now"
 
-const Drawer = createContext<OpenFilm | null>(null)
+const Drawer = createContext<{ readonly player: OpenFilm | null; readonly redraws: number }>({
+  player: null,
+  redraws: 0,
+})
 
 const ShotThumb: SlidePicture = function ShotThumb({ view, slide, width }) {
-  const player = useContext(Drawer)
+  const drawer = useContext(Drawer)
   const film = useMemo(() => filmOf(readFilm(view)), [view])
   const shot = film?.shots.find(({ id }) => id === slide)
   if (film === null || shot === undefined) return null
-  return <ShotPicture player={player} film={film} shot={shot} width={width} height={heightOf(film, width)} at={0.6} />
+  return <ShotPicture {...drawer} film={film} shot={shot} width={width} height={heightOf(film, width)} at={0.6} />
 }
 
 const heightOf = ({ shape }: Film, width: number) => Math.round(width / ratios[shape])
@@ -30,6 +33,7 @@ export function FilmAira({
   client,
   editingRuns,
   player,
+  redraws,
   photos,
   remote,
   target,
@@ -46,6 +50,7 @@ export function FilmAira({
   readonly client: EditorClient
   readonly editingRuns: EditingRuns
   readonly player: OpenFilm | null
+  readonly redraws: number
   readonly photos: FilmPhotos
   readonly remote: RefObject<AiraRemote | null>
   readonly target: AiraTarget | undefined
@@ -59,6 +64,7 @@ export function FilmAira({
   readonly onWorking: (working: boolean) => void
   readonly onFinishedAway: () => void
 }) {
+  const drawer = useMemo(() => ({ player, redraws }), [player, redraws])
   const coming = photos.busy
   const brought = useMemo(() => ({ take: onAdd, coming }), [onAdd, coming])
   const brief = photos.any && !hasShots
@@ -68,7 +74,7 @@ export function FilmAira({
     [brief, remote],
   )
   return (
-    <Drawer value={player}>
+    <Drawer value={drawer}>
       <div className={shown ? "contents" : "hidden"}>
         <ResizablePanel panel="agent" compact={compact}>
           <AiraDeckPanel

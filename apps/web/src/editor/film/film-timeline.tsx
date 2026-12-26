@@ -354,6 +354,7 @@ export function FilmTimeline({
                         shot={cut.shot}
                         width={cut.shot.beats * beatWidth}
                         height={tileHeight}
+                        redraws={player.redraws}
                       />
                       <span className="absolute top-1.5 left-1.5 max-w-[calc(100%-0.75rem)] truncate rounded-[var(--shape-segment)] bg-white px-1.5 py-1 text-[length:var(--type-badge)] leading-none font-medium text-foreground shadow-[0_1px_2px_var(--black-10)]">
                         {name}

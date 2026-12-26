@@ -1,7 +1,7 @@
 import { expect, type Page } from "@playwright/test"
 import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
 import { test } from "./api-stack"
-import { blue, newPhoto, openFilm, opened, corner, apart, showsGround } from "./film-editor-page"
+import { blue, green, newPhoto, openFilm, opened, corner, apart, showsGround } from "./film-editor-page"
 
 const photosRow = (page: Page) => page.getByLabel(filmCopy.photos.title, { exact: true })
 const dropPhoto = async (page: Page, name: string) =>
@@ -88,4 +88,77 @@ test("a photo that can't be cut out moves whole, one that isn't a photo is refus
   await expect(row.getByRole("button", { name: photos.use("Pebble") })).toHaveAttribute("aria-pressed", "true")
   expect(stack.photos.asked()).toBe(asked)
   await expect(page.getByRole("button", { name: photos.cutOut, exact: true })).toHaveCount(0)
+})
+
+async function watchDrawing(page: Page) {
+  await page.addInitScript(() => {
+    const asked: string[] = []
+    Object.assign(window, { asked })
+    Worker.prototype.postMessage = new Proxy(Worker.prototype.postMessage, {
+      apply(send, worker, sent: [{ kind?: string; ask: { shot: { id: string } } }]) {
+        if (sent[0].kind === "still") asked.push(sent[0].ask.shot.id)
+        Reflect.apply(send, worker, sent)
+      },
+    })
+  })
+  const asked = () => page.evaluate(() => (window as unknown as { readonly asked: string[] }).asked)
+  const since = { first: 0 }
+  return {
+    begin: async () => (since.first = (await asked()).length),
+    shots: async () => [...new Set((await asked()).slice(since.first))],
+  }
+}
+
+const picturesOf = (page: Page, slide: string) =>
+  page.locator(`[data-film-shot="${slide}"] canvas`).evaluateAll((all) =>
+    all.map((canvas) => {
+      const { data } = (canvas as HTMLCanvasElement).getContext("2d")!.getImageData(0, 0, 1, 1)
+      return data[3] === 0 ? "" : (canvas as HTMLCanvasElement).toDataURL()
+    }),
+  )
+
+test("a photo put in one shot, and its undo, draw no other shot's pictures again", async ({ page, context, stack }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  const { photos } = filmCopy
+  const deck = await openFilm(page, context, stack)
+  const drawing = await watchDrawing(page)
+  await page.goto(`/s/${deck}`)
+  await opened(page)
+  await expect.poll(drawing.shots, { timeout: 20_000 }).toHaveLength(2)
+  await page.keyboard.press("End")
+  await showsGround(page, green)
+  await drawing.begin()
+  await dropPhoto(page, "kettle.jpg")
+  const kettle = photosRow(page).getByRole("button", { name: photos.use("Kettle") })
+  await expect(kettle).toHaveAttribute("aria-pressed", "true")
+  await expect(photosRow(page).getByText(photos.cutting)).toHaveCount(0)
+  await expect.poll(drawing.shots, { timeout: 20_000 }).toContain("sh:2")
+  expect(await drawing.shots()).toEqual(["sh:2"])
+  await drawing.begin()
+  await page.keyboard.press("ControlOrMeta+z")
+  await expect(kettle).toHaveCount(0)
+  await expect.poll(drawing.shots, { timeout: 20_000 }).toContain("sh:2")
+  expect(await drawing.shots()).toEqual(["sh:2"])
+})
+
+test("a shot's pictures that did not load are drawn again when the film's photos next change", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  const { deckRoutes } = await import("../../packages/catalog/src/index.ts")
+  const deck = await openFilm(page, context, stack)
+  const media = (url: URL) => url.pathname === deckRoutes.media.path
+  await page.route(media, (route) => route.abort())
+  await page.goto(`/s/${deck}`)
+  await expect(page.getByRole("alert")).toContainText(filmCopy.drawing)
+  await showsGround(page, blue)
+  await expect.poll(async () => (await picturesOf(page, "sh:2")).includes(""), { timeout: 20_000 }).toBe(false)
+  const without = await picturesOf(page, "sh:2")
+  await page.unroute(media)
+  await dropPhoto(page, "kettle.jpg")
+  const still = async () => (await picturesOf(page, "sh:2")).some((each) => without.includes(each))
+  await expect.poll(still, { timeout: 20_000 }).toBe(false)
+  await expect(page.getByRole("alert")).toHaveCount(0)
 })

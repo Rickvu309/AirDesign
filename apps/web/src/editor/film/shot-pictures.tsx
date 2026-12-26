@@ -1,5 +1,5 @@
 import type { Film, OpenFilm, Shot } from "@airdesign/film"
-import { useEffect, useRef } from "react"
+import { useEffect, useMemo, useRef } from "react"
 import { framesIn } from "./film-time"
 import { askStill } from "./still-line"
 
@@ -12,14 +12,28 @@ type Wanted = {
   readonly shot: Shot
   readonly width: number
   readonly height: number
+  readonly redraws: number
 }
 
-export function ShotPicture({ player, film, shot, width, height, at }: Wanted & { readonly at: number }) {
+function thingsIn({ shots, material }: Film, shot: Shot): string {
+  const found = new Set<Shot | Film["material"][number]>([shot])
+  for (const each of found) {
+    const next =
+      "actors" in each
+        ? each.actors.map(({ cast }) => material.find(({ id }) => id === cast))
+        : [shots.find(({ id }) => "shot" in each.from && id === each.from.shot)]
+    for (const one of next) if (one !== undefined) found.add(one)
+  }
+  return JSON.stringify([...found])
+}
+
+export function ShotPicture({ player, film, shot, redraws, width, height, at }: Wanted & { readonly at: number }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const scale = Math.min(2, window.devicePixelRatio)
   const across = Math.round(width * scale)
   const down = Math.round(height * scale)
-  const { bpm, fps, material } = film
+  const { bpm, fps } = film
+  const things = useMemo(() => thingsIn(film, shot), [film, shot])
   useEffect(() => {
     if (player === null) return
     let left = false
@@ -33,7 +47,7 @@ export function ShotPicture({ player, film, shot, width, height, at }: Wanted & 
       left = true
       still.leave()
     }
-  }, [player, shot, bpm, fps, material, at, across, down])
+  }, [player, shot, bpm, fps, things, redraws, at, across, down])
   return <canvas ref={canvas} width={across} height={down} className="shrink-0" style={{ width, height }} />
 }
 
