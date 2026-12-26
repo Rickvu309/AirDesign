@@ -8,7 +8,7 @@ import { quietly } from "../signals/truth-tally.js"
 import { anonymousLane } from "../platform/fair-queue.js"
 import { busy, sizeSvg, spent } from "../platform/svg-draw.js"
 import { accountStoredSql } from "./account-room.js"
-import { type ViewSize, drawingBytes, drawingRoom, drawingsOf, keepDrawings, viewOf } from "./picture-view.js"
+import { type ViewSize, drawingBytes, drawingRoom, drawingsOf, keepDrawings, plainOf, viewOf } from "./picture-view.js"
 import { type Original, shownOf } from "./photo-copy.js"
 import { canEditDeck, editorSql } from "./deck-access.js"
 import { pictureReader } from "./picture-reader.js"
@@ -219,12 +219,14 @@ async function pictureIn(
   stores: number,
   size: ViewSize = "full",
   asked?: string,
+  room?: PixelSize,
 ): Promise<Uint8Array | undefined | typeof busy> {
   if (row === undefined || store === undefined) return undefined
   const viewing = { key: row.key, store, lane: row.account ?? anonymousLane }
   const original: Original = {
     read: async () => namedBytes(await store.read(row.key), sha256, store),
-    show: (stored) =>
+    show: async (stored) =>
+      (await plainOf(stored, viewing, room)) ??
       viewOf(stored, {
         ...viewing,
         size,
@@ -247,8 +249,9 @@ export async function storedMedia(
   stores: number,
   size: ViewSize = "full",
   asked?: string,
+  room?: PixelSize,
 ): Promise<Uint8Array | undefined | typeof busy> {
-  return pictureIn(db, deck, await heldPicture(db, deck, sha256), sha256, store, stores, size, asked)
+  return pictureIn(db, deck, await heldPicture(db, deck, sha256), sha256, store, stores, size, asked, room)
 }
 
 export async function sentMedia(

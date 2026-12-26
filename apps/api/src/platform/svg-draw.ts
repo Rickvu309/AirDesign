@@ -43,6 +43,7 @@ export type PictureAsk =
   | { readonly op: "cut"; readonly bytes: Uint8Array }
   | { readonly op: "accept"; readonly bytes: Uint8Array }
   | { readonly op: "size"; readonly bytes: Uint8Array }
+  | { readonly op: "plain"; readonly bytes: Uint8Array; readonly room: PixelSize }
   | { readonly op: "view"; readonly bytes: Uint8Array; readonly side: number }
   | { readonly op: "shrink"; readonly bytes: Uint8Array; readonly width: number; readonly height: number }
   | { readonly op: "photo"; readonly photo: unknown }
@@ -137,6 +138,10 @@ export class PictureWorker {
 
   view(lane: string, bytes: Uint8Array, side: number, fresh = false): Promise<Viewed | undefined | Turned> {
     return this.asked(lane, { op: "view", bytes, side }, fresh) as Promise<Viewed | undefined | Turned>
+  }
+
+  plain(lane: string, bytes: Uint8Array, room: PixelSize): Promise<Viewed | undefined | typeof busy> {
+    return this.asked(lane, { op: "plain", bytes, room }, false) as Promise<Viewed | undefined | typeof busy>
   }
 
   shrink(lane: string, bytes: Uint8Array, room: PixelSize): Promise<Shrunk | undefined | typeof busy> {
@@ -257,3 +262,9 @@ export const viewSvg = (lane: string, bytes: Uint8Array, side: number, fresh = f
 const photos = new PictureWorker({ limits: { ...pictureLimits, perLane: 5, anonymous: 5 } })
 
 export const shrinkRaster = (lane: string, bytes: Uint8Array, room: PixelSize) => photos.shrink(lane, bytes, room)
+
+const plains = new PictureWorker({
+  limits: { ...pictureLimits, readMs: 3_000, perLane: 64, anonymous: 64, total: 128, ceiling: 256 },
+})
+
+export const plainDrawing = (lane: string, bytes: Uint8Array, room: PixelSize) => plains.plain(lane, bytes, room)

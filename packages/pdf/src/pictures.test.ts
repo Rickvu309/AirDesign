@@ -47,6 +47,24 @@ describe("pictures", () => {
     expect(at(150, 50)).toEqual(white)
   })
 
+  it("keeps an even-odd drawing off the page from changing how the next shape is filled", async () => {
+    const drawing = (path: string) =>
+      new TextEncoder().encode(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${path}</svg>`)
+    const files: Readonly<Record<string, Uint8Array>> = {
+      odd: drawing(`<path fill-rule="evenodd" d="M5 5h20v20H5z"/>`),
+      star: drawing(`<path fill="${blueHex}" d="M50 0L80 100L0 35H100L20 100Z"/>`),
+    }
+    const { at } = await show(
+      [
+        node("odd", { box: box(-500, 0, 100, 100), fills: [image("odd")] }),
+        node("star", { box: box(0, 0, 100, 100), fills: [image("star")] }),
+      ],
+      [],
+      { asset: (name) => Promise.resolve(files[name]!) },
+    )
+    expect(at(50, 50)).toEqual(blue)
+  })
+
   it("decodes a PNG and keeps its transparency as a soft mask", async () => {
     const png = await halfRed()
     const { bytes, at } = await show(

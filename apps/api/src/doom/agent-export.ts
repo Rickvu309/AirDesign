@@ -9,6 +9,7 @@ import type { Sql } from "../platform/pool.js"
 import type { PictureSources, ServerPictures } from "../picture/server-pictures.js"
 import { heldBytes, storedMedia } from "./media.js"
 import { queueExport } from "./original.js"
+import { pictureRooms } from "./picture-rooms.js"
 
 type Failed = Extract<Awaited<ReturnType<ServerPictures["exportDeck"]>>, { readonly failure: string }>
 
@@ -42,11 +43,12 @@ export function deckExporter(deps: {
         ok: false,
         note: `No ${format} export: a ${product} exports as ${outputs.map((each) => each.toUpperCase()).join(" or ")}.`,
       }
-    const { originals } = deps
+    const { db, originals, stores } = deps
     if (originals === undefined) return { ok: false, note: `No ${format} export: this server cannot hand over files.` }
+    const rooms = pictureRooms(fold, slides, 1)
     const asset: PictureSources["asset"] = async (sha256) => {
-      if (format === "pptx") return (await heldBytes(deps.db, deck, [sha256], originals)).get(sha256)
-      const view = await storedMedia(deps.db, deck, sha256, originals, deps.stores)
+      if (format === "pptx") return (await heldBytes(db, deck, [sha256], originals)).get(sha256)
+      const view = await storedMedia(db, deck, sha256, originals, stores, "full", undefined, rooms.get(sha256))
       if (view === "busy") throw new Error("busy")
       return view
     }
