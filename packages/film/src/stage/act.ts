@@ -12,8 +12,7 @@ export type Acting = {
   readonly dress?: (beat: number) => void
   readonly window?: (beat: number) => Window
   readonly samples?: number
-  readonly count: (beat: number) => number
-  readonly pose: (beat: number, moment: Moment, put: (place: Matrix4, index: number, size?: number) => void) => void
+  readonly pose: (beat: number, moment: Moment, put: (place: Matrix4, index: number) => void) => void
   readonly eye: (beat: number) => Eye
   readonly open?: (beat: number) => number
   readonly reach: (beat: number) => { readonly at: Vector3; readonly radius: number }

@@ -109,7 +109,7 @@ describe("a photo world on the set", () => {
   it("can be clicked where its land stands, and not beside it", () => {
     const waking = sampleActor({ form: "world", move: { how: "wake", amount: 1, every: 1 } })
     const { set, camera } = staged(sampleShot({ actors: [waking], floor: true, camera: seenFrom(35, 4.2) }), 1920, 1080)
-    expect([0.4, 0.5, 0.65].map((y) => set.pick(camera, 0.5, y))).toEqual(Array(3).fill({ slot: 0, index: 0 }))
+    expect([0.4, 0.5, 0.65].map((y) => set.pick(camera, 0.5, y))).toEqual(Array(3).fill({ slot: 0 }))
     expect(set.pick(camera, 0.02, 0.05)).toBeNull()
   })
 

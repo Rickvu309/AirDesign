@@ -52,8 +52,11 @@ export function crowdOf(geometry: BufferGeometry, surface: Surface, shade: Surfa
     mesh.count = shown
     mesh.visible = shown > 0
     mesh.boundingSphere = null
-    mesh.instanceMatrix.needsUpdate = true
-    cuts.needsUpdate = true
+    for (const each of [mesh.instanceMatrix, cuts]) {
+      each.clearUpdateRanges()
+      each.addUpdateRange(0, shown * each.itemSize)
+      each.needsUpdate = true
+    }
   }
   return {
     mesh,

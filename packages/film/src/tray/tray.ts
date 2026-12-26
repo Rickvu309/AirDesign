@@ -168,7 +168,6 @@ function actOf(solid: Solid, round: boolean, material: Material): Act & { readon
         most: many + 1,
         under: -thick,
         leaves: 0,
-        count: (beat) => down(beat * second),
         pose(beat, moment, give) {
           const time = beat * second
           table.group.rotation.y = (spin.turned(time) / many) * circle

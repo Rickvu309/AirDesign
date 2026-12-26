@@ -125,8 +125,9 @@ describe("the form of a product", () => {
   it("keeps the far copies of a thing light, and whole", () => {
     const { height, rim, back } = bodyFor(boot)
     const levels = solidMeshes({ height, rim, back, outline: outlineOf(boot, distanceInside(boot)) })
-    const most = [40000, 4500, 1500, 1000]
-    for (const [at, mesh] of levels.slice(2).entries())
+    const most = [12000, 5000, 5000, 2500, 2500, 2500]
+    expect(levels).toHaveLength(most.length + 1)
+    for (const [at, mesh] of levels.slice(1).entries())
       expect(mesh.getIndex()!.count / 3).toBeLessThanOrEqual(most[at]!)
   })
 })
