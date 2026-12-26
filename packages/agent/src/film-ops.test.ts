@@ -160,8 +160,11 @@ it.each([
 })
 
 it("runs every script its guides show, on a film with a photo", async () => {
+  const wholeFilms = ["film-examples", "film-scripts"]
   const scripts = guides("motion").flatMap(({ name, markdown }) =>
-    [...markdown.matchAll(/^```js\n([\s\S]*?)^```/gm)].map(([, script]) => [name, script!] as const),
+    wholeFilms.includes(name)
+      ? []
+      : [...markdown.matchAll(/^```js\n([\s\S]*?)^```/gm)].map(([, script]) => [name, script!] as const),
   )
   expect(scripts.length).toBeGreaterThan(5)
   const { landed } = await openFilm()
