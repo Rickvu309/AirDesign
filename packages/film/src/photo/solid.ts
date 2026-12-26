@@ -2,9 +2,11 @@ import { Box3, type BufferGeometry, Vector3 } from "three"
 import type { Material } from "../film.js"
 import type { Act } from "../stage/act.js"
 import type { RoundPhoto } from "../round/round.js"
-import { cells, distanceInside, maskOf, outlineOf, softened } from "./distance.js"
+import { type Body, bodyOf, type Form, formOf } from "./body.js"
+import { cells, distanceInside, maskOf, outlineOf } from "./distance.js"
 import { bledOver, pictureOf, pixelsOf, type Screen, screenOn } from "./picture.js"
 import { type Card, madePrint, realPrint, skinsOf, type Surface } from "./skins.js"
+import { sidesOf } from "./sides.js"
 import { allOf, type Sources, wholeOf } from "./sources.js"
 import { solidMeshes } from "./solid-mesh.js"
 
@@ -17,6 +19,7 @@ export type Solid = Surface & {
   readonly screen: Screen | null
   readonly act?: Act
   readonly round?: RoundPhoto
+  readonly form?: Form
   readonly fit: number
   readonly tall: number
   readonly foot: number
@@ -24,9 +27,6 @@ export type Solid = Surface & {
   readonly box: Box3
   readonly free: () => void
 }
-
-const blockShare = 0.995
-const blockRim = 7
 
 type Extent = { left: number; right: number; top: number; bottom: number; deepest: number }
 
@@ -58,28 +58,8 @@ function reliefFrom(depth: ImageData | null, mask: Uint8Array): (at: number) => 
   return (at) => ((depth.data[at * 4]! - middle) / 255) * 0.3
 }
 
-function heightOf(
-  inside: Float32Array,
-  mask: Uint8Array,
-  { deepest, left, right, top, bottom }: Extent,
-  thick: number,
-  depth: ImageData | null,
-) {
-  const area = (right - left + 1) * (bottom - top + 1)
-  const block = depth === null && mask.reduce((sum, is) => sum + is, 0) > area * blockShare
-  const body = softened(inside, 16)
-  const relief = reliefFrom(depth, mask)
-  const rim = block ? blockRim : Math.max(10, deepest * 0.34)
-  const height = new Float32Array(cells * cells)
-  for (let at = 0; at < height.length; at++) {
-    if (!mask[at]) continue
-    const rise = 1 - Math.min(1, inside[at]! / rim)
-    const round = Math.sqrt(1 - rise * rise)
-    const full = Math.sqrt(Math.min(1, body[at]! / deepest))
-    height[at] = Math.max(0.004, thick * round * (block ? 1 : 0.42 + 0.58 * full + relief(at)))
-  }
-  return softened(height, 5).map((high, at) => (mask[at] ? high : 0))
-}
+const within = (mask: Uint8Array, { height, back }: Body) =>
+  [height, back.height].map((field) => field.map((high, at) => (mask[at] ? high : 0)))
 
 const unit = (at: number) => (at / cells) * 2 - 1
 
@@ -101,33 +81,54 @@ export async function solidOf(material: Material, sources: Sources, leaves = fal
     (each) => each?.close(),
   )
   const picture = pictureOf(image, face !== undefined)
-  const mask = maskOf(pixelsOf(picture))
+  const pixels = pixelsOf(picture)
+  const mask = maskOf(pixels)
   if (!mask.includes(1)) throw new Error("empty picture")
   const inside = distanceInside(mask)
-  const outline = outlineOf(mask, inside)
+  const outline = outlineOf(mask, inside, pixels)
   const extent = extentOf(inside)
   const { left, right, top, bottom } = extent
-  const height = heightOf(inside, mask, extent, material.thick, deep == null ? null : pixelsOf(pictureOf(deep, false)))
+  const relief = reliefFrom(deep == null ? null : pixelsOf(pictureOf(deep, false)), mask)
+  const form = face === undefined ? formOf(mask) : "soft"
+  const body = bodyOf({ mask, inside, thick: material.thick }, form, relief)
+  const { height } = body
   const paper = photo == null || hole == null ? madePrint(picture, material) : realPrint(photo, hole)
   const sides = { width: image.width, height: image.height }
   for (const each of [image, deep, photo, hole]) each?.close()
   const bled = bledOver(picture)
-  const { free, ...skins } = skinsOf(material, paper, picture, bled, height)
-  const meshes = solidMeshes(height, outline)
+  const walls = sidesOf(inside, form)
+  walls.follow(pixels)
+  const { free, ...skins } = skinsOf(material, paper, bled, within(mask, body), walls.texture, form)
+  const screen = screenOn(skins.skin.map!, bled, sides)
+  const small = new OffscreenCanvas(cells, cells).getContext("2d", { willReadFrequently: true })!
+  const meshes = solidMeshes({
+    height,
+    outline,
+    ...(form === "flat" && { rim: body.rim, back: body.back }),
+    ...(form === "turned" && { rows: body.rows }),
+  })
   return {
     ...skins,
     meshes,
     sheet: false,
+    form,
     world: null,
-    screen: shaped === undefined ? screenOn(skins.skin.map!, bled, sides) : null,
+    screen:
+      shaped !== undefined
+        ? null
+        : {
+            ...screen,
+            paint(draw) {
+              screen.paint(draw)
+              small.drawImage(bled, 0, 0, cells, cells)
+              walls.follow(small.getImageData(0, 0, cells, cells))
+            },
+          },
     fit: Math.min(1, 1.25 / (unit(bottom) - unit(top))),
     tall: (bottom - top) / (right - left),
     foot: -unit(bottom + 1),
     top: -unit(top),
-    box: new Box3(
-      new Vector3(unit(left), -unit(bottom), -material.thick),
-      new Vector3(unit(right), -unit(top), material.thick),
-    ),
+    box: new Box3(new Vector3(unit(left), -unit(bottom), -body.deep), new Vector3(unit(right), -unit(top), body.deep)),
     free() {
       free()
       for (const mesh of meshes) mesh.dispose()

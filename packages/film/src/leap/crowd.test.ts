@@ -15,7 +15,6 @@ const standing: Standing = {
   base: [0, 0],
   thick: 0.3,
   rolls: false,
-  shine: 1,
   pale: false,
 }
 const sheet = { width: 2, height: 1.6, unit: 2 }

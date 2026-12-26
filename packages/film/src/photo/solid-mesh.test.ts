@@ -14,7 +14,7 @@ function openEdges(high: number, step: number): number {
   const mask = maskOf(photo(high))
   const inside = distanceInside(mask)
   const height = inside.map((far) => Math.min(1, far / 7) * 0.4)
-  const mesh = solidMesh(height, outlineOf(mask, inside), step)
+  const mesh = solidMesh({ height, outline: outlineOf(mask, inside) }, step)
   const place = mesh.getAttribute("position")
   const corner = (at: number) =>
     [place.getX(at), place.getY(at), place.getZ(at)].map((value) => value.toFixed(5)).join(" ")
@@ -53,10 +53,10 @@ describe("simpler shapes for far away copies", () => {
     for (const thin of [ring, pole, net]) {
       const mask = maskOf(thin)
       const inside = distanceInside(mask)
-      const meshes = solidMeshes(
-        inside.map((far) => Math.min(1, far / 7) * 0.4),
-        outlineOf(mask, inside),
-      )
+      const meshes = solidMeshes({
+        height: inside.map((far) => Math.min(1, far / 7) * 0.4),
+        outline: outlineOf(mask, inside),
+      })
       const seen = meshes.map((mesh) => {
         const place = mesh.getAttribute("position")
         const index = mesh.getIndex()!
@@ -101,10 +101,10 @@ describe("the lighter copies of a solid", () => {
       for (let row = 40; row < 470; row++) data.fill(255, (row * cells + from) * 4, (row * cells + from + wide) * 4)
     const mask = maskOf({ data })
     const inside = distanceInside(mask)
-    return solidMeshes(
-      inside.map((far) => Math.min(1, far / 7) * 0.2),
-      outlineOf(mask, inside),
-    ).map((mesh) => mesh.getIndex()!.count / 3)
+    return solidMeshes({
+      height: inside.map((far) => Math.min(1, far / 7) * 0.2),
+      outline: outlineOf(mask, inside),
+    }).map((mesh) => mesh.getIndex()!.count / 3)
   }
 
   it("keep thin legs in a crowd of hundreds, and stay light enough for a crowd of thousands", () => {

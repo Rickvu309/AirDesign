@@ -4,7 +4,7 @@ import { cells } from "./distance.js"
 const pictureSize = 1400
 const face = { from: 90, across: 1220, radius: 610 }
 
-export function sheetOf(size: number): readonly [OffscreenCanvas, OffscreenCanvasRenderingContext2D] {
+function sheetOf(size: number): readonly [OffscreenCanvas, OffscreenCanvasRenderingContext2D] {
   const canvas = new OffscreenCanvas(size, size)
   return [canvas, canvas.getContext("2d", { willReadFrequently: true })!]
 }
@@ -75,31 +75,6 @@ export function bledOver(picture: OffscreenCanvas): OffscreenCanvas {
     }
   }
   return canvas
-}
-
-const bend = 1.1
-const steepest = 0.35
-
-export function reliefOf(picture: OffscreenCanvas): ImageData {
-  const relief = pixelsOf(picture)
-  const { data, width } = relief
-  const light = new Float32Array(width * width)
-  for (let at = 0; at < light.length; at++)
-    light[at] = (data[at * 4]! * 0.3 + data[at * 4 + 1]! * 0.6 + data[at * 4 + 2]! * 0.1) / 255
-  const within = (at: number) => Math.min(width - 1, Math.max(0, at))
-  const lit = (x: number, y: number) => light[within(y) * width + within(x)]!
-  const slope = (from: number, to: number) => Math.max(-steepest, Math.min(steepest, (from - to) * bend))
-  for (let y = 0; y < width; y++)
-    for (let x = 0; x < width; x++) {
-      const across = slope(lit(x - 1, y), lit(x + 1, y))
-      const up = slope(lit(x, y + 1), lit(x, y - 1))
-      const at = (y * width + x) * 4
-      data[at] = 128 + across * 127
-      data[at + 1] = 128 + up * 127
-      data[at + 2] = 255 * Math.sqrt(1 - Math.min(0.5, across * across + up * up))
-      data[at + 3] = 255
-    }
-  return relief
 }
 
 export const blankPaper = "rgb(251 250 247)"

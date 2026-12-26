@@ -114,6 +114,42 @@ test("a frozen shot stands still", async ({ page }) => {
   expect(tried.moving).toBeGreaterThan(tried.still * 3)
 })
 
+test("a product keeps its photo's colors, and falls into clean slices", async ({ page }) => {
+  const seenFrom = (
+    id: string,
+    form: "solid" | "cuts",
+    amount: number,
+    [az, el, far]: readonly [number, number, number],
+  ) => {
+    const still = { az, el, far, mm: 50, x: 0, y: 0, roll: 0 }
+    return sampleShot({
+      id,
+      ground: "rgb(134, 200, 134)",
+      beats: 4,
+      floor: false,
+      actors: [sampleActor({ cast: "card", form, move: { how: "still", amount, every: 1 } })],
+      camera: { from: still, to: still, ease: "even" },
+    })
+  }
+  const showed: Film = {
+    ...film,
+    shots: [
+      seenFrom("straight", "solid", 1, [0, 0, 3.4]),
+      seenFrom("whole", "solid", 1, [0, 16, 5]),
+      seenFrom("sliced", "cuts", 0.2, [0, 16, 5]),
+    ],
+    material: [{ ...film.material[0]!, id: "card", from: { media: "card" }, made: { cut: "card" }, thick: 0.3 }],
+  }
+  await openFilmPage(page, built)
+  const tried = await page.evaluate(async (first) => (window as unknown as Tries).filmTries.product(first), showed)
+
+  const seen = JSON.stringify(tried)
+  expect(tried.failed).toEqual([])
+  expect(apart(tried.colours[0]!, [40, 60, 160]), seen).toBeLessThan(8)
+  expect(apart(tried.colours[1]!, [230, 190, 60]), seen).toBeLessThan(8)
+  expect(Math.abs(tried.highs[1]! - tried.highs[0]!), seen).toBeLessThan(4)
+})
+
 test("a photo opens into a world, and stands up out of its own print", async ({ page }) => {
   const at = (el: number, far: number) => ({ az: 0, el, far, mm: 50, x: 0, y: 0, roll: 0 })
   const showing = (id: string, how: "still" | "wake", from: ReturnType<typeof at>) =>

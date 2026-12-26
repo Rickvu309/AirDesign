@@ -45,6 +45,7 @@ const shadowPixels = { small: 1024, large: 2048 }
 export const smallPicture = 480
 const lampPower = 2
 const lensWidth = 0.0065
+const clearTexels = 3
 const grain = 0.012
 const shutterOpen = 0.5
 const heldSizes = 3
@@ -80,6 +81,9 @@ function targetsOf(width: number, height: number) {
 type Targets = ReturnType<typeof targetsOf>
 type Use = "film" | "live" | "still" | "shown"
 type Begun = { readonly stage: Stage; readonly frame: number; readonly targets: Targets; done: number }
+
+const clearOfItself = (radius: number, { shadow }: DirectionalLight | SpotLight) =>
+  (clearTexels * 2 * radius) / shadow.mapSize.x
 
 export function openShow(canvas: OffscreenCanvas) {
   const renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" })
@@ -168,7 +172,9 @@ export function openShow(canvas: OffscreenCanvas) {
       view.near = 0
       view.far = radius * 4
       view.updateProjectionMatrix()
+      light.shadow.normalBias = clearOfItself(radius, light)
     })
+    lamp.shadow.normalBias = clearOfItself(radius, lamp)
     const far = radius * 5
     const [across, rise] = disc(spread[4]!, spread[5]!)
     side.crossVectors(toward, upright).normalize()

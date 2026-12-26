@@ -283,6 +283,8 @@ export function openSet(sign: Sign = signOf()) {
     const [lead] = shot.actors
     const cast = castFor(lead)
     const high = cast === undefined ? 1.05 : (cast.top - cast.foot) * cast.fit * lead.size
+    const solid = lead.form === "solid" || lead.form === "cuts"
+    const near = cast === undefined || !solid ? 0 : cast.box.max.z * cast.fit * lead.size * 0.9
     const beatOf = (frame: number) => clamp(beatsIn(film, frame), 0, shot.beats)
     const heldOf = (frame: number) => Math.min(beatOf(frame), shot.freeze ?? shot.beats)
     const looking = new Vector3()
@@ -351,7 +353,7 @@ export function openSet(sign: Sign = signOf()) {
         if (moment.when !== "between") sign.write(shot, beatOf(frame))
         pose(shot, castFor, heldOf(frame), ratio, moment)
       },
-      eye: (frame) => eyeOf(shot, beatOf(frame), ratio, high),
+      eye: (frame) => eyeOf(shot, beatOf(frame), ratio, high, near),
       seen(camera, eye) {
         looking.copy(eye.look).multiplyScalar(0.5)
         far = eye.focus

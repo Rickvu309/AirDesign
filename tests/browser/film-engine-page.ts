@@ -35,6 +35,16 @@ const toy = async () => {
   return picture.convertToBlob()
 }
 
+const card = async () => {
+  const picture = new OffscreenCanvas(256, 144)
+  const pen = picture.getContext("2d")!
+  pen.fillStyle = "rgb(40, 60, 160)"
+  pen.fillRect(38, 32, 90, 80)
+  pen.fillStyle = "rgb(230, 190, 60)"
+  pen.fillRect(128, 32, 90, 80)
+  return picture.convertToBlob()
+}
+
 const disc = async (colour: string, x: number, y: number, r: number) => {
   const picture = new OffscreenCanvas(256, 144)
   const pen = picture.getContext("2d")!
@@ -259,6 +269,31 @@ async function interrupted(film: Film) {
   return { sizes: files.map(({ length }) => length), apart: calm!.filter((byte, at) => byte !== busy![at]).length }
 }
 
+async function product(film: Film) {
+  const { opened, failed } = await open(film, { media: card })
+  const [straight, whole, sliced] = film.shots
+  const read = new OffscreenCanvas(256, 144).getContext("2d", { willReadFrequently: true })!
+  const drawn = async (shot: Film["shots"][0], passes: number) => {
+    read.drawImage((await opened.draw(shot, 1, { width: 256, height: 144 }, passes))!, 0, 0)
+    return read.getImageData(0, 0, 256, 144).data
+  }
+  const front = await drawn(straight, 16)
+  const colours = [90, 166].map((x) => [...front.slice((72 * 256 + x) * 4, (72 * 256 + x) * 4 + 3)])
+  const highs: number[] = []
+  for (const shot of [whole!, sliced!]) {
+    const seen = await drawn(shot, 4)
+    const rows = Array.from({ length: 144 }, (_, y) =>
+      Array.from({ length: 256 }, (_, x) => x).some((x) => {
+        const at = (y * 256 + x) * 4
+        return Math.abs(seen[at]! - seen[0]!) + Math.abs(seen[at + 2]! - seen[2]!) > 90
+      }),
+    )
+    highs.push(rows.lastIndexOf(true) - rows.indexOf(true) + 1)
+  }
+  await opened.close()
+  return { failed, colours, highs }
+}
+
 async function frozen(film: Film) {
   const { opened } = await open(film)
   const { actors, camera } = film.shots[0]
@@ -412,5 +447,18 @@ async function dropped(film: Film) {
   return found
 }
 
-export const filmTries = { flow, trouble, interrupted, frozen, printed, video, world, staged, round, dropped, flashing }
+export const filmTries = {
+  flow,
+  trouble,
+  interrupted,
+  product,
+  frozen,
+  printed,
+  video,
+  world,
+  staged,
+  round,
+  dropped,
+  flashing,
+}
 Object.assign(window, { filmTries })
