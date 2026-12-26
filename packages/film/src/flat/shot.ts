@@ -1,6 +1,6 @@
 import type { Hex, Resolved, ResolvedPaint } from "@airdesign/doom"
 
-export type Feel = "soft" | "snappy" | "heavy" | "bouncy" | "whip" | "even" | "cut"
+export type Feel = "soft" | "guided" | "snappy" | "heavy" | "bouncy" | "whip" | "even" | "cut"
 
 export type Ease = Feel | { readonly spring: number } | readonly [number, number, number, number]
 
@@ -53,14 +53,9 @@ export type Track = {
   readonly keys: readonly Key[]
 }
 
-export type CameraKey = {
-  readonly at: number
-  readonly ease?: Ease
-  readonly x: number
-  readonly y: number
-  readonly w: number
-  readonly rotate?: number
-}
+type Placed = { readonly x: number; readonly y: number; readonly w: number }
+type Seeing = { readonly see: readonly string[]; readonly fill?: number; readonly follow?: boolean }
+export type CameraKey = { readonly at: number; readonly ease?: Ease; readonly rotate?: number } & (Placed | Seeing)
 
 export type Sight = { readonly x: number; readonly y: number; readonly w: number; readonly rotate: number }
 

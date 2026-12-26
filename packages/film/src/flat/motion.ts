@@ -1,15 +1,15 @@
 import type { Hex, Resolved } from "@airdesign/doom"
 import { hexOf } from "./hex.js"
 import { feelAt } from "./feel.js"
-import type { CameraKey, Ease, FlatShot, Key, Order, Part, Pose, Side, Sight, Track } from "./shot.js"
+import type { Ease, FlatShot, Key, Order, Part, Pose, Side, Track } from "./shot.js"
 
 type Stop<Value> = { readonly at: number; readonly value: Value; readonly feel: Ease }
 type Line<Value> = readonly Stop<Value>[]
 type Between<Value> = { readonly from: Value; readonly to: Value; readonly time: number }
 
-const usual: Ease = "soft"
+export const usual: Ease = "soft"
 
-function between<Value>(line: Line<Value>, beat: number): Between<Value> | undefined {
+export function between<Value>(line: Line<Value>, beat: number): Between<Value> | undefined {
   const after = line.findIndex(({ at }) => at > beat)
   if (after <= 0) {
     const held = after === 0 ? line[0] : line.at(-1)
@@ -223,30 +223,3 @@ export const sayingAt = (mover: Mover, held: number): Mover => ({
       now: (at, count, beat) => ({ ...track.now(at, count, beat), ...wordsOf(track.now(at, count, held)) }),
     })),
 })
-
-export function sightAt(camera: readonly CameraKey[], { w, h }: FlatShot["size"], beat: number): Sight {
-  const line = camera.map((key) => ({ at: key.at, value: key, feel: key.ease ?? usual }))
-  const found = between(line, beat)
-  if (found === undefined) return { x: w / 2, y: h / 2, w, rotate: 0 }
-  const { from, to, time } = found
-  const wide = from.w * (to.w / from.w) ** time
-  const near = Math.abs(to.w / from.w - 1) < 1e-4 ? time : (wide - from.w) / (to.w - from.w)
-  const turn = from.rotate ?? 0
-  return {
-    x: from.x + (to.x - from.x) * near,
-    y: from.y + (to.y - from.y) * near,
-    w: wide,
-    rotate: turn + ((to.rotate ?? 0) - turn) * time,
-  }
-}
-
-export function sightInto(
-  { camera, size, depth }: Pick<FlatShot, "camera" | "size" | "depth">,
-  id: string | null,
-  beat: number,
-): Sight {
-  const { w, h } = size
-  const { x, y, w: wide, rotate } = sightAt(camera, size, beat)
-  const nearer = 1 + (id === null ? 0 : (depth?.[id] ?? 0))
-  return { x: w / 2 + (x - w / 2) * nearer, y: h / 2 + (y - h / 2) * nearer, w: w * (wide / w) ** nearer, rotate }
-}

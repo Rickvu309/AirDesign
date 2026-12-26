@@ -24,7 +24,8 @@ import {
 } from "./geometry.js"
 import { grounder } from "./grounds.js"
 import { type Icons, paintIcon } from "./icons.js"
-import { isLeft, moverOf, type Now, sayingAt, sightInto, type Steered } from "./motion.js"
+import { isLeft, moverOf, type Now, sayingAt, type Steered } from "./motion.js"
+import { sighterOf } from "./sight.js"
 import type { FlatShot } from "./shot.js"
 import { drawnPart, paintStrokes } from "./strokes.js"
 import type { TypePiece, Typeface } from "./type-pieces.js"
@@ -52,6 +53,7 @@ type Kept = { readonly steered?: Steered; readonly bodies?: ReadonlyMap<string, 
 
 export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steered, bodies }: Kept = {}) {
   const mover = moverOf(shot, steered)
+  const sightOf = sighterOf(shot, steered === undefined ? mover : moverOf(shot))
   let words = mover
   const { path } = tools
   const pool = sheets(tools)
@@ -425,7 +427,7 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
   const wayFor =
     (width: number, height: number, id: string | null): Way =>
     (beat) =>
-      sightMatrix(sightInto(shot, id, beat), width, height)
+      sightMatrix(sightOf(id, beat), width, height)
 
   function draw(brush: Brush, { width, height }: { readonly width: number; readonly height: number }, when: Moment) {
     moment = when

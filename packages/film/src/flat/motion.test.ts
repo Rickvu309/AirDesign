@@ -1,7 +1,8 @@
 import { expect, it } from "vitest"
 import { layer } from "../testing/flat-film.js"
 import { feelAt } from "./feel.js"
-import { moverOf, rankOf, sayingAt, sightAt } from "./motion.js"
+import { moverOf, rankOf, sayingAt } from "./motion.js"
+import { sighterOf } from "./sight.js"
 import type { Track } from "./shot.js"
 import { hexOf } from "./hex.js"
 
@@ -76,10 +77,12 @@ it("keeps the point it zooms to in place, however far the camera goes in", () =>
     { at: 1, x: 300, y: 200, w: 192, ease: "even" as const },
   ]
   const still = { x: 960 + ((300 - 960) * 1920) / (1920 - 192), y: 540 + ((200 - 540) * 1920) / (1920 - 192) }
+  const shot = { camera, size: { w: 1920, h: 1080 }, layers: [], ground: null, motion: {} }
+  const sight = sighterOf(shot, moverOf(shot))
   const placeOf = (beat: number) => {
-    const { x, w } = sightAt(camera, { w: 1920, h: 1080 }, beat)
+    const { x, w } = sight(null, beat)
     return (still.x - x) / w
   }
-  expect(sightAt(camera, { w: 1920, h: 1080 }, 0.5).w).toBeCloseTo(Math.sqrt(1920 * 192), 3)
+  expect(sight(null, 0.5).w).toBeCloseTo(Math.sqrt(1920 * 192), 3)
   for (const beat of [0.2, 0.5, 0.8, 1]) expect(placeOf(beat)).toBeCloseTo(placeOf(0), 6)
 })

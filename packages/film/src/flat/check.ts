@@ -16,7 +16,8 @@ export function checkFlat({ id, beats, size, motion, camera, same }: FlatShot) {
   }
   for (const [layer, tracks] of Object.entries(motion)) for (const track of tracks) checkTrack(layer, track)
   for (const key of camera) {
-    if (!(key.w > 0) || !sound(Object.values(key))) refuse("has a camera that sees nothing")
+    const wide = "see" in key ? (key.fill ?? 1) : key.w
+    if (!(wide > 0) || !sound(Object.values(key))) refuse("has a camera that sees nothing")
     if (key.ease !== undefined && !isFeel(key.ease)) refuse("moves its camera with an unknown feel")
   }
   if (same === undefined) return

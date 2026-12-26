@@ -6,7 +6,8 @@ import { geistFace } from "../testing/laid-text.js"
 import { type Carried, carriedOver } from "./carried.js"
 import { around, cornersIn, sightMatrix } from "./geometry.js"
 import { identityMatrix, multiplyMatrix } from "@airdesign/doom"
-import { moverOf, sightAt } from "./motion.js"
+import { moverOf } from "./motion.js"
+import { sighterOf } from "./sight.js"
 import { posed } from "./posed.js"
 import type { FlatShot } from "./shot.js"
 
@@ -17,7 +18,7 @@ const played = () => carriedOver(first, second, second.same!)
 type Played = Pick<Partial<Carried>, "steered"> & { readonly shot: FlatShot }
 
 function standsAt({ shot, steered }: Played, id: string, beat: number) {
-  const view = sightMatrix(sightAt(shot.camera, shot.size, beat), 1920, 1080)
+  const view = sightMatrix(sighterOf(shot, moverOf(shot))(null, beat), 1920, 1080)
   const node = shot.layers.find((each) => each.id === id)!
   const { node: now, matrix } = posed(node, moverOf(shot, steered).now(id, beat), identityMatrix)
   const { x, y, w, h } = around(cornersIn(multiplyMatrix(view, matrix), { x: 0, y: 0, w: now.box.w, h: now.box.h }))

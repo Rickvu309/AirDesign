@@ -1,8 +1,7 @@
-import { applyMatrix, identityMatrix, invertMatrix, multiplyMatrix, type Resolved } from "@airdesign/doom"
-import { type Matrix, sightMatrix, zoomOf } from "./geometry.js"
-import { type Mover, type Now, sightInto } from "./motion.js"
+import { applyMatrix, identityMatrix, multiplyMatrix, type Resolved } from "@airdesign/doom"
+import { type Matrix, zoomOf } from "./geometry.js"
+import type { Mover, Now } from "./motion.js"
 import { type Posed, posed } from "./posed.js"
-import type { FlatShot } from "./shot.js"
 
 export type Spot = { readonly x: number; readonly y: number }
 
@@ -29,12 +28,6 @@ export function foundAt(path: readonly Resolved[], mover: Mover, beat: number): 
   }
   return { ...one!, source: path.at(-1)!, top: path[0]!.id, opacity }
 }
-
-const viewOf = (shot: FlatShot, id: string | null, beat: number, { w, h }: FlatShot["size"]) =>
-  sightMatrix(sightInto(shot, id, beat), w, h)
-
-export const across = (before: FlatShot, from: string | null, after: FlatShot, to: string | null): Matrix =>
-  multiplyMatrix(invertMatrix(viewOf(after, to, 0, after.size)), viewOf(before, from, before.beats, after.size))
 
 export type Stand = {
   readonly x: number

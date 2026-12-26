@@ -1,9 +1,10 @@
 import { applyMatrix, identityMatrix, invertMatrix, multiplyMatrix, type Resolved } from "@airdesign/doom"
 import { hasBody } from "./effects.js"
 import { feelAt } from "./feel.js"
-import { type Matrix, zoomOf } from "./geometry.js"
-import { leftId, mixed, moverOf, type Mover, type Now, sightInto } from "./motion.js"
-import { across, between, foundAt, type Found, nearTurn, ownStand, pathTo, spun, type Stand, standOf } from "./stood.js"
+import { type Matrix, sightMatrix, zoomOf } from "./geometry.js"
+import { leftId, mixed, moverOf, type Mover, type Now } from "./motion.js"
+import { sighterOf } from "./sight.js"
+import { between, foundAt, type Found, nearTurn, ownStand, pathTo, spun, type Stand, standOf } from "./stood.js"
 import type { Carry, FlatShot, Track } from "./shot.js"
 import { anchorIn, inkOf, onlyColor, sameLook, sizeOf } from "./worded.js"
 
@@ -70,6 +71,12 @@ function standing({ box }: Resolved, now: Now, stand: Stand, reshapes: boolean):
 
 export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, ease }: Carry): Carried {
   const [leaving, arriving] = [moverOf(before), moverOf(after)]
+  const [looked, looks] = [sighterOf(before, leaving), sighterOf(after, arriving)]
+  const across = (from: string | null, to: string | null): Matrix => {
+    const { w, h } = after.size
+    const last = sightMatrix(looked(from, before.beats), w, h)
+    return multiplyMatrix(invertMatrix(sightMatrix(looks(to, 0), w, h)), last)
+  }
   const motion: Record<string, readonly Track[]> = { ...after.motion }
   const add = (id: string, track: Track) => (motion[id] = [...(motion[id] ?? []), track])
   const steered = new Map<string, (beat: number) => Now>()
@@ -250,7 +257,7 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
     const top = path[0]!.id
     const free = held(path, old)
     const around = (beat: number) => (free ? holderAt(path, beat) : identityMatrix)
-    const sight = across(before, was.top, after, top)
+    const sight = across(was.top, top)
     const own = (beat: number) => {
       const now = arriving.now(id, beat)
       return { now, stand: ownStand(source, now, around(beat)) }
@@ -322,7 +329,7 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
     return runs.map((run, at) => {
       const id = `${leftId(name)}${at === 0 ? "" : String(at)}`
       const { w, h } = before.size
-      const view = across(before, run.layers[0]!.id, after, null)
+      const view = across(run.layers[0]!.id, null)
       const { x, y } = applyMatrix(view, { x: w / 2, y: h / 2 })
       const rotate = (Math.atan2(view[1], view[0]) * 180) / Math.PI
       motion[id] = [
@@ -337,7 +344,7 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
 
   const shot = {
     ...after,
-    leaving: { ground: before.ground, beats: beats * leaves, view: sightInto(before, null, before.beats) },
+    leaving: { ground: before.ground, beats: beats * leaves, view: looked(null, before.beats) },
     layers: [
       ...rests(before.layers.slice(0, over), "rest"),
       ...layers,
