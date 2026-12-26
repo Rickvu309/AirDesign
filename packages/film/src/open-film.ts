@@ -17,7 +17,7 @@ type FilmNews =
   | { readonly kind: "frame"; readonly frame: number }
   | { readonly kind: "stopped"; readonly frame: number }
   | { readonly kind: "ready"; readonly share: number }
-  | { readonly kind: "failed"; readonly reason: string }
+  | { readonly kind: "failed" | "silent"; readonly reason: string }
 
 type FilmSource = {
   readonly film: Film
@@ -26,7 +26,11 @@ type FilmSource = {
   readonly face?: ArrayBuffer
   readonly short?: number
   readonly passes?: number
-  readonly sound?: (film: Film, context: BaseAudioContext) => Promise<AudioBuffer | null>
+  readonly sound?: (
+    film: Film,
+    signal: AbortSignal | undefined,
+    context: BaseAudioContext,
+  ) => Promise<AudioBuffer | null>
   readonly on?: (news: FilmNews) => void
 }
 type ExportWish = {
@@ -87,7 +91,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   let drawing = false
   let settling: ReturnType<typeof setTimeout> | undefined
   let hushed: ReturnType<typeof setTimeout> | undefined
-  let mixing: Promise<AudioBuffer | null> = Promise.resolve(null)
+  let mixing = new AbortController()
   let waiting: Waiting | null = null
   let extra: { readonly film: Film; readonly pieces: readonly Piece[]; readonly quality: Quality } | null = null
   const partly = new Map<string, number>()
@@ -104,6 +108,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
 
   function finish(reason: string) {
     over ??= reason
+    mixing.abort()
     settleAsks()
     waiting?.whole.reject(new Error(reason))
   }
@@ -269,16 +274,16 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   function remix(wait: number) {
     if (sound === undefined) return
     clearTimeout(hushed)
+    mixing.abort()
     hushed = setTimeout(() => {
-      const now = film
-      const mine = sound(now, clock.context)
-      mixing = mine
-      mine.then(
+      mixing = new AbortController()
+      const { signal } = mixing
+      sound(newest, signal, clock.context).then(
         (mixed) => {
-          if (mixing === mine && over === null) clock.use(mixed)
+          if (!signal.aborted) clock.use(mixed)
         },
         (error: unknown) => {
-          on({ kind: "failed", reason: String(error) })
+          if (!signal.aborted) on({ kind: "silent", reason: String(error) })
         },
       )
     }, wait)
@@ -362,7 +367,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
       const all = await piecesOf(now, wanted)
       exporting = all
       await drawnFor(now, all, wanted, wish)
-      const mixed = sound === undefined ? null : await sound(now, clock.context)
+      const mixed = sound === undefined ? null : await sound(now, wish.signal, clock.context)
       return await join(all, now.fps, mixed, wish.signal)
     } finally {
       exporting = null

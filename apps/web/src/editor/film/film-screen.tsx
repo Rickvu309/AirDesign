@@ -265,9 +265,9 @@ export function FilmScreen({
             )}
             {player.trouble === "browser" ? <Told words={filmCopy.browser} /> : null}
             {player.trouble === "closed" ? <Told words={filmCopy.closed} onRetry={player.retry} /> : null}
-            {player.trouble === "drawing" ? (
+            {player.trouble === "drawing" || player.trouble === "silent" ? (
               <div role="alert" className="absolute inset-x-0 top-20 flex justify-center px-6">
-                <ActionPill text={filmCopy.drawing} action={filmCopy.retry} onAct={player.retry} />
+                <ActionPill text={filmCopy[player.trouble]} action={filmCopy.retry} onAct={player.retry} />
               </div>
             ) : null}
             {target === null || film === null ? null : (

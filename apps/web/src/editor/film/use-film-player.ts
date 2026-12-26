@@ -5,7 +5,7 @@ import { readViews } from "@/editing/use-asset-urls"
 import { watchedValue } from "../shell/index"
 import { type FilmPlace, frameAt, lengthOf, placeAt, startOf } from "./film-time"
 
-type FilmTrouble = "browser" | "closed" | "drawing"
+type FilmTrouble = "browser" | "closed" | "drawing" | "silent"
 
 const canPlay = () => typeof VideoEncoder !== "undefined" && typeof OffscreenCanvas !== "undefined"
 
@@ -30,7 +30,7 @@ export function useFilmPlayer(deck: string, film: Film | null) {
     const was = latest.current
     latest.current = film
     if (film === null || player === null) return
-    if (was?.material !== film.material) setTrouble(null)
+    setTrouble((now) => (was?.material !== film.material || now === "silent" ? null : now))
     if (was === null || was === film) {
       player.set(film)
       return
@@ -56,16 +56,18 @@ export function useFilmPlayer(deck: string, film: Film | null) {
     }
     let left = false
     let ready = false
-    const opening = import("@airdesign/film").then(({ openFilm }) =>
+    const opening = import("@airdesign/film").then(({ filmSound, openFilm }) =>
       openFilm({
         film: first,
         media: pictureOf(deck),
         canvas,
+        sound: filmSound(),
         on: (news) => {
           if (left) return
           if (news.kind === "frame" && ready) frame.set(news.frame)
           if (news.kind === "stopped") playing.set(false)
           if (news.kind === "failed") setTrouble("drawing")
+          if (news.kind === "silent") setTrouble((now) => now ?? "silent")
         },
       }),
     )

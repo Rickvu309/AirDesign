@@ -19,6 +19,7 @@ export const filmCopy = {
   browser: "This browser can't play films. Open this film in the latest Chrome, Edge or Safari.",
   closed: "The film couldn't open.",
   drawing: "Part of this film couldn't be drawn.",
+  silent: "The film's sound couldn't load.",
   retry: "Try again",
   unnamed: (number: number) => `Shot ${String(number)}`,
   shot: (number: number, name: string, length: number) => `Shot ${String(number)}, ${name}, ${beats(length)}`,
@@ -104,8 +105,7 @@ export const filmCopy = {
     title: "Export this film",
     size: "Size",
     sizes: { 720: "720p", 1080: "1080p", 2160: "4K" },
-    about: (seconds: number) =>
-      `An MP4 of ${seconds.toFixed(1)} seconds, without sound for now. Your computer draws it.`,
+    about: (seconds: number) => `An MP4 of ${seconds.toFixed(1)} seconds with sound. Your computer draws it.`,
     make: "Make the video",
     making: "Making the video",
     working: "Keep this tab open. You can go on editing, and the video shows the film as it was when you started.",
