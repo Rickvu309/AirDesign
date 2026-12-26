@@ -10,7 +10,11 @@ import { sampleActor, sampleFilm, sampleShot } from "../../packages/film/src/tes
 const root = process.cwd()
 const folder = "film-engine"
 const letters = "letters.ttf"
-const types: Readonly<Record<string, string>> = { ".js": "text/javascript", ".html": "text/html" }
+const types: Readonly<Record<string, string>> = {
+  ".js": "text/javascript",
+  ".html": "text/html",
+  ".wasm": "application/wasm",
+}
 
 type Vite = { readonly build: (config: object) => Promise<unknown> }
 
@@ -31,6 +35,7 @@ export async function buildFilmPage(tries = "film-engine-page.ts"): Promise<stri
     configFile: false,
     logLevel: "error",
     worker: { format: "es" },
+    resolve: { alias: { "@": path.join(root, "apps/web/src") }, dedupe: ["react", "react-dom"] },
     build: { outDir: out, target: "es2022", minify: false },
   })
   return out

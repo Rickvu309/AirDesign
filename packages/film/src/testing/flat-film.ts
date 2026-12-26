@@ -4,6 +4,7 @@ import type { FlatShot } from "../flat/shot.js"
 import type { Typeface } from "../flat/type-pieces.js"
 import { laidText } from "./laid-text.js"
 import { sampleFilm } from "./sample-film.js"
+import { hexOf } from "../flat/hex.js"
 
 const solid = (color: `#${string}`): ResolvedPaint => ({ kind: "solid", color, opacity: 1 })
 const size = { w: 1920, h: 1080 }
@@ -41,23 +42,23 @@ export function buttonAndCard(typeface: Typeface): readonly [FlatShot, FlatShot]
   const words = (id: string, said: string, points: number, color: `#${string}`, wide: number) =>
     laidText(typeface, [[said]], { id, size: points, color, wide, align: "center" })
   const button = layer("send", [140, 660, 330, 110], {
-    fills: [solid("#ff5a1f")],
+    fills: [solid(hexOf([255, 90, 31]))],
     radius: [55, 55, 55, 55],
-    children: [placed(words("says", "Ship it", 46, "#ffffff", 330), 0, 28)],
+    children: [placed(words("says", "Ship it", 46, hexOf([255, 255, 255]), 330), 0, 28)],
   })
   const card = layer("card", [580, 230, 760, 560], {
-    fills: [solid("#ffffff")],
+    fills: [solid(hexOf([255, 255, 255]))],
     radius: [36, 36, 36, 36],
-    children: [placed(words("named", "Friday release", 60, "#1c1b19", 760), 0, 60)],
+    children: [placed(words("named", "Friday release", 60, hexOf([28, 27, 25]), 760), 0, 60)],
   })
-  const ground = solid("#dcd2be")
+  const ground = solid(hexOf([220, 210, 190]))
   return [
     {
       id: "press",
       beats: 3,
       size,
       ground,
-      layers: [placed(words("title", "On Friday", 150, "#1c1b19", 900), 140, 300), button],
+      layers: [placed(words("title", "On Friday", 150, hexOf([28, 27, 25]), 900), 140, 300), button],
       camera: [
         { at: 0, ...whole },
         { at: 1, x: 420, y: 640, w: 1100, ease: "soft" },

@@ -1,6 +1,8 @@
 import type { FlatShot } from "../flat/shot.js"
 import type { Tools } from "../flat/brush.js"
 import type { Picture } from "../flat/fills.js"
+import { carriedOver } from "../flat/carried.js"
+import { around } from "../flat/geometry.js"
 import type { Icon } from "../flat/icons.js"
 import { painterOf } from "../flat/painter.js"
 import { facesIn, openTypeface } from "../flat/typeface.js"
@@ -8,7 +10,7 @@ import { iconId, iconsIn, imagesIn } from "../flat/wants.js"
 import { beatsIn, type Scene } from "../film.js"
 import type { Size } from "../light/show.js"
 import type { Media } from "../photo/sources.js"
-import { faceMark, iconMark } from "./messages.js"
+import { faceMark, iconMark, type Seen } from "./messages.js"
 
 const heldPainters = 3
 const heldPictures = 32
@@ -64,7 +66,8 @@ export function flatsOf(media: Media) {
     return { shapes: JSON.parse(await file.text()) }
   }
 
-  async function made(shot: FlatShot): Promise<Held> {
+  async function made({ before, ...own }: FlatShot): Promise<Held> {
+    const shot = before === undefined || own.same === undefined ? own : carriedOver(before, own, own.same)
     const missing: string[] = []
     const gather = async <Value>(ids: Iterable<string>, get: (id: string) => Promise<Value>) => {
       const found = new Map<string, Value>()
@@ -103,7 +106,7 @@ export function flatsOf(media: Media) {
     return canvas
   }
 
-  return async function drawFlat(
+  async function drawFlat(
     use: Use,
     {
       scene,
@@ -125,4 +128,22 @@ export function flatsOf(media: Media) {
     const steps = own.draw(sheet.getContext("2d")!, size, { open: open!, close: close!, most })
     return { sheet, steps, missing }
   }
+
+  async function findFlat(scene: Scene, shot: FlatShot, frame: number, at: { x: number; y: number }): Promise<Seen> {
+    const { painter: own } = await painter(nameOf(shot), async () => made(shot))
+    const [width, height] = [1, shot.size.h / shot.size.w]
+    const ids = shot.layers.map(({ id }) => id)
+    const boxes = own.cornersOf(ids, { width, height }, beatsIn(scene, frame + 0.5)).map((corners) => {
+      if (corners === null) return null
+      const { x, y, w, h } = around(corners)
+      return { x, y: y / height, width: w, height: h / height }
+    })
+    const slot = boxes.findLastIndex(
+      (box) =>
+        box !== null && at.x >= box.x && at.x <= box.x + box.width && at.y >= box.y && at.y <= box.y + box.height,
+    )
+    return { boxes, letters: [], hit: slot < 0 ? null : { slot } }
+  }
+
+  return { drawFlat, findFlat }
 }

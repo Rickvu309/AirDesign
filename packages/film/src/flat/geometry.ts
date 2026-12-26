@@ -22,7 +22,7 @@ export function shapedBy({ rotate, scale, scaleX, scaleY, pivot }: Now, { w, h }
   )
 }
 
-export const unflipped = (box: Box): Box => ({ ...box, flipH: false, flipV: false })
+const unflipped = (box: Box): Box => ({ ...box, flipH: false, flipV: false })
 export const turnOf = (box: Box): Matrix => artMatrix(identityMatrix, unflipped(box))
 export const flipOf = (box: Box): Matrix => artMatrix(identityMatrix, { ...box, x: 0, y: 0, rotation: 0 })
 

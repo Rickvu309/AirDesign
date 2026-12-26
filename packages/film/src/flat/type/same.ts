@@ -1,6 +1,6 @@
-export type Pair = readonly [number, number]
+type Pair = readonly [number, number]
 
-export function sameIn(before: readonly string[], after: readonly string[]): readonly Pair[] {
+function sameIn(before: readonly string[], after: readonly string[]): readonly Pair[] {
   const long = before.map(() => new Array<number>(after.length + 1).fill(0))
   long.push(new Array<number>(after.length + 1).fill(0))
   for (let at = before.length - 1; at >= 0; at--)

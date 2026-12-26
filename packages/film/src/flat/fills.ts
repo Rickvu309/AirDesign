@@ -158,5 +158,3 @@ export function filler({ sheet, path }: Tools, pictures: Pictures) {
 
   return { fill, body }
 }
-
-export type Filler = ReturnType<typeof filler>

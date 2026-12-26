@@ -61,7 +61,7 @@ export type CameraKey = {
   readonly rotate?: number
 }
 
-export type Play = { readonly from?: number; readonly speed?: number; readonly hold?: boolean }
+type Play = { readonly from?: number; readonly speed?: number; readonly hold?: boolean }
 
 export type Carry = {
   readonly pairs: readonly (readonly [string, string])[]
@@ -82,5 +82,6 @@ export type FlatShot = {
   readonly sounds?: readonly { readonly at: number; readonly sound: string }[]
   readonly camera: readonly CameraKey[]
   readonly same?: Carry
+  readonly before?: FlatShot
   readonly skipped?: boolean
 }

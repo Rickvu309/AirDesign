@@ -1,6 +1,7 @@
 import type { Resolved, ResolvedRun } from "@airdesign/doom"
 import { openTypeface } from "../flat/typeface.js"
 import type { Typeface } from "../flat/type-pieces.js"
+import { hexOf } from "../flat/hex.js"
 
 declare const process: {
   getBuiltinModule: (name: "node:fs") => { readFileSync: (file: URL) => Uint8Array }
@@ -38,7 +39,7 @@ export function laidText(
         text,
         weight = 600,
         size = 100,
-        color = "#111111",
+        color = hexOf([17, 17, 17]),
         ...more
       } = {
         ...usual,

@@ -6,6 +6,7 @@ import {
   pathFadeSteps,
   type Resolved,
   roundedRectPath,
+  sameValue,
 } from "@airdesign/doom"
 import { type Brush, lay, type Layer, type Region, setMatrix, sheets, type Tools } from "./brush.js"
 import { halve, hasBody, radiusOf, shadower, shadowReach, shadowsOf } from "./effects.js"
@@ -32,8 +33,8 @@ import { type Posed, posed } from "./posed.js"
 import { typePieces } from "./type/pieces.js"
 import { pieceMatrix, writer } from "./writing.js"
 
-export type Assets = { readonly typeface: Typeface; readonly pictures: Pictures; readonly icons: Icons }
-export type Moment = { readonly open: number; readonly close: number; readonly most: number }
+type Assets = { readonly typeface: Typeface; readonly pictures: Pictures; readonly icons: Icons }
+type Moment = { readonly open: number; readonly close: number; readonly most: number }
 
 type At = {
   readonly layer: Layer
@@ -401,10 +402,10 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets) {
     const { brush, region } = layer
     brush.save()
     brush.setTransform(1, 0, 0, 1, 0, 0)
-    brush.fillStyle = "#000000"
+    brush.fillStyle = "black"
     brush.fillRect(0, 0, region.w, region.h)
     layGround(layer, way, beat, ground, 1)
-    if (leaving !== undefined && beat < leaving.beats && JSON.stringify(leaving.ground) !== JSON.stringify(ground))
+    if (leaving !== undefined && beat < leaving.beats && !sameValue(leaving.ground, ground))
       layGround(layer, way, beat, leaving.ground, 1 - within(beat / leaving.beats))
     brush.restore()
   }
@@ -465,5 +466,16 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets) {
     return steps
   }
 
-  return { draw }
+  function cornersOf(ids: readonly string[], { width, height }: { width: number; height: number }, beat: number) {
+    const found = new Map<string, readonly { readonly x: number; readonly y: number }[]>()
+    const visit = (node: Resolved, parent: Matrix) => {
+      const { node: now, matrix, inside } = posed(node, mover.now(node.id, beat), parent)
+      if (ids.includes(node.id)) found.set(node.id, cornersIn(matrix, { x: 0, y: 0, w: now.box.w, h: now.box.h }))
+      for (const child of node.children) visit(child, inside)
+    }
+    for (const node of shot.layers) visit(node, sightWay(width, height, shot.depth?.[node.id] ?? 0)(beat))
+    return ids.map((id) => found.get(id) ?? null)
+  }
+
+  return { draw, cornersOf }
 }

@@ -16,7 +16,7 @@ export type TypePiece = {
   readonly clip?: Area
 }
 
-export type ShapedGlyph = PlacedGlyph & { readonly cluster: number; readonly advance: number }
+type ShapedGlyph = PlacedGlyph & { readonly cluster: number; readonly advance: number }
 
 export type Shaped = { readonly glyphs: readonly ShapedGlyph[]; readonly wide: number }
 

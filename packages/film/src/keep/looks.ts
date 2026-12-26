@@ -17,8 +17,8 @@ export function looksIn({ material, shown, face }: Scene): Looks {
 
   async function shotLook(shot: FilmShot): Promise<string> {
     if (isFlat(shot)) {
-      const { id: _, skipped: __, sounds: ___, same: ____, ...drawn } = shot
-      return keyOf(drawn)
+      const { id: _, skipped: __, sounds: ___, same, ...drawn } = shot
+      return keyOf(drawn.before === undefined ? drawn : { ...drawn, same })
     }
     const { id: _, skipped: __, ...drawing } = shot
     const casts = await Promise.all(drawing.actors.map(async ({ cast }) => materialLook(cast)))

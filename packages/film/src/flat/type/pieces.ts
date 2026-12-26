@@ -11,9 +11,10 @@ import { type Held, isResting, together } from "./together.js"
 import { type Rolled, turned } from "./turned.js"
 import { typedUpTo } from "./typed.js"
 import { areaOf, type Unit, unitsOf } from "./units.js"
+import { hexOf } from "../hex.js"
 
 const strip = { over: 1.12, under: 0.3, aside: 0.5 }
-const markerInk: Hex = "#ffe45c"
+const markerInk: Hex = hexOf([255, 228, 92])
 const none: Area = { x: 0, y: 0, w: 0, h: 0 }
 
 type Shown = Rolled & {

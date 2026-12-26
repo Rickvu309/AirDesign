@@ -11,13 +11,16 @@ import {
 import { type Brush, type Layer, setMatrix, type Sheets, type Tools } from "./brush.js"
 import { tint } from "./fills.js"
 import { by, type Matrix, zoomOf } from "./geometry.js"
+import { hexOf } from "./hex.js"
 
-export type Shadow = Extract<ResolvedEffect, { color: string }>
+type Shadow = Extract<ResolvedEffect, { color: string }>
 
 const away = 20_000
 
-export const boxy = ({ geometry }: Resolved) =>
-  geometry === null || geometry.kind === "rect" || geometry.kind === "ellipse"
+const boxy = ({ geometry }: Resolved) => geometry === null || geometry.kind === "rect" || geometry.kind === "ellipse"
+
+const ruleOf = ({ geometry }: Resolved) =>
+  geometry?.kind === "path" && geometry.fillRule === "evenodd" ? "evenodd" : "nonzero"
 
 export const hasBody = ({ fills, geometry }: Resolved) =>
   fills.length > 0 && geometry?.kind !== "line" && !ownsArt(geometry)
@@ -31,7 +34,7 @@ export const radiusOf = ({ effects }: Resolved, kind: "layerBlur" | "backgroundB
 export function lifted(height: number): Shadow[] {
   if (height <= 0) return []
   const strength = 1 - Math.exp(-height / 14)
-  const color: Hex = "#000000"
+  const color: Hex = hexOf([0, 0, 0])
   const cast = (y: number, blur: number, opacity: number): Shadow => ({
     kind: "dropShadow",
     color,
@@ -88,8 +91,8 @@ export function shadower({ path }: Tools, { take, give }: Sheets) {
       }
       castFrom(brush, boxy(node) ? shadow : { ...shadow, opacity: shadow.opacity * cover }, matrix)
       setMatrix(brush, multiplyMatrix(by(-away, 0), multiplyMatrix(matrix, at)), region)
-      brush.fillStyle = "#000000"
-      brush.fill(path(d))
+      brush.fillStyle = "black"
+      brush.fill(path(d), ruleOf(node))
       brush.restore()
     }
   }
@@ -100,10 +103,10 @@ export function shadower({ path }: Tools, { take, give }: Sheets) {
       const hole = outgrown(node, outline, -shadow.spread)
       const reach = Math.max(Math.abs(shadow.x), Math.abs(shadow.y)) + shadow.blur * 2 + 4
       brush.save()
-      brush.clip(path(outgrown(node, outline, 0).d))
+      brush.clip(path(outgrown(node, outline, 0).d), ruleOf(node))
       castFrom(brush, shadow, matrix)
       setMatrix(brush, multiplyMatrix(by(-away, 0), multiplyMatrix(matrix, hole.at)), region)
-      brush.fillStyle = "#000000"
+      brush.fillStyle = "black"
       brush.fill(path(`${rect(-reach, -reach, w + 2 * reach, h + 2 * reach)}${hole.d}`), "evenodd")
       brush.restore()
     }
@@ -158,7 +161,7 @@ function average({ brush, region: { w, h } }: Layer, { sheet }: Layer, at: numbe
   brush.globalAlpha = share
   if (at > 0) {
     brush.globalCompositeOperation = "destination-out"
-    brush.fillStyle = "#000000"
+    brush.fillStyle = "black"
     brush.fillRect(0, 0, w, h)
   }
   brush.globalCompositeOperation = "lighter"

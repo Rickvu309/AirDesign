@@ -1,4 +1,5 @@
 import type { Hex, Resolved } from "@airdesign/doom"
+import { hexOf } from "./hex.js"
 import { feelAt } from "./feel.js"
 import type { CameraKey, Ease, FlatShot, Key, Order, Part, Pose, Side, Track } from "./shot.js"
 
@@ -23,8 +24,7 @@ const channels = (color: Hex) => [1, 3, 5].map((at) => Number.parseInt(color.sli
 function mixed({ from, to, time }: Between<Hex>): Hex {
   const kept = Math.min(1, Math.max(0, time))
   const ends = channels(to)
-  const parts = channels(from).map((each, at) => Math.round(each + (ends[at]! - each) * kept))
-  return `#${parts.map((each) => each.toString(16).padStart(2, "0")).join("")}`
+  return hexOf(channels(from).map((each, at) => each + (ends[at]! - each) * kept))
 }
 
 const colours = ["fill", "ink", "stroke", "markFill"] as const

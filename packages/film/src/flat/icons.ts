@@ -2,7 +2,7 @@ import type { Resolved } from "@airdesign/doom"
 import type { Brush, Tools } from "./brush.js"
 import type { Picture } from "./fills.js"
 
-export type Shape = readonly [string, Readonly<Record<string, unknown>>, (readonly Shape[])?]
+type Shape = readonly [string, Readonly<Record<string, unknown>>, (readonly Shape[])?]
 export type Icon = { readonly shapes: readonly Shape[] } | { readonly picture: Picture }
 export type Icons = (name: string, tint: string | undefined) => Icon | undefined
 

@@ -1,4 +1,3 @@
-import { carriedOver } from "./flat/carried.js"
 import type { FlatShot } from "./flat/shot.js"
 
 type Form = "solid" | "cuts" | "photo" | "print" | "world"
@@ -170,7 +169,9 @@ export function asPlayed(film: Film<FilmShot>, shot: FilmShot): FilmShot {
   if (!isFlat(shot) || shot.same === undefined) return shot
   const all = played(film)
   const before = all[all.findIndex(({ id }) => id === shot.id) - 1]
-  return before !== undefined && isFlat(before) ? carriedOver(before, shot, shot.same) : shot
+  if (before === undefined || !isFlat(before)) return shot
+  const { same: _, sounds: __, ...left } = before
+  return { ...shot, before: left }
 }
 
 export function cutsOf(film: Film<FilmShot>): Cut[] {

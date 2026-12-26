@@ -1,5 +1,6 @@
 import { faceMark, iconMark, type FromDrawer, type ToDrawer } from "../work/messages.js"
 import type { Media } from "../photo/sources.js"
+import { plainPicture } from "./plain-picture.js"
 
 const mostRestarts = 3
 
@@ -22,7 +23,7 @@ export function drawerOf(
     try {
       if (id.startsWith(faceMark)) blob = await face(id.slice(faceMark.length))
       else if (id.startsWith(iconMark)) blob = await icon(id.slice(iconMark.length))
-      else blob = await media(id)
+      else blob = await plainPicture(await media(id))
     } finally {
       to.postMessage({ kind: "media", id, blob } satisfies ToDrawer)
     }

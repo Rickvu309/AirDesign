@@ -7,6 +7,7 @@ import { formOf, valueOf, written } from "./count.js"
 import { cutsOf, wordStarts } from "./letters.js"
 import { typePieces } from "./pieces.js"
 import { pairedWords } from "./same.js"
+import { hexOf } from "../hex.js"
 
 let face: Typeface
 beforeAll(async () => {
@@ -29,7 +30,7 @@ const designOf = (layer: Layer) =>
     ),
   )
 
-const twoLines = () => laidText(face, [["Your files, one"], ["search ", { text: "away", color: "#1a5cff" }]])
+const twoLines = () => laidText(face, [["Your files, one"], ["search ", { text: "away", color: hexOf([26, 92, 255]) }]])
 const rise: Track = {
   by: "word",
   each: 0.2,
@@ -108,7 +109,7 @@ describe("typing", () => {
     expect(counts).toEqual(counts.toSorted((one, other) => one - other))
     expect(counts.at(-1)).toBe(designOf(layer).length)
     const half = drawn(layer, [typing], 2)
-    expect(half.at(-1)).toMatchObject({ glyphs: [], color: "#111111" })
+    expect(half.at(-1)).toMatchObject({ glyphs: [], color: hexOf([17, 17, 17]) })
     expect(half.at(-1)!.bars![0]!.x).toBeGreaterThan(glyphsOf(half).at(-1)!.x)
     expect(drawn(layer, [typing], 4).every(({ bars }) => bars === undefined)).toBe(true)
   })
@@ -144,7 +145,7 @@ describe("counting", () => {
 describe("other words in the same place", () => {
   const swap = (at: number) =>
     drawn(
-      laidText(face, [["Plan your ", { text: "launch", color: "#1a5cff" }, " faster"]]),
+      laidText(face, [["Plan your ", { text: "launch", color: hexOf([26, 92, 255]) }, " faster"]]),
       [
         {
           keys: [
@@ -161,8 +162,8 @@ describe("other words in the same place", () => {
     expect(glyphsOf(end)).toEqual(glyphsOf(drawn(laidText(face, [["Plan your ", "launch", " faster"]]), [], 0)))
     const rolling = middle.filter(({ clip }) => clip !== undefined)
     expect(rolling.length).toBeGreaterThan(0)
-    expect(rolling.every(({ color }) => color === "#1a5cff")).toBe(true)
-    expect(start[1]!.color).toBe("#1a5cff")
+    expect(rolling.every(({ color }) => color === hexOf([26, 92, 255]))).toBe(true)
+    expect(start[1]!.color).toBe(hexOf([26, 92, 255]))
     const last = (pieces: readonly TypePiece[]) => Math.max(...glyphsOf(pieces).map(({ x }) => x))
     expect(last(middle)).toBeGreaterThan(last(start))
     expect(last(middle)).toBeLessThan(last(end))
@@ -182,8 +183,8 @@ describe("marks and weight", () => {
   it("draws a marker behind a part, line after line", () => {
     const layer = laidText(face, [["Ship it before"], ["lunch, not later"]])
     const bars = (mark: number) =>
-      drawn(layer, [{ part: { start: 8, end: 20 }, keys: [{ at: 0, mark, markFill: "#ffee00" }] }], 0)[0]!
-    expect(bars(0.3)).toMatchObject({ color: "#ffee00", glyphs: [], bars: [{}] })
+      drawn(layer, [{ part: { start: 8, end: 20 }, keys: [{ at: 0, mark, markFill: hexOf([255, 238, 0]) }] }], 0)[0]!
+    expect(bars(0.3)).toMatchObject({ color: hexOf([255, 238, 0]), glyphs: [], bars: [{}] })
     expect(bars(1).bars).toHaveLength(2)
     const full = bars(1).bars!
     expect(bars(0.3).bars![0]!.w).toBeCloseTo(0.3 * (full[0]!.w + full[1]!.w))

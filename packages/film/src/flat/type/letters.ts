@@ -58,7 +58,7 @@ export function wordStarts(text: string): readonly number[] {
   return starts
 }
 
-export const inkLeft = ({ align, x, w, ink }: Pick<ResolvedLine, "align" | "x" | "w" | "ink">) =>
+const inkLeft = ({ align, x, w, ink }: Pick<ResolvedLine, "align" | "x" | "w" | "ink">) =>
   align === "center" ? x + (w - ink) / 2 : align === "right" ? x + w - ink : x
 
 type Glyphs = NonNullable<ResolvedRun["glyphs"]>
