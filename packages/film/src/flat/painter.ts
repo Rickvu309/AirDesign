@@ -423,21 +423,21 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
     const inside = (parent: Matrix, beat: number) =>
       holders.reduce((outer, each) => posed(each, mover.now(each.id, beat), outer).inside, parent)
     const { way } = at
-    const { brush } = at.layer
-    brush.save()
-    brush.globalAlpha *= holders.reduce(
-      (all, each) => all * within(each.opacity * mover.now(each.id, at.beat).opacity),
-      1,
-    )
-    paintNode(
-      {
-        ...at,
-        matrix: inside(at.matrix, at.beat),
-        ...(way === undefined ? {} : { way: (beat: number) => inside(way(beat), beat) }),
-      },
-      path.at(-1)!,
-    )
-    brush.restore()
+    const through = holders.reduce((all, each) => all * within(each.opacity * mover.now(each.id, at.beat).opacity), 1)
+    if (through <= unseen) return
+    const free: At = {
+      ...at,
+      matrix: inside(at.matrix, at.beat),
+      ...(way === undefined ? {} : { way: (beat: number) => inside(way(beat), beat) }),
+    }
+    if (through >= 1) {
+      paintNode(free, path.at(-1)!)
+      return
+    }
+    const group = pool.take(at.layer.region)
+    paintNode(inGroup(free, group), path.at(-1)!)
+    lay(at.layer, group, through * at.layer.brush.globalAlpha)
+    pool.give(group)
   }
 
   type Room = { readonly width: number; readonly height: number }

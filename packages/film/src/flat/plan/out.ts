@@ -1,11 +1,19 @@
 import type { Resolved } from "@airdesign/doom"
 import { resting } from "../motion.js"
 import { posed } from "../posed.js"
+import type { Out as ShotOut } from "../shot.js"
 import { appears } from "./camera.js"
 import { pathsIn, placeOf, type Where } from "./stand.js"
 import type { Moves, Span, Spans } from "./when.js"
 
 type Out = { readonly layer: string; readonly from: number; readonly to: number }
+
+export function framesAt(out: readonly ShotOut[], path: readonly Resolved[], beat: number) {
+  const isOut = ({ id }: Resolved) =>
+    out.some(({ layer, from, to = Infinity }) => layer === id && beat >= from && beat < to)
+  const free = path.findLastIndex(isOut)
+  return { isOut: free >= 0, frames: path.slice(Math.max(0, free), -1).filter(({ clip }) => clip) }
+}
 
 const nearly = 1
 const places = ["x", "y", "w", "h", "scale", "on", "as"] as const

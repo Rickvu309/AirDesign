@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { asPlayed } from "../../film.js"
 import { type Directed, type Plan, planOf } from "../plan/plan.js"
+import { pathsIn } from "../plan/stand.js"
 import { type Played, playedOf } from "../played.js"
 import type { FlatShot } from "../shot.js"
 
@@ -26,7 +27,8 @@ export function directedOf(
   const timing = doom.propOf(fold.nodes.get(slide), "timing")
   if (timing === undefined) return undefined
   const { theme, size } = doom.deckOf(fold)
-  const within = doom.descendantsOf(fold, slide)
+  const drawn = pathsIn(layers)
+  const within = doom.descendantsOf(fold, slide).filter(({ id }) => drawn.has(id))
   const said = <Key extends "motion" | "name">(key: Key) =>
     Object.fromEntries(
       within.flatMap((node) => {
