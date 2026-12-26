@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 
+import { readsIn, spanOf } from "./acts/when.js"
 import { type Fields, wrongIn } from "./film-photos.js"
 import type { OperationContext } from "./operation.js"
 
@@ -22,24 +23,18 @@ export function layerBeside(at: OperationContext, field: string, value: unknown,
   return id
 }
 
-const waits = ["with", "after", "before"] as const
-
 function outermost(at: OperationContext, field: string, list: readonly unknown[]): unknown {
-  const handles = list.map(
-    (each) => handleOf(each) ?? wrongIn(at)(field, "Give a layer, or moves that animate answered."),
-  )
-  const found = handles.map(({ layer, move }) =>
-    motionOf(at.view, at.node(layer, field).id).moves.find(({ id }) => id === move),
-  )
-  const isAmong = (mark: Marked | undefined) =>
-    handles.some(({ layer, move }) => mark?.layer === layer && mark?.move === move)
-  const far = found.map((move) => {
-    if (move === undefined) return 0
-    const tied = waits.some((name) => isAmong(move[name]))
-    const led = found.some((other) => waits.some((name) => other?.[name]?.move === move.id && isAmong(other[name])))
-    return tied ? (move.plus ?? 0) : led ? 0 : (move.at ?? 0) + (move.plus ?? 0)
+  const reads = readsIn(at.view)
+  const ends = /after$/.test(field)
+  const far = list.map((each) => {
+    const handle = handleOf(each) ?? wrongIn(at)(field, "Give a layer, or moves that animate answered.")
+    const { id } = at.node(handle.layer, field)
+    const move = motionOf(at.view, id).moves.find((own) => own.id === handle.move)
+    if (move === undefined) return ends ? Infinity : -Infinity
+    const { start, end } = spanOf(reads, id, move)
+    return ends ? end : start
   })
-  return handles[far.indexOf(/after$/.test(field) ? Math.max(...far) : Math.min(...far))]
+  return list[far.indexOf(ends ? Math.max(...far) : Math.min(...far))]
 }
 
 export function markOf(at: OperationContext, field: string, given: unknown, { layer, move }: Marked): Marked {

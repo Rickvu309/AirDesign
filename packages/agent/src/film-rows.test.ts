@@ -57,7 +57,7 @@ it("sends layers out the way they came, and says so when one never came", async 
     ...{ by: "word", every: 0.2, to: { y: 60, mask: true } },
   })
   expect(moves(spot)![1]).toEqual({ id: 2, after, plus: 0.5, for: 0, feel: "cut", to: { opacity: 0 } })
-  expect((await run(`animate({ target: "${c}", leave: 6 })`)).note).toContain("has no entrance to go back through")
+  expect((await run(`animate({ target: "${c}", leave: 6 })`)).note).toContain("does not come in before it is to leave")
   expect((await run(`animate({ target: "${a}", leave: 6, to: { x: 1 } })`)).note).toContain("takes no to")
 })
 
@@ -69,4 +69,76 @@ it("refuses a gap or an order it does not know, and takes a weight by its name",
   expect((await asked(`every: 0.1, order: "random"`)).note).toContain("first, last, middle, edges, mixed")
   await landed(`animate({ target: "${title}", to: { weight: "Semi Bold" } })`)
   expect(moves(title)![0]!.to).toEqual({ weight: 600 })
+})
+
+it("waits for the move of a list that really ends last or starts first, however long each is and whatever it waits for", async () => {
+  const { result, moves } = await opened(`
+    const long = animate({ target: a, at: 1, for: 4, to: { x: 5 } })
+    const short = animate({ target: b, at: 2, for: 0.5, to: { x: 5 } })
+    const chained = animate({ target: c, after: long, for: 1, to: { x: 5 } })
+    const ends = animate({ target: title, after: [short, long], to: { x: 5 } })
+    const all = animate({ target: title, after: [long, chained, short], to: { y: 5 } })
+    const first = animate({ target: spot, with: [chained, short], to: { x: 5 } })
+    ;({ a, b, c, title, spot })`)
+  const [{ after: ends }, { after: all }] = moves(result.title) as [doom.Move, doom.Move]
+  expect(ends).toEqual({ layer: result.a, move: 1 })
+  expect(all).toEqual({ layer: result.c, move: 1 })
+  expect(moves(result.spot)![0]!.with).toEqual({ layer: result.b, move: 1 })
+})
+
+it("leaves by the entrance itself: not by a push, a count or an older one, and with its curve turned round", async () => {
+  const { result, moves, run } = await opened(`
+    act({ do: "add", target: a, at: 1 })
+    animate({ target: title, at: 1, from: { count: 0 } })
+    animate({ target: title, at: 1, from: { y: 60 } })
+    animate({ target: title, at: 1, bend: 0.4, from: { opacity: 0 } })
+    animate({ target: title, leave: 4 })
+    animate({ target: spot, at: 0, from: { x: -900 } })
+    animate({ target: spot, leave: 2 })
+    animate({ target: spot, at: 4, from: { x: 2000 } })
+    animate({ target: spot, leave: 6 })
+    act({ do: "type", target: title, at: 5 })
+    animate({ target: title, leave: 7 })
+    ;({ a, b, title, spot })`)
+  const { a, b, title, spot } = result
+  const left = (id: string) => moves(id)!.filter(({ to }) => to !== undefined && to.typed === undefined)
+  expect(left(title).map(({ to, bend }) => [to, bend])).toEqual([
+    [{ y: 60, opacity: 0 }, -0.4],
+    [{ opacity: 0 }, undefined],
+  ])
+  expect(left(spot).map(({ to }) => to)).toEqual([{ x: -900 }, { x: 2000 }])
+  expect((await run(`animate({ targets: ["${a}", "${b}"], leave: 5 })`)).note).toContain(b)
+  expect((await run(`animate({ target: "${a}", leave: true })`)).note).toContain("true beside after, before or with")
+})
+
+it("has every row gone by the beat it is given, and keeps to one shot", async () => {
+  const { result, moves, run } = await opened(`
+    animate({ target: title, at: 1, for: 2, by: "letter", every: 0.1, from: { opacity: 0 } })
+    animate({ target: a, at: 1, for: 0.5, from: { opacity: 0 } })
+    const next = animate({ target: spot, at: 7, to: { x: 60 } })
+    animate({ targets: [title, a], leave: true, before: next, every: 0.1 })
+    const shot2 = insert({ kind: "shot", name: "Next", beats: 6, ground: "accent1" })
+    const far = insert({ parent: shot2, kind: "frame", box: { x: 0, y: 0, w: 10, h: 10 } })
+    ;({ a, title, far })`)
+  const { a, title, far } = result
+  expect(moves(title)![1]!.before).toBeDefined()
+  expect(moves(a)![1]).toMatchObject({ with: { layer: title, move: 2 }, plus: 0.1 })
+  const both = await run(`animate({ targets: ["${a}", "${far}"], every: 0.1, to: { x: 1 } })`)
+  expect(both.note).toContain("Send one animate for each shot")
+})
+
+it("keeps the other rows where they are when one gets a new start, is taken out or is shifted", async () => {
+  const { result, moves, landed, run } = await opened(`
+    const come = animate({ targets: [a, b, c], at: 3, every: 0.5, from: { opacity: 0 } })
+    ;({ shot, a, b, c, come })`)
+  const { shot, a, b, c, come } = result
+  await landed(`shift({ shot: "${shot}", from: 3.5, by: 2 })`)
+  expect([a, b, c].map((id) => moves(id)![0]!.plus)).toEqual([undefined, 2.5, 3])
+  await landed(`animate({ target: ${JSON.stringify(come[2])}, at: 5 })`)
+  expect(moves(c)).toEqual([{ id: 1, at: 5, from: { opacity: 0 } }])
+  expect((await run(`animate({ target: ${JSON.stringify(come[1])}, every: 1 })`)).note).toContain(
+    "own plus is its delay",
+  )
+  await landed(`remove({ target: ${JSON.stringify(come[0])} })`)
+  expect(moves(b)).toEqual([{ id: 1, at: 3, plus: 2.5, from: { opacity: 0 } }])
 })

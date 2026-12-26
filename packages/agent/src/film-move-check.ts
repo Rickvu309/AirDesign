@@ -43,7 +43,7 @@ const forms: Readonly<Record<string, string>> = {
   reveal: share,
   typed: share,
   mark: share,
-  weight: "Give a number from 100 to 900.",
+  weight: 'Give a number from 100 to 900, or a name such as "Bold".',
   fill: color,
   ink: color,
   stroke: color,

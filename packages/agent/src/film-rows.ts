@@ -1,15 +1,19 @@
 import * as doom from "@airdesign/doom"
 
-import { layerBeside, motionOf } from "./film-marks.js"
-import { movedFrom, namesPlace, nextMoveId, starts } from "./film-moves.js"
+import { readsIn, spanOf } from "./acts/when.js"
+import { layerBeside, markOf, motionOf } from "./film-marks.js"
+import { movedFrom, namesPlace, nextMoveId, startOf, starts } from "./film-moves.js"
 import { type Fields, only, wrongIn } from "./film-photos.js"
-import { spotsOf } from "./film-spots.js"
+import { spotsOf, turned } from "./film-spots.js"
 import type { OperationContext } from "./operation.js"
 
+type Pose = NonNullable<doom.Move["from"]>
 type Made = readonly [doom.NodeId, doom.Move]
 
 const leaving = { share: 0.7, least: 0.3 } as const
 const golden = 0.618_034
+const gone = 0.05
+const marks = ["after", "with", "before"] as const
 const tidy = (value: number) => Math.round(value * 1_000) / 1_000
 
 const ranks: Readonly<Record<string, (at: number, count: number) => number>> = {
@@ -45,29 +49,72 @@ async function delaysOf(
   return each.map((one) => (one - first) * every)
 }
 
-function wayOut(at: OperationContext, layer: doom.NodeId, { leave, ...asked }: Fields): Fields {
+type Whole = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+const apart = (one: Whole, other: Whole) =>
+  one.x >= other.x + other.w || other.x >= one.x + one.w || one.y >= other.y + other.h || other.y >= one.y + one.h
+
+async function liesOutside(at: OperationContext, layer: doom.NodeId, { x = 0, y = 0 }: Pose) {
+  const frames: doom.NodeId[] = []
+  for (let up = doom.parentOf(at.view.nodes.get(layer)); up != null; up = doom.parentOf(at.view.nodes.get(up.id)))
+    if (doom.propOf(at.view.nodes.get(up.id), "clip") === true) frames.push(up.id)
+  const [spot, ...windows] = await spotsOf(at, [layer, ...frames])
+  const way = turned({ x, y }, spot!.turn)
+  const there = { ...spot!, x: spot!.x + way.x, y: spot!.y + way.y }
+  return [{ x: 0, y: 0, ...doom.deckOf(at.view).size }, ...windows].some((window) => apart(there, window))
+}
+
+const hides = ({ opacity = 1, scale = 1, scaleX = 1, scaleY = 1, reveal = 1, typed = 1, mask, as }: Pose) =>
+  mask === true || as !== undefined || Math.min(opacity, scale, scaleX, scaleY, reveal, typed) <= gone
+
+async function wayOut(at: OperationContext, layer: doom.NodeId, { leave, ...asked }: Fields): Promise<Fields> {
   only(at, asked, [...starts, "plus", "for", "feel", "every", "order", "near"], "A layer that leaves")
-  if (leave !== true && typeof leave !== "number")
-    wrongIn(at)("leave", "Give the beat, or true beside after, before or with.")
+  const start = startOf(at, "leave", leave, asked)
+  const reads = readsIn(at.view)
   const here = doom.slideOf(at.view, layer)
-  const comes = motionOf(at.view, layer).moves.find(
-    ({ from }) => from !== undefined && (from.as === undefined || doom.slideOf(at.view, from.as) === here),
-  )
-  const { count: _count, text: _text, stay: _stay, word: _word, ...pose } = comes?.from ?? {}
-  if (comes === undefined || Object.keys(pose).length === 0)
-    return wrongIn(at)("leave", `${layer} has no entrance to go back through. Say where it goes with to.`)
-  const long = comes.for ?? 1
-  const { by, part, side, pivot, pin, bend, out, every, order, near } = comes
-  const kept = Object.entries({ by, part, side, pivot, pin, bend, out, every, order, near })
+  const { at: beat = 0, plus = 0 } = start as doom.Move
+  const waits = marks.find((name) => asked[name] !== undefined)
+  const mark = waits && markOf(at, waits, asked[waits], { layer })
+  const probe = { id: 0, for: 0, plus, ...(waits === undefined ? { at: beat } : { [waits]: mark }) } as doom.Move
+  const leaves = spanOf(reads, layer, probe).start
+  const comes = motionOf(at.view, layer).moves.flatMap((move) => {
+    const span = spanOf(reads, layer, move)
+    const { from } = move
+    const isHere = from !== undefined && (from.as === undefined || doom.slideOf(at.view, from.as) === here)
+    return isHere && span.start < leaves ? [{ move, from, ...span }] : []
+  })
+  const entrances = []
+  for (const each of comes) if (hides(each.from) || (await liesOutside(at, layer, each.from))) entrances.push(each)
+  const last = entrances.toSorted((one, other) => one.start - other.start).at(-1)
+  if (last === undefined)
+    return wrongIn(at)(
+      "leave",
+      `${layer} does not come in before it is to leave, so there is no way back out. Say where it goes with to.`,
+    )
+  const beside = comes.filter(({ move, start: one, end }) => !move.part && one <= last.end && end >= last.start)
+  const {
+    count: _count,
+    text: _text,
+    stay: _stay,
+    typed,
+    ...pose
+  }: Pose = Object.assign({}, ...beside.map(({ from }) => from), last.from)
+  const { by, part, side, pivot, pin, bend, out, every, order, near } = last.move
+  const kept = { by, part, side, pivot, pin, out, every, order, near, bend: bend && -bend }
+  const long = last.move.for ?? 1
   return {
-    ...Object.fromEntries(kept.filter(([, value]) => value !== undefined)),
+    ...Object.fromEntries(Object.entries(kept).filter(([, value]) => value !== undefined)),
     ...(long === 0
-      ? { for: 0, feel: "cut" }
+      ? { for: 0, ...(asked.for === undefined ? { feel: "cut" } : { feel: "guided" }) }
       : { for: tidy(Math.max(Math.min(long, leaving.least), long * leaving.share)), feel: "guided" }),
     ...asked,
-    ...(typeof leave === "number" ? { at: leave } : {}),
-    to: pose,
+    ...start,
+    to: typed === undefined ? pose : { ...pose, opacity: 0 },
   }
+}
+
+const lengthIn = (at: OperationContext, [layer, { id, for: long, steps, back, repeat, by, every, part }]: Made) => {
+  const alone = { id, for: long, steps, back, repeat, by, every, part } as doom.Move
+  return spanOf(readsIn(at.view), layer, alone).end
 }
 
 export async function madeMoves(
@@ -76,17 +123,21 @@ export async function madeMoves(
   asked: Fields,
 ): Promise<readonly Made[]> {
   const spots = namesPlace(asked) ? await spotsOf(at, layers) : []
-  const isRow = layers.length > 1 && asked.every !== undefined && asked.by === undefined
-  const { every: _every, order: _order, near: _near, ...alike } = asked
-  const said = isRow ? alike : asked
-  const made = layers.map((layer, index): Made => {
+  const { every, order: _order, near: _near, ...alike } = asked
+  const isRow = layers.length > 1 && every !== undefined && asked.by === undefined
+  const said = isRow || (asked.show ?? asked.hide) !== undefined ? alike : asked
+  if (isRow && new Set(layers.map((layer) => doom.slideOf(at.view, layer))).size > 1)
+    wrongIn(at)("targets", "every goes through the layers of one shot. Send one animate for each shot.")
+  const made: Made[] = []
+  for (const [index, layer] of layers.entries()) {
     const id = nextMoveId(at, layer)
-    const own = said.leave === undefined ? said : wayOut(at, layer, said)
-    return [layer, { ...movedFrom(at, own, { layer, move: id, spot: spots[index] }), id } as doom.Move]
-  })
+    const own = said.leave === undefined ? said : await wayOut(at, layer, said)
+    made.push([layer, { ...movedFrom(at, own, { layer, move: id, spot: spots[index] }), id } as doom.Move])
+  }
   if (!isRow) return made
   const delays = await delaysOf(at, layers, asked)
-  const lead = delays.indexOf(asked.before === undefined ? Math.min(...delays) : Math.max(...delays))
+  const ends = delays.map((delay, index) => delay + lengthIn(at, made[index]!))
+  const lead = asked.before === undefined ? delays.indexOf(0) : ends.indexOf(Math.max(...ends))
   const [layer, { id: move }] = made[lead]!
   return made.map(([row, { at: _at, with: _with, after: _after, before: _before, plus: _plus, ...own }], index) =>
     index === lead

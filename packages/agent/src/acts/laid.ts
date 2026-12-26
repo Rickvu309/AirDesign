@@ -3,7 +3,7 @@ import * as doom from "@airdesign/doom"
 import { motionOf } from "../film-marks.js"
 import type { OperationContext } from "../operation.js"
 import { type Laid, middle, type Place, type Point } from "./act.js"
-import { type Ordered, orderedAt, spanOf } from "./when.js"
+import { type Ordered, orderedAt, readsIn, spanOf } from "./when.js"
 
 type Pose = NonNullable<doom.Move["to"]>
 type Stands = {
@@ -26,9 +26,6 @@ const whole = { x: 0, y: 0, scale: 1, rotate: 0, opacity: 1, scroll: 0, lift: 0 
 const centre = [0.5, 0.5] as const
 const half = 0.5
 const quarter = 0.25
-
-const partsIn = (words: string, by: doom.Move["by"]) =>
-  by === "letter" ? words.replace(/\s/gu, "").length : words.split(by === "line" ? /\n/u : /\s+/u).length
 
 const by = (x: number, y: number): doom.Matrix => [1, 0, 0, 1, x, y]
 const inOrder = (...matrices: readonly doom.Matrix[]) => matrices.reduce(doom.multiplyMatrix, doom.identityMatrix)
@@ -79,12 +76,7 @@ export async function shotOf(at: OperationContext, shot: doom.NodeId): Promise<S
     const above = parentOf(layer)
     return above === undefined ? [layer] : [...pathOf(above), layer]
   }
-  const reads = {
-    motionOf: moves,
-    known: new Map(),
-    parts: (layer: doom.NodeId, move: doom.Move) =>
-      move.by === "child" ? kids(layer).length : partsIn(move.part?.words ?? text(layer), move.by),
-  }
+  const reads = readsIn(view)
   const ordered = (layer: doom.NodeId, beat: number) => orderedAt(reads, layer, beat)
   const box = (layer: doom.NodeId): doom.Box => {
     const own = doom.propOf(view.nodes.get(layer), "box")

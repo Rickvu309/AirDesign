@@ -15,12 +15,13 @@ export const animate = defineOperation({
   example: "animate({ target: get({ target: slide }).children[0], at: 1, from: { y: 40, opacity: 0 } })",
   run: async (at, fields) => {
     const { targets, depth, plays, ...asked } = targeted(fields)
-    const all = targets as readonly unknown[]
+    const listed = targets as readonly unknown[]
+    const all = asked.leave === undefined ? listed : listed.map((each) => handleOf(each)?.layer ?? each)
     if (all.length === 0) return wrongIn(at)("target", "Name the layer to move.")
     const beside = { ...(depth === undefined ? {} : { depth }), ...(plays === undefined ? {} : { plays }) }
     const handle = handleOf(all[0])
     if (handle !== undefined) {
-      if (all.length > 1) wrongIn(at)("targets", "Change one move at a time.")
+      if (all.length > 1) wrongIn(at)("targets", "Change one move at a time. To move them all anew, give the layers.")
       await changeMove(at, handle, asked, beside)
       return handle
     }

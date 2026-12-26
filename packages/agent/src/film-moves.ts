@@ -129,7 +129,7 @@ function sayable(at: OperationContext, field: string, layer: doom.NodeId, words:
 }
 
 const weights: Readonly<Record<string, number>> = {
-  ...{ thin: 100, extralight: 200, light: 300, regular: 400, medium: 500 },
+  ...{ thin: 100, extralight: 200, light: 300, regular: 400, normal: 400, medium: 500 },
   ...{ semibold: 600, bold: 700, extrabold: 800, black: 900 },
 }
 
@@ -144,8 +144,10 @@ function poseOf(at: OperationContext, field: string, value: unknown, to: Moved, 
   for (const name of ["on", "as"] as const)
     if (value[name] !== undefined)
       pose[name] = layerBeside(at, `${field}.${name}`, value[name], to.layer, name === "as" && field === "from")
-  if (typeof value.weight === "string")
-    pose.weight = weights[value.weight.toLowerCase().replace(/[ -]/g, "")] ?? value.weight
+  if (typeof value.weight === "string") {
+    const named = value.weight.toLowerCase().replace(/[ -]/g, "")
+    pose.weight = weights[named] ?? (Number(named) || value.weight)
+  }
   if (typeof value.text === "string") pose.text = plainWords(value.text)
   if (typeof value.count === "string") pose.count = numberIn(at, `${field}.count`, value.count, to.layer)
   if (value.on === undefined && (value.word ?? value.stay) !== undefined)
@@ -161,6 +163,13 @@ function poseOf(at: OperationContext, field: string, value: unknown, to: Moved, 
   return pose
 }
 
+export function startOf(at: OperationContext, field: string, when: unknown, asked: Fields): Fields {
+  const tied = starts.some((name) => asked[name] !== undefined)
+  if (typeof when !== "number" && (when !== true || !tied))
+    wrongIn(at)(field, `Give the beat, or true beside after, before or with: { ${field}: true, after: pressed }.`)
+  return typeof when === "number" ? { at: when } : asked.at === undefined ? {} : { at: asked.at }
+}
+
 function seen(at: OperationContext, { show, hide, ...asked }: Fields): Fields {
   const name = show === undefined ? "hide" : "show"
   const when = show ?? hide
@@ -168,10 +177,13 @@ function seen(at: OperationContext, { show, hide, ...asked }: Fields): Fields {
   const extra = Object.keys(asked).find((field) => !["plus", ...starts].includes(field))
   if ((show !== undefined && hide !== undefined) || extra !== undefined)
     wrongIn(at)(name, `Send ${name} alone, with the beat or with after, before, with and plus.`)
-  if (when !== true && typeof when !== "number")
-    wrongIn(at)(name, "Give the beat, or true beside after, before or with.")
-  const start = typeof when === "number" ? { at: when } : {}
-  return { ...asked, ...start, for: 0, feel: "cut", [name === "show" ? "from" : "to"]: { opacity: 0 } }
+  return {
+    ...asked,
+    ...startOf(at, name, when, asked),
+    for: 0,
+    feel: "cut",
+    [name === "show" ? "from" : "to"]: { opacity: 0 },
+  }
 }
 
 export function movedFrom(at: OperationContext, told: Fields, to: Moved): Fields {
@@ -230,9 +242,12 @@ export async function changeMove(at: OperationContext, handle: Fields, asked: Fi
   only(at, clears(asked, gone), [...moveFields, "show", "hide"], "A move")
   const [spot] = namesPlace(asked) ? await spotsOf(at, [id]) : []
   const next = movedFrom(at, clears(asked, gone), { layer: id, move: was.id, spot })
+  const masked = [was.from, was.to, next.from, next.to].some((pose) => plain(pose) && pose.mask === true)
+  if (next.every !== undefined && (next.by ?? was.by) === undefined && !masked)
+    wrongIn(at)("every", "This one move has no parts. In a list of rows, each one's own plus is its delay.")
   const replaced = [
     ...gone,
-    ...(starts.some((name) => next[name] !== undefined) ? starts : []),
+    ...(starts.some((name) => next[name] !== undefined) ? [...starts, "plus"] : []),
     ...(next.steps === undefined ? [] : ["from", "to", "back"]),
     ...((next.from ?? next.to) === undefined ? [] : ["steps"]),
   ]
@@ -242,7 +257,21 @@ export async function changeMove(at: OperationContext, handle: Fields, asked: Fi
 
 export async function forgetMove(at: OperationContext, handle: Fields) {
   const [id, motion, gone] = heldMove(at, handle)
-  await writeMotion(at, [[id, { ...motion, moves: motion.moves.filter((move) => move !== gone) }]])
+  const { at: start, with: beside, after, before, plus = 0 } = gone
+  const own = Object.entries({ at: start, with: beside, after, before }).filter(([, value]) => value !== undefined)
+  const freed = (move: doom.Move): doom.Move => {
+    if (move.with?.layer !== id || move.with.move !== gone.id || before !== undefined) return move
+    const { with: _with, plus: later = 0, ...kept } = move
+    return { ...kept, ...Object.fromEntries(own), plus: later + plus }
+  }
+  const slide = doom.slideOf(at.view, id)
+  const others = slide === undefined ? [] : movesUnder(at.view, slide)
+  await writeMotion(at, [
+    ...others
+      .filter(([layer]) => layer !== id)
+      .map(([layer, held]) => [layer, { ...held, moves: held.moves.map(freed) }] as const),
+    [id, { ...motion, moves: motion.moves.filter((move) => move !== gone).map(freed) }],
+  ])
 }
 
 const marks = ["with", "after", "before"] as const
