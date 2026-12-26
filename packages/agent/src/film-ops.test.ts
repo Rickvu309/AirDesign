@@ -181,6 +181,18 @@ it("runs every script its guides show, on a film with a photo", async () => {
   expect(faults).toEqual([])
 })
 
+it("keeps the shot a new film opens with once another stands beside it", async () => {
+  const { landed, run } = await openFilm()
+  const { result } = await landed(`const old = get().shots[0].id
+    const first = insert({ kind: "shot", name: "First", after: null })
+    const second = insert({ kind: "shot", name: "Second" })
+    remove({ target: old })
+    ;({ first, second, shots: get().shots.map(({ id }) => id) })`)
+  expect(result.shots).toEqual([result.first, result.second])
+  expect((await run(`screenshot({ target: "${result.first}", limit: 2 })`)).note).toContain("target, beats")
+  expect((await run(`insert({ kind: "photo" })`)).note).toContain("uploadLink()")
+})
+
 it("orders shots as its guide says, and a shot cuts in silence unless a sound is given", async () => {
   const { landed } = await openFilm()
   const { result } = await landed(`${photo}

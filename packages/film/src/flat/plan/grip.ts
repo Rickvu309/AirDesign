@@ -16,6 +16,7 @@ export type Turn = {
   readonly node: Resolved
   readonly move: Move
   readonly lines: Lines
+  readonly movers: Map<string, number>
   readonly bent: Key[]
   readonly holds: Hold[]
   readonly start: number
