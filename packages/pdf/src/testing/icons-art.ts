@@ -52,3 +52,28 @@ export const vectorLogo = `<?xml version="1.0"?>
 </svg>`
 
 export const textLogo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 10"><text x="0" y="8">Ab</text></svg>`
+
+export const tintedIcon: PdfIcon = {
+  kind: "pack",
+  viewBox: "0 0 80 80",
+  nodes: [
+    [
+      "linearGradient",
+      { id: "clear", gradientUnits: "userSpaceOnUse", x2: "0", y2: "1", gradientTransform: "scale(20 80)" },
+      [
+        ["stop", { offset: "0", stopColor: "#fff" }],
+        ["stop", { offset: "1", stopColor: "#fff", stopOpacity: "0" }],
+      ],
+    ],
+    [
+      "mask",
+      { id: "symbol", fill: "#fff" },
+      [
+        ["path", { d: "M0 5h80", fill: "none", stroke: "#fff", strokeWidth: "10" }],
+        ["g", { transform: "matrix(0 1 -1 0 80 0)" }, [["path", { d: "M70 0h10v80h-10z", fill: "url(#clear)" }]]],
+        ["rect", { y: "10", width: "10", height: "60" }],
+      ],
+    ],
+    ["rect", { width: "80", height: "80", fill: "#ff0000", mask: "url(#symbol)" }],
+  ],
+}

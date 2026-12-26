@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import type { Matrix } from "./content.js"
+import { type Area, around, cornersOf, type Matrix } from "./content.js"
 import { opsBounds } from "./gradients.js"
 import type { PdfInput, PdfSlide } from "./input.js"
 import type { Pixels } from "./pixels.js"
@@ -10,8 +10,6 @@ import { inkLeft } from "./text.js"
 import { multiply, unflipped } from "./walk.js"
 
 type Resolved = doom.Resolved
-type Point = { readonly x: number; readonly y: number }
-type Area = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
 export type Softened<Kept> = { readonly slides: readonly PdfSlide[]; readonly pictures: ReadonlyMap<string, Kept> }
 export type Allowance = { pixels: number; pictures: number }
@@ -38,22 +36,7 @@ const picturesIn = (nodes: readonly Resolved[], flat?: ReadonlySet<Resolved>): n
 
 const holdsBlur = (node: Resolved): boolean => picturesIn([node]) > 0
 
-const cornersOf = ({ x, y, w, h }: Area): Point[] => [
-  { x, y },
-  { x: x + w, y },
-  { x: x + w, y: y + h },
-  { x, y: y + h },
-]
-
 const grown = ({ x, y, w, h }: Area, by: number): Area => ({ x: x - by, y: y - by, w: w + 2 * by, h: h + 2 * by })
-
-function around(points: readonly Point[]): Area {
-  const xs = points.map((point) => point.x)
-  const ys = points.map((point) => point.y)
-  const x = Math.min(...xs)
-  const y = Math.min(...ys)
-  return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }
-}
 
 function overlap(a: Area, b: Area): Area {
   const x = Math.max(a.x, b.x)
