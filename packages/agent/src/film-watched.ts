@@ -1,6 +1,6 @@
 import type { DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { say, type Said } from "@airdesign/taste"
+import { bare, joined, quote, say, type Said } from "@airdesign/taste"
 
 import type { DeckHost, Shot } from "./deck-host.js"
 import { isFlat } from "./film-flat.js"
@@ -8,7 +8,13 @@ import { named } from "./layer-words.js"
 
 type Moment = { readonly shot: string; readonly beat: number }
 type Side = "left" | "right" | "top" | "bottom"
-type Fault = { readonly why: string; readonly layer: string; readonly move?: number; readonly names?: string }
+type Fault = {
+  readonly why: string
+  readonly layer: string
+  readonly move?: number
+  readonly names?: string
+  readonly other?: number
+}
 type WatchedShot = {
   readonly id: string
   readonly faults: readonly Fault[]
@@ -96,6 +102,12 @@ const faultWords: Readonly<Record<string, Said>> = {
   twice: say`carries on a layer that already carries on, or already became this one. Pair each layer once.`,
 }
 
+const valuesIn = (names: string) =>
+  joined(
+    names.split(", ").map((name) => bare(name) ?? quote(name)),
+    ", ",
+  )
+
 const rounded = (value: number) => Math.round(value * 10) / 10
 
 const sideWords: Readonly<Record<Side, Said>> = {
@@ -127,7 +139,7 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
       say`${nameOf(to)} is also in the shot before, as ${nameOf(from)}, and jumps ${Math.max(1, Math.round(by * doom.deckOf(fold).size.w))} px at the join. Carry it with same, or put it in the same place.`,
       to as doom.NodeId,
     )
-  for (const { why, layer, move } of shot.faults) {
+  for (const { why, layer, move, names, other } of shot.faults) {
     if (why === "clash" && layer === "") {
       add(
         "move-clash",
@@ -135,7 +147,10 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
       )
       continue
     }
-    const words = faultWords[why]
+    const words =
+      why === "clash" && names !== undefined && other !== undefined && other !== move
+        ? say`changes ${valuesIn(names)} while move ${other} is still changing it, and takes over midway. Let one end before the other starts.`
+        : faultWords[why]
     if (words === undefined) continue
     const code = why === "late" ? "move-late" : why === "clash" ? "move-clash" : "move-nothing"
     const lead = move === undefined ? say`A move of ${nameOf(layer)}` : say`Move ${move} of ${nameOf(layer)}`

@@ -15,7 +15,7 @@ For an app this guide replaces the steps of `film`. Build the shots from layers,
 
 ## 1. Look at the screens
 
-Ask for two real screenshots when you have none: just before the app does its thing, and the result. Whole, sharp, with sample data. Then say in one sentence what a person does here and gets.
+Ask for two real screenshots when you have none: just before the app does its thing, and the result. Whole, sharp, with sample data. When they gave you the files, `uploadLink()` gives a link: post each one there and it answers a hash for `insert({ kind: "photo", image: hash, cutOut: false, name })`. Then say in one sentence what a person does here and gets.
 
 **A real screen can hold private details of real people**: names beside addresses, phone numbers, messages, payments, balances, keys. Before anything else, list what a stranger must not read. Take those layers out, crop them away, or put plain bars in their place, on every screen and before the camera goes close. Say in your reply what you hid.
 

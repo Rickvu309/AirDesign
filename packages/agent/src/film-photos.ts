@@ -268,7 +268,7 @@ export async function insertPhoto(at: OperationContext, { kind: _kind, ...asked 
   if (typeof image !== "string")
     return wrongIn(at)(
       "image",
-      "Give a picture's https address, a name photos() gave, or the image hash of an uploaded photo.",
+      "Give a picture's https address, a name photos() gave, or an image hash. For a file you have, uploadLink() gives a link: post the file there and it answers the hash.",
     )
   const ask = cutAsked(at, cutOut ?? true)
   const found = await pictureAt(at, image)
