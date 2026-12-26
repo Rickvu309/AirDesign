@@ -8,7 +8,7 @@ import { clamp, mix, radians, smooth } from "../pose/numbers.js"
 import { copiesOf, jump, land, paperAt, span } from "./beats.js"
 import { eyeAt } from "./camera.js"
 import { crowdAt, under } from "./crowd.js"
-import type { Act } from "./act.js"
+import type { Act } from "../stage/act.js"
 import { type LeapPaper, paperOf, sheetOf } from "./paper.js"
 import { planOf, type Sized } from "./plan.js"
 import { type Standing, standingOf } from "./standing.js"
@@ -66,7 +66,7 @@ function actOf(paper: LeapPaper, sheet: Sized, standing: Standing, settled: Sett
   return {
     thing: paper.thing,
     lying: paper.lying,
-    on(shot, ratio) {
+    on(shot, { ratio }) {
       const turn = numberIn(shot, "turn", usualTurn) * radians
       const copies = copiesOf(numberIn(shot, "many", usualMany), shot.beats)
       const plan = planOf(standing, sheet, turn, copies, ratio)

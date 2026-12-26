@@ -1,6 +1,6 @@
 import { Box3, type BufferGeometry, Vector3 } from "three"
 import type { Material } from "../film.js"
-import type { Act } from "../leap/act.js"
+import type { Act } from "../stage/act.js"
 import type { RoundPhoto } from "../round/round.js"
 import { cells, distanceInside, maskOf, outlineOf, softened } from "./distance.js"
 import { bledOver, pictureOf, pixelsOf, type Screen, screenOn } from "./picture.js"

@@ -5,16 +5,17 @@ import type { Eye } from "../pose/eye.js"
 
 export type Acting = {
   readonly most: number
-  readonly under: number
+  readonly under: number | null
   readonly leaves: number
   readonly count: (beat: number) => number
-  readonly pose: (beat: number, moment: Moment, put: (place: Matrix4) => void) => void
+  readonly pose: (beat: number, moment: Moment, put: (place: Matrix4, index: number, size?: number) => void) => void
   readonly eye: (beat: number) => Eye
+  readonly open?: (beat: number) => number
   readonly reach: (beat: number) => { readonly at: Vector3; readonly radius: number }
 }
 export type Lying = { readonly mesh: Object3D; readonly box: Box3 }
 export type Act = {
   readonly thing: Object3D
-  readonly lying: Lying
-  readonly on: (shot: Shot, ratio: number) => Acting
+  readonly lying: Lying | null
+  readonly on: (shot: Shot, film: { readonly ratio: number; readonly bpm: number; readonly fps: number }) => Acting
 }

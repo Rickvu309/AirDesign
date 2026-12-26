@@ -5,7 +5,7 @@ import { blankPaper } from "../photo/picture.js"
 import { paperMesh } from "../photo/print.js"
 import { shade, textureOf } from "../photo/skins.js"
 import { mix } from "../pose/numbers.js"
-import type { Lying } from "./act.js"
+import type { Lying } from "../stage/act.js"
 import type { Paper } from "./beats.js"
 import type { Standing } from "./standing.js"
 

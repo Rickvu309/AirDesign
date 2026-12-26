@@ -34,6 +34,7 @@ export type Stage = {
   readonly ground: string
   readonly pose: (frame: number, moment: Moment) => void
   readonly eye: (frame: number) => Eye
+  readonly open?: (frame: number) => number
   readonly seen: (camera: PerspectiveCamera, eye: Eye) => void
   readonly reach: () => { readonly at: Vector3; readonly radius: number }
   readonly lamp: { readonly toward: Vector3; readonly wide: number }
@@ -189,7 +190,7 @@ export function openShow(canvas: OffscreenCanvas) {
 
   function aimCamera(eye: Eye, spread: readonly number[], { width, height }: Size) {
     camera.near = Math.max(0.02, eye.focus * 0.02)
-    camera.far = 120
+    camera.far = Math.max(120, eye.focus * 1.6)
     camera.fov = eye.degrees
     camera.aspect = width / height
     camera.updateProjectionMatrix()
@@ -247,15 +248,16 @@ export function openShow(canvas: OffscreenCanvas) {
     if (on === null) return
     const { stage, frame, targets } = on
     const middle = frame + 0.5
+    const open = shutterOpen * (stage.open?.(middle) ?? 1)
     if (!glided && on.done + count > 2) {
-      stage.pose(middle - shutterOpen / 2, { when: "open" })
-      stage.pose(middle + shutterOpen / 2, { when: "close" })
+      stage.pose(middle - open / 2, { when: "open" })
+      stage.pose(middle + open / 2, { when: "close" })
       glided = true
     }
     for (let last = on.done + count; on.done < last; on.done++) {
       const pass = on.done
       const share = fract(halves(pass) + 0.5)
-      const at = middle + (share - 0.5) * shutterOpen
+      const at = middle + (share - 0.5) * open
       const spread = rooted.map((root) => fract(pass * root))
       stage.pose(at, glided ? { when: "between", share } : { when: "alone" })
       const eye = stage.eye(at)

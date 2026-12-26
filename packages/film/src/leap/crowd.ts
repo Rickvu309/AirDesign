@@ -47,7 +47,7 @@ export function crowdAt(plan: Plan, { lean, body, rolls, thick }: Standing, turn
     return { x, z, tilt, hop: hop + 0.42 * bump((beat - copies.wave - off * 0.55) / 0.62) }
   }
 
-  return (beat: number, put: (place: Matrix4) => void) => {
+  return (beat: number, put: (place: Matrix4, index: number) => void) => {
     const jumped = beat > jump
     const flown = jumped ? span(beat, jump, land) : 0
     const upright = smooth(clamp(flown * 1.12))
@@ -71,7 +71,7 @@ export function crowdAt(plan: Plan, { lean, body, rolls, thick }: Standing, turn
         mix(onPaper, stands, smooth(clamp(flown * 5))) + bump(flown) * tall * 0.5 + hop * tall,
         mix(from[1], to[1], flown) + z * stride[1],
       )
-      put(place)
+      put(place, index)
     }
   }
 }

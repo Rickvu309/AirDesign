@@ -1,5 +1,6 @@
 import { BufferGeometry, Float32BufferAttribute } from "three"
 import { cells } from "./distance.js"
+import { thinned } from "./thinned.js"
 
 type Field = (x: number, y: number) => number
 
@@ -73,7 +74,7 @@ export function solidMesh(height: Float32Array, outline: Float32Array, step: num
         if (Math.min(a, b, c, d) < 0) continue
         if ([a, b, c, d].every((corner) => places[corner * 3 + 2] === 0)) continue
         if (side > 0) faces.push(a, c, b, b, c, d)
-        else faces.push(a, b, c, b, d, c)
+        else faces.push(a, b, c, c, b, d)
       }
   }
   const mesh = new BufferGeometry()
@@ -107,13 +108,15 @@ function facing(mesh: BufferGeometry): number {
 }
 
 const meshSteps = [
-  { step: finestStep, finest: finestStep },
-  { step: 4, finest: 4 },
-  { step: 16, finest: 4 },
-  { step: 16, finest: 8 },
-  { step: 32, finest: 16 },
+  { step: finestStep, finest: finestStep, most: Infinity },
+  { step: 4, finest: 4, most: Infinity },
+  { step: 16, finest: 4, most: 40000 },
+  { step: 16, finest: 8, most: 4500 },
+  { step: 32, finest: 16, most: 1500 },
+  { step: 64, finest: 32, most: 1000 },
 ]
 const kept = 0.96
+const leastKept = 0.8
 
 export function solidMeshes(height: Float32Array, outline: Float32Array): BufferGeometry[] {
   const made = new Map<number, BufferGeometry>()
@@ -123,11 +126,11 @@ export function solidMeshes(height: Float32Array, outline: Float32Array): Buffer
     return mesh
   }
   const best = facing(meshAt(finestStep))
-  const steps = meshSteps.map(({ step, finest }) => {
+  const levels = meshSteps.map(({ step, finest, most }) => {
     let finer = step
-    while (finer > finest && facing(meshAt(finer)) < best * kept) finer /= 2
-    return finer
+    while (finer > finestStep && facing(meshAt(finer)) < best * (finer > finest ? kept : leastKept)) finer /= 2
+    return thinned(meshAt(finer), most)
   })
-  for (const [step, mesh] of made) if (!steps.includes(step)) mesh.dispose()
-  return steps.map(meshAt)
+  for (const mesh of made.values()) if (!levels.includes(mesh)) mesh.dispose()
+  return levels
 }
