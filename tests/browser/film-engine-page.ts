@@ -72,7 +72,14 @@ async function filmLooks(blob: Blob, seconds: number): Promise<Looks> {
   video.muted = true
   video.src = URL.createObjectURL(blob)
   await new Promise((resolve) => (video.onloadeddata = resolve))
-  const sought = new Promise((resolve) => video.requestVideoFrameCallback(resolve))
+  const sought = new Promise<void>((resolve) => {
+    const look = () =>
+      video.requestVideoFrameCallback((_now, { mediaTime }) => {
+        if (Math.abs(seconds - mediaTime) < 0.05) resolve()
+        else look()
+      })
+    look()
+  })
   video.currentTime = seconds
   await sought
   return looksOf(video, video.videoWidth, video.videoHeight)
@@ -300,12 +307,12 @@ async function world(film: Film) {
   return { looks, failed }
 }
 
-async function leap(film: Film) {
+async function staged(film: Film, beats: readonly number[]) {
   const { opened, failed } = await open(film, { media: async (id) => (id === "toy" ? toy() : scene()) })
   const size = { width: 128, height: 72 }
   const [shot] = film.shots
   const seen = []
-  for (const beat of [0.1, 5.8, 11.8]) {
+  for (const beat of beats) {
     const picture = (await opened.draw(shot, Math.round(beat * 12), size, 2))!
     const read = new OffscreenCanvas(size.width, size.height).getContext("2d")!
     read.drawImage(picture, 0, 0)
@@ -318,6 +325,7 @@ async function leap(film: Film) {
     seen.push({
       thing: share((red, green, blue) => red > 110 && green < 100 && blue < 100),
       photo: share((red, green, blue) => blue > red + 60 && green > red + 60),
+      bare: share((_red, green, blue) => blue < 90 && green > 140),
       paper: share((red, green, blue) => Math.min(red, green, blue) > 215),
     })
   }
@@ -404,5 +412,5 @@ async function dropped(film: Film) {
   return found
 }
 
-export const filmTries = { flow, trouble, interrupted, frozen, printed, video, world, leap, round, dropped, flashing }
+export const filmTries = { flow, trouble, interrupted, frozen, printed, video, world, staged, round, dropped, flashing }
 Object.assign(window, { filmTries })

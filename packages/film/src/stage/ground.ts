@@ -1,4 +1,4 @@
-import { Mesh, PlaneGeometry, ShaderChunk, ShadowMaterial } from "three"
+import { type BufferGeometry, Mesh, PlaneGeometry, ShaderChunk, ShadowMaterial } from "three"
 import { swapped } from "../light/look.js"
 
 const skyShare = 0.42
@@ -27,12 +27,12 @@ const mask = `float getShadowMask() {
   #endif
 }`
 
-export function groundOf(): Mesh<PlaneGeometry, ShadowMaterial> {
+export function groundOf(geometry: BufferGeometry = new PlaneGeometry(200, 200)): Mesh<BufferGeometry, ShadowMaterial> {
   const material = new ShadowMaterial({ depthWrite: false })
   material.onBeforeCompile = (shader) => {
     shader.fragmentShader = swapped(shader.fragmentShader, "#include <shadowmask_pars_fragment>", mask)
   }
-  const ground = new Mesh(new PlaneGeometry(200, 200), material)
+  const ground = new Mesh(geometry, material)
   ground.receiveShadow = true
   ground.renderOrder = 2
   return ground

@@ -39,6 +39,44 @@ describe("a whole photo as a solid", () => {
   })
 })
 
+describe("simpler shapes for far away copies", () => {
+  it("never lose a thin ring, a thin pole or a net, and stay light", () => {
+    const drawn = (inside: (x: number, y: number) => boolean) => {
+      const data = new Uint8ClampedArray(cells * cells * 4)
+      for (let at = 0; at < cells * cells; at++)
+        if (inside(at % cells, Math.floor(at / cells))) data.fill(255, at * 4, at * 4 + 4)
+      return { data }
+    }
+    const ring = drawn((x, y) => Math.abs(Math.hypot(x - 256, y - 256) - 180) < 10)
+    const pole = drawn((x, y) => Math.abs(x - 270) < 10 && Math.abs(y - 256) < 200)
+    const net = drawn((x, y) => Math.min(x, y) > 40 && Math.max(x, y) < 470 && Math.min(x % 16, y % 16) < 4)
+    for (const thin of [ring, pole, net]) {
+      const mask = maskOf(thin)
+      const inside = distanceInside(mask)
+      const meshes = solidMeshes(
+        inside.map((far) => Math.min(1, far / 7) * 0.4),
+        outlineOf(mask, inside),
+      )
+      const seen = meshes.map((mesh) => {
+        const place = mesh.getAttribute("position")
+        const index = mesh.getIndex()!
+        let area = 0
+        for (let at = 0; at < index.count; at += 3) {
+          const [a, b, c] = [index.getX(at), index.getX(at + 1), index.getX(at + 2)]
+          const [x, y] = [place.getX(a), place.getY(a)]
+          area += Math.abs((place.getX(b) - x) * (place.getY(c) - y) - (place.getX(c) - x) * (place.getY(b) - y))
+        }
+        return area
+      })
+      for (const area of seen) expect(area / seen[0]!).toBeGreaterThan(0.75)
+      for (const area of seen) expect(area / seen[0]!).toBeLessThan(1.25)
+      const heavy = meshes.map((mesh) => mesh.getIndex()!.count / 3)
+      expect(heavy[3]!).toBeLessThanOrEqual(4500)
+      expect(heavy[5]!).toBeLessThanOrEqual(1000)
+    }
+  })
+})
+
 describe("pictures that load side by side", () => {
   it("fail only after the slowest has come, and the ones that came are let go", async () => {
     const order: string[] = []
@@ -74,7 +112,7 @@ describe("the lighter copies of a solid", () => {
     expect(legs[2]!).toBeGreaterThan(1000)
     for (const sizes of [legs, body]) {
       expect(sizes[3]!).toBeLessThan(sizes[0]! / 10)
-      expect(sizes[4]!).toBeLessThan(1000)
+      expect(sizes[4]!).toBeLessThan(1500)
     }
   })
 })

@@ -15,7 +15,7 @@ import {
   Vector2,
   Vector3,
 } from "three"
-import type { Act, Acting } from "../leap/act.js"
+import type { Act, Acting } from "./act.js"
 import { type Actor, beatsIn, type Film, framesIn, ratioOf, type Shot } from "../film.js"
 import { type Moment, type Size, smallPicture, type Stage } from "../light/show.js"
 import { aim } from "../light/studio.js"
@@ -44,6 +44,12 @@ const mostSliced = 400
 const everywhere = 9
 const crowdsHeld = 32
 const levels = [6, 60, 300, 1500]
+
+const sizes = [150, 55, 30, 22, 17]
+const levelAt = (pixels: number) => {
+  const found = sizes.findIndex((least) => pixels > least)
+  return found < 0 ? sizes.length : found
+}
 
 const levelFor = (count: number, fine: boolean) => {
   const found = levels.findIndex((most) => count <= most)
@@ -229,7 +235,15 @@ export function openSet(sign: Sign = signOf()) {
     ground.position.set(wall ? -Math.sin(az) * off : 0, 0, wall ? -Math.cos(az) * off : 0)
   }
 
-  function perform(shot: Shot, cast: Cast, { thing, lying }: Act, acting: Acting, beat: number, moment: Moment) {
+  function perform(
+    shot: Shot,
+    cast: Cast,
+    { thing, lying }: Act,
+    acting: Acting,
+    height: number,
+    beat: number,
+    moment: Moment,
+  ) {
     const [lead] = shot.actors
     if (moment.when === "between") between(moment.share)
     else {
@@ -238,14 +252,17 @@ export function openSet(sign: Sign = signOf()) {
       thing.visible = true
       shown = thing
     }
-    if (beat < acting.leaves) {
+    if (lying !== null && beat < acting.leaves) {
       lying.mesh.updateWorldMatrix(true, false)
       standing.set(0, { place: lying.mesh.matrixWorld.clone(), box: lying.box })
     }
-    let index = 0
-    acting.pose(beat, moment, (at) => {
-      const crowd = crowdFor(0, lead.cast, cast, levelFor(acting.count(beat), fine), acting.most)
-      crowd.put(at, -everywhere, everywhere, dress(lead, cast, index++))
+    const usual = levelFor(acting.count(beat), fine)
+    let given = 0
+    acting.pose(beat, moment, (at, index, size) => {
+      given++
+      const level = size === undefined ? usual : Math.max(levelFor(given, fine), levelAt((size * height) / 2))
+      const crowd = crowdFor(0, lead.cast, cast, level, acting.most)
+      crowd.put(at, -everywhere, everywhere, dress(lead, cast, index))
     })
     if (moment.when !== "between") for (const crowd of crowds.values()) crowd.end(moment)
   }
@@ -304,15 +321,16 @@ export function openSet(sign: Sign = signOf()) {
     }
     if (cast?.act !== undefined) {
       const { act } = cast
-      const acting = act.on(shot, ratio)
+      const acting = act.on(shot, { ratio, bpm: film.bpm, fps: film.fps })
       let at = 0
-      lie(acting.under)
+      if (acting.under === null) ground.visible = false
+      else lie(acting.under)
       return {
         scene,
         ground: shot.ground,
         pose(frame, moment) {
           if (moment.when !== "between") sign.write(titled, beatOf(frame))
-          perform(shot, cast, act, acting, heldOf(frame), moment)
+          perform(shot, cast, act, acting, height, heldOf(frame), moment)
         },
         eye(frame) {
           at = beatOf(frame)
@@ -322,6 +340,7 @@ export function openSet(sign: Sign = signOf()) {
           sign.hang(titled, camera, eye, ratio)
         },
         reach: () => acting.reach(at),
+        ...(acting.open !== undefined && { open: (frame: number) => acting.open!(beatOf(frame)) }),
         lamp,
       }
     }

@@ -24,7 +24,7 @@ export function stepBack({ actors: [lead] }: Shot, ratio: number): number {
   return lead.clone.how === "word" ? fit * 1.08 : fit
 }
 
-function viewDegrees(mm: number, ratio: number): number {
+export function viewDegrees(mm: number, ratio: number): number {
   const down = 18 / mm / (16 / 9)
   if (ratio >= 1.7) return (2 * Math.atan(down)) / radians
   return ((2 * Math.atan((down * (16 / 9)) / Math.max(ratio, 0.92))) / radians) * (ratio < 1 ? 1 : 0.92)

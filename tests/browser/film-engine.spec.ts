@@ -143,22 +143,26 @@ test("a photo opens into a world, and stands up out of its own print", async ({ 
   expect(apart(tried.looks[2]!.ground, green)).toBeLessThan(20)
 })
 
+const toyShot = (set: string, beats: number, many: number): Film => ({
+  ...film,
+  shots: [
+    sampleShot({
+      beats,
+      ground: "rgb(250, 200, 30)",
+      floor: true,
+      actors: [sampleActor({ cast: "toy" })],
+      set: { name: set, props: { many } },
+    }),
+  ],
+  material: [{ ...film.material[0]!, id: "toy", made: { cut: "toy" } }],
+})
+
 test("a thing leaps out of its photo, leaves a hole, and fills the frame with itself", async ({ page }) => {
-  const leaps: Film = {
-    ...film,
-    shots: [
-      sampleShot({
-        beats: 12,
-        ground: "rgb(250, 200, 30)",
-        floor: true,
-        actors: [sampleActor({ cast: "toy" })],
-        set: { name: "leap", props: { many: 64 } },
-      }),
-    ],
-    material: [{ ...film.material[0]!, id: "toy", made: { cut: "toy" } }],
-  }
   await openFilmPage(page, built)
-  const tried = await page.evaluate(async (first) => (window as unknown as Tries).filmTries.leap(first), leaps)
+  const tried = await page.evaluate(
+    async (first) => (window as unknown as Tries).filmTries.staged(first, [0.1, 5.8, 11.8]),
+    toyShot("leap", 12, 64),
+  )
 
   expect(tried.failed).toEqual([])
   const [lying, landed, crowded] = tried.seen
@@ -170,6 +174,32 @@ test("a thing leaps out of its photo, leaves a hole, and fills the frame with it
   expect(landed!.thing, seen).toBeLessThan(lying!.thing)
   expect(crowded!.thing, seen).toBeGreaterThan(landed!.thing * 2)
   expect(crowded!.photo, seen).toBeLessThan(0.01)
+})
+
+test("a thing doubles until it fills the picture, falls as hundreds, and one lands on the lens", async ({ page }) => {
+  await openFilmPage(page, built)
+  const tried = await page.evaluate(
+    async (first) => (window as unknown as Tries).filmTries.staged(first, [0.1, 3.7, 4.2, 6.4, 7.9, 3.7, 6.4]),
+    toyShot("avalanche", 8, 600),
+  )
+  const stopped = toyShot("avalanche", 8, 600)
+  const frozen = await page.evaluate(
+    async (first) => (window as unknown as Tries).filmTries.staged(first, [3.7, 7.9]),
+    { ...stopped, shots: [{ ...stopped.shots[0], freeze: 3 }] } satisfies Film,
+  )
+
+  expect([...tried.failed, ...frozen.failed]).toEqual([])
+  expect(tried.seen.slice(5)).toEqual([tried.seen[1], tried.seen[3]])
+  expect(Math.abs(frozen.seen[0]!.thing - frozen.seen[1]!.thing)).toBeLessThan(0.01)
+  expect(frozen.seen[0]!.thing).toBeGreaterThan(0.1)
+  const things = tried.seen.map(({ thing }) => thing)
+  const [one, thousand, wall, fallen] = things
+  const seen = JSON.stringify(things)
+  expect(one, seen).toBeGreaterThan(0.05)
+  expect(thousand, seen).toBeGreaterThan(one! * 2)
+  expect(wall, seen).toBeGreaterThan(0.05)
+  expect(fallen, seen).toBeGreaterThan(0.05)
+  expect(tried.seen[4]!.bare, seen).toBeLessThan(0.1)
 })
 
 test("a film that flashes too fast says where, and a calm one says nothing", async ({ page }) => {
