@@ -5,6 +5,7 @@ import { expect, onTestFinished, test, type TestContext } from "vitest"
 
 import { modelOf, type PhotoAsk } from "./photo-wire.ts"
 import { PhotoWorker } from "./photo-worker.ts"
+import { screenOf } from "./testing/screen.ts"
 
 const models = process.env.PHOTO_MODELS
 const named = JSON.parse(readFileSync(new URL("../models.json", import.meta.url), "utf8")) as readonly {
@@ -12,6 +13,7 @@ const named = JSON.parse(readFileSync(new URL("../models.json", import.meta.url)
 }[]
 
 const pictureModel = /^(birefnet|ben2|lucida|lama)\./
+const wordFile = /^(words|face)-/
 
 const ball = Buffer.from(
   `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700">
@@ -37,7 +39,10 @@ const road = Buffer.from(
 const answered = async (ask: PhotoAsk, skip: TestContext["skip"]) => {
   const files = named
     .map(({ file }) => file)
-    .filter((file) => (ask.op === "place" ? !pictureModel.test(file) : file.startsWith(`${modelOf(ask)}.`)))
+    .filter((file) => {
+      if (ask.op === "split") return wordFile.test(file)
+      return ask.op === "place" ? !pictureModel.test(file) && !wordFile.test(file) : file.startsWith(`${modelOf(ask)}.`)
+    })
   if (models === undefined || !files.every((file) => existsSync(path.join(models, file))))
     return skip(`PHOTO_MODELS names no folder with ${files.join(" and ")}, too large for git`)
   const worker = new PhotoWorker({ models, threads: 2, idleMs: 60_000, jobMs: 170_000 })
@@ -92,4 +97,23 @@ test("the place models find the road, its level and a spot on it", { timeout: 18
   expect(Math.abs(y! + 1.5)).toBeLessThan(1)
   expect(z!).toBeLessThan(-2)
   expect(Number(String(up).split(" ")[1])).toBeGreaterThan(0.97)
+})
+
+test("the word models read a screen, and give back its words as text", { timeout: 180_000 }, async ({ skip }) => {
+  const lines = ["Monthly revenue", "Send invoice", "Thưởng thức"].map((text, at) => ({
+    text,
+    x: 60,
+    baseline: 100 + at * 80,
+    size: 28,
+    weight: 600 as const,
+    colour: [24, 28, 40] as const,
+  }))
+  const { picture } = await screenOf('<rect width="640" height="400" fill="white"/>', lines, 640, 400)
+  const image = await sharp(picture.rgb, { raw: { width: 640, height: 400, channels: 3 } })
+    .png()
+    .toBuffer()
+  const done = await answered({ op: "split", image, words: ["Thưởng thức"] }, skip)
+  if (!("split" in done)) throw new Error(JSON.stringify(done))
+  const words = done.split.layers.flatMap((layer) => (layer.kind === "words" ? [layer.text] : []))
+  expect(words).toEqual(lines.map(({ text }) => text))
 })

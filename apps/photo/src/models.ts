@@ -1,9 +1,13 @@
+import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { InferenceSession, Tensor } from "onnxruntime-node"
 
 import { cutOutSide, type Matte } from "./cut-out.ts"
 import { eraseSide, type Fill } from "./erase.ts"
 import type { ChildSetup, MatteModel } from "./photo-wire.ts"
+import type { SplitRuns } from "./split/answer.ts"
+import { cutsOf } from "./split/faces.ts"
+import { faceFiles } from "./split/families.ts"
 
 export type Run = (feeds: Record<string, Tensor>) => Promise<Float32Array>
 type Reader = "geocalib" | "depth" | "features" | "kind" | "sun"
@@ -44,6 +48,52 @@ export function readersOf(setup: ChildSetup): Runs {
     const answer = await session.run(feeds)
     return (outputs ?? session.outputNames).map((name) => numbersIn(model, answer[name]))
   }
+}
+
+const quoted = (item: string): string =>
+  item.startsWith("'") && item.length > 1
+    ? item.slice(1, -1).replaceAll("''", "'")
+    : item.startsWith('"') && item.length > 1
+      ? (JSON.parse(item) as string)
+      : item
+
+export function lettersIn(settings: string): string[] {
+  const [, list = ""] = settings.split("character_dict:\n")
+  const lines = list.split("\n")
+  const end = lines.findIndex((line) => !line.startsWith("  - "))
+  return [...lines.slice(0, end === -1 ? undefined : end).map((line) => quoted(line.slice(4))), " "]
+}
+
+export function wordsOf(setup: ChildSetup): () => Promise<SplitRuns> {
+  const file = (name: string) => path.join(setup.models, name)
+  const open = async (): Promise<SplitRuns> => {
+    const [find, read, settings, ...faces] = await Promise.all([
+      openSession("words-find", setup),
+      openSession("words-read", setup),
+      readFile(file("words-read.yml"), "utf8"),
+      ...faceFiles.map(async ({ file: name, ...face }) => ({
+        ...face,
+        bytes: Uint8Array.from(await readFile(file(name))),
+      })),
+    ])
+    const first = async (session: InferenceSession, feed: Tensor) => {
+      const answer = await session.run({ [session.inputNames[0] ?? ""]: feed })
+      return answer[session.outputNames[0] ?? ""]
+    }
+    return {
+      cuts: faces.flatMap((face) => cutsOf(face)),
+      runs: {
+        letters: lettersIn(settings),
+        find: async (feed) => numbersIn("words-find", await first(find, feed)),
+        read: async (feed) => {
+          const answer = await first(read, feed)
+          return { scores: numbersIn("words-read", answer), each: answer?.dims[2] ?? 1 }
+        },
+      },
+    }
+  }
+  let opened: Promise<SplitRuns> | undefined
+  return () => (opened ??= open())
 }
 
 type Scale = { readonly mean: readonly number[]; readonly spread: readonly number[] }

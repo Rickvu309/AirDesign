@@ -23,7 +23,7 @@ async function placed(ask: Partial<Ask> = {}, street: Street = {}, photo = image
   const whole = { thing: statue, size: "true", move: "still", ratio: 16 / 9, ...ask } as const
   const done = await photoWork(
     { op: "place", image: photo, ...whole },
-    { matte: neverAsked, fill: neverAsked, read: runs },
+    { matte: neverAsked, fill: neverAsked, words: neverAsked, read: runs },
   )
   if (!("placed" in done)) throw new Error(JSON.stringify(done))
   return done.placed
@@ -158,7 +158,7 @@ test("a photo too small to fill the film, or too long to be read, is turned down
     return read(...ask)
   }
   const thin = { op: "place", image: await plain(4096, 40), ...asked, move: "still", ratio: 1.778 } as const
-  const done = await photoWork(thin, { matte: neverAsked, fill: neverAsked, read: counted })
+  const done = await photoWork(thin, { matte: neverAsked, fill: neverAsked, words: neverAsked, read: counted })
   expect(done).toEqual({ placed: { works: false, why: "too-long", instead: null } })
   expect(runs).toBe(0)
 })

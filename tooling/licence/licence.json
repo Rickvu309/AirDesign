@@ -795,6 +795,16 @@
       "files": ["apps/photo/sun.onnx.br"]
     },
     {
+      "name": "PP-OCRv6 small models by the PaddlePaddle Authors at Baidu (https://github.com/PaddlePaddle/PaddleOCR), which find and read the words on a screenshot, fetched when the photo service is built",
+      "licence": "Apache-2.0",
+      "files": ["apps/photo/licenses/PP-OCR.txt"]
+    },
+    {
+      "name": "Google Fonts files that the photo service compares the words on a screenshot with, fetched from https://github.com/google/fonts when it is built",
+      "licence": "OFL-1.1",
+      "files": ["apps/photo/src/split/families.ts"]
+    },
+    {
       "name": "ONNX Runtime by Microsoft (https://github.com/microsoft/onnxruntime), whose npm package leaves its licence out, shipped in the photo service",
       "licence": "MIT",
       "files": ["apps/photo/licenses/onnxruntime.txt"]

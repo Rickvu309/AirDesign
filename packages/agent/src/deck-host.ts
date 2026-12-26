@@ -233,11 +233,73 @@ export type PhotoPlaced =
   | { readonly ok: true; readonly works: false; readonly why: string; readonly instead: PlaceAsk["size"] | null }
   | PhotoRefusal
 
+type SplitSides = readonly [number, number, number, number]
+type SplitRgb = readonly [number, number, number]
+type SplitBase = {
+  readonly id: number
+  readonly parent: number
+  readonly name: string
+  readonly box: TraceCrop
+}
+
+export type SplitPart = SplitBase &
+  (
+    | {
+        readonly kind: "shape"
+        readonly role: string
+        readonly radius: SplitSides
+        readonly fill:
+          | { readonly kind: "flat"; readonly rgb: SplitRgb }
+          | { readonly kind: "slope"; readonly at: SplitRgb; readonly across: SplitRgb; readonly down: SplitRgb }
+        readonly edge: { readonly rgb: SplitRgb; readonly thick: number; readonly dashed: boolean } | null
+        readonly shade: {
+          readonly rgb: SplitRgb
+          readonly strength: number
+          readonly blur: number
+          readonly down: number
+        } | null
+      }
+    | {
+        readonly kind: "words"
+        readonly text: string
+        readonly family: string
+        readonly weight: number
+        readonly size: number
+        readonly tracking: number
+        readonly pitch: number
+        readonly baseline: number
+        readonly ascent: number
+        readonly descent: number
+        readonly color: SplitRgb
+      }
+    | {
+        readonly kind: "picture"
+        readonly role: string
+        readonly colour: SplitRgb | null
+        readonly text?: string
+        readonly unsure?: boolean
+        readonly sheet: StoredPicture
+        readonly crop: TraceCrop
+      }
+  )
+
+export type SplitAsk = { readonly crop?: TraceCrop; readonly words: readonly string[] }
+export type PhotoSplit =
+  | {
+      readonly ok: true
+      readonly width: number
+      readonly height: number
+      readonly clear: boolean
+      readonly layers: readonly SplitPart[]
+    }
+  | PhotoRefusal
+
 export type PhotoEditor = {
   readonly recipes: (deck: DeckId, assets: readonly string[]) => Promise<ReadonlyMap<string, PhotoRecipe>>
   readonly bake: (deck: DeckId, asset: StoredPicture, recipe: PhotoRecipe) => Promise<PhotoEdited>
   readonly shadow: (deck: DeckId, asset: StoredPicture, shade: PhotoShade) => Promise<PhotoShadow>
   readonly place: (deck: DeckId, asset: StoredPicture, ask: PlaceAsk) => Promise<PhotoPlaced>
+  readonly split: (deck: DeckId, asset: StoredPicture, ask: SplitAsk) => Promise<PhotoSplit>
 }
 
 export type Models = {

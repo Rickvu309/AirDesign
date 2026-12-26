@@ -223,3 +223,24 @@ it("refuses what can't be, in the words that were sent", async () => {
     get().shots.length`)
   expect(caught.result).toBe(3)
 })
+
+it("splits a screenshot in a shot into layers, which keep its moves and stay in the camera's sight", async () => {
+  const { landed, run } = await openFilm()
+  const { result } = await landed(`const shot = insert({ kind: "shot", name: "Ask", beats: 8 })
+    const screen = insert({ parent: shot, kind: "picture", name: "Orders", fill: { image: "brand:stripe.com" }, box: { x: 200, y: 100, w: 1200, h: 800 } })
+    animate({ target: screen, at: 1, to: { x: 40 } })
+    camera({ shot, moves: [{ at: 1, see: screen }] })
+    const { id, layers } = split({ target: screen, words: ["Orders today"] })
+    const button = layers[0].split(" ")[0]
+    animate({ target: button, at: 2, to: { scale: 0.96 } })
+    ;({ id, button, read: get({ target: shot }), problems: get().problems })`)
+  const { id, button, read, problems } = result
+  expect(problems).toEqual([])
+  expect(read.camera).toEqual([{ at: 1, see: id }])
+  expect(read.moves).toMatchObject({
+    [id]: { moves: [{ to: { x: 40 } }] },
+    [button]: { moves: [{ to: { scale: 0.96 } }] },
+  })
+  const { result: held } = await landed(photo + "photo")
+  expect(await run(`split({ target: "${held}" })`)).toMatchObject({ ok: false })
+})

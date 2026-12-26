@@ -206,6 +206,7 @@ function photoOf({ host: { photo }, opened: { deck } }: Plan): Pick<OperationCon
       bake: (asset, recipe) => photo.bake(deck, asset, recipe),
       shadow: (asset, shade) => photo.shadow(deck, asset, shade),
       place: (asset, ask) => photo.place(deck, asset, ask),
+      split: (asset, ask) => photo.split(deck, asset, ask),
     },
   }
 }

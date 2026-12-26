@@ -14,12 +14,14 @@ export type PhotoServerOptions = {
   readonly bodyBytes?: number
 }
 
-const paths = ["/cut-out", "/erase", "/place"]
+const paths = ["/cut-out", "/erase", "/place", "/split"]
 const defaultPlaces = 4
 const defaultBodyBytes = 60_000_000
 const uploadMs = 30_000
 const [leastMetres, mostMetres] = [0.005, 100]
 const onTable = 0.45
+const mostWords = 400
+const mostLetters = 8_000
 
 const statusOf: Record<Refusal, number> = { picture: 400, mask: 400, size: 413, subject: 422 }
 
@@ -72,13 +74,19 @@ async function cutOutAsk(req: IncomingMessage, query: URLSearchParams, most: num
   return { op: "cut-out", subject, box, image: await bodyOf(req, most) }
 }
 
+async function formOf(req: IncomingMessage, most: number, wrong: Refused): Promise<FormData> {
+  const headers = { "content-type": req.headers["content-type"] ?? "" }
+  try {
+    return await new Response(await bodyOf(req, most), { headers }).formData()
+  } catch (error) {
+    throw error instanceof Refused ? error : wrong
+  }
+}
+
 async function eraseAsk(req: IncomingMessage, most: number): Promise<PhotoAsk> {
-  const body = await bodyOf(req, most)
   const wrong = new Refused(400, "The body is a multipart form with the files image and mask.")
-  const form = await new Response(body, { headers: { "content-type": req.headers["content-type"] ?? "" } })
-    .formData()
-    .catch(() => undefined)
-  const [image, mask] = [form?.get("image"), form?.get("mask")]
+  const form = await formOf(req, most, wrong)
+  const [image, mask] = [form.get("image"), form.get("mask")]
   if (!(image instanceof Blob) || !(mask instanceof Blob)) throw wrong
   return { op: "erase", image: await image.bytes(), mask: await mask.bytes() }
 }
@@ -118,6 +126,21 @@ async function placeAsk(req: IncomingMessage, query: URLSearchParams, most: numb
   return { op: "place", thing, size, move, ratio, sun, image: await bodyOf(req, most) }
 }
 
+async function splitAsk(req: IncomingMessage, query: URLSearchParams, most: number): Promise<PhotoAsk> {
+  const crop = boxOf(query.get("box"))
+  const wrong = new Refused(
+    400,
+    "The body is a multipart form with the file image, and words once for each line of text.",
+  )
+  const form = await formOf(req, most, wrong)
+  const [image, words] = [form.get("image"), form.getAll("words")]
+  if (!(image instanceof Blob) || words.length > mostWords || !words.every((each) => typeof each === "string"))
+    throw wrong
+  if (words.reduce((sum, line) => sum + line.length, 0) > mostLetters)
+    throw new Refused(400, `words holds at most ${String(mostLetters)} letters.`)
+  return { op: "split", crop, image: await image.bytes(), words }
+}
+
 export function photoServer(options: PhotoServerOptions): Server {
   const { work, write, now = Date.now, places = defaultPlaces, bodyBytes = defaultBodyBytes } = options
   const expected = digest(options.secret)
@@ -134,7 +157,9 @@ export function photoServer(options: PhotoServerOptions): Server {
       ? eraseAsk(req, bodyBytes)
       : url.pathname === "/place"
         ? placeAsk(req, url.searchParams, bodyBytes)
-        : cutOutAsk(req, url.searchParams, bodyBytes)
+        : url.pathname === "/split"
+          ? splitAsk(req, url.searchParams, bodyBytes)
+          : cutOutAsk(req, url.searchParams, bodyBytes)
 
   const served = async (req: IncomingMessage, res: ServerResponse, url: URL): Promise<void> => {
     const left = new AbortController()
@@ -149,6 +174,10 @@ export function photoServer(options: PhotoServerOptions): Server {
       if ("placed" in done) {
         const { placed } = done
         return say(res, 200, placed.works ? { ...placed, depth: Buffer.from(placed.depth).toString("base64") } : placed)
+      }
+      if ("split" in done) {
+        const { sheets, ...split } = done.split
+        return say(res, 200, { ...split, sheets: sheets.map((sheet) => Buffer.from(sheet).toString("base64")) })
       }
       res.writeHead(200, { "content-type": "image/png", "content-length": done.png.byteLength })
       res.end(done.png)

@@ -1,0 +1,157 @@
+import { colourAt, draw, inside } from "./drawn.ts"
+import { apart, type Bitmap, type Box, commonest, type Fill, type Plate, type Rgb } from "./kinds.ts"
+import { outlineOf, type Region, type Regions, regionsIn } from "./regions.ts"
+import { aroundOf } from "./rims.ts"
+import { settled } from "./settle.ts"
+
+const plainMost = 3
+const slopeMost = 3.5
+const emptiest = 0.1
+const mostBad = 0.03
+const small = 36
+const cornerShare = 1 - Math.PI / 4
+
+type Fitted = { readonly box: Box; readonly radius: Plate["radius"] }
+
+function shapeOf(picture: Bitmap, { labels, all }: Regions, region: Region): Fitted | null {
+  const { x, y, w, h, count } = region
+  if (count < emptiest * w * h) return null
+  const smaller = new Set(all.filter((each) => each.w * each.h < w * h).map((each) => each.label))
+  const outline = outlineOf(labels, picture.width, region)
+  const missing = (column: number, row: number) =>
+    outline[row * w + column] === 0 && !smaller.has(labels[(y + row) * picture.width + x + column]!)
+  const [halfW, halfH] = [w >> 1, h >> 1]
+  const corner = (right: boolean, low: boolean) => {
+    let lost = 0
+    const most = Math.min(halfW, halfH)
+    for (let row = 0; row < most; row += 1) {
+      let own = 0
+      while (own < most && missing(right ? w - 1 - own : own, low ? h - 1 - row : row)) own += 1
+      if (own === 0) break
+      lost += own
+    }
+    const radius = Math.sqrt(lost / cornerShare)
+    return radius < 1.2 ? 0 : Math.min(radius + 0.4, Math.min(w, h) / 2)
+  }
+  const radius = [corner(false, false), corner(true, false), corner(true, true), corner(false, true)] as const
+  let bad = 0
+  for (let row = 0; row < h; row += 1)
+    for (let column = 0; column < w; column += 1) {
+      const far = inside({ x: 0, y: 0, w, h }, radius, column + 0.5, row + 0.5)
+      const lost = missing(column, row)
+      if ((far > 0.8 && lost) || (far < -0.8 && !lost)) bad += 1
+    }
+  if (bad > mostBad * w * h + 2) return null
+  const mean = radius.reduce((sum, each) => sum + each, 0) / 4
+  const even = radius.every((each) => Math.abs(each - mean) < Math.max(1.5, mean * 0.25))
+  if (!even && Math.min(w, h) < small) return null
+  return { box: { x, y, w, h }, radius: even ? [mean, mean, mean, mean] : radius }
+}
+
+export function fillOf({ rgb, width }: Bitmap, labels: Int32Array, { x, y, w, h, label, count }: Region): Fill | null {
+  const step = Math.max(1, Math.floor(Math.sqrt(count / 3000)))
+  const cells: number[] = []
+  for (let row = y; row < y + h; row += step)
+    for (let column = x; column < x + w; column += step)
+      if (labels[row * width + column] === label) cells.push(row * width + column)
+  const flat = commonest(rgb, cells)
+  const off = cells.reduce((sum, cell) => sum + (apart(rgb, cell * 3, flat, 0) > plainMost ? 1 : 0), 0)
+  if (off < 0.04 * cells.length) return { kind: "flat", rgb: flat }
+  const sums = { n: 0, x: 0, y: 0, xx: 0, xy: 0, yy: 0 }
+  const by = [0, 1, 2].map(() => ({ c: 0, cx: 0, cy: 0 }))
+  for (const cell of cells) {
+    const column = (cell % width) - x
+    const row = Math.floor(cell / width) - y
+    sums.n += 1
+    sums.x += column
+    sums.y += row
+    sums.xx += column * column
+    sums.xy += column * row
+    sums.yy += row * row
+    by.forEach((each, part) => {
+      const value = rgb[cell * 3 + part]!
+      each.c += value
+      each.cx += value * column
+      each.cy += value * row
+    })
+  }
+  const { n } = sums
+  const [sxx, sxy, syy] = [
+    sums.xx - (sums.x * sums.x) / n,
+    sums.xy - (sums.x * sums.y) / n,
+    sums.yy - (sums.y * sums.y) / n,
+  ]
+  const whole = sxx * syy - sxy * sxy
+  if (whole < 1e-6) return null
+  const lines = by.map(({ c, cx, cy }) => {
+    const [sx, sy] = [cx - (c * sums.x) / n, cy - (c * sums.y) / n]
+    const across = (sx * syy - sy * sxy) / whole
+    const down = (sy * sxx - sx * sxy) / whole
+    return { at: (c - across * sums.x - down * sums.y) / n - across * x - down * y, across, down }
+  })
+  const three = (name: "at" | "across" | "down") => lines.map((line) => line[name]) as unknown as Rgb
+  const fill: Fill = { kind: "slope", at: three("at"), across: three("across"), down: three("down") }
+  let wrong = 0
+  for (const cell of cells)
+    for (let part = 0; part < 3; part += 1)
+      wrong += (rgb[cell * 3 + part]! - colourAt(fill, cell % width, Math.floor(cell / width), part)) ** 2
+  return Math.sqrt(wrong / cells.length / 3) < slopeMost ? fill : null
+}
+
+const holds = (outer: Box, inner: Box) =>
+  inner.x >= outer.x - 1 &&
+  inner.y >= outer.y - 1 &&
+  inner.x + inner.w <= outer.x + outer.w + 1 &&
+  inner.y + inner.h <= outer.y + outer.h + 1
+
+export function platesIn(picture: Bitmap): { readonly plates: Plate[]; readonly drawn: Bitmap } {
+  const regions = regionsIn(picture)
+  const plates: Plate[] = []
+  const large = regions.all.toSorted((a, b) => b.w * b.h - a.w * a.h)
+  const ground = commonest(picture.rgb, rimCells(picture))
+  const page = { x: 0, y: 0, w: picture.width, h: picture.height }
+  const canvas = { ...picture, rgb: new Uint8Array(picture.rgb.length) }
+  plates.push({ box: page, radius: [0, 0, 0, 0], fill: { kind: "flat", rgb: ground }, edge: null, shade: null })
+  draw(canvas, plates[0]!)
+  const paper = { ...picture, rgb: new Uint8Array(picture.rgb.length) }
+  for (const region of large) {
+    const fitted = shapeOf(picture, regions, region)
+    if (fitted === null) continue
+    const fill = fillOf(picture, regions.labels, region)
+    if (fill === null) continue
+    const { box, radius } = fitted
+    if (box.w >= page.w - 1 && box.h >= page.h - 1) {
+      if (plates.length > 1) continue
+      plates[0] = { ...plates[0]!, fill }
+      draw(canvas, plates[0])
+      continue
+    }
+    const under = plates.findLast((plate) => holds(plate.box, box))!.fill
+    const own = [0, 1, 2].map((part) => colourAt(fill, box.x + box.w / 2, box.y + box.h / 2, part)) as unknown as Rgb
+    const { edge, shade, grown } = aroundOf(picture, box, own, under)
+    const [top, right, bottom, left] = grown
+    const guess: Plate = {
+      box: { x: box.x - left, y: box.y - top, w: box.w + left + right, h: box.h + top + bottom },
+      radius: radius.map((each) => (each === 0 ? 0 : each + (edge?.thick ?? 0))) as unknown as Plate["radius"],
+      fill,
+      edge,
+      shade,
+    }
+    const plate = settled({ picture, under: canvas, paper }, guess)
+    if (plate === null) continue
+    draw(canvas, plate)
+    plates.push(plate)
+  }
+  return { plates, drawn: canvas }
+}
+
+function* rimCells({ width, height }: Bitmap) {
+  for (let x = 0; x < width; x += 1) {
+    yield x
+    yield (height - 1) * width + x
+  }
+  for (let y = 0; y < height; y += 1) {
+    yield y * width
+    yield y * width + width - 1
+  }
+}

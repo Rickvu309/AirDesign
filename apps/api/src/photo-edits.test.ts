@@ -312,7 +312,7 @@ describe("a photo service that answers late", () => {
     const { owner, deck, original } = await opened()
     const answers: ((served: Served) => void)[] = []
     const slow = () => new Promise<Served>((resolve) => answers.push(resolve))
-    const bench = new PhotoBench({ cutOut: slow, erase: slow, place: slow })
+    const bench = new PhotoBench({ cutOut: slow, erase: slow, place: slow, split: slow })
     const visit = { db: stack.deck, email: owner.email, store: stack.store, stores: Number.POSITIVE_INFINITY }
     const cut = (x: number, ms: number) =>
       bench.bake(

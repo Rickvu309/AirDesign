@@ -231,6 +231,7 @@ door:
         heldSide,
         isGroup,
         limitsOf,
+        lineBaseline,
         turned,
         Arrowhead,
         Bounds,

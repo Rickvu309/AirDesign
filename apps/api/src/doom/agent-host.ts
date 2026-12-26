@@ -327,6 +327,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
             bake: (deck, asset, recipe) => holding(photo.bake(deck, asset, recipe)),
             shadow: (deck, asset, shade) => holding(photo.shadow(deck, asset, shade)),
             place: (deck, asset, ask) => holding(photo.place(deck, asset, ask)),
+            split: (deck, asset, ask) => holding(photo.split(deck, asset, ask)),
           },
         }),
     ...(deps.pictures === undefined
