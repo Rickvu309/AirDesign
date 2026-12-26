@@ -182,9 +182,14 @@ export const readTiming: Reader<Timing> = describe(
   () => ({ timing: shapeOf(timingShape), beats: 0.5 }),
 )
 
-const layerKeys: readonly string[] = ["layer", "near", "on", "as", "see"]
+const layerKeys: ReadonlySet<string> = new Set(["layer", "near", "on", "as", "see"])
 
-export const amongLayers = <T>(value: T, named: (id: NodeId) => NodeId): T =>
-  JSON.parse(JSON.stringify(value), (key, each: unknown) =>
-    layerKeys.includes(key) ? named(each as NodeId) : key === "also" ? (each as NodeId[]).map(named) : each,
-  ) as T
+export const amongLayers = <T>(value: T, named: (id: NodeId) => NodeId): T => {
+  if (typeof value !== "object" || value === null) return value
+  if (Array.isArray(value)) return value.map((each) => amongLayers(each, named)) as T
+  const next = (key: string, each: unknown) => {
+    if (layerKeys.has(key)) return named(each as NodeId)
+    return key === "also" ? (each as NodeId[]).map(named) : amongLayers(each, named)
+  }
+  return Object.fromEntries(Object.entries(value).map(([key, each]) => [key, next(key, each)])) as T
+}
