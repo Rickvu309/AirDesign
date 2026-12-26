@@ -84,7 +84,7 @@ function biggest({ pieces, width, height }: Read, unit: number): Box {
   return pieces.length === 0 ? { x: 0, y: 0, width, height } : around(pieces)
 }
 
-function wordsBy(pieces: readonly Piece[], press: Box): Box {
+function wordsBy(pieces: readonly Piece[], press: Box): Box | null {
   const letters = pieces.filter(({ own, width, height }) => own === null && Math.max(width, height) < 80)
   const [middle, down] = middleOf(press)
   const homes = [...pieces.entries()]
@@ -96,8 +96,7 @@ function wordsBy(pieces: readonly Piece[], press: Box): Box {
   const near = homes
     .map(([home]) => letters.filter((each) => each.under === home && !holds(press, each)))
     .find((each) => each.length > 3)
-  const found = near ?? letters.filter((each) => holds(press, each))
-  return found.length === 0 ? press : around(found)
+  return near === undefined ? null : around(near)
 }
 
 function buttonIn({ pieces, width, height }: Read, unit: number): Box | null {
@@ -126,7 +125,7 @@ function lastWords({ pieces, width, height }: Read, unit: number): Box {
 
 export const verbIn = ({ set }: Shot): Verb => verbs.find((verb) => verb === set?.props.verb) ?? "stand"
 
-export type Places = { readonly press: Box; readonly hero: Box; readonly words: Box }
+export type Places = { readonly press: Box; readonly hero: Box; readonly words: Box | null }
 
 export function placesIn(shot: Shot, before: Read, after: Read, unit: number): Places {
   const press = askedFor(shot, "press", before.frame) ?? buttonIn(before, unit) ?? lastWords(before, unit)

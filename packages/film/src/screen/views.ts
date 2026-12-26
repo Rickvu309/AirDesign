@@ -6,6 +6,8 @@ import { around, holds, middleOf, type Stands, type Times, type View } from "./p
 import type { Places } from "./read.js"
 import type { Verb } from "./verbs.js"
 
+export const opensFor = 0.34
+
 type Seen = (box: Box) => number
 
 function townSeen(hero: Box, pieces: readonly Piece[], stands: Stands, seen: Seen, upright: boolean) {
@@ -57,31 +59,42 @@ type Staging = Places & {
 export function viewsOf(staging: Staging, { press: pressed, arrives, falls, lands }: Times, ratio: number): View[] {
   const { press, hero, words, pieces, stands, width, height, unit, doing } = staging
   const [pressX, pressY] = middleOf(press)
-  const letter = Math.max(8 * unit, Math.min(words.height, 60 * unit))
   const fit = Math.max(width, height * ratio) / 2 / halfFilm
   const centred = (x: number, y: number, high = 0) => [x - width / 2, y - height / 2, high] as const
   const seen = (box: Box) => Math.max(box.width, box.height * ratio) / 2 / halfFilm
   const upright = ratio < 1
-  const tail = Math.min(words.width, 24 * letter)
-  const asked = around([{ ...words, x: words.x + words.width - tail, width: tail }, press])
-  const [askedX, askedY] = middleOf(asked)
+  function closeOn(line: Box): readonly View[] {
+    const letter = Math.max(8 * unit, Math.min(line.height, 60 * unit))
+    const tail = Math.min(line.width, 24 * letter)
+    const asked = around([{ ...line, x: line.x + line.width - tail, width: tail }, press])
+    const [x, y] = middleOf(asked)
+    return [
+      {
+        at: 0,
+        look: centred(line.x + line.width * 0.12, line.y + line.height * 0.4, letter * 0.2),
+        far: Math.max(90 * unit, letter * 5.5),
+        az: -34,
+        el: 13,
+      },
+      {
+        at: pressed * 0.6,
+        look: centred(x, y, 4 * unit),
+        far: Math.max(150 * unit, letter * 9, seen(asked) * 1.1),
+        az: -14,
+        el: 22,
+      },
+    ]
+  }
   const town = doing === null ? townSeen(hero, pieces, stands, seen, upright) : doingSeen(doing, seen, upright)
   const built = arrives + Math.min(0.4, (falls - arrives) * 0.3)
+  const whole = { look: [0, 0, 0], far: fit, az: 0, el: 90 } as const
   return [
-    {
-      at: 0,
-      look: centred(words.x + words.width * 0.12, words.y + words.height * 0.4, letter * 0.2),
-      far: Math.max(90 * unit, letter * 5.5),
-      az: -34,
-      el: 13,
-    },
-    {
-      at: pressed * 0.6,
-      look: centred(askedX, askedY, 4 * unit),
-      far: Math.max(150 * unit, letter * 9, seen(asked) * 1.1),
-      az: -14,
-      el: 22,
-    },
+    ...(words === null
+      ? [
+          { at: 0, ...whole },
+          { at: pressed * opensFor, ...whole },
+        ]
+      : closeOn(words)),
     {
       at: pressed + Math.min(0.1, (arrives - pressed) * 0.2),
       look: centred(pressX, pressY, 5 * unit),
@@ -117,6 +130,6 @@ export function viewsOf(staging: Staging, { press: pressed, arrives, falls, land
       az: town.az * 0.62,
       el: town.el + 8,
     },
-    { at: lands, look: [0, 0, 0], far: fit, az: 0, el: 90 },
+    { at: lands, ...whole },
   ]
 }

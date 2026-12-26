@@ -70,6 +70,7 @@ type State = ReturnType<typeof stateOf>
 export function sharedOf() {
   return {
     swell: { value: new Vector4(0, 0, -1e6, 0) },
+    button: { value: new Vector2() },
     band: { value: 1 },
     plain: { value: 0 },
     whole: { value: 0 },
@@ -78,8 +79,10 @@ export function sharedOf() {
 }
 export type Shared = ReturnType<typeof sharedOf>
 
-const swelling = `uniform vec4 swell; uniform float band;
-  float swollen(vec2 at) { float far = (distance(at, swell.xy) - swell.z) / band; return swell.w * exp(-far * far); }`
+const awayFrom = `uniform vec4 swell; uniform vec2 button;
+  float away(vec2 at) { return length(max(abs(at - swell.xy) - button, 0.)); }`
+const swelling = `${awayFrom} uniform float band;
+  float swollen(vec2 at) { float far = (away(at) - swell.z) / band; return swell.w * exp(-far * far); }`
 
 const placing = `attribute vec2 pick; attribute float piece; uniform highp sampler2D state; uniform float rows;
   varying vec2 vPick; varying vec2 vPlace; flat varying float vPiece;
@@ -123,7 +126,7 @@ const placed = `#include <begin_vertex>
     transformed.y += first.x + swollen(middle);
     if (first.y <= 0.) transformed = vec3(0., -1e4, 0.); }`
 
-const cut = "if ((distance(vPlace, swell.xy) - swell.z) * side < 0.) discard;\n#include <map_fragment>"
+const cut = "if ((away(vPlace) - swell.z) * side < 0.) discard;\n#include <map_fragment>"
 
 const flatten = `#include <opaque_fragment>`
 const undone = `{ float lit = dot(outgoingLight, vec3(.2126, .7152, .0722)) / max(dot(plainly, vec3(.2126, .7152, .0722)), .004);
@@ -200,7 +203,7 @@ export function pieceSkin(sheet: Sheet, colours: Texture, state: State, side: 1 
   const place = (shader: Shader) => {
     Object.assign(shader.uniforms, { state: { value: state.texture }, rows: { value: state.rows } })
     Object.assign(shader.uniforms, shared, { side: { value: side } })
-    shader.fragmentShader = `uniform vec4 swell; uniform float side; varying vec2 vPlace;\n${swapped(shader.fragmentShader, "#include <map_fragment>", cut)}`
+    shader.fragmentShader = `${awayFrom} uniform float side; varying vec2 vPlace;\n${swapped(shader.fragmentShader, "#include <map_fragment>", cut)}`
     shader.vertexShader = `${placing}\n${swapped(shader.vertexShader, "#include <begin_vertex>", placed)}`
   }
   const skin = look({
@@ -265,14 +268,14 @@ export function pageSkin({ before, after, grounds }: Sides, shared: Shared): Ski
         shader.fragmentShader,
         "#include <color_fragment>",
         `vec2 at = (vPlace + size * .5) / size, was = vec2(at.x, (vPlace.y + size.y * .5) / firstSize.y);
-        float passed = step(distance(vPlace, swell.xy), swell.z);
-        vec3 old = was.y < 1. && lies(texture2D(firstFaces, was).r) > .5 ? texture2D(first, vec2(was.x, 1. - was.y)).rgb : firstGround;
+        float passed = step(away(vPlace), swell.z);
+        vec3 old = was.y < 1. && max(whole, lies(texture2D(firstFaces, was).r)) > .5 ? texture2D(first, vec2(was.x, 1. - was.y), -.8 * whole).rgb : firstGround;
         vec3 fresh = max(whole, lies(texture2D(secondFaces, at).r)) > .5 ? texture2D(second, vec2(at.x, 1. - at.y), -.8 * whole).rgb : secondGround;
         vec3 plainly = mix(old, fresh, passed);
         diffuseColor.rgb = plainly * (1. + .05 * (1. - plain) * mottled(vPlace * .06));`,
       )
       shader.fragmentShader = `uniform sampler2D first, second, firstFaces, secondFaces; uniform vec2 size, firstSize; uniform vec3 firstGround, secondGround;
-        uniform vec4 swell; uniform float plain, whole, home; varying vec2 vPlace;
+        ${awayFrom} uniform float plain, whole, home; varying vec2 vPlace;
         ${lying}
         ${grained}\n${swapped(painted, flatten, undone)}`
     },

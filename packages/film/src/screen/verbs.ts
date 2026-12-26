@@ -198,11 +198,11 @@ function sorting({ items, times, unit }: Scene): Doing {
 }
 
 function pouring({ items, press, times, unit }: Scene): Doing {
-  const { press: pressed, arrives, falls } = times
+  const { press: pressed, falls } = times
   const { all } = items
   const [x, y] = middleOf(press)
   const last = Math.max(1, all.length - 1)
-  const starts = mix(pressed, arrives, 0.5)
+  const starts = pressed + 0.3
   const born = (item: number) => mix(starts, falls - 0.9, item / last)
   return {
     born,

@@ -9,10 +9,10 @@ export type Times = {
   readonly lands: number
 }
 
-export function timesOf(beats: number): Times {
+export function timesOf(beats: number, whole = false): Times {
   const snapped = (share: number, least: number) => Math.max(least, Math.round(beats * share))
   if (beats < 8) return { press: beats * 0.2, arrives: beats * 0.42, falls: beats * 0.6, lands: beats * 0.84 }
-  const press = snapped(0.2, 2)
+  const press = snapped(whole && beats >= 12 ? 0.26 : 0.2, 2)
   const arrives = Math.max(press + 2, snapped(0.42, 4))
   const falls = Math.max(arrives + 1, snapped(0.64, 5))
   return { press, arrives, falls, lands: Math.max(falls + 1.5, Math.min(beats - 1.5, snapped(0.86, 7))) }

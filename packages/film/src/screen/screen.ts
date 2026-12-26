@@ -9,14 +9,14 @@ import { clamp, mix, radians, smooth } from "../pose/numbers.js"
 import type { Act } from "../stage/act.js"
 import { cordOf } from "./cord.js"
 import { itemsIn } from "./items.js"
-import { differs, type Piece } from "./pieces.js"
+import { type Box, differs, type Piece } from "./pieces.js"
 import { holds, leaning, middleOf, risen, standsIn, through, type Times, timesOf } from "./plan.js"
 import { pointerOf } from "./pointer.js"
 import { placesIn, type Read, readIn, verbIn } from "./read.js"
 import { meshOf, pageSkin, sharedOf, surroundSkin } from "./skin.js"
 import { townOf } from "./town.js"
 import { doingOf } from "./verbs.js"
-import { viewsOf } from "./views.js"
+import { opensFor, viewsOf } from "./views.js"
 
 const longest = 1920
 const usual = 1440
@@ -72,7 +72,7 @@ function actOf(asked: Shot, { before, after }: Pair): Act & { readonly free: () 
   const items = itemsIn(after.pieces, hero, found, unit)
   const stands = verb === "stand" || items.all.length < 2 ? found : new Map()
   const shared = sharedOf()
-  const old = townOf(before, 1, unit, [press, words], shared)
+  const old = townOf(before, 1, unit, words === null ? [press] : [press, words], shared)
   const fresh = townOf(after, -1, unit, [], shared)
   const grounds = [new Color(before.ground), new Color(after.ground)] as const
   const pageSkins = pageSkin({ before: before.sheet, after: after.sheet, grounds }, shared)
@@ -91,10 +91,12 @@ function actOf(asked: Shot, { before, after }: Pair): Act & { readonly free: () 
   const [heroX, heroY] = middleOf(hero)
   const corner = Math.max(...[0, width].flatMap((x) => [0, height].map((y) => Math.hypot(x - pressX, y - pressY))))
   const farOf = (piece: Piece) => {
-    const { x, y } = piece
-    const [middle, level] =
-      piece.own === null ? middleOf(piece) : [clamp(pressX, x, x + piece.width), clamp(pressY, y, y + piece.height)]
-    return Math.hypot(middle - pressX, level - pressY)
+    const [x, y] = middleOf(piece)
+    const [wide, high] = piece.own === null ? [0, 0] : [piece.width / 2, piece.height / 2]
+    return Math.hypot(
+      Math.max(0, Math.abs(x - pressX) - press.width / 2 - wide),
+      Math.max(0, Math.abs(y - pressY) - press.height / 2 - high),
+    )
   }
   const standing = after.pieces.map((_, index) => {
     let at = index
@@ -103,7 +105,9 @@ function actOf(asked: Shot, { before, after }: Pair): Act & { readonly free: () 
   })
   const plated = before.pieces.some((piece) => piece.own !== null && holds(press, piece))
   const sinks = before.pieces.map((piece) => holds(press, piece) && (piece.own !== null || !plated))
-  const typed = before.pieces.map((piece) => piece.own === null && holds(words, piece) && !holds(press, piece))
+  const typed = before.pieces.map(
+    (piece) => words !== null && piece.own === null && holds(words, piece) && !holds(press, piece),
+  )
   const half = new Vector3(width / 2, 0, height / 2)
   return {
     thing,
@@ -111,7 +115,7 @@ function actOf(asked: Shot, { before, after }: Pair): Act & { readonly free: () 
     on(shot, { ratio }) {
       const held = (beat: number) => heldAt(shot, beat)
       const pause = shot.beats - actedBeats(shot)
-      const times = timesOf(actedBeats(shot))
+      const times = timesOf(actedBeats(shot), words === null)
       const { press: pressed, arrives, falls, lands } = times
       const band = 70 * unit
       const doing = doingOf(verb, { items, press, times, unit })
@@ -137,9 +141,14 @@ function actOf(asked: Shot, { before, after }: Pair): Act & { readonly free: () 
       })
       const staging = { ...places, pieces: after.pieces, stands, width, height, unit }
       const views = viewsOf({ ...staging, doing: doing === null ? null : { verb, items } }, times, ratio)
-      const flatAt = (beat: number) => smooth(span(beat, lands - 0.6, lands))
+      const opens = (beat: number) =>
+        words === null ? smooth(span(beat, 0.6 * opensFor * pressed, 1.6 * opensFor * pressed)) : 1
+      const flatAt = (beat: number) => Math.max(1 - opens(beat), smooth(span(beat, lands - 0.6, lands)))
       const swellAt = (beat: number) =>
         most * unit * smooth(span(beat, pressed, pressed + 0.5)) * (1 - smooth(span(beat, arrives - 0.4, arrives)))
+
+      const writes = (piece: Piece, line: Box) =>
+        pressed * ((0.95 * (piece.x - line.x)) / Math.max(1, line.width) - 0.3)
 
       function poseOld(beat: number) {
         const push =
@@ -147,8 +156,8 @@ function actOf(asked: Shot, { before, after }: Pair): Act & { readonly free: () 
             ? smooth(span(beat, pressed - 0.12, pressed))
             : 1 - smooth(span(beat, pressed + 0.15, pressed + 0.6))
         const rises = old.pieces.map((piece, index) => {
-          const born = pressed * ((0.95 * (piece.x - words.x)) / Math.max(1, words.width) - 0.3)
-          const up = typed[index]! ? risen(beat - born, 0) : 1
+          const up =
+            words !== null && typed[index]! ? risen(beat - writes(piece, words), 0) : Math.max(flat, opens(beat))
           return up * (sinks[index]! ? 1 - 0.8 * push : 1)
         })
         const seats = old.seats(rises)
@@ -227,12 +236,13 @@ function actOf(asked: Shot, { before, after }: Pair): Act & { readonly free: () 
           const landed = beat >= lands
           shared.swell.value.set(pressX - width / 2, pressY - height / 2, front.at(beat), swellAt(beat))
           shared.band.value = band
+          shared.button.value.set(press.width / 2, press.height / 2)
           shared.plain.value = flatAt(beat)
           surround.visible = beat > falls
-          surround.material.opacity = flatAt(beat)
-          shared.whole.value = landed ? 1 : 0
+          surround.material.opacity = beat > falls ? flatAt(beat) : 0
+          shared.whole.value = landed || opens(beat) <= 0 ? 1 : 0
           shared.home.value = doing === null || beat < pressed || beat > lands - 0.8 ? 1 : 0
-          old.mesh.visible = beat < arrives
+          old.mesh.visible = beat < arrives && opens(beat) > 0
           fresh.mesh.visible = beat > pressed && !landed
           if (old.mesh.visible) poseOld(beat)
           if (fresh.mesh.visible) poseFresh(beat)

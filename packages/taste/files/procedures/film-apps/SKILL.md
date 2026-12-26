@@ -47,7 +47,7 @@ If two fit, take the one a stranger would name when they see the result. A secon
 Each place is `"x y width height"` in shares of its own screenshot, from 0 to 1, close around the thing.
 
 - `press`, on the first: the button. Without it the shot guesses, and it guesses wrong on a screen with many buttons.
-- `words`, on the first: the line the person wrote or chose. The picture opens close on it and on the button.
+- `words`, on the first: the line a person types there, such as a prompt or a search. The picture opens close on it while it is written. **Leave it out when nothing is typed**: then the picture opens on the whole screen, flat and sharp, and dives to the button.
 - `hero`, on the second: what they came for. The verb acts on this. The biggest group of like shapes is the best one: bars, cards, rows, or the lines of a list. Photos in it stay whole and stand up like cards. Cards on a page with a colour gradient or a photo behind them stay flat, so name a group on a plain page. So do cards that have only a wide soft shadow and no line or colour of their own. Rows parted only by thin lines don't stand up: give them `sort`, `tear` or `pull`.
 
 The light above is a low sun: long shadows make small pieces read. Keep it low, and turn it to the other side when the button sits on the left.
@@ -59,6 +59,20 @@ It keeps its own camera, so leave out `camera`, `move` and `clone`. One screensh
 - **The first second is a screen that reads.** From the frame at 1.0 s, with the sound off, a stranger can say what this app is for.
 - **One cause for everything.** The press sinks the button, the button wakes the screen. Put a finger on each motion and say what caused it. Cut the ones with no answer.
 - **The last frame is the real screen.** Hold it. Nothing moves after it lands. Then the name, in a shot of its own, set the way the app sets things.
-- The whole film is short: this shot, and the name. Add a third shot only when it shows what the person does with the result.
+- The whole film is short: this shot, and the name, 20 to 28 beats together. Add a third shot only when it shows what the person does with the result. Where `film` asks for more shots or a later great moment, this guide wins.
+
+The name stands in the app's own colour, and the finished screen drops in beside it. The `_` keeps its place, so it can't cover a letter:
+
+```js
+insert({
+  kind: "shot",
+  name: "Name",
+  beats: 6,
+  ground: "#1f7a4d",
+  words: { text: "Rotafold_", line: "Fill the week", place: "behind", size: 0.94, ink: "#ffffff" },
+  actors: [{ photo: after, at: 1, move: { how: "drop" } }],
+  camera: { from: { az: -4, el: 5, far: 4.4, y: 0.38 }, to: { az: 2, far: 4 } },
+})
+```
 
 **It goes wrong when** a laptop or a phone floats at an angle on a gradient, glass cards hang in the air, captions list features one after another, everything moves all the time, or the film claims a waiting time nobody measured.

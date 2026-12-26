@@ -54,9 +54,11 @@ const inOneRow = itemsIn(
 )
 
 test("the camera's views follow each other, in short shots too", () => {
-  for (const beats of [0.5, 1, 2, 4, 8, 16]) {
+  const typed = [places.words, null].flatMap((words) => [0.5, 1, 2, 4, 8, 16].map((beats) => ({ words, beats })))
+  for (const { words, beats } of typed) {
     const staging = {
       ...places,
+      words,
       hero,
       pieces: lines,
       stands: new Map(),
@@ -65,7 +67,9 @@ test("the camera's views follow each other, in short shots too", () => {
       unit: 1,
       doing: null,
     }
-    const beatsAt = viewsOf(staging, timesOf(beats), 16 / 9).map(({ at }) => at)
+    const views = viewsOf(staging, timesOf(beats, words === null), 16 / 9)
+    const beatsAt = views.map(({ at }) => at)
+    expect(views[0]!.el === 90, "with nothing typed the film opens on the whole screen").toBe(words === null)
     expect(beatsAt, `${beats}`).toEqual(beatsAt.toSorted((a, b) => a - b))
     expect(new Set(beatsAt).size, `${beats}`).toBe(beatsAt.length)
   }
