@@ -7,7 +7,7 @@ import { detachedNote, noteDetached } from "./detached-note.js"
 import { knowPictures } from "./balance-logos.js"
 import { planImages } from "./plan-images.js"
 import { grownResize, resizedBelowMinimum, resizedPastFit } from "./box-minimum.js"
-import { imagesPerCall, laidAheadChars } from "./budget.js"
+import { imagesPerCall, laidAheadChars, shotsPerCall } from "./budget.js"
 import { budgeted, CallRefused, charged, handBackIfDrawn, owedRest, unlessRefused } from "./call-budget.js"
 import type { DeckHost, Opened, Shot, Traced } from "./deck-host.js"
 import { filmOperationOf, filmVerbs } from "./film-ops.js"
@@ -38,6 +38,7 @@ export type Plan = {
   readonly found: Map<string, NamedImage>
   images: number
   traced: number
+  looks: number
   source?: { key: string; pixels: Traced }
   view: doom.Doom
   ops: number
@@ -168,6 +169,7 @@ export function newPlan(
     found: new Map(),
     images: 0,
     traced: 0,
+    looks: 0,
     view: opened.fold,
     ops: 0,
     read: false,
@@ -474,6 +476,15 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
     images: (names, field) => fetched(plan, op, verb, names, field),
     ...modelsOf(plan),
     ...photoOf(plan),
+    look: async (pictures) => {
+      if (plan.looks >= shotsPerCall) return "many"
+      plan.looks += 1
+      const image = await plan.host.look?.(plan.opened.deck, pictures)
+      if (image === undefined)
+        stop(plan, op, verb, refused("field", { note: "The photo could not be shown. Ask again in a few seconds." }))
+      plan.seen.push(image)
+      return "seen"
+    },
     traceImage: async (asset, size, crop) => {
       if (plan.traced >= tracesPerCall[doom.deckProduct(plan.view) === "motion" ? "film" : "deck"]) return "many"
       plan.traced += 1

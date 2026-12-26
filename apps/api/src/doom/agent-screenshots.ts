@@ -99,12 +99,13 @@ export function deckPainter({
   }
 }
 
-export function deckSheet(shots: DeckScreenshots, email: string): NonNullable<DeckHost["sheet"]> {
+export function deckSheet(shots: DeckScreenshots, email: string, large = false): NonNullable<DeckHost["sheet"]> {
   return (size, tiles) =>
     shots.pictures.sheet({
       account: email,
       size,
       tiles: tiles.map(({ number, shot }) => (shot === undefined ? { number } : { number, data: shot })),
       bytes: sheetBytes,
+      large,
     })
 }

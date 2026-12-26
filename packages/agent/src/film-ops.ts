@@ -1,10 +1,11 @@
 import { screenshotWidths } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { filmMusic } from "@airdesign/taste"
+import { filmFaces, filmMusic } from "@airdesign/taste"
 
 import {
   type Fields,
   insertPhoto,
+  lookAt,
   listed,
   only,
   photosIn,
@@ -72,7 +73,7 @@ function shotNode(at: OperationContext, target: unknown): doom.NodeId {
 
 const insert = defineOperation({
   name: "insert",
-  fields: ["kind", "after", "image", "cutOut", "thick", "core", "colors", ...shotFields],
+  fields: ["kind", "after", "image", "cutOut", "thick", "core", "colors", "sides", ...shotFields],
   writes: true,
   open: {},
   example: 'insert({ kind: "shot", photo, words: "KITE", camera: "push" })',
@@ -96,7 +97,7 @@ const insert = defineOperation({
 
 const update = defineOperation({
   name: "update",
-  fields: ["target", "cutOut", "thick", "core", "colors", ...shotFields],
+  fields: ["target", "cutOut", "thick", "core", "colors", "sides", ...shotFields],
   writes: true,
   open: {},
   example: 'update({ target: shot, camera: "circle" })',
@@ -145,6 +146,7 @@ function soundOf(view: doom.Doom) {
     tempo: wide?.bpm ?? first.bpm,
     key: wide?.key ?? first.key,
     music: wide?.music ?? first.music,
+    ...(wide?.face === undefined ? {} : { face: wide.face }),
     level: { music: wide?.["level.music"] ?? first.level, moves: wide?.["level.moves"] ?? first.level },
   }
 }
@@ -171,7 +173,7 @@ function shotsOf(view: doom.Doom) {
 }
 
 const toldPhotos = (photos: Photos) =>
-  [...photos].flatMap(([id, { name, from, made, thick, core, colors }]) =>
+  [...photos].flatMap(([id, { name, from, made, thick, core, colors, sides }]) =>
     photoOf(photos, id).paint !== undefined
       ? []
       : [
@@ -183,6 +185,7 @@ const toldPhotos = (photos: Photos) =>
             thick,
             ...(core === undefined ? {} : { core }),
             colors,
+            ...(sides === undefined ? {} : { sides: sides.map(({ cut, turn }) => ({ image: cut, turn })) }),
           },
         ],
   )
@@ -226,22 +229,23 @@ const get = defineOperation({
 
 const variables = defineOperation({
   name: "variables",
-  fields: ["name", "tempo", "key", "music", "level"],
+  fields: ["name", "tempo", "key", "music", "level", "face"],
   writes: true,
   open: {},
   example: 'variables({ tempo: 124, music: "midnight" })',
   run: async (at, fields) => {
-    only(at, fields, ["name", "tempo", "key", "music", "level"], "A film")
-    const { name, tempo, key, music, level } = fields
+    only(at, fields, ["name", "tempo", "key", "music", "level", "face"], "A film")
+    const { name, tempo, key, music, level, face } = fields
     const wrong = wrongIn(at)
     if (music !== undefined && !filmMusic.some((track) => track === music))
       wrong("music", `Give one of ${listed(filmMusic)}.`)
+    if (face != null && !filmFaces.some((each) => each === face)) wrong("face", `Give one of ${listed(filmFaces)}.`)
     if (level !== undefined && (typeof level !== "object" || level === null))
       wrong("level", "Give { music, moves }, each from 0 to 1.")
     const { music: loud, moves, ...other } = (level ?? {}) as Fields
     only(at, other, [], "level")
     if (name !== undefined) await at.edit({ op: "variables", name })
-    const entries = { bpm: tempo, key, music, "level.music": loud, "level.moves": moves }
+    const entries = { bpm: tempo, key, music, face, "level.music": loud, "level.moves": moves }
     const asked = Object.entries(entries).filter(([, value]) => value !== undefined)
     if (asked.length > 0) await at.step({ op: "film", entries: Object.fromEntries(asked) })
     return { name: doom.deckName(at.view), ...soundOf(at.view) }
@@ -253,8 +257,10 @@ const screenshot = defineOperation({
   fields: ["target"],
   open: {},
   example: "screenshot({ target: shot })",
-  run: (at, { target, ...rest }) => {
+  run: async (at, { target, ...rest }) => {
     only(at, rest, ["target"], "screenshot")
+    const photo = typeof target === "string" ? photosIn(at.view).get(target) : undefined
+    if (photo !== undefined) return lookAt(at, photo)
     if (target === undefined) at.sheet()
     else at.screenshot(shotNode(at, target), screenshotWidths.usual)
     return "Each picture shows a shot at four moments, left to right, then down: its first frame, a third, two thirds, its last frame."

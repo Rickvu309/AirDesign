@@ -70,6 +70,30 @@ describe("the server lays a deck's slides on a contact sheet", () => {
     expect(ink).toBeGreaterThan(20)
   }, 30_000)
 
+  it("fits nine large photos full of detail in the bytes of one picture", async () => {
+    const detail = await sharp({
+      create: {
+        width: 1200,
+        height: 1200,
+        channels: 3,
+        background: colours[0]!,
+        noise: { type: "gaussian", mean: 128, sigma: 40 },
+      },
+    })
+      .blur(1.5)
+      .jpeg()
+      .toBuffer()
+    const tiles = Array.from({ length: 9 }, (_, at) => ({ number: at + 1, data: detail.toString("base64") }))
+    const made = await painter().sheet({
+      account: "one@example.com",
+      size: { w: 1, h: 1 },
+      tiles,
+      bytes: sheetBytes,
+      large: true,
+    })
+    expect((await pixels(made)).info.width).toBeGreaterThan(1_000)
+  }, 30_000)
+
   it("gives back no sheet when it cannot fit the bytes it was given", async () => {
     expect(await sheetOf(2_000)).toBeUndefined()
   }, 30_000)

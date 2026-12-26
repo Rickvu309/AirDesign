@@ -123,6 +123,7 @@ export function filmOf({ wide, shape, cuts, inner }: FilmRead): Film | null {
     fps: wide?.fps ?? firstRate,
     shots: [first, ...rest, ...inner.map(({ shot }) => ({ ...shot, skipped: true }))],
     material: materialsIn(wide),
+    ...(wide?.face === undefined ? {} : { face: wide.face }),
     score: {
       key: wide?.key ?? 0,
       music: wide?.music ?? firstMusic,

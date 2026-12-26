@@ -271,6 +271,7 @@ export type DeckHost = {
   readonly uploadLink?: (deck: DeckId) => Promise<UploadLink>
   readonly photos?: (ask: PhotoAsk) => Promise<PhotosFound>
   readonly photo?: PhotoEditor
+  readonly look?: (deck: DeckId, pictures: readonly StoredPicture[]) => Promise<string | undefined>
   readonly traceImage?: (deck: DeckId, asset: StoredPicture, size: number, crop?: TraceCrop) => Promise<TraceResult>
   readonly measure?: (
     folds: readonly doom.Doom[],

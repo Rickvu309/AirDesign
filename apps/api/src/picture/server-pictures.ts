@@ -232,13 +232,14 @@ export class ServerPictures {
     tiles,
     size,
     bytes,
+    large,
   }: Omit<SheetJob, "id"> & { readonly account: string }): Promise<string | undefined> {
     if (this.full(account)) return Promise.resolve(undefined)
     return new Promise((resolve) =>
       this.queue({
         account,
         ms: this.limits.ms,
-        job: (id) => ({ sheet: { id, tiles, size, bytes } }),
+        job: (id) => ({ sheet: { id, tiles, size, bytes, large } }),
         done: (made) => resolve("data" in made ? made.data : undefined),
         halt: () => resolve(undefined),
       }),

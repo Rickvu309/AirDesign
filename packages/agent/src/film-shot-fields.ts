@@ -20,7 +20,19 @@ export type Photos = ReadonlyMap<string, ReturnType<typeof doom.materialsOf>[num
 type Fields = Readonly<Record<string, unknown>>
 type Wrong = (field: string, note: string) => never
 
-const looks = ["beats", "camera", "ground", "floor", "words", "light", "sound", "freeze", "set", "actors"] as const
+const looks = [
+  "beats",
+  "camera",
+  "ground",
+  "floor",
+  "words",
+  "light",
+  "sound",
+  "freeze",
+  "thaw",
+  "set",
+  "actors",
+] as const
 export const shotFields = ["name", "idea", "photo", ...looks] as const
 const actorFields = ["photo", "form", "clone", "move", "size", "turn", "tilt", "x", "y", "z", "at", "sound"] as const
 
@@ -62,6 +74,7 @@ const alone = { n: 1, how: "one", gap: 1, word: "", dress: 0 } as const satisfie
 const leaves = (how: unknown) => how === "out" || how === "back"
 
 function moveOf(raw: unknown, field: string, was: Move | undefined, beats: number, wrong: Wrong): Move {
+  if (raw === null) return calm
   const asked = typeof raw === "string" ? { how: raw } : given(raw, field, ["how", "amount", "every"], wrong)
   const how = (asked.how ?? was?.how ?? calm.how) as Move["how"]
   const every = how === "gather" ? Math.min(32, Math.max(1, beats - 2)) : how === "drop" || leaves(how) ? 9 : calm.every
@@ -69,6 +82,7 @@ function moveOf(raw: unknown, field: string, was: Move | undefined, beats: numbe
 }
 
 function cloneOf(raw: unknown, field: string, was: Clone, wrong: Wrong): { clone: Clone; paint?: unknown } {
+  if (raw === null) return { clone: alone, paint: undefined }
   const asked =
     typeof raw === "string" ? { how: raw } : given(raw, field, ["how", "n", "gap", "word", "dress", "paint"], wrong)
   const { paint, ...rest } = asked
@@ -111,12 +125,10 @@ function actorOf(
   const move =
     askedMove === undefined ? (was?.move ?? calm) : moveOf(askedMove, `${field}.move`, was?.move, beats, wrong)
   const form = leaves(move.how) ? "photo" : was === undefined || leaves(was.move.how) ? "solid" : was.form
-  if (rest.sound !== undefined) oneOf(rest.sound, `${field}.sound`, filmSounds, wrong)
+  if (rest.sound != null) oneOf(rest.sound, `${field}.sound`, filmSounds, wrong)
   const place = { size: 1, turn: 0, tilt: 0, x: 0, y: 0, at: 0 }
-  return {
-    actor: { ...place, ...was, form, ...rest, cast, clone: cloned.clone, move } as Actor,
-    paints,
-  }
+  const { sound, ...actor } = { ...place, ...was, form, ...rest, cast, clone: cloned.clone, move } as Actor
+  return { actor: sound == null ? actor : { ...actor, sound }, paints }
 }
 
 const spelledSo: ReadonlyMap<string, string> = new Map([
@@ -145,23 +157,34 @@ function cameraOf(raw: unknown, shot: Pick<Shot, "actors" | "camera">, wrong: Wr
     ...shot.camera.from,
     ...(from === undefined ? {} : given(from, "camera.from", eyeFields, wrong)),
   }
-  const base = from !== undefined && to !== undefined ? starts : shot.camera.to
+  const carried = from === undefined || to === undefined ? {} : given(from, "camera.from", eyeFields, wrong)
   return {
     from: starts,
-    to: { ...base, ...(to === undefined ? {} : given(to, "camera.to", eyeFields, wrong)) },
+    to: { ...shot.camera.to, ...carried, ...(to === undefined ? {} : given(to, "camera.to", eyeFields, wrong)) },
     ease: (ease ?? shot.camera.ease) as Camera["ease"],
   }
 }
 
 const mostLetters = 40
+const mostLines = 3
+const wordFields = ["text", "place", "size", "ink", "x", "y", "arrive", "make", "line"] as const
+const lightFields = ["az", "el", "hard", "window", "sky", "sweep"] as const
+
+const filled = <Kept extends object>(fields: Kept): Kept =>
+  Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== null)) as Kept
 
 function wordOf(raw: unknown, was: Word, wrong: Wrong): Word {
-  if (raw === null || raw === "") return { ...was, text: "", place: "none" }
-  const asked = typeof raw === "string" ? { text: raw } : given(raw, "words", ["text", "place", "size", "ink"], wrong)
+  if (raw === null || raw === "") return { text: "", place: "none", size: was.size, ink: was.ink }
+  const asked = typeof raw === "string" ? { text: raw } : given(raw, "words", wordFields, wrong)
   if (typeof asked.text === "string" && [...asked.text].length > mostLetters)
     return wrong("words", `Words on a shot hold at most ${String(mostLetters)} letters.`)
-  const place = was.place === "none" && typeof asked.text === "string" ? "behind" : was.place
-  return { ...was, place, ...asked } as Word
+  if (typeof asked.text === "string" && asked.text.split("\n").length > mostLines)
+    return wrong("words.text", `Words on a shot stand in at most ${String(mostLines)} lines.`)
+  if (typeof asked.line === "string" && asked.line.includes("\n"))
+    return wrong("words.line", "The small line is one line. Take the line break out.")
+  const says = typeof asked.text === "string" || typeof asked.line === "string"
+  const place = was.place === "none" && says ? "behind" : was.place
+  return filled({ ...was, place, ...asked }) as Word
 }
 
 function setOf(raw: unknown, was: Shot["set"], wrong: Wrong): NonNullable<Shot["set"]> {
@@ -190,13 +213,13 @@ const mostActors = 8
 
 const standing: ReadonlySet<Actor["form"]> = new Set(["solid", "cuts", "print"])
 
-function middleOf({ actors: [lead], floor, word }: Pick<Shot, "actors" | "floor" | "word">): number {
-  if (lead === undefined || !floor || word.place === "behind") return 0
+function middleOf({ actors: [lead], floor }: Pick<Shot, "actors" | "floor">): number {
+  if (lead === undefined || !floor) return 0
   if (lead.clone.how === "line") return 0.3 * lead.size
   return lead.clone.how === "one" && standing.has(lead.form) ? 0.5 * Math.min(1, lead.size) : 0
 }
 
-function aimed(was: Shot | undefined, next: Pick<Shot, "actors" | "floor" | "word">): Camera {
+function aimed(was: Shot | undefined, next: Pick<Shot, "actors" | "floor">): Camera {
   const y = middleOf(next)
   if (was === undefined) return { from: { ...level, y }, to: { ...level, y }, ease: "push" }
   const { from, to, ease } = was.camera
@@ -239,19 +262,24 @@ export function shotFrom(
   const ground = (asked.ground ?? held.ground) as doom.Hex
   const word = asked.words === undefined ? held.word : wordOf(asked.words, held.word, wrong)
   const floor = (asked.floor ?? held.floor) as boolean
-  const next = { ...held, beats, actors, camera: aimed(was, { actors, floor, word }) }
+  const next = { ...held, beats, actors, camera: aimed(was, { actors, floor }) }
   const inked = typeof asked.words === "object" && asked.words !== null && "ink" in asked.words
   const readable = /^#[0-9a-f]{6}$/i.test(ground)
   const stops = held.freeze === undefined ? undefined : Math.min(held.freeze, beats)
   const freeze = asked.freeze === undefined ? stops : (asked.freeze as number | null)
   const recolored = asked.ground !== undefined || asked.words !== undefined || asked.photo !== undefined
   const set = asked.set === undefined ? held.set : asked.set === null ? undefined : setOf(asked.set, held.set, wrong)
-  if (asked.sound !== undefined) oneOf(asked.sound, "sound", filmSounds, wrong)
+  const sound = asked.sound === null ? "none" : (asked.sound ?? held.sound)
+  if (asked.sound != null) oneOf(sound, "sound", filmSounds, wrong)
   const light =
     asked.light === undefined
       ? held.light
-      : { ...held.light, ...given(asked.light, "light", ["az", "el", "hard"], wrong) }
-  const { freeze: _freeze, thaw, set: _set, ...rest } = next
+      : filled({ ...held.light, ...given(asked.light, "light", lightFields, wrong) })
+  const { freeze: _freeze, thaw: thawed, set: _set, ...rest } = next
+  const later = thawed !== undefined && freeze != null && thawed >= freeze && thawed <= beats ? thawed : undefined
+  const thaw = asked.thaw === undefined ? later : asked.thaw
+  if (thaw != null && freeze == null)
+    return wrong("thaw", "Give freeze too, the beat everything stops. thaw is the beat it goes on.")
   const shot = {
     ...rest,
     camera:
@@ -263,8 +291,9 @@ export function shotFrom(
         ? word
         : { ...word, ink: filmInk(word.ink, ground, colors(actors[0]?.cast)) },
     light,
-    sound: asked.sound ?? held.sound,
-    ...(freeze == null ? {} : { freeze, ...(thaw === undefined || thaw <= freeze || thaw >= beats ? {} : { thaw }) }),
+    sound,
+    ...(freeze == null ? {} : { freeze }),
+    ...(thaw == null ? {} : { thaw }),
     ...(set === undefined ? {} : { set }),
   } as unknown as Shot
   return { shot, paints: new Map(made.flatMap(({ paints }) => [...paints])) }

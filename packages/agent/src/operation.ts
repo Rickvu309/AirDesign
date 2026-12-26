@@ -39,6 +39,7 @@ export type OperationContext = {
     readonly keep: (bytes: Uint8Array) => Promise<string | undefined>
     readonly read: (sha256s: readonly string[]) => Promise<ReadonlyMap<string, Uint8Array>>
   }
+  readonly look: (pictures: readonly StoredPicture[]) => Promise<"seen" | "many">
   readonly traceImage: (asset: StoredPicture, size: number, crop?: TraceCrop) => Promise<TraceResult | "many">
   readonly photo?: {
     readonly recipes: (assets: readonly string[]) => Promise<ReadonlyMap<string, PhotoRecipe>>

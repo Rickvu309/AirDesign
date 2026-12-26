@@ -117,6 +117,7 @@ function stoppingDeck(): OperationContext {
     fetches: true,
     images: stop,
     photo: { recipes: stop, bake: stop, shadow: stop },
+    look: stop,
     traceImage: stop,
     pictures: stop,
     named: stop,

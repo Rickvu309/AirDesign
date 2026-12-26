@@ -50,6 +50,7 @@ export { headlineProblems } from "./headline-problems.js"
 export {
   filmCamera,
   filmCameras,
+  filmFaces,
   filmInk,
   filmMusic,
   filmSets,

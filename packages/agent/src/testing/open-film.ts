@@ -1,0 +1,44 @@
+import type { DeckId } from "@airdesign/catalog"
+import * as doom from "@airdesign/doom"
+import { testTheme } from "@airdesign/doom/testing"
+import { expect } from "vitest"
+
+import { callTool, type DeckHost, type Session } from "../index.js"
+import { brandImages } from "./brand-logos.js"
+import { memoryDecks } from "./memory-decks.js"
+import { photoStandIn } from "./photo-stand-in.js"
+
+const film = () =>
+  doom.doomFromTree({ theme: testTheme, size: { w: 1920, h: 1080, product: "motion" }, slides: [{ children: [] }] })
+    .doom
+
+export async function openFilm(extra: Partial<DeckHost> = {}) {
+  const decks = memoryDecks(film)
+  const host: DeckHost = {
+    ...decks,
+    images: brandImages,
+    photo: photoStandIn(),
+    traceImage: async () => ({ rgba: new Uint8Array([220, 40, 30, 255]), width: 1, height: 1 }),
+    measure: async () => ({ measure: doom.measureWith({}), missing: new Map() }),
+    ...extra,
+  }
+  let calls = 0
+  const pictures: string[] = []
+  const session: Session = { agent: "aira", mint: () => `minted${String(calls)}` }
+  const call = async (args: unknown) => {
+    session.once = `call${String((calls += 1))}`
+    const answer = await callTool("airdesign_execute", args, session, host)
+    pictures.push(...(answer.screenshots ?? []))
+    return answer.fields as Record<string, any>
+  }
+  const deck = (await call({ script: "createDeck()" })).deck as DeckId
+  const run = (script: string) => call({ deck, script })
+  const landed = async (script: string) => {
+    const answer = await run(script)
+    expect(answer.ok, JSON.stringify(answer)).toBe(true)
+    return answer
+  }
+  return { run, landed, pictures, fold: () => decks.decks.get(deck)! }
+}
+
+export const photo = 'const photo = insert({ kind: "photo", name: "Kite", image: "brand:stripe.com", cutOut: true })\n'

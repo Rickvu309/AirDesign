@@ -63,6 +63,7 @@ insert({
 - **Nothing is still for longer than a beat.** The camera creeps, the product lands, or the light crosses. A creep is 8 to 14 degrees or a tenth of the distance over the shot, never zero.
 - **One big mover per shot.** When the crowd dances, the camera glides. When the camera flies, the crowd holds.
 - **A solid is made from one photo, seen from the front.** Keep `az` within 15 degrees of 0, and 10 when it fills the picture. From higher than 20 degrees a lone product looks like a paper cut. Crowds may be seen from 40.
+- **Two photos make a body.** Photos of one product from other sides belong together: `update({ target: front, sides: [{ photo: other, turn: 90 }] })`. `turn` is where each was taken from: 90 from the right of the front photo, 180 from behind, -90 from the left. With a photo from the side the camera may go all the way round. With the front and the back alone it may too, but only inside a fast turn. `screenshot({ target: photo })` shows a photo and the product lifted out of it: look at each before you build, and join what is the same product.
 - **Real, never dressed up.** No glow, sparkle, smoke, flare or spinning for its own sake. If you froze the frame, it should hang on a wall as a poster.
 
 **Changing and ordering**
@@ -80,19 +81,23 @@ insert({
 - `move: { how, amount, every }`. For one: `drop` lands on beat 1, `turn`, `spin`, `flip`, `open` for slices. For many: `hop`, `wave` (keep `amount` under .5), `double` (twice as many each `every` beats), `gather`, `burst`, `chase`. `every` is in beats: 1 is on each beat.
 - `size`, `turn`, `tilt`, `x`, `y`, `z`, and `at`, the beat it arrives.
 
+**Stopping time.** `freeze: 2` holds the products from beat 2, and `thaw: 4` lets them go on from there. The camera, the light and the words go on meanwhile. What the products had planned after the pause comes that much later, so give the shot the beats back.
+
 **Shots that are directed already.** `set: { name }` beside `photo` plays one with its own camera, so leave out `camera`, `clone` and `move`. Take one at most in a film, where it is the great moment or the opening.
 
 - `leap`: the person's own photo lies there as a print, the product jumps out of it on beat 4 and lands on beat 5. Give it 6 beats for the leap alone, or 12 and it multiplies into a crowd. It needs a photo that still has its background.
-- `avalanche`: one product, then thousands of it break loose and rush past you. 8 beats or more.
+- `avalanche`: one product, then thousands of it break loose and rush past you. 8 beats or more. It starts again from one, so cut to it from a close or quiet shot, never from a crowd.
 - `round`: 4 to 8 photos with one round thing in each, one actor for each photo. The circle stays in its place, turning, while everything around it changes on the beat. Give it about a beat for each photo.
 
 ## 5. Words are things
 
-`words: { text, place, size, ink }`. `place: "behind"` puts large letters behind the product, and the product hangs in the middle of the picture, so aim the camera at `y: 0`. `size` is their share of the picture's width, spaces included.
+`words: { text, place, size, ink }`. `place: "behind"` stands solid letters on the floor behind the product, `"floor"` lays them on it. `make: "painted"` puts them on the wall as paint. `size` is their share of the picture's width.
 
-- **Spaces are room for the product.** `"TWO    "` leaves a gap after the word, `"GR   ND"` one inside it. Set the product's `x` in that gap and look. Word and product then read as one line, equally tall.
+- **`_` keeps a place for the product.** `"TWO_"` stands it after the word, `"GR_ND"` inside it, as tall as the letters. Leave out the product's `x`, `y` and `size`, and nothing can cover a letter. Use it for the name. It works once, for one product with `place: "behind"`: beside a crowd or on the floor it is written as a line.
+- **Without `_` a wide product hides the word behind it.** Move the letters up with `y`, or to the side with `x`, or give the word its own shot.
+- `text` takes up to three lines, split by `\n`. `line` is one small line under them, such as a date. `arrive: "whole"` brings the word in one piece instead of letter by letter.
+- One typeface for the whole film: `variables({ face })` with `anton` (tall, loud), `archivo` (wide, plain), `bodoni` (fine, for perfume and fashion), `newsreader` (a book) or `geist`. Choose it like the colours, from what the product is.
 - **The name is never covered, cropped or soft.** Not by a handle, not by a shadow, not at the last frame of the move. Look at the first and the last frame of every shot with words.
-- **A wide product covers a word behind it.** Make it smaller and set it under the letters, `size: 0.6, y: -0.45`, or give the word its own shot.
 - A long line goes on wide letters and the camera travels along them, with the product waiting at the end like a full stop: `size: 1.4`, and `x` from left to right.
 - White or cream on a strong ground, or near black on a light one. Letters in the product's colour fight with it.
 
