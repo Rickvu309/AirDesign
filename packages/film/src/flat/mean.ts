@@ -1,5 +1,5 @@
 import type { Layer, Region, Sheets } from "./brush.js"
-import { halve } from "./effects.js"
+import { average } from "./effects.js"
 
 export type Moment = { readonly open: number; readonly close: number; readonly most: number }
 
@@ -25,7 +25,7 @@ export function meaner(pool: Sheets) {
         return one
       }
       const [early, late] = [over(from, count / 2), over(from + count / 2, count / 2)]
-      halve(early, late)
+      average(early, late, 0.5)
       pool.give(late)
       return early
     }

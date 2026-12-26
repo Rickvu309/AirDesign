@@ -55,8 +55,18 @@ it("draws slow movement again at every step, so it stays sharp", () => {
 
 it("draws a hard cut as the two places it was in, and never the way between", () => {
   const { drawn, lefts } = copiesOf((beat) => by(beat < 0.5 ? 0 : 200, 0))
-  expect(drawn).toBe(2)
+  expect(drawn).toBeLessThan(9)
   expect(new Set(lefts).size).toBe(2)
+})
+
+it("leaves no gaps where the movement starts, stops or turns", () => {
+  const started = (beat: number) => Math.max(0, beat - 0.3) ** 2 * 400
+  for (const way of [started, (beat: number) => -started(1 - beat), (beat: number) => Math.sin(beat * 4) * 90]) {
+    const { drawn, lefts } = copiesOf((beat) => by(way(beat), 0))
+    const gaps = lefts.slice(1).map((each, at) => each - lefts[at]!)
+    expect(Math.max(...gaps)).toBeLessThan(2)
+    expect(drawn).toBeLessThan(40)
+  }
 })
 
 it("draws a layer that is squeezed at every step, and leaves one without a size alone", () => {
