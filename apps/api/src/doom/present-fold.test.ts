@@ -305,7 +305,7 @@ it("sends how a film's layers move, without words that are gone, and how long it
   const title = doom.nodeId("b:8")
   const holds = { id: 3, at: 1, to: { on: title, stay: true, word: { words: "Zebra" } } }
   const holding = [
-    { node: title, prop: "type", value: "text" },
+    { node: title, prop: "type", value: "shape" },
     { node: title, prop: "parent", value: { id: startIds.slide, at: later(later(first)) } },
     { node: title, prop: "text", value: { ...notes, chars: "Buy Zebra now" } },
     { node: block, prop: "motion", value: { moves: [holds] } },
