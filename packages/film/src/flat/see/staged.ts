@@ -14,6 +14,7 @@ export type Staged = {
   readonly played: Played
   readonly stirs: readonly Stretch[]
   readonly tells: readonly Stretch[]
+  readonly turns: readonly number[]
   readonly before: Staged | undefined
 }
 
@@ -68,7 +69,11 @@ function united(all: readonly Stretch[], beats: number): readonly Stretch[] {
   return joined
 }
 
-function stirsIn(directed: Directed, { spans }: Plan, { own, next }: Played): Pick<Staged, "stirs" | "tells"> {
+function stirsIn(
+  directed: Directed,
+  { spans }: Plan,
+  { own, next }: Played,
+): Pick<Staged, "stirs" | "tells" | "turns"> {
   const { beats, same, join, plays = {} } = own
   const moves = Object.entries(directed.motion).flatMap(([layer, motion]) =>
     motion.moves.map((move) => ({ ...spans.get(layer)!.get(move.id)!, words: tellsMore(move) })),
@@ -79,7 +84,9 @@ function stirsIn(directed: Directed, { spans }: Plan, { own, next }: Played): Pi
     ...(next?.join === undefined ? [] : [{ start: (next.join.lasts ?? beats) - next.join.beats / 2, end: beats }]),
   ]
   const films = Object.keys(plays).length === 0 ? [] : [{ start: 0, end: beats }]
+  const cuts = [...moves, ...cutsIn(directed)].flatMap(({ start, end }) => (end > start ? [] : [start]))
   return {
+    turns: [...new Set(cuts)].filter((at) => at > 0 && at < beats),
     stirs: united([...moves, ...looksIn(directed), ...pairs, ...joins, ...films], beats),
     tells: united(
       moves.filter(({ words }) => words),

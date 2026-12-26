@@ -35,6 +35,15 @@ describe("a box with only the fields that change", () => {
     })
   }
 
+  it("takes a box as it was read, with its turn", () => {
+    const box = { ...asked, rotation: 12.5 }
+    const doom = build(richDeck(), read({ op: "update", target: more.frame, box }))
+    expect(boxOf(doom, more.frame)).toMatchObject(box)
+    const turned = build(richDeck(), read({ op: "update", target: more.frame, box, rotation: 45 }))
+    expect(boxOf(turned, more.frame)).toMatchObject({ ...asked, rotation: 45 })
+    expect(readIntent({ op: "insert", kind: "shape", shape: "rect", parent: ids.slide, box })).toMatchObject({ box })
+  })
+
   it("moves a line's ends by the box it keeps", () => {
     const doom = build(richDeck(), read({ op: "update", target: more.line, box: { y: 260 } }))
     expect(propOf(doom.nodes.get(more.line)!, "geometry")).toMatchObject({

@@ -11,10 +11,12 @@ import { facesIn, openTypeface } from "../typeface.js"
 import { iconId, iconsIn, imagesIn } from "../wants.js"
 import { beatsWorth, lastBeat, type Seen } from "./beats.js"
 import { barely, type Calm, type Glance, calmOf, changedIn, holdsThrough, isEmpty, isStill } from "./calm.js"
+import { type Flashes, flashesIn } from "./flash.js"
 import { type Staged, stagedOf } from "./staged.js"
 import { type ToldShot, toldOf } from "./told.js"
 
 type Source = {
+  readonly now: () => number
   readonly tools: Tools
   readonly face: (family: string) => Promise<Uint8Array>
   readonly picture: (asset: string) => Promise<Picture | undefined>
@@ -27,11 +29,14 @@ export type FilmTold = {
   readonly calm: Calm
   readonly rests: readonly Rest[]
   readonly ending?: number
+  readonly flashes: Flashes
 }
 type Wanted = { readonly bpm: number; readonly shots: readonly number[] }
 
 const look = { open: 0.06, samples: 8 } as const
 const small = { width: 192, step: 0.25, frames: 160, least: 24, layers: 60_000, next: 1 / 15, empty: 0.5 } as const
+
+const flashing = { fps: 30, width: 96, samples: 8, ms: 2_500 } as const
 
 async function gathered<Value>(ids: ReadonlySet<string>, get: (id: string) => Promise<Value | undefined>) {
   const found = await Promise.all([...ids].map(async (id) => [id, await get(id)] as const))
@@ -113,6 +118,24 @@ export async function seenFilm(film: readonly (Directed | undefined)[], source: 
   const frames = Math.min(small.frames, Math.max(small.least, small.layers / fullest))
   const step = Math.max(small.step, stirring / frames)
 
+  function flashes(): Flashes {
+    const every = staged.flatMap((each, shot) => {
+      if (each === undefined) return []
+      const { stirs, turns, plan } = each
+      return [{ shot, id: plan.shot.id, beats: plan.shot.beats, stirs, turns }]
+    })
+    if (every.length > shots.length) return { found: [] }
+    const size = { width: flashing.width, height: Math.round((flashing.width * h) / w) }
+    const brush = source.tools.sheet(size.width, size.height).getContext("2d")!
+    const [{ fps }, begins] = [flashing, source.now()]
+    const late = (share: number) => source.now() - begins > share * flashing.ms
+    const lookAt = (shot: number, beat: number, fine: boolean) => {
+      draw({ shot, beat }, brush, size, fine ? flashing.samples : 1)
+      return brush.getImageData(0, 0, size.width, size.height).data
+    }
+    return flashesIn(every, lookAt, size, { bpm, fps, late })
+  }
+
   function stretchesIn({ stirs, plan }: Staged) {
     const all: { readonly start: number; readonly end: number; readonly stirs: boolean }[] = []
     let last = 0
@@ -167,6 +190,7 @@ export async function seenFilm(film: readonly (Directed | undefined)[], source: 
       shots: toldOf(staged, bpm, shots).map((each) => ({ ...each, ...measured.get(each.id) })),
       calm: calmOf(changes),
       rests,
+      flashes: flashes(),
       ...(ends ? { ending: resting ? rests.at(-1)!.seconds : 0 } : {}),
     }
   }

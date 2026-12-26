@@ -26,7 +26,7 @@ import { needsCard } from "./picture-card.js"
 import type { StrokeStyle } from "../model/index.js"
 import type { Box } from "../model/index.js"
 import type { Geometry } from "../model/index.js"
-import { descendantsOf, isLaidOut, propOf, slideOf, zeroBox } from "../model/index.js"
+import { deckProduct, descendantsOf, isLaidOut, propOf, slideOf, zeroBox } from "../model/index.js"
 import type { Node } from "../model/index.js"
 import type { Text } from "../model/index.js"
 import { textHeight } from "../layout/index.js"
@@ -241,7 +241,8 @@ function addPicture(draft: Draft, parent: Node, intent: Add): void {
   const picture = { ...surfaced(draft, intent), geometry: shapeOf(intent, undefined) ?? shapeGeometry("rect") }
   const { cardInset: inset, cardRadius, cardFill } = defaultsOf(draft)
   const filling = picture.fills?.some((paint) => paint.kind === "image" && paint.fit !== "fit") === true
-  if (filling || !needsCard(draft.doom, parent, natural?.alpha, cardFill)) {
+  const bare = filling || deckProduct(draft.doom) === "motion"
+  if (bare || !needsCard(draft.doom, parent, natural?.alpha, cardFill)) {
     create(draft, "shape", parent.id, { ...picture, box })
     return
   }

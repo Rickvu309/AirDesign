@@ -27,6 +27,25 @@ const names = {
   speed: 1,
 } as const satisfies Partial<Record<Name, number>>
 
+const visible: Partial<Record<Name, number>> = {
+  x: 24,
+  y: 24,
+  w: 24,
+  h: 24,
+  radius: 24,
+  scroll: 24,
+  rotate: 5,
+  weight: 100,
+  blur: 4,
+  lift: 8,
+}
+const share = 0.15
+
+const cutShort = (name: Name, now: Value | undefined, goal: Value) =>
+  typeof now === "number" && typeof goal === "number"
+    ? Math.abs(goal - now) > (visible[name] ?? share)
+    : !sameValue(now, goal)
+
 export type Rest = Partial<Pose>
 const colours: ReadonlySet<string> = new Set(["fill", "ink", "stroke", "markFill"])
 
@@ -55,12 +74,17 @@ export function linesFrom(resting: Rest): Lines {
     return colours.has(name) ? mixed({ from: from.value as Hex, to: to.value as Hex, time }) : from.value
   }
 
-  function lineAt(name: Name, at: number): { readonly line: Mark[]; readonly clash: boolean } {
+  function lineAt(
+    name: Name,
+    at: number,
+  ): { readonly line: Mark[]; readonly broken: boolean; readonly clash: boolean } {
     const line = lines.get(name) ?? []
-    const clash = line.some((mark) => mark.at > at + 1e-6)
+    const left = line.filter((mark) => mark.at > at + 1e-6)
+    const here = now(name, at)
+    const clash = left.some((mark) => cutShort(name, here, mark.value))
     const kept = line.filter((mark) => mark.at <= at + 1e-6)
     lines.set(name, kept)
-    return { line: kept, clash }
+    return { line: kept, broken: left.length > 0, clash }
   }
 
   function set(name: Name, at: number, value: Value) {
@@ -70,9 +94,9 @@ export function linesFrom(resting: Rest): Lines {
 
   function go(name: Name, from: number, to: number, value: Value, ease: Ease): boolean {
     const current = now(name, from)
-    const { line, clash } = lineAt(name, from)
+    const { line, broken, clash } = lineAt(name, from)
     if (line.at(-1)?.at !== from || line.at(-1)?.value !== current)
-      line.push({ at: from, value: current ?? value, ease: clash ? "even" : "cut" })
+      line.push({ at: from, value: current ?? value, ease: broken ? "even" : "cut" })
     line.push({ at: to, value, ease })
     return clash
   }

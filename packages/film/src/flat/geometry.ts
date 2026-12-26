@@ -57,6 +57,13 @@ export function joined(one: Region, other: Region): Region {
   return { x, y, w: Math.max(one.x + one.w, other.x + other.w) - x, h: Math.max(one.y + one.h, other.y + other.h) - y }
 }
 
+export function overlap(one: Region, other: Region): Region {
+  const [x, y] = [Math.max(one.x, other.x), Math.max(one.y, other.y)]
+  const w = Math.min(one.x + one.w, other.x + other.w) - x
+  const h = Math.min(one.y + one.h, other.y + other.h) - y
+  return w <= 0 || h <= 0 ? nowhere : { x, y, w, h }
+}
+
 export function shared(one: Region, other: Region): Region {
   const [x, y] = [Math.floor(Math.max(one.x, other.x)), Math.floor(Math.max(one.y, other.y))]
   const right = Math.ceil(Math.min(one.x + one.w, other.x + other.w))

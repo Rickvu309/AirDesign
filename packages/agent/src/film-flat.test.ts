@@ -164,6 +164,39 @@ it("keeps the camera inside the shot around several layers", async () => {
   ])
 })
 
+it("takes a number, words and a camera the way an agent says them", async () => {
+  const { landed, run, fold } = await openFilm()
+  const tint = doom.resolveColor({ var: "accent1" }, doom.deckOf(fold()).theme)
+  const { result } = await landed(`${shot}
+    const sum = insert({ parent: shot, kind: "text", text: "1", size: 60, box: { x: 200, y: 800, w: 600, h: 80 } })
+    animate({ target: sum, to: { count: "1,904" } })
+    animate({ target: sum, to: { count: "−1.204.500,5 đ" } })
+    animate({ target: sum, part: "**two** sheets", to: { text: "**2 sheets**" } })
+    camera({ shot, moves: [{ at: 1, see: send }, { at: 4, see: shot, fill: 0.9, feel: "guided" }] })
+    const { box } = get({ target: send })
+    const glass = insert({ parent: card, kind: "shape", shape: "rect", fill: "${tint}80", box: { ...box, rotation: 10 } })
+    ;({ shot, sum, glass, looks: get({ target: shot }).camera })`)
+  expect(movesOf(fold(), result.sum)).toMatchObject([
+    { to: { count: 1904 } },
+    { to: { count: -1204500.5 } },
+    { part: { words: "two sheets" }, to: { text: "2 sheets" } },
+  ])
+  expect(result.looks[1]).toEqual({ at: 4, x: 960, y: 540, w: 1920, feel: "guided" })
+  const glass = fold().nodes.get(result.glass)
+  expect(doom.propOf(glass, "fills")).toMatchObject([{ kind: "solid", opacity: 0.502 }])
+  expect(doom.propOf(glass, "box")).toMatchObject({ rotation: 10 })
+  const refused = async (count: string) =>
+    String((await run(`animate({ target: "${result.sum}", to: { count: "${count}" } })`)).note)
+  expect(await refused("many")).toContain("a time such as")
+  expect(await refused("0x1F")).toContain("a time such as")
+  expect(await refused("1.204")).toContain("two ways")
+  expect(await refused("6:28")).toContain("shows no time")
+  await landed(
+    `update({ target: "${result.sum}", text: "7:00" }); animate({ target: "${result.sum}", to: { count: "6:28" } })`,
+  )
+  expect(movesOf(fold(), result.sum)?.at(-1)).toMatchObject({ to: { count: 388 } })
+})
+
 it("shifts a layer that comes over later than the join", async () => {
   const { landed, fold } = await openFilm()
   const { result } = await landed(`${shot}${next}same({ from: hand, to: plan, at: 3 })

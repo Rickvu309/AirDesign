@@ -17,6 +17,21 @@ import { filmMaterial, filmShot, placement, starts, testTheme } from "../testing
 const start = (): Doom =>
   doomFromTree({ theme: testTheme, size: { w: 1080, h: 1920, product: "motion" }, slides: [{ children: [] }] }).doom
 
+it("puts a picture in a film without a white card under it", () => {
+  const film = start()
+  const asset = "b".repeat(64)
+  const writes = compileIntent(
+    film,
+    { op: "insert", kind: "picture", parent: slidesOf(film)[0]!.id, fill: { image: asset } } as never,
+    () => nodeId("s:1"),
+    placement,
+    starts,
+    { pictures: new Map([[asset, { width: 600, height: 200, alpha: false }]]) },
+  )
+  if (isRefusal(writes) || !Array.isArray(writes)) throw new Error(JSON.stringify(writes))
+  expect(new Set(writes.map(({ node }) => node)).size).toBe(1)
+})
+
 it("writes a photo and shots, and rewrites a shot in the layer it is in", () => {
   let minted = 0
   const land = (film: Doom, intent: Parameters<typeof compileIntent>[1]) => {

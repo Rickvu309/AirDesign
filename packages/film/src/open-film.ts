@@ -1,5 +1,6 @@
 import { asPlayed, checkFilm, checkShot, type Film, type FilmShot, lengthOf, sceneOf } from "./film.js"
-import { type Flashing, flashesAcross } from "./keep/flashes.js"
+import type { Flashing } from "./keep/flash-watch.js"
+import { flashesAcross } from "./keep/flashes.js"
 import { join } from "./keep/join.js"
 import { type Piece, pieceAt, piecesOf, type Quality } from "./keep/pieces.js"
 import { keptKeys } from "./keep/store.js"

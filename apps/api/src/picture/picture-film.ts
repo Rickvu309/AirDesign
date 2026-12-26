@@ -110,6 +110,7 @@ export async function filmSheets(
   },
   asset: (name: string) => Promise<Uint8Array | undefined>,
   own: Pick<Source, "face" | "icon">,
+  now: () => number = Date.now,
 ): Promise<FilmMade | undefined> {
   const shots = job.shots.map((id) => reel.indexOf(id as doom.NodeId))
   let gone = 0
@@ -133,7 +134,7 @@ export async function filmSheets(
       const own = layers.get(id)
       return own && directedOf(fold, id, own)
     }),
-    { ...own, tools, picture },
+    { ...own, tools, picture, now },
     { bpm: doom.propOf(doom.deckNode(fold), "film")?.bpm ?? 120, shots },
   )
   const look = shots.length === 1 ? sheetLook.few : sheetLook.many
@@ -150,16 +151,23 @@ export async function filmSheets(
     return data === undefined ? [] : [{ data, shots: group.map((shot) => reel[shot]!) }]
   })
   if (sheets.length === 0) return undefined
+  const told = film.told()
+  const { until } = told.flashes
   const left = groups.slice(sheetLook.sheets).flat()
   return {
     sheets,
-    film: film.told(),
+    film: told,
     missing: gone > 0,
     notes: [
       ...(gone === 0
         ? []
         : [
             `${gone === 1 ? "1 picture" : `${String(gone)} pictures`} of the film could not be loaded, so the shots are drawn without. Ask again in a moment.`,
+          ]),
+      ...(until === undefined
+        ? []
+        : [
+            `The film is heavy, so flashing was checked only up to beat ${String(Math.floor(until.beat))} of ${doom.propOf(fold.nodes.get(until.shot as doom.NodeId), "name") ?? until.shot}.`,
           ]),
       ...(left.length === 0
         ? []
