@@ -13,6 +13,8 @@ import { serverDraws } from "./slide-painter.js"
 
 const tabHeadStart = 3_000
 const tabAnswer = 15_000
+const filmHeadStart = 10_000
+const filmAnswer = 40_000
 
 const slideKey = (fold: doom.Doom, slide: doom.NodeId) =>
   createHash("sha256").update(doom.slideKeyText(fold, slide)).digest("hex")
@@ -38,6 +40,8 @@ export function deckPainter({
 }: Painting): NonNullable<DeckHost["screenshots"]> {
   return async (deck, fold, slides, width, view) => {
     const keys = slides.map((slide) => ({ slide, key: slideKey(fold, slide) }))
+    if (doom.deckProduct(fold) === "motion")
+      return shots.take(shelfOf(deck, email), keys, Math.max(wait, filmHeadStart), filmAnswer)
     const usual = Math.min(screenshotWidths.usual, doom.deckOf(fold).size.w)
     const pixels = width ?? usual
     const asset = async (sha256: StoredPicture) => {

@@ -10,6 +10,8 @@ import { grownResize, resizedBelowMinimum, resizedPastFit } from "./box-minimum.
 import { imagesPerCall, laidAheadChars } from "./budget.js"
 import { budgeted, CallRefused, charged, handBackIfDrawn, owedRest, unlessRefused } from "./call-budget.js"
 import type { DeckHost, Opened, Shot, Traced } from "./deck-host.js"
+import { filmOperationOf, filmVerbs } from "./film-ops.js"
+import { askedField } from "./film-shot-fields.js"
 import { withCatalogFonts } from "./font-names.js"
 import { withKnownIcons } from "./icon-names.js"
 import { measuredSteps } from "./land-edit.js"
@@ -187,7 +189,7 @@ export function newPlan(
   }
 }
 
-const tracesPerCall = 4
+const tracesPerCall = { deck: 4, film: 16 } as const
 
 function modelsOf({ host: { models }, opened: { deck } }: Plan): Pick<OperationContext, "models"> {
   if (models === undefined) return {}
@@ -269,6 +271,12 @@ async function withImages(plan: Plan, op: number, verb: Verb, intent: doom.Inten
   return withAsset(intent, found)
 }
 
+function inFilmWords(refusal: doom.IntentRefusal): doom.IntentRefusal {
+  const { node: _node, prop: _prop, ...rest } = refusal
+  const field = askedField(refusal)
+  return { ...rest, ...(field === undefined ? {} : { field }) }
+}
+
 async function step(plan: Plan, op: number, verb: Verb, intent: doom.Intent, asked?: unknown) {
   if (plan.intents.length >= doom.limits.batch)
     stop(
@@ -306,7 +314,7 @@ async function step(plan: Plan, op: number, verb: Verb, intent: doom.Intent, ask
     plan.prints,
   )
   if ("fields" in stepped) stop(plan, op, verb, stepped)
-  if ("refused" in stepped) stopDoom(plan, op, verb, stepped, asked)
+  if ("refused" in stepped) stopDoom(plan, op, verb, intent.op === "film" ? inFilmWords(stepped) : stepped, asked)
   plan.intents.push(intent)
   plan.intentOps.push({ op, verb })
   for (const write of stepped.changedWrites) plan.changedWrites.add(write)
@@ -467,7 +475,7 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
     ...modelsOf(plan),
     ...photoOf(plan),
     traceImage: async (asset, size, crop) => {
-      if (plan.traced >= tracesPerCall) return "many"
+      if (plan.traced >= tracesPerCall[doom.deckProduct(plan.view) === "motion" ? "film" : "deck"]) return "many"
       plan.traced += 1
       const key = JSON.stringify([asset, size, crop?.x, crop?.y, crop?.w, crop?.h])
       if (plan.source?.key === key) return plan.source.pixels
@@ -501,7 +509,11 @@ export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promis
   plan.ops += 1
   const op = plan.ops
   const fields = fieldsOf(raw)
-  const operation = deckOperationOf(verb)!
+  const held = deckOperationOf(verb)!
+  const film = doom.deckProduct(plan.view) === "motion"
+  const operation = film && held.readsNoDeck !== true ? filmOperationOf(verb, held) : held
+  if (operation === undefined)
+    return stop(plan, op, verb, refused("field", { note: `A film takes no ${verb}. Use ${filmVerbs.join(", ")}.` }))
   const open =
     operation.open !== undefined && Object.entries(operation.open).every(([key, value]) => fields[key] === value)
   if (!open) known(plan, op, verb, fields)

@@ -24,6 +24,11 @@ function reasons(product: doom.Product) {
   } as const
 }
 
+export function presentOnlyNote(product: doom.Product, field: string): string | undefined {
+  const notes: Readonly<Record<string, string>> = reasons(product)
+  return notes[field]
+}
+
 export function presentOnlyRefusal(view: doom.Doom, intent: doom.Intent): Answer | undefined {
   if (presents(view)) return undefined
   const { transition, notes, skipped }: SlideLook =

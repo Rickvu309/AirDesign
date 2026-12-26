@@ -1,4 +1,4 @@
-import * as doom from "@airdesign/doom"
+import type * as doom from "@airdesign/doom"
 import { ImagePlus, X } from "lucide-react"
 import { useRef } from "react"
 import { Button } from "@/components/ui/button"
@@ -7,7 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { filmCopy } from "@/copy/film-copy"
 import { cn } from "@/lib/class-names"
 import { useShownPicture } from "../deck-session/index"
-import { isWhole, type Material } from "./film-photos"
+import { isWhole, type Material, photosOf } from "./film-photos"
 import type { FilmCut } from "./read-film"
 import type { ComingPhoto, FilmPhotos } from "./use-film-photos"
 
@@ -147,7 +147,7 @@ export function PhotoRow({
           }}
         />
       ))}
-      {doom.materialsOf(wide).map(([name, material]) => (
+      {photosOf(wide).map(([name, material]) => (
         <Photo
           key={name}
           deck={deck}

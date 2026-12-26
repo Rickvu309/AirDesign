@@ -22,6 +22,7 @@ import {
 } from "@airdesign/taste"
 
 import { accentBarNote } from "./accent-bar-words.js"
+import type { FilmProblem } from "./film-problems.js"
 import type { LetterOne } from "./letter-one.js"
 import { holder, moved, named } from "./layer-words.js"
 import { safeNote } from "./safe-area-words.js"
@@ -58,7 +59,7 @@ export type Finding =
   | BlockDetached
   | StaleNumber
   | LetterOne
-export type Problem = Finding & { readonly note: Said }
+export type Problem = (Finding & { readonly note: Said }) | FilmProblem
 type Band = NonNullable<ReturnType<typeof doom.slideShape>["band"]>
 
 export const nounsOf = (fold: doom.Doom) => productNouns[doom.deckProduct(fold)]

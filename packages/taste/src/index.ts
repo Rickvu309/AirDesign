@@ -47,6 +47,17 @@ export { iconProblems, type IconProblem } from "./icon-problems.js"
 export { placeholderProblems, starterWords, type PlaceholderProblem } from "./placeholder-problems.js"
 export { accentBars, type AccentBar } from "./accent-bars.js"
 export { headlineProblems } from "./headline-problems.js"
+export {
+  filmCamera,
+  filmCameras,
+  filmInk,
+  filmMusic,
+  filmSets,
+  filmSounds,
+  paintedPhoto,
+  photoBehind,
+  photoColors,
+} from "./film-look.js"
 export { valuesNote } from "./values-note.js"
 export { markProblems, type MarkProblem } from "./mark-problems.js"
 export { bare, figureWords, joined, quote, say, verbatim, type Said } from "./tree/index.js"

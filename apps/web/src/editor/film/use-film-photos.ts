@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { placeMedia } from "@airdesign/live"
+import { photoColors } from "@airdesign/taste"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "@/components/ui/toast"
 import { filmCopy } from "@/copy/film-copy"
@@ -10,7 +11,6 @@ import { photoAsk } from "../photo-edit/index"
 import {
   castOf,
   castWrites,
-  colorsOf,
   isLifted,
   isWhole,
   type Material,
@@ -122,7 +122,7 @@ export function useFilmPhotos(
     const held = materialIn(film().wide, materialId(asset))
     if (held !== undefined && !isWhole(held)) return held
     const pixels = await pixelsOf(bytes)
-    const whole = wholePhoto(name, asset, colorsOf(pixels ?? []), pixels !== undefined && isLifted(pixels))
+    const whole = wholePhoto(name, asset, photoColors(pixels ?? []), pixels !== undefined && isLifted(pixels))
     if (!isWhole(whole)) return whole
     const cut = await cutOf(photoAsk(deck), asset, signal)
     if (signal.aborted) return whole
@@ -136,7 +136,7 @@ export function useFilmPhotos(
   const colorsIn = async (asset: string) => {
     const bytes = (await readViews(deck, [asset])).get(asset)
     const pixels = bytes === undefined ? undefined : await pixelsOf(bytes)
-    return pixels === undefined ? undefined : colorsOf(pixels)
+    return pixels === undefined ? undefined : photoColors(pixels)
   }
 
   const bring = async (file: File, slide: doom.NodeId | undefined) => {

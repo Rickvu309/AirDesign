@@ -1,32 +1,42 @@
 import { useEffect, useRef } from "react"
+import type * as doom from "@airdesign/doom"
 import type { DoomDeck } from "@airdesign/live"
 import { nextTask, whenIdle } from "./paint-frames"
 import { captureSlide } from "./slide-capture"
-import { reportSlideScreenshots, unresolvedAssets } from "./slide-screenshot-report"
+import { reportSlideScreenshots, type SlideCapture, unresolvedAssets } from "./slide-screenshot-report"
 
 export const quietFor = 1_000
 const retryAfter = 5_000
 const idleWithin = 2_000
 
+type AssetUrl = (asset: string) => string | undefined
+type Capture = (view: doom.Doom, slide: doom.NodeId) => Promise<SlideCapture>
+
+const anyAsset: AssetUrl = (asset) => asset
+
 export function SlideScreenshots(props: {
   readonly client: Parameters<typeof useSlideScreenshots>[0]
-  readonly assetUrl: (asset: string) => string | undefined
+  readonly assetUrl?: AssetUrl
+  readonly capture?: Capture
 }): null {
-  useSlideScreenshots(props.client, props.assetUrl)
+  useSlideScreenshots(props.client, props.assetUrl, props.capture)
   return null
 }
 
 export function useSlideScreenshots(
   client: Pick<DoomDeck, "server" | "reportScreenshots" | "subscribe" | "screenshotsWanted"> &
     Partial<Pick<DoomDeck, "pending">>,
-  assetUrl: (asset: string) => string | undefined,
+  assetUrl: AssetUrl = anyAsset,
+  capture?: Capture,
 ): void {
   const urls = useRef(assetUrl)
+  const own = useRef(capture)
   const wake = useRef<() => void>(() => undefined)
   useEffect(() => {
     urls.current = assetUrl
+    own.current = capture
     wake.current()
-  }, [assetUrl])
+  }, [assetUrl, capture])
 
   useEffect(() => {
     let live = true
@@ -48,7 +58,7 @@ export function useSlideScreenshots(
           },
           capture: async (slide) => {
             await whenIdle(idleWithin)
-            return captureSlide(fold, slide, urls.current)
+            return own.current?.(fold, slide) ?? captureSlide(fold, slide, urls.current)
           },
           ready: (slide) => unresolvedAssets(fold, slide, urls.current).length === 0,
           current: () => live && client.server() === fold,
