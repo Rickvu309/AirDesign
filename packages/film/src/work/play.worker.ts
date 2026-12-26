@@ -99,6 +99,16 @@ function makeDecoder(): VideoDecoder {
   })
 }
 
+const keyBefore = ({ keys, times }: Head, frame: number) =>
+  keys.findLastIndex((key, index) => key === 1 && times[index]! <= frame)
+
+function onTheWay(frame: number): boolean {
+  if (open === null) return false
+  const { piece, held, next } = open
+  const from = frame - piece.at
+  return next <= held.head.times.indexOf(from) && next >= keyBefore(held.head, from)
+}
+
 async function enter(piece: Playable, from: number): Promise<boolean> {
   const mine = turn
   const held = await load(piece)
@@ -111,9 +121,7 @@ async function enter(piece: Playable, from: number): Promise<boolean> {
   const { head } = held
   let at = 0
   const starts = head.sizes.map((size) => (at += size) - size)
-  let next = 0
-  for (let index = 0; index < head.sizes.length; index++)
-    if (head.keys[index] === 1 && head.times[index]! <= from) next = index
+  const next = Math.max(0, keyBefore(head, from))
   const wanted = JSON.stringify([head.codec, head.width, head.height, head.description, head.colorSpace])
   decoder ??= makeDecoder()
   if (settings !== wanted) {
@@ -135,7 +143,7 @@ async function step(): Promise<boolean> {
   const wanted = pieceWith(want)
   if (wanted === undefined) return false
   const reached = open === null ? -1 : open.piece.at + open.next
-  if (!has(want) && (open === null || want < reached || want >= reached + ahead)) {
+  if (!has(want) && !onTheWay(want) && (open === null || want < reached || want >= reached + ahead)) {
     reset()
     return enter(wanted, want - wanted.at)
   }
