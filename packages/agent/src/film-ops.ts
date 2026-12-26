@@ -6,6 +6,7 @@ import { refused } from "./answer.js"
 import { filmProblems, shotIn } from "./film-problems.js"
 import { type Photos, photoOf, shotFields, shotFrom, toldShot } from "./film-shot-fields.js"
 import { pictureProblem } from "./named-image.js"
+import { presentOnlyNote } from "./page-refusals.js"
 import { defineOperation, type Operation, type OperationContext, roots, targeted } from "./operation.js"
 
 type Fields = Readonly<Record<string, unknown>>
@@ -23,7 +24,11 @@ const listed = (names: readonly string[]) => names.join(", ")
 
 function only(at: OperationContext, fields: Fields, names: readonly string[], what: string) {
   const unknown = Object.keys(fields).find((name) => !names.includes(name))
-  if (unknown !== undefined) wrongIn(at)(unknown, `${what} takes no ${unknown}. Its fields: ${listed(names)}.`)
+  if (unknown !== undefined)
+    wrongIn(at)(
+      unknown,
+      presentOnlyNote(at.product, unknown) ?? `${what} takes no ${unknown}. Its fields: ${listed(names)}.`,
+    )
 }
 
 async function colorsOf(at: OperationContext, asset: string): Promise<readonly doom.Hex[]> {
@@ -304,6 +309,7 @@ const get = defineOperation({
       const { w, h } = doom.deckOf(view).size
       return {
         name: doom.deckName(view),
+        product: at.product,
         size: { w, h },
         ...soundOf(view),
         photos: toldPhotos(photos),
@@ -375,9 +381,10 @@ const copy = defineOperation({
 
 const own: readonly Operation[] = [insert, update, remove, get, variables, screenshot, copy]
 const shared: readonly string[] = ["move"]
+const refusing: readonly string[] = ["exportDeck", "presentLink"]
 
 export const filmVerbs: readonly string[] = [...own.map(({ name }) => name), ...shared]
 
 export function filmOperationOf(verb: string, held: Operation): Operation | undefined {
-  return own.find(({ name }) => name === verb) ?? (shared.includes(verb) ? held : undefined)
+  return own.find(({ name }) => name === verb) ?? ([...shared, ...refusing].includes(verb) ? held : undefined)
 }
