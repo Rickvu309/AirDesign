@@ -140,7 +140,7 @@ export function arrange(into: Spot, clone: Clone, index: number, count: number, 
     case "rows": {
       const { x, y } = gridOf(count, 1.25, 1.12 * gap, 0.78 * gap)[index]!
       into.size = 0.5
-      at.set(x, -room.foot * 0.5, y)
+      at.set(x, -room.foot * room.fit * 0.5, y)
       turn.identity()
       return
     }

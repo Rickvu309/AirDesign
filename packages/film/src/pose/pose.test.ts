@@ -88,6 +88,12 @@ describe("where the things in a shot stand", () => {
       }
   })
 
+  it("stands rows of a tall thing on the ground", () => {
+    const actor = sampleActor({ clone: crowd("rows", 6) })
+    for (const [, y] of placesOf(poseOf(sampleShot({ actors: [actor], floor: true }), actor, 1, body)))
+      expect(y).toBeCloseTo(0.9 * 0.7 * 0.5)
+  })
+
   it("stands a print on its edge, lays a tilted one on the floor, and piles prints up", () => {
     const sheet = { ...body, foot: -1, high: 2, fit: 0.625, sheet: true }
     const placed = (changes: Partial<Actor>) => {
@@ -208,6 +214,15 @@ describe("the camera's way", () => {
       expect(up.y).toBeGreaterThanOrEqual(0)
       expect(degrees).toBeLessThan(70)
     }
+  })
+
+  it("is sharp on the front of a thing, not on its middle", () => {
+    const shot = sampleShot({ actors: [sampleActor()] })
+    expect(eyeOf(shot, 0, 16 / 9, 1).focus - eyeOf(shot, 0, 16 / 9, 1, 0.3).focus).toBeCloseTo(0.3, 6)
+    const aside = { ...shot.camera.from, az: 60, el: 0, x: 0, y: 0 }
+    const placed = (z: number) =>
+      sampleShot({ actors: [sampleActor({ z })], camera: { from: aside, to: aside, ease: "even" } })
+    expect(eyeOf(placed(0), 0, 16 / 9, 1).focus - eyeOf(placed(1), 0, 16 / 9, 1).focus).toBeCloseTo(0.5, 6)
   })
 
   it("does not shake for a landing the freeze has stopped", () => {

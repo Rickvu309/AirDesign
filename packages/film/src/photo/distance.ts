@@ -51,15 +51,26 @@ export function maskOf({ data }: Pick<ImageData, "data">): Uint8Array {
   })
 }
 
-export function outlineOf(mask: Uint8Array, inside: Float32Array): Float32Array {
+const nearEdge = 3
+
+export function outlineOf(mask: Uint8Array, inside: Float32Array, picture?: Pick<ImageData, "data">): Float32Array {
   const beyond = distanceInside(mask.map((is) => 1 - is))
+  const edge = inside.map((far, at) => (mask[at] ? far - 0.5 : 0.5 - beyond[at]!))
+  if (picture === undefined) return softened(edge, 2)
+  const soft = softened(
+    Float32Array.from(mask, (_, at) => picture.data[at * 4 + 3]! / 255),
+    3,
+  )
   return softened(
-    inside.map((far, at) => (mask[at] ? far - 0.5 : 0.5 - beyond[at]!)),
-    2,
+    edge.map((far, at) => {
+      const cover = soft[at]!
+      return Math.abs(far) < nearEdge && cover > 0.03 && cover < 0.97 ? (cover - 0.45) * 3.4 : far
+    }),
+    1,
   )
 }
 
-export function softened(field: Float32Array, rounds: number): Float32Array {
+function softened(field: Float32Array, rounds: number): Float32Array {
   let from = Float32Array.from(field)
   let into = new Float32Array(cells * cells)
   for (let round = 0; round < rounds * 2; round++) {

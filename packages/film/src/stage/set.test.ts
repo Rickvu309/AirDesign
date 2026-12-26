@@ -125,3 +125,16 @@ describe("a photo world on the set", () => {
     expect([12, 24, 60].map((frame) => slotAt(frame, { freeze: 2 }))).toEqual([0, 1, 1])
   })
 })
+
+describe("where the lens is sharp", () => {
+  it("is on the front of a deep thing", () => {
+    const focusOf = (deep: number) => {
+      const box = new Box3(new Vector3(-1, -1, -deep), new Vector3(1, 1, deep))
+      const set = openSet({ mesh: new Mesh(), write: () => undefined, hang: () => undefined })
+      const shot = sampleShot({ actors: [sampleActor()] })
+      const cast = { ...land, world: null, box }
+      return set.stageFor(sampleFilm(), shot, () => cast, { width: 160, height: 90 }).eye(0).focus
+    }
+    expect(focusOf(0.1) - focusOf(0.5)).toBeCloseTo(0.36, 6)
+  })
+})

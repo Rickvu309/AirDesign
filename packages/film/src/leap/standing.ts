@@ -12,7 +12,6 @@ export type Standing = {
   readonly base: readonly number[]
   readonly thick: number
   readonly rolls: boolean
-  readonly shine: number
   readonly pale: boolean
 }
 
@@ -148,24 +147,18 @@ function deepestIn(inside: Uint8Array, width: number, height: number): number {
   return deepest
 }
 
-const brightest = 175
 const paper = [247, 245, 240] as const
 
-function tonesOf(photo: Pixels, cut: Pixels): Pick<Standing, "shine" | "pale"> {
-  const light: number[] = []
+function pale(photo: Pixels, cut: Pixels): boolean {
   const behind = [0, 0, 0]
   let count = 0
   for (let at = 0; at < photo.data.length; at += 12) {
-    const colour = [photo.data[at]!, photo.data[at + 1]!, photo.data[at + 2]!] as const
-    const cover = cut.data[at + 3]!
-    if (cover > opaque) light.push(0.3 * colour[0] + 0.6 * colour[1] + 0.1 * colour[2])
-    if (cover >= 20) continue
+    if (cut.data[at + 3]! >= 20) continue
     count++
-    for (const side of [0, 1, 2] as const) behind[side]! += colour[side]
+    for (const side of [0, 1, 2] as const) behind[side]! += photo.data[at + side]!
   }
-  const high = light.sort((a, b) => a - b)[Math.floor(light.length * 0.9)] ?? brightest
   const off = paper.map((value, side) => value - behind[side]! / Math.max(1, count))
-  return { shine: clamp(brightest / Math.max(40, high), 1, 2.2), pale: count > 0 && Math.hypot(...off) < 60 }
+  return count > 0 && Math.hypot(...off) < 60
 }
 
 const placed = (middle: number, long: number, all: number) => clamp(middle - long / 2, 0, all - long)
@@ -230,6 +223,6 @@ export function standingOf(photo: Pixels, cut: Pixels, lean?: number): Standing 
     base: rolls ? flat.map(() => 0) : reachBack(flat, feetOf(edge, flat, wide), wide),
     thick: clamp((deepestIn(inside, width, height) / half) * 0.85, 0.1, 0.42),
     rolls,
-    ...tonesOf(photo, cut),
+    pale: pale(photo, cut),
   }
 }

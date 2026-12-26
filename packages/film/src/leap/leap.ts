@@ -17,7 +17,6 @@ const measured = 700
 const finestSide = 1400
 const usualMany = 256
 const usualTurn = -9
-const calmer = 0.86
 
 const numberIn = ({ set }: Shot, name: string, otherwise: number): number => {
   const value = set?.props[name]
@@ -112,7 +111,7 @@ export async function leapOf(material: Material, sources: Sources, lean?: number
   const small = Math.min(1, measured / Math.max(photo.width, photo.height))
   const sides = [Math.round(photo.width * small), Math.round(photo.height * small)] as const
   const standing = standingOf(pixelsIn(photo, ...sides), pixelsIn(thing, ...sides), lean)
-  const { box, body, print, shine } = standing
+  const { box, body, print } = standing
   const squared = async (id: string) => {
     const image = id === cut ? thing : await sources.image(id)
     const [x, y, side] = [box.x - box.half, box.y - box.half, 2 * box.half].map((part) =>
@@ -145,8 +144,6 @@ export async function leapOf(material: Material, sources: Sources, lean?: number
   const settled: Settled = { drop: new Vector3(), lies: { value: 1 } }
   for (const surface of [solid.skin, solid.shade]) settling(settled)(surface)
   for (const mesh of solid.meshes) footed(mesh, standing)
-  solid.skin.color.setScalar(shine * calmer)
-  solid.skin.specularIntensity = 0.45
   return {
     ...solid,
     act: actOf(paper, sheet, standing, settled),
