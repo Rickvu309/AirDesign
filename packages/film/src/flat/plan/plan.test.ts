@@ -216,6 +216,15 @@ it("goes on from where the camera is when one look starts inside another, and sa
   expect(faults).toMatchObject([{ why: "clash" }])
 })
 
+it("names a trip that is wiped out by the next move, not one that is as good as over", () => {
+  const trip = { at: 1, for: 3, feel: "even" as const, to: { x: 400 }, back: true }
+  const cut = (at: number) =>
+    planOf(says({ "n:1": [trip, { at, for: 1, to: { x: 20 } }] })).faults.map(({ why }) => why)
+  expect(cut(1.1)).toEqual(["clash"])
+  expect(cut(5)).toEqual(["clash"])
+  expect(cut(6.9)).toEqual([])
+})
+
 it("brings back what a layer holds, and hides what it became again, when it returns", () => {
   const back = { at: 2, for: 1, to: { as: on("n:1") }, back: true }
   const now = nowIn(says({ "n:2": [{ at: 0, for: 1, from: { as: on("n:1") } }, back] }))

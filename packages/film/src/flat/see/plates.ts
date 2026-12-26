@@ -1,0 +1,60 @@
+import type { Resolved } from "@airdesign/doom"
+import { cornersIn } from "../geometry.js"
+import type { Spot } from "../stood.js"
+import { onlyColor } from "../worded.js"
+import type { Places } from "./places.js"
+import type { Staged } from "./staged.js"
+import { hiding } from "./words.js"
+
+const covers = 0.7
+
+type Quad = readonly Spot[]
+
+export function holds(quad: Quad, { x, y }: Spot): boolean {
+  const sides = quad.map((from, at) => {
+    const to = quad[(at + 1) % quad.length]!
+    return (to.x - from.x) * (y - from.y) - (to.y - from.y) * (x - from.x)
+  })
+  return sides.every((side) => side >= 0) || sides.every((side) => side <= 0)
+}
+
+export const solidity = ({ fills }: Resolved) =>
+  Math.max(0, ...fills.map((fill) => (fill.kind === "solid" ? (fill.opacity ?? 1) : 1)))
+
+export function platesIn(staged: Staged, { paths, standAt }: Places) {
+  const all = [...paths].map(([id, path], at) => ({ id, at, path, hidden: hiding(staged, path) }))
+  type Layer = (typeof all)[number]
+
+  const isHidden = ({ hidden }: Layer, beat: number) =>
+    hidden.some(({ start, end, comes, goes }) => (comes || beat > start) && (goes || beat < end))
+
+  function clipsOf({ path }: Layer, beat: number): readonly Quad[] {
+    return path
+      .slice(0, -1)
+      .filter(({ clip }) => clip)
+      .map(({ id }) => {
+        const { found, matrix } = standAt(id, beat)
+        return cornersIn(matrix, { x: 0, y: 0, w: found.node.box.w, h: found.node.box.h })
+      })
+  }
+
+  const platesOf = (beat: number) =>
+    all.flatMap((layer) => {
+      if (solidity(layer.path.at(-1)!) < covers || isHidden(layer, beat)) return []
+      const { found, matrix } = standAt(layer.id, beat)
+      const { box, fills } = found.node
+      if (found.opacity * solidity(found.node) < covers) return []
+      const quads = [cornersIn(matrix, { x: 0, y: 0, w: box.w, h: box.h }), ...clipsOf(layer, beat)]
+      return [{ at: layer.at, id: layer.id, quads, color: found.now.fill ?? onlyColor(fills) }]
+    })
+
+  const kept = new Map<number, ReturnType<typeof platesOf>>()
+  function platesAt(beat: number) {
+    const plates = kept.get(beat) ?? platesOf(beat)
+    kept.set(beat, plates)
+    return plates
+  }
+
+  return { all, isHidden, clipsOf, platesAt }
+}
+export type Plate = ReturnType<ReturnType<typeof platesIn>["platesAt"]>[number]

@@ -1,7 +1,7 @@
-import type { IntentBox, IntentFill, IntentGradient, IntentLook, IntentPaint, IntentTracks } from "../model/index.js"
+import type { IntentBox, IntentFill, IntentLook, IntentPaint, IntentTracks } from "../model/index.js"
 import { type Align9, type Track, readAlign, readTrack, sizeMode } from "../model/index.js"
 import { languageField } from "../model/index.js"
-import { readAngle, readRotation } from "../model/index.js"
+import { readRotation } from "../model/index.js"
 import { arrowField, startArrowField } from "../model/index.js"
 import { endSchema, readEnd } from "../model/index.js"
 import { insertField } from "../model/index.js"
@@ -19,7 +19,6 @@ import {
   type ColorVar,
   type EffectStyleName,
   type Hex,
-  type IntentColor,
   type Px,
   type Sides,
   colorVars,
@@ -30,8 +29,6 @@ import {
 } from "../model/index.js"
 import {
   type Reader,
-  colorMatching,
-  boolean,
   detailOf,
   finite,
   integer,
@@ -41,13 +38,11 @@ import {
   object,
   quad,
   record,
-  refined,
   union,
   variant,
   words,
   wrongForm,
 } from "../model/index.js"
-import { embeddedPngLimits } from "../model/index.js"
 import type { DeckDefinitions, Refusal } from "../model/index.js"
 import { textStyleNames } from "../model/index.js"
 import { type Theme, readTheme } from "../model/index.js"
@@ -55,6 +50,7 @@ import { pathLimit, readPathData } from "../model/index.js"
 import { shapeNames } from "../layout/index.js"
 import { cropField, paragraphAligns, pickFrom } from "../model/index.js"
 import { rangesOf, wordLooksOf } from "./word-looks.js"
+import { gradientMost, imageFits, paintReaders, readColor } from "./intent-paint.js"
 import { type NamedLook, namedValues } from "./intent-named.js"
 import { readDeckSize, type Props } from "../model/index.js"
 import { type ValueChanges, readValueChanges } from "../model/index.js"
@@ -151,8 +147,6 @@ export type IntentRefusal = Refusal & {
 }
 
 const colorSchema = { $ref: "#/$defs/color" }
-const tintedName = new RegExp(`^(${colorVars.join("|")})([+-](100|[1-9][0-9]?))?$`)
-export const readColor = colorMatching(tintedName, 16, { code: "theme-color" }) as Reader<IntentColor>
 
 const id = () => field<NodeId>(idSchema, readId)
 
@@ -162,10 +156,9 @@ const readFontName = matching(/^[A-Za-z0-9][A-Za-z0-9 ]{0,99}$/, 100, { code: "f
 const readIconName = matching(/^([a-z0-9-]+\/)?[a-z0-9-]+$/, 80, { code: "icon-name" })
 
 const boxSides = { x: px(), y: px(), w: size, h: size }
+const boxTurn = { rotation: readRotation }
 
-const imageFits = ["fill", "fit", "tile"] as const
 const fraction = { type: "number", minimum: 0, maximum: 1 } as const
-const gradientMost = 16
 const paintSchemas = [
   colorSchema,
   {
@@ -192,28 +185,6 @@ const paintSchemas = [
       opacity: fraction,
     },
   },
-]
-const readOpacity = { opacity: finite(0, 1) }
-const readGradient: Reader<IntentGradient> = refined(
-  object(
-    { gradient: list(readColor, gradientMost, 2) },
-    { stops: list(finite(0, 1), gradientMost, 2), angle: readAngle, radial: boolean, ...readOpacity },
-  ),
-  ({ gradient, stops }) =>
-    stops === undefined ||
-    (stops.length === gradient.length && stops.every((at, index) => index === 0 || at >= stops[index - 1]!)),
-  "stops",
-  { code: "gradient-stops" },
-)
-const imageAddress = words(limits.address, 1)
-const dataImage = words(embeddedPngLimits.chars, 1)
-const readImage: Reader<string> = (raw) =>
-  typeof raw === "string" && raw.startsWith("data:") ? dataImage(raw) : imageAddress(raw)
-const paintReaders: readonly Reader<IntentPaint>[] = [
-  readColor,
-  object({ color: readColor }, readOpacity),
-  object({ image: readImage }, { fit: literal(imageFits), ...readOpacity }),
-  readGradient,
 ]
 const readIntentPaint = union<IntentPaint>({ code: "fill" }, paintReaders)
 
@@ -409,9 +380,9 @@ const lookFields: LookFields & { readonly [K in LookField]: Field<unknown> } = {
     {
       type: "object",
       additionalProperties: false,
-      properties: { x: { type: "number" }, y: { type: "number" }, w: { type: "number" }, h: { type: "number" } },
+      properties: Object.fromEntries(["x", "y", "w", "h", "rotation"].map((side) => [side, { type: "number" }])),
     },
-    object({}, boxSides),
+    object({}, { ...boxSides, ...boxTurn }),
   ),
   name: field<string>({ type: "string" }, (raw) => {
     const name = words(limits.name, 1)(raw)
@@ -496,7 +467,7 @@ const lookReaders = pickFrom(lookFields, Object.keys(lookFields) as (keyof typeo
 const readLayerKind = literal(layerKinds)
 const readInsertLayer = object(
   { parent: readId, kind: literal(nodeKinds) as Reader<LayerKind> },
-  { ...lookReaders, box: object(boxSides) },
+  { ...lookReaders, box: object(boxSides, boxTurn) },
 )
 const readInsertSlide = object(
   { kind: literal(["slide"]) },
@@ -514,7 +485,7 @@ const read = variant("op", {
   copy: object(pickFrom(placeFields, ["targets"])),
   move: object(pickFrom(placeFields, ["targets"]), {
     ...pickFrom(placeFields, ["parent", "after", "before", "group"]),
-    box: lookFields.box.read,
+    box: object({}, { ...boxSides, rotation: finite(0, 0) }),
   }),
   reorder: object(pickFrom(placeFields, ["targets", "direction"])),
   remove: object(pickFrom(placeFields, ["targets"])),

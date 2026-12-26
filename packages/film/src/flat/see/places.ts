@@ -18,9 +18,12 @@ export function placesIn({ shot, kept }: Pick<Played, "shot" | "kept">) {
   const sightOf = sighterOf(shot, moverOf(shot))
   const paths = pathsIn(shot.layers)
   const tall = shot.size.h / shot.size.w
-  const placeAt = (id: string, beat: number) => {
+  const standAt = (id: string, beat: number) => {
     const found = foundAt(paths.get(id)!, mover, beat)
-    const matrix = multiplyMatrix(sightMatrix(sightOf(found.top, beat), 1, tall), found.matrix)
+    return { found, matrix: multiplyMatrix(sightMatrix(sightOf(found.top, beat), 1, tall), found.matrix) }
+  }
+  const placeAt = (id: string, beat: number) => {
+    const { found, matrix } = standAt(id, beat)
     const { box } = found.node
     const area = found.source.text === null ? { x: 0, y: 0, w: box.w, h: box.h } : writtenArea(found.node)
     const place = around(cornersIn(matrix, area))
@@ -31,7 +34,7 @@ export function placesIn({ shot, kept }: Pick<Played, "shot" | "kept">) {
     const words = textOf(node)
     return words === "" ? JSON.stringify([node.fills, node.geometry]) : words
   }
-  return { paths, placeAt, tall, beats: shot.beats, lookOf }
+  return { paths, standAt, placeAt, tall, beats: shot.beats, lookOf }
 }
 export type Places = ReturnType<typeof placesIn>
 

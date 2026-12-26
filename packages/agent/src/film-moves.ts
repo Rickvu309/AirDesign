@@ -125,6 +125,40 @@ function placed(at: OperationContext, field: string, { place: value, x: across, 
   return { x: tidy(way.x), y: tidy(way.y) }
 }
 
+function plainWords(said: string): string {
+  const parts = said.split("**")
+  return parts.length % 2 === 1 ? parts.join("") : said
+}
+
+const written = {
+  clock: /^\d{1,2}(?::[0-5]\d){1,2}$/,
+  plain: /^-?\d+(?:\.\d+)?$/,
+  either: /^-?[1-9]\d{0,2}\.\d{3}$/,
+  commas: /^-?[1-9]\d{0,2}(?:,\d{3})+(?:\.\d+)?$/,
+  points: /^-?[1-9]\d{0,2}(?:\.\d{3})+(?:,\d+)?$/,
+  spaces: /^-?[1-9]\d{0,2}(?:['’\u00a0\u202f ]\d{3})+(?:[.,]\d+)?$/,
+}
+
+function numberIn(at: OperationContext, field: string, said: string, layer: doom.NodeId): number {
+  const wrong = wrongIn(at)
+  if (written.clock.test(said)) {
+    if (!/\d:\d\d/.test(doom.propOf(at.view.nodes.get(layer), "text")?.chars ?? ""))
+      wrong(field, `The design of this layer shows no time. Put a time such as "${said}" in it, then count to another.`)
+    return said.split(":").reduce((all, each) => all * 60 + Number(each), 0)
+  }
+  const bare = said
+    .replace("−", "-")
+    .replace(/[$€£¥₫đ%]/g, "")
+    .trim()
+  if (written.either.test(bare))
+    wrong(field, `"${said}" can be read two ways. Give the number itself: ${bare.replace(".", "")} or ${bare}.`)
+  if (written.plain.test(bare)) return Number(bare)
+  if (written.commas.test(bare)) return Number(bare.replaceAll(",", ""))
+  if (written.points.test(bare)) return Number(bare.replaceAll(".", "").replace(",", "."))
+  if (written.spaces.test(bare)) return Number(bare.replace(/['’\u00a0\u202f ]/g, "").replace(",", "."))
+  return wrong(field, 'Give a number such as 1904, or a time such as "6:28".')
+}
+
 function poseOf(at: OperationContext, field: string, value: unknown, to: Moved, more: readonly string[] = []) {
   if (!plain(value))
     return wrongIn(at)(field, "Give an object of what differs from the design, such as { y: 40, opacity: 0 }.")
@@ -136,6 +170,8 @@ function poseOf(at: OperationContext, field: string, value: unknown, to: Moved, 
   for (const name of ["on", "as"] as const)
     if (value[name] !== undefined)
       pose[name] = layerBeside(at, `${field}.${name}`, value[name], to.layer, name === "as" && field === "from")
+  if (typeof value.text === "string") pose.text = plainWords(value.text)
+  if (typeof value.count === "string") pose.count = numberIn(at, `${field}.count`, value.count, to.layer)
   for (const name of colours) {
     const given = value[name]
     if (typeof given === "string" && !given.startsWith("#")) pose[name] = doom.namedColor(given) ?? given
@@ -169,7 +205,7 @@ export function movedFrom(at: OperationContext, told: Fields, to: Moved): Fields
     if (asked[name] !== undefined) move[name] = markOf(at, name, asked[name], to)
   if (asked.near !== undefined) move.near = layerBeside(at, "near", asked.near, to.layer)
   if (asked.feel !== undefined) move.feel = feelOf(at, "feel", asked.feel)
-  if (typeof asked.part === "string") move.part = { words: asked.part }
+  if (typeof asked.part === "string") move.part = { words: plainWords(asked.part) }
   for (const name of ["from", "to"] as const)
     if (asked[name] !== undefined) move[name] = poseOf(at, name, asked[name], to)
   if (asked.steps !== undefined)

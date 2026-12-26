@@ -26,6 +26,16 @@ export function writtenArea({ text, box }: Resolved): Region {
   return { x, y, w: right - x, h: Math.max(...lines.map((line) => line.y + line.h)) - y }
 }
 
+const capitals = 0.7
+
+export function bandsOf({ text }: Resolved): readonly Region[] {
+  return (text?.lines ?? []).flatMap(({ x, y, w, h, ink, align, baseline, runs }) => {
+    const high = capitals * Math.max(0, ...runs.map(({ size }) => size))
+    const band = { x: x + (w - ink) * shares[align], y: y + (baseline ?? h * 0.75) - high, w: ink, h: high }
+    return ink > 0 && high > 0 ? [band] : []
+  })
+}
+
 export function inkOf({ source, now }: Pick<Found, "source" | "now">) {
   const [first, ...others] = runsOf(source)
   return now.ink ?? (others.every(({ color }) => color === first?.color) ? first?.color : undefined)

@@ -23,7 +23,13 @@ export type IntentPaint =
   | IntentGradient
 export type IntentFill = IntentPaint | "none" | readonly IntentPaint[]
 export type IntentTracks = number | readonly Track[]
-export type IntentBox = { readonly x: Px; readonly y: Px; readonly w: Px; readonly h: Px }
+export type IntentBox = {
+  readonly x: Px
+  readonly y: Px
+  readonly w: Px
+  readonly h: Px
+  readonly rotation?: number
+}
 export type IntentRange = {
   readonly find: string
   readonly nth?: number

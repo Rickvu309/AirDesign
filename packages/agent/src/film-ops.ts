@@ -320,7 +320,7 @@ function beatsAsked(at: OperationContext, shot: doom.NodeId, beats: unknown): re
       ? Array.from({ length: mostBeats }, (_, each) => from + ((to - from) * each) / (mostBeats - 1))
       : [beats]
   const each = asked.flatMap((beat) => (typeof beat === "number" && beat >= 0 && beat <= long ? [beat] : []))
-  if (each.length === 0 || each.length < asked.length || each.length > mostBeats)
+  if (each.length === 0 || each.length < asked.length)
     return wrong(
       "beats",
       `Give up to ${String(mostBeats)} beats of this shot, each from 0 to ${String(long)}, or { from, to }.`,
@@ -346,7 +346,10 @@ const screenshot = defineOperation({
     } else {
       const shot = shotNode(at, target)
       const asked = beatsAsked(at, shot, beats)
-      at.screenshot(shot, screenshotWidths.usual, undefined, asked === undefined ? undefined : { beats: asked })
+      at.screenshot(shot, screenshotWidths.usual, undefined, asked && { beats: asked.slice(0, mostBeats) })
+      const left = (asked?.length ?? 0) - mostBeats
+      if (left > 0)
+        return `${moving} A picture holds ${String(mostBeats)} beats, so the last ${String(left)} are not in it.`
       if (isFlat(at.view, shot)) return moving
     }
     return "Each picture shows a shot at four moments, left to right, then down: its first frame, a third, two thirds, its last frame."

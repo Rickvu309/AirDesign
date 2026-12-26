@@ -19,7 +19,7 @@ const two = `const one = insert({ kind: "shot", name: "Ask", beats: 8 })
 function watching(
   told: (id: string, at: number) => Told = () => ({}),
   big = 0.3,
-  whole: Pick<FilmWatched, "rests" | "ending"> = { rests: [], ending: 2 },
+  whole: Omit<FilmWatched, "shots" | "calm"> = { rests: [], ending: 2 },
 ) {
   const asks: { readonly shots: readonly doom.NodeId[]; readonly beats: readonly number[] | undefined }[] = []
   const filmed: Filmed = async (_deck, fold, shots, beats): Promise<FilmShown> => {
@@ -68,6 +68,11 @@ it("shows one shot at the beats asked for, and refuses beats it does not have", 
   await landed(`screenshot({ target: "${result.next}", beats: { from: 1, to: 6 } })`)
   expect(asks[1]!.beats).toHaveLength(12)
   expect([asks[1]!.beats![0], asks[1]!.beats!.at(-1)]).toEqual([1, 6])
+  const many = await landed(
+    `screenshot({ target: "${result.next}", beats: [0, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 2, 3, 4, 4.5, 5, 5.5, 6] })`,
+  )
+  expect(asks[2]!.beats).toHaveLength(12)
+  expect(String(many.result)).toContain("the last 2 are not in it")
   const refusal = async (fields: string) => String((await run(`screenshot(${fields})`)).note)
   expect(await refusal(`{ target: "${result.next}", beats: [2, 9] }`)).toContain("from 0 to 6")
   expect(await refusal(`{ beats: [2] }`)).toContain("Name the shot too")
@@ -86,6 +91,9 @@ it("names what goes wrong in the shots it shows, and only there", async () => {
       { why: "circle", layer, move: 1 },
     ],
     short: [{ layer, seconds: 0.5, needs: 1.4 }],
+    overs: [{ over: layer, under: layer, start: 4.1, end: 5.36 }],
+    strays: [{ layer, side: "right", start: 2.26, end: 4 }],
+    edges: [layer],
     jumps: [{ from: layer, to: layer, by: 0.01 }],
   })
   let layer = ""
@@ -102,11 +110,17 @@ it("names what goes wrong in the shots it shows, and only there", async () => {
     "move-nothing",
     "press-idle",
     "words-short",
+    "words-over",
+    "layer-stray",
+    "words-edge",
     "shot-empty",
   ])
   expect(problems[1].note).toContain("jumps 19 px")
   expect(problems[2]).toMatchObject({ node: result.plan, note: expect.stringContaining('Move 2 of "Plan card"') })
   expect(problems[6].note).toContain("stands still for 0.5 s and takes 1.4 s")
+  expect(problems[7].note).toContain("lie over each other from beat 4.1 to 5.4")
+  expect(problems[8].note).toContain("shows at the right edge of the picture from beat 2.3 to 4.")
+  expect(problems[9].note).toContain("touches both sides")
 })
 
 it("says why there is no picture, and still takes the shots of a photo the old way", async () => {
@@ -148,6 +162,7 @@ it("says what moves when, and what the whole film lacks", async () => {
         { shot: "n:3", beat: 7, seconds: 0.4 },
       ],
       ending: 0.4,
+      flashes: { found: [{ from: { shot: "n:3", beat: 4.25 }, to: { shot: "n:3", beat: 6 }, count: 3.5 }] },
     },
   )
   const { landed } = await openFilm(host)
@@ -158,5 +173,14 @@ it("says what moves when, and what the whole film lacks", async () => {
   const heard = film.sounds[result.next] as readonly string[]
   expect(heard.slice(0, 2)).toEqual(["0: swish, join", "1 to 2.5: keys, Card move 2"])
   expect(heard.at(-1)).toBe("2 more, to beat 8.9")
-  expect((problems as { code: string }[]).map(({ code }) => code)).toEqual(["shot-dead", "film-ending", "film-timid"])
+  expect((problems as { code: string }[]).map(({ code }) => code)).toEqual([
+    "shot-dead",
+    "film-flash",
+    "film-ending",
+    "film-timid",
+  ])
+  expect(problems[1]).toMatchObject({
+    node: "n:3",
+    note: expect.stringContaining("light and dark 3.5 times in one second, from beat 4.3 to 6."),
+  })
 })

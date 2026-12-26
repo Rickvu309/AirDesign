@@ -6,6 +6,8 @@ import type { DeckHost, Shot } from "./deck-host.js"
 import { isFlat } from "./film-flat.js"
 import { named } from "./layer-words.js"
 
+type Moment = { readonly shot: string; readonly beat: number }
+type Side = "left" | "right" | "top" | "bottom"
 type Fault = { readonly why: string; readonly layer: string; readonly move?: number; readonly names?: string }
 type WatchedShot = {
   readonly id: string
@@ -17,6 +19,19 @@ type WatchedShot = {
   readonly jumps: readonly { readonly from: string; readonly to: string; readonly by: number }[]
   readonly idle: readonly number[]
   readonly short: readonly { readonly layer: string; readonly seconds: number; readonly needs: number }[]
+  readonly overs?: readonly {
+    readonly over: string
+    readonly under: string
+    readonly start: number
+    readonly end: number
+  }[]
+  readonly strays?: readonly {
+    readonly layer: string
+    readonly side: Side
+    readonly start: number
+    readonly end: number
+  }[]
+  readonly edges?: readonly string[]
   readonly empty?: readonly [number, number]
   readonly tallest: number
   readonly speaks: boolean
@@ -40,6 +55,9 @@ export type FilmWatched = {
   readonly calm: { readonly still: number; readonly small: number; readonly big: number }
   readonly rests: readonly { readonly shot: string; readonly beat: number; readonly seconds: number }[]
   readonly ending?: number
+  readonly flashes?: {
+    readonly found: readonly { readonly from: Moment; readonly to: Moment; readonly count: number }[]
+  }
 }
 
 type WatchedCode =
@@ -50,9 +68,13 @@ type WatchedCode =
   | "move-nothing"
   | "press-idle"
   | "words-short"
+  | "words-over"
+  | "words-edge"
+  | "layer-stray"
   | "shot-empty"
   | "shot-dead"
   | "film-ending"
+  | "film-flash"
   | "film-timid"
 type WatchedProblem = { readonly code: WatchedCode; readonly node: doom.NodeId; readonly note: Said }
 
@@ -75,6 +97,13 @@ const faultWords: Readonly<Record<string, Said>> = {
 }
 
 const rounded = (value: number) => Math.round(value * 10) / 10
+
+const sideWords: Readonly<Record<Side, Said>> = {
+  left: say`left`,
+  right: say`right`,
+  top: say`top`,
+  bottom: say`bottom`,
+}
 
 function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem[] {
   const node = shot.id as doom.NodeId
@@ -123,12 +152,34 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
       say`${nameOf(layer)} stands still for ${rounded(seconds)} s and takes ${rounded(needs)} s to read. Hold it longer, or say less.`,
       layer as doom.NodeId,
     )
+  for (const { over, under, start, end } of shot.overs ?? [])
+    add(
+      "words-over",
+      say`${nameOf(over)} and ${nameOf(under)} lie over each other from beat ${rounded(start)} to ${rounded(end)}, so neither can be read. Let one leave before the other comes, or move them apart.`,
+      over as doom.NodeId,
+    )
+  for (const { layer, side, start, end } of shot.strays ?? [])
+    add(
+      "layer-stray",
+      say`A thin strip of ${nameOf(layer)} shows at the ${sideWords[side]} edge of the picture from beat ${rounded(start)} to ${rounded(end)}. Put it further outside, or hide it while it waits there.`,
+      layer as doom.NodeId,
+    )
+  for (const layer of shot.edges ?? [])
+    add(
+      "words-edge",
+      say`${nameOf(layer)} touches both sides of the picture. Leave 4% at each side, or go so close that it is clearly cut.`,
+      layer as doom.NodeId,
+    )
   if (shot.empty !== undefined)
     add("shot-empty", say`The picture is empty from beat ${rounded(shot.empty[0])} to ${rounded(shot.empty[1])}.`)
   return found
 }
 
-function wholeProblems({ shots, rests, ending }: FilmWatched, layersOnly: boolean): readonly WatchedProblem[] {
+function wholeProblems(
+  { shots, rests, ending, flashes }: FilmWatched,
+  fold: doom.Doom,
+  layersOnly: boolean,
+): readonly WatchedProblem[] {
   const last = shots.at(-1)
   if (last === undefined) return []
   const found: WatchedProblem[] = []
@@ -141,6 +192,17 @@ function wholeProblems({ shots, rests, ending }: FilmWatched, layersOnly: boolea
         shot,
         say`Nothing moves for ${rounded(seconds)} s from beat ${rounded(beat)}. Let the next thing begin sooner.`,
       )
+  for (const { from, to, count } of flashes?.found ?? []) {
+    const until =
+      to.shot === from.shot
+        ? say`${rounded(to.beat)}`
+        : say`${rounded(to.beat)} of ${named(fold, to.shot as doom.NodeId)}`
+    add(
+      "film-flash",
+      from.shot,
+      say`A large part of the picture turns light and dark ${rounded(count)} times in one second, from beat ${rounded(from.beat)} to ${until}. More than 3 can harm people who react to flashing light. Let it change slower, hold each picture longer, or bring the colours closer together.`,
+    )
+  }
   if (ending !== undefined && ending < film.ending)
     add(
       "film-ending",
@@ -253,6 +315,7 @@ export async function watched(
       problems.push(
         ...wholeProblems(
           whole,
+          fold,
           deck.every((id) => isFlat(fold, id)),
         ),
       )

@@ -4,8 +4,9 @@ import type { Letter, Written } from "./letters.js"
 import { respaced } from "./respaced.js"
 import { saidAs } from "./said.js"
 
-const numbers = /\d(?:[\d.,'’\u00a0\u202f ]*\d)?/u
-const parted = /^\d{1,3}(?:([.,'’\u00a0\u202f ])\d{3})+$/u
+const start = /(?:(?<![\p{L}\d])[-−])?\d+/u
+const three = /^([.,'’\u00a0\u202f ])\d{3}(?!\d)/u
+const decimals = /^([.,])\d+/u
 const ending = 5
 const digits = "0123456789"
 
@@ -15,33 +16,72 @@ type Form = {
   readonly places: number
   readonly point: string
   readonly comma: string
+  readonly minus?: string
+  readonly clock?: true
+}
+
+const time = /^\d{1,2}(?::\d{2}){1,2}(?!\d)/u
+const pointed = /[đ₫]|\bVND\b/u
+
+const usualComma = (text: string, point: string) => (point === "," || pointed.test(text) ? "." : ",")
+
+function threesAfter(text: string, first: string): { readonly comma: string; readonly long: number } {
+  const [group, comma = ""] = /^[1-9]\d{0,2}$/u.test(first) ? (three.exec(text) ?? []) : []
+  if (group === undefined) return { comma: "", long: 0 }
+  let long = 0
+  while (text[long] === comma && three.test(text.slice(long, long + group.length + 1))) long += group.length
+  return { comma, long }
 }
 
 export function formOf(text: string): Form | undefined {
-  const found = numbers.exec(text)
+  const found = start.exec(text)
   if (found === null) return undefined
-  const [number] = found
-  const whole = parted.exec(number)
-  const point = whole === null ? (/[.,](?=\d+$)/u.exec(number)?.[0] ?? "") : ""
-  const places = point === "" ? 0 : number.length - number.lastIndexOf(point) - 1
-  const comma =
-    whole?.[1] ??
-    /[.,'’\u00a0\u202f ](?=\d{3}(?:\D|$))/u.exec(point === "" ? "" : number.slice(0, -places - 1))?.[0] ??
-    ""
-  return { at: found.index, text: number, places, point, comma }
+  const { index: at } = found
+  const [clock] = time.exec(text.slice(at)) ?? []
+  if (clock !== undefined) return { at, text: clock, places: 0, point: "", comma: "", clock: true }
+  const [first] = found
+  const whole = first.replace(/^\D/u, "")
+  const after = text.slice(at + first.length)
+  const { comma, long } = threesAfter(after, whole)
+  const [part = "", point = ""] = decimals.exec(after.slice(long)) ?? []
+  const parts = point !== "" && point !== comma ? part : ""
+  return {
+    at,
+    text: first + after.slice(0, long) + parts,
+    places: Math.max(0, parts.length - 1),
+    point: parts === "" ? "" : point,
+    comma: comma !== "" ? comma : whole.length <= 3 ? usualComma(text, parts === "" ? "" : point) : "",
+    ...(first === whole ? {} : { minus: first.slice(0, 1) }),
+  }
 }
 
-export const valueOf = ({ text, places }: Form): number => Number(text.replace(/\D/gu, "")) / 10 ** places
+export const valueOf = ({ text, places, minus, clock }: Form): number =>
+  clock === true
+    ? text.split(":").reduce((all, part) => all * 60 + Number(part), 0)
+    : ((minus === undefined ? 1 : -1) * Number(text.replace(/\D/gu, ""))) / 10 ** places
+
+function timed(value: number, like: string): string {
+  const parts = like.split(":")
+  let left = Math.max(0, Math.floor(value))
+  const shown = parts.map((part, at) => {
+    const unit = 60 ** (parts.length - 1 - at)
+    const own = Math.floor(left / unit)
+    left -= own * unit
+    return String(own).padStart(at === 0 ? part.length : 2, "0")
+  })
+  return shown.join(":")
+}
 
 const inThrees = (whole: string) =>
   Array.from({ length: Math.ceil(whole.length / 3) }, (_, at) =>
     whole.slice(Math.max(0, whole.length - 3 * (at + 1)), whole.length - 3 * at),
   ).toReversed()
 
-export function written(value: number, { places, point, comma }: Form): string {
+export function written(value: number, { text, places, point, comma, minus = "−", clock }: Form): string {
+  if (clock === true) return timed(value, text)
   const [whole, part] = Math.abs(value).toFixed(places).split(".") as [string, string?]
   const grouped = comma === "" ? whole : inThrees(whole).join(comma)
-  const sign = Number(Math.abs(value).toFixed(places)) !== 0 && value < 0 ? "−" : ""
+  const sign = Number(Math.abs(value).toFixed(places)) !== 0 && value < 0 ? minus : ""
   return sign + grouped + (part === undefined ? "" : point + part)
 }
 

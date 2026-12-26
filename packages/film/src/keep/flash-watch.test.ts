@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { flashWatch } from "./flashes.js"
+import { flashWatch } from "./flash-watch.js"
 import { type Grid, gridFor } from "./glance.js"
 
 type Light = (x: number, y: number) => number

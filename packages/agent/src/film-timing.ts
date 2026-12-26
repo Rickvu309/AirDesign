@@ -58,9 +58,14 @@ export async function looksFrom(at: OperationContext, shot: doom.NodeId, moves: 
     if (!plain(asked)) return wrongIn(at)(field, "Give { at, see } or { at, x, y, w }.")
     only(at, asked, lookFields, "A camera move")
     const { see, ...rest } = asked
-    const look = Array.isArray(see)
-      ? await aroundAll(at, shot, asked, field)
-      : { ...rest, ...(see === undefined ? {} : { see: layerBeside(at, `${field}.see`, see, shot) }) }
+    const { w, h } = doom.deckOf(at.view).size
+    const whole = [see].flat().some((each) => each !== undefined && at.node(each, `${field}.see`).id === shot)
+    const { fill: _fill, ...flat } = rest
+    const look = whole
+      ? { ...flat, x: w / 2, y: h / 2, w }
+      : Array.isArray(see)
+        ? await aroundAll(at, shot, asked, field)
+        : { ...rest, ...(see === undefined ? {} : { see: layerBeside(at, `${field}.see`, see, shot) }) }
     const feel = asked.feel === undefined ? {} : { feel: feelOf(at, `${field}.feel`, asked.feel) }
     looks.push({ ...look, ...feel } as unknown as Look)
   }
