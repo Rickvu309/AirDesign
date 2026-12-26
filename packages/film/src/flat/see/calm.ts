@@ -1,4 +1,4 @@
-export type Small = { readonly width: number; readonly height: number; readonly data: Uint8ClampedArray }
+type Small = { readonly width: number; readonly height: number; readonly data: Uint8ClampedArray }
 
 const apart = 4
 const shows = 6

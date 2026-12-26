@@ -1,4 +1,4 @@
-import type { Color, Hex, Motion, Resolved, Timing } from "@airdesign/doom"
+import { type Color, type Hex, type Motion, type Resolved, sameValue, type Timing } from "@airdesign/doom"
 import { moverOf } from "../motion.js"
 import type { Carry, FlatShot, Track } from "../shot.js"
 import { cameraOf } from "./camera.js"
@@ -83,7 +83,7 @@ export function planOf(shot: Directed, before?: Directed): Plan {
   for (let pass = 0; pass < passes; pass += 1) {
     found = []
     const next = tracksOf(motion, tools, where, found)
-    const same = JSON.stringify(next) === JSON.stringify(tracks)
+    const same = sameValue(next, tracks)
     tracks = next
     where = whereIn(paths, moverOf({ layers: shot.layers, motion: tracks }))
     if (same) break

@@ -4,7 +4,7 @@ import { type Mover, resting } from "../motion.js"
 import { type Posed, posed } from "../posed.js"
 
 export type Place = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
-export type Stand = Pick<Posed, "node" | "matrix"> & { readonly parent: Matrix }
+type Stand = Pick<Posed, "node" | "matrix"> & { readonly parent: Matrix }
 export type Where = (layer: string, beat: number) => Stand | undefined
 
 export function pathsIn(layers: readonly Resolved[]): ReadonlyMap<string, readonly Resolved[]> {

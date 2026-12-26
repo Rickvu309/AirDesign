@@ -11,16 +11,19 @@ import { type Calm, calmOf, changedIn, greyOf, holdsThrough, isEmpty, isStill } 
 import { stagedOf } from "./staged.js"
 import { type ToldShot, toldOf } from "./told.js"
 
-export type Source = {
+type Source = {
   readonly tools: Tools
   readonly face: (family: string) => Promise<Uint8Array>
   readonly picture: (asset: string) => Promise<Picture | undefined>
   readonly icon: (name: string, tint: Hex | undefined) => Promise<Icon | undefined>
 }
 
+type Rest = { readonly shot: string; readonly beat: number; readonly seconds: number }
 export type FilmTold = {
   readonly shots: readonly (ToldShot & { readonly holds?: boolean; readonly empty?: readonly [number, number] })[]
   readonly calm: Calm
+  readonly rests: readonly Rest[]
+  readonly ending: number
 }
 
 const look = { open: 0.06, samples: 8 } as const
@@ -80,23 +83,39 @@ export async function seenFilm(film: readonly (Directed | undefined)[], source: 
     const total = staged.reduce((sum, each) => sum + (each?.shot.beats ?? 0), 0)
     const step = Math.max(small.step, total / small.frames)
     const changes: number[] = []
+    const rests: { shot: string; beat: number; seconds: number }[] = []
+    let resting = false
     const measured = new Map<string, { holds?: boolean; empty?: readonly [number, number] }>()
     for (const [shot, each] of staged.entries()) {
-      if (each === undefined) continue
+      if (each === undefined) {
+        resting = false
+        continue
+      }
       const { beats, id } = each.shot
       let [empty, bare]: [readonly [number, number] | undefined, number | undefined] = [undefined, undefined]
       const before = staged[shot - 1]
       const holds = before && holdsThrough(glance(shot - 1, before.shot.beats), glance(shot, 0))
       for (let beat = 0; beat < beats; beat += step) {
         const now = glance(shot, beat)
-        changes.push(changedIn(now, glance(shot, beat + small.next)))
+        const change = changedIn(now, glance(shot, beat + small.next))
+        changes.push(change)
+        if (isStill(change)) {
+          if (!resting) rests.push({ shot: id, beat, seconds: 0 })
+          rests.at(-1)!.seconds += (Math.min(step, beats - beat) * 60) / bpm
+        }
+        resting = isStill(change)
         bare = isEmpty(now) ? (bare ?? beat) : undefined
         if (bare !== undefined && beat - bare >= (empty === undefined ? small.empty : empty[1] - empty[0]))
           empty = [bare, beat]
       }
       measured.set(id, { ...(holds === undefined ? {} : { holds }), ...(empty === undefined ? {} : { empty }) })
     }
-    return { shots: toldOf(staged, bpm).map((each) => ({ ...each, ...measured.get(each.id) })), calm: calmOf(changes) }
+    return {
+      shots: toldOf(staged, bpm).map((each) => ({ ...each, ...measured.get(each.id) })),
+      calm: calmOf(changes),
+      rests,
+      ending: resting ? rests.at(-1)!.seconds : 0,
+    }
   }
 
   function beats(most: number, shots: readonly number[]): readonly Seen[] {

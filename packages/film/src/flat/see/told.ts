@@ -1,5 +1,5 @@
 import { multiplyMatrix, type Resolved } from "@airdesign/doom"
-import { around, cornersIn, sightMatrix } from "../geometry.js"
+import { around, cornersIn, sightMatrix, zoomOf } from "../geometry.js"
 import { moverOf, sightInto } from "../motion.js"
 import { textOf } from "../plan/plan.js"
 import { pathsIn } from "../plan/stand.js"
@@ -9,8 +9,9 @@ import { sizeOf } from "../worded.js"
 import { lastBeat } from "./beats.js"
 import type { Staged } from "./staged.js"
 
-export type Jump = { readonly from: string; readonly to: string; readonly by: number }
-export type Short = { readonly layer: string; readonly seconds: number; readonly needs: number }
+type Jump = { readonly from: string; readonly to: string; readonly by: number }
+type Short = { readonly layer: string; readonly seconds: number; readonly needs: number }
+type Play = { readonly layer: string; readonly start: number; readonly end: number; readonly press?: true }
 export type ToldShot = {
   readonly id: string
   readonly faults: readonly Fault[]
@@ -18,6 +19,8 @@ export type ToldShot = {
   readonly jumps: readonly Jump[]
   readonly idle: readonly number[]
   readonly short: readonly Short[]
+  readonly tallest: number
+  readonly plays: readonly Play[]
 }
 
 const near = 0.12
@@ -28,7 +31,7 @@ const reading = { step: 0.25, words: 3, letter: 0.04, each: 0.2, start: 0.2, opa
 
 const wordsIn = (layer: Resolved) => textOf(layer).split(/\s+/).filter(Boolean).length
 
-function placesIn({ shot, kept }: Staged) {
+function placesIn({ shot, kept }: Pick<Staged, "shot" | "kept">) {
   const mover = moverOf(shot, kept.steered)
   const paths = pathsIn(shot.layers)
   const tall = shot.size.h / shot.size.w
@@ -36,7 +39,7 @@ function placesIn({ shot, kept }: Staged) {
     const found = foundAt(paths.get(id)!, mover, beat)
     const matrix = multiplyMatrix(sightMatrix(sightInto(shot, found.top, beat), 1, tall), found.matrix)
     const place = around(cornersIn(matrix, { x: 0, y: 0, w: found.node.box.w, h: found.node.box.h }))
-    return { ...place, opacity: found.opacity, letter: Math.abs(matrix[3]) * sizeOf(found.node) }
+    return { ...place, opacity: found.opacity, letter: (zoomOf(matrix) * sizeOf(found.node)) / tall }
   }
   return { paths, placeAt, tall }
 }
@@ -74,31 +77,43 @@ function idleIn({ plan: { shot, spans, presses } }: Staged, joined: boolean): re
   })
 }
 
-function shortIn({ plan: { spans }, shot }: Staged, { paths, placeAt, tall }: Places, bpm: number): readonly Short[] {
-  const found: Short[] = []
+function readIn({ plan: { spans }, shot }: Staged, { paths, placeAt, tall }: Places, bpm: number) {
+  const short: Short[] = []
+  let tallest = 0
   for (const [layer, path] of paths) {
     const words = wordsIn(path.at(-1)!)
-    if (words < reading.words) continue
+    if (words === 0) continue
     const moving = path.flatMap(({ id }) => [...(spans.get(id)?.values() ?? [])])
-    let [read, large] = [0, false]
+    let [read, high] = [0, 0]
     for (let beat = reading.step / 2; beat < shot.beats; beat += reading.step) {
       if (moving.some(({ start, end }) => beat > start && beat < end)) continue
       const { x, y, w, h, opacity, letter } = placeAt(layer, beat)
       const inside = x > -still && y > -still && x + w < 1 + still && y + h < tall + still
       if (opacity < reading.opaque || !inside) continue
       read += reading.step
-      if (letter / tall >= reading.letter) large = true
+      high = Math.max(high, letter)
     }
+    tallest = Math.max(tallest, high)
     const [seconds, needs] = [(read * 60) / bpm, reading.start + words * reading.each]
-    if (large && seconds < needs) found.push({ layer, seconds, needs })
+    if (words >= reading.words && high >= reading.letter && seconds < needs) short.push({ layer, seconds, needs })
   }
-  return found
+  return { short, tallest }
+}
+
+function playsIn({ plan: { spans, presses } }: Staged): readonly Play[] {
+  const all = [...spans].flatMap(([layer, own]) =>
+    [...own.values()].map(({ start, end }): Play => {
+      const press = presses.some(({ by, at }) => by === layer && at > start && at <= end)
+      return { layer, start, end, ...(press ? { press } : {}) }
+    }),
+  )
+  return all.toSorted((one, other) => one.start - other.start || one.end - other.end)
 }
 
 export function toldOf(staged: readonly (Staged | undefined)[], bpm: number): readonly ToldShot[] {
   const places = new Map<Staged, Places>()
-  const placesOf = (each: Staged) => {
-    const held = places.get(each) ?? placesIn(each)
+  const alone = (each: Staged) => {
+    const held = places.get(each) ?? placesIn({ shot: each.plan.shot, kept: {} })
     places.set(each, held)
     return held
   }
@@ -110,9 +125,10 @@ export function toldOf(staged: readonly (Staged | undefined)[], bpm: number): re
         id: shot.id,
         faults: plan.faults,
         ...(before === undefined ? {} : { carried: shot.same?.pairs.length ?? 0 }),
-        jumps: before === undefined ? [] : jumpsInto(each, before, placesOf(each), placesOf(before)),
+        jumps: before === undefined ? [] : jumpsInto(each, before, alone(each), alone(before)),
         idle: idleIn(each, at < staged.length - 1),
-        short: shortIn(each, placesOf(each), bpm),
+        ...readIn(each, placesIn(each), bpm),
+        plays: playsIn(each),
       },
     ]
   })

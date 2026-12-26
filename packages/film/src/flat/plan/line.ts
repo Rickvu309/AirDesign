@@ -1,4 +1,4 @@
-import type { Hex } from "@airdesign/doom"
+import { type Hex, sameValue } from "@airdesign/doom"
 import { feelAt } from "../feel.js"
 import { mixed } from "../motion.js"
 import type { Ease, Key, Pose } from "../shot.js"
@@ -83,8 +83,7 @@ export function linesFrom(resting: Rest): Lines {
       let last = -1
       for (const { at, ease, value } of line) {
         const same = all.findIndex(
-          (key, index) =>
-            index > last && key.at === at && JSON.stringify(key.ease) === JSON.stringify(ease) && !(name in key.pose),
+          (key, index) => index > last && key.at === at && sameValue(key.ease, ease) && !(name in key.pose),
         )
         if (same === -1) all.push({ at, ...(ease === undefined ? {} : { ease }), pose: { [name]: value } })
         else all[same]!.pose[name] = value

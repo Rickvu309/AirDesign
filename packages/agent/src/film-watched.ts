@@ -16,10 +16,19 @@ type WatchedShot = {
   readonly idle: readonly number[]
   readonly short: readonly { readonly layer: string; readonly seconds: number; readonly needs: number }[]
   readonly empty?: readonly [number, number]
+  readonly tallest: number
+  readonly plays: readonly {
+    readonly layer: string
+    readonly start: number
+    readonly end: number
+    readonly press?: true
+  }[]
 }
 export type FilmWatched = {
   readonly shots: readonly WatchedShot[]
   readonly calm: { readonly still: number; readonly small: number; readonly big: number }
+  readonly rests: readonly { readonly shot: string; readonly beat: number; readonly seconds: number }[]
+  readonly ending: number
 }
 
 type WatchedCode =
@@ -31,9 +40,15 @@ type WatchedCode =
   | "press-idle"
   | "words-short"
   | "shot-empty"
+  | "shot-dead"
+  | "film-ending"
+  | "film-timid"
 type WatchedProblem = { readonly code: WatchedCode; readonly node: doom.NodeId; readonly note: Said }
 
 const busiest = 0.6
+const film = { dead: 3, ending: 1.5, tall: 0.1 } as const
+const mostPlays = 40
+const mostNames = 3
 
 const nothing: ReadonlySet<string> = new Set(["gone-words", "no-number", "no-text", "two-pivots"])
 
@@ -87,6 +102,50 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
   return found
 }
 
+function wholeProblems({ shots, rests, ending }: FilmWatched): readonly WatchedProblem[] {
+  const last = shots.at(-1)
+  if (last === undefined) return []
+  const found: WatchedProblem[] = []
+  const add = (code: WatchedCode, id: string, note: Said) => found.push({ code, node: id as doom.NodeId, note })
+  const inside = ending > 0 ? rests.slice(0, -1) : rests
+  for (const { shot, beat, seconds } of inside)
+    if (seconds > film.dead)
+      add(
+        "shot-dead",
+        shot,
+        say`Nothing moves for ${rounded(seconds)} s from beat ${rounded(beat)}. Let the next thing begin sooner.`,
+      )
+  if (ending < film.ending)
+    add(
+      "film-ending",
+      last.id,
+      say`The last picture stands still for ${rounded(ending)} s. Let the end rest for 1.5 to 3 s.`,
+    )
+  const tallest = Math.max(...shots.map((shot) => shot.tallest))
+  if (tallest < film.tall)
+    add(
+      "film-timid",
+      last.id,
+      say`The largest words of the film reach ${Math.round(tallest * 100)}% of the picture's height. Let something be huge once: 12 to 25%.`,
+    )
+  return found
+}
+
+function playsOf(fold: doom.Doom, { plays }: WatchedShot): readonly string[] {
+  const lines = new Map<number, { end: number; readonly names: string[] }>()
+  for (const { layer, start, end, press } of plays) {
+    const name = doom.propOf(fold.nodes.get(layer as doom.NodeId), "name") ?? layer
+    const line = lines.get(rounded(start)) ?? { end, names: [] }
+    line.end = Math.max(line.end, end)
+    line.names.push(press === true ? `${name} presses` : name)
+    lines.set(rounded(start), line)
+  }
+  return [...lines].slice(0, mostPlays).map(([start, { end, names }]) => {
+    const more = names.length > mostNames ? ` and ${String(names.length - mostNames)} more` : ""
+    return `${String(start)} to ${String(rounded(end))}: ${names.slice(0, mostNames).join(", ")}${more}`
+  })
+}
+
 const percent = (share: number) => `${String(Math.round(share * 100))}%`
 
 function toldOf({ shots, calm }: FilmWatched) {
@@ -101,13 +160,14 @@ function toldOf({ shots, calm }: FilmWatched) {
 }
 
 type Now = { readonly deck: DeckId; readonly fold: doom.Doom }
+type Plays = Readonly<Record<string, readonly string[]>>
 type Watching = {
   readonly images: readonly string[]
   readonly shown: readonly doom.NodeId[]
   readonly sheets: readonly (readonly doom.NodeId[])[]
   readonly notes: readonly string[]
   readonly problems: readonly WatchedProblem[]
-  readonly film?: ReturnType<typeof toldOf>
+  readonly film?: Partial<ReturnType<typeof toldOf>> & { readonly plays: Plays }
   readonly wanted: readonly Shot[]
   readonly deck: readonly doom.NodeId[]
 }
@@ -123,7 +183,8 @@ export async function watched(
   const left = { images, shown, sheets, notes, problems, wanted, deck }
   if (filmed === undefined || doom.deckProduct(fold) !== "motion") return left
   const flat = deck.filter((id) => isFlat(fold, id))
-  let film: ReturnType<typeof toldOf> | undefined
+  let whole: FilmWatched | undefined
+  const plays: Record<string, readonly string[]> = {}
   const take = async (shots: readonly doom.NodeId[], beats?: readonly number[]) => {
     const made = await filmed(file, fold, shots, beats)
     if ("failure" in made) {
@@ -133,18 +194,19 @@ export async function watched(
     }
     images.push(made.data)
     for (const shot of made.film.shots)
-      if (shots.includes(shot.id as doom.NodeId))
-        for (const problem of problemsIn(fold, shot))
-          if (!problems.some((each) => doom.sameValue(each, problem))) problems.push(problem)
+      if (shots.includes(shot.id as doom.NodeId) && !Object.hasOwn(plays, shot.id)) {
+        plays[shot.id] = playsOf(fold, shot)
+        problems.push(...problemsIn(fold, shot))
+      }
     return made.film
   }
   const one = wanted.filter(({ slide }) => isFlat(fold, slide))
   for (const { slide, view } of one) if ((await take([slide], view?.beats)) !== undefined) shown.push(slide)
   if (flat.length > 0) {
-    const whole = await take(flat)
+    whole = await take(flat)
     if (whole !== undefined) {
       sheets.push([...flat])
-      film = toldOf(whole)
+      problems.push(...wholeProblems(whole))
       if (whole.calm.big > busiest)
         notes.push(
           `A large part of the picture moves in ${percent(whole.calm.big)} of the film. Good app films stay near 35%: let each result rest before the next thing starts.`,
@@ -153,7 +215,7 @@ export async function watched(
   }
   return {
     ...left,
-    ...(film === undefined ? {} : { film }),
+    ...(images.length === 0 ? {} : { film: { ...(whole && toldOf(whole)), plays } }),
     wanted: wanted.filter((each) => !one.includes(each)),
     deck: flat.length === deck.length ? [] : deck,
   }

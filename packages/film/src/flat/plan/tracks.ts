@@ -8,7 +8,7 @@ import { charsOf, lineHeight, partsIn, pieceOf, restOf } from "./text.js"
 import { type Fault, lengthOf, type Moves, type Spans } from "./when.js"
 
 type Said = NonNullable<Move["from"]>
-export type Tools = {
+type Tools = {
   readonly paths: ReturnType<typeof pathsIn>
   readonly spans: Spans
   readonly color: (color: Color) => Hex

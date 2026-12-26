@@ -2,5 +2,5 @@ layer: model
 public:
   - src/index.ts
   - src/flat/index.ts
-max_public_names: 11
+max_public_names: 15
 max_lines: 31500

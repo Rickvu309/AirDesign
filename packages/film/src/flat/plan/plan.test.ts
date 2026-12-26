@@ -1,14 +1,16 @@
 import type { Hex, Motion, Move, Resolved } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
+import { hexOf } from "../hex.js"
 import { moverOf } from "../motion.js"
 import { type Directed, planOf } from "./plan.js"
 
+const [white, blue] = [hexOf([255, 255, 255]), hexOf([34, 85, 255])]
 const layer = (id: string, x: number, y: number, w: number, h: number, more: Partial<Resolved> = {}): Resolved => ({
   id,
   type: "frame",
   box: { x, y, w, h, rotation: 0, flipH: false, flipV: false },
   opacity: 1,
-  fills: [{ kind: "solid", color: "#ffffff" as Hex, opacity: 1 }],
+  fills: [{ kind: "solid", color: white, opacity: 1 }],
   strokes: [],
   stroke: null,
   radius: [8, 8, 8, 8],
@@ -21,7 +23,7 @@ const layer = (id: string, x: number, y: number, w: number, h: number, more: Par
   ...more,
 })
 
-const button = layer("n:1", 100, 800, 200, 60, { fills: [{ kind: "solid", color: "#2255ff" as Hex, opacity: 1 }] })
+const button = layer("n:1", 100, 800, 200, 60, { fills: [{ kind: "solid", color: blue, opacity: 1 }] })
 const card = layer("n:2", 600, 200, 800, 500, { children: [layer("n:3", 40, 40, 300, 50)] })
 const pointer = layer("n:4", 1000, 900, 24, 24)
 
@@ -119,7 +121,7 @@ describe("where a layer is", () => {
     const start = where("n:2", 3)!
     expect(start.node.box).toMatchObject({ w: 200, h: 60 })
     expect(start.matrix.slice(4)).toEqual([100, 800])
-    expect(start.node.fills).toMatchObject([{ color: "#2255ff" }])
+    expect(start.node.fills).toMatchObject([{ color: blue }])
     const now = moverOf(shot)
     expect([2.9, 3, 5].map((beat) => now.now("n:1", beat).opacity)).toEqual([1, 0, 0])
     expect([3, 4].map((beat) => now.now("n:3", beat).opacity)).toEqual([0, 1])
@@ -163,6 +165,6 @@ it("takes the camera close to a layer, stays inside the design and comes back", 
 
 it("presses where the pointer lands, with a click", () => {
   const { presses, shot } = planOf(says({ "n:4": [{ at: 1, for: 1, to: { on: on("n:1") }, press: true }] }))
-  expect(presses).toEqual([{ at: 2, x: 200, y: 830 }])
+  expect(presses).toEqual([{ at: 2, x: 200, y: 830, on: "n:1", by: "n:4" }])
   expect(shot.sounds).toEqual([{ at: 2, sound: "click" }])
 })

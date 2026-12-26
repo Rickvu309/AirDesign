@@ -6,5 +6,5 @@ dependencies:
   - apps/api/src/platform
 public:
   - server-pictures.ts
-max_public_names: 6
-max_lines: 1300
+max_public_names: 8
+max_lines: 1600

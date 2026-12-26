@@ -311,10 +311,18 @@ function beatsAsked(at: OperationContext, shot: doom.NodeId, beats: unknown): re
   const long = doom.propOf(at.view.nodes.get(shot), "timing")?.beats
   const wrong = wrongIn(at)
   if (long === undefined) return wrong("beats", "beats is for a shot of layers. A shot of a photo shows four moments.")
-  const asked: readonly unknown[] = Array.isArray(beats) ? beats : [beats]
+  const { from, to } = (typeof beats === "object" ? beats : {}) as Fields
+  const asked: readonly unknown[] = Array.isArray(beats)
+    ? beats
+    : typeof from === "number" && typeof to === "number"
+      ? Array.from({ length: mostBeats }, (_, each) => from + ((to - from) * each) / (mostBeats - 1))
+      : [beats]
   const each = asked.flatMap((beat) => (typeof beat === "number" && beat >= 0 && beat <= long ? [beat] : []))
   if (each.length === 0 || each.length < asked.length || each.length > mostBeats)
-    return wrong("beats", `Give up to ${String(mostBeats)} beats of this shot, each from 0 to ${String(long)}.`)
+    return wrong(
+      "beats",
+      `Give up to ${String(mostBeats)} beats of this shot, each from 0 to ${String(long)}, or { from, to }.`,
+    )
   return each
 }
 
