@@ -1,7 +1,8 @@
 import type { DeckId } from "@airdesign/catalog"
 
 import { filmBytes, keepFilmFile, uploadFilmFile } from "../doom/film-media.js"
-import type { AgentPhoto, PhotoBench, PhotoRefused, PhotoVisit, Recorded } from "./photo-bench.js"
+import type { AgentPhoto, Recorded } from "./photo-asks.js"
+import type { PhotoBench, PhotoRefused, PhotoVisit } from "./photo-bench.js"
 
 type Asked = Parameters<AgentPhoto["recording"]>[1] & { readonly deck: DeckId }
 

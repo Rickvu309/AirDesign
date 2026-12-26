@@ -7,6 +7,7 @@ dependencies:
 public:
   - photo-bench.ts
   - photo-host.ts
+  - photo-recording.ts
   - photo-service.ts
-max_public_names: 14
+max_public_names: 16
 max_lines: 2340

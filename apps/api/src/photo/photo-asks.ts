@@ -1,6 +1,10 @@
+import type { DeckHost } from "@airdesign/agent"
 import type { PhotoMark, PhotoRecipe } from "@airdesign/catalog"
 
 import type { LightSide } from "./photo-shadow.js"
+
+export type AgentPhoto = NonNullable<DeckHost["photo"]>
+export type Recorded = Awaited<ReturnType<AgentPhoto["recording"]>>
 
 export type Place = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 

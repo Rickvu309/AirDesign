@@ -1,7 +1,6 @@
 import { createWriteStream } from "node:fs"
 import { mkdtemp, rm } from "node:fs/promises"
 import type { IncomingMessage } from "node:http"
-import { tmpdir } from "node:os"
 import path from "node:path"
 import { Transform } from "node:stream"
 import { pipeline } from "node:stream/promises"
@@ -11,8 +10,6 @@ import type { Screen } from "./record/record.ts"
 
 export type Work = (ask: PhotoAsk | FilmAsk, signal: AbortSignal) => Promise<PhotoDone>
 export type Asked = { readonly op: "recording" } | Omit<Extract<FilmAsk, { readonly op: "shots" }>, "file">
-
-export const filmFolder = tmpdir()
 
 export class TooLarge extends Error {}
 
@@ -39,10 +36,15 @@ async function told(screen: Screen, work: Work, signal: AbortSignal) {
 export async function filmAnswer(
   req: IncomingMessage,
   asked: Asked,
-  { work, signal, most }: { readonly work: Work; readonly signal: AbortSignal; readonly most: number },
+  {
+    work,
+    signal,
+    most,
+    folder: parent,
+  }: { readonly work: Work; readonly signal: AbortSignal; readonly most: number; readonly folder: string },
 ): Promise<PhotoDone | { readonly film: object }> {
   if (Number(req.headers["content-length"] ?? 0) > most) throw new TooLarge()
-  const folder = await mkdtemp(path.join(filmFolder, "film-"))
+  const folder = await mkdtemp(path.join(parent, "film-"))
   try {
     const file = path.join(folder, "film.mov")
     await pipeline(req.iterator({ destroyOnReturn: false }), upTo(most), createWriteStream(file))

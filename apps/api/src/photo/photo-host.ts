@@ -3,7 +3,8 @@ import { type DeckId, deckRoutes, type StoredPicture } from "@airdesign/catalog"
 import { photoEdits, photoRecipe } from "../doom/media-edit.js"
 import type { Sql } from "../platform/pool.js"
 import type { JsonHttp, PostRoute } from "../platform/json-route.js"
-import { type AgentPhoto, type PhotoBench, type PhotoRefused, photoRefusals, type PhotoVisit } from "./photo-bench.js"
+import type { AgentPhoto } from "./photo-asks.js"
+import { type PhotoBench, type PhotoRefused, photoRefusals, type PhotoVisit } from "./photo-bench.js"
 import { recordedIn } from "./photo-recording.js"
 
 const agentWait = 14_000

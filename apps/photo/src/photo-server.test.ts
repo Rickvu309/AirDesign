@@ -1,13 +1,17 @@
 import { once } from "node:events"
-import { existsSync, readFileSync } from "node:fs"
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs"
 import { connect, type AddressInfo } from "node:net"
 import type { Server } from "node:http"
-import { afterEach, expect, onTestFinished, test } from "vitest"
+import { tmpdir } from "node:os"
+import path from "node:path"
+import { afterAll, afterEach, expect, onTestFinished, test } from "vitest"
 
 import { photoServer, type PhotoServerOptions } from "./photo-server.ts"
 import type { FilmAsk, PhotoAsk, PhotoDone } from "./photo-wire.ts"
 
 const servers: Server[] = []
+const folder = mkdtempSync(path.join(tmpdir(), "films-"))
+afterAll(() => rmSync(folder, { recursive: true }))
 
 async function serve(options: Partial<PhotoServerOptions> = {}) {
   const asked: (PhotoAsk | FilmAsk)[] = []
@@ -19,6 +23,7 @@ async function serve(options: Partial<PhotoServerOptions> = {}) {
       return { png: Buffer.from("a png") }
     },
     write: (line) => lines.push(line),
+    folder,
     now: () => 0,
     ...options,
   })

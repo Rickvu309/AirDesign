@@ -10,6 +10,7 @@ export type PhotoServerOptions = {
   readonly secret: string
   readonly work: Work
   readonly write: (line: string) => void
+  readonly folder: string
   readonly now?: () => number
   readonly places?: number
   readonly bodyBytes?: number
@@ -190,7 +191,7 @@ export function photoServer(options: PhotoServerOptions): Server {
       const done =
         film === undefined
           ? await work(await askOf(req, url), left.signal)
-          : await filmAnswer(req, film, { work, signal: left.signal, most: filmBytes })
+          : await filmAnswer(req, film, { work, signal: left.signal, most: filmBytes, folder: options.folder })
       if ("film" in done) return say(res, 200, done.film)
       if ("refusal" in done) throw new Refused(statusOf[done.refusal], wordsOf[done.refusal])
       if ("failed" in done) {

@@ -1,5 +1,5 @@
 import { extname } from "node:path"
-import type { DeckHost, SplitPart } from "@airdesign/agent"
+import type { SplitPart } from "@airdesign/agent"
 import type { DeckId, PhotoRecipe, StoredPicture } from "@airdesign/catalog"
 import { mediaTypeOf, sameValue } from "@airdesign/doom"
 
@@ -8,7 +8,7 @@ import { heldBytes, keepMedia, storedPixelSize } from "../doom/media.js"
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import { busy, DrawingBudget, PictureWorker, pictureLimits, spent } from "../platform/svg-draw.js"
-import type { Finished, FinishAsk, PhotoAsk, Place, Shaded, ShadowAsk, Upright } from "./photo-asks.js"
+import type { Finished, FinishAsk, PhotoAsk, Place, Recorded, Shaded, ShadowAsk, Upright } from "./photo-asks.js"
 import { KeptAnswers } from "./photo-kept.js"
 import type { PhotoService, PlaceAsk, Served, SplitAsk } from "./photo-service.js"
 
@@ -73,8 +73,6 @@ type Split = Parted & {
   readonly layers: readonly SplitPart[]
 }
 
-export type AgentPhoto = NonNullable<DeckHost["photo"]>
-export type Recorded = Awaited<ReturnType<AgentPhoto["recording"]>>
 type RecordedAnswer = Exclude<Extract<Recorded, { readonly ok: true }>, { readonly send: unknown }>
 type RecordedReel = Extract<RecordedAnswer, { readonly screens: unknown }>
 type Reel = Omit<RecordedReel, "ok" | "screens"> & {
