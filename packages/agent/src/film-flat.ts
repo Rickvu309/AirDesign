@@ -19,6 +19,14 @@ export const asksFlat = (asked: Fields) => !ofPhotos.some((field) => asked[field
 
 export const isFlat = (view: doom.Doom, slide: doom.NodeId) => timingOf(view, slide) !== undefined
 
+export const isBlank = (view: doom.Doom, slide: doom.NodeId) =>
+  !isFlat(view, slide) && doom.childrenOf(view, slide).length === 0
+
+export async function openBlank(at: OperationContext, id: unknown) {
+  const node = id === undefined ? undefined : at.node(id, "target")
+  if (node?.type === "slide" && isBlank(at.view, node.id)) await writeTiming(at, node.id, { beats: usualBeats })
+}
+
 function labelsOf(at: OperationContext, { name, idea, ground }: Fields) {
   for (const [field, value] of Object.entries({ name, idea }))
     if (value !== undefined && typeof value !== "string") wrongIn(at)(field, `Give ${field} as words.`)
@@ -92,6 +100,7 @@ async function madeLayer(at: OperationContext, fields: Fields) {
     wrongIn(at)("parent", `${String(near)} lies in ${holder}. Leave parent out, or give that one.`)
   const parent = asked.parent ?? holder
   if (parent === undefined) wrongIn(at)("parent", "Give the shot, or a frame in it, that holds this layer.")
+  await openBlank(at, parent)
   inFlat(at, parent, "parent")
   const id = await insert.run(at, { ...asked, parent } as never)
   if (near !== undefined && typeof id === "string")
@@ -108,9 +117,9 @@ function inFlat(at: OperationContext, id: unknown, field: string) {
 
 export const updateLayer = (at: OperationContext, fields: Fields) => update.run(at, fields as never)
 
-export async function readFlat(at: OperationContext, target: unknown) {
+export async function readFlat(at: OperationContext, target: unknown, limit?: unknown) {
   const node = at.node(target, "target")
-  const read = (await get.run(at, { target } as never)) as Fields
+  const read = (await get.run(at, { target, ...(limit === undefined ? {} : { limit }) } as never)) as Fields
   const moves = Object.fromEntries(movesUnder(at.view, node.id))
   if (node.type !== "slide") return { ...read, moves }
   return { ...read, ...toldTiming(at.view, node.id), moves, problems: filmProblems(at.view, [node.id]) }
@@ -127,6 +136,7 @@ export function onLayers(held: Operation): Operation {
     run: async (at, fields) => {
       const { target, targets, parent } = fields as Fields
       const named = [target, ...(Array.isArray(targets) ? targets : [targets]), parent]
+      await openBlank(at, parent)
       for (const id of named.filter((each) => each !== undefined)) inFlat(at, id, "target")
       if (held.name !== "replace" && held.name !== "split") return held.run(at, fields)
       const was = at.node(target, "target").id

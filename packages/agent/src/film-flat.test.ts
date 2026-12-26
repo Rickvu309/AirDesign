@@ -19,7 +19,7 @@ const movesOf = (view: doom.Doom, id: string) => doom.propOf(view.nodes.get(id a
 it("keeps the idea of a shot, and answers with its first beat and no word on its layout", async () => {
   const { landed } = await openFilm()
   const { result, note } = await landed(`${shot}${next}update({ target: shot, idea: "Someone asks" })
-    ;({ all: get().shots, read: get({ target: shot }) })`)
+    ;({ all: get().shots, read: get({ target: shot, limit: 200 }) })`)
   expect(result.all).toMatchObject([
     { idea: "Someone asks", first: 0 },
     { first: 8, starts: 4 },
@@ -27,6 +27,25 @@ it("keeps the idea of a shot, and answers with its first beat and no word on its
   expect(result.read.problems).toEqual([])
   expect(result.read).not.toHaveProperty("measured")
   expect(String(note)).not.toContain("Layout")
+})
+
+it("takes layers in the empty shot of a new film, and what a shot of layers takes", async () => {
+  for (const script of [
+    `insert({ parent: empty, kind: "text", text: "Hello" })`,
+    `draw({ parent: empty, box: { x: 0, y: 0, w: 100, h: 100 }, viewBox: [0, 0, 100, 100], paths: [{ d: "M0 0H90V90Z" }] })`,
+    `update({ target: empty, beats: 6 })`,
+  ]) {
+    const { landed } = await openFilm()
+    const { result } = await landed(`const empty = get().shots[0].id
+      ${script}
+      get().shots`)
+    expect(result, script).toMatchObject([{ beats: script.startsWith("update") ? 6 : 8 }])
+  }
+  const { landed } = await openFilm()
+  const { result } = await landed(`update({ target: get().shots[0].id, name: "Opening" })
+    insert({ kind: "shot", beats: 4 })
+    get().shots`)
+  expect(result).toMatchObject([{ name: "Opening", beats: 4 }])
 })
 
 it("keeps the moves of a layer that is replaced, and of those tied to it", async () => {

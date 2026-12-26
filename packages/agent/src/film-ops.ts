@@ -19,7 +19,9 @@ import {
   asksFlat,
   insertFlat,
   insertLayer,
+  isBlank,
   isFlat,
+  openBlank,
   layerVerbs,
   movesLayers,
   onLayers,
@@ -57,8 +59,7 @@ function paintsLeft(view: doom.Doom, target: doom.NodeId | undefined, next: doom
 
 function emptyIn(view: doom.Doom) {
   const [first, ...others] = doom.slidesOf(view)
-  const bare = first !== undefined && !isFlat(view, first.id) && doom.childrenOf(view, first.id).length === 0
-  return bare && others.length === 0 ? first.id : undefined
+  return first !== undefined && others.length === 0 && isBlank(view, first.id) ? first.id : undefined
 }
 
 async function writeShot(at: OperationContext, target: doom.NodeId | undefined, asked: Fields) {
@@ -143,7 +144,10 @@ const update = defineOperation({
       return undefined
     }
     const shot = shotNode(at, target)
-    if (isFlat(at.view, shot)) {
+    const { name: _name, idea: _idea, ...shown } = asked
+    const asksLayers = isBlank(at.view, shot) && asksFlat(asked)
+    if (asksLayers && Object.keys(shown).length > 0) await openBlank(at, shot)
+    if (asksLayers || isFlat(at.view, shot)) {
       await (shot === target ? updateFlat(at, shot, asked) : updateLayer(at, { target, ...asked }))
       return undefined
     }
@@ -246,11 +250,11 @@ const toldPhotos = (photos: Photos) =>
 
 const get = defineOperation({
   name: "get",
-  fields: ["target"],
+  fields: ["target", "limit"],
   open: {},
   example: "get().shots",
-  run: async (at, { target, ...rest }) => {
-    only(at, rest, ["target"], "get")
+  run: async (at, { target, limit, ...rest }) => {
+    only(at, rest, ["target", "limit"], "get")
     at.read()
     const { view } = at
     const photos = photosIn(view)
@@ -274,7 +278,10 @@ const get = defineOperation({
     const slide = shotNode(at, target)
     const shot = shotIn(view, slide)
     if (isFlat(view, slide))
-      return { ...(slide === target ? shots.find(({ id }) => id === slide) : {}), ...(await readFlat(at, target)) }
+      return {
+        ...(slide === target ? shots.find(({ id }) => id === slide) : {}),
+        ...(await readFlat(at, target, limit)),
+      }
     return {
       ...shots.find(({ id }) => id === slide),
       ...(shot === undefined ? {} : toldShot(shot, photos)),
