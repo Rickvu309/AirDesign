@@ -64,7 +64,7 @@ export const moveFields = [
   "sound",
 ] as const
 
-export type Spot = {
+type Spot = {
   readonly x: number
   readonly y: number
   readonly w: number
