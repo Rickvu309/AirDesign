@@ -130,11 +130,14 @@ export const NodeArt = memo(function NodeArt({
                   overflow: "hidden",
                   ...(missing ? { background: "var(--line)" } : {}),
                   ...(boxy ? { borderRadius: round } : { clipPath: clipped }),
-                  ...(look.boxShadow === undefined ? {} : { boxShadow: look.boxShadow }),
-                  ...(look.backdrop === undefined ? {} : { backdropFilter: look.backdrop }),
+                  boxShadow: look.boxShadow,
+                  backdropFilter: look.backdrop,
                 }}
               >
                 <PaintLayers fills={node.fills} assetUrl={assetUrl} box={box} />
+                {look.insetShadow === undefined ? null : (
+                  <div style={{ ...fill, borderRadius: round, boxShadow: look.insetShadow }} />
+                )}
               </div>
             )}
           </div>

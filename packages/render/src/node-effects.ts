@@ -9,8 +9,8 @@ export const withOpacity = (hex: string, opacity: number): string => {
   return `rgb(${String(r)} ${String(g)} ${String(b)} / ${String(opacity)})`
 }
 
-const shadowText = (effect: Shadow, inset: boolean) =>
-  `${inset ? "inset " : ""}${String(effect.x)}px ${String(effect.y)}px ${String(effect.blur)}px ${String(effect.spread)}px ${withOpacity(effect.color, effect.opacity)}`
+const shadowText = (effect: Shadow) =>
+  `${effect.kind === "innerShadow" ? "inset " : ""}${String(effect.x)}px ${String(effect.y)}px ${String(effect.blur)}px ${String(effect.spread)}px ${withOpacity(effect.color, effect.opacity)}`
 
 const letterShadowText = (effect: Shadow) =>
   `${String(effect.x)}px ${String(effect.y)}px ${String(effect.blur)}px ${withOpacity(effect.color, effect.opacity)}`
@@ -24,6 +24,7 @@ export type InnerShadows = { readonly id: string; readonly shadows: readonly Sha
 
 export type EffectLook = {
   readonly boxShadow: CSSProperties["boxShadow"]
+  readonly insetShadow: CSSProperties["boxShadow"]
   readonly bodyFilter: CSSProperties["filter"]
   readonly wholeFilter: CSSProperties["filter"]
   readonly textShadow: CSSProperties["textShadow"]
@@ -38,6 +39,7 @@ export function effectLook(effects: readonly Effect[], from: ShadowFrom, innerId
   const shadows = effects.filter((effect): effect is Shadow => "color" in effect)
   const drops = shadows.filter((effect) => effect.kind === "dropShadow")
   const inners = shadows.filter((effect) => effect.kind === "innerShadow")
+  const onBox = (cast: readonly Shadow[]) => (from === "box" ? joined(cast.map(shadowText), ", ") : undefined)
   const layer = effects.find((effect) => effect.kind === "layerBlur")
   const behind = effects.find((effect) => effect.kind === "backgroundBlur")
   const inner =
@@ -45,10 +47,8 @@ export function effectLook(effects: readonly Effect[], from: ShadowFrom, innerId
   const filtered = [...(inner === undefined ? [] : [`url(#${inner.id})`]), ...drops.map(dropShadowText)]
   const layerBlur = layer === undefined || !("radius" in layer) ? [] : [`blur(${String(layer.radius / 2)}px)`]
   return {
-    boxShadow:
-      from === "box"
-        ? joined([...drops.map((e) => shadowText(e, false)), ...inners.map((e) => shadowText(e, true))], ", ")
-        : undefined,
+    boxShadow: onBox(drops),
+    insetShadow: onBox(inners),
     bodyFilter: from === "outline" ? joined(filtered, " ") : undefined,
     wholeFilter: joined([...(from === "contents" ? filtered : []), ...layerBlur], " "),
     textShadow: from === "typing" ? joined(drops.map(letterShadowText), ", ") : undefined,
