@@ -16,6 +16,7 @@ export type Directed = Pick<FlatShot, "id" | "size" | "ground"> & {
   readonly layers: readonly Resolved[]
   readonly timing: Timing
   readonly motion: Moves
+  readonly unseen?: Moves
   readonly names: Readonly<Record<string, string>>
   readonly color: (color: Color) => Hex
 }
@@ -100,7 +101,7 @@ function joinOf({ join }: Timing): Pick<FlatShot, "join"> {
 export function planOf(shot: Directed, before?: Directed, closing = false): Plan {
   const faults: Fault[] = []
   const paths = pathsIn(shot.layers)
-  const spans = spansOf(shot.motion, spreadOf(paths), faults)
+  const spans = spansOf({ ...shot.unseen, ...shot.motion }, spreadOf(paths), faults)
   const { carry, motion } = carryOf(shot, before, spans, faults)
   const { layers, id, size, ground, timing } = shot
   const { beats } = timing
@@ -169,7 +170,7 @@ export function planOf(shot: Directed, before?: Directed, closing = false): Plan
       camera,
       ...joins,
     },
-    spans,
+    spans: new Map([...spans].filter(([layer]) => layer in shot.motion)),
     looks,
     presses: presses.toSorted((one, other) => one.at - other.at),
     faults,

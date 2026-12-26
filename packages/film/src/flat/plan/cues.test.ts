@@ -440,3 +440,18 @@ it("clicks when a layer gives way by itself, keeps its other sounds, and clicks 
   expect(heard(softer)).toMatchObject([{ sound: "land" }, { sound: "click", loud: 0.5 }])
   expect(said(heard(moves, { timing: { beats: 2.1 } }))).toEqual(["land", "click"])
 })
+
+it("keeps the time of a layer that is hidden, without its sound", () => {
+  const moves: Said = {
+    "n:3": [{ at: 2, for: 0.5, press: true, to: { on: on("n:1") } }],
+    "n:4": [{ after: { layer: on("n:3"), move: 1 }, plus: 1, for: 1, to: { x: 40 } }],
+  }
+  const whole = shotOf(moves)
+  const { "n:3": unseen, ...motion } = whole.motion
+  const layers = whole.layers.filter(({ id }) => id !== "n:3")
+  const plan = planOf({ ...whole, layers, motion, unseen: { "n:3": unseen! } })
+  expect(plan.spans).toEqual(new Map([["n:4", new Map([[1, { start: 3.5, end: 4.5 }]])]]))
+  expect(plan.faults).toEqual([])
+  expect(plan.shot.sounds?.filter(({ sound }) => sound === "click")).toEqual([])
+  expect(planOf(whole).shot.sounds?.filter(({ sound }) => sound === "click")).toHaveLength(1)
+})

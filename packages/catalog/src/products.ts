@@ -27,7 +27,7 @@ export const productDefaults = {
 
 export type FormatOf<P extends Product> = (typeof productDefaults)[P]["formats"][number]
 
-const readsProductSince: Readonly<Record<Product, number>> = { deck: 0, page: 0, motion: 16 }
+const readsProductSince: Readonly<Record<Product, number>> = { deck: 0, page: 0, motion: 17 }
 
 export function readableFrom(product: Product): { readonly format?: number } {
   const format = readsProductSince[product]

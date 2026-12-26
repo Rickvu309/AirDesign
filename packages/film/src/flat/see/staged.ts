@@ -29,11 +29,11 @@ export function directedOf(
   if (timing === undefined) return undefined
   const { theme, size } = doom.deckOf(fold)
   const drawn = pathsIn(layers)
-  const within = doom.descendantsOf(fold, slide).filter(({ id }) => drawn.has(id))
-  const said = <Key extends "motion" | "name">(key: Key) =>
+  const within = doom.descendantsOf(fold, slide)
+  const said = <Value>(read: (node: doom.Node) => Value | undefined, seen = true): Record<string, Value> =>
     Object.fromEntries(
       within.flatMap((node) => {
-        const value = doom.propOf(node, key)
+        const value = drawn.has(node.id) === seen ? read(node) : undefined
         return value === undefined ? [] : [[node.id, value]]
       }),
     )
@@ -43,8 +43,9 @@ export function directedOf(
     ground: doom.slideBackground(fold, slide)[0] ?? null,
     layers,
     timing,
-    motion: said("motion"),
-    names: said("name"),
+    motion: said((node) => doom.propOf(node, "motion")),
+    unseen: said((node) => doom.beatsAlone(fold, node), false),
+    names: said((node) => doom.propOf(node, "name")),
     color: (color) => doom.resolveColor(color, theme),
   }
 }

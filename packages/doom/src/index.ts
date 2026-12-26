@@ -271,6 +271,7 @@ export {
   type TextStyleName,
   type Theme,
   type Timing,
+  type FilmShape,
   type VariableLayer,
   type Variables,
   type Write,
@@ -447,3 +448,16 @@ export {
   redactDeckSteps,
   redactable,
 } from "./redact/index.js"
+export {
+  barsIn,
+  beatsAlone,
+  inShape,
+  keptIn,
+  laidFor,
+  lengthAlone,
+  lostSights,
+  type NotKept,
+  shapeOf,
+  shapeSizes,
+  shapesIn,
+} from "./shapes/index.js"

@@ -1,5 +1,6 @@
 import { readFilmName, readNodeRef } from "./film.js"
 import type { NodeId } from "./ids.js"
+import { readLayout } from "./layout.js"
 import { readColor } from "./paint.js"
 import {
   type Reader,
@@ -16,9 +17,12 @@ import {
   shapeOf,
   words,
 } from "./read-kit.js"
+import { paragraphAligns, textResizes } from "./text.js"
 
 const longest = 256
 const wordy = 2_000
+
+const longText = 1_000_000
 
 const share = finite(0, 1)
 const units = finite(-100_000, 100_000)
@@ -39,20 +43,26 @@ const readFeel = oneOf<
 
 const readPart = object({ words: words(wordy, 1) }, { nth: integer(1, 1_000) })
 
-const poseFields = {
+const placedFields = {
   x: units,
   y: units,
   scale: times,
   scaleX: times,
   scaleY: times,
   rotate: degrees,
-  turnX: slight,
-  turnY: slight,
   opacity: share,
   blur: size,
   w: length,
   h: length,
   radius: length,
+  scroll: units,
+  lift: size,
+} as const
+
+const poseFields = {
+  ...placedFields,
+  turnX: slight,
+  turnY: slight,
   fill: readColor,
   ink: readColor,
   stroke: readColor,
@@ -60,8 +70,6 @@ const poseFields = {
   typed: share,
   count: finite(-1e12, 1e12),
   text: words(wordy),
-  scroll: units,
-  lift: size,
   mark: share,
   markFill: readColor,
   weight: finite(100, 900),
@@ -81,9 +89,11 @@ export const partings = ["letter", "word", "line", "child"] as const
 export const partOrders = ["first", "last", "middle", "edges", "mixed"] as const
 export const moveSides = ["left", "right", "top", "bottom"] as const
 
+const readMoveId = integer(1, 10_000)
+
 const readMark: Reader<{ readonly layer: NodeId; readonly move?: number }> = object(
   { layer: readNodeRef },
-  { move: integer(1, 10_000) },
+  { move: readMoveId },
 )
 
 const starts = { with: readMark, after: readMark, before: readMark, plus: finite(-longest, longest) }
@@ -99,7 +109,7 @@ const side = literal(moveSides)
 const led = { at: beats, after: readMark, plus: finite(-longest, longest), for: beats, feel: readFeel, side }
 
 const moveShape = object(
-  { id: integer(1, 10_000) },
+  { id: readMoveId },
   {
     ...led,
     ...starts,
@@ -137,9 +147,35 @@ const readMove: Reader<Move> = describe(
   () => ({ one: shapeOf(moveShape) }),
 )
 
+export const filmShapes = ["wide", "tall", "square"] as const
+export type FilmShape = (typeof filmShapes)[number]
+const perShape = <Own>(own: Reader<Own>) => object({}, { wide: own, tall: own, square: own })
+
+const point = object({ x: units, y: units })
+
+const readPlaced = object({}, placedFields)
+const readLayerIn = object(
+  {},
+  {
+    scale: finite(0.001, 100),
+    box: object({}, { x: units, y: units, w: length, h: length, rotation: degrees }),
+    hidden: boolean,
+    radius: length,
+    align: literal(paragraphAligns),
+    resize: literal(textResizes),
+    lineHeight: times,
+    breaks: object({ of: integer(0, longText), at: list(integer(0, longText), 256) }),
+    line: object({}, { start: point, end: point }),
+    layout: readLayout,
+    moves: list(object({ id: readMoveId }, { from: readPlaced, to: readPlaced, steps: list(readPlaced, 64) }), 32),
+  },
+)
+export type LayerIn = ReturnType<typeof readLayerIn>
+
 const motionShape = object(
   { moves: list(readMove, 32) },
   {
+    shapes: perShape(readLayerIn),
     depth: finite(-10, 10),
     plays: object({}, { from: finite(0, 36_000), speed: times, hold: boolean }),
   },
@@ -195,10 +231,13 @@ const readGround = object(
   },
 )
 
+const camera = list(readLook, 64)
+
 const timingShape = object(
   { beats: finite(0.5, longest) },
   {
-    camera: list(readLook, 64),
+    camera,
+    shapes: perShape(object({}, { camera, join: side, ground: side })),
     sound: readFilmName,
     sounds: list(readHeard, 32),
     bed: twice,

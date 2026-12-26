@@ -86,6 +86,7 @@ it("refuses what a film has no word for, and says what it takes", async () => {
   for (const [script, says] of [
     ['insert({ kind: "text", text: "Hi" })', "Give the shot"],
     ["define({})", "A film takes no define"],
+    ['variables({ size: "1080x1920" })', 'upright with format({ to: "9:16" })'],
     ["variables({ tempo: 300 })", "field tempo. The wrong form. Accepted form: A number from 60 to 190"],
     ['insert({ kind: "shot", camera: "push" })', 'insert({ kind: "photo"'],
   ] as const)
@@ -173,7 +174,7 @@ it.each([
 })
 
 it("runs every script its guides show, on a film with a photo", async () => {
-  const runElsewhere = ["film-examples", "film-scripts", "film-recordings"]
+  const runElsewhere = ["film-examples", "film-formats", "film-scripts", "film-recordings"]
   const scripts = guides("motion").flatMap(({ name, markdown }) =>
     runElsewhere.includes(name)
       ? []

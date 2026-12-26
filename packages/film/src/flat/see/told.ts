@@ -5,12 +5,13 @@ import { lastBeat } from "./beats.js"
 import { type Brief, briefsIn } from "./brief.js"
 import { type Places, placesIn, staysIn } from "./places.js"
 import { turnsIn, type Staged } from "./staged.js"
+import { nearerIn, usedIn } from "./framing.js"
 import { type Over, oversIn } from "./over.js"
 import { type Cut, cutsIn } from "./cut.js"
 import { shownIn } from "./shown.js"
 import { type Small, smallIn } from "./small.js"
 import { type Stray, straysIn } from "./stray.js"
-import { type Jump, jumpsInto, readIn, type Short, shortsIn, touching } from "./words.js"
+import { type Framed, type Jump, jumpsInto, readIn, type Short, shortsIn, smallestIn, touching } from "./words.js"
 
 type Play = { readonly layer: string; readonly start: number; readonly end: number; readonly press?: true }
 type Sound = Pick<Cue, "at" | "sound" | "layer" | "move" | "by"> & { readonly end?: number }
@@ -29,6 +30,10 @@ export type ToldShot = {
   readonly edges: readonly string[]
   readonly small?: Small
   readonly cut?: Cut
+  readonly framed: readonly Framed[]
+  readonly used: number
+  readonly smallest: number
+  readonly nearer: number
   readonly tallest: number
   readonly speaks: boolean
   readonly plays: readonly Play[]
@@ -120,7 +125,8 @@ export function toldOf(
     const pair = [aloneIn(each), aloneIn(before)] as const
     return { ...seen, into: { pair, stays: staysIn(...pair) } }
   })
-  const shorts = shortsIn(film)
+  const { w = 16, h = 9 } = staged.find((each) => each !== undefined)?.plan.shot.size ?? {}
+  const { shorts, framed } = shortsIn(film, h / w)
   const cutsTo = (at: number): Places | undefined => {
     const next = staged[at + 1]
     const { same, join } = next?.plan.shot ?? {}
@@ -147,6 +153,10 @@ export function toldOf(
         edges: touching(reads),
         ...(small && { small }),
         ...(cut && { cut }),
+        framed: framed[at]!,
+        nearer: nearerIn(aloneIn(each.staged)),
+        used: usedIn(aloneIn(each.staged)),
+        smallest: smallestIn(reads),
         tallest: Math.max(0, ...[...reads.values()].map(({ high }) => high)),
         speaks: reads.size > 0,
         plays: playsIn(each.staged),

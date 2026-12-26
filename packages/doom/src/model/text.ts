@@ -8,6 +8,7 @@ export const textStyleNames = ["display", "bigNumber", "title", "heading", "body
 export type TextStyleName = (typeof textStyleNames)[number]
 
 export const paragraphAligns = ["left", "center", "right", "justify"] as const
+export const textResizes = ["fixed", "height", "widthAndHeight", "truncate"] as const
 
 export type Span = {
   readonly end: number
@@ -45,7 +46,7 @@ export type Text = {
   readonly paras: readonly Para[]
   readonly style: TextStyleName
   readonly fontRole?: "heading" | "body"
-  readonly resize: "fixed" | "height" | "widthAndHeight" | "truncate"
+  readonly resize: (typeof textResizes)[number]
   readonly alignV: "top" | "center" | "bottom"
   readonly wrap?: "none" | "words"
   readonly padding?: Sides
@@ -97,7 +98,7 @@ const readFrame = object(
     spans: list(readSpan, limits.valueBytes),
     paras: list(readPara, limits.valueBytes, 1),
     style: literal(textStyleNames),
-    resize: literal(["fixed", "height", "widthAndHeight", "truncate"]),
+    resize: literal(textResizes),
     alignV: literal(["top", "center", "bottom"]),
   },
   {

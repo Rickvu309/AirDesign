@@ -4,6 +4,7 @@ import { bare, joined, quote, say, type Said } from "@airdesign/taste"
 
 import type { DeckHost, Shot } from "./deck-host.js"
 import { isFlat } from "./film-flat.js"
+import { type FramedCode, framedIn, type FramedShot } from "./film-framed.js"
 import { stillOf } from "./film-still.js"
 import { named } from "./layer-words.js"
 
@@ -16,7 +17,7 @@ type Fault = {
   readonly names?: string
   readonly other?: number
 }
-type WatchedShot = {
+type WatchedShot = FramedShot & {
   readonly id: string
   readonly faults: readonly Fault[]
   readonly carried?: number
@@ -55,6 +56,7 @@ type WatchedShot = {
   }
   readonly cut?: { readonly layer: string; readonly start: number; readonly end: number; readonly share: number }
   readonly empty?: readonly [number, number]
+  readonly nearer: number
   readonly tallest: number
   readonly speaks: boolean
   readonly plays: readonly {
@@ -83,6 +85,7 @@ export type FilmWatched = {
 }
 
 type WatchedCode =
+  | FramedCode
   | "join-cut"
   | "join-jump"
   | "move-late"
@@ -94,7 +97,6 @@ type WatchedCode =
   | "words-over"
   | "words-edge"
   | "words-small"
-  | "words-cut"
   | "words-lost"
   | "layer-stray"
   | "shot-empty"
@@ -242,7 +244,8 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
       say`${nameOf(layer)} touches both sides of the picture. Make it smaller or break the line, and leave 4% at each side.`,
       layer as doom.NodeId,
     )
-  if (shot.small !== undefined) {
+  const tiny = shot.framed.filter(({ why }) => why === "tiny").map(({ layer }) => layer)
+  if (shot.small !== undefined && !tiny.includes(shot.small.layer)) {
     const { layer, start, end, size, needs } = shot.small
     add(
       "words-small",
@@ -258,6 +261,8 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
       layer as doom.NodeId,
     )
   }
+  const cuts = [shot.cut, ...shot.short].map((each) => each?.layer)
+  found.push(...framedIn(fold, node, shot, new Set(cuts)))
   if (shot.empty !== undefined)
     add("shot-empty", say`The picture is empty from beat ${rounded(shot.empty[0])} to ${rounded(shot.empty[1])}.`)
   return found
@@ -361,9 +366,13 @@ type Watching = {
     readonly plays: Plays
     readonly sounds: Plays
   }
+  readonly nearer: ReadonlyMap<doom.NodeId, number>
   readonly wanted: readonly Shot[]
   readonly deck: readonly doom.NodeId[]
 }
+
+export const withLead = <Problem extends { readonly note: Said }>(lead: Said, problems: readonly Problem[]) =>
+  problems.map((problem): Problem => ({ ...problem, note: say`${lead}: ${problem.note}` }))
 
 export async function watched(
   { filmed }: Pick<DeckHost, "filmed">,
@@ -373,7 +382,8 @@ export async function watched(
 ): Promise<Watching> {
   const [images, shown, sheets, notes]: [string[], doom.NodeId[], doom.NodeId[][], string[]] = [[], [], [], []]
   const problems: WatchedProblem[] = []
-  const left = { images, shown, sheets, notes, problems, wanted, deck }
+  const nearer = new Map<doom.NodeId, number>()
+  const left = { nearer, images, shown, sheets, notes, problems, wanted, deck }
   if (filmed === undefined || doom.deckProduct(fold) !== "motion") return left
   const flat = deck.filter((id) => isFlat(fold, id) && doom.propOf(fold.nodes.get(id), "skipped") !== true)
   let whole: FilmWatched | undefined
@@ -391,6 +401,7 @@ export async function watched(
     for (const shot of made.film.shots)
       if (shots.includes(shot.id as doom.NodeId) && !Object.hasOwn(plays, shot.id)) {
         plays[shot.id] = playsOf(fold, shot)
+        nearer.set(shot.id as doom.NodeId, shot.nearer)
         sounds[shot.id] = soundsOf(fold, shot)
         problems.push(...problemsIn(fold, shot))
       }

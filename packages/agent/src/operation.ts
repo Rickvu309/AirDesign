@@ -40,6 +40,9 @@ export type OperationContext = {
   readonly screenshot: (slide: doom.NodeId, width: number, limit?: number, view?: LookAt) => void
   readonly exportDeck: (format: ExportFormat, slides: readonly doom.NodeId[] | undefined) => void
   readonly sheet: () => void
+  readonly everyFormat: () => void
+  readonly entered: () => boolean
+  readonly enter: (shape: doom.FilmShape) => string | undefined
   readonly laid: (slides: readonly doom.NodeId[], view?: doom.Doom, holds?: Holds) => Promise<Laid>
   readonly fetches: boolean
   readonly images: (names: readonly string[], field: string) => Promise<NamedImages>

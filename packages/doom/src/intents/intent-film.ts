@@ -1,4 +1,5 @@
 import { shotOf } from "../history/index.js"
+import { scaledWrites, withoutGone } from "../shapes/index.js"
 import {
   deckNode,
   deckOf,
@@ -26,13 +27,15 @@ function shotFrame(draft: Draft, slide: NodeId): NodeId {
 
 export function compileFilm(
   draft: Draft,
-  { entries = {}, shot, motion = new Map() }: FilmIntent,
+  { entries = {}, shot, motion = new Map(), scaled }: FilmIntent,
   starts: StartRules,
 ): void {
   const deck = deckNode(draft.doom) ?? stop("missing")
   for (const [entry, value] of Object.entries(entries))
     draft.writes.push({ node: deck.id, prop: filmWriteKey(entry), value: value as never })
-  for (const [layer, moves] of motion) draft.writes.push({ node: layer, prop: "motion", value: moves })
+  for (const [layer, moves] of motion)
+    draft.writes.push({ node: layer, prop: "motion", value: moves && withoutGone(moves) })
+  if (scaled !== undefined) draft.writes.push(...scaledWrites(draft.doom, scaled.target, scaled.by))
   if (shot === undefined) return
   const { target, after, name, notes, props, timing } = shot
   const group = after === null ? slideRowAt(draft.doom, "first") : undefined

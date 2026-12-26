@@ -352,3 +352,32 @@ it("keeps no layer name a person chose, only which layers share one, and the nam
   expect(nameOf(node("b:1"))).not.toBe(nameOf(startIds.title))
   expect(nameOf(node("f:1"))).toBe("Figure")
 })
+
+it("sends a hidden layer of a film as its beats alone, so what waits for it plays on time", () => {
+  const [card, hand, inner, plain] = ["b:1", "b:2", "b:3", "b:4"].map((id) => doom.nodeId(id))
+  const place = (node: doom.NodeId, parent: doom.NodeId, at: doom.OrderKey) => [
+    { node, prop: "type" as const, value: "frame" },
+    { node, prop: "parent" as const, value: { id: parent, at } },
+    { node, prop: "name" as const, value: "Secret client" },
+  ]
+  const presses = [{ id: 1, at: 2, for: 0.5, press: true, to: { on: card, text: "Secret" } }]
+  const [second, third] = [later(first), later(later(first))]
+  const writes = [
+    ...place(card!, startIds.slide, second),
+    ...place(hand!, startIds.slide, third),
+    ...place(inner!, hand!, first),
+    ...place(plain!, hand!, second),
+    { node: hand!, prop: "hidden" as const, value: true },
+    { node: inner!, prop: "motion" as const, value: { moves: presses } },
+    { node: card!, prop: "motion" as const, value: { moves: [{ id: 1, after: { layer: inner, move: 1 } }] } },
+  ]
+  const film = landed(landed(doom.emptyDoom, startEdit({ product: "motion" }).writes), writes)
+  const shown = presentFold(film)!
+  expect(shown).toEqual(doom.readFold(doom.foldToJson(shown)))
+  expect(doom.propOf(shown.nodes.get(hand!), "hidden")).toBe(true)
+  expect(doom.propOf(shown.nodes.get(inner!), "motion")).toEqual({ moves: [{ id: 1, at: 2, for: 0.5 }] })
+  expect(shown.nodes.has(plain!)).toBe(false)
+  expect(JSON.stringify(doom.foldToJson(shown))).not.toContain("Secret")
+  const deckOf = landed(landed(doom.emptyDoom, startEdit().writes), writes)
+  expect(presentFold(deckOf)!.nodes.has(hand!)).toBe(false)
+})

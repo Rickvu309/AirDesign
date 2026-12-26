@@ -3,29 +3,18 @@ import type { Move, Motion, NodeId } from "@airdesign/doom"
 
 type Reads = {
   readonly motionOf: (layer: NodeId) => Motion
-  readonly parts: (layer: NodeId, move: Move) => number
+  readonly long: (layer: NodeId, move: Move) => number
   readonly known: Map<Move, Span>
 }
 type Span = { readonly start: number; readonly end: number }
 
 const nearly = 1e-6
 
-const partsIn = (words: string, by: Move["by"]) =>
-  by === "letter" ? words.replace(/\s/gu, "").length : words.split(by === "line" ? /\n/u : /\s+/u).length
-
 export const readsIn = (view: doom.Doom): Reads => ({
   motionOf: (layer) => doom.propOf(view.nodes.get(layer), "motion") ?? { moves: [] },
   known: new Map(),
-  parts: (layer, move) =>
-    move.by === "child"
-      ? doom.childrenOf(view, layer).length
-      : partsIn(move.part?.words ?? doom.propOf(view.nodes.get(layer), "text")?.chars ?? "", move.by),
+  long: (layer, move) => doom.lengthAlone(view, view.nodes.get(layer), move),
 })
-
-function lengthOf({ for: way = 1, steps, back = false, repeat = 0 }: Move): number {
-  const once = steps === undefined ? way * (back ? 2 : 1) : Math.max(...steps.map(({ at }) => at))
-  return once * (1 + repeat)
-}
 
 export function spanOf(reads: Reads, layer: NodeId, move: Move): Span {
   const found = reads.known.get(move)
@@ -37,9 +26,7 @@ export function spanOf(reads: Reads, layer: NodeId, move: Move): Span {
 }
 
 function workedOut(reads: Reads, layer: NodeId, move: Move): Span {
-  const { by, every = 0 } = move
-  const spread = by === undefined || every === 0 ? 0 : every * Math.max(0, reads.parts(layer, move) - 1)
-  const long = lengthOf(move) + spread
+  const long = reads.long(layer, move)
   const mark = move.with ?? move.after ?? move.before
   const from = (start: number): Span => {
     const begins = Math.max(0, start + (move.plus ?? 0))

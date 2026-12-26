@@ -67,21 +67,23 @@ function isSent(source: doom.Doom, node: doom.Node | undefined, film: Film): boo
   return parent != null && shown(node) && isSent(source, source.nodes.get(parent.id), film)
 }
 
+type Move = doom.Props["motion"]["moves"][number]
+
+const emptied = ({ part: _part, press: _press, from, to, steps, ...move }: Move): Move => {
+  const masked = [from, to, ...(steps ?? [])].some((each) => each?.mask === true)
+  return {
+    ...move,
+    ...(masked ? { by: move.by ?? "line" } : {}),
+    ...(steps === undefined ? {} : { steps: steps.map(({ at }) => ({ at })) }),
+  }
+}
+
 const playedMotion = (source: doom.Doom, node: doom.Node, motion: doom.Props["motion"], film: Film) => {
-  type Move = (typeof motion.moves)[number]
   const holds = (said: doom.Node | undefined, { words, nth = 1 }: NonNullable<Move["part"]>) =>
     (doom.propOf(said, "text")?.chars ?? "").split(words).length > nth
   const pose = <P extends NonNullable<Move["to"]>>({ word, ...kept }: P) => {
     const said = kept.on === undefined ? undefined : source.nodes.get(kept.on)
     return word !== undefined && isSent(source, said, film) && holds(said, word) ? { ...kept, word } : kept
-  }
-  const emptied = ({ part: _part, press: _press, from, to, steps, ...move }: Move): Move => {
-    const masked = [from, to, ...(steps ?? [])].some((each) => each?.mask === true)
-    return {
-      ...move,
-      ...(masked ? { by: move.by ?? "line" } : {}),
-      ...(steps === undefined ? {} : { steps: steps.map(({ at }) => ({ at })) }),
-    }
   }
   const sent = (move: Move): Move => {
     if (move.part !== undefined && !holds(node, move.part)) return emptied(move)
@@ -94,6 +96,19 @@ const playedMotion = (source: doom.Doom, node: doom.Node, motion: doom.Props["mo
     }
   }
   return { ...motion, moves: motion.moves.map(sent) }
+}
+
+const keepsTime = (source: doom.Doom, node: doom.Node): boolean =>
+  doom.propOf(node, "motion") !== undefined || doom.childrenOf(source, node.id).some((each) => keepsTime(source, each))
+
+function shell(source: doom.Doom, node: doom.Node): doom.Node {
+  const { id, rev, type, parent, box } = node as doom.Node & doom.Props
+  const motion = doom.beatsAlone(source, node)
+  return {
+    ...{ id, rev, type, parent, hidden: true },
+    ...(box === undefined ? {} : { box }),
+    ...(motion === undefined ? {} : { motion }),
+  } as unknown as doom.Node
 }
 
 const seen = (paints: readonly doom.Paint[] | undefined) => paints?.filter((paint) => paint.visible !== false)
@@ -155,14 +170,16 @@ export function presentFold(source: doom.Doom): doom.Doom | undefined {
   const film = playedFilm(source, deck)
   const nodes = new Map<doom.NodeId, doom.Node>([[deck.id, painted(source, deck, (name) => name, film)]])
   const children = new Map<doom.NodeId, doom.NodeId[]>()
-  const enter = (parent: doom.NodeId, inFigure: boolean) => {
-    const kept = doom.childrenOf(source, parent).filter((node) => shown(node) || film?.slides.has(node.id) === true)
+  const isPlayed = (node: doom.Node) => shown(node) || film?.slides.has(node.id) === true
+  const waits = (node: doom.Node) => film !== undefined && node.type !== "slide" && keepsTime(source, node)
+  const enter = (parent: doom.NodeId, inFigure: boolean, unseen = false) => {
+    const kept = doom.childrenOf(source, parent).filter((node) => (!unseen && isPlayed(node)) || waits(node))
     if (kept.length > 0)
       children.set(
         parent,
         kept.map((child) => child.id),
       )
-    return { kept, inFigure, at: 0 }
+    return { kept, inFigure, unseen, at: 0 }
   }
   const waiting = [enter(deck.id, false)]
   for (let top = waiting.at(-1); top !== undefined; top = waiting.at(-1)) {
@@ -172,6 +189,12 @@ export function presentFold(source: doom.Doom): doom.Doom | undefined {
       continue
     }
     top.at += 1
+    const unseen = top.unseen || !isPlayed(child)
+    if (unseen) {
+      nodes.set(child.id, shell(source, child))
+      waiting.push(enter(child.id, false, unseen))
+      continue
+    }
     nodes.set(child.id, painted(source, child, top.inFigure ? (name) => name : placeholder, film))
     waiting.push(enter(child.id, top.inFigure || doom.propOf(child, "origin")?.block === "figure"))
   }

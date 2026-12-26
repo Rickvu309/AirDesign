@@ -25,7 +25,20 @@ function watching(
   const filmed: Filmed = async (_deck, fold, shots, beats): Promise<FilmShown> => {
     asks.push({ shots, beats })
     const all = doom.slidesOf(fold).map(({ id }) => id)
-    const quiet = { faults: [], jumps: [], idle: [], short: [], tallest: 0.2, speaks: true, plays: [], sounds: [] }
+    const quiet = {
+      faults: [],
+      jumps: [],
+      idle: [],
+      short: [],
+      framed: [],
+      used: 1,
+      smallest: 0.05,
+      nearer: 1,
+      tallest: 0.2,
+      speaks: true,
+      plays: [],
+      sounds: [],
+    }
     return {
       sheets: [{ data: `moments ${String(asks.length)}`, shots }],
       notes: [],

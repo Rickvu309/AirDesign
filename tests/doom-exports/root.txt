@@ -27,6 +27,7 @@ FaceNeeds
 FadeStep
 FilmFault
 FilmFile
+FilmShape
 FilmShot
 FontFace
 FontWidths
@@ -66,6 +67,7 @@ Node
 NodeId
 NodeKind
 NodeType
+NotKept
 NumberForm
 OrderKey
 Outline
@@ -145,6 +147,8 @@ arrowhead
 artMatrix
 bakeLayout
 bakeTextLayers
+barsIn
+beatsAlone
 bindable
 blockMark
 blockRead
@@ -225,6 +229,7 @@ holdsText
 identityMatrix
 imageAssets
 inKindTable
+inShape
 inkBox
 inkDrawSize
 intentSession
@@ -241,13 +246,16 @@ joinedTops
 joins
 jpegOrientation
 keptByHand
+keptIn
 labelStyle
+laidFor
 land
 landEdit
 layerKind
 layoutProblems
 leaks
 leavingRoots
+lengthAlone
 limits
 limitsOf
 lineArrowheads
@@ -261,6 +269,7 @@ lookFieldsOf
 lookNames
 lookWrite
 lostBy
+lostSights
 materialsOf
 mayLeaveDeck
 measureWith
@@ -368,7 +377,10 @@ segmentsPath
 sha256
 shapeGeometry
 shapeNames
+shapeOf
 shapeProblems
+shapeSizes
+shapesIn
 sharedFilm
 shotBlock
 shotOf

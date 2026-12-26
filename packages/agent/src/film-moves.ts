@@ -234,6 +234,13 @@ function heldMove(at: OperationContext, handle: Fields): readonly [doom.NodeId, 
     : [id, motion, move]
 }
 
+const keptPoses = (was: doom.Move, { from, to, steps, ...next }: Partial<doom.Move>): Partial<doom.Move> => ({
+  ...next,
+  ...(from === undefined ? {} : { from: { ...was.from, ...from } }),
+  ...(to === undefined ? {} : { to: { ...was.to, ...to } }),
+  ...(steps === undefined ? {} : { steps: steps.map((step, each) => ({ ...was.steps?.[each], ...step })) }),
+})
+
 export async function changeMove(at: OperationContext, handle: Fields, asked: Fields, beside: Fields) {
   const [id, motion, held] = heldMove(at, handle)
   const was = asked.count === undefined ? held : countGone(held)
@@ -246,7 +253,7 @@ export async function changeMove(at: OperationContext, handle: Fields, asked: Fi
     asked.count != null && asked[name] === undefined && told[name] !== undefined && was[name] !== undefined
       ? { [name]: { ...was[name], ...(told[name] as Fields) } }
       : {}
-  const next: Fields = { ...told, ...besideCount("from"), ...besideCount("to") }
+  const next: Fields = at.entered() ? keptPoses(was, told) : { ...told, ...besideCount("from"), ...besideCount("to") }
   const masked = [was.from, was.to, next.from, next.to].some((pose) => plain(pose) && pose.mask === true)
   if (next.every !== undefined && (next.by ?? was.by) === undefined && !masked)
     wrongIn(at)("every", "This one move has no parts. In a list of rows, each one's own plus is its delay.")

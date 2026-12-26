@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 
 import { resizedParts } from "./drawing-size.js"
 import { checkTiming } from "./film-move-check.js"
+import { differsIn, plainIn } from "./film-formats.js"
 import { plain } from "./film-marks.js"
 import { keepMoves, layerIn, movesUnder } from "./film-moves.js"
 import { type Fields, only, wrongIn } from "./film-photos.js"
@@ -119,7 +120,7 @@ async function madeLayer(at: OperationContext, fields: Fields) {
   if (parent === undefined) wrongIn(at)("parent", "Give the shot, or a frame in it, that holds this layer.")
   await openBlank(at, parent)
   inFlat(at, parent, "parent")
-  const id = await insert.run(at, { ...asked, parent } as never)
+  const id = await insert.run(at, { ...asked, ...worded(asked), parent } as never)
   if (near !== undefined && typeof id === "string")
     await at.edit({ op: "move", targets: [id], ...(above === undefined ? { before: near } : { after: near }) })
   return id
@@ -132,20 +133,52 @@ function inFlat(at: OperationContext, id: unknown, field: string) {
     wrongIn(at)(field, `${slide} is a shot of a photo. Layers go in a shot made without one: insert({ kind: "shot" }).`)
 }
 
-export const updateLayer = (at: OperationContext, fields: Fields) =>
+const boldLines = (text: string) =>
+  text.replace(/\*\*([^*]+)\*\*/g, (_all, bold: string) =>
+    bold
+      .split("\n")
+      .map((line) => (line.trim() === "" ? line : `**${line}**`))
+      .join("\n"),
+  )
+
+const worded = ({ text }: Fields): Fields =>
+  text === undefined ? {} : { text: typeof text === "string" ? boldLines(text) : text }
+
+const mostScaled = 100
+
+async function scaled(at: OperationContext, target: unknown, by: unknown) {
+  if (typeof by !== "number" || by < 1 / mostScaled || by > mostScaled)
+    wrongIn(at)("scale", "Give how many times as large, such as 1.5: the layer and all that is in it.")
+  await at.step({ op: "film", scaled: { target: layerIn(at, target), by: by as number } })
+}
+
+export const updateLayer = (at: OperationContext, { scale, ...fields }: Fields) =>
   at.allOrNothing(async () => {
-    const parts = resizedParts(at, fields.target, fields)
-    const answer = await update.run(at, fields as never)
-    for (const [target, box] of parts) await at.edit({ op: "update", target, box })
-    return answer
+    const { target, targets, text, ...looks } = fields
+    const words = worded({ text })
+    if (scale !== undefined)
+      for (const each of [target, ...(Array.isArray(targets) ? targets : [targets])])
+        if (each !== undefined) await scaled(at, each, scale)
+    if (scale === undefined || Object.keys({ ...looks, ...words }).length > 0) {
+      const parts = resizedParts(at, target, fields)
+      await update.run(at, { ...fields, ...words } as never)
+      for (const [part, box] of parts) await at.edit({ op: "update", target: part, box })
+    }
   })
 
 export async function readFlat(at: OperationContext, target: unknown, limit?: unknown) {
   const node = at.node(target, "target")
   const read = (await get.run(at, { target, ...(limit === undefined ? {} : { limit }) } as never)) as Fields
-  const moves = Object.fromEntries(movesUnder(at.view, node.id))
-  if (node.type !== "slide") return { ...read, moves }
-  return { ...read, ...toldTiming(at.view, node.id), moves, problems: filmProblems(at.view, [node.id]) }
+  const moves = Object.fromEntries(movesUnder(at.view, node.id).map(([id, motion]) => [id, plainIn(motion)]))
+  const formats = differsIn(at.view, node.id)
+  if (node.type !== "slide") return { ...read, moves, ...formats }
+  return {
+    ...read,
+    ...plainIn(toldTiming(at.view, node.id)!),
+    moves,
+    ...formats,
+    problems: filmProblems(at.view, [node.id]),
+  }
 }
 
 export const layerVerbs: readonly string[] = ["group", "ungroup", "replace", "reorder", "balance", "draw", "split"]

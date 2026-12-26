@@ -10,6 +10,7 @@ import { grownResize, resizedBelowMinimum, resizedPastFit } from "./box-minimum.
 import { imagesPerCall, laidAheadChars, shotsPerCall } from "./budget.js"
 import { budgeted, CallRefused, handBackIfDrawn, owedRest, unlessRefused } from "./call-budget.js"
 import type { DeckHost, Opened, Shot, Traced } from "./deck-host.js"
+import { barredIn, formatEntered, formatLeft, type InFormat, unkeptIn } from "./format-call.js"
 import { leftEmpty, operationIn } from "./film-ops.js"
 import { askedField } from "./film-shot-fields.js"
 import { withCatalogFonts } from "./font-names.js"
@@ -33,7 +34,9 @@ export type Plan = {
   readonly pendingFonts: ReadonlySet<string>
   readonly once: string
   readonly run: string
-  readonly session: doom.IntentSession
+  session: doom.IntentSession
+  readonly sessionOn: (fold: doom.Doom) => doom.IntentSession
+  format?: InFormat
   readonly pictures: Map<string, doom.Natural>
   readonly found: Map<string, NamedImage>
   images: number
@@ -54,6 +57,7 @@ export type Plan = {
   readonly shots: Shot[]
   readonly seen: string[]
   wholeDeck: boolean
+  everyFormat: boolean
   shotWidth?: number
   shotLimit?: number
   limited: boolean
@@ -97,28 +101,31 @@ export function newPlan(
   const run = runId ?? ids.run
   const pictures = new Map<string, doom.Natural>()
   const ahead: Ahead = {}
-  const session = doom.intentSession(opened.fold, {
-    author: {
-      kind: "agent",
-      id: agent.id,
-      run,
-      ...(runId === undefined && agent.name !== undefined ? { name: agent.name } : {}),
-    },
-    once,
-    mint: ids.mint,
-    placement: { ...placementRules, restyle: restyledFrom(ahead) },
-    starts: startRules,
-    refit: refitWithin,
-    pictures,
-    ...(runId === undefined ? { phase: "start" as const } : {}),
-  })
+  const author = {
+    kind: "agent" as const,
+    id: agent.id,
+    run,
+    ...(runId === undefined && agent.name !== undefined ? { name: agent.name } : {}),
+  }
+  const sessionOn = (fold: doom.Doom) =>
+    doom.intentSession(fold, {
+      author,
+      once,
+      mint: ids.mint,
+      placement: { ...placementRules, restyle: restyledFrom(ahead) },
+      starts: startRules,
+      refit: refitWithin,
+      pictures,
+      ...(runId === undefined ? { phase: "start" as const } : {}),
+    })
   return {
     opened,
     host,
     pendingFonts,
     once,
     run,
-    session,
+    session: sessionOn(opened.fold),
+    sessionOn,
     pictures,
     found: new Map(),
     images: 0,
@@ -141,6 +148,7 @@ export function newPlan(
     limited: false,
     exports: [],
     wholeDeck: false,
+    everyFormat: false,
     ahead,
     prints: printsOf(host.account),
   }
@@ -433,6 +441,11 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
     sheet: () => {
       plan.wholeDeck = true
     },
+    everyFormat: () => {
+      plan.everyFormat = true
+    },
+    entered: () => plan.format !== undefined,
+    enter: (shape) => formatEntered(plan, shape),
     laid: (slides, view, holds) =>
       laidOnce(view ?? plan, plan.host, plan.opened.deck, view ?? plan.view, slides, holds),
     fetches: plan.host.images !== undefined,
@@ -483,6 +496,11 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
   }
 }
 
+export async function leaveFormat(plan: Plan): Promise<void> {
+  const { op = 1, verb = "format" } = plan.intentOps.at(-1) ?? {}
+  for (const intent of formatLeft(plan)) await step(plan, op, verb, intent)
+}
+
 export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promise<unknown> {
   plan.ops += 1
   const op = plan.ops
@@ -490,6 +508,8 @@ export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promis
   const held = deckOperationOf(verb)!
   const operation = operationIn(doom.deckProduct(plan.view), verb, held)
   if (typeof operation === "string") return stop(plan, op, verb, refused("field", { note: operation }))
+  const barred = barredIn(plan, verb)
+  if (barred !== undefined) return stop(plan, op, verb, barred)
   const open =
     operation.open !== undefined && Object.entries(operation.open).every(([key, value]) => fields[key] === value)
   if (!open) known(plan, op, verb, fields)
@@ -497,8 +517,17 @@ export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promis
   const steps = plan.intents.length
   return budgeted(async () => {
     try {
+      const work = () => operation.run(contextOf(plan, op, verb), fields)
       return await printsAway(
-        () => operation.run(contextOf(plan, op, verb), fields),
+        plan.format === undefined
+          ? work
+          : () =>
+              allOrNothing(plan, async () => {
+                const said = await work()
+                const fault = plan.intents.length > steps ? unkeptIn(plan) : undefined
+                if (fault !== undefined) stop(plan, op, verb, fault)
+                return said
+              }),
         plan.prints,
         () => plan.intents.length === steps,
       )

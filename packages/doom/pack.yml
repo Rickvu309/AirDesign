@@ -76,6 +76,7 @@ door:
         TextStyleName,
         Theme,
         Timing,
+        FilmShape,
         feels,
         grounds,
         joins,
@@ -307,6 +308,8 @@ door:
         touchedSlides,
         unmeasuredTexts,
       ]
+    src/shapes/index.ts:
+      [NotKept, barsIn, beatsAlone, inShape, keptIn, laidFor, lengthAlone, lostSights, shapeOf, shapeSizes, shapesIn]
     src/history/index.ts:
       [
         Clipboard,
@@ -455,6 +458,7 @@ dependencies:
     packages/doom/src/intents,
     packages/doom/src/media,
     packages/doom/src/redact,
+    packages/doom/src/shapes,
     packages/doom/src/instances,
     packages/doom/src/paths,
   ]
