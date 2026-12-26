@@ -3,6 +3,7 @@ import { type Actor, beatsIn, heldAt, type Material, type Scene, type Shot, word
 import { joined, type Letters, lettersIn, styleOf } from "../letters/letters.js"
 import { leapOf } from "../leap/leap.js"
 import { avalancheOf } from "../avalanche/avalanche.js"
+import { type Place, placeOf } from "../place/place.js"
 import { type Looks, looksIn } from "../keep/looks.js"
 import { clipOf, moves } from "../photo/clip.js"
 import { allRoundOf } from "../photo/all-round.js"
@@ -24,6 +25,17 @@ const mostCasts = 16
 const idleReading = 3
 const steady = { short: 360, passes: 8 }
 
+type Around = { readonly place: Place; readonly look: string }
+const drawnAs = ({ from }: Material, { shape, bpm, fps }: Scene, { short, passes }: Detail) =>
+  "shot" in from ? [short, passes, shape, bpm, fps] : []
+
+async function placeIn({ actors, set }: Shot, scene: Scene, looks: Looks, detail: Detail): Promise<Around | null> {
+  const photo = scene.material.find(({ id }) => id === actors[1]?.cast)
+  const look = photo === undefined ? null : await looks.material(photo.id)
+  if (photo === undefined || set === undefined || look === null) return null
+  return { place: { photo, props: set.props }, look: JSON.stringify([look, drawnAs(photo, scene, detail), set.props]) }
+}
+
 type Making = { readonly coming: Promise<string | null>; cast?: Cast }
 export type Detail = { readonly whole: boolean; readonly short: number; readonly passes: number }
 type Still = (scene: Scene, shot: string, beat: number, detail: Detail) => Promise<ImageBitmap>
@@ -41,13 +53,15 @@ type Want = {
   readonly kind: Kind
   readonly plays: boolean
   readonly lean?: number
+  readonly place?: Place
   readonly thrown?: readonly Material[]
   readonly thin?: boolean
 }
-type Whole = "avalanche" | "poster" | "tray"
+type Whole = "avalanche" | "poster" | "tray" | "place"
 type Kind = "print" | "photo" | "world" | "solid" | "leap" | "round" | Whole
 
-const fills = (name?: string): name is Whole => name === "avalanche" || name === "poster" || name === "tray"
+const filling: readonly string[] = ["avalanche", "poster", "tray", "place"] satisfies readonly Whole[]
+const fills = (name?: string): name is Whole => name !== undefined && filling.includes(name)
 
 const leaps = ({ set, actors: [lead] }: Shot, material: readonly Material[]): boolean =>
   set?.name === "leap" && material.find(({ id }) => id === lead.cast)?.made?.cut !== undefined
@@ -70,6 +84,10 @@ const makers: Readonly<Record<Kind, Maker>> = {
   round: roundOf,
   avalanche: avalancheOf,
   tray: trayOf,
+  place: async (material, sources, { place }) => {
+    if (place === undefined) throw new Error("this shot has no photo of a place")
+    return placeOf(material, sources, place)
+  },
   leap: async (material, sources, { lean }) => leapOf(material, sources, lean),
   poster: async (material, sources, { thrown = [], thin = false }) => posterOf(material, sources, { thrown, thin }),
 }
@@ -272,6 +290,7 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
     const leaping = leaps(shot, scene.material)
     const named = shot.set?.name
     const alone = leaping ? "leap" : fills(named) ? named : null
+    const around = named === "place" ? await placeIn(shot, scene, looks, detail) : null
     const thrown =
       named === "poster" ? thrownIn(shot).flatMap(({ cast }) => scene.material.filter(({ id }) => id === cast)) : []
     const thin = shot.set?.props.thin === true
@@ -283,13 +302,20 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
         const look = await looks.material(actor.cast)
         if (material === undefined || look === null) return null
         const kind = alone ?? (shot.set?.name === "round" ? "round" : formOf(actor, material))
-        const seen = "shot" in material.from ? [detail.short, detail.passes, scene.shape, scene.bpm, scene.fps] : []
         const plays = "media" in material.from && (await movesIn(material.from.media))
         const { lean } = shot.set?.props ?? {}
         const leans = kind === "leap" && typeof lean === "number" ? lean * radians : undefined
-        const own = kind === "leap" ? [leans] : kind === "poster" ? [thin, ...looksThrown] : []
-        const key = [kind, look, ...seen, ...own, ...(plays ? [actor.at] : [])].join("|")
-        const want = { kind, plays, thrown, thin, ...(leans === undefined ? {} : { lean: leans }) }
+        const own =
+          kind === "leap" ? [leans] : kind === "poster" ? [thin, ...looksThrown] : around === null ? [] : [around.look]
+        const key = [kind, look, ...drawnAs(material, scene, detail), ...own, ...(plays ? [actor.at] : [])].join("|")
+        const want = {
+          kind,
+          plays,
+          thrown,
+          thin,
+          ...(leans === undefined ? {} : { lean: leans }),
+          ...(around === null ? {} : { place: around.place }),
+        }
         const making = made.get(key) ?? { coming: make(key, material, want, sources) }
         made.delete(key)
         made.set(key, making)

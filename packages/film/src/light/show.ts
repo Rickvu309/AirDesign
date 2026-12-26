@@ -13,6 +13,7 @@ import {
   PMREMGenerator,
   type Scene,
   SpotLight,
+  type Texture,
   Vector2,
   Vector3,
   WebGLRenderer,
@@ -20,7 +21,8 @@ import {
 } from "three"
 import type { Eye } from "../pose/eye.js"
 import { fract, radians } from "../pose/numbers.js"
-import { daylight } from "./evened.js"
+import type { Air } from "./air.js"
+import { asLit, daylight } from "./evened.js"
 import { addShader, depthShader, finishShader, passes } from "./passes.js"
 import { skyShare, studioOf, whiteRoom } from "./studio.js"
 import { type Window, windowLight } from "./window.js"
@@ -31,7 +33,21 @@ export type Moment =
 
 export type Size = { readonly width: number; readonly height: number }
 
-export type Stage = {
+type Lamp = {
+  readonly toward: (frame: number) => Vector3
+  readonly wide: number
+  readonly power?: number
+  readonly tint?: readonly [number, number, number]
+}
+export type StageLight = {
+  readonly lamp: Lamp
+  readonly sky: number
+  readonly window: (frame: number) => Window
+  readonly air?: Air
+  readonly farthest?: number
+}
+
+export type Stage = StageLight & {
   readonly scene: Scene
   readonly ground: string
   readonly pose: (frame: number, moment: Moment) => void
@@ -39,16 +55,14 @@ export type Stage = {
   readonly open?: (frame: number) => number
   readonly seen: (camera: PerspectiveCamera, eye: Eye) => void
   readonly reach: () => { readonly at: Vector3; readonly radius: number }
-  readonly lamp: { readonly toward: (frame: number) => Vector3; readonly wide: number }
-  readonly sky: number
   readonly samples?: number
-  readonly window: (frame: number) => Window
 }
 
 const sky = 3
 const shadowPixels = { small: 1024, large: 2048 }
 const smallPicture = 480
 const lampPower = 2.1
+const white = [1, 1, 1] as const
 const lampReach = 1.1
 const shadowReach = 0.21
 const lensWidth = 0.0065
@@ -118,6 +132,7 @@ export function openShow(canvas: OffscreenCanvas) {
     pixel: new Vector2(),
     seed: 0,
     blur: 0,
+    exposure: 1,
     focus: 1,
     count: 1,
     grade: 1,
@@ -148,6 +163,7 @@ export function openShow(canvas: OffscreenCanvas) {
   let on: Begun | null = null
   const resting = new Set<Targets>()
   let glided = false
+  let outside: { readonly air: Air; readonly room: WebGLRenderTarget } | null = null
 
   function targetsFor(use: Use, width: number, height: number): Targets {
     const key = `${use} ${width}x${height}`
@@ -174,7 +190,7 @@ export function openShow(canvas: OffscreenCanvas) {
   }
 
   function hang(
-    { reach, lamp: { toward: aimed, wide }, sky: soft }: Stage,
+    { reach, lamp: { toward: aimed, wide, power = lampPower, tint }, sky: soft, air }: Stage,
     frame: number,
     pass: number,
     spread: readonly number[],
@@ -183,9 +199,15 @@ export function openShow(canvas: OffscreenCanvas) {
     const { at, radius } = reach()
     lights.forEach((light, index) => {
       const turn = pass * sky + index + 1
+      light.color.setRGB(1, 1, 1)
       light.intensity =
-        (studio.sample(fract(0.5 + turn * 0.7548776662466927), fract(0.5 + turn * 0.5698402909980532), away) *
-          skyShare *
+        ((air ?? studio).sample(
+          fract(0.5 + turn * 0.7548776662466927),
+          fract(0.5 + turn * 0.5698402909980532),
+          away,
+          light.color,
+        ) *
+          (air === undefined ? skyShare : 1) *
           soft) /
         sky
       light.position.copy(at).addScaledVector(away, radius * 2)
@@ -211,7 +233,8 @@ export function openShow(canvas: OffscreenCanvas) {
       .addScaledVector(top, rise * far * wide)
     lamp.target.position.copy(at)
     lamp.target.updateMatrixWorld()
-    lamp.intensity = lampPower * far * far
+    lamp.intensity = power * far * far
+    lamp.color.setRGB(...(tint ?? white))
     lamp.angle = Math.atan(lampReach)
     lamp.shadow.focus = Math.atan(shadowReach) / lamp.angle
     lamp.shadow.camera.near = far - radius * 1.6
@@ -219,9 +242,9 @@ export function openShow(canvas: OffscreenCanvas) {
     lamp.shadow.camera.updateProjectionMatrix()
   }
 
-  function aimCamera(eye: Eye, spread: readonly number[], { width, height }: Size) {
+  function aimCamera(eye: Eye, spread: readonly number[], { width, height }: Size, farthest = 0) {
     camera.near = Math.max(0.02, eye.focus * 0.02)
-    camera.far = Math.max(120, eye.focus * 1.6)
+    camera.far = Math.max(120, eye.focus * 1.6, farthest)
     camera.fov = eye.degrees
     camera.aspect = width / height
     camera.updateProjectionMatrix()
@@ -243,12 +266,24 @@ export function openShow(canvas: OffscreenCanvas) {
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
   }
 
-  function dress({ scene, ground, sky: soft }: Stage, height: number) {
-    if (scene.environment !== room) {
-      scene.environment = room
+  function roomFor(air?: Air): Texture {
+    if (air === undefined) return room
+    if (outside?.air === air) return outside.room.texture
+    outside?.room.dispose()
+    const prefilter = new PMREMGenerator(renderer)
+    outside = { air, room: prefilter.fromEquirectangular(air.texture) }
+    prefilter.dispose()
+    return outside.room.texture
+  }
+
+  function dress({ scene, ground, sky: soft, air }: Stage, height: number) {
+    const around = roomFor(air)
+    if (lamp.parent !== scene) {
       scene.add(...lights, ...lights.map(({ target }) => target), lamp, lamp.target)
     }
-    scene.environmentIntensity = skyShare * soft
+    scene.environment = around
+    scene.environmentIntensity = (air === undefined ? skyShare : 1) * soft
+    asLit.value = air === undefined ? 0 : 1
     daylight.value = soft
     scene.background = new Color(ground)
     sizeShadows(height)
@@ -296,7 +331,7 @@ export function openShow(canvas: OffscreenCanvas) {
       const spread = rooted.map((root) => fract(pass * root))
       stage.pose(at, glided ? { when: "between", share } : { when: "alone" })
       const eye = stage.eye(at)
-      aimCamera(eye, spread, targets)
+      aimCamera(eye, spread, targets, stage.farthest)
       stage.seen(camera, eye)
       hang(stage, at, pass, spread)
       renderer.setRenderTarget(targets.one)
@@ -319,15 +354,16 @@ export function openShow(canvas: OffscreenCanvas) {
   function end(into: WebGLRenderTarget | null) {
     if (on === null) return
     const { stage, frame, targets, done, use } = on
-    const { focus, degrees, lens } = stage.eye(frame + 0.5)
+    const { focus, degrees, lens, exposure = 1 } = stage.eye(frame + 0.5)
     const { uniforms } = finish
     uniforms.sum!.value = targets.sum.texture
     uniforms.depth!.value = targets.depth.texture
     ;(uniforms.pixel!.value as Vector2).set(1 / targets.width, 1 / targets.height)
     uniforms.seed!.value = Math.floor(frame) % 997
     uniforms.count!.value = done
-    uniforms.grade!.value = use === "shown" ? 0 : 1
+    uniforms.grade!.value = use === "shown" || stage.air !== undefined ? 0 : 1
     uniforms.focus!.value = focus
+    uniforms.exposure!.value = exposure
     uniforms.blur!.value = (lensWidth * lens * focus * targets.height * 0.5) / Math.tan((degrees * radians) / 2)
     if (into === null) renderer.setSize(targets.width, targets.height, false)
     finish.run(into)
@@ -335,7 +371,7 @@ export function openShow(canvas: OffscreenCanvas) {
 
   function still(stage: Stage, frame: number, size: Size) {
     const eye = stage.eye(frame + 0.5)
-    aimCamera(eye, [0, 0, 0, 0], size)
+    aimCamera(eye, [0, 0, 0, 0], size, stage.farthest)
     stage.seen(camera, eye)
     return camera
   }

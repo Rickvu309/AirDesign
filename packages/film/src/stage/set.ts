@@ -399,6 +399,7 @@ export function openSet(sign: Sign = signOf()) {
         reach: () => acting.reach(at),
         ...(acting.open !== undefined && { open: (frame: number) => acting.open!(beatOf(frame)) }),
         ...lit,
+        ...acting.light,
         ...(acting.window !== undefined && { window: (frame: number) => acting.window!(beatOf(frame)) }),
         ...(acting.samples !== undefined && { samples: acting.samples }),
       }

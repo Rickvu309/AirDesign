@@ -34,10 +34,12 @@ function litAll(): DataTexture {
 let light: DataTexture | null = null
 
 export const daylight = { value: 1 }
+export const asLit = { value: 0 }
 const expected = 0.5
 
 const parts = `uniform sampler2D litAll;
 uniform float daylight;
+uniform float asLit;
 varying vec3 vFirst;
 varying vec3 vToward;
 varying vec3 vFaced;
@@ -79,6 +81,7 @@ export function evened(shader: Shader, { own, quiet, facing = "vec3(0., 0., 1.)"
   light ??= litAll()
   shader.uniforms.litAll = { value: light }
   shader.uniforms.daylight = daylight
+  shader.uniforms.asLit = asLit
   shader.vertexShader = `varying vec3 vFirst;\nvarying vec3 vToward;\nvarying vec3 vFaced;\n${swapped(shader.vertexShader, "#include <begin_vertex>", `#include <begin_vertex>\n${first(facing)}`)}`
   const lit = swapped(shader.fragmentShader, "#include <lights_pars_begin>", `#include <lights_pars_begin>\n${parts}`)
   shader.fragmentShader = swapped(
@@ -87,8 +90,9 @@ export function evened(shader: Shader, { own, quiet, facing = "vec3(0., 0., 1.)"
     `#include <aomap_fragment>
   {
     vec3 at = normalize(mix(vToward, vFirst, ${own}));
-    reflectedLight.directDiffuse *= ${(share / kept).toFixed(3)} * PI / max(litFrom(at), .05);
-    reflectedLight.directDiffuse += ${(1 - share).toFixed(2)} * diffuseColor.rgb;
+    vec3 even = reflectedLight.directDiffuse * ${(share / kept).toFixed(3)} * PI / max(litFrom(at), .05);
+    even += ${(1 - share).toFixed(2)} * diffuseColor.rgb;
+    reflectedLight.directDiffuse = mix(even, reflectedLight.directDiffuse, asLit);
     float shine = mix(1., smoothstep(0., .06, 1. - dot(normalize(vToward), normalize(vFaced))), ${quiet});
     reflectedLight.directSpecular *= shine;
     reflectedLight.indirectSpecular *= shine * .4;
