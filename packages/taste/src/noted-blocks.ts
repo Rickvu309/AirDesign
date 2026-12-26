@@ -1,6 +1,14 @@
 import { type Doom, type NodeId, type Props, deckOf, descendantsOf, propOf, sameValue } from "@airdesign/doom"
 
-import { BlockPropertyError, type BlockNote, noteKey, notesKept, notesOf, withinBudget } from "./tree/index.js"
+import {
+  BlockPropertyError,
+  type BlockNote,
+  CallBudgetError,
+  noteKey,
+  notesKept,
+  notesOf,
+  withinBudget,
+} from "./tree/index.js"
 import { definitionNamed } from "./catalog/index.js"
 import { savedProps } from "./catalog/block-lookup.js"
 import { kitFor } from "./parts/index.js"
@@ -34,6 +42,7 @@ function notesAt(origin: Props["origin"], look: Look): readonly BlockNote[] {
       ),
     )
   } catch (error) {
+    if (error instanceof CallBudgetError) return []
     if (!(error instanceof BlockPropertyError)) throw error
   }
   held.set(origin, { look, notes })

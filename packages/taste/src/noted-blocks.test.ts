@@ -4,6 +4,7 @@ import { expect, it, vi } from "vitest"
 import { pie } from "./blocks/prove/pie/block.js"
 import { block, style } from "./index.js"
 import { blockNotes } from "./noted-blocks.js"
+import { callBudgetsFrom, CallBudgetError } from "./tree/index.js"
 
 const theme = style("consulting")!.theme
 const parts = ["A", "B", "C", "D", "E", "F", "G"].map((name, at) => [name, at === 0 ? 40 : 10])
@@ -34,4 +35,16 @@ it("draws a block again for its notes only when the look differs, not when an eq
   expect(blockNotes(looking(fold, { theme: dark }), slides)).toEqual(notes)
   expect(builds).toHaveBeenCalledTimes(1)
   builds.mockRestore()
+})
+
+it("notes a block again after a call that had no drawing time left for it", () => {
+  const fold = deck()
+  const slides = doom.slidesOf(fold).map(({ id }) => id)
+  const refusing = () => {
+    throw new CallBudgetError("This call draws more blocks than one call may.")
+  }
+  callBudgetsFrom(() => ({ building: refusing, built: () => undefined }))
+  expect(blockNotes(fold, slides)).toEqual([])
+  callBudgetsFrom(() => undefined)
+  expect(blockNotes(fold, slides).map(({ code }) => code)).toEqual(["block-count"])
 })

@@ -12,6 +12,7 @@ import {
 import {
   BlockPropertyError,
   CallBudgetError,
+  DrawnAway,
   BuildBudgetError,
   drawingUpTo,
   givenProps,
@@ -314,7 +315,7 @@ function fitsAs(definition: Definition, props: unknown, room: Room, deck: Deck):
     fitted(definition, props, room, deck, false)
     return "fits"
   } catch (error) {
-    if (error instanceof BuildBudgetError) throw error
+    if (error instanceof BuildBudgetError || error instanceof DrawnAway) throw error
     return error instanceof BlockPropertyError && error.field === "box" ? "tall" : "invalid"
   }
 }
@@ -386,21 +387,22 @@ export function widthToHold(
   const variables = variablesIn(deck)
   const props = savedProps(definition, origin)
   const holds = (at: number) => fitsAs(definition, props, { w: at, h }, deck) === "fits"
-  return unlessSpent(
-    () =>
-      withinBudget(definition.name, () =>
-        holds(w)
-          ? w
-          : widthThatFits(
-              (room) => (holds(room.w ?? w) ? { laid: { fault: undefined } } : {}),
-              { h },
-              w,
-              widest,
-              widthSteps(variables),
-            ),
-      ),
-    undefined,
-  )
+  try {
+    return withinBudget(definition.name, () =>
+      holds(w)
+        ? w
+        : widthThatFits(
+            (room) => (holds(room.w ?? w) ? { laid: { fault: undefined } } : {}),
+            { h },
+            w,
+            widest,
+            widthSteps(variables),
+          ),
+    )
+  } catch (error) {
+    if (error instanceof BuildBudgetError && !(error instanceof CallBudgetError)) return undefined
+    throw error
+  }
 }
 
 export function leastBox(name: string, raw: unknown, deck: Deck): { readonly w: number; readonly h?: number } {

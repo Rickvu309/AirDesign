@@ -12,10 +12,12 @@ import {
   soundProblems,
   spareOf,
   staleNumbers,
+  waitingMeshesOf,
 } from "@airdesign/taste"
 
 import { advisoryCodes, parted } from "./advisories.js"
 import { layoutChecked, shownProblems } from "./budget.js"
+import { refusedDrawings } from "./call-budget.js"
 import type { DeckId } from "@airdesign/catalog"
 
 import type { DeckHost, Unmeasured } from "./deck-host.js"
@@ -156,6 +158,9 @@ function reachesOut(held: SlideCheck["held"]): boolean {
     )
   })
 }
+
+const waitsForModel = (held: SlideCheck["held"]) =>
+  held.some(([node]) => waitingMeshesOf(doom.propOf(node, "origin")?.props).length > 0)
 
 function heldCheck(key: string, fold: doom.Doom, slide: doom.NodeId, look: Look): SlideCheck | undefined {
   const check = checks.get(key)
@@ -460,9 +465,12 @@ async function checkedHere(
         turn.spend(group.reduce((sum, { layers }) => sum + layers.length, 0))
         for (const { slide } of group) {
           await turn.give()
+          const refused = refusedDrawings()
           const check = await checkSlide(fold, slide, measured, pictures, look, turn)
           found.set(slide, check)
           if (
+            refusedDrawings() === refused &&
+            !waitsForModel(check.held) &&
             fold.nodes.get(slide)?.type === "slide" &&
             !reachesOut(check.held) &&
             imageAssets(fold, [slide]).every((asset) => pictures.sizes.has(asset))

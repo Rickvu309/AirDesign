@@ -1,8 +1,11 @@
 import type { DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
+import { block, keepStoredMesh, modelOf, style } from "@airdesign/taste"
+import { createHash } from "node:crypto"
 import { expect, it } from "vitest"
 
+import { budgeted } from "./call-budget.js"
 import type { DeckHost } from "./index.js"
 import { layoutOf } from "./problems-answer.js"
 import { memoryDecks } from "./testing/memory-decks.js"
@@ -133,4 +136,89 @@ it("finds in every random history what a server that never saw the deck finds", 
       expect((await read(`random-${String(deck)}`, fold)).laid).toEqual((await read(neverSeen(), fold)).laid)
     }
   }
+})
+
+const { theme } = style("consulting")!
+const size = { w: 1920, h: 1080, product: "deck" } as const
+type Tree = ReturnType<typeof block>
+const claiming = (exhibit: Tree, ...others: readonly Tree[]) =>
+  doom.doomFromTree({
+    theme,
+    slides: [{ children: [text("Revenue grew 13% in the year", "title", box(120, 80, 1680, 90)), exhibit, ...others] }],
+  }).doom
+const placed = (tree: Tree, at: ReturnType<typeof box>) => ({ ...tree, props: { ...tree.props, box: at } }) as Tree
+const advised = ({ laid }: { readonly laid: { readonly advisories?: readonly { readonly code: string }[] } }) =>
+  laid.advisories?.filter(({ code }) => code === "title-number").length ?? 0
+const charted = (name: string) =>
+  claiming(placed(block(name, {}, { theme, size, room: { w: 1680, h: 680 } }), box(120, 280, 1680, 680)))
+
+it("advises on a title's number for the spacing the deck has now, also after an undo and a reload", async () => {
+  const read = reader()
+  const fold = charted("radar")
+  const node = doom.deckNode(fold)!.id
+  const spaced = (from: doom.Doom, value: number | null) => edited(from, [{ node, prop: "values.gap.group", value }])
+  const wide = spaced(fold, 119)
+  const undone = spaced(wide, null)
+  const found = [await read("spaced", fold), await read("spaced", wide), await read("spaced", undone)]
+  const right = [fold, wide, undone].map((each) => read(neverSeen(), fromStorage(each)))
+  expect(found.map(advised)).toEqual((await Promise.all(right)).map(advised))
+  expect(new Set(found.map(advised)).size).toBe(2)
+  const again = await read("spaced", fromStorage(undone))
+  expect(again.laid).toEqual((await read(neverSeen(), fromStorage(undone))).laid)
+})
+
+it("checks a slide again wherever in its check the call before ran out of drawing time", async () => {
+  const read = reader()
+  const fold = charted("column")
+  const right = (await read(neverSeen(), fromStorage(fold))).laid
+  expect(advised({ laid: right })).toBe(1)
+  let ticks = 0
+  const upTo = (callMs: number, deck: string, from: doom.Doom) =>
+    budgeted(
+      () => read(deck, from),
+      { stretchMs: Infinity, callMs },
+      () => (ticks += 1),
+    )
+  await upTo(Infinity, neverSeen(), fromStorage(fold))
+  const layouts: string[] = []
+  for (let most = Math.floor(ticks / 2) - 1; most >= 0; most -= 1) {
+    const [deck, from] = [neverSeen(), fromStorage(fold)]
+    const { laid } = await upTo(most, deck, from)
+    expect(advised({ laid })).toBe(0)
+    layouts.push(laid.layout)
+    expect((await read(deck, from)).laid).toEqual(right)
+    expect((await read(deck, fromStorage(from))).laid).toEqual(right)
+  }
+  expect(layouts).toContain("measured")
+})
+
+it("checks a figure again once its stored model has loaded and its picture is drawn", { timeout: 60_000 }, async () => {
+  const corners = [0, 1].flatMap((z) => [0, 1].flatMap((y) => [0, 1].map((x) => `v ${[x, y, z].join(" ")}`)))
+  const faces = ["f 1 3 4 2", "f 5 6 8 7", "f 1 2 6 5", "f 3 7 8 4", "f 1 5 7 3", "f 2 4 8 6"]
+  const model = modelOf(new TextEncoder().encode(["o Block", ...corners, ...faces].join("\n")))
+  if (!model.ok) throw new Error(model.reason)
+  const [part] = model.parts
+  const bytes = Uint8Array.from(Buffer.from((part!.shape as { data: string }).data, "base64"))
+  const stored = createHash("sha256").update(bytes).digest("hex")
+  const props = { studio: model.studio, parts: model.parts }
+  const drawn = placed(
+    block("figure", props, { theme, size, room: { w: 1680, h: 560 } }),
+    box(120, 280, 1680, 560),
+  ) as Tree & { readonly props: { readonly origin: object } }
+  const origin = {
+    ...drawn.props.origin,
+    props: { ...props, parts: [{ ...part, shape: { kind: "mesh", stored } }] },
+  }
+  const figure = { ...drawn, props: { ...drawn.props, origin } } as Tree
+  const numbers = Array.from({ length: 6 }, (_, at) =>
+    text(`${String(at + 1)}0%`, "body", box(140 + at * 200, 900, 150, 50)),
+  )
+  const fills = [{ kind: "solid" as const, color: theme.colors.accent1, opacity: 1 }]
+  const bars = [9, 10, 11].map((at) => ({ ...bar(at), props: { ...bar(at).props, fills } }))
+  const fold = claiming(figure, ...bars, ...numbers)
+  const read = reader()
+  expect(advised(await read("figure", fold))).toBe(0)
+  keepStoredMesh(stored, bytes)
+  expect(advised(await read("figure", fold))).toBe(1)
+  expect(advised(await read("figure", fromStorage(fold)))).toBe(1)
 })
