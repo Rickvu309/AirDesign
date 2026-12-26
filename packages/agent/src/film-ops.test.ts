@@ -166,7 +166,7 @@ it("runs every script its guides show, on a film with a photo", async () => {
   expect(scripts.length).toBeGreaterThan(5)
   const { landed } = await openFilm()
   await landed(photo)
-  const things = "const [{ id: chair }] = get().photos\nconst orange = chair\n"
+  const things = "const [{ id: chair }] = get().photos\nconst [orange, before, after] = [chair, chair, chair]\n"
   const faults: string[] = []
   for (const [name, script] of scripts) {
     const cups = script.includes("const cups") ? "" : "const cups = chair\n"
@@ -209,5 +209,26 @@ it("names a picture that stays empty, and a leap that can't leap", async () => {
     ["shot-whole", "leap needs a photo with its backgr"],
     ["shot-short", "leap lands on beat 5, and this sho"],
     ["shot-twice", "This shot is seen from the same pl"],
+  ])
+})
+
+it("asks where a screen is pressed, and for beats enough to follow it", async () => {
+  const { landed } = await openFilm()
+  const { problems } = await landed(`${photo}
+    const props = { press: "0.7 0.8 0.1 0.05" }
+    insert({ kind: "shot", name: "Guessed", photo, beats: 16, set: { name: "screen" } })
+    insert({ kind: "shot", name: "Hurried", photo, beats: 6, set: { name: "screen", props } })
+    insert({ kind: "shot", name: "Pixels", photo, beats: 16, set: { name: "screen", props: { press: "700 800 90 40" } } })
+    insert({ kind: "shot", name: "Unknown", photo, beats: 16, set: { name: "screen", props: { ...props, verb: "melt" } } })
+    insert({ kind: "shot", name: "Told", photo, beats: 16, set: { name: "screen", props: { ...props, verb: "tear" } } })`)
+  expect(
+    problems.flatMap(({ code, note }: { code: string; note: string }) =>
+      note.startsWith("screen") ? [[code, note.slice(0, 40)]] : [],
+    ),
+  ).toEqual([
+    ["shot-press", "screen guesses the button. Say where the"],
+    ["shot-short", "screen presses, builds and lands in 6 be"],
+    ["shot-press", "screen can't read set.props.press, so it"],
+    ["shot-press", "screen doesn't know that verb, so things"],
   ])
 })

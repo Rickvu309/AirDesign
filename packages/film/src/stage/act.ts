@@ -17,6 +17,7 @@ export type Acting = {
   readonly ground?: string
   readonly rig?: Rig
   readonly pose: (beat: number, moment: Moment, put: (place: Matrix4, index: number) => void) => void
+  readonly plain?: (beat: number) => number
   readonly eye: (beat: number) => Eye
   readonly open?: (beat: number) => number
   readonly reach: (beat: number) => { readonly at: Vector3; readonly radius: number }

@@ -409,6 +409,7 @@ export function openSet(sign: Sign = signOf()) {
             lamps: (frame: number) => acting.rig!.lamps(beatOf(frame)),
           },
         }),
+        ...(acting.plain !== undefined && { plain: (frame: number) => acting.plain!(beatOf(frame)) }),
       }
     }
     standsHere.stand(title)

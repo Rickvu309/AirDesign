@@ -17,6 +17,7 @@ import { posterOf } from "../poster/poster.js"
 import { posterWords, thrownIn } from "../poster/plan.js"
 import { bubblesOf } from "../bubbles/bubbles.js"
 import { roundOf } from "../round/round.js"
+import { screenOf } from "../screen/screen.js"
 import { trayOf } from "../tray/tray.js"
 import { threadOf } from "../thread/thread.js"
 import { sidesAround } from "../stage/around.js"
@@ -58,8 +59,10 @@ type Want = {
   readonly place?: Place
   readonly thrown?: readonly Material[]
   readonly thin?: boolean
+  readonly shot?: Shot
+  readonly next?: Material
 }
-type Whole = "avalanche" | "bubbles" | "poster" | "place" | "thread" | "tray"
+type Whole = "avalanche" | "bubbles" | "poster" | "place" | "screen" | "thread" | "tray"
 type Kind = "print" | "photo" | "world" | "solid" | "leap" | "round" | Whole
 
 const filling: readonly string[] = [
@@ -67,6 +70,7 @@ const filling: readonly string[] = [
   "bubbles",
   "poster",
   "place",
+  "screen",
   "thread",
   "tray",
 ] satisfies readonly Whole[]
@@ -99,6 +103,7 @@ const makers: Readonly<Record<Kind, Maker>> = {
     return placeOf(material, sources, place)
   },
   thread: threadOf,
+  screen: async (material, sources, { shot, next }) => screenOf(material, sources, { shot: shot!, next }),
   leap: async (material, sources, { lean }) => leapOf(material, sources, lean),
   poster: async (material, sources, { thrown = [], thin = false }) => posterOf(material, sources, { thrown, thin }),
 }
@@ -166,14 +171,23 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
     return looked
   }
 
+  async function firstOf(id: string): Promise<ImageBitmap> {
+    const clip = await clipOf(await fetched(id), undefined)
+    try {
+      return await clip.still()
+    } finally {
+      clip.close()
+    }
+  }
+
   async function cast(material: Material, want: Want, sources: Sources): Promise<Cast> {
     const { kind, plays } = want
     const { from, frames } = material
     const clip = "media" in from && plays ? await clipOf(await fetched(from.media), frames) : null
-    const image: Sources["image"] =
-      clip === null || !("media" in from)
-        ? sources.image
-        : async (id) => (id === from.media ? clip.still() : sources.image(id))
+    const image: Sources["image"] = async (id) => {
+      if (clip !== null && "media" in from && id === from.media) return clip.still()
+      return kind === "screen" && (await movesIn(id)) ? firstOf(id) : sources.image(id)
+    }
     const wear = kind === "print" || kind === "world" ? [] : material.colors.map((colour) => new Color(colour))
     try {
       const solid = await makers[kind](material, { ...sources, image }, want)
@@ -316,9 +330,17 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
         const plays = "media" in material.from && (await movesIn(material.from.media))
         const { lean } = shot.set?.props ?? {}
         const leans = kind === "leap" && typeof lean === "number" ? lean * radians : undefined
-        const own =
-          kind === "leap" ? [leans] : kind === "poster" ? [thin, ...looksThrown] : around === null ? [] : [around.look]
-        const key = [kind, look, ...drawnAs(material, scene, detail), ...own, ...(plays ? [actor.at] : [])].join("|")
+        const [, second] = actors
+        const next = kind === "screen" ? scene.material.find(({ id }) => id === second?.cast) : undefined
+        const paired = next === undefined ? null : await looks.material(next.id)
+        const owns: Partial<Record<Kind, readonly unknown[]>> = {
+          leap: [leans],
+          poster: [thin, ...looksThrown],
+          screen: [paired, JSON.stringify(shot.set?.props)],
+        }
+        const own = owns[kind] ?? (around === null ? [] : [around.look])
+        const drawn = [material, ...(next === undefined ? [] : [next])].flatMap((each) => drawnAs(each, scene, detail))
+        const key = [kind, look, ...drawn, ...own, ...(plays ? [actor.at] : [])].join("|")
         const want = {
           kind,
           plays,
@@ -326,6 +348,8 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
           thin,
           ...(leans === undefined ? {} : { lean: leans }),
           ...(around === null ? {} : { place: around.place }),
+          ...(kind === "screen" && { shot }),
+          ...(next !== undefined && { next }),
         }
         const making = made.get(key) ?? { coming: make(key, material, want, sources) }
         made.delete(key)

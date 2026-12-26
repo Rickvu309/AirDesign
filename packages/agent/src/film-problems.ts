@@ -14,6 +14,7 @@ const codes = [
   "shot-whole",
   "shot-short",
   "shot-place",
+  "shot-press",
 ] as const
 export type FilmProblem = { readonly code: (typeof codes)[number]; readonly node: doom.NodeId; readonly note: Said }
 
@@ -34,6 +35,8 @@ const litAlike = ({ light: one }: Shot, { light: other }: Shot): boolean =>
 const crowdOf = ({ actors: [lead] }: Shot) => lead?.clone.how
 
 const leapLands = 5
+const screenNeeds = 12
+const screenVerbs = ["stand", "tear", "pull", "sort", "pour"]
 const seenFalling = 0.6
 const comesIn = ({ at, move }: Shot["actors"][number], beats: number) =>
   at + (move.how === "drop" && move.amount > 0.3 ? seenFalling * Math.min(1, (beats - at) / 2) : 0)
@@ -51,6 +54,44 @@ function seenAround(sides: readonly { readonly turn: number }[] = []): "slow" | 
   const besides = turns.some((turn) => Math.abs((turn % 180) - 90) <= nearSide)
   if (besides) return "slow"
   return Math.max(...turns.map((turn, at) => (turns[at + 1] ?? 360) - turn)) <= widestGap ? "fast" : undefined
+}
+
+function isPlace(value: unknown): boolean {
+  if (typeof value !== "string") return false
+  const shares = value
+    .trim()
+    .split(/[\s,]+/)
+    .map(Number)
+  const [, , width = 0, height = 0] = shares
+  return shares.length === 4 && shares.every((share) => share >= 0 && share <= 1) && width * height > 0
+}
+
+function screenFaults(
+  props: Readonly<Record<string, unknown>>,
+  beats: number,
+): readonly (readonly [FilmProblem["code"], Said])[] {
+  const { press, verb } = props
+  const place = say`"x y width height", in shares of the screenshot from 0 to 1`
+  const found: (readonly [FilmProblem["code"], Said])[] = []
+  if (beats < screenNeeds)
+    found.push([
+      "shot-short",
+      say`screen presses, builds and lands in ${beats} beats, too few to follow. Give it ${screenNeeds} or more beside a pause.`,
+    ])
+  if (press === undefined)
+    found.push([
+      "shot-press",
+      say`screen guesses the button. Say where the person presses: set.props.press as ${place}.`,
+    ])
+  for (const name of ["press", "words", "hero"] as const)
+    if (props[name] !== undefined && !isPlace(props[name]))
+      found.push(["shot-press", say`screen can't read set.props.${name}, so it guesses. Write it as ${place}.`])
+  if (verb !== undefined && !screenVerbs.some((each) => each === verb))
+    found.push([
+      "shot-press",
+      say`screen doesn't know that verb, so things stand up. It knows stand, tear, pull, sort and pour.`,
+    ])
+  return found
 }
 
 function wordsFor(
@@ -111,6 +152,7 @@ function wordsFor(
       "shot-short",
       say`leap lands on beat ${leapLands}, and this shot ends at beat ${beats}. Give it 6 or more.`,
     ])
+  if (shot.set?.name === "screen") found.push(...screenFaults(shot.set.props, acted))
   if (shot.set?.name === "leap" && lead !== undefined && uncut.has(lead.cast))
     found.push([
       "shot-whole",

@@ -12,7 +12,7 @@ A casual line is a full brief. "Launching this next week" with three photos mean
 Work through `film`, one section a step, and finish each before the next:
 
 1. Write the brief and the list of facts. Look at every photo.
-2. Write five ideas and choose one. Then read `film-ideas`.
+2. Write five ideas and choose one. Then read `film-ideas`. For an app, a web app or a tool, read `film-apps` before the ideas.
 3. Write the board in beats, with the great moment marked.
 4. Build the great moment first, look at it, and only then the rest.
 5. Look at every shot and fix the worst.
