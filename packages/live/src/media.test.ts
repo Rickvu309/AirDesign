@@ -234,3 +234,15 @@ it("gives up on a drawn picture's upload when its time is up", async () => {
   )
   await expect(placeMedia("slow", bytes, AbortSignal.timeout(10))).rejects.toThrow()
 })
+
+it("sends a person's own picture without the mark that halves a file's room for drawn ones", async () => {
+  installParts()
+  const sent = server((call) =>
+    call.path === deckRoutes.mediaUpload.path ? Response.json(signed) : new Response(null, { status: 200 }),
+  )
+  const waiting = () => AbortSignal.timeout(1000)
+  await placeMedia("film", bytes, waiting(), "own")
+  await placeMedia("film", bytes, waiting())
+  const asked = sent.filter(({ path }) => path === deckRoutes.mediaUpload.path).map(({ body }) => body)
+  expect(asked.map((body) => Reflect.get(Object(body), "drawn"))).toEqual([undefined, true])
+})

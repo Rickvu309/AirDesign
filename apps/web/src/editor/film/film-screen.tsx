@@ -5,6 +5,7 @@ import { Announcer } from "@/components/ui/announcer"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { ActionPill } from "@/components/ui/action-pill"
 import { Button } from "@/components/ui/button"
+import { StatusPill } from "@/components/ui/status-pill"
 import { filmCopy } from "@/copy/film-copy"
 import { productCopy } from "@/copy/product-copy"
 import { useSaveNotice } from "@/editing/save-shown"
@@ -22,6 +23,7 @@ import { useGridHistoryKeys } from "../grid/index"
 import { type EditorStart, useAiraTabTitle } from "../shell/index"
 import { DeckTitle, Island, LiveSaveStatus } from "../slide-list/index"
 import { useViewOnly, ViewOnlyMark } from "../viewer/index"
+import { materialIn } from "./film-photos"
 import { FilmStage } from "./film-stage"
 import { takesFor, withTake } from "./film-takes"
 import { TakesView } from "./takes-view"
@@ -32,7 +34,9 @@ import { barHeight, type FilmTool, IdeaTray, trayHeight } from "./idea-tray"
 import { calm } from "./moving-shot"
 import { type FilmCut, filmOf, readFilm, sameFilm } from "./read-film"
 import { useFilmKeys } from "./use-film-keys"
+import { useFilmPhotos } from "./use-film-photos"
 import { useFilmPlayer } from "./use-film-player"
+import { usePhotoDrop } from "./use-photo-drop"
 import { useShotChanges } from "./use-shot-changes"
 import { useShotMenu } from "./use-shot-menu"
 import { useShotMove } from "./use-shot-move"
@@ -118,7 +122,7 @@ export function FilmScreen({
   const player = useFilmPlayer(id, shown)
   useGridHistoryKeys(!viewOnly, client)
   const saved = useSaveNotice(client, start.save)
-  const { said, move, change } = useShotChanges(client, read.cuts, player.land)
+  const { said, say, move, change } = useShotChanges(client, read.cuts, player.land)
   const moving = useShotMove((slide, beat) => {
     const from = read.cuts.findIndex((cut) => cut.slide === slide)
     if (from !== -1)
@@ -132,8 +136,6 @@ export function FilmScreen({
       )
   })
   const shotMenu = useShotMenu(read.cuts, change)
-  const stuck = useNewerReload(client, draft !== null || moving.move !== null)
-  const notice: ThinNotice | null = stuck ? "newer" : saved
   const push = (writes: readonly doom.Write[]) => {
     if (writes.length > 0) client.push(writes)
   }
@@ -141,11 +143,10 @@ export function FilmScreen({
     shown === null ? 0 : shotAt(shown, player.frame.get()),
   )
   const cut = read.cuts[current]
-  const thingIn = (of: FilmCut | undefined) =>
-    doom.materialsOf(read.wide).find(([name]) => name === of?.kept.actors[0]?.cast)?.[1]
+  const thingIn = (of: FilmCut | undefined) => materialIn(read.wide, of?.kept.actors[0]?.cast)
   const thing = thingIn(cut)
   const lost = player.trouble === "browser" || player.trouble === "closed"
-  const target = viewOnly || lost || cut === undefined || thing === undefined ? null : { cut, thing }
+  const target = viewOnly || lost || cut === undefined ? null : { cut, thing }
   const [tool, setTool] = useState<FilmTool | null>(null)
   const [asked, setAsked] = useState<{ readonly slide: doom.NodeId; readonly again: number } | null>(null)
   const again = asked?.again ?? 0
@@ -153,7 +154,8 @@ export function FilmScreen({
   const compared = read.cuts[watched]
   const comparedThing = thingIn(compared)
   const comparing = target === null || compared === undefined || comparedThing === undefined ? null : compared
-  const open = target === null || (tool === "takes" && comparing === null) ? null : tool
+  const missing = tool === "takes" ? comparing === null : tool !== "photos" && thing === undefined
+  const open = target === null || missing ? null : tool
   const comparedShot = compared?.kept
   const takes = useMemo(
     () =>
@@ -179,12 +181,31 @@ export function FilmScreen({
     openTool(null)
     return true
   }
+  const showShot = (slide: doom.NodeId) => {
+    const now = readFilm(client.view())
+    const changed = filmOf(now)
+    const index = now.cuts.findIndex((each) => each.slide === slide)
+    if (changed !== null && index !== -1 && !calm()) player.show(changed, index)
+  }
   const pick = (picked: FilmCut, shot: doom.FilmShot) => {
     const writes = shotWrites(picked, shot)
-    if (writes.length > 0 && !client.push(writes).ok) return
-    const changed = filmOf(readFilm(client.view()))
-    if (changed !== null && !calm()) player.show(changed, read.cuts.indexOf(picked))
+    if (writes.length === 0 || client.push(writes).ok) showShot(picked.slide)
   }
+  const photos = useFilmPhotos(client, id, {
+    say,
+    used: showShot,
+    landed: (slide) => {
+      if (slide === cut?.slide && !player.playing.get()) showShot(slide)
+    },
+  })
+  const stuck = useNewerReload(client, draft !== null || moving.move !== null || photos.coming.length > 0)
+  const notice: ThinNotice | null = stuck ? "newer" : saved
+  const addPhotos = (files: readonly File[]) => {
+    if (target === null || files.length === 0) return
+    openTool("photos")
+    photos.add(files, target.cut.slide)
+  }
+  const dropping = usePhotoDrop(target === null ? null : addPhotos)
   const take = (index: number) => {
     if (comparing === null || index >= takes.length || moving.move !== null) return
     shut()
@@ -198,6 +219,7 @@ export function FilmScreen({
   const tools = barHeight + (open === null || open === "takes" ? 24 : trayHeight + 32)
   return (
     <div
+      {...dropping.drop}
       className="window-frame flex flex-col"
       data-editor-frame={id}
       data-film-ready={player.player === null ? undefined : id}
@@ -237,6 +259,9 @@ export function FilmScreen({
             {target === null || film === null ? null : (
               <IdeaTray
                 {...target}
+                deck={id}
+                read={read}
+                photos={photos}
                 open={open}
                 opener={opener}
                 film={film}
@@ -246,6 +271,14 @@ export function FilmScreen({
                 onPick={(picked, { shot }) => pick(picked, shot)}
               />
             )}
+            {dropping.over ? (
+              <div
+                data-film-drop
+                className="pointer-events-none absolute inset-2 flex items-start justify-center rounded-xl pt-16 ring-2 ring-ring ring-inset"
+              >
+                <StatusPill layout="message">{filmCopy.photos.drop}</StatusPill>
+              </div>
+            ) : null}
           </FilmStage>
         )}
       </div>

@@ -88,9 +88,22 @@ export async function readPicture(file: Blob): Promise<PictureFile | PictureRefu
   return typeof taken === "string" ? taken : cutToInk(taken)
 }
 
+export async function rasterOf(picture: PictureFile, longest: number): Promise<PictureFile> {
+  if (picture.type !== "image/svg+xml") return picture
+  const image = await vector(picture)
+  const scale = longest / Math.max(picture.width, picture.height)
+  const canvas = new OffscreenCanvas(
+    Math.max(1, Math.round(picture.width * scale)),
+    Math.max(1, Math.round(picture.height * scale)),
+  )
+  canvas.getContext("2d")?.drawImage(image, 0, 0, canvas.width, canvas.height)
+  const bytes = new Uint8Array(await (await canvas.convertToBlob({ type: "image/png" })).arrayBuffer())
+  return { bytes, type: "image/png", width: canvas.width, height: canvas.height, alpha: true }
+}
+
 const colorSide = 160
 
-export async function pictureColor(bytes: Uint8Array): Promise<Hex | undefined> {
+export async function picturePixels(bytes: Uint8Array): Promise<Uint8ClampedArray | undefined> {
   const taken = acceptedMedia(bytes)
   if (typeof taken === "string") return undefined
   const source =
@@ -104,9 +117,13 @@ export async function pictureColor(bytes: Uint8Array): Promise<Hex | undefined> 
     const height = Math.max(1, Math.round(taken.height * scale))
     const context = new OffscreenCanvas(width, height).getContext("2d")
     context?.drawImage(source, 0, 0, width, height)
-    const pixels = context?.getImageData(0, 0, width, height).data
-    return pixels === undefined ? undefined : brandColor(pixels, 4)
+    return context?.getImageData(0, 0, width, height).data
   } finally {
     if (source instanceof ImageBitmap) source.close()
   }
+}
+
+export async function pictureColor(bytes: Uint8Array): Promise<Hex | undefined> {
+  const pixels = await picturePixels(bytes)
+  return pixels === undefined ? undefined : brandColor(pixels, 4)
 }

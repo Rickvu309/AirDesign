@@ -1,9 +1,8 @@
 import { photoShadowName, type PhotoRecipe, type StoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { type EditorClient, type HeldUndo, holdUndo, intentWrites } from "../deck-session/index"
-import type { PhotoAsk, PhotoRefusal } from "./photo-ask"
 import { type PhotoChange, type PhotoPart, untouched } from "./photo-changes"
-import { imageOn } from "./photo-on"
+import { imageOn, type PhotoAsk, type PhotoRefusal } from "./photo-on"
 
 export type PhotoKnown = { readonly original: StoredPicture; readonly recipe: PhotoRecipe }
 export type PhotoJob = {
