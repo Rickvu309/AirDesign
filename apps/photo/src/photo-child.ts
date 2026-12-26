@@ -1,4 +1,4 @@
-import { fillWith, matteWith, openModel, type Run } from "./models.ts"
+import { fillWith, matteWith, openModel, readersOf, type Run } from "./models.ts"
 import { photoWork } from "./photo-work.ts"
 import type { ChildSetup, PhotoAsk, PhotoDone } from "./photo-wire.ts"
 
@@ -6,7 +6,12 @@ const setup = JSON.parse(process.argv[2] ?? "") as ChildSetup
 
 let opened: Promise<Run> | undefined
 const run = () => (opened ??= openModel(setup))
-const engines = { matte: matteWith(setup.model === "lama" ? "birefnet" : setup.model, run), fill: fillWith(run) }
+const { model } = setup
+const engines = {
+  matte: matteWith(model === "lama" || model === "place" ? "birefnet" : model, run),
+  fill: fillWith(run),
+  read: readersOf(setup),
+}
 
 async function answer(ask: PhotoAsk): Promise<void> {
   const done = await photoWork(ask, engines).catch((error: unknown): PhotoDone => ({

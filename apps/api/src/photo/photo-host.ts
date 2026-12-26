@@ -34,6 +34,12 @@ export function agentPhoto(
       if (cast.fresh) made(deck, cast.asset)
       return cast
     },
+    place: async (deck, asset, ask) => {
+      const placed = await bench.place(visit, { deck, asset, ...ask }, until - now())
+      if (!placed.ok) return said(placed)
+      if (placed.works && placed.fresh) made(deck, placed.depth)
+      return placed
+    },
   })
 }
 

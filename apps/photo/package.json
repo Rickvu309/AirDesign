@@ -9,6 +9,10 @@
     "licenses",
     "models.json",
     "birefnet.onnx.br",
+    "features.onnx.br",
+    "geocalib.onnx.br",
+    "kind.onnx.br",
+    "sun.onnx.br",
     "fetch-models.mjs"
   ],
   "scripts": {

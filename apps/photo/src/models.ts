@@ -6,9 +6,15 @@ import { eraseSide, type Fill } from "./erase.ts"
 import type { ChildSetup, MatteModel } from "./photo-wire.ts"
 
 export type Run = (feeds: Record<string, Tensor>) => Promise<Float32Array>
+type Reader = "geocalib" | "depth" | "features" | "kind" | "sun"
+export type Runs = (
+  model: Reader,
+  feeds: Record<string, Tensor>,
+  outputs?: readonly string[],
+) => Promise<readonly Float32Array[]>
 
-export async function openModel({ model, models, threads }: ChildSetup): Promise<Run> {
-  const session = await InferenceSession.create(path.join(models, `${model}.onnx`), {
+async function openSession(model: string, { models, threads }: ChildSetup) {
+  return InferenceSession.create(path.join(models, `${model}.onnx`), {
     intraOpNumThreads: threads,
     interOpNumThreads: 1,
     executionProviders: ["cpu"],
@@ -16,11 +22,27 @@ export async function openModel({ model, models, threads }: ChildSetup): Promise
     enableMemPattern: true,
     logSeverityLevel: 3,
   })
-  const [output] = session.outputNames
-  return async (feeds) => {
-    const answer = output === undefined ? undefined : (await session.run(feeds))[output]
-    if (answer?.type !== "float32" && answer?.type !== "float16") throw new Error(`${model} gave no picture`)
-    return Float32Array.from(answer.data as ArrayLike<number>)
+}
+
+const numbersIn = (model: string, answer: Tensor | undefined): Float32Array => {
+  if (answer?.type !== "float32" && answer?.type !== "float16") throw new Error(`${model} gave no numbers`)
+  return Float32Array.from(answer.data as ArrayLike<number>)
+}
+
+export async function openModel(setup: ChildSetup): Promise<Run> {
+  const { model } = setup
+  const session = await openSession(model, setup)
+  return async (feeds) => numbersIn(model, (await session.run(feeds))[session.outputNames[0] ?? ""])
+}
+
+export function readersOf(setup: ChildSetup): Runs {
+  const opened = new Map<Reader, Promise<InferenceSession>>()
+  return async (model, feeds, outputs) => {
+    const opening = opened.get(model) ?? openSession(model, setup)
+    opened.set(model, opening)
+    const session = await opening
+    const answer = await session.run(feeds)
+    return (outputs ?? session.outputNames).map((name) => numbersIn(model, answer[name]))
   }
 }
 

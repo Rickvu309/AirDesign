@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { photoBehind } from "@airdesign/taste"
+import { photoBehind, placeBehind } from "@airdesign/taste"
 import { filmCopy } from "@/copy/film-copy"
 import { shotWrites } from "./film-writes"
 import type { FilmCut, FilmRead } from "./read-film"
@@ -112,7 +112,7 @@ export const materialIn = (wide: FilmRead["wide"], id: string | undefined): Mate
   doom.materialsOf(wide).find(([each]) => each === id)?.[1]
 
 export const photosOf = (wide: FilmRead["wide"]) =>
-  doom.materialsOf(wide).filter(([id]) => photoBehind(id).paint === undefined)
+  doom.materialsOf(wide).filter(([id]) => photoBehind(id).paint === undefined && placeBehind(id) === undefined)
 
 export const castOf = (wide: FilmRead["wide"], { actors: [lead] }: Kept): Cast => ({
   id: lead?.cast ?? "",

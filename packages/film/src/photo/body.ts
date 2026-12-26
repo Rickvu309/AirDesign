@@ -124,8 +124,9 @@ export function formOf(mask: Uint8Array): Form {
   const sag = under(0.5) - (near + far) / 2
   const hangs = under(0.5) - (under(0.2) + under(0.8)) / 2
   const bowed = sag > 0.02 * across && hangs > 0.25 * sag
+  const barred = sag > 0.2 * across && hangs > 0.8 * sag && sag - hangs < 0.01 * across
   const even = drift < 0.035 && tall > 0.8 && Math.abs(near - far) / across < 0.05
-  return even && (bowed || (tall > 1.7 && full < 0.88)) ? "turned" : "flat"
+  return even && !barred && (bowed || (tall > 1.7 && full < 0.88)) ? "turned" : "flat"
 }
 
 const widths = [3, 4.5, 7, 10, 15, 22, 33, 50, 75]

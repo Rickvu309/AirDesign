@@ -14,6 +14,7 @@ import {
   wideOf,
   wrongIn,
 } from "./film-photos.js"
+import { placedShot, placesOf } from "./film-place.js"
 import { filmProblems, shotIn } from "./film-problems.js"
 import { type Photos, photoOf, shotFields, shotFrom, toldShot } from "./film-shot-fields.js"
 import { defineOperation, type Operation, type OperationContext, roots, targeted } from "./operation.js"
@@ -36,9 +37,7 @@ function paintsLeft(view: doom.Doom, target: doom.NodeId | undefined, next: doom
     ...castsOf(next),
     ...doom.slidesOf(view).flatMap(({ id }) => (id === target ? [] : castsOf(shotIn(view, id)))),
   ])
-  const gone = castsOf(shotIn(view, target)).filter(
-    (cast) => photoOf(photos, cast).paint !== undefined && !used.has(cast),
-  )
+  const gone = castsOf(shotIn(view, target)).filter((cast) => photoOf(photos, cast).photo !== cast && !used.has(cast))
   return Object.fromEntries(gone.map((id) => [`material.${id}`, null]))
 }
 
@@ -50,12 +49,17 @@ async function writeShot(at: OperationContext, target: doom.NodeId | undefined, 
   const labels = { name: said(at, "name", name), notes: said(at, "idea", idea) }
   const was = target === undefined ? undefined : shotIn(at.view, target)
   const drawn = Object.keys(look).length > 0 || was === undefined
-  const made = drawn ? shotFrom(look, was, photosIn(at.view), wrongIn(at)) : undefined
+  const photos = photosIn(at.view)
+  const placed = await placedShot(at, look, was, photos)
+  const known = new Map([...photos, ...placed.read])
+  const made = drawn ? shotFrom(placed.look, was, known, wrongIn(at)) : undefined
   return at.step({
     op: "film",
     ...(made === undefined
       ? {}
-      : { entries: { ...paintsLeft(at.view, target, made.shot), ...entriesOf(made.paints) } }),
+      : {
+          entries: { ...paintsLeft(at.view, target, made.shot), ...entriesOf(made.paints), ...entriesOf(placed.read) },
+        }),
     shot: {
       ...place,
       ...(target === undefined ? {} : { target }),
@@ -64,6 +68,13 @@ async function writeShot(at: OperationContext, target: doom.NodeId | undefined, 
       ...(made === undefined ? {} : { props: made.shot }),
     },
   })
+}
+
+async function readAgain(at: OperationContext, photo: string) {
+  for (const shot of placesOf(at.view, photo)) {
+    const { height = null } = shotIn(at.view, shot)?.set?.props ?? {}
+    await writeShot(at, shot, { set: { name: "place", props: { height } } })
+  }
 }
 
 function shotNode(at: OperationContext, target: unknown): doom.NodeId {
@@ -81,6 +92,7 @@ const insert = defineOperation({
     const { kind, ...asked } = fields
     if (kind === "photo") {
       const id = await insertPhoto(at, asked)
+      if (asked.cutOut !== undefined || asked.thick !== undefined) await readAgain(at, id)
       at.named(asked.name, [id])
       return id
     }
@@ -103,7 +115,11 @@ const update = defineOperation({
   example: 'update({ target: shot, camera: "circle" })',
   run: async (at, { target, ...asked }) => {
     const photo = typeof target === "string" ? photosIn(at.view).get(target) : undefined
-    if (photo !== undefined) return updatePhoto(at, target as string, photo, asked)
+    if (photo !== undefined) {
+      await updatePhoto(at, target as string, photo, asked)
+      if (asked.cutOut !== undefined || asked.thick !== undefined) await readAgain(at, target as string)
+      return undefined
+    }
     const shot = shotNode(at, target)
     only(at, asked, shotFields, "A shot")
     await writeShot(at, shot, asked)
@@ -174,7 +190,7 @@ function shotsOf(view: doom.Doom) {
 
 const toldPhotos = (photos: Photos) =>
   [...photos].flatMap(([id, { name, from, made, thick, core, colors, sides }]) =>
-    photoOf(photos, id).paint !== undefined
+    photoOf(photos, id).photo !== id
       ? []
       : [
           {

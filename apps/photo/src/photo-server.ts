@@ -1,6 +1,8 @@
 import { createHash, timingSafeEqual } from "node:crypto"
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http"
 
+import { type Move, moves } from "./place/moves.ts"
+import type { Sun } from "./place/place.ts"
 import type { Box, PhotoAsk, PhotoDone, Refusal } from "./photo-wire.ts"
 
 export type PhotoServerOptions = {
@@ -12,9 +14,12 @@ export type PhotoServerOptions = {
   readonly bodyBytes?: number
 }
 
+const paths = ["/cut-out", "/erase", "/place"]
 const defaultPlaces = 4
 const defaultBodyBytes = 60_000_000
 const uploadMs = 30_000
+const [leastMetres, mostMetres] = [0.005, 100]
+const onTable = 0.45
 
 const statusOf: Record<Refusal, number> = { picture: 400, mask: 400, size: 413, subject: 422 }
 
@@ -78,6 +83,41 @@ async function eraseAsk(req: IncomingMessage, most: number): Promise<PhotoAsk> {
   return { op: "erase", image: await image.bytes(), mask: await mask.bytes() }
 }
 
+const inside = (query: URLSearchParams, name: string, least: number, most: number): number => {
+  const value = Number(query.get(name) ?? Number.NaN)
+  if (!(value >= least && value <= most))
+    throw new Refused(400, `${name} is a number from ${String(least)} to ${String(most)}.`)
+  return value
+}
+
+function sunOf(raw: string | null): Sun | undefined {
+  if (raw === null || raw === "soft") return raw ?? undefined
+  const [turn, high, ...rest] = raw.split(",").map((part) => (part.trim() === "" ? Number.NaN : Number(part)))
+  if (
+    turn === undefined ||
+    high === undefined ||
+    rest.length > 0 ||
+    !(Math.abs(turn) <= 180 && high >= 5 && high <= 85)
+  )
+    throw new Refused(400, "sun is soft, or a turn from -180 to 180 and a height from 5 to 85.")
+  return [turn, high]
+}
+
+const isMove = (name: string): name is Move => moves.some((move) => move === name)
+
+async function placeAsk(req: IncomingMessage, query: URLSearchParams, most: number): Promise<PhotoAsk> {
+  const size = query.get("size")
+  const move = query.get("move") ?? "still"
+  if (size !== "true" && size !== "monument") throw new Refused(400, "size is true or monument.")
+  if (!isMove(move)) throw new Refused(400, `move is ${moves.join(", ")}.`)
+  const metres = (name: string) => inside(query, name, leastMetres, mostMetres)
+  const [wide, tall, deep] = [metres("wide"), metres("tall"), metres("deep")]
+  const thing = { wide, tall, deep, table: tall < onTable && wide < onTable }
+  const ratio = inside(query, "ratio", 0.4, 2.5)
+  const sun = sunOf(query.get("sun"))
+  return { op: "place", thing, size, move, ratio, sun, image: await bodyOf(req, most) }
+}
+
 export function photoServer(options: PhotoServerOptions): Server {
   const { work, write, now = Date.now, places = defaultPlaces, bodyBytes = defaultBodyBytes } = options
   const expected = digest(options.secret)
@@ -90,7 +130,11 @@ export function photoServer(options: PhotoServerOptions): Server {
   }
 
   const askOf = (req: IncomingMessage, url: URL) =>
-    url.pathname === "/erase" ? eraseAsk(req, bodyBytes) : cutOutAsk(req, url.searchParams, bodyBytes)
+    url.pathname === "/erase"
+      ? eraseAsk(req, bodyBytes)
+      : url.pathname === "/place"
+        ? placeAsk(req, url.searchParams, bodyBytes)
+        : cutOutAsk(req, url.searchParams, bodyBytes)
 
   const served = async (req: IncomingMessage, res: ServerResponse, url: URL): Promise<void> => {
     const left = new AbortController()
@@ -101,6 +145,10 @@ export function photoServer(options: PhotoServerOptions): Server {
       if ("failed" in done) {
         if (!left.signal.aborted) write(`${url.pathname} failed: ${done.failed}`)
         throw new Refused(500, "The picture could not be edited.")
+      }
+      if ("placed" in done) {
+        const { placed } = done
+        return say(res, 200, placed.works ? { ...placed, depth: Buffer.from(placed.depth).toString("base64") } : placed)
       }
       res.writeHead(200, { "content-type": "image/png", "content-length": done.png.byteLength })
       res.end(done.png)
@@ -114,8 +162,7 @@ export function photoServer(options: PhotoServerOptions): Server {
   const answer = async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
     const url = URL.parse(req.url ?? "/", "http://photo")
     if (url?.pathname === "/health") return say(res, 200, { ok: true })
-    if (url === null || (url.pathname !== "/cut-out" && url.pathname !== "/erase"))
-      return say(res, 404, { error: "Not found." })
+    if (url === null || !paths.includes(url.pathname)) return say(res, 404, { error: "Not found." })
     const given = req.headers["x-photo-secret"]
     if (!timingSafeEqual(digest(typeof given === "string" ? given : ""), expected))
       return say(res, 401, { error: "Wrong secret." })

@@ -2,17 +2,23 @@ import sharp from "sharp"
 
 import { cutOut, type Matte } from "./cut-out.ts"
 import { erase, type Fill, type Picture } from "./erase.ts"
+import type { Runs } from "./models.ts"
+import { placedIn } from "./place/place.ts"
+import { readingOf } from "./place/read.ts"
 import { longestSide, type PhotoAsk, type PhotoDone, type Refusal } from "./photo-wire.ts"
 
-type Engines = { readonly matte: Matte; readonly fill: Fill }
+type Engines = { readonly matte: Matte; readonly fill: Fill; readonly read: Runs }
 
 type Read = Picture & { readonly opacity: Uint8Array | undefined }
 
+const longest = 4
 const reading = (bytes: Uint8Array) => sharp(bytes, { ignoreIcc: true, limitInputPixels: longestSide ** 2, pages: 1 })
 
-const png = async (pixels: Uint8Array, { width, height }: Picture, channels: 3 | 4): Promise<PhotoDone> => ({
-  png: await sharp(pixels, { raw: { width, height, channels } }).png({ compressionLevel: 3 }).toBuffer(),
-})
+type Size = Pick<Picture, "width" | "height">
+
+const encoded = async (pixels: Uint8Array, { width, height }: Size, channels: 3 | 4): Promise<Uint8Array> =>
+  sharp(pixels, { raw: { width, height, channels } }).png({ compressionLevel: 3 }).toBuffer()
+const png = async (...drawn: Parameters<typeof encoded>): Promise<PhotoDone> => ({ png: await encoded(...drawn) })
 
 async function sizeOf(bytes: Uint8Array): Promise<{ width: number; height: number } | "size" | undefined> {
   try {
@@ -66,12 +72,20 @@ async function readMask(bytes: Uint8Array, { width, height }: Picture): Promise<
   }
 }
 
-export async function photoWork(ask: PhotoAsk, { matte, fill }: Engines): Promise<PhotoDone> {
+export async function photoWork(ask: PhotoAsk, { matte, fill, read: runs }: Engines): Promise<PhotoDone> {
   const picture = await read(ask.image)
   if (typeof picture === "string") return { refusal: picture }
   if (ask.op === "erase") {
     const mask = await readMask(ask.mask, picture)
     return mask === undefined ? { refusal: "mask" } : png(await erase(picture, mask, fill), picture, 3)
+  }
+  if (ask.op === "place") {
+    if (Math.max(picture.width, picture.height) > Math.min(picture.width, picture.height) * longest)
+      return { placed: { works: false, why: "too-long", instead: null } }
+    const placed = placedIn(await readingOf(picture, runs), picture.width, ask)
+    if (!placed.works) return { placed }
+    const { rgb, ...size } = placed.depth
+    return { placed: { ...placed, depth: await encoded(rgb, size, 3) } }
   }
   const cut = await cutOut(picture, picture.opacity, ask.box, matte)
   return cut === undefined ? { refusal: "subject" } : png(cut, picture, 4)

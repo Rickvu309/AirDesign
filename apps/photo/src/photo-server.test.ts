@@ -77,6 +77,60 @@ test("an erase carries its image and mask", async () => {
   ])
 })
 
+const inPlace = "/place?wide=0.2&tall=0.3&deep=0.1&size=true&move=closer&ratio=1.778"
+
+test("a place is asked with the product's size, and answered as numbers and a depth picture", async () => {
+  const asked: PhotoAsk[] = []
+  const { post } = await serve({
+    work: async (ask) => {
+      asked.push(ask)
+      return { placed: { works: true, props: { tall: 0.3 }, depth: Buffer.from("depth") } }
+    },
+  })
+  const answer = await post(inPlace)
+  expect([answer.status, await answer.json()]).toEqual([
+    200,
+    { works: true, props: { tall: 0.3 }, depth: Buffer.from("depth").toString("base64") },
+  ])
+  expect(asked).toEqual([
+    {
+      op: "place",
+      thing: { wide: 0.2, tall: 0.3, deep: 0.1, table: true },
+      size: "true",
+      move: "closer",
+      ratio: 1.778,
+      image: Buffer.from("picture"),
+    },
+  ])
+})
+
+test.for([
+  ["sun=soft", "soft"],
+  ["sun=-135,15", [-135, 15]],
+] as const)("a place asked with %s takes that light", async ([part, sun]) => {
+  const { asked, post } = await serve()
+  await post(`${inPlace}&${part}`)
+  expect(asked).toMatchObject([{ op: "place", sun }])
+})
+
+test("a photo that cannot carry the product is an answer, not a failure", async () => {
+  const { post } = await serve({ work: async () => ({ placed: { works: false, why: "water", instead: null } }) })
+  const answer = await post(inPlace)
+  expect([answer.status, await answer.json()]).toEqual([200, { works: false, why: "water", instead: null }])
+})
+
+test.for(["size=huge", "move=jump", "tall=0", "tall=", "ratio=9", "sun=1", "sun=1,", "sun=0,90"])(
+  "a place asked with %s is refused",
+  async (part) => {
+    const { asked, post } = await serve()
+    const query = new URLSearchParams(inPlace.split("?")[1])
+    const [name, value] = part.split("=")
+    query.set(name!, value!)
+    expect((await post(`/place?${query.toString()}`)).status).toBe(400)
+    expect(asked).toEqual([])
+  },
+)
+
 test("a wrong or missing secret is refused before any work", async () => {
   const { asked, base, post } = await serve()
   expect((await post("/cut-out", "picture", "wrong")).status).toBe(401)

@@ -56,6 +56,8 @@ export {
   filmSets,
   filmSounds,
   paintedPhoto,
+  placeBehind,
+  readPhoto,
   photoBehind,
   photoColors,
 } from "./film-look.js"

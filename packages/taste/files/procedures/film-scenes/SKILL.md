@@ -7,7 +7,7 @@ description: "Run before using a shot with `set`: the beats, settings and weak s
 
 `set: { name, props }` beside `photo` plays one, with its own camera, light and movement. Leave out `camera`, `clone` and `move`. One scene a film, at most, and the shots around it are quiet. Look at it with `screenshot` at three beats: the start, the great moment and the end.
 
-Choose by what the product is, not by which is loudest. A name worth shouting wants `poster`. A small thing that looks good in numbers wants `tray`. Something soft or quiet wants `thread`. Anything you pour, drink or put on your skin wants `bubbles`. A photo with a good background wants `leap`. An app or a tool wants `screen`.
+Choose by what the product is, not by which is loudest. A name worth shouting wants `poster`. A small thing that looks good in numbers wants `tray`. Something soft or quiet wants `thread`. Anything you pour, drink or put on your skin wants `bubbles`. A photo with a good background wants `leap`. News, or a thing that belongs somewhere, wants `place`. An app or a tool wants `screen`.
 
 ## `leap`
 
@@ -103,6 +103,37 @@ insert({
 - `turn` and `lean`, in degrees, stand the product another way. `freeze` does nothing here.
 
 **Fails** when the liquid has the colour of the label, and with things that must stay dry: a book, a phone, a shoe with a suede top. It needs a product seen from the front, cut out of its photo. Give the name its own shot, before or after.
+
+## `place`
+
+One photo of a real place, one product, one event. AirDesign reads the ground, the sun, the light and a free spot from the photo, and films the product there. 8 to 16 beats, no words, no crowd.
+
+```js
+const flask = get().photos[0].id
+const bridge = insert({ kind: "photo", name: "Bridge", image: "https://…", cutOut: false })
+insert({
+  kind: "shot",
+  beats: 12,
+  photo: flask,
+  set: { name: "place", props: { in: bridge, height: 0.2, size: "monument", camera: "found" } },
+})
+```
+
+- `in` is the photo of the place. `height` is how tall the product is in real life, in metres. Look it up or judge it with care: at real size a wrong height looks wrong.
+- `size: "true"` is its real size. It says the thing belongs here: a chair at a station, cups on a tree stump. `size: "monument"` is as tall as a house. It says this is news.
+- `camera`: `still`; `closer`; `found`, which starts on the empty side of the place and comes round to the product; `rise`, which starts at its foot and looks up.
+- **Choose the event from what this thing would do to this place.** Name three, then take the best one. Falling is only one of them, and the second film where something falls is a copy.
+  - It was there all along: `camera: "found"` and nothing else. For a thing that belongs here.
+  - It lands: `lands: 8` is the beat it touches the ground. Its shadow comes first and waits. For something heavy and unexpected.
+  - It turns to us: `turns: "4 6 -35"` starts on beat 4, takes 6 beats and comes from 35 degrees away. For a thing with a face or a name. 35 degrees is the most a round thing can take, 30 a flat one.
+  - It opens: this set can't do that. Cut to a shot that opens it.
+- `light` says where the sun is. Leave it out first. When the answer says the sun could not be read, look at the photo with `screenshot({ target: bridge })` and say it as seen from the camera: `light: "behind-left low"`. Shadows point away from the sun. `light: "soft"` is for a gray day or a room where nothing throws a clear shadow. A wrong shadow is worse than none.
+- `hand: 1` films it like a passer-by with a phone, `hand: 0` like a crane.
+- The other numbers you see in `props` were read from the photo. Leave them. The place is read again when you change `in`, `size`, `height`, `camera`, `light` or the product. If the film's shape changes, set `camera` again.
+
+**Choose the photo for its floor, not for its beauty:** wide, empty, level ground in front, taken from eye height, all of it sharp. Take one with **nobody near**, or with people small and far. They stand still for the whole shot, and one frozen face makes it a photo again. **Look at the photo before you use it**, with `screenshot({ target: bridge })`. Is there a shop name, a poster, a number plate or a flag you can read? It would play a part in someone else's film. Take another photo, or a spot where it's out of the picture.
+
+**Fails** when the photo has only water, a close table, or no free ground. The answer says which, and what would work: the other size, or another kind of photo. A photo holds a few steps of camera, so don't ask it for a walk.
 
 ## `screen`
 

@@ -59,6 +59,7 @@ export function photoSite(): PhotoSite {
           const filled = await sharp(upright).blur(60).joinChannel(where).png().toBuffer()
           return png(sharp(upright).composite([{ input: filled }]))
         }),
+      place: () => answered(async () => ({ ok: false, refusal: "service" })),
     },
   }
 }

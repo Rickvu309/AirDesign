@@ -38,7 +38,14 @@ export async function openFilm(extra: Partial<DeckHost> = {}) {
     expect(answer.ok, JSON.stringify(answer)).toBe(true)
     return answer
   }
-  return { run, landed, pictures, fold: () => decks.decks.get(deck)! }
+  const forget = (photo: string) => {
+    const fold = decks.decks.get(deck)!
+    const node = doom.deckNode(fold)!
+    const film = Object.entries(doom.propOf(node, "film") ?? {}).filter(([key]) => key !== `material.${photo}`)
+    const without = { ...node, film: Object.fromEntries(film) } as doom.Node
+    decks.decks.set(deck, { ...fold, nodes: new Map(fold.nodes).set(node.id, without) })
+  }
+  return { run, landed, pictures, forget, fold: () => decks.decks.get(deck)! }
 }
 
 export const photo = 'const photo = insert({ kind: "photo", name: "Kite", image: "brand:stripe.com", cutOut: true })\n'

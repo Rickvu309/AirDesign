@@ -7,8 +7,10 @@ import type {
   DeckStart,
   Opened,
   PhotoEdited,
+  PhotoPlaced,
   PhotoShade,
   PhotoShadow,
+  PlaceAsk,
   TraceCrop,
   TraceResult,
 } from "./deck-host.js"
@@ -45,6 +47,7 @@ export type OperationContext = {
     readonly recipes: (assets: readonly string[]) => Promise<ReadonlyMap<string, PhotoRecipe>>
     readonly bake: (asset: StoredPicture, recipe: PhotoRecipe) => Promise<PhotoEdited>
     readonly shadow: (asset: StoredPicture, shade: PhotoShade) => Promise<PhotoShadow>
+    readonly place: (asset: StoredPicture, ask: PlaceAsk) => Promise<PhotoPlaced>
   }
   readonly pictures: (nodes: readonly doom.Node[]) => Promise<ReadonlyMap<string, doom.Natural>>
   readonly named: (name: unknown, ids: readonly string[]) => void
