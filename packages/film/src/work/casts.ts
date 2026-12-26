@@ -17,6 +17,7 @@ import { posterOf } from "../poster/poster.js"
 import { posterWords, thrownIn } from "../poster/plan.js"
 import { roundOf } from "../round/round.js"
 import { trayOf } from "../tray/tray.js"
+import { threadOf } from "../thread/thread.js"
 import { sidesAround } from "../stage/around.js"
 import { faceMark } from "./messages.js"
 import type { Cast, CastFor } from "../stage/set.js"
@@ -57,10 +58,10 @@ type Want = {
   readonly thrown?: readonly Material[]
   readonly thin?: boolean
 }
-type Whole = "avalanche" | "poster" | "tray" | "place"
+type Whole = "avalanche" | "poster" | "place" | "thread" | "tray"
 type Kind = "print" | "photo" | "world" | "solid" | "leap" | "round" | Whole
 
-const filling: readonly string[] = ["avalanche", "poster", "tray", "place"] satisfies readonly Whole[]
+const filling: readonly string[] = ["avalanche", "poster", "place", "thread", "tray"] satisfies readonly Whole[]
 const fills = (name?: string): name is Whole => name !== undefined && filling.includes(name)
 
 const leaps = ({ set, actors: [lead] }: Shot, material: readonly Material[]): boolean =>
@@ -88,6 +89,7 @@ const makers: Readonly<Record<Kind, Maker>> = {
     if (place === undefined) throw new Error("this shot has no photo of a place")
     return placeOf(material, sources, place)
   },
+  thread: threadOf,
   leap: async (material, sources, { lean }) => leapOf(material, sources, lean),
   poster: async (material, sources, { thrown = [], thin = false }) => posterOf(material, sources, { thrown, thin }),
 }

@@ -90,6 +90,7 @@ insert({
 - `round`: 4 to 8 round things from different photos take turns in one circle.
 - `tray`: 14 to 32 of the product in a ring on a round tray that spins, stops, and dances.
 - `poster`: the product stands in one giant solid word, material flies, and time stops.
+- `thread`: from inside a wall of thick thread, the product pushes out and is held by it.
 
 ## 5. Words are things
 

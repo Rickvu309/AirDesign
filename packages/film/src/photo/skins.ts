@@ -15,7 +15,7 @@ import {
   Vector2,
 } from "three"
 import type { Material } from "../film.js"
-import { evened } from "../light/evened.js"
+import { evened, type Shine } from "../light/evened.js"
 import { look, type Shader, swapped } from "../light/look.js"
 import type { Form } from "./body.js"
 import { cells } from "./distance.js"
@@ -66,7 +66,7 @@ const paint = `float bare = step(2.999, vColor.r + vColor.g + vColor.b);
 
 const gloss = { roughness: 0.45, specularIntensity: 0.4, clearcoat: 0.12, clearcoatRoughness: 0.2 }
 
-const photographed = (sides: Texture, form: Form) => (shader: Shader) => {
+const photographed = (sides: Texture, form: Form, shine?: Shine) => (shader: Shader) => {
   shader.uniforms.body = { value: new Vector2(form === "soft" ? 1 : 0, form === "turned" ? 1 : 0) }
   shader.uniforms.sides = { value: sides }
   shader.vertexShader = `attribute vec4 plain;\nvarying vec4 vPlain;\nvarying float vPhotographed;\n${shader.vertexShader}`
@@ -82,6 +82,7 @@ const photographed = (sides: Texture, form: Form) => (shader: Shader) => {
   evened(shader, {
     own: "clear",
     quiet: "whichSide.x * mix(1., smoothstep(0., .35, vPhotographed), max(body.x, body.y))",
+    shine,
   })
 }
 
@@ -195,16 +196,22 @@ export function skinsOf(
   heights: readonly Float32Array[],
   sides: Texture,
   form: Form,
+  shine?: Shine,
 ): Skins {
   const map = textureOf(bled)
   const high = heightMap(heights)
   const whole = textureOf(paper.whole)
   const hole = textureOf(paper.hole)
+  const { roughness, specularIntensity, clearcoat, clearcoatRoughness } = shine ?? gloss
   const skin = look({
-    key: "skin",
+    key: shine === undefined ? "skin" : `skin ${JSON.stringify(shine)}`,
     map,
-    ...gloss,
-    extend: photographed(sides, form),
+    roughness,
+    specularIntensity,
+    clearcoat,
+    clearcoatRoughness,
+    ...(shine !== undefined && { leak: shine.leak, color: new Color().setScalar(shine.gain) }),
+    extend: photographed(sides, form, shine),
   })
   const flesh = look({
     key: "flesh",

@@ -1,6 +1,6 @@
-import { Color } from "three"
 import { beatsIn, type Film, framesIn, type Shot } from "../film.js"
 import { clamp } from "../pose/numbers.js"
+import { colorsIn, numberIn, type Props } from "../stage/props.js"
 
 const materials = ["pieces", "fabric", "strands"] as const
 const arrivals = ["swirl", "fall", "burst"] as const
@@ -40,7 +40,6 @@ export type Plan = {
   readonly small: readonly string[]
 }
 
-type Props = NonNullable<Shot["set"]>["props"]
 export type Beats = {
   readonly clear: number
   readonly come: number
@@ -60,19 +59,6 @@ export function beatsOf({ beats, freeze, thaw }: Pick<Shot, "beats" | "freeze" |
   return { clear, come: clear - 0.35, stop, go, back: go + 1.5, land: go + 2.5 }
 }
 
-const written = /#(?:[0-9a-f]{6}|[0-9a-f]{3})\b|rgb\([^)]*\)|[a-z]+/g
-
-function colorOf(text: string): string[] {
-  if (text.startsWith("rgb(")) {
-    const parts = text.match(/\d+(?:\.\d+)?%?/g) ?? []
-    return parts.length === 3 ? [`rgb(${parts.join(", ")})`] : []
-  }
-  return text.startsWith("#") || Object.hasOwn(Color.NAMES, text) ? [text] : []
-}
-
-const colorsIn = (value: unknown): string[] =>
-  typeof value === "string" ? (value.toLowerCase().match(written) ?? []).flatMap(colorOf) : []
-
 function wordOf(text: string): string[] {
   const word = [...text.trim().toLocaleUpperCase().normalize("NFC").replaceAll(/\s+/g, " ")]
   if (word.length <= mostLetters) return word
@@ -82,11 +68,6 @@ function wordOf(text: string): string[] {
 
 const oneOf = <const Name extends string>(value: unknown, names: readonly Name[]): Name | undefined =>
   names.find((name) => name === value)
-
-const numberIn = (props: Props, name: string, least: number, most: number): number | null => {
-  const value = props[name]
-  return typeof value === "number" && Number.isFinite(value) ? clamp(value, least, most) : null
-}
 
 const textIn = (props: Props, name: keyof typeof wordsLong): string[] => {
   const value = props[name]

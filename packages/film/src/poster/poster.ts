@@ -2,9 +2,9 @@ import { Color, Group, Matrix4, Mesh, type Object3D, PlaneGeometry, Quaternion, 
 import type { Material, Shot } from "../film.js"
 import { standingOf } from "../leap/standing.js"
 import { look } from "../light/look.js"
-import { pixelsIn } from "../photo/picture.js"
-import { type Solid, solidOf } from "../photo/solid.js"
-import { type Sources, wholeOf } from "../photo/sources.js"
+import { croppedOf, ownPlace, type Pixels } from "../photo/cropped.js"
+import type { Solid } from "../photo/solid.js"
+import type { Sources } from "../photo/sources.js"
 import { mix, radians, smooth } from "../pose/numbers.js"
 import type { Act, Acting } from "../stage/act.js"
 import { cameraOf } from "./camera.js"
@@ -18,13 +18,10 @@ import { beatsOf, cutsOf, lookAt, type Plan, planOf, posterFaces } from "./plan.
 import { type Burst, burstOf, type Kind, kindOf } from "./thrown.js"
 
 const unit = 0.05
-const measured = 700
-const finest = 1400
 const glides = 13
 const nods = { front: 8, tall: -3 } as const
 const sun = new Vector3(-70, 62, 78)
 
-type Pixels = Pick<ImageData, "data" | "width" | "height">
 type Set = { readonly acting: Acting; readonly thing: Group; readonly free: () => void }
 type Faces = { readonly word: Face; readonly small: Face }
 
@@ -152,10 +149,7 @@ function setOf(
 
   const place = new Matrix4()
   const [at, turn, axis] = [new Vector3(), new Quaternion(), new Vector3(0, 0, 1)]
-  const own = new Matrix4()
-    .makeRotationZ(turned)
-    .premultiply(new Matrix4().makeTranslation(-(body.left + body.right) / 2, -(body.low + body.high) / 2, 0))
-    .premultiply(new Matrix4().makeScale(...(Array(3).fill(tall / (body.high - body.low)) as [number, number, number])))
+  const own = ownPlace({ body, lean: turned }, tall)
   let shown = -1
 
   function product(time: number, since: number): Matrix4 {
@@ -248,23 +242,7 @@ function actOf(cut: Pixels, kinds: readonly Kind[], faces: Faces): Act & { reado
 type PosterWant = { readonly thrown: readonly Material[]; readonly thin: boolean }
 
 export async function posterOf(material: Material, sources: Sources, { thrown, thin }: PosterWant): Promise<Solid> {
-  const { cut = material.id } = material.made ?? {}
-  const thing = await (material.made?.cut === undefined ? wholeOf(material, sources) : sources.image(cut))
-  const small = Math.min(1, measured / Math.max(thing.width, thing.height))
-  const pixels = pixelsIn(thing, Math.round(thing.width * small), Math.round(thing.height * small))
-  const { box } = standingOf(pixels, pixels)
-  const squared = async () => {
-    const [x, y, side] = [box.x - box.half, box.y - box.half, 2 * box.half].map((part) =>
-      Math.round(part * thing.width),
-    )
-    return createImageBitmap(thing, x!, y!, side!, side!, {
-      resizeWidth: Math.min(side!, finest),
-      resizeHeight: Math.min(side!, finest),
-      resizeQuality: "high",
-    })
-  }
-  const solid = await solidOf({ ...material, made: { cut } }, { ...sources, image: squared })
-  thing.close()
+  const { pixels, solid } = await croppedOf(material, sources)
   const kinds = await Promise.all(thrown.map(async (each, at) => kindOf(each, sources, thin, at)))
   const [word, line, usual] = await Promise.all([
     sources.letters(posterFaces.word),

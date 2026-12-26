@@ -1,4 +1,4 @@
-import { mix, smooth } from "../pose/numbers.js"
+import { mix, smooth } from "./numbers.js"
 
 export type Random = () => number
 

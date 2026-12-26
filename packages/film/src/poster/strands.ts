@@ -1,7 +1,7 @@
 import { Vector3 } from "three"
 import { circle, mix, smooth } from "../pose/numbers.js"
 import { along, awayAt, enter, type Room, spaceOf, span } from "./hang.js"
-import { bell, noise, seeded } from "./noise.js"
+import { bell, noise, seeded } from "../pose/noise.js"
 
 const rings = 520
 const around = 12

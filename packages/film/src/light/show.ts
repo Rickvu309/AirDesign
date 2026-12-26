@@ -13,7 +13,6 @@ import {
   PMREMGenerator,
   type Scene,
   SpotLight,
-  type Texture,
   Vector2,
   Vector3,
   WebGLRenderer,
@@ -23,8 +22,9 @@ import type { Eye } from "../pose/eye.js"
 import { fract, radians } from "../pose/numbers.js"
 import type { Air } from "./air.js"
 import { asLit, daylight } from "./evened.js"
-import { addShader, depthShader, finishShader, passes } from "./passes.js"
-import { skyShare, studioOf, whiteRoom } from "./studio.js"
+import { addShader, depthShader, filmShader, finishShader, type Pass, passes } from "./passes.js"
+import { blurOn, type Rig, rigLamps } from "./rig.js"
+import { skyShare, studioOf, type StudioPlan, whiteRoom } from "./studio.js"
 import { type Window, windowLight } from "./window.js"
 
 export type Moment =
@@ -56,6 +56,7 @@ export type Stage = StageLight & {
   readonly seen: (camera: PerspectiveCamera, eye: Eye) => void
   readonly reach: () => { readonly at: Vector3; readonly radius: number }
   readonly samples?: number
+  readonly rig?: Rig
 }
 
 const sky = 3
@@ -70,6 +71,8 @@ const clearTexels = 3
 const grain = 0.012
 const shutterOpen = 0.5
 const heldSizes = 3
+const heldRooms = 3
+const skyBlur = { radius: 5, bias: 0.0012 }
 
 const rooted = (() => {
   let x = 2
@@ -101,6 +104,7 @@ function targetsOf(width: number, height: number) {
 }
 type Targets = ReturnType<typeof targetsOf>
 type Use = "film" | "live" | "still" | "shown"
+type Room = { readonly sample: Air["sample"]; readonly light: WebGLRenderTarget }
 type Begun = {
   readonly stage: Stage
   readonly frame: number
@@ -120,13 +124,10 @@ export function openShow(canvas: OffscreenCanvas) {
   renderer.toneMapping = NoToneMapping
   renderer.outputColorSpace = LinearSRGBColorSpace
   const draw = passes(renderer)
-  const studio = studioOf(whiteRoom)
-  const prefilter = new PMREMGenerator(renderer)
-  const room = prefilter.fromEquirectangular(studio.texture).texture
-  prefilter.dispose()
+  const rooms = new Map<StudioPlan | Air, Room>()
   const add = draw.over(addShader, { picture: null }, true)
   const keepDepth = draw.over(depthShader, { depth: null, near: 0, far: 1 })
-  const finish = draw.over(finishShader, {
+  const usual = {
     sum: null,
     depth: null,
     pixel: new Vector2(),
@@ -137,12 +138,12 @@ export function openShow(canvas: OffscreenCanvas) {
     count: 1,
     grade: 1,
     grain,
-  })
+  }
+  const finish = draw.over(finishShader, usual)
+  const develop = draw.over(filmShader, { ...usual, pixel: new Vector2(), contrast: 0, colour: 1, edges: 0 })
   const lights = Array.from({ length: sky }, () => {
     const light = new DirectionalLight()
     light.castShadow = true
-    light.shadow.radius = 5
-    light.shadow.bias = -0.0012
     return light
   })
   const lamp = new SpotLight()
@@ -150,6 +151,7 @@ export function openShow(canvas: OffscreenCanvas) {
   lamp.shadow.radius = 2
   lamp.shadow.bias = -0.0005
   lamp.penumbra = 0.2
+  const spots = rigLamps()
   const window = windowLight()
   lamp.map = window.texture
   const camera = new PerspectiveCamera()
@@ -163,7 +165,6 @@ export function openShow(canvas: OffscreenCanvas) {
   let on: Begun | null = null
   const resting = new Set<Targets>()
   let glided = false
-  let outside: { readonly air: Air; readonly room: WebGLRenderTarget } | null = null
 
   function targetsFor(use: Use, width: number, height: number): Targets {
     const key = `${use} ${width}x${height}`
@@ -189,27 +190,49 @@ export function openShow(canvas: OffscreenCanvas) {
     }
   }
 
+  function roomFor(plan: StudioPlan | Air): Room {
+    const found = rooms.get(plan)
+    if (found !== undefined) return found
+    for (const [old, { light }] of rooms) {
+      if (rooms.size < heldRooms) break
+      if (old === whiteRoom) continue
+      light.dispose()
+      rooms.delete(old)
+    }
+    const around = "sample" in plan ? plan : studioOf(plan)
+    const prefilter = new PMREMGenerator(renderer)
+    const room = { sample: around.sample, light: prefilter.fromEquirectangular(around.texture) }
+    prefilter.dispose()
+    if (around !== plan) around.texture.dispose()
+    rooms.set(plan, room)
+    return room
+  }
+
   function hang(
-    { reach, lamp: { toward: aimed, wide, power = lampPower, tint }, sky: soft, air }: Stage,
+    { scene, reach, lamp: sun, sky: soft, rig, air }: Stage,
     frame: number,
     pass: number,
     spread: readonly number[],
   ) {
-    const toward = aimed(frame)
     const { at, radius } = reach()
+    const room = roomFor(air ?? rig?.room ?? whiteRoom)
+    const share = rig === undefined ? (air === undefined ? skyShare : 1) * soft : rig.strength(frame)
+    const blur = rig === undefined ? skyBlur : { radius: rig.softness * blurOn(pass), bias: rig.bias }
+    scene.environmentIntensity = share
     lights.forEach((light, index) => {
       const turn = pass * sky + index + 1
       light.color.setRGB(1, 1, 1)
       light.intensity =
-        ((air ?? studio).sample(
+        (room.sample(
           fract(0.5 + turn * 0.7548776662466927),
           fract(0.5 + turn * 0.5698402909980532),
           away,
           light.color,
         ) *
-          (air === undefined ? skyShare : 1) *
-          soft) /
+          share) /
         sky
+      light.shadow.radius = blur.radius
+      light.shadow.bias = -blur.bias
       light.position.copy(at).addScaledVector(away, radius * 2)
       light.target.position.copy(at)
       light.target.updateMatrixWorld()
@@ -219,11 +242,19 @@ export function openShow(canvas: OffscreenCanvas) {
       view.near = 0
       view.far = radius * 4
       view.updateProjectionMatrix()
-      light.shadow.normalBias = clearOfItself(radius, light)
+      light.shadow.normalBias = rig === undefined ? clearOfItself(radius, light) : 0
     })
+    const [across, rise] = disc(spread[4]!, spread[5]!)
+    lamp.visible = rig === undefined
+    if (rig !== undefined) {
+      spots.hang(scene, rig.lamps(frame), pass, [across, rise], lights[0]!.shadow.mapSize.x)
+      return
+    }
+    spots.hide()
+    const { wide, power = lampPower, tint } = sun
+    const toward = sun.toward(frame)
     lamp.shadow.normalBias = clearOfItself(radius, lamp)
     const far = radius * 5
-    const [across, rise] = disc(spread[4]!, spread[5]!)
     side.crossVectors(toward, upright).normalize()
     top.crossVectors(side, toward)
     lamp.position
@@ -266,23 +297,11 @@ export function openShow(canvas: OffscreenCanvas) {
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
   }
 
-  function roomFor(air?: Air): Texture {
-    if (air === undefined) return room
-    if (outside?.air === air) return outside.room.texture
-    outside?.room.dispose()
-    const prefilter = new PMREMGenerator(renderer)
-    outside = { air, room: prefilter.fromEquirectangular(air.texture) }
-    prefilter.dispose()
-    return outside.room.texture
-  }
-
-  function dress({ scene, ground, sky: soft, air }: Stage, height: number) {
-    const around = roomFor(air)
+  function dress({ scene, ground, sky: soft, rig, air }: Stage, height: number) {
+    scene.environment = roomFor(air ?? rig?.room ?? whiteRoom).light.texture
     if (lamp.parent !== scene) {
       scene.add(...lights, ...lights.map(({ target }) => target), lamp, lamp.target)
     }
-    scene.environment = around
-    scene.environmentIntensity = (air === undefined ? skyShare : 1) * soft
     asLit.value = air === undefined ? 0 : 1
     daylight.value = soft
     scene.background = new Color(ground)
@@ -355,7 +374,8 @@ export function openShow(canvas: OffscreenCanvas) {
     if (on === null) return
     const { stage, frame, targets, done, use } = on
     const { focus, degrees, lens, exposure = 1 } = stage.eye(frame + 0.5)
-    const { uniforms } = finish
+    const last: Pass = stage.rig === undefined ? finish : develop
+    const { uniforms } = last
     uniforms.sum!.value = targets.sum.texture
     uniforms.depth!.value = targets.depth.texture
     ;(uniforms.pixel!.value as Vector2).set(1 / targets.width, 1 / targets.height)
@@ -365,8 +385,12 @@ export function openShow(canvas: OffscreenCanvas) {
     uniforms.focus!.value = focus
     uniforms.exposure!.value = exposure
     uniforms.blur!.value = (lensWidth * lens * focus * targets.height * 0.5) / Math.tan((degrees * radians) / 2)
+    if (stage.rig !== undefined) {
+      const { contrast, colour, edges, grain } = stage.rig.film
+      for (const [name, value] of Object.entries({ contrast, colour, edges, grain })) uniforms[name]!.value = value
+    }
     if (into === null) renderer.setSize(targets.width, targets.height, false)
-    finish.run(into)
+    last.run(into)
   }
 
   function still(stage: Stage, frame: number, size: Size) {
