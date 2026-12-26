@@ -5,7 +5,7 @@ import { quote, say, type Said } from "@airdesign/taste"
 type Shot = doom.FilmShot
 const codes = ["seen-covered", "seen-cropped", "seen-cut", "seen-nothing", "seen-small", "seen-calm"] as const
 type SeenCode = (typeof codes)[number]
-export type SeenProblem = { readonly code: SeenCode; readonly node: doom.NodeId; readonly note: Said }
+type SeenProblem = { readonly code: SeenCode; readonly node: doom.NodeId; readonly note: Said }
 
 const least = { whole: 0.97, clear: 0.6, inside: 0.9, fits: 0.95, there: 0.003, tall: 0.35, letter: 0.03 } as const
 const stillest = 0.002
