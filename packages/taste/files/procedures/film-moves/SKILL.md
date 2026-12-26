@@ -43,16 +43,9 @@ const hand = insert({
   box: { x: 1500, y: 900, w: 44, h: 50 },
 })
 
-const typed = animate({ target: line, at: 0.5, for: 3, feel: "even", from: { typed: 0 } })
-const there = animate({
-  target: hand,
-  after: typed,
-  for: 0.9,
-  feel: "soft",
-  to: { on: send, x: 14, y: 16 },
-  press: true,
-})
-animate({ target: send, after: there, for: 0.2, feel: "snappy", to: { scale: 0.9 }, back: true })
+const typed = act({ do: "type", target: line, at: 0.5 })
+const pressed = act({ do: "press", target: send, pointer: hand, after: typed, plus: -0.6 })
+animate({ target: send, after: pressed, for: 0.4, feel: "soft", to: { fill: "#ff9f1c" } })
 camera({
   shot,
   moves: [
@@ -93,6 +86,22 @@ camera({
 **How it feels.** `soft` for most arrivals, `guided` for the camera, `snappy` for a press, `heavy` for something big, `bouncy` once a film, `whip` for a fast pass, `even` for typing, `cut`. Two moves on one layer, `x` in one and `y` in the other with different feels, make an arc.
 
 **Many at once.** `by: "letter" | "word" | "line" | "child"` with `every` beats between them, `order` (`first` `last` `middle` `edges` `mixed`) or `near: layer`, a ripple from there. `part: "faster"` moves one piece of a text. `pivot: [0, 0]` turns and grows around a corner.
+
+## What interfaces do
+
+`act({ do, target, …start })` plays what a person or an app does, with the times real apps have. It makes ordinary moves that you can change. The start is `at`, `after` or `with`, and `plus`. A hand sets off before the typing ends, so `plus: -0.6`.
+
+- `press` takes `pointer`, an arrow. It comes, stops beside the words, dips, and the button gives way. `tap` takes a round finger, which appears in place and is gone again.
+- `drag` takes `pointer` and `to`, a layer or a point such as `[960, 540]`. `carry` goes along. The way is an arc, sideways first. In one column or line of like layers, the ones it passes make room. Name them in `over` for anything else, `over: []` for none. To go from one frame to another, the layer lies straight in the shot, above both.
+- `selects` beside `press` or `drag` is the selection you drew around the layer: it shows when the pointer goes down, and `drag` takes it along.
+- `type` types a text you wrote whole, with rests after sentences, and the caret stays a while. `rate` is letters in a beat, 16 when left out. `hint` is the grey text it replaces.
+- `answer` brings in an app's words one after another, `every` beats.
+- `open` grows a menu `from` its button, `close` takes it away.
+- `toggle` sends the last layer in a switch to its other end. `fill` is the switch's new color.
+- `add` puts a designed row into its list: the ones under it move down, or name them in `below`, and a `holder` grows with it. Several rows come one by one, each with its own `add`.
+- `scroll` brings a frame's content `to` a layer.
+
+**What a person causes starts from your design:** toggle, drag, scroll. **What arrives ends in it:** open, add, type, answer. It answers the move that lands, so the next thing waits with `after`. `remove({ targets: pressed.moves })` takes all of it out. Not so for `add`, which also moves what the list did before it: there, remove every move of its rows and its `holder`, and write them again.
 
 ## The camera
 

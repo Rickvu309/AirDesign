@@ -1,3 +1,4 @@
+import { act } from "./act.js"
 import { admin } from "./admin.js"
 import { animate } from "./animate.js"
 import { balance } from "./balance.js"
@@ -47,6 +48,7 @@ import { uploadLink } from "./upload-link.js"
 import { variables } from "./variables.js"
 
 export const operations = {
+  act,
   admin,
   animate,
   balance,

@@ -344,7 +344,7 @@ const copy = defineOperation({
 const own: readonly Operation[] = [insert, update, remove, get, variables, screenshot, copy]
 const refusing: readonly string[] = ["exportDeck", "presentLink"]
 
-const directing: readonly string[] = ["animate", "camera", "shift", "same"]
+const directing: readonly string[] = ["animate", "act", "camera", "shift", "same"]
 
 const verbs: readonly string[] = [...own.map(({ name }) => name), "move", ...directing, ...layerVerbs]
 
