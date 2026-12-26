@@ -88,6 +88,7 @@ function actOf(asked: Shot, { before, after }: Pair): Act & { readonly free: () 
   const thing = new Group().add(surround, page, old.mesh, fresh.mesh, pointer.group, cord.mesh)
   thing.scale.setScalar(world)
   const [pressX, pressY] = middleOf(press)
+  const aimX = pressX + Math.max(0, press.width / 2 - 0.7 * press.height)
   const [heroX, heroY] = middleOf(hero)
   const corner = Math.max(...[0, width].flatMap((x) => [0, height].map((y) => Math.hypot(x - pressX, y - pressY))))
   const farOf = (piece: Piece) => {
@@ -220,7 +221,7 @@ function actOf(asked: Shot, { before, after }: Pair): Act & { readonly free: () 
         }
         pointer.group.visible = come > 0 && gone < 1
         pointer.group.position.set(
-          pressX - width / 2 + (1 - come) * 70 * unit,
+          aimX - width / 2 + (1 - come) * 70 * unit,
           unit * (12 + 90 * (1 - come) + 160 * gone + hop - 4 * (come - gone)),
           pressY - height / 2 + (1 - come) * 60 * unit,
         )

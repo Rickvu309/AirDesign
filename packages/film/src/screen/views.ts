@@ -6,7 +6,8 @@ import { around, holds, middleOf, type Stands, type Times, type View } from "./p
 import type { Places } from "./read.js"
 import type { Verb } from "./verbs.js"
 
-export const opensFor = 0.34
+export const opensFor = 0.3
+const settles = 0.74
 
 type Seen = (box: Box) => number
 
@@ -87,21 +88,23 @@ export function viewsOf(staging: Staging, { press: pressed, arrives, falls, land
   }
   const town = doing === null ? townSeen(hero, pieces, stands, seen, upright) : doingSeen(doing, seen, upright)
   const built = arrives + Math.min(0.4, (falls - arrives) * 0.3)
+  const button = {
+    at: pressed + Math.min(0.1, (arrives - pressed) * 0.2),
+    look: centred(pressX, pressY, 5 * unit),
+    far: Math.max(190 * unit, Math.min(press.width * 2.4, press.height * 8)),
+    az: 16,
+    el: 27,
+  }
   const whole = { look: [0, 0, 0], far: fit, az: 0, el: 90 } as const
   return [
     ...(words === null
       ? [
           { at: 0, ...whole },
           { at: pressed * opensFor, ...whole },
+          { ...button, at: pressed * settles, far: button.far * 1.12, az: 6, el: 38 },
         ]
       : closeOn(words)),
-    {
-      at: pressed + Math.min(0.1, (arrives - pressed) * 0.2),
-      look: centred(pressX, pressY, 5 * unit),
-      far: Math.max(190 * unit, Math.min(press.width * 2.4, press.height * 8)),
-      az: 16,
-      el: 27,
-    },
+    button,
     {
       at: mix(pressed, arrives, 0.7),
       look: centred(mix(pressX, town.x, 0.5), mix(pressY, town.y, 0.5), 20 * unit),
