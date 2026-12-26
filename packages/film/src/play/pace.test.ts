@@ -47,3 +47,13 @@ it("trusts what it measured at the same size over what it measured at another", 
   expect(pace.secondsFor(left, small)).toBeCloseTo(16)
   expect(pace.secondsFor(left, quality)).toBeCloseTo(32)
 })
+
+it("counts the extra samples of a fast frame, also in a guess with fewer or more", () => {
+  const pace = paceOf()
+  const quick = { ...quality, passes: 8 }
+  pace.drew(light, { around: 0, drawing: 320, passes: 32 }, quick)
+  const left = [{ shot: light, drawn: 100, share: 1 }]
+  expect(pace.secondsFor(left, quick)).toBeCloseTo(32)
+  expect(pace.secondsFor(left, { ...quality, passes: 4 })).toBeCloseTo(16)
+  expect(pace.secondsFor(left, { ...quality, passes: 64 })).toBeCloseTo(32)
+})

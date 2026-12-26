@@ -5,17 +5,29 @@ export type Cost = {
   readonly drawing: number
   readonly passes: number
 }
-type Spent = { around: number; frames: number; drawing: number; passes: number; readonly used: Map<number, number> }
+type Spent = {
+  around: number
+  frames: number
+  drawing: number
+  passes: number
+  readonly calm: Map<number, number>
+  readonly swift: Map<number, number>
+}
 type Left = Pick<Piece, "shot" | "drawn"> & { readonly share: number }
 
 const fewPasses = 2
 const anyShot = ""
+const mostPasses = 64
+const further = 4
+
+export const reachOf = (passes: number): number => Math.max(passes, Math.min(mostPasses, passes * further))
 
 const areaOf = ({ width, height }: Quality) => width * height
 
-function passesFor({ used, frames }: Spent, wanted: number): number {
+function passesFor({ calm, swift, frames }: Spent, wanted: number): number {
   let sum = 0
-  for (const [passes, times] of used) sum += Math.min(passes, wanted) * times
+  for (const [passes, times] of calm) sum += Math.min(passes, wanted) * times
+  for (const [passes, times] of swift) sum += Math.min(passes, reachOf(wanted)) * times
   return Math.max(fewPasses, sum / frames)
 }
 
@@ -27,7 +39,7 @@ export function paceOf() {
 
   function spentOn(area: number, shot: string): Spent {
     const shots = sizes.get(area) ?? new Map<string, Spent>()
-    const spent = shots.get(shot) ?? { around: 0, frames: 0, drawing: 0, passes: 0, used: new Map() }
+    const spent = shots.get(shot) ?? { around: 0, frames: 0, drawing: 0, passes: 0, calm: new Map(), swift: new Map() }
     sizes.set(area, shots)
     shots.set(shot, spent)
     return spent
@@ -40,13 +52,14 @@ export function paceOf() {
 
   return {
     drew({ id }: Piece["shot"], { around, drawing, passes }: Cost, quality: Quality) {
-      const used = passes < quality.passes ? passes : Infinity
+      const kind = passes > quality.passes ? "swift" : "calm"
+      const used = passes === quality.passes ? Infinity : passes
       for (const spent of [spentOn(areaOf(quality), id), spentOn(areaOf(quality), anyShot)]) {
         spent.around += around
         spent.frames++
         spent.drawing += drawing
         spent.passes += passes
-        spent.used.set(used, (spent.used.get(used) ?? 0) + 1)
+        spent[kind].set(used, (spent[kind].get(used) ?? 0) + 1)
       }
     },
     secondsFor(left: readonly Left[], quality: Quality): number | null {

@@ -6,7 +6,7 @@ import { pressOf } from "../keep/press.js"
 import { keep } from "../keep/store.js"
 import { yuvOf } from "../keep/yuv.js"
 import { openShow, type Size } from "../light/show.js"
-import type { Cost } from "../play/pace.js"
+import { type Cost, reachOf } from "../play/pace.js"
 import { openSet } from "../stage/set.js"
 import { castsOf, type Detail, type Ready } from "./casts.js"
 import { type FromDrawer, type LiveAsk, type LookAsk, nothingSeen, type StillAsk, type ToDrawer } from "./messages.js"
@@ -253,8 +253,10 @@ async function drawFrame(
   const least = Math.min(quality.passes, stage.samples ?? 0)
   show.start("film", stage, frame, quality)
   const began = watch.at()
-  while (show.passesDone() < quality.passes) {
-    show.more(Math.min(2, quality.passes - show.passesDone()))
+  let limit = quality.passes
+  let even = true
+  for (;;) {
+    show.more(Math.min(2, limit - show.passesDone()))
     await pause.untilDrawn()
     if (!wanted.has(key)) return null
     if (hurried()) {
@@ -266,9 +268,15 @@ async function drawFrame(
       )
     }
     const done = show.passesDone()
-    if (done < 4 || done === quality.passes || !Number.isInteger(Math.log2(done))) continue
-    show.end(check.next())
-    if (done > 4 && check.clean() && done >= least) break
+    if (done >= 4 && Number.isInteger(Math.log2(done))) {
+      show.end(check.next())
+      const seen = done > 4 ? check.look() : { clean: false, even: true }
+      if (seen.clean && done >= least) break
+      ;({ even } = seen)
+    }
+    if (done < limit) continue
+    if (even || limit >= reachOf(quality.passes)) break
+    limit = Math.min(reachOf(quality.passes), 2 ** (Math.floor(Math.log2(done)) + 1))
   }
   show.end(yuv.picture)
   return { drawing: watch.at() - began, passes: show.passesDone() }
