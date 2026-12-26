@@ -22,6 +22,8 @@ const inside = (outer: RecordedBox, { x, y, w, h }: RecordedBox) => {
   const [middle, level] = [x + w / 2, y + h / 2]
   return middle >= outer.x && middle <= outer.x + outer.w && level >= outer.y && level <= outer.y + outer.h
 }
+const apart = ({ x, y, w, h }: RecordedBox, spot: { readonly x: number; readonly y: number }) =>
+  Math.hypot(Math.max(x - spot.x, 0, spot.x - x - w), Math.max(y - spot.y, 0, spot.y - y - h))
 const wider = ({ x, y, w, h }: RecordedBox, by: number) => ({ x: x - by, y: y - by, w: w + 2 * by, h: h + 2 * by })
 const wordsIn = (screen: RecordedScreen, box: RecordedBox) =>
   (screen.words ?? []).filter((line) => inside(box, line.box))
@@ -47,7 +49,9 @@ function causeOf({ pressed, pointer }: RecordedEvent, before: RecordedScreen, ne
   if (pressed !== null)
     return `pressed ${said(wordsIn(before, pressed)) ?? "a button without words"} at ${placed(pressed)}`
   if (pointer === null) return "no pointer is seen, so what was pressed is not known"
-  const under = (before.words ?? []).find((line) => inside(wider(line.box, near), { ...pointer, w: 0, h: 0 }))
+  const under = (before.words ?? [])
+    .filter((line) => apart(line.box, pointer) <= near)
+    .toSorted((a, b) => apart(a.box, pointer) - apart(b.box, pointer))[0]
   const on = under === undefined ? "" : ` on ${said([under])!}`
   const spot = `[${String(Math.round(pointer.x))}, ${String(Math.round(pointer.y))}]`
   return `no press can be seen, the pointer stood${on} at ${spot}`
