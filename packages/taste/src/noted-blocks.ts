@@ -1,6 +1,14 @@
-import { type Doom, type NodeId, type Props, deckOf, descendantsOf, propOf } from "@airdesign/doom"
+import { type Doom, type NodeId, type Props, deckOf, descendantsOf, propOf, sameValue } from "@airdesign/doom"
 
-import { BlockPropertyError, type BlockNote, noteKey, notesKept, notesOf, withinBudget } from "./tree/index.js"
+import {
+  BlockPropertyError,
+  type BlockNote,
+  CallBudgetError,
+  noteKey,
+  notesKept,
+  notesOf,
+  withinBudget,
+} from "./tree/index.js"
 import { definitionNamed } from "./catalog/index.js"
 import { savedProps } from "./catalog/block-lookup.js"
 import { kitFor } from "./parts/index.js"
@@ -17,8 +25,10 @@ function notesAt(origin: Props["origin"], look: Look): readonly BlockNote[] {
   const built = notesKept(noteKey(origin.block, origin.props))
   if (built !== undefined) return built
   const known = held.get(origin)
-  if (known?.look.theme === look.theme && known.look.size === look.size && known.look.values === look.values)
+  if (known !== undefined && sameValue(known.look, look)) {
+    if (known.look !== look) held.set(origin, { look, notes: known.notes })
     return known.notes
+  }
   const definition = definitionNamed(origin.block)
   if (definition === undefined) return []
   const variables = variablesOf(look.theme, look.size, look.values)
@@ -32,6 +42,7 @@ function notesAt(origin: Props["origin"], look: Look): readonly BlockNote[] {
       ),
     )
   } catch (error) {
+    if (error instanceof CallBudgetError) return []
     if (!(error instanceof BlockPropertyError)) throw error
   }
   held.set(origin, { look, notes })

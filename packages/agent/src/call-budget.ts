@@ -14,7 +14,7 @@ type Call = {
   open: boolean
   depth: number
   since: number
-  refused: boolean
+  refused: number
 }
 
 const calls = new AsyncLocalStorage<Call>()
@@ -32,9 +32,9 @@ function building(call: Call): void {
       call.open = false
     })
   }
-  if (call.refused || call.stretch >= call.limits.stretchMs || call.used >= call.limits.callMs) {
+  if (call.refused > 0 || call.stretch >= call.limits.stretchMs || call.used >= call.limits.callMs) {
     call.depth -= 1
-    call.refused = true
+    call.refused += 1
     throw new CallBudgetError(callRefusal)
   }
   call.since = call.cpu()
@@ -54,7 +54,7 @@ callBudgetsFrom(() => {
 })
 
 export const budgeted = <T>(work: () => T, limits: Limits = callDrawing, cpu: () => number = threadMs): T =>
-  calls.run({ limits, cpu, used: 0, stretch: 0, open: false, depth: 0, since: 0, refused: false }, work)
+  calls.run({ limits, cpu, used: 0, stretch: 0, open: false, depth: 0, since: 0, refused: 0 }, work)
 
 export function charged<T>(work: () => T): T {
   const call = calls.getStore()
@@ -74,8 +74,10 @@ export function spentAway(ms: number): void {
 
 export class CallRefused extends Error {}
 
+export const refusedDrawings = (): number => calls.getStore()?.refused ?? 0
+
 export function unlessRefused(): void {
-  if (calls.getStore()?.refused === true) throw new CallRefused(callRefusal)
+  if (refusedDrawings() > 0) throw new CallRefused(callRefusal)
 }
 
 const longStretch = 100

@@ -37,13 +37,15 @@ const measured = (missing: readonly string[] = []) => ({
   missing: new Map([[testTheme.fonts.body, new Set(missing)]]),
 })
 
+let agents = 0
 function agent(measure: DeckHost["measure"] = async () => measured()) {
   const host = { ...memoryDecks(titled), measure }
+  const own = String((agents += 1))
   let minted = 0
   let calls = 0
   const session: Session = { agent: "aira", mint: () => `minted${String((minted += 1))}` }
   return (op: string, args: unknown) => {
-    session.once = `call${String((calls += 1))}`
+    session.once = `agent${own}call${String((calls += 1))}`
     return callTool(names[op] ?? op, args, session, host)
   }
 }
