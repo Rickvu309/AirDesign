@@ -4,7 +4,18 @@ import { expect, test, vi } from "vitest"
 import { filmCopy } from "@/copy/film-copy"
 import { hsvOf } from "@/design/color-choices"
 import type { photoAsk } from "../photo-edit/index"
-import { castOf, castWrites, isLifted, isWhole, materialId, nameFor, recast, wholePhoto, withCut } from "./film-photos"
+import {
+  castOf,
+  castWrites,
+  isLifted,
+  isWhole,
+  materialId,
+  nameFor,
+  photosOf,
+  recast,
+  wholePhoto,
+  withCut,
+} from "./film-photos"
 import { cutOf } from "./photo-cut"
 import { readFilm } from "./read-film"
 import { actor, deckOf, edited, filmWith, ink, picture, shot } from "./testing/film-file"
@@ -125,4 +136,16 @@ test("a cut-out is asked for again while the server wakes, and gives up in the e
   expect(await cut([refused("busy")])).toEqual(["failed", 1])
   expect(await cut([refused("waiting")])).toEqual(["failed", 101])
   expect(await cut([done], AbortSignal.abort())).toEqual(["failed", 0])
+})
+
+test("the tray shows a photo once, however often it is painted or read as a place", () => {
+  const view = filmWith(shot)
+  const read = { ...kettle, made: { depth: picture("d") } }
+  const material = { "kite-pff0000": kettle, "kite-r0123abcd": read }
+  const writes = Object.entries(material).map(([id, value]) => ({
+    node: deckOf(view),
+    prop: `film.material.${id}`,
+    value,
+  }))
+  expect(photosOf(readFilm(edited(view, writes)).wide).map(([id]) => id)).toEqual(["kite"])
 })

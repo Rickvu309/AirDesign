@@ -3,6 +3,7 @@ import { expect, test } from "vitest"
 
 import { cutOutSide, type Matte } from "./cut-out.ts"
 import type { Fill } from "./erase.ts"
+import type { Runs } from "./models.ts"
 import type { PhotoDone } from "./photo-wire.ts"
 import { photoWork } from "./photo-work.ts"
 
@@ -32,6 +33,8 @@ const read = async (done: PhotoDone) => {
 const noFill: Fill = async () => Promise.reject(new Error("no fill asked"))
 const noMatte: Matte = async () => Promise.reject(new Error("no matte asked"))
 
+const noRead: Runs = async () => Promise.reject(new Error("no place asked"))
+
 const matteOf =
   (at: (x: number, y: number) => number, seen?: (image: Uint8ClampedArray) => void): Matte =>
   async (image) => {
@@ -53,7 +56,7 @@ const mixed = (share: number): Colour => [
 test("a cut-out keeps the size, and its soft edge has the subject's colour and none of the background's", async () => {
   const image = await pngOf((x) => mixed(soft((x + 0.5) / width)))
   const cut = await read(
-    await photoWork({ op: "cut-out", subject: "auto", image }, { matte: matteOf(soft), fill: noFill }),
+    await photoWork({ op: "cut-out", subject: "auto", image }, { matte: matteOf(soft), fill: noFill, read: noRead }),
   )
   expect([cut.info.width, cut.info.height, cut.info.channels]).toEqual([width, height, 4])
   expect([cut.at(40, 200)[3], cut.at(600, 200)[3]]).toEqual([0, 255])
@@ -77,7 +80,7 @@ test("with a box the model sees that part with room around it, and nothing beyon
   const cut = await read(
     await photoWork(
       { op: "cut-out", subject: "auto", box: { x: 0.6, y: 0.25, w: 0.2, h: 0.5 }, image },
-      { matte, fill: noFill },
+      { matte, fill: noFill, read: noRead },
     ),
   )
   expect([...(sight?.subarray(0, 3) ?? [])]).toEqual([...back])
@@ -95,7 +98,7 @@ test.each([
   const cut = await read(
     await photoWork(
       { op: "cut-out", subject: "auto", box: { x: 0.4, y: 0.25, w: 0.4, h: 0.5 }, image: await pngOf(() => front) },
-      { matte: matteOf((x, y) => (things(x, y) ? 1 : 0)), fill: noFill },
+      { matte: matteOf((x, y) => (things(x, y) ? 1 : 0)), fill: noFill, read: noRead },
     ),
   )
   expect([230, 400, 528, 240].slice(0, opacity.length).map((x) => cut.at(x, 200)[3])).toEqual(opacity)
@@ -107,7 +110,7 @@ test("what was already see-through stays see-through", async () => {
     .png()
     .toBuffer()
   const cut = await read(
-    await photoWork({ op: "cut-out", subject: "auto", image }, { matte: matteOf(() => 1), fill: noFill }),
+    await photoWork({ op: "cut-out", subject: "auto", image }, { matte: matteOf(() => 1), fill: noFill, read: noRead }),
   )
   expect(cut.at(320, 200)[3]).toBeGreaterThan(125)
   expect(cut.at(320, 200)[3]).toBeLessThan(130)
@@ -116,7 +119,10 @@ test("what was already see-through stays see-through", async () => {
 test("a picture in which nothing is found is refused for its subject", async () => {
   const image = await pngOf(() => front)
   expect(
-    await photoWork({ op: "cut-out", subject: "auto", image }, { matte: matteOf(() => 0.3), fill: noFill }),
+    await photoWork(
+      { op: "cut-out", subject: "auto", image },
+      { matte: matteOf(() => 0.3), fill: noFill, read: noRead },
+    ),
   ).toEqual({ refusal: "subject" })
 })
 
@@ -128,7 +134,7 @@ const green: Fill = async (image) =>
 test("an erase fills the hole and leaves every other pixel exactly as it came", async () => {
   const image = await pngOf(speckled)
   const mask = await pngOf((x, y) => (hole(x, y) ? [255, 255, 255] : [0, 0, 0]))
-  const done = await read(await photoWork({ op: "erase", image, mask }, { matte: noMatte, fill: green }))
+  const done = await read(await photoWork({ op: "erase", image, mask }, { matte: noMatte, fill: green, read: noRead }))
   expect([done.info.width, done.info.height, done.info.channels]).toEqual([width, height, 3])
   expect(done.at(120, 120)).toEqual([0, 255, 0])
   const before = raw(speckled)
@@ -154,7 +160,7 @@ test("each separate hole is filled from its own part of the picture", async () =
     asked += 1
     return picture.map(() => asked * 100)
   }
-  const done = await read(await photoWork({ op: "erase", image, mask }, { matte: noMatte, fill }))
+  const done = await read(await photoWork({ op: "erase", image, mask }, { matte: noMatte, fill, read: noRead }))
   expect([done.at(115, 220), done.at(1215, 220)]).toEqual([
     [100, 100, 100],
     [200, 200, 200],
@@ -164,12 +170,12 @@ test("each separate hole is filled from its own part of the picture", async () =
 test("an empty mask gives the picture back without any model", async () => {
   const image = await pngOf(speckled)
   const mask = await pngOf(() => [0, 0, 0])
-  const done = await read(await photoWork({ op: "erase", image, mask }, { matte: noMatte, fill: noFill }))
+  const done = await read(await photoWork({ op: "erase", image, mask }, { matte: noMatte, fill: noFill, read: noRead }))
   expect(done.data.equals(raw(speckled))).toBe(true)
 })
 
 test("a mask of another size, a body that is no picture and a picture with too many pixels are refused", async () => {
-  const engines = { matte: noMatte, fill: noFill }
+  const engines = { matte: noMatte, fill: noFill, read: noRead }
   const image = await pngOf(() => front)
   const mask = await pngOf(() => front, 10, 10)
   const huge = await sharp({ create: { width: 10_000, height: 4_001, channels: 3, background: "black" } })

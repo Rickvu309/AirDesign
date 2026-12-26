@@ -775,6 +775,26 @@
       "files": ["apps/photo/licenses/LaMa.txt"]
     },
     {
+      "name": "Depth Anything 3 small model by the Depth Anything 3 Team at ByteDance Seed (https://github.com/ByteDance-Seed/Depth-Anything-3), in the ONNX file converted by the ONNX Community (https://huggingface.co/onnx-community/depth-anything-v3-small), its weights fetched when the photo service is built, a second graph exported from the same files",
+      "licence": "Apache-2.0",
+      "files": ["apps/photo/features.onnx.br", "apps/photo/licenses/DepthAnything3.txt"]
+    },
+    {
+      "name": "GeoCalib model by Alexander Veicht, Paul-Edouard Sarlin, Philipp Lindenberger and Marc Pollefeys at ETH Zurich (https://github.com/cvg/GeoCalib), its weights fetched unchanged when the photo service is built, its graph exported from the same files",
+      "licence": "CC BY 4.0 for the weights, Apache-2.0 for the code",
+      "files": ["apps/photo/geocalib.onnx.br", "apps/photo/licenses/GeoCalib.txt"]
+    },
+    {
+      "name": "COCO-Stuff annotations by Holger Caesar, Jasper Uijlings and Vittorio Ferrari (https://github.com/nightrome/cocostuff), which our own reader of ground, water, tables and sky learned from",
+      "licence": "CC BY 4.0",
+      "files": ["apps/photo/kind.onnx.br"]
+    },
+    {
+      "name": "HDR panoramas from Poly Haven (https://polyhaven.com/hdris), which our own reader of sunlight learned from",
+      "licence": "CC0 1.0",
+      "files": ["apps/photo/sun.onnx.br"]
+    },
+    {
       "name": "ONNX Runtime by Microsoft (https://github.com/microsoft/onnxruntime), whose npm package leaves its licence out, shipped in the photo service",
       "licence": "MIT",
       "files": ["apps/photo/licenses/onnxruntime.txt"]

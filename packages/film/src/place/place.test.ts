@@ -1,4 +1,5 @@
 import { BoxGeometry, type BufferGeometry, Vector3 } from "three"
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js"
 import { describe, expect, it } from "vitest"
 import { depthsIn } from "./depth.js"
 import { behindOf } from "./filled.js"
@@ -130,6 +131,38 @@ describe("a product standing in a photo", () => {
     expect(Math.abs(Math.min(...front.map(({ y }) => y)) + 1.5)).toBeLessThan(0.1)
     expect(Math.abs(Math.max(...points.map(({ y }) => y)) + 0.25)).toBeLessThan(0.1)
     expect(half).toBeCloseTo(0.3125, 3)
+  })
+
+  it("draws a contact spot where the eye sees each foot meet the ground", () => {
+    const legs = [
+      [-0.45, 0.16],
+      [0, 0],
+      [0.45, 0.12],
+    ] as const
+    const leg = new BoxGeometry(0.06, 1, 0.06, 2, 24, 2)
+    const seat = new BoxGeometry(1, 0.1, 0.06, 40, 2, 2).translate(0, 1.1, 0)
+    const mesh = mergeGeometries([seat, ...legs.map(([x, y]) => leg.clone().translate(x, y + 0.5, 0))])!
+    const eye = new Vector3(0, 0, 0)
+    const { place, touches } = standAt({ meshes: [mesh] }, plain.spot, eye, 0.83)
+    const points = placesIn(mesh).map((point) => point.applyMatrix4(place))
+    for (const side of [-1, 0, 1]) {
+      const near = points.filter((point) => Math.sign(Math.round(point.x / 0.2)) === side)
+      const foot = near.reduce((low, point) => (point.y < low.y ? point : low))
+      const met = foot.clone().multiplyScalar(plain.spot.y / foot.y)
+      const off = touches.filter(({ z }) => z > 0).map(({ x, y }) => Math.hypot(x - met.x, y - met.z))
+      expect(Math.min(...off)).toBeLessThan(0.03)
+    }
+  })
+
+  it("stands a tall corner, taken from above, on the ground from end to end when seen from low", () => {
+    const mesh = new BoxGeometry(2, 4.8, 0.4, 60, 40, 2)
+    const places = mesh.getAttribute("position")
+    for (let at = 0; at < places.count; at++) {
+      const [x, y] = [places.getX(at), places.getY(at)]
+      places.setY(at, y + (Math.abs(x + 0.4) * 0.3 * (2.4 - y)) / 4.8)
+    }
+    const { place } = standAt({ meshes: [mesh] }, plain.spot, new Vector3(0, 0, 0), 6)
+    for (const low of underside(mesh, place)) expect(Math.abs(low - plain.spot.y)).toBeLessThan(0.08)
   })
 
   it("puts a long sole flat on the ground, also when its photo was taken from above", () => {

@@ -30,6 +30,10 @@ const bag = drawn((x, y) => Math.abs(y) < 200 && x > -120 && x < (y < -60 ? 68 :
 const mug = drawn((x, y) => Math.abs(x) < 90 && Math.abs(y) < 110 && !(Math.hypot(x - 60, y) < 24))
 const boot = drawn((x, y) => Math.abs(x) < 200 && y < 100 && y > (x < 0 ? -100 : 20))
 const fruit = drawn((x, y) => Math.hypot(x, y * 1.05) < 180)
+const roller = drawn((x, y) => (y < -110 ? Math.abs(x) < 180 && y > -200 : Math.abs(x) < 35 && y < 220))
+const goblet = drawn((x, y) =>
+  y < -20 ? y > -200 && Math.abs(x) < 130 * Math.sqrt(1 - ((y + 200) / 185) ** 2) : Math.abs(x) < 14 && y < 220,
+)
 const bottle = drawn((x, y) =>
   y < -90 ? Math.abs(x) < 30 && y > -230 : Math.abs(x) < 90 && y < 200 + 14 * Math.sqrt(Math.max(0, 1 - (x / 90) ** 2)),
 )
@@ -49,6 +53,8 @@ describe("the form of a product", () => {
     { thing: "a lemon", mask: drawn((x, y) => Math.hypot(x, y * 1.45) < 190), form: "soft" },
     { thing: "a tilted square box", mask: tilted, form: "flat" },
     { thing: "a bottle", mask: bottle, form: "turned" },
+    { thing: "a glass on a stem", mask: goblet, form: "turned" },
+    { thing: "a tool with a bar across its handle", mask: roller, form: "flat" },
   ])("is $form for $thing", ({ mask, form }) => {
     expect(formOf(mask)).toBe(form)
   })

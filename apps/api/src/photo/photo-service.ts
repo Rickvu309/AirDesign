@@ -7,15 +7,27 @@ export type Served =
   | { readonly ok: true; readonly bytes: Uint8Array }
   | { readonly ok: false; readonly refusal: "service" | "busy" | "subject" | "size" }
 
+export type PlaceAsk = {
+  readonly wide: number
+  readonly tall: number
+  readonly deep: number
+  readonly size: "true" | "monument"
+  readonly move: string
+  readonly ratio: number
+  readonly sun?: "soft" | readonly [turn: number, high: number]
+}
+
 export type PhotoService = {
   readonly cutOut: (upright: Uint8Array, asked: NonNullable<PhotoRecipe["cutOut"]>) => Promise<Served>
   readonly erase: (upright: Uint8Array, mask: Uint8Array) => Promise<Served>
+  readonly place: (upright: Uint8Array, asked: PlaceAsk) => Promise<Served>
 }
 
 const answerMs = 180_000
 const wakeMs = 20_000
 const knockMs = 500
 const answerBytes = 100_000_000
+const openBrace = 0x7b
 
 const refusalOf = (status: number) =>
   status === 413 ? "size" : status === 422 ? "subject" : status === 429 || status === 503 ? "busy" : "service"
@@ -53,6 +65,7 @@ export function photoService(
   const asked = async (
     path: string,
     init: { readonly body: Blob | FormData; readonly type?: string },
+    fits = (bytes: Uint8Array) => mediaTypeOf(bytes) === "image/png",
   ): Promise<Served> => {
     try {
       const signal = AbortSignal.timeout(answer)
@@ -69,9 +82,7 @@ export function photoService(
         return { ok: false, refusal: refusalOf(response.status) }
       }
       const bytes = await bytesOf(response)
-      return bytes === undefined || mediaTypeOf(bytes) !== "image/png"
-        ? { ok: false, refusal: "service" }
-        : { ok: true, bytes }
+      return bytes === undefined || !fits(bytes) ? { ok: false, refusal: "service" } : { ok: true, bytes }
     } catch {
       return { ok: false, refusal: "service" }
     }
@@ -88,6 +99,12 @@ export function photoService(
       form.set("image", blob(upright, "image/jpeg"), "image.jpg")
       form.set("mask", blob(mask, "image/png"), "mask.png")
       return asked("erase", { body: form })
+    },
+    place: (upright, { size, move, ...numbers }) => {
+      const query = new URLSearchParams({ size, move })
+      for (const [name, value] of Object.entries(numbers)) query.set(name, String(value))
+      const body = blob(upright, "image/jpeg")
+      return asked(`place?${query.toString()}`, { body, type: "image/jpeg" }, (bytes) => bytes[0] === openBrace)
     },
   }
 }

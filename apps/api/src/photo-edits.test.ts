@@ -239,12 +239,80 @@ describe("the route a tab edits a photo with", () => {
   }, 60_000)
 })
 
+describe("a photo of a place", () => {
+  const ask = {
+    wide: 0.05,
+    tall: 0.14,
+    deep: 0.05,
+    size: "monument",
+    move: "still",
+    ratio: 1.778,
+    sun: [-135, 15],
+  } as const
+
+  async function reading(answer: object, status = 200) {
+    const { owner, deck, original, bytesOf } = await opened()
+    const asked: string[] = []
+    const site = createServer((req, res) => {
+      asked.push(req.url ?? "")
+      req.resume()
+      req.on("end", () =>
+        res
+          .writeHead(req.url === "/health" ? 200 : status, { "content-type": "application/json" })
+          .end(JSON.stringify(answer)),
+      )
+    })
+    await new Promise<void>((resolve) => site.listen(0, "127.0.0.1", resolve))
+    closers.push(async () => site.close())
+    const url = `http://127.0.0.1:${String((site.address() as AddressInfo).port)}`
+    const bench = new PhotoBench(photoService({ url, secret: "stand-in" }))
+    const visit = { db: stack.deck, email: owner.email, store: stack.store, stores: Number.POSITIVE_INFINITY }
+    const place = () => bench.place(visit, { deck: deck as DeckId, asset: original as StoredPicture, ...ask }, 20_000)
+    return { place, asked, bytesOf }
+  }
+
+  it("is read once, and its depth picture is kept with the film", async () => {
+    const depth = await sharp(photo).resize(40, 30, { fit: "fill" }).png().toBuffer()
+    const { place, asked, bytesOf } = await reading({
+      works: true,
+      props: { tall: 8 },
+      depth: depth.toString("base64"),
+    })
+    const first = await place()
+    expect(first).toMatchObject({ ok: true, works: true, props: { tall: 8 }, fresh: true })
+    if (!first.ok || !first.works) throw new Error("not placed")
+    expect(await bytesOf(first.depth)).toEqual(depth)
+    expect(await place()).toMatchObject({ depth: first.depth, fresh: false })
+    const reads = asked.filter((url) => url.startsWith("/place"))
+    expect(reads).toHaveLength(1)
+    expect(Object.fromEntries(new URL(reads[0]!, "http://photo").searchParams)).toEqual({
+      wide: "0.05",
+      tall: "0.14",
+      deep: "0.05",
+      size: "monument",
+      move: "still",
+      ratio: "1.778",
+      sun: "-135,15",
+    })
+  }, 60_000)
+
+  it("is refused in its own words when the photo service does not know places", async () => {
+    const { place } = await reading({}, 404)
+    expect(await place()).toEqual({ ok: false, refusal: "place" })
+  }, 60_000)
+
+  it("that cannot carry the product says why", async () => {
+    const { place } = await reading({ works: false, why: "water", instead: null })
+    expect(await place()).toEqual({ ok: true, works: false, why: "water", instead: null })
+  }, 60_000)
+})
+
 describe("a photo service that answers late", () => {
   async function late() {
     const { owner, deck, original } = await opened()
     const answers: ((served: Served) => void)[] = []
     const slow = () => new Promise<Served>((resolve) => answers.push(resolve))
-    const bench = new PhotoBench({ cutOut: slow, erase: slow })
+    const bench = new PhotoBench({ cutOut: slow, erase: slow, place: slow })
     const visit = { db: stack.deck, email: owner.email, store: stack.store, stores: Number.POSITIVE_INFINITY }
     const cut = (x: number, ms: number) =>
       bench.bake(

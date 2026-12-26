@@ -211,10 +211,33 @@ export type PhotoShade = {
 
 export type PhotoShadow = { readonly ok: true; readonly asset: StoredPicture; readonly place: TraceCrop } | PhotoRefusal
 
+export const placeMoves = ["still", "closer", "found", "rise"] as const
+
+export type PlaceAsk = {
+  readonly wide: number
+  readonly tall: number
+  readonly deep: number
+  readonly size: "true" | "monument"
+  readonly move: (typeof placeMoves)[number]
+  readonly ratio: number
+  readonly sun?: "soft" | readonly [turn: number, high: number]
+}
+
+export type PhotoPlaced =
+  | {
+      readonly ok: true
+      readonly works: true
+      readonly props: Readonly<Record<string, string | number>>
+      readonly depth: StoredPicture
+    }
+  | { readonly ok: true; readonly works: false; readonly why: string; readonly instead: PlaceAsk["size"] | null }
+  | PhotoRefusal
+
 export type PhotoEditor = {
   readonly recipes: (deck: DeckId, assets: readonly string[]) => Promise<ReadonlyMap<string, PhotoRecipe>>
   readonly bake: (deck: DeckId, asset: StoredPicture, recipe: PhotoRecipe) => Promise<PhotoEdited>
   readonly shadow: (deck: DeckId, asset: StoredPicture, shade: PhotoShade) => Promise<PhotoShadow>
+  readonly place: (deck: DeckId, asset: StoredPicture, ask: PlaceAsk) => Promise<PhotoPlaced>
 }
 
 export type Models = {

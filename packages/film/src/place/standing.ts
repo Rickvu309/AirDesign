@@ -4,9 +4,13 @@ import { mix } from "../pose/numbers.js"
 
 const bins = 160
 const levelEnough = 0.2
-const softly = 45
+const footed = 0.45
+const softly = 12
 const mostShift = 0.09
+const mostDrop = 0.08
 const longSole = 0.45
+const upright = 1.2
+const soleHigh = 0.012
 export const plates = 10
 export const touches = 28
 
@@ -51,19 +55,19 @@ function hullUnder(low: Float32Array): readonly Point[] {
   return hull
 }
 
-function levelEnds(hull: readonly Point[], width: number) {
+function levelEnds(hull: readonly Point[], width: number, most: number) {
   const level = hull.flatMap((point, at) => {
     const next = hull[at + 1]
     if (next === undefined) return []
     const slope = Math.abs((next[1] - point[1]) / (((next[0] - point[0]) * width) / bins))
-    return slope < levelEnough ? [at] : []
+    return slope < most ? [at] : []
   })
   return { first: hull[level[0] ?? 0]!, last: hull[(level.at(-1) ?? hull.length - 2) + 1]! }
 }
 
 function soleOf({ low, width }: Outline): Float32Array {
   const hull = hullUnder(low)
-  const ends = levelEnds(hull, width)
+  const ends = levelEnds(hull, width, footed)
   const [first, last] = [ends.first[0], ends.last[0]]
   const line = Float32Array.from({ length: bins + 1 }, (_, bin) => {
     const at = Math.min(last, Math.max(first, bin))
@@ -77,7 +81,7 @@ function soleOf({ low, width }: Outline): Float32Array {
   return line.map((_, bin) => {
     let [sum, all] = [0, 0]
     for (let off = -softly; off <= softly; off++) {
-      const weight = Math.exp((-off * off) / 500)
+      const weight = Math.exp((-off * off) / 32)
       sum += weight * line[Math.min(bins, Math.max(0, bin + off))]!
       all += weight
     }
@@ -89,34 +93,46 @@ function levelled(mesh: BufferGeometry, eyeHigh: number, tall: number): number {
   const { low, width, top } = outlineOf(mesh)
   const hull = hullUnder(low)
   const foot = Math.min(...hull.map(([, high]) => high))
-  const { first, last } = levelEnds(hull, width)
+  const { first, last } = levelEnds(hull, width, levelEnough)
   const across = ((last[0] - first[0]) * width) / bins
-  if (across < width * longSole) return 0
+  if (across < width * longSole || top - foot > width * upright) return 0
   const rise = last[1] - first[1]
   const explained = (mostShift * eyeHigh * (top - foot)) / tall
   return -Math.atan2(Math.sign(rise) * Math.max(0, Math.abs(rise) - explained), across)
 }
 
-function rested(mesh: BufferGeometry, { left, width }: Outline, sole: Float32Array, eye: Vector3, place: Matrix4) {
+function rested(mesh: BufferGeometry, { left, width, top }: Outline, sole: Float32Array, eye: Vector3, place: Matrix4) {
   const places = mesh.getAttribute("position")
   const world = eye.clone().applyMatrix4(place)
-  const ground = new Vector3(
-    0,
-    sole.reduce((least, high) => Math.min(least, high), Infinity),
-    0,
-  ).applyMatrix4(place).y
+  const lowest = sole.reduce((least, high) => Math.min(least, high), Infinity)
+  const ground = new Vector3(0, lowest, 0).applyMatrix4(place).y
+  const tall = new Vector3(0, top, 0).applyMatrix4(place).y - ground
+  const seenLow = Math.min(1, Math.max(0, 2 - (2 * (world.y - ground)) / tall))
+  const back = place.clone().invert()
   const point = new Vector3()
-  const shift = Float32Array.from(sole, (high, bin) => {
+  const soles = Array.from(sole, (high, bin) => {
     point.set(left + (bin / bins) * width, high, 0).applyMatrix4(place)
     const past = (world.y - ground) / Math.max(1e-3, world.y - point.y) - 1
-    return 1 + mostShift * Math.tanh(past / mostShift)
+    const by = 1 + mostShift * Math.tanh(past / mostShift)
+    const over = world.y + (point.y - world.y) * by - ground
+    return { by, drop: Math.min(tall * mostDrop, Math.max(0, over)) * seenLow }
   })
   for (let at = 0; at < places.count; at++) {
-    const bin = Math.min(bins - 0.001, Math.max(0, ((places.getX(at) - left) / width) * bins))
+    const [x, y, deep] = [places.getX(at), places.getY(at), places.getZ(at)]
+    const bin = Math.min(bins - 0.001, Math.max(0, ((x - left) / width) * bins))
     const from = Math.floor(bin)
-    const by = mix(shift[from]!, shift[from + 1]!, bin - from)
-    point.set(places.getX(at), places.getY(at), 0).sub(eye).multiplyScalar(by).add(eye)
-    places.setXYZ(at, point.x, point.y, point.z + places.getZ(at))
+    const [one, next, part] = [soles[from]!, soles[from + 1]!, bin - from]
+    const low = mix(sole[from]!, sole[from + 1]!, part)
+    const share = Math.min(1, Math.max(0, (top - y) / (top - low)))
+    point
+      .set(x, y, 0)
+      .sub(eye)
+      .multiplyScalar(mix(one.by, next.by, part))
+      .add(eye)
+      .applyMatrix4(place)
+    point.y -= mix(one.drop, next.drop, part) * share
+    point.applyMatrix4(back)
+    places.setXYZ(at, point.x, point.y, point.z + deep)
   }
   places.needsUpdate = true
 }
@@ -139,6 +155,8 @@ function footingOf(mesh: BufferGeometry, place: Matrix4, eye: Vector3, spot: Vec
   const wide = right - left
   const cells = Array.from({ length: plates }, () => new Uint8Array(200))
   const low = new Float32Array(touches).fill(Infinity)
+  const feet = Array.from({ length: touches }, () => ({ at: new Vector3(), all: 0 }))
+  const cellOf = (at: number) => Math.min(touches - 1, Math.floor(((across[at]! - left) / wide) * touches))
   const index = mesh.getIndex()!
   for (let face = 0; face < index.count; face += 3) {
     const corners = [0, 1, 2].map((corner) => index.getX(face + corner))
@@ -151,8 +169,14 @@ function footingOf(mesh: BufferGeometry, place: Matrix4, eye: Vector3, spot: Vec
     )
   }
   for (let at = 0; at < count; at++) {
-    const cell = Math.min(touches - 1, Math.floor(((across[at]! - left) / wide) * touches))
+    const cell = cellOf(at)
     low[cell] = Math.min(low[cell]!, high[at]!)
+  }
+  for (let at = 0; at < count; at++) {
+    const cell = cellOf(at)
+    if (high[at]! > low[cell]! + tall * soleHigh) continue
+    feet[cell]!.at.add(point.fromBufferAttribute(places, at).applyMatrix4(place))
+    feet[cell]!.all++
   }
   const deep = wide > tall * 1.3 ? 0.4 : 0.85
   const above = Math.max(tall * 0.05, eye.y - spot.y)
@@ -169,7 +193,7 @@ function footingOf(mesh: BufferGeometry, place: Matrix4, eye: Vector3, spot: Vec
     }),
     touches: Array.from(low, (y, cell) => {
       if (y > tall * 0.2) return new Vector3(0, 0, -1)
-      point.copy(spot).addScaledVector(along, left + ((cell + 0.5) / touches) * wide)
+      point.copy(feet[cell]!.at).divideScalar(Math.max(1, feet[cell]!.all))
       const reach = above / Math.max(above * 0.2, above - y)
       const [x, z] = [eye.x + (point.x - eye.x) * reach, eye.z + (point.z - eye.z) * reach]
       return new Vector3(x, z, (wide / touches) * 0.9)

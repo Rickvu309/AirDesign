@@ -2,14 +2,19 @@ import { type PhotoRecipe, storedPicture, type StoredPicture } from "@airdesign/
 
 import type { PhotoEditor } from "../deck-host.js"
 
-export type PhotoStandIn = PhotoEditor & { readonly shades: Parameters<PhotoEditor["shadow"]>[2][] }
+export type PhotoStandIn = PhotoEditor & {
+  readonly shades: Parameters<PhotoEditor["shadow"]>[2][]
+  readonly places: Parameters<PhotoEditor["place"]>[2][]
+}
 
 export function photoStandIn(): PhotoStandIn {
   const made = new Map<string, { readonly original: StoredPicture; readonly recipe: PhotoRecipe }>()
   const shades: Parameters<PhotoEditor["shadow"]>[2][] = []
+  const places: Parameters<PhotoEditor["place"]>[2][] = []
   const size = { width: 1200, height: 800 }
   return {
     shades,
+    places,
     recipes: async (_deck, assets) =>
       new Map(assets.flatMap((asset) => (made.has(asset) ? [[asset, made.get(asset)!.recipe] as const] : []))),
     bake: async (_deck, asset, recipe) => {
@@ -24,6 +29,21 @@ export function photoStandIn(): PhotoStandIn {
       shades.push(shade)
       const asset = storedPicture((shades.length + 208).toString(16).padStart(2, "0").repeat(32))
       return { ok: true, asset, place: { x: 0.1, y: 0.5, w: 1.2, h: 0.6 } }
+    },
+    place: async (_deck, _asset, ask) => {
+      places.push(ask)
+      if (ask.size === "true") return { ok: true, works: false, why: "too-small", instead: "monument" }
+      const views = ask.move === "still" ? 1 : 2
+      return {
+        ok: true,
+        works: true,
+        depth: storedPicture((places.length + 224).toString(16).padStart(2, "0").repeat(32)),
+        props: {
+          spot: "0 -1.5 -12",
+          tall: 8,
+          ...Object.fromEntries(Array.from({ length: views }, (_, at) => [`view${at + 1}`, `${at} 0 0 0 0 0 -10 28`])),
+        },
+      }
     },
   }
 }

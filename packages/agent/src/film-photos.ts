@@ -299,7 +299,8 @@ function photoEntries(view: doom.Doom, was: string, next: Photo): Fields {
   return Object.fromEntries(
     [...photos].flatMap(([id, held]) => {
       if (id === was) return [[`material.${id}`, next]]
-      return photoOf(photos, id).photo === was ? [[`material.${id}`, { ...next, colors: held.colors }]] : []
+      const { photo, read } = photoOf(photos, id)
+      return photo === was && read !== true ? [[`material.${id}`, { ...next, colors: held.colors }]] : []
     }),
   )
 }

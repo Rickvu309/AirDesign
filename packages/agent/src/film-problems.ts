@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { say, type Said } from "@airdesign/taste"
+import { photoBehind, say, type Said } from "@airdesign/taste"
 
 type Shot = doom.FilmShot
 type Eye = Shot["camera"]["from"]
@@ -15,6 +15,9 @@ const codes = [
   "shot-short",
   "shot-place",
   "shot-press",
+  "shot-sun",
+  "shot-stale",
+  "shot-people",
 ] as const
 export type FilmProblem = { readonly code: (typeof codes)[number]; readonly node: doom.NodeId; readonly note: Said }
 
@@ -146,6 +149,22 @@ function wordsFor(
     found.push([
       "shot-place",
       say`_ is written as a line here. It keeps one place, for one product with its words behind it.`,
+    ])
+  const read = shot.set?.name === "place" ? shot.set.props : {}
+  if (read.light === "unsure")
+    found.push([
+      "shot-sun",
+      say`The sun could not be read from this photo, so the product throws no clear shadow. Look at the photo and say where the sun is in set.props.light, seen from the camera, as in "behind-left low". Shadows point away from it. Give "soft" when nothing in the photo throws a clear shadow.`,
+    ])
+  if (read.product !== undefined && lead !== undefined && photoBehind(lead.cast).photo !== read.product)
+    found.push([
+      "shot-stale",
+      say`The product changed after this place was read, so its size and spot are the old one's. Give set.props.height, how tall this product is in metres.`,
+    ])
+  if (read.people === "near")
+    found.push([
+      "shot-people",
+      say`People or animals stand near the product in this photo, and they stay frozen for the whole shot. Take a photo with nobody near.`,
     ])
   if (shot.set?.name === "leap" && beats <= leapLands)
     found.push([

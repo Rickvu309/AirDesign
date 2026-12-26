@@ -8,5 +8,5 @@ public:
   - photo-bench.ts
   - photo-host.ts
   - photo-service.ts
-max_public_names: 12
+max_public_names: 14
 max_lines: 2100

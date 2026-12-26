@@ -9,7 +9,7 @@ import type { Sql } from "../platform/pool.js"
 import { busy, DrawingBudget, PictureWorker, pictureLimits, spent } from "../platform/svg-draw.js"
 import type { Finished, FinishAsk, PhotoAsk, Place, Shaded, ShadowAsk, Upright } from "./photo-asks.js"
 import { KeptAnswers } from "./photo-kept.js"
-import type { PhotoService, Served } from "./photo-service.js"
+import type { PhotoService, PlaceAsk, Served } from "./photo-service.js"
 
 export const photoRefusals = {
   owner: "This deck belongs to another account, or you can only view it.",
@@ -21,6 +21,7 @@ export const photoRefusals = {
   spent: "This account used its photo editing time for now. Try again in some minutes.",
   busy: "AirDesign is busy with other photos. Try again in a minute.",
   service: "Cutting out and erasing are not available on this server right now. The other photo edits work.",
+  place: "Photos of places can't be read on this server right now. Use another set, or try again later.",
   subject: "No clear subject was found to cut out. Give cutOut a box around it.",
   waiting: "The photo is still being made. Send the same edit again in about 20 seconds.",
   solid: "The picture has no see-through background, so a shadow has nothing to follow. Cut it out first.",
@@ -40,6 +41,17 @@ type Baked = {
   readonly same: boolean
 }
 type Shadowed = { readonly ok: true; readonly asset: StoredPicture; readonly place: Place; readonly fresh: boolean }
+
+type Answered =
+  | { readonly works: true; readonly props: Readonly<Record<string, string | number>>; readonly depth: string }
+  | { readonly works: false; readonly why: string; readonly instead: "true" | "monument" | null }
+type Placed =
+  | (Omit<Extract<Answered, { readonly works: true }>, "depth"> & {
+      readonly ok: true
+      readonly depth: StoredPicture
+      readonly fresh: boolean
+    })
+  | ({ readonly ok: true } & Extract<Answered, { readonly works: false }>)
 
 export type PhotoVisit = {
   readonly db: Sql
@@ -101,6 +113,12 @@ export class PhotoBench {
     return answer as Exclude<Answer, { refusal: string }>
   }
 
+  private async served(key: string, ask: () => Promise<Served>, left: () => boolean): Promise<Served> {
+    const answer = await this.answers.get(key, ask)
+    if (!answer.ok && left()) this.answers.miss(key, answer)
+    return answer
+  }
+
   private async cleaned(
     lane: string,
     original: StoredPicture,
@@ -114,11 +132,7 @@ export class PhotoBench {
     const upright = await this.asked<Upright>(lane, { kind: "upright", bytes, marks: erase })
     if ("ok" in upright) return upright
     const { mask } = upright
-    const served = async (key: string, ask: () => Promise<Served>): Promise<Served> => {
-      const answer = await this.answers.get(key, ask)
-      if (!answer.ok && left()) this.answers.miss(key, answer)
-      return answer
-    }
+    const served = (key: string, ask: () => Promise<Served>) => this.served(key, ask, left)
     const erased =
       mask === undefined
         ? undefined
@@ -171,6 +185,35 @@ export class PhotoBench {
     const listed = kept.sha256 === asked.sha256 && !partsOnly(recipe, held) ? held : recipe
     if (listed === recipe) await keepPhotoEdit(db, deck, kept.sha256, { original, recipe })
     return { ok: true, asset: kept.sha256, recipe: listed, width, height, alpha, fresh: kept.fresh, same: false }
+  }
+
+  private async read(lane: string, asset: string, bytes: Uint8Array, ask: PlaceAsk, left: () => boolean) {
+    const { service } = this
+    if (service === undefined) return refused("place")
+    const upright = await this.asked<Upright>(lane, { kind: "upright", bytes })
+    if ("ok" in upright) return upright
+    const key = JSON.stringify(["place", asset, ask])
+    const answer = await this.served(key, () => service.place(upright.bytes, ask), left)
+    return !answer.ok && answer.refusal === "service" ? refused("place") : answer
+  }
+
+  async place(
+    { db, email, store, stores }: PhotoVisit,
+    { deck, asset, ...ask }: { readonly deck: DeckId; readonly asset: StoredPicture } & PlaceAsk,
+    ms: number,
+  ): Promise<Placed | PhotoRefused> {
+    const bytes = (await heldBytes(db, deck, [asset], store)).get(asset)
+    if (bytes === undefined) return refused("missing")
+    const wait = late(ms)
+    const read = await Promise.race([this.read(email, asset, bytes, ask, wait.left), wait.over])
+    wait.stop()
+    if (read === "waiting") return refused("waiting")
+    if (!read.ok) return read
+    const answer = JSON.parse(Buffer.from(read.bytes).toString()) as Answered
+    if (!answer.works) return { ok: true, ...answer }
+    const kept = await keepMedia(db, deck, Buffer.from(answer.depth, "base64"), email, store, stores)
+    if (!kept.ok) return keptRefusal(kept.refusal)
+    return { ok: true, works: true, props: answer.props, depth: kept.sha256, fresh: kept.fresh }
   }
 
   async shadow(

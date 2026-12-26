@@ -5,11 +5,26 @@ import { inkArt } from "./film-ink-art.js"
 export const filmMusic = ["juice", "midnight", "parade"] as const
 export const filmSounds = ["none", "hit", "slice", "glass", "flutter", "rise", "drop", "breath"] as const
 export const filmFaces = ["anton", "archivo", "bodoni", "newsreader", "geist"] as const
-export const filmSets = ["avalanche", "bubbles", "leap", "poster", "round", "screen", "thread", "tray"] as const
+export const filmSets = [
+  "avalanche",
+  "bubbles",
+  "leap",
+  "place",
+  "poster",
+  "round",
+  "screen",
+  "thread",
+  "tray",
+] as const
 
+const placed = /^(.+)-r[0-9a-f]{8}$/
 const painted = /^(.+)-p([0-9a-f]{6})$/
 
 export const paintedPhoto = (photo: string, paint: doom.Hex): string => `${photo}-p${paint.slice(1)}`
+
+export const readPhoto = (photo: string, depth: string): string => `${photo}-r${depth.slice(0, 8)}`
+
+export const placeBehind = (id: string): string | undefined => placed.exec(id)?.[1]
 
 export function photoBehind(id: string): { readonly photo: string; readonly paint?: doom.Hex } {
   const [, photo, ink] = painted.exec(id) ?? []

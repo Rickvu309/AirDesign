@@ -11,6 +11,8 @@ const named = JSON.parse(readFileSync(new URL("../models.json", import.meta.url)
   file: string
 }[]
 
+const pictureModel = /^(birefnet|ben2|lucida|lama)\./
+
 const ball = Buffer.from(
   `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700">
     <defs><radialGradient id="g" cx=".35" cy=".3"><stop offset="0" stop-color="rgb(255,176,160)"/><stop offset="1" stop-color="rgb(160,24,16)"/></radialGradient></defs>
@@ -18,13 +20,33 @@ const ball = Buffer.from(
   </svg>`,
 )
 
-const pixels = async (ask: PhotoAsk, skip: TestContext["skip"]) => {
-  const files = named.map(({ file }) => file).filter((file) => file.startsWith(`${modelOf(ask)}.`))
+const road = Buffer.from(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200">
+    <defs>
+      <linearGradient id="s" x2="0" y2="1"><stop offset="0" stop-color="rgb(70,130,205)"/><stop offset="1" stop-color="rgb(205,224,240)"/></linearGradient>
+      <linearGradient id="g" x2="0" y2="1"><stop offset="0" stop-color="rgb(150,148,144)"/><stop offset="1" stop-color="rgb(92,90,88)"/></linearGradient>
+      <filter id="n"><feTurbulence baseFrequency=".4" numOctaves="3"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .3 .5 0 0 0 0"/></filter>
+    </defs>
+    <rect width="1800" height="600" fill="url(#s)"/><rect y="600" width="1800" height="600" fill="url(#g)"/>
+    <path d="M0 150 L700 520 L700 620 L0 900Z" fill="rgb(176,120,88)"/><path d="M1800 150 L1100 520 L1100 620 L1800 900Z" fill="rgb(196,176,140)"/>
+    <path d="M890 640 L910 640 L940 760 L860 760Z M840 830 L960 830 L1020 1200 L780 1200Z" fill="rgb(235,235,230)"/>
+    <rect y="600" width="1800" height="600" filter="url(#n)" opacity=".5"/>
+  </svg>`,
+)
+
+const answered = async (ask: PhotoAsk, skip: TestContext["skip"]) => {
+  const files = named
+    .map(({ file }) => file)
+    .filter((file) => (ask.op === "place" ? !pictureModel.test(file) : file.startsWith(`${modelOf(ask)}.`)))
   if (models === undefined || !files.every((file) => existsSync(path.join(models, file))))
     return skip(`PHOTO_MODELS names no folder with ${files.join(" and ")}, too large for git`)
   const worker = new PhotoWorker({ models, threads: 2, idleMs: 60_000, jobMs: 170_000 })
   onTestFinished(() => worker.stop())
-  const done = await worker.ask(ask, new AbortController().signal)
+  return worker.ask(ask, new AbortController().signal)
+}
+
+const pixels = async (ask: PhotoAsk, skip: TestContext["skip"]) => {
+  const done = await answered(ask, skip)
   if (!("png" in done)) throw new Error(JSON.stringify(done))
   const { data, info } = await sharp(done.png).raw().toBuffer({ resolveWithObject: true })
   return (x: number, y: number) => [
@@ -57,4 +79,17 @@ test("the erase model takes a ball off its ground", { timeout: 180_000 }, async 
   expect(Math.abs(red! - 143)).toBeLessThan(12)
   expect(Math.abs(green! - 163)).toBeLessThan(12)
   expect(Math.abs(blue! - 181)).toBeLessThan(12)
+})
+
+test("the place models find the road, its level and a spot on it", { timeout: 180_000 }, async ({ skip }) => {
+  const image = await sharp(road).png().toBuffer()
+  const thing = { wide: 0.8, tall: 1.8, deep: 0.6, table: false }
+  const done = await answered({ op: "place", image, thing, size: "monument", move: "still", ratio: 1.778 }, skip)
+  if (!("placed" in done) || !done.placed.works) throw new Error(JSON.stringify(done))
+  const { spot, up } = done.placed.props
+  const [x, y, z] = String(spot).split(" ").map(Number)
+  expect(Math.abs(x!)).toBeLessThan(-z! * 0.4)
+  expect(Math.abs(y! + 1.5)).toBeLessThan(1)
+  expect(z!).toBeLessThan(-2)
+  expect(Number(String(up).split(" ")[1])).toBeGreaterThan(0.97)
 })

@@ -28,5 +28,47 @@
     "from": "https://huggingface.co/Carve/LaMa-ONNX/resolve/c3c0c9e468934d62e79c329e35d82dd09ff8c444/lama_fp32.onnx",
     "bytes": 208044816,
     "sha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6"
+  },
+  {
+    "file": "geocalib.onnx",
+    "packed": "geocalib.onnx.br",
+    "bytes": 2304653,
+    "sha256": "7258430da71216cdc34ed349538f97178579e391fe6d47f7887a5ab289ac3c90"
+  },
+  {
+    "file": "features.onnx",
+    "packed": "features.onnx.br",
+    "bytes": 346800,
+    "sha256": "827ff09b0ff5110dbfb9fd0d533bf452d04d0914696610b6c733484b58d962c8"
+  },
+  {
+    "file": "sun.onnx",
+    "packed": "sun.onnx.br",
+    "bytes": 1367533,
+    "sha256": "6634d37a2a148500e631c1e81dd92eddc5d96c456ad298ad7c3247043cacfe5f"
+  },
+  {
+    "file": "kind.onnx",
+    "packed": "kind.onnx.br",
+    "bytes": 228852,
+    "sha256": "075107722660a6e405ff55056889a691e5a88306a88fc23181e199f383f9a5fc"
+  },
+  {
+    "file": "geocalib-pinhole.tar",
+    "from": "https://github.com/cvg/GeoCalib/releases/download/v1.0/geocalib-pinhole.tar",
+    "bytes": 116074121,
+    "sha256": "86d6aeacd8bbd974c59ce39f61854e00d36911c732ad89be471476fd708722ac"
+  },
+  {
+    "file": "depth.onnx",
+    "from": "https://huggingface.co/onnx-community/depth-anything-v3-small/resolve/0b6a7f3bf5595f9950b91389e0da3a0de130324c/onnx/model.onnx",
+    "bytes": 640691,
+    "sha256": "396008798244a074297fd88e450433b1357fc687f534939375c804ded86e7b2a"
+  },
+  {
+    "file": "model.onnx_data",
+    "from": "https://huggingface.co/onnx-community/depth-anything-v3-small/resolve/0b6a7f3bf5595f9950b91389e0da3a0de130324c/onnx/model.onnx_data",
+    "bytes": 104702464,
+    "sha256": "802bb24741e67f5bb2b369fc64d40afe11439cc895d676d658d65cfb75c9860f"
   }
 ]

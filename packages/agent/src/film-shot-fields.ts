@@ -8,6 +8,7 @@ import {
   paintedPhoto,
   photoBehind,
   photoColors,
+  placeBehind,
 } from "@airdesign/taste"
 
 type Shot = doom.FilmShot
@@ -50,7 +51,11 @@ const inks: ReadonlyMap<Clone["how"], number> = new Map([
 ])
 const usualCrowd = 60
 
-export function photoOf(photos: Photos, cast: string): { readonly photo: string; readonly paint?: string } {
+type Behind = { readonly photo: string; readonly paint?: string; readonly read?: true }
+
+export function photoOf(photos: Photos, cast: string): Behind {
+  const place = photos.get(cast)?.made?.depth === undefined ? undefined : placeBehind(cast)
+  if (place !== undefined) return { photo: place, read: true }
   const behind = photoBehind(cast)
   return photos.has(behind.photo) ? behind : { photo: cast }
 }
@@ -105,7 +110,8 @@ function actorOf(
   const { photo, clone: askedClone, move: askedMove, ...rest } = given(raw, field, actorFields, wrong)
   const held = was === undefined ? undefined : photoOf(photos, was.cast)
   const shown = photo ?? held?.photo ?? lead
-  if (typeof shown !== "string" || !photos.has(shown))
+  const stays = held?.read === true && shown === held.photo
+  if (typeof shown !== "string" || !(stays || photos.has(shown)))
     return wrong(
       `${field}.photo`,
       photos.size === 0
@@ -120,7 +126,7 @@ function actorOf(
   if (paint != null && doom.readColor(paint) === undefined && !/^#[0-9a-f]{6}$/i.test(String(paint)))
     return wrong(`${field}.clone.paint`, "Give a color as #rrggbb.")
   const ink = typeof paint === "string" ? (paint.toLowerCase() as doom.Hex) : undefined
-  const cast = ink === undefined ? shown : paintedPhoto(shown, ink)
+  const cast = stays ? was!.cast : ink === undefined ? shown : paintedPhoto(shown, ink)
   const paints: Photos = ink === undefined ? new Map() : new Map([[cast, { ...photos.get(shown)!, colors: [ink] }]])
   const move =
     askedMove === undefined ? (was?.move ?? calm) : moveOf(askedMove, `${field}.move`, was?.move, beats, wrong)
@@ -193,7 +199,7 @@ function setOf(raw: unknown, was: Shot["set"], wrong: Wrong): NonNullable<Shot["
   const kept = named === was?.name ? was.props : {}
   if (typeof props !== "object" || props === null || Array.isArray(props))
     return wrong("set.props", "Give set.props as an object, or leave it out.")
-  return { name: named, props: { ...kept, ...(props as Readonly<Record<string, never>>) } }
+  return { name: named, props: filled({ ...kept, ...(props as Readonly<Record<string, never>>) }) }
 }
 
 const level = { az: 0, el: 8, far: 4.4, mm: 50, x: 0, y: 0, roll: 0 } as const

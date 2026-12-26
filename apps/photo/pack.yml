@@ -1,11 +1,11 @@
 layer: app
 metadata:
-  purpose: The photo service, which cuts a subject out of a photo and erases things from it apart from the API.
+  purpose: The photo service, which cuts a subject out of a photo erases things from it and finds where a product can stand in it, apart from the API.
 public: []
 max_public_names: 0
-max_lines: 1110
+max_lines: 3090
 layout:
-  - birefnet.onnx.br
+  - "*.onnx.br"
   - Dockerfile
   - Dockerfile.dockerignore
   - fetch-models.mjs
@@ -14,4 +14,5 @@ layout:
   - package.json
   - tsconfig.json
   - src/*.ts
+  - src/place/*.ts
   - src/testing/*.ts
