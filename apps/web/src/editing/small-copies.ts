@@ -35,7 +35,7 @@ export function smallCopies(
     try {
       return away.has(asset) ? await read(asset) : undefined
     } finally {
-      const next = queue.shift()
+      const next = queue.pop()
       if (next === undefined) reading -= 1
       else next()
     }

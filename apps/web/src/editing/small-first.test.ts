@@ -202,12 +202,12 @@ it("stays sharp when a copy arrives long after its original", async () => {
   }
 })
 
-it("asks for four copies at a time", async () => {
+it("asks for four copies at a time, the newest wish first", async () => {
   const { source, copies, asked } = lab()
   await open(deckOf([one, two, three, four, five, six]), source, [one, two, three, four, five, six])
   expect(asked).toEqual([one, two, three, four])
   await copies.get(two)!()
-  expect(asked).toEqual([one, two, three, four, five])
+  expect(asked).toEqual([one, two, three, four, six])
 })
 
 it("keeps the copy when the connection drops before the original, and swaps it once back online", async () => {

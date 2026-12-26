@@ -186,9 +186,8 @@ export function useAssetUrls(deck: string, view: doom.Doom, source = deviceAsset
       const near = () => assetsOn(view, now.current.onScreen)
       const here = read(wanted.filter((asset) => !away.includes(asset)))
       const shown = near()
-      const copied = copies
-        .first(away.filter((asset) => shown.has(asset)))
-        .then(() => copies.rest(away.filter((asset) => !urls.current.has(asset))))
+      const waiting = () => away.filter((asset) => !urls.current.has(asset))
+      const copied = copies.first(waiting().filter((asset) => shown.has(asset))).then(() => copies.rest(waiting()))
       await Promise.all([here, readNearFirst(away, near, (asset) => read([asset]), copied)])
     }
     void readAll().then(() => {
