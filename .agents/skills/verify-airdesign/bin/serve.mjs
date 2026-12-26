@@ -127,6 +127,14 @@ async function startStack(
     choice.model === undefined && existsSync(drawingFile)
       ? (await packageBuild(repo, "@airdesign/api", "aira/drawing-model.js")).drawingModel("claude-opus-5-6")
       : undefined
+  const { PHOTO_URL: photoUrl, PHOTO_SECRET: photoSecret } = process.env
+  const photoService =
+    photoUrl === undefined || photoSecret === undefined
+      ? undefined
+      : (await packageBuild(repo, "@airdesign/api", "photo/photo-service.js")).photoService({
+          url: photoUrl,
+          secret: photoSecret,
+        })
   const imageNet = existsSync(path.join(apiDist, "platform/image-fetch.js"))
     ? verifyImages(repo, (await packageBuild(repo, "@airdesign/api", "platform/image-fetch.js")).nodeNet)
     : undefined
@@ -209,6 +217,7 @@ async function startStack(
     originals,
     fonts,
     ...(imageNet === undefined ? {} : { imageNet }),
+    ...(photoService === undefined ? {} : { photoService }),
     ...(pictures === undefined ? {} : { pictures }),
     send: async (mail) => {
       appendFileSync(mailFile, `${JSON.stringify(mail)}\n`)

@@ -59,7 +59,7 @@ Proof standards:
 - Drive the user's path, such as **New deck** on Home. Never call internal setters or test-only routes.
 - Capture the action and the result, not only the last screen.
 - Prove side effects through a second view. After a UI action, read the server copy with `doomRoutes.open` or `deckRoutes.list`. A UI that looks right while the server disagrees is a failure.
-- Claim nothing a stand-in fakes. `bin/serve.mjs` fakes mail, the original store, the visitor-country header, image fetches from `images.verify.test`; the kit fakes production pages. `bin/scripted-aira.mjs` plays Aira's model unless `launch --model-key-env` gives the real one. The stack sends no forward secret, so the API's forward-secret check is not exercised.
+- Claim nothing a stand-in fakes. `bin/serve.mjs` fakes mail, the original store, the visitor-country header, image fetches from `images.verify.test`; the kit fakes production pages. `bin/scripted-aira.mjs` plays Aira's model unless `launch --model-key-env` gives the real one. The stack sends no forward secret, so the API's forward-secret check is not exercised. Cutting out and erasing answer "not available" unless the photo service runs and `launch` has its `PHOTO_URL` and `PHOTO_SECRET`.
 - Put the run id, the journey and the evidence path in your PR or review comment.
 
 ## Holds

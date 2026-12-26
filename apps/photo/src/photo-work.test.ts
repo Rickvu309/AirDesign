@@ -85,6 +85,22 @@ test("with a box the model sees that part with room around it, and nothing beyon
   expect([cut.at(448, 60)[3], cut.at(448, 80)[3], cut.at(448, 340)[3]]).toEqual([0, 255, 0])
 })
 
+const rim = (x: number, y: number) =>
+  Math.max(Math.abs(x - 0.5), Math.abs(y - 0.5)) < 0.45 && Math.max(Math.abs(x - 0.5), Math.abs(y - 0.5)) > 0.37
+test.each([
+  ["a neighbour that stands mostly outside", (x: number) => x < 0.1 || (x > 0.2 && x < 0.95), [0, 255, 255]],
+  ["a neighbour that reaches far inside", (x: number) => x < 0.25 || (x > 0.3 && x < 0.95), [0, 255, 255]],
+  ["nothing of the only thing, though most of it stands outside", rim, [0, 0, 255, 255]],
+])("with a box the cut-out leaves out %s", async (_, things, opacity) => {
+  const cut = await read(
+    await photoWork(
+      { op: "cut-out", subject: "auto", box: { x: 0.4, y: 0.25, w: 0.4, h: 0.5 }, image: await pngOf(() => front) },
+      { matte: matteOf((x, y) => (things(x, y) ? 1 : 0)), fill: noFill },
+    ),
+  )
+  expect([230, 400, 528, 240].slice(0, opacity.length).map((x) => cut.at(x, 200)[3])).toEqual(opacity)
+})
+
 test("what was already see-through stays see-through", async () => {
   const image = await sharp(await pngOf(() => front))
     .ensureAlpha(0.5)
