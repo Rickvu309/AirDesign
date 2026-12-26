@@ -1,41 +1,25 @@
 import {
-  boolean,
   colorMatching,
   colorVars,
   embeddedPngLimits,
   finite,
   type IntentColor,
-  type IntentGradient,
   type IntentPaint,
   limits,
-  list,
   literal,
   matching,
   object,
-  readAngle,
   type Reader,
-  refined,
   words,
 } from "../model/index.js"
+import { gradientReader } from "./intent-gradient.js"
 
 const tint = /^[+-](?:100|[1-9][0-9]?)$/
 const isTinted = (text: string) =>
   colorVars.some((name) => text === name || (text.startsWith(name) && tint.test(text.slice(name.length))))
 export const readColor = colorMatching({ test: isTinted }, 16, { code: "theme-color" }) as Reader<IntentColor>
 export const imageFits = ["fill", "fit", "tile"] as const
-export const gradientMost = 16
 const readOpacity = { opacity: finite(0, 1) }
-const readGradient: Reader<IntentGradient> = refined(
-  object(
-    { gradient: list(readColor, gradientMost, 2) },
-    { stops: list(finite(0, 1), gradientMost, 2), angle: readAngle, radial: boolean, ...readOpacity },
-  ),
-  ({ gradient, stops }) =>
-    stops === undefined ||
-    (stops.length === gradient.length && stops.every((at, index) => index === 0 || at >= stops[index - 1]!)),
-  "stops",
-  { code: "gradient-stops" },
-)
 const imageAddress = words(limits.address, 1)
 const dataImage = words(embeddedPngLimits.chars, 1)
 const readImage: Reader<string> = (raw) =>
@@ -53,5 +37,5 @@ export const paintReaders: readonly Reader<IntentPaint>[] = [
   readFaded,
   object({ color: readColor }, readOpacity),
   object({ image: readImage }, { fit: literal(imageFits), ...readOpacity }),
-  readGradient,
+  gradientReader(readColor),
 ]

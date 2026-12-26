@@ -14,6 +14,9 @@ export type IntentGradient = {
   readonly stops?: readonly number[]
   readonly angle?: number
   readonly radial?: boolean
+  readonly opacities?: readonly number[]
+  readonly center?: readonly [number, number]
+  readonly radius?: readonly [number, number]
   readonly opacity?: number
 }
 export type IntentPaint =

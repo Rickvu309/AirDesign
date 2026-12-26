@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest"
-import { readIntent } from "../intents/index.js"
+import { type Intent, readIntent } from "../intents/index.js"
 import { resolvePaints } from "../layout/index.js"
 import { type Doom, type Paint, bindable, propOf, readPaint, straightStops } from "../model/index.js"
-import { agentDeck, apply } from "../testing/agent-fixtures.js"
+import { agentDeck, apply, build } from "../testing/agent-fixtures.js"
 import { hex, ids } from "../testing/sample-deck.js"
 import { testTheme } from "../testing/theme.js"
 
@@ -46,11 +46,20 @@ describe("a gradient that fades to nothing", () => {
       expect(() => readPaint({ ...glow, ...odd }), JSON.stringify(odd)).toThrow()
   })
 
-  it("cannot be written by an operation yet", () => {
-    for (const field of ["opacities", "center", "radius"])
-      expect(
-        readIntent({ op: "update", target: ids.card, fill: { gradient: ["accent1", "text"], [field]: [1, 0] } }),
-      ).toMatchObject({ refused: "shape", field: `fill.${field}`, fault: "unknown" })
+  it("is written by an operation, and a centre alone makes the gradient radial", () => {
+    const fill = { gradient: [white, white], opacities: [0.9, 0], center: [0.3, 0.2], radius: [0.5, 0.25] }
+    const read = readIntent({ op: "update", target: ids.card, fill })
+    expect(fillsOf(build(agentDeck(), read as Intent))).toEqual([glow])
+  })
+
+  it("refuses an opacity missing for a colour and a radius of nothing", () => {
+    const refusal = (fields: object) =>
+      readIntent({ op: "update", target: ids.card, fill: { gradient: ["accent1", "text"], ...fields } })
+    expect(refusal({ opacities: [1, 0.5, 0] })).toMatchObject({
+      field: "fill.opacities",
+      expect: { code: "gradient-opacities" },
+    })
+    expect(refusal({ radius: [0, 1] })).toMatchObject({ refused: "shape" })
   })
 
   it("lets an opacity variable drive a stop's opacity", () => {

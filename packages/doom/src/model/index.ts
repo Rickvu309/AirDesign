@@ -94,20 +94,6 @@ export {
 } from "./doom.js"
 export { embeddedPng, embeddedPngLimits } from "./embedded-png.js"
 export { type Shot, castsOf, recast, shotBlock } from "./film-shot.js"
-export {
-  type Motion,
-  type Move,
-  type Pose,
-  type Timing,
-  amongLayers,
-  feels,
-  joins,
-  moveSides,
-  partings,
-  partOrders,
-  readMotion,
-  readTiming,
-} from "./motion.js"
 export { type Film, filmWriteKey, fitsFilm, materialsOf, mediaInFilm, tracksOf, withFilmEntry } from "./film.js"
 export { foldToJson, readFold, readLanded, readRuns, readStoredNode, revsToJson, runsToJson } from "./fold-json.js"
 export {
@@ -209,6 +195,20 @@ export {
   multiply,
   unfittedBox,
 } from "./matrix.js"
+export {
+  type Motion,
+  type Move,
+  type Pose,
+  type Timing,
+  amongLayers,
+  feels,
+  joins,
+  moveSides,
+  partOrders,
+  partings,
+  readMotion,
+  readTiming,
+} from "./motion.js"
 export { notesText } from "./notes-text.js"
 export { type OrderKey, orderKeyBetween } from "./order-key.js"
 export {
@@ -226,6 +226,7 @@ export {
   type StrokeStyle,
   colorVars,
   effectStyleNames,
+  gradientRange,
   paletteColorVars,
   px,
   readColor as readColorFromPaint,
@@ -271,6 +272,7 @@ export {
   literal,
   matching,
   object,
+  pair,
   quad,
   record,
   refined,

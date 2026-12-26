@@ -1,7 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { expect, it } from "vitest"
-import { seedOf } from "@/design/control-seed"
 import type { PanelGradient } from "@/design/panel"
 import { changeWrites, nodeModel } from "./design-panel/index"
 import { hexes } from "./testing/design-adapter-art"
@@ -62,23 +61,29 @@ it("stores no opacity and no place for a solid stop in a centered gradient", () 
   ])
 })
 
-it("starts a new gradient with solid colors and a centered shape", () => {
-  if (paint.desc.kind !== "union") throw new Error("The fill is not a union")
-  const desc = paint.desc.cases.gradient!
-  if (desc.kind !== "record") throw new Error("The gradient is not a record")
-  const stops = seedOf(desc.fields.stops!, hexes.white)
-  const shade = desc.fields.shade!
-  const path = seedOf(shade.kind === "union" ? shade.cases.path! : shade, hexes.white)
-  expect(fillsAfter({ stops, shade: { path }, rotateWithShape: true } as PanelGradient)).toEqual([
-    {
-      kind: "gradient",
-      shape: "radial",
-      angle: 0,
-      stops: [
-        { at: 0, color: hexes.white },
-        { at: 1, color: { var: "background" } },
-      ],
-    },
+it("keeps each selected layer's own place when a person changes only a color", () => {
+  const far = { ...glow, center: { x: 1 / 3, y: 0.8 }, radius: { x: 0.1, y: 0.1 } }
+  const rect = { kind: "rect" } as const
+  const pair = grow([
+    { type: "shape", name: "one", props: { box: spot(0, 0, 200, 100), geometry: rect, fills: [glow] } },
+    { type: "shape", name: "two", props: { box: spot(300, 0, 200, 100), geometry: rect, fills: [far] } },
+  ])
+  const ids = [pair.layer("one"), pair.layer("two")]
+  const context = { view: pair.view, ids, geometry: pair.geometry, size: doom.deckOf(pair.view).size, slides: [] }
+  const placesAfter = (edited: PanelGradient) => {
+    const { nodes } = landed(pair.view, changeWrites(context, paint, { gradient: edited }))
+    return ids.map((id) => doom.propOf(nodes.get(id), "fills")![0])
+  }
+  const stops = gradient.stops.map((stop) => ({ ...stop, color: hexes.green }))
+  expect(placesAfter({ ...gradient, stops })).toMatchObject([
+    { center: glow.center, radius: glow.radius },
+    { center: far.center, radius: far.radius },
+  ])
+  if (!("path" in gradient.shade)) throw new Error("The gradient is not radial")
+  const moved = { path: { ...gradient.shade.path, centerX: 90_000 } }
+  expect(placesAfter({ ...gradient, shade: moved })).toMatchObject([
+    { center: { x: 0.9, y: 0.2 }, radius: glow.radius },
+    { center: { x: 0.9, y: 0.8 }, radius: far.radius },
   ])
 })
 

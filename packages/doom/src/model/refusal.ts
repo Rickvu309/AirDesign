@@ -70,6 +70,7 @@ type ExpectCode =
   | "horizontal-align"
   | "picture-fill"
   | "gradient-stops"
+  | "gradient-opacities"
   | "adjust-handles"
   | "named-icon"
   | "batch"
