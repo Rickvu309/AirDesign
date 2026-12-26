@@ -1,5 +1,6 @@
 import {
   type FadeStep,
+  identityMatrix,
   multiplyMatrix,
   outlineOf,
   pathFadeSteps,
@@ -7,7 +8,7 @@ import {
   roundedRectPath,
 } from "@airdesign/doom"
 import { type Brush, lay, type Layer, type Region, setMatrix, sheets, swap, type Tools } from "./brush.js"
-import { average, halve, hasBody, radiusOf, shadower, shadowReach, shadowsIn } from "./effects.js"
+import { average, hasBody, radiusOf, shadower, shadowReach, shadowsIn } from "./effects.js"
 import { filler, type Pictures } from "./fills.js"
 import {
   around,
@@ -23,6 +24,7 @@ import {
   zoomOf,
 } from "./geometry.js"
 import { grounder } from "./grounds.js"
+import { meaner, type Moment, stepsFor } from "./mean.js"
 import { type Icons, paintIcon } from "./icons.js"
 import { isLeft, moverOf, type Now, sayingAt, type Steered } from "./motion.js"
 import { sighterOf } from "./sight.js"
@@ -34,7 +36,6 @@ import { typePieces } from "./type/pieces.js"
 import { pieceMatrix, writer } from "./writing.js"
 
 type Assets = { readonly typeface: Typeface; readonly pictures: Pictures; readonly icons: Icons }
-type Moment = { readonly open: number; readonly close: number; readonly most: number }
 
 type At = {
   readonly layer: Layer
@@ -44,7 +45,6 @@ type At = {
   readonly still: boolean
 }
 
-const apart = 1.5
 const unseen = 0.002
 
 const within = (value: number) => Math.min(1, Math.max(0, value))
@@ -57,6 +57,7 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
   let words = mover
   const { path } = tools
   const pool = sheets(tools)
+  const mean = meaner(pool)
   const fills = filler(tools, assets.pictures)
   const shades = shadower(tools, pool)
   const paintGround = grounder(shot, tools, pool, fills)
@@ -110,26 +111,6 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
       const end = to![at]
       return end === undefined ? most : Math.max(most, Math.hypot(end.x - x, end.y - y))
     }, 0)
-  }
-
-  const stepsFor = (travel: number, most: number) =>
-    travel >= 0.4
-      ? 2 ** Math.min(Math.floor(Math.log2(Math.max(1, most))), Math.max(2, Math.ceil(Math.log2(travel / apart))))
-      : 1
-
-  function mean(region: Region, steps: number, { open, close }: Moment, draw: (into: Layer, beat: number) => void) {
-    const over = (from: number, count: number): Layer => {
-      if (count === 1) {
-        const one = pool.take(region)
-        draw(one, open + ((close - open) * (from + 0.5)) / steps)
-        return one
-      }
-      const [early, late] = [over(from, count / 2), over(from + count / 2, count / 2)]
-      halve(early, late)
-      pool.give(late)
-      return early
-    }
-    return over(0, steps)
   }
 
   function paintBackdrop(at: At, node: Resolved, matrix: Matrix, shape: string) {
@@ -424,46 +405,49 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
     }
   }
 
-  const wayFor =
-    (width: number, height: number, id: string | null): Way =>
-    (beat) =>
-      sightMatrix(sightOf(id, beat), width, height)
+  type Room = { readonly width: number; readonly height: number }
+  type Framed = { readonly outer?: Matrix; readonly region?: Region; readonly bare?: boolean }
 
-  function draw(brush: Brush, { width, height }: { readonly width: number; readonly height: number }, when: Moment) {
+  const wayFor =
+    ({ width, height }: Room, id: string | null, outer: Matrix = identityMatrix): Way =>
+    (beat) =>
+      multiplyMatrix(outer, sightMatrix(sightOf(id, beat), width, height))
+
+  function draw(
+    brush: Brush,
+    size: Room,
+    when: Moment,
+    { outer = identityMatrix, region: seen, bare = false }: Framed = {},
+  ) {
     moment = when
-    words = sayingAt(mover, (when.open + when.close) / 2)
-    const region = { x: 0, y: 0, w: width, h: height }
+    const { open, close, most } = when
+    const middle = (open + close) / 2
+    words = sayingAt(mover, middle)
+    const region = seen ?? { x: 0, y: 0, w: size.width, h: size.height }
     const depthOf = ({ id }: Resolved) => shot.depth?.[id] ?? 0
-    const ways = new Map<number, Way>([[0, wayFor(width, height, null)]])
-    for (const node of shot.layers)
-      if (!ways.has(depthOf(node))) ways.set(depthOf(node), wayFor(width, height, node.id))
-    const depths = [...ways.keys()]
+    const ways = new Map<number, Way>([[0, wayFor(size, null, outer)]])
+    for (const node of shot.layers) if (!ways.has(depthOf(node))) ways.set(depthOf(node), wayFor(size, node.id, outer))
+    const wayOf = (depth: number) => ways.get(depth)!
     const scene = (layer: Layer, beat: number, still: boolean) => {
-      paintGround(layer, ways.get(0)!(beat), beat, { width, height })
+      if (!bare) paintGround(layer, wayOf(0)(beat), beat, { ...size, outer })
       const runs: { depth: number; nodes: Resolved[] }[] = []
       for (const node of shot.layers) {
         const depth = depthOf(node)
         if (runs.at(-1)?.depth === depth) runs.at(-1)!.nodes.push(node)
         else runs.push({ depth, nodes: [node] })
       }
-      for (const { depth, nodes } of runs) paintAll({ layer, matrix: ways.get(depth)!(beat), beat, still }, nodes)
+      for (const { depth, nodes } of runs) paintAll({ layer, matrix: wayOf(depth)(beat), beat, still }, nodes)
     }
-    const { open, close, most } = when
-    const middle = (open + close) / 2
-    const [from, to] = [ways.get(0)!(open), ways.get(0)!(close)]
+    const [from, to] = [wayOf(0)(open), wayOf(0)(close)]
     const pans = from.some((each, at) => Math.abs(each - to[at]!) > 1e-4)
-    const travel = pans
-      ? Math.max(
-          ...depths.map((depth) =>
-            furthest(
-              shot.layers.filter((node) => depthOf(node) === depth),
-              ways.get(depth)!,
-              when,
-            ),
-          ),
-        )
-      : 0
-    const steps = stepsFor(travel, most)
+    const travels = [...ways].map(([depth, way]) =>
+      furthest(
+        shot.layers.filter((node) => depthOf(node) === depth),
+        way,
+        when,
+      ),
+    )
+    const steps = pans ? stepsFor(Math.max(...travels), most) : 1
     const onto: Layer = { brush, sheet: brush.canvas, region }
     if (steps === 1) {
       scene(onto, middle, false)
@@ -477,14 +461,14 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
     return steps
   }
 
-  function cornersOf(ids: readonly string[], { width, height }: { width: number; height: number }, beat: number) {
+  function cornersOf(ids: readonly string[], room: Room, beat: number) {
     const found = new Map<string, readonly { readonly x: number; readonly y: number }[]>()
     const visit = (node: Resolved, parent: Matrix) => {
       const { node: now, matrix, inside } = posed(node, mover.now(node.id, beat), parent)
       if (ids.includes(node.id)) found.set(node.id, cornersIn(matrix, { x: 0, y: 0, w: now.box.w, h: now.box.h }))
       for (const child of node.children) visit(child, inside)
     }
-    for (const node of shot.layers) visit(node, wayFor(width, height, node.id)(beat))
+    for (const node of shot.layers) visit(node, wayFor(room, node.id)(beat))
     return ids.map((id) => found.get(id) ?? null)
   }
 

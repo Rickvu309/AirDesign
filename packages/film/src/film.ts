@@ -166,13 +166,36 @@ export const beatsIn = ({ bpm, fps }: Tempo, frames: number): number => (frames 
 
 const played = ({ shots }: Film<FilmShot>) => shots.filter(({ skipped }) => skipped !== true)
 
+const alone = ({ same: _, sounds: __, join: ___, ...shot }: FlatShot): FlatShot => shot
+
+const spare = ({ beats, same }: FlatShot): number => {
+  if (same === undefined) return beats / 2
+  const ends = same.pairs.map((pair) => (pair.at ?? 0) + (pair.beats ?? same.beats))
+  return beats - Math.max(same.beats, ...ends)
+}
+
+function joinBetween(before: FilmShot | undefined, after: FilmShot | undefined): FlatShot["join"] {
+  if (before === undefined || after === undefined || !isFlat(before) || !isFlat(after)) return undefined
+  if (after.join === undefined || after.same !== undefined) return undefined
+  const beats = 2 * Math.min(after.join.beats / 2, spare(before), spare(after))
+  return beats > 0 ? { ...after.join, beats } : undefined
+}
+
 export function asPlayed(film: Film<FilmShot>, shot: FilmShot): FilmShot {
-  if (!isFlat(shot) || shot.same === undefined) return shot
+  if (!isFlat(shot)) return shot
   const all = played(film)
-  const before = all[all.findIndex(({ id }) => id === shot.id) - 1]
-  if (before === undefined || !isFlat(before)) return shot
-  const { same: _, sounds: __, ...left } = before
-  return { ...shot, before: left }
+  const at = all.findIndex(({ id }) => id === shot.id)
+  const [before, next] = at < 0 ? [] : [all[at - 1], all[at + 1]]
+  const { join: asked, ...own } = shot
+  const [join, joinNext] = [joinBetween(before, shot), joinBetween(shot, next)]
+  const comes = before !== undefined && isFlat(before) && (join !== undefined || shot.same !== undefined)
+  if (!comes && joinNext === undefined) return asked === undefined ? shot : own
+  return {
+    ...own,
+    ...(comes ? { before: alone(before) } : {}),
+    ...(join === undefined ? {} : { join }),
+    ...(joinNext === undefined ? {} : { next: { ...alone(next as FlatShot), join: joinNext } }),
+  }
 }
 
 export function cutsOf(film: Film<FilmShot>): Cut[] {

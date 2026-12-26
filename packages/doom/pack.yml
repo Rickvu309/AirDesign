@@ -197,6 +197,7 @@ door:
         runsToJson,
         sameColor,
         sameValue,
+        scalePath,
         siblingOrder,
         slideKeyText,
         slideOf,

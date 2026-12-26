@@ -115,3 +115,42 @@ it("carries a layer above the frame that would cut it off, and sets it down insi
     [0, 1],
   ])
 })
+
+it("sends each pair at its own time, and keeps it where it stood until then", () => {
+  const [says] = first.layers.filter(({ id }) => id !== "send")
+  const lone = { ...second.layers[0]!, id: "later", children: [] }
+  const pairs = [
+    { from: "send", to: "card", beats: 0.5 },
+    { from: says!.id, to: "later", at: 0.8, beats: 0.6, ease: "even" as const },
+  ]
+  const carried = carriedOver(first, { ...second, layers: [...second.layers, lone] }, { ...second.same!, pairs })
+  const stood = standsAt({ shot: first }, says!.id, first.beats)
+  expect([0, 0.4, 0.8].map((beat) => standsAt(carried, "later", beat))).toEqual([stood, stood, stood])
+  expect(standsAt(carried, "card", 0.5)).toEqual([580, 230, 760, 560])
+  expect(standsAt(carried, "later", 1.4)).toEqual([580, 230, 760, 560])
+})
+
+it("keeps the shot before whole under a layer that grows over the full screen", () => {
+  const [card] = second.layers
+  const box = { ...card!.box, x: 0, y: 0, w: 1920, h: 1080 }
+  const screen = { ...card!, box, radius: [0, 0, 0, 0] as const, children: [] }
+  const { shot, steered } = carriedOver(first, { ...second, layers: [screen] }, second.same!)
+  const mover = moverOf(shot, steered)
+  expect(shot.leaving).toMatchObject({ from: 1.2, to: 1.2 })
+  expect([0, 0.6, 1.19, 1.2].map((beat) => mover.now("before:rest", beat).opacity)).toEqual([1, 1, 1, 0])
+})
+
+it("stretches a drawn outline with the size of its layer", () => {
+  const source = { ...second.layers[0]!, geometry: { kind: "path" as const, d: "M0 0L760 560Z" } }
+  const { now } = moverOf({ ...second, motion: { card: [{ keys: [{ at: 0, w: 380, h: 280 }] }] } })
+  expect(posed(source, now("card", 1), identityMatrix).node.geometry).toMatchObject({ d: "M0 0L380 280Z" })
+})
+
+it("gives a join to both of its shots, never longer than they have room for", () => {
+  const joined = { ...second, join: { how: "fade" as const, beats: 9, ease: "soft" as const } }
+  const { same: _, ...after } = joined
+  const film: Film<FilmShot> = { ...flatFilm(typeface), shots: [first, after] }
+  const [one, other] = film.shots.map((shot) => asPlayed(film, shot) as FlatShot)
+  expect([one!.join, one!.next?.id, one!.next?.join?.beats]).toEqual([undefined, second.id, 3])
+  expect([other!.before?.id, other!.join?.beats, other!.next]).toEqual([first.id, 3, undefined])
+})

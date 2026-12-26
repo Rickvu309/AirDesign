@@ -1,7 +1,8 @@
 import { applyMatrix, identityMatrix, invertMatrix, multiplyMatrix, type Resolved } from "@airdesign/doom"
 import { hasBody } from "./effects.js"
 import { feelAt } from "./feel.js"
-import { type Matrix, sightMatrix, zoomOf } from "./geometry.js"
+import { coversAll, seenArea } from "./covers.js"
+import { grown, type Matrix, shared, sightMatrix, zoomOf } from "./geometry.js"
 import { leftId, mixed, moverOf, type Mover, type Now } from "./motion.js"
 import { sighterOf } from "./sight.js"
 import { between, foundAt, type Found, nearTurn, ownStand, pathTo, spun, type Stand, standOf } from "./stood.js"
@@ -19,6 +20,7 @@ const comes = 0.35
 const settles = 0.8
 const said = { leaves: 0.2, comes: 0.15 }
 const least = 1e-4
+const near = 24
 
 const renamed = (node: Resolved): Resolved => ({ ...node, id: leftId(node.id), children: node.children.map(renamed) })
 
@@ -69,6 +71,10 @@ function standing({ box }: Resolved, now: Now, stand: Stand, reshapes: boolean):
   }
 }
 
+type Span = { readonly at: number; readonly end: number; readonly share: (part: number) => number }
+
+const spanOf = (at: number, beats: number): Span => ({ at, end: at + beats, share: (part) => at + beats * part })
+
 export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, ease }: Carry): Carried {
   const [leaving, arriving] = [moverOf(before), moverOf(after)]
   const [looked, looks] = [sighterOf(before, leaving), sighterOf(after, arriving)]
@@ -88,13 +94,17 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
 
   const places = new Map(eachIn(after.layers).map(({ id }, at) => [id, at]))
   const joins = pairs
-    .filter(([from, to], at) => pairs.findIndex((each) => each[0] === from || each[1] === to) === at)
-    .toSorted(([, one], [, other]) => (places.get(one) ?? 0) - (places.get(other) ?? 0))
-    .flatMap(([from, to]) => {
+    .filter(({ from, to }, at) => pairs.findIndex((each) => each.from === from || each.to === to) === at)
+    .toSorted((one, other) => (places.get(one.to) ?? 0) - (places.get(other.to) ?? 0))
+    .flatMap(({ from, to, ...own }) => {
+      const span = spanOf(own.at ?? 0, own.beats ?? beats)
       const [old, next] = [pathTo(before.layers, from), pathTo(after.layers, to)]
       if (old === null || next === null || old.at(-1)!.mask || next.at(-1)!.mask) return []
-      return [{ was: foundAt(old, leaving, before.beats), old, path: next }]
+      return [{ was: foundAt(old, leaving, before.beats), old, path: next, span, ease: own.ease ?? ease }]
     })
+  const covers = joins.find(({ path, span }) => coversAll(after, arriving, looks, path, span.end))?.span
+  const showing = (span: Span): readonly [number, number] =>
+    span === covers ? [span.share(0.6), span.end] : [span.share(comes), span.share(settles)]
   const gone = new Set(joins.map(({ was }) => was.source.id))
   const met = new Map(joins.map(({ was, path }) => [path.at(-1)!.id, was.source.id]))
 
@@ -120,11 +130,12 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
     return foundAt(chain, named, beat).inside
   }
 
-  function held(path: readonly Resolved[], old: readonly Resolved[]): boolean {
+  function held(path: readonly Resolved[], old: readonly Resolved[], { at: from, end }: Span): boolean {
     const nearest = path.slice(0, -1).findLastIndex(({ id }) => met.has(id))
     const outer = met.get(path[nearest]?.id ?? "")
+    if (from > 0 && path.slice(0, -1).some(({ id }) => met.has(id) || arriving.moves(id))) return true
     if (outer !== undefined && !old.some(({ id }) => id === outer)) return true
-    const seen = (id: string) => Math.min(moving.now(id, 0).opacity, moving.now(id, beats).opacity)
+    const seen = (id: string) => Math.min(moving.now(id, from).opacity, moving.now(id, end).opacity)
     return path.slice(nearest + 1).some((node, at, chain) => {
       const siblings = at === 0 ? (path[nearest]?.children ?? after.layers) : chain[at - 1]!.children
       const masked = siblings.slice(0, siblings.indexOf(node) + 1).some(({ mask }) => mask)
@@ -132,31 +143,31 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
     })
   }
 
-  function show(node: Resolved) {
+  function show(node: Resolved, from: number, to: number) {
     if (met.has(node.id)) return
-    const [from, to] = [beats * comes, beats * settles]
     if (!eachIn(node.children).some(({ id }) => met.has(id))) {
       add(node.id, ramp("opacity", from, to, [0, 1]))
       return
     }
     add(node.id, ramp("body", from, to, [0, 1]))
     if (node.text !== null) add(node.id, { ...ramp("opacity", from, to, [0, 1]), by: "line" })
-    node.children.forEach(show)
+    for (const child of node.children) show(child, from, to)
   }
 
   type Way = {
     readonly was: Found
     readonly source: Resolved
     readonly start: Stand
+    readonly span: Span
+    readonly eased: (beat: number) => number
     readonly own: (beat: number) => { readonly now: Now; readonly stand: Stand }
   }
   type Steering = { readonly to: (beat: number) => Now; readonly copies: readonly Resolved[] }
-  const eased = (beat: number) => feelAt(ease, beat / beats)
   const opacityAt = ({ was, source }: Way, now: Now, share: number) =>
     now.opacity * share + (1 - share) * Math.min(1, was.opacity / Math.max(least, source.opacity))
 
   function words(way: Way): Steering {
-    const { was, source, start, own } = way
+    const { was, source, start, span, eased, own } = way
     const [size, ownSize] = [sizeOf(was.source), sizeOf(source)]
     const [one, other] = [anchorIn(was.source, source), anchorIn(source, source)]
     const zoom = (size * start.zoom) / ownSize
@@ -168,11 +179,13 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
       const next = inkOf({ source, now: own(beat).now })
       return ink === undefined || next === undefined ? {} : { ink: mixed({ from: ink, to: next, time: eased(beat) }) }
     }
-    const same = sameLook(was, { source, now: own(0).now }) && arriving.type(source.id).length === 0
+    const same = sameLook(was, { source, now: own(span.at).now }) && arriving.type(source.id).length === 0
     const to = (beat: number): Now => {
       const { now } = own(beat)
-      const share = along(beat, 0, beats * leaves)
-      const opacity = same ? opacityAt(way, now, share) : now.opacity * along(beat, beats * said.comes, beats * leaves)
+      const share = along(beat, span.at, span.share(leaves))
+      const opacity = same
+        ? opacityAt(way, now, share)
+        : now.opacity * along(beat, span.share(said.comes), span.share(leaves))
       return {
         ...standing(source, now, standAt(beat), false),
         ...inkAt(beat),
@@ -192,15 +205,15 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
         x: stand.x + far.x - home.x,
         y: stand.y + far.y - home.y,
       }
-      const opacity = was.opacity * (1 - along(beat, 0, beats * said.leaves))
+      const opacity = was.opacity * (1 - along(beat, span.at, span.share(said.leaves)))
       return { ...standing(was.source, was.now, placed, false), ...inkAt(beat), opacity }
     })
     return { to, copies: [copy] }
   }
 
   function shape(way: Way): Steering {
-    const { was, source, start, own } = way
-    const usual = own(beats).stand.zoom
+    const { was, source, start, span, eased, own } = way
+    const usual = own(span.end).stand.zoom
     const first = { ...start, zoom: usual > least ? usual : 1 }
     const standAt = (beat: number) => between(first, own(beat).stand, eased(beat))
     const fill = onlyColor(was.node.fills)
@@ -214,7 +227,7 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
     const to = (beat: number): Now => {
       const { now } = own(beat)
       const stand = standAt(beat)
-      const share = along(beat, 0, beats * leaves)
+      const share = along(beat, span.at, span.share(leaves))
       return {
         ...standing(source, now, stand, true),
         ...(uniform || now.radius !== undefined ? { radius: stand.radius / Math.max(least, stand.zoom) } : {}),
@@ -224,15 +237,16 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
         body: now.body * share,
       }
     }
-    source.children.forEach(show)
-    if (source.text !== null) add(source.id, { ...ramp("opacity", beats * comes, beats * settles, [0, 1]), by: "line" })
+    const [shows, shown] = showing(span)
+    for (const child of source.children) show(child, shows, shown)
+    if (source.text !== null) add(source.id, { ...ramp("opacity", shows, shown, [0, 1]), by: "line" })
 
     const oldAt = (beat: number, reshapes: boolean): Now => {
       const stand = { ...standAt(beat), zoom: start.zoom, uneven: start.uneven }
       return {
         ...standing(was.source, was.now, stand, reshapes),
         ...(reshapes ? { radius: stand.radius / start.zoom } : {}),
-        opacity: was.opacity * (1 - along(beat, 0, beats * leaves)),
+        opacity: was.opacity * (1 - along(beat, span.at, span.share(leaves))),
         body: 0,
       }
     }
@@ -251,27 +265,34 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
   }
 
   const loose: { readonly id: string; readonly top: string; readonly copies: readonly Resolved[] }[] = []
-  for (const { was, old, path } of joins) {
+  for (const { was, old, path, span, ease: feel } of joins) {
     const source = path.at(-1)!
     const { id } = source
     const top = path[0]!.id
-    const free = held(path, old)
+    const free = held(path, old, span)
     const around = (beat: number) => (free ? holderAt(path, beat) : identityMatrix)
     const sight = across(was.top, top)
     const own = (beat: number) => {
       const now = arriving.now(id, beat)
       return { now, stand: ownStand(source, now, around(beat)) }
     }
-    const stood = standOf(was, free ? sight : multiplyMatrix(invertMatrix(holderAt(path, 0)), sight))
-    const start = { ...stood, turn: nearTurn(stood.turn, own(0).stand.turn) }
+    const stood = standOf(was, free ? sight : multiplyMatrix(invertMatrix(holderAt(path, span.at)), sight))
+    const start = { ...stood, turn: nearTurn(stood.turn, own(span.at).stand.turn) }
     const plain = [was.source, source].every(
       (node) => node.text !== null && !hasBody(node) && node.strokes.length === 0,
     )
-    const { to, copies } = (plain ? words : shape)({ was, source, start, own })
+    const { to, copies } = (plain ? words : shape)({
+      was,
+      source,
+      start,
+      span,
+      own,
+      eased: (beat) => feelAt(feel, Math.max(0, beat - span.at) / (span.end - span.at)),
+    })
     const kept = (beat: number) => arriving.now(id, beat)
     if (free) {
       freed.add(id)
-      const lands = (beat: number) => along(beat, beats * settles, beats)
+      const lands = (beat: number) => along(beat, span.share(settles), span.end)
       const landing = (beat: number) => {
         const now = to(beat)
         const holder = holderAt(path, beat)
@@ -279,20 +300,22 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
         return standing(source, now, ownStand(source, now, invertMatrix(holder)), now.w !== undefined)
       }
       steered.set(freeId(id), (beat) => {
-        const now = beat < beats ? to(beat) : kept(beat)
-        return { ...now, opacity: now.opacity * (1 - lands(beat)) }
+        const now = beat < span.end ? to(beat) : kept(beat)
+        return { ...now, opacity: now.opacity * Math.min(1, 2 - 2 * lands(beat)) }
       })
       steered.set(id, (beat) => {
-        if (beat >= beats) return kept(beat)
-        return lands(beat) > 0 ? landing(beat) : { ...kept(beat), opacity: 0 }
+        if (beat >= span.end) return kept(beat)
+        const now = lands(beat) > 0 ? landing(beat) : kept(beat)
+        return { ...now, opacity: now.opacity * Math.min(1, 2 * lands(beat)) }
       })
       loose.push({ id, top, copies })
     } else {
-      steered.set(id, (beat) => (beat < beats ? to(beat) : kept(beat)))
+      steered.set(id, (beat) => (beat < span.end ? to(beat) : kept(beat)))
       beside.set(id, copies)
     }
   }
-  for (const layer of after.layers) if (after.motion[layer.id] === undefined) show(layer)
+  for (const layer of after.layers)
+    if (after.motion[layer.id] === undefined) show(layer, ...showing(covers ?? spanOf(0, beats)))
 
   const depth: Record<string, number> = { ...after.depth }
   const asDeepAs = (id: string, copy: Resolved) => {
@@ -314,12 +337,12 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
     if (body !== undefined) bodies.set(id, body)
     return { ...node, id, children: node.children.map(freedFrom) }
   }
-  const above = loose.flatMap(({ id, top, copies }) => {
+  const lifted = loose.flatMap(({ id, top, copies }) => {
     const root = { ...freedFrom(pathTo(layers, id)!.at(-1)!), mask: false }
     return [root, ...copies].map((copy) => asDeepAs(top, copy))
   })
 
-  function rests(nodes: readonly Resolved[], name: string): Resolved[] {
+  function rests(nodes: readonly Resolved[], name: string, goes: Track): Resolved[] {
     const runs: { deep: number; layers: Resolved[] }[] = []
     for (const layer of nodes) {
       const deep = before.depth?.[layer.id] ?? 0
@@ -332,24 +355,43 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
       const view = across(run.layers[0]!.id, null)
       const { x, y } = applyMatrix(view, { x: w / 2, y: h / 2 })
       const rotate = (Math.atan2(view[1], view[0]) * 180) / Math.PI
-      motion[id] = [
-        { keys: [{ at: 0, x: x - w / 2, y: y - h / 2, rotate, scale: zoomOf(view) }] },
-        ramp("opacity", 0, beats * leaves, [1, 0]),
-      ]
+      motion[id] = [{ keys: [{ at: 0, x: x - w / 2, y: y - h / 2, rotate, scale: zoomOf(view) }] }, goes]
       return framed(id, before.size, without(run.layers, gone).map(renamed))
     })
   }
   const tops = new Set(joins.map(({ was }) => was.top))
   const over = before.layers.findLastIndex(({ id }) => tops.has(id)) + 1
 
+  const fades = ramp("opacity", 0, beats * leaves, [1, 0])
+  const stays: Track =
+    covers === undefined
+      ? fades
+      : {
+          keys: [
+            { at: 0, opacity: 1 },
+            { at: covers.end, opacity: 0, ease: "cut" },
+          ],
+        }
+  const areaOf = (path: readonly Resolved[]) => seenArea(before, leaving, looked, path, before.beats)
+  const carriedAreas = joins.map(({ old }) => grown(areaOf(old), near))
+  const above =
+    covers === undefined
+      ? () => true
+      : (layer: Resolved) => carriedAreas.some((area) => shared(area, areaOf([layer])).w > 0)
+  const [under, upon] = [before.layers.slice(0, over), before.layers.slice(over)]
+
   const shot = {
     ...after,
-    leaving: { ground: before.ground, beats: beats * leaves, view: looked(null, before.beats) },
+    leaving: {
+      ground: before.ground,
+      ...(covers === undefined ? { from: 0, to: beats * leaves } : { from: covers.end, to: covers.end }),
+      view: looked(null, before.beats),
+    },
     layers: [
-      ...rests(before.layers.slice(0, over), "rest"),
+      ...rests([...under, ...upon.filter((layer) => !above(layer))], "rest", stays),
       ...layers,
-      ...above,
-      ...rests(before.layers.slice(over), "over"),
+      ...lifted,
+      ...rests(upon.filter(above), "over", fades),
     ],
     depth,
     motion,

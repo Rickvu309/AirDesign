@@ -83,7 +83,7 @@ export function buttonAndCard(typeface: Typeface): readonly [FlatShot, FlatShot]
       layers: [card],
       camera: [{ at: 0, ...whole }],
       motion: {},
-      same: { pairs: [["send", "card"]], beats: 1.2, ease: "heavy" },
+      same: { pairs: [{ from: "send", to: "card" }], beats: 1.2, ease: "heavy" },
     },
   ]
 }
@@ -93,6 +93,13 @@ export const flatFilm = (typeface: Typeface): Film<FilmShot> => ({
   shots: buttonAndCard(typeface),
   material: [],
 })
+
+export function joinedFilm(typeface: Typeface, join: FlatShot["join"]): Film<FilmShot> {
+  const [first, { same: _, ...second }] = buttonAndCard(typeface)
+  const ground = solid(hexOf([35, 57, 91]))
+  const shots = [first, { ...second, ground, ...(join === undefined ? {} : { join }) }] as const
+  return { ...sampleFilm({ bpm: 120 }), shots, material: [] }
+}
 
 export const liftedPicture = (): Film<FilmShot> => ({
   ...sampleFilm({ bpm: 120 }),
@@ -164,11 +171,11 @@ export const manyCarried = (typeface: Typeface): Film<FilmShot> => {
     },
     same: {
       pairs: [
-        ["says", "named"],
-        ["send", "card"],
-        ["day", "next"],
-        ["same", "stays"],
-        ["faint", "near"],
+        { from: "says", to: "named" },
+        { from: "send", to: "card" },
+        { from: "day", to: "next" },
+        { from: "same", to: "stays" },
+        { from: "faint", to: "near" },
       ],
       beats: 1.2,
       ease: "heavy",

@@ -1,5 +1,7 @@
 import type { FlatShot } from "../flat/shot.js"
-import type { Tools } from "../flat/brush.js"
+import type { Brush, Tools } from "../flat/brush.js"
+import { joinerOf } from "../flat/join/joiner.js"
+import type { Moment } from "../flat/mean.js"
 import type { Picture } from "../flat/fills.js"
 import { carriedOver } from "../flat/carried.js"
 import { around } from "../flat/geometry.js"
@@ -23,7 +25,14 @@ const tools: Tools = {
 
 type Use = "film" | "seen"
 type Drawn<Taken> = { readonly taken: Taken; readonly steps: number; readonly missing: readonly string[] }
-type Held = { readonly painter: ReturnType<typeof painterOf>; readonly missing: readonly string[] }
+type Joins = { readonly half: number; readonly draw: ReturnType<typeof joinerOf> } | null
+type Held = {
+  readonly painter: ReturnType<typeof painterOf>
+  readonly missing: readonly string[]
+  readonly beats: number
+  readonly into: Joins
+  readonly out: Joins
+}
 
 function heldFor<Value>(most: number) {
   const all = new Map<string, Promise<Value>>()
@@ -67,14 +76,15 @@ export function flatsOf(media: Media) {
     return { shapes: JSON.parse(await file.text()) }
   }
 
-  async function made({ before, ...own }: FlatShot): Promise<Held> {
+  async function made({ before, next, ...own }: FlatShot): Promise<Held> {
     const { shot, ...kept } =
       before === undefined || own.same === undefined ? { shot: own } : carriedOver(before, own, own.same)
-    const drawn = { ...shot, layers: [...shot.layers, ...("bodies" in kept ? kept.bodies.values() : [])] }
+    const bodies = "bodies" in kept ? [{ ...shot, layers: [...kept.bodies.values()] }] : []
+    const all = [shot, ...bodies, ...[before, next].filter((each) => each !== undefined)]
     const missing: string[] = []
     const gather = async <Value>(ids: Iterable<string>, get: (id: string) => Promise<Value>) => {
       const found = new Map<string, Value>()
-      const each = [...ids].map(async (id) => {
+      const each = [...new Set(ids)].map(async (id) => {
         try {
           found.set(id, await get(id))
         } catch (error) {
@@ -84,23 +94,50 @@ export function flatsOf(media: Media) {
       await Promise.all(each)
       return found
     }
+    const families = new Set(all.flatMap(({ layers }) => [...facesIn(layers).keys()]))
     const [pictures, icons] = await Promise.all([
-      gather(imagesIn(drawn), async (id) => picture.get(id, async () => pictureOf(id))),
-      gather(iconsIn(drawn), async (id) => icon.get(id, async () => iconOf(`${iconMark}${id}`))),
-      ...[...facesIn(shot.layers).keys()].map(async (family) => {
+      gather(
+        all.flatMap((each) => [...imagesIn(each)]),
+        async (id) => picture.get(id, async () => pictureOf(id)),
+      ),
+      gather(
+        all.flatMap((each) => [...iconsIn(each)]),
+        async (id) => icon.get(id, async () => iconOf(`${iconMark}${id}`)),
+      ),
+      ...[...families].map(async (family) => {
         if (files.has(family)) return
         files.set(family, new Uint8Array(await (await media(`${faceMark}${family}`)).arrayBuffer()))
       }),
     ])
     const letters = await typeface
-    missing.push(...unwritable(shot, letters))
+    missing.push(...all.flatMap((each) => unwritable(each, letters)))
     const assets = {
       typeface: letters,
       pictures: (id: string) => pictures.get(id),
       icons: (name: string, tint: string | undefined) =>
         icons.get(iconId(name, tint)) ?? [...icons].find(([id]) => id.startsWith(iconId(name)))?.[1],
     }
-    return { painter: painterOf(shot, tools, assets, kept), missing }
+    const paint = (each: FlatShot) => painterOf(each, tools, assets)
+    const joined = (from: FlatShot | undefined, to: FlatShot | undefined) =>
+      from === undefined || to?.join === undefined
+        ? null
+        : { half: to.join.beats / 2, draw: joinerOf({ before: from, after: { ...to, join: to.join } }, paint, tools) }
+    return {
+      painter: painterOf(shot, tools, assets, kept),
+      missing,
+      beats: own.beats,
+      into: joined(before, own),
+      out: joined(own, next),
+    }
+  }
+
+  function drawAt({ painter: own, into, out, beats }: Held, brush: Brush, size: Size, when: Moment): number {
+    const { open, close } = when
+    const middle = (open + close) / 2
+    if (into !== null && middle < into.half) return into.draw(brush, size, when)
+    if (out !== null && middle > beats - out.half)
+      return out.draw(brush, size, { ...when, open: open - beats, close: close - beats })
+    return own.draw(brush, size, when)
   }
 
   function canvasFor(use: Use, { width, height }: Size): OffscreenCanvas {
@@ -131,11 +168,12 @@ export function flatsOf(media: Media) {
       readonly take: (sheet: OffscreenCanvas) => Taken
     },
   ): Promise<Drawn<Taken>> {
-    const { painter: own, missing } = await painter.get(nameOf(shot), async () => made(shot))
+    const held = await painter.get(nameOf(shot), async () => made(shot))
+    const { missing } = held
     if (again && missing.length > 0) painter.forget(nameOf(shot))
     const sheet = canvasFor(use, size)
     const [open, close] = [-0.5, 0.5].map((side) => beatsIn(scene, frame + 0.5 + side * shutterOpen))
-    const steps = own.draw(sheet.getContext("2d")!, size, { open: open!, close: close!, most })
+    const steps = drawAt(held, sheet.getContext("2d")!, size, { open: open!, close: close!, most })
     return { taken: take(sheet), steps, missing }
   }
 

@@ -1,10 +1,10 @@
 import { isFeel } from "./feel.js"
-import type { FlatShot, Track } from "./shot.js"
+import type { Carry, FlatShot, Track } from "./shot.js"
 
 const sound = (values: readonly unknown[]) =>
   values.every((value) => typeof value !== "number" || Number.isFinite(value))
 
-export function checkFlat({ id, beats, size, motion, camera, same }: FlatShot) {
+export function checkFlat({ id, beats, size, motion, camera, same, join }: FlatShot) {
   const refuse = (reason: string): never => {
     throw new Error(`shot ${id} ${reason}`)
   }
@@ -20,7 +20,14 @@ export function checkFlat({ id, beats, size, motion, camera, same }: FlatShot) {
     if (!(wide > 0) || !sound(Object.values(key))) refuse("has a camera that sees nothing")
     if (key.ease !== undefined && !isFeel(key.ease)) refuse("moves its camera with an unknown feel")
   }
+  if (join !== undefined) {
+    if (!(join.beats > 0 && Number.isFinite(join.beats))) refuse("has a join that has no length")
+    if (!isFeel(join.ease)) refuse("joins with an unknown feel")
+  }
   if (same === undefined) return
-  if (!(same.beats > 0 && same.beats <= beats)) refuse("carries on for longer than it lasts, or for no time")
-  if (!isFeel(same.ease)) refuse("carries on with an unknown feel")
+  const usual: Partial<Carry["pairs"][number]> = {}
+  for (const { at = 0, beats: long = same.beats, ease = same.ease } of [usual, ...same.pairs]) {
+    if (!(at >= 0 && long > 0 && at + long <= beats)) refuse("carries on for longer than it lasts, or for no time")
+    if (!isFeel(ease)) refuse("carries on with an unknown feel")
+  }
 }
