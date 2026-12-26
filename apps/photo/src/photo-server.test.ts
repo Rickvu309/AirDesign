@@ -4,12 +4,12 @@ import type { Server } from "node:http"
 import { afterEach, expect, onTestFinished, test } from "vitest"
 
 import { photoServer, type PhotoServerOptions } from "./photo-server.ts"
-import type { PhotoAsk, PhotoDone } from "./photo-wire.ts"
+import type { FilmAsk, PhotoAsk, PhotoDone } from "./photo-wire.ts"
 
 const servers: Server[] = []
 
 async function serve(options: Partial<PhotoServerOptions> = {}) {
-  const asked: PhotoAsk[] = []
+  const asked: (PhotoAsk | FilmAsk)[] = []
   const lines: string[] = []
   const server = photoServer({
     secret: "right",
@@ -45,7 +45,7 @@ const held = () => {
   const waiting: ((done: PhotoDone) => void)[] = []
   const begun: (() => void)[] = []
   const signals: AbortSignal[] = []
-  const work = (_: PhotoAsk, signal: AbortSignal) =>
+  const work = (_: PhotoAsk | FilmAsk, signal: AbortSignal) =>
     new Promise<PhotoDone>((resolve) => {
       waiting.push(resolve)
       signals.push(signal)
@@ -85,7 +85,7 @@ const formWith = (words: readonly string[], image = true) => {
 }
 
 test("a split carries its picture, its words and its part, and answers with layers and sheets", async () => {
-  const asked: PhotoAsk[] = []
+  const asked: (PhotoAsk | FilmAsk)[] = []
   const { post } = await serve({
     work: async (ask) => {
       asked.push(ask)
@@ -116,7 +116,7 @@ test.for([
 const inPlace = "/place?wide=0.2&tall=0.3&deep=0.1&size=true&move=closer&ratio=1.778"
 
 test("a place is asked with the product's size, and answered as numbers and a depth picture", async () => {
-  const asked: PhotoAsk[] = []
+  const asked: (PhotoAsk | FilmAsk)[] = []
   const { post } = await serve({
     work: async (ask) => {
       asked.push(ask)

@@ -3,12 +3,14 @@ import { availableParallelism } from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
+import { filmFolder } from "./photo-film.ts"
 import { photoServer } from "./photo-server.ts"
 import { PhotoWorker } from "./photo-worker.ts"
 
 const idleMs = 60_000
 const jobMs = 170_000
 const mostThreads = 4
+const filmChild = new URL(import.meta.url.endsWith(".ts") ? "./film-child.ts" : "./film-child.js", import.meta.url)
 
 const named = JSON.parse(readFileSync(new URL("../models.json", import.meta.url), "utf8")) as readonly {
   file: string
@@ -30,14 +32,22 @@ const refusal =
 
 if (refusal === undefined) {
   const worker = new PhotoWorker({ models, threads, idleMs, jobMs })
+  const films = new PhotoWorker({
+    models,
+    threads,
+    idleMs,
+    jobMs,
+    file: filmChild,
+    allowed: ["--allow-child-process", `--allow-fs-read=${filmFolder}`],
+  })
   const server = photoServer({
     secret,
-    work: (ask, signal) => worker.ask(ask, signal),
+    work: (ask, signal) => (ask.op === "recording" || ask.op === "shots" ? films : worker).ask(ask, signal),
     write: (line) => process.stdout.write(`${line}\n`),
   })
   server.listen(port, () => process.stdout.write(`photo listens on ${String(port)}, ${String(threads)} threads\n`))
   const leave = () => {
-    server.close(() => void worker.stop())
+    server.close(() => void Promise.all([worker.stop(), films.stop()]))
     server.closeIdleConnections()
   }
   process.once("SIGTERM", leave)

@@ -58,5 +58,7 @@ export function around(patches: readonly Patch[]): Patch {
 
 export const middleOf = ({ x, y, w, h }: Box): Spot => ({ x: x + w / 2, y: y + h / 2 })
 
+export const tipOf = ({ x, y, w }: Box): Spot => ({ x: x + w / 4, y })
+
 export const isNear = ({ x, y, w, h }: Box, spot: Spot, by: number) =>
   spot.x >= x - by && spot.x <= x + w + by && spot.y >= y - by && spot.y <= y + h + by

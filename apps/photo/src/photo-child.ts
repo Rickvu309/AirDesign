@@ -8,7 +8,7 @@ let opened: Promise<Run> | undefined
 const run = () => (opened ??= openModel(setup))
 const { model } = setup
 const engines = {
-  matte: matteWith(model === "lama" || model === "place" || model === "split" ? "birefnet" : model, run),
+  matte: matteWith(model === "ben2" || model === "lucida" ? model : "birefnet", run),
   fill: fillWith(run),
   read: readersOf(setup),
   words: wordsOf(setup),

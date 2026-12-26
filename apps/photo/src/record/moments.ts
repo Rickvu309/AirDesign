@@ -1,6 +1,6 @@
 import type { Box } from "../photo-wire.ts"
 import { pointerIn, withoutPointer } from "./pointer.ts"
-import { around, changed, isNear, middleOf, type Patch, patchesIn, type Reel, type Spot } from "./reel.ts"
+import { around, changed, isNear, type Patch, patchesIn, type Reel, type Spot, tipOf } from "./reel.ts"
 import { scrolledBy } from "./scroll.ts"
 
 export type Still = { readonly from: number; readonly to: number; readonly like: number | null }
@@ -14,13 +14,18 @@ export type Event = {
   readonly pressed: Box | null
   readonly waited: Box | null
 }
-export type Moments = { readonly stills: readonly Still[]; readonly events: readonly Event[] }
+export type Moments = {
+  readonly stills: readonly Still[]
+  readonly events: readonly Event[]
+  readonly pointers: readonly (Box | null)[]
+}
 type Run = { readonly from: number; readonly to: number }
 
 const leastCells = 8
 const stillFor = 0.33
 const oneLine = 26
 const pause = 1.5
+const reach = 3
 const pageLike = { w: 100, h: 60 }
 const button = { w: 160, h: 80 }
 
@@ -67,7 +72,7 @@ export function momentsIn(reel: Reel): Moments {
   const pressedAt = (at: number, spot: Spot | null): Box | null =>
     (spot === null ? [] : acts.slice(Math.max(0, at - 1), at + Math.ceil(rate / 2)).flat()).find(
       (patch) =>
-        patch.w > oneLine && patch.h > 12 && patch.w < button.w && patch.h < button.h && isNear(patch, spot!, 2),
+        patch.w > oneLine && patch.h > 12 && patch.w < button.w && patch.h < button.h && isNear(patch, spot!, reach),
     ) ?? null
   const waitedIn = (steps: readonly Patch[][], spot: Spot | null): Box | null => {
     const small = steps
@@ -88,7 +93,7 @@ export function momentsIn(reel: Reel): Moments {
     const typed = writes(found) && run.from - before.to > rate / 2
     const by = !typed && box.w > pageLike.w && box.h > pageLike.h ? scrolledBy(reel, first, last, box) : 0
     const pointer = pointers[before.to] ?? null
-    const spot = pointer === null ? null : middleOf(pointer)
+    const spot = pointer === null ? null : tipOf(pointer)
     return {
       from: before.to,
       to: run.from,
@@ -104,5 +109,5 @@ export function momentsIn(reel: Reel): Moments {
     const like = runs.slice(0, at).findIndex(({ to }) => between(to, run.to).length === 0)
     return { ...run, like: like < 0 ? null : like }
   })
-  return { stills, events }
+  return { stills, events, pointers }
 }
