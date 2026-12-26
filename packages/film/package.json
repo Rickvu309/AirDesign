@@ -8,6 +8,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./flat": {
+      "types": "./dist/flat/index.d.ts",
+      "import": "./dist/flat/index.js"
     }
   },
   "files": [

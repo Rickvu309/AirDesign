@@ -12,7 +12,7 @@ import { loadMeasure } from "../platform/bake-measure.js"
 import { decodePicture } from "./picture-decode.js"
 import { opaquePng, zipParts } from "./picture-png.js"
 import { areaOf, layGrid, numbersFont } from "./picture-view.js"
-import type { Asked, ExportJob, FromPainter, Made, PaintJob, SheetJob, ToPainter } from "./picture-wire.js"
+import type { Asked, ExportJob, FilmJob, FromPainter, Made, PaintJob, SheetJob, ToPainter } from "./picture-wire.js"
 
 const require = createRequire(import.meta.url)
 const memoryBytes = Number(process.argv[2]) * 1_048_576
@@ -49,7 +49,7 @@ const asset = (name: string) => ask<Uint8Array | undefined>({ kind: "asset", nam
 
 const fontFiles = new Map<string, Promise<Uint8Array>>()
 
-function fontBytes(face: doom.ResolvedFace): Promise<Uint8Array> {
+function fontBytes(face: Pick<doom.ResolvedFace, "family">): Promise<Uint8Array> {
   const url = decodeURIComponent(face.family.slice("airdesign-face-".length))
   let held = fontFiles.get(url)
   if (held === undefined) {
@@ -346,6 +346,23 @@ async function sheet(job: SheetJob): Promise<Made> {
   return { failure: "bytes" }
 }
 
+async function filmed(job: FilmJob): Promise<Made> {
+  const fold = foldOf(job.fold)
+  const { filmSheets, reelOf } = await import("./picture-film.js")
+  const { reel, near } = reelOf(fold, job.shots)
+  const nodes = await resolved(fold, near)
+  if (nodes === "fonts") return { failure: "fonts" }
+  const layers = new Map(near.map((slide, at) => [slide, nodes[at] ?? []]))
+  const made = await filmSheets(job, fold, { reel, layers }, asset, {
+    face: (family) => fontBytes({ family }),
+    icon: async (name, tint) => {
+      const art = await paintedIcon(name, tint)
+      return art?.kind === "line" ? { shapes: art.nodes } : undefined
+    },
+  })
+  return made ?? { failure: "bytes" }
+}
+
 process.on("disconnect", () => process.exit(0))
 
 process.on("message", (message: ToPainter) => {
@@ -356,9 +373,14 @@ process.on("message", (message: ToPainter) => {
     else waiting?.resolve(message.value)
     return
   }
-  const { id } = "job" in message ? message.job : "sheet" in message ? message.sheet : message.export
-  const made =
-    "job" in message ? paint(message.job) : "sheet" in message ? sheet(message.sheet) : exported(message.export)
+  const [{ id }, made] =
+    "job" in message
+      ? [message.job, paint(message.job)]
+      : "sheet" in message
+        ? [message.sheet, sheet(message.sheet)]
+        : "film" in message
+          ? [message.film, filmed(message.film)]
+          : [message.export, exported(message.export)]
   made.then(
     (done) => send({ done: id, made: done }),
     () => send({ done: id, made: { failure: "failed" } }),

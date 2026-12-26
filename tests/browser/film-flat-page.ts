@@ -8,6 +8,7 @@ import {
   manyCarried,
   takenOut,
 } from "../../packages/film/src/testing/flat-film.ts"
+import { frameAt } from "./film-engine-shares.ts"
 
 type Spot = readonly [number, number]
 
@@ -134,11 +135,7 @@ async function exported(spots: readonly Spot[], seconds: number) {
     video.onloadeddata = resolve
     video.onerror = reject
   })
-  const sought = new Promise((resolve) => {
-    video.onseeked = resolve
-  })
-  video.currentTime = seconds
-  await sought
+  await frameAt(video, seconds, 0.05)
   const data = reader(video, 640, 360)
   await player.close()
   return { long: video.duration, colours: spots.map((spot) => colourAt(data, spot, 640)), failed }

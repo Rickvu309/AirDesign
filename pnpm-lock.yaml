@@ -278,6 +278,9 @@ importers:
       '@airdesign/doom':
         specifier: workspace:*
         version: link:../../packages/doom
+      '@airdesign/film':
+        specifier: workspace:*
+        version: link:../../packages/film
       '@airdesign/fonts':
         specifier: workspace:*
         version: link:../../packages/fonts

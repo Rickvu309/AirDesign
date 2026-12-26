@@ -14,7 +14,7 @@ import * as doom from "@airdesign/doom"
 import { paperOf } from "@airdesign/taste"
 
 import type { FontSource } from "../platform/font-source.js"
-import type { Asked, FromPainter, Made, SheetJob, ToPainter } from "./picture-wire.js"
+import type { Asked, FilmMade, FromPainter, Made, SheetJob, ToPainter } from "./picture-wire.js"
 
 export const pictureLimits = {
   ms: 5_000,
@@ -65,6 +65,21 @@ type ExportRequest = {
   readonly sources: PictureSources
 }
 
+type FilmRequest = {
+  readonly account: string
+  readonly key: string
+  readonly fold: doom.Doom
+  readonly shots: readonly doom.NodeId[]
+  readonly beats?: readonly number[]
+  readonly bytes: number
+  readonly sources: PictureSources
+}
+
+export type ServerFilm =
+  | Pick<FilmMade, "sheets" | "film" | "notes">
+  | { readonly failure: "fonts" }
+  | { readonly failure: "refused"; readonly note: string }
+
 type ServerExport =
   | { readonly file: string; readonly bytes: Uint8Array }
   | { readonly failure: "fonts" | "busy" | "failed" }
@@ -84,6 +99,7 @@ type Work = {
 
 type Job = Work & { readonly id: number; readonly late: NodeJS.Timeout }
 
+const heldFilms = 16
 const counted = (value: number) => value.toLocaleString("en")
 const getInstead = "Use get for measured boxes and problems, or ask the person to open the deck."
 const heavy = (slide: doom.NodeId, why: string): ServerShot => ({
@@ -159,6 +175,7 @@ export class ServerPictures {
   private turns = 0
   private readonly held = new Map<string, string>()
   private heldBytes = 0
+  private readonly films = new Map<string, Extract<ServerFilm, { readonly film: unknown }>>()
   private idle: NodeJS.Timeout | undefined
   private nextId = 0
   private readonly limits: PictureLimits
@@ -213,6 +230,46 @@ export class ServerPictures {
           else resolve(shotHalted(slide, "lost", view))
         },
         halt: (why) => resolve(shotHalted(slide, why, view)),
+      }),
+    )
+  }
+
+  film({ account, key, fold, shots, beats, bytes, sources }: FilmRequest): Promise<ServerFilm> {
+    const held = this.films.get(key)
+    if (held !== undefined) return Promise.resolve(held)
+    const refused = (why: string) =>
+      ({ failure: "refused", note: `No pictures of the film's moments: ${why}.` }) as const
+    const [painting, failed] = [
+      refused("the server is painting other slides. Ask again in a few seconds"),
+      refused("the server could not draw them. Use get for the moves and their problems"),
+    ]
+    if (this.full(account)) return Promise.resolve(painting)
+    return new Promise((resolve) =>
+      this.queue({
+        account,
+        fold,
+        sources,
+        ms: this.limits.ms * 2,
+        job: (id, sent) => ({ film: { id, ...sent, shots, beats, bytes } }),
+        done: (made) => {
+          if ("film" in made) {
+            const { missing, ...film } = made
+            if (!missing) this.films.set(key, film)
+            const [oldest] = this.films.keys()
+            if (this.films.size > heldFilms && oldest !== undefined) this.films.delete(oldest)
+            resolve(film)
+          } else resolve("failure" in made && made.failure === "fonts" ? { failure: "fonts" } : failed)
+        },
+        halt: (why) =>
+          resolve(
+            why === "busy"
+              ? painting
+              : why === "lost"
+                ? failed
+                : refused(
+                    `${shots.length === 1 ? "the shot" : "the film"} is too heavy to draw at once (${why.heavy}). ${shots.length === 1 ? "Use get for the moves and their problems" : "Ask for one shot"}`,
+                  ),
+          ),
       }),
     )
   }

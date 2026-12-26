@@ -12,8 +12,6 @@ type Word = {
   readonly run: ResolvedRun
 }
 
-const spaces = /\s+$/u
-
 export function wordsIn(letters: readonly Letter[]): readonly Letter[][] {
   const words: Letter[][] = []
   for (const letter of letters) (words[letter.word] ??= []).push(letter)
@@ -24,7 +22,7 @@ export const wordText = (letters: readonly Letter[]) =>
   letters
     .map(({ text }) => text)
     .join("")
-    .replace(spaces, "")
+    .trimEnd()
 
 const cutWords = (text: string) => {
   const starts = wordStarts(text)
@@ -36,7 +34,7 @@ function placedWords(written: Written, text: string): readonly Word[] {
   const words = cutWords(text)
   const { same, changed } = pairedWords(
     old.map(wordText),
-    words.map((word) => word.text.replace(spaces, "").trimStart()),
+    words.map((word) => word.text.trimEnd().trimStart()),
   )
   const from = new Map([...same, ...changed].map(([before, after]) => [after, old[before]?.[0]]))
   let like = written.letters[0]!
@@ -62,7 +60,7 @@ export function saidAs(written: Written, text: string, { shaped }: Typeface): Wr
       at += taken.length
       const last = at >= own.length
       const said = taken.map((word) => word.text).join("")
-      const part = last ? said.replace(spaces, "") : said
+      const part = last ? said.trimEnd() : said
       if (run.face === undefined) continue
       const { glyphs, wide } = shaped(run.face, run.size, part, run.tracking, run.figures)
       const starts = taken.map((word) => word.start - start)

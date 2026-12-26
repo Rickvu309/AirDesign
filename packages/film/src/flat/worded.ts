@@ -1,4 +1,5 @@
 import { type Resolved, type ResolvedPaint, sameValue } from "@airdesign/doom"
+import type { Region } from "./brush.js"
 import type { Found, Spot } from "./stood.js"
 
 const runsOf = ({ text }: Resolved) => text?.lines.flatMap(({ runs }) => runs) ?? []
@@ -14,6 +15,15 @@ export function anchorIn(node: Resolved, guide: Resolved): Spot {
   const left = x + (w - ink) * shares[align]
   const share = shares[guide.text?.lines[0]?.align ?? "left"]
   return { x: left + ink * share - node.box.w / 2, y: y + (baseline ?? h * 0.75) - node.box.h / 2 }
+}
+
+export function writtenArea({ text, box }: Resolved): Region {
+  const lines = text?.lines ?? []
+  if (lines.length === 0) return { x: 0, y: 0, w: box.w, h: box.h }
+  const starts = lines.map(({ x, w, ink, align }) => x + (w - ink) * shares[align])
+  const [x, y] = [Math.min(...starts), Math.min(...lines.map((line) => line.y))]
+  const right = Math.max(...lines.map(({ ink }, at) => starts[at]! + ink))
+  return { x, y, w: right - x, h: Math.max(...lines.map((line) => line.y + line.h)) - y }
 }
 
 export function inkOf({ source, now }: Pick<Found, "source" | "now">) {

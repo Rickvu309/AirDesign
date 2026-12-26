@@ -26,3 +26,19 @@ export function sharesOf(picture: CanvasImageSource, size: Size) {
     paper: share((red, green, blue) => Math.min(red, green, blue) > 215),
   }
 }
+
+export async function frameAt(video: HTMLVideoElement, seconds: number, within: number) {
+  const sought = new Promise<void>((resolve, reject) => {
+    video.onerror = () => {
+      reject(new Error(video.error?.message))
+    }
+    const look = () =>
+      video.requestVideoFrameCallback((_now, { mediaTime }) => {
+        if (Math.abs(seconds - mediaTime) < within) resolve()
+        else look()
+      })
+    look()
+  })
+  video.currentTime = seconds
+  await sought
+}

@@ -67,20 +67,22 @@ camera({
 
 **When.** One of `at: beat`, `after`, `with` or `before` a layer or another move, and `plus` beats beside it. Tie what is caused to its cause with `after`: a longer first move then pushes the rest along, and you count nothing. `for` is how long, in beats, 1 when left out.
 
+`before: other` means this one **ends** as that one starts: `animate({ target: hand, before: opens, for: 0.8, to: { on: card } })`.
+
 **From where to where.**
 
 - `from` is an entrance: it shows that from beat 0 and ends in the design.
 - `to` leaves the design. `back: true` returns.
-- `steps: [{ at, …pose, feel }]` for three places or more, `at` counted from the move's start.
+- `steps` for three places or more, `at` counted from the move's start: `steps: [{ at: 0.5, y: -30, scale: 1.05 }, { at: 1, y: 0, scale: 1, feel: "bouncy" }]`.
 - `show: 4` keeps a layer out of sight until beat 4, `hide: 6` takes it away then. Both take `after` too: `animate({ target: menu, show: true, after: press })`.
 
 **What changes.** Say only what differs from the design:
 
 - `x` `y`, always counted from the design. `place: [960, 540]` sends its middle to a point of the shot instead, with `x` and `y` from there.
-- `scale` `scaleX` `scaleY` `rotate` `turnX` `turnY` `opacity` `blur` `fill` `ink` `stroke` `lift` (height above the page, in its shadow).
-- `w` `h` `radius` change the box itself: corners stay true, what is inside keeps its size. `pin: [0, 0]` holds the inside at the top left.
-- `typed` 0 to 1 with `caret: true`; `count`, from a number to the one in the design; `text`, other words of which only the changed letters roll; `reveal` 0 to 1 from a `side`; `mask: true` rises out of its own line; `mark` a marker behind the words; `weight`; `scroll`.
-- `on: layer`: goes to the middle of that layer and keeps its size, with `x` and `y` from there. For a pointer or a dragged thing.
+- `scale` `scaleX` `scaleY` `rotate` `opacity` `blur` `fill` `ink` `stroke` `lift` (height above the page, in its shadow).
+- `w` `h` `radius` change the box itself: corners stay true, what is inside keeps its size. It grows from the middle, or from `pivot`: `[0, 0.5]` keeps the left edge still. `pin: [0, 0]` holds the inside at the top left.
+- `typed` 0 to 1, with `caret: true` beside `from`, not in it; `count`, from a number to the one in the design; `text`, other words of which only the changed letters roll; `reveal` 0 to 1 from a `side`; `mask: true` rises out of its own line; `mark` a marker behind the words; `weight`; `scroll`.
+- `on: layer`: goes to the middle of that layer and keeps its size, with `x` and `y` from there. For a pointer or a dragged thing. It lets go when the move ends: when the card then moves on, give the pointer that same move `with` the card's.
 - `as: layer`: **becomes** that layer's box, corners and colour. `from: { as: button }` opens a card out of its button.
 
 **How it feels.** `soft` for most arrivals, `guided` for the camera, `snappy` for a press, `heavy` for something big, `bouncy` once a film, `whip` for a fast pass, `even` for typing, `cut`. Two moves on one layer, `x` in one and `y` in the other with different feels, make an arc.
@@ -150,5 +152,14 @@ const title = insert({
 const opens = same({ from: button, to: card })
 animate({ target: title, after: opens, plus: -0.3, by: "word", every: 0.12, feel: "soft", from: { y: 60, opacity: 0 } })
 ```
+
+## Look at it as it moves
+
+You can't judge movement from the design. After every change that moves something, look:
+
+- `screenshot({ target: shot })` shows the moments that matter: middles, landings, presses, the join. The beat is written over each. `screenshot()` does it for the whole film.
+- `screenshot({ target: shot, beats: [2, 2.2, 2.4, 2.6] })` goes slowly through one second that feels wrong; `beats: { from: 2, to: 3 }` gives twelve. One beat gives one large picture.
+- `film` beside the whole sheet says how much of the time nothing, a small part or a large part moves, what each join `carried`, and in `plays` what moves when. Real app films are calm: nothing moves for about 40% of the time, and a large part for about 35%.
+- `problems` beside a picture name what was measured: a join that carries nothing, words that jump by a few pixels or go before they are read, a press that changes nothing, an empty picture, a move nobody sees, no words that are ever large, an end that does not rest. Clear them, or know why not.
 
 `shift({ shot, from: 4, by: 1 })` moves everything that starts at beat 4 or later, and makes the shot that much longer.

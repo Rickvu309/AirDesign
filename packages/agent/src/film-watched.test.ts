@@ -1,0 +1,150 @@
+import type * as doom from "@airdesign/doom"
+import { expect, it } from "vitest"
+
+import type { DeckHost, FilmShown } from "./deck-host.js"
+import type { FilmWatched } from "./film-watched.js"
+import { openFilm, photo } from "./testing/open-film.js"
+
+type Filmed = NonNullable<DeckHost["filmed"]>
+type Told = Partial<FilmWatched["shots"][number]>
+
+const box = (x: number, y: number, w: number, h: number) =>
+  `kind: "shape", shape: "rect", box: ${JSON.stringify({ x, y, w, h })}`
+const two = `const one = insert({ kind: "shot", name: "Ask", beats: 8 })
+  const card = insert({ parent: one, name: "Card", ${box(200, 200, 900, 600)} })
+  const next = insert({ kind: "shot", name: "Plan", beats: 6 })
+  const plan = insert({ parent: next, name: "Plan card", ${box(1200, 200, 300, 600)} })
+`
+
+function watching(
+  told: (id: string, at: number) => Told = () => ({}),
+  big = 0.3,
+  whole: Pick<FilmWatched, "rests" | "ending"> = { rests: [], ending: 2 },
+) {
+  const asks: { readonly shots: readonly doom.NodeId[]; readonly beats: readonly number[] | undefined }[] = []
+  const filmed: Filmed = async (_deck, fold, shots, beats): Promise<FilmShown> => {
+    asks.push({ shots, beats })
+    const all = [...fold.nodes.values()].filter(({ type }) => type === "slide").map(({ id }) => id)
+    const quiet = { faults: [], jumps: [], idle: [], short: [], tallest: 0.2, speaks: true, plays: [] }
+    return {
+      sheets: [{ data: `moments ${String(asks.length)}`, shots }],
+      notes: [],
+      film: {
+        shots: all.map((id, at) => ({ id, ...quiet, ...told(id, at) })),
+        calm: { still: 1 - big - 0.1, small: 0.1, big },
+        ...whole,
+      },
+    }
+  }
+  const screenshots: DeckHost["screenshots"] = async () => new Map()
+  return { asks, host: { filmed, screenshots } }
+}
+
+it("shows a whole film of layers as it moves, with how calm it is and what its joins carry", async () => {
+  const { asks, host } = watching((_, at) => (at === 0 ? {} : { carried: 2, holds: true }), 0.7)
+  const { landed, pictures } = await openFilm(host)
+  const { result, film, sheets, note } = await landed(`${two}screenshot(); ({ one, next })`)
+  expect(asks).toEqual([{ shots: [result.one, result.next], beats: undefined }])
+  expect(pictures).toEqual(["moments 1"])
+  expect(sheets).toEqual([[result.one, result.next]])
+  expect(film).toEqual({
+    nothingMoves: "20%",
+    aSmallPartMoves: "10%",
+    aLargePartMoves: "70%",
+    joins: [{ into: result.next, carried: 2, holds: true }],
+    plays: { [result.one]: [], [result.next]: [] },
+  })
+  expect(String(note)).toContain("moves in 70% of the film")
+})
+
+it("shows one shot at the beats asked for, and refuses beats it does not have", async () => {
+  const { asks, host } = watching()
+  const { landed, run } = await openFilm(host)
+  const { result, screenshots, film } = await landed(`${two}screenshot({ target: next, beats: [2, 2.5] }); ({ next })`)
+  expect(asks).toEqual([{ shots: [result.next], beats: [2, 2.5] }])
+  expect(screenshots).toEqual([result.next])
+  expect(film).toEqual({ plays: { [result.next]: [] } })
+  await landed(`screenshot({ target: "${result.next}", beats: { from: 1, to: 6 } })`)
+  expect(asks[1]!.beats).toHaveLength(12)
+  expect([asks[1]!.beats![0], asks[1]!.beats!.at(-1)]).toEqual([1, 6])
+  const refusal = async (fields: string) => String((await run(`screenshot(${fields})`)).note)
+  expect(await refusal(`{ target: "${result.next}", beats: [2, 9] }`)).toContain("from 0 to 6")
+  expect(await refusal(`{ beats: [2] }`)).toContain("Name the shot too")
+})
+
+it("names what goes wrong in the shots it shows, and only there", async () => {
+  const wrong = (layer: string): Told => ({
+    carried: 0,
+    holds: false,
+    idle: [3],
+    empty: [4, 5.5],
+    faults: [
+      { why: "late", layer, move: 2 },
+      { why: "clash", layer, move: 1 },
+      { why: "no-number", layer, move: 1 },
+      { why: "circle", layer, move: 1 },
+    ],
+    short: [{ layer, seconds: 0.5, needs: 1.4 }],
+    jumps: [{ from: layer, to: layer, by: 0.01 }],
+  })
+  let layer = ""
+  const { host } = watching(() => wrong(layer))
+  const { landed } = await openFilm(host)
+  const { result } = await landed(`${two};({ next, plan })`)
+  layer = result.plan
+  const { problems } = await landed(`screenshot({ target: "${result.next}" })`)
+  expect((problems as { code: string }[]).map(({ code }) => code)).toEqual([
+    "join-cut",
+    "join-jump",
+    "move-late",
+    "move-clash",
+    "move-nothing",
+    "press-idle",
+    "words-short",
+    "shot-empty",
+  ])
+  expect(problems[1].note).toContain("jumps 19 px")
+  expect(problems[2]).toMatchObject({ node: result.plan, note: expect.stringContaining('Move 2 of "Plan card"') })
+  expect(problems[6].note).toContain("stands still for 0.5 s and takes 1.4 s")
+})
+
+it("says why there is no picture, and still takes the shots of a photo the old way", async () => {
+  const note = "No pictures of the film's moments: the server is painting other slides."
+  const taken: (readonly string[])[] = []
+  const { landed, pictures } = await openFilm({
+    filmed: async () => ({ failure: "refused", note }),
+    screenshots: async (_deck, _fold, slides) => {
+      taken.push(slides)
+      return new Map(slides.map((slide) => [slide, `still ${slide}`]))
+    },
+  })
+  const { result, ...answer } = await landed(`${photo}${two}const lit = insert({ kind: "shot", photo, beats: 4 })
+    screenshot({ target: one })
+    screenshot({ target: lit })
+    ;({ lit })`)
+  expect(answer.note).toContain(note)
+  expect(taken).toEqual([[result.lit]])
+  expect(pictures).toEqual([`still ${String(result.lit)}`])
+})
+
+it("says what moves when, and what the whole film lacks", async () => {
+  let layers: string[] = []
+  const play = (at: number) => ({ layer: layers[at % 2]!, start: 1.02, end: 2 + at / 10 })
+  const { host } = watching(
+    () => ({ tallest: 0.06, plays: [...[0, 1, 2, 3].map(play), { ...play(0), start: 3, press: true }] }),
+    0.3,
+    {
+      rests: [
+        { shot: "n:3", beat: 2, seconds: 3.5 },
+        { shot: "n:3", beat: 7, seconds: 0.4 },
+      ],
+      ending: 0.4,
+    },
+  )
+  const { landed } = await openFilm(host)
+  const { result } = await landed(`${two};({ next, plan, card })`)
+  layers = [result.card, result.plan]
+  const { film, problems } = await landed("screenshot()")
+  expect(film.plays[result.next]).toEqual(["1 to 2.3: Card, Plan card, Card and 1 more", "3 to 2: Card presses"])
+  expect((problems as { code: string }[]).map(({ code }) => code)).toEqual(["shot-dead", "film-ending", "film-timid"])
+})

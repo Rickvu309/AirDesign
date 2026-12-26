@@ -302,28 +302,50 @@ const variables = defineOperation({
   },
 })
 
-const designed = "A shot of layers is shown as designed, once everything has arrived."
+const moving =
+  "The picture shows the moments that matter in each shot of layers, with the shot and its beat over each. film says how calm the film is and what each join carries."
+const mostBeats = 12
+
+function beatsAsked(at: OperationContext, shot: doom.NodeId, beats: unknown): readonly number[] | undefined {
+  if (beats === undefined) return undefined
+  const long = doom.propOf(at.view.nodes.get(shot), "timing")?.beats
+  const wrong = wrongIn(at)
+  if (long === undefined) return wrong("beats", "beats is for a shot of layers. A shot of a photo shows four moments.")
+  const { from, to } = (typeof beats === "object" ? beats : {}) as Fields
+  const asked: readonly unknown[] = Array.isArray(beats)
+    ? beats
+    : typeof from === "number" && typeof to === "number"
+      ? Array.from({ length: mostBeats }, (_, each) => from + ((to - from) * each) / (mostBeats - 1))
+      : [beats]
+  const each = asked.flatMap((beat) => (typeof beat === "number" && beat >= 0 && beat <= long ? [beat] : []))
+  if (each.length === 0 || each.length < asked.length || each.length > mostBeats)
+    return wrong(
+      "beats",
+      `Give up to ${String(mostBeats)} beats of this shot, each from 0 to ${String(long)}, or { from, to }.`,
+    )
+  return each
+}
 
 const screenshot = defineOperation({
   name: "screenshot",
-  fields: ["target"],
+  fields: ["target", "beats"],
   open: {},
-  example: "screenshot({ target: shot })",
-  run: async (at, { target, ...rest }) => {
+  example: "screenshot({ target: shot, beats: [2, 2.5, 3] })",
+  run: async (at, { target, beats, ...rest }) => {
     only(at, rest, ["target"], "screenshot")
     const photo = typeof target === "string" ? photosIn(at.view).get(target) : undefined
     if (photo !== undefined) return lookAt(at, photo)
     const flat = doom.slidesOf(at.view).filter(({ id }) => isFlat(at.view, id)).length
     if (target === undefined) {
+      if (beats !== undefined) wrongIn(at)("beats", "Name the shot too: screenshot({ target: shot, beats }).")
       at.sheet()
       if (flat > 0)
-        return flat === doom.slidesOf(at.view).length
-          ? designed
-          : `${designed} A shot of a photo is shown at four moments.`
+        return flat === doom.slidesOf(at.view).length ? moving : `${moving} A shot of a photo is shown at four moments.`
     } else {
       const shot = shotNode(at, target)
-      at.screenshot(shot, screenshotWidths.usual)
-      if (isFlat(at.view, shot)) return designed
+      const asked = beatsAsked(at, shot, beats)
+      at.screenshot(shot, screenshotWidths.usual, undefined, asked === undefined ? undefined : { beats: asked })
+      if (isFlat(at.view, shot)) return moving
     }
     return "Each picture shows a shot at four moments, left to right, then down: its first frame, a third, two thirds, its last frame."
   },

@@ -1,12 +1,9 @@
 import type { FlatShot } from "../flat/shot.js"
-import type { Brush, Tools } from "../flat/brush.js"
-import { joinerOf } from "../flat/join/joiner.js"
-import type { Moment } from "../flat/mean.js"
+import type { Tools } from "../flat/brush.js"
 import type { Picture } from "../flat/fills.js"
-import { carriedOver } from "../flat/carried.js"
-import { around, type Matrix } from "../flat/geometry.js"
+import { around } from "../flat/geometry.js"
 import type { Icon } from "../flat/icons.js"
-import { painterOf } from "../flat/painter.js"
+import { drawnIn, playedOf, playerOf } from "../flat/played.js"
 import { facesIn, openTypeface } from "../flat/typeface.js"
 import { iconId, iconsIn, imagesIn, unwritable } from "../flat/wants.js"
 import { beatsIn, type Scene } from "../film.js"
@@ -25,13 +22,7 @@ const tools: Tools = {
 
 type Use = "film" | "seen"
 type Drawn<Taken> = { readonly taken: Taken; readonly steps: number; readonly missing: readonly string[] }
-type Joins = ({ readonly half: number; readonly lasts: number } & ReturnType<typeof joinerOf>) | null
-type Held = {
-  readonly painter: ReturnType<typeof painterOf>
-  readonly missing: readonly string[]
-  readonly into: Joins
-  readonly out: Joins
-}
+type Held = { readonly player: ReturnType<typeof playerOf>; readonly missing: readonly string[] }
 
 function heldFor<Value>(most: number) {
   const all = new Map<string, Promise<Value>>()
@@ -75,11 +66,9 @@ export function flatsOf(media: Media) {
     return { shapes: JSON.parse(await file.text()) }
   }
 
-  async function made({ before, next, ...own }: FlatShot): Promise<Held> {
-    const { shot, ...kept } =
-      before === undefined || own.same === undefined ? { shot: own } : carriedOver(before, own, own.same)
-    const bodies = "bodies" in kept ? [{ ...shot, layers: [...kept.bodies.values()] }] : []
-    const all = [shot, ...bodies, ...[before, next].filter((each) => each !== undefined)]
+  async function made(asked: FlatShot): Promise<Held> {
+    const played = playedOf(asked)
+    const all = drawnIn(played)
     const missing: string[] = []
     const gather = async <Value>(ids: Iterable<string>, get: (id: string) => Promise<Value>) => {
       const found = new Map<string, Value>()
@@ -116,37 +105,7 @@ export function flatsOf(media: Media) {
       icons: (name: string, tint: string | undefined) =>
         icons.get(iconId(name, tint)) ?? [...icons].find(([id]) => id.startsWith(iconId(name)))?.[1],
     }
-    const paint = (each: FlatShot, sees?: FlatShot) =>
-      painterOf(each, tools, assets, sees === undefined ? {} : { sees })
-    const joined = (from: FlatShot | undefined, to: FlatShot | undefined) =>
-      from === undefined || to?.join === undefined
-        ? null
-        : {
-            half: to.join.beats / 2,
-            lasts: to.join.lasts ?? from.beats,
-            ...joinerOf({ before: from, after: { ...to, join: to.join } }, paint, tools),
-          }
-    return {
-      painter: painterOf(shot, tools, assets, kept),
-      missing,
-      into: joined(before, own),
-      out: joined(own, next),
-    }
-  }
-
-  function joinedNow(into: Joins, out: Joins, beat: number): Matrix | undefined {
-    if (into !== null && beat < into.half) return into.placed("after", beat, 1)
-    if (out !== null && beat > out.lasts - out.half) return out.placed("before", beat - out.lasts, 1)
-    return undefined
-  }
-
-  function drawAt({ painter: own, into, out }: Held, brush: Brush, size: Size, when: Moment): number {
-    const { open, close } = when
-    const middle = (open + close) / 2
-    if (into !== null && middle < into.half) return into.draw(brush, size, when)
-    if (out !== null && middle > out.lasts - out.half)
-      return out.draw(brush, size, { ...when, open: open - out.lasts, close: close - out.lasts })
-    return own.draw(brush, size, when)
+    return { player: playerOf(played, tools, assets), missing }
   }
 
   function canvasFor(use: Use, { width, height }: Size): OffscreenCanvas {
@@ -182,17 +141,17 @@ export function flatsOf(media: Media) {
     if (again && missing.length > 0) painter.forget(nameOf(shot))
     const sheet = canvasFor(use, size)
     const [open, close] = [-0.5, 0.5].map((side) => beatsIn(scene, frame + 0.5 + side * shutterOpen))
-    const steps = drawAt(held, sheet.getContext("2d")!, size, { open: open!, close: close!, most })
+    const steps = held.player.draw(sheet.getContext("2d")!, size, { open: open!, close: close!, most })
     return { taken: take(sheet), steps, missing }
   }
 
   async function findFlat(scene: Scene, shot: FlatShot, frame: number, at: { x: number; y: number }): Promise<Seen> {
-    const { painter: own, into, out } = await painter.get(nameOf(shot), async () => made(shot))
+    const { player } = await painter.get(nameOf(shot), async () => made(shot))
     const beat = beatsIn(scene, frame + 0.5)
-    const outer = joinedNow(into, out, beat)
+    const outer = player.outerAt(beat)
     const [width, height] = [1, shot.size.h / shot.size.w]
     const ids = shot.layers.map(({ id }) => id)
-    const boxes = own.cornersOf(ids, { width, height }, beat, outer).map((corners) => {
+    const boxes = player.painter.cornersOf(ids, { width, height }, beat, outer).map((corners) => {
       if (corners === null) return null
       const { x, y, w, h } = around(corners)
       return { x, y: y / height, width: w, height: h / height }

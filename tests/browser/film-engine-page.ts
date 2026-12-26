@@ -1,6 +1,6 @@
 import { type Film, lengthOf, type OpenFilm, openFilm } from "../../packages/film/src/index.ts"
 import { card, disc, land, orange, scene, sideOf, toy } from "./film-engine-paints.ts"
-import { apart, sharesOf } from "./film-engine-shares.ts"
+import { apart, frameAt, sharesOf } from "./film-engine-shares.ts"
 import { wishesOf } from "./film-wishes.ts"
 
 type Colour = readonly number[]
@@ -23,16 +23,7 @@ async function filmLooks(blob: Blob, seconds: number): Promise<Looks> {
   video.muted = true
   video.src = URL.createObjectURL(blob)
   await new Promise((resolve) => (video.onloadeddata = resolve))
-  const sought = new Promise<void>((resolve) => {
-    const look = () =>
-      video.requestVideoFrameCallback((_now, { mediaTime }) => {
-        if (Math.abs(seconds - mediaTime) < 0.05) resolve()
-        else look()
-      })
-    look()
-  })
-  video.currentTime = seconds
-  await sought
+  await frameAt(video, seconds, 0.05)
   return looksOf(video, video.videoWidth, video.videoHeight)
 }
 

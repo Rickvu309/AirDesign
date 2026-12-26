@@ -405,6 +405,7 @@ async function executeOn(
       ...(end.logs.length === 0 ? {} : { logs: end.logs }),
       ...(shots.shown.length === 0 ? {} : { screenshots: shots.shown }),
       ...(shots.sheets.length === 0 ? {} : { sheets: shots.sheets }),
+      ...(shots.film === undefined ? {} : { film: shots.film }),
       ...(shots.status === undefined ? {} : { screenshotStatus: shots.status }),
       ...(shots.rev === undefined || shots.rev === rev || shots.images.length === 0
         ? {}

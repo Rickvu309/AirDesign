@@ -18,6 +18,7 @@
       "@airdesign/agent/*": ["./packages/agent/src/*.ts"],
       "@airdesign/catalog/*": ["./packages/catalog/src/*.ts"],
       "@airdesign/doom/testing": ["./packages/doom/src/testing/index.ts"],
+      "@airdesign/film/flat": ["./packages/film/src/flat/index.ts"],
       "@airdesign/live/testing": ["./packages/live/src/testing/index.ts"],
       "@airdesign/taste/words": ["./packages/taste/src/words.ts"],
       "@airdesign/taste/testing": ["./packages/taste/src/testing/index.ts"],
