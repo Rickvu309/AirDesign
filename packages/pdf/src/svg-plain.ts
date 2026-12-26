@@ -35,6 +35,8 @@ const most = {
 const rounding = 0.0005
 const shiftMost = 1 / 2_000
 const slipMost = 1 / 50
+const turnMost = 1 / 20
+const noise = 1e-6
 const rampSlipMost = 1 / 100
 const gradientLeast = 0.05
 const stopGap = 0.1
@@ -67,16 +69,22 @@ const size = (attributes: Attributes, name: string) => Number.parseFloat(String(
 
 function pointsOf([tag, attributes]: SvgNode): readonly (doom.Point | null)[] {
   const at = (x: string, y: string) => ({ x: size(attributes, x), y: size(attributes, y) })
-  if (tag === "path")
+  if (tag === "path") {
+    let start: doom.Point = { x: 0, y: 0 }
     return doom.pathSegments(String(attributes["d"]), true).flatMap((segment) => {
-      if (segment.kind === "close") return []
-      if (segment.kind === "move") return [null, segment.to]
+      if (segment.kind === "close") return [start]
+      if (segment.kind === "move") {
+        start = segment.to
+        return [null, start]
+      }
       return segment.kind === "cubic" ? [segment.c1, segment.c2, segment.to] : [segment.to]
     })
+  }
   if (tag === "line") return [at("x1", "y1"), at("x2", "y2")]
   if (tag === "polyline" || tag === "polygon") {
     const parts = listOf(String(attributes["points"])).map(Number)
-    return parts.flatMap((x, index) => (index % 2 === 0 ? [{ x, y: parts[index + 1]! }] : []))
+    const corners = parts.flatMap((x, index) => (index % 2 === 0 ? [{ x, y: parts[index + 1]! }] : []))
+    return tag === "polygon" ? [...corners, corners[0]!] : corners
   }
   const from = tag === "rect" ? at("x", "y") : at("cx", "cy")
   const wide = tag === "rect" ? at("width", "height") : tag === "circle" ? at("r", "r") : at("rx", "ry")
@@ -120,6 +128,16 @@ function dotted(points: readonly (doom.Point | null)[], least: number): boolean 
     } else if (Math.hypot(point.x - start.x, point.y - start.y) >= least) moved = true
   }
   return !moved
+}
+
+function turned(points: readonly (doom.Point | null)[]): boolean {
+  return points.some((to, at) => {
+    const from = points[at - 1]
+    if (!to || !from) return false
+    const [x, y] = [to.x - from.x, to.y - from.y]
+    const bend = Math.hypot(written(to.x) - written(from.x) - x, written(to.y) - written(from.y) - y)
+    return bend > Math.max(Math.hypot(x, y) * turnMost, noise)
+  })
 }
 
 const undashed = ([tag, attributes]: SvgNode) =>
@@ -262,6 +280,7 @@ class Reading {
     hold(weight * pixel < broad || !cramped(node, weight))
     hold(slip(weight) <= Math.min(weight * slipMost, this.shiftMost / grown))
     hold(slip(Number(look["strokeMiterlimit"] ?? "4")) === 0)
+    hold((look["strokeLinejoin"] === "round" && look["strokeLinecap"] === "round") || !turned(points))
     const dash = look["strokeDasharray"] ?? "none"
     if (dash !== "none") {
       const parts = listOf(dash).map(Number)

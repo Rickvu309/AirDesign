@@ -104,6 +104,7 @@ const other: Readonly<Record<string, string>> = {
   "a clip the PDF would round": `<clipPath id="c"><circle cx=".05" cy=".05" r=".0444"/></clipPath><g transform="scale(1000)" clip-path="url(#c)"><g transform="scale(.001)">${box}</g></g>`,
   "a stroke the PDF would round": `<g transform="scale(1000)"><path d="M0 .05H.09" stroke="black" stroke-width=".0104"/></g>`,
   "a corner the PDF would round off": `${line} stroke-miterlimit="1.41422"/>`,
+  "a corner the PDF would turn": `<polygon points="10,10.0007 90,10 50,90 10.0002,10" stroke="black" stroke-width="9"/>`,
   "dashes whose rounding adds up": `<g transform="scale(100)"><path d="M0 .5H1" stroke="black" stroke-width=".02" stroke-dasharray=".0205"/></g>`,
   "a gradient the PDF would round": `<linearGradient id="a" gradientUnits="userSpaceOnUse" x2=".0504" gradientTransform="scale(1500)">${twoStops}</linearGradient><rect width="90" height="90" fill="url(#a)"/>`,
   "a clip of nothing it knows": `<clipPath id="c"><defs/></clipPath><g clip-path="url(#c)">${box}</g>`,
