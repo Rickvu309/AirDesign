@@ -37,17 +37,18 @@ export function lostIn(view: doom.Doom, slide: doom.NodeId, before: doom.NodeId 
     }
     return false
   }
+  const misses = (one: Pick<doom.Move, (typeof marks)[number]>) =>
+    marks
+      .flatMap((name) => one[name] ?? [])
+      .some((mark) => {
+        const theirs = here.has(mark.layer) ? movesOf(mark.layer) : []
+        return mark.move === undefined ? theirs.length === 0 : !theirs.some(({ id }) => id === mark.move)
+      })
   const found: Said[] = []
   for (const layer of here)
     for (const move of movesOf(layer)) {
       const lost = (words: Said) => found.push(say`Move ${move.id} of ${named(view, layer)} ${words}`)
-      const wrong = marks
-        .flatMap((name) => move[name] ?? [])
-        .find((mark) => {
-          const theirs = here.has(mark.layer) ? movesOf(mark.layer) : []
-          return mark.move === undefined ? theirs.length === 0 : !theirs.some(({ id }) => id === mark.move)
-        })
-      if (wrong !== undefined)
+      if (misses(move))
         lost(say`waits for a move that this shot does not show, so it plays at beat 0. Say again when it starts.`)
       else if (circles({ layer, move: move.id }))
         lost(say`waits for itself through other moves, so it plays at beat 0. Give one of them a beat.`)
@@ -60,19 +61,14 @@ export function lostIn(view: doom.Doom, slide: doom.NodeId, before: doom.NodeId 
       )
         lost(say`goes to or comes from a layer that is gone or hidden. Name one that is there.`)
     }
-  const { camera = [], join } = doom.propOf(view.nodes.get(slide), "timing") ?? {}
+  const { camera = [], sounds = [], join } = doom.propOf(view.nodes.get(slide), "timing") ?? {}
   if (camera.some(({ see = [], also = [] }) => [see, ...also].flat().some((id) => !here.has(id))))
     found.push(say`The camera looks at a layer that is gone or hidden. Send camera again.`)
-  if (
-    camera.some((look) => {
-      const mark = look.with ?? look.after ?? look.before
-      return (
-        mark &&
-        !(here.has(mark.layer) ? movesOf(mark.layer) : []).some(({ id }) => mark.move === undefined || id === mark.move)
-      )
-    })
-  )
+  if (camera.some(misses))
     found.push(say`The camera waits for a move that this shot does not show, so it plays at beat 0. Send camera again.`)
+  for (const [index, one] of sounds.entries())
+    if (misses(one))
+      found.push(say`sounds.${index} follows a move that this shot does not show, so it is silent. Send sounds again.`)
   if (join?.layer !== undefined && !here.has(join.layer) && !earlier.has(join.layer))
     found.push(say`The join uses a layer that is gone or hidden.`)
   return found

@@ -194,3 +194,18 @@ test("each sound of a film of layers plays on its beat, as loud as it says, and 
   const keys = await play({ sound: "keys", each: [{ at: 3 }, { at: 5, low: true }] })
   expect(power(keys[0], 4.9, 5.4)).toBeGreaterThan(1e-4)
 })
+
+test("the music of one shot can be quieter or silent, and comes back in the next", async () => {
+  const bedded = async (bed?: number) => {
+    const shots = [
+      layered("one", 6, []),
+      { ...layered("two", 6, []), ...(bed === undefined ? {} : { bed }) },
+      layered("three", 6, []),
+    ] as const
+    return (await performed(clickKit(), { ...flatFilm([]), shots }, rest)).music[0]
+  }
+  const [usual, soft, silence] = [await bedded(), await bedded(0.4), await bedded(0)]
+  expect(power(soft, 7.5, 11.5)).toBeCloseTo(power(usual, 7.5, 11.5) * 0.4, 3)
+  expect(power(silence, 7.5, 11.5)).toBeLessThan(power(usual, 7.5, 11.5) * 0.2)
+  expect(power(silence, 13.5, 16)).toBeGreaterThan(power(usual, 13.5, 16) * 0.8)
+})

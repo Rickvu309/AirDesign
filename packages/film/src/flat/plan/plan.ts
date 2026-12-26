@@ -58,7 +58,7 @@ function carryOf(
       const from = move.from?.as
       if (from === undefined || ours.has(from) || !theirs.has(from) || !ours.has(layer)) return [move]
       const { from: _, ...rest } = move
-      const left = move.to === undefined && move.press !== true ? [] : [rest]
+      const left = move.to === undefined && !move.press ? [] : [rest]
       const at = spans.get(layer)!.get(move.id)!.start
       if (at >= long) return left
       if (pairs.some((pair) => pair.from === from || pair.to === layer))
@@ -134,7 +134,7 @@ export function planOf(shot: Directed, before?: Directed, closing = false): Plan
       if (start >= beats) faults.push({ why: "late", layer, move: move.id })
       const last = move.steps?.toSorted((one, other) => one.at - other.at).at(-1)
       const lands = start + (last?.at ?? move.for ?? 1)
-      if (move.press === true) {
+      if (move.press) {
         const to = last ?? move.to
         const target = to?.on ?? to?.as ?? layer
         const stand = where(target, lands)
@@ -148,8 +148,8 @@ export function planOf(shot: Directed, before?: Directed, closing = false): Plan
   const out = outsOf({ paths, motion, spans, where, beats })
   const joins = carry === undefined ? joinOf(timing) : { same: carry }
   const sounds = cuesOf({
-    ...{ shot: scene, motion: shot.motion, paths, spans, mover, where, presses, camera, out },
-    ...{ carry, join: "join" in joins ? joins.join : undefined, sound: timing.sound, closing },
+    ...{ shot: scene, motion: shot.motion, paths, spans, mover, where, presses, camera, looks, out },
+    ...{ carry, join: "join" in joins ? joins.join : undefined, timing, closing },
     before: before && { layers: before.layers, beats: before.timing.beats },
   })
   return {
@@ -159,6 +159,7 @@ export function planOf(shot: Directed, before?: Directed, closing = false): Plan
       ...(Object.keys(plays).length === 0 ? {} : { plays }),
       ...(out.length === 0 ? {} : { out }),
       sounds,
+      ...(timing.bed === undefined ? {} : { bed: timing.bed }),
       camera,
       ...joins,
     },

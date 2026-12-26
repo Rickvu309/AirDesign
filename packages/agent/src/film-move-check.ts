@@ -51,7 +51,7 @@ const forms: Readonly<Record<string, string>> = {
   mask: flag,
   back: flag,
   caret: flag,
-  press: flag,
+  press: 'Give true for a pointer that presses, or "own" for a layer that gives way by itself.',
   out: flag,
   stay: flag,
   follow: flag,
@@ -61,7 +61,10 @@ const forms: Readonly<Record<string, string>> = {
   beats: "Give 0.5 to 256 beats, in halves.",
   camera: "Give at most 64 moves.",
   moves: "Give a layer at most 32 moves.",
-  sound: `Give one of ${listed(layerSounds)}.`,
+  sound: `Give one of ${listed(layerSounds)}. On a move also { play, loud, plus }.`,
+  sounds: "Give at most 32 sounds, each { play, at }, with loud from 0 to 2 and plus in beats.",
+  bed: "Give how loud the music is in this shot: 0 is silent, 1 is usual, 2 is the most.",
+  loud: "Give a number from 0 to 2: 1 is how loud it usually is.",
 }
 
 const reads = (reader: (raw: unknown) => unknown, value: unknown) => {
@@ -78,7 +81,12 @@ function holds(name: string, field: string, value: unknown, alone: (field: strin
   return field === "at" ? alone("at", value) : alone("feel", value)
 }
 
-const sounds = (value: { readonly sound?: string }) => value.sound === undefined || layerSounds.includes(value.sound)
+const starts: ReadonlySet<string> = new Set(["at", "with", "after", "before"])
+
+function sounds({ sound }: Pick<doom.Move, "sound">) {
+  const play = typeof sound === "object" && sound !== null ? sound.play : sound
+  return play === undefined || layerSounds.includes(play)
+}
 
 function wrongField(
   fields: Fields,
@@ -115,9 +123,12 @@ export function checkMotion(at: OperationContext, motion: doom.Motion) {
 }
 
 export function checkTiming(at: OperationContext, timing: doom.Timing) {
-  if (!sounds(timing)) wrongIn(at)("sound", forms.sound!)
+  const lists = [timing, timing.join ?? {}, ...(timing.camera ?? [])]
+  if (!lists.every(sounds)) wrongIn(at)("sound", forms.sound!)
+  const strange = (timing.sounds ?? []).findIndex(({ play }) => play === "none" || !layerSounds.includes(play))
+  if (strange >= 0) wrongIn(at)(`sounds.${String(strange)}.play`, forms.sound!)
   if (reads(doom.readTiming, timing)) return
-  const { camera = [], join = {}, ...rest } = timing
+  const { camera = [], join = {}, sounds: extra = [], ...rest } = timing
   const alone = (made: Fields) => reads(doom.readTiming, { beats: 1, ...made })
   const inside: readonly (readonly [string, Fields, (name: string, value: unknown) => boolean])[] = [
     ["", rest, (name, value) => alone({ [name]: value })],
@@ -126,11 +137,17 @@ export function checkTiming(at: OperationContext, timing: doom.Timing) {
       const holds = (name: string, value: unknown) => alone({ camera: [{ at: 0, [name]: value }] })
       return [`moves.${String(index)}.`, look, holds] as const
     }),
+    ...extra.map((one, index) => {
+      const holds = (name: string, value: unknown) =>
+        alone({ sounds: [{ play: "hit", ...(starts.has(name) ? {} : { at: 0 }), [name]: value }] })
+      return [`sounds.${String(index)}.`, one, holds] as const
+    }),
   ]
   for (const [path, fields, holds] of inside) {
     const found = wrongField(fields, holds)
     if (found !== undefined) wrongIn(at)(`${path}${found[0]}`, found[0] === "fill" ? close : found[1])
   }
   const bare = camera.findIndex(({ at: when }) => when === undefined)
+  if (bare < 0 && extra.length > 32) wrongIn(at)("sounds", forms.sounds!)
   wrongIn(at)(bare < 0 ? "moves" : `moves.${String(bare)}.at`, bare < 0 ? forms.camera! : beats)
 }

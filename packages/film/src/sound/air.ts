@@ -71,7 +71,7 @@ export function whistle(bus: Bus, from: number, to: number) {
   })
 }
 
-export function riser(bus: Bus, from: number, to: number, key: number) {
+export function riser(bus: Bus, from: number, to: number, key: number, most = 1) {
   const length = Math.round((to - from) * rate)
   const start = Math.round(from * rate)
   const base = 440 * 2 ** ((key - 21) / 12)
@@ -81,7 +81,7 @@ export function riser(bus: Bus, from: number, to: number, key: number) {
     turned += (base * 2 ** (part * part * 0.4 + part * 0.6)) / rate
     const angle = 2 * Math.PI * turned
     const shake = 0.72 + 0.28 * Math.sin(2 * Math.PI * part * part * (length / rate) * 7)
-    const loud = 0.042 * part ** 1.5 * Math.min(1, (length - index) / 480) * shake
+    const loud = 0.042 * part ** 1.5 * Math.min(1, (length - index) / 480) * shake * most
     const voice = (off: number) =>
       loud * (Math.sin(angle * off) + 0.5 * Math.sin(2 * angle * off) + 0.3 * part * Math.sin(3 * angle * off))
     const [toLeft, toRight] = [voice(1), voice(1.004)]
@@ -91,7 +91,7 @@ export function riser(bus: Bus, from: number, to: number, key: number) {
   }
   wind(bus, { from, to, seed: `rise${String(from)}`, ring: 2, wet: 0.2 }, (time) => {
     const part = time / (to - from)
-    return { loud: 0.25 * part ** 2.2, hz: 350 * 2 ** (4 * part), pan: Math.sin(part * 9) * 0.4 }
+    return { loud: 0.25 * part ** 2.2 * most, hz: 350 * 2 ** (4 * part), pan: Math.sin(part * 9) * 0.4 }
   })
 }
 

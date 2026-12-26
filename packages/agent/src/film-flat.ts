@@ -6,14 +6,14 @@ import { keepMoves, layerIn, movesUnder } from "./film-moves.js"
 import { type Fields, only, wrongIn } from "./film-photos.js"
 import { filmProblems, timingOf } from "./film-problems.js"
 import { shotFields } from "./film-shot-fields.js"
-import { joinFrom, toldTiming, writeTiming } from "./film-timing.js"
+import { joinFrom, soundsFrom, toldTiming, writeTiming } from "./film-timing.js"
 import type { Operation, OperationContext } from "./operation.js"
 import { get } from "./operations/get.js"
 import { insert } from "./operations/insert.js"
 import { update } from "./operations/update.js"
 
 const usualBeats = 8
-const flatFields = ["name", "idea", "beats", "ground", "sound", "join"] as const
+const flatFields = ["name", "idea", "beats", "ground", "sound", "sounds", "bed", "join"] as const
 const ofPhotos = shotFields.filter((field) => !flatFields.some((own) => own === field))
 
 export const asksFlat = (asked: Fields) => !ofPhotos.some((field) => asked[field] !== undefined)
@@ -46,18 +46,19 @@ async function painted(at: OperationContext, target: doom.NodeId, { ground }: Fi
   if (ground !== undefined) await at.edit({ op: "update", target, fill: ground })
 }
 
-function timingFrom(at: OperationContext, was: doom.Timing, { beats, sound, join }: Fields): doom.Timing {
-  const { join: _join, sound: _sound, ...kept } = was
-  const [nextSound, nextJoin] = [
-    sound === undefined ? was.sound : sound,
-    join === undefined ? was.join : join === null || join === "cut" ? undefined : joinFrom(at, join),
-  ]
-  return {
-    ...kept,
+function timingFrom(at: OperationContext, was: doom.Timing, asked: Fields, shot?: doom.NodeId): doom.Timing {
+  const { beats, sound, sounds, bed, join } = asked
+  const next = {
+    ...was,
     ...(beats === undefined ? {} : { beats }),
-    ...(nextSound == null ? {} : { sound: nextSound }),
-    ...(nextJoin === undefined ? {} : { join: nextJoin }),
-  } as doom.Timing
+    ...(sound === undefined ? {} : { sound }),
+    ...(sounds === undefined ? {} : { sounds: soundsFrom(at, sounds, shot) }),
+    ...(bed === undefined ? {} : { bed }),
+    ...(join === undefined ? {} : { join: join === null || join === "cut" ? null : joinFrom(at, join) }),
+  }
+  return Object.fromEntries(
+    Object.entries(next).filter(([name, value]) => value !== null || name === "beats"),
+  ) as doom.Timing
 }
 
 export const insertFlat = (at: OperationContext, empty: doom.NodeId | undefined, asked: Fields) =>
@@ -81,9 +82,9 @@ async function madeFlat(at: OperationContext, empty: doom.NodeId | undefined, as
 export const updateFlat = (at: OperationContext, target: doom.NodeId, asked: Fields) =>
   at.allOrNothing(async () => {
     only(at, asked, flatFields, "A shot made of layers")
-    const { beats, sound, join } = asked
-    if ([beats, sound, join].some((value) => value !== undefined))
-      await writeTiming(at, target, timingFrom(at, timingOf(at.view, target)!, asked))
+    const { beats, sound, sounds, bed, join } = asked
+    if ([beats, sound, sounds, bed, join].some((value) => value !== undefined))
+      await writeTiming(at, target, timingFrom(at, timingOf(at.view, target)!, asked, target))
     const labels = labelsOf(at, asked)
     if (Object.keys(labels).length > 0) await at.step({ op: "film", shot: { target, ...labels } })
     await painted(at, target, asked)

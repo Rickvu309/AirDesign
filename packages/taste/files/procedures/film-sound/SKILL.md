@@ -20,8 +20,12 @@ What moves makes its own quiet sound, on the beat you see it, on its side of the
 
 - `animate({ target: { layer, move }, sound: "none" })` silences a move. Things that arrive together are heard as one or two, the largest: to hear one more, give its move `sound: "land"`. A list of 20 landings is a rattle: keep the first and the last, or the ones that matter.
 - `sound` with a name gives a move another one: `click`, `keys`, `tick`, `ding`, `land`, `pop`, `swish`, `name`, or `glass`, `hit`, `slice`, `drop`, `rise`, `breath`, `flutter`. `null` brings its own back. A move with several stops then sounds once, at its largest.
-- `sound` on the shot plays on its first beat, in place of the air of its join. `"none"` leaves its join, its camera and a name that stands from the start silent.
-- `variables({ level: { music, moves } })`, each 0 to 1 and 0.8 when left out, weighs the bed against the rest. `music: "none"` leaves only what things do.
+- `sound: { play, loud, plus }` on a move tunes its sound: `loud` from 0 to 2, where 1 is usual, and `plus` in beats, below 0 for sooner. Leave `play` out to keep the sound it has: `sound: { loud: 0.5 }`.
+- A camera move and a `join` take `sound` too: `"none"`, or a name in place of the air. A cut of the camera is silent until you name one.
+- `update({ target: shot, sounds: [{ play: "breath", at: 3, loud: 0.6 }, { play: "rise", before: { layer, move }, plus: -1 }] })` adds sounds that no move makes, at most 32. Each starts once: `at` a beat, or `with`, `after` or `before` a move, so it goes along when the move does. The list replaces the one before, `null` empties it.
+- `update({ target: shot, bed: 0.4 })` is how loud the music is in that shot, from 0 to 2: take it down under the quiet moment, and the next shot opens by itself.
+- `sound` on the shot plays on its first beat, in place of the air of its join. `"none"` leaves its join, its camera and a name that stands from the start silent, but for those that you gave a sound.
+- `variables({ level: { music, moves } })`, each 0 to 1 and 0.8 when left out, weighs the music of the whole film against the rest. `music: "none"` leaves only what things do.
 - If the name rings on the wrong words, or not at all, give the right move `sound: "name"`: then nothing else rings by itself.
 
 ## Music and hits

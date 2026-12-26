@@ -9,8 +9,22 @@ import type { OperationContext } from "./operation.js"
 
 type Look = NonNullable<doom.Timing["camera"]>[number]
 
-const lookFields = [...starts, "plus", "see", "follow", "fill", "x", "y", "w", "rotate", "for", "feel"] as const
-const joinFields = ["how", "layer", "side", "for", "feel"] as const
+const lookFields = [
+  ...starts,
+  "plus",
+  "see",
+  "follow",
+  "fill",
+  "x",
+  "y",
+  "w",
+  "rotate",
+  "for",
+  "feel",
+  "sound",
+] as const
+const joinFields = ["how", "layer", "side", "for", "feel", "sound"] as const
+const soundFields = ["play", ...starts, "plus", "loud"] as const
 
 export function flatShot(at: OperationContext, shot: unknown): readonly [doom.NodeId, doom.Timing] {
   const node = at.node(shot, "shot")
@@ -76,6 +90,27 @@ const toldLook = ({ at, see, also = [], ...look }: Look) => ({
 export function toldTiming(view: doom.Doom, shot: doom.NodeId) {
   const timing = timingOf(view, shot)
   return timing?.camera === undefined ? timing : { ...timing, camera: timing.camera.map(toldLook) }
+}
+
+export function soundsFrom(at: OperationContext, sounds: unknown, shot?: doom.NodeId): doom.Timing["sounds"] | null {
+  const wrong = wrongIn(at)
+  if (sounds === null || (Array.isArray(sounds) && sounds.length === 0)) return null
+  if (!Array.isArray(sounds)) return wrong("sounds", 'Give a list such as [{ play: "glass", at: 4 }].')
+  return sounds.map((asked: unknown, index) => {
+    const field = `sounds.${String(index)}`
+    if (!plain(asked) || asked.play === undefined) return wrong(`${field}.play`, "Say which sound it plays.")
+    only(at, asked, soundFields, "A sound of a shot")
+    const given = starts.filter((name) => asked[name] !== undefined)
+    if (given.length !== 1)
+      wrong(`${field}.at`, "Say once when it plays: at with a beat, or with, after or before a layer or a move.")
+    const [mark] = given.filter((name) => name !== "at")
+    if (mark === undefined) return asked
+    if (shot === undefined) return wrong(`${field}.${mark}`, "The shot has no layers yet. Give at, or update the shot.")
+    const named = markOf(at, `${field}.${mark}`, asked[mark], { layer: shot })
+    if (named.move === undefined)
+      return wrong(`${field}.${mark}`, `${named.layer} has no move. Give at, or a layer that moves.`)
+    return { ...asked, [mark]: named }
+  }) as unknown as doom.Timing["sounds"]
 }
 
 export function joinFrom(at: OperationContext, join: unknown): doom.Timing["join"] {

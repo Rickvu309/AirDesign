@@ -14,7 +14,7 @@ export const shift = defineOperation({
   example: "shift({ shot: slide, from: 0, by: 1 })",
   run: (at, { shot, from = 0, by }) =>
     at.allOrNothing(async () => {
-      const [target, { camera, ...timing }] = flatShot(at, shot)
+      const [target, { camera, sounds, ...timing }] = flatShot(at, shot)
       if (typeof from !== "number" || typeof by !== "number" || !Number.isInteger(by * 2))
         return wrongIn(at)("by", "Give from, a beat, and by, how many beats later (or earlier, below 0), in halves.")
       const beats = Math.max(0.5, timing.beats + by)
@@ -28,6 +28,12 @@ export const shift = defineOperation({
         const next = later(start + plus)
         return next === start + plus ? move : { ...rest, at: next }
       }
+      const rings = (one: NonNullable<doom.Timing["sounds"]>[number]) => {
+        if (one.at === undefined) return one
+        const { plus = 0, ...rest } = one
+        const next = later(one.at + plus)
+        return next === one.at + plus ? one : { ...rest, at: next }
+      }
       const layers = movesUnder(at.view, target)
       if (layers.length > 0)
         await writeMotion(
@@ -37,7 +43,12 @@ export const shift = defineOperation({
       const looks = camera?.map((look) =>
         (look.with ?? look.after ?? look.before) === undefined ? { ...look, at: later(look.at) } : look,
       )
-      await writeTiming(at, target, { ...timing, beats, ...(looks === undefined ? {} : { camera: looks }) })
+      await writeTiming(at, target, {
+        ...timing,
+        beats,
+        ...(looks === undefined ? {} : { camera: looks }),
+        ...(sounds === undefined ? {} : { sounds: sounds.map(rings) }),
+      })
       return { beats }
     }),
 })

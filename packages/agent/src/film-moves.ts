@@ -278,8 +278,12 @@ const marks = ["with", "after", "before"] as const
 
 export function nextMoveId(at: OperationContext, layer: doom.NodeId): number {
   const slide = doom.slideOf(at.view, layer)
-  const named = (slide === undefined ? [] : movesUnder(at.view, slide)).flatMap(([, { moves }]) =>
-    moves.flatMap((move) => marks.flatMap((name) => (move[name]?.layer === layer ? (move[name].move ?? 0) : []))),
+  const waiting = [
+    ...(slide === undefined ? [] : movesUnder(at.view, slide)).flatMap(([, { moves }]) => moves),
+    ...((slide === undefined ? undefined : timingOf(at.view, slide))?.sounds ?? []),
+  ]
+  const named = waiting.flatMap((one) =>
+    marks.flatMap((name) => (one[name]?.layer === layer ? (one[name].move ?? 0) : [])),
   )
   return Math.max(0, ...named, ...motionOf(at.view, layer).moves.map(({ id }) => id)) + 1
 }

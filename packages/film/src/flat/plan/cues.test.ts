@@ -279,3 +279,128 @@ it("hears rows come, rest and go", () => {
   expect(cues[0]!.each).toHaveLength(3)
   expect(cues[1]!.at).toBeCloseTo(4, 0)
 })
+
+const typing = { at: 1, for: 2, feel: "even" as const, from: { typed: 0 } }
+const flies = { at: 4, for: 1, from: { x: -900 } }
+
+it("plays the sound of a move louder, softer, earlier or later, and another one if asked", () => {
+  const [plain] = heard({ "n:2": [flies] })
+  expect(plain).toMatchObject({ sound: "land" })
+  const [moved] = heard({ "n:2": [{ ...flies, sound: { loud: 0.5, plus: -0.5 } }] })
+  expect(moved).toMatchObject({ sound: "land", at: plain!.at - 0.5, loud: plain!.loud / 2 })
+  expect(heard({ "n:2": [{ ...flies, sound: { play: "glass", plus: 1 } }] })).toMatchObject([
+    { sound: "glass", at: plain!.at + 1, loud: 0.8 },
+  ])
+  const [keys, later] = [undefined, { plus: 0.5 }].map((sound) =>
+    heard({ "n:5": [sound === undefined ? typing : { ...typing, sound }] }),
+  )
+  expect(later![0]!.each!.map(({ at }) => at - 0.5)).toEqual(keys![0]!.each!.map(({ at }) => expect.closeTo(at, 6)))
+  for (const sound of [{ loud: 0 }, { play: "none", loud: 2 }])
+    expect(heard({ "n:2": [{ ...flies, sound }] })).toEqual([])
+})
+
+it("still rings the name when its move only says how loud", () => {
+  const rises = { at: 2, for: 1, from: { y: 300, opacity: 0 } }
+  const rung = heard({ "n:4": [{ ...rises, sound: { loud: 0.4 } }] }, {}, undefined, true)
+  expect(rung).toMatchObject([{ sound: "name", loud: 0.4 }])
+})
+
+it("adds sounds to a shot, on a beat or beside a move", () => {
+  const sounds = [
+    { play: "breath", at: 0.5, loud: 0.5 },
+    { play: "rise", before: { layer: on("n:2"), move: 1 }, plus: -1 },
+    { play: "glass", after: { layer: on("n:2") } },
+    { play: "hit", with: { layer: on("n:9") } },
+    { play: "land", at: 4.9 },
+    { play: "drop", at: 9 },
+  ]
+  const cues = heard({ "n:2": [{ ...flies, sound: "none" }] }, { timing: { beats: 8, sounds } })
+  expect(cues.map(({ sound, at }) => [sound, at])).toEqual([
+    ["breath", 0.5],
+    ["rise", 3],
+    ["land", 4.9],
+    ["glass", 5],
+  ])
+  expect(cues[0]).toMatchObject({ loud: 0.4, by: "shot" })
+  expect(cues[3]).toMatchObject({ layer: "n:2", pan: expect.any(Number) })
+})
+
+it("silences or changes the air of one camera move and of a join", () => {
+  const camera = (sound?: string) => [
+    { at: 1, x: 200, y: 200, w: 300, ...(sound === undefined ? {} : { sound }) },
+    { at: 5, x: 960, y: 540, w: 1920 },
+  ]
+  const flown = (sound?: string) => heard({}, { timing: { beats: 8, camera: camera(sound) } })
+  expect(flown().map(({ at }) => at)).toEqual([1, 5])
+  expect(flown("none").map(({ at }) => at)).toEqual([5])
+  expect(flown("land")).toMatchObject([
+    { sound: "land", at: 2, by: "camera" },
+    { sound: "swish", at: 5 },
+  ])
+  const leaving = { "n:2": [{ at: 1.1, for: 0.6, to: { x: 2400 } }] }
+  const beneath = (sound?: string) => heard(leaving, { timing: { beats: 8, camera: camera(sound) } })
+  expect(beneath()).toMatchObject([
+    { at: 1, by: "camera" },
+    { at: 5, by: "camera" },
+  ])
+  expect(beneath("none")).toMatchObject([{ at: 5, by: "camera" }])
+  const cutting = [
+    { at: 2, x: 200, y: 200, w: 300, feel: "cut", sound: "hit" },
+    { at: 2, x: 900, y: 500, w: 1700, sound: "glass" },
+  ]
+  expect(heard({}, { timing: { beats: 8, camera: cutting as never } })).toMatchObject([
+    { sound: "hit", at: 2 },
+    { sound: "glass", at: 3 },
+  ])
+  const crossed = (more: object) => {
+    const timing = {
+      beats: 8,
+      ...more,
+      join: { how: "push" as const, ...("join" in more ? (more.join as object) : {}) },
+    }
+    return heard({}, { timing }, shotOf({}))
+  }
+  expect(crossed({})).toMatchObject([{ sound: "swish", at: -0.5 }])
+  expect(crossed({ join: { sound: "none" } })).toEqual([])
+  expect(crossed({ join: { sound: "hit" } })).toMatchObject([{ sound: "hit", at: 0, by: "join" }])
+  expect(crossed({ sound: "none", join: { sound: "rise" } })).toMatchObject([{ sound: "rise", at: -0.5 }])
+})
+
+it("gives a camera move that waits for a layer its own sound, when that move starts", () => {
+  const camera = [{ at: 0, after: { layer: "n:2" as never, move: 1 }, plus: 1, x: 200, y: 200, w: 300 }]
+  const moves: Said = { "n:2": [{ at: 1, for: 1, to: { opacity: 0.9 } }] }
+  const flown = (sound?: string) =>
+    heard(moves, { timing: { beats: 8, camera: camera.map((look) => ({ ...look, ...(sound && { sound }) })) } })
+  expect(flown()).toMatchObject([{ at: 3, sound: "swish", by: "camera" }])
+  expect(flown("none")).toEqual([])
+  expect(flown("hit")).toMatchObject([{ at: 4, sound: "hit", by: "camera" }])
+})
+
+it("treats a move at no loudness as silent, so its neighbour is still heard", () => {
+  const leaves = (x: number, sound?: Move["sound"]) => [{ at: 1, for: 0.6, to: { x }, ...(sound && { sound }) }]
+  const heardWith = (sound?: Move["sound"]) => heard({ "n:2": leaves(2400, sound), "n:4": leaves(-1400) })
+  expect(heardWith({ loud: 0 })).toEqual(heardWith("none"))
+  expect(heardWith({ play: "swish", loud: 0 })).toEqual(heardWith("none"))
+  const timing = { beats: 8, sounds: [{ play: "glass", at: 3, loud: 0 }] }
+  expect(heard({}, { timing })).toEqual([])
+})
+
+it("keeps the rhythm of typing that is moved before the first beat", () => {
+  const typed = (sound?: Move["sound"]) => [
+    { at: 2, for: 2, to: { typed: 1 }, from: { typed: 0 }, ...(sound && { sound }) },
+  ]
+  const beats = (sound?: Move["sound"]) => heard({ "n:5": typed(sound as never) })[0]!.each!.map(({ at }) => at)
+  const [usual, early] = [beats(), beats({ plus: -100 })]
+  expect(early[0]).toBe(0)
+  for (const [at, beat] of early.entries()) expect(beat).toBeCloseTo(usual[at]! - usual[0]!)
+})
+
+it("keeps a join silent beside the shot's own sound without hiding a layer that leaves", () => {
+  const leaves = { "n:2": [{ at: 0, for: 0.6, to: { x: 2400 } }] }
+  const beside = (sound?: string) => {
+    const join = { how: "push" as const, for: 0.2, ...(sound === undefined ? {} : { sound }) }
+    return heard(leaves, { timing: { beats: 8, sound: "hit", join } }, shotOf({}))
+  }
+  expect(beside("none")).toEqual(beside())
+  expect(heard({}, { timing: { beats: 8, join: { how: "push", sound: "hit" } } })).toEqual([])
+})
