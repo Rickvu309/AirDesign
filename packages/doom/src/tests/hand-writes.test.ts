@@ -238,6 +238,16 @@ function intentWritesOf(doom: Doom, intent: Parameters<typeof intentWrites>[1][n
 }
 
 describe("a redraw keeps every marked field and draws the rest", () => {
+  it("keeps how a layer moves when its number changes", () => {
+    const { doom, root, value } = placedBlock()
+    const motion = { moves: [{ id: 1, at: 2, from: { count: 0 } }] }
+    const { after } = landed(doom, [{ node: value, prop: "motion", value: motion }])
+    const drawn = redrawn(after, root, drawing(first), drawing(second)).after
+    expect(propOf(drawn.nodes.get(value), "motion")).toEqual(motion)
+    expect(textAt(drawn, value)?.chars).toBe("57")
+    expect(linked(drawn, root)).toBe(true)
+  })
+
   it("keeps a marked colour although it equals the drawing it replaced, and draws its neighbours", () => {
     const { doom, root, value, label } = placedBlock(false)
     const recoloured = landed(doom, [{ node: value, prop: "fills", value: solid("accent2") }]).after

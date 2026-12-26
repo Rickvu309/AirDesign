@@ -19,7 +19,7 @@ import {
   valueWriteKey,
 } from "../model/index.js"
 
-const oldHandEdits = new Set(["text", "fills", "strokes", "hidden", "opacity"])
+const oldHandEdits = new Set(["text", "fills", "strokes", "hidden", "opacity", "motion"])
 const oldRootPlacement = new Set(["box", "sizing", "cell", "plot", "graph", "absolute", "name", "locked"])
 const oldKept = (prop: string, root: boolean) => oldHandEdits.has(prop) || (root && oldRootPlacement.has(prop))
 const oldFamily = (key: string) =>
