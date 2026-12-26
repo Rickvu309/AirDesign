@@ -67,6 +67,28 @@ test("a photo thrown whole is shown, and cutting it out later changes what is th
   expect(after!.thing - before!.thing, seen).toBeGreaterThan(0.02)
 })
 
+const inBubbles = (): Film => {
+  const plain = toyShot("bubbles", 10, 200)
+  const word = { text: "", place: "front", size: 1, ink: "rgb(255, 255, 255)" } as const
+  const set = { name: "bubbles", props: { colors: "rgb(20, 60, 140)", many: 200, burst: 5 } }
+  return { ...plain, shots: [{ ...plain.shots[0], word, set }] }
+}
+
+test("a drop carries the product in, bursts, and leaves the product standing", async ({ page }) => {
+  await openFilmPage(page, built)
+  const tried = await page.evaluate(
+    async (film) => (window as unknown as Tries).filmTries.staged(film, [0.3, 4.6, 9.5]),
+    inBubbles(),
+  )
+
+  expect(tried.failed).toEqual([])
+  const [empty, held, stands] = tried.seen
+  const seen = JSON.stringify(tried.seen)
+  expect(empty!.thing, seen).toBeLessThan(0.01)
+  expect(held!.thing, seen).toBeGreaterThan(0.05)
+  expect(stands!.thing, seen).toBeGreaterThan(0.05)
+})
+
 const inThread = (props: Record<string, number | string> = {}): Film => {
   const plain = toyShot("thread", 12, 1)
   const word = { text: "", place: "front", size: 1, ink: "rgb(255, 255, 255)" } as const
@@ -99,14 +121,18 @@ const plainly = (): Film => {
   }
 }
 
-test("a shot in thread leaves the light of the next film as it was", async ({ page }) => {
-  await openFilmPage(page, built)
-  const tried = await page.evaluate(
-    async ([plain, world]) => (window as unknown as Tries).filmTries.around(plain, world, 40),
-    [plainly(), inThread({ many: 80 })] as const,
-  )
+for (const [name, world] of [
+  ["thread", inThread({ many: 80 })],
+  ["bubbles", inBubbles()],
+] as const)
+  test(`a shot in ${name} leaves the light of the next film as it was`, async ({ page }) => {
+    await openFilmPage(page, built)
+    const tried = await page.evaluate(
+      async ([plain, other]) => (window as unknown as Tries).filmTries.around(plain, other, 40),
+      [plainly(), world] as const,
+    )
 
-  expect(tried.failed).toEqual([])
-  expect(tried.same).toBe(0)
-  expect(tried.other).toBeGreaterThan(40)
-})
+    expect(tried.failed).toEqual([])
+    expect(tried.same).toBe(0)
+    expect(tried.other).toBeGreaterThan(40)
+  })

@@ -15,6 +15,7 @@ import { worldOf } from "../photo/world.js"
 import { radians } from "../pose/numbers.js"
 import { posterOf } from "../poster/poster.js"
 import { posterWords, thrownIn } from "../poster/plan.js"
+import { bubblesOf } from "../bubbles/bubbles.js"
 import { roundOf } from "../round/round.js"
 import { trayOf } from "../tray/tray.js"
 import { threadOf } from "../thread/thread.js"
@@ -58,10 +59,17 @@ type Want = {
   readonly thrown?: readonly Material[]
   readonly thin?: boolean
 }
-type Whole = "avalanche" | "poster" | "place" | "thread" | "tray"
+type Whole = "avalanche" | "bubbles" | "poster" | "place" | "thread" | "tray"
 type Kind = "print" | "photo" | "world" | "solid" | "leap" | "round" | Whole
 
-const filling: readonly string[] = ["avalanche", "poster", "place", "thread", "tray"] satisfies readonly Whole[]
+const filling: readonly string[] = [
+  "avalanche",
+  "bubbles",
+  "poster",
+  "place",
+  "thread",
+  "tray",
+] satisfies readonly Whole[]
 const fills = (name?: string): name is Whole => name !== undefined && filling.includes(name)
 
 const leaps = ({ set, actors: [lead] }: Shot, material: readonly Material[]): boolean =>
@@ -84,6 +92,7 @@ const makers: Readonly<Record<Kind, Maker>> = {
   solid: async (material, sources) => solidOf(material, sources, "alone"),
   round: roundOf,
   avalanche: avalancheOf,
+  bubbles: bubblesOf,
   tray: trayOf,
   place: async (material, sources, { place }) => {
     if (place === undefined) throw new Error("this shot has no photo of a place")
