@@ -1,10 +1,28 @@
 import * as doom from "@airdesign/doom"
 import type { SvgArt, SvgNode } from "./svg-art.js"
+import {
+  coordinateMost,
+  hold,
+  isAscii,
+  linked,
+  listOf,
+  matrixOf,
+  NotPlain,
+  oneOf,
+  part,
+  placed,
+  isPlainText,
+  ramps,
+  readAll,
+  rooted,
+  shapes,
+  stop,
+  unseen,
+} from "./svg-grammar.js"
 import { parseSvg } from "./svg-xml.js"
 
 type Room = { readonly width: number; readonly height: number }
 type Attributes = Readonly<Record<string, unknown>>
-type Test = (value: string) => boolean
 
 const most = {
   bytes: 200_000,
@@ -13,10 +31,12 @@ const most = {
   layered: 60,
   dashes: 5_000,
   depth: 24,
-  coordinate: 100_000,
+  group: 1_000,
 }
 const rounding = 0.0005
 const shiftMost = 1 / 2_000
+const slipMost = 1 / 50
+const rampSlipMost = 1 / 100
 const gradientLeast = 0.05
 const stopGap = 0.1
 const dotLeast = 0.005
@@ -26,155 +46,9 @@ const farMost = 3
 const broad = 8
 const bendLeast = 2
 
-const numeral = /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?$/i
-const isNumber: Test = (value) => numeral.test(value) && Math.abs(Number(value)) <= most.coordinate
-const isLength: Test = (value) => isNumber(value.replace(/px$/, ""))
-const isSize: Test = (value) => isLength(value) && Number.parseFloat(value) >= 0
-const isShare: Test = (value) => isNumber(value) && Number(value) >= 0 && Number(value) <= 1
-const isPart: Test = (value) => isNumber(value.replace(/%$/, ""))
-const part = (value: string) => Number.parseFloat(value) / (value.endsWith("%") ? 100 : 1)
-const isOffset: Test = (value) => isPart(value) && isShare(String(part(value)))
-const isSpan: Test = (value) => isPart(value) || isLength(value)
-const anything: Test = () => true
-const oneOf =
-  (...words: readonly string[]): Test =>
-  (value) =>
-    words.includes(value)
-
-const listOf = (value: string) => value.trim().split(/[\s,]+/)
-
-const hex = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i
-const rgb = /^rgb\((\d{1,3}), ?(\d{1,3}), ?(\d{1,3})\)$/
-const words = oneOf("black", "white", "red", "green", "blue", "gray", "grey", "yellow", "orange", "silver")
-const isInk: Test = (value) =>
-  hex.test(value) ||
-  words(value) ||
-  (rgb
-    .exec(value)
-    ?.slice(1)
-    .every((part) => Number(part) <= 255) ??
-    false)
-const link = /^url\(#([\w.-]+)\)$/
-const linked = (value: unknown) => (typeof value === "string" ? link.exec(value)?.[1] : undefined)
-const isColor: Test = (value) => value === "none" || value === "currentColor" || isInk(value)
-
-const isDash: Test = (value) => value === "none" || listOf(value).every((part) => isNumber(part) && Number(part) >= 0)
-
-const unseen: Readonly<Record<string, Test>> = {
-  id: anything,
-  class: anything,
-  "xml:space": anything,
-  enableBackground: anything,
-  fontFamily: anything,
-  fontSize: anything,
-  fontStyle: anything,
-  fontWeight: anything,
-  textAnchor: anything,
-  visibility: oneOf("visible"),
-  display: oneOf("inline", "block"),
-  mixBlendMode: oneOf("normal"),
-  isolation: anything,
-  overflow: anything,
-  paintOrder: oneOf("normal"),
-  vectorEffect: oneOf("none"),
-  shapeRendering: oneOf("auto", "geometricPrecision"),
-}
-const inked: Readonly<Record<string, Test>> = {
-  ...unseen,
-  fill: (value) => isColor(value) || link.test(value),
-  fillRule: oneOf("nonzero", "evenodd"),
-  fillOpacity: isShare,
-  stroke: isColor,
-  strokeWidth: isSize,
-  strokeOpacity: isShare,
-  strokeLinecap: oneOf("butt", "round", "square"),
-  strokeLinejoin: oneOf("miter", "round", "bevel"),
-  strokeMiterlimit: (value) => isNumber(value) && Number(value) >= 1,
-  strokeDasharray: isDash,
-  strokeDashoffset: isLength,
-  color: isInk,
-}
-const styled: Readonly<Record<string, Test>> = { ...inked, clipRule: oneOf("nonzero", "evenodd"), opacity: isShare }
-const placed = { ...styled, transform: anything, clipPath: (value: string) => link.test(value) }
-const rooted = {
-  ...inked,
-  clipRule: oneOf("nonzero", "evenodd"),
-  xmlns: anything,
-  width: isSize,
-  height: isSize,
-  viewBox: anything,
-}
-
-const isPoints: Test = (value) => {
-  const parts = listOf(value)
-  return parts.length >= 4 && parts.length % 2 === 0 && parts.every(isNumber)
-}
-const shapes: Readonly<Record<string, Readonly<Record<string, Test>>>> = {
-  path: { d: (value) => doom.pathSegments(value, true).length > 0 },
-  rect: { x: isLength, y: isLength, width: isSize, height: isSize, rx: isSize, ry: isSize },
-  circle: { cx: isLength, cy: isLength, r: isSize },
-  ellipse: { cx: isLength, cy: isLength, rx: isSize, ry: isSize },
-  line: { x1: isLength, y1: isLength, x2: isLength, y2: isLength },
-  polyline: { points: isPoints },
-  polygon: { points: isPoints },
-}
-const ramp = {
-  id: anything,
-  gradientUnits: oneOf("userSpaceOnUse", "objectBoundingBox"),
-  gradientTransform: anything,
-  spreadMethod: oneOf("pad"),
-}
-const ramps: Readonly<Record<string, Readonly<Record<string, Test>>>> = {
-  linearGradient: { ...ramp, x1: isSpan, y1: isSpan, x2: isSpan, y2: isSpan },
-  radialGradient: { ...ramp, cx: isSpan, cy: isSpan, r: isSpan, fx: isSpan, fy: isSpan },
-}
-const stop = { ...unseen, offset: isOffset, stopColor: isInk, stopOpacity: oneOf("1") }
-
-class NotPlain extends Error {}
-
-function hold(kept: boolean): asserts kept {
-  if (!kept) throw new NotPlain()
-}
-
-function readAll(attributes: Attributes, tests: Readonly<Record<string, Test>>): void {
-  for (const [name, value] of Object.entries(attributes))
-    hold(Object.hasOwn(tests, name) && typeof value === "string" && tests[name]!(value))
-}
-
-const step = /([a-zA-Z]+)\(([^()]*)\)[\s,]*/y
-const steps: Readonly<Record<string, readonly number[]>> = {
-  matrix: [6],
-  translate: [1, 2],
-  scale: [1, 2],
-  rotate: [1, 3],
-}
-
-function matrixOf(value: unknown): doom.Matrix {
-  let matrix = doom.identityMatrix
-  if (value === undefined) return matrix
-  const text = String(value).trim()
-  hold(text !== "")
-  for (step.lastIndex = 0; step.lastIndex < text.length;) {
-    const [, name = "", args = ""] = step.exec(text) ?? []
-    const parts = listOf(args)
-    hold(Object.hasOwn(steps, name) && steps[name]!.includes(parts.length) && parts.every(isNumber))
-    const [a = 0, b, c, d = 0, e = 0, f = 0] = parts.map(Number)
-    const turn = (a * Math.PI) / 180
-    const [sin, cos] = [Math.sin(turn), Math.cos(turn)]
-    const [x, y] = [b ?? 0, c ?? 0]
-    const next: Readonly<Record<string, doom.Matrix>> = {
-      matrix: [a, x, y, d, e, f],
-      translate: [1, 0, 0, 1, a, x],
-      scale: [a, 0, 0, b ?? a, 0, 0],
-      rotate: [cos, sin, -sin, cos, x - cos * x + sin * y, y - sin * x - cos * y],
-    }
-    matrix = doom.multiplyMatrix(matrix, next[name]!)
-  }
-  return matrix
-}
-
-const roundedOf = (matrix: doom.Matrix) =>
-  matrix.map((value) => Math.round(value * 1_000) / 1_000) as unknown as doom.Matrix
+const written = (value: number) => Math.round(value * 1_000) / 1_000
+const slip = (value: number) => Math.abs(value - written(value))
+const roundedOf = (matrix: doom.Matrix) => matrix.map(written) as unknown as doom.Matrix
 
 const stretch = ([a, b, c, d]: doom.Matrix) => {
   const [sum, area] = [a * a + b * b + c * c + d * d, a * d - b * c]
@@ -186,6 +60,7 @@ type Place = {
   readonly matrix: doom.Matrix
   readonly rounded: doom.Matrix
   readonly depth: number
+  readonly groups: readonly doom.Matrix[]
 }
 type Look = Readonly<Record<string, string>>
 
@@ -213,10 +88,11 @@ function pointsOf([tag, attributes]: SvgNode): readonly (doom.Point | null)[] {
     { x: right, y },
     { x: right, y: bottom },
     { x, y: bottom },
+    { x, y },
   ]
 }
 
-function measured(points: readonly (doom.Point | null)[], { matrix, rounded }: Place) {
+function measured(points: readonly (doom.Point | null)[], { matrix, rounded }: Pick<Place, "matrix" | "rounded">) {
   let [reach, far, length, shift] = [0, 0, 0, 0]
   let last: doom.Point | null = null
   for (const point of points) {
@@ -298,6 +174,10 @@ const idle = ([tag, attributes]: SvgNode) => {
   return kinds.some((kind, at) => kind === "move" && ["close", "move", undefined].includes(kinds[at + 1]))
 }
 
+const identity = doom.identityMatrix
+const unmoved: Place = { matrix: identity, rounded: identity, depth: 0, groups: [] }
+const faded = (attributes: Attributes) => attributes["opacity"] !== undefined && attributes["opacity"] !== "1"
+
 class Reading {
   private readonly ids = new Map<string, SvgNode>()
   private readonly used = { shapes: 0, segments: 0, layered: 0 }
@@ -336,10 +216,33 @@ class Reading {
     hold(this.used[what] <= most[what])
   }
 
-  private gradient(id: string): void {
+  private gradient(id: string, place: Place): void {
     const found = this.ids.get(id)
     hold(found !== undefined && Object.hasOwn(ramps, found[0]))
     this.spend("layered")
+    const [tag, attributes] = found
+    const on = attributes["gradientUnits"] === "userSpaceOnUse" ? place : unmoved
+    const turned = matrixOf(attributes["gradientTransform"])
+    const run = (name: string, fallback: number) => part(String(attributes[name] ?? fallback))
+    const [x, y, r] = [run("cx", 0.5), run("cy", 0.5), run("r", 0.5)]
+    const ends =
+      tag === "linearGradient"
+        ? [
+            { x: run("x1", 0), y: run("y1", 0) },
+            { x: run("x2", 1), y: run("y2", 0) },
+          ]
+        : [
+            { x, y },
+            { x: x + r, y },
+            { x, y: y + r },
+          ]
+    const exact = ends.map((end) => doom.applyMatrix(doom.multiplyMatrix(on.matrix, turned), end))
+    const painted = ends.map((end) =>
+      doom.applyMatrix(doom.multiplyMatrix(on.rounded, roundedOf(turned)), { x: written(end.x), y: written(end.y) }),
+    )
+    const between = (a: doom.Point, b: doom.Point) => Math.hypot(a.x - b.x, a.y - b.y)
+    const reach = Math.min(...exact.slice(1).map((end) => between(end, exact[0]!)))
+    hold(exact.every((end, at) => between(end, painted[at]!) <= reach * rampSlipMost))
   }
 
   private shape(node: SvgNode, look: Look, place: Place): void {
@@ -348,30 +251,43 @@ class Reading {
     this.spend("segments", points.length)
     const { reach, far, length, shift } = measured(points, place)
     const { least, most: grown } = stretch(place.matrix)
-    hold(reach <= most.coordinate && far <= this.farMost && shift + rounding * grown <= this.shiftMost)
+    hold(reach <= coordinateMost && far <= this.farMost && shift + rounding * grown <= this.shiftMost)
     if (look["fill"] !== "none") {
       if (look["fillRule"] === "evenodd") this.odd = true
       else hold(!this.odd || !knotted(node))
     }
     const stroke = look["stroke"] ?? "none"
-    const weight = Number.parseFloat(look["strokeWidth"] ?? "1")
-    if (stroke === "none" || weight === 0) return
+    const weight = stroke === "none" ? 0 : Number.parseFloat(look["strokeWidth"] ?? "1")
+    const spike = weight * Math.max(2, Number(look["strokeMiterlimit"] ?? "4"))
+    for (const group of place.groups)
+      hold(measured(points, { matrix: group, rounded: group }).far + spike * stretch(group).most <= most.group)
+    if (weight === 0) return
     const pixel = least * this.least
     hold(weight * pixel >= 1 && grown <= least * unevenMost && !thin(node, weight) && !idle(node))
     hold(weight * pixel < broad || !cramped(node, weight))
+    hold(slip(weight) <= Math.min(weight * slipMost, this.shiftMost / grown))
+    hold(slip(Number(look["strokeMiterlimit"] ?? "4")) === 0)
     const dash = look["strokeDasharray"] ?? "none"
     if (dash !== "none") {
       const parts = listOf(dash).map(Number)
       const run = parts.reduce((sum, each) => sum + each, 0)
       hold(run >= weight && length / run <= most.dashes && !undashed(node))
       hold(look["strokeLinecap"] === "round" || !parts.includes(0))
+      const late = parts.reduce((sum, each) => sum + slip(each), 0) * (length / run)
+      hold((late + slip(Number.parseFloat(look["strokeDashoffset"] ?? "0"))) * grown <= this.shiftMost)
     }
     hold(!dotted(points, look["strokeLinecap"] === "round" ? dotLeast : 1 / pixel))
   }
 
-  private clip(id: string): void {
+  private clip(id: string, place: Place): void {
     const found = this.ids.get(id)
-    hold(found?.[0] === "clipPath" && found[2]?.length === 1)
+    const shape = found?.[2]?.[0]
+    hold(found?.[0] === "clipPath" && found[2]?.length === 1 && shape !== undefined && Object.hasOwn(shapes, shape[0]))
+    const own = doom.multiplyMatrix(matrixOf(found[1]["transform"]), matrixOf(shape[1]["transform"]))
+    const [matrix, rounded] = [doom.multiplyMatrix(place.matrix, own), doom.multiplyMatrix(place.rounded, own)]
+    const { far, shift } = measured(pointsOf(shape), { matrix, rounded })
+    const slack = rounding * (stretch(matrix).most + stretch(place.matrix).most)
+    hold(far <= this.farMost && shift + slack <= this.shiftMost)
     this.clipped = true
     this.spend("layered")
   }
@@ -413,6 +329,10 @@ class Reading {
       matrix: doom.multiplyMatrix(place.matrix, own),
       rounded: doom.multiplyMatrix(place.rounded, roundedOf(own)),
       depth: place.depth + 1,
+      groups: [
+        ...place.groups.map((group) => doom.multiplyMatrix(group, own)),
+        ...(faded(attributes) ? [identity] : []),
+      ],
     }
   }
 
@@ -422,7 +342,7 @@ class Reading {
     if (tag === "defs" || tag === "clipPath") {
       readAll(
         attributes,
-        tag === "defs" ? unseen : { ...unseen, clipPathUnits: oneOf("userSpaceOnUse"), transform: anything },
+        tag === "defs" ? unseen : { ...unseen, clipPathUnits: oneOf("userSpaceOnUse"), transform: isAscii },
       )
       const inside = tag === "defs" ? place : this.placed(attributes, place)
       for (const child of children) this.read(child, {}, inside, tag === "clipPath")
@@ -433,16 +353,17 @@ class Reading {
     readAll(attributes, { ...placed, ...shape })
     this.ruled ||= shape === undefined && attributes["clipRule"] === "evenodd"
     hold(!clips || attributes["clipPath"] === undefined)
-    if (attributes["opacity"] !== undefined && attributes["opacity"] !== "1") this.spend("layered")
-    const clip = linked(attributes["clipPath"])
-    if (clip !== undefined) this.clip(clip)
+    hold(tag !== "ellipse" || (attributes["rx"] !== undefined && attributes["ry"] !== undefined))
+    if (faded(attributes)) this.spend("layered")
     const here = this.placed(attributes, place)
+    const clip = linked(attributes["clipPath"])
+    if (clip !== undefined) this.clip(clip, here)
     const worn = { ...look, ...(attributes as Look) }
     if (shape === undefined) for (const child of children) this.read(child, worn, here)
     else {
       const fill = linked(worn["fill"])
       if (fill !== undefined) {
-        this.gradient(fill)
+        this.gradient(fill, here)
         hold(!idle(node))
       }
       this.shape(node, worn, here)
@@ -450,31 +371,15 @@ class Reading {
   }
 }
 
-const inlineStyle = / style="([^"]*)"/g
-const styleName = /^\s*([\w-]+)\s*$/
-
-const plainStyles = (text: string) =>
-  [...text.matchAll(inlineStyle)].every(([, rules = ""]) =>
-    rules
-      .split(";")
-      .filter((rule) => rule.trim() !== "")
-      .every((rule) => {
-        const name = styleName
-          .exec(rule.split(":", 1)[0]!)?.[1]
-          ?.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase())
-        return name !== undefined && (Object.hasOwn(styled, name) || name === "stopColor" || name === "stopOpacity")
-      }),
-  )
-
 export function plainSvg(bytes: Uint8Array, room: Room): boolean {
   if (bytes.byteLength > most.bytes) return false
-  const parsed = parseSvg(bytes)
-  if (parsed === undefined || !plainStyles(new TextDecoder().decode(bytes))) return false
+  const text = new TextDecoder().decode(bytes)
+  const parsed = isPlainText(text) ? parseSvg(bytes) : undefined
+  if (parsed === undefined) return false
   const { nodes, root } = parsed.art
   try {
     const reading = new Reading(parsed.art, room)
-    for (const node of nodes)
-      reading.read(node, root as Look, { matrix: doom.identityMatrix, rounded: doom.identityMatrix, depth: 0 })
+    for (const node of nodes) reading.read(node, root as Look, unmoved)
     return reading.clear
   } catch (error) {
     if (error instanceof NotPlain) return false
