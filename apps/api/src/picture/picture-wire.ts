@@ -38,6 +38,7 @@ export type Made =
 
 export type FromPainter =
   | { readonly ask: number; readonly question: Asked }
+  | { readonly part: number; readonly bytes: Uint8Array }
   | { readonly done: number; readonly made: Made }
   | { readonly ready: true }
 

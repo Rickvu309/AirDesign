@@ -273,6 +273,35 @@ describe("the server exports a deck when an agent asks", () => {
   )
 })
 
+describe("a PNG export of many slides", () => {
+  const ask = { account: "one@example.com", fold: made.doom, slides, sources }
+
+  it("stops when the file grows past its size, then exports again", async () => {
+    const small = new ServerPictures({ ...pictureLimits, ms: 60_000, fileMb: 0.03 })
+    try {
+      expect(await small.exportDeck({ ...ask, format: "png" })).toEqual({
+        failure: "heavy",
+        why: "the file grew past 0.03 MB",
+      })
+      expect(await small.exportDeck({ ...ask, format: "pdf" })).toHaveProperty("file", "Q3 Board.pdf")
+    } finally {
+      await small.close()
+    }
+  }, 60_000)
+
+  it("joins the slides of this export in order, and none left over from the one before", async () => {
+    const late = new ServerPictures(pictureLimits, new URL("./testing/late-part-child.ts", import.meta.url))
+    try {
+      expect(await late.exportDeck({ ...ask, format: "png" })).toEqual({
+        file: "Deck.zip",
+        bytes: Buffer.from([1, 2, 3]),
+      })
+    } finally {
+      await late.close()
+    }
+  }, 30_000)
+})
+
 describe("the server exports a page at the size a person prints or posts", () => {
   const made = (size: { readonly w: number; readonly h: number; readonly product?: doom.Product }, pages = 1) =>
     doom.doomFromTree({

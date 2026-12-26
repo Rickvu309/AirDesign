@@ -27,6 +27,7 @@ export const pictureLimits = {
   waitMs: 15_000,
   idleMs: 60_000,
   heldBytes: 32_000_000,
+  fileMb: 320,
   width: 1_280,
   height: 2_560,
 } as const
@@ -122,6 +123,9 @@ const exportHalted = (why: Halt): ServerExport =>
 const exportMade = (made: Made): ServerExport =>
   "bytes" in made ? made : { failure: "failure" in made && made.failure === "fonts" ? "fonts" : "failed" }
 
+const whole = (made: Made, parts: readonly Uint8Array[]): Made =>
+  "file" in made && parts.length > 0 ? { file: made.file, bytes: Buffer.concat([...parts, made.bytes]) } : made
+
 const ownFile = fileURLToPath(import.meta.url)
 const childFile = new URL(`./picture-child${extname(ownFile)}`, import.meta.url)
 const fromSource = extname(ownFile) === ".ts"
@@ -147,7 +151,7 @@ export class ServerPictures {
   private ready = false
   private replies: Promise<void> = Promise.resolve()
   private sent: doom.Doom | undefined
-  private running: { readonly job: Job; readonly stop: () => void } | undefined
+  private running: { readonly job: Job; readonly parts: Uint8Array[]; readonly stop: () => void } | undefined
   private readonly waiting: Job[] = []
   private readonly served = new Map<string, number>()
   private turns = 0
@@ -339,11 +343,16 @@ export class ServerPictures {
       }
       const running = this.running
       if (running === undefined) return
-      if ("done" in message) {
-        if (message.done === running.job.id) this.end(running.job, () => running.job.done(message.made))
+      const { job, parts } = running
+      if ("part" in message) {
+        if (message.part === job.id) this.collect(parts, message.bytes)
         return
       }
-      this.answer(child, running.job, message.ask, message.question)
+      if ("done" in message) {
+        if (message.done === job.id) this.end(job, () => job.done(whole(message.made, parts)))
+        return
+      }
+      this.answer(child, job, message.ask, message.question)
     })
     const lost = (_code?: number | null, signal?: NodeJS.Signals | null) => {
       if (this.child !== child) return
@@ -363,6 +372,13 @@ export class ServerPictures {
     child.on("exit", lost)
     child.on("exit", () => clearInterval(watch))
     return child
+  }
+
+  private collect(parts: Uint8Array[], bytes: Uint8Array): void {
+    parts.push(bytes)
+    const total = parts.reduce((sum, part) => sum + part.length, 0)
+    if (total > this.limits.fileMb * 1_048_576)
+      this.drop({ heavy: `the file grew past ${counted(this.limits.fileMb)} MB` })
   }
 
   private memoryWhy(): string {
@@ -414,13 +430,13 @@ export class ServerPictures {
     this.child = child
     if (this.ready) return this.begin(child, job)
     const loading = setTimeout(() => this.drop("lost"), this.limits.startMs)
-    this.running = { job, stop: () => clearTimeout(loading) }
+    this.running = { job, parts: [], stop: () => clearTimeout(loading) }
   }
 
   private begin(child: ChildProcess, job: Job): void {
     this.running?.stop()
     const deadline = setTimeout(() => this.drop({ heavy: `painting took over ${counted(job.ms / 1000)} s` }), job.ms)
-    this.running = { job, stop: () => clearTimeout(deadline) }
+    this.running = { job, parts: [], stop: () => clearTimeout(deadline) }
     const fold = job.fold === undefined || this.sent === job.fold ? {} : { fold: doom.foldToJson(job.fold) }
     if (job.fold !== undefined) this.sent = job.fold
     child.send(job.job(job.id, fold))

@@ -7,10 +7,10 @@ import * as doom from "@airdesign/doom"
 import { loadSubsetter, losesColor, softLayers, writePdf } from "@airdesign/pdf"
 import type { PptxSlide } from "@airdesign/pptx"
 import { type Canvas, createCanvas, loadImage } from "@napi-rs/canvas"
-import { zipSync } from "fflate"
 
 import { loadMeasure } from "../platform/bake-measure.js"
 import { decodePicture } from "./picture-decode.js"
+import { opaquePng, zipParts } from "./picture-png.js"
 import { areaOf, layGrid, numbersFont } from "./picture-view.js"
 import type { Asked, ExportJob, FromPainter, Made, PaintJob, SheetJob, ToPainter } from "./picture-wire.js"
 
@@ -21,6 +21,10 @@ setInterval(() => {
   if (process.memoryUsage.rss() > memoryBytes) process.kill(process.pid, "SIGKILL")
 }, 25)
 const send = (message: FromPainter) => process.send?.(message)
+const sent = (message: FromPainter) =>
+  new Promise<void>((resolve, reject) => {
+    process.send?.(message, undefined, undefined, (error) => (error === null ? resolve() : reject(error)))
+  })
 const asked = new Map<number, { readonly resolve: (value: unknown) => void; readonly reject: (error: Error) => void }>()
 let nextAsk = 0
 
@@ -131,7 +135,7 @@ async function drawn<Drawn>(
   pdf: Uint8Array,
   { x, y, w }: Pick<ScreenshotArea, "x" | "y" | "w">,
   canvas: Canvas,
-  take: (canvas: Canvas) => Drawn,
+  take: (canvas: Canvas, at: number) => Drawn | Promise<Drawn>,
   background = "white",
 ) {
   const { pdfjs } = await loaded()
@@ -149,7 +153,7 @@ async function drawn<Drawn>(
       context.fillStyle = background
       context.fillRect(0, 0, width, height)
       await page.render({ canvasContext: context as never, canvas: canvas as never, viewport, background }).promise
-      pages.push(take(canvas))
+      pages.push(await take(canvas, number - 1))
       page.cleanup()
     }
     return pages
@@ -215,6 +219,7 @@ async function paint(job: PaintJob): Promise<Made> {
 }
 
 type Built = {
+  readonly id: number
   readonly fold: doom.Doom
   readonly deck: string
   readonly product: doom.Product
@@ -225,20 +230,23 @@ type Built = {
   readonly count: number
 }
 
-async function pngFile({ fold, deck, product, pdf, paper, numbers, count }: Built): Promise<Made> {
+async function pngFile({ id, fold, deck, product, pdf, paper, numbers, count }: Built): Promise<Made> {
   const { size } = doom.deckOf(fold)
   const { w, h } = pngSize(size, paper)
-  const pngs = await drawn(
-    await pdfOf(fold, pdf),
-    { x: 0, y: 0, w: size.w },
-    createCanvas(w, h),
-    (canvas) => new Uint8Array(canvas.toBuffer("image/png")),
-  )
-  const named = pngs.map((bytes, at) => ({ name: pngName(deck, product, numbers[at] ?? at + 1, count), bytes }))
-  const [only] = named
-  if (only !== undefined && named.length === 1) return { file: only.name, bytes: only.bytes }
-  const zipped = zipSync(Object.fromEntries(named.map(({ name, bytes }) => [name, [bytes, { level: 0 }]])))
-  return { file: `${exportBaseName(deck, product)}.zip`, bytes: zipped }
+  const zip = zipParts()
+  let packing: Promise<Extract<Made, { readonly file: string }> | undefined> = Promise.resolve(undefined)
+  await drawn(await pdfOf(fold, pdf), { x: 0, y: 0, w: size.w }, createCanvas(w, h), async (canvas, at) => {
+    await packing
+    const { data } = canvas.getContext("2d").getImageData(0, 0, w, h)
+    const file = pngName(deck, product, numbers[at] ?? at + 1, count)
+    packing = opaquePng({ width: w, height: h, rgba: new Uint8Array(data.buffer) }).then(async (bytes) => {
+      if (numbers.length === 1) return { file, bytes }
+      await sent({ part: id, bytes: zip.file(file, bytes) })
+      return undefined
+    })
+    packing.catch(() => undefined)
+  })
+  return (await packing) ?? { file: `${exportBaseName(deck, product)}.zip`, bytes: zip.end() }
 }
 
 const files: Readonly<Record<ExportFormat, (built: Built) => Promise<Made>>> = {
@@ -276,6 +284,7 @@ async function exported(job: ExportJob): Promise<Made> {
     link: (node: string) => doom.propOf(fold.nodes.get(node as doom.NodeId), "link"),
   }
   return files[job.format]({
+    id: job.id,
     fold,
     deck,
     product,
