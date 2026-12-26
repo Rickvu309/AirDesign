@@ -19,6 +19,25 @@ it("reads the slide keys and the screenshots a tab reports", () => {
   expect(readSlideScreenshots({ ...screenshots, images: [] })).toEqual({ ...screenshots, images: [] })
 })
 
+const moment = { beat: 0.5, things: [[0.1, 0.2, 0.3, 0.4], null], letters: [["K", 0, 0, 0.1, 0.2]] }
+
+it("reads where the things and letters of a shot stand, and keeps a picture without places it cannot trust", () => {
+  const [image] = screenshots.images
+  const placed = (moments: unknown) => ({ ...screenshots, images: [{ ...image, moments }] })
+  expect(readSlideScreenshots(placed([moment]))).toEqual(placed([moment]))
+  for (const bad of [
+    {},
+    [{ ...moment, beat: "1" }],
+    [{ ...moment, extra: 1 }],
+    [{ ...moment, things: [[0, 0, 1]] }],
+    [{ ...moment, things: [[0, 0, 1, Number.NaN]] }],
+    [{ ...moment, letters: [["a long word", 0, 0, 1, 1]] }],
+    [{ ...moment, letters: Array.from({ length: 101 }, () => ["K", 0, 0, 1, 1]) }],
+    Array.from({ length: 25 }, () => moment),
+  ])
+    expect(readSlideScreenshots(placed(bad))).toEqual(screenshots)
+})
+
 it("refuses screenshots it cannot trust", () => {
   const image = screenshots.images[0]
   for (const bad of [

@@ -88,12 +88,13 @@ insert({
 - `leap`: the person's own photo lies there as a print, the product jumps out of it on beat 4 and lands on beat 5. Give it 6 beats for the leap alone, or 12 and it multiplies into a crowd. It needs a photo that still has its background.
 - `avalanche`: one product, then thousands of it break loose and rush past you. 8 beats or more. It starts again from one, so cut to it from a close or quiet shot, never from a crowd.
 - `round`: 4 to 8 photos with one round thing in each, one actor for each photo. The circle stays in its place, turning, while everything around it changes on the beat. Give it about a beat for each photo.
+- `tray`: 14 to 32 of the product stand in a ring on a round tray. It spins with the music, stops, and all of them hop on the beat, a large one in the middle. `set: { name: "tray", props: { many: 23, dance: 1 } }`, `dance` from 0 to 1. 10 to 14 beats, one actor, no words. A photo with no cut-out is wrapped round a can, so use one only when it is a flat label for a drink.
 
 ## 5. Words are things
 
 `words: { text, place, size, ink }`. `place: "behind"` stands solid letters on the floor behind the product, `"floor"` lays them on it. `make: "painted"` puts them on the wall as paint. `size` is their share of the picture's width.
 
-- **`_` keeps a place for the product.** `"TWO_"` stands it after the word, `"GR_ND"` inside it, as tall as the letters. Leave out the product's `x`, `y` and `size`, and nothing can cover a letter. Use it for the name. It works once, for one product with `place: "behind"`: beside a crowd or on the floor it is written as a line.
+- **`_` keeps a place for the product.** `"TWO_"` stands it after the word, `"GR_ND"` inside it, as tall as the letters. Leave out the product's `x`, `y` and `size`, and nothing can cover a letter. Use it for the name. It works once, for one product with `place: "behind"`: beside a crowd or on the floor it is written as a line. Keep the letters solid with it: a wide product can cover painted ones.
 - **Without `_` a wide product hides the word behind it.** Move the letters up with `y`, or to the side with `x`, or give the word its own shot.
 - `text` takes up to three lines, split by `\n`. `line` is one small line under them, such as a date. `arrive: "whole"` brings the word in one piece instead of letter by letter.
 - One typeface for the whole film: `variables({ face })` with `anton` (tall, loud), `archivo` (wide, plain), `bodoni` (fine, for perfume and fashion), `newsreader` (a book) or `geist`. Choose it like the colours, from what the product is.
@@ -105,7 +106,7 @@ insert({
 
 `screenshot({ target: shot })` gives four moments of one shot; `screenshot()` gives the whole film as one numbered sheet. Look at the first, middle and last frame of **every** shot, not one of each.
 
-`get().problems` lists what was measured to be wrong, such as a product that arrives late or two shots alike. Clear those first. Then say what you see before you change anything, and fix the worst first:
+`get().problems` lists what was measured to be wrong, such as a product that arrives late or two shots alike. The `problems` beside a picture say what was measured in it, every half beat: letters behind the product or never whole, a product cut off or small, an empty picture, nothing moving. Clear all of those first. Then say what you see before you change anything, and fix the worst first:
 
 - Is anything cut off that shouldn't be: a handle, a letter, the foot?
 - Do two frames of one shot look the same? Move the camera more.

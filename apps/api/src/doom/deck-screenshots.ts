@@ -1,6 +1,7 @@
 import {
   screenshotsWantedMilliseconds,
   type DeckId,
+  type ShotMoment,
   type SlideScreenshots,
   type TabSelection,
 } from "@airdesign/catalog"
@@ -21,7 +22,9 @@ export type ScreenshotKey = { readonly slide: NodeId; readonly key: string }
 
 type Taken = ReadonlyMap<NodeId, SlideShot>
 
-type Held = { readonly key: string; readonly data: string }
+type Held = { readonly key: string; readonly data: string; readonly moments?: readonly ShotMoment[] }
+
+const numberBytes = 56
 
 type Shots = {
   readonly revision: number
@@ -32,7 +35,10 @@ type Shots = {
 
 function heldBytes(shots: Shots): number {
   let total = 0
-  for (const each of shots.held.values()) total += each.data.length
+  for (const { data, moments = [] } of shots.held.values()) {
+    total += data.length
+    for (const { things, letters } of moments) total += (things.length * 4 + letters.length * 5) * numberBytes
+  }
   return total
 }
 
@@ -248,7 +254,7 @@ export class DeckScreenshots {
     const keys = new Map(screenshots.keys.map(({ slide, key }) => [slide, key]))
     const held = new Map<NodeId, Held>()
     for (const [slide, each] of was?.held ?? []) if (keys.get(slide) === each.key) held.set(slide, each)
-    for (const { slide, key, data } of screenshots.images) held.set(slide, { key, data })
+    for (const { slide, type: _type, ...image } of screenshots.images) held.set(slide, image)
     const fontFailures = new Map(
       [...(was?.fontFailures ?? [])].filter(([slide, failure]) => keys.get(slide) === failure.key && !held.has(slide)),
     )
@@ -262,6 +268,11 @@ export class DeckScreenshots {
     this.evict(shelf)
     this.wake(shelf)
     return missingOf(next)
+  }
+
+  moments(shelf: Shelf, { slide, key }: ScreenshotKey): readonly ShotMoment[] {
+    const held = this.shelves.get(shelf)?.held.get(slide)
+    return held?.key === key ? (held.moments ?? []) : []
   }
 
   fresh(shelf: Shelf, slide: NodeId, key: string): string | undefined {

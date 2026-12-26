@@ -4,14 +4,16 @@ import { shotsPerCall } from "./budget.js"
 import { contactSheets, shotsWithDeck } from "./contact-sheets.js"
 import type { DeckHost, Shot } from "./deck-host.js"
 import type { Plan } from "./execute-ops.js"
+import { shotIn } from "./film-problems.js"
+import { seenProblems } from "./film-seen.js"
 
 const layerOf = ({ view }: Shot) => (typeof view?.zoom === "string" ? view.zoom : undefined)
 
 export async function screenshots(plan: Plan, host: DeckHost) {
   const images: string[] = []
-  const shown: string[] = []
+  const shown: doom.NodeId[] = []
   const notes: string[] = []
-  const sheets: string[][] = []
+  const sheets: doom.NodeId[][] = []
   if (plan.shots.length === 0 && !plan.wholeDeck) return { images, shown, notes, sheets }
   const now = await host.open(plan.opened.deck)
   if (!now.ok || host.screenshots === undefined)
@@ -66,5 +68,10 @@ export async function screenshots(plan: Plan, host: DeckHost) {
     sheets.push(...laid.sheets)
     notes.push(...laid.notes)
   }
-  return { images, shown, notes, sheets, rev: now.rev }
+  const seen = [...new Set([...shown, ...sheets.flat()])]
+  const problems = seen.flatMap((slide) => {
+    const shot = shotIn(now.fold, slide)
+    return shot === undefined ? [] : seenProblems(slide, shot, host.moments?.(plan.opened.deck, now.fold, slide) ?? [])
+  })
+  return { images, shown, notes, sheets, problems, rev: now.rev }
 }

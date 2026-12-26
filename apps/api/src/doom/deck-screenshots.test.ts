@@ -26,6 +26,16 @@ function report(keys: readonly [NodeId, string][], images: SlideScreenshots["ima
 }
 
 describe("the latest screenshot of each slide, as a painter painted it", () => {
+  it("keeps where a shot's things stand with its picture, and only for as long", () => {
+    const screenshots = new DeckScreenshots()
+    const moments = [{ beat: 0, things: [[0, 0, 1, 1] as const], letters: [] }]
+    screenshots.keep(deck, 3, report([[first, "a"]], [{ ...image(first, "a"), moments }]))
+    expect(screenshots.moments(deck, { slide: first, key: key("a") })).toEqual(moments)
+    expect(screenshots.moments(deck, { slide: first, key: key("b") })).toEqual([])
+    screenshots.keep(deck, 4, report([[first, "b"]], [image(first, "b")]))
+    expect(screenshots.moments(deck, { slide: first, key: key("b") })).toEqual([])
+  })
+
   it("names the slides it lacks, keeps a screenshot until its slide's key changes, and serves it only at that key", () => {
     const screenshots = new DeckScreenshots()
     expect(

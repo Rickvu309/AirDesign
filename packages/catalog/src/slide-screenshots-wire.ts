@@ -1,4 +1,5 @@
 import { limits, readNodeId, type Box, type NodeId } from "@airdesign/doom"
+import { readShotMoments, type ShotMoment } from "./shot-stands.js"
 import { knownKeys, recordOf } from "./wire.js"
 
 export const screenshotBytes = 600_000
@@ -18,6 +19,7 @@ export type SlideKey = { readonly slide: NodeId; readonly key: string }
 type SlideScreenshot = SlideKey & {
   readonly type: typeof screenshotType
   readonly data: string
+  readonly moments?: readonly ShotMoment[]
 }
 
 export type SlideScreenshots = {
@@ -39,12 +41,13 @@ function readKey(raw: unknown): SlideKey | undefined {
 
 function readImage(raw: unknown, keys: ReadonlyMap<NodeId, string>): SlideScreenshot | undefined {
   const body = recordOf(raw)
-  if (body === undefined || !knownKeys(body, ["slide", "key", "type", "data"])) return undefined
+  if (body === undefined || !knownKeys(body, ["slide", "key", "type", "data", "moments"])) return undefined
   const read = readKey({ slide: body.slide, key: body.key })
   if (read === undefined || keys.get(read.slide) !== read.key || body.type !== screenshotType) return undefined
   const { data } = body
   if (typeof data !== "string" || data.length > screenshotBytes || !base64.test(data)) return undefined
-  return { ...read, type: screenshotType, data }
+  const moments = readShotMoments(body.moments)
+  return { ...read, type: screenshotType, data, ...(moments === undefined ? {} : { moments }) }
 }
 
 export function readSlideScreenshots(raw: unknown): SlideScreenshots | undefined {

@@ -15,6 +15,7 @@ import type {
   PhotoRecipe,
   person,
   ScreenshotView,
+  ShotMoment,
   StoredPicture,
   TabSelection,
   ShareAsk,
@@ -286,6 +287,7 @@ export type DeckHost = {
     width?: number,
     view?: ScreenshotView,
   ) => Promise<ReadonlyMap<doom.NodeId, SlideShot> | "no painter">
+  readonly moments?: (deck: DeckId, fold: doom.Doom, slide: doom.NodeId) => readonly ShotMoment[]
   readonly exportDeck?: (deck: DeckId, fold: doom.Doom, ask: ExportAsk) => Promise<Exported>
   readonly sheet?: (
     size: { readonly w: number; readonly h: number },
