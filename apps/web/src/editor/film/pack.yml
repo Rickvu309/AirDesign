@@ -1,5 +1,6 @@
 layer: feature
 dependencies:
+  - packages/catalog
   - packages/doom#runtime
   - packages/doom#testing
   - packages/film
@@ -22,4 +23,4 @@ door:
   index.ts:
     film-screen.tsx: [FilmScreen]
 max_public_names: 2
-max_lines: 3300
+max_lines: 3700
