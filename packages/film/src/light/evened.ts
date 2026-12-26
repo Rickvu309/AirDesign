@@ -75,14 +75,45 @@ const first = (facing: string) => `#ifdef USE_INSTANCING
 const share = 0.85
 const kept = 0.96
 
-type Evenly = { readonly own: string; readonly quiet: string; readonly facing?: string }
+export type Shine = {
+  readonly gain: number
+  readonly hold: number
+  readonly colour: number
+  readonly glow: number
+  readonly leak: number
+  readonly roughness: number
+  readonly specularIntensity: number
+  readonly clearcoat: number
+  readonly clearcoatRoughness: number
+}
 
-export function evened(shader: Shader, { own, quiet, facing = "vec3(0., 0., 1.)" }: Evenly) {
+type Evenly = {
+  readonly own: string
+  readonly quiet: string
+  readonly facing?: string
+  readonly shine?: Shine | undefined
+}
+
+const inRoom = ({ hold, colour, glow }: Shine) => `#include <aomap_fragment>
+  {
+    vec3 lit = reflectedLight.directDiffuse;
+    float most = max(lit.r, max(lit.g, lit.b));
+    lit *= mix(1., 1.2 / (1. + most), ${hold.toFixed(3)});
+    lit += ${glow.toFixed(3)} * diffuseColor.rgb;
+    reflectedLight.directDiffuse = max(vec3(0.), mix(vec3(dot(lit, vec3(.3, .6, .1))), lit, ${colour.toFixed(3)}));
+  }`
+
+export function evened(shader: Shader, { own, quiet, facing = "vec3(0., 0., 1.)", shine }: Evenly) {
+  shader.vertexShader = `varying vec3 vFirst;\nvarying vec3 vToward;\nvarying vec3 vFaced;\n${swapped(shader.vertexShader, "#include <begin_vertex>", `#include <begin_vertex>\n${first(facing)}`)}`
+  if (shine !== undefined) {
+    const seen = swapped(shader.fragmentShader, "#include <aomap_fragment>", inRoom(shine))
+    shader.fragmentShader = `varying vec3 vFirst;\nvarying vec3 vToward;\nvarying vec3 vFaced;\n${seen}`
+    return
+  }
   light ??= litAll()
   shader.uniforms.litAll = { value: light }
   shader.uniforms.daylight = daylight
   shader.uniforms.asLit = asLit
-  shader.vertexShader = `varying vec3 vFirst;\nvarying vec3 vToward;\nvarying vec3 vFaced;\n${swapped(shader.vertexShader, "#include <begin_vertex>", `#include <begin_vertex>\n${first(facing)}`)}`
   const lit = swapped(shader.fragmentShader, "#include <lights_pars_begin>", `#include <lights_pars_begin>\n${parts}`)
   shader.fragmentShader = swapped(
     lit,

@@ -66,3 +66,36 @@ test("a photo thrown whole is shown, and cutting it out later changes what is th
   const seen = JSON.stringify(tried.seen)
   expect(after!.thing - before!.thing, seen).toBeGreaterThan(0.02)
 })
+
+const inThread = (props: Record<string, number | string> = {}): Film => {
+  const plain = toyShot("thread", 12, 1)
+  const word = { text: "", place: "front", size: 1, ink: "rgb(255, 255, 255)" } as const
+  const set = { name: "thread", props: { colors: "rgb(30, 160, 60)", many: 160, ...props } }
+  return { ...plain, shots: [{ ...plain.shots[0], word, set }] }
+}
+
+test("a product comes through a wall of thread, held by it at the end", async ({ page }) => {
+  await openFilmPage(page, built)
+  const tried = await page.evaluate(
+    async (film) => (window as unknown as Tries).filmTries.staged(film, [2, 11.5]),
+    inThread(),
+  )
+
+  expect(tried.failed).toEqual([])
+  const [shut, held] = tried.seen
+  const seen = JSON.stringify(tried.seen)
+  expect(shut!.thing, seen).toBeLessThan(0.02)
+  expect(held!.thing, seen).toBeGreaterThan(0.08)
+})
+
+test("a shot in thread leaves the light of the next film as it was", async ({ page }) => {
+  await openFilmPage(page, built)
+  const tried = await page.evaluate(
+    async ([plain, world]) => (window as unknown as Tries).filmTries.around(plain, world, 40),
+    [toyShot("leap", 6, 1), inThread()] as const,
+  )
+
+  expect(tried.failed).toEqual([])
+  expect(tried.same).toBe(0)
+  expect(tried.other).toBeGreaterThan(40)
+})

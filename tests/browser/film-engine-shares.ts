@@ -1,9 +1,19 @@
 type Size = { readonly width: number; readonly height: number }
 
-export function sharesOf(picture: CanvasImageSource, { width, height }: Size) {
+function pixelsOf(picture: CanvasImageSource, { width, height }: Size): Uint8ClampedArray {
   const read = new OffscreenCanvas(width, height).getContext("2d")!
   read.drawImage(picture, 0, 0)
-  const { data } = read.getImageData(0, 0, width, height)
+  return read.getImageData(0, 0, width, height).data
+}
+
+export function apart(one: CanvasImageSource, other: CanvasImageSource, size: Size): number {
+  const [first, second] = [pixelsOf(one, size), pixelsOf(other, size)]
+  return first.reduce((most, value, at) => Math.max(most, Math.abs(value - second[at]!)), 0)
+}
+
+export function sharesOf(picture: CanvasImageSource, size: Size) {
+  const { width, height } = size
+  const data = pixelsOf(picture, size)
   const share = (is: (red: number, green: number, blue: number) => boolean) => {
     let count = 0
     for (let at = 0; at < data.length; at += 4) if (is(data[at]!, data[at + 1]!, data[at + 2]!)) count++

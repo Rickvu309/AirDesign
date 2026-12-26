@@ -7,7 +7,7 @@ description: "Run before using a shot with `set`: the beats, settings and weak s
 
 `set: { name, props }` beside `photo` plays one, with its own camera, light and movement. Leave out `camera`, `clone` and `move`. One scene a film, at most, and the shots around it are quiet. Look at it with `screenshot` at three beats: the start, the great moment and the end.
 
-Choose by what the product is, not by which is loudest. A name worth shouting wants `poster`. A small thing that looks good in numbers wants `tray`. A photo with a good background wants `leap`.
+Choose by what the product is, not by which is loudest. A name worth shouting wants `poster`. A small thing that looks good in numbers wants `tray`. Something soft or quiet wants `thread`. A photo with a good background wants `leap`.
 
 ## `leap`
 
@@ -58,3 +58,28 @@ insert({
 - `name` and `line` are small words on the wall, only ones the person gave you.
 
 **Fails** when a wide product stands before a short word and hides it, and when what is thrown has nothing to do with the product. Beans belong to coffee, not to a shoe.
+
+## `thread`
+
+You are inside a wall of thick twisted thread. The threads part one by one on the beat, light comes through, the product pushes out between them, and they hold it. For anything knitted, soft or worn, and for a quiet product that needs a strong place.
+
+```js
+const shoe = get().photos[0].id
+insert({
+  kind: "shot",
+  beats: 19,
+  photo: shoe,
+  set: {
+    name: "thread",
+    props: { colors: "#c42a1e #ae201b #8c1613", through: 10.5, laceFrom: "0.47 0.17", laceTo: "0.48 0.14", pull: 16 },
+  },
+})
+```
+
+- 19 beats, 12 at least. `through` is the beat the product comes out, so put it on the music's great moment. The first four threads leave on the four beats from six before it, and the rest faster and faster. In a shot under 19 beats they leave closer together.
+- `freeze` does nothing here.
+- `colors` is three or four close shades of one colour. One flat colour looks like plastic, and many colours look like a craft shop.
+- `laceFrom` and `laceTo` are for shoes only: a lace is pulled tight on beat `pull`. Both are places in the cut-out photo, across and down from 0 to 1. It has to start on a lace.
+- `turn` and `lean`, in degrees, stand the product another way when it does not sit well.
+
+**Fails** when the thread has the product's own colour: a red bottle is lost in red. Set it against the product, light thread for a dark thing and dark thread for a pale one. It fails with words too, because letters lie flat over the depth, so give the name its own shot. And it needs a product seen from the front or the side, never from above.

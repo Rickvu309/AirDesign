@@ -1,5 +1,6 @@
 import { Box3, type BufferGeometry, Vector3 } from "three"
 import type { Material } from "../film.js"
+import type { Shine } from "../light/evened.js"
 import type { Act } from "../stage/act.js"
 import type { RoundPhoto } from "../round/round.js"
 import { type Body, bodyOf, type Form, formOf } from "./body.js"
@@ -72,7 +73,12 @@ export const hasOwnPrint = ({ made, face }: Material): boolean =>
 
 type Use = "leaves" | "alone" | "placed"
 
-export async function solidOf(material: Material, sources: Sources, use: Use = "placed"): Promise<Solid> {
+export async function solidOf(
+  material: Material,
+  sources: Sources,
+  use: Use = "placed",
+  shine?: Shine,
+): Promise<Solid> {
   const { made = {}, face } = material
   const { cut, empty, depth } = made
   const { image: read } = sources
@@ -110,7 +116,7 @@ export async function solidOf(material: Material, sources: Sources, use: Use = "
   const bled = bledOver(picture)
   const walls = sidesOf(inside, form)
   walls.follow(pixels)
-  const { free, ...skins } = skinsOf(material, paper, bled, within(mask, body), walls.texture, form)
+  const { free, ...skins } = skinsOf(material, paper, bled, within(mask, body), walls.texture, form, shine)
   const screen = screenOn(skins.skin.map!, bled, sides)
   const small = new OffscreenCanvas(cells, cells).getContext("2d", { willReadFrequently: true })!
   const meshes = solidMeshes({

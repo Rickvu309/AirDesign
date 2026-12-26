@@ -369,7 +369,7 @@ export function openSet(sign: Sign = signOf()) {
       else layGround(ground, shot, acting.under)
       return {
         scene,
-        ground: shot.ground,
+        ground: acting.ground ?? shot.ground,
         pose(frame, moment) {
           const beat = beatOf(frame)
           if (moment.when !== "between") {
@@ -402,6 +402,13 @@ export function openSet(sign: Sign = signOf()) {
         ...acting.light,
         ...(acting.window !== undefined && { window: (frame: number) => acting.window!(beatOf(frame)) }),
         ...(acting.samples !== undefined && { samples: acting.samples }),
+        ...(acting.rig !== undefined && {
+          rig: {
+            ...acting.rig,
+            strength: (frame: number) => acting.rig!.strength(beatOf(frame)),
+            lamps: (frame: number) => acting.rig!.lamps(beatOf(frame)),
+          },
+        }),
       }
     }
     standsHere.stand(title)

@@ -1,7 +1,7 @@
 import { Vector3 } from "three"
 import { circle, mix, smooth } from "../pose/numbers.js"
 import { along, awayAt, type Room, span } from "./hang.js"
-import { noise, seeded } from "./noise.js"
+import { noise, seeded } from "../pose/noise.js"
 
 export const threads = { long: 620, wide: 110 }
 

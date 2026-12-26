@@ -1,7 +1,7 @@
 import { Euler, type Matrix4, Quaternion, Vector3 } from "three"
 import { circle } from "../pose/numbers.js"
 import { along, type Along, awayAt, enter, posterFar, type Room, spaceOf } from "./hang.js"
-import { bell, noise, type Random, seeded } from "./noise.js"
+import { bell, noise, type Random, seeded } from "../pose/noise.js"
 
 const corners = [
   [-0.93, -0.86, 1],
