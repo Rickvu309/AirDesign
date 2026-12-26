@@ -343,11 +343,11 @@ async function staged(first: Film, beats: readonly number[], next?: Film) {
 async function around(plain: Film, world: Film, frame: number) {
   const { opened, failed } = await open(plain, { media: async (id) => (id === "toy" ? toy() : scene()) })
   const size = { width: 128, height: 72 }
-  const before = (await opened.draw(plain.shots[0], frame, size, 4))!
+  const before = (await opened.draw(plain.shots[0], frame, size, 1))!
   opened.set(world)
-  const between = (await opened.draw(world.shots[0], frame, size, 4))!
+  const between = (await opened.draw(world.shots[0], frame, size, 1))!
   opened.set(plain)
-  const after = (await opened.draw(plain.shots[0], frame, size, 4))!
+  const after = (await opened.draw(plain.shots[0], frame, size, 1))!
   await opened.close()
   return { same: apart(before, after, size), other: apart(before, between, size), failed }
 }

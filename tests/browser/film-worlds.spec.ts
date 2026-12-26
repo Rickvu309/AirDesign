@@ -88,11 +88,22 @@ test("a product comes through a wall of thread, held by it at the end", async ({
   expect(held!.thing, seen).toBeGreaterThan(0.08)
 })
 
+const plainly = (): Film => {
+  const film = toyShot("", 6, 1)
+  const { set: _, ...shot } = film.shots[0]
+  return {
+    ...film,
+    shots: [
+      { ...shot, floor: false, actors: [{ ...shot.actors[0], form: "print" }], word: { ...shot.word, text: "" } },
+    ],
+  }
+}
+
 test("a shot in thread leaves the light of the next film as it was", async ({ page }) => {
   await openFilmPage(page, built)
   const tried = await page.evaluate(
     async ([plain, world]) => (window as unknown as Tries).filmTries.around(plain, world, 40),
-    [toyShot("leap", 6, 1), inThread()] as const,
+    [plainly(), inThread({ many: 80 })] as const,
   )
 
   expect(tried.failed).toEqual([])
