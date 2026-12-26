@@ -1,0 +1,43 @@
+import * as doom from "@airdesign/doom"
+import type { layersShot } from "@airdesign/film/layers"
+import { hasPendingText } from "@airdesign/render"
+import { sameIds } from "@/lib/doom-slice"
+import type { LayersCut, ReadLayers } from "./read-film"
+
+type Kept = {
+  readonly parts: readonly unknown[]
+  readonly cut: LayersCut
+}
+
+export type KeptCuts = Map<doom.NodeId, Kept>
+
+export function layersReader(plan: typeof layersShot, measure: doom.Measure, kept: KeptCuts): ReadLayers {
+  return (view, { id }, before, closing) => {
+    const slide = view.nodes.get(id)
+    const timing = doom.propOf(slide, "timing")
+    if (timing === undefined) return null
+    const parts = [measure, closing, before?.directed, doom.deckNode(view), slide, ...doom.descendantsOf(view, id)]
+    const was = kept.get(id)
+    if (was !== undefined && sameIds(was.parts, parts)) return was.cut
+    const layers = doom.resolveSlide(view, id, measure)
+    const made = plan(view, id, layers, before, closing)
+    if (made === undefined) return null
+    const shot = doom.sameValue(was?.cut.shot, made.shot) ? was!.cut.shot : made.shot
+    const stood = was?.cut.waits === true ? was.cut.stood : was?.cut
+    const waits = layers.some(hasPendingText)
+    const cut: LayersCut = {
+      slide: id,
+      name: doom.propOf(slide, "name") ?? "",
+      directed: made.directed,
+      rings: made.rings,
+      shot,
+      timing,
+      waits,
+      ...(waits && stood !== undefined
+        ? { stood: { ...stood, shot: { ...stood.shot, beats: shot.beats }, timing } }
+        : {}),
+    }
+    kept.set(id, { parts, cut })
+    return cut
+  }
+}

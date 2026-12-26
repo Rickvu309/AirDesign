@@ -1,14 +1,14 @@
-import type { Film } from "@airdesign/film"
 import { type ReactNode, useLayoutEffect, useRef, useState } from "react"
 import { filmCopy } from "@/copy/film-copy"
 import type { FilmPlayer } from "./use-film-player"
 import { ratios } from "./shot-pictures"
 import { useRoom } from "./use-room"
+import type { AnyFilm } from "./read-film"
 
 export const edge = { side: 28, top: 68 } as const
 const mostPixels = 1920
 
-function fitted(room: { readonly width: number; readonly height: number }, shape: Film["shape"], below: number) {
+function fitted(room: { readonly width: number; readonly height: number }, shape: AnyFilm["shape"], below: number) {
   const ratio = ratios[shape]
   const wide = Math.max(80, room.width - edge.side * 2)
   const tall = Math.max(80, room.height - edge.top - below)
@@ -23,7 +23,7 @@ export function FilmStage({
   below,
   children,
 }: {
-  readonly shape: Film["shape"]
+  readonly shape: AnyFilm["shape"]
   readonly ground: string
   readonly film: FilmPlayer
   readonly below: number

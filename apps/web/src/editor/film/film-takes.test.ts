@@ -4,12 +4,12 @@ import { plainInks } from "./film-idea-art"
 import { nameOf, roomForNew, takesFor, withTake } from "./film-takes"
 import { lengthWrites, shotWrites } from "./film-writes"
 import { filmOf, readFilm } from "./read-film"
-import { actor, edited, filmWith, shot } from "./testing/film-file"
+import { actor, edited, filmWith, shot, photoCuts } from "./testing/film-file"
 import { gap, tilesIn } from "./use-room"
 
 const [paper, ink] = plainInks
 const thing = { name: "Kite", colors: [paper, ink] }
-const cutOf = (view: doom.Doom) => readFilm(view).cuts[0]!
+const cutOf = (view: doom.Doom) => photoCuts(view)[0]!
 const rounds = Array.from({ length: 14 }, (_, round) => round)
 
 describe("the takes of a shot", () => {

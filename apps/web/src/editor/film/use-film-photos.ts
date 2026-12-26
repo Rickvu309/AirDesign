@@ -21,7 +21,7 @@ import {
   withCut,
 } from "./film-photos"
 import { cutOf } from "./photo-cut"
-import { type FilmCut, readFilm } from "./read-film"
+import { isPhotoCut, type PhotoCut, readFilm } from "./read-film"
 
 const words = filmCopy.photos
 const drawnSide = 1400
@@ -41,6 +41,12 @@ const materialWrite = (view: doom.Doom, id: string, value: Material): doom.Write
 })
 
 const pixelsOf = (bytes: Uint8Array) => picturePixels(bytes).catch(() => undefined)
+
+const numberOf = (view: doom.Doom, slide: doom.NodeId | undefined) =>
+  doom
+    .slidesOf(view)
+    .filter((each) => doom.propOf(each, "skipped") !== true)
+    .findIndex(({ id }) => id === slide) + 1
 
 const readPhoto = async (file: Blob) => {
   try {
@@ -75,7 +81,10 @@ export function useFilmPhotos(
     return () => leaving.abort()
   }, [client])
 
-  const film = () => readFilm(client.view())
+  const film = () => {
+    const { wide, cuts } = readFilm(client.view())
+    return { wide, cuts: cuts.filter(isPhotoCut) }
+  }
   const push = (writes: readonly doom.Write[], refused: string = words.unused) => {
     if (client.role() === "can-view") return false
     const pushed = writes.length === 0 || client.push(writes).ok
@@ -83,7 +92,7 @@ export function useFilmPhotos(
     return pushed
   }
 
-  const use = (cut: FilmCut, id: string) => {
+  const use = (cut: PhotoCut, id: string) => {
     const { wide } = film()
     const material = materialIn(wide, id)
     if (material !== undefined && push(castWrites(cut, castOf(wide, cut.kept), { id, material })))
@@ -107,15 +116,14 @@ export function useFilmPhotos(
     const { wide, cuts } = film()
     const held = materialIn(wide, id)
     const material = held === undefined || (isWhole(held) && !isWhole(brought)) ? { ...held, ...brought } : held
-    const at = cuts.findIndex((cut) => cut.slide === slide)
-    const cut = cuts[at]
+    const cut = cuts.find((each) => each.slide === slide)
     const lead = cut === undefined ? undefined : castOf(wide, cut.kept)
     const shown = cut !== undefined && lead !== undefined && lead.id === was
     const writes = shown ? castWrites(cut, lead, { id, material }) : []
     const added =
       material === held ? [] : [materialWrite(client.view(), id, material), ...recolored(id, held, material, slide)]
     if (!push([...added, ...writes], words.full)) return
-    latest.current.say(shown ? words.placed(material.name, at + 1) : words.added(material.name))
+    latest.current.say(shown ? words.placed(material.name, numberOf(client.view(), slide)) : words.added(material.name))
     if (shown) latest.current.landed(cut.slide)
   }
 

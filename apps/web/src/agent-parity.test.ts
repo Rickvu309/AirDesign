@@ -88,7 +88,7 @@ function wordExists(word: string): boolean {
 }
 
 const editorSources: Readonly<Record<string, string>> = import.meta.glob(
-  ["./editor/**/*.{ts,tsx}", "!./editor/**/*.test.{ts,tsx}"],
+  ["./editor/**/*.{ts,tsx}", "!./editor/**/*.test.{ts,tsx}", "!./editor/**/testing/**"],
   { query: "?raw", import: "default", eager: true },
 )
 

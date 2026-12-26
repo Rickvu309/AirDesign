@@ -1,4 +1,4 @@
-import { fallbackFont, fontRoutes } from "@airdesign/fonts"
+import { exactFamily, fallbackFont, fontRoutes } from "@airdesign/fonts"
 import { afterEach, expect, it, vi } from "vitest"
 import { faceOf } from "./film-face"
 
@@ -33,6 +33,13 @@ it("takes the upright cut of a typeface, from our own server only", async () => 
   const asked = serve()
   expect(await (await faceOf("Anton")).text()).toBe("upright")
   expect(asked.every((address) => address.startsWith("/"))).toBe(true)
+})
+
+it("opens the very file a layer's letters were laid out with, and never one from elsewhere", async () => {
+  const asked = serve()
+  expect(await (await faceOf(exactFamily(file("bold")))).text()).toBe("bold")
+  expect(asked).toEqual([file("bold")])
+  expect(await (await faceOf(exactFamily("https://elsewhere.example/bold"))).text()).toBe("house")
 })
 
 it("uses the house typeface for one that is not served", async () => {

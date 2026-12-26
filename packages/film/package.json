@@ -12,8 +12,13 @@
     "./flat": {
       "types": "./dist/flat/index.d.ts",
       "import": "./dist/flat/index.js"
+    },
+    "./layers": {
+      "types": "./dist/layers.d.ts",
+      "import": "./dist/layers.js"
     }
   },
+  "sideEffects": false,
   "files": [
     "dist"
   ],

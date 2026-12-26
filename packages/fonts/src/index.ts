@@ -27,7 +27,7 @@ export const loadFontLayout = async (
   return layout.createFontLayout(scripts)
 }
 
-export { exactFace, exactFamily, pickServedFace, weightRange } from "./served-face.js"
+export { exactFace, exactFamily, exactUrl, pickServedFace, weightRange } from "./served-face.js"
 export { createLayoutProbe, type LayoutComparison } from "./layout-probe.js"
 export { dictionariesFor, hanLanguage, type DictionaryScript } from "./script-fonts.js"
 export { layoutRequests, servedLayout, type LayoutRequest } from "./served-layout.js"

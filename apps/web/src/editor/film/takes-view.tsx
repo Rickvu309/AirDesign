@@ -1,12 +1,11 @@
 import type * as doom from "@airdesign/doom"
-import type { Film } from "@airdesign/film"
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { filmCopy } from "@/copy/film-copy"
 import { edge } from "./film-stage"
 import type { Take } from "./film-takes"
 import { calm, MovingShot } from "./moving-shot"
-import { shotFrom } from "./read-film"
+import { type AnyFilm, shotFrom } from "./read-film"
 import { ratios } from "./shot-pictures"
 import type { FilmPlayer } from "./use-film-player"
 import { gap, type Room, tilesIn, useRoom } from "./use-room"
@@ -28,7 +27,7 @@ function TakeTile({
   readonly number: number
   readonly slide: doom.NodeId
   readonly take: Take
-  readonly film: Film
+  readonly film: AnyFilm
   readonly player: FilmPlayer
   readonly size: Room
   readonly allDrawn: boolean
@@ -77,7 +76,7 @@ export function TakesView({
   readonly slide: doom.NodeId
   readonly takes: readonly Take[]
   readonly again: number
-  readonly film: Film
+  readonly film: AnyFilm
   readonly player: FilmPlayer
   readonly below: number
   readonly onPick: (index: number) => void

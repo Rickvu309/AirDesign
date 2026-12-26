@@ -4,6 +4,7 @@ import { createRequire } from "node:module"
 import type { ScreenshotArea } from "@airdesign/catalog"
 import { exportBaseName, pngName, pngSize, type ExportFormat } from "@airdesign/catalog/export-file"
 import * as doom from "@airdesign/doom"
+import { exactUrl } from "@airdesign/fonts"
 import { loadSubsetter, losesColor, softLayers, writePdf } from "@airdesign/pdf"
 import type { PptxSlide } from "@airdesign/pptx"
 import { type Canvas, createCanvas, loadImage } from "@napi-rs/canvas"
@@ -50,7 +51,7 @@ const asset = (name: string) => ask<Uint8Array | undefined>({ kind: "asset", nam
 const fontFiles = new Map<string, Promise<Uint8Array>>()
 
 function fontBytes(face: Pick<doom.ResolvedFace, "family">): Promise<Uint8Array> {
-  const url = decodeURIComponent(face.family.slice("airdesign-face-".length))
+  const url = exactUrl(face.family) ?? ""
   let held = fontFiles.get(url)
   if (held === undefined) {
     const query = new URL(url, "http://served.invalid").searchParams

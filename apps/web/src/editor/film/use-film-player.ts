@@ -1,10 +1,12 @@
 import * as doom from "@airdesign/doom"
-import type { Film, OpenFilm } from "@airdesign/film"
+import type { OpenFilm } from "@airdesign/film"
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { readViews } from "@/editing/use-asset-urls"
 import { watchedValue } from "../shell/index"
 import { faceOf } from "./film-face"
+import { iconOf } from "./film-icon"
 import { type FilmPlace, frameAt, lengthOf, placeAt, startOf } from "./film-time"
+import type { AnyFilm } from "./read-film"
 
 type FilmTrouble = "browser" | "closed" | "drawing" | "silent"
 
@@ -18,7 +20,9 @@ const pictureOf =
     return new Blob([new Uint8Array(bytes)], { type: doom.mediaTypeOf(bytes) ?? "" })
   }
 
-export function useFilmPlayer(deck: string, film: Film | null) {
+const flatsIn = ({ shots }: AnyFilm) => shots.filter((shot) => "layers" in shot)
+
+export function useFilmPlayer(deck: string, film: AnyFilm | null) {
   const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null)
   const [player, setPlayer] = useState<OpenFilm | null>(null)
   const [trouble, setTrouble] = useState<FilmTrouble | null>(null)
@@ -35,11 +39,13 @@ export function useFilmPlayer(deck: string, film: Film | null) {
     const was = latest.current
     latest.current = film
     if (film === null || player === null) return
-    if (failed.current && was?.material !== film.material) {
+    const mended =
+      was !== null && (was.material !== film.material || flatsIn(was).some((shot) => !film.shots.includes(shot)))
+    if (failed.current && mended) {
       failed.current = false
       setRedraws((times) => times + 1)
     }
-    setTrouble((now) => (was?.material !== film.material || now === "silent" ? null : now))
+    setTrouble((now) => (mended || now === "silent" ? null : now))
     if (was === null || was === film) {
       player.set(film)
       return
@@ -70,6 +76,7 @@ export function useFilmPlayer(deck: string, film: Film | null) {
         film: first,
         media: pictureOf(deck),
         face: faceOf,
+        icon: iconOf,
         canvas,
         sound: filmSound(),
         on: (news) => {
@@ -132,14 +139,14 @@ export function useFilmPlayer(deck: string, film: Film | null) {
         if (player === null) frame.set(to)
         else player.seek(to)
       },
-      land: (changed: Film, index: number) => {
+      land: (changed: AnyFilm, index: number) => {
         pause()
         const to = startOf(changed, index)
         held.current = { frame: to, place: { shot: (changed.shots[index] ?? changed.shots[0]).id, beats: 0 } }
         frame.set(to)
         player?.set(changed, to)
       },
-      show: (changed: Film, index: number) => {
+      show: (changed: AnyFilm, index: number) => {
         if (player === null) return
         player.set(changed)
         watching.set(false)

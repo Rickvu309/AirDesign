@@ -1,4 +1,4 @@
-import { fallbackFont, fontRoutes } from "@airdesign/fonts"
+import { exactUrl, fallbackFont, fontRoutes } from "@airdesign/fonts"
 
 type Face = { readonly url: string; readonly style: string }
 
@@ -7,9 +7,12 @@ const isFace = (face: unknown): face is Face =>
   face !== null &&
   "url" in face &&
   typeof face.url === "string" &&
-  face.url.startsWith(`${fontRoutes.file.path}?`) &&
+  isServed(face.url) &&
   "style" in face &&
   typeof face.style === "string"
+
+const isServed = (url: string) => url.startsWith(`${fontRoutes.file.path}?`)
+const servedUrl = (url: string | undefined) => (url !== undefined && isServed(url) ? url : undefined)
 
 async function uprightOf(family: string): Promise<string | undefined> {
   const answer = await fetch(`${fontRoutes.family.path}?family=${encodeURIComponent(family)}`)
@@ -20,7 +23,7 @@ async function uprightOf(family: string): Promise<string | undefined> {
 }
 
 export async function faceOf(family: string): Promise<Blob> {
-  const url = (await uprightOf(family)) ?? (await uprightOf(fallbackFont))
+  const url = servedUrl(exactUrl(family)) ?? (await uprightOf(family)) ?? (await uprightOf(fallbackFont))
   if (url === undefined) throw new Error(`no typeface ${family}`)
   const answer = await fetch(url)
   if (!answer.ok) throw new Error(`a typeface did not load: ${answer.status}`)

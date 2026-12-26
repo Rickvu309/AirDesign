@@ -1,0 +1,57 @@
+import { measureWith } from "@airdesign/doom"
+import type * as film from "@airdesign/film"
+import { act } from "react"
+import { afterAll, expect, it, vi } from "vitest"
+import { filmOf, readFilm } from "./read-film"
+import { layersReader } from "./read-layers"
+import { edited, filmWith, layersWith, shot } from "./testing/film-file"
+
+type Hears = NonNullable<Parameters<typeof film.openFilm>[0]["on"]>
+
+const engine = vi.hoisted(() => ({ on: null as Hears | null }))
+vi.mock("@airdesign/film", async (original) => ({
+  ...(await original<typeof film>()),
+  filmSound: () => null,
+  openFilm: ({ on }: { readonly on: Hears }) => {
+    engine.on = on
+    return Promise.resolve({ set: () => undefined, seek: () => undefined, close: () => Promise.resolve() })
+  },
+}))
+
+const jsdom = "jsdom"
+const { JSDOM } = await import(jsdom)
+const window: Window & typeof globalThis = new JSDOM("<!doctype html><body></body>").window
+vi.stubGlobal("window", window)
+vi.stubGlobal("document", window.document)
+vi.stubGlobal("VideoEncoder", class {})
+vi.stubGlobal("OffscreenCanvas", class {})
+vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true)
+const { createRoot } = await import("react-dom/client")
+const { useFilmPlayer } = await import("./use-film-player")
+const { layersShot } = await import("@airdesign/film/layers")
+
+afterAll(() => {
+  vi.unstubAllGlobals()
+  window.close()
+})
+
+it("takes its warning back once the shot of layers that couldn't be drawn is changed", async () => {
+  const layers = layersReader(layersShot, measureWith({}), new Map())
+  const view = layersWith(filmWith(shot), "words", 6)
+  let player!: ReturnType<typeof useFilmPlayer>
+  function Playing({ of }: { readonly of: typeof view }) {
+    player = useFilmPlayer("film", filmOf(readFilm(of, layers)))
+    return null
+  }
+  const root = createRoot(window.document.createElement("div"))
+  act(() => root.render(<Playing of={view} />))
+  act(() => player.setCanvas(window.document.createElement("canvas")))
+  await act(() => vi.dynamicImportSettled())
+  act(() => engine.on!({ kind: "failed", reason: "a picture is missing" }))
+  expect(player.trouble).toBe("drawing")
+  act(() => root.render(<Playing of={edited(view, [{ node: "words:1", prop: "name", value: "Words" }])} />))
+  expect(player.trouble).toBe("drawing")
+  const box = { x: 1, y: 1, w: 90, h: 90, rotation: 0, flipH: false, flipV: false }
+  act(() => root.render(<Playing of={edited(view, [{ node: "words:2", prop: "box", value: box }])} />))
+  expect(player.trouble).toBeNull()
+})

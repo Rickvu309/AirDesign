@@ -1,8 +1,11 @@
-import type { Film, Material, OpenFilm, Shot } from "@airdesign/film"
+import { measureWith } from "@airdesign/doom"
+import { type Film, type FilmShot, type Material, type OpenFilm, type Shot } from "@airdesign/film"
+import { layersShot } from "@airdesign/film/layers"
 import { act } from "react"
 import { afterAll, expect, it, vi } from "vitest"
-import { filmOf, readFilm } from "./read-film"
-import { filmWith, shot as kept } from "./testing/film-file"
+import { type AnyFilm, filmOf, readFilm } from "./read-film"
+import { layersReader } from "./read-layers"
+import { filmWith, layersWith, photoCuts, shot as kept } from "./testing/film-file"
 
 const jsdom = "jsdom"
 const { JSDOM } = await import(jsdom)
@@ -20,18 +23,19 @@ afterAll(() => {
 })
 
 const read = filmOf(readFilm(filmWith(kept, kept)))!
+const [one, two] = photoCuts(filmWith(kept, kept))
 const [kite] = read.material as [Material]
 const photo = (id: string): Material => ({ ...kite, id })
 const casting = (shot: Shot, cast: string): Shot => ({ ...shot, actors: [{ ...shot.actors[0], cast }] })
-const lead = casting(read.shots[0], "wall")
-const inner = casting({ ...read.shots[1]!, skipped: true }, "kite")
+const lead = casting(one!.shot, "wall")
+const inner = casting({ ...two!.shot, skipped: true }, "kite")
 const wall: Material = { ...kite, id: "wall", from: { shot: inner.id, beat: 1 } }
 const film: Film = { ...read, shots: [lead, inner], material: [kite, wall] }
 
-type Shown = { readonly film: Film; readonly width: number; readonly redraws: number }
+type Shown = { readonly film: AnyFilm; readonly width: number; readonly redraws: number }
 const first: Shown = { film, width: 300, redraws: 0 }
 
-async function shownTwice(change: Partial<Shown>): Promise<number> {
+async function shownTwice(change: Partial<Shown>, from = first): Promise<number> {
   let asked = 0
   const draw = async () => {
     asked += 1
@@ -45,8 +49,8 @@ async function shownTwice(change: Partial<Shown>): Promise<number> {
     await askStill(player, [film.shots[0], 0, { width: 1, height: 1 }]).image
     return asked - 1
   }
-  expect(await drawnFor(first)).toBe(3)
-  const drawn = await drawnFor({ ...first, ...change })
+  expect(await drawnFor(from)).toBe(3)
+  const drawn = await drawnFor({ ...from, ...change })
   act(() => root.unmount())
   return drawn
 }
@@ -88,6 +92,15 @@ it.each<[string, Partial<Shown>]>([
   ["a drawing that failed before", { redraws: 1 }],
 ])("draws a shot's pictures again after a change to %s", async (_, change) => {
   expect(await shownTwice(change)).toBeGreaterThan(0)
+})
+
+it("draws a shot of layers again when the shot that comes out of it changes, and only then", async () => {
+  const view = ["one", "two", "three"].reduce((held, name) => layersWith(held, name, 2), filmWith(kept))
+  const [, one, two, three] = filmOf(readFilm(view, layersReader(layersShot, measureWith({}), new Map())))!.shots
+  const of = (...[head, ...rest]: readonly FilmShot[]) => ({ film: { ...film, shots: [head!, ...rest] } as AnyFilm })
+  const flat = { ...first, ...of(one!, two!, three!) }
+  expect(await shownTwice(of(one!, { ...two! }, three!), flat)).toBe(3)
+  expect(await shownTwice(of(one!, two!, { ...three! }), flat)).toBe(0)
 })
 
 it("shows a film whose shots show each other", async () => {
