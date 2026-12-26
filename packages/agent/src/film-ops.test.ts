@@ -200,17 +200,94 @@ it("keeps the words' ink when neither they nor the ground change", async () => {
   expect(result).toBe(paint)
 })
 
+const withBackground: DeckHost["images"] = async (...asked) =>
+  new Map(
+    [...(await brandImages(...asked))].map(([name, image]) => [name, image.ok ? { ...image, alpha: false } : image]),
+  )
+
 it("lifts a photo off its background when it is added again with cutOut", async () => {
-  const whole: DeckHost["images"] = async (...asked) => {
-    const found = await brandImages(...asked)
-    return new Map([...found].map(([name, image]) => [name, image.ok ? { ...image, alpha: false } : image]))
-  }
-  const { landed } = await opened({ images: whole })
+  const { landed } = await opened({ images: withBackground })
   const add = (cutOut: boolean) =>
     `insert({ kind: "photo", name: "Kite", image: "brand:stripe.com", cutOut: ${String(cutOut)} }); get().photos`
   expect((await landed(add(false))).result).toEqual([expect.objectContaining({ cutOut: false, thick: 0.05 })])
   expect((await landed(add(true))).result).toEqual([expect.objectContaining({ cutOut: true, thick: 0.12 })])
   expect((await landed(add(false))).result).toEqual([expect.objectContaining({ cutOut: false, thick: 0.05 })])
+})
+
+const twoThings = () => {
+  const [width, height] = [100, 50]
+  const inside = (at: number) => {
+    const [x, y] = [at % width, Math.floor(at / width)]
+    return y >= 10 && y < 40 && ((x >= 10 && x < 30) || (x >= 50 && x < 90))
+  }
+  const rgba = Uint8Array.from({ length: width * height * 4 }, (_, each) =>
+    each % 4 === 3 ? (inside(Math.floor(each / 4)) ? 255 : 0) : 90,
+  )
+  return Promise.resolve({ rgba, width, height })
+}
+
+it("lands nothing while a cut-out is still being made, and keeps a photo whole when it has no subject", async () => {
+  const failing = (refusal: string): Partial<DeckHost> => ({
+    images: withBackground,
+    photo: { ...photoStandIn(), bake: async () => ({ ok: false, refusal, note: "Told why." }) },
+  })
+  const slow = await opened(failing("waiting"))
+  expect(await slow.run(photo)).toMatchObject({ ok: false, refusal: "waiting", field: "cutOut" })
+  expect((await slow.landed("get().photos")).result).toEqual([])
+  const plain = await opened(failing("subject"))
+  const { result, swapped } = await plain.landed(`${photo}; get().photos`)
+  expect(result).toEqual([expect.objectContaining({ cutOut: false, thick: 0.05 })])
+  expect(swapped).toEqual([expect.stringContaining("Told why.")])
+})
+
+it("says where each thing stands when a photo holds several, and lifts the one it is pointed at", async () => {
+  const { landed, fold } = await opened({ images: withBackground, traceImage: twoThings })
+  const add = (cutOut: string) =>
+    `insert({ kind: "photo", name: "Kite", image: "brand:stripe.com", cutOut: ${cutOut} })`
+  const both = await landed(add("true"))
+  expect(both.swapped).toEqual([
+    expect.stringContaining("{ x: 0.5, y: 0.2, w: 0.4, h: 0.6 } and { x: 0.1, y: 0.2, w: 0.2, h: 0.6 }"),
+  ])
+  const box = "{ box: { x: 0.5, y: 0.2, w: 0.4, h: 0.6 } }"
+  const { result } = await landed(`${add(box)}; get().photos`)
+  expect(result).toHaveLength(2)
+  expect(result[0].image).toBe(result[1].image)
+  const cuts = () => [...doom.materialsOf(doom.propOf(doom.deckNode(fold()), "film"))].map(([, { made }]) => made?.cut)
+  const [whole, one] = cuts()
+  expect([typeof whole, typeof one, whole === one]).toEqual(["string", "string", false])
+  await landed(`update({ target: "${String(result[0].id)}", cutOut: ${box} })`)
+  expect(cuts()[0]).not.toBe(whole)
+  expect(
+    (await landed(`update({ target: "${String(result[0].id)}", cutOut: false }); get().photos[0]`)).result,
+  ).toEqual(expect.objectContaining({ cutOut: false, thick: 0.05 }))
+})
+
+it("keeps a cut that was pointed and colors given by hand when a photo is named again", async () => {
+  const { landed, fold } = await opened({ images: withBackground, traceImage: twoThings })
+  const cuts = () => [...doom.materialsOf(doom.propOf(doom.deckNode(fold()), "film"))].map(([, { made }]) => made?.cut)
+  const add = (more: string) => `insert({ kind: "photo", image: "brand:stripe.com"${more} })`
+  const [one, other] = ["{ box: { x: 0, y: 0, w: 0.4, h: 1 } }", "{ box: { x: 0.4, y: 0, w: 0.5, h: 1 } }"]
+  const id = (await landed(add(`, cutOut: ${one}, colors: ["${paint}"]`))).result as string
+  expect((await landed(add(`, cutOut: ${one}`))).result).toBe(id)
+  const [first] = cuts()
+  const { result } = await landed(`update({ target: "${id}", cutOut: ${other} }); get().photos`)
+  expect(result).toEqual([expect.objectContaining({ id, colors: [paint] })])
+  const [second] = cuts()
+  expect(second).not.toBe(first)
+  expect((await landed(add(`, cutOut: ${one}`))).result).not.toBe(id)
+  expect(cuts()).toHaveLength(2)
+  expect(cuts()[0]).toBe(second)
+  const whole = (await landed(add(""))).result as string
+  await landed(`update({ target: "${whole}", cutOut: ${other} })`)
+  const before = cuts()
+  await landed(add(""))
+  expect(cuts()).toEqual(before)
+})
+
+it("leaves a photo that came without a background as thick as it is, whatever cutOut says", async () => {
+  const { landed } = await opened()
+  const { result } = await landed(`${photo}; update({ target: photo, cutOut: false }); get().photos`)
+  expect(result).toEqual([expect.objectContaining({ thick: 0.12 })])
 })
 
 it.each([

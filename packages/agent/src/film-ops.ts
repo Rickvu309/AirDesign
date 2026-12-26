@@ -1,129 +1,23 @@
-import { readStoredPicture, screenshotWidths, type StoredPicture } from "@airdesign/catalog"
+import { screenshotWidths } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { filmMusic, photoColors } from "@airdesign/taste"
+import { filmMusic } from "@airdesign/taste"
 
-import { refused } from "./answer.js"
+import {
+  type Fields,
+  insertPhoto,
+  listed,
+  only,
+  photosIn,
+  thickness,
+  updatePhoto,
+  wideOf,
+  wrongIn,
+} from "./film-photos.js"
 import { filmProblems, shotIn } from "./film-problems.js"
 import { type Photos, photoOf, shotFields, shotFrom, toldShot } from "./film-shot-fields.js"
-import { pictureProblem } from "./named-image.js"
-import { presentOnlyNote } from "./page-refusals.js"
 import { defineOperation, type Operation, type OperationContext, roots, targeted } from "./operation.js"
 
-type Fields = Readonly<Record<string, unknown>>
-type Photo = NonNullable<ReturnType<Photos["get"]>>
-
 const first = { bpm: 120, key: 0, music: "juice", level: 0.8 } as const
-const thickness = { cut: 0.12, whole: 0.05 } as const
-const seenAt = 160
-
-const wideOf = (view: doom.Doom) => doom.propOf(doom.deckNode(view), "film")
-const photosIn = (view: doom.Doom): Photos => new Map(doom.materialsOf(wideOf(view)))
-const wrongIn = (at: OperationContext) => (field: string, note: string) => at.refuse(refused("field", { field, note }))
-
-const listed = (names: readonly string[]) => names.join(", ")
-
-function only(at: OperationContext, fields: Fields, names: readonly string[], what: string) {
-  const unknown = Object.keys(fields).find((name) => !names.includes(name))
-  if (unknown !== undefined)
-    wrongIn(at)(
-      unknown,
-      presentOnlyNote(at.product, unknown) ?? `${what} takes no ${unknown}. Its fields: ${listed(names)}.`,
-    )
-}
-
-async function colorsOf(at: OperationContext, asset: string): Promise<readonly doom.Hex[]> {
-  const picture = readStoredPicture(asset)
-  const pixels = picture === undefined ? undefined : await at.traceImage(picture, seenAt)
-  if (pixels === "many")
-    return wrongIn(at)("image", "This call has added as many photos as it can. Add this one in the next call.")
-  return photoColors(typeof pixels === "object" ? pixels.rgba : [])
-}
-
-const photoFields = ["name", "image", "cutOut", "thick", "core", "colors"] as const
-const mostThick = 2
-const mostColors = 8
-const isHex = (value: unknown) => typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value)
-
-function lookedAt(at: OperationContext, { thick, core, colors }: Fields) {
-  const wrong = wrongIn(at)
-  if (thick !== undefined && !(typeof thick === "number" && thick >= 0 && thick <= mostThick))
-    wrong("thick", `Give a number from 0 to ${String(mostThick)}.`)
-  if (core != null && !isHex(core)) wrong("core", "Give a color as #rrggbb.")
-  if (colors === undefined) return
-  if (!Array.isArray(colors) || colors.length === 0 || colors.length > mostColors || !colors.every(isHex))
-    wrong("colors", `Give 1 to ${String(mostColors)} colors, each as #rrggbb.`)
-}
-
-const spoken = (name: unknown) => (typeof name === "string" && name.trim() !== "" ? name : undefined)
-
-async function insertPhoto(at: OperationContext, { kind: _kind, ...asked }: Fields) {
-  const wrong = wrongIn(at)
-  only(at, asked, photoFields, "A photo")
-  lookedAt(at, asked)
-  const { image, cutOut = true, name, colors, ...rest } = asked
-  if (typeof image !== "string")
-    return wrong(
-      "image",
-      "Give a picture's https address, a name photos() gave, or the image hash of an uploaded photo.",
-    )
-  if (typeof cutOut !== "boolean") return wrong("cutOut", "Give true to lift the product off its background, or false.")
-  const images = await at.images([image], "image")
-  const problem = pictureProblem(image, "image", images)
-  if (problem !== undefined) return at.refuse(problem)
-  const found = images.get(image)
-  if (found?.ok !== true) return wrong("image", "This picture could not be used.")
-  const id = `photo-${found.asset.slice(0, 16)}`
-  const held = photosIn(at.view).get(id)
-  const cut = !cutOut || held?.made?.cut !== undefined ? undefined : await cutOf(at, found.asset, found.alpha === true)
-  const { cut: was, ...others } = held?.made ?? {}
-  const lifts = cutOut ? (cut ?? was) : undefined
-  const made = { ...others, ...(lifts === undefined ? {} : { cut: lifts }) }
-  const lifted = lifts !== undefined || found.alpha === true
-  const same = held !== undefined && lifts === was
-  const photo = {
-    ...held,
-    thick: same ? held.thick : lifted ? thickness.cut : thickness.whole,
-    name: spoken(name) ?? held?.name ?? found.brand?.name ?? "Photo",
-    from: { media: found.asset },
-    made: Object.keys(made).length === 0 ? undefined : made,
-    colors: colors ?? held?.colors ?? (await colorsOf(at, lifts ?? found.asset)),
-    ...rest,
-  }
-  const next = Object.fromEntries(Object.entries(photo).filter(([, value]) => value !== undefined)) as Photo
-  await at.step({
-    op: "film",
-    entries: held === undefined ? { [`material.${id}`]: next } : photoEntries(at.view, id, next),
-  })
-  return id
-}
-
-async function cutOf(at: OperationContext, asset: StoredPicture, clear: boolean): Promise<string | undefined> {
-  if (clear || at.photo === undefined) return undefined
-  const cut = await at.photo.bake(asset, { cutOut: {} })
-  if (cut.ok) return cut.asset
-  at.swapped([`The photo stays whole, with its background: ${cut.note}`])
-  return undefined
-}
-
-function photoEntries(view: doom.Doom, was: string, next: Photo): Fields {
-  const changes = Object.fromEntries(
-    [...photosIn(view)].flatMap(([id, held]) => {
-      if (id === was) return [[`material.${id}`, next]]
-      return photoOf(photosIn(view), id).photo === was ? [[`material.${id}`, { ...next, colors: held.colors }]] : []
-    }),
-  )
-  return changes
-}
-
-async function updatePhoto(at: OperationContext, id: string, held: Photo, asked: Fields) {
-  only(at, asked, ["name", "thick", "core", "colors"], "A photo")
-  lookedAt(at, asked)
-  const { core, ...rest } = asked
-  const { core: was, ...kept } = held
-  const inside = core === undefined ? was : core
-  const next = { ...kept, ...rest, ...(inside == null ? {} : { core: inside }) } as Photo
-  await at.step({ op: "film", entries: photoEntries(at.view, id, next) })
-}
 
 const entriesOf = (photos: Photos): Fields =>
   Object.fromEntries([...photos].map(([id, photo]) => [`material.${id}`, photo]))
@@ -202,7 +96,7 @@ const insert = defineOperation({
 
 const update = defineOperation({
   name: "update",
-  fields: ["target", "thick", "core", "colors", ...shotFields],
+  fields: ["target", "cutOut", "thick", "core", "colors", ...shotFields],
   writes: true,
   open: {},
   example: 'update({ target: shot, camera: "circle" })',

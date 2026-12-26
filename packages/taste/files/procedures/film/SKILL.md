@@ -71,6 +71,7 @@ insert({
 - `update({ target: id, … })` changes only what you name. `actors: [{ x: 1 }]` changes the first actor and keeps the others, `null` in the list takes one out, and `words: null` takes the words off.
 - `move({ target: id, after: other })`, `const [twin] = copy({ target: id })` and `remove({ target: id })` move, copy and take out a shot.
 - A photo is changed by its own id: `update({ target: photo, thick, core, name })`. `thick` is how deep the product is, `core` the colour inside it.
+- A photo with several things in it is cut out with all of them, and they move as one. Point at the one you want: `update({ target: photo, cutOut: { box: { x, y, w, h } } })`, in shares of the photo from 0 to 1, close around the thing. `insert` with the same `image` and another box gives a second thing of its own.
 
 **Fields of an actor**, all optional but `photo`:
 
