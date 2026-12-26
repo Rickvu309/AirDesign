@@ -7,7 +7,7 @@ const timeLeft = (seconds: number | null) => {
 }
 
 const timeTaken = (seconds: number | "soon" | null) => {
-  if (seconds === null) return ""
+  if (seconds === null) return "Not known yet"
   if (seconds === "soon") return timing
   if (seconds < 60) return "Less than a minute"
   const minutes = Math.round(seconds / 60)
@@ -130,6 +130,7 @@ export const filmCopy = {
     sizes: { 720: "720p", 1080: "1080p", 2160: "4K" },
     quality: "Quality",
     qualities: { quick: "Quick", best: "Best" },
+    time: "Time",
     takes: timeTaken,
     flashes: (parts: readonly (readonly [string, string])[]) =>
       `The picture flashes fast from ${parts.map(([from, to]) => `${from} to ${to}`).join(", ")}. That can harm people who react to flashing light.`,

@@ -57,8 +57,9 @@ function Choice<Each extends string | number>({
 function Time({ film, wish }: { readonly film: FilmPlayer; readonly wish: VideoWish }) {
   const time = useExportTime(film.player, wish, useWatchedValue(film.drawn))
   return (
-    <p className="mr-auto self-center text-[length:var(--type-dense)] text-muted-foreground tabular-nums">
-      {words.takes(film.trouble === null ? time : null)}
+    <p className="flex min-h-6 items-center gap-4 text-[length:var(--type-dense)] text-muted-foreground">
+      <span className="w-14 shrink-0">{words.time}</span>
+      <span className="tabular-nums">{words.takes(film.trouble === null ? time : null)}</span>
     </p>
   )
 }
@@ -151,6 +152,7 @@ export function ExportControl({
                 chosen={wish.size}
                 onChoose={(size) => setWish({ ...wish, size })}
               />
+              <Time film={film} wish={wish} />
             </div>
           )}
           {making.kind === "failed" ? (
@@ -168,7 +170,6 @@ export function ExportControl({
             <p className="text-[length:var(--type-dense)] text-pretty text-danger-text">{harm}</p>
           )}
           <div className="flex justify-end gap-2">
-            {making.kind === "making" ? null : <Time film={film} wish={wish} />}
             {making.kind === "made" ? (
               <Button type="button" variant="outline" size="dense-dialog" onClick={making.save}>
                 {words.again}
