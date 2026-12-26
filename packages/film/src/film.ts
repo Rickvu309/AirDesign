@@ -142,9 +142,15 @@ export function sceneOf({ bpm, fps, shape, material, shots, face }: Film): Scene
 
 export type Cut = { readonly shot: Shot; readonly at: number; readonly frames: number; readonly drawn: number }
 
-export const speaks = ({ actors, word }: Shot): boolean =>
-  (word.place !== "none" && `${word.text}${word.line ?? ""}`.trim() !== "") ||
-  actors.some(({ clone }) => clone.how === "word")
+export const wordsIn = ({ actors, word }: Shot): string =>
+  [
+    ...(word.place === "none" ? [] : [word.text, word.line ?? ""]),
+    ...actors.map(({ clone }) => (clone.how === "word" ? clone.word : "")),
+  ]
+    .join("\n")
+    .trim()
+
+export const speaks = (shot: Shot): boolean => wordsIn(shot) !== ""
 
 type Tempo = Pick<Film, "bpm" | "fps">
 

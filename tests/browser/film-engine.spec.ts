@@ -62,6 +62,11 @@ test("a film stands its words behind the product, says where they are, and says 
     expect(Math.min(x, y), seen).toBeGreaterThan(-0.05)
     expect(Math.max(x + width, y + height), seen).toBeLessThan(1.05)
   }
+  for (const { y, height } of tried.tails.letters) expect(y + height, seen).toBeLessThan(1)
+  const [heavy, thin, again] = tried.inks
+  expect(thin, seen).toBeLessThan(heavy! * 0.7)
+  expect(Math.abs(again! - heavy!), seen).toBeLessThan(heavy! * 0.03)
+  expect(tried.lost).toContain("no letters for 語")
   expect(tried.refused).toContain("the words")
 })
 

@@ -35,7 +35,7 @@ test("a photo dropped on the film is cut out and takes the thing's place, and un
   const kettle = row.getByRole("button", { name: photos.use("Kettle") })
   await expect(kettle).toHaveAttribute("aria-pressed", "true")
   await expect(row.getByText(photos.cutting)).toHaveCount(0)
-  await expect.poll(async () => apart(await corner(page), blue), { timeout: 20_000 }).toBeGreaterThan(24)
+  await expect.poll(async () => apart(await corner(page), blue), { timeout: 20_000 }).toBeGreaterThan(45)
   await expect(page.getByRole("button", { name: groups.animate, exact: true })).toBeVisible()
 
   await page.getByRole("button", { name: photos.everywhere }).click()

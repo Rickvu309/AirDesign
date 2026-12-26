@@ -12,8 +12,8 @@ it("finds a small thing at the side of its photo, with a little room around it",
   const { x, y, width, height } = partOf(drawn(0.125, 0.5, 0.375, 0.75))!
   expect(x + width / 2).toBeCloseTo(0.25)
   expect(y + height / 2).toBeCloseTo(0.625)
-  expect(width).toBeCloseTo(0.29)
-  expect(height).toBeCloseTo(0.29)
+  expect(width).toBeCloseTo(0.264)
+  expect(height).toBeCloseTo(0.264)
 })
 
 it("stays inside the photo, and finds nothing in an empty one", () => {

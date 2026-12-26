@@ -71,3 +71,11 @@ it("paints words flat on the wall, with the product standing in front of its gap
   expect(at.length()).toBeGreaterThan(2)
   expect(thing!.at.y).toBe(0)
 })
+
+it("brings painted words clear of a round backdrop", () => {
+  const round = { ...word({ make: "painted" }) }
+  const camera = { ...round.camera, from: { ...round.camera.from, az: -80 }, to: { ...round.camera.to, az: 80 } }
+  const { at, cap, letters: placed } = titleOf({ ...round, camera }, letters, shoe, 16 / 9, 6)!
+  for (const { x, glyph } of placed)
+    for (const side of [x, x + glyph.wide]) expect(Math.hypot(at.z, side * cap)).toBeLessThan(6)
+})

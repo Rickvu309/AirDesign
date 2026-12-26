@@ -9,20 +9,40 @@ export type Glyph = {
   readonly steps: readonly Step[]
 }
 export type Line = { readonly glyphs: readonly Glyph[]; readonly wide: number; readonly low: number }
-export type Letters = { readonly line: (text: string) => Line }
+export type Letters = {
+  readonly line: (text: string) => Line
+  readonly lacks: (text: string) => string
+}
 
 type Style = { readonly family: string; readonly axes: Readonly<Record<string, number>>; readonly edge?: number }
 const usual: Style = { family: "Geist", axes: { wght: 800 } }
 const styles: Readonly<Record<string, Style>> = {
   anton: { family: "Anton", axes: {} },
   archivo: { family: "Archivo", axes: { wdth: 125, wght: 800 } },
-  bodoni: { family: "Bodoni Moda", axes: { opsz: 11, wght: 700 }, edge: 0.009 },
-  newsreader: { family: "Newsreader", axes: { opsz: 72, wght: 600 } },
+  bodoni: { family: "Bodoni Moda", axes: { opsz: 11, wght: 700 }, edge: 0.006 },
+  newsreader: { family: "Newsreader", axes: { opsz: 72, wght: 600 }, edge: 0.009 },
   geist: usual,
 }
 export const styleOf = (face: string | undefined): Style => styles[face ?? ""] ?? usual
 
 const heldLines = 200
+const graphemes = new Intl.Segmenter()
+const segmentsOf = (text: string) => Array.from(graphemes.segment(text.normalize("NFC")), ({ segment }) => segment)
+
+function lettersFrom(read: (text: string) => Line, has: (letter: string) => boolean): Letters {
+  const lines = new Map<string, Line>()
+  return {
+    line(asked) {
+      const text = asked.normalize("NFC")
+      const line = lines.get(text) ?? read(text)
+      lines.delete(text)
+      lines.set(text, line)
+      if (lines.size > heldLines) lines.delete(lines.keys().next().value!)
+      return line
+    },
+    lacks: (text) => [...new Set(segmentsOf(text).filter((each) => each.trim() !== "" && !has(each)))].join(" "),
+  }
+}
 
 function shaped(font: hb.Font, text: string) {
   const buffer = new hb.Buffer()
@@ -39,8 +59,6 @@ export async function lettersIn(file: ArrayBuffer, { axes, edge = 0.018 }: Style
   font.setVariations(Object.entries(axes).map(([tag, value]) => new hb.Variation(tag, value)))
   const capital = Math.abs(font.glyphExtents(shaped(font, "H")[0]!.codepoint)?.height ?? 0)
   if (capital === 0) throw new Error("this typeface has no capitals")
-  const lines = new Map<string, Line>()
-
   function read(text: string): Line {
     const glyphs: { edge: number; text: string; from: number; wide: number; steps: Step[] }[] = []
     const found = shaped(font, text)
@@ -69,14 +87,28 @@ export async function lettersIn(file: ArrayBuffer, { axes, edge = 0.018 }: Style
     return { glyphs, wide: x / capital, low: Math.min(0, ...heights) }
   }
 
-  return {
-    line(asked) {
-      const text = asked.normalize("NFC")
-      const line = lines.get(text) ?? read(text)
-      lines.delete(text)
-      lines.set(text, line)
-      if (lines.size > heldLines) lines.delete(lines.keys().next().value!)
-      return line
-    },
+  return lettersFrom(read, (letter) => shaped(font, letter).every(({ codepoint }) => codepoint !== 0))
+}
+
+export function joined(own: Letters, other: Letters): Letters {
+  const has = (letters: Letters, letter: string) => letters.lacks(letter) === ""
+  function read(text: string): Line {
+    const runs: { letters: Letters; text: string }[] = []
+    for (const letter of segmentsOf(text)) {
+      const letters = has(own, letter) || !has(other, letter) ? own : other
+      const last = runs.at(-1)
+      if (last?.letters === letters) last.text += letter
+      else runs.push({ letters, text: letter })
+    }
+    const glyphs: Glyph[] = []
+    let [wide, low] = [0, 0]
+    for (const run of runs) {
+      const line = run.letters.line(run.text)
+      for (const glyph of line.glyphs) glyphs.push({ ...glyph, from: wide + glyph.from })
+      wide += line.wide
+      low = Math.min(low, line.low)
+    }
+    return { glyphs, wide, low }
   }
+  return lettersFrom(read, (letter) => has(own, letter) || has(other, letter))
 }

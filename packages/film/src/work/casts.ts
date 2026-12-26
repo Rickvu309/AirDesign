@@ -1,6 +1,6 @@
 import { Color } from "three"
-import { type Actor, beatsIn, heldAt, type Material, type Scene, type Shot, speaks } from "../film.js"
-import { type Letters, lettersIn, styleOf } from "../letters/letters.js"
+import { type Actor, beatsIn, heldAt, type Material, type Scene, type Shot, wordsIn } from "../film.js"
+import { joined, type Letters, lettersIn, styleOf } from "../letters/letters.js"
 import { leapOf } from "../leap/leap.js"
 import { avalancheOf } from "../avalanche/avalanche.js"
 import { type Looks, looksIn } from "../keep/looks.js"
@@ -68,6 +68,7 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
   const files = new Map<string, Blob>()
   const moving = new Map<string, Promise<boolean>>()
   const faces = new Map<string, Promise<Letters>>()
+  const helped = new WeakMap<Letters, Letters>()
   const looked = new WeakMap<Scene, Looks>()
 
   function looksFor(scene: Scene): Looks {
@@ -94,6 +95,17 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
       )
     faces.set(style.family, found)
     return found
+  }
+
+  async function lettersFor(words: string, face?: string): Promise<Letters> {
+    const own = await letters(face)
+    if (own.lacks(words) === "") return own
+    const usual = await letters()
+    const both = helped.get(own) ?? joined(own, usual)
+    helped.set(own, both)
+    const lost = both.lacks(words)
+    if (lost !== "") throw new Error(`no letters for ${lost}`)
+    return both
   }
 
   async function movesIn(id: string): Promise<boolean> {
@@ -265,9 +277,9 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
         return { key, making }
       }),
     )
-    const spoken = speaks(shot)
-      ? await letters(scene.face).catch((error: unknown) => `the words: ${String(error)}`)
-      : null
+    const words = wordsIn(shot)
+    const spoken =
+      words === "" ? null : await lettersFor(words, scene.face).catch((error: unknown) => `the words: ${String(error)}`)
     const missing = await Promise.all(keys.map(async (each) => each?.making.coming))
     const used = new Set(keys.map((each) => each?.key ?? ""))
     const idle = [...made].filter(([key]) => !used.has(key))

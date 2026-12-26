@@ -50,6 +50,7 @@ export function pointsInWord(
   const inked = (x: number, y: number) => pixels[(Math.floor(y) * width + Math.floor(x)) * 4 + 3]! > 120
   let area = 0
   for (let at = 3; at < pixels.length; at += 4) if (pixels[at]! > 120) area++
+  if (area === 0) return []
   let step = Math.sqrt(area / Math.max(1, count) / 0.72)
   let spots: WordPoint[] = []
   for (let round = 0; round < 14; round++) {

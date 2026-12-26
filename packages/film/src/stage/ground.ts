@@ -3,7 +3,7 @@ import type { Shot } from "../film.js"
 import { look, swapped } from "../light/look.js"
 import { radians } from "../pose/numbers.js"
 import { opensOnto, standsUp } from "../pose/pose.js"
-import { bend } from "./title.js"
+import { bend, circled } from "./title.js"
 
 const reach = 90
 const high = 70
@@ -11,7 +11,6 @@ const steps = 24
 const below = 14
 const behindCrowds = 16
 const wallGain = 1.18
-const farRound = 140
 const around = 96
 const cleared = 1.5
 
@@ -23,8 +22,6 @@ const rows = [
   }),
   { z: 0, y: high, angle: Math.PI / 2 },
 ]
-
-const circled = ({ camera: { from, to } }: Shot) => Math.abs(to.az - from.az) > farRound
 
 function paperBowl(wide: number): BufferGeometry {
   const bowl = new BufferGeometry()
@@ -101,7 +98,7 @@ const nearest: Readonly<Record<string, number>> = { one: 1.17, word: 0.5, swarm:
 export function wallBehind(shot: Shot): number {
   const { actors, camera, floor, word } = shot
   const [{ clone, size }] = actors
-  if (floor && circled(shot)) return cleared * Math.max(camera.from.far, camera.to.far)
+  if (circled(shot)) return cleared * Math.max(camera.from.far, camera.to.far)
   if (standsUp(shot)) return (nearest[clone.how] ?? 0.95) * (clone.how === "one" ? size : 1)
   if (!floor) return clone.how === "tunnel" ? 30 : 2.4 * size + 1
   if (actors.some((each) => each.clone.how !== "one")) return behindCrowds

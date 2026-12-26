@@ -10,7 +10,7 @@ import { sidesOf } from "./sides.js"
 import { viewIn } from "./view.js"
 import { allOf, type Sources, wholeOf } from "./sources.js"
 import { solidMeshes } from "./solid-mesh.js"
-import { cutTo, thingIn } from "./trim.js"
+import { trimmed } from "./trim.js"
 
 export type Solid = Surface & {
   readonly meshes: readonly BufferGeometry[]
@@ -86,9 +86,8 @@ export async function solidOf(material: Material, sources: Sources, use: Use = "
     ],
     (each) => each?.close(),
   )
-  const part = use === "alone" && face === undefined && shaped !== undefined ? thingIn(shown) : null
-  const image = part === null ? shown : await cutTo(shown, part)
-  const deep = part === null || depths == null ? depths : await cutTo(depths, part)
+  const alone = use === "alone" && face === undefined && shaped !== undefined
+  const [image, deep] = alone ? await trimmed(shown, depths ?? null) : [shown, depths]
   const picture = pictureOf(image, face !== undefined)
   const pixels = pixelsOf(picture)
   const mask = maskOf(pixels)

@@ -25,7 +25,13 @@ const tallest = 0.8
 const rises = { beats: 0.9, stagger: 0.42, second: 0.6 }
 
 type Row = { readonly line: Line; readonly cap: number; readonly foot: number; readonly late: number }
-type Block = { readonly rows: readonly Row[]; readonly wide: number; readonly top: number; readonly foot: number }
+type Block = {
+  readonly rows: readonly Row[]
+  readonly wide: number
+  readonly top: number
+  readonly foot: number
+  readonly tail: number
+}
 
 function blockOf({ word: { text, place, line = "" } }: Shot, letters: Letters): Block | null {
   const large = place === "front" && text.trim() !== "" ? text.split("\n").map((each) => letters.line(each)) : []
@@ -47,7 +53,9 @@ function blockOf({ word: { text, place, line = "" } }: Shot, letters: Letters): 
     foot += large.length === 0 ? 2 * own : cap * small.ahead + own
     rows.push({ line: second, cap: own, foot, late: rises.second })
   }
-  return { rows, wide: Math.max(...rows.map((row) => row.line.wide * row.cap)), top, foot }
+  const last = rows.at(-1)!
+  const tail = -last.line.low * last.cap
+  return { rows, wide: Math.max(...rows.map((row) => row.line.wide * row.cap)), top, foot, tail }
 }
 
 export type Sign = {
@@ -76,6 +84,7 @@ export function signOf(): Sign {
   const up = new Vector3()
   const right = new Vector3()
   let written = ""
+  let cut: Letters | null = null
   let block: Block | null = null
 
   function writeRow({ line, cap, foot, late }: Row, beat: number) {
@@ -112,8 +121,9 @@ export function signOf(): Sign {
       const { text, line, place, ink, arrive } = shot.word
       const now = arrive === "whole" ? Infinity : beat
       const key = [text, line, place, ink, Math.min(now, rises.beats + rises.second), shot.id].join("|")
-      if (key === written) return
+      if (key === written && cut === letters) return
       written = key
+      cut = letters
       pen.clearRect(0, 0, paper.width, paper.height)
       pen.fillStyle = ink
       for (const row of block.rows) writeRow(row, now)
@@ -128,17 +138,15 @@ export function signOf(): Sign {
       const half = Math.tan((camera.fov * radians) / 2)
       const far = eye.focus
       const view = { wide: 2 * half * ratio * far, high: 2 * half * far }
-      const { wide, top, foot, rows } = block
+      const { wide, top, foot, tail, rows } = block
       const pixel =
         place === "front"
           ? Math.min((view.wide * size) / wide, (view.high * tallest) / (foot - top))
           : Math.min((view.high * small.high) / rows[0]!.cap, (view.wide * small.across) / wide)
       const middle = (paper.height / 2 - (top + foot) / 2) * pixel
       const tall = (foot - top) * pixel
-      const down =
-        place === "front"
-          ? Math.min(far * half * 0.62, far * half * lowest - tall / 2)
-          : Math.min(far * half * small.down, far * half * lowest - tall / 2)
+      const most = far * half * lowest - tall / 2 - tail * pixel
+      const down = place === "front" ? Math.min(far * half * 0.62, most) : Math.min(far * half * small.down, most)
       const own = place === "front" ? { x, y } : { x: 0, y: 0 }
       mesh.scale.setScalar(pixel * paper.width)
       mesh.quaternion.copy(camera.quaternion)
@@ -152,12 +160,15 @@ export function signOf(): Sign {
       if (block === null) return []
       mesh.updateMatrixWorld()
       return block.rows.flatMap(({ line, cap, foot }) =>
-        line.glyphs.flatMap(({ text, from, wide }) => {
+        line.glyphs.flatMap(({ text, from, wide, steps }) => {
           if (text.trim() === "") return []
+          const ups = steps.flatMap(({ values }) => values.filter((_, at) => at % 2 === 1))
+          const [low, high] = [Math.min(...ups, 0), Math.max(...ups, 0)]
+          const upTo = (at: number) => (paper.height / 2 - foot + at * cap) / paper.width
           const left = (from - line.wide / 2) * cap
           const [min, max] = [
-            new Vector3(left / paper.width, (paper.height / 2 - foot) / paper.width, 0),
-            new Vector3((left + wide * cap) / paper.width, (paper.height / 2 - foot + cap) / paper.width, 0),
+            new Vector3(left / paper.width, upTo(low), 0),
+            new Vector3((left + wide * cap) / paper.width, upTo(high), 0),
           ]
           return letterSeen(camera, text, { min, max }, mesh.matrixWorld)
         }),

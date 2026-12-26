@@ -25,9 +25,12 @@ export async function allRoundOf(material: Material, sources: Sources): Promise<
     ],
     (each) => each.close(),
   )
-  const things = await Promise.all(images.map(trimmed))
-  const pictures = things.map((image) => pictureOf(image, false))
-  for (const image of things) image.close()
+  const things = await allOf<readonly Awaited<ReturnType<typeof trimmed>>[]>(
+    images.map(async (image) => trimmed(image, null)),
+    ([image]) => image.close(),
+  )
+  const pictures = things.map(([image]) => pictureOf(image, false))
+  for (const [image] of things) image.close()
   const masks = pictures.map((picture) => maskOf(pixelsOf(picture)))
   const views = masks.flatMap((mask, at) =>
     mask.includes(1) ? [{ at, outline: outlineIn(mask), turn: at === 0 ? 0 : sides[at - 1]!.turn }] : [],

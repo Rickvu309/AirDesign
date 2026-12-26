@@ -29,6 +29,8 @@ const lowestPaint = 0.12
 const overshoot = 0.06
 const headroom = 0.95
 export const bend = 1.5
+const farRound = 140
+export const circled = ({ floor, camera: { from, to } }: Shot) => floor && Math.abs(to.az - from.az) > farRound
 const upright = new Vector3(0, 1, 0)
 
 const paintedAhead = (floor: boolean, foot: number) => {
@@ -156,7 +158,9 @@ function painted({ shot, az, near, across }: Asked, letters: Letters, thing: Thi
   const { word, floor, camera } = shot
   const { from, to } = camera
   const middle = new Vector3((from.x + to.x) / 2, (from.y + to.y) / 2, 0)
-  const back = wallAt - paintedAhead(floor, middle.y - 0.6 + (word.y ?? 0))
+  const ahead = paintedAhead(floor, middle.y - 0.6 + (word.y ?? 0))
+  const aside = Math.min(wallAt * 0.9, (across(wallAt) * word.size) / 2 + Math.abs(word.x ?? 0))
+  const back = circled(shot) ? Math.sqrt((wallAt - ahead) ** 2 - aside ** 2) : wallAt - ahead
   const el = ((from.el + to.el) / 2) * radians
   const eye = new Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el))
     .multiplyScalar(near)

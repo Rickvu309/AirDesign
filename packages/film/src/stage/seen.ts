@@ -15,7 +15,7 @@ export function seenBy(camera: PerspectiveCamera) {
       for (let side = 0; side < 8; side++) {
         corner.set(side & 1 ? max.x : min.x, side & 2 ? max.y : min.y, side & 4 ? max.z : min.z)
         const { x, y, z } = corner.applyMatrix4(at).project(camera)
-        if (z > 1) continue
+        if (Math.abs(z) > 1) continue
         low.x = Math.min(low.x, x)
         low.y = Math.min(low.y, y)
         top.x = Math.max(top.x, x)

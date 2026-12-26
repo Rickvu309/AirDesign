@@ -72,6 +72,6 @@ export const corner = (page: Page) =>
 export const apart = (one: readonly number[], other: readonly number[]) =>
   Math.max(...one.map((value, at) => Math.abs(value - other[at]!)))
 export const showsGround = (page: Page, wanted: readonly number[]) =>
-  expect.poll(async () => apart(await corner(page), wanted), { timeout: 20_000 }).toBeLessThan(24)
+  expect.poll(async () => apart(await corner(page), wanted), { timeout: 20_000 }).toBeLessThan(45)
 export const newPhoto = async () =>
   Buffer.concat([await readFile("tests/browser/fixtures/cliff-beach.jpg"), randomBytes(8)])

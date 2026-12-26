@@ -211,6 +211,22 @@ async function flow(film: Film) {
 async function worded(film: Film) {
   const { opened } = await open(film)
   const stands = await opened.stands(film.shots[0], 2)
+  const front = {
+    ...film.shots[0],
+    word: { ...film.shots[0].word, text: "gypsy", place: "front", arrive: "whole" },
+  } as const
+  const tails = await opened.stands(front, 2)
+  const size = { width: 256, height: 144 }
+  const inked = async (by: OpenFilm, face?: string) => {
+    by.set({ ...film, shots: [front], ...(face === undefined ? {} : { face }) })
+    const pen = new OffscreenCanvas(size.width, size.height).getContext("2d")!
+    pen.drawImage((await by.draw(front, 2, size, 2))!, 0, 0)
+    const { data } = pen.getImageData(0, 0, size.width, size.height)
+    return data.reduce((sum, value, at) => sum + (at % 4 === 0 && value < 60 ? 1 : 0), 0)
+  }
+  const inks = [await inked(opened), await inked(opened, "anton"), await inked(opened)]
+  opened.set({ ...film, shots: [{ ...front, word: { ...front.word, text: "語" } }] })
+  const lost = await ends(opened.export())
   await opened.close()
   const wordless = await open(film, {
     face: async () => {
@@ -219,7 +235,7 @@ async function worded(film: Film) {
   })
   const refused = await ends(wordless.opened.export())
   await wordless.opened.close()
-  return { stands, refused }
+  return { stands, tails, inks, lost, refused }
 }
 
 async function trouble(film: Film) {
