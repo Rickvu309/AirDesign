@@ -1,4 +1,4 @@
-import { looksIn, type Staged } from "./staged.js"
+import { looksIn, type Staged, turnsIn } from "./staged.js"
 
 export type Seen = { readonly shot: number; readonly beat: number; readonly until?: number }
 type Worth = Seen & { readonly weight: number }
@@ -32,7 +32,7 @@ function worthIn({ plan, played: { own, next } }: Staged, at: number): readonly 
   if (next?.join !== undefined) add(weights.joining, (next.join.lasts ?? beats) - next.join.beats * 0.12)
   for (const press of presses) add(weights.press, press.at)
   const moves = [...spans.values()].flatMap((own) => [...own.values()])
-  for (const { start, end } of [...moves, ...looksIn(plan)]) {
+  for (const { start, end } of [...moves, ...looksIn(plan), ...turnsIn(plan)]) {
     add(weights.lands, end)
     if (end - start >= longMove) add(weights.between, (start + end) / 2)
   }

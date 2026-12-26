@@ -2,8 +2,8 @@ import * as doom from "@airdesign/doom"
 
 import { checkTiming } from "./film-move-check.js"
 import { layerBeside, markOf, plain } from "./film-marks.js"
-import { feelOf, starts } from "./film-moves.js"
-import { only, wrongIn } from "./film-photos.js"
+import { colorOf, feelOf, starts } from "./film-moves.js"
+import { type Fields, only, wrongIn } from "./film-photos.js"
 import { timingOf } from "./film-problems.js"
 import type { OperationContext } from "./operation.js"
 
@@ -25,6 +25,8 @@ const lookFields = [
 ] as const
 const joinFields = ["how", "layer", "side", "for", "feel", "sound"] as const
 const soundFields = ["play", ...starts, "plus", "loud"] as const
+const groundFields = ["look", "colors", "side", "turns"] as const
+const turnFields = ["colors", "at", "after", "plus", "for", "feel", "side", "layer"] as const
 
 export function flatShot(at: OperationContext, shot: unknown): readonly [doom.NodeId, doom.Timing] {
   const node = at.node(shot, "shot")
@@ -111,6 +113,48 @@ export function soundsFrom(at: OperationContext, sounds: unknown, shot?: doom.No
       return wrong(`${field}.${mark}`, `${named.layer} has no move. Give at, or a layer that moves.`)
     return { ...asked, [mark]: named }
   }) as unknown as doom.Timing["sounds"]
+}
+
+export function groundFrom(
+  at: OperationContext,
+  shot: doom.NodeId,
+  ground: Fields,
+): NonNullable<doom.Timing["ground"]> {
+  only(at, ground, groundFields, "A ground that moves")
+  if (ground.look === undefined)
+    wrongIn(at)("ground.look", `Give ${doom.grounds.join(", ")}. Send the whole ground again: it is written anew.`)
+  const shades = (field: string, colors: unknown) => {
+    const list = Array.isArray(colors) ? colors.map(colorOf) : colors
+    return Array.isArray(list) && (ground.look !== "dots" || list.length > 1)
+      ? list
+      : wrongIn(at)(
+          field,
+          "Give a list of colors: the ground first. For dots also their own color, and last the one they light up in.",
+        )
+  }
+  const turned = (asked: unknown, index: number) => {
+    const field = `ground.turns.${String(index)}`
+    if (!plain(asked)) return wrongIn(at)(field, "Give { at, colors }, or { after: move, layer, colors }.")
+    only(at, asked, turnFields, "A turn of the ground")
+    if ((asked.at === undefined) === (asked.after === undefined))
+      wrongIn(at)(`${field}.at`, "Say once when it starts: at a beat, or after a move.")
+    if (asked.side !== undefined && asked.layer !== undefined)
+      wrongIn(at)(`${field}.side`, "Give side or layer: it comes in from a side, or grows out of a layer.")
+    return {
+      ...asked,
+      colors: shades(`${field}.colors`, asked.colors),
+      ...(asked.after === undefined ? {} : { after: markOf(at, `${field}.after`, asked.after, { layer: shot }) }),
+      ...(asked.layer === undefined ? {} : { layer: layerBeside(at, `${field}.layer`, asked.layer, shot) }),
+      ...(asked.feel === undefined ? {} : { feel: feelOf(at, `${field}.feel`, asked.feel) }),
+    }
+  }
+  const { turns } = ground
+  if (turns !== undefined && !Array.isArray(turns)) wrongIn(at)("ground.turns", "Give a list of { at, colors }.")
+  return {
+    ...ground,
+    colors: shades("ground.colors", ground.colors),
+    ...(turns === undefined ? {} : { turns: (turns as readonly unknown[]).map(turned) }),
+  } as unknown as NonNullable<doom.Timing["ground"]>
 }
 
 export function joinFrom(at: OperationContext, join: unknown): doom.Timing["join"] {

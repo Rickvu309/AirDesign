@@ -22,18 +22,13 @@ export const shift = defineOperation({
       const later = (beat: number) => (beat < from ? beat : Math.max(0, beat + by))
       const comesIn = ({ at: start = 0, from: pose }: doom.Move) =>
         start === 0 && pose?.as !== undefined && doom.slideOf(at.view, pose.as) !== target
-      const moved = (move: doom.Move): doom.Move => {
-        if ((move.with ?? move.after ?? move.before) !== undefined || comesIn(move)) return move
-        const [{ at: start = 0, plus = 0 }, { plus: _plus, ...rest }] = [move, move]
+      const started = <Timed extends { readonly at?: number; readonly plus?: number }>(timed: Timed): Timed => {
+        const [{ at: start = 0, plus = 0 }, { plus: _plus, ...rest }] = [timed, timed]
         const next = later(start + plus)
-        return next === start + plus ? move : { ...rest, at: next }
+        return next === start + plus ? timed : ({ ...rest, at: next } as Timed)
       }
-      const rings = (one: NonNullable<doom.Timing["sounds"]>[number]) => {
-        if (one.at === undefined) return one
-        const { plus = 0, ...rest } = one
-        const next = later(one.at + plus)
-        return next === one.at + plus ? one : { ...rest, at: next }
-      }
+      const moved = (move: doom.Move): doom.Move =>
+        (move.with ?? move.after ?? move.before) !== undefined || comesIn(move) ? move : started(move)
       const layers = movesUnder(at.view, target)
       if (layers.length > 0)
         await writeMotion(
@@ -43,11 +38,13 @@ export const shift = defineOperation({
       const looks = camera?.map((look) =>
         (look.with ?? look.after ?? look.before) === undefined ? { ...look, at: later(look.at) } : look,
       )
+      const turns = timing.ground?.turns?.map((turn) => (turn.after === undefined ? started(turn) : turn))
       await writeTiming(at, target, {
         ...timing,
         beats,
         ...(looks === undefined ? {} : { camera: looks }),
-        ...(sounds === undefined ? {} : { sounds: sounds.map(rings) }),
+        ...(sounds === undefined ? {} : { sounds: sounds.map((one) => (one.at === undefined ? one : started(one))) }),
+        ...(turns === undefined ? {} : { ground: { ...timing.ground!, turns } }),
       })
       return { beats }
     }),

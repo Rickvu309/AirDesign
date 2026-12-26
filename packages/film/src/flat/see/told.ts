@@ -3,7 +3,7 @@ import type { Fault } from "../plan/when.js"
 import type { Cue, FlatShot } from "../shot.js"
 import { lastBeat } from "./beats.js"
 import { type Places, placesIn, staysIn } from "./places.js"
-import type { Staged } from "./staged.js"
+import { turnsIn, type Staged } from "./staged.js"
 import { type Over, oversIn } from "./over.js"
 import { type Cut, cutsIn } from "./cut.js"
 import { shownIn } from "./shown.js"
@@ -41,7 +41,9 @@ const gestures: ReadonlySet<string> = new Set([
 const onlyGives = ({ from, to, steps = [] }: Move) =>
   [from, to, ...steps].every((pose) => Object.keys(pose ?? {}).every((key) => gestures.has(key)))
 
-function idleIn({ directed, plan: { shot, spans, presses, looks } }: Staged, joined: boolean): readonly number[] {
+function idleIn({ directed, plan }: Staged, joined: boolean): readonly number[] {
+  const { shot, spans, presses } = plan
+  const looks = [...plan.looks, ...turnsIn(plan)]
   return presses.flatMap(({ at, by, on, move: pressing }) => {
     const answers = Object.entries(directed.motion).flatMap(([layer, { moves }]) =>
       moves.flatMap((move) => {

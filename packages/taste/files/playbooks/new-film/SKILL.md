@@ -20,6 +20,6 @@ For anything else, work through `film`, one section a step, and finish each befo
 5. Look at every shot and fix the worst.
 6. Judge it as the client, and rebuild when it falls short.
 
-Read `film-camera` and `film-light` before you build a shot, and `film-sound` before you write the board. Read `film-scenes` before you use a ready-made one. Read `film-moves` before you build a shot from layers, such as an interface or a line of type.
+Read `film-camera` and `film-light` before you build a shot, and `film-sound` before you write the board. Read `film-scenes` before you use a ready-made one. Read `film-moves` before you build a shot from layers, such as an interface or a line of type. Read `film-grounds` when its ground should move.
 
 **Reply:** the idea in one sentence with the second it happens, what you guessed, and any fact or photo that would lift it.

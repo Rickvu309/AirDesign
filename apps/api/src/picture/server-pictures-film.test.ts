@@ -284,3 +284,33 @@ it("draws an emoji in its own colours, and fades it as one thing", async () => {
   const middle = (all: readonly number[]) => all.toSorted((one, other) => one - other)[all.length >> 1]!
   expect(middle(greens[1]!)).toBeGreaterThan(middle(greens[0]!) + 60)
 })
+
+it("draws the ground of a shot as it turns, and takes the turn as the answer to a press", async () => {
+  const { slides, layers, moved } = filmOf([{ beats: 8, children: [rect("Button", at(200, 40, 100, 20))] }])
+  const button = layers[0]![0]!
+  const fold = moved({ [button]: [{ at: 1, for: 0.5, to: { scale: 0.9 }, press: true }] })
+  const nodes = new Map(fold.nodes)
+  const [light, night] = [{ var: "background" }, { var: "text" }]
+  const turn = { after: { layer: button, move: 1 }, for: 1, colors: [night], side: "left" }
+  const ground = { look: "flow", colors: [light], turns: [turn] }
+  nodes.set(slides[0]!, { ...nodes.get(slides[0]!)!, timing: { beats: 8, ground } } as doom.Node)
+  const { sheets, film: told } = await film({ ...fold, nodes }, slides, [0, 6])
+  const [before, after] = await darkIn(sheets[0]!.data, 2)
+  expect(after! / Math.max(before!, 1)).toBeGreaterThan(20)
+  expect(told.shots[0]).toMatchObject({ idle: [], faults: [] })
+})
+
+it("sees an empty picture and a bare cut on a ground of dots as on a plain one", async () => {
+  const { slides, moved } = filmOf([
+    { beats: 4, children: [] },
+    { beats: 4, children: [rect("Left", at(100, 300, 300, 300))] },
+    { beats: 4, children: [rect("Right", at(1500, 300, 300, 300))] },
+  ])
+  const fold = moved({})
+  const nodes = new Map(fold.nodes)
+  const ground = { look: "dots", colors: [{ var: "background" }, { var: "accent1" }] }
+  for (const id of slides) nodes.set(id, { ...nodes.get(id)!, timing: { beats: 4, ground } } as doom.Node)
+  const { shots } = (await film({ ...fold, nodes }, slides)).film
+  expect(shots[0]!.empty).toEqual([0, 4])
+  expect(shots.slice(1).map(({ holds }) => holds)).toEqual([false, false])
+})

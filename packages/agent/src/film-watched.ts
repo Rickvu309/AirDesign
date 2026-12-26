@@ -159,6 +159,16 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
       to as doom.NodeId,
     )
   for (const { why, layer, move, names, other } of shot.faults) {
+    if (why === "turn-late")
+      add(
+        "move-late",
+        say`A turn of the ground starts when the shot is over, so nobody sees it. Start it sooner, or make the shot longer.`,
+      )
+    if (why === "turn-clash")
+      add(
+        "move-clash",
+        say`One turn of the ground starts while another is still going, and takes over midway. Let one end before the next starts.`,
+      )
     if (why === "clash" && layer === "") {
       add(
         "move-clash",

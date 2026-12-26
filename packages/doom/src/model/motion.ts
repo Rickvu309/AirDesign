@@ -95,14 +95,14 @@ const readSound = oneOf<string | { readonly play?: string; readonly loud?: numbe
 )
 
 const readPress = oneOf<boolean | "own">(boolean, literal(["own"]))
+const side = literal(moveSides)
+const led = { at: beats, after: readMark, plus: finite(-longest, longest), for: beats, feel: readFeel, side }
 
 const moveShape = object(
   { id: integer(1, 10_000) },
   {
-    at: beats,
+    ...led,
     ...starts,
-    for: beats,
-    feel: readFeel,
     from: readPose,
     to: readPose,
     steps: list(readStep, 64, 2),
@@ -112,7 +112,6 @@ const moveShape = object(
     order: literal(partOrders),
     part: readPart,
     near: readNodeRef,
-    side: literal(moveSides),
     pivot: pair(share),
     pin: pair(share),
     caret: boolean,
@@ -186,6 +185,16 @@ const readHeard: Reader<Heard> = describe(
   () => ({ sound: shapeOf(heardShape), one: "start" }),
 )
 
+export const grounds = ["plain", "flow", "dots"] as const
+const shades = list(readColor, 5, 1)
+const readGround = object(
+  { look: literal(grounds), colors: shades },
+  {
+    side,
+    turns: list(object({ colors: shades }, { ...led, layer: readNodeRef }), 16),
+  },
+)
+
 const timingShape = object(
   { beats: finite(0.5, longest) },
   {
@@ -195,8 +204,9 @@ const timingShape = object(
     bed: twice,
     join: object(
       { how: literal(joins) },
-      { layer: readNodeRef, side: literal(moveSides), for: beats, feel: readFeel, sound: readFilmName },
+      { layer: readNodeRef, side, for: beats, feel: readFeel, sound: readFilmName },
     ),
+    ground: readGround,
   },
 )
 export type Timing = ReturnType<typeof timingShape>

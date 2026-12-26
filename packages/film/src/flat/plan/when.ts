@@ -11,6 +11,8 @@ export type Fault = {
     | "nothing"
     | "late"
     | "clash"
+    | "turn-late"
+    | "turn-clash"
     | "no-number"
     | "no-text"
     | "two-pivots"
