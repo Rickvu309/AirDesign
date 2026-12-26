@@ -1,4 +1,3 @@
-import type { Film } from "@airdesign/film"
 import { type PointerEvent as Pressed, useLayoutEffect, useRef, useSyncExternalStore } from "react"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { Button } from "@/components/ui/button"
@@ -8,7 +7,8 @@ import { gestureFor } from "@/lib/gestures"
 import { HistoryButtons, useWatchedValue } from "../shell/index"
 import { beatsIn, beatsOf, clockShown, framesIn, lengthOf, rulerStep, shotAt, startOf } from "./film-time"
 import { bounded, lengthLimits, tempoLimits } from "./film-writes"
-import type { FilmCut } from "./read-film"
+import type { AnyFilm, FilmCut } from "./read-film"
+import { groundOf } from "./shot-ground"
 import { ShotPictures } from "./shot-pictures"
 import { useDragValue } from "./use-drag-value"
 import { startsOf, startsWhile } from "./shot-order"
@@ -34,7 +34,7 @@ type Edits = {
   readonly onHistory: (kind: "undo" | "redo") => void
 }
 
-function Clock({ film, player }: { readonly film: Film; readonly player: FilmPlayer }) {
+function Clock({ film, player }: { readonly film: AnyFilm; readonly player: FilmPlayer }) {
   const frame = useWatchedValue(player.frame)
   const now = clockShown(frame, film.fps)
   const end = clockShown(lengthOf(film), film.fps)
@@ -85,7 +85,7 @@ function Transport({
   onHistory,
   onMenu,
 }: Omit<Edits, "onLength"> & {
-  readonly film: Film
+  readonly film: AnyFilm
   readonly player: FilmPlayer
   readonly readOnly: boolean
   readonly onMenu: (opener: HTMLElement) => void
@@ -146,7 +146,7 @@ function Playhead({
   player,
   beatWidth,
 }: {
-  readonly film: Film
+  readonly film: AnyFilm
   readonly player: FilmPlayer
   readonly beatWidth: number
 }) {
@@ -210,8 +210,8 @@ export function FilmTimeline({
   ...edits
 }: Edits & {
   readonly cuts: readonly FilmCut[]
-  readonly film: Film
-  readonly shown: Film
+  readonly film: AnyFilm
+  readonly shown: AnyFilm
   readonly player: FilmPlayer
   readonly span: number | null
   readonly readOnly: boolean
@@ -338,7 +338,7 @@ export function FilmTimeline({
                       aria-label={filmCopy.shot(index + 1, name, beats)}
                       aria-current={index === current ? "true" : undefined}
                       className="absolute inset-0"
-                      style={{ backgroundColor: cut.shot.ground }}
+                      style={{ backgroundColor: groundOf(cut.shot) }}
                       onKeyUp={(event) => {
                         if (gestureFor(event, "film") === "film-play") event.preventDefault()
                       }}

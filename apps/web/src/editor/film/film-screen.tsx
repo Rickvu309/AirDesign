@@ -1,5 +1,4 @@
 import * as doom from "@airdesign/doom"
-import type { Film } from "@airdesign/film"
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import { Announcer } from "@/components/ui/announcer"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
@@ -39,6 +38,7 @@ import { materialIn } from "./film-photos"
 import { FilmAira } from "./film-aira"
 import { FilmStage } from "./film-stage"
 import { FilmStart } from "./film-start"
+import { groundOf } from "./shot-ground"
 import { takesFor, withTake } from "./film-takes"
 import { TakesView } from "./takes-view"
 import { lengthOf, shotAt } from "./film-time"
@@ -46,10 +46,11 @@ import { type FilmDraft, FilmTimeline } from "./film-timeline"
 import { lengthWrites, shotWrites, tempoWrites } from "./film-writes"
 import { barHeight, type FilmTool, IdeaTray, trayHeight } from "./idea-tray"
 import { calm } from "./moving-shot"
-import { type FilmCut, filmOf, readFilm, sameFilm } from "./read-film"
+import { type AnyFilm, type FilmCut, filmOf, isPhotoCut, type PhotoCut, readFilm } from "./read-film"
 import { useFilmKeys } from "./use-film-keys"
 import { useFilmPhotos } from "./use-film-photos"
 import { useFilmPlayer } from "./use-film-player"
+import { useFilmRead } from "./use-film-read"
 import { usePhotoDrop } from "./use-photo-drop"
 import { useShotChanges } from "./use-shot-changes"
 import { useShotMenu } from "./use-shot-menu"
@@ -59,10 +60,10 @@ import { shotSheet } from "./shot-sheet"
 
 const noLayers: readonly doom.NodeId[] = []
 
-function drafted(film: Film, draft: FilmDraft): Film {
+function drafted(film: AnyFilm, draft: FilmDraft): AnyFilm {
   if (draft.kind === "tempo") return { ...film, bpm: draft.bpm }
   const [first, ...rest] = film.shots
-  const lasts = (shot: Film["shots"][number]) => (shot.id === draft.slide ? { ...shot, beats: draft.beats } : shot)
+  const lasts = (shot: AnyFilm["shots"][number]) => (shot.id === draft.slide ? { ...shot, beats: draft.beats } : shot)
   return { ...film, shots: [lasts(first), ...rest.map(lasts)] }
 }
 
@@ -131,8 +132,8 @@ export function FilmScreen({
   readonly now?: () => number
 }) {
   const { viewOnly, viewer } = useViewOnly(client, start.viewOnly)
-  const read = useDoomSlice(client, readFilm, sameFilm)
-  const film = useMemo(() => filmOf(read), [read])
+  const { read, layers, opening, failed, retry } = useFilmRead(client)
+  const film = useMemo(() => (opening || failed ? null : filmOf(read)), [read, opening, failed])
   const [held, setDraft] = useState<FilmDraft | null>(null)
   const draft = held !== null && !viewOnly && stillThere(held, read.cuts) ? held : null
   if (held !== null && draft === null) setDraft(null)
@@ -142,7 +143,7 @@ export function FilmScreen({
   const saved = useSaveNotice(client, start.save)
   const name = useDoomSlice(client, deckName)
   const [exporting, setExporting] = useState(false)
-  const { said, say, move, change } = useShotChanges(client, read.cuts, player.land)
+  const { said, say, move, change } = useShotChanges({ client, cuts: read.cuts, layers, land: player.land })
   const moving = useShotMove((slide, beat) => {
     const from = read.cuts.findIndex((cut) => cut.slide === slide)
     if (from !== -1)
@@ -163,22 +164,25 @@ export function FilmScreen({
     shown === null ? 0 : shotAt(shown, player.frame.get()),
   )
   const cut = read.cuts[current]
-  const thingIn = (of: FilmCut | undefined) => materialIn(read.wide, of?.kept.actors[0]?.cast)
-  const thing = thingIn(cut)
+  const photoCut = cut !== undefined && isPhotoCut(cut) ? cut : undefined
+  const thingIn = (of: PhotoCut | undefined) => materialIn(read.wide, of?.kept.actors[0]?.cast)
+  const thing = thingIn(photoCut)
   const { player: drawer } = player
   const asSaved = draft === null && (player.trouble === null || player.trouble === "silent")
   const capture = useMemo(
     () =>
-      drawer === null || !asSaved ? null : (view: doom.Doom, slide: doom.NodeId) => shotSheet(drawer, view, slide),
-    [drawer, asSaved],
+      drawer === null || !asSaved
+        ? null
+        : (view: doom.Doom, slide: doom.NodeId) => shotSheet(drawer, filmOf(readFilm(view, layers)), slide),
+    [drawer, asSaved, layers],
   )
   const lost = player.trouble === "browser" || player.trouble === "closed"
-  const target = viewOnly || lost || cut === undefined ? null : { cut, thing }
+  const target = viewOnly || lost || photoCut === undefined ? null : { cut: photoCut, thing }
   const [tool, setTool] = useState<FilmTool | null>(null)
   const [asked, setAsked] = useState<{ readonly slide: doom.NodeId; readonly again: number } | null>(null)
   const again = asked?.again ?? 0
   const watched = tool === "takes" ? read.cuts.findIndex(({ slide }) => slide === asked?.slide) : -1
-  const compared = read.cuts[watched]
+  const compared = read.cuts.slice(watched, watched + 1).find(isPhotoCut)
   const comparedThing = thingIn(compared)
   const comparing = target === null || compared === undefined || comparedThing === undefined ? null : compared
   const missing = tool === "takes" ? comparing === null : tool !== "photos" && thing === undefined
@@ -214,7 +218,7 @@ export function FilmScreen({
   const editingRuns = useEditingNow(client, now)
   const compact = useCompactEditor()
   const [airaShown, setAiraShown] = useKeptOpen("slides", compact && film !== null)
-  const [begun, setBegun] = useState(film === null)
+  const [begun, setBegun] = useState(film === null && !opening && !failed)
   const airaOpen = begun || airaShown
   const [airaWorking, setAiraWorking] = useChangedState(false)
   const finishedAway = useAiraTabTitle(name)
@@ -235,7 +239,7 @@ export function FilmScreen({
     client.reportSelection(here === undefined ? undefined : { slide: here, ids: [] })
   }, [client, here])
   const showShot = (slide: doom.NodeId) => {
-    const now = readFilm(client.view())
+    const now = readFilm(client.view(), layers)
     const changed = filmOf(now)
     const index = now.cuts.findIndex((each) => each.slide === slide)
     if (changed === null || index === -1) return
@@ -245,7 +249,7 @@ export function FilmScreen({
   const watching = useSyncExternalStore(player.watching.subscribe, player.watching.get)
   const busy = draft !== null || moving.move !== null || tool !== null || exporting || watching
   useAgentSlide(client, busy, showShot)
-  const pick = (picked: FilmCut, shot: doom.FilmShot) => {
+  const pick = (picked: PhotoCut, shot: doom.FilmShot) => {
     const writes = shotWrites(picked, shot)
     if (writes.length === 0 || client.push(writes).ok) showShot(picked.slide)
   }
@@ -323,7 +327,11 @@ export function FilmScreen({
             </div>
           )}
           {shown === null ? (
-            viewOnly ? (
+            failed ? (
+              <Told words={filmCopy.closed} onRetry={retry} />
+            ) : opening ? (
+              <div aria-busy="true" className="flex-1" />
+            ) : viewOnly ? (
               <Told words={filmCopy.empty} />
             ) : (
               <FilmStart
@@ -338,7 +346,7 @@ export function FilmScreen({
           ) : (
             <FilmStage
               shape={shown.shape}
-              ground={shown.shots[0].ground}
+              ground={groundOf(shown.shots[0])}
               film={player}
               below={target === null ? 28 : tools}
             >
@@ -418,11 +426,12 @@ export function FilmScreen({
           client={client}
           editingRuns={editingRuns}
           player={drawer}
+          layers={layers}
           redraws={player.redraws}
           photos={photos}
           remote={remote}
           target={aira.target}
-          hasShots={film !== null}
+          hasShots={film !== null || opening}
           slides={slides}
           start={start}
           compact={compact}

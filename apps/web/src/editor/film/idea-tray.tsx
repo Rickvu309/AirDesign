@@ -1,5 +1,4 @@
 import * as doom from "@airdesign/doom"
-import type { Film } from "@airdesign/film"
 import { Image, LayoutGrid, Layers2, Orbit, Spline, Video } from "lucide-react"
 import { type RefObject, useCallback, useId, useMemo, useState } from "react"
 import { Button } from "@/components/ui/button"
@@ -11,7 +10,7 @@ import { MovingShot, quickPasses } from "./moving-shot"
 import type { Material } from "./film-photos"
 import { roomForNew } from "./film-takes"
 import { PhotoRow, PhotoTools } from "./photo-tray"
-import { type FilmCut, type FilmRead, shotFrom } from "./read-film"
+import { type AnyFilm, type FilmRead, isPhotoCut, type PhotoCut, shotFrom } from "./read-film"
 import { ratios } from "./shot-pictures"
 import type { FilmPhotos } from "./use-film-photos"
 import type { FilmPlayer } from "./use-film-player"
@@ -41,8 +40,8 @@ function Tile({
 }: {
   readonly idea: Idea
   readonly group: IdeaGroup
-  readonly cut: FilmCut
-  readonly film: Film
+  readonly cut: PhotoCut
+  readonly film: AnyFilm
   readonly player: FilmPlayer
   readonly allDrawn: boolean
   readonly onDrawn: () => void
@@ -81,11 +80,11 @@ function Tile({
 }
 
 type Choosing = {
-  readonly cut: FilmCut
+  readonly cut: PhotoCut
   readonly thing: Thing
-  readonly film: Film
+  readonly film: AnyFilm
   readonly player: FilmPlayer
-  readonly onPick: (cut: FilmCut, idea: Idea) => void
+  readonly onPick: (cut: PhotoCut, idea: Idea) => void
 }
 
 function Row({
@@ -178,7 +177,7 @@ export function IdeaTray({
         </Button>
         {open === "photos" && thing !== undefined && lead !== undefined ? (
           <PhotoTools
-            cuts={read.cuts}
+            cuts={read.cuts.filter(isPhotoCut)}
             lead={{ id: lead, material: thing }}
             photos={photos}
             onUsed={() => opener.current?.focus()}

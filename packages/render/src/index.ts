@@ -9,6 +9,7 @@ export {
   pendingDoomFonts,
   prepareDoomFonts,
   fellBackFonts,
+  hasPendingText,
   retryFallenFonts,
   useDoomMeasure,
   waitForDoomFonts,

@@ -8,7 +8,7 @@ import { filmCopy } from "@/copy/film-copy"
 import { cn } from "@/lib/class-names"
 import { useShownPicture } from "../deck-session/index"
 import { isWhole, type Material, photosOf } from "./film-photos"
-import type { FilmCut } from "./read-film"
+import type { PhotoCut } from "./read-film"
 import type { ComingPhoto, FilmPhotos } from "./use-film-photos"
 
 const words = filmCopy.photos
@@ -102,7 +102,7 @@ export function PhotoRow({
 }: {
   readonly id: string
   readonly deck: string
-  readonly cut: FilmCut
+  readonly cut: PhotoCut
   readonly wide: doom.Props["film"] | undefined
   readonly photos: FilmPhotos
 }) {
@@ -167,7 +167,7 @@ export function PhotoTools({
   photos,
   onUsed,
 }: {
-  readonly cuts: readonly FilmCut[]
+  readonly cuts: readonly PhotoCut[]
   readonly lead: { readonly id: string; readonly material: Material }
   readonly photos: FilmPhotos
   readonly onUsed: () => void

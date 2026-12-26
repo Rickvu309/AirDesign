@@ -1,5 +1,5 @@
 import type * as doom from "@airdesign/doom"
-import type { Film, OpenFilm } from "@airdesign/film"
+import type { OpenFilm } from "@airdesign/film"
 import { createContext, type RefObject, useContext, useMemo } from "react"
 import { AiraDeckPanel, type SlidePicture } from "@/aira/aira-deck-panel"
 import type { AiraRemote } from "@/aira/aira-remote"
@@ -7,25 +7,25 @@ import type { AiraTarget } from "@/aira/aira-target"
 import { filmCopy } from "@/copy/film-copy"
 import type { EditorClient } from "../deck-session/index"
 import { type EditorStart, ResizablePanel } from "../shell/index"
-import { filmOf, readFilm } from "./read-film"
+import { type AnyFilm, filmOf, type ReadLayers, readFilm } from "./read-film"
 import { ratios, ShotPicture } from "./shot-pictures"
 import type { FilmPhotos } from "./use-film-photos"
 import type { EditingRuns } from "@/editing/use-editing-now"
 
-const Drawer = createContext<{ readonly player: OpenFilm | null; readonly redraws: number }>({
-  player: null,
-  redraws: 0,
-})
+const Drawer = createContext<{
+  readonly drawer: { readonly player: OpenFilm | null; readonly redraws: number }
+  readonly layers: ReadLayers | null
+}>({ drawer: { player: null, redraws: 0 }, layers: null })
 
 const ShotThumb: SlidePicture = function ShotThumb({ view, slide, width }) {
-  const drawer = useContext(Drawer)
-  const film = useMemo(() => filmOf(readFilm(view)), [view])
+  const { drawer, layers } = useContext(Drawer)
+  const film = useMemo(() => filmOf(readFilm(view, layers)), [view, layers])
   const shot = film?.shots.find(({ id }) => id === slide)
   if (film === null || shot === undefined) return null
   return <ShotPicture {...drawer} film={film} shot={shot} width={width} height={heightOf(film, width)} at={0.6} />
 }
 
-const heightOf = ({ shape }: Film, width: number) => Math.round(width / ratios[shape])
+const heightOf = ({ shape }: AnyFilm, width: number) => Math.round(width / ratios[shape])
 
 const noPicture = () => undefined
 
@@ -34,6 +34,7 @@ export function FilmAira({
   editingRuns,
   player,
   redraws,
+  layers,
   photos,
   remote,
   target,
@@ -51,6 +52,7 @@ export function FilmAira({
   readonly editingRuns: EditingRuns
   readonly player: OpenFilm | null
   readonly redraws: number
+  readonly layers: ReadLayers | null
   readonly photos: FilmPhotos
   readonly remote: RefObject<AiraRemote | null>
   readonly target: AiraTarget | undefined
@@ -64,7 +66,7 @@ export function FilmAira({
   readonly onWorking: (working: boolean) => void
   readonly onFinishedAway: () => void
 }) {
-  const drawer = useMemo(() => ({ player, redraws }), [player, redraws])
+  const drawer = useMemo(() => ({ drawer: { player, redraws }, layers }), [player, redraws, layers])
   const coming = photos.busy
   const brought = useMemo(() => ({ take: onAdd, coming }), [onAdd, coming])
   const brief = photos.any && !hasShots

@@ -6,7 +6,7 @@ import { slideListCopy } from "@/copy/slide-list-copy"
 import { useOpenProduct } from "@/lib/open-product"
 import { deleteSlides, duplicateSlides, type EditorClient } from "../deck-session/index"
 import type { SlideKey } from "../slide-list/index"
-import { type FilmCut, filmOf, readFilm } from "./read-film"
+import { type FilmCut, filmOf, type ReadLayers, readFilm } from "./read-film"
 import { orderWrites } from "./shot-order"
 import type { FilmPlayer } from "./use-film-player"
 
@@ -17,7 +17,17 @@ export const focusShot = (keyboard: boolean) =>
       ?.focus({ preventScroll: true, focusVisible: keyboard }),
   )
 
-export function useShotChanges(client: EditorClient, cuts: readonly FilmCut[], land: FilmPlayer["land"]) {
+export function useShotChanges({
+  client,
+  cuts,
+  layers,
+  land,
+}: {
+  readonly client: EditorClient
+  readonly cuts: readonly FilmCut[]
+  readonly layers: ReadLayers | null
+  readonly land: FilmPlayer["land"]
+}) {
   const words = slideListCopy[useOpenProduct()]
   const [said, setSaid] = useState<Announcement | null>(null)
   const say = useCallback((text: string) => setSaid((held) => ({ text, odd: !(held?.odd ?? true) })), [])
@@ -27,7 +37,7 @@ export function useShotChanges(client: EditorClient, cuts: readonly FilmCut[], l
     return pushed.ok && !("unchanged" in pushed)
   }
   const landOn = (slide: doom.NodeId | undefined) => {
-    const read = readFilm(client.view())
+    const read = readFilm(client.view(), layers)
     const film = filmOf(read)
     const index = read.cuts.findIndex((cut) => cut.slide === slide)
     if (film !== null && index !== -1) land(film, index)

@@ -204,6 +204,11 @@ export default defineConfig(({ command }) => ({
                     test: /\/packages\/fonts\/dist\/(?:catalog-families|catalog-on-demand|named-face|source|family|twins)\.js(?:on)?$/,
                     includeDependenciesRecursively: false,
                   },
+                  {
+                    name: "line-ends",
+                    test: /\/packages\/doom\/dist\/(?:layout\/(?!group-scale|place-slide|refit-box|path-segments)[\w-]+|model\/(?:deck-of|graphemes|matrix|path-scale))\.js$/,
+                    includeDependenciesRecursively: false,
+                  },
                 ],
               },
             },

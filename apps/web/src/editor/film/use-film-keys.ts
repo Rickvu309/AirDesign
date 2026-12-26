@@ -1,4 +1,3 @@
-import type { Film } from "@airdesign/film"
 import { useEffect } from "react"
 import { composing, typing } from "@/lib/composing"
 import { arrowOf, gestureFor } from "@/lib/gestures"
@@ -6,6 +5,7 @@ import { editorOwnsKey } from "../grid/index"
 import { type SlideKey, slideChangeOf, useLatestCallback } from "../slide-list/index"
 import { lengthOf, steppedBeat } from "./film-time"
 import type { FilmPlayer } from "./use-film-player"
+import type { AnyFilm } from "./read-film"
 
 const keepsDelete = "[role=slider], [data-film-ideas], [data-film-tools]"
 
@@ -15,7 +15,11 @@ type Answers = {
   readonly take: ((index: number) => void) | null
 }
 
-export function useFilmKeys(film: Film | null, { frame, toggle, scrub }: FilmPlayer, { shut, change, take }: Answers) {
+export function useFilmKeys(
+  film: AnyFilm | null,
+  { frame, toggle, scrub }: FilmPlayer,
+  { shut, change, take }: Answers,
+) {
   const down = useLatestCallback((event: KeyboardEvent) => {
     if (film === null || composing(event) || typing(event.target)) return
     if (event.target instanceof Element && event.target.closest("[data-aira-panel]") !== null) return

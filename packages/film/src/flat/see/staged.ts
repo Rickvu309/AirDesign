@@ -95,7 +95,7 @@ function stirsIn(
   }
 }
 
-const ringsIn = ({ motion }: Directed) =>
+export const ringsIn = ({ motion }: Directed) =>
   Object.values(motion).some(({ moves }) => moves.some(({ sound }) => sound === "name"))
 
 export function stagedOf(film: readonly (Directed | undefined)[], bpm: number): readonly (Staged | undefined)[] {

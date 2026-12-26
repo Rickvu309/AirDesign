@@ -1,8 +1,9 @@
-import type { Film, Shot } from "@airdesign/film"
+import type { Shot } from "@airdesign/film"
 import { useEffect, useRef, useState } from "react"
 import { useWatchedValue } from "../shell/index"
 import { framesIn } from "./film-time"
 import type { FilmPlayer } from "./use-film-player"
+import type { AnyFilm } from "./read-film"
 
 const restsAt = 0.6
 const mostPixels = 960
@@ -25,7 +26,7 @@ export function MovingShot({
   onDrawn,
 }: {
   readonly player: FilmPlayer
-  readonly film: Film
+  readonly film: AnyFilm
   readonly shot: Shot
   readonly width: number
   readonly height: number

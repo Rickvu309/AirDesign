@@ -1,10 +1,10 @@
 import type { ShotMoment, StandingBox } from "@airdesign/catalog"
 import type * as doom from "@airdesign/doom"
-import type { OpenFilm, Shot } from "@airdesign/film"
+import type { FilmShot, OpenFilm } from "@airdesign/film"
 import type { SlideCapture } from "@/editing/slide-screenshot-report"
 import { encodeScreenshot } from "@/editing/slide-screenshots"
 import { framesIn } from "./film-time"
-import { filmOf, readFilm } from "./read-film"
+import type { AnyFilm } from "./read-film"
 import { ratios } from "./shot-pictures"
 import { askStill } from "./still-line"
 
@@ -28,7 +28,7 @@ const boxOf = ({ x, y, width, height }: Placed): StandingBox => [
   rounded(height),
 ]
 
-function momentsOf(player: Pick<OpenFilm, "stands">, shot: Shot, last: number): Promise<readonly ShotMoment[]> {
+function momentsOf(player: Pick<OpenFilm, "stands">, shot: FilmShot, last: number): Promise<readonly ShotMoment[]> {
   const steps = Math.min(mostSeen, Math.ceil(shot.beats / seenEach) + 1) - 1
   return Promise.all(
     Array.from({ length: steps + 1 }, async (_, at): Promise<ShotMoment> => {
@@ -44,12 +44,11 @@ function momentsOf(player: Pick<OpenFilm, "stands">, shot: Shot, last: number): 
 
 export async function shotSheet(
   player: Pick<OpenFilm, "draw" | "stands">,
-  view: doom.Doom,
+  film: AnyFilm | null,
   slide: doom.NodeId,
 ): Promise<SlideCapture> {
-  const film = filmOf(readFilm(view))
   const shot = film?.shots.find(({ id }) => id === slide)
-  if (film == null || shot === undefined) return null
+  if (film === null || shot === undefined) return null
   const height = Math.round(Math.sqrt(cellArea / ratios[film.shape]))
   const width = Math.round(height * ratios[film.shape])
   const canvas = new OffscreenCanvas(width * across + gap, height * across + gap)

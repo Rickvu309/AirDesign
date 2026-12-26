@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { isPhotoCut, type PhotoCut, readFilm } from "../read-film"
 import { sampleDeck } from "@/samples/sample-slides"
 
 export const ink = `#${"0".repeat(6)}`
@@ -68,3 +69,23 @@ export function filmWith(...shots: readonly object[]): doom.Doom {
 }
 
 export const deckOf = (view: doom.Doom) => doom.deckNode(view)!.id
+
+export const photoCuts = (view: doom.Doom): readonly PhotoCut[] => readFilm(view).cuts.filter(isPhotoCut)
+
+const none = { rotation: 0, flipH: false, flipV: false }
+export function layersWith(view: doom.Doom, name: string, beats: number): doom.Doom {
+  const slides = doom.slidesOf(view)
+  const place = doom.parentOf(slides.at(-1)!)!
+  const [id, card] = [`${name}:1`, `${name}:2`]
+  return edited(view, [
+    { node: id, prop: "type", value: "slide" },
+    { node: id, prop: "parent", value: { id: place.id, at: doom.orderKeyBetween(place.at, null) } },
+    { node: id, prop: "name", value: name },
+    { node: id, prop: "timing", value: { beats, sound: "hit", join: { how: "fade", for: 1 } } },
+    { node: card, prop: "type", value: "shape" },
+    { node: card, prop: "parent", value: { id, at: doom.orderKeyBetween(null, null) } },
+    { node: card, prop: "geometry", value: { kind: "rect" } },
+    { node: card, prop: "box", value: { x: 100, y: 100, w: 400, h: 300, ...none } },
+    { node: card, prop: "motion", value: { moves: [{ id: 1, at: 1, for: 1, to: { x: 200 } }] } },
+  ])
+}

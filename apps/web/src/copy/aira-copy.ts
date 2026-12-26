@@ -233,7 +233,7 @@ export const airaStarters = {
   motion: {
     empty: ["Announce a product launch", "Tease something new in ten seconds", "Show what one product can do"],
     deck: ["Make the opening bolder", "Give it one great moment", "Cut it tighter to the music"],
-    selection: ["Make this shot bolder", "Try another camera", "Fill this shot with many of them"],
+    selection: ["Make this shot bolder", "Move the camera closer", "Give this shot more time"],
   },
 } as const satisfies Readonly<Record<Product, Starters>>
 

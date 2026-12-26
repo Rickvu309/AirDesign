@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 import { beatsOf, clockShown, frameAt, lengthOf, placeAt, rulerStep, shotAt, startOf, steppedBeat } from "./film-time"
 import { lengthLimits, lengthWrites, tempoWrites } from "./film-writes"
 import { filmOf, readFilm, sameFilm } from "./read-film"
-import { actor, deckOf, edited, filmWith, ink, kite, picture, shot } from "./testing/film-file"
+import { actor, deckOf, edited, filmWith, ink, kite, picture, shot, photoCuts } from "./testing/film-file"
 
 describe("reading a film from its file", () => {
   it("gives the shots in the order of the slides, with their tempo and their pictures", () => {
@@ -43,8 +43,9 @@ describe("reading a film from its file", () => {
     })
     const sides = [{ cut: "9".repeat(64), turn: 90 }]
     const part = { ...kite, frames: { from: 3, to: 40 }, sides }
-    const film = filmOf(readFilm(edited(view, [{ node: deckOf(view), prop: "film.material.kite", value: part }])))!
-    expect(film.shots[0].actors.map(({ form }) => form)).toEqual(forms)
+    const changed = edited(view, [{ node: deckOf(view), prop: "film.material.kite", value: part }])
+    const film = filmOf(readFilm(changed))!
+    expect(photoCuts(changed)[0]!.shot.actors.map(({ form }) => form)).toEqual(forms)
     expect(film.material[0]!.frames).toEqual({ from: 3, to: 40 })
     expect(film.material[0]!.sides).toEqual(sides)
   })
@@ -76,19 +77,19 @@ describe("changing a film", () => {
   it("shortens a shot together with what happens late in it", () => {
     const late = { ...shot, actors: [{ ...actor, at: 3.5 }], freeze: 3, thaw: 4 }
     const view = filmWith(late)
-    const kept = readFilm(edited(view, lengthWrites(readFilm(view).cuts[0]!, 2))).cuts[0]!.kept
+    const kept = photoCuts(edited(view, lengthWrites(photoCuts(view)[0]!, 2)))[0]!.kept
     expect(kept).toMatchObject({ beats: 2, freeze: 2, actors: [{ at: 2 }] })
     expect(kept).not.toHaveProperty("thaw")
   })
 
   it("keeps half a beat, and never makes a short shot longer", () => {
-    const [half, whole] = readFilm(filmWith({ ...shot, beats: 0.5 }, shot)).cuts
+    const [half, whole] = photoCuts(filmWith({ ...shot, beats: 0.5 }, shot))
     expect([lengthLimits(half!).min, lengthLimits(whole!).min]).toEqual([0.5, 1])
     expect(lengthWrites(half!, 0.1)).toEqual([])
   })
 
   it("writes nothing for the length a shot has", () => {
-    expect(lengthWrites(readFilm(filmWith(shot)).cuts[0]!, 4)).toEqual([])
+    expect(lengthWrites(photoCuts(filmWith(shot))[0]!, 4)).toEqual([])
   })
 
   it("holds the tempo between 60 and 190", () => {

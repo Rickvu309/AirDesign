@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { photoBehind, placeBehind } from "@airdesign/taste"
 import { filmCopy } from "@/copy/film-copy"
 import { shotWrites } from "./film-writes"
-import type { FilmCut, FilmRead } from "./read-film"
+import type { PhotoCut, FilmRead } from "./read-film"
 
 type Kept = doom.FilmShot
 type Version = Omit<Kept, "takes">
@@ -119,7 +119,7 @@ export const castOf = (wide: FilmRead["wide"], { actors: [lead] }: Kept): Cast =
   material: materialIn(wide, lead?.cast),
 })
 
-export function castWrites(cut: FilmCut, was: Cast, now: Chosen): readonly doom.Write[] {
+export function castWrites(cut: PhotoCut, was: Cast, now: Chosen): readonly doom.Write[] {
   const { slide, name, kept } = cut
   const writes = shotWrites(cut, recast(kept, was, now))
   const named = namedAfter(name, was, now.material)

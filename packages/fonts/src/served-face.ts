@@ -1,7 +1,10 @@
 import type { LayoutFace } from "./layout-contract.js"
 import { regularWeight, type ServedFace } from "./named-face.js"
 
-export const exactFamily = (url: string): string => `airdesign-face-${encodeURIComponent(url)}`
+const exactMark = "airdesign-face-"
+export const exactFamily = (url: string): string => `${exactMark}${encodeURIComponent(url)}`
+export const exactUrl = (family: string): string | undefined =>
+  family.startsWith(exactMark) ? decodeURIComponent(family.slice(exactMark.length)) : undefined
 
 type ExactFace = {
   readonly family: string

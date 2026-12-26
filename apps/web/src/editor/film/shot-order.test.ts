@@ -2,10 +2,10 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { readFilm } from "./read-film"
 import { orderWrites, placeNear, startsWhile } from "./shot-order"
-import { edited, filmWith, shot } from "./testing/film-file"
+import { edited, filmWith, shot, photoCuts } from "./testing/film-file"
 
 const beats = [4, 2, 8]
-const namesOf = (view: doom.Doom) => readFilm(view).cuts.map(({ name }) => name)
+const namesOf = (view: doom.Doom) => photoCuts(view).map(({ name }) => name)
 
 describe("a carried shot", () => {
   it("lands in the gap its front edge is nearest to, however long its neighbours are", () => {
@@ -34,7 +34,7 @@ describe("a new order", () => {
   })
 
   it("steps past a shot that is only shown by a material", () => {
-    const hidden = edited(view, [{ node: readFilm(view).cuts[1]!.slide, prop: "skipped", value: true }])
+    const hidden = edited(view, [{ node: photoCuts(view)[1]!.slide, prop: "skipped", value: true }])
     const { cuts } = readFilm(hidden)
     expect(namesOf(edited(hidden, orderWrites(hidden, cuts, 0, 1)))).toEqual(["Shot 2", "Shot 0"])
     expect(namesOf(edited(hidden, orderWrites(hidden, cuts, 1, 0)))).toEqual(["Shot 2", "Shot 0"])

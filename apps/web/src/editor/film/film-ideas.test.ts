@@ -2,25 +2,24 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { plainInks } from "./film-idea-art"
 import { type IdeaGroup, ideasFor } from "./film-ideas"
-import { filmOf, readFilm } from "./read-film"
-import { edited, filmWith, shot } from "./testing/film-file"
+import { edited, filmWith, shot, photoCuts } from "./testing/film-file"
 import { shotWrites } from "./film-writes"
 
 const [paper, ink] = plainInks
 const thing = { name: "Kite", colors: [paper] }
 const groups = ["animate", "around", "clone", "camera"] as const satisfies readonly IdeaGroup[]
-const first = readFilm(filmWith(shot)).cuts[0]!.kept
+const first = photoCuts(filmWith(shot))[0]!.kept
 const every = (from: doom.FilmShot) =>
   groups.flatMap((group) => ideasFor(group, from, thing).map((idea) => ({ group, ...idea })))
 
 describe("the choices for a shot", () => {
   it("can each be saved and drawn, also on top of any other", () => {
     const view = filmWith(shot)
-    const cut = readFilm(view).cuts[0]!
+    const cut = photoCuts(view)[0]!
     for (const { shot: made } of every(first))
       for (const { group, name, shot: twice } of every(made)) {
-        const film = filmOf(readFilm(edited(view, shotWrites(cut, twice))))!
-        expect(film.shots[0].actors.length, `${group} ${name}`).toBe(twice.actors.length)
+        const changed = edited(view, shotWrites(cut, twice))
+        expect(photoCuts(changed)[0]!.shot.actors.length, `${group} ${name}`).toBe(twice.actors.length)
       }
   })
 
@@ -46,9 +45,9 @@ describe("the choices for a shot", () => {
     const boat = { ...first.actors[0]!, cast: "boat", at: 1 }
     const full = { ...first, beats: 64, actors: [first.actors[0]!, ...Array.from({ length: 7 }, () => boat)] }
     const view = filmWith(full)
-    const cut = readFilm(view).cuts[0]!
+    const cut = photoCuts(view)[0]!
     for (const { shot: made } of every(full)) {
-      expect(readFilm(edited(view, shotWrites(cut, made))).cuts[0]!.kept.beats).toBe(64)
+      expect(photoCuts(edited(view, shotWrites(cut, made)))[0]!.kept.beats).toBe(64)
       expect(made.actors.filter(({ cast }) => cast === "boat")).toHaveLength(7)
     }
   })
