@@ -7,7 +7,7 @@ description: "Run before using a shot with `set`: the beats, settings and weak s
 
 `set: { name, props }` beside `photo` plays one, with its own camera, light and movement. Leave out `camera`, `clone` and `move`. One scene a film, at most, and the shots around it are quiet. Look at it with `screenshot` at three beats: the start, the great moment and the end.
 
-Choose by what the product is, not by which is loudest. A name worth shouting wants `poster`. A small thing that looks good in numbers wants `tray`. Something soft or quiet wants `thread`. A photo with a good background wants `leap`.
+Choose by what the product is, not by which is loudest. A name worth shouting wants `poster`. A small thing that looks good in numbers wants `tray`. Something soft or quiet wants `thread`. Anything you pour, drink or put on your skin wants `bubbles`. A photo with a good background wants `leap`.
 
 ## `leap`
 
@@ -83,3 +83,23 @@ insert({
 - `turn` and `lean`, in degrees, stand the product another way when it does not sit well.
 
 **Fails** when the thread has the product's own colour: a red bottle is lost in red. Set it against the product, light thread for a dark thing and dark thread for a pale one. It fails with words too, because letters lie flat over the depth, so give the name its own shot. And it needs a product seen from the front or the side, never from above.
+
+## `bubbles`
+
+You are inside a clear liquid. A large drop floats towards you with the whole product in it, upside down, as in a real drop. It fills the picture and bursts, and the product stands there among rising bubbles, with small ones sitting on it. The camera goes close to the label, then back, and one last bubble climbs along the side and is gone.
+
+```js
+const serum = get().photos[0].id
+insert({
+  kind: "shot",
+  beats: 17.5,
+  photo: serum,
+  set: { name: "bubbles", props: { colors: "#6d0728 #e8587a #ffd2cd", burst: 8, last: 15 } },
+})
+```
+
+- 17.5 beats, 10 at least. `burst` is the beat the drop bursts, so put it on the music's great moment, with 7 beats or more after it for the look at the label and the last bubble. `last` is the beat the last bubble goes.
+- `colors` is the liquid: dark, middle, pale, in this order, all shades of one colour. With one colour the scene makes the other two. Take it from what is in the bottle.
+- `turn` and `lean`, in degrees, stand the product another way. `freeze` does nothing here.
+
+**Fails** when the liquid has the colour of the label, and with things that must stay dry: a book, a phone, a shoe with a suede top. It needs a product seen from the front, cut out of its photo. Give the name its own shot, before or after.

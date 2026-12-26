@@ -143,6 +143,7 @@ export function openShow(canvas: OffscreenCanvas) {
   const develop = draw.over(filmShader, { ...usual, pixel: new Vector2(), contrast: 0, colour: 1, edges: 0 })
   const lights = Array.from({ length: sky }, () => {
     const light = new DirectionalLight()
+    light.layers.enableAll()
     light.castShadow = true
     return light
   })
@@ -333,6 +334,14 @@ export function openShow(canvas: OffscreenCanvas) {
     }
   }
 
+  function before(draws: NonNullable<Rig["before"]>, { scene }: Stage, { width, height }: Targets) {
+    const { background } = scene
+    scene.background = null
+    renderer.shadowMap.autoUpdate = !draws({ renderer, scene, camera, width, height })
+    scene.background = background
+    renderer.setClearColor(0, 0)
+  }
+
   function more(count: number) {
     if (on === null) return
     const { stage, frame, targets } = on
@@ -353,8 +362,10 @@ export function openShow(canvas: OffscreenCanvas) {
       aimCamera(eye, spread, targets, stage.farthest)
       stage.seen(camera, eye)
       hang(stage, at, pass, spread)
+      if (stage.rig?.before !== undefined) before(stage.rig.before, stage, targets)
       renderer.setRenderTarget(targets.one)
       renderer.render(stage.scene, camera)
+      renderer.shadowMap.autoUpdate = true
       renderer.autoClear = false
       add.uniforms.picture!.value = targets.one.texture
       add.run(targets.sum)

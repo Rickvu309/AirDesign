@@ -1,6 +1,6 @@
-import { clamp, smooth } from "../pose/numbers.js"
+import { clamp, smooth, span } from "../pose/numbers.js"
 import { noise, seeded } from "../pose/noise.js"
-import { type Motion, span, spring } from "./motion.js"
+import { type Motion, spring } from "./motion.js"
 import type { Beats, Plan } from "./plan.js"
 
 const usual = { steps: 210, top: 19, reach: 36 }

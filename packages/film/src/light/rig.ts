@@ -1,4 +1,12 @@
-import { type Color, type Object3D, SpotLight, Vector3 } from "three"
+import {
+  type Color,
+  type Object3D,
+  type PerspectiveCamera,
+  type Scene,
+  SpotLight,
+  Vector3,
+  type WebGLRenderer,
+} from "three"
 import { fract, mix, radians } from "../pose/numbers.js"
 import type { StudioPlan } from "./studio.js"
 
@@ -15,10 +23,19 @@ export type Lamp = {
   readonly bias: number
 }
 
+export type Before = {
+  readonly renderer: WebGLRenderer
+  readonly scene: Scene
+  readonly camera: PerspectiveCamera
+  readonly width: number
+  readonly height: number
+}
+
 export type Rig = {
   readonly room: StudioPlan
   readonly strength: (at: number) => number
   readonly lamps: (at: number) => readonly Lamp[]
+  readonly before?: (picture: Before) => boolean
   readonly softness: number
   readonly bias: number
   readonly film: { readonly contrast: number; readonly colour: number; readonly edges: number; readonly grain: number }

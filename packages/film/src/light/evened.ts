@@ -85,6 +85,11 @@ export type Shine = {
   readonly specularIntensity: number
   readonly clearcoat: number
   readonly clearcoatRoughness: number
+  readonly behind?: {
+    readonly from: readonly [number, number, number]
+    readonly color: readonly [number, number, number]
+    readonly even: number
+  }
 }
 
 type Evenly = {
@@ -94,13 +99,21 @@ type Evenly = {
   readonly shine?: Shine | undefined
 }
 
-const inRoom = ({ hold, colour, glow }: Shine) => `#include <aomap_fragment>
+const written = (parts: readonly number[]) => `vec3(${parts.map((part) => part.toFixed(4)).join(", ")})`
+
+const inRoom = ({ hold, colour, glow, behind }: Shine) => `#include <aomap_fragment>
   {
     vec3 lit = reflectedLight.directDiffuse;
     float most = max(lit.r, max(lit.g, lit.b));
     lit *= mix(1., 1.2 / (1. + most), ${hold.toFixed(3)});
     lit += ${glow.toFixed(3)} * diffuseColor.rgb;
     reflectedLight.directDiffuse = max(vec3(0.), mix(vec3(dot(lit, vec3(.3, .6, .1))), lit, ${colour.toFixed(3)}));
+    ${
+      behind === undefined
+        ? ""
+        : `float backlit = .5 + .5 * dot(normal, normalize((viewMatrix * vec4(${written(behind.from)}, 0.)).xyz));
+    reflectedLight.directDiffuse += diffuseColor.rgb * ${written(behind.color)} * (${behind.even.toFixed(3)} + pow(backlit, 2.5));`
+    }
   }`
 
 export function evened(shader: Shader, { own, quiet, facing = "vec3(0., 0., 1.)", shine }: Evenly) {

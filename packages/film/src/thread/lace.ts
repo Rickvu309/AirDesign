@@ -1,8 +1,7 @@
 import { BufferAttribute, BufferGeometry, CatmullRomCurve3, Color, Mesh, Vector3 } from "three"
 import { look } from "../light/look.js"
-import { circle, mix, smooth } from "../pose/numbers.js"
+import { circle, mix, smooth, span } from "../pose/numbers.js"
 import { weaveOf } from "../poster/weave.js"
-import { span } from "./motion.js"
 import type { Beats } from "./plan.js"
 
 const rings = 260

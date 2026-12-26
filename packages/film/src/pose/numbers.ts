@@ -4,6 +4,8 @@ export const fract = (value: number): number => value - Math.floor(value)
 export const radians = Math.PI / 180
 export const circle = Math.PI * 2
 
+export const span = (value: number, from: number, to: number): number => clamp((value - from) / (to - from))
+
 export function smooth(value: number): number {
   const t = clamp(value)
   return t * t * t * (t * (t * 6 - 15) + 10)

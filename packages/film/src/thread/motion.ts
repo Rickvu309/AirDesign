@@ -1,8 +1,6 @@
-import { circle, clamp, smooth } from "../pose/numbers.js"
+import { circle, smooth, span } from "../pose/numbers.js"
 import { viewAt } from "../pose/track.js"
 import type { Beats } from "./plan.js"
-
-export const span = (value: number, from: number, to: number): number => clamp((value - from) / (to - from))
 
 export function spring(time: number, swings: number, damping: number): number {
   if (time <= 0) return 0
