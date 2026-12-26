@@ -1,4 +1,5 @@
 import {
+  CanvasTexture,
   Color,
   DepthTexture,
   DirectionalLight,
@@ -22,7 +23,7 @@ import type { Eye } from "../pose/eye.js"
 import { fract, radians } from "../pose/numbers.js"
 import type { Air } from "./air.js"
 import { asLit, daylight } from "./evened.js"
-import { addShader, depthShader, filmShader, finishShader, type Pass, passes } from "./passes.js"
+import { addShader, copyShader, depthShader, filmShader, finishShader, type Pass, passes } from "./passes.js"
 import { blurOn, type Rig, rigLamps } from "./rig.js"
 import { skyShare, studioOf, type StudioPlan, whiteRoom } from "./studio.js"
 import { type Window, windowLight } from "./window.js"
@@ -415,7 +416,22 @@ export function openShow(canvas: OffscreenCanvas) {
     return camera
   }
 
-  return { renderer, still, draw, start, aside, more, end, passesDone: () => on?.done ?? 0 }
+  let sheet: CanvasTexture<OffscreenCanvas> | null = null
+  const copy = draw.texels(copyShader, { sheet: null })
+
+  function flat(from: OffscreenCanvas, into: WebGLRenderTarget) {
+    if (sheet?.image !== from) {
+      sheet?.dispose()
+      sheet = new CanvasTexture(from)
+      sheet.generateMipmaps = false
+      sheet.minFilter = sheet.magFilter = NearestFilter
+    }
+    sheet.needsUpdate = true
+    copy.uniforms.sheet!.value = sheet
+    copy.run(into)
+  }
+
+  return { renderer, still, draw, flat, start, aside, more, end, passesDone: () => on?.done ?? 0 }
 }
 
 export type Show = ReturnType<typeof openShow>

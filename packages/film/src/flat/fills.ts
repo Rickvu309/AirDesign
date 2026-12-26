@@ -1,0 +1,160 @@
+import {
+  gradientMiddle,
+  type Hex,
+  type Outline,
+  ownsArt,
+  type Resolved,
+  type ResolvedPaint,
+  roundedRectPath,
+  straightStops,
+} from "@airdesign/doom"
+import type { Brush, Sheet, Tools } from "./brush.js"
+
+type Image = Extract<ResolvedPaint, { kind: "image" }>
+type Gradient = Extract<ResolvedPaint, { kind: "gradient" }>
+export type Picture = { readonly source: CanvasImageSource; readonly width: number; readonly height: number }
+export type Pictures = (asset: string) => Picture | undefined
+type Rect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+
+export const tint = (color: Hex, opacity: number): string => {
+  const [r, g, b] = [1, 3, 5].map((at) => Number.parseInt(color.slice(at, at + 2), 16))
+  return `rgba(${String(r)}, ${String(g)}, ${String(b)}, ${String(opacity)})`
+}
+
+const stopped = (gradient: CanvasGradient, { stops }: Gradient) => {
+  let floor = 0
+  for (const { at, color, opacity = 1 } of straightStops(stops)) {
+    floor = Math.max(floor, Math.min(1, Math.max(0, at)))
+    gradient.addColorStop(floor, tint(color, opacity))
+  }
+  return gradient
+}
+
+export function gradientOver(brush: Brush, paint: Gradient, { x, y, w, h }: Rect): CanvasGradient {
+  const radians = (paint.angle * Math.PI) / 180
+  const [dx, dy] = [Math.cos(radians), Math.sin(radians)]
+  const half = (Math.abs(w * dx) + Math.abs(h * dy)) / 2
+  const [cx, cy] = [x + w / 2, y + h / 2]
+  return stopped(brush.createLinearGradient(cx - dx * half, cy - dy * half, cx + dx * half, cy + dy * half), paint)
+}
+
+function fillGradient(brush: Brush, paint: Gradient, shape: Path2D, w: number, h: number) {
+  if (paint.shape === "linear") {
+    brush.fillStyle = gradientOver(brush, paint, { x: 0, y: 0, w, h })
+    brush.fill(shape)
+    return
+  }
+  const { x: cx, y: cy } = paint.center ?? gradientMiddle
+  const { x: rx, y: ry } = paint.radius ?? gradientMiddle
+  brush.clip(shape)
+  brush.transform(w * rx, 0, 0, h * ry, cx * w, cy * h)
+  brush.fillStyle = stopped(brush.createRadialGradient(0, 0, 0, 0, 0, 1), paint)
+  brush.fillRect(-cx / rx, -cy / ry, 1 / rx, 1 / ry)
+}
+
+const mostTiles = 10_000
+
+function tiles(w: number, h: number, wide: number, tall: number): Rect[] {
+  const start = (room: number, side: number) => {
+    const offset = ((room - side) / 2) % side
+    return offset > 0 ? offset - side : offset
+  }
+  const found: Rect[] = []
+  for (let y = start(h, tall); y < h; y += tall)
+    for (let x = start(w, wide); x < w && found.length < mostTiles; x += wide) found.push({ x, y, w: wide, h: tall })
+  return found
+}
+
+function placesOf({ fit, crop }: Image, w: number, h: number, { width, height }: Picture): Rect[] {
+  if (!(width > 0 && height > 0 && w > 0 && h > 0)) return []
+  if (fit === "tile") return tiles(w, h, width, height)
+  if (fit === "crop" && crop !== undefined) {
+    const [wide, tall] = [w / crop.w, h / crop.h]
+    const x = crop.w >= 1 ? 0 : ((w - wide) * crop.x) / (1 - crop.w)
+    const y = crop.h >= 1 ? 0 : ((h - tall) * crop.y) / (1 - crop.h)
+    return [{ x, y, w: wide, h: tall }]
+  }
+  const scale = fit === "fit" ? Math.min(w / width, h / height) : Math.max(w / width, h / height)
+  const [wide, tall] = [width * scale, height * scale]
+  return [{ x: (w - wide) / 2, y: (h - tall) / 2, w: wide, h: tall }]
+}
+
+type Filters = NonNullable<Image["filters"]>
+
+function developed(data: Uint8ClampedArray, { exposure = 0, contrast = 0, saturation = 0 }: Filters) {
+  for (let at = 0; at < data.length; at += 4) {
+    const lit = [0, 1, 2].map((part) => {
+      const bright = Math.min(255, data[at + part]! * (1 + exposure))
+      return Math.min(255, Math.max(0, (bright - 127.5) * (1 + contrast) + 127.5))
+    })
+    const grey = 0.213 * lit[0]! + 0.715 * lit[1]! + 0.072 * lit[2]!
+    for (const part of [0, 1, 2]) data[at + part] = grey + (lit[part]! - grey) * (1 + saturation)
+  }
+}
+
+export function filler({ sheet, path }: Tools, pictures: Pictures) {
+  const made = new Map<string, Picture>()
+
+  function ready({ asset, filters, recolor }: Image): Picture | undefined {
+    const plain = pictures(asset)
+    if (plain === undefined || (filters === undefined && recolor === undefined)) return plain
+    const key = JSON.stringify([asset, filters, recolor])
+    const held = made.get(key)
+    if (held !== undefined) return held
+    const { width, height, source } = plain
+    const canvas: Sheet = sheet(width, height)
+    const brush = canvas.getContext("2d")!
+    brush.drawImage(source, 0, 0, width, height)
+    if (recolor !== undefined) {
+      brush.globalCompositeOperation = "source-in"
+      brush.fillStyle = recolor
+      brush.fillRect(0, 0, width, height)
+    } else if (filters !== undefined) {
+      const read = brush.getImageData(0, 0, width, height)
+      developed(read.data, filters)
+      brush.putImageData(read, 0, 0)
+    }
+    const picture = { source: canvas, width, height }
+    made.set(key, picture)
+    return picture
+  }
+
+  function fill(brush: Brush, paint: ResolvedPaint, shape: Path2D, w: number, h: number, rule?: "evenodd") {
+    if (paint.opacity <= 0) return
+    brush.save()
+    brush.globalAlpha *= paint.opacity
+    if (paint.kind === "solid") {
+      brush.fillStyle = paint.color
+      brush.fill(shape, rule ?? "nonzero")
+    } else if (paint.kind === "gradient") fillGradient(brush, paint, shape, w, h)
+    else {
+      const picture = ready(paint)
+      if (picture !== undefined) {
+        brush.clip(shape)
+        brush.imageSmoothingEnabled = true
+        brush.imageSmoothingQuality = "high"
+        for (const place of placesOf(paint, w, h, picture))
+          brush.drawImage(picture.source, place.x, place.y, place.w, place.h)
+      }
+    }
+    brush.restore()
+  }
+
+  function body(brush: Brush, node: Resolved, outline: Outline) {
+    const { geometry, fills, box } = node
+    if (fills.length === 0 || geometry?.kind === "line" || ownsArt(geometry)) return
+    const only = fills.length === 1 ? fills[0] : undefined
+    const rule = geometry?.kind === "path" && geometry.fillRule === "evenodd" ? "evenodd" : undefined
+    const shape = path(outline.fill ?? roundedRectPath(box.w, box.h, [0, 0, 0, 0]))
+    if (geometry?.kind === "path" && geometry.fillStroke === true && only?.kind === "solid" && only.opacity === 1) {
+      brush.strokeStyle = only.color
+      brush.lineWidth = 2
+      brush.lineJoin = "round"
+      brush.setLineDash([])
+      brush.stroke(shape)
+    }
+    for (const paint of fills) fill(brush, paint, shape, box.w, box.h, rule)
+  }
+
+  return { fill, body }
+}

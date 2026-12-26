@@ -1,4 +1,4 @@
-import type { Film } from "../film.js"
+import type { Film, FilmShot } from "../film.js"
 import { heardOf, type Heard, secondsOf } from "./heard.js"
 import { juice } from "./juice.js"
 import { type Bus, busOf, type Kit, play } from "./kit.js"
@@ -146,7 +146,7 @@ function later([left, right]: Pair, frames: number): Pair {
   return [left, right]
 }
 
-export async function mixOf({ music, moves, gain }: Stems, film: Film, rest: Rest): Promise<Pair> {
+export async function mixOf({ music, moves, gain }: Stems, film: Film<FilmShot>, rest: Rest): Promise<Pair> {
   const [first, second] = [fader(film.score?.level?.music), fader(film.score?.level?.moves)]
   const [left, right] = pairOf(music[0].length)
   pour([left, right], music, first)
@@ -163,7 +163,7 @@ export async function mixOf({ music, moves, gain }: Stems, film: Film, rest: Res
   return later([left, right], Math.round((0.5 / film.fps) * rate))
 }
 
-export const performed = (kit: Kit, film: Film, rest: Rest): Promise<Stems> => {
+export const performed = (kit: Kit, film: Film<FilmShot>, rest: Rest): Promise<Stems> => {
   const heard = heardOf(film)
   return perform(kit, heard, planOf(heard), rest)
 }

@@ -1,4 +1,4 @@
-import { type Scene, type Shot, speaks } from "../film.js"
+import { type FilmShot, isFlat, type Scene, speaks } from "../film.js"
 
 const hex = (bytes: ArrayBuffer) =>
   [...new Uint8Array(bytes).slice(0, 16)].map((byte) => byte.toString(16).padStart(2, "0")).join("")
@@ -8,14 +8,18 @@ const nameOf = async (bytes: BufferSource): Promise<string> => hex(await crypto.
 export const keyOf = async (parts: unknown): Promise<string> => nameOf(new TextEncoder().encode(JSON.stringify(parts)))
 
 export type Looks = {
-  readonly shot: (shot: Shot) => Promise<string>
+  readonly shot: (shot: FilmShot) => Promise<string>
   readonly material: (id: string) => Promise<string | null>
 }
 
 export function looksIn({ material, shown, face }: Scene): Looks {
   const materials = new Map<string, Promise<string | null>>()
 
-  async function shotLook(shot: Shot): Promise<string> {
+  async function shotLook(shot: FilmShot): Promise<string> {
+    if (isFlat(shot)) {
+      const { id: _, skipped: __, sounds: ___, same, ...drawn } = shot
+      return keyOf(drawn.before === undefined ? drawn : { ...drawn, same })
+    }
     const { id: _, skipped: __, ...drawing } = shot
     const casts = await Promise.all(drawing.actors.map(async ({ cast }) => materialLook(cast)))
     return keyOf([drawing, casts, speaks(shot) ? (face ?? "") : null])

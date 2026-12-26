@@ -1,5 +1,6 @@
-import { faceMark, type FromDrawer, type ToDrawer } from "../work/messages.js"
+import { faceMark, iconMark, type FromDrawer, type ToDrawer } from "../work/messages.js"
 import type { Media } from "../photo/sources.js"
+import { plainPicture } from "./plain-picture.js"
 
 const mostRestarts = 3
 
@@ -9,7 +10,7 @@ export type Drawer = {
 }
 
 export function drawerOf(
-  { media, face }: { readonly media: Media; readonly face: Media },
+  { media, face, icon }: { readonly media: Media; readonly face: Media; readonly icon: Media },
   hear: (message: Exclude<FromDrawer, { kind: "media" | "lost" }>) => void,
   again: () => void,
   over: (reason: string) => void,
@@ -20,7 +21,9 @@ export function drawerOf(
   async function send(id: string, to: Worker) {
     let blob: Blob | null = null
     try {
-      blob = await (id.startsWith(faceMark) ? face(id.slice(faceMark.length)) : media(id))
+      if (id.startsWith(faceMark)) blob = await face(id.slice(faceMark.length))
+      else if (id.startsWith(iconMark)) blob = await plainPicture(await icon(id.slice(iconMark.length)))
+      else blob = await plainPicture(await media(id))
     } finally {
       to.postMessage({ kind: "media", id, blob } satisfies ToDrawer)
     }

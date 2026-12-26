@@ -1,3 +1,6 @@
+import { checkFlat } from "./flat/check.js"
+import type { FlatShot } from "./flat/shot.js"
+
 type Form = "solid" | "cuts" | "photo" | "print" | "world"
 type Pattern =
   | "one"
@@ -103,6 +106,10 @@ export type Shot = {
   readonly skipped?: boolean
 }
 
+export type FilmShot = Shot | FlatShot
+
+export const isFlat = (shot: FilmShot): shot is FlatShot => "layers" in shot
+
 export type Material = {
   readonly id: string
   readonly from: { readonly media: string } | { readonly shot: string; readonly beat: number }
@@ -122,25 +129,25 @@ export type Score = {
   readonly sounds: Readonly<Record<string, string>>
 }
 
-export type Film = {
+export type Film<Each extends FilmShot = Shot> = {
   readonly shape: "16:9" | "1:1" | "9:16"
   readonly bpm: number
   readonly fps: number
-  readonly shots: readonly [Shot, ...Shot[]]
+  readonly shots: readonly [Each, ...Each[]]
   readonly material: readonly Material[]
   readonly score?: Score
   readonly face?: string
 }
 
-export type Scene = Pick<Film, "bpm" | "fps" | "shape" | "material" | "face"> & { readonly shown: readonly Shot[] }
+export type Scene = Pick<Film, "bpm" | "fps" | "shape" | "material" | "face"> & { readonly shown: readonly FilmShot[] }
 
-export function sceneOf({ bpm, fps, shape, material, shots, face }: Film): Scene {
+export function sceneOf({ bpm, fps, shape, material, shots, face }: Film<FilmShot>): Scene {
   const shown = new Set(material.flatMap(({ from }) => ("shot" in from ? [from.shot] : [])))
   const own = { bpm, fps, shape, material, ...(face === undefined ? {} : { face }) }
   return { ...own, shown: shots.filter(({ id }) => shown.has(id)) }
 }
 
-export type Cut = { readonly shot: Shot; readonly at: number; readonly frames: number; readonly drawn: number }
+export type Cut = { readonly shot: FilmShot; readonly at: number; readonly frames: number; readonly drawn: number }
 
 export const wordsIn = ({ actors, word }: Shot): string =>
   [
@@ -157,11 +164,21 @@ type Tempo = Pick<Film, "bpm" | "fps">
 export const framesIn = ({ bpm, fps }: Tempo, beats: number): number => (beats * 60 * fps) / bpm
 export const beatsIn = ({ bpm, fps }: Tempo, frames: number): number => (frames * bpm) / 60 / fps
 
-const played = ({ shots }: Film) => shots.filter(({ skipped }) => skipped !== true)
+const played = ({ shots }: Film<FilmShot>) => shots.filter(({ skipped }) => skipped !== true)
 
-export function cutsOf(film: Film): Cut[] {
+export function asPlayed(film: Film<FilmShot>, shot: FilmShot): FilmShot {
+  if (!isFlat(shot) || shot.same === undefined) return shot
+  const all = played(film)
+  const before = all[all.findIndex(({ id }) => id === shot.id) - 1]
+  if (before === undefined || !isFlat(before)) return shot
+  const { same: _, sounds: __, ...left } = before
+  return { ...shot, before: left }
+}
+
+export function cutsOf(film: Film<FilmShot>): Cut[] {
   let beat = 0
-  return played(film).map((shot) => {
+  return played(film).map((own) => {
+    const shot = asPlayed(film, own)
     const at = Math.round(framesIn(film, beat))
     beat += shot.beats
     const frames = Math.round(framesIn(film, beat)) - at
@@ -169,7 +186,7 @@ export function cutsOf(film: Film): Cut[] {
   })
 }
 
-export const lengthOf = (film: Film): number =>
+export const lengthOf = (film: Film<FilmShot>): number =>
   Math.round(
     framesIn(
       film,
@@ -182,19 +199,24 @@ const mostMinutes = 60
 const mostTempo = 400
 const mostRate = 120
 
-export function checkShot({ id, beats, actors }: Shot) {
+export function checkShot(shot: FilmShot) {
+  const { id, beats } = shot
   if (!(beats > 0)) throw new Error(`shot ${id} has no length`)
-  for (const { clone } of actors)
+  if (isFlat(shot)) {
+    checkFlat(shot)
+    return
+  }
+  for (const { clone } of shot.actors)
     if (!(clone.n >= 1 && clone.n <= mostClones)) throw new Error(`shot ${id} asks for ${String(clone.n)} clones`)
 }
 
-function checkNoCircle({ material, shots }: Film) {
+function checkNoCircle({ material, shots }: Film<FilmShot>) {
   const clear = new Set<string>()
   const above = new Set<string>()
   const visit = (id: string) => {
     if (above.has(id)) throw new Error(`shot ${id} shows itself`)
     const shot = shots.find((each) => each.id === id)
-    if (shot === undefined || clear.has(id)) return
+    if (shot === undefined || isFlat(shot) || clear.has(id)) return
     above.add(id)
     for (const { cast } of shot.actors) {
       const from = material.find((each) => each.id === cast)?.from
@@ -206,7 +228,7 @@ function checkNoCircle({ material, shots }: Film) {
   for (const { id } of shots) visit(id)
 }
 
-export function checkFilm(film: Film) {
+export function checkFilm(film: Film<FilmShot>) {
   const { bpm, fps, shots } = film
   if (!(bpm >= 1 && bpm <= mostTempo && fps >= 1 && fps <= mostRate)) throw new Error("this film has no usable tempo")
   shots.forEach(checkShot)

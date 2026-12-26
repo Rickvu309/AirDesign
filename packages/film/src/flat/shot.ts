@@ -1,0 +1,90 @@
+import type { Hex, Resolved, ResolvedPaint } from "@airdesign/doom"
+
+export type Feel = "soft" | "snappy" | "heavy" | "bouncy" | "whip" | "even" | "cut"
+
+export type Ease = Feel | { readonly spring: number } | readonly [number, number, number, number]
+
+export type Pose = {
+  readonly x: number
+  readonly y: number
+  readonly scale: number
+  readonly scaleX: number
+  readonly scaleY: number
+  readonly rotate: number
+  readonly opacity: number
+  readonly body: number
+  readonly blur: number
+  readonly w: number
+  readonly h: number
+  readonly radius: number
+  readonly fill: Hex
+  readonly ink: Hex
+  readonly stroke: Hex
+  readonly reveal: number
+  readonly typed: number
+  readonly text: string
+  readonly lift: number
+  readonly mask: number
+  readonly count: number
+  readonly scroll: number
+  readonly weight: number
+  readonly mark: number
+  readonly markFill: Hex
+  readonly turnX: number
+  readonly turnY: number
+  readonly speed: number
+}
+
+export type Key = { readonly at: number; readonly ease?: Ease } & Partial<Pose>
+export type Part = "letter" | "word" | "line" | "child"
+export type Order = "first" | "last" | "middle" | "edges" | "mixed"
+export type Side = "left" | "right" | "top" | "bottom"
+
+export type Track = {
+  readonly by?: Part
+  readonly part?: { readonly start: number; readonly end: number }
+  readonly each?: number
+  readonly delays?: readonly number[]
+  readonly order?: Order
+  readonly pivot?: readonly [number, number]
+  readonly side?: Side
+  readonly pin?: readonly [number, number]
+  readonly caret?: boolean
+  readonly keys: readonly Key[]
+}
+
+export type CameraKey = {
+  readonly at: number
+  readonly ease?: Ease
+  readonly x: number
+  readonly y: number
+  readonly w: number
+  readonly rotate?: number
+}
+
+export type Sight = { readonly x: number; readonly y: number; readonly w: number; readonly rotate: number }
+
+type Play = { readonly from?: number; readonly speed?: number; readonly hold?: boolean }
+
+export type Carry = {
+  readonly pairs: readonly (readonly [string, string])[]
+  readonly beats: number
+  readonly ease: Ease
+}
+
+export type FlatShot = {
+  readonly id: string
+  readonly beats: number
+  readonly size: { readonly w: number; readonly h: number }
+  readonly ground: ResolvedPaint | null
+  readonly leaving?: { readonly ground: ResolvedPaint | null; readonly beats: number; readonly view: Sight }
+  readonly layers: readonly Resolved[]
+  readonly motion: Readonly<Record<string, readonly Track[]>>
+  readonly depth?: Readonly<Record<string, number>>
+  readonly plays?: Readonly<Record<string, Play>>
+  readonly sounds?: readonly { readonly at: number; readonly sound: string }[]
+  readonly camera: readonly CameraKey[]
+  readonly same?: Carry
+  readonly before?: FlatShot
+  readonly skipped?: boolean
+}

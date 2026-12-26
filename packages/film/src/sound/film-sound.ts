@@ -1,4 +1,4 @@
-import type { Film } from "../film.js"
+import type { Film, FilmShot } from "../film.js"
 import { heardOf } from "./heard.js"
 import { type Index, type Kit, kitFrom } from "./kit.js"
 import { rate } from "./level.js"
@@ -31,7 +31,7 @@ async function loadKit(): Promise<Kit> {
   return kitFrom(takes, heard)
 }
 
-export function filmSound(): (film: Film, signal?: AbortSignal) => Promise<AudioBuffer> {
+export function filmSound(): (film: Film<FilmShot>, signal?: AbortSignal) => Promise<AudioBuffer> {
   let kit: Promise<Kit> | null = null
   let last: { readonly key: string; readonly stems: Stems } | null = null
   return async (film, signal) => {
