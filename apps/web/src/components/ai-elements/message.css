@@ -150,13 +150,13 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .message-response .ink-word {
-    animation: ink-in var(--aira-ink) var(--aira-ease-out) both;
+    animation: ink-in var(--aira-ink) var(--aira-ease-out) backwards;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .message-response .ink-word {
-    animation: ink-fade var(--aira-quiet) var(--aira-ease-out) both;
+    animation: ink-fade var(--aira-quiet) var(--aira-ease-out) backwards;
   }
 }
 
