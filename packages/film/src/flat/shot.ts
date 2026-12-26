@@ -1,6 +1,6 @@
 import type { Hex, Resolved, ResolvedPaint } from "@airdesign/doom"
 
-export type Feel = "soft" | "snappy" | "heavy" | "bouncy" | "whip" | "even" | "cut"
+export type Feel = "soft" | "guided" | "snappy" | "heavy" | "bouncy" | "whip" | "even" | "cut"
 
 export type Ease = Feel | { readonly spring: number } | readonly [number, number, number, number]
 
@@ -53,23 +53,32 @@ export type Track = {
   readonly keys: readonly Key[]
 }
 
-export type CameraKey = {
-  readonly at: number
-  readonly ease?: Ease
-  readonly x: number
-  readonly y: number
-  readonly w: number
-  readonly rotate?: number
+type Placed = { readonly x: number; readonly y: number; readonly w: number }
+export type Seeing = {
+  readonly see: readonly string[]
+  readonly fill?: number
+  readonly follow?: boolean
+  readonly within?: string
 }
+export type CameraKey = { readonly at: number; readonly ease?: Ease; readonly rotate?: number } & (Placed | Seeing)
 
 export type Sight = { readonly x: number; readonly y: number; readonly w: number; readonly rotate: number }
 
 type Play = { readonly from?: number; readonly speed?: number; readonly hold?: boolean }
 
-export type Carry = {
-  readonly pairs: readonly (readonly [string, string])[]
+type Span = { readonly at: number; readonly beats: number; readonly ease: Ease }
+
+export type Carry = Omit<Span, "at"> & {
+  readonly pairs: readonly ({ readonly from: string; readonly to: string } & Partial<Span>)[]
+}
+
+type Link = {
+  readonly how: "fade" | "push" | "wipe" | "grow" | "through" | "back"
+  readonly layer?: string
+  readonly side?: Side
   readonly beats: number
   readonly ease: Ease
+  readonly lasts?: number
 }
 
 export type FlatShot = {
@@ -77,7 +86,12 @@ export type FlatShot = {
   readonly beats: number
   readonly size: { readonly w: number; readonly h: number }
   readonly ground: ResolvedPaint | null
-  readonly leaving?: { readonly ground: ResolvedPaint | null; readonly beats: number; readonly view: Sight }
+  readonly leaving?: {
+    readonly ground: ResolvedPaint | null
+    readonly from: number
+    readonly to: number
+    readonly view: Sight
+  }
   readonly layers: readonly Resolved[]
   readonly motion: Readonly<Record<string, readonly Track[]>>
   readonly depth?: Readonly<Record<string, number>>
@@ -85,6 +99,8 @@ export type FlatShot = {
   readonly sounds?: readonly { readonly at: number; readonly sound: string }[]
   readonly camera: readonly CameraKey[]
   readonly same?: Carry
+  readonly join?: Link
   readonly before?: FlatShot
+  readonly next?: FlatShot
   readonly skipped?: boolean
 }

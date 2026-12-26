@@ -1,6 +1,12 @@
 import { type OpenFilm, openFilm } from "../../packages/film/src/index.ts"
 import { openTypeface } from "../../packages/film/src/flat/typeface.ts"
-import { flatFilm, halfSeen, liftedPicture, manyCarried } from "../../packages/film/src/testing/flat-film.ts"
+import {
+  flatFilm,
+  halfSeen,
+  joinedFilm,
+  liftedPicture,
+  manyCarried,
+} from "../../packages/film/src/testing/flat-film.ts"
 
 type Spot = readonly [number, number]
 
@@ -80,6 +86,22 @@ async function manyAtOnce() {
   return { jump: apart(last, started), failed }
 }
 
+const joinedBy = { how: "through", layer: "send", beats: 2, ease: "even" } as const
+
+async function joined() {
+  const [plain, own] = [
+    await opened((typeface) => joinedFilm(typeface, undefined)),
+    await opened((typeface) => joinedFilm(typeface, joinedBy)),
+  ]
+  const differences = async (at: 0 | 1, frame: number) =>
+    apart(await drawn(plain.player, plain.film.shots[at]!, frame), await drawn(own.player, own.film.shots[at]!, frame))
+  const [starts, goes] = [await differences(0, 23), await differences(0, 33)]
+  const [comes, ends] = [await differences(1, 2), await differences(1, 15)]
+  await plain.player.close()
+  await own.player.close()
+  return { still: [starts, ends], joins: [goes, comes], failed: [...plain.failed, ...own.failed] }
+}
+
 async function half(spots: readonly Spot[]) {
   const { film, player, failed } = await opened(halfSeen)
   const [moves, rests] = [await drawn(player, film.shots[0], 15), await drawn(player, film.shots[0], 35)]
@@ -114,6 +136,6 @@ async function exported(spots: readonly Spot[], seconds: number) {
   return { long: video.duration, colours: spots.map((spot) => colourAt(data, spot, 640)), failed }
 }
 
-export const flatTries = { carried, exported, half, lifted, manyAtOnce }
+export const flatTries = { carried, exported, half, joined, lifted, manyAtOnce }
 
 Object.assign(window, { filmTries: flatTries })

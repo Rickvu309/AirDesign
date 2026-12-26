@@ -96,22 +96,50 @@ describe("type in parts", () => {
 })
 
 describe("typing", () => {
-  it("shows whole letters one after another, with a caret after the last until it is done", () => {
+  it("shows whole letters one after another, with a caret after the last when it is asked for", () => {
     const layer = laidText(face, [["Việt Nam, "], ["go."]])
     const typing: Track = {
+      caret: true,
       keys: [
         { at: 0, typed: 0 },
         { at: 4, typed: 1, ease: "even" },
       ],
     }
-    expect(drawn(layer, [typing], 0)).toEqual([])
+    expect(glyphsOf(drawn(layer, [typing], 0))).toEqual([])
     const counts = Array.from({ length: 41 }, (_, at) => glyphsOf(drawn(layer, [typing], at / 10)).length)
     expect(counts).toEqual(counts.toSorted((one, other) => one - other))
     expect(counts.at(-1)).toBe(designOf(layer).length)
     const half = drawn(layer, [typing], 2)
     expect(half.at(-1)).toMatchObject({ glyphs: [], color: hexOf([17, 17, 17]) })
     expect(half.at(-1)!.bars![0]!.x).toBeGreaterThan(glyphsOf(half).at(-1)!.x)
-    expect(drawn(layer, [typing], 4).every(({ bars }) => bars === undefined)).toBe(true)
+    expect(drawn(layer, [{ keys: typing.keys }], 2).every(({ bars }) => bars === undefined)).toBe(true)
+  })
+
+  it("keeps the caret on while letters come, then lets it blink, and fades it with its text", () => {
+    const layer = laidText(face, [["go now"]])
+    const typing: Track = {
+      caret: true,
+      keys: [
+        { at: 1, typed: 0 },
+        { at: 3, typed: 0.5, ease: "even" },
+        { at: 6, typed: 0.5 },
+        { at: 8, typed: 1, ease: "even" },
+      ],
+    }
+    const caretAt = (beat: number, more: readonly Track[] = []) =>
+      drawn(layer, [typing, ...more], beat).find(({ glyphs, bars }) => glyphs.length === 0 && bars !== undefined)
+    const shown = (beats: readonly number[]) => beats.map((beat) => caretAt(beat) !== undefined)
+    expect(shown([0.5, 1, 1.7, 2.3, 2.9])).toEqual([false, true, true, true, true])
+    expect(shown([3.5, 4.5, 5.5, 6.5, 7.5])).toEqual([true, false, true, true, true])
+    expect(shown([8.5, 9.5, 10.5, 11.5])).toEqual([true, false, true, false])
+    const leaves: Track = {
+      by: "word",
+      keys: [
+        { at: 10, opacity: 1 },
+        { at: 11, opacity: 0, ease: "even" },
+      ],
+    }
+    expect(caretAt(10.5, [leaves])!.now!.opacity).toBeCloseTo(0.5)
   })
 })
 

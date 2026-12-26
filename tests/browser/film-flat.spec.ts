@@ -84,3 +84,13 @@ test("half see-through layers stay half see-through while one of them moves", as
   expect(failed).toEqual([])
   for (const [moves, rests] of colours) expect(far(moves!, rests!), JSON.stringify(colours)).toBeLessThan(4)
 })
+
+test("a join lies half over the end of one shot and half over the start of the next", async ({ page }) => {
+  await openFilmPage(page, built)
+  const { still, joins, failed } = await page.evaluate(async () => (window as unknown as Tries).filmTries.joined())
+
+  const said = JSON.stringify({ still, joins })
+  expect(failed).toEqual([])
+  for (const each of still) expect(each, said).toBe(0)
+  for (const each of joins) expect(each, said).toBeGreaterThan(0.1)
+})

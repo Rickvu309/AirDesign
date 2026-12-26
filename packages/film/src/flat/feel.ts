@@ -25,6 +25,7 @@ const sprung = (speed: number, damping: number) => {
 
 const feels: Readonly<Record<Feel, (time: number) => number>> = {
   soft: calm(9),
+  guided: (time) => time ** 3 * (time * (time * 6 - 15) + 10),
   snappy: sprung(15, 0.78),
   heavy: laden(12),
   bouncy: sprung(17, 0.42),

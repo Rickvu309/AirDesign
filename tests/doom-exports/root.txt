@@ -358,6 +358,7 @@ runsOf
 runsToJson
 sameColor
 sameValue
+scalePath
 segmentsPath
 sha256
 shapeGeometry

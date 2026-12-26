@@ -1,15 +1,15 @@
 import type { Hex, Resolved } from "@airdesign/doom"
 import { hexOf } from "./hex.js"
 import { feelAt } from "./feel.js"
-import type { CameraKey, Ease, FlatShot, Key, Order, Part, Pose, Side, Sight, Track } from "./shot.js"
+import type { Ease, FlatShot, Key, Order, Part, Pose, Side, Track } from "./shot.js"
 
 type Stop<Value> = { readonly at: number; readonly value: Value; readonly feel: Ease }
 type Line<Value> = readonly Stop<Value>[]
 type Between<Value> = { readonly from: Value; readonly to: Value; readonly time: number }
 
-const usual: Ease = "soft"
+export const usual: Ease = "soft"
 
-function between<Value>(line: Line<Value>, beat: number): Between<Value> | undefined {
+export function between<Value>(line: Line<Value>, beat: number): Between<Value> | undefined {
   const after = line.findIndex(({ at }) => at > beat)
   if (after <= 0) {
     const held = after === 0 ? line[0] : line.at(-1)
@@ -73,6 +73,7 @@ export type Now = {
   readonly body: number
   readonly reveal: number
   readonly typed: number
+  readonly caret?: number
   readonly w?: number
   readonly h?: number
   readonly radius?: number
@@ -115,6 +116,15 @@ export const resting: Now = {
   side: "left",
 }
 
+function restedFor(line: Line<number>, beat: number): number | undefined {
+  const last = line.findLastIndex(({ at }) => at <= beat)
+  if (last < 0) return undefined
+  const { value } = line[last]!
+  if ((line[last + 1]?.value ?? value) !== value) return 0
+  const since = line.slice(0, last).findLastIndex((stop) => stop.value !== value) + 1
+  return beat - line[since]!.at
+}
+
 type Planned = Lines & { readonly track: Track; readonly delay: number }
 
 function nowOf(tracks: readonly Planned[], beat: number): Now {
@@ -129,6 +139,9 @@ function nowOf(tracks: readonly Planned[], beat: number): Now {
       else if ((multiplied as readonly string[]).includes(name)) now[name] = (now[name] ?? 1) * value
       else now[name] = value
     }
+    const typing = track.caret === true ? lines.numbers.get("typed") : undefined
+    const rested = typing && restedFor(typing, at)
+    if (rested !== undefined) now.caret = rested
     for (const [name, line] of lines.colours) now[name] = mixed(between(line, at)!)
     const words = between(lines.words, at)
     if (words !== undefined) now.text = words
@@ -208,8 +221,9 @@ export function moverOf({ layers, motion }: Pick<FlatShot, "layers" | "motion">,
   }
 }
 
-const wordsOf = ({ typed, count, text }: Now) => ({
+const wordsOf = ({ typed, caret, count, text }: Now) => ({
   typed,
+  ...(caret === undefined ? {} : { caret }),
   ...(count === undefined ? {} : { count }),
   ...(text === undefined ? {} : { text }),
 })
@@ -223,30 +237,3 @@ export const sayingAt = (mover: Mover, held: number): Mover => ({
       now: (at, count, beat) => ({ ...track.now(at, count, beat), ...wordsOf(track.now(at, count, held)) }),
     })),
 })
-
-export function sightAt(camera: readonly CameraKey[], { w, h }: FlatShot["size"], beat: number): Sight {
-  const line = camera.map((key) => ({ at: key.at, value: key, feel: key.ease ?? usual }))
-  const found = between(line, beat)
-  if (found === undefined) return { x: w / 2, y: h / 2, w, rotate: 0 }
-  const { from, to, time } = found
-  const wide = from.w * (to.w / from.w) ** time
-  const near = Math.abs(to.w / from.w - 1) < 1e-4 ? time : (wide - from.w) / (to.w - from.w)
-  const turn = from.rotate ?? 0
-  return {
-    x: from.x + (to.x - from.x) * near,
-    y: from.y + (to.y - from.y) * near,
-    w: wide,
-    rotate: turn + ((to.rotate ?? 0) - turn) * time,
-  }
-}
-
-export function sightInto(
-  { camera, size, depth }: Pick<FlatShot, "camera" | "size" | "depth">,
-  id: string | null,
-  beat: number,
-): Sight {
-  const { w, h } = size
-  const { x, y, w: wide, rotate } = sightAt(camera, size, beat)
-  const nearer = 1 + (id === null ? 0 : (depth?.[id] ?? 0))
-  return { x: w / 2 + (x - w / 2) * nearer, y: h / 2 + (y - h / 2) * nearer, w: w * (wide / w) ** nearer, rotate }
-}
