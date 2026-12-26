@@ -3,7 +3,13 @@ import { once } from "node:events"
 import { createServer, type IncomingHttpHeaders } from "node:http"
 import type { AddressInfo } from "node:net"
 
-import { airaTools, sentWithoutScreenshots, type ModelMessage, type ResultBlock } from "@airdesign/catalog"
+import {
+  airaTools,
+  fitsScreenshots,
+  sentWithoutScreenshots,
+  type ModelMessage,
+  type ResultBlock,
+} from "@airdesign/catalog"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
 
 import { airaMaxTokens, airaModel, type ModelCall } from "./aira/aira.js"
@@ -69,6 +75,7 @@ function editedThinking(body: unknown): number {
 
 const held = "held"
 const openChat = "open-chat"
+const oldModel = "a model without adaptive thinking"
 const bindingControls = "thinking-binding-controls-2026-08-01"
 
 function dropsEditedThinking(headers: IncomingHttpHeaders, body: unknown): boolean {
@@ -77,6 +84,11 @@ function dropsEditedThinking(headers: IncomingHttpHeaders, body: unknown): boole
     String(headers["anthropic-beta"]).split(",").includes(bindingControls) &&
     thinking?.block_binding?.prefix_mismatch_behavior === "drop_block"
   )
+}
+
+function sentBody(request: ReturnType<typeof anthropicRequest>): unknown {
+  const { betas: _, ...body } = request
+  return JSON.parse(JSON.stringify(body)) as unknown
 }
 
 let fixture = "turn.sse"
@@ -89,7 +101,8 @@ const server = createServer((req, res) => {
     const body = JSON.parse(Buffer.concat(chunks).toString("utf8")) as unknown
     seen.push({ headers: req.headers, body })
     const rejected = fixture === openChat && editedThinking(body) > 0 && !dropsEditedThinking(req.headers, body)
-    const refusal = rejected ? "edited-history.json" : fixture
+    const unknown = fixture === oldModel && (body as { thinking?: unknown }).thinking !== undefined
+    const refusal = rejected || unknown ? "edited-history.json" : fixture
     if (refusal.endsWith(".json")) {
       const failure = failureOf(refusal)
       res.writeHead(failure.status, { "content-type": "application/json", "request-id": "req_fixture_sdk" })
@@ -103,7 +116,7 @@ const server = createServer((req, res) => {
     }
     res.writeHead(200, { "content-type": "text/event-stream", "request-id": "req_fixture_sdk" })
     if (fixture !== held) {
-      res.end(fixtureText(fixture === openChat ? "turn.sse" : fixture))
+      res.end(fixtureText(fixture === openChat || fixture === oldModel ? "turn.sse" : fixture))
       return
     }
     res.on("close", () => {
@@ -207,6 +220,10 @@ const swapped = (chat: ModelCall, answer: ModelMessage): ModelCall => ({
   messages: chat.messages.map((message, at) => (at === 2 ? answer : message)),
 })
 
+const withoutThinking = (message: ModelMessage): ModelMessage =>
+  message.role === "user" ? message : { ...message, content: message.content.filter(({ type }) => type !== "thinking") }
+
+const seenLeftOut = "a seen screenshot was swapped for words"
 const changes: readonly [string, number, ModelCall["runContext"], (chat: ModelCall) => ModelCall][] = [
   ["nothing before it changed", 0, undefined, (chat) => chat],
   ["a release edited the look guide", 2, undefined, (chat) => ({ ...chat, system: releasedGuide("look") })],
@@ -218,7 +235,7 @@ const changes: readonly [string, number, ModelCall["runContext"], (chat: ModelCa
     (chat) => ({ ...chat, tools: chat.tools.map((tool) => ({ ...tool, description: `${tool.description} Now.` })) }),
   ],
   [
-    "a seen screenshot was swapped for words",
+    seenLeftOut,
     1,
     undefined,
     (chat) => ({
@@ -226,13 +243,19 @@ const changes: readonly [string, number, ModelCall["runContext"], (chat: ModelCa
       messages: chat.messages.slice(0, -1).map(sentWithoutScreenshots).concat(chat.messages.slice(-1)),
     }),
   ],
+  [
+    "a seen screenshot was swapped for words and the model never thought",
+    0,
+    undefined,
+    (chat) => ({ ...chat, messages: chat.messages.map(sentWithoutScreenshots).map(withoutThinking) }),
+  ],
   ["a large result was trimmed", 1, undefined, (chat) => swapped(chat, looked("This result was too large."))],
   ["a plan began mid-chat", 2, undefined, (chat) => ({ ...chat, runContext: plan })],
   ["the plan's progress moved on", 2, plan, (chat) => ({ ...chat, runContext: { ...plan, progress: "s1 done" } })],
   ["the plan was revised", 2, plan, (chat) => ({ ...chat, runContext: { ...plan, outline: "Slide outline: s1 New" } })],
 ]
 
-it.each(changes)("answers and counts an open chat when %s", async (_, edited, runContext, change) => {
+it.each(changes)("answers and counts an open chat when %s", async (name, edited, runContext, change) => {
   const { runContext: _none, ...fresh } = call
   const chat = change(chatAfter({ ...fresh, ...(runContext === undefined ? {} : { runContext }) }))
   fixture = openChat
@@ -242,9 +265,58 @@ it.each(changes)("answers and counts an open chat when %s", async (_, edited, ru
   expect(open).toMatchObject({ ok: true })
   expect(editedThinking(sent.at(-1)?.body)).toBe(edited)
   expect(sent.map(({ headers, body }) => dropsEditedThinking(headers, body))).toEqual(
-    edited > 0 ? [false, true] : [false],
+    name === seenLeftOut ? [true] : edited > 0 ? [false, true] : [false],
   )
+  expect(sent.at(-1)?.body).toEqual(sentBody(anthropicRequest(chat, edited > 0)))
   expect(await anthropicCount(base)(chat, fakeKey, new AbortController().signal)).toBe(4_321)
+})
+
+it("answers a chat whose older screenshots left on a model that refuses the thinking setting", async () => {
+  const chat = chatAfter(call)
+  const left = { ...chat, messages: [...chat.messages.slice(0, -1).map(sentWithoutScreenshots), chat.messages.at(-1)!] }
+  fixture = oldModel
+  const before = seen.length
+  expect(await anthropicTransport(base)(left, fakeKey, new AbortController().signal)).toMatchObject({ ok: true })
+  expect(seen.slice(before).map(({ headers, body }) => dropsEditedThinking(headers, body))).toEqual([true, false])
+})
+
+const stepsAsked = 60
+
+async function longChat(reopenedAt?: number): Promise<{ requests: number[]; edited: number }> {
+  fixture = openChat
+  const short = { ...call, system: "Design slides.", tools: [] }
+  let messages: readonly ModelMessage[] = [opening]
+  const requests: number[] = []
+  for (let step = 0; step < stepsAsked; step += 1) {
+    const chat = { ...short, messages }
+    const { signal } = new AbortController()
+    const before = seen.length
+    expect(await anthropicCount(base)(chat, fakeKey, signal)).toBe(4_321)
+    expect(await anthropicTransport(base)(chat, fakeKey, signal)).toMatchObject({ ok: true })
+    requests.push(seen.length - before)
+    const signature = prefixOf(anthropicRequest(chat), messages.length)
+    const reply: ModelMessage = {
+      role: "assistant",
+      content: [
+        { type: "thinking", thinking: "", signature },
+        { type: "tool_use", id: "toolu_look", name: "airdesign_execute", input: { script: "screenshot()" } },
+      ],
+    }
+    const next = looked([{ type: "text", text: `Look ${step}` }, picture])
+    const history = [...messages, reply]
+    const fits = step !== reopenedAt && fitsScreenshots([...history, next])
+    messages = [...(fits ? history : history.map(sentWithoutScreenshots)), next]
+  }
+  return { requests, edited: editedThinking(seen.at(-1)?.body) }
+}
+
+it.each([
+  ["kept open", undefined],
+  ["reopened early", 5],
+])("has no step refused in a long chat %s after its older screenshots left", async (_, reopenedAt) => {
+  const { requests, edited } = await longChat(reopenedAt)
+  expect(edited).toBeGreaterThan(0)
+  expect(requests).toEqual(requests.map(() => 2))
 })
 
 it("answers 429, 529 and a usage-limit 400 as failures with their type, status and request id", async () => {

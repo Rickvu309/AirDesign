@@ -1,4 +1,4 @@
-import type { ModelInput, ModelTool } from "@airdesign/catalog"
+import { screenshotLeftOut, type ModelInput, type ModelTool } from "@airdesign/catalog"
 import type { Asked } from "@airdesign/usage"
 import Anthropic from "@anthropic-ai/sdk"
 
@@ -106,11 +106,35 @@ function failed(error: InstanceType<typeof Anthropic.APIError>): ModelOpen {
 
 const editedHistory = "The block is bound to a different conversation"
 
-async function keepingThinking<Answer>(ask: (dropsEdited: boolean) => Promise<Answer>): Promise<Answer> {
+function leavesOutScreenshot({ content }: ModelInput): boolean {
+  if (typeof content === "string") return false
+  return content.some(
+    (block) =>
+      block.type === "tool_result" &&
+      typeof block.content !== "string" &&
+      block.content.some((each) => each.type === "text" && each.text === screenshotLeftOut),
+  )
+}
+
+function thinks({ content }: ModelInput): boolean {
+  return typeof content !== "string" && content.some(({ type }) => type === "thinking" || type === "redacted_thinking")
+}
+
+function editedBeforeThinking({ messages }: ModelCall): boolean {
+  const at = messages.findIndex(leavesOutScreenshot)
+  return at >= 0 && messages.slice(at + 1).some(thinks)
+}
+
+async function keepingThinking<Answer>(
+  call: ModelCall,
+  ask: (dropsEdited: boolean) => Promise<Answer>,
+): Promise<Answer> {
+  const edited = editedBeforeThinking(call)
   try {
-    return await ask(false)
+    return await ask(edited)
   } catch (error) {
-    if (error instanceof Anthropic.BadRequestError && error.message.includes(editedHistory)) return ask(true)
+    if (error instanceof Anthropic.BadRequestError && (edited || error.message.includes(editedHistory)))
+      return ask(!edited)
     throw error
   }
 }
@@ -130,7 +154,7 @@ export function anthropicTransport(baseURL?: string): Transport {
   return async (call: ModelCall, key: string, signal: AbortSignal): Promise<ModelOpen> => {
     const client = clientOf(key)
     try {
-      const { data, request_id } = await keepingThinking((dropsEdited) =>
+      const { data, request_id } = await keepingThinking(call, (dropsEdited) =>
         client.beta.messages.create(anthropicRequest(call, dropsEdited), { signal }).withResponse(),
       )
       return { ok: true, request: request_id ?? null, events: relay(data) }
@@ -193,7 +217,7 @@ const countWait = 5_000
 export function anthropicCount(baseURL?: string): TokenCount {
   const clientOf = clientsFor(baseURL)
   return async (call, key, signal) =>
-    keepingThinking((dropsEdited) => {
+    keepingThinking(call, (dropsEdited) => {
       const {
         max_tokens: _maxTokens,
         metadata: _metadata,

@@ -19,6 +19,7 @@ export {
   airaChatScreenshotCap,
   airaScreenshotBytes,
   airaScreenshotCap,
+  screenshotLeftOut,
   screenshotNotFitted,
   fitsScreenshots,
   airaTools,
