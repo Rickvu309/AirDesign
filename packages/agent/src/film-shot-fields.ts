@@ -166,6 +166,7 @@ function cameraOf(raw: unknown, shot: Pick<Shot, "actors" | "camera">, wrong: Wr
 }
 
 const mostLetters = 40
+const mostLines = 3
 const wordFields = ["text", "place", "size", "ink", "x", "y", "arrive", "make", "line"] as const
 const lightFields = ["az", "el", "hard", "window", "sky", "sweep"] as const
 
@@ -177,7 +178,12 @@ function wordOf(raw: unknown, was: Word, wrong: Wrong): Word {
   const asked = typeof raw === "string" ? { text: raw } : given(raw, "words", wordFields, wrong)
   if (typeof asked.text === "string" && [...asked.text].length > mostLetters)
     return wrong("words", `Words on a shot hold at most ${String(mostLetters)} letters.`)
-  const place = was.place === "none" && typeof asked.text === "string" ? "behind" : was.place
+  if (typeof asked.text === "string" && asked.text.split("\n").length > mostLines)
+    return wrong("words.text", `Words on a shot stand in at most ${String(mostLines)} lines.`)
+  if (typeof asked.line === "string" && asked.line.includes("\n"))
+    return wrong("words.line", "The small line is one line. Take the line break out.")
+  const says = typeof asked.text === "string" || typeof asked.line === "string"
+  const place = was.place === "none" && says ? "behind" : was.place
   return filled({ ...was, place, ...asked }) as Word
 }
 
@@ -270,8 +276,10 @@ export function shotFrom(
       ? held.light
       : filled({ ...held.light, ...given(asked.light, "light", lightFields, wrong) })
   const { freeze: _freeze, thaw: thawed, set: _set, ...rest } = next
-  const later = thawed !== undefined && freeze != null && thawed > freeze && thawed < beats ? thawed : undefined
+  const later = thawed !== undefined && freeze != null && thawed >= freeze && thawed <= beats ? thawed : undefined
   const thaw = asked.thaw === undefined ? later : asked.thaw
+  if (thaw != null && freeze == null)
+    return wrong("thaw", "Give freeze too, the beat everything stops. thaw is the beat it goes on.")
   const shot = {
     ...rest,
     camera:

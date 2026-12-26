@@ -192,12 +192,12 @@ async function pointedCut(at: OperationContext, photos: Photos, found: Found, as
 
 const idOf = (asset: string) => `photo-${asset.slice(0, 16)}`
 
-async function pictureAt(at: OperationContext, image: string) {
-  const images = await at.images([image], "image")
-  const problem = pictureProblem(image, "image", images)
+async function pictureAt(at: OperationContext, image: string, field = "image") {
+  const images = await at.images([image], field)
+  const problem = pictureProblem(image, field, images)
   if (problem !== undefined) return at.refuse(problem)
   const found = images.get(image)
-  return found?.ok === true ? found : wrongIn(at)("image", "This picture could not be used.")
+  return found?.ok === true ? found : wrongIn(at)(field, "This picture could not be used.")
 }
 
 const sideFields = ["photo", "image", "cutOut", "turn"] as const
@@ -205,26 +205,35 @@ const mostSides = 7
 const leastApart = 10
 const offBy = (one: number, other: number) => Math.abs(((((one - other) % 360) + 540) % 360) - 180)
 
-async function sideCut(at: OperationContext, field: string, { photo, image, cutOut }: Fields): Promise<string> {
+async function sideCut(
+  at: OperationContext,
+  front: string,
+  field: string,
+  { photo, image, cutOut }: Fields,
+): Promise<string> {
+  const wrong = wrongIn(at)
+  if (photo !== undefined && (image !== undefined || photo === front))
+    return wrong(field, "Give the id of another photo as photo, or a picture as image, not both.")
+  if (cutOut === false) return wrong(`${field}.cutOut`, "A side is always cut out. Leave cutOut out, or give a box.")
   const photos = photosIn(at.view)
   const held = typeof photo === "string" ? photos.get(photo) : undefined
-  if (held?.made?.cut !== undefined) return held.made.cut
+  if (cutOut === undefined && held?.made?.cut !== undefined) return held.made.cut
   const lifted = [...photos.values()].flatMap(({ made, sides = [] }) => [made?.cut, ...sides.map(({ cut }) => cut)])
-  if (photo === undefined && typeof image === "string" && lifted.some((cut) => cut === image)) return image
+  if (cutOut === undefined && typeof image === "string" && lifted.some((cut) => cut === image)) return image
   const from = held !== undefined && "media" in held.from ? held.from.media : image
   if (typeof from !== "string" || (photo !== undefined && held === undefined))
-    return wrongIn(at)(field, "Give photo, the id of a photo in the film, or image, as insert takes it.")
-  const found = await pictureAt(at, from)
+    return wrong(field, "Give photo, the id of a photo in the film, or image, as insert takes it.")
+  const found = await pictureAt(at, from, `${field}.${held === undefined ? "image" : "photo"}`)
   const cut = await cutOf(at, found, cutAsked(at, cutOut ?? true) ?? {})
   return (
     cut ??
     (found.alpha === true
       ? found.asset
-      : wrongIn(at)(field, "The product could not be lifted out of this photo, so it cannot be a side."))
+      : wrong(field, "The product could not be lifted out of this photo, so it cannot be a side."))
   )
 }
 
-async function sidesOf(at: OperationContext, asked: unknown): Promise<Photo["sides"]> {
+async function sidesOf(at: OperationContext, front: string, asked: unknown): Promise<Photo["sides"]> {
   const wrong = wrongIn(at)
   if (asked === null) return undefined
   if (!Array.isArray(asked) || asked.length === 0 || asked.length > mostSides)
@@ -237,14 +246,17 @@ async function sidesOf(at: OperationContext, asked: unknown): Promise<Photo["sid
     only(at, side, sideFields, "A side")
     const { turn } = side
     if (typeof turn !== "number" || !(turn >= -180 && turn <= 360))
-      return wrong(`${field}.turn`, "Give the angle it was taken from: 90 its right side, 180 its back, -90 its left.")
+      return wrong(
+        `${field}.turn`,
+        "Give where it was taken from: 90 from the right of the front photo, 180 from behind, -90 from the left.",
+      )
     if (turns.some((other) => offBy(turn, other) < leastApart))
       return wrong(
         `${field}.turn`,
         `Keep it ${String(leastApart)} degrees from the front, 0, and from the other sides.`,
       )
     turns.push(turn)
-    made.push({ cut: await sideCut(at, field, side), turn })
+    made.push({ cut: await sideCut(at, front, field, side), turn })
   }
   return made as unknown as Photo["sides"]
 }
@@ -273,7 +285,7 @@ export async function insertPhoto(at: OperationContext, { kind: _kind, ...asked 
     from: { media: found.asset },
     ...(await shownAs(at, found, cut, held)),
     ...rest,
-    ...(sides === undefined ? {} : { sides: await sidesOf(at, sides) }),
+    ...(sides === undefined ? {} : { sides: await sidesOf(at, id, sides) }),
   }) as Photo
   await at.step({
     op: "film",
@@ -304,7 +316,8 @@ async function recut(at: OperationContext, held: Photo, cutOut: unknown): Promis
 export async function lookAt(at: OperationContext, { from, made, sides = [] }: Photo) {
   if (!("media" in from)) return wrongIn(at)("target", "This is a picture of a shot. Look at that shot instead.")
   const cuts = [...(made?.cut === undefined ? [] : [made.cut]), ...sides.map(({ cut }) => cut)]
-  await at.look([from.media, ...cuts].flatMap((each) => readStoredPicture(each) ?? []))
+  const shown = await at.look([from.media, ...cuts].flatMap((each) => readStoredPicture(each) ?? []))
+  if (shown === "many") return "Not shown: one call shows 4 photos. Ask for this one in another call."
   const lifted = made?.cut === undefined ? "" : " 2 is the product lifted out of it."
   const around =
     sides.length === 0 ? "" : ` Then its sides, from ${listed(sides.map(({ turn }) => String(turn)))} degrees.`
@@ -317,7 +330,7 @@ export async function updatePhoto(at: OperationContext, id: string, held: Photo,
   const { core, cutOut, sides, ...rest } = asked
   const { core: was, ...kept } = cutOut === undefined ? held : await recut(at, held, cutOut)
   const inside = core === undefined ? was : core
-  const around = sides === undefined ? held.sides : await sidesOf(at, sides)
+  const around = sides === undefined ? held.sides : await sidesOf(at, id, sides)
   const next = present({ ...kept, ...rest, core: inside ?? undefined, sides: around }) as Photo
   await at.step({ op: "film", entries: photoEntries(at.view, id, next) })
 }

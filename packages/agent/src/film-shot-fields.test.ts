@@ -88,9 +88,12 @@ it("stops a shot and lets it go on, and says when an actor comes too late for th
   expect(result).toMatchObject({ freeze: 2, thaw: 4 })
   expect(problems.map(({ code }: { code: string }) => code)).toEqual(["shot-late"])
   const { result: shorter } = await landed(
-    "const [{ id }] = get().shots; update({ target: id, beats: 4 }); get({ target: id })",
+    "const [{ id }] = get().shots; update({ target: id, beats: 4 }); update({ target: id, sound: 'hit' }); const even = get({ target: id }).thaw; update({ target: id, beats: 3 }); [even, get({ target: id })]",
   )
-  expect(shorter).not.toHaveProperty("thaw")
+  expect(shorter[0]).toBe(4)
+  expect(shorter[1]).not.toHaveProperty("thaw")
+  const lone = await run("update({ target: get().shots[0].id, freeze: null, thaw: 2 })")
+  expect(lone).toMatchObject({ ok: false, field: "thaw" })
   expect(await run("update({ target: get().shots[0].id, thaw: 9 })")).toMatchObject({
     ok: false,
     note: expect.stringContaining("thaw"),
@@ -118,4 +121,24 @@ it("looks at the middle of a product that stands on the floor, unless a camera s
     update({ target: worded, words: null })
     ${heights}`)
   expect(changed.slice(0, 4)).toEqual([0.5, 0.4, 0.2, 0.5].map((y) => [y, y]))
+})
+
+it("gives a small line its place, keeps words to three lines, and says when a _ keeps no place", async () => {
+  const { landed, run } = await openFilm()
+  const { result, problems } = await landed(`${photo}
+    const lined = insert({ kind: "shot", photo, words: { line: "Friday" } })
+    insert({ kind: "shot", photo, words: "TWO_", camera: "pull" })
+    insert({ kind: "shot", photo, words: "TWO_", actors: [{ clone: "rows" }] })
+    insert({ kind: "shot", photo, words: { text: "GR_ND", place: "floor" }, camera: "circle" })
+    insert({ kind: "shot", photo, words: "_A\\nB_", camera: "low" })
+    const spoken = get().shots.map(({ id }) => id)
+    ;[get({ target: lined }).words.place, spoken]`)
+  expect(result[0]).toBe("behind")
+  const unkept = problems.filter(({ code }: { code: string }) => code === "shot-place")
+  expect(unkept.map(({ node }: { node: string }) => node)).toEqual(result[1].slice(2))
+  for (const [words, field] of [
+    ['{ text: "A\\nB\\nC\\nD" }', "words.text"],
+    ['{ line: "one\\ntwo" }', "words.line"],
+  ] as const)
+    expect(await run(`update({ target: get().shots[0].id, words: ${words} })`)).toMatchObject({ ok: false, field })
 })

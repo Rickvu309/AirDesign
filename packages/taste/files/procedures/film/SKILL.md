@@ -63,7 +63,7 @@ insert({
 - **Nothing is still for longer than a beat.** The camera creeps, the product lands, or the light crosses. A creep is 8 to 14 degrees or a tenth of the distance over the shot, never zero.
 - **One big mover per shot.** When the crowd dances, the camera glides. When the camera flies, the crowd holds.
 - **A solid is made from one photo, seen from the front.** Keep `az` within 15 degrees of 0, and 10 when it fills the picture. From higher than 20 degrees a lone product looks like a paper cut. Crowds may be seen from 40.
-- **Two photos make a body.** Photos of one product from other sides belong together: `update({ target: front, sides: [{ photo: other, turn: 90 }] })`. `turn` is where each was taken from: 90 its right side, 180 its back, -90 its left. With a photo from the side the camera may go all the way round. With the front and the back alone it may too, but only inside a fast turn. `screenshot({ target: photo })` shows a photo and the product lifted out of it: look at each before you build, and join what is the same product.
+- **Two photos make a body.** Photos of one product from other sides belong together: `update({ target: front, sides: [{ photo: other, turn: 90 }] })`. `turn` is where each was taken from: 90 from the right of the front photo, 180 from behind, -90 from the left. With a photo from the side the camera may go all the way round. With the front and the back alone it may too, but only inside a fast turn. `screenshot({ target: photo })` shows a photo and the product lifted out of it: look at each before you build, and join what is the same product.
 - **Real, never dressed up.** No glow, sparkle, smoke, flare or spinning for its own sake. If you froze the frame, it should hang on a wall as a poster.
 
 **Changing and ordering**
@@ -81,7 +81,7 @@ insert({
 - `move: { how, amount, every }`. For one: `drop` lands on beat 1, `turn`, `spin`, `flip`, `open` for slices. For many: `hop`, `wave` (keep `amount` under .5), `double` (twice as many each `every` beats), `gather`, `burst`, `chase`. `every` is in beats: 1 is on each beat.
 - `size`, `turn`, `tilt`, `x`, `y`, `z`, and `at`, the beat it arrives.
 
-**Stopping time.** `freeze: 2` holds everything but the camera from beat 2, and `thaw: 4` lets it go on from there. What was planned after the pause comes that much later, so give the shot the beats back.
+**Stopping time.** `freeze: 2` holds the products from beat 2, and `thaw: 4` lets them go on from there. The camera, the light and the words go on meanwhile. What the products had planned after the pause comes that much later, so give the shot the beats back.
 
 **Shots that are directed already.** `set: { name }` beside `photo` plays one with its own camera, so leave out `camera`, `clone` and `move`. Take one at most in a film, where it is the great moment or the opening.
 
@@ -93,7 +93,7 @@ insert({
 
 `words: { text, place, size, ink }`. `place: "behind"` stands solid letters on the floor behind the product, `"floor"` lays them on it. `make: "painted"` puts them on the wall as paint. `size` is their share of the picture's width.
 
-- **`_` keeps a place for the product.** `"TWO_"` stands it after the word, `"GR_ND"` inside it, as tall as the letters. Leave out the product's `x`, `y` and `size`, and nothing can cover a letter. Use it for the name.
+- **`_` keeps a place for the product.** `"TWO_"` stands it after the word, `"GR_ND"` inside it, as tall as the letters. Leave out the product's `x`, `y` and `size`, and nothing can cover a letter. Use it for the name. It works once, for one product with `place: "behind"`: beside a crowd or on the floor it is written as a line.
 - **Without `_` a wide product hides the word behind it.** Move the letters up with `y`, or to the side with `x`, or give the word its own shot.
 - `text` takes up to three lines, split by `\n`. `line` is one small line under them, such as a date. `arrive: "whole"` brings the word in one piece instead of letter by letter.
 - One typeface for the whole film: `variables({ face })` with `anton` (tall, loud), `archivo` (wide, plain), `bodoni` (fine, for perfume and fashion), `newsreader` (a book) or `geist`. Choose it like the colours, from what the product is.

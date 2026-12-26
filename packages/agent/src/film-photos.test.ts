@@ -102,6 +102,10 @@ it("joins photos of one product from several sides, and lets the camera round it
   const join = (sides: string) => `update({ target: "${ids[0]!}", sides: ${sides} }); get()`
   const back = await landed(join(`[{ photo: "${ids[1]!}", turn: 40 }]`))
   expect(back.result.problems).toEqual([expect.objectContaining({ code: "shot-round" })])
+  const slow = await landed(join(`[{ photo: "${ids[1]!}", turn: 180 }]`))
+  expect(slow.result.problems).toEqual([expect.objectContaining({ code: "shot-round" })])
+  const fast = await landed("update({ target: get().shots[0].id, beats: 2 }); get()")
+  expect(fast.result.problems).toEqual([])
   const { result } = await landed(join(`[{ photo: "${ids[1]!}", turn: 90 }]`))
   expect(result.problems).toEqual([])
   const [{ sides }] = result.photos
@@ -115,6 +119,9 @@ it("joins photos of one product from several sides, and lets the camera round it
     [`[{ photo: "${ids[1]!}" }]`, "sides.0.turn"],
     ['[{ photo: "gone", turn: 90 }]', "sides.0"],
     ["[]", "sides"],
+    [`[{ photo: "${ids[0]!}", turn: 90 }]`, "sides.0"],
+    [`[{ photo: "${ids[1]!}", image: "brand:acme.example", turn: 90 }]`, "sides.0"],
+    [`[{ photo: "${ids[1]!}", turn: 90, cutOut: false }]`, "sides.0.cutOut"],
   ] as const)
     expect(await run(join(wrong))).toMatchObject({ ok: false, field })
   const bare = await landed(join("null"))
@@ -134,6 +141,10 @@ it("shows an agent a photo, what was lifted out of it and its sides", async () =
   expect(result).toContain("from 90 degrees")
   expect(asked).toEqual([[expect.any(String), expect.any(String), expect.any(String)]])
   expect(pictures).toEqual(["seen"])
+  const many = await landed(
+    "get().photos.flatMap(({ id }) => Array.from({ length: 5 }, () => screenshot({ target: id })))",
+  )
+  expect(many.result.map((said: string) => said.startsWith("Not shown"))).toEqual([false, false, false, false, true])
   const { run } = await openFilm({ look: async () => undefined })
   expect(await run(`${photo}; screenshot({ target: photo })`)).toMatchObject({ ok: false, verb: "screenshot" })
 })

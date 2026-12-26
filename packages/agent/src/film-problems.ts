@@ -13,6 +13,7 @@ const codes = [
   "shot-bare",
   "shot-whole",
   "shot-short",
+  "shot-place",
 ] as const
 export type FilmProblem = { readonly code: (typeof codes)[number]; readonly node: doom.NodeId; readonly note: Said }
 
@@ -43,26 +44,32 @@ const repeats = ({ set: was, actors: [one] }: Shot, { set, actors: [other] }: Sh
 const nearSide = 20
 const widestGap = 180
 
-function seenAround(sides: readonly { readonly turn: number }[] = []): boolean {
+const fastTurn = 45
+
+function seenAround(sides: readonly { readonly turn: number }[] = []): "slow" | "fast" | undefined {
   const turns = [0, ...sides.map(({ turn }) => (turn + 360) % 360)].sort((one, other) => one - other)
   const besides = turns.some((turn) => Math.abs((turn % 180) - 90) <= nearSide)
-  return besides || Math.max(...turns.map((turn, at) => (turns[at + 1] ?? 360) - turn)) <= widestGap
+  if (besides) return "slow"
+  return Math.max(...turns.map((turn, at) => (turns[at + 1] ?? 360) - turn)) <= widestGap ? "fast" : undefined
 }
 
 function wordsFor(
   shot: Shot,
   before: Shot | undefined,
-  { uncut, round }: { readonly uncut: ReadonlySet<string>; readonly round: ReadonlySet<string> },
+  { uncut, round }: { readonly uncut: ReadonlySet<string>; readonly round: ReadonlyMap<string, "slow" | "fast"> },
 ): readonly (readonly [FilmProblem["code"], Said])[] {
   const { camera, actors, beats } = shot
   const [lead] = actors
   const found: (readonly [FilmProblem["code"], Said])[] = []
+  const fast = swings.has(camera.ease) || Math.abs(camera.to.az - camera.from.az) >= fastTurn * beats
+  const around = lead === undefined ? undefined : round.get(lead.cast)
   if (
     lead !== undefined &&
     actors.length === 1 &&
     lead.clone.how === "one" &&
     lead.form === "solid" &&
-    !round.has(lead.cast)
+    around !== "slow" &&
+    !(around === "fast" && fast)
   ) {
     const seen = (swings.has(camera.ease) ? [camera.to] : [camera.from, camera.to]).map(({ az }) =>
       Math.round(Math.abs(((((az - lead.turn + 180) % 360) + 360) % 360) - 180)),
@@ -92,6 +99,13 @@ function wordsFor(
   const worded = shot.word.place !== "none" && shot.word.text.trim() !== ""
   if (bare > (before === undefined ? 0.5 : 1) && bare < beats && !worded && shot.set === undefined)
     found.push(["shot-bare", say`The picture is empty until beat ${Math.round(bare * 10) / 10}.`])
+  const places = shot.word.text.split("_").length - 1
+  const kept = shot.word.place === "behind" && lead?.clone.how === "one" && shot.set === undefined
+  if (worded && places > (kept ? 1 : 0))
+    found.push([
+      "shot-place",
+      say`_ is written as a line here. It keeps one place, for one product with its words behind it.`,
+    ])
   if (shot.set?.name === "leap" && beats <= leapLands)
     found.push([
       "shot-short",
@@ -121,7 +135,12 @@ export function filmProblems(view: doom.Doom, slides: readonly doom.NodeId[]): r
   const wanted = new Set(slides)
   const photos = doom.materialsOf(doom.propOf(doom.deckNode(view), "film"))
   const uncut = new Set(photos.flatMap(([id, { made }]) => (made?.cut === undefined ? [id] : [])))
-  const round = new Set(photos.flatMap(([id, { sides }]) => (seenAround(sides) ? [id] : [])))
+  const round = new Map(
+    photos.flatMap(([id, { sides }]) => {
+      const around = seenAround(sides)
+      return around === undefined ? [] : [[id, around] as const]
+    }),
+  )
   let before: Shot | undefined
   return doom.slidesOf(view).flatMap(({ id }) => {
     const shot = shotIn(view, id)
