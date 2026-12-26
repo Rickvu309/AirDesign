@@ -1,4 +1,4 @@
-import type { Hex } from "@airdesign/doom"
+import { applyMatrix, type Hex, invertMatrix, type Point } from "@airdesign/doom"
 import type { Library } from "./library.js"
 import { type PdfObjects, type Ref, refText } from "./objects.js"
 
@@ -8,11 +8,15 @@ export type Area = { readonly x: number; readonly y: number; readonly w: number;
 
 const edgeRoom = 8
 const pixelGrid = 12
+const farthest = 1e9
+
+const gridBelow = (at: number) => Math.floor(at / pixelGrid) * pixelGrid
+const gridAbove = (at: number) => Math.ceil(at / pixelGrid) * pixelGrid
 
 export function strokedArea({ x, y, w, h }: Area, weight: number, [, , , , dx, dy]: Matrix): Area {
   const room = 2 * weight + edgeRoom
-  const low = (edge: number, shift: number) => Math.floor((edge - room + shift) / pixelGrid) * pixelGrid - shift
-  const high = (edge: number, shift: number) => Math.ceil((edge + room + shift) / pixelGrid) * pixelGrid - shift
+  const low = (edge: number, shift: number) => gridBelow(edge - room + shift) - shift
+  const high = (edge: number, shift: number) => gridAbove(edge + room + shift) - shift
   const left = low(x, dx)
   const top = low(y, dy)
   return { x: left, y: top, w: high(x + w, dx) - left, h: high(y + h, dy) - top }
@@ -21,6 +25,36 @@ export function strokedArea({ x, y, w, h }: Area, weight: number, [, , , , dx, d
 export const num = (value: number): string => {
   const rounded = Math.round(value * 1000) / 1000
   return rounded === 0 ? "0" : String(rounded)
+}
+
+export const cornersOf = ({ x, y, w, h }: Area): Point[] => [
+  { x, y },
+  { x: x + w, y },
+  { x: x + w, y: y + h },
+  { x, y: y + h },
+]
+
+export function around(points: readonly Point[]): Area {
+  const xs = points.map((point) => point.x)
+  const ys = points.map((point) => point.y)
+  const x = Math.min(...xs)
+  const y = Math.min(...ys)
+  return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y }
+}
+
+export function areaInside(area: Area, matrix: Matrix): Area | undefined {
+  const [a = 0, b = 0, c = 0, d = 0, e = 0, f = 0] = matrix.map((value) => Number(num(value)))
+  const back = invertMatrix([a, b, c, d, e, f])
+  const inside = around(cornersOf(area).map((corner) => applyMatrix(back, corner)))
+  return Object.values(inside).every((side) => Math.abs(side) < farthest) ? inside : undefined
+}
+
+export function boxArea(w: number, h: number, matrix: Matrix): Area | undefined {
+  const box = around(cornersOf({ x: 0, y: 0, w, h }).map((corner) => applyMatrix(matrix, corner)))
+  const x = gridBelow(box.x - edgeRoom)
+  const y = gridBelow(box.y - edgeRoom)
+  const onGrid = { x, y, w: gridAbove(box.x + box.w + edgeRoom) - x, h: gridAbove(box.y + box.h + edgeRoom) - y }
+  return areaInside(onGrid, matrix)
 }
 
 const channel = (hex: Hex, at: number) => num(Number.parseInt(hex.slice(at, at + 2), 16) / 255)

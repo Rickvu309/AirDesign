@@ -1,5 +1,5 @@
 import type * as doom from "@airdesign/doom"
-import { Content, type Matrix, num } from "./content.js"
+import { type Area, areaInside, Content, type Matrix, num } from "./content.js"
 import { opsBounds, stitched } from "./gradients.js"
 import { pathOps } from "./svg-path.js"
 
@@ -47,7 +47,13 @@ const containers = new Set(["g", "svg", "a", "switch"])
 type Scene = {
   readonly ids: ReadonlyMap<string, SvgNode>
   readonly area: { readonly w: number; readonly h: number }
+  readonly shown: Area | undefined
 }
+
+const placedIn = (scene: Scene, matrix: Matrix): Scene => ({
+  ...scene,
+  shown: scene.shown && areaInside(scene.shown, matrix),
+})
 
 const kappa = 0.5522847498
 const identity: Matrix = [1, 0, 0, 1, 0, 0]
@@ -353,10 +359,10 @@ function paintGradient(
     stitched(stops, (stop) => channels(stop.hex)),
   )
   const fades = stops.some((stop) => stop.alpha < 1)
+  const box: Matrix = user ? identity : [bounds.w, 0, 0, bounds.h, bounds.x, bounds.y]
+  const turn = parseTransform(attributes["gradientTransform"])
   content.saved(() => {
-    content.op(`${ops} W${rule} n`)
-    if (!user) content.transform([bounds.w, 0, 0, bounds.h, bounds.x, bounds.y])
-    content.transform(parseTransform(attributes["gradientTransform"]))
+    content.op(`${ops} W${rule} n`).transform(box).transform(turn)
     if (fades) {
       const mask = new Content(content.resources).op(
         `${shading(
@@ -364,7 +370,7 @@ function paintGradient(
           stitched(stops, (stop) => num(stop.alpha)),
         )} sh`,
       )
-      content.op(`${content.resources.softMask("Luminosity", mask)} gs`)
+      content.op(`${content.resources.softMask("Luminosity", mask, placedIn(placedIn(scene, box), turn).shown)} gs`)
     }
     content.alpha(alpha).op(`${colors} sh`)
   })
@@ -470,7 +476,7 @@ function maskOf(content: Content, scene: Scene, id: string, root: Style): string
   }
   const style = styleOf(root, attributes)
   for (const child of children ?? []) paintNode(inner, scene, child, style, root)
-  return content.resources.softMask("Luminosity", inner)
+  return content.resources.softMask("Luminosity", inner, scene.shown)
 }
 
 function paintNode(content: Content, scene: Scene, node: SvgNode, parent: Style, root: Style): void {
@@ -481,19 +487,20 @@ function paintNode(content: Content, scene: Scene, node: SvgNode, parent: Style,
   if (opacity === 0) return
   const clipId = urlOf(attributes["clipPath"])
   const maskId = urlOf(attributes["mask"])
-  let matrix = parseTransform(attributes["transform"])
+  const own = parseTransform(attributes["transform"])
+  const matrix = tag === "use" ? multiply(own, [1, 0, 0, 1, number(attributes["x"]), number(attributes["y"])]) : own
+  const inside = placedIn(scene, matrix)
   let draw: (into: Content, fold: number) => void
   let both = false
   if (containers.has(tag)) {
     draw = (into) => {
-      for (const child of children ?? []) paintNode(into, scene, child, style, root)
+      for (const child of children ?? []) paintNode(into, inside, child, style, root)
     }
     both = true
   } else if (tag === "use") {
     const target = scene.ids.get(text(attributes["href"])?.slice(1) ?? "")
     if (target === undefined || target === node) return
-    matrix = multiply(matrix, [1, 0, 0, 1, number(attributes["x"]), number(attributes["y"])])
-    draw = (into) => paintNode(into, scene, target, style, root)
+    draw = (into) => paintNode(into, inside, target, style, root)
     both = true
   } else {
     const ops = shapeOps(node)
@@ -501,13 +508,13 @@ function paintNode(content: Content, scene: Scene, node: SvgNode, parent: Style,
     both =
       parseColor(style["fill"] ?? "black", style["color"]).kind !== "none" &&
       parseColor(style["stroke"], style["color"]).kind !== "none"
-    draw = (into, fold) => paintShape(into, scene, ops, style, fold)
+    draw = (into, fold) => paintShape(into, inside, ops, style, fold)
   }
   content.saved(() => {
     content.transform(matrix)
     const clip = clipId === undefined ? undefined : clipOf(scene, clipId)
     if (clip !== undefined) content.op(clip)
-    const mask = maskId === undefined ? undefined : maskOf(content, scene, maskId, root)
+    const mask = maskId === undefined ? undefined : maskOf(content, inside, maskId, root)
     if (mask === undefined && (opacity === 1 || !both)) {
       draw(content, opacity)
       return
@@ -515,7 +522,7 @@ function paintNode(content: Content, scene: Scene, node: SvgNode, parent: Style,
     const inner = new Content(content.resources)
     draw(inner, 1)
     if (mask !== undefined) content.op(`${mask} gs`)
-    content.alpha(opacity).op(`${content.resources.group(inner)} Do`)
+    content.alpha(opacity).op(`${content.resources.group(inner, inside.shown)} Do`)
   })
 }
 
@@ -528,13 +535,21 @@ function idsOf(nodes: readonly SvgNode[], into = new Map<string, SvgNode>()): Ma
   return into
 }
 
-export function paintSvg(content: Content, art: SvgArt, w: number, h: number, base: Style, opacity = 1): void {
+export function paintSvg(
+  content: Content,
+  art: SvgArt,
+  w: number,
+  h: number,
+  base: Style,
+  opacity = 1,
+  shown?: Area,
+): void {
   const [vx = 0, vy = 0, vw = 0, vh = 0] = art.viewBox.split(/[\s,]+/).map(Number)
   if (!(vw > 0 && vh > 0 && w > 0 && h > 0)) return
   const sx = art.stretch === true ? w / vw : Math.min(w / vw, h / vh)
   const sy = art.stretch === true ? h / vh : sx
   const view: Matrix = [sx, 0, 0, sy, (w - vw * sx) / 2 - vx * sx, (h - vh * sy) / 2 - vy * sy]
-  const scene: Scene = { ids: idsOf(art.nodes), area: { w: vw, h: vh } }
+  const scene = placedIn({ ids: idsOf(art.nodes), area: { w: vw, h: vh }, shown }, view)
   const root = styleOf(base, art.root ?? {})
   const paint = (into: Content) =>
     into.saved(() => {
@@ -542,5 +557,5 @@ export function paintSvg(content: Content, art: SvgArt, w: number, h: number, ba
       for (const node of art.nodes) paintNode(into, scene, node, root, root)
     })
   if (opacity >= 1) paint(content)
-  else content.group(opacity, paint)
+  else content.group(opacity, paint, shown)
 }

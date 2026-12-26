@@ -53,12 +53,13 @@ function paintNode(walk: Walk, node: Resolved): void {
   const turned = multiply(matrix, turn)
   walk.placed.push({ node, matrix: turned })
   const outline = doom.outlineOf(node)
+  const art = multiply(turned, flip)
   const paint = (into: Content) => {
     into.saved(() => {
       into.transform(flip)
       paintBodyWithShadows(into, node, () => paintBody(into, node, outline))
-      paintStrokes(into, node, outline, multiply(turned, flip))
-      paintKind(into, node)
+      paintStrokes(into, node, outline, art)
+      paintKind(into, node, art)
     })
     paintText(into, node, walk.fonts)
     if (node.children.length === 0) return
