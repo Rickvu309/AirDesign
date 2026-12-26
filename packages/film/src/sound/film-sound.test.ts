@@ -1,0 +1,126 @@
+import { expect, test } from "vitest"
+import type { Film, Shot } from "../film.js"
+import { lengthOf } from "../film.js"
+import { sampleActor, sampleFilm, sampleShot } from "../testing/sample-film.js"
+import { heardOf } from "./heard.js"
+import { type Kit, kitFrom } from "./kit.js"
+import { loudness, rate } from "./level.js"
+import { mixOf, performed } from "./mix.js"
+import { planOf } from "./plan.js"
+import { restOf } from "./rest.js"
+
+const names =
+  "marimba bass pizz vibes piano kalimba bow trumpet trombone horn tuba low high cello violin clap solo snap shakeD shakeU wood cajon slap hat open conga quinto tamb tri snare march big boom tom frame crash swell timp cut wet nick glass flap card pop drip swish".split(
+    " ",
+  )
+const click = Math.round(0.03 * rate)
+
+function clickKit(): Kit {
+  const sheet = Float32Array.from({ length: rate }, (_, index) => (index === click ? 1 : 0))
+  for (let index = 0; index < 4800; index++)
+    sheet[rate / 2 + index] = 0.5 * Math.sin(index / 9) * Math.exp(-index / 900)
+  const takes = Object.fromEntries(names.map((name) => [name, [[0, 0.5, 0.1, 0, 1, 60]]]))
+  return kitFrom({ files: ["one"], takes }, [sheet])
+}
+
+const rest = async () => undefined
+const move = (how: Shot["actors"][0]["move"]["how"], every: number) => ({ how, every, amount: 1 })
+const shots = [
+  sampleShot({ id: "one", beats: 4, actors: [sampleActor({ move: move("float", 4) })] }),
+  sampleShot({ id: "two", beats: 6, actors: [sampleActor({ move: move("gather", 4) })] }),
+  sampleShot({ id: "three", beats: 6, actors: [sampleActor({ move: move("still", 4) })] }),
+] as const
+const filmFor = (music: string, more: Partial<Film> = {}): Film => ({
+  ...sampleFilm({ shots: [...shots] }),
+  bpm: 127,
+  fps: 30,
+  score: { key: 2, music, sounds: { one: "breath", two: "hit", three: "hit" } },
+  ...more,
+})
+
+async function heard(film: Film) {
+  return mixOf(await performed(clickKit(), film, rest), film, rest)
+}
+const loudest = (samples: Float32Array, from: number, to: number) =>
+  samples
+    .subarray(Math.round(from * rate), Math.round(to * rate))
+    .reduce((most, value) => Math.max(most, Math.abs(value)), 0)
+
+test.each(["juice", "midnight", "parade"])(
+  "%s is exactly as long as the film, level, unclipped and repeatable",
+  async (music) => {
+    const film = filmFor(music)
+    const [left, right] = await heard(film)
+    expect(left).toHaveLength(Math.round((lengthOf(film) / film.fps) * rate))
+    expect(Math.abs(loudness(left, right).all + 15)).toBeLessThan(1)
+    expect(loudest(left, 0, 60)).toBeLessThan(0.9)
+    expect((await heard(film))[0]).toEqual(left)
+  },
+)
+
+test("a film of a sixth of a second is level too, not crushed", async () => {
+  const [left, right] = await heard(filmFor("juice", { bpm: 190, shots: [sampleShot({ id: "one", beats: 0.5 })] }))
+  expect(loudness(left, right).all).toBeLessThan(-14)
+  expect(loudest(left, 0, 1)).toBeLessThan(0.86)
+})
+
+test("a film with no music it knows and little moving stays quiet", async () => {
+  const still = [sampleShot({ id: "one", beats: 8, actors: [sampleActor({ move: move("still", 4) })] })] as const
+  const [left, right] = await heard(filmFor("none", { shots: still }))
+  expect(loudness(left, right).all).toBeLessThan(-17)
+})
+
+test("work on a sound stops as soon as a newer one is wanted", async () => {
+  const stop = new AbortController()
+  let now = 0
+  const rest = restOf(stop.signal, { now: () => (now += 5) })
+  await rest()
+  const waiting = rest()
+  stop.abort()
+  await expect(waiting).rejects.toThrow("aborted")
+  await expect(rest()).rejects.toThrow("aborted")
+})
+
+test("the music stops just before a landing, and the landing sounds with its picture or a moment after", async () => {
+  const film = filmFor("juice")
+  const [left] = await heard(film)
+  const beat = 60 / film.bpm
+  const land = 8 * beat
+  expect(loudest(left, land - 0.12, land)).toBeLessThan(0.01)
+  expect(loudest(left, land, land + 3 / film.fps)).toBeGreaterThan(0.2)
+})
+
+test("bars start where shots cut and things land, and the last chord has time to ring", () => {
+  const film = heardOf(filmFor("juice"))
+  const { bars, final, lands } = planOf(film)
+  expect(bars.map(({ at }) => at)).toEqual(expect.arrayContaining([0, 4, 8, 10]))
+  expect(lands).toEqual([8])
+  expect(bars.at(-1)).toMatchObject({ at: final, kind: "final" })
+  expect(film.end - final).toBeGreaterThan(3)
+  expect(bars.reduce((sum, { beats }) => sum + beats, 0)).toBe(film.end)
+})
+
+test("only the strongest cuts are struck: a new crowd and the name, never two in a row", () => {
+  const crowd = sampleActor({ clone: { n: 200, how: "wall", gap: 1, word: "", dress: 0 } })
+  const word = { text: "HALO", place: "behind", size: 1, ink: "white" } as const
+  const plain = { text: "", place: "none", size: 1, ink: "white" } as const
+  const film = sampleFilm({
+    shots: [
+      sampleShot({ id: "a", word: plain }),
+      sampleShot({ id: "b", word: plain }),
+      sampleShot({ id: "c", word }),
+      sampleShot({ id: "d", word: plain }),
+      sampleShot({ id: "e", word: plain, actors: [crowd] }),
+      sampleShot({ id: "f", word: plain, actors: [crowd] }),
+      sampleShot({ id: "g", word: plain, actors: [crowd] }),
+    ],
+  })
+  expect(heardOf(film).shots.flatMap(({ id, strong }) => (strong ? [id] : []))).toEqual(["c", "e"])
+})
+
+test("each fader turns down its own part, and a film without a score still has its moves", async () => {
+  const quiet = await heard(filmFor("juice", { score: { ...filmFor("juice").score!, level: { music: 0, moves: 0 } } }))
+  expect(loudest(quiet[0], 0, 60)).toBe(0)
+  const { score: _, ...bare } = filmFor("juice")
+  expect(loudest((await heard(bare))[0], 0, 60)).toBeGreaterThan(0.05)
+})

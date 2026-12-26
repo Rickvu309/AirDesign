@@ -96,12 +96,20 @@ export type Material = {
   readonly colors: readonly string[]
 }
 
+export type Score = {
+  readonly key: number
+  readonly music: string
+  readonly level?: { readonly music: number; readonly moves: number }
+  readonly sounds: Readonly<Record<string, string>>
+}
+
 export type Film = {
   readonly shape: "16:9" | "1:1" | "9:16"
   readonly bpm: number
   readonly fps: number
   readonly shots: readonly [Shot, ...Shot[]]
   readonly material: readonly Material[]
+  readonly score?: Score
 }
 
 export type Scene = Pick<Film, "bpm" | "fps" | "shape" | "material"> & { readonly shown: readonly Shot[] }

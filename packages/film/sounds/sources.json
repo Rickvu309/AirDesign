@@ -1,0 +1,289 @@
+{
+  "licence": "CC0-1.0, read on each source's own page on 2026-12-25",
+  "licences": {
+    "VCSL": "https://raw.githubusercontent.com/sgossner/VCSL/master/LICENSE",
+    "VSCO 2 CE": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/LICENSE",
+    "Freesound": "Each sound page linked below names http://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "changes": "Each take was trimmed, high-passed, levelled and joined into four mono MP3 sheets. kit.json says where each take starts. Several takes can come from one recording.",
+  "takes": {
+    "marimba": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_F1_loud_01.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C2_loud_01.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_G2_loud_01.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_B2_loud_01.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_F3_loud_01.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C4_loud_01.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_G4_loud_01.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_B4_loud_01.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_F5_loud_01.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_C6_loud_01.wav"
+    ],
+    "bass": [
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_E0_v3_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_E0_v3_rr2.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_F%230_v3_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_A%230_v3_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_A%230_v3_rr2.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_C1_v3_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_C1_v3_rr2.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_E1_v3_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_G%231_v1_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr2.wav"
+    ],
+    "pizz": [
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/pizzT/pizzT_G1_v2_RR1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/pizzT/pizzT_D2_v2_RR1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/pizzT/pizzT_A2_v2_RR1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Pizz/VlnEns_Pizz_D3_v2_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Pizz/VlnEns_Pizz_A3_v2_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Pizz/VlnEns_Pizz_E4_v2_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Pizz/VlnEns_Pizz_B4_v2_rr1.wav"
+    ],
+    "vibes": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Soft%20Mallets/Vibes_soft_A2_v2_rr1_Main.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Soft%20Mallets/Vibes_soft_E3_v2_rr1_Main.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Soft%20Mallets/Vibes_soft_B3_v2_rr1_Main.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Soft%20Mallets/Vibes_soft_F4_v2_rr1_Main.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Soft%20Mallets/Vibes_soft_C5_v2_rr1_Main.wav"
+    ],
+    "piano": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_F1.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_C%232.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_A2.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_F3.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_C%234.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Sustains/Player_vl1_rr1_A4.wav"
+    ],
+    "kalimba": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Tanzania/MBira3_pluck_Main_C%233_k16_50_100_rr2.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Tanzania/MBira3_pluck_Main_G3_k6_50_100_rr2.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Kalimba%2C%20Tanzania/MBira3_pluck_Main_D%234_k4_50_100_rr2.wav"
+    ],
+    "bow": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Bowed/Vibes_bowed_E3_rr1_Main.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Bowed/Vibes_bowed_D4_rr1_Main.wav"
+    ],
+    "trumpet": [
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v3_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/stac/Sum_SHTrumpet_stac_D%233_v3_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/stac/Sum_SHTrumpet_stac_D%233_v3_rr2.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v3_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v3_rr2.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/stac/Sum_SHTrumpet_stac_A%233_v3_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v3_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v3_rr2.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v3_rr1.wav"
+    ],
+    "trombone": [
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Tenor%20Trombone/stac/tenortbn_stac_F1_v4_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Tenor%20Trombone/stac/tenortbn_stac_A%231_v4_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Tenor%20Trombone/stac/tenortbn_stac_F2_v4_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Tenor%20Trombone/stac/tenortbn_stac_F2_v4_rr2.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Tenor%20Trombone/stac/tenortbn_stac_A%232_v4_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Tenor%20Trombone/stac/tenortbn_stac_D3_v4_rr1.wav"
+    ],
+    "horn": [
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/F%20Horn/stac/MOHorn_stac_A%231_v3_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/F%20Horn/stac/MOHorn_stac_F2_v3_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/F%20Horn/stac/MOHorn_stac_A2_v3_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/F%20Horn/stac/MOHorn_stac_C3_v3_rr1.wav"
+    ],
+    "tuba": [
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Tuba/stac/Tuba3_stac_A%230_v2_rr2_Sum.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Tuba/stac/Tuba3_stac_D%231_v2_rr1_Sum.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Tuba/stac/Tuba3_stac_F1_v2_rr1_Sum.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Tuba/stac/Tuba3_stac_F1_v2_rr2_Sum.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Tuba/stac/Tuba3_stac_A%231_v2_rr1_Sum.wav"
+    ],
+    "low": [
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Tenor%20Trombone/sus/tenortbn_sus_A%231_v3_1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Tenor%20Trombone/sus/tenortbn_sus_F2_v3_1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/F%20Horn/sus/MOHorn_sus_C3_v3_1.wav"
+    ],
+    "high": [
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/sus/Sum_SHTrumpet_sus_D%233_v3_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v3_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v3_rr1.wav"
+    ],
+    "cello": [
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/spic/spic_C1_v2_RR1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/spic/spic_C1_v2_RR2.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/spic/spic_G1_v2_RR1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/spic/spic_G1_v2_RR2.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/spic/spic_D2_v2_RR1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/spic/spic_D2_v2_RR2.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/spic/spic_A2_v2_RR1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/spic/spic_A2_v2_RR2.wav"
+    ],
+    "violin": [
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Spic/VlnEns_Spic_D3_v2_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Spic/VlnEns_Spic_D3_v2_rr2.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Spic/VlnEns_Spic_A3_v2_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Spic/VlnEns_Spic_A3_v2_rr2.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Spic/VlnEns_Spic_E4_v2_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Violin%20Section/Spic/VlnEns_Spic_E4_v2_rr2.wav"
+    ],
+    "clap": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Claps/Clap_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Claps/Clap_rr2.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Claps/Clap_rr3.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Claps/Clap_rr4.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Claps/Clap_rr5.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Claps/Clap_rr6.wav"
+    ],
+    "solo": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Claps/SoloClap_vl3.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Claps/SoloClap_vl4.wav"
+    ],
+    "snap": [
+      "https://freesound.org/people/qubodup/sounds/743671/",
+      "https://freesound.org/people/TheEndOfACycle/sounds/674299/",
+      "https://freesound.org/people/randbsoundbites/sounds/796088/",
+      "https://freesound.org/people/BeaconStudio/sounds/856645/"
+    ],
+    "shakeD": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Shaker%2C%20Small/Mid_ShakerHighFaster_Down_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Shaker%2C%20Small/Mid_ShakerLowFaster_Down_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Shaker%2C%20Small/Mid_ShakerLowFaster_Down_rr2.wav"
+    ],
+    "shakeU": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Shaker%2C%20Small/Mid_ShakerHighFaster_Up_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Shaker%2C%20Small/Mid_ShakerHighFaster_Up_rr2.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Shaker%2C%20Small/Mid_ShakerLowFaster_Up_rr1.wav"
+    ],
+    "wood": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Woodblock/wood_click_f_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Woodblock/wood_click_f_rr2.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Woodblock/wood_click_ff.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Woodblock/wood_click3_vl2.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Woodblock/wood_click2_mp.wav"
+    ],
+    "cajon": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Cajon/Cajon_hit1_fff_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Cajon/Cajon_hit1_fff_rr2.wav"
+    ],
+    "slap": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Cajon/Cajon_hit3_f_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Cajon/Cajon_hit3_f_rr2.wav"
+    ],
+    "hat": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hi-Hat%20Cymbal/HiHat_HitC_v3_rr1_Mid.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hi-Hat%20Cymbal/HiHat_HitC_v3_rr2_Mid.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hi-Hat%20Cymbal/HiHat_HitC_v4_rr2_Mid.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hi-Hat%20Cymbal/HiHat_Close_rr1_Mid.wav"
+    ],
+    "open": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Hi-Hat%20Cymbal/HiHat_HitLoose_rr1_Mid.wav"
+    ],
+    "conga": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Conga/Conga_HitN_v3_rr1_Sum.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Conga/Conga_HitN_v3_rr2_Sum.wav"
+    ],
+    "quinto": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Conga/Quinto_HitN_v3_rr1_Sum.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Conga/Quinto_HitN_v3_rr2_Sum.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Conga/Quinto_HitFM1_v2_rr2_Sum.wav"
+    ],
+    "tamb": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Tambourine%201/Tamb1_Hit_v2_rr1_Mid.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Tambourine%201/Tamb1_Shake_rr2_Mid.wav"
+    ],
+    "tri": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Triangles/Triangle3_HitM_v1_rr1_Mid.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Triangles/Triangle3_HitM_v1_rr2_Mid.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Triangles/Triangle3_Hit_v1_rr1_Mid.wav"
+    ],
+    "snare": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Snare%20Drum%2C%20Modern%201/Snare2_HitSN_v9_rr1_Mid.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Snare%20Drum%2C%20Modern%201/Snare2_HitSN_v9_rr2_Mid.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Snare%20Drum%2C%20Modern%201/Snare2_HitSN_v7_rr1_Mid.wav"
+    ],
+    "march": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Legacy%20Snares/drum3_marching/snare3_f_rr1.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Legacy%20Snares/drum3_marching/snare3_f_rr2.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Legacy%20Snares/drum3_marching/snare3_rimshot_ff_rr1.wav"
+    ],
+    "big": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Bass%20Drum%201/BDrumNew_hit_v7_rr1_Sum.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Bass%20Drum%201/BDrumNew_hit_v7_rr2_Sum.wav"
+    ],
+    "boom": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Bass%20Drum%202/bassdrum_hit_ff.wav"
+    ],
+    "tom": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Tom%201/Mallet/TomH_HitM_v4_rr1_Mid.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Tom%201/Mallet/TomH_HitM_v4_rr2_Mid.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Tom%202/Mallet/TomL_HitM_v4_rr1_Mid.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Tom%202/Mallet/TomL_HitM_v4_rr2_Mid.wav"
+    ],
+    "frame": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Frame%20Drum/HDrumL_Hit_v3_rr2_Sum.wav"
+    ],
+    "crash": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Clash%20Cymbals%201/cymbal_crash1_ff2.wav",
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Clash%20Cymbals%201/cymbal_crash1_short1.wav"
+    ],
+    "swell": [
+      "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Suspended%20Cymbal%201/susCymb1_cresc_1.5s.wav"
+    ],
+    "timp": [
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Percussion/Timpani/Timpani2_Hit_v4_rr1_Sum.wav",
+      "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Percussion/Timpani/Timpani4_Hit_v4_rr1_Sum.wav"
+    ],
+    "cut": [
+      "https://freesound.org/people/daymonjlong/sounds/344659/",
+      "https://freesound.org/people/Yin_Yang_Jake007/sounds/443468/",
+      "https://freesound.org/people/Yin_Yang_Jake007/sounds/443467/",
+      "https://freesound.org/people/IENBA/sounds/703058/"
+    ],
+    "wet": [
+      "https://freesound.org/people/lolamadeus/sounds/159668/",
+      "https://freesound.org/people/lolamadeus/sounds/159669/",
+      "https://freesound.org/people/lolamadeus/sounds/159655/"
+    ],
+    "nick": [
+      "https://freesound.org/people/lolamadeus/sounds/159662/",
+      "https://freesound.org/people/lolamadeus/sounds/159669/",
+      "https://freesound.org/people/lolamadeus/sounds/159652/",
+      "https://freesound.org/people/OutbreakProtocol/sounds/755233/"
+    ],
+    "glass": [
+      "https://freesound.org/people/somatik7/sounds/608711/",
+      "https://freesound.org/people/skylarjulian/sounds/521332/",
+      "https://freesound.org/people/deleted_user_2104797/sounds/346697/",
+      "https://freesound.org/people/viwright2112/sounds/630377/",
+      "https://freesound.org/people/tix99/sounds/745014/"
+    ],
+    "flap": [
+      "https://freesound.org/people/NearTheAtmoshphere/sounds/676454/",
+      "https://freesound.org/people/NearTheAtmoshphere/sounds/676453/",
+      "https://freesound.org/people/NearTheAtmoshphere/sounds/676456/",
+      "https://freesound.org/people/NearTheAtmoshphere/sounds/676455/",
+      "https://freesound.org/people/Clusman/sounds/543117/"
+    ],
+    "card": [
+      "https://freesound.org/people/el_boss/sounds/571576/",
+      "https://freesound.org/people/el_boss/sounds/571577/",
+      "https://freesound.org/people/el_boss/sounds/571575/"
+    ],
+    "pop": [
+      "https://freesound.org/people/Narjara/sounds/527522/",
+      "https://freesound.org/people/HenKonen/sounds/757257/",
+      "https://freesound.org/people/ahill86/sounds/206152/"
+    ],
+    "drip": [
+      "https://freesound.org/people/qubodup/sounds/737233/",
+      "https://freesound.org/people/Robo9418/sounds/841834/",
+      "https://freesound.org/people/asherkaye2/sounds/538143/"
+    ],
+    "swish": [
+      "https://freesound.org/people/Nightflame/sounds/422495/",
+      "https://freesound.org/people/Nightflame/sounds/422504/",
+      "https://freesound.org/people/Nightflame/sounds/422509/",
+      "https://freesound.org/people/Nightflame/sounds/422511/",
+      "https://freesound.org/people/Nox_Sound/sounds/473583/",
+      "https://freesound.org/people/Nightflame/sounds/422499/"
+    ]
+  }
+}

@@ -19,6 +19,8 @@ export type FilmRead = {
 
 const firstTempo = 120
 const firstRate = 30
+const firstMusic = "juice"
+const firstLevel = 0.8
 
 type Kept = doom.FilmShot["actors"][number]
 
@@ -116,5 +118,11 @@ export function filmOf({ wide, shape, cuts, inner }: FilmRead): Film | null {
     fps: wide?.fps ?? firstRate,
     shots: [first, ...rest, ...inner.map(({ shot }) => ({ ...shot, skipped: true }))],
     material: materialsIn(wide),
+    score: {
+      key: wide?.key ?? 0,
+      music: wide?.music ?? firstMusic,
+      level: { music: wide?.["level.music"] ?? firstLevel, moves: wide?.["level.moves"] ?? firstLevel },
+      sounds: Object.fromEntries(cuts.map(({ slide, kept }) => [slide, kept.sound])),
+    },
   }
 }
