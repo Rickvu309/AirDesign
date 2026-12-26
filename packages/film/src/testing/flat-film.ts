@@ -216,3 +216,44 @@ export const halfSeen = (): Film<FilmShot> => ({
   ],
   material: [],
 })
+
+export const takenOut = (): Film<FilmShot> => ({
+  ...sampleFilm({ bpm: 120 }),
+  shots: [
+    {
+      id: "taken",
+      beats: 3,
+      size,
+      ground: solid(hexOf([220, 210, 190])),
+      layers: [
+        layer("list", [150, 150, 450, 600], {
+          clip: true,
+          fills: [solid(hexOf([255, 255, 255]))],
+          children: [layer("row", [30, 30, 390, 240], { fills: [solid(hexOf([40, 90, 200]))] })],
+        }),
+        layer("tip", [1500, 900, 60, 60], { fills: [solid(hexOf([28, 27, 25]))] }),
+      ],
+      camera: [{ at: 0, ...whole }],
+      motion: {
+        row: [
+          {
+            keys: [
+              { at: 1, x: 0 },
+              { at: 2, x: 900 },
+            ],
+          },
+        ],
+        tip: [
+          {
+            keys: [
+              { at: 0, x: 0, y: 0 },
+              { at: 0.8, on: { layer: "row", x: 0.5, y: 0.5 } },
+            ],
+          },
+        ],
+      },
+      out: [{ layer: "row", from: 1 }],
+    },
+  ],
+  material: [],
+})

@@ -40,7 +40,7 @@ export const radiusOf = ({ effects }: Resolved, kind: "layerBlur" | "backgroundB
   effects.reduce((most, effect) => (effect.kind === kind ? Math.max(most, effect.radius) : most), 0)
 
 function lifted(height: number): Shadow[] {
-  if (height <= 0) return []
+  if (height < 0.1) return []
   const strength = 1 - Math.exp(-height / 14)
   const color: Hex = hexOf([0, 0, 0])
   const cast = (y: number, blur: number, opacity: number): Shadow => ({

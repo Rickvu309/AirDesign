@@ -4,16 +4,19 @@ import type { Carry, FlatShot, Track } from "./shot.js"
 const sound = (values: readonly unknown[]) =>
   values.every((value) => typeof value !== "number" || Number.isFinite(value))
 
-export function checkFlat({ id, beats, size, motion, camera, same, join }: FlatShot) {
+export function checkFlat({ id, beats, size, motion, camera, same, join, out = [] }: FlatShot) {
   const refuse = (reason: string): never => {
     throw new Error(`shot ${id} ${reason}`)
   }
   if (!Number.isFinite(beats)) refuse("has no length")
   if (!(size.w > 0 && size.h > 0 && sound([size.w, size.h]))) refuse("has no size")
   const checkTrack = (layer: string, { keys }: Track) => {
-    if (!keys.every((key) => sound(Object.values(key)))) refuse(`moves ${layer} by something that is no number`)
+    if (!keys.every(({ on, ...key }) => sound([...Object.values(key), on?.x, on?.y, ...(on?.own ?? [])])))
+      refuse(`moves ${layer} by something that is no number`)
     if (!keys.every(({ ease }) => ease === undefined || isFeel(ease))) refuse(`moves ${layer} with an unknown feel`)
   }
+  for (const { layer, from, to = from } of out)
+    if (!sound([from, to]) || to < from) refuse(`takes ${layer} out of its frame at no real time`)
   for (const [layer, tracks] of Object.entries(motion)) for (const track of tracks) checkTrack(layer, track)
   for (const key of camera) {
     const wide = "see" in key ? (key.fill ?? 1) : key.w

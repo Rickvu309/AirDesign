@@ -105,3 +105,14 @@ it("stays inside the layer it is told to stay within", () => {
   const { x, y, w } = sighterOf(own, moverOf(own))(null, 0)
   expect([x + w / 2, y + (w * 9) / 32]).toEqual([1700, 1000])
 })
+
+it("stays inside the whole design when it is told to stay within its own shot", () => {
+  const plain = { kind: "solid", color: hexOf([0, 0, 0]), opacity: 1 } as const
+  const own = shot({ ground: plain, camera: [{ at: 0, see: ["send"], fill: 0.12 }] })
+  const kept = { ...own, camera: [{ at: 0, see: ["send"], fill: 0.12, within: own.id }] }
+  const ends = [own, kept].map((each) => {
+    const { x, w } = sighterOf(each, moverOf(each))(null, 0)
+    return Math.round(x + w / 2)
+  })
+  expect([ends[0]! > 1920, ends[1]! <= 1920]).toEqual([true, true])
+})

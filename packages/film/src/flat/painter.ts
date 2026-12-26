@@ -8,7 +8,7 @@ import {
   roundedRectPath,
 } from "@airdesign/doom"
 import { type Brush, lay, type Layer, type Region, setMatrix, sheets, swap, type Tools } from "./brush.js"
-import { average, hasBody, radiusOf, shadower, shadowReach, shadowsIn } from "./effects.js"
+import { average, hasBody, radiusOf, shadower } from "./effects.js"
 import { filler, type Pictures } from "./fills.js"
 import {
   around,
@@ -17,37 +17,36 @@ import {
   grown,
   joined,
   type Matrix,
-  nowhere,
   shared,
   sightMatrix,
   turnOf,
   zoomOf,
 } from "./geometry.js"
+import { joiningFades } from "./fades.js"
+import { lettering, uncover, within } from "./lettering.js"
 import { grounder } from "./grounds.js"
-import { meaner, type Moment, stepsFor } from "./mean.js"
+import { type Moment, noticed } from "./mean.js"
 import { type Icons, paintIcon } from "./icons.js"
 import { isLeft, moverOf, type Now, sayingAt, type Steered } from "./motion.js"
 import { sighterOf } from "./sight.js"
+import { reacher, unseen } from "./reach.js"
+import { backdrops } from "./glass.js"
+import type { Way } from "./smear.js"
+import { type At, type Drawing, filmer, inGroup } from "./filmed.js"
+import { loosened } from "./riding.js"
 import type { FlatShot } from "./shot.js"
+import { pathTo } from "./stood.js"
 import { drawnPart, paintStrokes } from "./strokes.js"
 import type { TypePiece, Typeface } from "./type-pieces.js"
 import { type Posed, posed } from "./posed.js"
 import { typePieces } from "./type/pieces.js"
-import { pieceMatrix, writer } from "./writing.js"
+import { writer } from "./writing.js"
 
 type Assets = { readonly typeface: Typeface; readonly pictures: Pictures; readonly icons: Icons }
 
-type At = {
-  readonly layer: Layer
-  readonly under?: readonly Layer[]
-  readonly matrix: Matrix
-  readonly beat: number
-  readonly still: boolean
-}
+const glazed = (source: Resolved): boolean => radiusOf(source, "backgroundBlur") > 0 || source.children.some(glazed)
 
-const unseen = 0.002
-
-const within = (value: number) => Math.min(1, Math.max(0, value))
+const bare = (source: Resolved): Resolved => ({ ...source, children: [] })
 
 type Kept = {
   readonly steered?: Steered
@@ -56,16 +55,20 @@ type Kept = {
 }
 
 export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steered, bodies, sees = shot }: Kept = {}) {
-  const mover = moverOf(shot, steered)
+  const mover = moverOf(shot, steered, sees)
   const sightOf = sighterOf(sees, steered === undefined && sees === shot ? mover : moverOf(sees))
   let words = mover
   const { path } = tools
   const pool = sheets(tools)
-  const mean = meaner(pool)
   const fills = filler(tools, assets.pictures)
   const shades = shadower(tools, pool)
+  const paintBackdrop = backdrops(tools, pool, shades)
+  const paintJoined = joiningFades(tools, pool)
+  const piecesOf = (node: Resolved, beat: number): readonly TypePiece[] =>
+    node.text === null ? [] : typePieces(node, words, assets.typeface, beat)
+  const paintText = lettering({ tools, pool, shades, write: writer(tools, assets.typeface), piecesOf })
+  const loosenedAt = loosened(shot)
   const paintGround = grounder(shot, tools, pool, fills)
-  const write = writer(tools, assets.typeface)
   const living = new Set<string>()
   const enliven = ({ id, children }: Resolved): boolean => {
     const inner = children.map(enliven).includes(true)
@@ -74,86 +77,10 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
   }
   shot.layers.forEach(enliven)
 
-  const piecesOf = (node: Resolved, beat: number): readonly TypePiece[] =>
-    node.text === null ? [] : typePieces(node, words, assets.typeface, beat)
-
-  function reachOf(source: Resolved, parent: Matrix, beat: number): Region {
-    const now = mover.now(source.id, beat)
-    if (source.opacity * now.opacity <= unseen) return nowhere
-    const { node, matrix, inside, shadows } = posed(source, now, parent)
-    const { w, h } = node.box
-    const strokes =
-      node.strokes.length === 0 ? 0 : (node.stroke?.weight ?? 0) * (node.geometry?.kind === "line" ? 6 : 2)
-    let region = around(cornersIn(matrix, grown({ x: 0, y: 0, w, h }, strokes + 1)))
-    const paths = node.geometry?.kind === "preset" || node.geometry?.kind === "path" || node.geometry?.kind === "line"
-    if (paths) region = grown(region, Math.max(w, h) * 0.25 * zoomOf(matrix))
-    for (const piece of piecesOf(node, beat))
-      region = joined(region, around(cornersIn(pieceMatrix(piece, matrix), grown(piece.box, piece.size * 0.35))))
-    if (!node.clip) for (const child of node.children) region = joined(region, reachOf(child, inside, beat))
-    const soft = now.blur + radiusOf(node, "layerBlur") / 2
-    const old = now.body < 1 ? bodies?.get(source.id) : undefined
-    const oldReach = old === undefined ? 0 : shadowReach(shadowsIn(old, mover.now(old.id, beat).lift).under) * 2
-    return grown(
-      region,
-      (Math.max(shadowReach([...shadows.under, ...shadows.traced]), oldReach) + soft * 3) * zoomOf(matrix) + 2,
-    )
-  }
-
-  function spots(source: Resolved, parent: Matrix, beat: number, into: { x: number; y: number }[] = []) {
-    const { node, matrix, inside } = posed(source, mover.now(source.id, beat), parent)
-    into.push(...cornersIn(matrix, { x: 0, y: 0, w: node.box.w, h: node.box.h }))
-    if (mover.type(source.id).length > 0)
-      for (const piece of piecesOf(node, beat)) into.push(...cornersIn(pieceMatrix(piece, matrix), piece.box))
-    for (const child of node.children) spots(child, inside, beat, into)
-    return into
-  }
-
-  type Way = (beat: number) => Matrix
-  const furthest = (nodes: readonly Resolved[], way: Way, { open, close }: Moment) => {
-    const [from, to] = [open, close].map((beat) => nodes.flatMap((node) => spots(node, way(beat), beat)))
-    return from!.reduce((most, { x, y }, at) => {
-      const end = to![at]
-      return end === undefined ? most : Math.max(most, Math.hypot(end.x - x, end.y - y))
-    }, 0)
-  }
-
-  function paintBackdrop(at: At, node: Resolved, matrix: Matrix, shape: string) {
-    const radius = radiusOf(node, "backgroundBlur") / 2
-    if (radius <= 0) return
-    const spread = radius * zoomOf(matrix)
-    const { layer, under = [] } = at
-    const wide = shared(around(cornersIn(matrix, { x: 0, y: 0, w: node.box.w, h: node.box.h })), layer.region)
-    if (wide.w === 0) return
-    const beneath = [...under, layer]
-    const taken = pool.take(shared(grown(wide, spread * 3), beneath.map(({ region }) => region).reduce(joined)))
-    for (const each of beneath) lay(taken, each)
-    const soft = shades.soften(taken, spread)
-    const { brush, region } = layer
-    brush.save()
-    setMatrix(brush, matrix, region)
-    brush.clip(path(shape))
-    lay(layer, soft)
-    brush.restore()
-    pool.give(soft)
-  }
-
-  function uncover(
-    brush: Brush,
-    { reveal, side }: Now,
-    { w, h }: { readonly w: number; readonly h: number },
-    reach: number,
-  ) {
-    if (reveal >= 1) return
-    const kept = within(reveal)
-    const [left, top] = [side === "right" ? w * (1 - kept) : -reach, side === "bottom" ? h * (1 - kept) : -reach]
-    const right = side === "left" ? w * kept : w + reach
-    const bottom = side === "top" ? h * kept : h + reach
-    brush.beginPath()
-    brush.rect(left, top, right - left, bottom - top)
-    brush.clip()
-  }
-
-  const inGroup = (at: At, layer: Layer): At => ({ ...at, layer, under: [...(at.under ?? []), at.layer] })
+  const reaches = reacher({ mover, piecesOf, ...(bodies === undefined ? {} : { bodies }) })
+  const { reachOf } = reaches
+  const film = filmer(mover, reaches, pool)
+  const { exactly, smeared, standing, windowed } = film
 
   function paintOwn(at: At, one: Posed) {
     const body = within(one.now.body)
@@ -204,109 +131,149 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
     brush.restore()
   }
 
-  function paintText({ layer, beat }: At, node: Resolved, now: Now, matrix: Matrix) {
-    const { brush, region } = layer
-    const pieces = piecesOf(node, beat)
-    if (pieces.length === 0) return
-    brush.save()
-    setMatrix(brush, matrix, region)
-    uncover(brush, now, node.box, 4_000)
-    if (node.text?.overflow === "clip") brush.clip(path(roundedRectPath(node.box.w, node.box.h, [0, 0, 0, 0])))
-    for (const piece of pieces) {
-      const opacity = within(piece.now?.opacity ?? 1)
-      if (opacity <= unseen) continue
-      const placed = pieceMatrix(piece, matrix)
-      brush.save()
-      if (piece.clip !== undefined) {
-        setMatrix(brush, matrix, region)
-        const { x, y, w, h } = piece.clip
-        brush.beginPath()
-        brush.rect(x, y, w, h)
-        brush.clip()
+  let away: ReadonlySet<string> = new Set()
+
+  function filmed(at: At, way: Way, source: Resolved): boolean {
+    const own = standing(source, way)
+    const glass = living.has(source.id) && glazed(source)
+    if (!glass && film.turns(own)) {
+      if (!living.has(source.id) || film.rides([source], own, way)) {
+        smeared(at, own, reachOf(source, at.matrix, at.beat), (into) => {
+          paintNode(into, source)
+        })
+        return true
       }
-      const blur = (piece.now?.blur ?? 0) * zoomOf(placed)
-      if (blur < 0.25) {
-        brush.globalAlpha *= opacity
-        write(layer, piece, placed)
-      } else {
-        const reach = grown(around(cornersIn(placed, grown(piece.box, piece.size * 0.35))), blur * 3 + 2)
-        const wide = shared(reach, region)
-        if (wide.w > 0) {
-          const sharp = pool.take(wide)
-          write(sharp, piece, placed)
-          const soft = shades.soften(sharp, blur)
-          lay(layer, soft, opacity * brush.globalAlpha)
-          pool.give(soft)
-        }
+      if (source.children.length > 0 && film.rides([bare(source)], own, way)) {
+        if (!source.clip) return false
+        return windowed(at, { own, within: insideOf(source, way), nodes: source.children, all: [source] }, (into) => {
+          paintNode(into, source)
+        })
       }
-      brush.restore()
     }
-    brush.restore()
+    exactly(at, way, [source], (into) => {
+      paintNode(into, source)
+    })
+    return true
   }
 
-  function paintChildren(at: At, { node, inside, matrix }: Posed) {
+  function paintSelf(at: At, source: Resolved, now: Now, one: Posed) {
+    const { way } = at
+    if (way === undefined) {
+      paintOwn(at, one)
+      return
+    }
+    const own = standing(source, way)
+    smeared(at, own, reachOf(bare(source), at.matrix, at.beat), (into) => {
+      paintOwn(into, posed(source, now, into.matrix))
+    })
+  }
+
+  type Edge = {
+    readonly own: Way | null
+    readonly reach: Region
+    readonly trim: (into: Layer, before: Matrix) => void
+  }
+  function cut(at: At, { own, reach, trim }: Edge, draw: Drawing) {
+    const { layer, way: _, ...rest } = at
+    if (own === null || film.rests(own, reach)) {
+      layer.brush.save()
+      trim(layer, identityMatrix)
+      draw(at)
+      layer.brush.restore()
+      return
+    }
+    const [group, edge] = [pool.take(layer.region), pool.take(layer.region)]
+    smeared({ ...rest, layer: edge, matrix: identityMatrix }, own, reach, ({ layer: into, matrix }) => {
+      into.brush.save()
+      trim(into, matrix)
+      into.brush.setTransform(1, 0, 0, 1, 0, 0)
+      into.brush.fillStyle = "black"
+      into.brush.fillRect(0, 0, into.region.w, into.region.h)
+      into.brush.restore()
+    })
+    draw(inGroup(at, group))
+    group.brush.globalCompositeOperation = "destination-in"
+    lay(group, edge)
+    lay(layer, group, layer.brush.globalAlpha)
+    pool.give(group)
+    pool.give(edge)
+  }
+
+  const insideOf =
+    (source: Resolved, way: Way): Way =>
+    (beat) =>
+      posed(source, mover.now(source.id, beat), way(beat)).inside
+
+  function paintChildren(at: At, source: Resolved, one: Posed) {
+    const { node, inside, matrix: stands } = one
     if (node.children.length === 0) return
-    const { brush, region } = at.layer
-    brush.save()
-    if (node.clip) {
-      setMatrix(brush, matrix, region)
-      const { w, h } = node.box
-      const round = node.geometry?.kind === "ellipse" ? outlineOf(node).fill! : roundedRectPath(w, h, node.radius)
+    const { way } = at
+    const draw = (into: At) => {
+      paintAll({ ...into, ...(way === undefined ? {} : { way: insideOf(source, way) }), matrix: inside }, node.children)
+    }
+    if (!node.clip) {
+      draw(at)
+      return
+    }
+    const { w, h } = node.box
+    const round = node.geometry?.kind === "ellipse" ? outlineOf(node).fill! : roundedRectPath(w, h, node.radius)
+    const trim = ({ brush, region }: Layer, before: Matrix) => {
+      setMatrix(brush, multiplyMatrix(before, stands), region)
       brush.clip(path(round))
     }
-    paintAll({ ...at, matrix: inside }, node.children)
-    brush.restore()
+    const reach = around(cornersIn(stands, { x: 0, y: 0, w, h }))
+    cut(at, { own: way === undefined ? null : standing(source, way), reach, trim }, draw)
   }
 
   const countParts = ({ node: { fills: paints, strokes, text, children, effects }, shadows: { under } }: Posed) =>
     paints.length + strokes.length + (text === null ? 0 : 1) + children.length + effects.length + under.length
 
-  function paintNode(at: At, source: Resolved, moment: Moment) {
-    const { layer, beat, still } = at
-    if (!still && living.has(source.id)) {
-      const way = () => at.matrix
-      const steps = mover.moves(source.id) ? stepsFor(furthest([source], way, moment), moment.most) : 1
-      if (steps > 1) {
-        const { open, close } = moment
-        const whole = [open, (open + close) / 2, close].map((time) => reachOf(source, at.matrix, time)).reduce(joined)
-        const region = shared(grown(whole, 2), layer.region)
-        if (region.w === 0) return
-        const total = mean(region, steps, moment, (into, time) => {
-          lay(into, layer)
-          into.brush.globalAlpha = layer.brush.globalAlpha
-          paintNode({ ...at, layer: into, beat: time, still: true }, source, moment)
-        })
-        swap(layer, total)
-        pool.give(total)
-        return
-      }
-    }
+  function paintNode(at: At, source: Resolved) {
+    if (away.has(source.id)) return
+    const { layer, beat, way } = at
     const now = mover.now(source.id, beat)
+    if ((now.mask ?? 0) > 0.5 && at.clipped !== source.id) {
+      const { box } = source
+      const held = multiplyMatrix(at.matrix, turnOf(box))
+      const all = [source]
+      const draw = (into: At) => {
+        paintNode(into, source)
+      }
+      if (way !== undefined && windowed(at, { own: way, within: way, nodes: all, all }, draw)) return
+      const trim = ({ brush, region }: Layer, before: Matrix) => {
+        setMatrix(brush, multiplyMatrix(before, held), region)
+        brush.clip(path(roundedRectPath(box.w, box.h, [0, 0, 0, 0])))
+      }
+      const reach = around(cornersIn(held, { x: 0, y: 0, w: box.w, h: box.h }))
+      cut(at, { own: way ?? null, reach, trim }, (into) => {
+        paintNode({ ...into, clipped: source.id }, source)
+      })
+      return
+    }
+    if (way !== undefined && filmed(at, way, source)) return
     const opacity = within(source.opacity * now.opacity)
     if (opacity <= unseen) return
     const one = posed(source, now, at.matrix)
     const zoom = zoomOf(one.matrix)
     const blur = (now.blur + radiusOf(one.node, "layerBlur") / 2) * zoom
     const casts = one.shadows.traced
-    const masked = (now.mask ?? 0) > 0.5
     const { brush } = layer
     if (blur < 0.25 && casts.length === 0 && (opacity >= 1 || countParts(one) <= 1)) {
       brush.save()
-      if (masked) clipTo(layer, source, at.matrix)
       brush.globalAlpha *= opacity
-      paintOwn(at, one)
-      paintChildren(at, one)
+      paintSelf(at, source, now, one)
+      paintChildren(at, source, one)
       brush.restore()
       return
     }
-    const region = shared(reachOf(source, at.matrix, beat), grown(layer.region, blur * 3))
+    const reach = way === undefined ? reachOf(source, at.matrix, beat) : film.reachIn([source], way)
+    const region = shared(reach, grown(layer.region, blur * 3))
     if (region.w === 0) return
     const sharp = pool.take(region)
-    paintOwn(inGroup(at, sharp), one)
-    paintChildren(inGroup(at, sharp), one)
+    paintSelf(inGroup(at, sharp), source, now, one)
+    paintChildren(inGroup(at, sharp), source, one)
     const soft = shades.soften(sharp, blur)
     brush.save()
-    if (masked) clipTo(layer, source, at.matrix)
     const alpha = brush.globalAlpha * opacity
     for (const { x, y, blur: spread, color, opacity: strength } of casts.toReversed()) {
       const shade = pool.take(region)
@@ -325,41 +292,37 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
     brush.restore()
   }
 
-  function clipTo({ brush, region }: Layer, { box }: Resolved, matrix: Matrix) {
-    setMatrix(brush, multiplyMatrix(matrix, turnOf(box)), region)
-    brush.clip(path(roundedRectPath(box.w, box.h, [0, 0, 0, 0])))
-  }
-
-  function paintJoined({ layer, matrix }: At, { first, levels }: Extract<FadeStep, { kind: "joined" }>) {
-    const { brush, region } = layer
-    const placed = multiplyMatrix(multiplyMatrix(matrix, turnOf(first.box)), flipOf(first.box))
-    for (const { opacity, pieces } of levels) {
-      const group = pool.take(region)
-      setMatrix(group.brush, placed, region)
-      group.brush.lineWidth = 2
-      group.brush.lineJoin = "round"
-      for (const { d, fill } of pieces) {
-        group.brush.fillStyle = fill
-        group.brush.strokeStyle = fill
-        group.brush.fill(path(d))
-        group.brush.stroke(path(d))
-      }
-      lay(layer, group, opacity * brush.globalAlpha)
-      pool.give(group)
-    }
-  }
-
-  let moment: Moment = { open: 0, close: 0, most: 1 }
-
   function paintRun(at: At, nodes: readonly Resolved[]) {
+    const { way } = at
+    if (way !== undefined) {
+      const stirs = (node: Resolved) =>
+        living.has(node.id) && film.farthest([node], () => at.matrix) >= noticed ? node : null
+      const strips: { stirring: Resolved | null; nodes: Resolved[] }[] = []
+      for (const node of nodes) {
+        const stirring = stirs(node)
+        const last = strips.at(-1)
+        if (last !== undefined && stirring === null && last.stirring === null) last.nodes.push(node)
+        else strips.push({ stirring, nodes: [node] })
+      }
+      for (const { stirring, nodes: strip } of strips) {
+        if (stirring !== null) paintNode(at, stirring)
+        else {
+          const reach = strip.map((node) => reachOf(node, at.matrix, at.beat)).reduce(joined)
+          smeared(at, way, reach, (into) => {
+            paintRun(into, strip)
+          })
+        }
+      }
+      return
+    }
     const steps: readonly FadeStep[] = nodes.some(({ id }) => living.has(id))
       ? nodes.map((node) => ({ kind: "node", node }))
       : pathFadeSteps(nodes)
     for (const step of steps) {
-      if (step.kind === "node") paintNode(at, step.node, moment)
+      if (step.kind === "node") paintNode(at, step.node)
       else {
         paintJoined(at, step)
-        for (const node of step.rest) paintNode(at, node, moment)
+        for (const node of step.rest) paintNode(at, node)
       }
     }
   }
@@ -384,29 +347,69 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
       else runs.push({ mask, nodes: [node] })
     }
     for (const { mask: own, nodes: listed } of runs) {
-      const run = { mask: own, nodes: raised(listed, at.beat) }
-      if (run.mask === null) {
-        paintRun(at, run.nodes)
+      const run = raised(listed, at.beat)
+      if (own === null) {
+        paintRun(at, run)
         continue
       }
-      const one = posed(run.mask, mover.now(run.mask.id, at.beat), at.matrix)
-      const through = within(run.mask.opacity * one.now.opacity * (run.mask.fills[0]?.opacity ?? 1))
-      if (through <= unseen) continue
-      const { node } = one
-      const { brush, region } = at.layer
-      brush.save()
-      setMatrix(brush, multiplyMatrix(one.matrix, flipOf(node.box)), region)
-      uncover(brush, one.now, node.box, 4_000)
-      brush.clip(path(outlineOf(node).fill ?? roundedRectPath(node.box.w, node.box.h, node.radius)))
-      if (through >= 1) paintRun(at, run.nodes)
-      else {
-        const group = pool.take(region)
-        paintRun(inGroup(at, group), run.nodes)
-        lay(at.layer, group, through * brush.globalAlpha)
-        pool.give(group)
-      }
-      brush.restore()
+      paintMasked(at, own, run)
     }
+  }
+
+  function paintMasked(at: At, own: Resolved, run: readonly Resolved[]) {
+    const { way } = at
+    const { node, now, matrix: stands } = posed(own, mover.now(own.id, at.beat), at.matrix)
+    const through = within(own.opacity * now.opacity * (own.fills[0]?.opacity ?? 1))
+    if (through <= unseen) return
+    const moves = way === undefined ? null : standing(own, way)
+    if (way !== undefined && moves !== null) {
+      const draw = (into: At) => {
+        paintMasked(into, own, run)
+      }
+      if (windowed(at, { own: moves, within: way, nodes: run, all: [own, ...run] }, draw)) return
+    }
+    const trim = ({ brush, region }: Layer, before: Matrix) => {
+      setMatrix(brush, multiplyMatrix(multiplyMatrix(before, stands), flipOf(node.box)), region)
+      uncover(brush, now, node.box, 4_000)
+      brush.clip(path(outlineOf(node).fill ?? roundedRectPath(node.box.w, node.box.h, node.radius)))
+    }
+    const reach = around(cornersIn(stands, { x: 0, y: 0, w: node.box.w, h: node.box.h }))
+    cut(at, { own: moves, reach, trim }, (into) => {
+      if (through >= 1) {
+        paintRun(into, run)
+        return
+      }
+      const group = pool.take(into.layer.region)
+      paintRun(inGroup(into, group), run)
+      lay(into.layer, group, through * into.layer.brush.globalAlpha)
+      pool.give(group)
+    })
+  }
+
+  function paintOut(id: string, from: (depth: number) => At) {
+    const path = pathTo(shot.layers, id)
+    if (path === null) return
+    const at = from(shot.depth?.[path[0]!.id] ?? 0)
+    away = new Set(loosenedAt(at.beat).filter((each) => each !== id))
+    const holders = path.slice(0, -1)
+    const inside = (parent: Matrix, beat: number) =>
+      holders.reduce((outer, each) => posed(each, mover.now(each.id, beat), outer).inside, parent)
+    const { way } = at
+    const { brush } = at.layer
+    brush.save()
+    brush.globalAlpha *= holders.reduce(
+      (all, each) => all * within(each.opacity * mover.now(each.id, at.beat).opacity),
+      1,
+    )
+    paintNode(
+      {
+        ...at,
+        matrix: inside(at.matrix, at.beat),
+        ...(way === undefined ? {} : { way: (beat: number) => inside(way(beat), beat) }),
+      },
+      path.at(-1)!,
+    )
+    brush.restore()
   }
 
   type Room = { readonly width: number; readonly height: number }
@@ -421,9 +424,9 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
     brush: Brush,
     size: Room,
     when: Moment,
-    { outer = identityMatrix, region: seen, bare = false }: Framed = {},
+    { outer = identityMatrix, region: seen, bare: groundless = false }: Framed = {},
   ) {
-    moment = when
+    film.begin(when)
     const { open, close, most } = when
     const middle = (open + close) / 2
     words = sayingAt(mover, middle)
@@ -432,37 +435,30 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
     const ways = new Map<number, Way>([[0, wayFor(size, null, outer)]])
     for (const node of shot.layers) if (!ways.has(depthOf(node))) ways.set(depthOf(node), wayFor(size, node.id, outer))
     const wayOf = (depth: number) => ways.get(depth)!
-    const scene = (layer: Layer, beat: number, still: boolean) => {
-      if (!bare) paintGround(layer, wayOf(0)(beat), beat, { ...size, outer })
-      const runs: { depth: number; nodes: Resolved[] }[] = []
-      for (const node of shot.layers) {
-        const depth = depthOf(node)
-        if (runs.at(-1)?.depth === depth) runs.at(-1)!.nodes.push(node)
-        else runs.push({ depth, nodes: [node] })
+    const layer: Layer = { brush, sheet: brush.canvas, region }
+    const from = (depth: number): At => {
+      const way = wayOf(depth)
+      return { layer, matrix: way(middle), beat: middle, ...(most > 1 ? { way } : {}) }
+    }
+    if (!groundless) {
+      const back = from(0)
+      const paint = (into: At) => {
+        paintGround(into.layer, into.matrix, middle, { ...size, outer })
       }
-      for (const { depth, nodes } of runs) paintAll({ layer, matrix: wayOf(depth)(beat), beat, still }, nodes)
+      if (shot.ground?.kind === "image" && back.way !== undefined)
+        smeared(back, back.way, film.shownIn(region, back.way), paint)
+      else paint(back)
     }
-    const [from, to] = [wayOf(0)(open), wayOf(0)(close)]
-    const pans = from.some((each, at) => Math.abs(each - to[at]!) > 1e-4)
-    const travels = [...ways].map(([depth, way]) =>
-      furthest(
-        shot.layers.filter((node) => depthOf(node) === depth),
-        way,
-        when,
-      ),
-    )
-    const steps = pans ? stepsFor(Math.max(...travels), most) : 1
-    const onto: Layer = { brush, sheet: brush.canvas, region }
-    if (steps === 1) {
-      scene(onto, middle, false)
-      return 1
+    const runs: { depth: number; nodes: Resolved[] }[] = []
+    for (const node of shot.layers) {
+      const depth = depthOf(node)
+      if (runs.at(-1)?.depth === depth) runs.at(-1)!.nodes.push(node)
+      else runs.push({ depth, nodes: [node] })
     }
-    const total = mean(region, steps, when, (into, beat) => {
-      scene(into, beat, true)
-    })
-    lay(onto, total)
-    pool.give(total)
-    return steps
+    away = new Set(loosenedAt(middle))
+    for (const { depth, nodes } of runs) paintAll(from(depth), nodes)
+    for (const id of away) paintOut(id, from)
+    return film.copies()
   }
 
   function cornersOf(ids: readonly string[], room: Room, beat: number, outer?: Matrix) {

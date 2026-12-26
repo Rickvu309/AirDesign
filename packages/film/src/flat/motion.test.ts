@@ -78,7 +78,7 @@ it("keeps the point it zooms to in place, however far the camera goes in", () =>
   ]
   const still = { x: 960 + ((300 - 960) * 1920) / (1920 - 192), y: 540 + ((200 - 540) * 1920) / (1920 - 192) }
   const shot = { camera, size: { w: 1920, h: 1080 }, layers: [], ground: null, motion: {}, beats: 4 }
-  const sight = sighterOf(shot, moverOf(shot))
+  const sight = sighterOf({ id: "a", ...shot }, moverOf(shot))
   const placeOf = (beat: number) => {
     const { x, w } = sight(null, beat)
     return (still.x - x) / w

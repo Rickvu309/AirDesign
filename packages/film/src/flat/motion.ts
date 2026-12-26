@@ -1,23 +1,8 @@
 import type { Hex, Resolved } from "@airdesign/doom"
 import { hexOf } from "./hex.js"
-import { feelAt } from "./feel.js"
-import type { Ease, FlatShot, Key, Order, Part, Pose, Side, Track } from "./shot.js"
-
-type Stop<Value> = { readonly at: number; readonly value: Value; readonly feel: Ease }
-type Line<Value> = readonly Stop<Value>[]
-type Between<Value> = { readonly from: Value; readonly to: Value; readonly time: number }
-
-export const usual: Ease = "soft"
-
-export function between<Value>(line: Line<Value>, beat: number): Between<Value> | undefined {
-  const after = line.findIndex(({ at }) => at > beat)
-  if (after <= 0) {
-    const held = after === 0 ? line[0] : line.at(-1)
-    return held && { from: held.value, to: held.value, time: 1 }
-  }
-  const [from, to] = [line[after - 1]!, line[after]!]
-  return { from: from.value, to: to.value, time: feelAt(to.feel, (beat - from.at) / (to.at - from.at)) }
-}
+import { between, type Between, type Line, usual } from "./line.js"
+import { asSeen, evenly, rider, rides, type Scene } from "./riding.js"
+import type { FlatShot, Key, Order, Part, Pose, Side, Track } from "./shot.js"
 
 const channels = (color: Hex) => [1, 3, 5].map((at) => Number.parseInt(color.slice(at, at + 2), 16))
 
@@ -186,14 +171,21 @@ export type Mover = {
   readonly now: (id: string, beat: number) => Now
   readonly type: (id: string) => readonly TypeTrack[]
   readonly moves: (id: string) => boolean
+  readonly eye?: Mover
 }
 
 export type Steered = ReadonlyMap<string, (beat: number) => Now>
 
-export function moverOf({ layers, motion }: Pick<FlatShot, "layers" | "motion">, steered?: Steered): Mover {
+export function moverOf(shot: Scene & Pick<FlatShot, "motion">, steered?: Steered, sees: Scene = shot): Mover {
+  const { layers, motion } = shot
   const whole = new Map<string, Planned[]>()
   const type = new Map<string, TypeTrack[]>()
-  const plan = (track: Track, delay = 0): Planned => ({ ...linesOf(track.keys), track, delay })
+  const plan = (track: Track, delay = 0): Planned => {
+    const lines = linesOf(track.keys)
+    if (!rides(track)) return { ...lines, track, delay }
+    const numbers = new Map([...lines.numbers].filter(([name]) => name !== "x" && name !== "y"))
+    return { ...lines, numbers, track, delay }
+  }
   const add = <One>(into: Map<string, One[]>, id: string, one: One) => into.set(id, [...(into.get(id) ?? []), one])
   const visit = ({ id, children }: Resolved) => {
     for (const track of motion[id] ?? []) {
@@ -214,11 +206,28 @@ export function moverOf({ layers, motion }: Pick<FlatShot, "layers" | "motion">,
     children.forEach(visit)
   }
   layers.forEach(visit)
-  return {
-    now: (id, beat) => steered?.get(id)?.(beat) ?? nowOf(whole.get(id) ?? [], beat),
-    type: (id) => type.get(id) ?? [],
-    moves: (id) => whole.has(id) || type.has(id) || steered?.has(id) === true,
+  const riding = new Map([...whole].map(([id, tracks]) => [id, tracks.filter(({ track }) => rides(track))] as const))
+  const rest = {
+    type: (id: string) => type.get(id) ?? [],
+    moves: (id: string) => whole.has(id) || type.has(id) || steered?.has(id) === true,
   }
+  const placedBy =
+    (ridden: () => ReturnType<typeof rider>) =>
+    (id: string, beat: number): Now => {
+      const led = steered?.get(id)?.(beat)
+      if (led !== undefined) return led
+      const own = nowOf(whole.get(id) ?? [], beat)
+      const tracks = riding.get(id) ?? []
+      return tracks.length === 0 ? own : ridden()(id, tracks, own, beat)
+    }
+  const alone = sees === shot
+  const eye: Mover = { ...rest, now: placedBy(() => looked) }
+  const mover: Mover = { ...rest, eye, now: placedBy(() => ridden) }
+  const known = alone ? mover : moverOf({ motion, ...sees }, steered)
+  const looked = rider(sees, alone ? eye : (known.eye ?? known), evenly(sees))
+  const watched = alone && steered === undefined ? mover : moverOf({ motion, ...sees })
+  const ridden = rider(sees, known, asSeen(sees, watched))
+  return mover
 }
 
 const wordsOf = ({ typed, caret, count, text }: Now) => ({
