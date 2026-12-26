@@ -4,6 +4,8 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 import type { Page } from "@playwright/test"
+import type { Film } from "../../packages/film/src/index.ts"
+import { sampleActor, sampleFilm, sampleShot } from "../../packages/film/src/testing/sample-film.ts"
 
 const root = process.cwd()
 const folder = "film-engine"
@@ -49,3 +51,17 @@ export async function openFilmPage(page: Page, out: string): Promise<void> {
   await page.goto(`/${folder}/`)
   await page.waitForFunction(() => "filmTries" in window)
 }
+
+export const toyShot = (set: string, beats: number, many: number): Film => ({
+  ...sampleFilm({ bpm: 120 }),
+  shots: [
+    sampleShot({
+      beats,
+      ground: "rgb(250, 200, 30)",
+      floor: true,
+      actors: [sampleActor({ cast: "toy" })],
+      set: { name: set, props: { many } },
+    }),
+  ],
+  material: [{ ...sampleFilm().material[0]!, id: "toy", made: { cut: "toy" } }],
+})

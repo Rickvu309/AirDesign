@@ -83,12 +83,13 @@ insert({
 
 **Stopping time.** `freeze: 2` holds the products from beat 2, and `thaw: 4` lets them go on from there. The camera, the light and the words go on meanwhile. What the products had planned after the pause comes that much later, so give the shot the beats back.
 
-**Shots that are directed already.** `set: { name }` beside `photo` plays one with its own camera, so leave out `camera`, `clone` and `move`. Take one at most in a film, where it is the great moment or the opening.
+**Shots that are directed already.** `set: { name }` beside `photo` plays one with its own camera, so leave out `camera`, `clone` and `move`. Take one at most in a film, where it is the great moment or the opening, and **read `film-scenes` first**: it has the beats and settings of each, and when it fails.
 
-- `leap`: the person's own photo lies there as a print, the product jumps out of it on beat 4 and lands on beat 5. Give it 6 beats for the leap alone, or 12 and it multiplies into a crowd. It needs a photo that still has its background.
-- `avalanche`: one product, then thousands of it break loose and rush past you. 8 beats or more. It starts again from one, so cut to it from a close or quiet shot, never from a crowd.
-- `round`: 4 to 8 photos with one round thing in each, one actor for each photo. The circle stays in its place, turning, while everything around it changes on the beat. Give it about a beat for each photo.
-- `tray`: 14 to 32 of the product stand in a ring on a round tray. It spins with the music, stops, and all of them hop on the beat, a large one in the middle. `set: { name: "tray", props: { many: 23, dance: 1 } }`, `dance` from 0 to 1. 10 to 14 beats, one actor, no words. A photo with no cut-out is wrapped round a can, so use one only when it is a flat label for a drink.
+- `leap`: the product jumps out of the person's own photo.
+- `avalanche`: one product, then thousands rush past you.
+- `round`: 4 to 8 round things from different photos take turns in one circle.
+- `tray`: 14 to 32 of the product in a ring on a round tray that spins, stops, and dances.
+- `poster`: the product stands in one giant solid word, material flies, and time stops.
 
 ## 5. Words are things
 

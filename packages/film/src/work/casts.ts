@@ -12,6 +12,8 @@ import { hasOwnPrint, type Solid, solidOf } from "../photo/solid.js"
 import type { Media, Sources } from "../photo/sources.js"
 import { worldOf } from "../photo/world.js"
 import { radians } from "../pose/numbers.js"
+import { posterOf } from "../poster/poster.js"
+import { posterWords, thrownIn } from "../poster/plan.js"
 import { roundOf } from "../round/round.js"
 import { trayOf } from "../tray/tray.js"
 import { sidesAround } from "../stage/around.js"
@@ -35,11 +37,17 @@ export type Ready = {
 type View = NonNullable<Material["sides"]>[number]
 type Other = { readonly cast: Cast; readonly turn: number }
 type Made = { readonly cast: Cast; readonly lost: readonly string[] }
-type Want = { readonly kind: Kind; readonly plays: boolean; readonly lean?: number }
-type Whole = "avalanche" | "tray"
+type Want = {
+  readonly kind: Kind
+  readonly plays: boolean
+  readonly lean?: number
+  readonly thrown?: readonly Material[]
+  readonly thin?: boolean
+}
+type Whole = "avalanche" | "poster" | "tray"
 type Kind = "print" | "photo" | "world" | "solid" | "leap" | "round" | Whole
 
-const fills = (name?: string): name is Whole => name === "avalanche" || name === "tray"
+const fills = (name?: string): name is Whole => name === "avalanche" || name === "poster" || name === "tray"
 
 const leaps = ({ set, actors: [lead] }: Shot, material: readonly Material[]): boolean =>
   set?.name === "leap" && material.find(({ id }) => id === lead.cast)?.made?.cut !== undefined
@@ -63,6 +71,7 @@ const makers: Readonly<Record<Kind, Maker>> = {
   avalanche: avalancheOf,
   tray: trayOf,
   leap: async (material, sources, { lean }) => leapOf(material, sources, lean),
+  poster: async (material, sources, { thrown = [], thin = false }) => posterOf(material, sources, { thrown, thin }),
 }
 
 const weightOf = ({ cast }: Making): number =>
@@ -261,7 +270,12 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
       steady: async (shot, beat) => still(scene, shot, beat, { ...detail, ...steady }),
     }
     const leaping = leaps(shot, scene.material)
-    const alone = leaping ? "leap" : fills(shot.set?.name) ? shot.set.name : null
+    const named = shot.set?.name
+    const alone = leaping ? "leap" : fills(named) ? named : null
+    const thrown =
+      named === "poster" ? thrownIn(shot).flatMap(({ cast }) => scene.material.filter(({ id }) => id === cast)) : []
+    const thin = shot.set?.props.thin === true
+    const looksThrown = await Promise.all(thrown.map(async ({ id }) => looks.material(id)))
     const keys = await Promise.all(
       actors.map(async (actor, slot) => {
         if (alone !== null && slot > 0) return null
@@ -273,18 +287,23 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
         const plays = "media" in material.from && (await movesIn(material.from.media))
         const { lean } = shot.set?.props ?? {}
         const leans = kind === "leap" && typeof lean === "number" ? lean * radians : undefined
-        const own = kind === "leap" ? [leans] : []
+        const own = kind === "leap" ? [leans] : kind === "poster" ? [thin, ...looksThrown] : []
         const key = [kind, look, ...seen, ...own, ...(plays ? [actor.at] : [])].join("|")
-        const want = { kind, plays, ...(leans === undefined ? {} : { lean: leans }) }
+        const want = { kind, plays, thrown, thin, ...(leans === undefined ? {} : { lean: leans }) }
         const making = made.get(key) ?? { coming: make(key, material, want, sources) }
         made.delete(key)
         made.set(key, making)
         return { key, making }
       }),
     )
-    const words = wordsIn(shot)
+    const words = named === "poster" ? "" : wordsIn(shot)
     const spoken =
       words === "" ? null : await lettersFor(words, scene.face).catch((error: unknown) => `the words: ${String(error)}`)
+    const signed = await Promise.all(
+      (named === "poster" ? posterWords(shot) : []).map(async ([face, text]) =>
+        lettersFor(text, face).catch((error: unknown) => `the words: ${String(error)}`),
+      ),
+    )
     const missing = await Promise.all(keys.map(async (each) => each?.making.coming))
     const used = new Set(keys.map((each) => each?.key ?? ""))
     const idle = [...made].filter(([key]) => !used.has(key))
@@ -298,7 +317,7 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
           await keys[slot]?.making.cast?.play(((beat - at) * 60) / scene.bpm)
       },
       letters: typeof spoken === "string" ? null : spoken,
-      missing: [...new Set([...missing, spoken].filter((reason) => typeof reason === "string"))],
+      missing: [...new Set([...missing, spoken, ...signed].filter((reason) => typeof reason === "string"))],
     }
   }
 }
