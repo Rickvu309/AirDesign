@@ -8,6 +8,7 @@ import { presentCopy } from "@/copy/present-copy"
 import { sharedDeckCopy, sharedFileCopy } from "@/copy/shared-deck-copy"
 import { composing } from "@/lib/composing"
 import { cn } from "@/lib/class-names"
+import { useNextPictures } from "@/editing/next-pictures"
 import type { LiveView } from "@/lib/doom-slice"
 import { DeckPresentLayer, useDeckPresent } from "./deck-present"
 import { followLink, linkAt } from "./present-links"
@@ -62,6 +63,7 @@ export function SharedDeckPage({
   const [at, setAt] = useState(0)
   const client = useMemo<LiveView>(() => ({ view: () => view, subscribe: () => () => undefined }), [view])
   const present = useDeckPresent(client, slides, at, setAt)
+  useNextPictures(view, slides, present.show?.at ?? at, assetUrl)
   const size = doom.deckOf(view).size
   const slideRoom = size.h >= size.w ? "max(15rem, 100svh - 17rem)" : "100svh - 17rem"
   const idle = present.show === null

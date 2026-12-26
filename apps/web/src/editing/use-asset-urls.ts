@@ -14,9 +14,9 @@ export function assetsIn(view: doom.Doom): readonly string[] {
   return [...found]
 }
 
-export function assetsShown(view: doom.Doom): ReadonlySet<string> {
+export function assetsShown(view: doom.Doom, slide?: doom.NodeId): ReadonlySet<string> {
   const found = new Set<string>()
-  const waiting: (doom.Node | undefined)[] = [doom.deckNode(view)]
+  const waiting: (doom.Node | undefined)[] = [slide === undefined ? doom.deckNode(view) : view.nodes.get(slide)]
   for (let node = waiting.pop(); node !== undefined; node = waiting.pop()) {
     if (doom.propOf(node, "hidden") === true) continue
     for (const paint of doom.propOf(node, "fills") ?? [])
