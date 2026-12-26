@@ -23,8 +23,7 @@ const slide = (at: number) => ({
   ],
 })
 const start = doom.doomFromTree({ theme: testTheme, slides: [slide(0), slide(1), slide(2)] }).doom
-const fromStorage = (fold: doom.Doom) =>
-  doom.readFold(JSON.parse(JSON.stringify(doom.foldToJson(fold))) as doom.FoldJson)!
+const fromStorage = (fold: doom.Doom) => doom.readFold(JSON.parse(JSON.stringify(doom.foldToJson(fold))))!
 
 const { colors } = testTheme
 let edits = 0
