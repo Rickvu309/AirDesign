@@ -148,7 +148,7 @@ export function planOf(shot: Directed, before?: Directed, closing = false): Plan
   const out = outsOf({ paths, motion, spans, where, beats })
   const joins = carry === undefined ? joinOf(timing) : { same: carry }
   const sounds = cuesOf({
-    ...{ shot: scene, motion: shot.motion, paths, spans, mover, where, presses, camera },
+    ...{ shot: scene, motion: shot.motion, paths, spans, mover, where, presses, camera, out },
     ...{ carry, join: "join" in joins ? joins.join : undefined, sound: timing.sound, closing },
     before: before && { layers: before.layers, beats: before.timing.beats },
   })

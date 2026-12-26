@@ -283,7 +283,7 @@ it("keeps what a film plays, and leaves out a material no shot plays and every n
   expect(JSON.stringify(doom.foldToJson(shown))).not.toContain("secret-client")
 })
 
-it("sends how a film's layers move, without words that are gone, and how long its slides last, and neither from a deck", () => {
+it("sends how a film's layers move, without words that are gone but at the same beats, and how long its slides last, and neither from a deck", () => {
   const moves = [{ id: 1, at: 1, from: { opacity: 0 } }]
   const gone = { id: 2, part: { words: "Globex" }, to: { text: "Initech" } }
   const meets = (words: string) => ({ id: 3, at: 1, to: { on: startIds.title, stay: true, word: { words } } })
@@ -300,7 +300,7 @@ it("sends how a film's layers move, without words that are gone, and how long it
   }
   const film = landed(doom.emptyDoom, startEdit({ product: "motion" }).writes)
   const { word: _, ...near } = meets("").to
-  expect(shownOf(film)).toEqual([{ moves: [...moves, { id: 3, at: 1, to: near }] }, { beats: 4 }])
+  expect(shownOf(film)).toEqual([{ moves: [...moves, { id: 2 }, { id: 3, at: 1, to: near }] }, { beats: 4 }])
   expect(shownOf(landed(doom.emptyDoom, startEdit().writes))).toEqual([undefined, undefined])
   const title = doom.nodeId("b:8")
   const holds = { id: 3, at: 1, to: { on: title, stay: true, word: { words: "Zebra" } } }

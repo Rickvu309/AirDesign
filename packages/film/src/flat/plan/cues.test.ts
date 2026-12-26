@@ -85,6 +85,13 @@ it("hears a layer land where it stops, on its own side, before a slow curve has 
   expect(right[0]!.pan).toBeLessThan(land!.pan!)
 })
 
+it("hears a layer land that has left its frame, and not one that goes behind the frame's edge", () => {
+  const framed = { layers: [{ ...card, clip: true }] }
+  const leaves = { at: 1, for: 1, to: { x: 900 } } as const
+  expect(said(heard({ "r:0": [{ ...leaves, out: true }] }, framed))).toEqual(["land"])
+  expect(said(heard({ "r:0": [leaves] }, framed))).toEqual(["swish"])
+})
+
 it("says nothing for a fade, a small nudge, a press that gives way, or a pointer on its way", () => {
   const quiet: Said = {
     "n:2": [{ at: 1, for: 1, from: { opacity: 0, y: 20 } }],

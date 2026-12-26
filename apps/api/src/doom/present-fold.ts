@@ -75,17 +75,25 @@ const playedMotion = (source: doom.Doom, node: doom.Node, motion: doom.Props["mo
     const said = kept.on === undefined ? undefined : source.nodes.get(kept.on)
     return word !== undefined && isSent(source, said, film) && holds(said, word) ? { ...kept, word } : kept
   }
-  return {
-    ...motion,
-    moves: motion.moves
-      .filter(({ part }) => part === undefined || holds(node, part))
-      .map(({ from, to, steps, ...move }) => ({
-        ...move,
-        ...(from === undefined ? {} : { from: pose(from) }),
-        ...(to === undefined ? {} : { to: pose(to) }),
-        ...(steps === undefined ? {} : { steps: steps.map((step) => ({ ...pose(step), at: step.at })) }),
-      })),
+  const emptied = ({ part: _part, press: _press, from, to, steps, ...move }: Move): Move => {
+    const masked = [from, to, ...(steps ?? [])].some((each) => each?.mask === true)
+    return {
+      ...move,
+      ...(masked ? { by: move.by ?? "line" } : {}),
+      ...(steps === undefined ? {} : { steps: steps.map(({ at }) => ({ at })) }),
+    }
   }
+  const sent = (move: Move): Move => {
+    if (move.part !== undefined && !holds(node, move.part)) return emptied(move)
+    const { from, to, steps, ...kept } = move
+    return {
+      ...kept,
+      ...(from === undefined ? {} : { from: pose(from) }),
+      ...(to === undefined ? {} : { to: pose(to) }),
+      ...(steps === undefined ? {} : { steps: steps.map((step) => ({ ...pose(step), at: step.at })) }),
+    }
+  }
+  return { ...motion, moves: motion.moves.map(sent) }
 }
 
 const seen = (paints: readonly doom.Paint[] | undefined) => paints?.filter((paint) => paint.visible !== false)
