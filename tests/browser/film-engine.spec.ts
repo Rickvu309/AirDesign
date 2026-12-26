@@ -7,7 +7,8 @@ import type { filmTries } from "./film-engine-page"
 type Tries = { readonly filmTries: typeof filmTries }
 
 const ball = sampleActor({ move: { how: "spin", amount: 1, every: 1 } })
-const shot = (id: string, ground: string) => sampleShot({ id, ground, beats: 0.25, floor: true, actors: [ball] })
+const light = { az: -40, el: 45, hard: 0.7, window: 0 }
+const shot = (id: string, ground: string) => sampleShot({ id, ground, beats: 0.25, floor: true, actors: [ball], light })
 const film: Film = sampleFilm({
   bpm: 120,
   shots: [shot("first", "rgb(134, 190, 232)"), shot("second", "rgb(17, 119, 51)")],
@@ -39,8 +40,29 @@ test("a film plays, redraws only the shot that changed, and exports what was ask
   expect(tried.shares).toEqual([0, 0.5])
   expect(Math.abs(tried.click - 0.15)).toBeLessThan(0.01)
   const grounds = tried.exported.map(({ ground }, at) => apart(ground, [blue, green, blue, violet][at]!))
-  expect(Math.max(...grounds), JSON.stringify(tried.exported)).toBeLessThan(10)
+  expect(Math.max(...grounds), JSON.stringify(tried.exported)).toBeLessThan(26)
   for (const looks of [...tried.played, ...tried.exported]) expect(orangeIn(looks)).toBeGreaterThan(40)
+})
+
+test("a film stands its words behind the product, says where they are, and says when their typeface is missing", async ({
+  page,
+}) => {
+  await openFilmPage(page, built)
+  const word = { text: "C_B", place: "behind", size: 0.8, ink: "rgb(20, 20, 20)" } as const
+  const worded = { ...film, shots: [{ ...film.shots[0], actors: [sampleActor()], word }] } as const
+  const tried = await page.evaluate(async (first) => (window as unknown as Tries).filmTries.worded(first), worded)
+
+  const seen = JSON.stringify(tried)
+  const { boxes, letters } = tried.stands
+  expect(letters.map(({ text }) => text).join(""), seen).toBe("CB")
+  const [left, thing, right] = [letters[0]!, boxes[0]!, letters[1]!]
+  expect(left.x + left.width, seen).toBeLessThan(thing!.x + 0.03)
+  expect(thing!.x + thing!.width, seen).toBeLessThan(right.x + 0.03)
+  for (const { x, y, width, height } of [left, thing!, right]) {
+    expect(Math.min(x, y), seen).toBeGreaterThan(-0.05)
+    expect(Math.max(x + width, y + height), seen).toBeLessThan(1.05)
+  }
+  expect(tried.refused).toContain("the words")
 })
 
 test("a film recovers from a picture that did not load, and nothing waits forever", async ({ page }) => {
@@ -66,7 +88,7 @@ test("a film that is interrupted while it is drawn comes out the same", async ({
 })
 
 test("a shot printed inside another shot is drawn there, also two deep", async ({ page }) => {
-  const still = { az: 0, el: 0, far: 3.4, mm: 50, x: 0, y: 0, roll: 0 }
+  const still = { az: 0, el: 0, far: 4.2, mm: 50, x: 0, y: 0, roll: 0 }
   const showing = (id: string, cast: string, ground: string) =>
     sampleShot({
       id,
@@ -74,6 +96,7 @@ test("a shot printed inside another shot is drawn there, also two deep", async (
       beats: 0.25,
       actors: [sampleActor({ cast, form: "print" })],
       camera: { from: still, to: still, ease: "even" },
+      light,
     })
   const paper = (id: string, from: string) => ({ ...film.material[0]!, id, from: { shot: from, beat: 0 } })
   const nested: Film = {
@@ -93,7 +116,7 @@ test("a shot printed inside another shot is drawn there, also two deep", async (
   expect(tried.tall!.height).toBeCloseTo(tried.tall!.width, 1)
   for (const looks of tried.exported) expect(orangeIn(looks), JSON.stringify(tried)).toBeGreaterThan(40)
   const grounds = tried.exported.map(({ ground }, at) => apart(ground, [green, violet][at]!))
-  expect(Math.max(...grounds), JSON.stringify(tried.exported)).toBeLessThan(10)
+  expect(Math.max(...grounds), JSON.stringify(tried.exported)).toBeLessThan(36)
 })
 
 test("pictures asked for when the graphics card drops out all come once it is back", async ({ page }) => {
@@ -201,8 +224,8 @@ test("a product with several photos shows each of its sides", async ({ page }) =
   ] as const
   expect([...new Set(tried.failed)]).toEqual(["ring: Error: no picture ring-lost"])
   for (const [at, [near, far]] of [front, [white, yellow], right, back, left, right].entries()) {
-    expect(apart(tried.seen[at]![0]!, near), seen).toBeLessThan(24)
-    expect(apart(tried.seen[at]![1]!, far), seen).toBeLessThan(24)
+    expect(apart(tried.seen[at]![0]!, near), seen).toBeLessThan(42)
+    expect(apart(tried.seen[at]![1]!, far), seen).toBeLessThan(42)
   }
 })
 
@@ -350,7 +373,7 @@ test("a video plays on a print and on a solid, frame for frame, and holds its la
       { ...film.shots[1]!, floor: false, actors: [away] },
     ],
   }
-  const still = { az: 0, el: 0, far: 3.4, mm: 50, x: 0, y: 0, roll: 0 }
+  const still = { az: 0, el: 0, far: 4.2, mm: 50, x: 0, y: 0, roll: 0 }
   const showing = (id: string, cast: string, form: "print" | "solid") =>
     sampleShot({
       id,

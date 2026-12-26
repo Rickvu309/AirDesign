@@ -7,6 +7,7 @@ import type { Page } from "@playwright/test"
 
 const root = process.cwd()
 const folder = "film-engine"
+const letters = "letters.ttf"
 const types: Readonly<Record<string, string>> = { ".js": "text/javascript", ".html": "text/html" }
 
 type Vite = { readonly build: (config: object) => Promise<unknown> }
@@ -39,7 +40,10 @@ export const dropFilmPage = async (out: string): Promise<void> =>
 export async function openFilmPage(page: Page, out: string): Promise<void> {
   await page.route(`**/${folder}/**`, async (route) => {
     const asked = new URL(route.request().url()).pathname.split(`/${folder}/`)[1]
-    const file = path.join(out, asked === undefined || asked === "" ? "index.html" : asked)
+    const file =
+      asked === letters
+        ? path.join(root, "apps/api/fonts/Geist[wght].ttf")
+        : path.join(out, asked === undefined || asked === "" ? "index.html" : asked)
     await route.fulfill({ body: await readFile(file), contentType: types[path.extname(file)] ?? "text/plain" })
   })
   await page.goto(`/${folder}/`)

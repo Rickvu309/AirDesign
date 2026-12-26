@@ -32,8 +32,8 @@ const standing: ReadonlySet<string> = new Set(["wall", "sun", "word", "swarm", "
 export const opensOnto = ({ form, move, clone }: Actor): boolean =>
   form === "world" && clone.how === "one" && move.how !== "wake"
 
-export const standsUp = ({ actors: [lead], word }: Shot): boolean =>
-  standing.has(lead.clone.how) || word.place === "behind"
+export const standsUp = ({ actors: [lead], word, floor }: Shot): boolean =>
+  standing.has(lead.clone.how) || (word.place === "behind" && !floor)
 
 function leavesPaper(into: Spot, beat: number, t: number, life: number, base: Quaternion, { fit }: Room) {
   const lift = smooth((t - 1) / Math.max(1, life - 1.7))

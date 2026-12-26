@@ -6,7 +6,7 @@ import { spot } from "./patterns.js"
 import { type Pose, poseOf } from "./pose.js"
 import { eased } from "./timing.js"
 
-const body = { ratio: 16 / 9, foot: -0.9, tall: 1, high: 1.8, fit: 0.7, sheet: false }
+const body = { ratio: 16 / 9, foot: -0.9, tall: 1, high: 1.8, fit: 0.7, sheet: false, letters: null }
 const crowds = [
   "ring",
   "rows",
@@ -95,7 +95,7 @@ describe("where the things in a shot stand", () => {
   })
 
   it("stands a print on its edge, lays a tilted one on the floor, and piles prints up", () => {
-    const sheet = { ...body, foot: -1, high: 2, fit: 0.625, sheet: true }
+    const sheet = { ...body, foot: -1, high: 2, fit: 0.625, sheet: true, letters: null }
     const placed = (changes: Partial<Actor>) => {
       const actor = sampleActor({ form: "print", ...changes })
       return placesOf(poseOf(sampleShot({ actors: [actor], floor: true }), actor, 1, sheet))

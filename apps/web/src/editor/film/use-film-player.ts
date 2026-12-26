@@ -3,6 +3,7 @@ import type { Film, OpenFilm } from "@airdesign/film"
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { readViews } from "@/editing/use-asset-urls"
 import { watchedValue } from "../shell/index"
+import { faceOf } from "./film-face"
 import { type FilmPlace, frameAt, lengthOf, placeAt, startOf } from "./film-time"
 
 type FilmTrouble = "browser" | "closed" | "drawing" | "silent"
@@ -61,6 +62,7 @@ export function useFilmPlayer(deck: string, film: Film | null) {
       openFilm({
         film: first,
         media: pictureOf(deck),
+        face: faceOf,
         canvas,
         sound: filmSound(),
         on: (news) => {

@@ -1,5 +1,6 @@
 import { Euler, Matrix4, Quaternion, Vector3 } from "three"
 import type { Actor } from "../film.js"
+import type { Letters } from "../letters/letters.js"
 import { circle, dice, fract } from "./numbers.js"
 import { pointsInWord } from "./word-points.js"
 
@@ -107,12 +108,13 @@ export type Room = {
   readonly high: number
   readonly fit: number
   readonly sheet: boolean
+  readonly letters: Letters | null
 }
 type Clone = Actor["clone"]
 
-export const countOf = ({ how, n, word }: Clone, { ratio, tall }: Room): number => {
+export const countOf = ({ how, n, word }: Clone, { ratio, tall, letters }: Room): number => {
   if (how === "one") return 1
-  return how === "word" ? pointsInWord(word || "AIR", n, ratio, tall).length : n
+  return how === "word" ? pointsInWord(letters, word || "AIR", n, ratio, tall).length : n
 }
 
 export function arrange(into: Spot, clone: Clone, index: number, count: number, time: number, room: Room): void {
@@ -173,7 +175,7 @@ export function arrange(into: Spot, clone: Clone, index: number, count: number, 
       return
     }
     case "word": {
-      const point = pointsInWord(clone.word || "AIR", clone.n, room.ratio, room.tall)[index]
+      const point = pointsInWord(room.letters, clone.word || "AIR", clone.n, room.ratio, room.tall)[index]
       if (point === undefined) {
         into.size = 0
         return

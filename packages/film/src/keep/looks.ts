@@ -1,9 +1,9 @@
-import type { Scene, Shot } from "../film.js"
+import { type Scene, type Shot, speaks } from "../film.js"
 
 const hex = (bytes: ArrayBuffer) =>
   [...new Uint8Array(bytes).slice(0, 16)].map((byte) => byte.toString(16).padStart(2, "0")).join("")
 
-export const nameOf = async (bytes: BufferSource): Promise<string> => hex(await crypto.subtle.digest("SHA-256", bytes))
+const nameOf = async (bytes: BufferSource): Promise<string> => hex(await crypto.subtle.digest("SHA-256", bytes))
 
 export const keyOf = async (parts: unknown): Promise<string> => nameOf(new TextEncoder().encode(JSON.stringify(parts)))
 
@@ -12,11 +12,13 @@ export type Looks = {
   readonly material: (id: string) => Promise<string | null>
 }
 
-export function looksIn({ material, shown }: Scene): Looks {
+export function looksIn({ material, shown, face }: Scene): Looks {
   const materials = new Map<string, Promise<string | null>>()
 
-  async function shotLook({ id: _, skipped: __, ...drawing }: Shot): Promise<string> {
-    return keyOf([drawing, await Promise.all(drawing.actors.map(async ({ cast }) => materialLook(cast)))])
+  async function shotLook(shot: Shot): Promise<string> {
+    const { id: _, skipped: __, ...drawing } = shot
+    const casts = await Promise.all(drawing.actors.map(async ({ cast }) => materialLook(cast)))
+    return keyOf([drawing, casts, speaks(shot) ? (face ?? "") : null])
   }
 
   async function lookOf(id: string): Promise<string | null> {

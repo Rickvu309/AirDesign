@@ -59,9 +59,12 @@ describe("which pieces of a film must be drawn again", () => {
     expect(small.get("first")).not.toEqual((await keysOf(film)).get("first"))
   })
 
-  it("keeps films with other lettering apart", async () => {
-    const lettered = await keysOf(film, { ...quality, letters: "another-face" })
-    expect(lettered.get("first")).not.toEqual((await keysOf(film)).get("first"))
+  it("redraws only the shots with words when the typeface changes", async () => {
+    const word = { ...first.word, text: "GO", place: "behind" } as const
+    const lettered = (face: string) => keysOf({ ...film, face, shots: [{ ...first, word }, second] })
+    const [before, after] = [await lettered("anton"), await lettered("bodoni")]
+    expect(after.get("first")).not.toEqual(before.get("first"))
+    expect(after.get("second")).toEqual(before.get("second"))
   })
 
   it("covers every frame once, in pieces of at most two seconds", async () => {

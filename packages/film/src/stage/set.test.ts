@@ -40,8 +40,8 @@ const land: Cast = {
 }
 
 function staged(shot: Shot, width: number, height: number) {
-  const set = openSet({ mesh: new Mesh(), write: () => undefined, hang: () => undefined })
-  const stage = set.stageFor(sampleFilm(), shot, () => land, { width, height })
+  const set = openSet(silent())
+  const stage = set.stageFor(sampleFilm(), shot, () => land, null, { width, height })
   stage.pose(80, { when: "alone" })
   return { set, stage, camera: cameraOf(stage, width / height) }
 }
@@ -63,6 +63,13 @@ const photo = (): Cast => {
   return { ...land, world: null, box, round: { map: new Texture(), picture, found, texels: 20 } }
 }
 
+const silent = () => ({
+  mesh: new Mesh(),
+  write: () => undefined,
+  clear: () => undefined,
+  hang: () => undefined,
+  seen: () => [],
+})
 const small = { width: 320, height: 180 }
 
 const seenFrom = (el: number, far: number) => {
@@ -111,8 +118,8 @@ describe("a photo world on the set", () => {
     const camera = { ...seenFrom(10, 4), to: { ...seenFrom(10, 4).to, az: 40 } }
     const shot = sampleShot({ beats: 8, actors: [spins], camera })
     const at = (frame: number, stops: Partial<Shot>) => {
-      const set = openSet({ mesh: new Mesh(), write: () => undefined, hang: () => undefined })
-      const stage = set.stageFor(sampleFilm({ bpm: 120, fps: 24 }), { ...shot, ...stops }, () => land, small)
+      const set = openSet(silent())
+      const stage = set.stageFor(sampleFilm({ bpm: 120, fps: 24 }), { ...shot, ...stops }, () => land, null, small)
       stage.pose(frame, { when: "alone" })
       const place = new Matrix4()
       const crowd = stage.scene.children.find((child) => child instanceof InstancedMesh)!
@@ -127,16 +134,16 @@ describe("a photo world on the set", () => {
   })
 
   it("clears the shot before away, and shows each round photo at its own time", () => {
-    const set = openSet({ mesh: new Mesh(), write: () => undefined, hang: () => undefined })
+    const set = openSet(silent())
     const film = sampleFilm({ bpm: 120 })
     const size = { width: 320, height: 180 }
     const crowd = sampleShot({ actors: [sampleActor({ clone: { ...sampleActor().clone, n: 9, how: "wall" } })] })
-    set.stageFor(film, crowd, () => land, size).pose(4, { when: "alone" })
+    set.stageFor(film, crowd, () => land, null, size).pose(4, { when: "alone" })
     const actors = [0, 2, 4, 6].map((at) => sampleActor({ at })) as [Shot["actors"][0], ...Shot["actors"]]
     const casts = new Map(actors.map((actor) => [actor, photo()]))
     const slotAt = (frame: number, changes: Partial<Shot>) => {
       const shot = sampleShot({ beats: 8, actors, set: { name: "round", props: {} }, ...changes })
-      const stage = set.stageFor(film, shot, (actor) => casts.get(actor), size)
+      const stage = set.stageFor(film, shot, (actor) => casts.get(actor), null, size)
       stage.pose(frame, { when: "alone" })
       const left = stage.scene.children.filter((each) => each instanceof InstancedMesh && each.visible)
       expect(left).toEqual([])
@@ -153,10 +160,10 @@ describe("where the lens is sharp", () => {
   it("is on the front of a deep thing", () => {
     const focusOf = (deep: number) => {
       const box = new Box3(new Vector3(-1, -1, -deep), new Vector3(1, 1, deep))
-      const set = openSet({ mesh: new Mesh(), write: () => undefined, hang: () => undefined })
+      const set = openSet(silent())
       const shot = sampleShot({ actors: [sampleActor()] })
       const cast = { ...land, world: null, box }
-      return set.stageFor(sampleFilm(), shot, () => cast, { width: 160, height: 90 }).eye(0).focus
+      return set.stageFor(sampleFilm(), shot, () => cast, null, { width: 160, height: 90 }).eye(0).focus
     }
     expect(focusOf(0.1) - focusOf(0.5)).toBeCloseTo(0.36, 6)
   })

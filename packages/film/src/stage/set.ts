@@ -18,18 +18,22 @@ import {
 import type { Act, Acting } from "./act.js"
 import { type Actor, beatsIn, type Film, framesIn, heldAt, ratioOf, type Shot } from "../film.js"
 import { type Moment, type Size, smallPicture, type Stage } from "../light/show.js"
-import { aim } from "../light/studio.js"
+import { lightOf } from "../light/daylight.js"
 import type { Card } from "../photo/skins.js"
 import type { Solid } from "../photo/solid.js"
 import { coverOf, eyeOf, stepBack } from "../pose/eye.js"
-import { clamp, dice, mix, radians, smooth } from "../pose/numbers.js"
+import { clamp, dice, radians, smooth } from "../pose/numbers.js"
 import { type Pose, poseOf, opensOnto, standsUp } from "../pose/pose.js"
 import { spot } from "../pose/patterns.js"
 import { roundSheet } from "../round/stage.js"
 import { type Crowd, crowdOf } from "./crowd.js"
-import { groundOf } from "./ground.js"
+import { groundOf, hangGround, lay as layGround, wallBehind } from "./ground.js"
 import { type Side, sideSeen } from "./around.js"
+import { type Box, seenBy } from "./seen.js"
 import { type Sign, signOf } from "./sign.js"
+import { standingLetters } from "./standing.js"
+import { type Thing, titleOf } from "./title.js"
+import type { Letters } from "../letters/letters.js"
 
 export type Cast = Solid & {
   readonly sides?: readonly Side[]
@@ -39,7 +43,6 @@ export type Cast = Solid & {
   readonly rest: () => void
 }
 export type CastFor = (actor: Actor) => Cast | undefined
-export type Box = { readonly x: number; readonly y: number; readonly width: number; readonly height: number }
 export type Hit = { readonly slot: number; readonly index: number }
 
 const slabs = 8
@@ -73,7 +76,8 @@ export function openSet(sign: Sign = signOf()) {
   const standing = new Map<number, { readonly place: Matrix4; readonly box: Box3 }>()
   const face = new PlaneGeometry(2, 2).rotateY(Math.PI / 2)
   const sheet = roundSheet()
-  scene.add(ground, sign.mesh, sheet.mesh)
+  const standsHere = standingLetters()
+  scene.add(ground, sign.mesh, standsHere.group, sheet.mesh)
   const place = new Matrix4()
   const shift = new Vector3()
   const shifted = new Matrix4()
@@ -87,6 +91,7 @@ export function openSet(sign: Sign = signOf()) {
   let shown: Object3D | null = null
   let wide = 1
   let fine = true
+  let letters: Letters | null = null
 
   function crowdFor(slot: number, id: string, cast: Cast, level: number | "flesh", need: number): Crowd {
     const key = `${slot}|${id}|${level}`
@@ -149,6 +154,7 @@ export function openSet(sign: Sign = signOf()) {
       high: cast.top - cast.foot,
       fit: cast.fit,
       sheet: cast.sheet,
+      letters,
     })
     if (pose.count === 0) return
     const sliced = actor.form === "cuts" && cast.flesh !== null && pose.most <= mostSliced
@@ -242,26 +248,6 @@ export function openSet(sign: Sign = signOf()) {
     for (const crowd of crowds.values()) crowd.end(moment)
   }
 
-  function hangGround({ actors: [lead], camera: { from, to }, light, floor, ground: colour }: Shot, wall: boolean) {
-    ground.visible = floor && !opensOnto(lead)
-    ground.material.color.set(colour).multiplyScalar(0.12)
-    ground.material.opacity = mix(0.5, 0.72, light.hard)
-    const az = ((from.az + to.az) / 2) * radians
-    const { how } = lead.clone
-    const off =
-      how === "one"
-        ? 1.17 * lead.size
-        : how === "word"
-          ? 0.5
-          : how === "swarm"
-            ? 7
-            : how === "sphere" || how === "spiral"
-              ? 3.4
-              : 0.62
-    ground.rotation.set(wall ? 0 : -Math.PI / 2, wall ? az : 0, 0)
-    ground.position.set(wall ? -Math.sin(az) * off : 0, 0, wall ? -Math.cos(az) * off : 0)
-  }
-
   function perform(
     shot: Shot,
     cast: Cast,
@@ -294,21 +280,51 @@ export function openSet(sign: Sign = signOf()) {
     if (moment.when !== "between") for (const crowd of crowds.values()) crowd.end(moment)
   }
 
-  function lie(under: number) {
-    ground.visible = true
-    ground.rotation.set(-Math.PI / 2, 0, 0)
-    ground.position.set(0, under, 0)
+  function withThing(shot: Shot, at: Vector3, size: number, thing: Cast): Shot {
+    const [lead, ...others] = shot.actors
+    const turn = (shot.camera.from.az + shot.camera.to.az) / 2
+    const off = ((thing.box.min.x + thing.box.max.x) / 2) * thing.fit * size
+    const rests = shot.floor && !standsUp(shot)
+    const placed = {
+      ...lead,
+      size,
+      x: at.x - off * Math.cos(turn * radians),
+      y: at.y - (rests ? 0 : thing.foot * thing.fit * size),
+      z: at.z + off * Math.sin(turn * radians),
+      turn: lead.turn + turn,
+    }
+    return { ...shot, actors: [placed, ...others] }
   }
 
-  function stageFor(film: Staged, shot: Shot, castFor: CastFor, { width, height }: Size): Stage {
+  function stageFor(
+    film: Staged,
+    asked: Shot,
+    castOf: CastFor,
+    spoken: Letters | null,
+    { width, height }: Size,
+  ): Stage {
     const ratio = width / height
+    letters = spoken
     fine = height > smallPicture
     for (const [key, crowd] of crowds) {
       if (crowds.size <= crowdsHeld) break
       drop(key, crowd)
     }
+    const cast = castOf(asked.actors[0])
+    const wallAt = wallBehind(asked)
+    const ownWay = cast?.act !== undefined || cast?.round !== undefined
+    const thing: Thing | null =
+      cast === undefined || ownWay || asked.actors[0].clone.how !== "one"
+        ? null
+        : {
+            wide: (cast.box.max.x - cast.box.min.x) * cast.fit,
+            high: (cast.top - cast.foot) * cast.fit,
+            deep: (cast.box.max.z - cast.box.min.z) * cast.fit,
+          }
+    const title = letters === null || ownWay ? null : titleOf(asked, letters, thing, ratio, wallAt)
+    const shot = cast === undefined || !title?.thing ? asked : withThing(asked, title.thing.at, title.thing.size, cast)
+    const castFor: CastFor = (actor) => castOf(actor === shot.actors[0] ? asked.actors[0] : actor)
     const [lead] = shot.actors
-    const cast = castFor(lead)
     const high = cast === undefined ? 1.05 : (cast.top - cast.foot) * cast.fit * lead.size
     const solid = lead.form === "solid" || lead.form === "cuts"
     const front = cast === undefined || !solid ? 0 : cast.fit * lead.size * 0.9
@@ -319,8 +335,9 @@ export function openSet(sign: Sign = signOf()) {
     const heldOf = (frame: number) => heldAt(shot, beatOf(frame))
     const looking = new Vector3()
     let far = 5
-    hangGround(shot, standsUp(shot))
-    const lamp = { toward: aim(shot.light.az, shot.light.el), wide: mix(0.24, 0.03, shot.light.hard) }
+    standsHere.stand(null)
+    hangGround(ground, shot, wallAt)
+    const lit = lightOf(shot, beatOf)
     const { place: worded, ...word } = shot.word
     const titled: Shot = { ...shot, word: { ...word, place: worded === "none" ? worded : "front" } }
     const photos = shot.actors.map((actor) => castFor(actor)?.round)
@@ -339,7 +356,7 @@ export function openSet(sign: Sign = signOf()) {
           if (moment.when === "between") return
           clear()
           for (const crowd of crowds.values()) crowd.end(moment)
-          sign.write(titled, beatOf(frame))
+          sign.write(titled, letters, beatOf(frame))
           sheet.mesh.visible = true
           shown = sheet.mesh
           standing.set(slot, { place: sheet.mesh.matrixWorld, box: castFor(shot.actors[slot]!)!.box })
@@ -349,7 +366,7 @@ export function openSet(sign: Sign = signOf()) {
           sign.hang(titled, camera, eye, ratio)
         },
         reach: () => ({ at: looking, radius: 1 }),
-        lamp,
+        ...lit,
       }
     }
     if (cast?.act !== undefined) {
@@ -357,13 +374,28 @@ export function openSet(sign: Sign = signOf()) {
       const acting = act.on(shot, { ratio, bpm: film.bpm, fps: film.fps })
       let at = 0
       if (acting.under === null) ground.visible = false
-      else lie(acting.under)
+      else layGround(ground, shot, acting.under)
       return {
         scene,
         ground: shot.ground,
         pose(frame, moment) {
-          if (moment.when !== "between") sign.write(titled, beatOf(frame))
-          perform(shot, cast, act, acting, height, heldOf(frame), moment)
+          const beat = beatOf(frame)
+          if (moment.when !== "between") {
+            if (acting.dress === undefined) sign.write(titled, letters, beat)
+            else {
+              sign.clear()
+              acting.dress(beat)
+            }
+          }
+          perform(
+            shot,
+            cast,
+            act,
+            acting,
+            height,
+            heldAt({ beats: shot.beats, ...(acting.stops ?? shot) }, beat),
+            moment,
+          )
         },
         eye(frame) {
           at = beatOf(frame)
@@ -374,15 +406,21 @@ export function openSet(sign: Sign = signOf()) {
         },
         reach: () => acting.reach(at),
         ...(acting.open !== undefined && { open: (frame: number) => acting.open!(beatOf(frame)) }),
-        lamp,
+        ...lit,
+        ...(acting.window !== undefined && { window: (frame: number) => acting.window!(beatOf(frame)) }),
+        ...(acting.samples !== undefined && { samples: acting.samples }),
       }
     }
+    standsHere.stand(title)
     const eye = (frame: number) => eyeOf(shot, beatOf(frame), ratio, high, near)
     return {
       scene,
       ground: shot.ground,
       pose(frame, moment) {
-        if (moment.when !== "between") sign.write(shot, beatOf(frame))
+        if (moment.when !== "between") {
+          sign.write(shot, letters, beatOf(frame))
+          standsHere.write(shot, beatOf(frame))
+        }
         pose(shot, castFor, heldOf(frame), ratio, moment, eye(frame).at)
       },
       eye,
@@ -392,37 +430,28 @@ export function openSet(sign: Sign = signOf()) {
         sign.hang(shot, camera, eye, ratio)
       },
       reach: () => ({ at: looking, radius: Math.min(wide, far * 1.5 + 2) * 1.05 }),
-      lamp,
+      ...lit,
     }
   }
 
   function boxes(shot: Shot, camera: PerspectiveCamera): (Box | null)[] {
     return shot.actors.map((_, slot) => {
-      const low = new Vector2(Infinity, Infinity)
-      const top = new Vector2(-Infinity, -Infinity)
-      const hold = ({ min, max }: Box3, at: Matrix4) => {
-        for (let side = 0; side < 8; side++) {
-          corner.set(side & 1 ? max.x : min.x, side & 2 ? max.y : min.y, side & 4 ? max.z : min.z)
-          corner.applyMatrix4(at).project(camera)
-          if (corner.z > 1) continue
-          low.min(new Vector2(corner.x, corner.y))
-          top.max(new Vector2(corner.x, corner.y))
-        }
-      }
+      const seen = seenBy(camera)
       const land = standing.get(slot)
-      if (land !== undefined) hold(land.box, land.place)
+      if (land !== undefined) seen.hold(land.box, land.place)
       for (const { mesh, shows, slot: owner, cast } of crowds.values()) {
         if (land !== undefined || owner !== slot || !mesh.visible || mesh.material === cast.flesh?.skin) continue
         for (let index = 0; index < mesh.count; index += Math.max(1, Math.floor(mesh.count / 120))) {
           if (!shows(index)) continue
           mesh.getMatrixAt(index, place)
-          hold(cast.box, place)
+          seen.hold(cast.box, place)
         }
       }
-      if (top.x < low.x) return null
-      return { x: (low.x + 1) / 2, y: (1 - top.y) / 2, width: (top.x - low.x) / 2, height: (top.y - low.y) / 2 }
+      return seen.box()
     })
   }
+
+  const letterBoxes = (camera: PerspectiveCamera) => [...standsHere.seen(camera), ...sign.seen(camera)]
 
   function pick(camera: PerspectiveCamera, x: number, y: number): Hit | null {
     const caster = new Raycaster()
@@ -455,5 +484,5 @@ export function openSet(sign: Sign = signOf()) {
     for (const [key, crowd] of crowds) if (skins.has(crowd.cast.skin)) drop(key, crowd)
   }
 
-  return { stageFor, boxes, pick, forget }
+  return { stageFor, boxes, letterBoxes, pick, forget }
 }

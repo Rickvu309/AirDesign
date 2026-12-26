@@ -78,10 +78,27 @@ export type Shot = {
   readonly camera: { readonly from: CameraFrame; readonly to: CameraFrame; readonly ease: Ease }
   readonly ground: string
   readonly floor: boolean
-  readonly word: { readonly text: string; readonly place: Place; readonly size: number; readonly ink: string }
+  readonly word: {
+    readonly text: string
+    readonly place: Place
+    readonly size: number
+    readonly ink: string
+    readonly x?: number
+    readonly y?: number
+    readonly arrive?: "letters" | "whole"
+    readonly make?: "solid" | "painted"
+    readonly line?: string
+  }
   readonly freeze?: number
   readonly thaw?: number
-  readonly light: { readonly az: number; readonly el: number; readonly hard: number }
+  readonly light: {
+    readonly az: number
+    readonly el: number
+    readonly hard: number
+    readonly window?: number
+    readonly sky?: number
+    readonly sweep?: number
+  }
   readonly set?: { readonly name: string; readonly props: Readonly<Record<string, number | boolean | string>> }
   readonly skipped?: boolean
 }
@@ -112,16 +129,22 @@ export type Film = {
   readonly shots: readonly [Shot, ...Shot[]]
   readonly material: readonly Material[]
   readonly score?: Score
+  readonly face?: string
 }
 
-export type Scene = Pick<Film, "bpm" | "fps" | "shape" | "material"> & { readonly shown: readonly Shot[] }
+export type Scene = Pick<Film, "bpm" | "fps" | "shape" | "material" | "face"> & { readonly shown: readonly Shot[] }
 
-export function sceneOf({ bpm, fps, shape, material, shots }: Film): Scene {
+export function sceneOf({ bpm, fps, shape, material, shots, face }: Film): Scene {
   const shown = new Set(material.flatMap(({ from }) => ("shot" in from ? [from.shot] : [])))
-  return { bpm, fps, shape, material, shown: shots.filter(({ id }) => shown.has(id)) }
+  const own = { bpm, fps, shape, material, ...(face === undefined ? {} : { face }) }
+  return { ...own, shown: shots.filter(({ id }) => shown.has(id)) }
 }
 
 export type Cut = { readonly shot: Shot; readonly at: number; readonly frames: number; readonly drawn: number }
+
+export const speaks = ({ actors, word }: Shot): boolean =>
+  (word.place !== "none" && `${word.text}${word.line ?? ""}`.trim() !== "") ||
+  actors.some(({ clone }) => clone.how === "word")
 
 type Tempo = Pick<Film, "bpm" | "fps">
 

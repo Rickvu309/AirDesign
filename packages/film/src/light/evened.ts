@@ -1,6 +1,6 @@
 import { DataTexture, FloatType, LinearFilter, RepeatWrapping, RGBAFormat, Vector3 } from "three"
 import { type Shader, swapped } from "./look.js"
-import { studioOf, whiteRoom } from "./studio.js"
+import { skyShare, studioOf, whiteRoom } from "./studio.js"
 
 const across = 32
 const down = 16
@@ -10,7 +10,7 @@ function litAll(): DataTexture {
   const { sample } = studioOf(whiteRoom)
   const lights = Array.from({ length: samples }, (_, at) => {
     const toward = new Vector3()
-    const power = sample((at + 0.5) / samples, ((at + 1) * 0.6180339887498949) % 1, toward) / samples
+    const power = (skyShare * sample((at + 0.5) / samples, ((at + 1) * 0.6180339887498949) % 1, toward)) / samples
     return { x: toward.x * power, y: toward.y * power, z: toward.z * power }
   })
   const data = new Float32Array(across * down * 4)
@@ -33,7 +33,11 @@ function litAll(): DataTexture {
 
 let light: DataTexture | null = null
 
+export const daylight = { value: 1 }
+const expected = 0.5
+
 const parts = `uniform sampler2D litAll;
+uniform float daylight;
 varying vec3 vFirst;
 varying vec3 vToward;
 varying vec3 vFaced;
@@ -43,7 +47,9 @@ float litFrom(vec3 normal) {
   float light = texture2D(litAll, place).r;
   #if NUM_SPOT_LIGHTS > 0
   vec3 lamp = spotLights[0].position + vViewPosition;
-  light += spotLights[0].color.r * saturate(dot(normalize(lamp), normal)) / dot(lamp, lamp);
+  float faces = saturate(dot(normalize(lamp), normal));
+  faces = mix(max(faces, ${expected.toFixed(2)}), faces, .5 * saturate(daylight));
+  light += spotLights[0].color.r * faces / dot(lamp, lamp);
   #endif
   return light;
 }
@@ -72,6 +78,7 @@ type Evenly = { readonly own: string; readonly quiet: string; readonly facing?: 
 export function evened(shader: Shader, { own, quiet, facing = "vec3(0., 0., 1.)" }: Evenly) {
   light ??= litAll()
   shader.uniforms.litAll = { value: light }
+  shader.uniforms.daylight = daylight
   shader.vertexShader = `varying vec3 vFirst;\nvarying vec3 vToward;\nvarying vec3 vFaced;\n${swapped(shader.vertexShader, "#include <begin_vertex>", `#include <begin_vertex>\n${first(facing)}`)}`
   const lit = swapped(shader.fragmentShader, "#include <lights_pars_begin>", `#include <lights_pars_begin>\n${parts}`)
   shader.fragmentShader = swapped(
