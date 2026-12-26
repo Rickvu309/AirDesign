@@ -1,20 +1,10 @@
 import * as doom from "@airdesign/doom"
+import { photoColors } from "@airdesign/taste"
 import { expect, test, vi } from "vitest"
 import { filmCopy } from "@/copy/film-copy"
 import { hsvOf } from "@/design/color-choices"
 import type { photoAsk } from "../photo-edit/index"
-import {
-  castOf,
-  castWrites,
-  colorsOf,
-  isLifted,
-  isWhole,
-  materialId,
-  nameFor,
-  recast,
-  wholePhoto,
-  withCut,
-} from "./film-photos"
+import { castOf, castWrites, isLifted, isWhole, materialId, nameFor, recast, wholePhoto, withCut } from "./film-photos"
 import { cutOf } from "./photo-cut"
 import { readFilm } from "./read-film"
 import { actor, deckOf, edited, filmWith, ink, picture, shot } from "./testing/film-file"
@@ -24,12 +14,12 @@ const paint = (...colors: readonly (readonly [number, number, number])[]) =>
 const hueIn = (color: doom.Hex | undefined) => Math.round(hsvOf(color!.slice(1)).hue)
 
 test("a film's colors come from the photo, and a photo without color still gets five", () => {
-  const colors = colorsOf([...paint([220, 40, 30], [30, 60, 200], [240, 240, 240]), 0, 255, 0, 0])
+  const colors = photoColors([...paint([220, 40, 30], [30, 60, 200], [240, 240, 240]), 0, 255, 0, 0])
   expect(colors).toHaveLength(5)
   expect(hueIn(colors[0])).toBeLessThan(8)
   expect(Math.abs(hueIn(colors[2]) - 229)).toBeLessThan(4)
   for (const pixels of [[], paint([128, 128, 128], [20, 20, 20])])
-    expect(new Set(colorsOf(pixels)).size, JSON.stringify(pixels.slice(0, 4))).toBe(5)
+    expect(new Set(photoColors(pixels)).size, JSON.stringify(pixels.slice(0, 4))).toBe(5)
 })
 
 test("a photo is named after its file, unless a camera named it", () => {
@@ -38,8 +28,8 @@ test("a photo is named after its file, unless a camera named it", () => {
     expect(nameFor(file), file).toBe(filmCopy.photos.yours)
 })
 
-const kettle = withCut(wholePhoto("Kettle", picture("c"), colorsOf(paint([220, 40, 30])), false), picture("d"), [
-  ...colorsOf(paint([220, 40, 30])),
+const kettle = withCut(wholePhoto("Kettle", picture("c"), photoColors(paint([220, 40, 30])), false), picture("d"), [
+  ...photoColors(paint([220, 40, 30])),
 ])
 
 test("another photo takes the thing's place with its name, its colors and all its copies, and the file takes it", () => {

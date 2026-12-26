@@ -32,7 +32,11 @@ function groupAnchor(draft: Draft, id: NodeId | null, field: string): NodeId | n
     : stop("shape", id, field, "needs", { code: "populated-slide-group" })
 }
 
-function addSlide(draft: Draft, { group, after }: InsertSlide, starts: StartRules): NodeId {
+export function addSlide(
+  draft: Draft,
+  { group, after }: Pick<InsertSlide, "group" | "after">,
+  starts: StartRules,
+): NodeId {
   const { doom } = draft
   if (group === undefined && after === null) stop("shape", undefined, "after", "form", { code: "first-in-group" })
   if (deckNode(doom) === undefined) stop("missing")

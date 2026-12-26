@@ -46,6 +46,7 @@ export async function captureSlide(
   slide: doom.NodeId,
   assetUrl: (asset: string) => string | undefined,
 ): Promise<SlideCapture> {
+  if (doom.deckProduct(view) === "motion") return null
   const canvas = await slideCanvas(view, slide, assetUrl, Math.min(screenshotWidths.usual, doom.deckOf(view).size.w))
   if (canvas === "fonts") return { failure: "fonts" }
   return canvas === null ? null : encodeScreenshot(canvas)

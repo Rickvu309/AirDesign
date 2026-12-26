@@ -9,6 +9,7 @@ import { StatusPill } from "@/components/ui/status-pill"
 import { filmCopy } from "@/copy/film-copy"
 import { productCopy } from "@/copy/product-copy"
 import { useSaveNotice } from "@/editing/save-shown"
+import { SlideScreenshots } from "@/editing/use-slide-screenshots"
 import { useDoomSlice } from "@/lib/doom-slice"
 import { useNewerReload } from "@/lib/newer-build"
 import {
@@ -42,6 +43,7 @@ import { useShotChanges } from "./use-shot-changes"
 import { useShotMenu } from "./use-shot-menu"
 import { useShotMove } from "./use-shot-move"
 import { placeNear } from "./shot-order"
+import { shotSheet } from "./shot-sheet"
 
 function drafted(film: Film, draft: FilmDraft): Film {
   if (draft.kind === "tempo") return { ...film, bpm: draft.bpm }
@@ -148,6 +150,13 @@ export function FilmScreen({
   const cut = read.cuts[current]
   const thingIn = (of: FilmCut | undefined) => materialIn(read.wide, of?.kept.actors[0]?.cast)
   const thing = thingIn(cut)
+  const { player: drawer } = player
+  const asSaved = draft === null && (player.trouble === null || player.trouble === "silent")
+  const capture = useMemo(
+    () =>
+      drawer === null || !asSaved ? null : (view: doom.Doom, slide: doom.NodeId) => shotSheet(drawer, view, slide),
+    [drawer, asSaved],
+  )
   const lost = player.trouble === "browser" || player.trouble === "closed"
   const target = viewOnly || lost || cut === undefined ? null : { cut, thing }
   const [tool, setTool] = useState<FilmTool | null>(null)
@@ -228,6 +237,7 @@ export function FilmScreen({
       data-film-ready={player.player === null ? undefined : id}
     >
       <EditorToaster />
+      {capture === null ? null : <SlideScreenshots client={client} capture={capture} />}
       <ThinNoticeView notice={notice} onTryAgain={() => void client.saved().then(() => window.location.reload())} />
       <div className="relative flex min-h-0 flex-1 flex-col bg-canvas">
         <Head client={client} start={start} viewOnly={viewOnly} viewer={viewer} />

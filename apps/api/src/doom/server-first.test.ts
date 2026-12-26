@@ -79,8 +79,9 @@ const looks = [
   ["theme style with a background blur", "tab", { effects: "glow" }] as const,
 ]
 
-function opened(looks: readonly object[], wait = 5_000) {
+function opened(looks: readonly object[], wait = 5_000, product: "deck" | "motion" = "deck") {
   const { doom: fold, slides } = doom.doomFromTree({
+    size: { w: 1920, h: 1080, product },
     theme: { ...testTheme, effectStyles: { ...testTheme.effectStyles, glow: [blurred] } },
     slides: looks.map((look, at) => ({
       children: [
@@ -159,6 +160,15 @@ it("gives an agent the open tab's picture when it is first, so a slow or stuck s
   tabSends(1, "tab too")
   expect(await taking).toEqual(["tab", "tab too"])
   expect(server.paints).toHaveLength(1)
+})
+
+it("asks only the open tab for a film's shots", async () => {
+  const { server, take, wanted, tabSends, slides } = opened([plain], undefined, "motion")
+  const taking = take()
+  expect(wanted()).toEqual(slides)
+  tabSends(0, "tab")
+  expect(await taking).toEqual(["tab"])
+  expect(server.paints).toHaveLength(0)
 })
 
 it("adds nothing to a server that is painting for another agent or exporting a deck, and waits for the open tab as before", async () => {

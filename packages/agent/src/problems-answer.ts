@@ -19,6 +19,7 @@ import { layoutChecked, shownProblems } from "./budget.js"
 import type { DeckId } from "@airdesign/catalog"
 
 import type { DeckHost, Unmeasured } from "./deck-host.js"
+import { filmProblems } from "./film-problems.js"
 import { type Turns, turns } from "./hand-back.js"
 import { letterOnes } from "./letter-one.js"
 import { madeInTab } from "./once-ids.js"
@@ -404,6 +405,8 @@ async function checkedHere(
 ): Promise<Checked> {
   try {
     const slides = touched()
+    if (doom.deckProduct(fold) === "motion")
+      return { laid: { problems: filmProblems(fold, slides), layout: "untouched" } }
     const stale = staleNumbers(fold, slides)
     const numbers = [
       ...stale.unchecked.map((slide) => ({ slide, numbers: true as const })),

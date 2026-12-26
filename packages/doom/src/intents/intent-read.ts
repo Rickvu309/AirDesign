@@ -58,7 +58,7 @@ import { rangesOf, wordLooksOf } from "./word-looks.js"
 import { type NamedLook, namedValues } from "./intent-named.js"
 import { readDeckSize, type Props } from "../model/index.js"
 import { type ValueChanges, readValueChanges } from "../model/index.js"
-import type { Variables } from "../model/index.js"
+import type { Shot, Variables } from "../model/index.js"
 
 export type { IntentBox, IntentFill, IntentGradient, IntentLook } from "../model/index.js"
 export type { IntentColor } from "../model/index.js"
@@ -108,6 +108,17 @@ export type Intent =
       readonly op: "define"
       readonly entries: Readonly<Record<string, DeckDefinitions[string] | null>>
       readonly follow?: readonly { readonly target: NodeId; readonly base: TreeNode; readonly next: TreeNode }[]
+    }
+  | {
+      readonly op: "film"
+      readonly entries?: Readonly<Record<string, unknown>>
+      readonly shot?: {
+        readonly target?: NodeId
+        readonly after?: NodeId | null
+        readonly name?: string
+        readonly notes?: string
+        readonly props?: Shot
+      }
     }
   | {
       readonly op: "repaint"

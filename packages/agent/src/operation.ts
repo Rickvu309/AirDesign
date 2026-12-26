@@ -53,7 +53,7 @@ export type OperationContext = {
   readonly cut: (drawing: string, notes: readonly string[]) => void
 }
 
-export const stepped = ["paste", "rebuild", "define", "repaint"] as const
+export const stepped = ["paste", "rebuild", "define", "repaint", "film"] as const
 type Stepped = Extract<doom.Intent, { readonly op: (typeof stepped)[number] }>
 
 export type AccountHost = Pick<

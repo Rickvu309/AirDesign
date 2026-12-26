@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
+import { photoBehind } from "@airdesign/taste"
 import { filmCopy } from "@/copy/film-copy"
-import { hexOf, hsvOf } from "@/design/color-choices"
 import { shotWrites } from "./film-writes"
 import type { FilmCut, FilmRead } from "./read-film"
 
@@ -10,55 +10,6 @@ export type Material = ReturnType<typeof doom.materialsOf>[number][1]
 export type Cast = { readonly id: string; readonly material: Material | undefined }
 
 const seen = 200
-const apart = 80
-const strongest = 5
-
-function strongestOf(pixels: ArrayLike<number>): readonly string[] {
-  const bins = new Map<number, [number, number, number, number]>()
-  for (let at = 0; at < pixels.length; at += 4) {
-    if (pixels[at + 3]! < seen) continue
-    const rgb = [pixels[at]!, pixels[at + 1]!, pixels[at + 2]!] as const
-    const most = Math.max(...rgb)
-    const vivid = most === 0 ? 0 : (most - Math.min(...rgb)) / most
-    const weight = 0.15 + vivid * vivid * 1.4
-    const key = ((rgb[0] >> 5) << 10) | ((rgb[1] >> 5) << 5) | (rgb[2] >> 5)
-    const bin = bins.get(key) ?? [0, 0, 0, 0]
-    bins.set(key, [bin[0] + weight, bin[1] + rgb[0] * weight, bin[2] + rgb[1] * weight, bin[3] + rgb[2] * weight])
-  }
-  const found: (readonly number[])[] = []
-  for (const [weight, ...sums] of [...bins.values()].sort(([one], [other]) => other - one)) {
-    const color = sums.map((sum) => sum / weight)
-    if (found.every((other) => Math.hypot(...color.map((part, at) => part - other[at]!)) > apart)) found.push(color)
-    if (found.length === strongest) break
-  }
-  return found.map((color) => color.map((part) => Math.round(part).toString(16).padStart(2, "0")).join(""))
-}
-
-const grey = 0.12
-const greyHues = [14, 205] as const
-const otherSide = 150
-const between = (one: number, other: number) => Math.abs(((((one - other) % 360) + 540) % 360) - 180)
-
-export function colorsOf(pixels: ArrayLike<number>): readonly doom.Hex[] {
-  const loud = strongestOf(pixels)
-    .map(hsvOf)
-    .map((color) => ({ ...color, chroma: color.saturation * color.value }))
-    .sort((one, other) => other.chroma - one.chroma)
-  const lead = loud.find(({ chroma }) => chroma >= grey)
-  const second = loud.find(({ chroma, hue }) => chroma >= grey && between(hue, lead?.hue ?? hue) > 34)
-  const main = lead?.hue ?? greyHues[0]
-  const other = lead === undefined ? greyHues[1] : (second?.hue ?? main + otherSide)
-  const ink = (hue: number, saturation: number, value: number): doom.Hex =>
-    `#${hexOf({ hue, saturation, value }).toLowerCase()}`
-  return [
-    ink(main, 0.88, 0.96),
-    ink(other, 0.25, 0.89),
-    ink(other, 0.75, 0.21),
-    ink(main + 32, 0.77, 0.94),
-    ink(main, 0.03, 0.95),
-  ]
-}
-
 const spelledLetters = 14
 const fromCamera = /^(img|dsc|pxl|photo|image|picture|screen|untitled|download)|\d{3}/i
 
@@ -153,6 +104,9 @@ export function recast(kept: Kept, was: Cast, now: Chosen): Kept {
 
 export const materialIn = (wide: FilmRead["wide"], id: string | undefined): Material | undefined =>
   doom.materialsOf(wide).find(([each]) => each === id)?.[1]
+
+export const photosOf = (wide: FilmRead["wide"]) =>
+  doom.materialsOf(wide).filter(([id]) => photoBehind(id).paint === undefined)
 
 export const castOf = (wide: FilmRead["wide"], { actors: [lead] }: Kept): Cast => ({
   id: lead?.cast ?? "",

@@ -1,6 +1,6 @@
-import * as doom from "@airdesign/doom"
+import type * as doom from "@airdesign/doom"
+import { filmCamera, filmCameras, filmInk } from "@airdesign/taste"
 import type { filmCopy } from "@/copy/film-copy"
-import { plainInks } from "./film-idea-art"
 
 type Kept = doom.FilmShot
 type KeptActor = Kept["actors"][number]
@@ -34,7 +34,6 @@ const hero = camera(eye(-16, 14, 4.6, { y: 0.42 }), eye(10, 10, 4.1, { y: 0.42 }
 const front = camera(eye(-14, 6, 4.8), eye(10, 8, 4.2), "push")
 
 const restOf = ({ beats }: Kept) => Math.min(32, Math.max(1, beats - 2))
-const readable = 2
 const silent = ({ word }: Kept): Kept["word"] => ({ ...word, place: "none" })
 const isCrowd = ({ actors: [lead] }: Kept) => lead !== undefined && lead.clone.how !== "one"
 
@@ -122,17 +121,11 @@ const forOne: Ideas = [
   ["hop", lead({ form: "solid", move: move("hop", 1, 1) }, () => ({ floor: true }))],
 ]
 
-function inkFor({ ground, word }: Kept, colors: Thing["colors"]): doom.Hex {
-  const strength = (ink: doom.Hex) => doom.contrastRatio(doom.channels(ink), doom.channels(ground))
-  if (strength(word.ink) >= readable) return word.ink
-  return [...colors, ...plainInks].reduce((held, ink) => (strength(ink) > strength(held) ? ink : held))
-}
-
 const said = (shot: Kept, { name, colors }: Thing, place: Kept["word"]["place"], size: number): Kept["word"] => ({
   text: shot.word.text === "" ? [...name.toUpperCase()].slice(0, 40).join("") : shot.word.text,
   place,
   size,
-  ink: inkFor(shot, colors),
+  ink: filmInk(shot.word.ink, shot.ground, colors),
 })
 
 type Around = (cast: string) => readonly KeptActor[]
@@ -317,49 +310,7 @@ const forClone: Ideas = [
   ],
 ]
 
-const near = 4.4
-function distanceTo({ actors: [first] }: Kept): number {
-  if (first === undefined) return near
-  const { how, n } = first.clone
-  const wide = Math.sqrt(n)
-  const stands: Partial<Record<Pattern, number>> = {
-    one: near,
-    word: 13,
-    tunnel: 6,
-    swarm: 9,
-    rain: 6,
-    sphere: 8.5,
-    spiral: 8,
-    avalanche: 7,
-    ring: n <= 40 ? Math.max(5.4, n * 0.42) : 4 + 1.15 * wide,
-    sun: 1.5 + wide * 0.78,
-  }
-  return Math.min(24, Math.max(3.4, (stands[how] ?? 1.5 + wide * 0.72) * first.size))
-}
-
-type Look = Omit<Partial<Eye>, "far"> & { readonly near: number }
-const lenses: Partial<Record<Pattern, number>> = { word: 35, swarm: 35, avalanche: 35, tunnel: 26 }
-const seen =
-  (from: Look, to: Look, ease: Camera["ease"]): Make =>
-  (shot) => {
-    const distance = distanceTo(shot)
-    const held = shot.camera.to
-    const [lead] = shot.actors
-    const at = ({ near: share, ...look }: Look): Eye =>
-      eye(0, 8, distance * share, { mm: lenses[lead?.clone.how ?? "one"] ?? 50, y: held.y, ...look })
-    return { ...shot, camera: camera(at(from), at(to), ease) }
-  }
-
-const forCamera: Ideas = [
-  ["push", seen({ az: -6, near: 1.25 }, { az: 4, near: 0.72 }, "push")],
-  ["pull", seen({ az: 6, el: 4, near: 0.5 }, { az: -8, el: 14, near: 1.15 }, "glide")],
-  ["circle", seen({ az: -62, el: 14, near: 1 }, { az: 48, el: 10, near: 1 }, "glide")],
-  ["low", seen({ az: -18, el: -4, mm: 28, near: 0.62 }, { az: 12, el: 2, mm: 28, near: 0.5 }, "push")],
-  ["above", seen({ az: -10, el: 78, near: 1.1 }, { az: 14, el: 34, near: 1 }, "glide")],
-  ["whip", seen({ az: -75, el: 6, near: 1.2 }, { az: 6, near: 0.85 }, "whip")],
-  ["tilt", seen({ az: -16, roll: -14, near: 1 }, { az: 14, roll: 12, near: 0.8 }, "even")],
-  ["hold", seen({ near: 0.95 }, { near: 0.92 }, "even")],
-]
+const forCamera: Ideas = filmCameras.map((name) => [name, (shot) => ({ ...shot, camera: filmCamera(name, shot) })])
 
 const ideas: Readonly<Record<IdeaGroup, (shot: Kept) => Ideas>> = {
   animate: (shot) => (isCrowd(shot) ? forCrowd : forOne),
