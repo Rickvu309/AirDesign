@@ -2,7 +2,7 @@ import type { Hex, Resolved, ResolvedFace } from "@airdesign/doom"
 import type { Mover, Now } from "../motion.js"
 import { resting } from "../motion.js"
 import type { Area, TypePiece, Typeface } from "../type-pieces.js"
-import { caretAfter, linesUnder, marksBehind } from "./bars.js"
+import { caretAfter, caretShows, linesUnder, marksBehind } from "./bars.js"
 import { counted } from "./count.js"
 import { type Letter, type Row, type Written, writtenIn } from "./letters.js"
 import { respaced } from "./respaced.js"
@@ -109,7 +109,7 @@ function gapsIn(units: readonly Unit[], letters: readonly Letter[], rows: readon
   return gaps
 }
 
-type Typing = { readonly share: number; readonly letters: readonly number[] }
+type Typing = { readonly share: number; readonly rested?: number | undefined; readonly letters: readonly number[] }
 
 export function typePieces(
   { id, text }: Resolved,
@@ -153,7 +153,7 @@ export function typePieces(
     return made
   }
   const everyLetter = [...letters.keys()]
-  const typings: Typing[] = [{ share: whole.typed, letters: everyLetter }]
+  const typings: Typing[] = [{ share: whole.typed, rested: whole.caret, letters: everyLetter }]
   const pieces: TypePiece[] = []
   const pen = (area: readonly Area[], color: Hex, { run }: Letter) => {
     if (area.length > 0 && run.face !== undefined)
@@ -167,20 +167,33 @@ export function typePieces(
   mark(whole, everyLetter)
   for (const { now, letters: on } of units) {
     mark(now, on)
-    typings.push({ share: now.typed, letters: on })
+    typings.push({ share: now.typed, rested: now.caret, letters: on })
   }
 
   const hidden = new Set<number>()
-  const carets: (() => void)[] = []
-  for (const { share, letters: on } of typings) {
-    if (share >= 1 || on.length === 0) continue
+  const carets: TypePiece[] = []
+  for (const { share, rested, letters: on } of typings) {
+    if ((share >= 1 && rested === undefined) || on.length === 0) continue
     const upTo = typedUpTo(
       on.map((at) => letters[at]!),
       share,
     )
     for (const at of on.slice(upTo)) hidden.add(at)
-    const beside = letters[on[Math.max(0, upTo - 1)]!]!
-    if (share > 0) carets.push(() => pen([caretAfter(beside, rows, upTo === 0)], beside.run.color, beside))
+    if (rested === undefined || !caretShows(rested)) continue
+    const at = on[Math.max(0, upTo - 1)]!
+    const { run } = letters[at]!
+    const box = caretAfter(letters[at]!, rows, upTo === 0)
+    const poses = own[at]!.filter(({ now }) => !isResting(now)).map(heldOf)
+    if (run.face === undefined) continue
+    carets.push({
+      face: run.face,
+      size: run.size,
+      color: lastOf([whole, ...own[at]!.map(({ now }) => now)], "ink") ?? run.color,
+      glyphs: [],
+      bars: [box],
+      box,
+      ...(poses.length > 0 && { now: together(poses, box) }),
+    })
   }
 
   let group: Shown[] = []
@@ -206,6 +219,5 @@ export function typePieces(
     group.push(shown)
   }
   flush()
-  for (const caret of carets) caret()
-  return pieces
+  return [...pieces, ...carets]
 }

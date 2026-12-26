@@ -4,7 +4,7 @@ import { joinerOf } from "../flat/join/joiner.js"
 import type { Moment } from "../flat/mean.js"
 import type { Picture } from "../flat/fills.js"
 import { carriedOver } from "../flat/carried.js"
-import { around } from "../flat/geometry.js"
+import { around, type Matrix } from "../flat/geometry.js"
 import type { Icon } from "../flat/icons.js"
 import { painterOf } from "../flat/painter.js"
 import { facesIn, openTypeface } from "../flat/typeface.js"
@@ -25,11 +25,10 @@ const tools: Tools = {
 
 type Use = "film" | "seen"
 type Drawn<Taken> = { readonly taken: Taken; readonly steps: number; readonly missing: readonly string[] }
-type Joins = { readonly half: number; readonly draw: ReturnType<typeof joinerOf> } | null
+type Joins = ({ readonly half: number; readonly lasts: number } & ReturnType<typeof joinerOf>) | null
 type Held = {
   readonly painter: ReturnType<typeof painterOf>
   readonly missing: readonly string[]
-  readonly beats: number
   readonly into: Joins
   readonly out: Joins
 }
@@ -117,26 +116,36 @@ export function flatsOf(media: Media) {
       icons: (name: string, tint: string | undefined) =>
         icons.get(iconId(name, tint)) ?? [...icons].find(([id]) => id.startsWith(iconId(name)))?.[1],
     }
-    const paint = (each: FlatShot) => painterOf(each, tools, assets)
+    const paint = (each: FlatShot, sees?: FlatShot) =>
+      painterOf(each, tools, assets, sees === undefined ? {} : { sees })
     const joined = (from: FlatShot | undefined, to: FlatShot | undefined) =>
       from === undefined || to?.join === undefined
         ? null
-        : { half: to.join.beats / 2, draw: joinerOf({ before: from, after: { ...to, join: to.join } }, paint, tools) }
+        : {
+            half: to.join.beats / 2,
+            lasts: to.join.lasts ?? from.beats,
+            ...joinerOf({ before: from, after: { ...to, join: to.join } }, paint, tools),
+          }
     return {
       painter: painterOf(shot, tools, assets, kept),
       missing,
-      beats: own.beats,
       into: joined(before, own),
       out: joined(own, next),
     }
   }
 
-  function drawAt({ painter: own, into, out, beats }: Held, brush: Brush, size: Size, when: Moment): number {
+  function joinedNow(into: Joins, out: Joins, beat: number): Matrix | undefined {
+    if (into !== null && beat < into.half) return into.placed("after", beat, 1)
+    if (out !== null && beat > out.lasts - out.half) return out.placed("before", beat - out.lasts, 1)
+    return undefined
+  }
+
+  function drawAt({ painter: own, into, out }: Held, brush: Brush, size: Size, when: Moment): number {
     const { open, close } = when
     const middle = (open + close) / 2
     if (into !== null && middle < into.half) return into.draw(brush, size, when)
-    if (out !== null && middle > beats - out.half)
-      return out.draw(brush, size, { ...when, open: open - beats, close: close - beats })
+    if (out !== null && middle > out.lasts - out.half)
+      return out.draw(brush, size, { ...when, open: open - out.lasts, close: close - out.lasts })
     return own.draw(brush, size, when)
   }
 
@@ -178,10 +187,12 @@ export function flatsOf(media: Media) {
   }
 
   async function findFlat(scene: Scene, shot: FlatShot, frame: number, at: { x: number; y: number }): Promise<Seen> {
-    const { painter: own } = await painter.get(nameOf(shot), async () => made(shot))
+    const { painter: own, into, out } = await painter.get(nameOf(shot), async () => made(shot))
+    const beat = beatsIn(scene, frame + 0.5)
+    const outer = joinedNow(into, out, beat)
     const [width, height] = [1, shot.size.h / shot.size.w]
     const ids = shot.layers.map(({ id }) => id)
-    const boxes = own.cornersOf(ids, { width, height }, beatsIn(scene, frame + 0.5)).map((corners) => {
+    const boxes = own.cornersOf(ids, { width, height }, beat, outer).map((corners) => {
       if (corners === null) return null
       const { x, y, w, h } = around(corners)
       return { x, y: y / height, width: w, height: h / height }

@@ -1,39 +1,54 @@
 import { invertMatrix, multiplyMatrix, type Resolved, roundedRectPath } from "@airdesign/doom"
-import { clamp } from "../../pose/numbers.js"
+import { clamp, smooth } from "../../pose/numbers.js"
 import { type Brush, type Layer, lay, setMatrix, sheets, type Tools } from "../brush.js"
+import { shadowReach } from "../effects.js"
 import { feelAt } from "../feel.js"
 import { around, cornersIn, grown, type Matrix, sightMatrix } from "../geometry.js"
 import { meaner, type Moment, stepsFor } from "../mean.js"
 import { moverOf } from "../motion.js"
 import type { painterOf } from "../painter.js"
-import type { FlatShot, Track } from "../shot.js"
+import type { Ease, FlatShot, Track } from "../shot.js"
 import { sighterOf } from "../sight.js"
 import { foundAt, pathTo, standOf } from "../stood.js"
-import { type Join, type Joined, joinedAt, type Laid } from "./join.js"
+import { type Card, type Join, type Joined, joinedAt, type Laid } from "./join.js"
 
 type Painter = ReturnType<typeof painterOf>
 type Room = { readonly width: number; readonly height: number }
 type Shots = { readonly before: FlatShot; readonly after: FlatShot & { readonly join: NonNullable<FlatShot["join"]> } }
 
-function cardOf(shot: FlatShot, id: string | undefined, beat: number) {
+function cardIn(shot: FlatShot, id: string | undefined): (beat: number) => Card | undefined {
   const path = id === undefined ? null : pathTo(shot.layers, id)
-  if (path === null) return undefined
+  if (path === null) return () => undefined
   const mover = moverOf(shot)
-  const found = foundAt(path, mover, beat)
-  const view = sightMatrix(sighterOf(shot, mover)(found.top, beat), shot.size.w, shot.size.h)
-  const { w, h } = found.node.box
-  const area = around(cornersIn(multiplyMatrix(view, found.matrix), { x: 0, y: 0, w, h }))
-  return area.w >= 1 && area.h >= 1 ? { area, radius: standOf(found, view).radius } : undefined
+  const sightOf = sighterOf(shot, mover)
+  return (beat) => {
+    const found = foundAt(path, mover, beat)
+    const view = sightMatrix(sightOf(found.top, beat), shot.size.w, shot.size.h)
+    const { box, geometry } = found.node
+    const area = around(cornersIn(multiplyMatrix(view, found.matrix), { x: 0, y: 0, w: box.w, h: box.h }))
+    if (area.w < 1 || area.h < 1) return undefined
+    const { radius, zoom } = standOf(found, view)
+    const round = geometry?.kind === "ellipse" ? Math.min(area.w, area.h) / 2 : radius
+    return { area, radius: round, reach: shadowReach([...found.shadows.under, ...found.shadows.traced]) * zoom }
+  }
 }
 
-function joinOf({ before, after }: Shots): Join {
+function joinIn({ before, after }: Shots, lasts: number): (beat: number) => Join {
   const { how, layer, side = "right", beats } = after.join
-  const half = beats / 2
-  if (how === "fade") return { how }
-  if (how === "push") return { how, side }
-  const card = how === "back" ? cardOf(after, layer, half) : cardOf(before, layer, before.beats - half)
-  if (how === "wipe") return card === undefined ? { how, side } : { how, side, card }
-  return card === undefined ? { how: "fade" } : { how, card }
+  if (how === "fade") return () => ({ how })
+  if (how === "push") return () => ({ how, side })
+  const cardAt = how === "back" ? cardIn(after, layer) : cardIn(before, layer)
+  const own = (beat: number) => cardAt(how === "back" ? beat : lasts + beat)
+  const usual = own((how === "back" ? beats : -beats) / 2)
+  if (usual === undefined) return () => (how === "wipe" ? { how, side } : { how: "fade" })
+  if (how === "wipe") return (beat) => ({ how, side, card: own(beat) ?? usual })
+  return (beat) => ({ how, card: own(beat) ?? usual })
+}
+
+function onceThere(ease: Ease): (time: number) => number {
+  const looks = 400
+  const first = Array.from({ length: looks }, (_, at) => (at + 1) / looks).find((time) => feelAt(ease, time) >= 1)
+  return (time) => (time >= (first ?? 1) ? 1 : feelAt(ease, time))
 }
 
 const only = (path: readonly Resolved[]): Resolved => {
@@ -45,40 +60,53 @@ const apartFrom = (nodes: readonly Resolved[], id: string): Resolved[] =>
   nodes.flatMap((node) => (node.id === id ? [] : [{ ...node, children: apartFrom(node.children, id) }]))
 
 const edge = 1e-6
+const blends = 0.1
 
 type Drawing = { readonly sheet: Layer; readonly at: Matrix }
 
-export function joinerOf(shots: Shots, paint: (shot: FlatShot) => Painter, tools: Tools) {
+type Paint = (shot: FlatShot, sees?: FlatShot) => Painter
+
+export function joinerOf(shots: Shots, paint: Paint, tools: Tools) {
   const { before, after } = shots
-  const { beats, ease, layer } = after.join
+  const { beats, ease, layer, how, lasts = before.beats } = after.join
   const { path } = tools
   const { size } = after
-  const join = joinOf(shots)
+  const joinAt = joinIn(shots, lasts)
+  const along = onceThere(ease)
   const pool = sheets(tools)
   const mean = meaner(pool)
-  const lifted = join.how === "wipe" && join.card !== undefined ? pathTo(before.layers, layer!) : null
+  const lifted =
+    how === "wipe" && layer !== undefined && "card" in joinAt(-beats / 2) ? pathTo(before.layers, layer) : null
   const bodiless = (lifted ?? []).slice(0, -1).map(({ id }) => {
     const tracks: readonly Track[] = [...(before.motion[id] ?? []), { keys: [{ at: 0, body: 0 }] }]
     return [id, tracks] as const
   })
   const painters = {
-    before: paint(lifted === null ? before : { ...before, layers: apartFrom(before.layers, lifted.at(-1)!.id) }),
+    before: lifted === null ? paint(before) : paint({ ...before, layers: apartFrom(before.layers, layer!) }, before),
+    full: lifted === null ? null : paint(before),
     after: paint(after),
     carried:
       lifted === null
         ? null
-        : paint({
-            ...before,
-            layers: [only(lifted)],
-            motion: { ...before.motion, ...Object.fromEntries(bodiless) },
-          }),
+        : paint(
+            {
+              ...before,
+              layers: [only(lifted)],
+              motion: { ...before.motion, ...Object.fromEntries(bodiless) },
+            },
+            before,
+          ),
+  }
+  const at = (beat: number) => joinedAt(joinAt(beat), size, clamp(along(beat / beats + 0.5), edge, 1 - edge))
+  const placed = (shot: Laid["shot"], beat: number, wide: number): Matrix => {
+    const [a, b, c, d, x, y] = at(beat).laid.find((each) => each.shot === shot)!.matrix
+    return [a, b, c, d, (x * wide) / size.w, (y * wide) / size.w]
   }
 
-  return function draw(brush: Brush, room: Room, { open, close, most }: Moment): number {
+  function draw(brush: Brush, room: Room, { open, close, most }: Moment): number {
     const { width, height } = room
     const unit = width / size.w
     const seen = ([a, b, c, d, x, y]: Matrix): Matrix => [a, b, c, d, x * unit, y * unit]
-    const at = (beat: number) => joinedAt(join, size, clamp(feelAt(ease, beat / beats + 0.5), edge, 1 - edge))
     const middle = at((open + close) / 2)
     const frame = { x: 0, y: 0, w: width, h: height }
 
@@ -101,14 +129,17 @@ export function joinerOf(shots: Shots, paint: (shot: FlatShot) => Painter, tools
       return { sheet, at: invertMatrix(outer) }
     }
     const matrixOf = (shot: Laid["shot"]) => middle.laid.find((each) => each.shot === shot)!.matrix
+    const lifts = 1 - smooth((open + close) / 2 / beats / blends + 0.5 / blends)
     const pictures = {
-      before: drawn(painters.before, matrixOf("before"), before.beats),
+      before: drawn(painters.before, matrixOf("before"), lasts),
       after: drawn(painters.after, matrixOf("after"), 0),
     }
     const near =
       middle.carried === undefined || painters.carried === null
         ? null
-        : drawn(painters.carried, middle.carried, before.beats, true)
+        : drawn(painters.carried, middle.carried, lasts, true)
+
+    const full = painters.full === null || lifts <= 0 ? null : drawn(painters.full, matrixOf("before"), lasts)
 
     const place = (onto: Layer, { sheet, at: back }: Drawing, matrix: Matrix) => {
       setMatrix(onto.brush, multiplyMatrix(seen(matrix), back), onto.region)
@@ -135,6 +166,11 @@ export function joinerOf(shots: Shots, paint: (shot: FlatShot) => Painter, tools
       onto.brush.save()
       place(onto, near, carried)
       onto.brush.restore()
+      if (full === null) return
+      onto.brush.save()
+      onto.brush.globalAlpha = lifts
+      place(onto, full, laid[0].matrix)
+      onto.brush.restore()
     }
 
     const onto: Layer = { brush, sheet: brush.canvas, region: frame }
@@ -144,7 +180,9 @@ export function joinerOf(shots: Shots, paint: (shot: FlatShot) => Painter, tools
       lay(onto, total)
       pool.give(total)
     }
-    for (const each of [pictures.before, pictures.after, near]) if (each !== null) pool.give(each.sheet)
+    for (const each of [pictures.before, pictures.after, near, full]) if (each !== null) pool.give(each.sheet)
     return steps
   }
+
+  return { draw, placed }
 }

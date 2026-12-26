@@ -168,17 +168,21 @@ const played = ({ shots }: Film<FilmShot>) => shots.filter(({ skipped }) => skip
 
 const alone = ({ same: _, sounds: __, join: ___, ...shot }: FlatShot): FlatShot => shot
 
-const spare = ({ beats, same }: FlatShot): number => {
-  if (same === undefined) return beats / 2
+const spare = ({ beats, same }: FlatShot, before: FilmShot | undefined): number => {
+  if (same === undefined || before === undefined || !isFlat(before)) return beats / 2
   const ends = same.pairs.map((pair) => (pair.at ?? 0) + (pair.beats ?? same.beats))
   return beats - Math.max(same.beats, ...ends)
 }
 
-function joinBetween(before: FilmShot | undefined, after: FilmShot | undefined): FlatShot["join"] {
+function joinInto(film: Film<FilmShot>, all: readonly FilmShot[], at: number): FlatShot["join"] {
+  const [earlier, before, after] = [all[at - 2], all[at - 1], all[at]]
   if (before === undefined || after === undefined || !isFlat(before) || !isFlat(after)) return undefined
   if (after.join === undefined || after.same !== undefined) return undefined
-  const beats = 2 * Math.min(after.join.beats / 2, spare(before), spare(after))
-  return beats > 0 ? { ...after.join, beats } : undefined
+  const beats = 2 * Math.min(after.join.beats / 2, spare(before, earlier), after.beats / 2)
+  if (beats <= 0) return undefined
+  const starts = all.slice(0, at - 1).reduce((sum, shot) => sum + shot.beats, 0)
+  const [from, to] = [starts, starts + before.beats].map((beat) => Math.round(framesIn(film, beat)))
+  return { ...after.join, beats, lasts: beatsIn(film, to! - from!) }
 }
 
 export function asPlayed(film: Film<FilmShot>, shot: FilmShot): FilmShot {
@@ -187,7 +191,7 @@ export function asPlayed(film: Film<FilmShot>, shot: FilmShot): FilmShot {
   const at = all.findIndex(({ id }) => id === shot.id)
   const [before, next] = at < 0 ? [] : [all[at - 1], all[at + 1]]
   const { join: asked, ...own } = shot
-  const [join, joinNext] = [joinBetween(before, shot), joinBetween(shot, next)]
+  const [join, joinNext] = at < 0 ? [] : [joinInto(film, all, at), joinInto(film, all, at + 1)]
   const comes = before !== undefined && isFlat(before) && (join !== undefined || shot.same !== undefined)
   if (!comes && joinNext === undefined) return asked === undefined ? shot : own
   return {

@@ -49,11 +49,15 @@ const unseen = 0.002
 
 const within = (value: number) => Math.min(1, Math.max(0, value))
 
-type Kept = { readonly steered?: Steered; readonly bodies?: ReadonlyMap<string, Resolved> }
+type Kept = {
+  readonly steered?: Steered
+  readonly bodies?: ReadonlyMap<string, Resolved>
+  readonly sees?: FlatShot
+}
 
-export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steered, bodies }: Kept = {}) {
+export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steered, bodies, sees = shot }: Kept = {}) {
   const mover = moverOf(shot, steered)
-  const sightOf = sighterOf(shot, steered === undefined ? mover : moverOf(shot))
+  const sightOf = sighterOf(sees, steered === undefined && sees === shot ? mover : moverOf(sees))
   let words = mover
   const { path } = tools
   const pool = sheets(tools)
@@ -461,14 +465,14 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
     return steps
   }
 
-  function cornersOf(ids: readonly string[], room: Room, beat: number) {
+  function cornersOf(ids: readonly string[], room: Room, beat: number, outer?: Matrix) {
     const found = new Map<string, readonly { readonly x: number; readonly y: number }[]>()
     const visit = (node: Resolved, parent: Matrix) => {
       const { node: now, matrix, inside } = posed(node, mover.now(node.id, beat), parent)
       if (ids.includes(node.id)) found.set(node.id, cornersIn(matrix, { x: 0, y: 0, w: now.box.w, h: now.box.h }))
       for (const child of node.children) visit(child, inside)
     }
-    for (const node of shot.layers) visit(node, wayFor(room, node.id)(beat))
+    for (const node of shot.layers) visit(node, wayFor(room, node.id, outer)(beat))
     return ids.map((id) => found.get(id) ?? null)
   }
 

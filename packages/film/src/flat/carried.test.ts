@@ -153,4 +153,6 @@ it("gives a join to both of its shots, never longer than they have room for", ()
   const [one, other] = film.shots.map((shot) => asPlayed(film, shot) as FlatShot)
   expect([one!.join, one!.next?.id, one!.next?.join?.beats]).toEqual([undefined, second.id, 3])
   expect([other!.before?.id, other!.join?.beats, other!.next]).toEqual([first.id, 3, undefined])
+  const uneven: Film<FilmShot> = { ...film, fps: 30, shots: [{ ...first, beats: 2.5 }, after] }
+  expect((asPlayed(uneven, after) as FlatShot).join?.lasts).toBeCloseTo(38 / 15, 5)
 })

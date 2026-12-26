@@ -1,4 +1,5 @@
 import { applyMatrix, identityMatrix, invertMatrix, multiplyMatrix, type Resolved } from "@airdesign/doom"
+import type { Region } from "./brush.js"
 import { hasBody } from "./effects.js"
 import { feelAt } from "./feel.js"
 import { coversAll, seenArea } from "./covers.js"
@@ -70,6 +71,12 @@ function standing({ box }: Resolved, now: Now, stand: Stand, reshapes: boolean):
     ...(reshapes ? { w: stand.wide / scale / uneven, h: (stand.tall / scale) * uneven } : {}),
   }
 }
+
+const startsShown = (tracks: readonly Track[] = []) =>
+  tracks.every(({ by, part, keys: [first] }) => {
+    const { opacity = 1, scale = 1, reveal = 1, x = 0, y = 0 } = first ?? {}
+    return by === undefined && part === undefined && opacity > 0 && scale > 0 && reveal >= 1 && x === 0 && y === 0
+  })
 
 type Span = { readonly at: number; readonly end: number; readonly share: (part: number) => number }
 
@@ -164,7 +171,7 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
   }
   type Steering = { readonly to: (beat: number) => Now; readonly copies: readonly Resolved[] }
   const opacityAt = ({ was, source }: Way, now: Now, share: number) =>
-    now.opacity * share + (1 - share) * Math.min(1, was.opacity / Math.max(least, source.opacity))
+    now.opacity * share + ((1 - share) * was.opacity) / Math.max(least, source.opacity)
 
   function words(way: Way): Steering {
     const { was, source, start, span, eased, own } = way
@@ -315,7 +322,7 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
     }
   }
   for (const layer of after.layers)
-    if (after.motion[layer.id] === undefined) show(layer, ...showing(covers ?? spanOf(0, beats)))
+    if (startsShown(after.motion[layer.id])) show(layer, ...showing(covers ?? spanOf(0, beats)))
 
   const depth: Record<string, number> = { ...after.depth }
   const asDeepAs = (id: string, copy: Resolved) => {
@@ -372,13 +379,19 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
             { at: covers.end, opacity: 0, ease: "cut" },
           ],
         }
-  const areaOf = (path: readonly Resolved[]) => seenArea(before, leaving, looked, path, before.beats)
-  const carriedAreas = joins.map(({ old }) => grown(areaOf(old), near))
-  const above =
-    covers === undefined
-      ? () => true
-      : (layer: Resolved) => carriedAreas.some((area) => shared(area, areaOf([layer])).w > 0)
+  const areasOf = (path: readonly Resolved[]): Region[] => [
+    seenArea(before, leaving, looked, path, before.beats),
+    ...path.at(-1)!.children.flatMap((child) => areasOf([...path, child])),
+  ]
   const [under, upon] = [before.layers.slice(0, over), before.layers.slice(over)]
+  const taken = joins.flatMap(({ old }) => areasOf(old).map((area) => grown(area, near)))
+  const above = new Set<Resolved>()
+  for (const layer of upon) {
+    const areas = areasOf([layer])
+    if (covers !== undefined && !areas.some((area) => taken.some((each) => shared(each, area).w > 0))) continue
+    above.add(layer)
+    taken.push(...areas)
+  }
 
   const shot = {
     ...after,
@@ -388,10 +401,10 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
       view: looked(null, before.beats),
     },
     layers: [
-      ...rests([...under, ...upon.filter((layer) => !above(layer))], "rest", stays),
+      ...rests([...under, ...upon.filter((layer) => !above.has(layer))], "rest", stays),
       ...layers,
       ...lifted,
-      ...rests(upon.filter(above), "over", fades),
+      ...rests([...above], "over", fades),
     ],
     depth,
     motion,

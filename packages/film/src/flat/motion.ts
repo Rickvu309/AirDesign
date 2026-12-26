@@ -73,6 +73,7 @@ export type Now = {
   readonly body: number
   readonly reveal: number
   readonly typed: number
+  readonly caret?: number
   readonly w?: number
   readonly h?: number
   readonly radius?: number
@@ -115,6 +116,15 @@ export const resting: Now = {
   side: "left",
 }
 
+function restedFor(line: Line<number>, beat: number): number | undefined {
+  const last = line.findLastIndex(({ at }) => at <= beat)
+  if (last < 0) return undefined
+  const { value } = line[last]!
+  if ((line[last + 1]?.value ?? value) !== value) return 0
+  const since = line.slice(0, last).findLastIndex((stop) => stop.value !== value) + 1
+  return beat - line[since]!.at
+}
+
 type Planned = Lines & { readonly track: Track; readonly delay: number }
 
 function nowOf(tracks: readonly Planned[], beat: number): Now {
@@ -129,6 +139,9 @@ function nowOf(tracks: readonly Planned[], beat: number): Now {
       else if ((multiplied as readonly string[]).includes(name)) now[name] = (now[name] ?? 1) * value
       else now[name] = value
     }
+    const typing = track.caret === true ? lines.numbers.get("typed") : undefined
+    const rested = typing && restedFor(typing, at)
+    if (rested !== undefined) now.caret = rested
     for (const [name, line] of lines.colours) now[name] = mixed(between(line, at)!)
     const words = between(lines.words, at)
     if (words !== undefined) now.text = words
@@ -208,8 +221,9 @@ export function moverOf({ layers, motion }: Pick<FlatShot, "layers" | "motion">,
   }
 }
 
-const wordsOf = ({ typed, count, text }: Now) => ({
+const wordsOf = ({ typed, caret, count, text }: Now) => ({
   typed,
+  ...(caret === undefined ? {} : { caret }),
   ...(count === undefined ? {} : { count }),
   ...(text === undefined ? {} : { text }),
 })

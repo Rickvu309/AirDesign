@@ -84,3 +84,24 @@ it("stays within a picture behind the shot, and shows the whole design when the 
   })
   expect(sighterOf(lost, moverOf(lost))(null, 0)).toEqual({ x: 960, y: 540, w: 1920, rotate: 0 })
 })
+
+it("measures a layer that is still popping in at the size it will have", () => {
+  const popping = {
+    send: [
+      {
+        keys: [
+          { at: 1, scale: 0 },
+          { at: 1.5, scale: 1 },
+        ],
+      },
+    ],
+  }
+  const own = shot({ motion: popping, camera: [{ at: 1, see: ["send"], fill: 0.5 }] })
+  expect(seen(own, "send", 3).w).toBeCloseTo(0.5, 5)
+})
+
+it("stays inside the layer it is told to stay within", () => {
+  const own = shot({ camera: [{ at: 0, see: ["send"], fill: 0.2, within: "page" }] })
+  const { x, y, w } = sighterOf(own, moverOf(own))(null, 0)
+  expect([x + w / 2, y + (w * 9) / 32]).toEqual([1700, 1000])
+})

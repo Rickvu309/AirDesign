@@ -4,7 +4,8 @@ import type { Side } from "../shot.js"
 import type { Area } from "../type-pieces.js"
 
 type Size = { readonly w: number; readonly h: number }
-type Card = { readonly area: Area; readonly radius: number }
+type Frame = { readonly area: Area; readonly radius: number }
+export type Card = Frame & { readonly reach: number }
 
 export type Join =
   | { readonly how: "fade" }
@@ -16,7 +17,7 @@ export type Laid = {
   readonly shot: "before" | "after"
   readonly matrix: Matrix
   readonly opacity: number
-  readonly clip?: Card
+  readonly clip?: Frame
 }
 
 export type Joined = { readonly laid: readonly [Laid, Laid]; readonly carried?: Matrix }
@@ -44,7 +45,7 @@ const onto = (from: Area, to: Area, fits: "covers" | "inside"): Matrix => {
   ]
 }
 
-function grownTo({ area, radius }: Card, size: Size, time: number): Card {
+function grownTo({ area, radius }: Card, size: Size, time: number): Frame {
   const all = whole(size)
   const wide = area.w * (all.w / area.w) ** time
   const share = Math.abs(all.w - area.w) < 1e-6 ? time : (wide - area.w) / (all.w - area.w)
@@ -73,15 +74,16 @@ function pushed(side: Side, { w, h }: Size, time: number): Joined {
 const windsUp = 0.3
 const covers = 1.12
 
-function wiped(side: Side, by: Area | undefined, size: Size, time: number): Joined {
+function wiped(side: Side, card: Card | undefined, size: Size, time: number): Joined {
   const { w, h } = size
+  const by = card?.area
   const [across, down] = ways[side]
   const level = across !== 0
   const all = level ? w : h
   const back = across + down > 0
   const middle = by === undefined ? [w / 2, h / 2] : [by.x + by.w / 2, by.y + by.h / 2]
   const near = by === undefined ? 1 : Math.max(1, (level ? h : w) * covers) / (level ? by.h : by.w)
-  const half = by === undefined ? 0 : ((level ? by.w : by.h) * Math.max(1, near)) / 2
+  const half = by === undefined ? 0 : ((level ? by.w : by.h) / 2 + card!.reach) * Math.max(1, near)
   const [from, to] = back ? [all, -half] : [0, all + half]
   const up = by === undefined ? 1 : smooth(time / windsUp)
   const edge = mix(from, to, by === undefined ? arrived(time) : smooth((time - windsUp) / (1 - windsUp)))
@@ -98,11 +100,18 @@ function wiped(side: Side, by: Area | undefined, size: Size, time: number): Join
   return { laid, carried: [scale, 0, 0, scale, x - middle[0]! * scale, y - middle[1]! * scale] }
 }
 
+function covering([wide, , , , x, y]: Matrix, { w, h }: Size): Matrix {
+  const scale = Math.max(1, wide)
+  const [middleX, middleY] = [(w / 2 - x) / wide, (h / 2 - y) / wide]
+  const held = (at: number, whole: number) => Math.min(0, Math.max(whole * (1 - scale), whole / 2 - at * scale))
+  return [scale, 0, 0, scale, held(middleX, w), held(middleY, h)]
+}
+
 function through(into: Card, size: Size, time: number, [outer, inner]: readonly [Laid["shot"], Laid["shot"]]): Joined {
   const card = grownTo(into, size, arrived(time))
   return {
     laid: [
-      { ...plain(outer), matrix: onto(into.area, card.area, "inside") },
+      { ...plain(outer), matrix: covering(onto(into.area, card.area, "inside"), size) },
       {
         shot: inner,
         matrix: onto(whole(size), card.area, "covers"),
@@ -133,7 +142,7 @@ export function joinedAt(join: Join, size: Size, time: number): Joined {
   if (time >= 1) return { laid: [plain("before"), plain("after")] }
   if (join.how === "fade") return { laid: [plain("before"), { ...plain("after"), opacity: time }] }
   if (join.how === "push") return pushed(join.side, size, time)
-  if (join.how === "wipe") return wiped(join.side, join.card?.area, size, time)
+  if (join.how === "wipe") return wiped(join.side, join.card, size, time)
   if (join.how === "grow") return grown(join.card, size, time)
   if (join.how === "through") return through(join.card, size, time, ["before", "after"])
   return through(join.card, size, 1 - time, ["after", "before"])

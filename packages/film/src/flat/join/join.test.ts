@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 import { type Join, joinedAt } from "./join.js"
 
 const size = { w: 1600, h: 900 }
-const card = { area: { x: 1000, y: 500, w: 200, h: 60 }, radius: 30 }
+const card = { area: { x: 1000, y: 500, w: 200, h: 60 }, radius: 30, reach: 0 }
 const joins: readonly Join[] = [
   { how: "fade" },
   { how: "push", side: "left" },
@@ -99,5 +99,14 @@ describe("a join between two flat shots", () => {
         [1599, 899],
       ] as const)
         expect(onTop(join, x, y, 0.98), join.how).toBe("after")
+  })
+
+  it("keeps the outer shot over the full screen when it goes through a tall layer", () => {
+    const phone = { area: { x: 1300, y: -200, w: 300, h: 1300 }, radius: 40, reach: 0 }
+    for (const time of times) {
+      const [a, , , , x, y] = joinedAt({ how: "through", card: phone }, size, time).laid[0].matrix
+      const covered = [a >= 1, x <= 0, y <= 0, x + size.w * a >= size.w - 1e-6, y + size.h * a >= size.h - 1e-6]
+      expect(covered, String(time)).toEqual([true, true, true, true, true])
+    }
   })
 })

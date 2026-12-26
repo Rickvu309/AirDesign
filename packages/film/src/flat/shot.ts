@@ -54,7 +54,12 @@ export type Track = {
 }
 
 type Placed = { readonly x: number; readonly y: number; readonly w: number }
-type Seeing = { readonly see: readonly string[]; readonly fill?: number; readonly follow?: boolean }
+export type Seeing = {
+  readonly see: readonly string[]
+  readonly fill?: number
+  readonly follow?: boolean
+  readonly within?: string
+}
 export type CameraKey = { readonly at: number; readonly ease?: Ease; readonly rotate?: number } & (Placed | Seeing)
 
 export type Sight = { readonly x: number; readonly y: number; readonly w: number; readonly rotate: number }
@@ -73,6 +78,7 @@ type Link = {
   readonly side?: Side
   readonly beats: number
   readonly ease: Ease
+  readonly lasts?: number
 }
 
 export type FlatShot = {

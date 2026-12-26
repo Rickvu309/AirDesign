@@ -11,6 +11,11 @@ export type Posed = {
   readonly shadows: { readonly under: readonly Shadow[]; readonly traced: readonly Shadow[] }
 }
 
+const spare = 1
+
+const holds = ({ w, h }: Resolved["box"], inner: Resolved["box"]) =>
+  inner.x >= -spare && inner.y >= -spare && inner.x + inner.w <= w + spare && inner.y + inner.h <= h + spare
+
 function stretched(geometry: Resolved["geometry"], wide: number, tall: number): Resolved["geometry"] {
   if (geometry?.kind === "path") {
     const scaled = (d: string) => scalePath(d, wide, tall).d
@@ -41,7 +46,8 @@ export function posed(source: Resolved, now: Now, parent: Matrix): Posed {
         : [{ kind: "solid", color: line, opacity: strokes[0]?.opacity ?? 1 }],
     radius: corner === undefined ? radius : [corner, corner, corner, corner],
     geometry: reshaped ? stretched(source.geometry, w / own.w, h / own.h) : source.geometry,
-    clip: source.clip || wider !== 0 || taller !== 0,
+    clip:
+      source.clip || ((wider !== 0 || taller !== 0) && source.children.every(({ box: inner }) => holds(own, inner))),
   }
   const matrix = multiplyMatrix(
     multiplyMatrix(multiplyMatrix(parent, by(now.x, now.y)), turnOf(box)),
