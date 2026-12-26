@@ -59,12 +59,35 @@ describe("play relays one model turn", () => {
     })
   })
 
+  it("names a tool as the model begins to write it, before any of its input arrives", async () => {
+    let written = 0
+    async function* writing(): AsyncIterable<unknown> {
+      yield start
+      for (const event of toolBlock(0, "airdesign_execute", ['{"deck":"a","script":"', 'get()"}'])) {
+        written += 1
+        yield event
+      }
+      yield stopped
+    }
+    const stream = play(writing())
+    expect((await stream.next()).value).toEqual({ type: "tool-start", id: "toolu_0", name: "airdesign_execute" })
+    expect(written).toBe(1)
+    expect((await stream.next()).value).toMatchObject({ type: "tool", input: { deck: "a", script: "get()" } })
+    expect(written).toBe(4)
+  })
+
+  it("never names a tool Aira does not have", async () => {
+    const { seen } = await played([start, ...toolBlock(0, "delete_everything", ["{}"]), stopped])
+    expect(seen).toEqual([])
+  })
+
   it("streams a tool call once its input is whole and keeps it after the text in the turn's content", async () => {
     const { seen, played: result } = await played(streamEvents("tool.sse"))
     const call = { id: "toolu_fixture_read", name: "airdesign_execute", input: { deck: "airadeck", script: "get()" } }
     expect(seen).toEqual([
       { type: "text", text: "I will read the deck" },
       { type: "text", text: " first." },
+      { type: "tool-start", id: call.id, name: call.name },
       { type: "tool", ...call },
     ])
     expect(result).toMatchObject({
@@ -81,7 +104,11 @@ describe("play relays one model turn", () => {
   it("keeps thinking with its signature and redacted thinking as the model sent them, in block order", async () => {
     const { seen, played: result } = await played(streamEvents("thinking.sse"))
     const input = { deck: "airadeck", script: 'update({"target": "258.7", "text": "Q3 results"})' }
-    expect(seen).toEqual([{ type: "tool", id: "toolu_fixture_edit", name: "airdesign_execute", input }])
+    const call = { id: "toolu_fixture_edit", name: "airdesign_execute" }
+    expect(seen).toEqual([
+      { type: "tool-start", ...call },
+      { type: "tool", ...call, input },
+    ])
     expect(result).toMatchObject({
       kind: "settled",
       content: [
@@ -115,7 +142,7 @@ describe("play relays one model turn", () => {
       ...toolBlock(3, "airdesign_execute", []),
       { ...stopped, delta: { stop_reason: "max_tokens" } },
     ])
-    expect(seen).toEqual([
+    expect(seen.filter((event) => event.type === "tool")).toEqual([
       { type: "tool", id: "toolu_0", name: "airdesign_execute", input: { deck: "airadeck", script: "get()" } },
     ])
     expect(result).toMatchObject({

@@ -12,6 +12,7 @@ export type Reported = { readonly input: number; readonly write5m: number; reado
 
 export type AiraEvent =
   | { readonly type: "text"; readonly text: string }
+  | { readonly type: "tool-start"; readonly id: string; readonly name: string }
   | ({ readonly type: "tool" } & Omit<ToolCall, "type">)
 
 export type Played =
@@ -124,6 +125,7 @@ export async function* play(events: AsyncIterable<unknown>): AsyncGenerator<Aira
       } else if (type === "content_block_start") {
         const block = begin(fieldOf(event, "content_block"))
         if (block !== undefined) blocks.set(index, block)
+        if (block?.type === "tool_use") yield { type: "tool-start", id: block.id, name: block.name }
       } else if (type === "content_block_delta") {
         const piece = grow(blocks.get(index), fieldOf(event, "delta"))
         if (piece !== undefined && piece.length > 0) yield { type: "text", text: piece }
