@@ -6,8 +6,9 @@ const timeLeft = (seconds: number | null) => {
   return minutes === 1 ? "About 1 minute left" : `About ${String(minutes)} minutes left`
 }
 
-const timeTaken = (seconds: number | "soon" | null) => {
-  if (seconds === null) return "Not known yet"
+const timeTaken = (seconds: number | "soon" | "unknown" | null) => {
+  if (seconds === null) return ""
+  if (seconds === "unknown") return "Not known yet"
   if (seconds === "soon") return timing
   if (seconds < 60) return "Less than a minute"
   const minutes = Math.round(seconds / 60)

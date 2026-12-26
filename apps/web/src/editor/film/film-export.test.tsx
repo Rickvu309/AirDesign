@@ -77,7 +77,7 @@ it("draws the quick video with few samples, and tells where that video flashes",
   close()
 })
 
-it("tells the time for the choice on screen as soon as it's known, and nothing when no time can come", async () => {
+it("tells the time for the choice on screen as soon as it's known, and says so when none can come", async () => {
   const answers = new Map<string, { tell: (seconds: number | null) => void; refuse: (reason: Error) => void }>()
   const estimate = (wish?: { readonly short?: number; readonly passes?: number }) =>
     new Promise<number | null>((tell, refuse) => answers.set(String(wish?.passes), { tell, refuse }))
@@ -108,10 +108,10 @@ it("tells the time for the choice on screen as soon as it's known, and nothing w
   expect(shown).toBe(0)
   show("best", 1)
   await answer("undefined", null)
-  expect(shown).toBeNull()
+  expect(shown).toBe("unknown")
   show("quick", 0.5)
   await act(async () => answers.get("8")!.refuse(new Error("no such size")))
-  expect(shown).toBeNull()
+  expect(shown).toBe("unknown")
   act(() => root.unmount())
 })
 

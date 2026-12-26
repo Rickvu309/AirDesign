@@ -59,7 +59,7 @@ function Time({ film, wish }: { readonly film: FilmPlayer; readonly wish: VideoW
   return (
     <p className="flex min-h-6 items-center gap-4 text-[length:var(--type-dense)] text-muted-foreground">
       <span className="w-14 shrink-0">{words.time}</span>
-      <span className="tabular-nums">{words.takes(film.trouble === null ? time : null)}</span>
+      <span className="tabular-nums">{words.takes(film.trouble === null ? time : "unknown")}</span>
     </p>
   )
 }

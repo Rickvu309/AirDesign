@@ -8,7 +8,7 @@ export const videoQualities = ["quick", "best"] as const
 type VideoQuality = (typeof videoQualities)[number]
 export type VideoWish = { readonly size: VideoSize; readonly quality: VideoQuality }
 type Flash = { readonly from: number; readonly to: number }
-export type ExportTime = number | "soon" | null
+export type ExportTime = number | "soon" | "unknown" | null
 export type Making =
   | { readonly kind: "idle" }
   | { readonly kind: "making"; readonly share: number; readonly left: number | null }
@@ -40,13 +40,13 @@ export function useExportTime(player: Estimator | null, { size, quality }: Video
     }
     player?.estimate(drawnAs({ size, quality })).then(
       (seconds) => tell(seconds ?? "soon"),
-      () => tell(null),
+      () => tell("unknown"),
     )
     return () => {
       left = true
     }
   }, [player, of, size, quality, news])
-  return time === "soon" && drawn === 1 ? null : time
+  return time === "soon" && drawn === 1 ? "unknown" : time
 }
 
 export function useFilmExport(player: Exporter | null, time: Pick<Performance, "now"> = performance) {
