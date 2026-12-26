@@ -4,7 +4,7 @@ import type { FromPlayer, Playable, ToPlayer } from "./messages.js"
 const ahead = 6
 const keptOpen = 4
 
-type Open = { readonly piece: Playable; readonly held: Kept; readonly starts: readonly number[]; next: number }
+type Open = { readonly piece: Playable; readonly held: Kept; next: number }
 
 let list: readonly Playable[] = []
 let want = -1
@@ -119,8 +119,6 @@ async function enter(piece: Playable, from: number): Promise<boolean> {
     return false
   }
   const { head } = held
-  let at = 0
-  const starts = head.sizes.map((size) => (at += size) - size)
   const next = Math.max(0, keyBefore(head, from))
   const wanted = JSON.stringify([head.codec, head.width, head.height, head.description, head.colorSpace])
   decoder ??= makeDecoder()
@@ -130,7 +128,7 @@ async function enter(piece: Playable, from: number): Promise<boolean> {
     decoder.configure(configFor(head))
     settings = wanted
   }
-  open = { piece, held, starts, next }
+  open = { piece, held, next }
   used.add(placeOf(piece))
   const after = pieceWith(piece.at + piece.frames)
   if (after !== undefined) void load(after)
@@ -148,10 +146,9 @@ async function step(): Promise<boolean> {
     return enter(wanted, want - wanted.at)
   }
   if (open === null || ready.size + pending.size >= ahead || reached > want + ahead) return false
-  const { piece, held, starts, next } = open
-  const { sizes, times, keys } = held.head
-  if (next < sizes.length && times[next]! < piece.frames) {
-    const at = starts[next]!
+  const { piece, held, next } = open
+  const { times, keys } = held.head
+  if (next < times.length && times[next]! < piece.frames) {
     const timestamp = piece.at + times[next]!
     open.next++
     pending.add(timestamp)
@@ -159,7 +156,7 @@ async function step(): Promise<boolean> {
       new EncodedVideoChunk({
         type: keys[next] === 1 ? "key" : "delta",
         timestamp,
-        data: held.body.subarray(at, at + sizes[next]!),
+        data: held.packets[next]!,
       }),
     )
     return true

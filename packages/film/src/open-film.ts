@@ -111,6 +111,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   let last = lengthOf(film)
   let over: string | null = null
   let exporting: readonly Piece[] | null = null
+  let running: { readonly work: Promise<Blob>; readonly signal: AbortSignal | undefined } | null = null
   let mode: "live" | "kept" = "live"
   let drawing = false
   let settling: ReturnType<typeof setTimeout> | undefined
@@ -399,10 +400,20 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   }
 
   async function exported(wish: ExportWish = {}) {
+    while (running?.signal?.aborted === true) await running.work.catch(() => undefined)
     if (over !== null) throw new Error(over)
     if (exporting !== null) throw new Error("the film is being exported already")
+    const work = exportOf(newest, wish)
+    running = { work, signal: wish.signal }
+    try {
+      return await work
+    } finally {
+      if (running?.work === work) running = null
+    }
+  }
+
+  async function exportOf(now: Film, wish: ExportWish) {
     exporting = []
-    const now = newest
     try {
       checkFilm(now)
       const wanted = await madeAt(now, wish)
@@ -412,7 +423,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
       const looked = await flashesAcross(all, wanted, now.fps).catch(() => null)
       if (looked !== null) wish.onFlashes?.(looked.found)
       const mixed = sound === undefined ? null : await sound(now, wish.signal, clock.context)
-      return await join(all, now.fps, mixed, wish.signal)
+      return await join(all, now.fps, wanted, mixed, wish.signal)
     } finally {
       exporting = null
     }

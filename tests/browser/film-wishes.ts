@@ -12,7 +12,15 @@ export async function wishesOf(opened: OpenFilm) {
   const other = await opened.flashes(better)
   const seconds = [await opened.estimate(quick), await opened.estimate(better)]
   const refused = await Promise.allSettled([opened.export({ passes: Number.NaN }), opened.export({ short: 0 })])
+  const left = [better, better].map(async (look) => {
+    const stop = new AbortController()
+    const ending = opened.export({ ...look, signal: stop.signal })
+    stop.abort()
+    return ending
+  })
+  const again = await Promise.allSettled([...left, opened.export(quick)])
   return {
+    again: again.map(({ status }) => status),
     early: early.seen,
     seen,
     found,
