@@ -129,11 +129,12 @@ async function keepingThinking<Answer>(
   call: ModelCall,
   ask: (dropsEdited: boolean) => Promise<Answer>,
 ): Promise<Answer> {
-  if (editedBeforeThinking(call)) return ask(true)
+  const edited = editedBeforeThinking(call)
   try {
-    return await ask(false)
+    return await ask(edited)
   } catch (error) {
-    if (error instanceof Anthropic.BadRequestError && error.message.includes(editedHistory)) return ask(true)
+    if (error instanceof Anthropic.BadRequestError && (edited || error.message.includes(editedHistory)))
+      return ask(!edited)
     throw error
   }
 }

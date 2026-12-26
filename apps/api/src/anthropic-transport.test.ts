@@ -75,6 +75,7 @@ function editedThinking(body: unknown): number {
 
 const held = "held"
 const openChat = "open-chat"
+const oldModel = "a model without adaptive thinking"
 const bindingControls = "thinking-binding-controls-2026-08-01"
 
 function dropsEditedThinking(headers: IncomingHttpHeaders, body: unknown): boolean {
@@ -100,7 +101,8 @@ const server = createServer((req, res) => {
     const body = JSON.parse(Buffer.concat(chunks).toString("utf8")) as unknown
     seen.push({ headers: req.headers, body })
     const rejected = fixture === openChat && editedThinking(body) > 0 && !dropsEditedThinking(req.headers, body)
-    const refusal = rejected ? "edited-history.json" : fixture
+    const unknown = fixture === oldModel && (body as { thinking?: unknown }).thinking !== undefined
+    const refusal = rejected || unknown ? "edited-history.json" : fixture
     if (refusal.endsWith(".json")) {
       const failure = failureOf(refusal)
       res.writeHead(failure.status, { "content-type": "application/json", "request-id": "req_fixture_sdk" })
@@ -114,7 +116,7 @@ const server = createServer((req, res) => {
     }
     res.writeHead(200, { "content-type": "text/event-stream", "request-id": "req_fixture_sdk" })
     if (fixture !== held) {
-      res.end(fixtureText(fixture === openChat ? "turn.sse" : fixture))
+      res.end(fixtureText(fixture === openChat || fixture === oldModel ? "turn.sse" : fixture))
       return
     }
     res.on("close", () => {
@@ -267,6 +269,15 @@ it.each(changes)("answers and counts an open chat when %s", async (name, edited,
   )
   expect(sent.at(-1)?.body).toEqual(sentBody(anthropicRequest(chat, edited > 0)))
   expect(await anthropicCount(base)(chat, fakeKey, new AbortController().signal)).toBe(4_321)
+})
+
+it("answers a chat whose older screenshots left on a model that refuses the thinking setting", async () => {
+  const chat = chatAfter(call)
+  const left = { ...chat, messages: [...chat.messages.slice(0, -1).map(sentWithoutScreenshots), chat.messages.at(-1)!] }
+  fixture = oldModel
+  const before = seen.length
+  expect(await anthropicTransport(base)(left, fakeKey, new AbortController().signal)).toMatchObject({ ok: true })
+  expect(seen.slice(before).map(({ headers, body }) => dropsEditedThinking(headers, body))).toEqual([true, false])
 })
 
 const stepsAsked = 60
