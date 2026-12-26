@@ -3,6 +3,7 @@ import type { Piece, Quality } from "../../packages/film/src/keep/pieces.ts"
 import { pressOf } from "../../packages/film/src/keep/press.ts"
 import { headOf, keep } from "../../packages/film/src/keep/store.ts"
 import { sampleShot } from "../../packages/film/src/testing/sample-film.ts"
+import { frameAt } from "./film-engine-shares.ts"
 
 const fps = 24
 const size = { width: 256, height: 144 }
@@ -35,19 +36,7 @@ async function seenIn(film: Blob, seconds: readonly number[]) {
   })
   const seen = []
   for (const at of seconds) {
-    const sought = new Promise<void>((resolve, reject) => {
-      video.onerror = () => {
-        reject(new Error(video.error?.message))
-      }
-      const look = () =>
-        video.requestVideoFrameCallback((_now, { mediaTime }) => {
-          if (Math.abs(at - mediaTime) < 1 / fps) resolve()
-          else look()
-        })
-      look()
-    })
-    video.currentTime = at
-    await sought
+    await frameAt(video, at, 1 / fps)
     const read = new OffscreenCanvas(size.width, size.height).getContext("2d")!
     read.drawImage(video, 0, 0)
     const { data } = read.getImageData(0, 20, size.width, 1)
