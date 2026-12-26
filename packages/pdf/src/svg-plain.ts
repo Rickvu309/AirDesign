@@ -31,7 +31,6 @@ const most = {
   layered: 60,
   dashes: 5_000,
   depth: 24,
-  group: 1_000,
 }
 const rounding = 0.0005
 const shiftMost = 1 / 2_000
@@ -60,7 +59,6 @@ type Place = {
   readonly matrix: doom.Matrix
   readonly rounded: doom.Matrix
   readonly depth: number
-  readonly groups: readonly doom.Matrix[]
 }
 type Look = Readonly<Record<string, string>>
 
@@ -174,9 +172,7 @@ const idle = ([tag, attributes]: SvgNode) => {
   return kinds.some((kind, at) => kind === "move" && ["close", "move", undefined].includes(kinds[at + 1]))
 }
 
-const identity = doom.identityMatrix
-const unmoved: Place = { matrix: identity, rounded: identity, depth: 0, groups: [] }
-const faded = (attributes: Attributes) => attributes["opacity"] !== undefined && attributes["opacity"] !== "1"
+const unmoved: Place = { matrix: doom.identityMatrix, rounded: doom.identityMatrix, depth: 0 }
 
 class Reading {
   private readonly ids = new Map<string, SvgNode>()
@@ -257,11 +253,8 @@ class Reading {
       else hold(!this.odd || !knotted(node))
     }
     const stroke = look["stroke"] ?? "none"
-    const weight = stroke === "none" ? 0 : Number.parseFloat(look["strokeWidth"] ?? "1")
-    const spike = weight * Math.max(2, Number(look["strokeMiterlimit"] ?? "4"))
-    for (const group of place.groups)
-      hold(measured(points, { matrix: group, rounded: group }).far + spike * stretch(group).most <= most.group)
-    if (weight === 0) return
+    const weight = Number.parseFloat(look["strokeWidth"] ?? "1")
+    if (stroke === "none" || weight === 0) return
     const pixel = least * this.least
     hold(weight * pixel >= 1 && grown <= least * unevenMost && !thin(node, weight) && !idle(node))
     hold(weight * pixel < broad || !cramped(node, weight))
@@ -329,10 +322,6 @@ class Reading {
       matrix: doom.multiplyMatrix(place.matrix, own),
       rounded: doom.multiplyMatrix(place.rounded, roundedOf(own)),
       depth: place.depth + 1,
-      groups: [
-        ...place.groups.map((group) => doom.multiplyMatrix(group, own)),
-        ...(faded(attributes) ? [identity] : []),
-      ],
     }
   }
 
@@ -354,7 +343,7 @@ class Reading {
     this.ruled ||= shape === undefined && attributes["clipRule"] === "evenodd"
     hold(!clips || attributes["clipPath"] === undefined)
     hold(tag !== "ellipse" || (attributes["rx"] !== undefined && attributes["ry"] !== undefined))
-    if (faded(attributes)) this.spend("layered")
+    if (attributes["opacity"] !== undefined && attributes["opacity"] !== "1") this.spend("layered")
     const here = this.placed(attributes, place)
     const clip = linked(attributes["clipPath"])
     if (clip !== undefined) this.clip(clip, here)

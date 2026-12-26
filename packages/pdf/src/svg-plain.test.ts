@@ -20,6 +20,7 @@ const plain: Readonly<Record<string, string>> = {
   "a round dot": `<path d="M20 20h.01" stroke="black" stroke-width="4" stroke-linecap="round"/>`,
   "a gradient": ramp(twoStops, `gradientTransform="rotate(45)"`),
   "groups that move and fade": `<g transform="translate(5 5) rotate(30)" opacity=".5">${box}</g>`,
+  "see-through art in units far larger than a slide": `<g transform="scale(.001)" opacity=".5"><path d="M0 0H90000V90000z"/></g>`,
   "a clip of one shape": `<clipPath id="c"><circle cx="50" cy="50" r="40"/></clipPath><g clip-path="url(#c)">${box}</g>`,
   "even-odd shapes after plain ones": `<path d="M0 0H9V9z"/><path d="M0 0H9V9z" fill-rule="evenodd"/>${box}`,
   "moves with one comma or none between them": `<g transform=" translate( 5 , 5 )rotate(30), scale(.5 .5)">${box}</g>`,

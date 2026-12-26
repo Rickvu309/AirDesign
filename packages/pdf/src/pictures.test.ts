@@ -65,6 +65,26 @@ describe("pictures", () => {
     expect(at(50, 50)).toEqual(blue)
   })
 
+  it.each([
+    [
+      "its own large units",
+      `<g opacity=".5"><rect x="90000" y="90000" width="10000" height="10000" fill="${blueHex}"/></g>`,
+      `0 0 100000 100000`,
+    ],
+    [
+      "a small scale, turned over",
+      `<g transform="translate(0 100) scale(.001 -.001)" opacity=".5"><rect x="90000" width="10000" height="10000" fill="${blueHex}"/></g>`,
+      `0 0 100 100`,
+    ],
+  ])("shows the far corner of see-through art drawn in %s", async (_, inside, view) => {
+    const art = new TextEncoder().encode(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}">${inside}</svg>`)
+    const { at } = await show([node("art", { box: box(0, 0, 100, 100), fills: [image("art")] })], [], {
+      asset: () => Promise.resolve(art),
+    })
+    near(at(95, 95), [127, 127, 255])
+    expect(at(50, 50)).toEqual(white)
+  })
+
   it("decodes a PNG and keeps its transparency as a soft mask", async () => {
     const png = await halfRed()
     const { bytes, at } = await show(

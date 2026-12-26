@@ -82,7 +82,7 @@ function drawPicture(content: Content, picture: Picture, paint: ImagePaint, rect
   if (picture.kind === "svg") {
     const art = new Content(content.resources)
     const { width, height } = steadySize(picture)
-    paintSvg(art, picture.art, width, height, {})
+    paintSvg(art, picture.art, width, height, {}, 1, { x: -width, y: -height, w: 3 * width, h: 3 * height })
     const form = content.resources.group(art)
     for (const rect of rects)
       content.saved(() => content.transform([rect.w / width, 0, 0, rect.h / height, rect.x, rect.y]).op(`${form} Do`))
