@@ -1,0 +1,161 @@
+import type { Move, Resolved } from "@airdesign/doom"
+import { textOf } from "../plan/plan.js"
+import { lastBeat } from "./beats.js"
+import { type Places, seen, still } from "./places.js"
+import type { Staged } from "./staged.js"
+
+export type Jump = { readonly from: string; readonly to: string; readonly by: number }
+export type Short = { readonly layer: string; readonly seconds: number; readonly needs: number }
+type Stays = ReadonlyMap<string, string>
+
+const near = 0.12
+const gone = 0.1
+const reading = {
+  step: 0.25,
+  next: 0.05,
+  speed: 0.08,
+  words: 3,
+  letter: 0.04,
+  each: 0.2,
+  start: 0.2,
+  opaque: 0.9,
+} as const
+
+const wordsIn = (layer: Resolved) => textOf(layer).split(/\s+/).filter(Boolean).length
+
+type Said = NonNullable<Move["from"]>
+const covered = (pose: Said | undefined, parts: boolean) =>
+  pose !== undefined &&
+  (pose.mask === true ||
+    (pose.typed ?? 1) < 1 ||
+    (pose.reveal ?? 1) < 1 ||
+    (parts && ((pose.opacity ?? 1) < reading.opaque || (pose.scale ?? 1) <= gone)))
+const rewrites = (pose: Said | undefined) => pose?.text !== undefined || pose?.count !== undefined
+
+function hiding({ directed, plan }: Staged, path: readonly Resolved[]) {
+  return path.flatMap(({ id }, level) =>
+    (directed.motion[id]?.moves ?? []).flatMap((move) => {
+      const { by, part, from, to, steps = [], back } = move
+      const parts = by !== undefined || part !== undefined
+      if (parts && level < path.length - 1 && by !== "child") return []
+      const poses = [from, to, ...steps]
+      const changes = poses.some(rewrites)
+      if (!changes && !poses.some((pose) => covered(pose, parts))) return []
+      return [
+        {
+          ...plan.spans.get(id)!.get(move.id)!,
+          comes: covered(from ?? steps[0], parts),
+          goes: back !== true && covered(to ?? steps.at(-1), parts),
+          changes,
+        },
+      ]
+    }),
+  )
+}
+
+const shares = (path: readonly Resolved[], ids: ReadonlySet<string>) => path.some(({ id }) => ids.has(id))
+
+type Pair = readonly [now: Places, was: Places]
+
+export function jumpsInto(staged: Staged, before: Staged, [now, was]: Pair, stays: Stays): readonly Jump[] {
+  const { same, join } = staged.played.own
+  if (join !== undefined && join.how !== "fade") return []
+  const pairs = same?.pairs ?? []
+  const [left, came] = [new Set(pairs.map(({ from }) => from)), new Set(pairs.map(({ to }) => to))]
+  const matched = new Set(stays.values())
+  const jumps: Jump[] = []
+  const sayings = (places: Places, words: string) =>
+    [...places.paths].filter(([, path]) => textOf(path.at(-1)!) === words)
+  for (const [to, path] of now.paths) {
+    const words = textOf(path.at(-1)!)
+    if (words === "" || stays.has(to) || shares(path, came) || sayings(now, words).length > 1) continue
+    if (hiding(staged, path).some(({ comes, changes }) => comes || changes)) continue
+    const alike = sayings(was, words)
+    const [from, other] = alike[0] ?? []
+    if (alike.length !== 1 || from === undefined || other === undefined) continue
+    if (matched.has(from) || shares(other, left)) continue
+    if (hiding(before, other).some(({ goes, changes }) => goes || changes)) continue
+    const [here, there] = [now.placeAt(to, 0), was.placeAt(from, before.plan.shot.beats - lastBeat)]
+    if (here.opacity < seen || there.opacity < seen) continue
+    const by = Math.hypot(here.x - there.x, here.y - there.y, here.h - there.h)
+    if (by > still && by < near) jumps.push({ from, to, by })
+  }
+  return jumps
+}
+
+type Read = { readonly words: number; readonly seconds: number; readonly high: number }
+
+export function readIn(staged: Staged, places: Places, own: Places, bpm: number): ReadonlyMap<string, Read> {
+  const { paths, placeAt, tall, beats } = places
+  const pace = (reading.speed * reading.next * 60) / bpm
+  const reads = new Map<string, Read>()
+  for (const [layer, path] of paths) {
+    const words = wordsIn(path.at(-1)!)
+    if (words === 0 || !own.paths.has(layer)) continue
+    const hidden = hiding(staged, path)
+    let [read, high] = [0, 0]
+    for (let beat = reading.step / 2; beat < beats; beat += reading.step) {
+      if (hidden.some(({ start, end, comes, goes }) => (comes || beat > start) && (goes || beat < end))) continue
+      const { x, y, w, h, opacity, letter } = placeAt(layer, beat)
+      if (opacity < reading.opaque || x >= 1 || y >= tall || x + w <= 0 || y + h <= 0) continue
+      const next = placeAt(layer, beat + reading.next)
+      if (Math.hypot(next.x - x, next.y - y, next.w - w) > pace) continue
+      high = Math.max(high, letter)
+      if (x > -still && y > -still && x + w < 1 + still && y + h < tall + still) read += reading.step
+    }
+    reads.set(layer, { words, seconds: (read * 60) / bpm, high })
+  }
+  return reads
+}
+
+function goesOnFrom({ played }: Staged, to: string, [now, was]: Pair, stays: Stays): string | undefined {
+  const held = stays.get(to)
+  if (held !== undefined) return held
+  const path = now.paths.get(to)!
+  const words = textOf(path.at(-1)!)
+  for (const pair of played.own.same?.pairs ?? []) {
+    if (!path.some(({ id }) => id === pair.to)) continue
+    for (const [from, other] of was.paths)
+      if (other.some(({ id }) => id === pair.from) && textOf(other.at(-1)!) === words) return from
+  }
+  return undefined
+}
+
+type Shown = {
+  readonly staged: Staged
+  readonly reads: ReadonlyMap<string, Read>
+  readonly into?: { readonly pair: Pair; readonly stays: Stays }
+}
+
+export function shortsIn(film: readonly (Shown | undefined)[]): readonly (readonly Short[])[] {
+  type Line = { words: number; seconds: number; high: number; longest: number; shot: number; layer: string }
+  const shorts: Short[][] = film.map(() => [])
+  const lines: Line[] = []
+  let before = new Map<string, Line>()
+  for (const [shot, each] of film.entries()) {
+    const here = new Map<string, Line>()
+    for (const [layer, { words, seconds, high }] of each?.reads ?? []) {
+      const from = each!.into && goesOnFrom(each!.staged, layer, each!.into.pair, each!.into.stays)
+      const line = (from === undefined ? undefined : before.get(from)) ?? {
+        words,
+        seconds: 0,
+        high: 0,
+        longest: -1,
+        shot,
+        layer,
+      }
+      if (line.longest < 0) lines.push(line)
+      if (seconds > line.longest) Object.assign(line, { longest: seconds, shot, layer })
+      line.seconds += seconds
+      line.high = Math.max(line.high, high)
+      here.set(layer, line)
+    }
+    before = here
+  }
+  for (const { words, seconds, high, shot, layer } of lines) {
+    const needs = reading.start + words * reading.each
+    if (words >= reading.words && high >= reading.letter && seconds < needs)
+      shorts[shot]!.push({ layer, seconds, needs })
+  }
+  return shorts
+}

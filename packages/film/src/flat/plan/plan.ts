@@ -119,9 +119,11 @@ export function planOf(shot: Directed, before?: Directed): Plan {
     for (const move of moves) {
       const { start, end } = spans.get(layer)!.get(move.id)!
       if (start >= beats) faults.push({ why: "late", layer, move: move.id })
-      const lands = start + (move.for ?? 1)
+      const last = move.steps?.toSorted((one, other) => one.at - other.at).at(-1)
+      const lands = start + (last?.at ?? move.for ?? 1)
       if (move.press === true) {
-        const target = move.to?.on ?? move.to?.as ?? layer
+        const to = last ?? move.to
+        const target = to?.on ?? to?.as ?? layer
         const stand = where(target, lands)
         if (stand !== undefined) {
           const { x, y, w, h } = placeOf(stand)

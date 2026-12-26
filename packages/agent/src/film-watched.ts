@@ -11,6 +11,7 @@ type WatchedShot = {
   readonly id: string
   readonly faults: readonly Fault[]
   readonly carried?: number
+  readonly stays?: number
   readonly holds?: boolean
   readonly join?: string
   readonly jumps: readonly { readonly from: string; readonly to: string; readonly by: number }[]
@@ -71,7 +72,13 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
   const nameOf = (id: string) => named(fold, id as doom.NodeId)
   const found: WatchedProblem[] = []
   const add = (code: WatchedCode, note: Said, at = node) => found.push({ code, node: at, note })
-  if (shot.carried === 0 && shot.join === undefined && shot.holds === false)
+  const refused = shot.faults.some(({ why }) => why === "no-room")
+  if (refused)
+    add(
+      "join-cut",
+      say`The join into this shot has no room, so it is a plain cut: the shot before is still carrying on when it ends. Make that shot longer.`,
+    )
+  else if (shot.carried === 0 && shot.join === undefined && shot.holds === false && !((shot.stays ?? 0) > 0))
     add(
       "join-cut",
       say`Nothing carries on from the shot before. Pair a layer with same, or keep one thing where it was.`,
@@ -112,7 +119,7 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
   return found
 }
 
-function wholeProblems({ shots, rests, ending }: FilmWatched): readonly WatchedProblem[] {
+function wholeProblems({ shots, rests, ending }: FilmWatched, layersOnly: boolean): readonly WatchedProblem[] {
   const last = shots.at(-1)
   if (last === undefined) return []
   const found: WatchedProblem[] = []
@@ -132,7 +139,7 @@ function wholeProblems({ shots, rests, ending }: FilmWatched): readonly WatchedP
       say`The last picture stands still for ${rounded(ending)} s. Let the end rest for 1.5 to 3 s.`,
     )
   const tallest = Math.max(...shots.map((shot) => shot.tallest))
-  if (shots.some(({ speaks }) => speaks) && tallest < film.tall)
+  if (layersOnly && shots.some(({ speaks }) => speaks) && tallest < film.tall)
     add(
       "film-timid",
       last.id,
@@ -220,7 +227,12 @@ export async function watched(
     whole = made?.film
     if (made !== undefined && whole !== undefined) {
       sheets.push(...made.sheets.map(({ shots }) => shots as readonly doom.NodeId[] as doom.NodeId[]))
-      problems.push(...wholeProblems(whole))
+      problems.push(
+        ...wholeProblems(
+          whole,
+          deck.every((id) => isFlat(fold, id)),
+        ),
+      )
       if (whole.calm.big > busiest)
         notes.push(
           `A large part of the picture moves in ${percent(whole.calm.big)} of the film. Good app films stay near 35%: let each result rest before the next thing starts.`,

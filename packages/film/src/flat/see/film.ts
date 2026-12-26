@@ -3,14 +3,14 @@ import type { Brush, Tools } from "../brush.js"
 import type { Picture } from "../fills.js"
 import type { Icon } from "../icons.js"
 import { painterOf } from "../painter.js"
-import type { Directed } from "../plan/plan.js"
+import { type Directed, textOf } from "../plan/plan.js"
 import { pathsIn } from "../plan/stand.js"
 import { drawnIn, playerOf } from "../played.js"
 import type { FlatShot } from "../shot.js"
 import { facesIn, openTypeface } from "../typeface.js"
 import { iconId, iconsIn, imagesIn } from "../wants.js"
 import { beatsWorth, lastBeat, type Seen } from "./beats.js"
-import { barely, type Calm, calmOf, changedIn, greyOf, holdsThrough, isEmpty, isStill } from "./calm.js"
+import { barely, type Calm, type Glance, calmOf, changedIn, holdsThrough, isEmpty, isStill } from "./calm.js"
 import { type Staged, stagedOf } from "./staged.js"
 import { type ToldShot, toldOf } from "./told.js"
 
@@ -31,11 +31,26 @@ export type FilmTold = {
 type Wanted = { readonly bpm: number; readonly shots: readonly number[] }
 
 const look = { open: 0.06, samples: 8 } as const
-const small = { width: 192, step: 0.25, frames: 160, least: 40, layers: 60_000, next: 1 / 15, empty: 0.5 } as const
+const small = { width: 192, step: 0.25, frames: 160, least: 24, layers: 60_000, next: 1 / 15, empty: 0.5 } as const
 
 async function gathered<Value>(ids: ReadonlySet<string>, get: (id: string) => Promise<Value | undefined>) {
   const found = await Promise.all([...ids].map(async (id) => [id, await get(id)] as const))
   return new Map(found.flatMap(([id, value]) => (value === undefined ? [] : [[id, value] as const])))
+}
+
+const blurs = 4
+
+function weightOf({ layers, motion }: FlatShot): number {
+  const paths = pathsIn(layers)
+  let weight = paths.size
+  for (const [id, tracks] of Object.entries(motion))
+    for (const { by, keys } of tracks)
+      if (by === "letter" || by === "word") {
+        const node = paths.get(id)?.at(-1)
+        weight +=
+          (node === undefined ? 0 : textOf(node).length) * (keys.some(({ blur }) => blur !== undefined) ? blurs : 1)
+      }
+  return weight
 }
 
 export async function seenFilm(film: readonly (Directed | undefined)[], source: Source, { bpm, shots: asked }: Wanted) {
@@ -79,7 +94,7 @@ export async function seenFilm(film: readonly (Directed | undefined)[], source: 
   const { w, h } = staged.find((each) => each !== undefined)?.plan.shot.size ?? { w: 16, h: 9 }
   const size = { width: small.width, height: Math.round((small.width * h) / w) }
   const brush = source.tools.sheet(size.width, size.height).getContext("2d")!
-  const taken = () => greyOf({ ...size, data: brush.getImageData(0, 0, size.width, size.height).data })
+  const taken = () => brush.getImageData(0, 0, size.width, size.height).data
   const glance = (shot: number, beat: number) => {
     draw({ shot, beat }, brush, size, 1)
     return taken()
@@ -94,7 +109,7 @@ export async function seenFilm(film: readonly (Directed | undefined)[], source: 
     (sum, at) => sum + staged[at]!.stirs.reduce((all, { start, end }) => all + end - start, 0),
     0,
   )
-  const fullest = Math.max(1, ...drawn.map(({ layers }) => pathsIn(layers).size))
+  const fullest = Math.max(1, ...drawn.map(weightOf))
   const frames = Math.min(small.frames, Math.max(small.least, small.layers / fullest))
   const step = Math.max(small.step, stirring / frames)
 
@@ -118,12 +133,12 @@ export async function seenFilm(film: readonly (Directed | undefined)[], source: 
     const changes: { readonly change: number; readonly beats: number }[] = []
     const rests: { shot: string; beat: number; seconds: number }[] = []
     const measured = new Map<string, { holds?: boolean; empty?: readonly [number, number] }>()
-    let [resting, last]: [boolean, { at: number; grey: Uint8Array } | undefined] = [false, undefined]
+    let [resting, last]: [boolean, { at: number; seen: Glance } | undefined] = [false, undefined]
     for (const shot of shots) {
       const each = staged[shot]!
       const { id, beats } = each.plan.shot
       const first = glance(shot, 0)
-      if (last?.at !== shot - 1 || !isStill(changedIn(last.grey, first))) resting = false
+      if (last?.at !== shot - 1 || !isStill(changedIn(last.seen, first))) resting = false
       const holds = carriesNothing(each) ? holdsThrough(endOf(each.before!.plan.shot), first) : undefined
       let [empty, bare]: [readonly [number, number] | undefined, number | undefined] = [undefined, undefined]
       for (const { start, end, stirs } of stretchesIn(each)) {
@@ -144,7 +159,7 @@ export async function seenFilm(film: readonly (Directed | undefined)[], source: 
         if (bare !== undefined && end - bare >= (empty === undefined ? small.empty : empty[1] - empty[0]))
           empty = [bare, end]
       }
-      last = { at: shot, grey: glance(shot, beats) }
+      last = { at: shot, seen: glance(shot, beats) }
       measured.set(id, { ...(holds === undefined ? {} : { holds }), ...(empty === undefined ? {} : { empty }) })
     }
     const ends = last?.at === film.length - 1
@@ -161,16 +176,19 @@ export async function seenFilm(film: readonly (Directed | undefined)[], source: 
       staged.map((each, at) => (wanted.includes(at) ? each : undefined)),
       most,
     )
-    const kept: (Seen & { readonly grey: Uint8Array })[] = []
+    const kept: (Seen & { readonly glance: Glance })[] = []
     for (const { shot, beat } of worth) {
-      const [grey, last] = [glance(shot, beat), kept.at(-1)]
+      const [now, last] = [glance(shot, beat), kept.at(-1)]
       const from = last?.until ?? last?.beat ?? 0
-      const stirred = staged[shot]!.stirs.some(({ start, end }) => start < beat && end > from)
-      if (last?.shot === shot && !stirred && isStill(changedIn(last.grey, grey)))
+      const { stirs, plan } = staged[shot]!
+      const stirred =
+        stirs.some(({ start, end }) => start < beat && end > from) ||
+        plan.presses.some(({ at }) => at > from && at <= beat)
+      if (last?.shot === shot && !stirred && isStill(changedIn(last.glance, now)))
         kept.splice(-1, 1, { ...last, until: beat })
-      else kept.push({ shot, beat, grey })
+      else kept.push({ shot, beat, glance: now })
     }
-    return kept.map(({ grey: _, ...seen }) => seen)
+    return kept.map(({ glance: _, ...seen }) => seen)
   }
 
   return { draw, told, beats }

@@ -1,42 +1,47 @@
-type Small = { readonly width: number; readonly height: number; readonly data: Uint8ClampedArray }
-
 const apart = 4
-const shows = 6
+const shows = 3
 const shares = { still: 0.0008, big: 0.03, empty: 0.002, holds: 0.05 } as const
 
-const greyAt = (data: Uint8ClampedArray, at: number) =>
-  (data[at * 4]! * 77 + data[at * 4 + 1]! * 150 + data[at * 4 + 2]! * 29) >> 8
+export type Glance = Uint8ClampedArray
 
-export function greyOf({ width, height, data }: Small): Uint8Array {
-  const grey = new Uint8Array(width * height)
-  for (let at = 0; at < grey.length; at += 1) grey[at] = greyAt(data, at)
-  return grey
-}
+const differs = (one: Glance, other: Glance, at: number, from: number, most: number) =>
+  Math.abs(one[at]! - other[from]!) > most ||
+  Math.abs(one[at + 1]! - other[from + 1]!) > most ||
+  Math.abs(one[at + 2]! - other[from + 2]!) > most
 
-export function changedIn(one: Uint8Array, other: Uint8Array): number {
+export function changedIn(one: Glance, other: Glance): number {
   let count = 0
-  for (let at = 0; at < one.length; at += 1) if (Math.abs(one[at]! - other[at]!) > apart) count += 1
-  return count / one.length
+  for (let at = 0; at < one.length; at += 4) if (differs(one, other, at, at, apart)) count += 1
+  return (count * 4) / one.length
 }
 
-function groundIn(grey: Uint8Array): number {
-  const counts = new Uint32Array(256)
-  for (const value of grey) counts[value]! += 1
-  return counts.indexOf(Math.max(...counts))
+function groundIn(glance: Glance): number {
+  const counts = new Map<number, { count: number; readonly at: number }>()
+  let most = { count: 0, at: 0 }
+  for (let at = 0; at < glance.length; at += 4) {
+    const colour = (glance[at]! << 16) | (glance[at + 1]! << 8) | glance[at + 2]!
+    const held = counts.get(colour) ?? { count: 0, at }
+    held.count += 1
+    counts.set(colour, held)
+    if (held.count > most.count) most = held
+  }
+  return most.at
 }
 
-export function isEmpty(grey: Uint8Array): boolean {
-  const ground = groundIn(grey)
-  return grey.reduce((sum, value) => sum + (Math.abs(value - ground) > shows ? 1 : 0), 0) < grey.length * shares.empty
+export function isEmpty(glance: Glance): boolean {
+  const ground = groundIn(glance)
+  let count = 0
+  for (let at = 0; at < glance.length; at += 4) if (differs(glance, glance, at, ground, shows)) count += 1
+  return (count * 4) / glance.length < shares.empty
 }
 
-export function holdsThrough(last: Uint8Array, first: Uint8Array): boolean {
+export function holdsThrough(last: Glance, first: Glance): boolean {
   const ground = groundIn(last)
   let [content, held] = [0, 0]
-  for (const [at, value] of last.entries()) {
-    if (Math.abs(value - ground) <= shows) continue
+  for (let at = 0; at < last.length; at += 4) {
+    if (!differs(last, last, at, ground, shows)) continue
     content += 1
-    if (Math.abs(value - first[at]!) <= apart) held += 1
+    if (!differs(last, first, at, at, apart)) held += 1
   }
   return content > 0 && held / content >= shares.holds
 }

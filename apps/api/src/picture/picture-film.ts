@@ -11,6 +11,7 @@ const sheetLook = {
   one: 1_280,
   few: { most: 9, columns: 3, width: 640 },
   many: { most: 20, columns: 4, width: 480 },
+  sides: { one: 1_600, many: 1_000 },
   shots: 10,
   sheets: 3,
   before: 2,
@@ -39,6 +40,15 @@ export function reelOf(fold: doom.Doom, shots: readonly string[]) {
       }),
   )
   return { reel, near }
+}
+
+function smaller(image: Awaited<ReturnType<typeof loadImage>>, side: number) {
+  const { width, height } = image
+  const scale = Math.min(1, side / Math.max(width, height))
+  if (scale === 1) return { source: image as never, width, height }
+  const sheet = createCanvas(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)))
+  sheet.getContext("2d").drawImage(image, 0, 0, sheet.width, sheet.height)
+  return { source: sheet as never, width: sheet.width, height: sheet.height }
 }
 
 const chunksOf = <Each>(all: readonly Each[], most: number): readonly (readonly Each[])[] => {
@@ -103,16 +113,20 @@ export async function filmSheets(
 ): Promise<FilmMade | undefined> {
   const shots = job.shots.map((id) => reel.indexOf(id as doom.NodeId))
   let gone = 0
-  const picture = async (name: string) => {
+  const side = shots.length === 1 ? sheetLook.sides.one : sheetLook.sides.many
+  const load = async (name: string) => {
     try {
       const bytes = await asset(name)
-      if (bytes !== undefined) {
-        const source = await loadImage(Buffer.from(bytes))
-        return { source: source as never, width: source.width, height: source.height }
-      }
+      if (bytes !== undefined) return smaller(await loadImage(Buffer.from(bytes)), side)
     } catch {}
     gone += 1
     return undefined
+  }
+  let last: Promise<unknown> = Promise.resolve()
+  const picture = (name: string) => {
+    const next = last.then(async () => load(name))
+    last = next
+    return next
   }
   const film = await seenFilm(
     reel.map((id) => {

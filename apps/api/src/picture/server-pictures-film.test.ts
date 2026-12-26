@@ -170,6 +170,59 @@ it("rests on across a cut only when the picture stays, and lets typing count as 
   expect([rests, ending]).toEqual([[], 0])
 })
 
+const said = "Plan the whole week for everyone"
+const line = (text: string, y = 200) => words(text, at(200, y, 1500, 200))
+const problemsIn = async (each: ReturnType<typeof filmOf>, moves: Parameters<ReturnType<typeof filmOf>["moved"]>[0]) =>
+  (await film(each.moved(moves), each.slides)).film.shots
+
+it("counts words as read while a piece of them moves, and on through a join", async () => {
+  const one = filmOf([{ beats: 8, children: [line(said)] }])
+  const wave = { at: 5, for: 1, by: "letter", every: 0.05, from: { y: 20 } }
+  expect((await problemsIn(one, { [one.layers[0]![0]!]: [wave] }))[0]!.short).toEqual([])
+  const brief = filmOf([1, 2].map(() => ({ beats: 2, children: [line(said)] })))
+  expect((await problemsIn(brief, {})).map(({ short }) => short)).toEqual([[], []])
+})
+
+it("calls it no jump when the words had left, changed, or stand in their place already", async () => {
+  const jumps = async (move: object | undefined, second: readonly doom.TreeNode[]) => {
+    const each = filmOf([
+      { beats: 4, children: [line("Total")] },
+      { beats: 4, children: [...second] },
+    ])
+    return (await problemsIn(each, move === undefined ? {} : { [each.layers[0]![0]!]: [move] }))[1]!.jumps.length
+  }
+  expect(await jumps(undefined, [line("Total", 260)])).toBe(1)
+  expect(await jumps({ at: 1, to: { typed: 0 } }, [line("Total", 260)])).toBe(0)
+  expect(await jumps({ at: 1, to: { text: "Sum" } }, [line("Total", 260)])).toBe(0)
+  expect(await jumps(undefined, [line("Total"), line("Total", 260)])).toBe(0)
+})
+
+it("takes a press as answered by what begins just before it, by a cut of the camera, or by the button itself", async () => {
+  const idle = async (press: object, answer: object) => {
+    const [button, card] = [rect("Button", at(200, 800, 300, 90)), rect("Card", at(900, 200, 600, 400))]
+    const each = filmOf([{ beats: 8, children: [button, card] }])
+    const [first, second] = each.layers[0]!
+    return (await problemsIn(each, { [first!]: [{ press: true, ...press }], [second!]: [answer] }))[0]!.idle
+  }
+  const slight = { at: 2, for: 0.5, to: { scale: 0.9 } }
+  const later = { at: 6, to: { x: 40 } }
+  expect(await idle(slight, later)).toEqual([2.5])
+  expect(await idle(slight, { at: 2.2, to: { x: 40 } })).toEqual([])
+  expect(await idle({ ...slight, to: { fill: { var: "accent1" } } }, later)).toEqual([])
+  expect(
+    await idle(
+      {
+        at: 2,
+        steps: [
+          { at: 1, x: 5 },
+          { at: 3.5, x: 0 },
+        ],
+      },
+      later,
+    ),
+  ).toEqual([])
+})
+
 it("measures a long film as moving as it is, and pictures every shot of it", async () => {
   const count = 24
   const long = filmOf(

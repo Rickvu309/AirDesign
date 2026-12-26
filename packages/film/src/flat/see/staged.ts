@@ -48,6 +48,9 @@ export function directedOf(
 const tellsMore = ({ from, to, steps = [] }: doom.Move) =>
   [from, to, ...steps].some((pose) => (pose?.typed ?? pose?.count ?? pose?.text) !== undefined)
 
+export const cutsIn = ({ timing: { camera = [] } }: Directed) =>
+  camera.map(({ at, for: long = 1, feel }) => ({ start: at, end: at + (feel === "cut" ? 0 : long) }))
+
 export function looksIn({ timing: { camera = [] } }: Directed) {
   return camera.flatMap(({ at, for: long = 1, feel }) =>
     at === 0 || feel === "cut" ? [] : [{ start: at, end: at + long }],
@@ -98,7 +101,9 @@ export function stagedOf(film: readonly (Directed | undefined)[], bpm: number): 
     const gap = plans.indexOf(undefined, at)
     const shots = plans.slice(first, gap < 0 ? plans.length : gap).map((each) => each!.shot)
     const played = playedOf(asPlayed({ bpm, fps, shots }, plan.shot) as FlatShot)
-    staged.push({ directed, plan, played, ...stirsIn(directed, plan, played), before: staged[at - 1] })
+    const wanted = plan.shot.join !== undefined && played.own.join === undefined && at > first
+    const told = wanted ? { ...plan, faults: [...plan.faults, { why: "no-room", layer: "" } as const] } : plan
+    staged.push({ directed, plan: told, played, ...stirsIn(directed, plan, played), before: staged[at - 1] })
   }
   return staged
 }

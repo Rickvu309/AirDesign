@@ -189,6 +189,20 @@ it("looks at a layer as it stands once it has arrived, however small it starts",
   expect(shot.camera.at(-1)).toMatchObject({ x: 1000, y: 500, w: expect.closeTo(16_000 / 9) })
 })
 
+it("looks where a layer stands when it can be seen already and moves in later", () => {
+  const camera = [{ at: 0, see: on("n:2"), fill: 1 }]
+  const { shot } = planOf(says({ "n:2": [{ at: 6, from: { x: -400 } }] }, { timing: { beats: 8, camera } }))
+  expect(shot.camera).toMatchObject([{ x: 600, w: expect.closeTo(8_000 / 9) }])
+})
+
+it("lets one look follow another without a clash, however their beats are written", () => {
+  const camera = [
+    { at: 0.8, for: 0.9, see: on("n:1") },
+    { at: 1.7, for: 1, see: on("n:2") },
+  ]
+  expect(planOf(says({}, { timing: { beats: 8, camera } })).faults).toEqual([])
+})
+
 it("goes on from where the camera is when one look starts inside another, and says so", () => {
   const camera = [
     { at: 1, x: 400, y: 300, w: 800, for: 2, feel: "even" as const },
