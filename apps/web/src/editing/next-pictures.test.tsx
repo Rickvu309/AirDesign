@@ -19,6 +19,7 @@ let decoded: string[] = []
 class FakeImage extends EventTarget {
   complete = true
   name = ""
+  fetchPriority = ""
   set src(url: string) {
     this.name = url.slice(-1)
     this.complete = false
@@ -96,8 +97,10 @@ it("asks for the next two slides' pictures only once the slide on screen has all
   expect(onTheWire()).toBe("ab")
   await settle("a")
   expect(onTheWire()).toBe("b")
+  expect(wire.map(({ picture }) => picture.fetchPriority)).toEqual(["auto"])
   await settle("b")
   expect(onTheWire()).toBe("c")
+  expect(wire.map(({ picture }) => picture.fetchPriority)).toEqual(["low"])
   await settle("c")
   expect(onTheWire()).toBe("d")
   await settle("d")
@@ -114,6 +117,16 @@ it("keeps a picture that is on its way when its slide appears, and asks for noth
   await settle("b")
   await settle("c")
   expect(onTheWire()).toBe("d")
+  await go(0)
+  expect(onTheWire()).toBe("a")
+})
+
+it("lets go of a later picture when a viewer goes back to a slide that needs its own", async () => {
+  const go = await show(deckOf(["a", "b", "c"]))
+  await settle("a")
+  await settle("b")
+  await go(1)
+  expect(onTheWire()).toBe("c")
   await go(0)
   expect(onTheWire()).toBe("a")
 })
@@ -147,7 +160,11 @@ it("asks for backgrounds and pictures inside groups, and leaves out hidden layer
   const film = vi.spyOn(doom, "filmMedia").mockReturnValue([asset("e")])
   try {
     await show(view)
-    expect(onTheWire()).toBe("ab")
+    expect(onTheWire()).toBe("a")
+    await settle("a")
+    expect(onTheWire()).toBe("b")
+    await settle("b")
+    expect(onTheWire()).toBe("")
   } finally {
     film.mockRestore()
   }

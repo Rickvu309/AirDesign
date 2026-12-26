@@ -58,15 +58,19 @@ export function useNextPictures(
       for (const [step, urls] of wanted.entries()) {
         const here = urls.every((url) => held.get(url)?.complete === true)
         keepOnly(held, near, here ? near : urls)
-        const all = await Promise.all(urls.map((url) => arrived(held, url, step === 0 ? "auto" : "low")))
-        if (step === 0) await warmDoomFonts(document, view, slides.slice(at, at + 1), fontWait)
+        if (step === 0) {
+          const all = await Promise.all(urls.map((url) => arrived(held, url, "auto")))
+          await warmDoomFonts(document, view, slides.slice(at, at + 1), fontWait)
+          if (!current || all.includes(false)) return
+        }
+        for (const url of step === 0 ? [] : urls) if (!current || !(await arrived(held, url, "low"))) return
         for (const url of step === 1 ? urls : [])
           if (current)
             await held
               .get(url)
               ?.decode()
               .catch(() => undefined)
-        if (!current || all.includes(false)) return
+        if (!current) return
       }
     }
     void load()
