@@ -5,7 +5,9 @@ import { refused, told } from "../answer.js"
 import type { TraceCrop } from "../deck-host.js"
 import { defineOperation, type OperationContext, roots } from "../operation.js"
 import { painted, photoLayer, shownImage } from "../photo-layer.js"
+import { type SplitLayer, withGroups } from "../split-groups.js"
 import { layersIn, shapeLook, type Split } from "../split-layers.js"
+import { likenessOf } from "../split-like.js"
 import { splitAnswer } from "../split-words.js"
 
 const [mostLines, longestLine, mostLetters] = [400, 500, 8_000]
@@ -43,6 +45,18 @@ function linesOf(at: OperationContext, words: unknown): readonly string[] {
       }),
     )
   return lines.map((line) => line!.trim()).filter((line) => line !== "")
+}
+
+function likeOf(at: OperationContext, like: unknown, layer: doom.Node): doom.Node {
+  const node = at.node(like, "like")
+  if (node.id !== layer.id && node.type === "frame" && doom.childrenOf(at.view, node.id).length > 0) return node
+  return at.refuse(
+    refused("field", {
+      field: "like",
+      node: node.id,
+      note: "like takes the frame that an earlier split made from another screenshot of the same page. Split that one first and give its id.",
+    }),
+  )
 }
 
 type Shown = { readonly crop?: TraceCrop; readonly at: TraceCrop }
@@ -103,7 +117,7 @@ function placedAt(piece: doom.TreeNode, layer: doom.Node, { x, y }: doom.Props["
   return { ...piece, props: { ...props, ...heldBy(layer, always), box: { ...box, x: box.x + x, y: box.y + y } } }
 }
 
-function checkFit(at: OperationContext, { layers, width }: Split, wide: number) {
+function checkFit(at: OperationContext, { layers, width }: Pick<Split, "layers" | "width">, wide: number) {
   const refuse = (note: string) => at.refuse(refused("field", { field: "target", note }))
   if (layers.length > mostLayers)
     refuse(
@@ -119,23 +133,30 @@ function checkFit(at: OperationContext, { layers, width }: Split, wide: number) 
 
 export const split = defineOperation({
   name: "split",
-  fields: ["target", "words"],
+  fields: ["target", "words", "like"],
   writes: true,
   guide: "photo",
   example: `split({ target: insert({ parent: slide, kind: "picture", name: "Orders", fill: { image: "brand:stripe.com" }, box: { x: 200, y: 100, w: 1200, h: 800 } }), words: ["Orders today", "New order"] })`,
-  run: async (at, { target, words }) => {
+  run: async (at, { target, words, like }) => {
     const { layer, parent, asset } = targetOf(at, target)
     const lines = linesOf(at, words)
+    const other = like === undefined ? undefined : likeOf(at, like, layer)
     if (at.photo === undefined)
       return at.refuse(refused("field", { field: "target", note: "This server does not split screenshots." }))
     const box = doom.propOf(layer, "box")!
     const size = (await at.pictures([layer])).get(asset) ?? { width: box.w, height: box.h }
     const shown = shownOf(layer, box, size)
-    const made = await at.photo.split(asset, {
+    const answered = await at.photo.split(asset, {
       words: lines,
       ...(shown.crop === undefined ? {} : { crop: shown.crop }),
     })
-    if (!made.ok) return at.refuse(told(false, { ...made, field: "target" }))
+    if (!answered.ok) return at.refuse(told(false, { ...answered, field: "target" }))
+    checkFit(at, answered, shown.at.w)
+    const grouped = withGroups(answered.layers)
+    const found = { ...answered, layers: grouped.length > mostLayers ? answered.layers : grouped }
+    const likeness = other && likenessOf(at.view, other, pieceOf(found, layer, box, shown.at), found)
+    const named = ({ id, name }: SplitLayer) => likeness?.names.get(id) ?? name
+    const made = { ...found, layers: found.layers.map((part) => ({ ...part, name: named(part) })) }
     if (made.layers.length < 2)
       return at.refuse(
         refused("field", {
@@ -143,7 +164,6 @@ export const split = defineOperation({
           note: "No words, buttons or cards were found in this picture, so it stays as it is. split is for screenshots of apps and web pages.",
         }),
       )
-    checkFit(at, made, shown.at.w)
     const group = pieceOf(made, layer, box, shown.at)
     const [only, ...others] = group.children ?? []
     const straight = box.rotation === 0 && !box.flipH && !box.flipV
@@ -156,7 +176,7 @@ export const split = defineOperation({
       return added!
     })
     at.named(piece.name, [id])
-    if (alone === undefined) return splitAnswer(at.view, id, made)
+    if (alone === undefined) return splitAnswer(at.view, id, made, likeness)
     const isText = doom.propOf(at.view.nodes.get(id)!, "text") !== undefined
     return isText
       ? { id }

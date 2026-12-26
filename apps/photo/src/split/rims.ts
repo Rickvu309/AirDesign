@@ -128,7 +128,10 @@ function dashesIn({ rgb, width }: Bitmap, { x, y, w, h }: Box, own: Rgb): Edge |
 
 export function aroundOf(picture: Bitmap, box: Box, own: Rgb, under: Fill): Around {
   const sides = [0, 1, 2, 3].map((side) => sideOf(picture, box, side, own, under))
-  const dashes = dashesIn(picture, box, own)
+  const [x, y] = [Math.max(0, Math.round(box.x)), Math.max(0, Math.round(box.y))]
+  const w = Math.min(picture.width, Math.round(box.x + box.w)) - x
+  const h = Math.min(picture.height, Math.round(box.y + box.h)) - y
+  const dashes = dashesIn(picture, { x, y, w, h }, own)
   if (dashes !== null) return { edge: dashes, shade: shadeOf(sides, 0), grown: [0, 0, 0, 0] }
   const rims = sides.map((side) => rimOf(side, own))
   const open = rims.filter((_, side) => sides[side]!.colours.length > 0)

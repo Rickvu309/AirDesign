@@ -283,6 +283,7 @@ export type SplitPart = SplitBase &
         readonly ascent: number
         readonly descent: number
         readonly color: SplitRgb
+        readonly near?: boolean
       }
     | {
         readonly kind: "picture"
