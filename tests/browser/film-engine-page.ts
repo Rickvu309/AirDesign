@@ -325,6 +325,15 @@ async function leap(film: Film) {
   return { seen, failed }
 }
 
+async function flashing(film: Film) {
+  const { opened, failed } = await open(film)
+  const early = await opened.flashes(90)
+  await opened.export({ short: 90 })
+  const { seen, found } = await opened.flashes(90)
+  await opened.close()
+  return { early: early.seen, seen, found, failed }
+}
+
 async function round(film: Film) {
   const discs = { cherry: disc("rgb(200, 40, 40)", 80, 60, 36), plum: disc("rgb(90, 60, 200)", 170, 84, 40) }
   const { opened, failed } = await open(film, { media: async (id) => discs[id as keyof typeof discs] })
@@ -395,5 +404,5 @@ async function dropped(film: Film) {
   return found
 }
 
-export const filmTries = { flow, trouble, interrupted, frozen, printed, video, world, leap, round, dropped }
+export const filmTries = { flow, trouble, interrupted, frozen, printed, video, world, leap, round, dropped, flashing }
 Object.assign(window, { filmTries })

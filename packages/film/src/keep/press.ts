@@ -1,5 +1,6 @@
 import type { Quality } from "./pieces.js"
 import { type Head, keep } from "./store.js"
+import type { Picture } from "./yuv.js"
 
 const bytesOf = (from: AllowSharedBufferSource): number[] =>
   ArrayBuffer.isView(from)
@@ -11,6 +12,7 @@ export function pressOf({ codec, width, height, bitsPerPixel }: Quality, fps: nu
   const sizes: number[] = []
   const keys: number[] = []
   const times: number[] = []
+  const glances: Uint8Array<ArrayBuffer>[] = []
   let shape: Pick<Head, "codec" | "description" | "colorSpace"> = { codec }
   let failed: DOMException | null = null
   const encoder = new VideoEncoder({
@@ -48,8 +50,9 @@ export function pressOf({ codec, width, height, bitsPerPixel }: Quality, fps: nu
   }
   return {
     waiting: () => encoder.encodeQueueSize,
-    add(frame: VideoFrame, index: number) {
+    add({ frame, glance }: Picture, index: number) {
       sound()
+      glances.push(glance)
       encoder.encode(frame, { keyFrame: index % fps === 0 })
       frame.close()
     },
@@ -57,7 +60,8 @@ export function pressOf({ codec, width, height, bitsPerPixel }: Quality, fps: nu
       await encoder.flush()
       sound()
       encoder.close()
-      await keep(key, { ...shape, width, height, sizes, keys, times }, chunks, spare)
+      const glanced = glances.reduce((sum, { length }) => sum + length, 0)
+      await keep(key, { ...shape, width, height, sizes, keys, times, glanced }, [...glances, ...chunks], spare)
     },
     drop() {
       if (encoder.state !== "closed") encoder.close()
