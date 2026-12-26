@@ -25,6 +25,15 @@ it("reads only the lines the server sends and skips the rest", () => {
     id: "call_1",
     name: "airdesign_execute",
   })
+  expect(
+    airaLine('{"type":"tool","id":"call_1","name":"airdesign_execute","input":{"summary":" Add a chart "}}'),
+  ).toMatchObject({ type: "tool", summary: "Add a chart" })
+  expect(airaLine('{"type":"tool-start","id":"call_1","name":"airdesign_execute"}')).toEqual({
+    type: "tool-start",
+    id: "call_1",
+    name: "airdesign_execute",
+  })
+  expect(airaLine('{"type":"a-later-kind","id":"call_1","name":"airdesign_execute"}')).toBeUndefined()
   expect(airaLine('{"type":"end","ok":true,"stop":"end_turn","content":[],"usage":{"used":1}}')).toBeUndefined()
   expect(airaLine("not json")).toBeUndefined()
 })

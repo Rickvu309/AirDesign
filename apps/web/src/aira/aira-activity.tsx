@@ -2,7 +2,7 @@ import { useState } from "react"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { airaCopy } from "@/copy/aira-copy"
 import { cn } from "@/lib/class-names"
-import type { AiraEvent } from "@/aira/aira-loop"
+import type { AiraEvent, AiraExchange } from "@/aira/aira-loop"
 import { tellsStep } from "@/aira/aira-steps"
 import "./aira-activity.css"
 
@@ -19,7 +19,11 @@ export type Activity = keyof typeof airaActivityCopy
 
 export type ReplyActivity =
   | { readonly phase: Exclude<Activity, "tool">; readonly tool?: never }
-  | { readonly phase: "tool"; readonly tool: string }
+  | {
+      readonly phase: "tool"
+      readonly tool: string
+      readonly starting?: Pick<Extract<AiraEvent, { type: "tool-start" }>, "name" | "said">
+    }
 
 type ActivityEvent = AiraEvent | { readonly type: "running"; readonly id: string; readonly name: string }
 
@@ -34,15 +38,34 @@ export function airaActivityAfter(before: ReplyActivity | undefined, event: Acti
       return { phase: "reconnecting" }
     case "text":
       return previous?.phase === "tool" || previous?.phase === "writing" ? previous : { phase: "writing" }
+    case "tool-start": {
+      const { id, name, said } = event
+      if (previous?.phase === "tool" || !tellsStep(name)) return previous
+      return { phase: "tool", tool: id, starting: { name, ...(said === undefined ? {} : { said }) } }
+    }
     case "running":
       return tellsStep(event.name) ? { phase: "tool", tool: event.id } : previous
+    case "replied": {
+      const first = event.content.find((block) => block.type === "tool_use")
+      return previous?.phase === "tool" && previous.tool === first?.id ? previous : { phase: "next" }
+    }
     case "answered":
-    case "replied":
       return { phase: "next" }
     case "end":
       return event.end === "stopped" ? { phase: "stopped" } : undefined
     default:
       return previous
+  }
+}
+
+export function withStarting(exchange: AiraExchange, activity: ReplyActivity | undefined): AiraExchange {
+  if (activity?.phase !== "tool" || activity.starting === undefined || exchange.end !== "working") return exchange
+  const { tool: id, starting } = activity
+  if (exchange.steps.some((step) => step.kind === "tool" && step.id === id)) return exchange
+  const said = starting.said === undefined ? [] : [{ kind: "text", text: starting.said } as const]
+  return {
+    ...exchange,
+    steps: [...exchange.steps, ...said, { kind: "tool", id, name: starting.name, state: "working" }],
   }
 }
 

@@ -8,7 +8,7 @@ import { EditorIcon } from "@/components/ui/editor-icons"
 import { airaChat, askAira, retryAira, settledByRuns, type AiraChat, type AskOptions } from "@/aira/aira-loop"
 import { resumeAira } from "@/aira/aira-resume"
 import { type UndoRun, undoExchange } from "@/aira/aira-undo"
-import { airaActivityAfter, airaActivityCopy, type ReplyActivity } from "@/aira/aira-activity"
+import { airaActivityAfter, airaActivityCopy, withStarting, type ReplyActivity } from "@/aira/aira-activity"
 import { useWatched, type RunSlides } from "@/aira/aira-run-views"
 import { AiraPlanDock } from "@/aira/aira-plan-dock"
 import { AiraComposer } from "@/aira/aira-composer"
@@ -445,7 +445,10 @@ export function AiraPanel({
               {chat.exchanges.map((exchange, index) => (
                 <ExchangeView
                   key={index}
-                  exchange={settledByRuns(exchange, undoneRun)}
+                  exchange={withStarting(
+                    settledByRuns(exchange, undoneRun),
+                    index === chat.exchanges.length - 1 ? activity : undefined,
+                  )}
                   resets={usage?.resets}
                   runSlides={runSlides}
                   onExpandOutline={readHere}

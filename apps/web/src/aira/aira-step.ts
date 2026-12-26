@@ -1,6 +1,5 @@
-import { airaAskTool, airaPlanTool } from "@airdesign/catalog"
 import type { FontIssue } from "@/aira/aira-answers"
-import { calledSteps } from "@/aira/aira-called-steps"
+import { calledSteps, hasStep } from "@/aira/aira-called-steps"
 import type { AiraChat, AiraEvent, AiraExchange, AiraStep, OtherFile, ToolState } from "@/aira/aira-loop"
 
 export function withRun(runs: readonly string[], run: string | undefined): readonly string[] {
@@ -117,11 +116,22 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
       }))
     case "text":
       return changeLast(chat, (last) => ({ ...last, steps: said(last.steps, event.text, event.fresh === true) }))
+    case "tool-start":
+      return chat
     case "tool":
-      if (event.name === airaPlanTool.name || event.name === airaAskTool.name) return chat
+      if (!hasStep(event.name)) return chat
       return changeLast(chat, (last) => ({
         ...last,
-        steps: [...last.steps, { kind: "tool", id: event.id, name: event.name, state: "working" }],
+        steps: [
+          ...last.steps,
+          {
+            kind: "tool",
+            id: event.id,
+            name: event.name,
+            state: "working",
+            ...(event.summary === undefined ? {} : { summary: event.summary }),
+          },
+        ],
       }))
     case "reply-dropped":
       return changeLast(chat, (last) => ({ ...last, steps: event.steps }))

@@ -74,7 +74,7 @@ async function takeTurn(
       const line = airaLine(text)
       if (line === undefined) continue
       if (line.type === "text") update?.({ type: "text", text: line.text })
-      else if (line.type === "tool") update?.({ type: "tool", id: line.id, name: line.name })
+      else if (line.type === "tool-start" || line.type === "tool") update?.(line)
       else if (signal.aborted) return { kind: "ended", end: "stopped", usage: line.usage }
       else if (line.ok) return { kind: "replied", stop: line.stop, content: line.content, usage: line.usage }
       else if (line.refusal === "dropped") return { kind: "dropped", end: "connection-lost", usage: line.usage }
