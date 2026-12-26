@@ -8,9 +8,8 @@ import { brandImages } from "./brand-logos.js"
 import { memoryDecks } from "./memory-decks.js"
 import { photoStandIn } from "./photo-stand-in.js"
 
-const film = () =>
-  doom.doomFromTree({ theme: testTheme, size: { w: 1920, h: 1080, product: "motion" }, slides: [{ children: [] }] })
-    .doom
+const film = (w: number, h: number) =>
+  doom.doomFromTree({ theme: testTheme, size: { w, h, product: "motion" }, slides: [{ children: [] }] }).doom
 
 const layer = (name: string, y: number) => ({
   type: "shape" as const,
@@ -26,8 +25,8 @@ export const layeredFilm = () =>
     slides: [shotOfLayers, shotOfLayers],
   }).doom
 
-export async function openFilm(extra: Partial<DeckHost> = {}) {
-  const decks = memoryDecks(film)
+export async function openFilm(extra: Partial<DeckHost> = {}, [w, h] = [1920, 1080]) {
+  const decks = memoryDecks(() => film(w!, h!))
   const host: DeckHost = {
     ...decks,
     images: brandImages,
