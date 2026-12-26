@@ -34,6 +34,16 @@ it.each(["deck", "page"] as const)(
   },
 )
 
+it("tells Aira in a film to direct it from the film guides, with no slide guide", () => {
+  const system = airaSystems.motion
+  const carried = [...system.matchAll(/<guide name="([a-z-]+)">/g)].map((each) => each[1]!)
+  expect(carried).toEqual(["new-film", "film", "film-camera", "film-light", "film-sound"])
+  for (const name of carried) expect(system).toContain(guide(name, "motion")!.markdown)
+  expect(system).toContain("Land one shot in each execute call")
+  expect(system).toContain("Read `film-ideas` with airdesign_read_skill")
+  expect(system).not.toMatch(/`(air-mode|new-deck|execute|look)`/)
+})
+
 it("names no deck in the system prompt, so every deck shares it, and names the deck in the first message", () => {
   expect(airaSystems.deck).not.toMatch(/The deck for this conversation/)
   const asked = airaMessages("deckone", "deck", [

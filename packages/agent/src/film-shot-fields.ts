@@ -183,7 +183,7 @@ const blank = (ground: doom.Hex): Shot => ({
   floor: true,
   word: { text: "", place: "none", size: 0.92, ink: ground },
   light: { az: -38, el: 48, hard: 0.7 },
-  sound: "hit",
+  sound: "none",
 })
 
 const mostActors = 8

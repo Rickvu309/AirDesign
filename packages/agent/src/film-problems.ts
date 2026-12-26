@@ -18,6 +18,9 @@ const nearly = (one: Eye, other: Eye): boolean =>
   Math.abs(one.mm - other.mm) < 8 &&
   Math.hypot(one.x - other.x, one.y - other.y) < 0.2
 
+const litAlike = ({ light: one }: Shot, { light: other }: Shot): boolean =>
+  Math.abs(one.az - other.az) < 20 && Math.abs(one.el - other.el) < 15
+
 const crowdOf = ({ actors: [lead] }: Shot) => lead?.clone.how
 
 function wordsFor(shot: Shot, before: Shot | undefined): readonly (readonly [FilmProblem["code"], Said])[] {
@@ -47,6 +50,7 @@ function wordsFor(shot: Shot, before: Shot | undefined): readonly (readonly [Fil
     before !== undefined &&
     crowdOf(before) === crowdOf(shot) &&
     before.set?.name === shot.set?.name &&
+    litAlike(before, shot) &&
     nearly(before.camera.from, camera.from) &&
     nearly(before.camera.to, camera.to)
   )

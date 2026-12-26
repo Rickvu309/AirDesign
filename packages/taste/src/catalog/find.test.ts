@@ -135,7 +135,9 @@ describe("the fill-the-body guide and the blocks", () => {
   })
 })
 
-it.each(products)("puts the illustrate guide first for each picture to draw on a %s", (product) => {
+const drawnOn = products.filter((product) => product !== "motion")
+
+it.each(drawnOn)("puts the illustrate guide first for each picture to draw on a %s", (product) => {
   for (const query of [
     "draw a tree",
     "draw a scene of a market",
@@ -148,7 +150,7 @@ it.each(products)("puts the illustrate guide first for each picture to draw on a
     expect(findScored(query, product)[0]?.unit.name, query).toBe("illustrate")
 })
 
-it.each(products)("sends each wish for a drawing on a %s to the illustrate guide", (product) => {
+it.each(drawnOn)("sends each wish for a drawing on a %s to the illustrate guide", (product) => {
   for (const query of [
     "illustration",
     "draw a person",

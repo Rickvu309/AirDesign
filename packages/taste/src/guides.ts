@@ -119,6 +119,7 @@ export function guide(name: string, product: Product): Guide | undefined {
     const folder = guideFolders(root, product).find((each) => nameOf(each) === name)
     return folder === undefined ? undefined : readFolder(root, folder, product)
   }
+  if (guide("kit", product) === undefined) return undefined
   const page = name.slice("kit/".length)
   const detail = page.startsWith("jobs/")
     ? jobGuide(page.slice("jobs/".length))

@@ -231,8 +231,9 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
         note: `Skill ${name}. ${bundledNote(on)}`,
       })
     }
-    expect(readSkillTool({ name: `${on}/compose` }, false).fields).toMatchObject({
-      text: guide("compose", on)!.markdown,
+    const alone = on === "motion" ? "film-ideas" : "compose"
+    expect(readSkillTool({ name: `${on}/${alone}` }, false).fields).toMatchObject({
+      text: guide(alone, on)!.markdown,
     })
   })
 
@@ -282,11 +283,13 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
       for (const name of ["page/air-mode", "deck/air-mode"])
         expect(await noteOf(name, false, open), name).toBe(await noteOf(name, false, decks))
       expect(await noteOf("air-mode", true, open)).toBe(await noteOf("air-mode", true, decks))
-      const same = guides(on).find(
-        ({ name, markdown }) => name !== "admin" && products.every((each) => guide(name, each)?.markdown === markdown),
+      const same = guides("deck").find(
+        ({ name, markdown }) => name !== "admin" && guide(name, "page")?.markdown === markdown,
       )!
       const missing: DeckHost = { ...decks, openTab: () => ({ deck: "missing" as never }) as never }
-      expect(await noteOf(same.name, false, open)).toBe(await noteOf(same.name, false, decks))
+      expect(await noteOf(same.name, false, open)).toBe(
+        `${String(await noteOf(same.name, false, decks))}${on === "motion" ? sent : ""}`,
+      )
       expect(await noteOf("air-mode", false, missing)).toBe(await noteOf("air-mode", false, decks))
     },
   )

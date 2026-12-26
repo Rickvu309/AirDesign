@@ -26,5 +26,6 @@
     "page-edge",
     "real-size",
     "three-levels"
-  ]
+  ],
+  "motion": ["film", "film-camera", "film-ideas", "film-light", "film-sound", "new-film"]
 }

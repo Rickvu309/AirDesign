@@ -1,6 +1,7 @@
 import type { DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
+import { guides } from "@airdesign/taste"
 import { expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
@@ -223,4 +224,37 @@ it.each([
 ])("names the field that is wrong in %s", async (script, field) => {
   const { run } = await opened()
   expect(await run(photo + script)).toMatchObject({ ok: false, note: expect.stringContaining(field) })
+})
+
+it("runs every script its guides show, on a film with a photo", async () => {
+  const scripts = guides("motion").flatMap(({ name, markdown }) =>
+    [...markdown.matchAll(/^```js\n([\s\S]*?)^```/gm)].map(([, script]) => [name, script!] as const),
+  )
+  expect(scripts.length).toBeGreaterThan(5)
+  const { landed } = await opened()
+  await landed(photo)
+  const things = "const [{ id: chair }] = get().photos\nconst orange = chair\n"
+  const faults: string[] = []
+  for (const [name, script] of scripts) {
+    const cups = script.includes("const cups") ? "" : "const cups = chair\n"
+    const { result } = await landed(`${things}${cups}${script}\nget()`)
+    expect(result.shots.length, name).toBeGreaterThan(0)
+    faults.push(...result.problems.map(({ note }: { note: string }) => `${name}: ${note}`))
+  }
+  expect(faults).toEqual([])
+})
+
+it("orders shots as its guide says, and a shot cuts in silence unless a sound is given", async () => {
+  const { landed } = await opened()
+  const { result } = await landed(`${photo}
+    const moment = insert({ kind: "shot", name: "Moment", photo, sound: "drop" })
+    const first = insert({ kind: "shot", name: "First", photo, after: null, camera: "pull" })
+    insert({ kind: "shot", name: "Second", photo, after: first, camera: { from: { az: 9 }, to: { az: 1 } } })
+    const [last] = copy({ target: moment })
+    move({ target: last, after: first })
+    remove({ target: last })
+    get()`)
+  expect(result.shots.map(({ name }: { name: string }) => name)).toEqual(["First", "Second", "Moment"])
+  const read = await landed(`get().shots.map(({ id }) => get({ target: id }).sound)`)
+  expect(read.result).toEqual(["none", "none", "drop"])
 })
