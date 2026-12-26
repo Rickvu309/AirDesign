@@ -50,9 +50,13 @@ type Judged = ReadonlyMap<doom.NodeId, boolean>
 const judged = new Map<string, boolean>()
 const nobody: Judged = new Map()
 
-export function useStillPhotos(deck: string, photos: readonly Photo[]): Judged {
+export function useStillPhotos(
+  deck: string,
+  photos: readonly Photo[],
+  landed: (asset: string) => boolean = () => true,
+): Judged {
   const [before, setBefore] = useState(nobody)
-  const wanted = photos.map(({ node, asset }) => `${node} ${asset}`).join("\n")
+  const wanted = photos.map(({ node, asset }) => `${node} ${asset} ${String(landed(asset))}`).join("\n")
   useEffect(() => {
     let current = true
     const tell = () => {
@@ -68,7 +72,9 @@ export function useStillPhotos(deck: string, photos: readonly Photo[]): Judged {
         )
     }
     const read = () => {
-      const unread = [...new Set(photos.map(({ asset }) => asset))].filter((asset) => !judged.has(asset))
+      const unread = [...new Set(photos.map(({ asset }) => asset))].filter(
+        (asset) => !judged.has(asset) && landed(asset),
+      )
       if (unread.length === 0) return tell()
       void readMedia(deck, unread, (asset, bytes) => {
         judged.set(asset, isStillPhoto(bytes))

@@ -126,7 +126,7 @@ function AiraLayout({
     if (focusOnOpen) stage.current?.focus({ preventScroll: true })
   }, [focusOnOpen, stage])
   const swipe = useRef<{ readonly pointer: number; readonly x: number; readonly y: number } | null>(null)
-  const photo = usePhonePhoto(client, view, shown)
+  const photo = usePhonePhoto(client, view, shown, assetUrl)
   const { size } = doom.deckOf(view)
   const width = room === null ? 0 : fitWidth(room, size, 0, 16)
   const name = doom.deckName(view)

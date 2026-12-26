@@ -15,7 +15,12 @@ const nobody: readonly doom.NodeId[] = []
 const photosOn = (view: doom.Doom, slide: doom.NodeId) =>
   doom.descendantsOf(view, slide).flatMap(({ id }) => photoOn(view, [id]) ?? [])
 
-export function usePhonePhoto(client: DoomDeck, view: doom.Doom, slide: doom.NodeId | undefined) {
+export function usePhonePhoto(
+  client: DoomDeck,
+  view: doom.Doom,
+  slide: doom.NodeId | undefined,
+  assetUrl: AssetUrls["assetUrl"],
+) {
   const [picked, setPicked] = useState(nobody)
   const preview = usePhotoShown(client)
   const shown = useMemo(() => {
@@ -24,7 +29,7 @@ export function usePhonePhoto(client: DoomDeck, view: doom.Doom, slide: doom.Nod
   }, [view, preview])
   const viewing = client.role() === "can-view"
   const photos = useMemo(() => (slide === undefined || viewing ? none : photosOn(view, slide)), [view, slide, viewing])
-  const still = useStillPhotos(client.deck, photos)
+  const still = useStillPhotos(client.deck, photos, (asset) => assetUrl(asset) !== undefined)
   const slideBox = useRef<HTMLDivElement>(null)
   const [node] = picked
   const here = node !== undefined && doom.isLive(view.nodes.get(node)) && doom.slideOf(view, node) === slide
