@@ -156,6 +156,7 @@ export function useChatHistory({
   }
 
   function follow(chat: AiraChat, event?: Pick<AiraEvent, "type">) {
+    if (event?.type === "tool-start") return
     if (event?.type !== "text") return remember(chat)
     const timer = pending.current?.timer ?? setTimeout(() => settle.current(), saveEvery)
     pending.current = { chat, timer }

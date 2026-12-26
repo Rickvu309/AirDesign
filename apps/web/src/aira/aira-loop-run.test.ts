@@ -1,7 +1,7 @@
 import { airaRoutes, readTurn, screenshotsIn } from "@airdesign/catalog"
 import { describe, expect, it } from "vitest"
-import { airaChat } from "./aira-loop"
-import { asking, call, deck, edit, ended, scripted } from "./testing/aira-loop-script"
+import { airaChat, askAira, type AiraEvent } from "./aira-loop"
+import { asking, call, deck, edit, ended, said, scripted } from "./testing/aira-loop-script"
 
 const brief = { audience: "Board", answer: "Growth is on plan", style: "Quiet" }
 const rows = [
@@ -23,6 +23,30 @@ function checked(problems: readonly { code: string; note: string }[], slideId = 
 }
 
 describe("Aira's Run", () => {
+  it("hands over a planned run's words with the call being written, and keeps neither when the person stops", async () => {
+    const link = scripted(
+      [
+        plan("plan", { brief, rows }),
+        { lines: [said("Next, revenue."), { type: "tool-start", id: "slow", name: edit }], then: "hold" },
+      ],
+      [],
+    )
+    const stopping = new AbortController()
+    const starts: AiraEvent[] = []
+    const done = await askAira(airaChat(deck), "Make a deck", {
+      product: "deck",
+      signal: stopping.signal,
+      fetch: link.send,
+      show: (_, event) => {
+        if (event?.type !== "tool-start") return
+        starts.push(event)
+        stopping.abort()
+      },
+    })
+    expect(starts).toEqual([{ type: "tool-start", id: "slow", name: edit, said: "Next, revenue." }])
+    expect(done.exchanges[0]).toMatchObject({ end: "stopped", steps: [] })
+  })
+
   it("plans, checks, repairs and leaves rows using the shared tools", async () => {
     const problem = { code: "off-slide", note: "Move the title onto the slide." }
     const link = scripted(

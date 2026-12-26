@@ -384,6 +384,7 @@ describe("POST /aira/turn meters each turn of a run the browser drives", () => {
     const first = await turn(account)
     const read = { id: "toolu_fixture_read", name: "airdesign_execute", input: { deck, script: "get()" } }
     expect(linesOf(first).slice(2)).toEqual([
+      { type: "tool-start", id: read.id, name: read.name },
       { type: "tool", ...read },
       {
         type: "end",

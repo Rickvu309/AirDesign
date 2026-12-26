@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
-import { airaActivityAfter, type Activity } from "@/aira/aira-activity"
+import { airaActivityAfter, withStarting, type Activity } from "@/aira/aira-activity"
 import type { AiraEnd, AiraExchange, AiraStep } from "@/aira/aira-loop"
 import { ExchangeView } from "@/aira/aira-reply"
 import { airaCopy } from "@/copy/aira-copy"
@@ -57,6 +57,53 @@ describe("Aira's reply activity", () => {
     expect(airaActivityAfter({ phase: "writing" }, { type: "retry" })).toEqual({ phase: "waiting" })
     expect(view(exchange([], "stopped"))).toContain(airaCopy.requestStopped)
     expect(view(exchange([text]))).not.toContain(airaCopy.writing)
+  })
+})
+
+describe("a call Aira is still writing", () => {
+  const start = { type: "tool-start", id: "t1", name: "airdesign_execute" } as const
+  const replied = (ids: readonly string[]) =>
+    ({
+      type: "replied",
+      messages: [],
+      requestAt: 0,
+      content: ids.map((id) => ({ type: "tool_use" as const, id, name: "airdesign_execute", input: {} })),
+      usage: { used: 0, allowed: null, resets: "" },
+    }) as const
+
+  it("stays on its line from the first word to the call, and thinks again when another call goes first", () => {
+    const writing = airaActivityAfter({ phase: "waiting" }, start)
+    expect(writing).toMatchObject({ phase: "tool", tool: "t1" })
+    expect(airaActivityAfter(writing, { ...start, id: "t2" })).toBe(writing)
+    expect(airaActivityAfter(writing, replied(["t1", "t2"]))).toBe(writing)
+    expect(airaActivityAfter(writing, replied(["t0", "t1"]))).toEqual({ phase: "next" })
+    expect(airaActivityAfter(writing, replied([]))).toEqual({ phase: "next" })
+  })
+
+  it("says nothing of a step the reply never names", () => {
+    const waiting = { phase: "waiting" } as const
+    expect(airaActivityAfter(waiting, { ...start, name: "airdesign_stop_run" })).toBe(waiting)
+  })
+
+  it("draws words held back in a planned run above the step, and neither twice nor after the reply ends", () => {
+    const writing = airaActivityAfter({ phase: "waiting" }, { ...start, said: "Next, pricing." })
+    const drawn = withStarting(exchange([], "working"), writing).steps
+    expect(drawn).toEqual([
+      { kind: "text", text: "Next, pricing." },
+      { kind: "tool", id: "t1", name: "airdesign_execute", state: "working" },
+    ])
+    expect(withStarting(exchange(drawn, "working"), writing).steps).toBe(drawn)
+    expect(withStarting(exchange([], "stopped"), writing).steps).toEqual([])
+  })
+
+  it("draws the held words once when they join the chat before the call does", () => {
+    const words = { kind: "text", text: "Let me look first." } as const
+    const writing = airaActivityAfter({ phase: "waiting" }, { ...start, said: words.text })
+    const joined = airaActivityAfter(writing, { type: "text", text: words.text, fresh: true })
+    expect(withStarting(exchange([words], "working"), joined).steps).toEqual([
+      words,
+      { kind: "tool", id: "t1", name: "airdesign_execute", state: "working" },
+    ])
   })
 })
 

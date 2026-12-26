@@ -5,6 +5,8 @@ type ToolStep = Extract<AiraStep, { kind: "tool" }>
 
 const summaryLength = 80
 
+export const hasStep = (tool: string): boolean => tool !== airaPlanTool.name && tool !== airaAskTool.name
+
 export function stepSummary(raw: unknown): string | undefined {
   if (typeof raw !== "string") return undefined
   const summary = raw.trim()
@@ -12,10 +14,7 @@ export function stepSummary(raw: unknown): string | undefined {
 }
 
 export function calledSteps(steps: readonly AiraStep[], content: readonly ReplyBlock[]): readonly AiraStep[] {
-  const calls = content.filter(
-    (block): block is ToolCall =>
-      block.type === "tool_use" && block.name !== airaPlanTool.name && block.name !== airaAskTool.name,
-  )
+  const calls = content.filter((block): block is ToolCall => block.type === "tool_use" && hasStep(block.name))
   const summaries = new Map(calls.map((block) => [block.id, stepSummary(block.input.summary)]))
   const redos = new Set(
     calls.filter((block) => block.name === "airdesign_undo_run" && block.input.redo === true).map((block) => block.id),

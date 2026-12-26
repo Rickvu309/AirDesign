@@ -17,6 +17,7 @@ import type { UndoStays } from "@airdesign/catalog"
 import { fieldsOf } from "@/lib/fields-of"
 import { nextTurn } from "@/aira/aira-turn"
 import { conversationContext, userMessage } from "@/aira/aira-context"
+import { hasStep } from "@/aira/aira-called-steps"
 import { airaStep, withRun } from "@/aira/aira-step"
 import { callTool, closeRuns, stopTool } from "@/aira/aira-tool-call"
 import { personQuestion, personSaid, type Conversation } from "@/aira/aira-person"
@@ -59,7 +60,8 @@ export type AiraEvent =
     }
   | { readonly type: "question-answered"; readonly id: string; readonly text: string }
   | { readonly type: "text"; readonly text: string; readonly fresh?: true }
-  | { readonly type: "tool"; readonly id: string; readonly name: string }
+  | { readonly type: "tool-start"; readonly id: string; readonly name: string; readonly said?: string }
+  | { readonly type: "tool"; readonly id: string; readonly name: string; readonly summary?: string }
   | { readonly type: "reply-dropped"; readonly steps: readonly AiraStep[] }
   | PlanEvent
   | { readonly type: "run-reopened" | "run-unplanned"; readonly run: Run }
@@ -270,6 +272,10 @@ async function converse(
     const showTurn = (event: AiraEvent) => {
       if (planned && event.type === "text") {
         pending += event.text
+        return
+      }
+      if (event.type === "tool-start") {
+        if (hasStep(event.name)) update(pending === "" ? event : { ...event, said: pending })
         return
       }
       showText()
