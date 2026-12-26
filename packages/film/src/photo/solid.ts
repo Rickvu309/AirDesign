@@ -23,6 +23,7 @@ export type Solid = Surface & {
   readonly round?: RoundPhoto
   readonly form?: Form
   readonly reach?: number
+  readonly lost?: readonly string[]
   readonly fit: number
   readonly tall: number
   readonly foot: number

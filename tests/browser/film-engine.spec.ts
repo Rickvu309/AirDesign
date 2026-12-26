@@ -322,6 +322,43 @@ test("a thing doubles until it fills the picture, falls as hundreds, and one lan
   expect(tried.seen[4]!.bare, seen).toBeLessThan(0.1)
 })
 
+test("a tray fills with a thing, blurs, and stands still again, from a cut-out and from a flat label", async ({
+  page,
+}) => {
+  await openFilmPage(page, built)
+  const cut = toyShot("tray", 12, 20)
+  const label = { ...cut, material: [{ ...cut.material[0]!, made: {} }] } satisfies Film
+  const things = await page.evaluate(
+    async (first) => (window as unknown as Tries).filmTries.staged(first, [0.5, 5, 9]),
+    cut,
+  )
+  const cans = await page.evaluate(async (first) => (window as unknown as Tries).filmTries.staged(first, [0.5]), label)
+
+  expect([...things.failed, ...cans.failed]).toEqual([])
+  const seen = JSON.stringify([things.seen, cans.seen])
+  const [alone, ring, last] = things.seen
+  expect(alone!.thing, seen).toBeGreaterThan(0.05)
+  expect(ring!.thing, seen).toBeGreaterThan(0.02)
+  expect(last!.thing, seen).toBeGreaterThan(0.1)
+  expect(cans.seen[0]!.photo, seen).toBeGreaterThan(0.02)
+})
+
+test("a tray that is stopped keeps its picture, and goes on when it is let go", async ({ page }) => {
+  await openFilmPage(page, built)
+  const whole = toyShot("tray", 12, 20)
+  const film = { ...whole, shots: [{ ...whole.shots[0], freeze: 2, thaw: 5 }] } satisfies Film
+  const tried = await page.evaluate(
+    async (first) => (window as unknown as Tries).filmTries.staged(first, [2.5, 4.5, 11]),
+    film,
+  )
+
+  expect(tried.failed).toEqual([])
+  const things = tried.seen.map(({ thing }) => thing)
+  const seen = JSON.stringify(things)
+  expect(Math.abs(things[0]! - things[1]!), seen).toBeLessThan(0.02)
+  expect(things[2], seen).toBeGreaterThan(0.1)
+})
+
 test("a film that flashes too fast says where, and a calm one says nothing", async ({ page }) => {
   const away = sampleActor({ y: 40 })
   const run = (grounds: readonly string[]): Film => {
