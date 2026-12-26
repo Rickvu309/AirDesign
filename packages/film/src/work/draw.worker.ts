@@ -271,7 +271,7 @@ async function drawPiece(piece: Piece, { scene, quality }: Work) {
       if (!(await drawFrame(piece, scene, piece.from + index, made))) return
       const taken = made.yuv.take()
       await pause.until(taken.done)
-      press.add(taken.frame(Math.round((index * 1e6) / fps), Math.round(1e6 / fps)), index)
+      press.add(taken.picture(Math.round((index * 1e6) / fps), Math.round(1e6 / fps)), index)
       while (press.waiting() > queuedFrames) {
         await hurry()
         await pause.turn()

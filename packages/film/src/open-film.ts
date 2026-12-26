@@ -1,4 +1,5 @@
 import { checkFilm, checkShot, type Film, lengthOf, sceneOf, type Shot } from "./film.js"
+import { type Flashing, flashesAcross } from "./keep/flashes.js"
 import { join } from "./keep/join.js"
 import { nameOf } from "./keep/looks.js"
 import { type Piece, pieceAt, piecesOf, type Quality } from "./keep/pieces.js"
@@ -44,6 +45,7 @@ export type OpenFilm = {
   readonly draw: (shot: Shot, frame: number, size: Size, passes?: number) => Promise<ImageBitmap | null>
   readonly boxes: () => Promise<readonly (Box | null)[]>
   readonly pick: (x: number, y: number) => Promise<Hit | null>
+  readonly flashes: (short?: number) => Promise<Flashing>
   readonly export: (wish?: ExportWish) => Promise<Blob>
   readonly close: () => Promise<void>
 }
@@ -430,6 +432,12 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     },
     boxes: async () => (await look(-1, -1)).boxes,
     pick: async (x, y) => (await look(x, y)).hit,
+    async flashes(size = short) {
+      const now = newest
+      checkFilm(now)
+      const wanted = await madeAt(now, size)
+      return flashesAcross(await piecesOf(now, wanted), wanted, now.fps)
+    },
     export: exported,
     close,
   }

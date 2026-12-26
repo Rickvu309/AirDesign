@@ -7,6 +7,7 @@ export type Head = {
   readonly sizes: readonly number[]
   readonly keys: readonly number[]
   readonly times: readonly number[]
+  readonly glanced: number
 }
 export type Kept = { readonly head: Head; readonly body: Uint8Array<ArrayBuffer> }
 type Bytes = Uint8Array<ArrayBuffer>
@@ -69,10 +70,8 @@ const unpacked = (bytes: Bytes): Kept | null => {
   if (bytes.length < 5) return null
   const length = new DataView(bytes.buffer, bytes.byteOffset).getUint32(0, true)
   if (length === 0) return null
-  return {
-    head: JSON.parse(new TextDecoder().decode(bytes.subarray(4, 4 + length))) as Head,
-    body: bytes.subarray(4 + length),
-  }
+  const head = JSON.parse(new TextDecoder().decode(bytes.subarray(4, 4 + length))) as Head
+  return { head, body: bytes.subarray(4 + length + head.glanced) }
 }
 
 async function writeFile(key: string, mark: Bytes, rest: readonly Bytes[]) {
@@ -136,25 +135,38 @@ export async function keep(
   await makeRoom(spare).catch(() => undefined)
 }
 
-async function fromFile(key: string): Promise<Kept | null> {
+async function readKept<Value>(key: string, read: (from: Blob) => Promise<Value | null>): Promise<Value | null> {
   try {
-    const file = await (await (await directory()).getFileHandle(key)).getFile()
-    return unpacked(new Uint8Array(await file.arrayBuffer()))
+    const found = await read(await (await (await directory()).getFileHandle(key)).getFile())
+    if (found !== null) return found
   } catch {
-    return null
+    return shelved(key, read)
   }
+  return shelved(key, read)
 }
 
-async function fromDatabase(key: string): Promise<Kept | null> {
+async function shelved<Value>(key: string, read: (from: Blob) => Promise<Value | null>): Promise<Value | null> {
   try {
     const bytes = await asked<Bytes | undefined>("readonly", (store) => store.get(key))
-    return bytes === undefined ? null : unpacked(bytes)
+    return bytes === undefined ? null : await read(new Blob([bytes]))
   } catch {
     return null
   }
 }
 
-export const kept = async (key: string): Promise<Kept | null> => (await fromFile(key)) ?? fromDatabase(key)
+const bytesOf = async (from: Blob): Promise<Bytes> => new Uint8Array(await from.arrayBuffer())
+
+export const kept = async (key: string): Promise<Kept | null> =>
+  readKept(key, async (from) => unpacked(await bytesOf(from)))
+
+export const glancesOf = async (key: string): Promise<Bytes | null> =>
+  readKept(key, async (from) => {
+    if (from.size < 5) return null
+    const words = 4 + new DataView((await bytesOf(from.slice(0, 4))).buffer).getUint32(0, true)
+    if (words === 4) return null
+    const { glanced } = JSON.parse(new TextDecoder().decode(await bytesOf(from.slice(4, words)))) as Head
+    return bytesOf(from.slice(words, words + glanced))
+  })
 
 export async function keptKeys(): Promise<Set<string>> {
   const keys = new Set<string>()
