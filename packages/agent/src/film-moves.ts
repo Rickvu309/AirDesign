@@ -8,7 +8,7 @@ import type { OperationContext } from "./operation.js"
 type Point = { readonly x: number; readonly y: number }
 type Marked = NonNullable<doom.Move["with"]>
 
-const starts = ["at", "with", "after", "before"] as const
+export const starts = ["at", "with", "after", "before"] as const
 const colours = ["fill", "ink", "stroke", "markFill"] as const
 const poseFields = [
   "x",
@@ -34,6 +34,8 @@ const poseFields = [
   "weight",
   "speed",
   "on",
+  "word",
+  "stay",
   "as",
   "place",
 ] as const
@@ -55,6 +57,8 @@ export const moveFields = [
   "pivot",
   "pin",
   "caret",
+  "bend",
+  "out",
   "repeat",
   "press",
   "sound",
@@ -94,7 +98,7 @@ export function layerBeside(at: OperationContext, field: string, value: unknown,
   return id
 }
 
-function markOf(at: OperationContext, field: string, value: unknown, { layer, move }: Marked): Marked {
+export function markOf(at: OperationContext, field: string, value: unknown, { layer, move }: Marked): Marked {
   const handle = handleOf(value)
   const id = layerBeside(at, field, handle?.layer ?? value, layer)
   const { moves } = motionOf(at.view, id)
@@ -159,6 +163,15 @@ function numberIn(at: OperationContext, field: string, said: string, layer: doom
   return wrong(field, 'Give a number such as 1904, or a time such as "6:28".')
 }
 
+function sayable(at: OperationContext, field: string, layer: doom.NodeId, words: string) {
+  const { chars = "" } = doom.propOf(at.view.nodes.get(layer), "text") ?? {}
+  const later = motionOf(at.view, layer).moves.flatMap(({ from, to, steps = [] }) =>
+    [from, to, ...steps].flatMap((pose) => pose?.text ?? []),
+  )
+  if (![chars, ...later].some((text) => text.includes(words)))
+    wrongIn(at)(`${field}.word`, `${layer} does not say "${words}". It says "${chars.slice(0, 80)}".`)
+}
+
 function poseOf(at: OperationContext, field: string, value: unknown, to: Moved, more: readonly string[] = []) {
   if (!plain(value))
     return wrongIn(at)(field, "Give an object of what differs from the design, such as { y: 40, opacity: 0 }.")
@@ -172,6 +185,11 @@ function poseOf(at: OperationContext, field: string, value: unknown, to: Moved, 
       pose[name] = layerBeside(at, `${field}.${name}`, value[name], to.layer, name === "as" && field === "from")
   if (typeof value.text === "string") pose.text = plainWords(value.text)
   if (typeof value.count === "string") pose.count = numberIn(at, `${field}.count`, value.count, to.layer)
+  if (value.on === undefined && (value.word ?? value.stay) !== undefined)
+    wrongIn(at)(field, 'word and stay go beside on: { on: title, word: "faster", stay: true }.')
+  if (typeof value.word === "string") pose.word = { words: plainWords(value.word) }
+  if (plain(pose.word) && typeof pose.word.words === "string")
+    sayable(at, field, pose.on as doom.NodeId, pose.word.words)
   for (const name of colours) {
     const given = value[name]
     if (typeof given === "string" && !given.startsWith("#")) pose[name] = doom.namedColor(given) ?? given

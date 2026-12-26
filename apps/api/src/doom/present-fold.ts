@@ -60,10 +60,32 @@ function liveScene(source: doom.Doom, node: doom.Node, origin: doom.Props["origi
   return room === undefined ? undefined : cubesDrawn(origin, doom.deckOf(source), room)
 }
 
-const playedMotion = (node: doom.Node, motion: doom.Props["motion"]) => {
-  const said = doom.propOf(node, "text")?.chars ?? ""
-  const holds = (words: string, nth: number) => said.split(words).length > nth
-  return { ...motion, moves: motion.moves.filter(({ part }) => part === undefined || holds(part.words, part.nth ?? 1)) }
+function isSent(source: doom.Doom, node: doom.Node | undefined, film: Film): boolean {
+  if (node === undefined) return false
+  if (node.type === "slide") return film.slides.has(node.id)
+  const parent = doom.parentOf(node)
+  return parent != null && shown(node) && isSent(source, source.nodes.get(parent.id), film)
+}
+
+const playedMotion = (source: doom.Doom, node: doom.Node, motion: doom.Props["motion"], film: Film) => {
+  type Move = (typeof motion.moves)[number]
+  const holds = (said: doom.Node | undefined, { words, nth = 1 }: NonNullable<Move["part"]>) =>
+    (doom.propOf(said, "text")?.chars ?? "").split(words).length > nth
+  const pose = <P extends NonNullable<Move["to"]>>({ word, ...kept }: P) => {
+    const said = kept.on === undefined ? undefined : source.nodes.get(kept.on)
+    return word !== undefined && isSent(source, said, film) && holds(said, word) ? { ...kept, word } : kept
+  }
+  return {
+    ...motion,
+    moves: motion.moves
+      .filter(({ part }) => part === undefined || holds(node, part))
+      .map(({ from, to, steps, ...move }) => ({
+        ...move,
+        ...(from === undefined ? {} : { from: pose(from) }),
+        ...(to === undefined ? {} : { to: pose(to) }),
+        ...(steps === undefined ? {} : { steps: steps.map((step) => ({ ...pose(step), at: step.at })) }),
+      })),
+  }
 }
 
 const seen = (paints: readonly doom.Paint[] | undefined) => paints?.filter((paint) => paint.visible !== false)
@@ -102,7 +124,7 @@ function painted(
     ...(shownFills === undefined ? {} : { fills: shownFills }),
     ...(shownStrokes === undefined ? {} : { strokes: shownStrokes }),
     ...(scene === undefined ? {} : { origin: scene }),
-    ...(film === undefined || motion === undefined ? {} : { motion: playedMotion(node, motion) }),
+    ...(film === undefined || motion === undefined ? {} : { motion: playedMotion(source, node, motion, film) }),
     ...(film === undefined || timing === undefined ? {} : { timing }),
   } as doom.Node
 }

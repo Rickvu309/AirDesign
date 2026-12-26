@@ -53,6 +53,13 @@ const motion = {
       repeat: 3,
     },
     {
+      id: 4,
+      at: 5,
+      to: { on: ids.side, word: { words: "Acme", nth: 1 }, stay: true, x: 4 },
+      bend: -0.6,
+      out: true,
+    },
+    {
       id: 3,
       with: { layer: ids.side },
       steps: [
@@ -70,6 +77,7 @@ const timing = {
   camera: [
     { at: 0, x: 0, y: 0, w: 1920 },
     { at: 4, see: ids.card, fill: 0.8, feel: "heavy" },
+    { at: 0, after: { layer: ids.card, move: 1 }, plus: 0.5, see: ids.side, also: [ids.card, ids.title], follow: true },
   ],
 }
 
@@ -105,6 +113,8 @@ describe("how a layer moves and how long its slide lasts", () => {
     ["a curve that runs back in time", one({ feel: { x1: -1, y1: 0, x2: 0, y2: 1 } })],
     ["a tilt past 25 degrees", one({ to: { turnX: 40 } })],
     ["a value nobody knows", one({ to: { skew: 4 } })],
+    ["an arc past four times its way", one({ bend: 5 })],
+    ["a word of a text with no words", one({ to: { on: ids.title, word: { words: "" } } })],
     ["code", one({ to: { x: "t => t * 2" } })],
   ])("refuses %s", (_what, value) => {
     expect(isRefusal(tryLand(sampleDeck(), [moving(ids.card, value)]))).toBe(true)
@@ -125,9 +135,11 @@ describe("a copy of layers that move with each other", () => {
     const after = land(deck, copies.writes)
     const copied = copies.writes.filter(({ prop }) => prop === "motion" || prop === "timing")
     expect(copied).toHaveLength(2)
-    for (const { value } of copied) expect(JSON.stringify(value)).not.toMatch(new RegExp(`"(${ids.side}|${ids.card})"`))
+    for (const { value } of copied)
+      expect(JSON.stringify(value)).not.toMatch(new RegExp(`"(${ids.side}|${ids.card}|${ids.title})"`))
     const camera = propOf(after.nodes.get(copies.roots[0]!), "timing")!.camera!
-    expect(propOf(after.nodes.get(camera[1]!.see!), "motion")?.moves).toHaveLength(3)
+    expect(propOf(after.nodes.get(camera[1]!.see!), "motion")?.moves).toHaveLength(4)
+    expect(camera[2]!.also!.map((id) => after.nodes.get(id)?.type)).toEqual(["frame", "shape"])
   })
 
   it("keeps pointing at a layer that was not copied", () => {
@@ -165,9 +177,17 @@ describe("a template made from a shot that moves", () => {
     const slide = slidesOf(doom)[0]!
     const camera = propOf(slide, "timing")!.camera!
     const card = propOf(doom.nodes.get(camera[1]!.see!), "motion")!
-    expect(card.moves.map(({ id }) => id)).toEqual([1, 3])
+    expect(card.moves.map(({ id }) => id)).toEqual([1, 4, 3])
+    expect(card.moves[1]).toEqual({
+      id: 4,
+      at: 5,
+      to: { on: expect.any(String), stay: true, x: 4 },
+      bend: -0.6,
+      out: true,
+    })
     expect(card.moves[0]).toEqual({ ...enters, from: { ...enters.from, as: expect.any(String) } })
-    for (const layer of [card.moves[0]!.from!.as!, card.moves[1]!.with!.layer]) expect(doom.nodes.has(layer)).toBe(true)
+    for (const layer of [card.moves[0]!.from!.as!, card.moves[2]!.with!.layer, ...camera[2]!.also!])
+      expect(doom.nodes.has(layer)).toBe(true)
     expect(JSON.stringify(foldToJson(doom))).not.toMatch(/acme|faster|47300000/i)
   })
 

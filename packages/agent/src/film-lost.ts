@@ -56,8 +56,18 @@ export function lostIn(view: doom.Doom, slide: doom.NodeId, before: doom.NodeId 
         lost(say`goes to or comes from a layer that is gone. Name one that is there.`)
     }
   const { camera = [], join } = doom.propOf(view.nodes.get(slide), "timing") ?? {}
-  if (camera.some(({ see }) => see !== undefined && !here.has(see)))
+  if (camera.some(({ see = [], also = [] }) => [see, ...also].flat().some((id) => !here.has(id))))
     found.push(say`The camera looks at a layer that is gone. Send camera again.`)
+  if (
+    camera.some((look) => {
+      const mark = look.with ?? look.after ?? look.before
+      return (
+        mark &&
+        !(here.has(mark.layer) ? movesOf(mark.layer) : []).some(({ id }) => mark.move === undefined || id === mark.move)
+      )
+    })
+  )
+    found.push(say`The camera waits for a move that is not in this shot, so it plays at beat 0. Send camera again.`)
   if (join?.layer !== undefined && !here.has(join.layer) && !earlier.has(join.layer))
     found.push(say`The join uses a layer that is gone.`)
   return found

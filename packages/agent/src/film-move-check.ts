@@ -11,6 +11,8 @@ const factor = "Give a number from 0 to 100, where 1 is the design."
 const color = "Give a hex of six digits, or one of the film's colors."
 const flag = "Give true, or leave it out."
 
+const close = "Give a number from 0.01 to 10: 0.7 is most of the picture."
+
 const layerSounds: readonly string[] = [
   ...filmSounds,
   ...["click", "keys", "tick", "ding", "land", "pop", "swish", "name"],
@@ -27,6 +29,8 @@ const forms: Readonly<Record<string, string>> = {
   side: `Give ${listed(doom.moveSides)}.`,
   how: `Give ${listed(doom.joins)}, or "cut".`,
   part: 'Give the words, or { words: "faster", nth: 2 }.',
+  word: 'Give the words, or { words: "faster", nth: 2 }.',
+  also: "See at most 64 layers.",
   pivot: "Give two numbers from 0 to 1, across and down: [0, 0] is the top left.",
   pin: "Give two numbers from 0 to 1, across and down: [0, 0] is the top left.",
   steps: "Give 2 to 64 steps, each with at, its beat from the move's start.",
@@ -48,6 +52,10 @@ const forms: Readonly<Record<string, string>> = {
   back: flag,
   caret: flag,
   press: flag,
+  out: flag,
+  stay: flag,
+  follow: flag,
+  bend: "Give a number from -4 to 4: 0.3 is a gentle arc, and a minus goes round the other side.",
   depth: "Give a number from -10 to 10: 0 is the plane of the design, above it is nearer.",
   plays: "Give { from, speed, hold }: seconds, a factor, and true to hold the last frame.",
   beats: "Give 0.5 to 256 beats, in halves.",
@@ -121,7 +129,7 @@ export function checkTiming(at: OperationContext, timing: doom.Timing) {
   ]
   for (const [path, fields, holds] of inside) {
     const found = wrongField(fields, holds)
-    if (found !== undefined) wrongIn(at)(`${path}${found[0]}`, found[1])
+    if (found !== undefined) wrongIn(at)(`${path}${found[0]}`, found[0] === "fill" ? close : found[1])
   }
   const bare = camera.findIndex(({ at: when }) => when === undefined)
   wrongIn(at)(bare < 0 ? "moves" : `moves.${String(bare)}.at`, bare < 0 ? forms.camera! : beats)

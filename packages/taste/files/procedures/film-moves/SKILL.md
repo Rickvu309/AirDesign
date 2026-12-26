@@ -50,7 +50,7 @@ camera({
   shot,
   moves: [
     { at: 0, see: card, fill: 0.8 },
-    { at: 4.5, see: [card, send], fill: 0.6, feel: "guided" },
+    { after: typed, plus: -0.6, see: [card, send], fill: 0.6, feel: "guided" },
   ],
 })
 ```
@@ -82,10 +82,12 @@ camera({
 - `scale` `scaleX` `scaleY` `rotate` `opacity` `blur` `fill` `ink` `stroke` `lift` (height above the page, in its shadow).
 - `w` `h` `radius` change the box itself: corners stay true, what is inside keeps its size. It grows from the middle, or from `pivot`: `[0, 0.5]` keeps the left edge still. `pin: [0, 0]` holds the inside at the top left.
 - `typed` 0 to 1, with `caret: true` beside `from`, not in it; `count`, from a number to the one in the design, or `to` another (`1904`, `"1,904"` or a time such as `"6:28"`): the number in the design decides the form, so a year, a price in dots or a time is best written in the design and counted `from`; `text`, other words of which only the changed letters roll; `reveal` 0 to 1 from a `side`; `mask: true` rises out of its own line; `mark` a marker behind the words; `weight`; `scroll`.
-- `on: layer`: goes to the middle of that layer and keeps its size, with `x` and `y` from there. For a pointer or a dragged thing. It lets go when the move ends: when the card then moves on, give the pointer that same move `with` the card's.
+- `on: layer`: goes to the middle of that layer and keeps its size, with `x` and `y` from there. For a pointer or a dragged thing. `stay: true` beside it holds on when that layer moves later, until the next move that gives a place. `word: "now"` beside it goes to that word of a text.
 - `as: layer`: **becomes** that layer's box, corners and colour. `from: { as: button }` opens a card out of its button.
 
-**How it feels.** `soft` for most arrivals, `guided` for the camera, `snappy` for a press, `heavy` for something big, `bouncy` once a film, `whip` for a fast pass, `even` for typing, `cut`. Two moves on one layer, `x` in one and `y` in the other with different feels, make an arc.
+**How it feels.** `soft` for most arrivals, `guided` for the camera, `snappy` for a press, `heavy` for something big, `bouncy` once a film, `whip` for a fast pass, `even` for typing, `cut`. `bend: 0.3` beside the feel turns the straight way into an arc, a minus bends it to the other side: right for a hand, a thrown card, a dragged row.
+
+**Out of its frame.** A frame with `clip` cuts what leaves it. `out: true` beside a move lifts the layer above everything while it travels: a photo out of its album, a row out of its list. With `back: true` it slips in again.
 
 **Many at once.** `by: "letter" | "word" | "line" | "child"` with `every` beats between them, `order` (`first` `last` `middle` `edges` `mixed`) or `near: layer`, a ripple from there. `part: "faster"` moves one piece of a text. `pivot: [0, 0]` turns and grows around a corner.
 
@@ -107,7 +109,7 @@ camera({
 
 ## The camera
 
-`camera({ shot, moves: [{ at, for, feel, see, fill }] })` writes the whole list again. `see` is a layer or a list of layers, `fill` how much of the picture they take. A list without `at: 0` starts on the whole shot, and `see: shot` goes back to it. The camera stays inside the shot, so a layer near an edge lies off the middle: leave room around what you go close to, or give the middle and the width by hand with `x` `y` `w`. Three speeds are enough: `snappy` to an action, `guided` between things, and a long `even` drift of a few percent while something is read.
+`camera({ shot, moves: [{ at, for, feel, see, fill, follow }] })` writes the whole list again. `see` is a layer or a list of layers, `fill` how much of the picture they take. A look starts like a move: `at`, or `after`, `with` or `before` a move, with `plus`. `follow: true` beside `see` keeps up with that layer while it moves. A list without `at: 0` starts on the whole shot, and `see: shot` goes back to it. The camera stays inside the shot, so a layer near an edge lies off the middle: leave room around what you go close to, or give the middle and the width by hand with `x` `y` `w`. Three speeds are enough: `snappy` to an action, `guided` between things, and a long `even` drift of a few percent while something is read.
 
 ## From shot to shot
 
@@ -160,6 +162,6 @@ You can't judge movement from the design. After every change that moves somethin
 - `screenshot({ target: shot })` shows the moments that matter: middles, landings, presses, the join. The beat is written over each. `screenshot()` does it for the whole film.
 - `screenshot({ target: shot, beats: [2, 2.2, 2.4, 2.6] })` goes slowly through one second that feels wrong; `beats: { from: 2, to: 3 }` gives twelve. One beat gives one large picture.
 - `film` beside the whole sheet says how much of the time nothing, a small part or a large part moves, what each join `carried`, and in `plays` what moves when. Real app films are calm: nothing moves for about 40% of the time, and a large part for about 35%.
-- `problems` beside a picture name what was measured: a join that carries nothing, words that jump by a few pixels, go before they are read, lie on other words or touch both sides of the picture, a press that changes nothing, an empty picture, a move nobody sees, no words that are ever large, an end that does not rest. Clear them, or know why not.
+- `problems` beside a picture name what was measured: a join that carries nothing, words that jump by a few pixels, go before they are read, lie on other words or touch both sides of the picture, a press that changes nothing, an empty picture, a move nobody sees, a picture that flashes more than three times a second, something parked outside whose edge still shows, no words that are ever large, an end that does not rest. Clear them, or know why not.
 
 `shift({ shot, from: 4, by: 1 })` moves everything that starts at beat 4 or later, and makes the shot that much longer. A `by` below zero pulls it all forward.
