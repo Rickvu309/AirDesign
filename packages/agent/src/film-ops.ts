@@ -54,8 +54,11 @@ function paintsLeft(view: doom.Doom, target: doom.NodeId | undefined, next: doom
   return Object.fromEntries(gone.map((id) => [`material.${id}`, null]))
 }
 
-const emptyIn = (view: doom.Doom) =>
-  doom.slidesOf(view).find(({ id }) => !isFlat(view, id) && doom.childrenOf(view, id).length === 0)?.id
+function emptyIn(view: doom.Doom) {
+  const [first, ...others] = doom.slidesOf(view)
+  const bare = first !== undefined && !isFlat(view, first.id) && doom.childrenOf(view, first.id).length === 0
+  return bare && others.length === 0 ? first.id : undefined
+}
 
 async function writeShot(at: OperationContext, target: doom.NodeId | undefined, asked: Fields) {
   const { after, name, idea, ...look } = asked
@@ -334,7 +337,7 @@ const screenshot = defineOperation({
   open: {},
   example: "screenshot({ target: shot, beats: [2, 2.5, 3] })",
   run: async (at, { target, beats, ...rest }) => {
-    only(at, rest, ["target"], "screenshot")
+    only(at, rest, ["target", "beats"], "screenshot")
     const photo = typeof target === "string" ? photosIn(at.view).get(target) : undefined
     if (photo !== undefined) return lookAt(at, photo)
     const flat = doom.slidesOf(at.view).filter(({ id }) => isFlat(at.view, id)).length

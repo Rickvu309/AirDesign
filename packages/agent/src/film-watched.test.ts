@@ -86,7 +86,7 @@ it("names what goes wrong in the shots it shows, and only there", async () => {
     empty: [4, 5.5],
     faults: [
       { why: "late", layer, move: 2 },
-      { why: "clash", layer, move: 1 },
+      { why: "clash", layer, move: 3, names: "ink, scale", other: 1 },
       { why: "no-number", layer, move: 1 },
       { why: "circle", layer, move: 1 },
     ],
@@ -117,6 +117,7 @@ it("names what goes wrong in the shots it shows, and only there", async () => {
   ])
   expect(problems[1].note).toContain("jumps 19 px")
   expect(problems[2]).toMatchObject({ node: result.plan, note: expect.stringContaining('Move 2 of "Plan card"') })
+  expect(problems[3].note).toContain("changes ink, scale while move 1 is still changing it")
   expect(problems[6].note).toContain("stands still for 0.5 s and takes 1.4 s")
   expect(problems[7].note).toContain("lie over each other from beat 4.1 to 5.4")
   expect(problems[8].note).toContain("shows at the right edge of the picture from beat 2.3 to 4.")

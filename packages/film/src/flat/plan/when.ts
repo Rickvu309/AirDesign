@@ -19,6 +19,7 @@ export type Fault = {
   readonly layer: string
   readonly move?: number
   readonly names?: string
+  readonly other?: number
 }
 export type Spans = ReadonlyMap<string, ReadonlyMap<number, Span>>
 

@@ -225,6 +225,20 @@ it("names a trip that is wiped out by the next move, not one that is as good as 
   expect(cut(6.9)).toEqual([])
 })
 
+it("names what two moves of a layer both change, and the move that was still going", () => {
+  const moves = [
+    { at: 0, for: 2, to: { x: 40, scale: 2, y: 90 } },
+    { at: 0.5, for: 0.4, to: { y: 0, scale: 1 } },
+    { at: 1, for: 2, to: { opacity: 0 } },
+    { at: 1.4, for: 1, to: { opacity: 1, scale: 1 } },
+  ]
+  const { faults } = planOf(says({ "n:3": moves }))
+  expect(faults.filter(({ why }) => why === "clash")).toMatchObject([
+    { move: 2, other: 1, names: "y, scale" },
+    { move: 4, other: 3, names: "opacity" },
+  ])
+})
+
 it("brings back what a layer holds, and hides what it became again, when it returns", () => {
   const back = { at: 2, for: 1, to: { as: on("n:1") }, back: true }
   const now = nowIn(says({ "n:2": [{ at: 0, for: 1, from: { as: on("n:1") } }, back] }))
