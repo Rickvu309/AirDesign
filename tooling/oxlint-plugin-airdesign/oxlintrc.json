@@ -96,6 +96,7 @@
         "**/packages/agent/src/**",
         "**/packages/catalog/src/**",
         "**/packages/doom/src/**",
+        "**/packages/film/src/**",
         "**/packages/fonts/src/**",
         "**/packages/mcp/src/**",
         "**/packages/oauth/src/**",

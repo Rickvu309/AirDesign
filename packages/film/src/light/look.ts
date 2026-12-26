@@ -51,16 +51,16 @@ const lightLoops = () => {
     "DirectionalLight directionalLight;",
     "DirectionalLight directionalLight;\n\tfloat skyLit;\n\tbeamSpecular = 0.0;",
   )
-  const shadow = /directLight\.color \*= (\( directLight\.visible && receiveShadow \) \? getShadow\([^;]*);/.exec(
-    opened,
-  )
-  if (shadow === null) throw new Error("shader part not found: directional shadow")
+  const color = "directLight.color *= "
+  const start = opened.indexOf(`${color}( directLight.visible && receiveShadow ) ? getShadow(`)
+  const shadow = opened.slice(start, opened.indexOf(";", start))
+  if (start < 0) throw new Error("shader part not found: directional shadow")
   return (
     source.slice(0, at) +
     swapped(
       opened,
-      shadow[0],
-      `skyLit = ${shadow[1]};
+      `${shadow};`,
+      `skyLit = ${shadow.slice(color.length)};
       { float faces = step( 0.0, dot( geometryNormal, directLight.direction ) ); skyAll += faces; skySeen += faces * skyLit; }
       directLight.color *= skyLit;`,
     )

@@ -58,8 +58,12 @@ function circleBy(shot: Shot, slot: number): Circle | null {
 const paperBy = (shot: Shot, slot: number): string | null => {
   const value = valueIn(shot, `paper${slot + 1}`)
   if (typeof value !== "string") return null
-  const parts = /^rgb\(\s*(\d{1,3})\s*[\s,]\s*(\d{1,3})\s*[\s,]\s*(\d{1,3})\s*\)$/i.exec(value)
-  if (parts !== null) return `rgb(${parts.slice(1).join(", ")})`
+  const parts =
+    /^rgb\(([\d\s,]+)\)$/i
+      .exec(value)?.[1]
+      ?.split(/[\s,]/)
+      .filter((part) => part !== "") ?? []
+  if (parts.length === 3 && parts.every((part) => part.length <= 3)) return `rgb(${parts.join(", ")})`
   return /^#[\da-f]{6}$/i.test(value) ? value : null
 }
 

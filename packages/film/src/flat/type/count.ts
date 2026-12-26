@@ -33,9 +33,14 @@ export function formOf(text: string): Form | undefined {
 
 export const valueOf = ({ text, places }: Form): number => Number(text.replace(/\D/gu, "")) / 10 ** places
 
+const inThrees = (whole: string) =>
+  Array.from({ length: Math.ceil(whole.length / 3) }, (_, at) =>
+    whole.slice(Math.max(0, whole.length - 3 * (at + 1)), whole.length - 3 * at),
+  ).toReversed()
+
 export function written(value: number, { places, point, comma }: Form): string {
   const [whole, part] = Math.abs(value).toFixed(places).split(".") as [string, string?]
-  const grouped = comma === "" ? whole : whole.replace(/\B(?=(?:\d{3})+$)/gu, comma)
+  const grouped = comma === "" ? whole : inThrees(whole).join(comma)
   const sign = Number(Math.abs(value).toFixed(places)) !== 0 && value < 0 ? "−" : ""
   return sign + grouped + (part === undefined ? "" : point + part)
 }
