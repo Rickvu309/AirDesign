@@ -231,10 +231,13 @@ it("lets a row move inside its list whatever lies over the list, and opens a men
 
 it("ends when two layers meet each other again and again", async () => {
   const { result } = await acted(`
-    for (let turn = 0; turn < 30; turn += 1) {
+    for (let turn = 0; turn < 12; turn += 1) {
       animate({ target: a, at: turn / 4, to: { on: b } })
       animate({ target: b, at: turn / 4, to: { on: a } })
     }
+    const rows = [a, b, c, send, hand]
+    for (let turn = 0; turn < 90; turn += 1)
+      animate({ target: rows[turn % 5], after: rows[(turn + 1) % 5], for: 0.1, to: { opacity: 1 } })
     act({ do: "press", target: a, pointer: hand, at: 9 })`)
   expect(result).toMatchObject({ move: 31 })
 })

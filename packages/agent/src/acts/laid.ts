@@ -81,6 +81,7 @@ export async function shotOf(at: OperationContext, shot: doom.NodeId): Promise<S
   }
   const reads = {
     motionOf: moves,
+    known: new Map(),
     parts: (layer: doom.NodeId, move: doom.Move) =>
       move.by === "child" ? kids(layer).length : partsIn(move.part?.words ?? text(layer), move.by),
   }

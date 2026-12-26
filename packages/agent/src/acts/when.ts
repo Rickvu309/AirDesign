@@ -3,6 +3,7 @@ import type { Move, Motion, NodeId } from "@airdesign/doom"
 type Reads = {
   readonly motionOf: (layer: NodeId) => Motion
   readonly parts: (layer: NodeId, move: Move) => number
+  readonly known: Map<Move, Span>
 }
 type Span = { readonly start: number; readonly end: number }
 
@@ -13,7 +14,16 @@ function lengthOf({ for: way = 1, steps, back = false, repeat = 0 }: Move): numb
   return once * (1 + repeat)
 }
 
-export function spanOf(reads: Reads, layer: NodeId, move: Move, asked: readonly Move[] = []): Span {
+export function spanOf(reads: Reads, layer: NodeId, move: Move): Span {
+  const found = reads.known.get(move)
+  if (found !== undefined) return found
+  reads.known.set(move, { start: 0, end: 0 })
+  const span = workedOut(reads, layer, move)
+  reads.known.set(move, span)
+  return span
+}
+
+function workedOut(reads: Reads, layer: NodeId, move: Move): Span {
   const { by, every = 0 } = move
   const spread = by === undefined || every === 0 ? 0 : every * Math.max(0, reads.parts(layer, move) - 1)
   const long = lengthOf(move) + spread
@@ -22,12 +32,12 @@ export function spanOf(reads: Reads, layer: NodeId, move: Move, asked: readonly 
     const begins = Math.max(0, start + (move.plus ?? 0))
     return { start: begins, end: begins + long }
   }
-  if (mark === undefined || asked.includes(move)) return from(move.at ?? 0)
+  if (mark === undefined) return from(move.at ?? 0)
   const { moves } = reads.motionOf(mark.layer)
   const earlier = mark.layer === layer && moves.includes(move) ? moves.slice(0, moves.indexOf(move)) : moves
   const named = mark.move === undefined ? earlier : moves.filter(({ id }) => id === mark.move)
   if (named.length === 0) return from(0)
-  const spans = named.map((each) => spanOf(reads, mark.layer, each, [...asked, move]))
+  const spans = named.map((each) => spanOf(reads, mark.layer, each))
   if (move.after !== undefined) return from(Math.max(...spans.map(({ end }) => end)))
   const first = Math.min(...spans.map(({ start }) => start))
   return from(move.with === undefined ? first - long : first)
