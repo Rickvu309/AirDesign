@@ -72,12 +72,12 @@ export function deckPainter({
       })
     const shelf = shelfOf(deck, email)
     if (doom.deckProduct(fold) === "motion") {
-      const drawn = await Promise.all(
-        keys.filter(({ slide }) => ofLayers(fold, slide)).map(async (key) => [key.slide, await onServer(key)] as const),
-      )
       const lit = keys.filter(({ slide }) => !ofLayers(fold, slide))
-      const taken =
-        lit.length === 0 ? undefined : await shots.take(shelf, lit, Math.max(wait, filmHeadStart), filmAnswer)
+      const layered = keys.filter((key) => !lit.includes(key))
+      const [taken, drawn] = await Promise.all([
+        lit.length === 0 ? undefined : shots.take(shelf, lit, Math.max(wait, filmHeadStart), filmAnswer),
+        Promise.all(layered.map(async (key) => [key.slide, await onServer(key)] as const)),
+      ])
       if (taken === "no painter" && drawn.length === 0) return taken
       const unlit = lit.map(({ slide }) => [slide, { failure: "refused", note: photoShotsNeedATab } as const] as const)
       return new Map<doom.NodeId, SlideShot>([
