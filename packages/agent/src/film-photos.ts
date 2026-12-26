@@ -210,7 +210,7 @@ async function sideCut(at: OperationContext, field: string, { photo, image, cutO
   const held = typeof photo === "string" ? photos.get(photo) : undefined
   if (held?.made?.cut !== undefined) return held.made.cut
   const lifted = [...photos.values()].flatMap(({ made, sides = [] }) => [made?.cut, ...sides.map(({ cut }) => cut)])
-  if (photo === undefined && typeof image === "string" && lifted.includes(image as StoredPicture)) return image
+  if (photo === undefined && typeof image === "string" && lifted.some((cut) => cut === image)) return image
   const from = held !== undefined && "media" in held.from ? held.from.media : image
   if (typeof from !== "string" || (photo !== undefined && held === undefined))
     return wrongIn(at)(field, "Give photo, the id of a photo in the film, or image, as insert takes it.")
@@ -304,7 +304,7 @@ async function recut(at: OperationContext, held: Photo, cutOut: unknown): Promis
 export async function lookAt(at: OperationContext, { from, made, sides = [] }: Photo) {
   if (!("media" in from)) return wrongIn(at)("target", "This is a picture of a shot. Look at that shot instead.")
   const cuts = [...(made?.cut === undefined ? [] : [made.cut]), ...sides.map(({ cut }) => cut)]
-  await at.look([from.media, ...cuts] as unknown as readonly StoredPicture[])
+  await at.look([from.media, ...cuts].flatMap((each) => readStoredPicture(each) ?? []))
   const lifted = made?.cut === undefined ? "" : " 2 is the product lifted out of it."
   const around =
     sides.length === 0 ? "" : ` Then its sides, from ${listed(sides.map(({ turn }) => String(turn)))} degrees.`
