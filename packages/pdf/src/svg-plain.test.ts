@@ -117,12 +117,14 @@ it.each(Object.entries(other))("leaves %s to the picture", (_, inside) => {
   expect(drawn(inside)).toBe(false)
 })
 
-it("leaves a drawing to the picture when its root fades or its strokes would be under a pixel wide", () => {
+it("leaves a drawing to the picture when its root fades, or it or its strokes would be too thin on the slide", () => {
   expect(drawn(box, `viewBox="0 0 100 100" opacity=".5"`)).toBe(false)
   const line = `<path d="M0 0H90" stroke="black" stroke-width="2"/>`
   expect(drawn(line, undefined, { width: 60, height: 400 })).toBe(true)
   expect(drawn(line, undefined, { width: 40, height: 400 })).toBe(false)
-  expect(drawn(box, undefined, { width: 1, height: 1 })).toBe(true)
+  expect(drawn(box, undefined, { width: 8, height: 400 })).toBe(true)
+  expect(drawn(box, undefined, { width: 7, height: 400 })).toBe(false)
+  expect(drawn(box, `viewBox="0 0 1000 3"`)).toBe(false)
   expect(drawn(box, `viewBox="0,0,,100,100"`)).toBe(false)
 })
 

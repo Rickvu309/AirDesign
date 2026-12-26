@@ -43,6 +43,7 @@ const unevenMost = 1.01
 const thinLeast = 0.1
 const farMost = 3
 const broad = 8
+const sideLeast = 8
 const bendLeast = 2
 
 const written = (value: number) => Math.round(value * 1_000) / 1_000
@@ -189,6 +190,7 @@ class Reading {
     readAll(root, rooted)
     this.ruled = root["clipRule"] === "evenodd"
     this.least = Math.min(room.width / w, room.height / h)
+    hold(this.least * Math.min(w, h) >= sideLeast)
     this.shiftMost = Math.max(w, h) * shiftMost
     this.farMost = Math.max(Math.abs(x), Math.abs(y)) + Math.max(w, h) * farMost
     this.name(nodes)
