@@ -28,6 +28,8 @@ const clear = 0.12
 const lowestPaint = 0.12
 const overshoot = 0.06
 const headroom = 0.95
+const widestThing = 1.2
+const settling = 12
 export const bend = 1.5
 const farRound = 140
 export const circled = ({ floor, camera: { from, to } }: Shot) => floor && Math.abs(to.az - from.az) > farRound
@@ -168,8 +170,9 @@ function painted({ shot, az, near, across }: Asked, letters: Letters, thing: Thi
   const nearer = near / (near + back)
   const inFront = (y: number) => mix(eye.y, y, nearer)
 
-  function sized(tall: number) {
-    const block = blockOf(word.text, letters, thing, tall)
+  function sized(tall: number, closer = 1) {
+    const seen = thing === null ? null : { ...thing, wide: thing.wide * closer }
+    const block = blockOf(word.text, letters, seen, tall)
     const cap = (across(back) * word.size) / block.wide
     const foot = Math.max(floor ? lowestPaint : -Infinity, middle.y - (cap * block.high) / 2) + (word.y ?? 0)
     const at = new Vector3(word.x ?? 0, 0, 0)
@@ -180,15 +183,23 @@ function painted({ shot, az, near, across }: Asked, letters: Letters, thing: Thi
     return { block, cap, at, tall: taller + base / (cap * nearer) }
   }
 
-  const first = sized(taller)
-  const { block, cap, at, tall } = sized(first.tall)
+  const alone = blockOf(word.text, letters, null).wide
+  const tallest = thing === null ? taller : Math.max(taller, (widestThing * alone * thing.high) / thing.wide)
+  let made = sized(taller)
+  let stood = taller
+  for (let round = 0; round < settling; round++) {
+    stood = Math.min(tallest, made.tall)
+    const half = thing === null ? 0 : (thing.deep * made.cap * stood * nearer) / thing.high / 2
+    made = sized(stood, near / Math.max(near / 2, near - half))
+  }
+  const { block, cap, at } = made
   const title = { cap, at, az, lies: false, deep: sink / letterDepth / cap, letters: block.letters }
   const { gap } = block
   if (gap === null || thing === null) return { ...title, thing: null }
   const stands = new Vector3(gap.x * cap, gap.up * cap, 0).applyAxisAngle(upright, az).add(at)
   stands.sub(eye).multiplyScalar(nearer).add(eye)
   if (floor) stands.y = 0
-  return { ...title, thing: { at: stands, size: (cap * tall * nearer) / thing.high } }
+  return { ...title, thing: { at: stands, size: (cap * stood * nearer) / thing.high } }
 }
 
 export function titleOf(

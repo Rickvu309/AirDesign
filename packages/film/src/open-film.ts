@@ -8,6 +8,7 @@ import { type Later, later } from "./later.js"
 import type { Media } from "./photo/sources.js"
 import { clockOf } from "./play/clock.js"
 import { drawerOf } from "./play/drawer.js"
+import { type Cost, paceOf } from "./play/pace.js"
 import { qualityFor } from "./play/quality.js"
 import type { Box } from "./stage/seen.js"
 import type { Hit } from "./stage/set.js"
@@ -41,8 +42,8 @@ type FilmSource = {
   ) => Promise<AudioBuffer | null>
   readonly on?: (news: FilmNews) => void
 }
-type ExportWish = {
-  readonly short?: number
+type Look = { readonly short?: number; readonly passes?: number }
+type ExportWish = Look & {
   readonly signal?: AbortSignal
   readonly onProgress?: (share: number) => void
 }
@@ -58,7 +59,8 @@ export type OpenFilm = {
   readonly boxes: () => Promise<readonly (Box | null)[]>
   readonly stands: (shot: Shot, frame: number) => Promise<Pick<Seen, "boxes" | "letters">>
   readonly pick: (x: number, y: number) => Promise<Hit | null>
-  readonly flashes: (short?: number) => Promise<Flashing>
+  readonly flashes: (look?: Look) => Promise<Flashing>
+  readonly estimate: (look?: Look) => Promise<number | null>
   readonly export: (wish?: ExportWish) => Promise<Blob>
   readonly close: () => Promise<void>
 }
@@ -67,6 +69,8 @@ const settles = 400
 const quietly = 260
 const liveShare = 0.8
 const patience = 90
+const fewestSamples = 4
+const mostSamples = 64
 
 type Asked<Ask, Answer> = { readonly ask: Ask; readonly settle: (answer: Answer) => void }
 
@@ -74,6 +78,11 @@ type Waiting = {
   readonly left: Set<string>
   readonly whole: Later<undefined>
   readonly tell: () => void
+}
+
+function samplesIn(passes: number): number {
+  if (!Number.isFinite(passes)) throw new Error(`no such number of samples: ${passes}`)
+  return Math.min(mostSamples, Math.max(fewestSamples, Math.round(passes)))
 }
 
 const noFace = async (family: string): Promise<Blob> => {
@@ -86,12 +95,14 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   if (pen === null) throw new Error("no canvas")
   let { film } = source
   checkFilm(film)
-  const madeAt = async (of: Film, at: number) => qualityFor(of, at, most)
-  let quality: Quality = await madeAt(film, short)
+  const madeAt = async (of: Film, look: Look = {}) =>
+    qualityFor(of, look.short ?? short, look.passes === undefined ? most : samplesIn(look.passes))
+  let quality: Quality = await madeAt(film)
   let newest = film
   let pieces: readonly Piece[] = []
   const done = await keptKeys()
   const clock = clockOf()
+  const pace = paceOf()
   let edit = 0
   let asked = 0
   let asks = 0
@@ -168,7 +179,9 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
         looks.delete(message.id)
         return
       case "drawn":
+        if (!partly.has(message.key)) partly.clear()
         partly.set(message.key, message.done)
+        if (message.cost !== null) measure(message.key, message.cost)
         break
       case "ready":
         done.add(message.key)
@@ -208,6 +221,15 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     on({ kind: "failed", reason: message })
   })
 
+  function measure(key: string, cost: Cost) {
+    for (const work of [extra, { pieces, quality }]) {
+      const piece = work?.pieces.find((each) => each.key === key)
+      if (work === null || piece === undefined) continue
+      pace.drew(piece.shot, cost, work.quality)
+      return
+    }
+  }
+
   function shareOf(all: readonly Piece[]): number {
     const whole = all.reduce((sum, { drawn }) => sum + drawn, 0)
     return all.reduce((sum, { key, drawn }) => sum + drawn * (done.has(key) ? 1 : (partly.get(key) ?? 0)), 0) / whole
@@ -225,6 +247,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     const far = ({ at, frames }: Piece) => (at + frames > now ? at - now : last + at)
     const { film: from, pieces: all, quality: wanted } = extra ?? { film, pieces, quality }
     const left = all.filter(({ key }) => !done.has(key)).sort((a, b) => far(a) - far(b))
+    for (const key of partly.keys()) if (!left.some((each) => each.key === key)) partly.delete(key)
     drawer.ask({
       kind: "pieces",
       scene: sceneOf(from),
@@ -304,7 +327,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   async function set(next: Film) {
     checkFilm(next)
     const mine = ++edit
-    const wanted = next.shape === film.shape && next.fps === film.fps ? quality : await madeAt(next, short)
+    const wanted = next.shape === film.shape && next.fps === film.fps ? quality : await madeAt(next)
     const cut = await piecesOf(next, wanted)
     if (mine !== edit || over !== null) return
     const at = (wished ?? frameNow()) / next.fps
@@ -350,6 +373,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     }
     signal?.throwIfAborted()
     tell()
+    signal?.throwIfAborted()
     if (left.size === 0) {
       drawRest()
       return
@@ -380,7 +404,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     const now = newest
     try {
       checkFilm(now)
-      const wanted = await madeAt(now, wish.short ?? short)
+      const wanted = await madeAt(now, wish)
       const all = await piecesOf(now, wanted)
       exporting = all
       await drawnFor(now, all, wanted, wish)
@@ -459,11 +483,22 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
       return { boxes, letters }
     },
     pick: async (x, y) => (await look(x, y)).hit,
-    async flashes(size = short) {
+    async flashes(look) {
       const now = newest
       checkFilm(now)
-      const wanted = await madeAt(now, size)
+      const wanted = await madeAt(now, look)
       return flashesAcross(await piecesOf(now, wanted), wanted, now.fps)
+    },
+    async estimate(look) {
+      const now = newest
+      checkFilm(now)
+      const wanted = await madeAt(now, look)
+      const all = new Map((await piecesOf(now, wanted)).map((piece) => [piece.key, piece]))
+      const left = [...all.values()].filter(({ key }) => !done.has(key))
+      return pace.secondsFor(
+        left.map(({ key, shot, drawn }) => ({ shot, drawn, share: 1 - (partly.get(key) ?? 0) })),
+        wanted,
+      )
     },
     export: exported,
     close,
