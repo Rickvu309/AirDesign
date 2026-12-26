@@ -1,5 +1,6 @@
 import { expect, test } from "vitest"
-import type { Film, Shot } from "../film.js"
+import type { Film, FilmShot, Shot } from "../film.js"
+import type { Cue, FlatShot } from "../flat/shot.js"
 import { lengthOf } from "../film.js"
 import { sampleActor, sampleFilm, sampleShot } from "../testing/sample-film.js"
 import { heardOf } from "./heard.js"
@@ -10,7 +11,7 @@ import { planOf } from "./plan.js"
 import { restOf } from "./rest.js"
 
 const names =
-  "marimba bass pizz vibes piano kalimba bow trumpet trombone horn tuba low high cello violin clap solo snap shakeD shakeU wood cajon slap hat open conga quinto tamb tri snare march big boom tom frame crash swell timp cut wet nick glass flap card pop drip swish".split(
+  "marimba bass pizz vibes piano kalimba bow trumpet trombone horn tuba low high cello violin clap solo snap shakeD shakeU wood cajon slap hat open conga quinto tamb tri snare march big boom tom frame crash swell timp cut wet nick glass flap card pop drip swish tap space down up".split(
     " ",
   )
 const click = Math.round(0.03 * rate)
@@ -46,7 +47,7 @@ const loudest = (samples: Float32Array, from: number, to: number) =>
     .subarray(Math.round(from * rate), Math.round(to * rate))
     .reduce((most, value) => Math.max(most, Math.abs(value)), 0)
 
-test.each(["juice", "midnight", "parade"])(
+test.each(["calm", "juice", "midnight", "parade"])(
   "%s is exactly as long as the film, level, unclipped and repeatable",
   async (music) => {
     const film = filmFor(music)
@@ -139,4 +140,57 @@ test.each([
   const landing = shotOf("drop").landing
   if (lands === null) expect(landing).toBeNull()
   else expect(landing).toBeCloseTo(lands, 0)
+})
+
+const layered = (id: string, beats: number, sounds: FlatShot["sounds"] = []): FlatShot => ({
+  id,
+  beats,
+  size: { w: 1920, h: 1080 },
+  ground: null,
+  layers: [],
+  motion: {},
+  camera: [],
+  sounds,
+})
+const flatFilm = (sounds: FlatShot["sounds"], score: Film["score"] = undefined): Film<FilmShot> => {
+  const { score: _, shots: __, ...film } = filmFor("none")
+  const shown = [layered("one", 8, sounds), layered("two", 8, [{ at: 2, sound: "name", loud: 1 }])] as const
+  return { ...film, shots: shown, ...(score === undefined ? {} : { score }) }
+}
+const secondsAt = (beat: number) => (beat * 60) / 127
+const silent = { key: 0, music: "none", sounds: {} }
+const power = (samples: Float32Array, from: number, to: number) => {
+  const part = samples.subarray(Math.round(secondsAt(from) * rate), Math.round(secondsAt(to) * rate))
+  return Math.sqrt(part.reduce((sum, value) => sum + value * value, 0) / part.length)
+}
+
+test("a film of layers has its bed by itself, which holds its breath for a press and opens for the name", async () => {
+  const [left] = (await performed(clickKit(), flatFilm([{ at: 5, sound: "click", loud: 1 }]), rest)).music
+  const film = flatFilm([{ at: 5, sound: "click", loud: 1 }])
+  expect(power(left, 4.8, 5.1)).toBeLessThan(power(left, 3.5, 4) * 0.7)
+  expect(power(left, 10, 10.8)).toBeGreaterThan(power(left, 4.8, 5.1) * 2)
+  expect(heardOf(film).music).toBe("calm")
+  const quiet = await performed(clickKit(), { ...film, score: silent }, rest)
+  expect(power(quiet.music[0], 0, 15)).toBeLessThan(1e-9)
+})
+
+test("each sound of a film of layers plays on its beat, as loud as it says, and at its own side", async () => {
+  const named = ["click", "keys", "tick", "ding", "land", "drop", "pop", "swish", "glass", "hit", "breath", "rise"]
+  const kit = clickKit()
+  const play = async (cue: Partial<Cue>) => {
+    const shown = [layered("one", 6, [{ at: 3, sound: "pop", loud: 1, ...cue }])] as const
+    return (await performed(kit, { ...flatFilm([], silent), shots: shown }, rest)).moves
+  }
+  for (const sound of named) {
+    const [left] = await play({ sound })
+    expect(power(left, 0, 2.7), sound).toBeLessThan(1e-4)
+    expect(power(left, 2.9, 4.5), sound).toBeGreaterThan(1e-4)
+  }
+  const [loud, soft, none] = [await play({}), await play({ loud: 0.3 }), await play({ loud: 0 })]
+  expect(power(soft[0], 2.9, 4)).toBeLessThan(power(loud[0], 2.9, 4) * 0.5)
+  expect(power(none[0], 2.9, 4)).toBeLessThan(1e-4)
+  const [left, right] = await play({ pan: -0.7 })
+  expect(power(left, 2.9, 3.4)).toBeGreaterThan(power(right, 2.9, 3.4) * 2)
+  const keys = await play({ sound: "keys", each: [{ at: 3 }, { at: 5, low: true }] })
+  expect(power(keys[0], 4.9, 5.4)).toBeGreaterThan(1e-4)
 })

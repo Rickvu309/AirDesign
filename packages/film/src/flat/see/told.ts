@@ -1,11 +1,13 @@
 import type { Move } from "@airdesign/doom"
 import type { Fault } from "../plan/when.js"
+import type { Cue, FlatShot } from "../shot.js"
 import { lastBeat } from "./beats.js"
 import { type Places, placesIn, staysIn } from "./places.js"
 import { cutsIn, type Staged } from "./staged.js"
 import { type Jump, jumpsInto, readIn, type Short, shortsIn } from "./words.js"
 
 type Play = { readonly layer: string; readonly start: number; readonly end: number; readonly press?: true }
+type Sound = Pick<Cue, "at" | "sound" | "layer" | "move" | "by"> & { readonly end?: number }
 export type ToldShot = {
   readonly id: string
   readonly faults: readonly Fault[]
@@ -18,6 +20,7 @@ export type ToldShot = {
   readonly tallest: number
   readonly speaks: boolean
   readonly plays: readonly Play[]
+  readonly sounds: readonly Sound[]
 }
 
 const effect = { within: 1, sooner: 0.5 } as const
@@ -55,6 +58,16 @@ function playsIn({ plan: { spans, presses } }: Staged): readonly Play[] {
   )
   return all.toSorted((one, other) => one.start - other.start || one.end - other.end)
 }
+
+const soundsIn = ({ sounds = [] }: FlatShot): readonly Sound[] =>
+  sounds.map(({ at, sound, layer, move, by, each }) => ({
+    at,
+    sound,
+    ...(layer === undefined ? {} : { layer }),
+    ...(move === undefined ? {} : { move }),
+    ...(by === undefined ? {} : { by }),
+    ...(each === undefined ? {} : { end: each.at(-1)!.at }),
+  }))
 
 export function toldOf(
   staged: readonly (Staged | undefined)[],
@@ -94,6 +107,7 @@ export function toldOf(
         tallest: Math.max(0, ...[...reads.values()].map(({ high }) => high)),
         speaks: reads.size > 0,
         plays: playsIn(each.staged),
+        sounds: soundsIn(plan.shot),
       },
     ]
   })

@@ -11,7 +11,10 @@ const factor = "Give a number from 0 to 100, where 1 is the design."
 const color = "Give a hex of six digits, or one of the film's colors."
 const flag = "Give true, or leave it out."
 
-const layerSounds: readonly string[] = [...filmSounds, "click", "keys", "tick"]
+const layerSounds: readonly string[] = [
+  ...filmSounds,
+  ...["click", "keys", "tick", "ding", "land", "pop", "swish", "name"],
+]
 
 const forms: Readonly<Record<string, string>> = {
   feel,

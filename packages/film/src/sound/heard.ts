@@ -10,7 +10,7 @@ import {
   seenAt,
   type Shot,
 } from "../film.js"
-import type { FlatShot } from "../flat/shot.js"
+import type { Cue, FlatShot } from "../flat/shot.js"
 import { radians } from "../pose/numbers.js"
 import { accentsOf, landingOf } from "../pose/timing.js"
 
@@ -57,6 +57,7 @@ export type Moment = {
   readonly travel: number
   readonly turns: number
   readonly strong: boolean
+  readonly cues?: readonly Cue[]
 }
 
 export type Heard = {
@@ -85,7 +86,7 @@ function travelOf(a: CameraFrame, b: CameraFrame): number {
 
 type Drafted = Omit<Moment, "strong"> & { readonly worded: boolean }
 
-const flatMoment = ({ id, beats, sounds = [] }: FlatShot, from: number, sound: string): Drafted => ({
+const flatMoment = ({ id, beats, sounds = [] }: FlatShot, from: number): Drafted => ({
   id,
   from,
   beats,
@@ -94,17 +95,18 @@ const flatMoment = ({ id, beats, sounds = [] }: FlatShot, from: number, sound: s
   gesture: "still",
   amount: 0,
   every: 0,
-  accents: sounds.length === 0 ? [0] : sounds.flatMap(({ at }) => (at < beats ? [at] : [])),
+  accents: [],
   landing: null,
-  sound,
+  sound: "none",
   ease: "glide",
   travel: 0,
   turns: 0,
   worded: false,
+  cues: sounds,
 })
 
 function momentOf(shot: FilmShot, from: number, sound: string): Drafted {
-  if (isFlat(shot)) return flatMoment(shot, from, sound)
+  if (isFlat(shot)) return flatMoment(shot, from)
   const [lead] = shot.actors
   const { how, amount, every } = lead.move
   const last = shot.thaw === undefined ? (shot.freeze ?? shot.beats) : shot.beats
@@ -147,8 +149,7 @@ function strongCuts(shots: readonly Drafted[]): ReadonlySet<number> {
     return jump + (now.worded && !was.worded ? 1.6 : 0) + (isFast(now) ? 0.4 : 0) - (waits ? 0.6 : 0)
   }
   const ranked = shots
-    .map((_, index) => index)
-    .slice(1)
+    .flatMap(({ cues }, index) => (index === 0 || cues !== undefined ? [] : [index]))
     .sort((a, b) => strength(b) - strength(a) || a - b)
   const picked = new Set<number>()
   for (const index of ranked) {
@@ -174,7 +175,7 @@ export function heardOf(film: Film<FilmShot>): Heard {
   return {
     bpm,
     key: score?.key ?? 0,
-    music: score?.music ?? "none",
+    music: score?.music ?? (film.shots.every((shot) => shot.skipped === true || isFlat(shot)) ? "calm" : "none"),
     seconds: lengthOf(film) / fps,
     late: 0.5 / fps,
     end: beat,

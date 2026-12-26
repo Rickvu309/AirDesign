@@ -226,5 +226,5 @@ it("brings back what a layer holds, and hides what it became again, when it retu
 it("presses where the pointer lands, with a click", () => {
   const { presses, shot } = planOf(says({ "n:4": [{ at: 1, for: 1, to: { on: on("n:1") }, press: true }] }))
   expect(presses).toEqual([{ at: 2, x: 200, y: 830, on: "n:1", by: "n:4", move: 1 }])
-  expect(shot.sounds).toEqual([{ at: 2, sound: "click" }])
+  expect(shot.sounds).toMatchObject([{ at: 2, sound: "click", layer: "n:4", move: 1 }])
 })

@@ -10,6 +10,7 @@ const sheets: Readonly<Record<string, URL>> = {
   "band.mp3": new URL("../../sounds/band.mp3", import.meta.url),
   "drums.mp3": new URL("../../sounds/drums.mp3", import.meta.url),
   "foley.mp3": new URL("../../sounds/foley.mp3", import.meta.url),
+  "touch.mp3": new URL("../../sounds/touch.mp3", import.meta.url),
 }
 const index = new URL("../../sounds/kit.json", import.meta.url)
 

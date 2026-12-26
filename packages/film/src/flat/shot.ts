@@ -88,6 +88,19 @@ type Link = {
   readonly lasts?: number
 }
 
+export type Cue = {
+  readonly at: number
+  readonly sound: string
+  readonly loud: number
+  readonly pan?: number
+  readonly up?: number
+  readonly long?: number
+  readonly each?: readonly { readonly at: number; readonly low?: true }[]
+  readonly layer?: string
+  readonly move?: number
+  readonly by?: "camera" | "join" | "shot"
+}
+
 export type FlatShot = {
   readonly id: string
   readonly beats: number
@@ -103,7 +116,7 @@ export type FlatShot = {
   readonly motion: Readonly<Record<string, readonly Track[]>>
   readonly depth?: Readonly<Record<string, number>>
   readonly plays?: Readonly<Record<string, Play>>
-  readonly sounds?: readonly { readonly at: number; readonly sound: string }[]
+  readonly sounds?: readonly Cue[]
   readonly camera: readonly CameraKey[]
   readonly out?: readonly Out[]
   readonly same?: Carry

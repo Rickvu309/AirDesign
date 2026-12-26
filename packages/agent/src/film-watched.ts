@@ -26,6 +26,14 @@ type WatchedShot = {
     readonly end: number
     readonly press?: true
   }[]
+  readonly sounds: readonly {
+    readonly at: number
+    readonly end?: number
+    readonly sound: string
+    readonly layer?: string
+    readonly move?: number
+    readonly by?: "camera" | "join" | "shot"
+  }[]
 }
 export type FilmWatched = {
   readonly shots: readonly WatchedShot[]
@@ -51,6 +59,7 @@ type WatchedProblem = { readonly code: WatchedCode; readonly node: doom.NodeId; 
 const busiest = 0.6
 const film = { dead: 3, ending: 1.5, tall: 0.1 } as const
 const mostPlays = 40
+const mostSounds = 60
 const mostNames = 3
 
 const nothing: ReadonlySet<string> = new Set(["gone-words", "no-number", "no-text", "two-pivots", "twice"])
@@ -163,6 +172,18 @@ function playsOf(fold: doom.Doom, { plays }: WatchedShot): readonly string[] {
   })
 }
 
+function soundsOf(fold: doom.Doom, { sounds }: WatchedShot): readonly string[] {
+  const lines = sounds.slice(0, mostSounds).map(({ at, end, sound, layer, move, by: whose }) => {
+    const name =
+      layer === undefined ? (whose ?? "") : (doom.propOf(fold.nodes.get(layer as doom.NodeId), "name") ?? layer)
+    const by = move === undefined ? name : `${name} move ${String(move)}`
+    const when = end === undefined ? String(rounded(at)) : `${String(rounded(at))} to ${String(rounded(end))}`
+    return `${when}: ${sound}${by === "" ? "" : `, ${by}`}`
+  })
+  const more = sounds.length - mostSounds
+  return more > 0 ? [...lines, `${String(more)} more, to beat ${String(rounded(sounds.at(-1)!.at))}`] : lines
+}
+
 const percent = (share: number) => `${String(Math.round(share * 100))}%`
 
 function toldOf({ shots, calm }: FilmWatched) {
@@ -186,7 +207,7 @@ type Watching = {
   readonly sheets: readonly (readonly doom.NodeId[])[]
   readonly notes: readonly string[]
   readonly problems: readonly WatchedProblem[]
-  readonly film?: Partial<ReturnType<typeof toldOf>> & { readonly plays: Plays }
+  readonly film?: Partial<ReturnType<typeof toldOf>> & { readonly plays: Plays; readonly sounds: Plays }
   readonly wanted: readonly Shot[]
   readonly deck: readonly doom.NodeId[]
 }
@@ -204,6 +225,7 @@ export async function watched(
   const flat = deck.filter((id) => isFlat(fold, id) && doom.propOf(fold.nodes.get(id), "skipped") !== true)
   let whole: FilmWatched | undefined
   const plays: Record<string, readonly string[]> = {}
+  const sounds: Record<string, readonly string[]> = {}
   const take = async (shots: readonly doom.NodeId[], beats?: readonly number[]) => {
     const made = await filmed(file, fold, shots, beats)
     if ("failure" in made) {
@@ -216,6 +238,7 @@ export async function watched(
     for (const shot of made.film.shots)
       if (shots.includes(shot.id as doom.NodeId) && !Object.hasOwn(plays, shot.id)) {
         plays[shot.id] = playsOf(fold, shot)
+        sounds[shot.id] = soundsOf(fold, shot)
         problems.push(...problemsIn(fold, shot))
       }
     return made
@@ -241,7 +264,7 @@ export async function watched(
   }
   return {
     ...left,
-    ...(images.length === 0 ? {} : { film: { ...(whole && toldOf(whole)), plays } }),
+    ...(images.length === 0 ? {} : { film: { ...(whole && toldOf(whole)), plays, sounds } }),
     wanted: wanted.filter((each) => !one.includes(each)),
     deck: deck.every((id) => isFlat(fold, id)) && flat.length > 0 ? [] : deck,
   }

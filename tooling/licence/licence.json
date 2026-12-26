@@ -729,14 +729,15 @@
       "files": ["apps/web/src/decks/aira-show/want-art-OFL.txt", "apps/web/src/decks/aira-show/want-art.ts"]
     },
     {
-      "name": "Recorded instruments and small noises for the sound of films, from the VCSL and VSCO 2 Community Edition libraries by Versilian Studios and from Freesound, each with its source in sources.json",
+      "name": "Recorded instruments and small noises for the sound of films, from the VCSL and VSCO 2 Community Edition libraries by Versilian Studios, from Freesound and from the Designer's Choice collection by Nicholas A. Judy, each with its source in sources.json",
       "licence": "CC0-1.0",
       "files": [
         "packages/film/sounds/sources.json",
         "packages/film/sounds/band.mp3",
         "packages/film/sounds/drums.mp3",
         "packages/film/sounds/foley.mp3",
-        "packages/film/sounds/tones.mp3"
+        "packages/film/sounds/tones.mp3",
+        "packages/film/sounds/touch.mp3"
       ]
     },
     {

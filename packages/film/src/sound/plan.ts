@@ -23,12 +23,15 @@ export type Plan = {
 const near = (a: number, b: number) => Math.abs(a - b) < 1e-6
 const ringing = 1.7
 const allOver = 65
+const longestEnding = 12
 
 type Point = { readonly at: number; readonly shot: Moment; readonly hard: boolean }
 
 function finalOf({ shots, bpm }: Heard): number {
   const last = shots.at(-1) ?? shots[0]
   if (last.landing !== null) return last.from + last.landing
+  const named = last.cues?.find(({ sound }) => sound === "name")
+  if (named !== undefined && last.beats - named.at <= longestEnding) return last.from + Math.max(0, named.at)
   return last.from + Math.max(0, Math.floor((last.beats - (ringing * bpm) / 60) / 4) * 4)
 }
 

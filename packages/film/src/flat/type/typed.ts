@@ -13,19 +13,21 @@ const weightOf = (before: string, text: string, at: number) => {
   return pause * (1 - uneven / 2 + uneven * (swing - Math.floor(swing)))
 }
 
-export function typedUpTo(letters: readonly Letter[], share: number): number {
-  if (share >= 1) return letters.length
-  if (share <= 0) return 0
-  const weights = letters.map(({ text, line }, at) => {
-    const before = letters[at - 1]
-    if (before === undefined) return 0
-    return weightOf(before.line === line ? before.text : `${before.text}\n`, text, at)
-  })
-  const goal = share * (weights.reduce((sum, each) => sum + each, 0) + 1)
+export function typedShares(letters: readonly Letter[]): readonly number[] {
   let past = 0
-  for (const [at, weight] of weights.entries()) {
-    past += weight
-    if (past > goal) return at
-  }
-  return letters.length
+  const each = letters.map(({ text, line }, at) => {
+    const before = letters[at - 1]
+    if (before !== undefined) past += weightOf(before.line === line ? before.text : `${before.text}\n`, text, at)
+    return past
+  })
+  return each.map((share) => share / (past + 1))
 }
+
+export function shownBy(shares: readonly number[], share: number): number {
+  if (share >= 1) return shares.length
+  if (share <= 0) return 0
+  const next = shares.findIndex((each) => each > share)
+  return next < 0 ? shares.length : next
+}
+
+export const typedUpTo = (letters: readonly Letter[], share: number): number => shownBy(typedShares(letters), share)

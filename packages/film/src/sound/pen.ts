@@ -1,5 +1,6 @@
 import type { Heard } from "./heard.js"
 import type { Voice } from "./kit.js"
+import type { Bed } from "./pad.js"
 import { type Bar, diceOf, type Plan } from "./plan.js"
 import type { Room } from "./room.js"
 
@@ -10,7 +11,12 @@ export type Hit = Omit<Voice, "at" | "rate"> & {
   readonly ms: number
 }
 type Dip = { readonly beat: number; readonly depth: number }
-export type Part = { readonly hits: readonly Hit[]; readonly dips: readonly Dip[]; readonly room: Room }
+export type Part = {
+  readonly hits: readonly Hit[]
+  readonly dips: readonly Dip[]
+  readonly room: Room
+  readonly bed?: Bed
+}
 export type Track = (film: Heard, plan: Plan) => Part
 
 type Touch = Partial<Pick<Hit, "ms" | "pan" | "soft" | "wet" | "len" | "turn">> & { readonly tight?: boolean }
