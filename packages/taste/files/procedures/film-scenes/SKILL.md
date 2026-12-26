@@ -30,6 +30,7 @@ One product, then thousands of it break loose and rush past you. 8 beats or more
 14 to 32 of the product stand in a ring on a round tray. It spins with the music, stops, and all of them hop on the beat, a large one in the middle. 10 to 14 beats, one actor, no words.
 
 ```js
+const can = get().photos[0].id
 insert({ kind: "shot", beats: 12, photo: can, set: { name: "tray", props: { many: 23, dance: 1 } } })
 ```
 
@@ -40,6 +41,7 @@ insert({ kind: "shot", beats: 12, photo: can, set: { name: "tray", props: { many
 A word of up to 14 letters, spaces counted, stands there in giant solid letters, and the product is one of them: a bottle an I, a ring an O, anything else in front. Real material rushes in, time stops while the camera glides to the label, then all of it falls and one last thing lands.
 
 ```js
+const serum = get().photos[0].id
 insert({
   kind: "shot",
   beats: 16,
