@@ -33,7 +33,7 @@ const kettle = withCut(wholePhoto("Kettle", picture("c"), photoColors(paint([220
 ])
 
 test("another photo takes the thing's place with its name, its colors and all its copies, and the file takes it", () => {
-  const word = { ...shot.word, text: "KITE FLIES", place: "behind" }
+  const word = { ...shot.word, text: "KITE FLIES", place: "behind", line: "The Kite sells" }
   const spelled = { ...actor, clone: { n: 300, how: "word", gap: 1, word: "KITE", dress: 0 } }
   const other = { ...actor, cast: "box" }
   const { actors: _, ...rest } = { ...shot, word }
@@ -46,7 +46,7 @@ test("another photo takes the thing's place with its name, its colors and all it
 
   expect(made.actors.map(({ cast }) => cast)).toEqual([id, "box", id])
   expect(made.actors[2]!.clone).toMatchObject({ word: "KETTLE", n: 450 })
-  expect(made.word).toMatchObject({ text: "KETTLE FLIES", ink: kettle.colors[0] })
+  expect(made.word).toMatchObject({ text: "KETTLE FLIES", line: "The Kettle sells", ink: kettle.colors[0] })
   expect(made.ground).toBe(kettle.colors[0])
   expect(made.takes![0]!.actors[0]!.cast).toBe(id)
 

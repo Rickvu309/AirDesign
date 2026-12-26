@@ -1,4 +1,4 @@
-import { type CameraFrame, type Film, framesIn, lengthOf, type Move, type Shot } from "../film.js"
+import { actedBeats, type CameraFrame, type Film, framesIn, lengthOf, type Move, seenAt, type Shot } from "../film.js"
 import { radians } from "../pose/numbers.js"
 import { accentsOf, landingOf } from "../pose/timing.js"
 
@@ -76,12 +76,14 @@ type Drafted = Omit<Moment, "strong"> & { readonly worded: boolean }
 function momentOf(shot: Shot, from: number, sound: string): Drafted {
   const [lead] = shot.actors
   const { how, amount, every } = lead.move
-  const shown = shot.freeze ?? shot.beats
-  const moving = { move: lead.move, beats: Math.max(0.25, shot.beats - lead.at) }
+  const last = shot.thaw === undefined ? (shot.freeze ?? shot.beats) : shot.beats
+  const starts = (beat: number) => (beat === shot.freeze ? (shot.thaw ?? Infinity) : seenAt(shot, beat))
+  const moving = { move: lead.move, beats: Math.max(0.25, actedBeats(shot) - lead.at) }
   const accents = accentsOf(moving)
-    .map((beat) => beat + lead.at)
-    .filter((beat) => beat < shown)
+    .map((beat) => starts(beat + lead.at))
+    .filter((beat) => beat < last)
   const land = landingOf(moving)
+  const lands = land === null ? Infinity : seenAt(shot, land + lead.at)
   return {
     id: shot.id,
     from,
@@ -92,7 +94,7 @@ function momentOf(shot: Shot, from: number, sound: string): Drafted {
     amount,
     every,
     accents: accents.length === 0 ? [0] : accents,
-    landing: land === null || land + lead.at >= shown ? null : land + lead.at,
+    landing: lands < last ? lands : null,
     sound,
     ease: shot.camera.ease,
     travel: travelOf(shot.camera.from, shot.camera.to),

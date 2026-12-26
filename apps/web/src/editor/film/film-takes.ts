@@ -93,7 +93,7 @@ function made([group, name]: Plan, from: Version, thing: Thing): Version | undef
 }
 
 const plain = (from: Version, thing: Thing) => {
-  const { freeze: _freeze, set: _set, ...rest } = from
+  const { freeze: _freeze, thaw: _thaw, set: _set, ...rest } = from
   return made(["clone", "single"], rest, thing)
 }
 
@@ -120,9 +120,12 @@ function* newTakes(shot: Version, thing: Thing, round: number, seen: ReadonlySet
   }
 }
 
+const looksOf = ({ text: _text, place: _place, size: _size, ink: _ink, ...looks }: Version["word"]) => looks
+
 const saysMore = ({ word, light, sound }: Version, plays: Version, { name }: Thing) =>
   !["", name.toUpperCase(), plays.word.text].includes(word.text) ||
   sound !== plays.sound ||
+  !doom.sameValue(looksOf(word), looksOf(plays.word)) ||
   !doom.sameValue(light, plays.light)
 
 const ownTakes = ({ takes = [], ...plays }: Kept, thing: Thing) =>

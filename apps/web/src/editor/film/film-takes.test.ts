@@ -78,6 +78,7 @@ describe("the takes of a shot", () => {
     const idle = idea!.shot
     for (const edited of [
       { ...idle, word: { ...idle.word, text: "Out now." } },
+      { ...idle, word: { ...idle.word, line: "Out now." } },
       { ...idle, sound: "rise" },
       { ...idle, light: { ...idle.light, el: 20 } },
     ])
@@ -89,9 +90,9 @@ describe("the takes of a shot", () => {
   })
 
   it("keep the person's words, and use more than one ground", () => {
-    const { kept } = cutOf(filmWith({ ...shot, word: { ...shot.word, text: "Out now." } }))
+    const { kept } = cutOf(filmWith({ ...shot, word: { ...shot.word, text: "Out now.", line: "Today" } }))
     const takes = takesFor(kept, thing, 0, 0)
-    for (const take of takes) expect(take.shot.word.text).toBe("Out now.")
+    for (const take of takes) expect(take.shot.word).toMatchObject({ text: "Out now.", line: "Today" })
     expect(new Set(takes.map((take) => take.shot.ground)).size).toBeGreaterThan(1)
   })
 

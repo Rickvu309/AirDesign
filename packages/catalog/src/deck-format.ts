@@ -1,4 +1,4 @@
-export const deckFormat = 11
+export const deckFormat = 12
 
 export const stampedFormat = 8
 

@@ -1,5 +1,5 @@
 import { BufferAttribute, type BufferGeometry, type IUniform, type Material as Surface, Vector3 } from "three"
-import type { Material, Shot } from "../film.js"
+import { actedBeats, heldAt, type Material, type Shot } from "../film.js"
 import { type Shader, swapped } from "../light/look.js"
 import { blankPaper, pixelsIn } from "../photo/picture.js"
 import { type Solid, solidOf } from "../photo/solid.js"
@@ -67,12 +67,11 @@ function actOf(paper: LeapPaper, sheet: Sized, standing: Standing, settled: Sett
     lying: paper.lying,
     on(shot, { ratio }) {
       const turn = numberIn(shot, "turn", usualTurn) * radians
-      const copies = copiesOf(numberIn(shot, "many", usualMany), shot.beats)
+      const copies = copiesOf(numberIn(shot, "many", usualMany), actedBeats(shot))
       const plan = planOf(standing, sheet, turn, copies, ratio)
       const { wide, both, full, to } = plan
       const crowd = crowdAt(plan, standing, turn, copies)
       const back = 1 / Math.tan((wide ? 24 : 33) * radians)
-      const stop = shot.freeze ?? shot.beats
       paper.lay(turn, 2 * plan.reach[0] + full * 0.4, pale ? shot.ground : blankPaper)
       return {
         most: 2 ** copies.doublings,
@@ -85,10 +84,11 @@ function actOf(paper: LeapPaper, sheet: Sized, standing: Standing, settled: Sett
           settled.lies.value = 1 - upright
           if (beat > 0.4) crowd(beat, put)
         },
-        eye: (beat) => eyeAt(Math.min(beat, stop), beat / shot.beats, plan, copies, ratio),
+        eye: (beat) => eyeAt(heldAt(shot, beat), beat / shot.beats, plan, copies, ratio),
         under,
         leaves: jump,
-        reach(beat) {
+        reach(time) {
+          const beat = heldAt(shot, time)
           const gone = smooth(span(beat, 3, 6))
           const all = Math.max(both, full) * (wide ? 0.72 : 0.85)
           return {

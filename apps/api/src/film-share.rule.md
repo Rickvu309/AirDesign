@@ -4,6 +4,6 @@ A public link shows a file through `presentFold` (`apps/api/src/doom/present-fol
 
 A template goes through `redactDeck` like any other. It keeps every shot, take and value, and replaces the names, the word on a shot, the words clones spell and every text of a ready-made set, since a set's values are open and a word there can't be told from a choice. A set therefore draws its default for a text it does not know, and its numbers and switches stay, so a number people read belongs in a text. A material no shot or take uses stays behind. With "Keep original images" off, no uploaded picture, sound or video goes along, and a shot leaves out an actor whose material is gone. `deck.template_media.film` holds what each file is, so a film made from the template has it too.
 
-`readableProducts` (`packages/catalog/src/products.ts`) leaves films out of every list for a tab below deck format 11, templates included. A direct link to one template is not filtered: the answer carries the format a film needs (`readableFrom`), which tells that tab to refresh.
+`readableProducts` (`packages/catalog/src/products.ts`) leaves films out of every list for a tab below deck format 12, templates included. A direct link to one template is not filtered: the answer carries the format a film needs (`readableFrom`), which tells that tab to refresh.
 
 `apps/api/src/film-share.test.ts` and `packages/doom/src/tests/film-share.test.ts` hold it.

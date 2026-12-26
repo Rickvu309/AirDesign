@@ -63,6 +63,8 @@ const photo = (): Cast => {
   return { ...land, world: null, box, round: { map: new Texture(), picture, found, texels: 20 } }
 }
 
+const small = { width: 320, height: 180 }
+
 const seenFrom = (el: number, far: number) => {
   const still = { az: 0, el, far, mm: 50, x: 0, y: 0, roll: 0 }
   return { from: still, to: still, ease: "even" as const }
@@ -104,6 +106,26 @@ describe("a photo world on the set", () => {
     expect(set.pick(camera, 0.02, 0.05)).toBeNull()
   })
 
+  it("stands still from the freeze to the thaw, then goes on from there, while the camera never stops", () => {
+    const spins = sampleActor({ form: "world", move: { how: "spin", amount: 1, every: 4 } })
+    const camera = { ...seenFrom(10, 4), to: { ...seenFrom(10, 4).to, az: 40 } }
+    const shot = sampleShot({ beats: 8, actors: [spins], camera })
+    const at = (frame: number, stops: Partial<Shot>) => {
+      const set = openSet({ mesh: new Mesh(), write: () => undefined, hang: () => undefined })
+      const stage = set.stageFor(sampleFilm({ bpm: 120, fps: 24 }), { ...shot, ...stops }, () => land, small)
+      stage.pose(frame, { when: "alone" })
+      const place = new Matrix4()
+      const crowd = stage.scene.children.find((child) => child instanceof InstancedMesh)!
+      crowd.getMatrixAt(0, place)
+      return { place: place.elements, eye: stage.eye(frame).at.toArray() }
+    }
+    const stops = { freeze: 2, thaw: 4 }
+    expect(at(36, stops).place).toEqual(at(24, {}).place)
+    expect(at(60, stops).place).toEqual(at(36, {}).place)
+    expect(at(60, {}).place).not.toEqual(at(36, {}).place)
+    expect(at(36, stops).eye).toEqual(at(36, {}).eye)
+  })
+
   it("clears the shot before away, and shows each round photo at its own time", () => {
     const set = openSet({ mesh: new Mesh(), write: () => undefined, hang: () => undefined })
     const film = sampleFilm({ bpm: 120 })
@@ -123,6 +145,7 @@ describe("a photo world on the set", () => {
     expect([5, 23, 24, 47, 48, 95].map((frame) => slotAt(frame, {}))).toEqual([0, 0, 1, 1, 2, 3])
     expect([23, 24, 48, 70].map((frame) => slotAt(frame, { beats: 5.9 }))).toEqual([0, 1, 2, 2])
     expect([12, 24, 60].map((frame) => slotAt(frame, { freeze: 2 }))).toEqual([0, 1, 1])
+    expect([24, 60, 83, 95].map((frame) => slotAt(frame, { freeze: 2, thaw: 5 }))).toEqual([1, 1, 1, 2])
   })
 })
 

@@ -80,6 +80,7 @@ export type Shot = {
   readonly floor: boolean
   readonly word: { readonly text: string; readonly place: Place; readonly size: number; readonly ink: string }
   readonly freeze?: number
+  readonly thaw?: number
   readonly light: { readonly az: number; readonly el: number; readonly hard: number }
   readonly set?: { readonly name: string; readonly props: Readonly<Record<string, number | boolean | string>> }
   readonly skipped?: boolean
@@ -184,6 +185,19 @@ export function checkFilm(film: Film) {
   const frames = lengthOf(film)
   if (!(frames >= 1 && frames <= mostMinutes * 60 * fps)) throw new Error("this film is empty or over an hour")
 }
+
+type Stops = Pick<Shot, "beats" | "freeze" | "thaw">
+
+export function heldAt({ beats, freeze = beats, thaw = Infinity }: Stops, beat: number): number {
+  return beat < freeze ? beat : beat < thaw ? freeze : freeze + beat - thaw
+}
+
+export function seenAt({ beats, freeze = beats, thaw = Infinity }: Stops, held: number): number {
+  return held <= freeze ? held : held - freeze + thaw
+}
+
+export const actedBeats = ({ beats, freeze = beats, thaw }: Stops): number =>
+  thaw === undefined ? beats : beats - Math.max(0, thaw - freeze)
 
 const ratios = { "16:9": [16, 9], "1:1": [1, 1], "9:16": [9, 16] } as const
 

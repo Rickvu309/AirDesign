@@ -1,5 +1,5 @@
 import { Color } from "three"
-import { type Actor, beatsIn, type Material, type Scene, type Shot } from "../film.js"
+import { type Actor, beatsIn, heldAt, type Material, type Scene, type Shot } from "../film.js"
 import { leapOf } from "../leap/leap.js"
 import { avalancheOf } from "../avalanche/avalanche.js"
 import { type Looks, looksIn } from "../keep/looks.js"
@@ -254,7 +254,7 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
     return {
       castFor: (actor) => keys[actors.indexOf(actor)]?.making.cast,
       async play(frame) {
-        const beat = Math.min(beatsIn(scene, frame), shot.beats, shot.freeze ?? Infinity)
+        const beat = heldAt(shot, Math.min(beatsIn(scene, frame), shot.beats))
         for (const [slot, { at }] of actors.entries())
           await keys[slot]?.making.cast?.play(((beat - at) * 60) / scene.bpm)
       },

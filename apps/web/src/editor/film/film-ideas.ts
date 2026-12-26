@@ -122,6 +122,7 @@ const forOne: Ideas = [
 ]
 
 const said = (shot: Kept, { name, colors }: Thing, place: Kept["word"]["place"], size: number): Kept["word"] => ({
+  ...shot.word,
   text: shot.word.text === "" ? [...name.toUpperCase()].slice(0, 40).join("") : shot.word.text,
   place,
   size,

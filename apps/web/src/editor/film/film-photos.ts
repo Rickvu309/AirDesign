@@ -52,6 +52,7 @@ export const isWhole = ({ from, made, thick }: Material): boolean =>
   "media" in from && made?.cut === undefined && thick === depth.whole
 
 const wordLetters = 40
+const lineLetters = 60
 const perLetter = 75
 
 const partOfWord = /[\p{L}\p{N}]/u
@@ -91,7 +92,12 @@ function recastOne<Shot extends Version>(shot: Shot, was: Cast, now: Chosen): Sh
     ...shot,
     actors,
     ground: colored(shot.ground),
-    word: { ...shot.word, text: say(shot.word.text, wordLetters), ink: colored(shot.word.ink) },
+    word: {
+      ...shot.word,
+      text: say(shot.word.text, wordLetters),
+      ink: colored(shot.word.ink),
+      ...(shot.word.line === undefined ? {} : { line: say(shot.word.line, lineLetters) }),
+    },
   }
 }
 

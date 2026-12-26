@@ -12,6 +12,11 @@ const readAddress: Reader<string> = (raw) => {
   return address.test(link) ? link : reject()
 }
 
+export const readWebAddress: Reader<string> = accepting({ code: "link" }, (raw) => {
+  const link = readAddress(raw)
+  return /^https?:\/\/[^/?#@]+([/?#]|$)/i.test(link) ? link : reject()
+})
+
 export const readLink: Reader<string> = accepting(
   { code: "link" },
   oneOf(readAddress, (raw) => readNodeId(raw) ?? reject()),
