@@ -1,3 +1,4 @@
+import { checkFlat } from "./flat/check.js"
 import type { FlatShot } from "./flat/shot.js"
 
 type Form = "solid" | "cuts" | "photo" | "print" | "world"
@@ -202,7 +203,7 @@ export function checkShot(shot: FilmShot) {
   const { id, beats } = shot
   if (!(beats > 0)) throw new Error(`shot ${id} has no length`)
   if (isFlat(shot)) {
-    if (!(shot.size.w > 0 && shot.size.h > 0)) throw new Error(`shot ${id} has no size`)
+    checkFlat(shot)
     return
   }
   for (const { clone } of shot.actors)

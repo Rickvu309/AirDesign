@@ -1,6 +1,7 @@
 import { applyMatrix, artMatrix, identityMatrix, multiplyMatrix, type Resolved } from "@airdesign/doom"
 import type { Region } from "./brush.js"
-import type { Now, Sight } from "./motion.js"
+import type { Now } from "./motion.js"
+import type { Sight } from "./shot.js"
 
 export type Matrix = readonly [number, number, number, number, number, number]
 export type Box = Resolved["box"]

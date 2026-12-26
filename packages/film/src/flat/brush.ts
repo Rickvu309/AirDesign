@@ -44,6 +44,20 @@ export function sheets({ sheet }: Tools) {
 
 export type Sheets = ReturnType<typeof sheets>
 
+export function swap(onto: Layer, from: Layer) {
+  const { brush, region } = onto
+  const { x, y, w, h } = from.region
+  brush.save()
+  brush.setTransform(1, 0, 0, 1, 0, 0)
+  brush.beginPath()
+  brush.rect(x - region.x, y - region.y, w, h)
+  brush.clip()
+  brush.globalAlpha = 1
+  brush.globalCompositeOperation = "copy"
+  brush.drawImage(from.sheet, 0, 0, w, h, x - region.x, y - region.y, w, h)
+  brush.restore()
+}
+
 export function lay(onto: Layer, from: Layer, alpha = 1) {
   const { brush, region } = onto
   const { x, y, w, h } = from.region

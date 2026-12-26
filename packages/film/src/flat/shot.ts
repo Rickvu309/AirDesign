@@ -12,6 +12,7 @@ export type Pose = {
   readonly scaleY: number
   readonly rotate: number
   readonly opacity: number
+  readonly body: number
   readonly blur: number
   readonly w: number
   readonly h: number
@@ -49,6 +50,7 @@ export type Track = {
   readonly side?: Side
   readonly pin?: readonly [number, number]
   readonly caret?: boolean
+  readonly until?: number
   readonly keys: readonly Key[]
 }
 
@@ -60,6 +62,8 @@ export type CameraKey = {
   readonly w: number
   readonly rotate?: number
 }
+
+export type Sight = { readonly x: number; readonly y: number; readonly w: number; readonly rotate: number }
 
 type Play = { readonly from?: number; readonly speed?: number; readonly hold?: boolean }
 
@@ -74,7 +78,7 @@ export type FlatShot = {
   readonly beats: number
   readonly size: { readonly w: number; readonly h: number }
   readonly ground: ResolvedPaint | null
-  readonly leaving?: { readonly ground: ResolvedPaint | null; readonly beats: number }
+  readonly leaving?: { readonly ground: ResolvedPaint | null; readonly beats: number; readonly view: Sight }
   readonly layers: readonly Resolved[]
   readonly motion: Readonly<Record<string, readonly Track[]>>
   readonly depth?: Readonly<Record<string, number>>

@@ -45,3 +45,37 @@ it("carries nothing when the shot before is hidden, or is no flat shot", () => {
   const shown = cutsOf(film).map(({ shot }) => (isFlat(shot) ? shot.before?.id : null))
   expect(shown).toEqual([undefined, "press"])
 })
+
+it("leaves the later growth of a carried layer to the shot's own motion", () => {
+  const motion = {
+    card: [
+      {
+        keys: [
+          { at: 2, w: 760 },
+          { at: 2.5, w: 900, ease: "even" as const },
+        ],
+      },
+    ],
+  }
+  const shot = carriedOver(first, { ...second, motion }, second.same!)
+  expect(standsAt(shot, "card", 0)).toEqual(standsAt(first, "send", first.beats))
+  expect(standsAt(shot, "card", 3)[2]).toBe(900)
+})
+
+it("gives the turns of a carried layer's children to its own children only", () => {
+  const motion = {
+    card: [
+      {
+        by: "child" as const,
+        each: 0.5,
+        keys: [
+          { at: 0, y: 40 },
+          { at: 0.1, y: 0 },
+        ],
+      },
+    ],
+  }
+  const mover = moverOf(carriedOver(first, { ...second, motion }, second.same!))
+  expect(mover.now("named", 0.2).y).toBe(0)
+  expect(mover.now("before:says", 0.2).y).toBe(0)
+})

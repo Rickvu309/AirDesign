@@ -25,7 +25,7 @@ const ruleOf = ({ geometry }: Resolved) =>
 export const hasBody = ({ fills, geometry }: Resolved) =>
   fills.length > 0 && geometry?.kind !== "line" && !ownsArt(geometry)
 
-export const shadowsOf = ({ effects }: Resolved, kind: Shadow["kind"]) =>
+const shadowsOf = ({ effects }: Resolved, kind: Shadow["kind"]) =>
   effects.filter((effect): effect is Shadow => effect.kind === kind && effect.opacity > 0)
 
 const pictured = ({ fills }: Resolved) => fills.length > 0 && fills.every(({ kind }) => kind === "image")

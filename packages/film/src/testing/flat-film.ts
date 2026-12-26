@@ -113,3 +113,99 @@ export const liftedPicture = (): Film<FilmShot> => ({
   ],
   material: [],
 })
+
+export const manyCarried = (typeface: Typeface): Film<FilmShot> => {
+  const [{ layers }, { layers: arriving, same: _, ...second }] = buttonAndCard(typeface)
+  const say = (id: string, said: string, points: number, wide: number, x: number, y: number) =>
+    placed(laidText(typeface, [[said]], { id, size: points, wide, color: hexOf([28, 27, 25]) }), x, y)
+  const tile = (id: string, area: readonly [number, number, number, number], more: Partial<Resolved> = {}) =>
+    layer(id, area, { fills: [solid(hexOf([40, 90, 200]))], radius: [20, 20, 20, 20], ...more })
+  const first: FlatShot = {
+    ...second,
+    id: "many",
+    ground: null,
+    layers: [
+      tile("far", [1300, 120, 300, 200]),
+      tile("faint", [1500, 700, 200, 200], { opacity: 0.5 }),
+      say("day", "Monday", 110, 1200, 120, 120),
+      say("same", "Kept", 90, 1200, 120, 420),
+      layers.at(-1)!,
+    ],
+    depth: { far: 0.5 },
+    camera: [{ at: 0, x: 1000, y: 560, w: 1700 }],
+    motion: {
+      faint: [
+        {
+          keys: [
+            { at: 0, w: 200 },
+            { at: 1, w: 320 },
+          ],
+        },
+      ],
+    },
+  }
+  const group = layer("group", [700, 80, 1100, 200], {
+    children: [say("next", "Friday", 60, 500, 40, 30), say("stays", "Kept", 60, 400, 600, 30)],
+  })
+  const then: FlatShot = {
+    ...second,
+    layers: [...arriving, group, tile("near", [200, 800, 500, 120], { radius: [0, 0, 20, 20] })],
+    motion: {
+      card: [
+        {
+          by: "child",
+          each: 0.2,
+          keys: [
+            { at: 0, y: 30 },
+            { at: 0.6, y: 0 },
+          ],
+        },
+      ],
+    },
+    same: {
+      pairs: [
+        ["says", "named"],
+        ["send", "card"],
+        ["day", "next"],
+        ["same", "stays"],
+        ["faint", "near"],
+      ],
+      beats: 1.2,
+      ease: "heavy",
+    },
+  }
+  return { ...sampleFilm({ bpm: 120 }), shots: [first, then], material: [] }
+}
+
+export const halfSeen = (): Film<FilmShot> => ({
+  ...sampleFilm({ bpm: 120 }),
+  shots: [
+    {
+      id: "half",
+      beats: 3,
+      size,
+      ground: solid(hexOf([220, 210, 190])),
+      layers: [
+        layer("pair", [300, 300, 1300, 400], {
+          opacity: 0.5,
+          children: [
+            layer("stays", [0, 0, 600, 400], { fills: [solid(hexOf([28, 27, 25]))] }),
+            layer("goes", [500, 100, 600, 200], { fills: [solid(hexOf([28, 27, 25]))] }),
+          ],
+        }),
+      ],
+      camera: [{ at: 0, ...whole }],
+      motion: {
+        goes: [
+          {
+            keys: [
+              { at: 0, x: 0 },
+              { at: 2, x: 200, ease: "even" },
+            ],
+          },
+        ],
+      },
+    },
+  ],
+  material: [],
+})

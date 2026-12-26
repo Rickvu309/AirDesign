@@ -6,7 +6,7 @@ import { around } from "../flat/geometry.js"
 import type { Icon } from "../flat/icons.js"
 import { painterOf } from "../flat/painter.js"
 import { facesIn, openTypeface } from "../flat/typeface.js"
-import { iconId, iconsIn, imagesIn } from "../flat/wants.js"
+import { iconId, iconsIn, imagesIn, unwritable } from "../flat/wants.js"
 import { beatsIn, type Scene } from "../film.js"
 import type { Size } from "../light/show.js"
 import type { Media } from "../photo/sources.js"
@@ -22,12 +22,12 @@ const tools: Tools = {
 }
 
 type Use = "film" | "seen"
-type Drawn = { readonly sheet: OffscreenCanvas; readonly steps: number; readonly missing: readonly string[] }
+type Drawn<Taken> = { readonly taken: Taken; readonly steps: number; readonly missing: readonly string[] }
 type Held = { readonly painter: ReturnType<typeof painterOf>; readonly missing: readonly string[] }
 
 function heldFor<Value>(most: number) {
   const all = new Map<string, Promise<Value>>()
-  return async (key: string, make: () => Promise<Value>): Promise<Value> => {
+  const get = async (key: string, make: () => Promise<Value>): Promise<Value> => {
     const found = all.get(key) ?? make()
     all.delete(key)
     all.set(key, found)
@@ -38,6 +38,7 @@ function heldFor<Value>(most: number) {
     }
     return found
   }
+  return { get, forget: (key: string) => all.delete(key) }
 }
 
 export function flatsOf(media: Media) {
@@ -82,15 +83,17 @@ export function flatsOf(media: Media) {
       return found
     }
     const [pictures, icons] = await Promise.all([
-      gather(imagesIn(shot), async (id) => picture(id, async () => pictureOf(id))),
-      gather(iconsIn(shot), async (id) => icon(id, async () => iconOf(`${iconMark}${id}`))),
+      gather(imagesIn(shot), async (id) => picture.get(id, async () => pictureOf(id))),
+      gather(iconsIn(shot), async (id) => icon.get(id, async () => iconOf(`${iconMark}${id}`))),
       ...[...facesIn(shot.layers).keys()].map(async (family) => {
         if (files.has(family)) return
         files.set(family, new Uint8Array(await (await media(`${faceMark}${family}`)).arrayBuffer()))
       }),
     ])
+    const letters = await typeface
+    missing.push(...unwritable(shot, letters))
     const assets = {
-      typeface: await typeface,
+      typeface: letters,
       pictures: (id: string) => pictures.get(id),
       icons: (name: string, tint: string | undefined) =>
         icons.get(iconId(name, tint)) ?? [...icons].find(([id]) => id.startsWith(iconId(name)))?.[1],
@@ -106,7 +109,7 @@ export function flatsOf(media: Media) {
     return canvas
   }
 
-  async function drawFlat(
+  async function drawFlat<Taken>(
     use: Use,
     {
       scene,
@@ -114,23 +117,28 @@ export function flatsOf(media: Media) {
       frame,
       size,
       most,
+      again,
+      take,
     }: {
       readonly scene: Scene
       readonly shot: FlatShot
       readonly frame: number
       readonly size: Size
       readonly most: number
+      readonly again: boolean
+      readonly take: (sheet: OffscreenCanvas) => Taken
     },
-  ): Promise<Drawn> {
-    const { painter: own, missing } = await painter(nameOf(shot), async () => made(shot))
+  ): Promise<Drawn<Taken>> {
+    const { painter: own, missing } = await painter.get(nameOf(shot), async () => made(shot))
+    if (again && missing.length > 0) painter.forget(nameOf(shot))
     const sheet = canvasFor(use, size)
     const [open, close] = [-0.5, 0.5].map((side) => beatsIn(scene, frame + 0.5 + side * shutterOpen))
     const steps = own.draw(sheet.getContext("2d")!, size, { open: open!, close: close!, most })
-    return { sheet, steps, missing }
+    return { taken: take(sheet), steps, missing }
   }
 
   async function findFlat(scene: Scene, shot: FlatShot, frame: number, at: { x: number; y: number }): Promise<Seen> {
-    const { painter: own } = await painter(nameOf(shot), async () => made(shot))
+    const { painter: own } = await painter.get(nameOf(shot), async () => made(shot))
     const [width, height] = [1, shot.size.h / shot.size.w]
     const ids = shot.layers.map(({ id }) => id)
     const boxes = own.cornersOf(ids, { width, height }, beatsIn(scene, frame + 0.5)).map((corners) => {

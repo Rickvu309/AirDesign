@@ -22,7 +22,7 @@ export function drawerOf(
     let blob: Blob | null = null
     try {
       if (id.startsWith(faceMark)) blob = await face(id.slice(faceMark.length))
-      else if (id.startsWith(iconMark)) blob = await icon(id.slice(iconMark.length))
+      else if (id.startsWith(iconMark)) blob = await plainPicture(await icon(id.slice(iconMark.length)))
       else blob = await plainPicture(await media(id))
     } finally {
       to.postMessage({ kind: "media", id, blob } satisfies ToDrawer)

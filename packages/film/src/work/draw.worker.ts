@@ -100,12 +100,23 @@ async function readyFor(scene: Scene, shot: Shot, frame: number, detail: Detail)
 
 let inTurn: Promise<unknown> = Promise.resolve()
 
+const lifted = (sheet: OffscreenCanvas) => sheet.transferToImageBitmap()
+
 async function flatStill(scene: Scene, shot: FlatShot, beat: number, { short, passes }: Detail): Promise<ImageBitmap> {
   const [width, height] = sizeOf(scene.shape, short)
   const frame = Math.floor(framesIn(scene, Math.min(beat, shot.beats)) + 1e-6)
-  const { sheet, missing } = await drawFlat("seen", { scene, shot, frame, size: { width, height }, most: passes })
+  const size = { width, height }
+  const { taken, missing } = await drawFlat("seen", {
+    scene,
+    shot,
+    frame,
+    size,
+    most: passes,
+    again: true,
+    take: lifted,
+  })
   if (missing.length > 0) throw new Error(missing.join(", "))
-  return sheet.transferToImageBitmap()
+  return taken
 }
 
 async function shownStill(scene: Scene, id: string, beat: number, detail: Detail): Promise<ImageBitmap> {
@@ -174,10 +185,11 @@ async function polish({ ask, seen }: Rough) {
   await sharpen(ask, seen)
 }
 
-async function seenFlat({ scene, shot, frame }: FlatAsk, size: Size, most: number): Promise<ImageBitmap> {
-  const { sheet, missing } = await drawFlat("seen", { scene, shot, frame, size, most })
+async function seenFlat(ask: FlatAsk, size: Size, most: number): Promise<ImageBitmap> {
+  const again = most === flatSamples
+  const { taken, missing } = await drawFlat("seen", { ...ask, size, most, again, take: lifted })
   for (const reason of missing) say({ kind: "failed", key: null, reason })
-  return sheet.transferToImageBitmap()
+  return taken
 }
 
 async function liveFlat(ask: LiveAsk & FlatAsk, time: Pick<Performance, "now">) {
@@ -186,6 +198,7 @@ async function liveFlat(ask: LiveAsk & FlatAsk, time: Pick<Performance, "now">) 
   const began = time.now()
   const image = await seenFlat(ask, scaled(size, scale), rests ? flatSamples : firstLook * 2)
   say({ kind: "live", shown, image }, [image])
+  if (rests) return
   const spent = time.now() - began
   flatPace.set(scale, (flatPace.get(scale) ?? spent) * 0.6 + spent * 0.4)
 }
@@ -293,9 +306,16 @@ async function flatFrame(ask: FlatAsk, key: string, { quality, yuv }: NonNullabl
   if (!wanted.has(key)) return null
   const began = watch.at()
   const most = quality.passes < swiftPasses ? swiftPasses : flatSamples
-  const { sheet, steps, missing } = await drawFlat("film", { ...ask, size: quality, most })
+  const { steps, missing } = await drawFlat("film", {
+    ...ask,
+    size: quality,
+    most,
+    again: true,
+    take: (sheet) => {
+      show.flat(sheet, yuv.picture)
+    },
+  })
   if (missing.length > 0) throw new Error(missing.join(", "))
-  show.flat(sheet, yuv.picture)
   return { drawing: watch.at() - began, passes: steps, swift: false }
 }
 

@@ -52,4 +52,6 @@ function curveOf(ease: Ease): (time: number) => number {
   return (time) => bent(ease, time)
 }
 
+export const isFeel = (ease: Ease): boolean => (typeof ease === "string" ? Object.hasOwn(feels, ease) : true)
+
 export const feelAt = (ease: Ease, time: number): number => (time <= 0 ? 0 : time >= 1 ? 1 : curveOf(ease)(time))

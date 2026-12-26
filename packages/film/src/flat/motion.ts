@@ -1,7 +1,7 @@
 import type { Hex, Resolved } from "@airdesign/doom"
 import { hexOf } from "./hex.js"
 import { feelAt } from "./feel.js"
-import type { CameraKey, Ease, FlatShot, Key, Order, Part, Pose, Side, Track } from "./shot.js"
+import type { CameraKey, Ease, FlatShot, Key, Order, Part, Pose, Side, Sight, Track } from "./shot.js"
 
 type Stop<Value> = { readonly at: number; readonly value: Value; readonly feel: Ease }
 type Line<Value> = readonly Stop<Value>[]
@@ -29,7 +29,7 @@ function mixed({ from, to, time }: Between<Hex>): Hex {
 
 const colours = ["fill", "ink", "stroke", "markFill"] as const
 const added = ["x", "y", "rotate", "blur", "lift", "scroll"] as const
-const multiplied = ["scale", "scaleX", "scaleY", "opacity", "reveal", "typed"] as const
+const multiplied = ["scale", "scaleX", "scaleY", "opacity", "body", "reveal", "typed"] as const
 const replaced = ["w", "h", "radius", "count", "mask", "weight", "mark"] as const
 const numbers = [...added, ...multiplied, ...replaced] as const
 
@@ -70,6 +70,7 @@ export type Now = {
   readonly scaleX: number
   readonly scaleY: number
   readonly opacity: number
+  readonly body: number
   readonly reveal: number
   readonly typed: number
   readonly w?: number
@@ -91,6 +92,10 @@ export type Now = {
 
 const middle = [0.5, 0.5] as const
 
+const left = "before:"
+export const leftId = (id: string) => `${left}${id}`
+export const isLeft = (id: string) => id.startsWith(left)
+
 export const resting: Now = {
   x: 0,
   y: 0,
@@ -102,6 +107,7 @@ export const resting: Now = {
   scaleX: 1,
   scaleY: 1,
   opacity: 1,
+  body: 1,
   reveal: 1,
   typed: 1,
   pivot: middle,
@@ -115,6 +121,7 @@ function nowOf(tracks: readonly Planned[], beat: number): Now {
   if (tracks.length === 0) return resting
   const now: { -readonly [Name in keyof Now]: Now[Name] } = { ...resting }
   for (const { track, delay, ...lines } of tracks) {
+    if (track.until !== undefined && beat >= track.until) continue
     const at = beat - delay
     for (const [name, line] of lines.numbers) {
       const { from, to, time } = between(line, at)!
@@ -177,9 +184,10 @@ export function moverOf({ layers, motion }: Pick<FlatShot, "layers" | "motion">)
   const visit = ({ id, children }: Resolved) => {
     for (const track of motion[id] ?? []) {
       const { by, part } = track
-      if (by === "child")
-        children.forEach((child, at) => add(whole, child.id, plan(track, delayOf(track, at, children.length))))
-      else if (by === undefined && part === undefined) add(whole, id, plan(track))
+      if (by === "child") {
+        const own = children.filter((child) => isLeft(id) || !isLeft(child.id))
+        own.forEach((child, at) => add(whole, child.id, plan(track, delayOf(track, at, own.length))))
+      } else if (by === undefined && part === undefined) add(whole, id, plan(track))
       else {
         const planned = plan(track)
         add(type, id, {
@@ -215,8 +223,6 @@ export const sayingAt = (mover: Mover, held: number): Mover => ({
     })),
 })
 
-export type Sight = { readonly x: number; readonly y: number; readonly w: number; readonly rotate: number }
-
 export function sightAt(camera: readonly CameraKey[], { w, h }: FlatShot["size"], beat: number): Sight {
   const line = camera.map((key) => ({ at: key.at, value: key, feel: key.ease ?? usual }))
   const found = between(line, beat)
@@ -231,4 +237,15 @@ export function sightAt(camera: readonly CameraKey[], { w, h }: FlatShot["size"]
     w: wide,
     rotate: turn + ((to.rotate ?? 0) - turn) * time,
   }
+}
+
+export function sightInto(
+  { camera, size, depth }: Pick<FlatShot, "camera" | "size" | "depth">,
+  id: string | null,
+  beat: number,
+): Sight {
+  const { w, h } = size
+  const { x, y, w: wide, rotate } = sightAt(camera, size, beat)
+  const nearer = 1 + (id === null ? 0 : (depth?.[id] ?? 0))
+  return { x: w / 2 + (x - w / 2) * nearer, y: h / 2 + (y - h / 2) * nearer, w: w * (wide / w) ** nearer, rotate }
 }

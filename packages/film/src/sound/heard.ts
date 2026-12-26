@@ -94,7 +94,7 @@ const flatMoment = ({ id, beats, sounds = [] }: FlatShot, from: number, sound: s
   gesture: "still",
   amount: 0,
   every: 0,
-  accents: sounds.length === 0 ? [0] : sounds.map(({ at }) => at),
+  accents: sounds.length === 0 ? [0] : sounds.flatMap(({ at }) => (at < beats ? [at] : [])),
   landing: null,
   sound,
   ease: "glide",
