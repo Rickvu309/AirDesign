@@ -16,6 +16,7 @@ const passes = 4
 const mostSeen = 24
 const seenEach = 0.5
 const lettersSeen = 100
+const longestLetter = 8
 
 type Placed = { readonly x: number; readonly y: number; readonly width: number; readonly height: number }
 
@@ -35,7 +36,7 @@ function momentsOf(player: Pick<OpenFilm, "stands">, shot: Shot, last: number): 
       return {
         beat: rounded((shot.beats * at) / steps),
         things: boxes.map((box) => (box === null ? null : boxOf(box))),
-        letters: letters.slice(0, lettersSeen).map((letter) => [letter.text, ...boxOf(letter)]),
+        letters: letters.slice(0, lettersSeen).map((letter) => [letter.text.slice(0, longestLetter), ...boxOf(letter)]),
       }
     }),
   )

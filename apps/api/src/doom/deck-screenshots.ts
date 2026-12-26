@@ -24,7 +24,7 @@ type Taken = ReadonlyMap<NodeId, SlideShot>
 
 type Held = { readonly key: string; readonly data: string; readonly moments?: readonly ShotMoment[] }
 
-const numberBytes = 8
+const numberBytes = 56
 
 type Shots = {
   readonly revision: number

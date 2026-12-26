@@ -59,6 +59,27 @@ describe("reporting the screenshots of a deck's slides", () => {
     expect(server.sent[2]!.images[0]).toMatchObject({ slide: slides[1], data: `data-${slides[1]}`, moments })
   })
 
+  it("sends a picture again without its moments when the server does not take them", async () => {
+    const { view, slides } = twoSlides()
+    const sent: SlideScreenshots["images"][] = []
+    await reportSlideScreenshots({
+      view,
+      send: async ({ images }) => {
+        sent.push(images)
+        if (images.length === 0) return [slides[0]!]
+        return images[0]!.moments === undefined ? [] : null
+      },
+      capture: async () => ({ data: "seen", moments: [] }),
+      ready: () => true,
+      current: () => true,
+    })
+    expect(sent.map(([image]) => image && [image.data, image.moments])).toEqual([
+      undefined,
+      ["seen", []],
+      ["seen", undefined],
+    ])
+  })
+
   it("paints nothing for a slide whose picture bytes are not on this device yet, and moves on", async () => {
     const { view, slides } = twoSlides()
     const server = recorder((index) => (index === 0 ? slides : []))

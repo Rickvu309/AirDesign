@@ -46,9 +46,8 @@ function readImage(raw: unknown, keys: ReadonlyMap<NodeId, string>): SlideScreen
   if (read === undefined || keys.get(read.slide) !== read.key || body.type !== screenshotType) return undefined
   const { data } = body
   if (typeof data !== "string" || data.length > screenshotBytes || !base64.test(data)) return undefined
-  if (body.moments === undefined) return { ...read, type: screenshotType, data }
   const moments = readShotMoments(body.moments)
-  return moments === undefined ? undefined : { ...read, type: screenshotType, data, moments }
+  return { ...read, type: screenshotType, data, ...(moments === undefined ? {} : { moments }) }
 }
 
 export function readSlideScreenshots(raw: unknown): SlideScreenshots | undefined {

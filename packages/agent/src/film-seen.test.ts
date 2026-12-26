@@ -35,7 +35,10 @@ describe("what is measured in the pictures of a shot", () => {
   it("names the letters that a product hides, and those that never stand whole in the picture", async () => {
     const drift = (beat: number) => [away(middle, beat / 100)]
     expect(await told('words: "KITES"', (beat) => ({ things: drift(beat), letters: word("KITES", 0.25) }))).toEqual([
-      ["seen-covered", 'The product stands in front of the letters "I T E S".'],
+      [
+        "seen-covered",
+        'The product stands in front of the letters "I T E S". Keep them clear of it, unless they can be read through it.',
+      ],
     ])
     expect(
       await told('words: { text: "KITE", place: "floor" }', (beat) => ({
@@ -48,7 +51,18 @@ describe("what is measured in the pictures of a shot", () => {
         things: [away([0.75, 0.4, 0.2, 0.4], beat / 100)],
         letters: word("ONE", -0.15),
       })),
-    ).toEqual([["seen-cropped", 'The letters "O N" are never whole in the picture.']])
+    ).toEqual([["seen-cropped", 'The letters "O N" are cut off by the edge of the picture.']])
+  })
+
+  it("knows the small line that lies over the product, and a word that is cut off only at the end", async () => {
+    const lined = [...word("TWO", 0.05), ...word("12March", 0.2)]
+    const seen = (beat: number) => ({ things: [away(middle, beat / 100)], letters: lined })
+    expect(await told('words: { text: "TWO_", line: "12 March" }', seen)).toEqual([])
+    const pushed = await told('words: { text: "KITE", place: "floor" }', (beat) => ({
+      things: [away(middle, beat / 100)],
+      letters: word("KITE", 0.1 - beat / 20),
+    }))
+    expect(pushed).toEqual([["seen-cropped", 'The letters "K" are cut off by the edge of the picture.']])
   })
 
   it("lets a camera travel along a line that is longer than the picture", async () => {
@@ -63,6 +77,7 @@ describe("what is measured in the pictures of a shot", () => {
     expect(await told("", (beat) => ({ things: [away(middle, beat / 8)] }))).toEqual([
       ["seen-cut", "The last frame shows 50% of the product."],
     ])
+    expect(await told("", (beat) => ({ things: [[0.6 + beat / 50, 0.2, 0.7, 0.9]] }))).toEqual([])
     expect(await told('actors: [{ move: "out" }]', (beat) => ({ things: [away(middle, beat / 8)] }))).toEqual([])
     expect(await told("", (beat) => ({ things: [[0.4 + beat / 50, 0.4, 0.1, 0.2]] }))).toEqual([
       ["seen-small", "The product never fills more than 20% of the picture."],
@@ -73,6 +88,9 @@ describe("what is measured in the pictures of a shot", () => {
     expect(await told("", (beat) => ({ things: [away(middle, Math.min(beat, 1) / 50)] }))).toEqual([
       ["seen-calm", "Nothing moves from beat 1 to 4."],
     ])
+    const arrives = await told('words: "KITE"', () => ({ things: [[0.1, 0.1, 0.2, 0.4]], letters: word("KITE", 0.5) }))
+    expect(arrives).toEqual([["seen-calm", "Nothing moves from beat 1 to 4."]])
+    expect(await told("", (beat) => (beat > 0 ? { things: [] } : {}))).toEqual([])
     expect(await told("light: { sweep: 40 }", () => ({}))).toEqual([])
     expect(await told('actors: [{ move: "spin" }]', () => ({}))).toEqual([])
   })

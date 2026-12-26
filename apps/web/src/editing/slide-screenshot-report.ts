@@ -54,8 +54,14 @@ export async function reportSlideScreenshots(args: {
     const key = keys.find((each) => each.slide === slide)?.key
     if (key === undefined) continue
     if (typeof data === "string" || "data" in data) {
-      const image = typeof data === "string" ? { data } : data
-      missing = await send({ keys, images: [{ slide, key, type: screenshotType, ...image }] })
+      const image: SlideScreenshots["images"][number] = {
+        slide,
+        key,
+        type: screenshotType,
+        data: typeof data === "string" ? data : data.data,
+      }
+      missing = typeof data === "string" ? null : await send({ keys, images: [{ ...image, moments: data.moments }] })
+      missing ??= await send({ keys, images: [image] })
     } else {
       fontFailed = true
       missing = await send({ keys, images: [], fontFailures: [{ slide, key }] })
