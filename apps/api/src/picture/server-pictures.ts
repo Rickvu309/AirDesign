@@ -26,6 +26,8 @@ export const pictureLimits = {
   waitingPerAccount: 4,
   waitMs: 15_000,
   idleMs: 60_000,
+  restMs: 900_000,
+  restMb: 256,
   heldBytes: 32_000_000,
   fileMb: 320,
   width: 1_280,
@@ -283,6 +285,13 @@ export class ServerPictures {
     if (this.running === undefined) this.stopChild()
   }
 
+  private retire(): void {
+    const { restMb, restMs } = this.limits
+    if (this.first !== undefined || (residentMb(this.child?.pid) ?? Infinity) > restMb) return this.stopChild()
+    this.idle = setTimeout(() => this.stopChild(), restMs)
+    this.idle.unref()
+  }
+
   private weigh(child: ChildProcess): void {
     if (this.child !== child) return
     const own = residentMb(child.pid) ?? 0
@@ -415,7 +424,7 @@ export class ServerPictures {
     clearTimeout(this.idle)
     const job = this.next()
     if (job === undefined) {
-      this.idle = setTimeout(() => this.stopChild(), this.limits.idleMs)
+      this.idle = setTimeout(() => this.retire(), this.limits.idleMs)
       this.idle.unref()
       return
     }
