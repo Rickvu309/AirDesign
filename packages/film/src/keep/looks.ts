@@ -22,9 +22,9 @@ export function looksIn({ material, shown }: Scene): Looks {
   async function lookOf(id: string): Promise<string | null> {
     const found = material.find((each) => each.id === id)
     if (found === undefined) return null
-    const { from, frames, made = {}, face, thick, core, colors } = found
+    const { from, frames, made = {}, face, sides, thick, core, colors } = found
     const { cut, empty, depth } = made
-    const own = [frames, cut, empty, depth, face, thick, core, colors]
+    const own = [frames, cut, empty, depth, face, thick, core, colors, ...(sides === undefined ? [] : [sides])]
     if ("media" in from) return keyOf([from.media, own])
     const shot = shown.find((each) => each.id === from.shot)
     return shot === undefined ? null : keyOf([await shotLook(shot), from.beat, own])

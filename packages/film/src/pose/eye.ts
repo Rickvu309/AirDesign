@@ -35,7 +35,9 @@ export function coverOf(shot: Shot, ratio: number, { x, y }: { readonly x: numbe
   return Math.max(1, (high * ratio) / (2 * x), high / (2 * y))
 }
 
-export function eyeOf(shot: Shot, beat: number, ratio: number, high: number, near = 0): Eye {
+type Near = (forward: Vector3) => number
+
+export function eyeOf(shot: Shot, beat: number, ratio: number, high: number, near: Near = () => 0): Eye {
   const { from, to, ease } = shot.camera
   const t = eased(ease, clamp(beat / shot.beats))
   const value = (key: keyof CameraFrame) => mix(from[key], to[key], swings.has(key) ? t : Math.min(1, t))
@@ -61,7 +63,7 @@ export function eyeOf(shot: Shot, beat: number, ratio: number, high: number, nea
   up.applyAxisAngle(forward, value("roll") * radians)
   const window = opensOnto(lead)
   const stands = new Vector3(lead.x, look.y, lead.z ?? 0)
-  const front = lead.clone.how === "one" ? stands.sub(at).dot(forward) - near : far
+  const front = lead.clone.how === "one" ? stands.sub(at).dot(forward) - near(forward) : far
   return {
     at,
     look,

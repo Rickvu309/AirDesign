@@ -91,6 +91,7 @@ export type Material = {
   readonly made?: { readonly cut?: string; readonly empty?: string; readonly depth?: string }
   readonly frames?: { readonly from: number; readonly to: number }
   readonly face?: string
+  readonly sides?: readonly { readonly cut: string; readonly turn: number }[]
   readonly thick: number
   readonly core?: string
   readonly colors: readonly string[]

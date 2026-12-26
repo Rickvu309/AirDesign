@@ -44,7 +44,9 @@ function evened(rows: readonly (Row | null)[]): (Row | null)[] {
   })
 }
 
-function holed(mask: Uint8Array): number {
+export const mostHoled = 0.02
+
+export function holed(mask: Uint8Array): number {
   const reached = new Uint8Array(mask.length)
   const waiting = [0]
   let outside = 0
@@ -105,7 +107,7 @@ export function formOf(mask: Uint8Array): Form {
   const found = rowsOf(mask)
   const rows = found.filter((row) => row !== null)
   const filled = mask.reduce((sum, is) => sum + is, 0)
-  if (rows.length === 0 || holed(mask) > 0.02) return "flat"
+  if (rows.length === 0 || holed(mask) > mostHoled) return "flat"
   if (rounded(mask, filled)) return "soft"
   const across = 2 * Math.max(...rows.map(({ half }) => half))
   const middle = rows.map((row) => row.middle).sort((a, b) => a - b)[rows.length >> 1]!

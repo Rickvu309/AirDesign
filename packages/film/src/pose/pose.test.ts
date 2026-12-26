@@ -218,7 +218,7 @@ describe("the camera's way", () => {
 
   it("is sharp on the front of a thing, not on its middle", () => {
     const shot = sampleShot({ actors: [sampleActor()] })
-    expect(eyeOf(shot, 0, 16 / 9, 1).focus - eyeOf(shot, 0, 16 / 9, 1, 0.3).focus).toBeCloseTo(0.3, 6)
+    expect(eyeOf(shot, 0, 16 / 9, 1).focus - eyeOf(shot, 0, 16 / 9, 1, () => 0.3).focus).toBeCloseTo(0.3, 6)
     const aside = { ...shot.camera.from, az: 60, el: 0, x: 0, y: 0 }
     const placed = (z: number) =>
       sampleShot({ actors: [sampleActor({ z })], camera: { from: aside, to: aside, ease: "even" } })

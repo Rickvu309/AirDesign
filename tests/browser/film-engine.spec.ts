@@ -150,6 +150,62 @@ test("a product keeps its photo's colors, and falls into clean slices", async ({
   expect(Math.abs(tried.highs[1]! - tried.highs[0]!), seen).toBeLessThan(4)
 })
 
+test("a product with several photos shows each of its sides", async ({ page }) => {
+  const from = (cast: string, az: number) => {
+    const still = { az, el: 4, far: 4, mm: 50, x: 0, y: 0, roll: 0 }
+    return sampleShot({
+      id: `${cast}${az}`,
+      ground: "rgb(134, 200, 134)",
+      beats: 4,
+      floor: false,
+      actors: [sampleActor({ cast, move: { how: "still", amount: 1, every: 1 } })],
+      camera: { from: still, to: still, ease: "even" },
+    })
+  }
+  const thing = (id: string, sides: NonNullable<Film["material"][number]["sides"]>) => ({
+    ...film.material[0]!,
+    id,
+    from: { media: `${id}-front` },
+    made: { cut: `${id}-front` },
+    thick: 0.3,
+    sides,
+  })
+  const quarter = (id: string) => ({ cut: id, turn: { right: 90, back: 180, left: 270 }[id.split("-")[1]!] ?? 200 })
+  const turned: Film = {
+    ...film,
+    shots: [from("box", 0), ...[45, 90, 180, 270].map((az) => from("box", az)), from("ring", 90)],
+    material: [
+      thing("box", ["box-left", "box-back", "box-right"].map(quarter)),
+      thing("ring", ["ring-right", "ring-back", "ring-lost"].map(quarter)),
+    ],
+  }
+  await openFilmPage(page, built)
+  const tried = await page.evaluate(async (first) => (window as unknown as Tries).filmTries.sided(first), turned)
+
+  const seen = JSON.stringify(tried)
+  const [red, white, yellow, brown, blue, pink, green, gray] = [
+    [200, 50, 40],
+    [240, 240, 240],
+    [230, 190, 60],
+    [60, 30, 20],
+    [40, 60, 160],
+    [240, 130, 180],
+    [20, 110, 90],
+    [120, 120, 120],
+  ] as const
+  const [front, right, back, left] = [
+    [red, white],
+    [yellow, brown],
+    [blue, pink],
+    [green, gray],
+  ] as const
+  expect([...new Set(tried.failed)]).toEqual(["ring: Error: no picture ring-lost"])
+  for (const [at, [near, far]] of [front, [white, yellow], right, back, left, right].entries()) {
+    expect(apart(tried.seen[at]![0]!, near), seen).toBeLessThan(24)
+    expect(apart(tried.seen[at]![1]!, far), seen).toBeLessThan(24)
+  }
+})
+
 test("a photo opens into a world, and stands up out of its own print", async ({ page }) => {
   const at = (el: number, far: number) => ({ az: 0, el, far, mm: 50, x: 0, y: 0, roll: 0 })
   const showing = (id: string, how: "still" | "wake", from: ReturnType<typeof at>) =>

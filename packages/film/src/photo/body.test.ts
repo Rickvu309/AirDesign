@@ -90,32 +90,36 @@ describe("the form of a product", () => {
     expect(viewIn(fruit)).toEqual({ form: "soft", around: 40, above: 40 })
   })
 
-  it("is closed, with every side facing out", () => {
-    for (const mask of [box, mug, boot, bottle, fruit]) {
-      const inside = distanceInside(mask)
-      const form = formOf(mask)
-      const { height, rim, back, rows } = bodyFor(mask)
-      const shape = { height, back, outline: outlineOf(mask, inside), rim, ...(form === "turned" && { rows }) }
-      const mesh = solidMesh(shape, 4)
-      const place = mesh.getAttribute("position")
-      const corner = (at: number) =>
-        [place.getX(at), place.getY(at), place.getZ(at)].map((value) => value.toFixed(5)).join(" ")
-      const ways = new Map<string, number>()
-      const index = mesh.getIndex()!
-      let volume = 0
-      for (let at = 0; at < index.count; at += 3) {
-        const [a, b, c] = [0, 1, 2].map((side) => new Vector3().fromBufferAttribute(place, index.getX(at + side)))
-        volume += a!.dot(b!.cross(c!)) / 6
-        for (let side = 0; side < 3; side++) {
-          const [from, to] = [corner(index.getX(at + side)), corner(index.getX(at + ((side + 1) % 3)))]
-          if (from === to) continue
-          const [key, way] = from < to ? [`${from}|${to}`, 1] : [`${to}|${from}`, -1]
-          ways.set(key, (ways.get(key) ?? 0) + way)
-        }
+  it.each([
+    { thing: "a box", mask: box },
+    { thing: "a thing with a hole", mask: mug },
+    { thing: "a boot", mask: boot },
+    { thing: "a bottle", mask: bottle },
+    { thing: "a round fruit", mask: fruit },
+  ])("closes $thing, with every side facing out", ({ mask }) => {
+    const inside = distanceInside(mask)
+    const form = formOf(mask)
+    const { height, rim, back, rows } = bodyFor(mask)
+    const shape = { height, back, outline: outlineOf(mask, inside), rim, ...(form === "turned" && { rows }) }
+    const mesh = solidMesh(shape, 4)
+    const place = mesh.getAttribute("position")
+    const corner = (at: number) =>
+      [place.getX(at), place.getY(at), place.getZ(at)].map((value) => value.toFixed(5)).join(" ")
+    const ways = new Map<string, number>()
+    const index = mesh.getIndex()!
+    let volume = 0
+    for (let at = 0; at < index.count; at += 3) {
+      const [a, b, c] = [0, 1, 2].map((side) => new Vector3().fromBufferAttribute(place, index.getX(at + side)))
+      volume += a!.dot(b!.cross(c!)) / 6
+      for (let side = 0; side < 3; side++) {
+        const [from, to] = [corner(index.getX(at + side)), corner(index.getX(at + ((side + 1) % 3)))]
+        if (from === to) continue
+        const [key, way] = from < to ? [`${from}|${to}`, 1] : [`${to}|${from}`, -1]
+        ways.set(key, (ways.get(key) ?? 0) + way)
       }
-      expect([...ways.values()].filter((way) => way !== 0)).toHaveLength(0)
-      expect(volume).toBeGreaterThan(0.05)
     }
+    expect([...ways.values()].filter((way) => way !== 0)).toHaveLength(0)
+    expect(volume).toBeGreaterThan(0.05)
   })
 
   it("keeps the far copies of a thing light, and whole", () => {

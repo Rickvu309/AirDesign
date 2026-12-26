@@ -45,6 +45,27 @@ const card = async () => {
   return picture.convertToBlob()
 }
 
+const paints: Readonly<Record<string, readonly [left: string, right: string]>> = {
+  front: ["rgb(200, 50, 40)", "rgb(240, 240, 240)"],
+  right: ["rgb(230, 190, 60)", "rgb(60, 30, 20)"],
+  back: ["rgb(40, 60, 160)", "rgb(240, 130, 180)"],
+  left: ["rgb(20, 110, 90)", "rgb(120, 120, 120)"],
+}
+
+const sideOf = async (id: string) => {
+  const [shape, side] = id.split("-") as [string, string]
+  const picture = new OffscreenCanvas(200, 200)
+  const pen = picture.getContext("2d")!
+  const halves = paints[side]
+  if (halves === undefined) throw new Error("no such photo")
+  for (const [at, paint] of halves.entries()) {
+    pen.fillStyle = paint
+    pen.fillRect(40 + at * 60, 20, 60, 160)
+  }
+  if (shape === "ring") pen.clearRect(80, 130, 40, 30)
+  return picture.convertToBlob()
+}
+
 const disc = async (colour: string, x: number, y: number, r: number) => {
   const picture = new OffscreenCanvas(256, 144)
   const pen = picture.getContext("2d")!
@@ -294,6 +315,18 @@ async function product(film: Film) {
   return { failed, colours, highs }
 }
 
+async function sided(film: Film) {
+  const { opened, failed } = await open(film, { media: sideOf })
+  const read = new OffscreenCanvas(256, 144).getContext("2d", { willReadFrequently: true })!
+  const seen: Colour[][] = []
+  for (const shot of film.shots) {
+    read.drawImage((await opened.draw(shot, 1, { width: 256, height: 144 }, 4))!, 0, 0)
+    seen.push([116, 140].map((x) => [...read.getImageData(x, 66, 1, 1).data.slice(0, 3)]))
+  }
+  await opened.close()
+  return { failed, seen }
+}
+
 async function frozen(film: Film) {
   const { opened } = await open(film)
   const { actors, camera } = film.shots[0]
@@ -452,6 +485,7 @@ export const filmTries = {
   trouble,
   interrupted,
   product,
+  sided,
   frozen,
   printed,
   video,

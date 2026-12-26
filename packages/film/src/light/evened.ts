@@ -49,12 +49,12 @@ float litFrom(vec3 normal) {
 }
 `
 
-const first = `#ifdef USE_INSTANCING
+const first = (facing: string) => `#ifdef USE_INSTANCING
   mat4 stood = modelMatrix * instanceMatrix;
 #else
   mat4 stood = modelMatrix;
 #endif
-  vec3 faced = normalize((stood * vec4(0., 0., 1., 0.)).xyz);
+  vec3 faced = normalize((stood * vec4(${facing}, 0.)).xyz);
   vec3 toward = normalize(cameraPosition - (stood * vec4(0., 0., 0., 1.)).xyz);
   vec3 grown = normalize(mat3(stood) * normal);
   vec3 about = cross(faced, toward);
@@ -67,10 +67,12 @@ const first = `#ifdef USE_INSTANCING
 const share = 0.85
 const kept = 0.96
 
-export function evened(shader: Shader, { own, quiet }: { readonly own: string; readonly quiet: string }) {
+type Evenly = { readonly own: string; readonly quiet: string; readonly facing?: string }
+
+export function evened(shader: Shader, { own, quiet, facing = "vec3(0., 0., 1.)" }: Evenly) {
   light ??= litAll()
   shader.uniforms.litAll = { value: light }
-  shader.vertexShader = `varying vec3 vFirst;\nvarying vec3 vToward;\nvarying vec3 vFaced;\n${swapped(shader.vertexShader, "#include <begin_vertex>", `#include <begin_vertex>\n${first}`)}`
+  shader.vertexShader = `varying vec3 vFirst;\nvarying vec3 vToward;\nvarying vec3 vFaced;\n${swapped(shader.vertexShader, "#include <begin_vertex>", `#include <begin_vertex>\n${first(facing)}`)}`
   const lit = swapped(shader.fragmentShader, "#include <lights_pars_begin>", `#include <lights_pars_begin>\n${parts}`)
   shader.fragmentShader = swapped(
     lit,
