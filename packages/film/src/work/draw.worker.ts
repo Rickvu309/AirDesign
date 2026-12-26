@@ -5,10 +5,12 @@ import type { Piece, Quality } from "../keep/pieces.js"
 import { pressOf } from "../keep/press.js"
 import { yuvOf } from "../keep/yuv.js"
 import { openShow, type Size } from "../light/show.js"
+import type { Cost } from "../play/pace.js"
 import { openSet } from "../stage/set.js"
 import { castsOf, type Detail, type Ready } from "./casts.js"
 import { type FromDrawer, type LiveAsk, type LookAsk, nothingSeen, type StillAsk, type ToDrawer } from "./messages.js"
 import { pauses } from "./pauses.js"
+import { watchOf } from "./watch.js"
 
 const scales = [1, 0.5, 0.25]
 const sharpening = [8, 24, 64]
@@ -65,6 +67,7 @@ type Work = { readonly scene: Scene; readonly quality: Quality }
 let film: { quality: Quality; yuv: ReturnType<typeof yuvOf>; check: ReturnType<typeof cleanCheck> } | null = null
 let awaited = false
 let working = false
+const watch = watchOf()
 let running = ""
 const pace = new Map<number, number>()
 
@@ -243,44 +246,54 @@ async function drawFrame(
   scene: Scene,
   frame: number,
   made: NonNullable<typeof film>,
-): Promise<boolean> {
+): Promise<Omit<Cost, "around"> | null> {
   const { quality, check, yuv } = made
   const stage = await stageOf(scene, shot, frame, quality, fullOf(quality))
   const least = Math.min(quality.passes, stage.samples ?? 0)
   show.start("film", stage, frame, quality)
+  const began = watch.at()
   while (show.passesDone() < quality.passes) {
     show.more(Math.min(2, quality.passes - show.passesDone()))
     await pause.untilDrawn()
-    if (!wanted.has(key)) return false
-    if (hurried())
-      await show.aside(async () => {
-        await hurry()
-        return stageOf(scene, shot, frame, quality, fullOf(quality))
-      })
+    if (!wanted.has(key)) return null
+    if (hurried()) {
+      await watch.away(async () =>
+        show.aside(async () => {
+          await hurry()
+          return stageOf(scene, shot, frame, quality, fullOf(quality))
+        }),
+      )
+    }
     const done = show.passesDone()
     if (done < 4 || done === quality.passes || !Number.isInteger(Math.log2(done))) continue
     show.end(check.next())
     if (done > 4 && check.clean() && done >= least) break
   }
   show.end(yuv.picture)
-  return true
+  return { drawing: watch.at() - began, passes: show.passesDone() }
 }
 
 async function drawPiece(piece: Piece, { scene, quality }: Work) {
   const { fps } = scene
   const press = pressOf(quality, fps)
   const made = filmFor(quality)
+  let mark = watch.at()
   try {
     for (let index = 0; index < piece.drawn; index++) {
-      if (!(await drawFrame(piece, scene, piece.from + index, made))) return
+      const drew = await drawFrame(piece, scene, piece.from + index, made)
+      if (drew === null) return
       const taken = made.yuv.take()
       await pause.until(taken.done)
       press.add(taken.picture(Math.round((index * 1e6) / fps), Math.round(1e6 / fps)), index)
       while (press.waiting() > queuedFrames) {
-        await hurry()
+        await watch.away(hurry)
         await pause.turn()
       }
-      say({ kind: "drawn", key: piece.key, done: (index + 1) / piece.drawn })
+      const now = watch.at()
+      const around = now - mark - drew.drawing
+      const cost = index === 0 && piece.drawn > 1 ? null : { ...drew, around }
+      mark = now
+      say({ kind: "drawn", key: piece.key, done: (index + 1) / piece.drawn, cost })
     }
     if (gl.isContextLost()) return
     await press.finish(piece.key, spare)

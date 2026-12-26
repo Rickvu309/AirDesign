@@ -1,5 +1,6 @@
 import { expect, it } from "vitest"
 import type { Shot } from "../film.js"
+import { stepBack } from "../pose/eye.js"
 import { geist } from "../testing/geist.js"
 import { sampleActor, sampleShot } from "../testing/sample-film.js"
 import { titleOf } from "./title.js"
@@ -70,6 +71,32 @@ it("paints words flat on the wall, with the product standing in front of its gap
   expect(deep).toBeLessThan(0.1)
   expect(at.length()).toBeGreaterThan(2)
   expect(thing!.at.y).toBe(0)
+})
+
+it.each([
+  { product: "a wide one", thing: { wide: 2, high: 0.8, deep: 0.5 }, floor: true },
+  { product: "a very wide one", thing: { wide: 2, high: 0.45, deep: 0.45 }, floor: true },
+  { product: "a wide one in the air", thing: { wide: 2, high: 0.8, deep: 0.5 }, floor: false },
+  { product: "a tall one", thing: { wide: 0.4, high: 1.25, deep: 0.4 }, floor: true },
+])("leaves a painted letter's place wide enough for $product", ({ thing: product, floor }) => {
+  const eye = { az: 0, el: 8, far: 5, mm: 50, x: 0, y: 0.6, roll: 0 }
+  const shot = {
+    ...word({ make: "painted", text: "GR_ND" }),
+    floor,
+    camera: { from: eye, to: eye, ease: "even" },
+  } as const
+  for (const ratio of [16 / 9, 1, 9 / 16]) {
+    const { thing, at, cap, letters: placed } = titleOf(shot, letters, product, ratio, 4)!
+    const distance = stepBack(shot, ratio) * eye.far * Math.cos((eye.el * Math.PI) / 180)
+    const front = distance - thing!.at.z - (product.deep * thing!.size) / 2
+    const seen = ((product.wide * thing!.size) / 2 / front) * (distance - at.z)
+    expect(placed[1]!.x * cap + placed[1]!.glyph.wide * cap).toBeLessThan(
+      (thing!.at.x / front) * (distance - at.z) - seen,
+    )
+    expect(placed[2]!.x * cap).toBeGreaterThan((thing!.at.x / front) * (distance - at.z) + seen)
+    expect(thing!.size * product.high).toBeGreaterThan(cap * 0.2)
+    expect(cap).toBeGreaterThan(0.1)
+  }
 })
 
 it("brings painted words clear of a round backdrop", () => {

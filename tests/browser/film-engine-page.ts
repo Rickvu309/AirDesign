@@ -1,5 +1,6 @@
 import { type Film, lengthOf, type OpenFilm, openFilm } from "../../packages/film/src/index.ts"
 import { sharesOf } from "./film-engine-shares.ts"
+import { wishesOf } from "./film-wishes.ts"
 
 type Colour = readonly number[]
 type Looks = { readonly ground: Colour; readonly middle: Colour }
@@ -423,11 +424,9 @@ async function staged(first: Film, beats: readonly number[], next?: Film) {
 
 async function flashing(film: Film) {
   const { opened, failed } = await open(film)
-  const early = await opened.flashes(90)
-  await opened.export({ short: 90 })
-  const { seen, found } = await opened.flashes(90)
+  const heard = await wishesOf(opened)
   await opened.close()
-  return { early: early.seen, seen, found, failed }
+  return { ...heard, failed }
 }
 
 async function round(film: Film) {

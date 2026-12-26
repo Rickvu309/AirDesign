@@ -382,28 +382,6 @@ test("a tray that is stopped keeps its picture, and goes on when it is let go", 
   expect(things[2], seen).toBeGreaterThan(0.1)
 })
 
-test("a film that flashes too fast says where, and a calm one says nothing", async ({ page }) => {
-  const away = sampleActor({ y: 40 })
-  const run = (grounds: readonly string[]): Film => {
-    const [first, ...more] = grounds.map((ground, at) => ({
-      ...shot(`${at}`, ground),
-      floor: false,
-      actors: [away] as const,
-    }))
-    return { ...film, shots: [first!, ...more] }
-  }
-  const [dark, light] = ["rgb(20, 20, 20)", "rgb(220, 220, 220)"]
-  await openFilmPage(page, built)
-  const flashes = async (first: Film) =>
-    page.evaluate(async (each) => (window as unknown as Tries).filmTries.flashing(each), first)
-  const fast = await flashes(run([light, light, dark, light, dark, light, dark, light, dark, light, light]))
-  const calm = await flashes(run([light, light, dark, dark, dark, light, light]))
-
-  expect([fast.failed, calm.failed]).toEqual([[], []])
-  expect([fast.early, fast.seen, calm.seen, calm.found]).toEqual([0, 1, 1, []])
-  expect(fast.found).toEqual([{ from: 6, to: 27, count: 4, red: false, everywhere: true }])
-})
-
 test("round photos take turns in one circle, each found in its own photo", async ({ page }) => {
   const run: Film = {
     ...film,

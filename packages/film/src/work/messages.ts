@@ -1,6 +1,7 @@
 import type { Scene, Shot } from "../film.js"
 import type { Piece, Quality } from "../keep/pieces.js"
 import type { Size } from "../light/show.js"
+import type { Cost } from "../play/pace.js"
 import type { Box, Letter } from "../stage/seen.js"
 import type { Hit } from "../stage/set.js"
 
@@ -59,7 +60,7 @@ export type FromDrawer =
   | { readonly kind: "live"; readonly shown: number; readonly image: ImageBitmap }
   | { readonly kind: "still"; readonly id: number; readonly image: ImageBitmap | null }
   | { readonly kind: "looked"; readonly id: number; readonly seen: Seen }
-  | { readonly kind: "drawn"; readonly key: string; readonly done: number }
+  | { readonly kind: "drawn"; readonly key: string; readonly done: number; readonly cost: Cost | null }
   | { readonly kind: "ready"; readonly key: string }
   | { readonly kind: "failed"; readonly key: string | null; readonly reason: string }
   | { readonly kind: "lost" }
