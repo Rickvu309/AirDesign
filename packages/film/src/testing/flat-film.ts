@@ -93,3 +93,23 @@ export const flatFilm = (typeface: Typeface): Film<FilmShot> => ({
   shots: buttonAndCard(typeface),
   material: [],
 })
+
+export const liftedPicture = (): Film<FilmShot> => ({
+  ...sampleFilm({ bpm: 120 }),
+  shots: [
+    {
+      id: "lifted",
+      beats: 1,
+      size,
+      ground: solid(hexOf([220, 210, 190])),
+      layers: [
+        layer("sticker", [760, 240, 400, 400], {
+          fills: [{ kind: "image", asset: "sticker", fit: "fill", opacity: 1 }],
+        }),
+      ],
+      camera: [{ at: 0, ...whole }],
+      motion: { sticker: [{ keys: [{ at: 0, lift: 60 }] }] },
+    },
+  ],
+  material: [],
+})

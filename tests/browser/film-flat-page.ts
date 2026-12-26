@@ -1,20 +1,31 @@
 import { type OpenFilm, openFilm } from "../../packages/film/src/index.ts"
 import { openTypeface } from "../../packages/film/src/flat/typeface.ts"
-import { flatFilm } from "../../packages/film/src/testing/flat-film.ts"
+import { flatFilm, liftedPicture } from "../../packages/film/src/testing/flat-film.ts"
 
 type Spot = readonly [number, number]
 
 const letters = async () => (await fetch("letters.ttf")).blob()
 
-async function opened() {
+const pictureSide = 400
+
+async function roundPicture() {
+  const sheet = new OffscreenCanvas(pictureSide, pictureSide)
+  const pen = sheet.getContext("2d")!
+  pen.fillStyle = "white"
+  pen.arc(pictureSide / 2, pictureSide / 2, pictureSide / 2, 0, 7)
+  pen.fill()
+  return sheet.convertToBlob()
+}
+
+async function opened(show = flatFilm) {
   const typeface = await openTypeface(new Map([["Geist", new Uint8Array(await (await letters()).arrayBuffer())]]))
   const failed: string[] = []
-  const film = flatFilm(typeface)
+  const film = show(typeface)
   const player = await openFilm({
     film,
     canvas: document.querySelector("canvas")!,
     short: 180,
-    media: async (id) => Promise.reject(new Error(`no picture ${id}`)),
+    media: roundPicture,
     face: letters,
     on(news) {
       if ("reason" in news) failed.push(news.reason)
@@ -62,6 +73,13 @@ async function carried(spots: Readonly<Record<string, Spot>>) {
   return { seen, jump: apart(last, pictures.started), failed }
 }
 
+async function lifted(spots: readonly Spot[]) {
+  const { film, player, failed } = await opened(liftedPicture)
+  const data = await drawn(player, film.shots[0], 0)
+  await player.close()
+  return { colours: spots.map((spot) => colourAt(data, spot, 640)), failed }
+}
+
 async function exported(spots: readonly Spot[], seconds: number) {
   const { player, failed } = await opened()
   const file = await player.export()
@@ -82,6 +100,6 @@ async function exported(spots: readonly Spot[], seconds: number) {
   return { long: video.duration, colours: spots.map((spot) => colourAt(data, spot, 640)), failed }
 }
 
-export const flatTries = { carried, exported }
+export const flatTries = { carried, exported, lifted }
 
 Object.assign(window, { filmTries: flatTries })

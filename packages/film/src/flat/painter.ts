@@ -9,7 +9,7 @@ import {
   sameValue,
 } from "@airdesign/doom"
 import { type Brush, lay, type Layer, type Region, setMatrix, sheets, type Tools } from "./brush.js"
-import { halve, hasBody, radiusOf, shadower, shadowReach, shadowsOf } from "./effects.js"
+import { halve, hasBody, radiusOf, shadower, shadowReach } from "./effects.js"
 import { filler, type Pictures } from "./fills.js"
 import {
   around,
@@ -70,9 +70,8 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets) {
   function reachOf(source: Resolved, parent: Matrix, beat: number): Region {
     const now = mover.now(source.id, beat)
     if (source.opacity * now.opacity <= unseen) return nowhere
-    const { node, matrix, inside } = posed(source, now, parent)
+    const { node, matrix, inside, shadows } = posed(source, now, parent)
     const { w, h } = node.box
-    const shadows = shadowsOf(node, "dropShadow")
     const strokes =
       node.strokes.length === 0 ? 0 : (node.stroke?.weight ?? 0) * (node.geometry?.kind === "line" ? 6 : 2)
     let region = around(cornersIn(matrix, grown({ x: 0, y: 0, w, h }, strokes + 1)))
@@ -82,7 +81,7 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets) {
       region = joined(region, around(cornersIn(pieceMatrix(piece, matrix), grown(piece.box, piece.size * 0.35))))
     if (!node.clip) for (const child of node.children) region = joined(region, reachOf(child, inside, beat))
     const soft = now.blur + radiusOf(node, "layerBlur") / 2
-    return grown(region, (shadowReach(shadows) + soft * 3) * zoomOf(matrix) + 2)
+    return grown(region, (shadowReach([...shadows.under, ...shadows.traced]) + soft * 3) * zoomOf(matrix) + 2)
   }
 
   function spots(source: Resolved, parent: Matrix, beat: number, into: { x: number; y: number }[] = []) {
@@ -156,7 +155,7 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets) {
     brush.clip()
   }
 
-  function paintOwn(at: At, { node, now, matrix }: Posed) {
+  function paintOwn(at: At, { node, now, matrix, shadows }: Posed) {
     const { layer } = at
     const { brush, region } = layer
     const outline = outlineOf(node)
@@ -169,7 +168,7 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets) {
     if (!traced) uncover(brush, now, node.box, 4_000)
     paintBackdrop(at, node, art, silhouette)
     if (hasBody(node)) {
-      shades.drops(layer, node, outline, art)
+      shades.drops(layer, node, outline, art, shadows.under)
       fills.body(brush, node, outline)
       shades.inners(layer, node, outline, art)
     }
@@ -234,8 +233,8 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets) {
     brush.restore()
   }
 
-  const countParts = ({ fills: paints, strokes, text, children, effects }: Resolved) =>
-    paints.length + strokes.length + (text === null ? 0 : 1) + children.length + effects.length
+  const countParts = ({ node: { fills: paints, strokes, text, children, effects }, shadows: { under } }: Posed) =>
+    paints.length + strokes.length + (text === null ? 0 : 1) + children.length + effects.length + under.length
 
   function paintNode(at: At, source: Resolved, moment: Moment) {
     const { layer, beat, still } = at
@@ -262,10 +261,10 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets) {
     const one = posed(source, now, at.matrix)
     const zoom = zoomOf(one.matrix)
     const blur = (now.blur + radiusOf(one.node, "layerBlur") / 2) * zoom
-    const casts = hasBody(one.node) ? [] : shadowsOf(one.node, "dropShadow")
+    const casts = one.shadows.traced
     const masked = (now.mask ?? 0) > 0.5
     const { brush } = layer
-    if (blur < 0.25 && casts.length === 0 && (opacity >= 1 || countParts(one.node) <= 1)) {
+    if (blur < 0.25 && casts.length === 0 && (opacity >= 1 || countParts(one) <= 1)) {
       brush.save()
       if (masked) clipTo(layer, source, at.matrix)
       brush.globalAlpha *= opacity

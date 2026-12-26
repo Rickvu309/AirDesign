@@ -50,3 +50,17 @@ test("a flat film exports with its own length and colours", async ({ page }) => 
   expect(far(colours[0]!, white), JSON.stringify(colours)).toBeLessThan(8)
   expect(far(colours[1]!, ground), JSON.stringify(colours)).toBeLessThan(8)
 })
+
+test("the shadow of a lifted picture follows what is in it, not its box", async ({ page }) => {
+  await openFilmPage(page, built)
+  const { colours, failed } = await page.evaluate(async (at) => (window as unknown as Tries).filmTries.lifted(at), [
+    [320, 219],
+    [259, 217],
+    [600, 20],
+  ] as const)
+  const [below, corner, empty] = colours.map(([red]) => red!)
+
+  expect(failed).toEqual([])
+  expect(empty! - below!, JSON.stringify(colours)).toBeGreaterThan(20)
+  expect(empty! - corner!, JSON.stringify(colours)).toBeLessThan((empty! - below!) / 3)
+})

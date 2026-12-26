@@ -13,7 +13,7 @@ import { tint } from "./fills.js"
 import { by, type Matrix, zoomOf } from "./geometry.js"
 import { hexOf } from "./hex.js"
 
-type Shadow = Extract<ResolvedEffect, { color: string }>
+export type Shadow = Extract<ResolvedEffect, { color: string }>
 
 const away = 20_000
 
@@ -28,10 +28,18 @@ export const hasBody = ({ fills, geometry }: Resolved) =>
 export const shadowsOf = ({ effects }: Resolved, kind: Shadow["kind"]) =>
   effects.filter((effect): effect is Shadow => effect.kind === kind && effect.opacity > 0)
 
+const pictured = ({ fills }: Resolved) => fills.length > 0 && fills.every(({ kind }) => kind === "image")
+
+export function shadowsIn(node: Resolved, height: number) {
+  const own = shadowsOf(node, "dropShadow")
+  if (!hasBody(node)) return { under: [], traced: [...own, ...lifted(height)] }
+  return pictured(node) ? { under: own, traced: lifted(height) } : { under: [...own, ...lifted(height)], traced: [] }
+}
+
 export const radiusOf = ({ effects }: Resolved, kind: "layerBlur" | "backgroundBlur") =>
   effects.reduce((most, effect) => (effect.kind === kind ? Math.max(most, effect.radius) : most), 0)
 
-export function lifted(height: number): Shadow[] {
+function lifted(height: number): Shadow[] {
   if (height <= 0) return []
   const strength = 1 - Math.exp(-height / 14)
   const color: Hex = hexOf([0, 0, 0])
@@ -78,9 +86,9 @@ function castFrom(brush: Brush, { x, y, blur, color, opacity }: Shadow, matrix: 
 }
 
 export function shadower({ path }: Tools, { take, give }: Sheets) {
-  function drops({ brush, region }: Layer, node: Resolved, outline: Outline, matrix: Matrix) {
+  function drops({ brush, region }: Layer, node: Resolved, outline: Outline, matrix: Matrix, under: readonly Shadow[]) {
     const cover = 1 - node.fills.reduce((clear, { opacity }) => clear * (1 - opacity), 1)
-    for (const shadow of shadowsOf(node, "dropShadow").toReversed()) {
+    for (const shadow of under.toReversed()) {
       const { d, at } = outgrown(node, outline, shadow.spread)
       brush.save()
       if (boxy(node)) {

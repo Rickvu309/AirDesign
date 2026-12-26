@@ -3,7 +3,7 @@ import type { Area } from "../type-pieces.js"
 import { grouped, type Letter, type Row } from "./letters.js"
 
 const marker = { over: 0.82, under: 0.24, aside: 0.09 }
-const caret = { over: 0.8, under: 0.2, wide: 0.055, after: 0.03 }
+const caret = { over: 0.8, under: 0.2, wide: 0.075, after: 0.03 }
 const thick = 0.055
 const lines = { underline: 0.13, strike: -0.27 }
 
