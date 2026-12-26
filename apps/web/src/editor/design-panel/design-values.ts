@@ -6,15 +6,28 @@ export const wholeFraction = 100_000
 const degreeAngle = 60_000
 
 const wholeCircle = 21_600_000
-const middle = 50_000
+
+type Gradient = Extract<doom.Paint, { kind: "gradient" }>
+type Path = Extract<PanelGradient["shade"], { path: unknown }>["path"]
+
+const pathOf = ({ center = doom.gradientMiddle, radius = doom.gradientMiddle }: Gradient): Path => ({
+  centerX: Math.round(center.x * wholeFraction),
+  centerY: Math.round(center.y * wholeFraction),
+  width: Math.round(radius.x * 2 * wholeFraction),
+  height: Math.round(radius.y * 2 * wholeFraction),
+})
 
 function panelPaintOf(paint: doom.Paint): PanelPaint {
   if (paint.kind === "solid") return { solid: paint.color }
   if (paint.kind === "image") return { image: paint.asset }
-  const stops = paint.stops.map(({ at, ...stop }) => ({ ...stop, pos: Math.round(at * wholeFraction) }))
+  const stops = paint.stops.map(({ at, color, opacity = 1 }) => ({
+    pos: Math.round(at * wholeFraction),
+    color,
+    opacity: Math.round(opacity * wholeFraction),
+  }))
   const shade =
     paint.shape === "radial"
-      ? { path: { kind: "circle" as const, focus: { l: middle, t: middle, r: middle, b: middle } } }
+      ? { path: pathOf(paint) }
       : {
           linear: {
             angle: ((Math.round(paint.angle * degreeAngle) % wholeCircle) + wholeCircle) % wholeCircle,
@@ -24,10 +37,13 @@ function panelPaintOf(paint: doom.Paint): PanelPaint {
   return { gradient: { stops, shade, rotateWithShape: true } }
 }
 
-const placeOf = ({ center, radius }: Extract<doom.Paint, { kind: "gradient" }>) => ({
-  ...(center === undefined ? {} : { center }),
-  ...(radius === undefined ? {} : { radius }),
-})
+const isMiddle = ({ x, y }: doom.Point) => x === doom.gradientMiddle.x && y === doom.gradientMiddle.y
+
+function placeOf({ centerX, centerY, width, height }: Path): Pick<Gradient, "center" | "radius"> {
+  const center = { x: centerX / wholeFraction, y: centerY / wholeFraction }
+  const radius = { x: width / 2 / wholeFraction, y: height / 2 / wholeFraction }
+  return { ...(isMiddle(center) ? {} : { center }), ...(isMiddle(radius) ? {} : { radius }) }
+}
 
 export function doomPaintOf(value: unknown, kept: doom.Paint | undefined): doom.Paint | null {
   if (typeof value !== "object" || value === null) return null
@@ -43,14 +59,13 @@ export function doomPaintOf(value: unknown, kept: doom.Paint | undefined): doom.
     const stops = gradient.stops.flatMap((stop) => {
       const color = doom.readColor(stop.color)
       if (color === undefined) return []
-      const faded = stop.opacity === undefined ? {} : { opacity: stop.opacity }
+      const faded = stop.opacity >= wholeFraction ? {} : { opacity: stop.opacity / wholeFraction }
       return [{ at: Math.min(1, Math.max(0, stop.pos / wholeFraction)), color, ...faded }]
     })
     if (stops.length < 2) return null
-    const radial = "path" in gradient.shade
     const angle = "linear" in gradient.shade ? Math.round(gradient.shade.linear.angle / degreeAngle) : 0
-    const place = radial && kept?.kind === "gradient" ? placeOf(kept) : {}
-    return { kind: "gradient", shape: radial ? "radial" : "linear", angle, stops, ...place, ...extra }
+    const place = "path" in gradient.shade ? placeOf(gradient.shade.path) : {}
+    return { kind: "gradient", shape: "path" in gradient.shade ? "radial" : "linear", angle, stops, ...place, ...extra }
   }
   if ("image" in value && typeof value.image === "string")
     return kept?.kind === "image" && kept.asset === value.image

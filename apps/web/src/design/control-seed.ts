@@ -18,6 +18,7 @@ export function firstColor(value: unknown): doom.Color | null {
 export function seedOf(desc: Desc, color: doom.Color, at = 0, count = 1): unknown {
   switch (desc.kind) {
     case "number":
+      if (desc.seed !== undefined) return desc.seed
       if (desc.unit === "fraction" && count > 1) return Math.round((at / (count - 1)) * desc.max)
       return desc.unit === "angle" ? downward : Math.max(desc.min, 0)
     case "flag":

@@ -115,7 +115,12 @@ export const sectionStrips: Readonly<Record<SectionName, readonly Strip[]>> = {
       }),
     ],
   ],
-  fills: [[placed("paint", hidden, { options: fills })], [placed("paint.solid", hidden)]],
+  fills: [
+    [placed("paint", hidden, { options: fills })],
+    [placed("paint.solid", hidden)],
+    [placed("paint.gradient.shade.path.centerX", inside), placed("paint.gradient.shade.path.centerY", inside)],
+    [placed("paint.gradient.shade.path.width", inside), placed("paint.gradient.shade.path.height", inside)],
+  ],
   alignment: [[placed("align", hidden), placed("distribute", hidden)]],
   appearance: [[placed("opacity", inside)]],
   pictureFill: [],

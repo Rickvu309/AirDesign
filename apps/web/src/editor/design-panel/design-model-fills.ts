@@ -5,7 +5,7 @@ import type { PanelControl, PanelSection } from "@/design/panel"
 import type { PanelKind } from "@/design/panel-order"
 import { arrange } from "@/design/panel-arrangement"
 import { doomControl } from "./design-controls"
-import { shownFill } from "./design-values"
+import { shownFill, wholeFraction } from "./design-values"
 import type { ModelInput } from "./design-model"
 import { type Color, lineIcon, propOf } from "@airdesign/doom"
 
@@ -14,6 +14,15 @@ const imageFits = ["fill", "fit", "crop"]
 const mark: Desc = { kind: "mark" }
 const colorDesc: Desc = { kind: "color" }
 
+const center: Desc = {
+  kind: "number",
+  unit: "fraction",
+  min: -10 * wholeFraction,
+  max: 10 * wholeFraction,
+  seed: wholeFraction / 2,
+}
+const across: Desc = { kind: "number", unit: "fraction", min: 1_000, max: 200 * wholeFraction, seed: wholeFraction }
+
 const gradientDesc: Desc = {
   kind: "record",
   fields: {
@@ -21,7 +30,11 @@ const gradientDesc: Desc = {
       kind: "list",
       item: {
         kind: "record",
-        fields: { pos: { kind: "number", unit: "fraction", min: 0, max: 100_000 }, color: colorDesc },
+        fields: {
+          pos: { kind: "number", unit: "fraction", min: 0, max: wholeFraction },
+          color: colorDesc,
+          opacity: { kind: "number", unit: "fraction", min: 0, max: wholeFraction, seed: wholeFraction },
+        },
       },
       min: 2,
       max: 10,
@@ -30,7 +43,7 @@ const gradientDesc: Desc = {
       kind: "union",
       cases: {
         linear: { kind: "record", fields: { angle: { kind: "number", unit: "angle", min: 0, max: 21_599_999 } } },
-        path: { kind: "record", fields: {} },
+        path: { kind: "record", fields: { centerX: center, centerY: center, width: across, height: across } },
       },
       plain: null,
     },

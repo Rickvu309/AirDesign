@@ -240,8 +240,8 @@ describe("shape layer", () => {
     const gradient = write(["card"], find(model, "fills", "paint"), {
       gradient: {
         stops: [
-          { pos: 0, color: { var: "accent1" } },
-          { pos: 100_000, color: hexes.white },
+          { pos: 0, color: { var: "accent1" }, opacity: 100_000 },
+          { pos: 100_000, color: hexes.white, opacity: 100_000 },
         ],
         shade: { linear: { angle: 90 * 60_000, scaled: false } },
         rotateWithShape: true,
@@ -275,7 +275,10 @@ describe("shape layer", () => {
     const paint = find(model, "fills", "paint").desc
     expect(paint.kind === "union" ? outline(paint.cases.gradient!) : undefined).toEqual({
       stops: "list",
-      shade: { linear: { angle: "number" }, path: {} },
+      shade: {
+        linear: { angle: "number" },
+        path: { centerX: "number", centerY: "number", width: "number", height: "number" },
+      },
     })
   })
 
