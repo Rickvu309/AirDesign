@@ -46,11 +46,9 @@ export function splitting(thing: Thing, { splits, wave, second }: Beats, ratio: 
   const away = (beat: number) =>
     near * 2 ** (Math.max(0, zoom(beat) - 0.15) * outrun) * (1 + 0.1 * smooth(span(beat, 0, 0.55)))
 
-  let shown = 1
   return {
     open: (beat: number) => mix(1, 1.8, smooth(zoom(beat) / 5)),
-    pose(beat: number, fresh: boolean, put: (place: Matrix4, index: number, size: number) => void) {
-      if (fresh) shown = (2 * thing.radius) / (away(beat) * seen)
+    pose(beat: number, put: (place: Matrix4, index: number) => void) {
       const born = splits.filter((split) => beat >= split).length
       const gone = splits
         .slice(0, born)
@@ -71,7 +69,7 @@ export function splitting(thing: Thing, { splits, wave, second }: Beats, ratio: 
         at.set(x * stride[0], deep * (1 - 2 * under) + 4 * ripple * (1 - ripple) * thing.radius * 1.5, z * stride[1])
         axis.set(far > 0 ? z / far : 1, 0, far > 0 ? -x / far : 0)
         turn.setFromAxisAngle(axis, tilt * 0.3).multiply(lying)
-        put(place.compose(at, turn, size).multiply(thing.centred), index, shown)
+        put(place.compose(at, turn, size).multiply(thing.centred), index)
       }
     },
     eye(beat: number): Eye {

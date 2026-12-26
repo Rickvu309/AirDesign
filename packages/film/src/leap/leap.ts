@@ -76,7 +76,6 @@ function actOf(paper: LeapPaper, sheet: Sized, standing: Standing, settled: Sett
       paper.lay(turn, 2 * plan.reach[0] + full * 0.4, pale ? shot.ground : blankPaper)
       return {
         most: 2 ** copies.doublings,
-        count: (beat) => 2 ** copies.born(beat),
         pose(beat, moment, put) {
           paper.pose(paperAt(beat, copies), moment)
           if (moment.when === "between") return

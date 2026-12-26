@@ -29,7 +29,7 @@ describe("one thing that doubles", () => {
     const { pose } = splitting(boxed(1.2, 0.8), beats, 16 / 9)
     const at = (beat: number) => {
       const found: Vector3[] = []
-      pose(beat, true, (place: Matrix4) => found.push(new Vector3(0.4, 0.3, 0).applyMatrix4(place).setY(0)))
+      pose(beat, (place: Matrix4) => found.push(new Vector3(0.4, 0.3, 0).applyMatrix4(place).setY(0)))
       return found
     }
     expect(at(0.5)).toHaveLength(1)
@@ -47,7 +47,7 @@ describe("one thing that doubles", () => {
     const spread = (wide: number, high: number, ratio: number) => {
       const box = new Box3()
       const beats = lasting(8)
-      splitting(boxed(wide, high), beats, ratio).pose(beats.wave - 0.01, true, (place) =>
+      splitting(boxed(wide, high), beats, ratio).pose(beats.wave - 0.01, (place) =>
         box.expandByPoint(new Vector3().setFromMatrixPosition(place)),
       )
       return (box.max.x - box.min.x) / (box.max.z - box.min.z)

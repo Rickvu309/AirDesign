@@ -198,7 +198,6 @@ function setOf(
       under: null,
       leaves: 0,
       stops: { freeze: beats.stop, thaw: beats.go },
-      count: () => 1,
       dress,
       pose(beat, moment, put) {
         const time = Math.min(beat, beats.stop) / second

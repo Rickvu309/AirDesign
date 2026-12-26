@@ -47,7 +47,7 @@ export type Stage = {
 
 const sky = 3
 const shadowPixels = { small: 1024, large: 2048 }
-export const smallPicture = 480
+const smallPicture = 480
 const lampPower = 2.1
 const lampReach = 1.1
 const shadowReach = 0.21

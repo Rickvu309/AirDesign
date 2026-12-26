@@ -17,16 +17,17 @@ import {
 } from "three"
 import type { Act, Acting } from "./act.js"
 import { type Actor, beatsIn, type Film, framesIn, heldAt, ratioOf, type Shot } from "../film.js"
-import { type Moment, type Size, smallPicture, type Stage } from "../light/show.js"
+import { type Moment, type Size, type Stage } from "../light/show.js"
 import { lightOf } from "../light/daylight.js"
 import type { Card } from "../photo/skins.js"
 import type { Solid } from "../photo/solid.js"
-import { coverOf, eyeOf, stepBack } from "../pose/eye.js"
+import { coverOf, type Eye, eyeOf, stepBack } from "../pose/eye.js"
 import { clamp, dice, radians, smooth } from "../pose/numbers.js"
 import { type Pose, poseOf, opensOnto, standsUp } from "../pose/pose.js"
 import { spot } from "../pose/patterns.js"
 import { roundSheet } from "../round/stage.js"
 import { type Crowd, crowdOf } from "./crowd.js"
+import { details } from "./detail.js"
 import { groundOf, hangGround, lay as layGround, wallBehind } from "./ground.js"
 import { type Side, sideSeen } from "./around.js"
 import { type Box, seenBy } from "./seen.js"
@@ -43,26 +44,13 @@ export type Cast = Solid & {
   readonly rest: () => void
 }
 export type CastFor = (actor: Actor) => Cast | undefined
-export type Hit = { readonly slot: number; readonly index: number }
+export type Hit = { readonly slot: number }
 
 const slabs = 8
 const mostSliced = 400
 const everywhere = 9
 const mostSided = 60
-const crowdsHeld = 32
-const levels = [6, 60, 300, 1500]
-
-const sizes = [150, 55, 30, 22, 17]
-const levelAt = (pixels: number) => {
-  const found = sizes.findIndex((least) => pixels > least)
-  return found < 0 ? sizes.length : found
-}
-
-const levelFor = (count: number, fine: boolean) => {
-  const found = levels.findIndex((most) => count <= most)
-  return Math.max(fine ? 0 : 1, found < 0 ? levels.length : found)
-}
-
+const crowdsHeld = 64
 type Held = Crowd & { readonly slot: number; readonly cast: Cast }
 
 type Staged = Pick<Film, "bpm" | "fps" | "shape">
@@ -90,7 +78,8 @@ export function openSet(sign: Sign = signOf()) {
   const here = spot()
   let shown: Object3D | null = null
   let wide = 1
-  let fine = true
+  const detail = details()
+  let picture: Size = { width: 1, height: 1 }
   let letters: Letters | null = null
 
   function crowdFor(slot: number, id: string, cast: Cast, level: number | "flesh", need: number): Crowd {
@@ -98,7 +87,7 @@ export function openSet(sign: Sign = signOf()) {
     const found = crowds.get(key)
     if (found !== undefined && found.cast === cast && found.room >= need) return found
     if (found !== undefined) drop(key, found)
-    const geometry = level === "flesh" ? face : cast.meshes[level]!
+    const geometry = level === "flesh" ? face : cast.meshes[Math.min(level, cast.meshes.length - 1)]!
     const { skin, shade } = level === "flesh" && cast.flesh !== null ? cast.flesh : cast
     const made = { ...crowdOf(geometry, skin, shade, 2 ** Math.ceil(Math.log2(Math.max(8, need)))), slot, cast }
     crowds.set(key, made)
@@ -160,23 +149,27 @@ export function openSet(sign: Sign = signOf()) {
     const sliced = actor.form === "cuts" && cast.flesh !== null && pose.most <= mostSliced
     const parts = sliced ? pose.most * slabs : pose.most
     const body = sliced ? cast : (cast.whole ?? cast)
-    const skin = crowdFor(slot, actor.cast, body, levelFor(sliced ? pose.count * 3 : pose.count, fine), parts)
-    const { sides = [] } = cast
-    const sided =
-      !sliced && pose.most <= mostSided
-        ? sides.map(({ cast: own }, at) =>
-            crowdFor(slot, `${actor.cast}/${at}`, own, levelFor(pose.count, fine), parts),
-          )
-        : []
+    const sunken = cast.world !== null && pose.rise < 0
+    const skins: Crowd[] = []
+    const skinAt = (level: number) => {
+      const found = (skins[level] ??= crowdFor(slot, actor.cast, body, level, parts))
+      found.mesh.castShadow = !sunken
+      return found
+    }
+    const sides = sliced || pose.most > mostSided ? [] : (cast.sides ?? [])
+    const sided: Crowd[][] = []
+    const sidesAt = (level: number) =>
+      (sided[level] ??= sides.map(({ cast: own }, at) => crowdFor(slot, `${actor.cast}/${at}`, own, level, parts)))
     const flesh = sliced ? crowdFor(slot, actor.cast, cast, "flesh", parts * 2) : null
     const window = opensOnto(actor)
     const cover = window ? coverOf(shot, ratio, cast.box.max) : 1
     const deep = window ? stepBack(shot, ratio) : 1
-    skin.mesh.castShadow = cast.world === null || pose.rise >= 0
     for (let index = 0; index < pose.count; index++) {
       pose.place(index, here)
       wide = Math.max(wide, Math.hypot(here.at.x - actor.x, here.at.y - actor.y, here.at.z * 0.8) + 1.3 * actor.size)
-      if (flesh !== null) slice(actor, cast, pose, skin, flesh)
+      place.compose(here.at, here.turn, scale.setScalar(here.size))
+      const level = detail.of(slot, index, pose.most, place, cast.box)
+      if (flesh !== null) slice(actor, cast, pose, skinAt(level), flesh)
       else {
         place.compose(
           here.at,
@@ -187,8 +180,9 @@ export function openSet(sign: Sign = signOf()) {
             (here.size * pose.swell * deep) / Math.sqrt(here.tall),
           ),
         )
-        if (sided.length > 0) around(sided, sides, eye, dress(actor, cast, index))
-        else skin.put(place, cast.world !== null ? pose.rise : -everywhere, everywhere, dress(actor, cast, index))
+        if (sides.length > 0) around(sidesAt(level), sides, eye, dress(actor, cast, index))
+        else
+          skinAt(level).put(place, cast.world !== null ? pose.rise : -everywhere, everywhere, dress(actor, cast, index))
       }
     }
     if (cast.world !== null && pose.rise >= 0) {
@@ -234,16 +228,17 @@ export function openSet(sign: Sign = signOf()) {
     standing.clear()
   }
 
-  function pose(shot: Shot, castFor: CastFor, beat: number, ratio: number, moment: Moment, eye: Vector3) {
+  function pose(shot: Shot, castFor: CastFor, beat: number, ratio: number, moment: Moment, eye: Eye) {
     if (moment.when === "between") {
       between(moment.share)
       return
     }
     clear()
+    detail.begin(moment, eye, picture)
     wide = 2.6
     shot.actors.forEach((actor, slot) => {
       const cast = castFor(actor)
-      if (cast !== undefined) act(shot, actor, slot, cast, beat, ratio, eye)
+      if (cast !== undefined) act(shot, actor, slot, cast, beat, ratio, eye.at)
     })
     for (const crowd of crowds.values()) crowd.end(moment)
   }
@@ -253,7 +248,7 @@ export function openSet(sign: Sign = signOf()) {
     cast: Cast,
     { thing, lying }: Act,
     acting: Acting,
-    height: number,
+    eye: Eye,
     beat: number,
     moment: Moment,
   ) {
@@ -261,6 +256,7 @@ export function openSet(sign: Sign = signOf()) {
     if (moment.when === "between") between(moment.share)
     else {
       clear()
+      detail.begin(moment, eye, picture)
       if (thing.parent !== scene) scene.add(thing)
       thing.visible = true
       shown = thing
@@ -269,12 +265,8 @@ export function openSet(sign: Sign = signOf()) {
       lying.mesh.updateWorldMatrix(true, false)
       standing.set(0, { place: lying.mesh.matrixWorld.clone(), box: lying.box })
     }
-    const usual = levelFor(acting.count(beat), fine)
-    let given = 0
-    acting.pose(beat, moment, (at, index, size) => {
-      given++
-      const level = size === undefined ? usual : Math.max(levelFor(given, fine), levelAt((size * height) / 2))
-      const crowd = crowdFor(0, lead.cast, cast, level, acting.most)
+    acting.pose(beat, moment, (at, index) => {
+      const crowd = crowdFor(0, lead.cast, cast, detail.of(0, index, acting.most, at, cast.box), acting.most)
       crowd.put(at, -everywhere, everywhere, dress(lead, cast, index))
     })
     if (moment.when !== "between") for (const crowd of crowds.values()) crowd.end(moment)
@@ -305,7 +297,7 @@ export function openSet(sign: Sign = signOf()) {
   ): Stage {
     const ratio = width / height
     letters = spoken
-    fine = height > smallPicture
+    picture = { width, height }
     for (const [key, crowd] of crowds) {
       if (crowds.size <= crowdsHeld) break
       drop(key, crowd)
@@ -392,7 +384,7 @@ export function openSet(sign: Sign = signOf()) {
             cast,
             act,
             acting,
-            height,
+            acting.eye(beat),
             heldAt({ beats: shot.beats, ...(acting.stops ?? shot) }, beat),
             moment,
           )
@@ -421,7 +413,7 @@ export function openSet(sign: Sign = signOf()) {
           sign.write(shot, letters, beatOf(frame))
           standsHere.write(shot, beatOf(frame))
         }
-        pose(shot, castFor, heldOf(frame), ratio, moment, eye(frame).at)
+        pose(shot, castFor, heldOf(frame), ratio, moment, eye(frame))
       },
       eye,
       seen(camera, eye) {
@@ -464,14 +456,14 @@ export function openSet(sign: Sign = signOf()) {
       .intersectObjects(shown.map(({ mesh }) => mesh))
       .find(({ object, instanceId = 0 }) => ownerOf(object)?.shows(instanceId))
     const owner = hit === undefined ? undefined : ownerOf(hit.object)
-    let found: Hit | null = owner === undefined ? null : { slot: owner.slot, index: hit?.instanceId ?? 0 }
+    let found: Hit | null = owner === undefined ? null : { slot: owner.slot }
     let nearest = hit?.distance ?? Infinity
     for (const [slot, { place: at, box }] of standing) {
       const met = caster.ray.clone().applyMatrix4(at.clone().invert()).intersectBox(box, corner)
       const far = met === null ? Infinity : met.applyMatrix4(at).distanceTo(caster.ray.origin)
       if (far >= nearest) continue
       nearest = far
-      found = { slot, index: 0 }
+      found = { slot }
     }
     return found
   }

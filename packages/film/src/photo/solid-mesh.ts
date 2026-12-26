@@ -1,6 +1,7 @@
 import { BufferGeometry, Float32BufferAttribute } from "three"
 import type { Body } from "./body.js"
 import { cells } from "./distance.js"
+import { fewer } from "./fewer.js"
 import { thinned } from "./thinned.js"
 
 type Field = (x: number, y: number) => number
@@ -117,7 +118,8 @@ export function solidMesh({ height, outline, rim, back, rows }: Shape, step: num
         const at = row * wide + column
         const [a, b, c, d] = [kept[at]!, kept[at + 1]!, kept[at + wide]!, kept[at + wide + 1]!]
         if (Math.min(a, b, c, d) < 0) continue
-        if ([a, b, c, d].every((corner) => turned.has(corner))) continue
+        const middle = edge((column + 0.5) * step, (row + 0.5) * step)
+        if (middle <= 0 && [a, b, c, d].every((corner) => turned.has(corner))) continue
         if (side > 0) faces.push(a, c, b, b, c, d)
         else faces.push(a, b, c, c, b, d)
       }
@@ -166,44 +168,65 @@ export function solidMesh({ height, outline, rim, back, rows }: Shape, step: num
   }
 }
 
-function facing(mesh: BufferGeometry): number {
+function frontOf(mesh: BufferGeometry): { readonly area: number; readonly lit: number } {
   const places = mesh.getAttribute("position")
+  const normals = mesh.getAttribute("normal")
   const index = mesh.getIndex()!
-  let area = 0
+  let [area, lit] = [0, 0]
   for (let at = 0; at < index.count; at += 3) {
     const [a, b, c] = [index.getX(at), index.getX(at + 1), index.getX(at + 2)]
     const [x, y] = [places.getX(a), places.getY(a)]
-    area += Math.max(0, (places.getX(b) - x) * (places.getY(c) - y) - (places.getX(c) - x) * (places.getY(b) - y))
+    const seen = Math.max(0, (places.getX(b) - x) * (places.getY(c) - y) - (places.getX(c) - x) * (places.getY(b) - y))
+    area += seen
+    lit += (seen * (normals.getZ(a) + normals.getZ(b) + normals.getZ(c))) / 3
   }
-  return area
+  return { area, lit }
 }
 
-const meshSteps = [
-  { step: finestStep, finest: finestStep, most: Infinity },
-  { step: 4, finest: 4, most: Infinity },
-  { step: 16, finest: 4, most: 40000 },
-  { step: 16, finest: 8, most: 4500 },
-  { step: 32, finest: 16, most: 1500, plain: true },
-  { step: 64, finest: 32, most: 1000, plain: true },
-]
+function partsOf(mesh: BufferGeometry): number {
+  const index = mesh.getIndex()!
+  const leader = Int32Array.from({ length: mesh.getAttribute("position").count }, (_, at) => at)
+  const leaderOf = (at: number) => {
+    let top = at
+    while (leader[top] !== top) top = leader[top] = leader[leader[top]!]!
+    return top
+  }
+  for (let at = 0; at < index.count; at += 3) {
+    const first = leaderOf(index.getX(at))
+    leader[leaderOf(index.getX(at + 1))] = first
+    leader[leaderOf(index.getX(at + 2))] = first
+  }
+  const parts = new Set<number>()
+  for (let at = 0; at < index.count; at += 3) parts.add(leaderOf(index.getX(at)))
+  return parts.size
+}
+
+const spare = 50000
+const farther = [12000, 5000, 2000, 800, 300, 100]
+const sourceStep = 4
 const kept = 0.96
-const leastKept = 0.8
+const leastSource = 0.8
+const mostLost = 0.8
+const leastLit = 0.65
+const wholeLevels = 3
+const lightest = 2500
+const leastThinned = 1000
 
 export function solidMeshes(shape: Shape): BufferGeometry[] {
-  const { rim: _rim, back: _back, ...bare } = shape
-  const made = new Map<string, BufferGeometry>()
-  const meshAt = (step: number, plain = false): BufferGeometry => {
-    const key = `${step}|${plain}`
-    const mesh = made.get(key) ?? solidMesh(plain ? bare : shape, step)
-    made.set(key, mesh)
-    return mesh
-  }
-  const best = facing(meshAt(finestStep))
-  const levels = meshSteps.map(({ step, finest, most, plain = false }) => {
-    let finer = step
-    while (finer > finestStep && facing(meshAt(finer, plain)) < best * (finer > finest ? kept : leastKept)) finer /= 2
-    return thinned(meshAt(finer, plain), most)
+  const finest = solidMesh(shape, finestStep)
+  const rougher = solidMesh(shape, sourceStep)
+  const [fine, rough] = [frontOf(finest), frontOf(rougher)]
+  const broken =
+    rough.area < fine.area * kept || rough.lit < fine.lit * leastSource || partsOf(rougher) > partsOf(finest)
+  const source = broken ? finest : rougher
+  const [safe, ...lighter] = fewer(source, [spare, ...farther], (mesh) => {
+    const { area, lit } = frontOf(mesh)
+    const share = area / fine.area
+    return share > mostLost && share < 1 / mostLost && lit > fine.lit * leastLit
   })
-  for (const mesh of made.values()) if (!levels.includes(mesh)) mesh.dispose()
-  return levels
+  const last = lighter.at(-1) ?? safe ?? source
+  const farthest = last.getIndex()!.count / 3 <= lightest ? last : thinned(source, leastThinned)
+  for (let level = lighter.length; level < farther.length; level++) lighter.push(level < wholeLevels ? last : farthest)
+  if (source !== rougher) rougher.dispose()
+  return [finest, ...lighter]
 }

@@ -90,12 +90,11 @@ function actOf(solid: Solid, lit: IUniform<number>): Act & { readonly free: () =
         most: Math.max(many + 1, 2 ** beats.splits.length),
         under: null,
         leaves: 0,
-        count: (beat) => 2 ** beats.splits.filter((at) => beat >= at).length,
         pose(beat, moment, put) {
           if (moment.when === "between") return
           lit.value = flooded(beat) ? bounced : 0
           if (flooded(beat)) flood.pose(since(beat), moment.when !== "close", put)
-          else split.pose(beat, moment.when !== "close", put)
+          else split.pose(beat, put)
         },
         eye(time) {
           const beat = held(time)

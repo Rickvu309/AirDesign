@@ -29,8 +29,6 @@ export function bakery() {
   }
 }
 
-type Chosen = { readonly index: number; readonly size: number }
-
 export function flooding(thing: Thing, bake: () => Fall, seconds: number, ratio: number) {
   const { radius, size, width, height, deep } = thing
   const halves = [width / 2 / radius, height / 2 / radius, deep / radius] as const
@@ -95,33 +93,32 @@ export function flooding(thing: Thing, bake: () => Fall, seconds: number, ratio:
     return place.compose(at, turn, scale.setScalar(size * (1 - 0.07 * fract(index * 0.618)))).multiply(thing.centred)
   }
 
-  function choose(fall: Fall, now: number): Chosen[] {
+  function choose(fall: Fall, now: number): number[] {
     const lens = lensAt(now)
-    const tall = Math.tan((eye(now).degrees * radians) / 2)
     const clear = gone(now) > 0.6 ? 4 : 0
-    const chosen: Chosen[] = []
+    const chosen: number[] = []
     for (let index = 0; index < fall.many; index++) {
       fall.place(now, index, spot, spin)
       const far = Math.hypot(spot[0]! - lens[0], spot[1]! - lens[1], spot[2]! - lens[2])
       if (far < clear || spot[2]! > lens[2] + 3 || (far > nearby && fall.buried(now, index))) continue
-      chosen.push({ index, size: 1 / Math.max(far, 1) / tall })
+      chosen.push(index)
     }
-    return chosen.sort((one, other) => other.size - one.size)
+    return chosen
   }
 
-  let chosen: readonly Chosen[] = []
+  let chosen: readonly number[] = []
   let covering = false
   return {
     eye,
     open: (now: number) => mix(0.9, 0.26, span(now * rate, 18, 34)),
-    pose(now: number, fresh: boolean, give: (place: Matrix4, index: number, size: number) => void) {
+    pose(now: number, fresh: boolean, give: (place: Matrix4, index: number) => void) {
       const fall = bake()
       if (fresh) {
         chosen = choose(fall, now)
         covering = gone(now) > 0
       }
-      if (covering) give(lastOne(now), fall.many, 1)
-      for (const { index, size: seen } of chosen) give(put(fall, now, index), index, seen)
+      if (covering) give(lastOne(now), fall.many)
+      for (const index of chosen) give(put(fall, now, index), index)
     },
     reach: { at: new Vector3(0, 30, -72).multiplyScalar(radius), radius: 111 * radius },
   }
