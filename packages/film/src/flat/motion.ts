@@ -21,7 +21,7 @@ function between<Value>(line: Line<Value>, beat: number): Between<Value> | undef
 
 const channels = (color: Hex) => [1, 3, 5].map((at) => Number.parseInt(color.slice(at, at + 2), 16))
 
-function mixed({ from, to, time }: Between<Hex>): Hex {
+export function mixed({ from, to, time }: Between<Hex>): Hex {
   const kept = Math.min(1, Math.max(0, time))
   const ends = channels(to)
   return hexOf(channels(from).map((each, at) => each + (ends[at]! - each) * kept))
@@ -94,7 +94,7 @@ const middle = [0.5, 0.5] as const
 
 const left = "before:"
 export const leftId = (id: string) => `${left}${id}`
-export const isLeft = (id: string) => id.startsWith(left)
+export const isLeft = (id: string) => id.startsWith(left) || id.startsWith(`free:${left}`)
 
 export const resting: Now = {
   x: 0,
@@ -121,7 +121,6 @@ function nowOf(tracks: readonly Planned[], beat: number): Now {
   if (tracks.length === 0) return resting
   const now: { -readonly [Name in keyof Now]: Now[Name] } = { ...resting }
   for (const { track, delay, ...lines } of tracks) {
-    if (track.until !== undefined && beat >= track.until) continue
     const at = beat - delay
     for (const [name, line] of lines.numbers) {
       const { from, to, time } = between(line, at)!
@@ -176,7 +175,9 @@ export type Mover = {
   readonly moves: (id: string) => boolean
 }
 
-export function moverOf({ layers, motion }: Pick<FlatShot, "layers" | "motion">): Mover {
+export type Steered = ReadonlyMap<string, (beat: number) => Now>
+
+export function moverOf({ layers, motion }: Pick<FlatShot, "layers" | "motion">, steered?: Steered): Mover {
   const whole = new Map<string, Planned[]>()
   const type = new Map<string, TypeTrack[]>()
   const plan = (track: Track, delay = 0): Planned => ({ ...linesOf(track.keys), track, delay })
@@ -201,9 +202,9 @@ export function moverOf({ layers, motion }: Pick<FlatShot, "layers" | "motion">)
   }
   layers.forEach(visit)
   return {
-    now: (id, beat) => nowOf(whole.get(id) ?? [], beat),
+    now: (id, beat) => steered?.get(id)?.(beat) ?? nowOf(whole.get(id) ?? [], beat),
     type: (id) => type.get(id) ?? [],
-    moves: (id) => whole.has(id) || type.has(id),
+    moves: (id) => whole.has(id) || type.has(id) || steered?.has(id) === true,
   }
 }
 

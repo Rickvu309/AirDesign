@@ -1,15 +1,13 @@
 import {
   type FadeStep,
-  identityMatrix,
   multiplyMatrix,
   outlineOf,
   pathFadeSteps,
   type Resolved,
   roundedRectPath,
-  sameValue,
 } from "@airdesign/doom"
 import { type Brush, lay, type Layer, type Region, setMatrix, sheets, swap, type Tools } from "./brush.js"
-import { halve, hasBody, radiusOf, shadower, shadowReach } from "./effects.js"
+import { average, halve, hasBody, radiusOf, shadower, shadowReach, shadowsIn } from "./effects.js"
 import { filler, type Pictures } from "./fills.js"
 import {
   around,
@@ -24,8 +22,9 @@ import {
   turnOf,
   zoomOf,
 } from "./geometry.js"
+import { grounder } from "./grounds.js"
 import { type Icons, paintIcon } from "./icons.js"
-import { moverOf, type Now, isLeft, sayingAt, sightInto } from "./motion.js"
+import { isLeft, moverOf, type Now, sayingAt, sightInto, type Steered } from "./motion.js"
 import type { FlatShot } from "./shot.js"
 import { drawnPart, paintStrokes } from "./strokes.js"
 import type { TypePiece, Typeface } from "./type-pieces.js"
@@ -49,13 +48,16 @@ const unseen = 0.002
 
 const within = (value: number) => Math.min(1, Math.max(0, value))
 
-export function painterOf(shot: FlatShot, tools: Tools, assets: Assets) {
-  const mover = moverOf(shot)
+type Kept = { readonly steered?: Steered; readonly bodies?: ReadonlyMap<string, Resolved> }
+
+export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steered, bodies }: Kept = {}) {
+  const mover = moverOf(shot, steered)
   let words = mover
   const { path } = tools
   const pool = sheets(tools)
   const fills = filler(tools, assets.pictures)
   const shades = shadower(tools, pool)
+  const paintGround = grounder(shot, tools, pool, fills)
   const write = writer(tools, assets.typeface)
   const living = new Set<string>()
   const enliven = ({ id, children }: Resolved): boolean => {
@@ -82,7 +84,12 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets) {
       region = joined(region, around(cornersIn(pieceMatrix(piece, matrix), grown(piece.box, piece.size * 0.35))))
     if (!node.clip) for (const child of node.children) region = joined(region, reachOf(child, inside, beat))
     const soft = now.blur + radiusOf(node, "layerBlur") / 2
-    return grown(region, (shadowReach([...shadows.under, ...shadows.traced]) + soft * 3) * zoomOf(matrix) + 2)
+    const old = now.body < 1 ? bodies?.get(source.id) : undefined
+    const oldReach = old === undefined ? 0 : shadowReach(shadowsIn(old, mover.now(old.id, beat).lift).under) * 2
+    return grown(
+      region,
+      (Math.max(shadowReach([...shadows.under, ...shadows.traced]), oldReach) + soft * 3) * zoomOf(matrix) + 2,
+    )
   }
 
   function spots(source: Resolved, parent: Matrix, beat: number, into: { x: number; y: number }[] = []) {
@@ -163,8 +170,22 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets) {
 
   function paintOwn(at: At, one: Posed) {
     const body = within(one.now.body)
+    const old = body < 1 ? bodies?.get(one.node.id) : undefined
     if (body >= 1) paintBody(at, one)
-    else if (body > unseen) {
+    else if (old !== undefined) {
+      const { layer } = at
+      const [was, is] = [pool.take(layer.region), pool.take(layer.region)]
+      for (const each of [was, is]) {
+        lay(each, layer)
+        each.brush.globalAlpha = layer.brush.globalAlpha
+      }
+      paintBody({ ...at, layer: was }, posed(old, mover.now(old.id, at.beat), at.matrix))
+      paintBody({ ...at, layer: is }, one)
+      average(was, is, body)
+      swap(layer, was)
+      pool.give(was)
+      pool.give(is)
+    } else if (body > unseen) {
       const alone = pool.take(at.layer.region)
       paintBody(inGroup(at, alone), one)
       lay(at.layer, alone, body * at.layer.brush.globalAlpha)
@@ -358,7 +379,12 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets) {
 
   function raised(nodes: readonly Resolved[], beat: number): readonly Resolved[] {
     if (!nodes.some(({ id }) => mover.moves(id))) return nodes
-    const heights = new Map(nodes.map(({ id }) => [id, isLeft(id) ? 0 : mover.now(id, beat).lift]))
+    const heights = new Map<string, number>()
+    let last = 0
+    for (const { id } of nodes) {
+      if (!isLeft(id)) last = mover.now(id, beat).lift
+      heights.set(id, last)
+    }
     return nodes.toSorted((one, other) => heights.get(one.id)! - heights.get(other.id)!)
   }
 
@@ -401,31 +427,6 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets) {
     (beat) =>
       sightMatrix(sightInto(shot, id, beat), width, height)
 
-  function paintGround(layer: Layer, way: Way, beat: number, wide: number, high: number) {
-    const { ground, leaving } = shot
-    const { region } = layer
-    layGround(layer, way(beat), ground)
-    if (leaving === undefined || beat >= leaving.beats) return
-    if (leaving.ground?.kind !== "image" && sameValue(leaving.ground, ground)) return
-    const old = pool.take(region)
-    layGround(old, sightMatrix(leaving.view, wide, high), leaving.ground)
-    lay(layer, old, 1 - within(beat / leaving.beats))
-    pool.give(old)
-  }
-
-  function layGround({ brush, region }: Layer, view: Matrix, ground: FlatShot["ground"]) {
-    brush.save()
-    brush.setTransform(1, 0, 0, 1, 0, 0)
-    brush.fillStyle = "black"
-    brush.fillRect(0, 0, region.w, region.h)
-    if (ground !== null) {
-      const { w, h } = ground.kind === "image" ? shot.size : region
-      setMatrix(brush, ground.kind === "image" ? view : identityMatrix, region)
-      fills.fill(brush, ground, path(roundedRectPath(w, h, [0, 0, 0, 0])), w, h)
-    }
-    brush.restore()
-  }
-
   function draw(brush: Brush, { width, height }: { readonly width: number; readonly height: number }, when: Moment) {
     moment = when
     words = sayingAt(mover, (when.open + when.close) / 2)
@@ -436,7 +437,7 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets) {
       if (!ways.has(depthOf(node))) ways.set(depthOf(node), wayFor(width, height, node.id))
     const depths = [...ways.keys()]
     const scene = (layer: Layer, beat: number, still: boolean) => {
-      paintGround(layer, ways.get(0)!, beat, width, height)
+      paintGround(layer, ways.get(0)!(beat), beat, { width, height })
       const runs: { depth: number; nodes: Resolved[] }[] = []
       for (const node of shot.layers) {
         const depth = depthOf(node)

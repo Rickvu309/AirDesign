@@ -68,7 +68,9 @@ export function flatsOf(media: Media) {
   }
 
   async function made({ before, ...own }: FlatShot): Promise<Held> {
-    const shot = before === undefined || own.same === undefined ? own : carriedOver(before, own, own.same)
+    const { shot, ...kept } =
+      before === undefined || own.same === undefined ? { shot: own } : carriedOver(before, own, own.same)
+    const drawn = { ...shot, layers: [...shot.layers, ...("bodies" in kept ? kept.bodies.values() : [])] }
     const missing: string[] = []
     const gather = async <Value>(ids: Iterable<string>, get: (id: string) => Promise<Value>) => {
       const found = new Map<string, Value>()
@@ -83,8 +85,8 @@ export function flatsOf(media: Media) {
       return found
     }
     const [pictures, icons] = await Promise.all([
-      gather(imagesIn(shot), async (id) => picture.get(id, async () => pictureOf(id))),
-      gather(iconsIn(shot), async (id) => icon.get(id, async () => iconOf(`${iconMark}${id}`))),
+      gather(imagesIn(drawn), async (id) => picture.get(id, async () => pictureOf(id))),
+      gather(iconsIn(drawn), async (id) => icon.get(id, async () => iconOf(`${iconMark}${id}`))),
       ...[...facesIn(shot.layers).keys()].map(async (family) => {
         if (files.has(family)) return
         files.set(family, new Uint8Array(await (await media(`${faceMark}${family}`)).arrayBuffer()))
@@ -98,7 +100,7 @@ export function flatsOf(media: Media) {
       icons: (name: string, tint: string | undefined) =>
         icons.get(iconId(name, tint)) ?? [...icons].find(([id]) => id.startsWith(iconId(name)))?.[1],
     }
-    return { painter: painterOf(shot, tools, assets), missing }
+    return { painter: painterOf(shot, tools, assets, kept), missing }
   }
 
   function canvasFor(use: Use, { width, height }: Size): OffscreenCanvas {

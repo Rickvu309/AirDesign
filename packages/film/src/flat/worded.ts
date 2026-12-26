@@ -1,4 +1,4 @@
-import { type Resolved, sameValue } from "@airdesign/doom"
+import { type Resolved, type ResolvedPaint, sameValue } from "@airdesign/doom"
 import type { Found, Spot } from "./stood.js"
 
 const runsOf = ({ text }: Resolved) => text?.lines.flatMap(({ runs }) => runs) ?? []
@@ -36,7 +36,16 @@ const lookOf = (node: Resolved) => {
   }))
 }
 
-const plainly = ({ now }: Found) => now.text === undefined && now.count === undefined && now.typed >= 1
+const plainly = ({ now }: Pick<Found, "now">) =>
+  now.text === undefined && now.count === undefined && now.typed >= 1 && now.reveal >= 1
 
-export const sameLook = (was: Found, next: Found) =>
-  plainly(was) && plainly(next) && sameValue(lookOf(was.source), lookOf(next.source))
+export const sameLook = (was: Pick<Found, "source" | "now">, next: Pick<Found, "source" | "now">) =>
+  was.now.weight === next.now.weight &&
+  plainly(was) &&
+  plainly(next) &&
+  sameValue(lookOf(was.source), lookOf(next.source))
+
+export const onlyColor = (paints: readonly ResolvedPaint[]) => {
+  const [first] = paints
+  return paints.length === 1 && first?.kind === "solid" ? first.color : undefined
+}

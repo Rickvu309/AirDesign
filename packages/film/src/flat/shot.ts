@@ -50,7 +50,6 @@ export type Track = {
   readonly side?: Side
   readonly pin?: readonly [number, number]
   readonly caret?: boolean
-  readonly until?: number
   readonly keys: readonly Key[]
 }
 

@@ -146,7 +146,7 @@ export function shadower({ path }: Tools, { take, give }: Sheets) {
     for (let at = 0; at < steps; at++) {
       const angle = at * 2.399963
       const reach = spread * Math.sqrt(-2 * Math.log(1 - (at + 0.5) / steps))
-      average(total, from, at, [Math.cos(angle) * reach, Math.sin(angle) * reach])
+      average(total, from, 1 / (at + 1), [Math.cos(angle) * reach, Math.sin(angle) * reach])
     }
     return total
   }
@@ -162,12 +162,11 @@ export function halve({ brush, region: { w, h } }: Layer, { sheet }: Layer) {
   brush.restore()
 }
 
-function average({ brush, region: { w, h } }: Layer, { sheet }: Layer, at: number, [x, y] = [0, 0]) {
-  const share = 1 / (at + 1)
+export function average({ brush, region: { w, h } }: Layer, { sheet }: Layer, share: number, [x, y] = [0, 0]) {
   brush.save()
   brush.setTransform(1, 0, 0, 1, 0, 0)
   brush.globalAlpha = share
-  if (at > 0) {
+  if (share < 1) {
     brush.globalCompositeOperation = "destination-out"
     brush.fillStyle = "black"
     brush.fillRect(0, 0, w, h)
