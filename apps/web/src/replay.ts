@@ -11,6 +11,7 @@ type Settings = {
 
 const productionHost = "studio.airdesign.app"
 const media = ["img", "image", "picture", "svg", "video", "audio", "canvas", "object", "embed", "iframe"]
+const slideCopies = ["[data-slide-thumb]", "[data-print-sheet]"]
 const wordAttributes = new Set(["title", "placeholder", "alt", "value", "label", "content"])
 
 const maskWords = (name: string, value: string) =>
@@ -50,7 +51,7 @@ const replayOptions = {
     maskAllInputs: true,
     maskTextSelector: "*",
     maskAttributeFn: maskWords,
-    blockSelector: media.join(", "),
+    blockSelector: [...media, ...slideCopies].join(", "),
     recordHeaders: false,
     recordBody: false,
     recordCrossOriginIframes: false,

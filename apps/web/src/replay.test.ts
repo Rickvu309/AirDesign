@@ -1,6 +1,10 @@
 import { productVersion } from "@airdesign/catalog"
+import { Filmstrip } from "@airdesign/render"
 import * as Sentry from "@sentry/react"
 import posthog from "posthog-js"
+import recorder from "posthog-js/dist/posthog-recorder.js?raw"
+import { createElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
 import { afterEach, expect, it, vi } from "vitest"
 import { startReplay } from "./replay"
 
@@ -103,6 +107,49 @@ it("masks every text and input and leaves media, console and network out of a re
   for (const name of ["title", "placeholder", "alt", "value", "aria-label", "data-slide-title"])
     expect(mask(name, "Q3 Board Plan")).toBe("*************")
   for (const name of ["class", "style", "id", "role"]) expect(mask(name, "deck-card")).toBe("deck-card")
+})
+
+type Node = {
+  readonly id: number
+  readonly attributes?: Readonly<Record<string, unknown>>
+  readonly textContent?: string
+  readonly childNodes?: readonly Node[]
+}
+type Snapshot = {
+  readonly type: number
+  readonly data: { readonly node?: Node; readonly source?: number; readonly id?: number }
+}
+
+async function recordedClick(html: string, target: string) {
+  const module = "jsdom"
+  const { JSDOM } = await import(module)
+  const { window } = new JSDOM(html, { runScripts: "outside-only", pretendToBeVisual: true })
+  window.eval(recorder)
+  const events: Snapshot[] = []
+  const emit = (event: Snapshot) => events.push(event)
+  const stop = window.__PosthogExtensions__.rrweb.record({ ...options().config.session_recording, emit })
+  window.document.querySelector(target)?.dispatchEvent(new window.MouseEvent("click", { bubbles: true }))
+  stop()
+  const every = (node: Node): readonly Node[] => [node, ...(node.childNodes ?? []).flatMap(every)]
+  return {
+    nodes: events.flatMap(({ data }) => (data.node === undefined ? [] : every(data.node))),
+    pressed: events.flatMap(({ type, data }) => (type === 3 && data.source === 2 ? [data.id] : [])),
+  }
+}
+
+it("records which small slide a person presses, and nothing painted in it or in the sheet a PDF prints", async () => {
+  await startReplay({ MODE: "production", VITE_POSTHOG_KEY: key }, person, production)
+  const small = renderToStaticMarkup(createElement(Filmstrip, { width: 160, height: 90, paint: () => null }))
+  const painted = "<i>Q3 Board Plan</i>"
+  const { nodes, pressed } = await recordedClick(
+    `<button data-slide-entry="2" aria-current="true">${small.replace("></div>", `>${painted}</div>`)}</button>
+    <div data-print-sheet>${painted}</div>
+    <div data-slide-box>${painted}</div>`,
+    "button",
+  )
+  expect(nodes.map(({ textContent }) => textContent?.trim()).filter(Boolean)).toEqual(["** ***** ****"])
+  const button = nodes.find(({ attributes }) => attributes?.["aria-current"] === "****")
+  expect(pressed).toEqual([button?.id])
 })
 
 it("tags every Sentry error with the PostHog replay of its session", async () => {
