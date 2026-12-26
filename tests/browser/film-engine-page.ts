@@ -72,7 +72,14 @@ async function filmLooks(blob: Blob, seconds: number): Promise<Looks> {
   video.muted = true
   video.src = URL.createObjectURL(blob)
   await new Promise((resolve) => (video.onloadeddata = resolve))
-  const sought = new Promise((resolve) => video.requestVideoFrameCallback(resolve))
+  const sought = new Promise<void>((resolve) => {
+    const look = () =>
+      video.requestVideoFrameCallback((_now, { mediaTime }) => {
+        if (Math.abs(seconds - mediaTime) < 0.05) resolve()
+        else look()
+      })
+    look()
+  })
   video.currentTime = seconds
   await sought
   return looksOf(video, video.videoWidth, video.videoHeight)
