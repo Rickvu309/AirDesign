@@ -3,13 +3,12 @@ import { useCallback, useState } from "react"
 import type { Announcement } from "@/components/ui/announcer"
 import { toast } from "@/components/ui/toast"
 import { slideListCopy } from "@/copy/slide-list-copy"
+import { useOpenProduct } from "@/lib/open-product"
 import { deleteSlides, duplicateSlides, type EditorClient } from "../deck-session/index"
 import type { SlideKey } from "../slide-list/index"
 import { type FilmCut, filmOf, readFilm } from "./read-film"
 import { orderWrites } from "./shot-order"
 import type { FilmPlayer } from "./use-film-player"
-
-const words = slideListCopy.motion
 
 export const focusShot = (keyboard: boolean) =>
   requestAnimationFrame(() =>
@@ -19,6 +18,7 @@ export const focusShot = (keyboard: boolean) =>
   )
 
 export function useShotChanges(client: EditorClient, cuts: readonly FilmCut[], land: FilmPlayer["land"]) {
+  const words = slideListCopy[useOpenProduct()]
   const [said, setSaid] = useState<Announcement | null>(null)
   const say = useCallback((text: string) => setSaid((held) => ({ text, odd: !(held?.odd ?? true) })), [])
   const made = (writes: readonly doom.Write[]) => {
