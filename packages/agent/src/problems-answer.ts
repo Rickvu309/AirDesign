@@ -19,7 +19,7 @@ import { layoutChecked, shownProblems } from "./budget.js"
 import type { DeckId } from "@airdesign/catalog"
 
 import type { DeckHost, Unmeasured } from "./deck-host.js"
-import { filmProblems } from "./film-problems.js"
+import { filmProblems, timingOf } from "./film-problems.js"
 import { type Turns, turns } from "./hand-back.js"
 import { letterOnes } from "./letter-one.js"
 import { madeInTab } from "./once-ids.js"
@@ -397,6 +397,14 @@ export const checkedOf = (
   touched: () => readonly doom.NodeId[],
 ): Promise<Checked> => printsAway(() => checkedHere(host, deck, fold, touched), host.account)
 
+async function flatBoxes(host: DeckHost, fold: doom.Doom, slides: readonly doom.NodeId[]) {
+  const flat = slides.filter((slide) => timingOf(fold, slide) !== undefined)
+  const layers = flat.flatMap((slide) => [slide, ...doom.descendantsOf(fold, slide).map(({ id }) => id)])
+  const measured = layers.length === 0 ? undefined : await host.measure?.([fold], undefined, undefined, layers)
+  if (measured === undefined || typeof measured === "string") return undefined
+  return new Map(flat.flatMap((slide) => [...doom.solveLayout(fold, slide, measured.measure)]))
+}
+
 async function checkedHere(
   host: DeckHost,
   deck: DeckId,
@@ -405,8 +413,16 @@ async function checkedHere(
 ): Promise<Checked> {
   try {
     const slides = touched()
-    if (doom.deckProduct(fold) === "motion")
-      return { laid: { problems: filmProblems(fold, slides), layout: "untouched" } }
+    if (doom.deckProduct(fold) === "motion") {
+      const tied = doom.slidesOf(fold).filter(({ id }) => !slides.includes(id) && timingOf(fold, id) !== undefined)
+      const beside = filmProblems(
+        fold,
+        tied.map(({ id }) => id),
+      ).filter(({ code }) => code === "move-lost")
+      const problems = [...filmProblems(fold, slides), ...(slides.length === 0 ? [] : beside)]
+      const boxes = await flatBoxes(host, fold, slides)
+      return { laid: { problems, layout: "untouched", ...(boxes === undefined ? {} : { boxes }) } }
+    }
     const stale = staleNumbers(fold, slides)
     const numbers = [
       ...stale.unchecked.map((slide) => ({ slide, numbers: true as const })),

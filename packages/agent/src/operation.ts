@@ -104,6 +104,7 @@ type OperationBase<Name extends string, Field extends string> = {
   readonly deck?: undefined
   readonly name: Name
   readonly fields: readonly Field[]
+  readonly product?: doom.Product
   readonly guide?: string
   readonly example: string
 }

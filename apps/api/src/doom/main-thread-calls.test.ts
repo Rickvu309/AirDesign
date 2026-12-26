@@ -213,6 +213,10 @@ const worst: Readonly<Record<string, ((at: Swept) => string) | typeof own>> = {
   admin: own,
   credits: own,
   handleFeedback: own,
+  animate: own,
+  camera: own,
+  same: own,
+  shift: own,
 }
 
 const tools: Readonly<Record<string, (at: Crafted) => Readonly<Record<string, unknown>>>> = {

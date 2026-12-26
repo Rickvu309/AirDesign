@@ -58,7 +58,7 @@ import { rangesOf, wordLooksOf } from "./word-looks.js"
 import { type NamedLook, namedValues } from "./intent-named.js"
 import { readDeckSize, type Props } from "../model/index.js"
 import { type ValueChanges, readValueChanges } from "../model/index.js"
-import type { Shot, Variables } from "../model/index.js"
+import type { Motion, Shot, Timing, Variables } from "../model/index.js"
 
 export type { IntentBox, IntentFill, IntentGradient, IntentLook } from "../model/index.js"
 export type { IntentColor } from "../model/index.js"
@@ -118,7 +118,9 @@ export type Intent =
         readonly name?: string
         readonly notes?: string
         readonly props?: Shot
+        readonly timing?: Timing
       }
+      readonly motion?: ReadonlyMap<NodeId, Motion | null>
     }
   | {
       readonly op: "repaint"

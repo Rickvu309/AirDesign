@@ -59,6 +59,8 @@ MeasureLayout
 MeasureProbe
 MediaType
 MissingGlyphs
+Motion
+Move
 Natural
 Node
 NodeId
@@ -121,6 +123,7 @@ TextPatch
 TextRun
 TextStyleName
 Theme
+Timing
 TreeNode
 TreeRefused
 TreeSlide
@@ -134,6 +137,7 @@ Write
 WriteKey
 acceptedMedia
 adjustOf
+amongLayers
 applyEdit
 applyMatrix
 arrowhead
@@ -189,6 +193,7 @@ embeddedPngLimits
 emptyDoom
 expand
 familyOf
+feels
 filmFaults
 filmFileLimits
 filmMedia
@@ -231,6 +236,7 @@ isLaidOut
 isLive
 isRefusal
 joinedTops
+joins
 jpegOrientation
 keptByHand
 labelStyle
@@ -263,6 +269,7 @@ mediaTypes
 misbinding
 missingGlyphsIn
 mixedStop
+moveSides
 moveToSlide
 multiplyMatrix
 namedColor
@@ -284,6 +291,8 @@ paragraphAligns
 paragraphsTouching
 parentOf
 parseTheme
+partOrders
+partings
 pasteWrites
 pathFadeSteps
 pathHolds
@@ -313,11 +322,13 @@ readIntent
 readLanded
 readLinkAddress
 readMarkup
+readMotion
 readNodeId
 readRunEdit
 readRunTurn
 readRuns
 readStoredNode
+readTiming
 reboundWrites
 redactDeck
 redactDeckSteps

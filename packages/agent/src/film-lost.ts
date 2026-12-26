@@ -1,0 +1,64 @@
+import * as doom from "@airdesign/doom"
+import { say, type Said } from "@airdesign/taste"
+
+import { named } from "./layer-words.js"
+
+type Waiting = { readonly layer: doom.NodeId; readonly move: number }
+
+const marks = ["with", "after", "before"] as const
+
+export function lostIn(view: doom.Doom, slide: doom.NodeId, before: doom.NodeId | undefined): readonly Said[] {
+  const layersOf = (shot: doom.NodeId | undefined): ReadonlySet<doom.NodeId> =>
+    new Set(shot === undefined ? [] : doom.descendantsOf(view, shot).map(({ id }) => id))
+  const [here, earlier] = [layersOf(slide), layersOf(before)]
+  const movesOf = (id: doom.NodeId) => doom.propOf(view.nodes.get(id), "motion")?.moves ?? []
+  const waits = ({ layer, move }: Waiting): readonly Waiting[] =>
+    marks.flatMap((name) => {
+      const mark = movesOf(layer).find(({ id }) => id === move)?.[name]
+      if (mark === undefined) return []
+      const own = movesOf(mark.layer).filter(({ id }) => mark.move === undefined || id === mark.move)
+      return own.flatMap(({ id }) =>
+        mark.move === undefined && mark.layer === layer && id >= move ? [] : [{ layer: mark.layer, move: id }],
+      )
+    })
+  const circles = (first: Waiting) => {
+    const seen = new Set<string>()
+    for (const open = [...waits(first)]; open.length > 0;) {
+      const one = open.pop()!
+      const key = `${one.layer} ${String(one.move)}`
+      if (one.layer === first.layer && one.move === first.move) return true
+      if (!seen.has(key)) open.push(...waits(one))
+      seen.add(key)
+    }
+    return false
+  }
+  const found: Said[] = []
+  for (const layer of here)
+    for (const move of movesOf(layer)) {
+      const lost = (words: Said) => found.push(say`Move ${move.id} of ${named(view, layer)} ${words}`)
+      const wrong = marks
+        .flatMap((name) => move[name] ?? [])
+        .find((mark) => {
+          const theirs = here.has(mark.layer) ? movesOf(mark.layer) : []
+          return mark.move === undefined ? theirs.length === 0 : !theirs.some(({ id }) => id === mark.move)
+        })
+      if (wrong !== undefined)
+        lost(say`waits for a move that is not in this shot, so it plays at beat 0. Say again when it starts.`)
+      else if (circles({ layer, move: move.id }))
+        lost(say`waits for itself through other moves, so it plays at beat 0. Give one of them a beat.`)
+      const poses = [move.from, move.to, ...(move.steps ?? [])]
+      const goes = [move.near, ...poses.map((pose) => pose?.on), ...poses.slice(1).map((pose) => pose?.as)]
+      const from = move.from?.as
+      if (
+        goes.some((id) => id !== undefined && !here.has(id)) ||
+        (from !== undefined && !here.has(from) && !earlier.has(from))
+      )
+        lost(say`goes to or comes from a layer that is gone. Name one that is there.`)
+    }
+  const { camera = [], join } = doom.propOf(view.nodes.get(slide), "timing") ?? {}
+  if (camera.some(({ see }) => see !== undefined && !here.has(see)))
+    found.push(say`The camera looks at a layer that is gone. Send camera again.`)
+  if (join?.layer !== undefined && !here.has(join.layer) && !earlier.has(join.layer))
+    found.push(say`The join uses a layer that is gone.`)
+  return found
+}

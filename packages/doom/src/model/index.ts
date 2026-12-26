@@ -105,6 +105,8 @@ export {
   moveSides,
   partings,
   partOrders,
+  readMotion,
+  readTiming,
 } from "./motion.js"
 export { type Film, filmWriteKey, fitsFilm, materialsOf, mediaInFilm, tracksOf, withFilmEntry } from "./film.js"
 export { foldToJson, readFold, readLanded, readRuns, readStoredNode, revsToJson, runsToJson } from "./fold-json.js"

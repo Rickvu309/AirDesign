@@ -15,7 +15,20 @@ import {
   wrongIn,
 } from "./film-photos.js"
 import { placedShot, placesOf } from "./film-place.js"
-import { filmProblems, shotIn } from "./film-problems.js"
+import {
+  asksFlat,
+  insertFlat,
+  insertLayer,
+  isFlat,
+  layerVerbs,
+  movesLayers,
+  onLayers,
+  readFlat,
+  updateFlat,
+  updateLayer,
+} from "./film-flat.js"
+import { forgetMove, handleOf } from "./film-moves.js"
+import { filmProblems, shotIn, timingOf } from "./film-problems.js"
 import { type Photos, photoOf, shotFields, shotFrom, toldShot } from "./film-shot-fields.js"
 import { defineOperation, type Operation, type OperationContext, roots, targeted } from "./operation.js"
 
@@ -41,7 +54,8 @@ function paintsLeft(view: doom.Doom, target: doom.NodeId | undefined, next: doom
   return Object.fromEntries(gone.map((id) => [`material.${id}`, null]))
 }
 
-const emptyIn = (view: doom.Doom) => doom.slidesOf(view).find(({ id }) => doom.childrenOf(view, id).length === 0)?.id
+const emptyIn = (view: doom.Doom) =>
+  doom.slidesOf(view).find(({ id }) => !isFlat(view, id) && doom.childrenOf(view, id).length === 0)?.id
 
 async function writeShot(at: OperationContext, target: doom.NodeId | undefined, asked: Fields) {
   const { after, name, idea, ...look } = asked
@@ -96,10 +110,14 @@ const insert = defineOperation({
       at.named(asked.name, [id])
       return id
     }
-    if (kind !== "shot")
-      return wrongIn(at)("kind", 'A film takes insert({ kind: "photo" }) and insert({ kind: "shot" }).')
-    only(at, asked, ["after", ...shotFields], "A shot")
+    if (kind !== "shot") return insertLayer(at, fields)
     const empty = asked.after === undefined ? emptyIn(at.view) : undefined
+    if (asksFlat(asked)) {
+      const made = await insertFlat(at, empty, asked)
+      at.named(asked.name, made === undefined ? [] : [made])
+      return made
+    }
+    only(at, asked, ["after", ...shotFields], "A shot of a photo")
     const added = await writeShot(at, empty, asked)
     const shot = empty ?? added.find((id) => at.view.nodes.get(id)?.type === "slide")
     at.named(asked.name, shot === undefined ? [] : [shot])
@@ -121,13 +139,17 @@ const update = defineOperation({
       return undefined
     }
     const shot = shotNode(at, target)
+    if (isFlat(at.view, shot)) {
+      await (shot === target ? updateFlat(at, shot, asked) : updateLayer(at, { target, ...asked }))
+      return undefined
+    }
     only(at, asked, shotFields, "A shot")
     await writeShot(at, shot, asked)
     return undefined
   },
 })
 
-const remove = defineOperation({
+const remove: Operation = defineOperation({
   name: "remove",
   fields: ["target", "targets"],
   writes: true,
@@ -135,6 +157,15 @@ const remove = defineOperation({
   example: "remove({ target: shot })",
   run: async (at, fields) => {
     const { targets } = targeted(fields)
+    const moves = (targets as readonly unknown[]).flatMap((each) => handleOf(each) ?? [])
+    if (moves.length > 0) {
+      const others = (targets as readonly unknown[]).filter((each) => handleOf(each) === undefined)
+      await at.allOrNothing(async () => {
+        for (const move of moves) await forgetMove(at, move as Fields)
+        if (others.length > 0) await remove.run(at, { targets: others })
+      })
+      return
+    }
     const photos = photosIn(at.view)
     const gone = (targets as readonly unknown[]).filter((id): id is string => typeof id === "string" && photos.has(id))
     if (gone.length === 0) {
@@ -173,16 +204,17 @@ function shotsOf(view: doom.Doom) {
   const { tempo } = soundOf(view)
   let beat = 0
   return doom.slidesOf(view).map((slide) => {
-    const beats = shotIn(view, slide.id)?.beats ?? 0
+    const beats = shotIn(view, slide.id)?.beats ?? timingOf(view, slide.id)?.beats ?? 0
     const idea = doom.propOf(slide, "notes")?.chars
-    const starts = rounded((beat * 60) / tempo)
+    const first = beat
     beat += doom.propOf(slide, "skipped") === true ? 0 : beats
     return {
       id: slide.id,
       name: doom.propOf(slide, "name") ?? "",
       ...(idea === undefined || idea === "" ? {} : { idea }),
       beats,
-      starts,
+      first,
+      starts: rounded((first * 60) / tempo),
       seconds: rounded((beats * 60) / tempo),
     }
   })
@@ -211,7 +243,7 @@ const get = defineOperation({
   fields: ["target"],
   open: {},
   example: "get().shots",
-  run: (at, { target, ...rest }) => {
+  run: async (at, { target, ...rest }) => {
     only(at, rest, ["target"], "get")
     at.read()
     const { view } = at
@@ -235,6 +267,8 @@ const get = defineOperation({
     }
     const slide = shotNode(at, target)
     const shot = shotIn(view, slide)
+    if (isFlat(view, slide))
+      return { ...(slide === target ? shots.find(({ id }) => id === slide) : {}), ...(await readFlat(at, target)) }
     return {
       ...shots.find(({ id }) => id === slide),
       ...(shot === undefined ? {} : toldShot(shot, photos)),
@@ -268,6 +302,8 @@ const variables = defineOperation({
   },
 })
 
+const designed = "A shot of layers is shown as designed, once everything has arrived."
+
 const screenshot = defineOperation({
   name: "screenshot",
   fields: ["target"],
@@ -277,8 +313,18 @@ const screenshot = defineOperation({
     only(at, rest, ["target"], "screenshot")
     const photo = typeof target === "string" ? photosIn(at.view).get(target) : undefined
     if (photo !== undefined) return lookAt(at, photo)
-    if (target === undefined) at.sheet()
-    else at.screenshot(shotNode(at, target), screenshotWidths.usual)
+    const flat = doom.slidesOf(at.view).filter(({ id }) => isFlat(at.view, id)).length
+    if (target === undefined) {
+      at.sheet()
+      if (flat > 0)
+        return flat === doom.slidesOf(at.view).length
+          ? designed
+          : `${designed} A shot of a photo is shown at four moments.`
+    } else {
+      const shot = shotNode(at, target)
+      at.screenshot(shot, screenshotWidths.usual)
+      if (isFlat(at.view, shot)) return designed
+    }
     return "Each picture shows a shot at four moments, left to right, then down: its first frame, a third, two thirds, its last frame."
   },
 })
@@ -296,11 +342,21 @@ const copy = defineOperation({
 })
 
 const own: readonly Operation[] = [insert, update, remove, get, variables, screenshot, copy]
-const shared: readonly string[] = ["move"]
 const refusing: readonly string[] = ["exportDeck", "presentLink"]
 
-export const filmVerbs: readonly string[] = [...own.map(({ name }) => name), ...shared]
+const directing: readonly string[] = ["animate", "camera", "shift", "same"]
 
-export function filmOperationOf(verb: string, held: Operation): Operation | undefined {
-  return own.find(({ name }) => name === verb) ?? ([...shared, ...refusing].includes(verb) ? held : undefined)
+const verbs: readonly string[] = [...own.map(({ name }) => name), "move", ...directing, ...layerVerbs]
+
+function filmOperationOf(verb: string, held: Operation): Operation | undefined {
+  if (layerVerbs.includes(verb)) return onLayers(held)
+  if (verb === "move") return movesLayers(held)
+  const passes = held.product === "motion" || refusing.includes(verb)
+  return own.find(({ name }) => name === verb) ?? (passes ? held : undefined)
+}
+
+export function operationIn(product: doom.Product, verb: string, held: Operation): Operation | string {
+  if (held.readsNoDeck === true) return held
+  if (product === "motion") return filmOperationOf(verb, held) ?? `A film takes no ${verb}. Use ${verbs.join(", ")}.`
+  return held.product === undefined ? held : `${verb} works in a film, and this file is none.`
 }

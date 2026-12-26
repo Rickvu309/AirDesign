@@ -10,7 +10,7 @@ import { grownResize, resizedBelowMinimum, resizedPastFit } from "./box-minimum.
 import { imagesPerCall, laidAheadChars, shotsPerCall } from "./budget.js"
 import { budgeted, CallRefused, charged, handBackIfDrawn, owedRest, unlessRefused } from "./call-budget.js"
 import type { DeckHost, Opened, Shot, Traced } from "./deck-host.js"
-import { filmOperationOf, filmVerbs } from "./film-ops.js"
+import { operationIn } from "./film-ops.js"
 import { askedField } from "./film-shot-fields.js"
 import { withCatalogFonts } from "./font-names.js"
 import { withKnownIcons } from "./icon-names.js"
@@ -522,10 +522,8 @@ export async function runOperation(plan: Plan, verb: Verb, raw: unknown): Promis
   const op = plan.ops
   const fields = fieldsOf(raw)
   const held = deckOperationOf(verb)!
-  const film = doom.deckProduct(plan.view) === "motion"
-  const operation = film && held.readsNoDeck !== true ? filmOperationOf(verb, held) : held
-  if (operation === undefined)
-    return stop(plan, op, verb, refused("field", { note: `A film takes no ${verb}. Use ${filmVerbs.join(", ")}.` }))
+  const operation = operationIn(doom.deckProduct(plan.view), verb, held)
+  if (typeof operation === "string") return stop(plan, op, verb, refused("field", { note: operation }))
   const open =
     operation.open !== undefined && Object.entries(operation.open).every(([key, value]) => fields[key] === value)
   if (!open) known(plan, op, verb, fields)

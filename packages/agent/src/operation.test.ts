@@ -11,13 +11,14 @@ import { brandImages } from "./testing/brand-logos.js"
 import { evalTemplates } from "./testing/eval-deck.js"
 import { photoStandIn } from "./testing/photo-stand-in.js"
 import { memoryDecks, started } from "./testing/memory-decks.js"
+import { layeredFilm } from "./testing/open-film.js"
 import { verbs } from "./verb-fields.js"
 
 const answerBytes = 24_000
 const estimate = doom.measureWith({})
 
-function agent() {
-  const decks = memoryDecks(started, new Map(), evalTemplates())
+function agent(product?: doom.Product) {
+  const decks = memoryDecks(product === "motion" ? layeredFilm : started, new Map(), evalTemplates())
   const sent: doom.Write[][] = []
   const host: DeckHost = {
     ...decks,
@@ -57,7 +58,12 @@ type Any = Operation | AccountOperation
 
 const deckless = (operation: Any) => operation.deck === "none"
 
-const script = (operation: Any, text: string) => (deckless(operation) ? text : `const slide = get().slides[0]\n${text}`)
+const productOf = (operation: Any) => (operation.deck === undefined ? operation.product : undefined)
+
+const script = (operation: Any, text: string) => {
+  if (deckless(operation)) return text
+  return `const slide = ${productOf(operation) === "motion" ? "get().shots[0].id" : "get().slides[0]"}\n${text}`
+}
 
 const calling = (operation: Any, id: DeckId, text: string) =>
   deckless(operation) ? { script: text } : { deck: id, script: text }
@@ -175,7 +181,7 @@ describe.each(Object.entries(operations as Readonly<Record<string, Any>>))("the 
     const named =
       operation.guide === undefined
         ? operationList
-        : (guides("deck").find((guide) => guide.name === operation.guide)?.markdown ?? "")
+        : (guides(productOf(operation) ?? "deck").find((guide) => guide.name === operation.guide)?.markdown ?? "")
     expect(named).toContain(`\`${operation.name}(`)
   })
 
@@ -186,7 +192,7 @@ describe.each(Object.entries(operations as Readonly<Record<string, Any>>))("the 
   })
 
   it("takes each field it lists", async () => {
-    const { call, deck } = agent()
+    const { call, deck } = agent(productOf(operation))
     const id = await deck()
     const open = operation.deck === undefined ? operation.open : undefined
     for (const field of operation.fields) {
@@ -203,7 +209,7 @@ describe.each(Object.entries(operations as Readonly<Record<string, Any>>))("the 
   })
 
   it("refuses a field it does not take", async () => {
-    const { call, deck } = agent()
+    const { call, deck } = agent(productOf(operation))
     const answer = await call("execute", calling(operation, await deck(), `${operation.name}({ notAField: 1 })`))
     expect(answer.fields).toMatchObject({ ok: false, refusal: "field" })
     if (operation.deck === undefined)
@@ -217,7 +223,7 @@ describe.each(Object.entries(operations as Readonly<Record<string, Any>>))("the 
     expect(operation.example).toContain(`${operation.name}(`)
     expect(projectTools(catalog).map((tool) => tool.name)).toContain("airdesign_execute")
     expect(airaTools.map((tool) => tool.name)).toContain("airdesign_execute")
-    const { call, deck } = agent()
+    const { call, deck } = agent(productOf(operation))
     const answer = await call("execute", calling(operation, await deck(), script(operation, operation.example)))
     if (personOnly.has(operation.name)) return expect(answer.fields).toMatchObject({ ok: false, refusal: "person" })
     expect(answer.ok, JSON.stringify(answer.fields)).toBe(true)
@@ -231,7 +237,7 @@ describe.each(Object.entries(operations as Readonly<Record<string, Any>>))("the 
       ? "lands what its example sets as one Doom edit that undoing the run takes back"
       : "lands nothing from its example",
     async () => {
-      const { call, deck, shape } = agent()
+      const { call, deck, shape } = agent(productOf(operation))
       const id = await deck()
       const before = shape(id)
       const answer = await call("execute", calling(operation, id, script(operation, operation.example)))
@@ -248,7 +254,7 @@ describe.each(Object.entries(operations as Readonly<Record<string, Any>>))("the 
   )
 
   it("lands exactly the writes recorded for its example", async () => {
-    const { call, deck, sent } = agent()
+    const { call, deck, sent } = agent(productOf(operation))
     const id = await deck()
     const from = sent.length
     await call("execute", calling(operation, id, script(operation, operation.example)))

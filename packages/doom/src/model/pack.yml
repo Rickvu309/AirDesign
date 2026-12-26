@@ -49,7 +49,8 @@ door:
       ]
     film.ts: [Film, filmWriteKey, fitsFilm, materialsOf, mediaInFilm, tracksOf, withFilmEntry]
     film-shot.ts: [Shot, castsOf, recast, shotBlock]
-    motion.ts: [Motion, Move, Pose, Timing, amongLayers, feels, joins, moveSides, partings, partOrders]
+    motion.ts:
+      [Motion, Move, Pose, Timing, amongLayers, feels, joins, moveSides, partings, partOrders, readMotion, readTiming]
     hand-marks.ts: [blockMark, drawnFresh, handOf, handWriteKey, marksAfter]
     delta-map.ts: [deltaOver]
     doom-walk.ts:

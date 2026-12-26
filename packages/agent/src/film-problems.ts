@@ -1,6 +1,8 @@
 import * as doom from "@airdesign/doom"
 import { photoBehind, say, type Said } from "@airdesign/taste"
 
+import { lostIn } from "./film-lost.js"
+
 type Shot = doom.FilmShot
 type Eye = Shot["camera"]["from"]
 
@@ -18,6 +20,7 @@ const codes = [
   "shot-sun",
   "shot-stale",
   "shot-people",
+  "move-lost",
 ] as const
 export type FilmProblem = { readonly code: (typeof codes)[number]; readonly node: doom.NodeId; readonly note: Said }
 
@@ -189,6 +192,8 @@ function wordsFor(
   return found
 }
 
+export const timingOf = (view: doom.Doom, slide: doom.NodeId) => doom.propOf(view.nodes.get(slide), "timing")
+
 export const shotIn = (view: doom.Doom, slide: doom.NodeId): Shot | undefined =>
   doom.shotOf(doom.descendantsOf(view, slide).find((node) => doom.shotOf(node) !== undefined))
 
@@ -203,11 +208,13 @@ export function filmProblems(view: doom.Doom, slides: readonly doom.NodeId[]): r
     }),
   )
   let before: Shot | undefined
-  return doom.slidesOf(view).flatMap(({ id }) => {
+  return doom.slidesOf(view).flatMap(({ id }, index, slides) => {
     const shot = shotIn(view, id)
     const last = before
     before = shot
     if (!wanted.has(id)) return []
+    if (shot === undefined && timingOf(view, id) !== undefined && doom.childrenOf(view, id).length > 0)
+      return lostIn(view, id, slides[index - 1]?.id).map((note) => ({ code: "move-lost" as const, node: id, note }))
     if (shot === undefined) return [{ code: "shot-empty" as const, node: id, note: say`This shot is empty.` }]
     return wordsFor(shot, last, { uncut, round }).map(([code, note]) => ({ code, node: id, note }))
   })

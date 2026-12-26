@@ -1,0 +1,145 @@
+---
+name: film-moves
+description: "Run when a shot is made of layers instead of a photo: designing it like a slide, and saying how each layer, the camera and the next shot move."
+---
+
+# Shots made of layers
+
+Design the shot the way you design a slide, then say how it moves. **What you draw is how the shot looks once everything has arrived.** Interfaces, type, charts and logos are made this way, and every edge stays sharp however close the camera goes.
+
+```js
+const shot = insert({ kind: "shot", name: "Ask", beats: 8, ground: "#f5f5f2" })
+const card = insert({
+  parent: shot,
+  kind: "frame",
+  name: "Message",
+  fill: "#ffffff",
+  radius: 24,
+  box: { x: 560, y: 420, w: 800, h: 240 },
+})
+const line = insert({
+  parent: card,
+  kind: "text",
+  text: "Chart which animals sleep the most",
+  size: 34,
+  color: "#1b1b1b",
+  box: { x: 40, y: 40, w: 640, h: 60 },
+})
+const send = insert({
+  parent: card,
+  kind: "shape",
+  shape: "ellipse",
+  name: "Send",
+  fill: "#1b1b1b",
+  box: { x: 712, y: 152, w: 56, h: 56 },
+})
+const hand = insert({
+  parent: shot,
+  kind: "path",
+  name: "Pointer",
+  d: "M0 0L0 .85L.22 .66L.36 .98L.5 .92L.36 .61L.66 .61Z",
+  fill: "#1b1b1b",
+  stroke: "#ffffff",
+  box: { x: 1500, y: 900, w: 44, h: 50 },
+})
+
+const typed = animate({ target: line, at: 0.5, for: 3, feel: "even", from: { typed: 0 } })
+const there = animate({
+  target: hand,
+  after: typed,
+  for: 0.9,
+  feel: "soft",
+  to: { on: send, x: 14, y: 16 },
+  press: true,
+})
+animate({ target: send, after: there, for: 0.2, feel: "snappy", to: { scale: 0.9 }, back: true })
+camera({
+  shot,
+  moves: [
+    { at: 0, see: card, fill: 0.8 },
+    { at: 4.5, see: [card, send], fill: 0.6, feel: "guided" },
+  ],
+})
+```
+
+## The shot
+
+- `insert({ kind: "shot", name, beats, ground, idea, sound, join, after })` without a photo makes one. `beats` goes in halves. `update` takes the same fields but `after`; `move` changes the order. There are 120 beats in a minute until `variables({ tempo })` says otherwise.
+- Everything a slide takes goes inside: `insert({ parent: shot, kind: "text" | "shape" | "frame" | "picture" | "icon" | "path" | "block", … })`, `draw`, `group`, `replace`. Name each layer. Text takes `size`, `weight: "Bold"`, `lineHeight`, `letterSpacing`, `align`, `font`; shapes and paths take `stroke` and `strokeWidth`. `above: layer` or `under: layer` says where it lies.
+- `get({ target: shot })` gives every layer with its box, the camera, and `moves` by layer. `get().shots` gives the beat of the film on which each shot starts, `first`. `problems` names moves that wait for something that is gone.
+
+## One move
+
+`animate({ target, …start, …pose })` answers `{ layer, move }`. `animate({ target: thatAnswer, feel: "heavy" })` changes that one move, and `null` takes a field out, and `remove({ target: thatAnswer })` takes it out. `targets` moves several layers alike, such as a window with its selection and the pointer.
+
+**When.** One of `at: beat`, `after`, `with` or `before` a layer or another move, and `plus` beats beside it. Tie what is caused to its cause with `after`: a longer first move then pushes the rest along, and you count nothing. `for` is how long, in beats, 1 when left out.
+
+**From where to where.**
+
+- `from` is an entrance: it shows that from beat 0 and ends in the design.
+- `to` leaves the design. `back: true` returns.
+- `steps: [{ at, …pose, feel }]` for three places or more, `at` counted from the move's start.
+- `show: 4` keeps a layer out of sight until beat 4, `hide: 6` takes it away then. Both take `after` too: `animate({ target: menu, show: true, after: press })`.
+
+**What changes.** Say only what differs from the design:
+
+- `x` `y`, always counted from the design. `place: [960, 540]` sends its middle to a point of the shot instead, with `x` and `y` from there.
+- `scale` `scaleX` `scaleY` `rotate` `turnX` `turnY` `opacity` `blur` `fill` `ink` `stroke` `lift` (height above the page, in its shadow).
+- `w` `h` `radius` change the box itself: corners stay true, what is inside keeps its size. `pin: [0, 0]` holds the inside at the top left.
+- `typed` 0 to 1 with `caret: true`; `count`, from a number to the one in the design; `text`, other words of which only the changed letters roll; `reveal` 0 to 1 from a `side`; `mask: true` rises out of its own line; `mark` a marker behind the words; `weight`; `scroll`.
+- `on: layer`: goes to the middle of that layer and keeps its size, with `x` and `y` from there. For a pointer or a dragged thing.
+- `as: layer`: **becomes** that layer's box, corners and colour. `from: { as: button }` opens a card out of its button.
+
+**How it feels.** `soft` for most arrivals, `guided` for the camera, `snappy` for a press, `heavy` for something big, `bouncy` once a film, `whip` for a fast pass, `even` for typing, `cut`. Two moves on one layer, `x` in one and `y` in the other with different feels, make an arc.
+
+**Many at once.** `by: "letter" | "word" | "line" | "child"` with `every` beats between them, `order` (`first` `last` `middle` `edges` `mixed`) or `near: layer`, a ripple from there. `part: "faster"` moves one piece of a text. `pivot: [0, 0]` turns and grows around a corner.
+
+## The camera
+
+`camera({ shot, moves: [{ at, for, feel, see, fill }] })` writes the whole list again. `see` is a layer or a list of layers, `fill` how much of the picture they take. A list without `at: 0` starts on the whole shot. The camera stays inside the shot, so a layer near an edge lies off the middle: leave room around what you go close to, or give the middle and the width by hand with `x` `y` `w`. Three speeds are enough: `snappy` to an action, `guided` between things, and a long `even` drift of a few percent while something is read.
+
+## From shot to shot
+
+**Something carries on through every join.** `same({ from: button, to: card })` makes a layer of one shot become a layer of the next, box, corners and colour. Or `join` on the shot that comes in: `"match"` pairs layers of the same name, `fade`, `push`, `wipe`, `through`, `grow`, `back`. Without either it cuts.
+
+- `same({ from, to, at, every, for, feel })`. Give lists to carry many: `same({ from: cells, to: tiles, every: 0.08 })` sends them off one after another.
+- What is not carried leaves in the first part of the join, and the ground turns into the next one with it. So give both shots one ground, unless the ground is the event.
+- **The button becomes the whole screen:** give the next shot the button's color as its ground, put a rect of that color over all of it as its lowest layer, and carry the button into that rect.
+- The join starts as the shot before ends. End that shot right where the press lands, or the answer comes late.
+- A pointer that goes on into the next shot is carried too, or it jumps.
+
+```js
+const one = insert({ kind: "shot", name: "Press", beats: 4, ground: "#ffffff" })
+const button = insert({
+  parent: one,
+  kind: "shape",
+  shape: "rect",
+  name: "Create",
+  radius: 40,
+  fill: "#ff5a36",
+  box: { x: 800, y: 500, w: 320, h: 80 },
+})
+animate({ target: button, at: 2, for: 0.25, feel: "snappy", to: { scale: 0.94 }, back: true })
+const two = insert({ kind: "shot", name: "Card", beats: 6, ground: "#ffffff" })
+const card = insert({
+  parent: two,
+  kind: "shape",
+  shape: "rect",
+  name: "Card",
+  radius: 32,
+  fill: "#ff5a36",
+  box: { x: 360, y: 180, w: 1200, h: 720 },
+})
+const title = insert({
+  parent: two,
+  kind: "text",
+  text: "Your week, planned",
+  size: 88,
+  color: "#ffffff",
+  box: { x: 440, y: 480, w: 1040, h: 120 },
+})
+const opens = same({ from: button, to: card })
+animate({ target: title, after: opens, plus: -0.3, by: "word", every: 0.12, feel: "soft", from: { y: 60, opacity: 0 } })
+```
+
+`shift({ shot, from: 4, by: 1 })` moves everything that starts at beat 4 or later, and makes the shot that much longer.

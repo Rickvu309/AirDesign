@@ -12,6 +12,20 @@ const film = () =>
   doom.doomFromTree({ theme: testTheme, size: { w: 1920, h: 1080, product: "motion" }, slides: [{ children: [] }] })
     .doom
 
+const layer = (name: string, y: number) => ({
+  type: "shape" as const,
+  name,
+  props: { box: { x: 200, y, w: 900, h: 120, rotation: 0, flipH: false, flipV: false } },
+})
+const shotOfLayers = { props: { timing: { beats: 8 } }, children: [layer("Button", 200), layer("Card", 500)] }
+
+export const layeredFilm = () =>
+  doom.doomFromTree({
+    theme: testTheme,
+    size: { w: 1920, h: 1080, product: "motion" },
+    slides: [shotOfLayers, shotOfLayers],
+  }).doom
+
 export async function openFilm(extra: Partial<DeckHost> = {}) {
   const decks = memoryDecks(film)
   const host: DeckHost = {

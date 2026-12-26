@@ -24,12 +24,17 @@ function shotFrame(draft: Draft, slide: NodeId): NodeId {
   return create(draft, "frame", slide, { box: { x: 0, y: 0, w, h, rotation: 0, flipH: false, flipV: false } })
 }
 
-export function compileFilm(draft: Draft, { entries = {}, shot }: FilmIntent, starts: StartRules): void {
+export function compileFilm(
+  draft: Draft,
+  { entries = {}, shot, motion = new Map() }: FilmIntent,
+  starts: StartRules,
+): void {
   const deck = deckNode(draft.doom) ?? stop("missing")
   for (const [entry, value] of Object.entries(entries))
     draft.writes.push({ node: deck.id, prop: filmWriteKey(entry), value: value as never })
+  for (const [layer, moves] of motion) draft.writes.push({ node: layer, prop: "motion", value: moves })
   if (shot === undefined) return
-  const { target, after, name, notes, props } = shot
+  const { target, after, name, notes, props, timing } = shot
   const group = after === null ? slideRowAt(draft.doom, "first") : undefined
   const place = { ...(after === undefined ? {} : { after }), ...(group === undefined ? {} : { group }) }
   const slide = target ?? addSlide(draft, place, starts)
@@ -40,6 +45,7 @@ export function compileFilm(draft: Draft, { entries = {}, shot }: FilmIntent, st
       ...(name === undefined ? {} : { name }),
       ...(notes === undefined ? {} : { notes }),
     })
+  if (timing !== undefined) put(onwards(draft), slide, { timing })
   if (props === undefined) return
   const now = onwards(draft)
   const frame = shotFrame(now, slide)
