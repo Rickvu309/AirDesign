@@ -314,7 +314,8 @@ export function FilmScreen({
                 <ExportControl
                   film={player}
                   name={name}
-                  seconds={lengthOf(film) / film.fps}
+                  frames={lengthOf(film)}
+                  fps={film.fps}
                   onBusy={setExporting}
                   say={say}
                 />

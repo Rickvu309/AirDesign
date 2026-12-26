@@ -1,8 +1,17 @@
+const timing = "Working out the time"
 const timeLeft = (seconds: number | null) => {
-  if (seconds === null) return "Working out the time"
+  if (seconds === null) return timing
   if (seconds < 60) return "Less than a minute left"
   const minutes = Math.round(seconds / 60)
   return minutes === 1 ? "About 1 minute left" : `About ${String(minutes)} minutes left`
+}
+
+const timeTaken = (seconds: number | null, coming: boolean) => {
+  if (seconds === null) return coming ? timing : ""
+  if (seconds < 60) return "Less than a minute"
+  const minutes = Math.round(seconds / 60)
+  if (minutes < 90) return minutes === 1 ? "About 1 minute" : `About ${String(minutes)} minutes`
+  return `About ${String(Math.round(minutes / 60))} hours`
 }
 
 const beats = (count: number) => (count === 1 ? "1 beat" : `${String(count)} beats`)
@@ -118,7 +127,13 @@ export const filmCopy = {
     title: "Export this film",
     size: "Size",
     sizes: { 720: "720p", 1080: "1080p", 2160: "4K" },
-    about: (seconds: number) => `An MP4 of ${seconds.toFixed(1)} seconds with sound. Your computer draws it.`,
+    quality: "Quality",
+    qualities: { quick: "Quick", best: "Best" },
+    takes: timeTaken,
+    flashes: (seconds: string) =>
+      `The picture flashes fast at ${seconds}. That can harm people who react to flashing light.`,
+    about: (seconds: number, quality: "quick" | "best") =>
+      `An MP4 of ${seconds.toFixed(1)} seconds with sound. ${quality === "quick" ? "Good for a first look. Fast motion is less smooth." : "Your computer draws it."}`,
     make: "Make the video",
     making: "Making the video",
     working: "Keep this tab open. You can go on editing, and the video shows the film as it was when you started.",

@@ -355,7 +355,7 @@ test("a film says when a photo did not load, and plays once it does", async ({ p
   await expect(page.getByRole("alert")).toHaveCount(0)
 })
 
-test("a film's video is asked for by size, runs while the person goes on, and stops when told", async ({
+test("a film's video is asked for by quality and size, runs while the person goes on, and stops when told", async ({
   page,
   context,
   stack,
@@ -365,6 +365,8 @@ test("a film's video is asked for by size, runs while the person goes on, and st
   await page.goto(`/s/${deck}`)
   await opened(page)
   await page.getByRole("button", { name: words.action, exact: true }).click()
+  await expect(page.getByRole("radio", { name: words.qualities.best })).toBeChecked()
+  await page.getByRole("radio", { name: words.qualities.quick }).click()
   await page.getByRole("radio", { name: words.sizes[720] }).click()
   await page.getByRole("button", { name: words.make }).click()
   await expect(page.getByRole("progressbar", { name: words.making })).toBeVisible()

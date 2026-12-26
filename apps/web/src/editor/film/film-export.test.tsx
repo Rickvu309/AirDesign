@@ -13,14 +13,19 @@ vi.stubGlobal("window", window)
 vi.stubGlobal("document", window.document)
 vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true)
 const { createRoot } = await import("react-dom/client")
-const { secondsLeft, useFilmExport } = await import("./film-export")
+const { secondsLeft, useExportTime, useFilmExport } = await import("./film-export")
 
 type Wish = NonNullable<Parameters<OpenFilm["export"]>[0]>
 type Ask = { readonly wish: Wish; readonly done: (blob: Blob) => void; readonly fail: (error: Error) => void }
 
-function opened() {
+function opened(found: Awaited<ReturnType<OpenFilm["flashes"]>>["found"] = []) {
   const asks: Ask[] = []
+  const looked: unknown[] = []
   const player = {
+    flashes: async (wish: unknown) => {
+      looked.push(wish)
+      return { seen: 1, found }
+    },
     export: (wish: Wish = {}) =>
       new Promise<Blob>((done, fail) => {
         asks.push({ wish, done, fail })
@@ -36,7 +41,7 @@ function opened() {
   const root = createRoot(window.document.createElement("div"))
   act(() => root.render(<Probe />))
   const making = (): Making => now!.making
-  return { asks, clock, making, film: () => now!, close: () => act(() => root.unmount()) }
+  return { asks, looked, clock, making, film: () => now!, close: () => act(() => root.unmount()) }
 }
 
 beforeEach(() => {
@@ -49,8 +54,8 @@ afterAll(() => {
 
 it("makes the size asked for, tells how long is left, and saves the file under the film's name", async () => {
   const { asks, clock, making, film, close } = opened()
-  act(() => void film().make(2160, "Kite.mp4"))
-  act(() => void film().make(720, "Twice.mp4"))
+  act(() => void film().make({ size: 2160, quality: "best" }, "Kite.mp4"))
+  act(() => void film().make({ size: 720, quality: "best" }, "Twice.mp4"))
   expect(asks.map(({ wish }) => wish.short)).toEqual([2160])
   act(() => asks[0]!.wish.onProgress?.(0.5))
   expect(making()).toEqual({ kind: "making", share: 0.5, left: null })
@@ -66,13 +71,48 @@ it("makes the size asked for, tells how long is left, and saves the file under t
   close()
 })
 
+it("draws the quick video with few samples, and tells where that video flashes", async () => {
+  const flash = { from: 30, to: 60, count: 3, red: false, everywhere: true }
+  const { asks, looked, making, film, close } = opened([flash])
+  act(() => void film().make({ size: 720, quality: "quick" }, "Kite.mp4"))
+  expect(asks[0]!.wish).toMatchObject({ short: 720, passes: 8 })
+  await act(async () => asks[0]!.done(new Blob([])))
+  expect(looked).toEqual([{ short: 720, passes: 8 }])
+  expect(making()).toMatchObject({ kind: "made", flashes: [flash] })
+  close()
+})
+
+it("tells the time for the choice on screen as soon as it's known, never the time of the one before", async () => {
+  const answers = new Map<unknown, (seconds: number | null) => void>()
+  const estimate = (wish?: { readonly short?: number; readonly passes?: number }) =>
+    new Promise<number | null>((tell) => answers.set(`${String(wish?.short)} ${String(wish?.passes)}`, tell))
+  const player = { estimate }
+  let shown: number | null = null
+  function Probe({ quality, drawn = 0 }: { readonly quality: "quick" | "best"; readonly drawn?: number }) {
+    shown = useExportTime(player, { size: 1080, quality }, drawn)
+    return null
+  }
+  const root = createRoot(window.document.createElement("div"))
+  act(() => root.render(<Probe quality="best" />))
+  await act(async () => answers.get("1080 undefined")!(null))
+  expect(shown).toBeNull()
+  act(() => root.render(<Probe quality="best" drawn={0.01} />))
+  await act(async () => answers.get("1080 undefined")!(900))
+  expect(shown).toBe(900)
+  act(() => root.render(<Probe quality="quick" />))
+  expect(shown).toBeNull()
+  await act(async () => answers.get("1080 8")!(120))
+  expect(shown).toBe(120)
+  act(() => root.unmount())
+})
+
 it("stops when asked and when the film is left, saves nothing, and can start again", async () => {
   const { asks, making, film, close } = opened()
-  act(() => void film().make(1080, "Kite.mp4"))
+  act(() => void film().make({ size: 1080, quality: "best" }, "Kite.mp4"))
   await act(async () => film().stop())
   expect(asks[0]!.wish.signal?.aborted).toBe(true)
   expect(making()).toEqual({ kind: "idle" })
-  act(() => void film().make(1080, "Kite.mp4"))
+  act(() => void film().make({ size: 1080, quality: "best" }, "Kite.mp4"))
   act(() => asks[0]!.wish.onProgress?.(0.9))
   expect(making()).toEqual({ kind: "making", share: 0, left: null })
   close()
@@ -82,7 +122,7 @@ it("stops when asked and when the film is left, saves nothing, and can start aga
 
 it("saves nothing when the video is ready just after it was stopped", async () => {
   const { asks, making, film, close } = opened()
-  act(() => void film().make(1080, "Kite.mp4"))
+  act(() => void film().make({ size: 1080, quality: "best" }, "Kite.mp4"))
   await act(async () => {
     asks[0]!.done(new Blob([]))
     film().stop()
@@ -94,10 +134,10 @@ it("saves nothing when the video is ready just after it was stopped", async () =
 
 it("says when the video couldn't be made, and tries again", async () => {
   const { asks, making, film, close } = opened()
-  act(() => void film().make(1080, "Kite.mp4"))
+  act(() => void film().make({ size: 1080, quality: "best" }, "Kite.mp4"))
   await act(async () => asks[0]!.fail(new Error("a picture did not load")))
   expect(making()).toEqual({ kind: "failed" })
-  act(() => void film().make(720, "Kite.mp4"))
+  act(() => void film().make({ size: 720, quality: "best" }, "Kite.mp4"))
   await act(async () => asks[1]!.done(new Blob([])))
   expect(making().kind).toBe("made")
   close()
