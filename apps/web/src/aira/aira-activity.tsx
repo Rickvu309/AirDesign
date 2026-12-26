@@ -37,6 +37,8 @@ export function airaActivityAfter(before: ReplyActivity | undefined, event: Acti
     case "reply-dropped":
       return { phase: "reconnecting" }
     case "text":
+      if (event.fresh === true && previous?.phase === "tool" && previous.starting !== undefined)
+        return { ...previous, starting: { name: previous.starting.name } }
       return previous?.phase === "tool" || previous?.phase === "writing" ? previous : { phase: "writing" }
     case "tool-start": {
       const { id, name, said } = event

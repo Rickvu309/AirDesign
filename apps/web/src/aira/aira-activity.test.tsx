@@ -95,6 +95,16 @@ describe("a call Aira is still writing", () => {
     expect(withStarting(exchange(drawn, "working"), writing).steps).toBe(drawn)
     expect(withStarting(exchange([], "stopped"), writing).steps).toEqual([])
   })
+
+  it("draws the held words once when they join the chat before the call does", () => {
+    const words = { kind: "text", text: "Let me look first." } as const
+    const writing = airaActivityAfter({ phase: "waiting" }, { ...start, said: words.text })
+    const joined = airaActivityAfter(writing, { type: "text", text: words.text, fresh: true })
+    expect(withStarting(exchange([words], "working"), joined).steps).toEqual([
+      words,
+      { kind: "tool", id: "t1", name: "airdesign_execute", state: "working" },
+    ])
+  })
 })
 
 describe("step motion", () => {
