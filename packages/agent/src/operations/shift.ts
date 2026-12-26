@@ -20,7 +20,8 @@ export const shift = defineOperation({
       const beats = Math.max(0.5, timing.beats + by)
       if (beats > 256) wrongIn(at)("by", "A shot lasts at most 256 beats.")
       const later = (beat: number) => (beat < from ? beat : Math.max(0, beat + by))
-      const comesIn = ({ from: pose }: doom.Move) => pose?.as !== undefined && doom.slideOf(at.view, pose.as) !== target
+      const comesIn = ({ at: start = 0, from: pose }: doom.Move) =>
+        start === 0 && pose?.as !== undefined && doom.slideOf(at.view, pose.as) !== target
       const moved = (move: doom.Move): doom.Move => {
         if ((move.with ?? move.after ?? move.before) !== undefined || comesIn(move)) return move
         const [{ at: start = 0, plus = 0 }, { plus: _plus, ...rest }] = [move, move]

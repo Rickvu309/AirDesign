@@ -95,6 +95,7 @@ export async function contactSheets(
           number: at * each + index + 1,
           shot: typeof shot === "string" ? shot : undefined,
           late: !shots.has(slide),
+          why: typeof shot === "object" && shot.failure === "refused" ? shot.note : undefined,
         }
       })
       return {
@@ -112,12 +113,14 @@ export async function contactSheets(
   const failed = empty.filter((tile) => !tile.late).map(({ number }) => number)
   const lost = made.filter(({ image }) => image === undefined)
   const range = ({ tiles }: (typeof made)[number]) => `${String(tiles[0]!.number)} to ${String(tiles.at(-1)!.number)}`
+  const why = new Set(empty.flatMap((tile) => tile.why ?? []))
   const blanks = [...blank(late, "not painted in time"), ...blank(failed, "could not be painted")]
   return {
     images: kept.map(({ image }) => image!),
     sheets: kept.map(({ tiles }) => tiles.map(({ slide }) => slide)),
     notes: [
       ...(blanks.length === 0 ? [] : [`${blanks.join(" ")} Use get for measured boxes and problems.`]),
+      ...why,
       ...(lost.length === 0
         ? []
         : [

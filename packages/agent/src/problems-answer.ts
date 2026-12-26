@@ -414,7 +414,12 @@ async function checkedHere(
   try {
     const slides = touched()
     if (doom.deckProduct(fold) === "motion") {
-      const problems = filmProblems(fold, slides)
+      const tied = doom.slidesOf(fold).filter(({ id }) => !slides.includes(id) && timingOf(fold, id) !== undefined)
+      const beside = filmProblems(
+        fold,
+        tied.map(({ id }) => id),
+      ).filter(({ code }) => code === "move-lost")
+      const problems = [...filmProblems(fold, slides), ...(slides.length === 0 ? [] : beside)]
       const boxes = await flatBoxes(host, fold, slides)
       return { laid: { problems, layout: "untouched", ...(boxes === undefined ? {} : { boxes }) } }
     }

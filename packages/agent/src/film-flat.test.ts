@@ -144,6 +144,34 @@ it("changes a move from one kind to another, and takes a field out with null", a
   expect(doom.propOf(fold().nodes.get(result.send), "motion")).toEqual({ moves: [{ id: 1, at: 1, to: { x: 2 } }] })
 })
 
+it("tells at once when an edit in one shot breaks a move in the next", async () => {
+  const { landed } = await openFilm()
+  const { result } = await landed(`${shot}${next}same({ from: hand, to: plan })
+    ;({ hand })`)
+  const { problems } = await landed(`remove({ target: "${result.hand}" })`)
+  expect(problems).toMatchObject([{ code: "move-lost" }])
+})
+
+it("keeps the camera inside the shot around several layers", async () => {
+  const { landed } = await openFilm()
+  const { result } = await landed(`${shot}
+    const corner = insert({ parent: shot, ${box(0, 0, 192, 108)} })
+    camera({ shot, moves: [{ at: 0, see: [corner], fill: 0.5 }, { at: 1, see: [corner, hand], fill: 0.1 }] })
+    get({ target: shot }).camera`)
+  expect(result).toMatchObject([
+    { x: 192, y: 108, w: 384 },
+    { x: 960, y: 540, w: 1920 },
+  ])
+})
+
+it("shifts a layer that comes over later than the join", async () => {
+  const { landed, fold } = await openFilm()
+  const { result } = await landed(`${shot}${next}same({ from: hand, to: plan, at: 3 })
+    shift({ shot: next, from: 2, by: 1 })
+    plan`)
+  expect(movesOf(fold(), result)).toMatchObject([{ at: 4 }])
+})
+
 it("removes moves and layers in one call", async () => {
   const { landed, fold } = await openFilm()
   const { result } = await landed(`${shot}
@@ -178,6 +206,8 @@ it("refuses what can't be, in the words that were sent", async () => {
     [`update({ target: shot, sound: "nope" })`, "field sound. Give one of"],
     [`update({ target: shot, join: { side: "left" } })`, "field join.how. Say how"],
     [`update({ target: shot, ground: "beige" })`, "field ground."],
+    [`update({ target: shot, ground: null })`, "field ground."],
+    [`insert({ parent: shot, above: send, kind: "text", text: "Hi" })`, "field parent."],
     [`shift({ shot, by: 0.25 })`, "field by."],
     [`shift({ shot, by: 300 })`, "field by. A shot lasts at most 256"],
     [`same({ from: [send, hand], to: plan })`, "as many layers each"],

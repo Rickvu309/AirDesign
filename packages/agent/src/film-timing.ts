@@ -39,7 +39,14 @@ async function aroundAll(at: OperationContext, shot: doom.NodeId, asked: Fields,
   const [left, top] = [Math.min(...spots.map(({ x }) => x)), Math.min(...spots.map(({ y }) => y))]
   const w = Math.max(...spots.map((spot) => spot.x + spot.w)) - left
   const h = Math.max(...spots.map((spot) => spot.y + spot.h)) - top
-  return { ...look, x: left + w / 2, y: top + h / 2, w: Math.max(1, w, (h * wide) / tall) / fill }
+  const across = Math.min(wide, Math.max(1, w, (h * wide) / tall) / fill)
+  const inside = (middle: number, half: number, whole: number) => Math.min(whole - half, Math.max(half, middle))
+  return {
+    ...look,
+    x: inside(left + w / 2, across / 2, wide),
+    y: inside(top + h / 2, (across * tall) / wide / 2, tall),
+    w: across,
+  }
 }
 
 export async function looksFrom(at: OperationContext, shot: doom.NodeId, moves: unknown): Promise<readonly Look[]> {

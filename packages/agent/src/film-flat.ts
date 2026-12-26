@@ -23,9 +23,8 @@ function labelsOf(at: OperationContext, { name, idea, ground }: Fields) {
   for (const [field, value] of Object.entries({ name, idea }))
     if (value !== undefined && typeof value !== "string") wrongIn(at)(field, `Give ${field} as words.`)
   if (
-    typeof ground === "string" &&
-    !/^#[\da-f]{6}([\da-f]{2})?$/i.test(ground) &&
-    doom.namedColor(ground) === undefined
+    ground === null ||
+    (typeof ground === "string" && !/^#[\da-f]{6}([\da-f]{2})?$/i.test(ground) && doom.namedColor(ground) === undefined)
   )
     wrongIn(at)("ground", "Give a hex of six digits, one of the film's colors, or a fill as a slide takes it.")
   return {
@@ -81,12 +80,17 @@ export const updateFlat = (at: OperationContext, target: doom.NodeId, asked: Fie
     await painted(at, target, asked)
   })
 
-export async function insertLayer(at: OperationContext, fields: Fields) {
+export const insertLayer = (at: OperationContext, fields: Fields) => at.allOrNothing(() => madeLayer(at, fields))
+
+async function madeLayer(at: OperationContext, fields: Fields) {
   const { above, under, ...asked } = fields
   if (above !== undefined && under !== undefined) wrongIn(at)("under", "Give above or under, not both.")
   const beside = above ?? under
   const near = beside === undefined ? undefined : layerIn(at, beside, above === undefined ? "under" : "above")
-  const parent = asked.parent ?? (near === undefined ? undefined : doom.parentOf(at.view.nodes.get(near))?.id)
+  const holder = near === undefined ? undefined : doom.parentOf(at.view.nodes.get(near))?.id
+  if (holder !== undefined && asked.parent !== undefined && at.node(asked.parent, "parent").id !== holder)
+    wrongIn(at)("parent", `${String(near)} lies in ${holder}. Leave parent out, or give that one.`)
+  const parent = asked.parent ?? holder
   if (parent === undefined) wrongIn(at)("parent", "Give the shot, or a frame in it, that holds this layer.")
   inFlat(at, parent, "parent")
   const id = await insert.run(at, { ...asked, parent } as never)
