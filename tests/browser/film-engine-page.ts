@@ -333,5 +333,39 @@ async function video(clip: Film, film: Film) {
   return { looks, exported, failed }
 }
 
-export const filmTries = { flow, trouble, interrupted, frozen, printed, video, world, leap }
+const breaks = `const real = OffscreenCanvas.prototype.transferToImageBitmap
+let pictures = 0
+OffscreenCanvas.prototype.transferToImageBitmap = function () {
+  if (++pictures === 3) this.getContext("webgl2").getExtension("WEBGL_lose_context").loseContext()
+  return real.call(this)
+}`
+
+const scriptOf = (code: string) => URL.createObjectURL(new Blob([code], { type: "text/javascript" }))
+
+async function dropped(film: Film) {
+  const Real = window.Worker
+  let workers = 0
+  window.Worker = class extends Real {
+    constructor(url: string | URL, options?: WorkerOptions) {
+      const whole = new URL(url, location.href).href
+      const first = `import ${JSON.stringify(scriptOf(breaks))}\nimport ${JSON.stringify(whole)}`
+      super(workers++ === 0 ? scriptOf(first) : whole, options)
+    }
+  }
+  const { opened, failed } = await open(film)
+  const stills = await Promise.all(
+    [0, 1, 2, 3, 4].map(async (frame) => opened.draw(film.shots[0], frame, { width: 64, height: 36 })),
+  )
+  const found = {
+    workers,
+    failed,
+    looks: stills.map((still) => (still === null ? null : looksOf(still, 64, 36))),
+    boxes: (await opened.boxes()).length,
+  }
+  window.Worker = Real
+  await opened.close()
+  return found
+}
+
+export const filmTries = { flow, trouble, interrupted, frozen, printed, video, world, leap, dropped }
 Object.assign(window, { filmTries })

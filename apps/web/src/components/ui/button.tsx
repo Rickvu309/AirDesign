@@ -60,6 +60,8 @@ const buttonVariants = cva(
         "slide-preview":
           "overflow-hidden rounded-[var(--shape-control)] border-line bg-background hover:border-muted-foreground active:translate-y-0 aria-[current=step]:border-primary aria-[current=step]:ring-1 aria-[current=step]:ring-primary data-[slide-state=left]:opacity-70",
         "shot-tile": "justify-start overflow-hidden rounded-md border-0 active:translate-y-0",
+        "film-tool":
+          "text-foreground hover:bg-muted active:translate-y-0 motion-safe:active:scale-[0.97] aria-expanded:bg-primary-strong aria-expanded:text-primary-foreground",
         play: "rounded-full border-0 bg-foreground text-background active:translate-y-0 motion-safe:active:scale-[0.96]",
         "slide-card": "rounded-xs border-0 active:translate-y-0",
         chip: "rounded-full border-line bg-white font-medium text-quiet hover:bg-canvas hover:text-foreground active:translate-y-0 motion-safe:active:scale-[0.96] aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background",

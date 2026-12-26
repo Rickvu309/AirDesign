@@ -31,15 +31,17 @@ const fullOf = ({ width, height, passes }: Quality): Detail => ({
   passes: Math.min(32, passes),
 })
 
+const canvas = new OffscreenCanvas(16, 16)
+const show = openShow(canvas)
+const gl = show.renderer.getContext() as WebGL2RenderingContext
 const say = (message: FromDrawer, move: Transferable[] = []) => {
+  if (gl.isContextLost() && message.kind !== "lost") return
   self.postMessage(message, { transfer: move })
 }
-const canvas = new OffscreenCanvas(16, 16)
 canvas.addEventListener("webglcontextlost", () => {
   say({ kind: "lost" })
 })
-const show = openShow(canvas)
-const pause = pauses(show.renderer.getContext() as WebGL2RenderingContext)
+const pause = pauses(gl)
 const asked = new Map<string, Later<Blob>>()
 
 async function media(id: string): Promise<Blob> {
@@ -268,11 +270,15 @@ async function drawPiece(piece: Piece, { scene, quality }: Work) {
     for (let index = 0; index < piece.drawn; index++) {
       if (!(await drawFrame(piece, scene, piece.from + index, made))) return
       const taken = made.yuv.take()
-      while (!taken.done()) await pause.turn()
+      await pause.until(taken.done)
       press.add(taken.frame(Math.round((index * 1e6) / fps), Math.round(1e6 / fps)), index)
-      while (press.waiting() > queuedFrames) await pause.turn()
+      while (press.waiting() > queuedFrames) {
+        await hurry()
+        await pause.turn()
+      }
       say({ kind: "drawn", key: piece.key, done: (index + 1) / piece.drawn })
     }
+    if (gl.isContextLost()) return
     await press.finish(piece.key, spare)
     say({ kind: "ready", key: piece.key })
   } finally {

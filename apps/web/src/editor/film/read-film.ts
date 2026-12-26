@@ -37,7 +37,7 @@ const nobody: Actor = {
   at: 0,
 }
 
-function shotFrom(
+export function shotFrom(
   id: doom.NodeId,
   { beats, actors, camera, ground, floor, word, light, freeze, set }: doom.FilmShot,
 ): Shot {

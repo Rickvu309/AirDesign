@@ -3,7 +3,7 @@ import type { Film, OpenFilm } from "@airdesign/film"
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { readViews } from "@/editing/use-asset-urls"
 import { watchedValue } from "../shell/index"
-import { type FilmPlace, frameAt, lengthOf, placeAt } from "./film-time"
+import { type FilmPlace, frameAt, lengthOf, placeAt, startOf } from "./film-time"
 
 type FilmTrouble = "browser" | "closed" | "drawing"
 
@@ -97,16 +97,21 @@ export function useFilmPlayer(deck: string, film: Film | null) {
       player?.pause()
       playing.set(false)
     }
-    const play = async (opened: OpenFilm) => {
+    const play = async (opened: OpenFilm, from?: number, to?: number) => {
       const press = ++presses
       playing.set(true)
-      const started = await opened.play().catch(() => false)
+      const started = await opened.play(from, to).catch(() => false)
       if (!started && press === presses) playing.set(false)
     }
     return {
       scrub: (to: number) => {
         pause()
         player?.seek(to)
+      },
+      show: (changed: Film, index: number) => {
+        if (player === null) return
+        player.set(changed)
+        void play(player, startOf(changed, index), startOf(changed, index + 1) - 1)
       },
       toggle: () => {
         if (playing.get()) pause()

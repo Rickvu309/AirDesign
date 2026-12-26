@@ -52,6 +52,7 @@ const viewOnly = new Set([
   "film-step",
   "film-start",
   "film-end",
+  "film-shut",
 ])
 
 const manualPanel = new Set([
