@@ -347,3 +347,40 @@ describe("a grid over a screenshot", () => {
     expect(grey(((615 - 603) * 1280) / 80, 700)).toBeGreaterThan(245)
   })
 })
+
+describe("a font that could not be read once", () => {
+  it("is asked for again by the next picture", async () => {
+    const words = (x: number, text: string): doom.TreeNode => ({
+      type: "shape",
+      props: { box: box(x, 100, 900, 200), text: doom.textFromMarkdown(text, "body") },
+    })
+    const deck = deckOf([words(100, "Hello"), words(3000, "off")])
+    const own = new ServerPictures()
+    let broken = false
+    const flaky = {
+      family: (name: string) => fonts.family(name),
+      file: async (name: string, file: string) => {
+        if (broken) throw new Error("storage")
+        return fonts.file(name, file)
+      },
+    }
+    const shot = (key: string, view?: ScreenshotView) =>
+      own.paint({
+        account: "one@example.com",
+        key,
+        fold: deck.fold,
+        slide: deck.slide,
+        ...(view === undefined ? {} : { view }),
+        sources: { fonts: flaky, asset: async () => undefined },
+      })
+    try {
+      expect(await shot("outside", { zoom: deck.layers[1]! })).not.toEqual(expect.any(String))
+      broken = true
+      expect(await shot("broken")).not.toEqual(expect.any(String))
+      broken = false
+      expect(await shot("mended")).toEqual(expect.any(String))
+    } finally {
+      await own.close()
+    }
+  }, 60_000)
+})
