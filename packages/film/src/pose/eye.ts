@@ -12,6 +12,7 @@ export type Eye = {
   readonly focus: number
   readonly step: number
   readonly lens: number
+  readonly exposure?: number
 }
 
 const swings: ReadonlySet<keyof CameraFrame> = new Set(["az", "x", "y", "roll"])

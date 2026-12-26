@@ -14,7 +14,7 @@ const types: Readonly<Record<string, string>> = { ".js": "text/javascript", ".ht
 
 type Vite = { readonly build: (config: object) => Promise<unknown> }
 
-export async function buildFilmPage(): Promise<string> {
+export async function buildFilmPage(tries = "film-engine-page.ts"): Promise<string> {
   const vitePath = createRequire(path.join(root, "apps/web/package.json")).resolve("vite")
   const { build } = (await import(pathToFileURL(vitePath).href)) as Vite
   const work = await mkdtemp(path.join(tmpdir(), "airdesign-film-"))
@@ -22,7 +22,7 @@ export async function buildFilmPage(): Promise<string> {
     path.join(work, "index.html"),
     `<canvas id="film"></canvas><script type="module" src="./page.ts"></script>`,
   )
-  const page = path.join(root, "tests/browser/film-engine-page.ts")
+  const page = path.join(root, "tests/browser", tries)
   await writeFile(path.join(work, "page.ts"), `import ${JSON.stringify(page)}\n`)
   const out = path.join(work, "out")
   await build({

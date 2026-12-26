@@ -1,6 +1,6 @@
 import type { Box3, Matrix4, Object3D, Vector3 } from "three"
 import type { Shot } from "../film.js"
-import type { Moment } from "../light/show.js"
+import type { Moment, StageLight } from "../light/show.js"
 import type { Window } from "../light/window.js"
 import type { Eye } from "../pose/eye.js"
 
@@ -12,6 +12,7 @@ export type Acting = {
   readonly dress?: (beat: number) => void
   readonly window?: (beat: number) => Window
   readonly samples?: number
+  readonly light?: StageLight
   readonly pose: (beat: number, moment: Moment, put: (place: Matrix4, index: number) => void) => void
   readonly eye: (beat: number) => Eye
   readonly open?: (beat: number) => number

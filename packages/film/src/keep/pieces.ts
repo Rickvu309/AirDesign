@@ -1,7 +1,7 @@
 import { cutsOf, type Film, sceneOf, type Shot } from "../film.js"
 import { keyOf, looksIn } from "./looks.js"
 
-const engineVersion = 14
+const engineVersion = 15
 const pieceSeconds = 2
 
 export type Quality = {
