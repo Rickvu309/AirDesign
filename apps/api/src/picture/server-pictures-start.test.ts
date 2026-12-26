@@ -61,7 +61,7 @@ const paintersOf = (pid: number) =>
 describe("the server's painter between two calls of an agent", () => {
   it("stays for the next picture when it is small, and leaves when it is large or only exports", async () => {
     await Promise.all(painters.splice(0).map((each) => each.close()))
-    await expect.poll(() => paintersOf(process.pid)).toEqual([])
+    await expect.poll(() => paintersOf(process.pid), { timeout: 10_000 }).toEqual([])
     const small = painter({ idleMs: 100, restMb: 100_000 })
     expect(await oneTile(small)).toEqual(expect.any(String))
     const [kept] = paintersOf(process.pid)

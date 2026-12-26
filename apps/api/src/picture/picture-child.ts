@@ -59,6 +59,7 @@ function fontBytes(face: doom.ResolvedFace): Promise<Uint8Array> {
       return new Uint8Array(bytes)
     })
     fontFiles.set(url, held)
+    held.catch(() => fontFiles.delete(url))
   }
   return held
 }
