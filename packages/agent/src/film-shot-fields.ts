@@ -62,6 +62,7 @@ const alone = { n: 1, how: "one", gap: 1, word: "", dress: 0 } as const satisfie
 const leaves = (how: unknown) => how === "out" || how === "back"
 
 function moveOf(raw: unknown, field: string, was: Move | undefined, beats: number, wrong: Wrong): Move {
+  if (raw === null) return calm
   const asked = typeof raw === "string" ? { how: raw } : given(raw, field, ["how", "amount", "every"], wrong)
   const how = (asked.how ?? was?.how ?? calm.how) as Move["how"]
   const every = how === "gather" ? Math.min(32, Math.max(1, beats - 2)) : how === "drop" || leaves(how) ? 9 : calm.every
@@ -69,6 +70,7 @@ function moveOf(raw: unknown, field: string, was: Move | undefined, beats: numbe
 }
 
 function cloneOf(raw: unknown, field: string, was: Clone, wrong: Wrong): { clone: Clone; paint?: unknown } {
+  if (raw === null) return { clone: alone, paint: undefined }
   const asked =
     typeof raw === "string" ? { how: raw } : given(raw, field, ["how", "n", "gap", "word", "dress", "paint"], wrong)
   const { paint, ...rest } = asked
@@ -111,12 +113,10 @@ function actorOf(
   const move =
     askedMove === undefined ? (was?.move ?? calm) : moveOf(askedMove, `${field}.move`, was?.move, beats, wrong)
   const form = leaves(move.how) ? "photo" : was === undefined || leaves(was.move.how) ? "solid" : was.form
-  if (rest.sound !== undefined) oneOf(rest.sound, `${field}.sound`, filmSounds, wrong)
+  if (rest.sound != null) oneOf(rest.sound, `${field}.sound`, filmSounds, wrong)
   const place = { size: 1, turn: 0, tilt: 0, x: 0, y: 0, at: 0 }
-  return {
-    actor: { ...place, ...was, form, ...rest, cast, clone: cloned.clone, move } as Actor,
-    paints,
-  }
+  const { sound, ...actor } = { ...place, ...was, form, ...rest, cast, clone: cloned.clone, move } as Actor
+  return { actor: sound == null ? actor : { ...actor, sound }, paints }
 }
 
 const spelledSo: ReadonlyMap<string, string> = new Map([
@@ -145,10 +145,10 @@ function cameraOf(raw: unknown, shot: Pick<Shot, "actors" | "camera">, wrong: Wr
     ...shot.camera.from,
     ...(from === undefined ? {} : given(from, "camera.from", eyeFields, wrong)),
   }
-  const base = from !== undefined && to !== undefined ? starts : shot.camera.to
+  const carried = from === undefined || to === undefined ? {} : given(from, "camera.from", eyeFields, wrong)
   return {
     from: starts,
-    to: { ...base, ...(to === undefined ? {} : given(to, "camera.to", eyeFields, wrong)) },
+    to: { ...shot.camera.to, ...carried, ...(to === undefined ? {} : given(to, "camera.to", eyeFields, wrong)) },
     ease: (ease ?? shot.camera.ease) as Camera["ease"],
   }
 }
@@ -246,7 +246,8 @@ export function shotFrom(
   const freeze = asked.freeze === undefined ? stops : (asked.freeze as number | null)
   const recolored = asked.ground !== undefined || asked.words !== undefined || asked.photo !== undefined
   const set = asked.set === undefined ? held.set : asked.set === null ? undefined : setOf(asked.set, held.set, wrong)
-  if (asked.sound !== undefined) oneOf(asked.sound, "sound", filmSounds, wrong)
+  const sound = asked.sound === null ? "none" : (asked.sound ?? held.sound)
+  if (asked.sound != null) oneOf(sound, "sound", filmSounds, wrong)
   const light =
     asked.light === undefined
       ? held.light
@@ -263,7 +264,7 @@ export function shotFrom(
         ? word
         : { ...word, ink: filmInk(word.ink, ground, colors(actors[0]?.cast)) },
     light,
-    sound: asked.sound ?? held.sound,
+    sound,
     ...(freeze == null ? {} : { freeze, ...(thaw === undefined || thaw <= freeze || thaw >= beats ? {} : { thaw }) }),
     ...(set === undefined ? {} : { set }),
   } as unknown as Shot

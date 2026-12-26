@@ -83,7 +83,7 @@ insert({
 **Shots that are directed already.** `set: { name }` beside `photo` plays one with its own camera, so leave out `camera`, `clone` and `move`. Take one at most in a film, where it is the great moment or the opening.
 
 - `leap`: the person's own photo lies there as a print, the product jumps out of it on beat 4 and lands on beat 5. Give it 6 beats for the leap alone, or 12 and it multiplies into a crowd. It needs a photo that still has its background.
-- `avalanche`: one product, then thousands of it break loose and rush past you. 8 beats or more.
+- `avalanche`: one product, then thousands of it break loose and rush past you. 8 beats or more. It starts again from one, so cut to it from a close or quiet shot, never from a crowd.
 - `round`: 4 to 8 photos with one round thing in each, one actor for each photo. The circle stays in its place, turning, while everything around it changes on the beat. Give it about a beat for each photo.
 
 ## 5. Words are things

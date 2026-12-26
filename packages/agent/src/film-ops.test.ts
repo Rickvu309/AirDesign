@@ -89,6 +89,22 @@ it("changes only what an update names, and removes an actor told to be null", as
   expect(after).not.toHaveProperty("freeze")
 })
 
+it("takes null for a sound, a move and copies, and keeps the rest of a camera path", async () => {
+  const { landed } = await opened()
+  const { result } = await landed(`${photo}
+    const shot = insert({ kind: "shot", photo, sound: "hit", camera: { from: { far: 5 }, to: { az: 9, far: 7, y: 0.4 } },
+      actors: [{ move: "hop", sound: "hit", clone: { how: "rows", paint: "${paint}" } }] })
+    update({ target: shot, sound: null, camera: { from: { el: 3 }, to: { far: 8 } }, actors: [{ move: null, sound: null, clone: null }] })
+    get({ target: shot })`)
+  expect(result).toMatchObject({
+    sound: "none",
+    camera: { from: { far: 5, el: 3 }, to: { az: 9, el: 3, far: 8, y: 0.4 } },
+    actors: [{ move: { how: "float" }, clone: { how: "one", n: 1 } }],
+  })
+  expect(result.actors[0]).not.toHaveProperty("sound")
+  expect(result.actors[0].clone).not.toHaveProperty("paint")
+})
+
 it("tells what is wrong with a shot, and only of the shots a call touched", async () => {
   const { landed } = await opened()
   const answer = await landed(`${photo}
