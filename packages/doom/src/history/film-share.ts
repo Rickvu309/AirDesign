@@ -23,9 +23,11 @@ export type SharedFilm = { readonly film: Film | undefined; readonly shot: (shot
 
 const filmOf = (view: Doom) => propOf(deckNode(view), "film")
 
+const withoutLine = ({ line: _line, ...word }: Shot["word"]): Shot["word"] => word
+
 export const playedTake = ({ takes: _takes, ...shot }: Shot): Shot => ({
   ...shot,
-  word: shot.word.place === "none" ? { ...shot.word, text: "" } : shot.word,
+  word: shot.word.place === "none" ? { ...withoutLine(shot.word), text: "" } : shot.word,
   actors: shot.actors.map((actor) =>
     actor.clone.how === "word" ? actor : { ...actor, clone: { ...actor.clone, word: "" } },
   ),
@@ -90,9 +92,9 @@ export function sharedFilm(
   const entries = [
     ...Object.entries(film ?? {}).filter(([entry]) => !/^(material|track)\./.test(entry)),
     ...materials.map(([, material], at) => {
-      const bare = files ? {} : { made: undefined, face: undefined, peel: undefined }
+      const bare = files ? {} : { made: undefined, face: undefined, sides: undefined, peel: undefined }
       const name = `Material ${String(at + 1)}`
-      return [`material.${String(at + 1)}`, onlyDefined({ ...material, name, ...bare })]
+      return [`material.${String(at + 1)}`, onlyDefined({ ...material, name, credit: undefined, ...bare })]
     }),
     ...tracks.map(([, track], at) => [`track.${String(at + 1)}`, onlyDefined({ ...track, name: undefined })]),
   ]

@@ -19,12 +19,14 @@ export const shotWrites = ({ frame, origin, kept }: FilmCut, props: doom.FilmSho
 
 export function lasting<Take extends Omit<doom.FilmShot, "takes">>(take: Take, beats: number): Take {
   if (take.beats === beats) return take
-  return {
+  const kept = {
     ...take,
     beats,
     actors: take.actors.map((actor) => ({ ...actor, at: Math.min(actor.at, beats) })),
     ...(take.freeze === undefined ? {} : { freeze: Math.min(take.freeze, beats) }),
   }
+  if (kept.thaw !== undefined && kept.thaw >= beats) Reflect.deleteProperty(kept, "thaw")
+  return kept
 }
 
 export const lengthWrites = (cut: FilmCut, wanted: number): readonly doom.Write[] =>

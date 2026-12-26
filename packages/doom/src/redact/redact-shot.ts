@@ -4,7 +4,11 @@ export function reworded(shot: Shot, word: (chars: string) => string): Shot {
   const cut = (chars: string, letters: number) => [...word(chars)].slice(0, letters).join("").trim()
   const take = <Take extends Pick<Shot, "actors" | "word" | "set">>(each: Take): Take => ({
     ...each,
-    word: { ...each.word, text: cut(each.word.text, 40) },
+    word: {
+      ...each.word,
+      text: cut(each.word.text, 40),
+      ...(each.word.line === undefined ? {} : { line: cut(each.word.line, 60) }),
+    },
     actors: each.actors.map((actor) => ({
       ...actor,
       clone: { ...actor.clone, word: cut(actor.clone.word, 14) },

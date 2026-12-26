@@ -124,3 +124,19 @@ test("each fader turns down its own part, and a film without a score still has i
   const { score: _, ...bare } = filmFor("juice")
   expect(loudest((await heard(bare))[0], 0, 60)).toBeGreaterThan(0.05)
 })
+
+test.each([
+  { stops: {}, spins: [0, 2, 4, 6], lands: 3 },
+  { stops: { freeze: 2 }, spins: [0], lands: null },
+  { stops: { freeze: 2, thaw: 5 }, spins: [0, 5, 7], lands: 6 },
+  { stops: { freeze: 3, thaw: 5 }, spins: [0, 2, 6], lands: 3 },
+])("sounds follow what is seen with $stops", ({ stops, spins, lands }) => {
+  const shotOf = (how: "spin" | "drop") => {
+    const actor = sampleActor({ move: { how, amount: 1, every: 2 }, at: how === "drop" ? 2 : 0 })
+    return heardOf(sampleFilm({ shots: [sampleShot({ beats: 8, actors: [actor], ...stops })] })).shots[0]!
+  }
+  expect(shotOf("spin").accents).toEqual(spins)
+  const landing = shotOf("drop").landing
+  if (lands === null) expect(landing).toBeNull()
+  else expect(landing).toBeCloseTo(lands, 0)
+})

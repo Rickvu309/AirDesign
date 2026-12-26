@@ -41,16 +41,20 @@ const nobody: Actor = {
 
 export function shotFrom(
   id: doom.NodeId,
-  { beats, actors, camera, ground, floor, word, light, freeze, set }: doom.FilmShot,
+  { beats, actors, camera, ground, floor, word, light, freeze, thaw, set }: doom.FilmShot,
 ): Shot {
   const [lead = nobody, ...others] = actors.map(actorOf)
-  const extra = { ...(freeze === undefined ? {} : { freeze }), ...(set === undefined ? {} : { set }) }
+  const extra = {
+    ...(freeze === undefined ? {} : { freeze }),
+    ...(thaw === undefined ? {} : { thaw }),
+    ...(set === undefined ? {} : { set }),
+  }
   return { id, beats, actors: [lead, ...others], camera, ground, floor, word, light, ...extra }
 }
 
 type KeptMaterial = ReturnType<typeof doom.materialsOf>[number]
 
-const materialOf = ([id, { from, frames, made, face, thick, core, colors }]: KeptMaterial): Material => ({
+const materialOf = ([id, { from, frames, made, face, sides, thick, core, colors }]: KeptMaterial): Material => ({
   id,
   from,
   thick,
@@ -58,6 +62,7 @@ const materialOf = ([id, { from, frames, made, face, thick, core, colors }]: Kep
   ...(frames === undefined ? {} : { frames }),
   ...(made === undefined ? {} : { made }),
   ...(face === undefined ? {} : { face }),
+  ...(sides === undefined ? {} : { sides }),
   ...(core === undefined ? {} : { core }),
 })
 

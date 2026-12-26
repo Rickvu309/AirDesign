@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { checkFilm, cutsOf, type Film, lengthOf, type Material, sceneOf, sizeOf } from "./film.js"
+import { checkFilm, cutsOf, type Film, heldAt, lengthOf, type Material, sceneOf, seenAt, sizeOf } from "./film.js"
 import { sampleActor, sampleFilm, sampleShot } from "./testing/sample-film.js"
 
 const film = (beats: readonly number[], tempo: Partial<Film> = {}): Film => {
@@ -52,6 +52,23 @@ describe("a film whose shots show other shots", () => {
     expect(() => {
       checkFilm(sampleFilm({ shots: [inner, outer], material: [ball!, paper] }))
     }).not.toThrow()
+  })
+})
+
+describe("a shot that stands still for a while", () => {
+  const times = [0, 1, 2, 3, 5, 6, 8]
+
+  it.each([
+    { stops: {}, held: [0, 1, 2, 3, 5, 6, 8] },
+    { stops: { freeze: 2 }, held: [0, 1, 2, 2, 2, 2, 2] },
+    { stops: { freeze: 2, thaw: 5 }, held: [0, 1, 2, 2, 2, 3, 5] },
+  ])("holds its beat with $stops", ({ stops, held }) => {
+    expect(times.map((beat) => heldAt({ beats: 8, ...stops }, beat))).toEqual(held)
+  })
+
+  it("says when a moment is seen, and never for one after the end of a freeze that stays", () => {
+    expect([1, 2, 3].map((held) => seenAt({ beats: 8, freeze: 2, thaw: 5 }, held))).toEqual([1, 2, 6])
+    expect([1, 2, 3].map((held) => seenAt({ beats: 8, freeze: 2 }, held))).toEqual([1, 2, Infinity])
   })
 })
 

@@ -1,5 +1,5 @@
 import { BufferAttribute, BufferGeometry, Group, type IUniform, type Material as Surface } from "three"
-import type { Material, Shot } from "../film.js"
+import { actedBeats, heldAt, type Material, type Shot } from "../film.js"
 import { swapped } from "../light/look.js"
 import type { Act } from "../stage/act.js"
 import { type Solid, solidOf } from "../photo/solid.js"
@@ -75,14 +75,15 @@ function actOf(solid: Solid, lit: IUniform<number>): Act & { readonly free: () =
     thing: all,
     lying: null,
     on(shot, { ratio, ...tempo }) {
-      const beats = beatsOf(shot, tempo)
+      const acted = actedBeats(shot)
+      const beats = beatsOf({ ...shot, beats: acted }, tempo)
       const { wave, second } = beats
-      const seconds = (shot.beats - wave) / second
+      const seconds = (acted - wave) / second
       const many = clamp(Math.round(numberIn(shot, "many")), 1, most)
       const split = splitting(thing, beats, ratio)
       const flood = flooding(thing, () => bake(many, numberIn(shot, "seed"), seconds), seconds, ratio)
       const flooded = (beat: number) => beat >= wave
-      const held = (beat: number) => Math.min(beat, shot.freeze ?? shot.beats)
+      const held = (beat: number) => heldAt(shot, beat)
       const since = (beat: number) => (beat - wave) / second
       floor.material.color.set(shot.ground).multiplyScalar(0.12)
       return {
@@ -100,7 +101,10 @@ function actOf(solid: Solid, lit: IUniform<number>): Act & { readonly free: () =
           const beat = held(time)
           return flooded(beat) ? flood.eye(since(beat)) : split.eye(beat)
         },
-        open: (beat) => (flooded(beat) ? flood.open(since(beat)) : split.open(beat)),
+        open(time) {
+          const beat = held(time)
+          return flooded(beat) ? flood.open(since(beat)) : split.open(beat)
+        },
         reach(time) {
           const beat = held(time)
           return flooded(beat) ? flood.reach : split.reach(beat)

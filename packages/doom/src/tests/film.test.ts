@@ -99,6 +99,7 @@ const everything = {
   engine: 2,
   key: 2,
   music: "next-month",
+  face: "anton",
   "level.music": 0.8,
   "level.moves": 0,
   "material.sneaker": {
@@ -107,6 +108,11 @@ const everything = {
     made: { cut: media("1"), empty: media("2"), depth: media("3"), solid: media("4"), by: 1 },
     face: media("5"),
     peel: media("6"),
+    sides: [
+      { cut: media("7"), turn: 90 },
+      { cut: media("8"), turn: -90 },
+    ],
+    credit: { page: "https://example.com/photos/kite", by: "Lan Pham" },
     core: hex(3),
   },
   "material.film-of-film": shown(second),
@@ -130,7 +136,7 @@ describe("what a film holds beside its shots", () => {
 
   it("names every stored file the film needs, so a copy brings them along", () => {
     expect([...filmMedia(written(film(), everyCell))].sort()).toEqual(
-      ["1", "2", "3", "4", "5", "6", "a", "b"].map(media),
+      ["1", "2", "3", "4", "5", "6", "7", "8", "a", "b"].map(media),
     )
     expect(filmMedia(sampleDeck())).toEqual([])
   })
@@ -169,6 +175,10 @@ describe("what a film holds beside its shots", () => {
     ["material.sneaker", { ...material, from: { shot: "nowhere", beat: 0 } }, "from.shot", "node-id"],
     ["material.sneaker", { ...material, frames: { from: 9, to: 1 } }, "frames.to", "integer-range"],
     ["material.sneaker", { ...material, from: { shot: ids.card, beat: 0 } }, "from.shot", "slide"],
+    ["material.sneaker", { ...material, sides: [] }, "sides", "list-min"],
+    ["material.sneaker", { ...material, sides: [{ cut: media("7"), turn: 400 }] }, "sides.0.turn", "number-range"],
+    ["material.sneaker", { ...material, credit: { page: "mailto:lan@example.com" } }, "credit.page", "link"],
+    ["material.sneaker", { ...material, credit: { page: "https://me:key@example.com/a" } }, "credit.page", "link"],
     ["track.voice", { ...track, gain: 3 }, "gain", "number-range"],
     ["track.voice", { ...track, fadeIn: -1 }, "fadeIn", "number-range"],
   ])("refuses film.%s as %j and says why", (entry, value, field, code) => {
@@ -223,7 +233,18 @@ describe("a shot", () => {
         { ...actor, form: "photo", move: { how: "out", amount: 1, every: 9 }, z: -2, sound: "breath" },
         { ...actor, cast: "lime", clone: crowd(20_000, "swarm"), at: 4 },
       ],
+      word: {
+        ...shot.word,
+        text: "THE\nSLOW\nSHOE",
+        x: -1.5,
+        y: 0.4,
+        arrive: "whole",
+        make: "painted",
+        line: "40 hours",
+      },
+      light: { ...shot.light, window: 0.5, sky: 0.05, sweep: -130 },
       freeze: 2.5,
+      thaw: 3.5,
       set: { name: "silk", props: { folds: 7, wet: true, label: "Now" } },
       takes: [shot, { ...shot, beats: 0.5 }, { ...shot, set: { name: "table", props: {} } }],
     }
@@ -260,6 +281,11 @@ describe("a shot", () => {
       "one-of",
     ],
     ["a freeze after the end", { ...shot, freeze: 5 }, "props.freeze", "number-range"],
+    ["a thaw before the freeze", { ...shot, freeze: 2, thaw: 1 }, "props.thaw", "number-range"],
+    ["a thaw after the end", { ...shot, freeze: 2, thaw: 5 }, "props.thaw", "number-range"],
+    ["a thaw without a freeze", { ...shot, thaw: 2 }, "props.freeze", "number-range"],
+    ["a word out of the picture", { ...shot, word: { ...shot.word, x: 5 } }, "props.word.x", "number-range"],
+    ["a sky that burns out", { ...shot, light: { ...shot.light, sky: 2 } }, "props.light.sky", "number-range"],
     ["an unknown field", { ...shot, code: "alert(1)" }, "props.code", "one-of"],
     ["a list inside a set", { ...shot, set: { name: "silk", props: { a: [1] } } }, "props.set.props.a", undefined],
     ["a take with takes", { ...shot, takes: [{ ...shot, takes: [shot] }] }, "props.takes.0.takes", "one-of"],
@@ -272,6 +298,8 @@ describe("a shot", () => {
   it.each([
     ["nine actors", { ...shot, actors: Array.from({ length: 9 }, () => actor) }],
     ["four takes", { ...shot, takes: [shot, shot, shot, shot] }],
+    ["four lines", { ...shot, word: { ...shot.word, text: "A\nB\nC\nD" } }],
+    ["a second line of two", { ...shot, word: { ...shot.word, line: "A\nB" } }],
     ["41 letters on screen", { ...shot, word: { ...shot.word, text: "ế".repeat(41) } }],
   ])("refuses %s as too much", (_, props) => {
     expect(placed(props)).toMatchObject({ refused: "limit", prop: "origin" })

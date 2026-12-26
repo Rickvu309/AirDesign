@@ -1,5 +1,6 @@
 import { cellOf } from "./cell-kinds.js"
 import { type NodeId, readNodeId } from "./ids.js"
+import { readWebAddress } from "./link.js"
 import { readHex } from "./paint.js"
 import {
   type Reader,
@@ -71,6 +72,8 @@ const readMaterial = object(
       { cut: readMedia, empty: readMedia, depth: readMedia, solid: readMedia, by: integer(1, 1_000_000) },
     ),
     face: readMedia,
+    sides: list(object({ cut: readMedia, turn: finite(-180, 360) }), 7, 1),
+    credit: object({ page: readWebAddress }, { by: readName }),
     peel: readMedia,
     core: readHex,
   },
@@ -87,6 +90,7 @@ const filmWide = {
   engine: integer(1, 1_000_000),
   key: integer(0, 11),
   music: readFilmName,
+  face: readFilmName,
   "level.music": share,
   "level.moves": share,
 } as const satisfies Readonly<Record<string, Reader<unknown>>>
@@ -154,13 +158,14 @@ export const fitsFilm = (film: Film): boolean =>
   JSON.stringify(film).length <= filmLimits.bytes
 
 export function mediaInFilm(film: Film | undefined): readonly string[] {
-  const pictures = materialsOf(film).flatMap(([, { from, made, face, peel }]) => [
+  const pictures = materialsOf(film).flatMap(([, { from, made, face, sides, peel }]) => [
     "media" in from ? from.media : undefined,
     made?.cut,
     made?.empty,
     made?.depth,
     made?.solid,
     face,
+    ...(sides ?? []).map(({ cut }) => cut),
     peel,
   ])
   const sounds = tracksOf(film).map(([, { media }]) => media)

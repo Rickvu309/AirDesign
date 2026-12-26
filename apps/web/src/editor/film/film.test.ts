@@ -25,25 +25,28 @@ describe("reading a film from its file", () => {
   it("hands over every motion, camera ease, freeze and ready-made scene a file can hold", () => {
     const table = { ...actor, clone: { ...actor.clone, n: 40, how: "table" }, move: { ...actor.move, how: "melt" } }
     const set = { name: "leap", props: { many: 64, turn: -9 } }
-    const snapped = { ...shot, actors: [table], camera: { ...shot.camera, ease: "snap" }, freeze: 3, set }
+    const snapped = { ...shot, actors: [table], camera: { ...shot.camera, ease: "snap" }, freeze: 3, thaw: 3.5, set }
     expect(filmOf(readFilm(filmWith(snapped)))!.shots[0]).toMatchObject({
       actors: [{ clone: { how: "table" }, move: { how: "melt" } }],
       camera: { ease: "snap" },
       freeze: 3,
+      thaw: 3.5,
       set,
     })
   })
 
-  it("hands over every form a shot can have, and the part of a video that plays", () => {
+  it("hands over every form a shot can have, the part of a video that plays, and a product's other photos", () => {
     const forms = ["solid", "cuts", "photo", "print", "world"]
     const view = filmWith({
       ...shot,
       actors: forms.map((form) => ({ ...actor, form, move: { ...actor.move, how: "still" } })),
     })
-    const part = { ...kite, frames: { from: 3, to: 40 } }
+    const sides = [{ cut: "9".repeat(64), turn: 90 }]
+    const part = { ...kite, frames: { from: 3, to: 40 }, sides }
     const film = filmOf(readFilm(edited(view, [{ node: deckOf(view), prop: "film.material.kite", value: part }])))!
     expect(film.shots[0].actors.map(({ form }) => form)).toEqual(forms)
     expect(film.material[0]!.frames).toEqual({ from: 3, to: 40 })
+    expect(film.material[0]!.sides).toEqual(sides)
   })
 
   it("hands over a shot that only shows inside another, outside the film's own time", () => {
@@ -71,10 +74,11 @@ describe("reading a film from its file", () => {
 
 describe("changing a film", () => {
   it("shortens a shot together with what happens late in it", () => {
-    const late = { ...shot, actors: [{ ...actor, at: 3.5 }], freeze: 4 }
+    const late = { ...shot, actors: [{ ...actor, at: 3.5 }], freeze: 3, thaw: 4 }
     const view = filmWith(late)
     const kept = readFilm(edited(view, lengthWrites(readFilm(view).cuts[0]!, 2))).cuts[0]!.kept
     expect(kept).toMatchObject({ beats: 2, freeze: 2, actors: [{ at: 2 }] })
+    expect(kept).not.toHaveProperty("thaw")
   })
 
   it("keeps half a beat, and never makes a short shot longer", () => {

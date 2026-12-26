@@ -27,14 +27,14 @@ const fewClones = 8
 const setProps = 32
 const readSetProp = matching(/^[a-z][A-Za-z0-9]{0,39}$/, 40)
 
-function letters(most: number): Reader<string> {
+function letters(most: number, lines?: number): Reader<string> {
   const bytes = words(most * 4)
   return describe(
     (raw) => {
       const text = bytes(raw)
-      return [...text].length > most ? reject("limit") : text
+      return [...text].length > most || text.split("\n").length > (lines ?? Infinity) ? reject("limit") : text
     },
-    () => ({ letters: most }),
+    () => ({ letters: most, ...(lines === undefined ? {} : { lines }) }),
   )
 }
 
@@ -155,17 +155,30 @@ const takeFields = {
   }),
   ground: readHex,
   floor: boolean,
-  word: object({
-    text: letters(40),
-    place: literal(["none", "behind", "front", "floor"]),
-    size: finite(0.1, 1.4),
-    ink: readHex,
-  }),
-  light: object({ az: degrees, el: finite(10, 88), hard: share }),
+  word: object(
+    {
+      text: letters(40, 3),
+      place: literal(["none", "behind", "front", "floor"]),
+      size: finite(0.1, 1.4),
+      ink: readHex,
+    },
+    {
+      x: finite(-4, 4),
+      y: finite(-4, 4),
+      arrive: literal(["letters", "whole"]),
+      make: literal(["solid", "painted"]),
+      line: letters(60, 1),
+    },
+  ),
+  light: object(
+    { az: degrees, el: finite(10, 88), hard: share },
+    { window: share, sky: finite(0, 1.5), sweep: degrees },
+  ),
   sound: readFilmName,
 }
 const extraFields = {
   freeze: finite(0, 64),
+  thaw: finite(0, 64),
   set: object({ name: readFilmName, props: readSetProps }),
 }
 const takeShape = object(takeFields, extraFields)
@@ -179,9 +192,14 @@ function timed<T extends ReturnType<typeof takeShape>>(shape: Reader<T>): Reader
         if (at > take.beats)
           return mismatch(`actors.${String(index)}.at`, { code: "number-range", min: 0, max: take.beats })
       if ((take.freeze ?? 0) > take.beats) return mismatch("freeze", { code: "number-range", min: 0, max: take.beats })
+      const { freeze, thaw } = take
+      if (thaw !== undefined && freeze === undefined)
+        return mismatch("freeze", { code: "number-range", min: 0, max: thaw })
+      if (thaw !== undefined && (thaw < freeze! || thaw > take.beats))
+        return mismatch("thaw", { code: "number-range", min: freeze!, max: take.beats })
       return take
     },
-    () => ({ timed: shapeOf(shape), beats: 0.5, within: ["actors.at", "freeze"] }),
+    () => ({ timed: shapeOf(shape), beats: 0.5, within: ["actors.at", "freeze", "thaw"], thaw: "freeze" }),
   )
 }
 

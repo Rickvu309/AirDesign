@@ -251,7 +251,7 @@ export function shotFrom(
     asked.light === undefined
       ? held.light
       : { ...held.light, ...given(asked.light, "light", ["az", "el", "hard"], wrong) }
-  const { freeze: _freeze, set: _set, ...rest } = next
+  const { freeze: _freeze, thaw, set: _set, ...rest } = next
   const shot = {
     ...rest,
     camera:
@@ -264,7 +264,7 @@ export function shotFrom(
         : { ...word, ink: filmInk(word.ink, ground, colors(actors[0]?.cast)) },
     light,
     sound: asked.sound ?? held.sound,
-    ...(freeze == null ? {} : { freeze }),
+    ...(freeze == null ? {} : { freeze, ...(thaw === undefined || thaw <= freeze || thaw >= beats ? {} : { thaw }) }),
     ...(set === undefined ? {} : { set }),
   } as unknown as Shot
   return { shot, paints: new Map(made.flatMap(({ paints }) => [...paints])) }

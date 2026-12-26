@@ -1,5 +1,5 @@
 import { Quaternion } from "three"
-import type { Actor, Shot } from "../film.js"
+import { type Actor, actedBeats, type Shot } from "../film.js"
 import { type Beat, movers, type Scene, upright } from "./movers.js"
 import { clamp, mix, outBack, radians, smooth } from "./numbers.js"
 import { arrange, countOf, type Room, spot, type Spot, turned } from "./patterns.js"
@@ -47,7 +47,7 @@ const barely = 0.012
 export function poseOf(shot: Shot, actor: Actor, late: number, body: Room): Pose {
   const beat = late - actor.at
   if (beat < 0) return absent
-  const life = Math.max(0.25, shot.beats - actor.at)
+  const life = Math.max(0.25, actedBeats(shot) - actor.at)
   const moving = { move: actor.move, beats: life }
   const accents = accentsOf(moving)
   const land = landingOf(moving) ?? 1

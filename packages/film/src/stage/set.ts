@@ -16,7 +16,7 @@ import {
   Vector3,
 } from "three"
 import type { Act, Acting } from "./act.js"
-import { type Actor, beatsIn, type Film, framesIn, ratioOf, type Shot } from "../film.js"
+import { type Actor, beatsIn, type Film, framesIn, heldAt, ratioOf, type Shot } from "../film.js"
 import { type Moment, type Size, smallPicture, type Stage } from "../light/show.js"
 import { aim } from "../light/studio.js"
 import type { Card } from "../photo/skins.js"
@@ -316,7 +316,7 @@ export function openSet(sign: Sign = signOf()) {
     const near = ({ x, z }: Vector3) =>
       half === undefined ? front * (cast?.box.max.z ?? 0) : Math.hypot(x * half.x, z * half.z)
     const beatOf = (frame: number) => clamp(beatsIn(film, frame), 0, shot.beats)
-    const heldOf = (frame: number) => Math.min(beatOf(frame), shot.freeze ?? shot.beats)
+    const heldOf = (frame: number) => heldAt(shot, beatOf(frame))
     const looking = new Vector3()
     let far = 5
     hangGround(shot, standsUp(shot))
@@ -329,12 +329,13 @@ export function openSet(sign: Sign = signOf()) {
       : null
     if (round !== null) {
       ground.visible = false
-      const stop = shot.freeze === undefined ? Infinity : Math.round(framesIn(film, shot.freeze))
+      const frameAt = (beat: number | undefined) => (beat === undefined ? Infinity : Math.round(framesIn(film, beat)))
+      const stops = { beats: Infinity, freeze: frameAt(shot.freeze), thaw: frameAt(shot.thaw) }
       return {
         scene,
         ground: shot.ground,
         pose(frame, moment) {
-          const slot = round.pose(Math.min(frame, stop))
+          const slot = round.pose(heldAt(stops, frame))
           if (moment.when === "between") return
           clear()
           for (const crowd of crowds.values()) crowd.end(moment)

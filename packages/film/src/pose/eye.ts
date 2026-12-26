@@ -1,5 +1,5 @@
 import { Vector3 } from "three"
-import type { CameraFrame, Shot } from "../film.js"
+import { actedBeats, type CameraFrame, seenAt, type Shot } from "../film.js"
 import { clamp, mix, radians } from "./numbers.js"
 import { opensOnto, standsUp } from "./pose.js"
 import { eased, landingOf } from "./timing.js"
@@ -42,8 +42,8 @@ export function eyeOf(shot: Shot, beat: number, ratio: number, high: number, nea
   const t = eased(ease, clamp(beat / shot.beats))
   const value = (key: keyof CameraFrame) => mix(from[key], to[key], swings.has(key) ? t : Math.min(1, t))
   const [lead] = shot.actors
-  const land = landingOf({ move: lead.move, beats: Math.max(0.25, shot.beats - lead.at) })
-  const lands = land === null || lead.at + land > (shot.freeze ?? shot.beats) ? Infinity : lead.at + land
+  const land = landingOf({ move: lead.move, beats: Math.max(0.25, actedBeats(shot) - lead.at) })
+  const lands = land === null ? Infinity : seenAt(shot, lead.at + land)
   const past = beat - lands
   const jolt = past >= 0 ? Math.exp(-past * 5.5) * 0.01 * value("far") : 0
   const step = stepBack(shot, ratio)

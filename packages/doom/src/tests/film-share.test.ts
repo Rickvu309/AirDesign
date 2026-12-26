@@ -44,17 +44,25 @@ function film(...writes: Write[]): Doom {
   return after
 }
 
+const lined = (from: Shot): Shot => ({ ...from, word: { ...from.word, line: "Acme sells more" } })
+
 const whole = () =>
   film(
     entry("bpm", 120),
-    entry("material.acme-kite", { ...filmMaterial("a"), name: "acme-kite-final.png", face: filmMediaId("b") }),
+    entry("material.acme-kite", {
+      ...filmMaterial("a"),
+      name: "acme-kite-final.png",
+      face: filmMediaId("b"),
+      sides: [{ cut: filmMediaId("9"), turn: 90 }],
+      credit: { page: "https://acme.example/kite" },
+    }),
     entry("material.screen", showing(slide(2))),
     entry("material.spare", filmMaterial("c")),
     entry("material.other", filmMaterial("d")),
     entry("track.voice", track("e", { name: "Boss take 3.wav", shot: slide(1) })),
     entry("track.gone", track("f", { shot: slide(3) })),
     ...shot(1, { ...filmShot("screen"), takes: [filmShot("other")] }),
-    ...shot(2, filmShot("acme-kite"), skip(2)),
+    ...shot(2, lined(filmShot("acme-kite")), skip(2)),
     ...shot(3, filmShot("spare"), skip(3)),
   )
 
@@ -74,7 +82,12 @@ it("shares a film without the names people gave, each shot still pointing at its
   const shared = sharedFilm(view, { only: playing(view) })
   expect(shared.film).toEqual({
     bpm: 120,
-    "material.1": { ...filmMaterial("a"), name: "Material 1", face: filmMediaId("b") },
+    "material.1": {
+      ...filmMaterial("a"),
+      name: "Material 1",
+      face: filmMediaId("b"),
+      sides: [{ cut: filmMediaId("9"), turn: 90 }],
+    },
     "material.2": { ...showing(slide(2)), name: "Material 2" },
     "track.1": track("e", { shot: slide(1) }),
   })
@@ -98,7 +111,7 @@ const shotsOf = (view: Doom) => [...view.nodes.values()].flatMap((node) => shotO
 const withoutWords = (shots: readonly Shot[]) =>
   shots.map((each) => ({
     ...each,
-    word: { ...each.word, text: "" },
+    word: { ...each.word, text: "", line: "" },
     actors: each.actors.map((actor) => ({ ...actor, cast: "" })),
     takes: undefined,
   }))
@@ -114,7 +127,7 @@ it("makes a template that holds every shot and value of the film, and none of it
   expect(made).toMatchObject({ bpm: 120, "material.2": { from: { shot: fresh.get(slide(2)) } } })
   expect(made["track.1"].shot).toBe(fresh.get(slide(1)))
   const stored = JSON.stringify(foldToJson(doom))
-  for (const secret of ["KITE", "acme", "Boss", "Secret", "s:1", "s:2"]) expect(stored).not.toContain(secret)
+  for (const secret of ["KITE", "acme", "Acme", "Boss", "Secret", "s:1", "s:2"]) expect(stored).not.toContain(secret)
 })
 
 it("keeps a material no shot or take uses out of a template", () => {
@@ -134,8 +147,9 @@ it("sends no word a shot holds but does not draw", () => {
   const { word, actors, ...rest } = filmShot("kite", "kite")
   const spelling = (how: "one" | "word") => ({ ...actors[0]!, clone: { ...actors[0]!.clone, how, word: "ACME" } })
   const sent = (place: "none" | "behind") =>
-    playedTake({ ...rest, word: { ...word, place }, actors: [spelling("one"), spelling("word")] })
+    playedTake({ ...rest, word: { ...word, place, line: "Now" }, actors: [spelling("one"), spelling("word")] })
   expect([sent("none").word.text, sent("behind").word.text]).toEqual(["", "KITE"])
+  expect([sent("none").word.line, sent("behind").word.line]).toEqual([undefined, "Now"])
   expect(sent("none").actors.map(({ clone }) => clone.word)).toEqual(["", "ACME"])
 })
 
