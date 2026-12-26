@@ -55,6 +55,8 @@ export const slideMenuCopy = {
   delete: "Delete",
   moveUp: "Move up",
   moveDown: "Move down",
+  moveLeft: "Move left",
+  moveRight: "Move right",
   duplicateKey: "Ctrl+D",
   deleteKey: "Backspace",
   moveUpKey: "Ctrl+[",

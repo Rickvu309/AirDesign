@@ -3,24 +3,32 @@ import { useEffect } from "react"
 import { composing, typing } from "@/lib/composing"
 import { arrowOf, gestureFor } from "@/lib/gestures"
 import { editorOwnsKey } from "../grid/index"
-import { useLatestCallback } from "../slide-list/index"
+import { type SlideKey, slideChangeOf, useLatestCallback } from "../slide-list/index"
 import { lengthOf, steppedBeat } from "./film-time"
 import type { FilmPlayer } from "./use-film-player"
 
-export function useFilmKeys(film: Film | null, { player, frame, toggle, scrub }: FilmPlayer, shut: () => boolean) {
+const keepsDelete = "[role=slider], [data-film-ideas]"
+
+type Answers = { readonly shut: () => boolean; readonly change: ((change: SlideKey) => void) | null }
+
+export function useFilmKeys(film: Film | null, { frame, toggle, scrub }: FilmPlayer, { shut, change }: Answers) {
   const down = useLatestCallback((event: KeyboardEvent) => {
-    if (film === null || player === null || composing(event) || typing(event.target)) return
+    if (film === null || composing(event) || typing(event.target)) return
     const gesture = gestureFor(event, "film")
     if (gesture === null || !editorOwnsKey(event)) return
     if (gesture === "film-play" && event.target instanceof HTMLElement) {
-      const pressed = event.target.closest<HTMLElement>("button, a")
+      const pressed = event.target.closest<HTMLElement>("button:not([data-film-shot] *), a")
       if (pressed?.matches(":focus-visible") === true) return
       pressed?.blur()
     }
+    const changed = slideChangeOf(gesture)
+    if (changed !== null && change === null) return
+    if (changed === "remove" && event.target instanceof Element && event.target.closest(keepsDelete) !== null) return
     if (gesture === "film-shut" && !shut()) return
     event.preventDefault()
     if (gesture === "film-play" && !event.repeat) toggle()
     if (gesture === "film-step") scrub(steppedBeat(film, frame.get(), arrowOf(event.key)?.x ?? 0))
+    if (changed !== null && !event.repeat) change?.(changed)
     if (gesture === "film-start") scrub(0)
     if (gesture === "film-end") scrub(lengthOf(film) - 1)
   })

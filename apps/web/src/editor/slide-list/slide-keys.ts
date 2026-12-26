@@ -9,6 +9,9 @@ const slideKeys: Partial<Record<GestureId, SlideKey>> = {
   "slide-down": "down",
 }
 
+export const slideChangeOf = (gesture: GestureId | null): SlideKey | null =>
+  gesture === null ? null : (slideKeys[gesture] ?? null)
+
 export function slideKey(event: {
   readonly key: string
   readonly code?: string
@@ -17,6 +20,5 @@ export function slideKey(event: {
   readonly altKey: boolean
   readonly shiftKey: boolean
 }): SlideKey | null {
-  const gesture = gestureFor(event, "slides")
-  return gesture === null ? null : (slideKeys[gesture] ?? null)
+  return slideChangeOf(gestureFor(event, "slides"))
 }

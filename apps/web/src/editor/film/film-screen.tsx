@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import type { Film } from "@airdesign/film"
 import { useMemo, useRef, useState, useSyncExternalStore } from "react"
+import { Announcer } from "@/components/ui/announcer"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { ActionPill } from "@/components/ui/action-pill"
 import { Button } from "@/components/ui/button"
@@ -30,6 +31,10 @@ import { barHeight, calm, IdeaTray, trayHeight } from "./idea-tray"
 import { type FilmCut, filmOf, readFilm, sameFilm } from "./read-film"
 import { useFilmKeys } from "./use-film-keys"
 import { useFilmPlayer } from "./use-film-player"
+import { useShotChanges } from "./use-shot-changes"
+import { useShotMenu } from "./use-shot-menu"
+import { useShotMove } from "./use-shot-move"
+import { placeNear } from "./shot-order"
 
 function drafted(film: Film, draft: FilmDraft): Film {
   if (draft.kind === "tempo") return { ...film, bpm: draft.bpm }
@@ -111,7 +116,21 @@ export function FilmScreen({
   const player = useFilmPlayer(id, shown)
   useGridHistoryKeys(!viewOnly, client)
   const saved = useSaveNotice(client, start.save)
-  const stuck = useNewerReload(client, draft !== null)
+  const { said, move, change } = useShotChanges(client, read.cuts, player.land)
+  const moving = useShotMove((slide, beat) => {
+    const from = read.cuts.findIndex((cut) => cut.slide === slide)
+    if (from !== -1)
+      move(
+        from,
+        placeNear(
+          read.cuts.map(({ shot }) => shot.beats),
+          from,
+          beat,
+        ),
+      )
+  })
+  const shotMenu = useShotMenu(read.cuts, change)
+  const stuck = useNewerReload(client, draft !== null || moving.move !== null)
   const notice: ThinNotice | null = stuck ? "newer" : saved
   const push = (writes: readonly doom.Write[]) => {
     if (writes.length > 0) client.push(writes)
@@ -126,12 +145,14 @@ export function FilmScreen({
   const [group, setGroup] = useState<IdeaGroup | null>(null)
   const open = target === null ? null : group
   const opener = useRef<HTMLButtonElement>(null)
-  useFilmKeys(shown, player, () => {
+  const shut = () => {
+    if (moving.cancel()) return true
     if (open === null) return false
     if (document.activeElement?.closest("[data-film-ideas]") != null) opener.current?.focus()
     setGroup(null)
     return true
-  })
+  }
+  useFilmKeys(shown, player, { shut, change: viewOnly ? null : (kind) => change(kind, current) })
   const pick = (picked: FilmCut, { shot }: Idea) => {
     const writes = shotWrites(picked, shot)
     if (writes.length > 0 && !client.push(writes).ok) return
@@ -187,12 +208,16 @@ export function FilmScreen({
           player={player}
           span={draft?.kind === "length" ? draft.span : null}
           readOnly={viewOnly}
+          moving={moving}
+          shotMenu={shotMenu}
           onDraft={setDraft}
           onTempo={(bpm) => push(tempoWrites(client.view(), bpm))}
           onLength={(cut, beats) => push(lengthWrites(cut, beats))}
           onHistory={(kind) => client[kind]()}
         />
       )}
+      {viewOnly ? null : shotMenu.menu}
+      <Announcer message={said} />
     </div>
   )
 }
