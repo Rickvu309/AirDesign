@@ -141,6 +141,7 @@ test("an open slide menu acts on its own slide after another tab adds one above 
   expect((await savedGroups(stack, opened)).flat()).toHaveLength(4)
 
   await expect(other.locator("[data-editor-grid] [data-slide-entry]")).toHaveCount(4)
+  await expect(other.locator("[data-editor-grid] [data-slide-entry] [data-slide-thumb]")).toHaveCount(4)
   await entry(page, 4).click({ button: "right" })
   await expect(menu).toBeVisible()
   await other.locator(`[data-editor-grid] [data-slide-entry="4"]`).click()
