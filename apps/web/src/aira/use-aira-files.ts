@@ -6,7 +6,8 @@ export function useAiraFiles(start: readonly Attachment[], focus: () => void) {
   const [files, setFiles] = useState(start)
   const [reading, setReading] = useState(false)
   const [error, setError] = useState<string>()
-  const pending = useRef<ReturnType<typeof readAttachments> | null>(null)
+  const pending = useRef<object | null>(null)
+  const later = useRef<File[]>([])
 
   useEffect(
     () => () => {
@@ -28,18 +29,36 @@ export function useAiraFiles(start: readonly Attachment[], focus: () => void) {
     focus()
   }
 
-  async function attach(picked: readonly File[], allowed: boolean) {
-    if (picked.length === 0 || pending.current !== null || !allowed) return
+  async function attach(picked: readonly File[], allowed: boolean, kept = false) {
+    if (picked.length === 0 || !allowed) return
+    if (pending.current !== null) {
+      if (kept) later.current.push(...picked)
+      return
+    }
+    const turn = {}
+    pending.current = turn
+    later.current = []
     setReading(true)
     setError(undefined)
     focus()
-    const read = readAttachments(files, picked)
-    pending.current = read
-    const { files: next, refusal } = await read
-    if (pending.current !== read) return
+    let next = files
+    let refusal: Awaited<ReturnType<typeof readAttachments>>["refusal"]
+    for (let more = picked; more.length > 0; more = later.current.splice(0)) {
+      const read = await readAttachments(next, more)
+      if (pending.current !== turn) return
+      next = read.files
+      refusal ??= read.refusal
+    }
     pending.current = null
     setFiles(next)
-    setError(refusal === undefined ? undefined : airaCopy.fileRefusal[refusal])
+    const full = refusal === "budget" || refusal === "count" || refusal === "type"
+    setError(
+      refusal === undefined
+        ? undefined
+        : kept && full
+          ? airaCopy.photosKept(next.length)
+          : airaCopy.fileRefusal[refusal],
+    )
     setReading(false)
   }
 

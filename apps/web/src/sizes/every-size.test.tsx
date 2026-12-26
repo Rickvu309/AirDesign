@@ -50,7 +50,14 @@ let trash: readonly unknown[]
 let root: Root
 let host: HTMLElement
 let tell: (now: AiraNow) => void
-const aira = { ask: vi.fn((_: string) => true), write: vi.fn(), stop: vi.fn() } satisfies AiraRemote
+const aira = {
+  ask: vi.fn((_: string) => true),
+  write: vi.fn(),
+  stop: vi.fn(),
+  attach: vi.fn(),
+  begin: vi.fn(),
+  wait: vi.fn(),
+} satisfies AiraRemote
 const onAgent = vi.fn()
 const go = vi.fn()
 

@@ -12,7 +12,7 @@ export function useAgentSlide(
   useEffect(() => {
     const down = pressed.current
     const press = (event: PointerEvent) => {
-      if (event.target instanceof Element && event.target.closest("[data-canvas-stage]") !== null)
+      if (event.target instanceof Element && event.target.closest("[data-canvas-stage], [data-film-timeline]") !== null)
         down.add(event.pointerId)
     }
     const lift = (event: PointerEvent) => down.delete(event.pointerId)

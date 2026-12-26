@@ -58,6 +58,7 @@ export function AiraComposer({
   field,
   files,
   reading,
+  holding = false,
   fileError,
   dropping,
   onFiles,
@@ -77,6 +78,7 @@ export function AiraComposer({
   field: RefObject<HTMLTextAreaElement | null>
   files: readonly AttachmentDetails[]
   reading: boolean
+  holding?: boolean
   fileError: string | undefined
   dropping: boolean
   onFiles: (files: readonly File[]) => void
@@ -100,7 +102,7 @@ export function AiraComposer({
   function onKey(event: KeyboardEvent<HTMLTextAreaElement>) {
     if (composing(event) || event.key !== "Enter" || event.shiftKey) return
     event.preventDefault()
-    setKeyed(!working && !waiting && !reading && (draft.trim() !== "" || files.length > 0))
+    setKeyed(!working && !waiting && !reading && !holding && (draft.trim() !== "" || files.length > 0))
     onSend()
   }
   return (
@@ -125,9 +127,9 @@ export function AiraComposer({
         >
           {fileError}
         </div>
-        {reading ? (
+        {reading || holding ? (
           <div role="status" className={cn(fileStatus, "text-quiet")}>
-            {airaCopy.readingFiles}
+            {holding ? airaCopy.sendsWhenReady : airaCopy.readingFiles}
           </div>
         ) : null}
         {target === undefined ? null : (
@@ -226,7 +228,7 @@ export function AiraComposer({
                   type="submit"
                   className={cn(sendLook, "disabled:cursor-not-allowed disabled:opacity-40", morphs && "aira-morph-in")}
                   aria-label={answering ? airaCopy.answer : airaCopy.send}
-                  disabled={waiting || reading || (draft.trim() === "" && (answering || files.length === 0))}
+                  disabled={waiting || reading || holding || (draft.trim() === "" && (answering || files.length === 0))}
                 >
                   <span className="aira-morph-mark grid">
                     <EditorIcon name="up" size={16} />

@@ -5,7 +5,6 @@ import { useConversationFollow } from "@/components/ai-elements/conversation-fol
 import { airaBackOn, airaCopy, airaFileCopy } from "@/copy/aira-copy"
 import { productCopy } from "@/copy/product-copy"
 import { EditorIcon } from "@/components/ui/editor-icons"
-import { cn } from "@/lib/class-names"
 import { airaChat, askAira, retryAira, settledByRuns, type AiraChat, type AskOptions } from "@/aira/aira-loop"
 import { resumeAira } from "@/aira/aira-resume"
 import { type UndoRun, undoExchange } from "@/aira/aira-undo"
@@ -15,10 +14,9 @@ import { AiraPlanDock } from "@/aira/aira-plan-dock"
 import { AiraComposer } from "@/aira/aira-composer"
 import { AiraQueue, type QueuedRequest } from "@/aira/aira-queue"
 import { targetKey, type AiraRequest, type AiraTarget } from "@/aira/aira-target"
-import { ExchangeView, UsagePop, retryable } from "@/aira/aira-reply"
-import { resetsWhen, usagePercent } from "@/aira/aira-usage"
-import { UsageRing } from "@/aira/usage-ring"
-import { Popover, PopoverTrigger } from "@/components/ui/popover"
+import { ExchangeView, retryable } from "@/aira/aira-reply"
+import { resetsWhen } from "@/aira/aira-usage"
+import { AiraUsageButton } from "@/aira/aira-usage-button"
 import { AiraWelcome, type WelcomePlace } from "@/aira/aira-welcome"
 import { AiraStage } from "@/aira/aira-stage/aira-stage"
 import { airaScene } from "@/aira/aira-scene"
@@ -31,14 +29,13 @@ import { useWeekUsage } from "@/aira/usage-load"
 import { clearFirstRequest } from "@/lib/first-request"
 import { useAiraFileDrop } from "@/aira/use-aira-file-drop"
 import type { Attachment } from "@/aira/aira-attachments"
+import { useHeldSend } from "@/aira/use-held-send"
 import { useAiraFiles } from "@/aira/use-aira-files"
 import { askToNotify, canAskToNotify, isLongRun, notifyFinished } from "@/aira/aira-notice"
 import { useKeptDraft } from "@/aira/aira-draft"
 import { useOpenProduct } from "@/lib/open-product"
 import type { AiraStart } from "@/aira/aira-start"
 import { airaNow, useAiraNow, useAiraRemote, type AiraReach } from "@/aira/aira-remote"
-
-const headControl = "outline-hidden active:translate-y-0"
 
 export function AiraPanel({
   deck,
@@ -63,6 +60,7 @@ export function AiraPanel({
   remote,
   onNow,
   starter,
+  photos,
 }: {
   deck: string
   hidden: boolean
@@ -303,7 +301,9 @@ export function AiraPanel({
     }
   }, [loaded, online, start.request])
 
-  useAiraRemote(remote, { ask, setDraft, field, stopper })
+  const coming = photos?.coming === true
+  const { held, hold, release } = useHeldSend(coming || attached.reading, submit)
+  useAiraRemote(remote, { ask, attach: (files) => void attach(files), hold, release, setDraft, field, stopper })
 
   function retry(request?: string) {
     if (busy || blocked !== undefined) return
@@ -334,7 +334,7 @@ export function AiraPanel({
     requestNotification?.()
   }
 
-  function send() {
+  function submit() {
     if (attached.settled() && ask(draft, target, attached.files)) {
       setDraft("")
       attached.clear()
@@ -342,7 +342,10 @@ export function AiraPanel({
   }
 
   function attach(picked: readonly File[]) {
-    return attached.attach(picked, blocked === undefined && !working)
+    const pictures = picked.filter(({ type }) => type.startsWith("image/"))
+    photos?.take(pictures)
+    const kept = photos !== undefined && pictures.length === picked.length
+    return attached.attach(picked, blocked === undefined && !working, kept)
   }
 
   async function undo(exchange: number, focus = true) {
@@ -358,6 +361,7 @@ export function AiraPanel({
   }
 
   function newChat() {
+    release()
     attached.clear()
     setActivity(undefined)
     setDealtAt(undefined)
@@ -375,6 +379,7 @@ export function AiraPanel({
     if (busy) return
     const picked = history.pick(id)
     if (picked === undefined) return
+    release()
     setActivity(undefined)
     setDealtAt(undefined)
     showQueue([])
@@ -399,35 +404,12 @@ export function AiraPanel({
           />
         </span>
         <span className="flex shrink-0 items-center gap-0.5">
-          {usage === null || usage.allowed === null ? (
-            <span aria-hidden="true" className="size-6" />
-          ) : (
-            <Popover
-              onOpenChange={(open) => {
-                if (open) void refreshUsage()
-              }}
-            >
-              <PopoverTrigger
-                render={
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    aria-label={productCopy.usageTitle}
-                    className={cn("size-6 rounded-[var(--shape-control)] data-popup-open:bg-line", headControl)}
-                  />
-                }
-              >
-                <UsageRing fraction={usagePercent(usage) / 100} />
-              </PopoverTrigger>
-              <UsagePop usage={usage} />
-            </Popover>
-          )}
+          <AiraUsageButton usage={usage} onOpen={() => void refreshUsage()} />
           <Button
             type="button"
             variant="ghost"
             size="icon"
-            className={cn("size-7 rounded-md text-quiet", headControl)}
+            className={"size-7 rounded-md text-quiet outline-hidden active:translate-y-0"}
             aria-label={airaCopy.newChat}
             disabled={empty || busy}
             onClick={newChat}
@@ -523,15 +505,22 @@ export function AiraPanel({
         field={field}
         files={attached.files.map(({ details }) => details)}
         reading={attached.reading}
+        holding={held}
         dropping={dropping}
         fileError={attached.error}
         onFiles={(picked) => void attach(picked)}
-        onRemove={attached.remove}
+        onRemove={(index) => {
+          release()
+          attached.remove(index)
+        }}
         onFocusChange={(focused) => {
           inComposer.current = focused
         }}
-        onDraft={setDraft}
-        onSend={send}
+        onDraft={(text) => {
+          release()
+          setDraft(text)
+        }}
+        onSend={coming && !working ? hold : submit}
         onStop={() => stopper.current?.abort()}
       />
       <AiraStage scene={airaScene(chat, activity, answering, draft)} />

@@ -1,6 +1,8 @@
 import { type DragEvent, useRef, useState } from "react"
 
-const holdsFiles = (event: DragEvent) => event.dataTransfer.types.includes("Files")
+const holdsFiles = (event: DragEvent) =>
+  event.dataTransfer.types.includes("Files") &&
+  !(event.target instanceof Element && event.target.closest("[data-aira-panel]") !== null)
 
 export function usePhotoDrop(onFiles: ((files: readonly File[]) => void) | null) {
   const [over, setOver] = useState(false)

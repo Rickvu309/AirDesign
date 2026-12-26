@@ -6,7 +6,12 @@ export type AiraRemote = {
   readonly ask: (text: string) => boolean
   readonly write: (text: string) => void
   readonly stop: () => void
+  readonly attach: (files: readonly File[]) => void
+  readonly begin: (text: string) => void
+  readonly wait: () => void
 }
+
+export type AiraPhotos = { readonly take: (files: readonly File[]) => void; readonly coming: boolean }
 
 export type AiraNow = {
   readonly count: number
@@ -43,7 +48,8 @@ export const airaNow = (exchanges: readonly AiraExchange[], answering: boolean, 
 export type AiraReach = {
   readonly remote?: RefObject<AiraRemote | null>
   readonly onNow?: (now: AiraNow) => void
-  readonly starter?: WelcomeStarter
+  readonly starter?: WelcomeStarter | undefined
+  readonly photos?: AiraPhotos
 }
 
 export function useAiraNow(now: AiraNow, onNow: AiraReach["onNow"]) {
@@ -57,20 +63,34 @@ export function useAiraRemote(
   remote: AiraReach["remote"],
   {
     ask,
+    attach,
+    hold,
+    release,
     setDraft,
     field,
     stopper,
   }: {
     readonly ask: (text: string) => boolean
+    readonly attach: (files: readonly File[]) => void
+    readonly hold: () => void
+    readonly release: () => void
     readonly setDraft: Dispatch<SetStateAction<string>>
     readonly field: RefObject<HTMLTextAreaElement | null>
     readonly stopper: RefObject<AbortController | null>
   },
 ) {
+  const add = (text: string) =>
+    setDraft((held) => (held.trim() === "" ? text : held.endsWith(text) ? held : `${held}\n\n${text}`))
   useImperativeHandle(remote, () => ({
     ask: (text) => ask(text),
+    attach,
+    wait: release,
+    begin: (text) => {
+      add(text)
+      hold()
+    },
     write: (text) => {
-      setDraft((held) => (held.trim() === "" ? text : `${held}\n\n${text}`))
+      add(text)
       requestAnimationFrame(() => field.current?.focus())
     },
     stop: () => stopper.current?.abort(),

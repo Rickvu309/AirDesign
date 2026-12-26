@@ -13,7 +13,7 @@ type Wanted = {
   readonly height: number
 }
 
-function Picture({ player, film, shot, width, height, at }: Wanted & { readonly at: number }) {
+export function ShotPicture({ player, film, shot, width, height, at }: Wanted & { readonly at: number }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const scale = Math.min(2, window.devicePixelRatio)
   const across = Math.round(width * scale)
@@ -39,7 +39,7 @@ export function ShotPictures({ width, height, ...wanted }: Wanted) {
   return (
     <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 flex">
       {Array.from({ length: count }, (_, index) => (
-        <Picture key={index} {...wanted} width={across} height={height} at={(index + 0.5) / count} />
+        <ShotPicture key={index} {...wanted} width={across} height={height} at={(index + 0.5) / count} />
       ))}
     </span>
   )

@@ -5,6 +5,7 @@ dependencies:
   - packages/doom#testing
   - packages/film
   - packages/live
+  - apps/web/src/aira
   - apps/web/src/components
   - apps/web/src/copy
   - apps/web/src/design
@@ -23,4 +24,4 @@ door:
   index.ts:
     film-screen.tsx: [FilmScreen]
 max_public_names: 2
-max_lines: 3700
+max_lines: 4100

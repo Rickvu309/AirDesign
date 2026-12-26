@@ -4,7 +4,7 @@ import { pendingDoomFonts, sameSlideView } from "@airdesign/render"
 import { memo, useCallback, useMemo, type ComponentType, type RefObject } from "react"
 import type { AiraTarget } from "@/aira/aira-target"
 import { AiraPanel } from "@/aira/aira-panel"
-import type { AiraNow, AiraRemote } from "@/aira/aira-remote"
+import type { AiraNow, AiraPhotos, AiraRemote } from "@/aira/aira-remote"
 import type { AiraStart } from "@/aira/aira-start"
 import type { RunSlides } from "@/aira/aira-run-views"
 import type { WelcomePlace, WelcomeStarter } from "@/aira/aira-welcome"
@@ -56,6 +56,7 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
   remote,
   onNow,
   starter,
+  photos,
 }: {
   readonly deck: Pick<
     DoomDeck,
@@ -75,6 +76,7 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
   readonly remote?: RefObject<AiraRemote | null>
   readonly onNow?: (now: AiraNow) => void
   readonly starter?: WelcomeStarter | undefined
+  readonly photos?: AiraPhotos
 }) {
   const undo = useMemo(() => undoAgentRun(deck), [deck])
   const runSlides = useMemo((): RunSlides => {
@@ -117,6 +119,7 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
       {...(remote === undefined ? {} : { remote })}
       {...(onNow === undefined ? {} : { onNow })}
       {...(starter === undefined ? {} : { starter })}
+      {...(photos === undefined ? {} : { photos })}
     />
   )
 })

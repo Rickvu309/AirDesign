@@ -18,6 +18,7 @@ type Answers = {
 export function useFilmKeys(film: Film | null, { frame, toggle, scrub }: FilmPlayer, { shut, change, take }: Answers) {
   const down = useLatestCallback((event: KeyboardEvent) => {
     if (film === null || composing(event) || typing(event.target)) return
+    if (event.target instanceof Element && event.target.closest("[data-aira-panel]") !== null) return
     const gesture = gestureFor(event, "film")
     if (gesture === null || !editorOwnsKey(event)) return
     if (gesture === "film-play" && event.target instanceof HTMLElement) {
