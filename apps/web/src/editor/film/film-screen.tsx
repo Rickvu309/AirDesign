@@ -23,11 +23,12 @@ import { useGridHistoryKeys } from "../grid/index"
 import { type EditorStart, useAiraTabTitle } from "../shell/index"
 import { DeckTitle, Island, LiveSaveStatus } from "../slide-list/index"
 import { useViewOnly, ViewOnlyMark } from "../viewer/index"
+import { ExportControl } from "./export-control"
 import { materialIn } from "./film-photos"
 import { FilmStage } from "./film-stage"
 import { takesFor, withTake } from "./film-takes"
 import { TakesView } from "./takes-view"
-import { shotAt } from "./film-time"
+import { lengthOf, shotAt } from "./film-time"
 import { type FilmDraft, FilmTimeline } from "./film-timeline"
 import { lengthWrites, shotWrites, tempoWrites } from "./film-writes"
 import { barHeight, type FilmTool, IdeaTray, trayHeight } from "./idea-tray"
@@ -122,6 +123,8 @@ export function FilmScreen({
   const player = useFilmPlayer(id, shown)
   useGridHistoryKeys(!viewOnly, client)
   const saved = useSaveNotice(client, start.save)
+  const name = useDoomSlice(client, deckName)
+  const [exporting, setExporting] = useState(false)
   const { said, say, move, change } = useShotChanges(client, read.cuts, player.land)
   const moving = useShotMove((slide, beat) => {
     const from = read.cuts.findIndex((cut) => cut.slide === slide)
@@ -198,7 +201,7 @@ export function FilmScreen({
       if (slide === cut?.slide && !player.playing.get()) showShot(slide)
     },
   })
-  const stuck = useNewerReload(client, draft !== null || moving.move !== null || photos.coming.length > 0)
+  const stuck = useNewerReload(client, draft !== null || moving.move !== null || photos.coming.length > 0 || exporting)
   const notice: ThinNotice | null = stuck ? "newer" : saved
   const addPhotos = (files: readonly File[]) => {
     if (target === null || files.length === 0) return
@@ -228,6 +231,17 @@ export function FilmScreen({
       <ThinNoticeView notice={notice} onTryAgain={() => void client.saved().then(() => window.location.reload())} />
       <div className="relative flex min-h-0 flex-1 flex-col bg-canvas">
         <Head client={client} start={start} viewOnly={viewOnly} viewer={viewer} />
+        {viewOnly || film === null || lost ? null : (
+          <div className="absolute top-3 right-3 z-10">
+            <ExportControl
+              film={player}
+              name={name}
+              seconds={lengthOf(film) / film.fps}
+              onBusy={setExporting}
+              say={say}
+            />
+          </div>
+        )}
         {shown === null ? (
           <Told words={filmCopy.empty} />
         ) : (

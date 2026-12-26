@@ -26,6 +26,8 @@ vi.mock("./slide-pngs", async (original) => ({
     new Promise((done) => {
       pngs.packed.push(() => done({ blob: undefined, name: `${deck}.zip`, files: files.map(({ name }) => name) }))
     }),
+}))
+vi.mock("@/lib/save-file", () => ({
   saveFile: (saved: { readonly name: string; readonly files: readonly string[] }) => {
     pngs.saved.push({ name: saved.name, files: saved.files })
   },

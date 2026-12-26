@@ -1,3 +1,10 @@
+const timeLeft = (seconds: number | null) => {
+  if (seconds === null) return "Working out the time"
+  if (seconds < 60) return "Less than a minute left"
+  const minutes = Math.round(seconds / 60)
+  return minutes === 1 ? "About 1 minute left" : `About ${String(minutes)} minutes left`
+}
+
 const beats = (count: number) => (count === 1 ? "1 beat" : `${String(count)} beats`)
 
 export const filmCopy = {
@@ -91,6 +98,24 @@ export const filmCopy = {
       unread: "This browser couldn't open that photo. Try a JPG or PNG.",
       unsent: "The photo couldn't be uploaded. Check your connection and your storage, then try again.",
     },
+  },
+  export: {
+    action: "Export",
+    title: "Export this film",
+    size: "Size",
+    sizes: { 720: "720p", 1080: "1080p", 2160: "4K" },
+    about: (seconds: number) =>
+      `An MP4 of ${seconds.toFixed(1)} seconds, without sound for now. Your computer draws it.`,
+    make: "Make the video",
+    making: "Making the video",
+    working: "Keep this tab open. You can go on editing, and the video shows the film as it was when you started.",
+    percent: (share: number) => `${String(share)}%`,
+    done: (percent: string) => `Making the video, ${percent} done`,
+    left: timeLeft,
+    stop: "Stop",
+    made: "The video is in your downloads.",
+    again: "Save it again",
+    failed: "The video couldn't be made. Check your connection or choose a smaller size, then try again.",
   },
   tools: "What the shot does",
   choice: (group: string, name: string) => `${group}: ${name}`,

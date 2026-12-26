@@ -1,6 +1,7 @@
 import { exportBaseName } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import type { Picture, PictureSources } from "@airdesign/pptx"
+import { saveFile } from "@/lib/save-file"
 
 type AssetUrl = (asset: string) => string | undefined
 
@@ -86,12 +87,5 @@ export function sheetPictures(sheet: Element, assetUrl: AssetUrl): PictureSource
 }
 
 export function downloadPptx(bytes: Uint8Array, name: string, product: doom.Product): void {
-  const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: pptxType }))
-  const link = document.createElement("a")
-  link.href = url
-  link.download = `${exportBaseName(name, product)}.pptx`
-  document.body.append(link)
-  link.click()
-  link.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 60_000)
+  saveFile({ blob: new Blob([bytes as BlobPart], { type: pptxType }), name: `${exportBaseName(name, product)}.pptx` })
 }

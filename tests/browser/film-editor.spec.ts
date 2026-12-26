@@ -354,3 +354,24 @@ test("a film says when a photo did not load, and plays once it does", async ({ p
   await showsGround(page, green)
   await expect(page.getByRole("alert")).toHaveCount(0)
 })
+
+test("a film's video is asked for by size, runs while the person goes on, and stops when told", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const words = filmCopy.export
+  const deck = await openFilm(page, context, stack)
+  await page.goto(`/s/${deck}`)
+  await opened(page)
+  await page.getByRole("button", { name: words.action, exact: true }).click()
+  await page.getByRole("radio", { name: words.sizes[720] }).click()
+  await page.getByRole("button", { name: words.make }).click()
+  await expect(page.getByRole("progressbar", { name: words.making })).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(page.getByRole("progressbar", { name: words.making })).toHaveCount(0)
+  await page.getByRole("button", { name: words.done("0%").split("0%")[0]! }).click()
+  await page.getByRole("button", { name: words.stop }).click()
+  await expect(page.getByRole("button", { name: words.make })).toBeVisible()
+  await expect(page.getByRole("button", { name: words.action, exact: true })).toBeVisible()
+})

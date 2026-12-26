@@ -39,12 +39,3 @@ export async function pngDownload(deck: string, product: doom.Product, files: re
     name: `${exportBaseName(deck, product)}.zip`,
   }
 }
-
-export function saveFile({ blob, name }: Saved): void {
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement("a")
-  link.href = url
-  link.download = name
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(url), 60_000)
-}
