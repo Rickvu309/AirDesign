@@ -27,16 +27,9 @@ export function assetsShown(
   return found
 }
 
-function assetsOn(view: doom.Doom, slide: doom.NodeId | undefined): ReadonlySet<string> {
-  const node = slide === undefined ? undefined : view.nodes.get(slide)
-  return node === undefined ? new Set() : assetsShown(view, node)
-}
-
 export type AssetSource = {
   readonly read: typeof readMedia
   readonly url: (bytes: Uint8Array, type: string) => string
-  readonly held?: typeof heldMedia
-  readonly small?: typeof smallCopy
 }
 
 const svg = "image/svg+xml"
@@ -74,8 +67,6 @@ export const readViews: typeof readMedia = async (deck, hashes, arrived = () => 
 const deviceAssets: AssetSource = {
   read: readViews,
   url: (bytes, type) => URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type })),
-  held: (deck) => heldMedia(deck),
-  small: smallCopy,
 }
 
 function shownUrl(source: AssetSource, bytes: Uint8Array): string | null {
@@ -104,26 +95,31 @@ export type AssetUrls = {
 
 type Extent = { readonly w: number; readonly h: number }
 
-export function useAssetUrls(deck: string, view: doom.Doom, source = deviceAssets, onScreen?: doom.NodeId): AssetUrls {
+type Read = (assets: readonly string[]) => Promise<void>
+
+type ReadFirst = {
+  readonly read: (
+    view: doom.Doom,
+    wanted: readonly string[],
+    known: (asset: string) => boolean,
+    read: Read,
+  ) => Promise<void>
+  readonly whole: (asset: string, url: string) => void
+  readonly again: (assets: Iterable<string>) => void
+}
+
+export function useAssetUrls(
+  deck: string,
+  view: doom.Doom,
+  source = deviceAssets,
+  first?: ReadFirst,
+): Omit<AssetUrls, "paintUrl"> {
   const urls = useRef(new Map<string, string>())
   const asked = useRef(new Set<string>())
   const missing = useRef(new Set<string>())
   const shown = useRef<ReadonlySet<string>>(new Set())
   const [version, setVersion] = useState(0)
   const [retries, setRetries] = useState(0)
-  const [copied, setCopied] = useState(0)
-  const now = useRef({ deck, source, onScreen })
-  const [copies] = useState(() =>
-    smallCopies(
-      async (asset) => now.current.source.small?.(now.current.deck, asset),
-      (bytes) => shownUrl(now.current.source, bytes),
-      () => setCopied((was) => was + 1),
-    ),
-  )
-  useEffect(() => {
-    now.current = { deck, source, onScreen }
-  })
-  useEffect(() => copies.swapped(), [copies, copied])
 
   const keepUrl = useCallback(
     (asset: string, bytes: Uint8Array) => {
@@ -131,10 +127,10 @@ export function useAssetUrls(deck: string, view: doom.Doom, source = deviceAsset
       const url = shownUrl(source, bytes)
       if (url === null) return
       urls.current.set(asset, url)
-      copies.whole(asset, url)
+      first?.whole(asset, url)
       setVersion((was) => was + 1)
     },
-    [source, copies],
+    [source, first],
   )
 
   useEffect(() => {
@@ -142,15 +138,14 @@ export function useAssetUrls(deck: string, view: doom.Doom, source = deviceAsset
     return () => {
       for (const url of kept.values()) URL.revokeObjectURL(url)
       kept.clear()
-      copies.close()
     }
-  }, [copies])
+  }, [])
 
   useEffect(() => {
     const again = () => {
       if (missing.current.size === 0) return
       for (const asset of missing.current) asked.current.delete(asset)
-      copies.again(missing.current)
+      first?.again(missing.current)
       missing.current.clear()
       setRetries((was) => was + 1)
     }
@@ -160,7 +155,7 @@ export function useAssetUrls(deck: string, view: doom.Doom, source = deviceAsset
       clearInterval(timer)
       window.removeEventListener("online", again)
     }
-  }, [copies])
+  }, [first])
 
   useEffect(() => {
     const was = shown.current
@@ -174,27 +169,16 @@ export function useAssetUrls(deck: string, view: doom.Doom, source = deviceAsset
     if (wanted.length === 0) return
     for (const asset of wanted) asked.current.add(asset)
     const found = new Set<string>()
-    const read = async (assets: readonly string[]) => {
+    const read: Read = async (assets) => {
       for (const [asset, bytes] of await source.read(deck, assets, keepUrl)) {
         keepUrl(asset, bytes)
         found.add(asset)
       }
     }
-    const readAll = async () => {
-      const held = now.current.onScreen === undefined ? undefined : await source.held?.(deck)
-      const away = held === undefined ? [] : wanted.filter((asset) => !held.has(asset))
-      if (away.length === 0) return read(wanted)
-      const near = () => assetsOn(view, now.current.onScreen)
-      const here = read(wanted.filter((asset) => !away.includes(asset)))
-      const shown = near()
-      const waiting = () => away.filter((asset) => !urls.current.has(asset))
-      const copied = copies.first(waiting().filter((asset) => shown.has(asset))).then(() => copies.rest(waiting()))
-      await Promise.all([here, readNearFirst(away, near, (asset) => read([asset]), copied)])
-    }
-    void readAll().then(() => {
+    void (first?.read(view, wanted, (asset) => urls.current.has(asset), read) ?? read(wanted)).then(() => {
       for (const asset of wanted) if (!found.has(asset)) missing.current.add(asset)
     })
-  }, [deck, view, source, keepUrl, retries, copies])
+  }, [deck, view, source, keepUrl, retries, first])
 
   const assetUrl = useMemo(
     () => (asset: string) => {
@@ -203,12 +187,64 @@ export function useAssetUrls(deck: string, view: doom.Doom, source = deviceAsset
       const made = bytes === undefined ? null : shownUrl(source, bytes)
       if (made !== null) {
         urls.current.set(asset, made)
-        copies.whole(asset, made)
+        first?.whole(asset, made)
       }
       return made ?? known
     },
-    [version, source, copies],
+    [version, source, first],
   )
+  return { assetUrl, keepUrl }
+}
+
+function assetsOn(view: doom.Doom, slide: doom.NodeId | undefined): ReadonlySet<string> {
+  const node = slide === undefined ? undefined : view.nodes.get(slide)
+  return node === undefined ? new Set() : assetsShown(view, node)
+}
+
+export type SmallFirstSource = AssetSource & { readonly held: typeof heldMedia; readonly small: typeof smallCopy }
+
+const smallFirstAssets: SmallFirstSource = { ...deviceAssets, held: (deck) => heldMedia(deck), small: smallCopy }
+
+export function useSmallFirstUrls(
+  deck: string,
+  view: doom.Doom,
+  onScreen: doom.NodeId | undefined,
+  source = smallFirstAssets,
+): AssetUrls {
+  const [copied, setCopied] = useState(0)
+  const now = useRef({ deck, source, onScreen })
+  const [copies] = useState(() =>
+    smallCopies(
+      (asset) => now.current.source.small(now.current.deck, asset),
+      (bytes) => shownUrl(now.current.source, bytes),
+      () => setCopied((was) => was + 1),
+    ),
+  )
+  useEffect(() => {
+    now.current = { deck, source, onScreen }
+  })
+  useEffect(() => copies.swapped(), [copies, copied])
+  useEffect(() => () => copies.close(), [copies])
+  const first = useMemo<ReadFirst>(
+    () => ({
+      async read(view, wanted, known, read) {
+        const { deck, source, onScreen } = now.current
+        const held = onScreen === undefined ? undefined : await source.held(deck)
+        const away = held === undefined ? [] : wanted.filter((asset) => !held.has(asset))
+        if (away.length === 0) return read(wanted)
+        const near = () => assetsOn(view, now.current.onScreen)
+        const here = read(wanted.filter((asset) => !away.includes(asset)))
+        const shown = near()
+        const waiting = () => away.filter((asset) => !known(asset))
+        const copied = copies.first(waiting().filter((asset) => shown.has(asset))).then(() => copies.rest(waiting()))
+        await Promise.all([here, readNearFirst(away, near, (asset) => read([asset]), copied)])
+      },
+      whole: copies.whole,
+      again: copies.again,
+    }),
+    [copies],
+  )
+  const { assetUrl, keepUrl } = useAssetUrls(deck, view, source, first)
   const paintUrl = useMemo(
     () => (asset: string, shown?: Extent) => {
       const whole = assetUrl(asset)

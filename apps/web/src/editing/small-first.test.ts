@@ -5,7 +5,7 @@ import { act, createElement } from "react"
 import type { Root } from "react-dom/client"
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest"
 import { smallCopy } from "./small-copies"
-import { type AssetSource, type AssetUrls, useAssetUrls } from "./use-asset-urls"
+import { type AssetUrls, type SmallFirstSource, useSmallFirstUrls } from "./use-asset-urls"
 
 const [one, two, three, four, five, six] = [..."abcdef"].map((letter) => letter.repeat(64)) as [
   string,
@@ -93,7 +93,7 @@ function lab(held: readonly string[] = []) {
         done(value)
         await new Promise((settled) => setTimeout(settled))
       })
-  const source: AssetSource = {
+  const source: SmallFirstSource = {
     read: async (_deck, assets, arrived) => {
       const found = new Map<string, Uint8Array>()
       for (const asset of assets) {
@@ -117,10 +117,10 @@ function lab(held: readonly string[] = []) {
   return { source, originals, copies, reads, asked }
 }
 
-async function open(made: ReturnType<typeof deckOf>, source: AssetSource, painted: readonly string[]) {
+async function open(made: ReturnType<typeof deckOf>, source: SmallFirstSource, painted: readonly string[]) {
   const urls = {} as { -readonly [Key in keyof AssetUrls]: AssetUrls[Key] }
   function Probe({ slide }: { readonly slide: doom.NodeId }) {
-    Object.assign(urls, useAssetUrls("deck", made.view, source, slide))
+    Object.assign(urls, useSmallFirstUrls("deck", made.view, slide, source))
     for (const asset of painted) urls.paintUrl(asset, box)
     return null
   }

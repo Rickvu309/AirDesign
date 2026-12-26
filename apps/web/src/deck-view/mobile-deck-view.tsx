@@ -21,7 +21,7 @@ import { airaFileCopy } from "@/copy/aira-copy"
 import { deckViewCopy, emptyDeckViewCopy } from "@/copy/deck-view-copy"
 import { productCopy } from "@/copy/product-copy"
 import { slideViewCopy } from "@/copy/slide-view-copy"
-import { useAssetUrls } from "@/editing/use-asset-urls"
+import { useSmallFirstUrls } from "@/editing/use-asset-urls"
 import { useEditingNow } from "@/editing/use-editing-now"
 import { useSlideScreenshots } from "@/editing/use-slide-screenshots"
 import { cn } from "@/lib/class-names"
@@ -114,7 +114,7 @@ function AiraLayout({
     slides.findIndex((slide) => slide === chosen),
   )
   const shown = slides[at]
-  const assets = useAssetUrls(client.deck, view, undefined, shown)
+  const assets = useSmallFirstUrls(client.deck, view, shown)
   const { assetUrl, paintUrl } = assets
   useSlideScreenshots(client, assetUrl)
   const [grid, setGrid] = useState(false)
