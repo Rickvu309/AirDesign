@@ -20,7 +20,19 @@ export type Photos = ReadonlyMap<string, ReturnType<typeof doom.materialsOf>[num
 type Fields = Readonly<Record<string, unknown>>
 type Wrong = (field: string, note: string) => never
 
-const looks = ["beats", "camera", "ground", "floor", "words", "light", "sound", "freeze", "set", "actors"] as const
+const looks = [
+  "beats",
+  "camera",
+  "ground",
+  "floor",
+  "words",
+  "light",
+  "sound",
+  "freeze",
+  "thaw",
+  "set",
+  "actors",
+] as const
 export const shotFields = ["name", "idea", "photo", ...looks] as const
 const actorFields = ["photo", "form", "clone", "move", "size", "turn", "tilt", "x", "y", "z", "at", "sound"] as const
 
@@ -252,7 +264,9 @@ export function shotFrom(
     asked.light === undefined
       ? held.light
       : { ...held.light, ...given(asked.light, "light", ["az", "el", "hard"], wrong) }
-  const { freeze: _freeze, thaw, set: _set, ...rest } = next
+  const { freeze: _freeze, thaw: thawed, set: _set, ...rest } = next
+  const later = thawed !== undefined && freeze != null && thawed > freeze && thawed < beats ? thawed : undefined
+  const thaw = asked.thaw === undefined ? later : asked.thaw
   const shot = {
     ...rest,
     camera:
@@ -265,7 +279,8 @@ export function shotFrom(
         : { ...word, ink: filmInk(word.ink, ground, colors(actors[0]?.cast)) },
     light,
     sound,
-    ...(freeze == null ? {} : { freeze, ...(thaw === undefined || thaw <= freeze || thaw >= beats ? {} : { thaw }) }),
+    ...(freeze == null ? {} : { freeze }),
+    ...(thaw == null ? {} : { thaw }),
     ...(set === undefined ? {} : { set }),
   } as unknown as Shot
   return { shot, paints: new Map(made.flatMap(({ paints }) => [...paints])) }

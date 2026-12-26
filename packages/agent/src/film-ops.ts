@@ -72,7 +72,7 @@ function shotNode(at: OperationContext, target: unknown): doom.NodeId {
 
 const insert = defineOperation({
   name: "insert",
-  fields: ["kind", "after", "image", "cutOut", "thick", "core", "colors", ...shotFields],
+  fields: ["kind", "after", "image", "cutOut", "thick", "core", "colors", "sides", ...shotFields],
   writes: true,
   open: {},
   example: 'insert({ kind: "shot", photo, words: "KITE", camera: "push" })',
@@ -96,7 +96,7 @@ const insert = defineOperation({
 
 const update = defineOperation({
   name: "update",
-  fields: ["target", "cutOut", "thick", "core", "colors", ...shotFields],
+  fields: ["target", "cutOut", "thick", "core", "colors", "sides", ...shotFields],
   writes: true,
   open: {},
   example: 'update({ target: shot, camera: "circle" })',
@@ -171,7 +171,7 @@ function shotsOf(view: doom.Doom) {
 }
 
 const toldPhotos = (photos: Photos) =>
-  [...photos].flatMap(([id, { name, from, made, thick, core, colors }]) =>
+  [...photos].flatMap(([id, { name, from, made, thick, core, colors, sides }]) =>
     photoOf(photos, id).paint !== undefined
       ? []
       : [
@@ -183,6 +183,7 @@ const toldPhotos = (photos: Photos) =>
             thick,
             ...(core === undefined ? {} : { core }),
             colors,
+            ...(sides === undefined ? {} : { sides: sides.map(({ cut, turn }) => ({ image: cut, turn })) }),
           },
         ],
   )

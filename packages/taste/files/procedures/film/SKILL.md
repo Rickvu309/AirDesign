@@ -63,6 +63,7 @@ insert({
 - **Nothing is still for longer than a beat.** The camera creeps, the product lands, or the light crosses. A creep is 8 to 14 degrees or a tenth of the distance over the shot, never zero.
 - **One big mover per shot.** When the crowd dances, the camera glides. When the camera flies, the crowd holds.
 - **A solid is made from one photo, seen from the front.** Keep `az` within 15 degrees of 0, and 10 when it fills the picture. From higher than 20 degrees a lone product looks like a paper cut. Crowds may be seen from 40.
+- **Two photos make a body.** Photos of one product from other sides belong together: `update({ target: front, sides: [{ photo: other, turn: 90 }] })`. `turn` is where each was taken from: 90 its right side, 180 its back, -90 its left. With a photo from the side the camera may go all the way round. With the front and the back alone it may too, but only inside a fast turn. Look at the photos before you build, and join what is the same product.
 - **Real, never dressed up.** No glow, sparkle, smoke, flare or spinning for its own sake. If you froze the frame, it should hang on a wall as a poster.
 
 **Changing and ordering**
@@ -79,6 +80,8 @@ insert({
 - `clone: { how, n, gap, paint }`. `how`: `rows` on the floor, `wall` facing you, `stack` in towers, `line`, `ring`, `sun` (circles, face on), `sphere`, `spiral`, `tunnel` (you fly through), `swarm`, `rain`, `avalanche`, `table`, or `word`, which spells the letters in `word: "KITE"`, 14 at most. `gap` 1 is loose, and close looks better: in `rows`, `.5` for a tall thing and `.9` for a wide one such as a shoe, which runs into its neighbour below that. A wide thing needs 1.6 in a `line` or on a `table`. `paint: "#…"` paints every copy but the first, so one real product stands among them. Fill the picture: `rows` need 600 to 1,200 to reach the horizon.
 - `move: { how, amount, every }`. For one: `drop` lands on beat 1, `turn`, `spin`, `flip`, `open` for slices. For many: `hop`, `wave` (keep `amount` under .5), `double` (twice as many each `every` beats), `gather`, `burst`, `chase`. `every` is in beats: 1 is on each beat.
 - `size`, `turn`, `tilt`, `x`, `y`, `z`, and `at`, the beat it arrives.
+
+**Stopping time.** `freeze: 2` holds everything but the camera from beat 2, and `thaw: 4` lets it go on from there. What was planned after the pause comes that much later, so give the shot the beats back.
 
 **Shots that are directed already.** `set: { name }` beside `photo` plays one with its own camera, so leave out `camera`, `clone` and `move`. Take one at most in a film, where it is the great moment or the opening.
 

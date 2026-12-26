@@ -40,15 +40,30 @@ const comesIn = ({ at, move }: Shot["actors"][number], beats: number) =>
 const repeats = ({ set: was, actors: [one] }: Shot, { set, actors: [other] }: Shot) =>
   was?.name === set?.name && (set === undefined || one?.cast === other?.cast)
 
+const nearSide = 20
+const widestGap = 180
+
+function seenAround(sides: readonly { readonly turn: number }[] = []): boolean {
+  const turns = [0, ...sides.map(({ turn }) => (turn + 360) % 360)].sort((one, other) => one - other)
+  const besides = turns.some((turn) => Math.abs((turn % 180) - 90) <= nearSide)
+  return besides || Math.max(...turns.map((turn, at) => (turns[at + 1] ?? 360) - turn)) <= widestGap
+}
+
 function wordsFor(
   shot: Shot,
   before: Shot | undefined,
-  uncut: ReadonlySet<string>,
+  { uncut, round }: { readonly uncut: ReadonlySet<string>; readonly round: ReadonlySet<string> },
 ): readonly (readonly [FilmProblem["code"], Said])[] {
   const { camera, actors, beats } = shot
   const [lead] = actors
   const found: (readonly [FilmProblem["code"], Said])[] = []
-  if (lead !== undefined && actors.length === 1 && lead.clone.how === "one" && lead.form === "solid") {
+  if (
+    lead !== undefined &&
+    actors.length === 1 &&
+    lead.clone.how === "one" &&
+    lead.form === "solid" &&
+    !round.has(lead.cast)
+  ) {
     const seen = (swings.has(camera.ease) ? [camera.to] : [camera.from, camera.to]).map(({ az }) =>
       Math.round(Math.abs(((((az - lead.turn + 180) % 360) + 360) % 360) - 180)),
     )
@@ -56,16 +71,22 @@ function wordsFor(
     if (most > flatFrom && lead.move.how !== "spin")
       found.push([
         "shot-round",
-        say`The camera stands ${most} degrees round a product made from one photo, which has no side. Keep it within ${flatFrom}.`,
+        say`The camera stands ${most} degrees round a product that no photo shows from the side. Keep it within ${flatFrom}, or add a photo of its side.`,
       ])
   }
   const still = actors.every(({ move }) => move.how === "still" || move.amount === 0)
   if (still && nearly(camera.from, camera.to) && beats > 1 && shot.set === undefined)
     found.push(["shot-still", say`Nothing moves for ${beats} beats.`])
+  const acted = shot.thaw === undefined ? beats : beats - (shot.thaw - (shot.freeze ?? shot.thaw))
   for (const [index, { at, move }] of actors.entries()) {
     const end = at + (lands.has(move.how) ? move.every : 0)
-    if (at >= beats || end > beats)
-      found.push(["shot-late", say`Actor ${index + 1} arrives at beat ${end}, and the shot ends at beat ${beats}.`])
+    if (at >= acted || end > acted)
+      found.push([
+        "shot-late",
+        acted === beats
+          ? say`Actor ${index + 1} arrives at beat ${end}, and the shot ends at beat ${beats}.`
+          : say`Actor ${index + 1} arrives after ${end} beats of moving, and the shot has ${acted} beside its pause.`,
+      ])
   }
   const bare = Math.min(...actors.map((actor) => comesIn(actor, beats)))
   const worded = shot.word.place !== "none" && shot.word.text.trim() !== ""
@@ -98,11 +119,9 @@ export const shotIn = (view: doom.Doom, slide: doom.NodeId): Shot | undefined =>
 
 export function filmProblems(view: doom.Doom, slides: readonly doom.NodeId[]): readonly FilmProblem[] {
   const wanted = new Set(slides)
-  const uncut = new Set(
-    doom
-      .materialsOf(doom.propOf(doom.deckNode(view), "film"))
-      .flatMap(([id, { made }]) => (made?.cut === undefined ? [id] : [])),
-  )
+  const photos = doom.materialsOf(doom.propOf(doom.deckNode(view), "film"))
+  const uncut = new Set(photos.flatMap(([id, { made }]) => (made?.cut === undefined ? [id] : [])))
+  const round = new Set(photos.flatMap(([id, { sides }]) => (seenAround(sides) ? [id] : [])))
   let before: Shot | undefined
   return doom.slidesOf(view).flatMap(({ id }) => {
     const shot = shotIn(view, id)
@@ -110,6 +129,6 @@ export function filmProblems(view: doom.Doom, slides: readonly doom.NodeId[]): r
     before = shot
     if (!wanted.has(id)) return []
     if (shot === undefined) return [{ code: "shot-empty" as const, node: id, note: say`This shot is empty.` }]
-    return wordsFor(shot, last, uncut).map(([code, note]) => ({ code, node: id, note }))
+    return wordsFor(shot, last, { uncut, round }).map(([code, note]) => ({ code, node: id, note }))
   })
 }

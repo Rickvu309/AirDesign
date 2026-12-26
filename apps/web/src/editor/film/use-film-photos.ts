@@ -106,7 +106,7 @@ export function useFilmPhotos(
   const land = (id: string, brought: Material, slide: doom.NodeId | undefined, was: string | undefined) => {
     const { wide, cuts } = film()
     const held = materialIn(wide, id)
-    const material = held === undefined || (isWhole(held) && !isWhole(brought)) ? brought : held
+    const material = held === undefined || (isWhole(held) && !isWhole(brought)) ? { ...held, ...brought } : held
     const at = cuts.findIndex((cut) => cut.slide === slide)
     const cut = cuts[at]
     const lead = cut === undefined ? undefined : castOf(wide, cut.kept)

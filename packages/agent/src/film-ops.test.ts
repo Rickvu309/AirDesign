@@ -300,6 +300,52 @@ it("keeps a cut that was pointed and colors given by hand when a photo is named 
   expect(cuts()).toEqual(before)
 })
 
+it("joins photos of one product from several sides, and lets the camera round it", async () => {
+  const { landed, run, fold } = await opened()
+  const both = `${photo}; const side = insert({ kind: "photo", image: "brand:figma.com", name: "Side" });`
+  const round = 'insert({ kind: "shot", photo, camera: { from: { az: -60 }, to: { az: 70 } } })'
+  const alone = await landed(`${both}; ${round}`)
+  expect(alone.problems).toEqual([expect.objectContaining({ code: "shot-round" })])
+  const ids = (await landed("get().photos.map(({ id }) => id)")).result as string[]
+  const join = (sides: string) => `update({ target: "${ids[0]!}", sides: ${sides} }); get()`
+  const back = await landed(join(`[{ photo: "${ids[1]!}", turn: 40 }]`))
+  expect(back.result.problems).toEqual([expect.objectContaining({ code: "shot-round" })])
+  const { result } = await landed(join(`[{ photo: "${ids[1]!}", turn: 90 }]`))
+  expect(result.problems).toEqual([])
+  const [{ sides }] = result.photos
+  expect(sides).toEqual([{ image: expect.stringMatching(/^[0-9a-f]{64}$/), turn: 90 }])
+  const again = await landed(join(`[...get().photos[0].sides, { image: "brand:acme.example", turn: 180 }]`))
+  expect(again.result.photos[0].sides).toEqual([sides[0], { image: expect.any(String), turn: 180 }])
+  await landed(`update({ target: "${ids[0]!}", thick: 0.4 })`)
+  expect(doom.materialsOf(doom.propOf(doom.deckNode(fold()), "film"))[0]![1].sides).toHaveLength(2)
+  for (const [wrong, field] of [
+    [`[{ photo: "${ids[1]!}", turn: 5 }]`, "sides.0.turn"],
+    [`[{ photo: "${ids[1]!}" }]`, "sides.0.turn"],
+    ['[{ photo: "gone", turn: 90 }]', "sides.0"],
+    ["[]", "sides"],
+  ] as const)
+    expect(await run(join(wrong))).toMatchObject({ ok: false, field })
+  const bare = await landed(join("null"))
+  expect(bare.result.photos[0]).not.toHaveProperty("sides")
+})
+
+it("stops a shot and lets it go on, and says when an actor comes too late for the pause", async () => {
+  const { landed, run } = await opened()
+  const { result, problems } = await landed(`${photo}
+    const shot = insert({ kind: "shot", photo, beats: 6, freeze: 2, thaw: 4, actors: [{ move: "hop" }, { at: 4, x: 1 }] })
+    get({ target: shot })`)
+  expect(result).toMatchObject({ freeze: 2, thaw: 4 })
+  expect(problems.map(({ code }: { code: string }) => code)).toEqual(["shot-late"])
+  const { result: shorter } = await landed(
+    "const [{ id }] = get().shots; update({ target: id, beats: 4 }); get({ target: id })",
+  )
+  expect(shorter).not.toHaveProperty("thaw")
+  expect(await run("update({ target: get().shots[0].id, thaw: 9 })")).toMatchObject({
+    ok: false,
+    note: expect.stringContaining("thaw"),
+  })
+})
+
 it("leaves a photo that came without a background as thick as it is, whatever cutOut says", async () => {
   const { landed } = await opened()
   const { result } = await landed(`${photo}; update({ target: photo, cutOut: false }); get().photos`)

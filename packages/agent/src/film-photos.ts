@@ -96,7 +96,7 @@ function tellThings(at: OperationContext, pixels: Traced | undefined) {
   ])
 }
 
-const photoFields = ["name", "image", "cutOut", "thick", "core", "colors"] as const
+const photoFields = ["name", "image", "cutOut", "thick", "core", "colors", "sides"] as const
 const mostThick = 2
 const mostColors = 8
 const isHex = (value: unknown) => typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value)
@@ -200,10 +200,59 @@ async function pictureAt(at: OperationContext, image: string) {
   return found?.ok === true ? found : wrongIn(at)("image", "This picture could not be used.")
 }
 
+const sideFields = ["photo", "image", "cutOut", "turn"] as const
+const mostSides = 7
+const leastApart = 10
+const offBy = (one: number, other: number) => Math.abs(((((one - other) % 360) + 540) % 360) - 180)
+
+async function sideCut(at: OperationContext, field: string, { photo, image, cutOut }: Fields): Promise<string> {
+  const photos = photosIn(at.view)
+  const held = typeof photo === "string" ? photos.get(photo) : undefined
+  if (held?.made?.cut !== undefined) return held.made.cut
+  const lifted = [...photos.values()].flatMap(({ made, sides = [] }) => [made?.cut, ...sides.map(({ cut }) => cut)])
+  if (photo === undefined && typeof image === "string" && lifted.includes(image as StoredPicture)) return image
+  const from = held !== undefined && "media" in held.from ? held.from.media : image
+  if (typeof from !== "string" || (photo !== undefined && held === undefined))
+    return wrongIn(at)(field, "Give photo, the id of a photo in the film, or image, as insert takes it.")
+  const found = await pictureAt(at, from)
+  const cut = await cutOf(at, found, cutAsked(at, cutOut ?? true) ?? {})
+  return (
+    cut ??
+    (found.alpha === true
+      ? found.asset
+      : wrongIn(at)(field, "The product could not be lifted out of this photo, so it cannot be a side."))
+  )
+}
+
+async function sidesOf(at: OperationContext, asked: unknown): Promise<Photo["sides"]> {
+  const wrong = wrongIn(at)
+  if (asked === null) return undefined
+  if (!Array.isArray(asked) || asked.length === 0 || asked.length > mostSides)
+    return wrong("sides", `Give 1 to ${String(mostSides)} more photos of the same product, each { photo, turn }.`)
+  const turns = [0]
+  const made: { readonly cut: string; readonly turn: number }[] = []
+  for (const [index, side] of asked.entries()) {
+    const field = `sides.${String(index)}`
+    if (typeof side !== "object" || side === null) return wrong(field, "Give { photo, turn } or { image, turn }.")
+    only(at, side, sideFields, "A side")
+    const { turn } = side
+    if (typeof turn !== "number" || !(turn >= -180 && turn <= 360))
+      return wrong(`${field}.turn`, "Give the angle it was taken from: 90 its right side, 180 its back, -90 its left.")
+    if (turns.some((other) => offBy(turn, other) < leastApart))
+      return wrong(
+        `${field}.turn`,
+        `Keep it ${String(leastApart)} degrees from the front, 0, and from the other sides.`,
+      )
+    turns.push(turn)
+    made.push({ cut: await sideCut(at, field, side), turn })
+  }
+  return made as unknown as Photo["sides"]
+}
+
 export async function insertPhoto(at: OperationContext, { kind: _kind, ...asked }: Fields) {
   only(at, asked, photoFields, "A photo")
   looked(at, asked)
-  const { image, cutOut, name, ...rest } = asked
+  const { image, cutOut, name, sides, ...rest } = asked
   if (typeof image !== "string")
     return wrongIn(at)(
       "image",
@@ -224,6 +273,7 @@ export async function insertPhoto(at: OperationContext, { kind: _kind, ...asked 
     from: { media: found.asset },
     ...(await shownAs(at, found, cut, held)),
     ...rest,
+    ...(sides === undefined ? {} : { sides: await sidesOf(at, sides) }),
   }) as Photo
   await at.step({
     op: "film",
@@ -252,11 +302,12 @@ async function recut(at: OperationContext, held: Photo, cutOut: unknown): Promis
 }
 
 export async function updatePhoto(at: OperationContext, id: string, held: Photo, asked: Fields) {
-  only(at, asked, ["name", "cutOut", "thick", "core", "colors"], "A photo")
+  only(at, asked, ["name", "cutOut", "thick", "core", "colors", "sides"], "A photo")
   looked(at, asked)
-  const { core, cutOut, ...rest } = asked
+  const { core, cutOut, sides, ...rest } = asked
   const { core: was, ...kept } = cutOut === undefined ? held : await recut(at, held, cutOut)
   const inside = core === undefined ? was : core
-  const next = { ...kept, ...rest, ...(inside == null ? {} : { core: inside }) } as Photo
+  const around = sides === undefined ? held.sides : await sidesOf(at, sides)
+  const next = present({ ...kept, ...rest, core: inside ?? undefined, sides: around }) as Photo
   await at.step({ op: "film", entries: photoEntries(at.view, id, next) })
 }
