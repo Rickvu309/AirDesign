@@ -13,6 +13,7 @@ import type { Media, Sources } from "../photo/sources.js"
 import { worldOf } from "../photo/world.js"
 import { radians } from "../pose/numbers.js"
 import { roundOf } from "../round/round.js"
+import { trayOf } from "../tray/tray.js"
 import { sidesAround } from "../stage/around.js"
 import { faceMark } from "./messages.js"
 import type { Cast, CastFor } from "../stage/set.js"
@@ -35,7 +36,10 @@ type View = NonNullable<Material["sides"]>[number]
 type Other = { readonly cast: Cast; readonly turn: number }
 type Made = { readonly cast: Cast; readonly lost: readonly string[] }
 type Want = { readonly kind: Kind; readonly plays: boolean; readonly lean?: number }
-type Kind = "print" | "photo" | "world" | "solid" | "leap" | "round" | "avalanche"
+type Whole = "avalanche" | "tray"
+type Kind = "print" | "photo" | "world" | "solid" | "leap" | "round" | Whole
+
+const fills = (name?: string): name is Whole => name === "avalanche" || name === "tray"
 
 const leaps = ({ set, actors: [lead] }: Shot, material: readonly Material[]): boolean =>
   set?.name === "leap" && material.find(({ id }) => id === lead.cast)?.made?.cut !== undefined
@@ -57,6 +61,7 @@ const makers: Readonly<Record<Kind, Maker>> = {
   solid: async (material, sources) => solidOf(material, sources, "alone"),
   round: roundOf,
   avalanche: avalancheOf,
+  tray: trayOf,
   leap: async (material, sources, { lean }) => leapOf(material, sources, lean),
 }
 
@@ -207,7 +212,7 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
   async function madeOf(material: Material, want: Want, sources: Sources): Promise<Made> {
     const front = await cast(material, want, sources)
     if (want.kind !== "solid" || want.plays || material.face !== undefined || material.sides === undefined)
-      return { cast: front, lost: [] }
+      return { cast: front, lost: front.lost ?? [] }
     try {
       return await withSides(material, front, sources)
     } catch (error) {
@@ -256,7 +261,7 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
       steady: async (shot, beat) => still(scene, shot, beat, { ...detail, ...steady }),
     }
     const leaping = leaps(shot, scene.material)
-    const alone = leaping ? "leap" : shot.set?.name === "avalanche" ? "avalanche" : null
+    const alone = leaping ? "leap" : fills(shot.set?.name) ? shot.set.name : null
     const keys = await Promise.all(
       actors.map(async (actor, slot) => {
         if (alone !== null && slot > 0) return null
