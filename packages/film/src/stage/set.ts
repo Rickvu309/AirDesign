@@ -26,7 +26,7 @@ import { clamp, dice, radians, smooth } from "../pose/numbers.js"
 import { type Pose, poseOf, opensOnto, standsUp } from "../pose/pose.js"
 import { spot } from "../pose/patterns.js"
 import { roundSheet } from "../round/stage.js"
-import { type Crowd, crowdOf } from "./crowd.js"
+import { type Crowd, crowdOf, startsAgain } from "./crowd.js"
 import { details } from "./detail.js"
 import { groundOf, hangGround, lay as layGround, wallBehind } from "./ground.js"
 import { type Side, sideSeen } from "./around.js"
@@ -89,7 +89,11 @@ export function openSet(sign: Sign = signOf()) {
     if (found !== undefined) drop(key, found)
     const geometry = level === "flesh" ? face : cast.meshes[Math.min(level, cast.meshes.length - 1)]!
     const { skin, shade } = level === "flesh" && cast.flesh !== null ? cast.flesh : cast
-    const made = { ...crowdOf(geometry, skin, shade, 2 ** Math.ceil(Math.log2(Math.max(8, need)))), slot, cast }
+    const made = {
+      ...crowdOf(geometry, skin, shade, 2 ** Math.ceil(Math.log2(Math.max(8, need))), startsAgain),
+      slot,
+      cast,
+    }
     crowds.set(key, made)
     scene.add(made.mesh)
     return made

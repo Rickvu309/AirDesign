@@ -6,7 +6,7 @@ import { pressOf } from "../keep/press.js"
 import { keep } from "../keep/store.js"
 import { yuvOf } from "../keep/yuv.js"
 import { openShow, type Size } from "../light/show.js"
-import type { Cost } from "../play/pace.js"
+import { type Cost, swiftPasses } from "../play/pace.js"
 import { openSet } from "../stage/set.js"
 import { castsOf, type Detail, type Ready } from "./casts.js"
 import { type FromDrawer, type LiveAsk, type LookAsk, nothingSeen, type StillAsk, type ToDrawer } from "./messages.js"
@@ -16,6 +16,7 @@ import { watchOf } from "./watch.js"
 const scales = [1, 0.5, 0.25]
 const sharpening = [8, 24, 64]
 const leastPasses = 2
+const firstLook = 4
 const queuedFrames = 3
 const roughFor = ({ width, height, passes }: Quality): Detail => ({
   whole: false,
@@ -251,10 +252,12 @@ async function drawFrame(
   const { quality, check, yuv } = made
   const stage = await stageOf(scene, shot, frame, quality, fullOf(quality))
   const least = Math.min(quality.passes, stage.samples ?? 0)
+  let limit = quality.passes
+  let swift = false
   show.start("film", stage, frame, quality)
   const began = watch.at()
-  while (show.passesDone() < quality.passes) {
-    show.more(Math.min(2, quality.passes - show.passesDone()))
+  while (show.passesDone() < limit) {
+    show.more(Math.min(2, limit - show.passesDone()))
     await pause.untilDrawn()
     if (!wanted.has(key)) return null
     if (hurried()) {
@@ -266,12 +269,18 @@ async function drawFrame(
       )
     }
     const done = show.passesDone()
-    if (done < 4 || done === quality.passes || !Number.isInteger(Math.log2(done))) continue
+    if (done < firstLook || done >= Math.max(limit, swiftPasses) || !Number.isInteger(Math.log2(done))) continue
     show.end(check.next())
-    if (done > 4 && check.clean() && done >= least) break
+    if (done === firstLook) continue
+    const seen = check.look()
+    if (done === firstLook * 2 && seen.swift) {
+      swift = true
+      limit = Math.max(limit, swiftPasses)
+    }
+    if (seen.clean && done >= Math.max(least, swift ? swiftPasses : 0)) break
   }
   show.end(yuv.picture)
-  return { drawing: watch.at() - began, passes: show.passesDone() }
+  return { drawing: watch.at() - began, passes: show.passesDone(), swift }
 }
 
 async function drawPiece(piece: Piece, { scene, quality }: Work) {

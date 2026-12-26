@@ -245,6 +245,7 @@ export function openShow(canvas: OffscreenCanvas) {
       view.far = radius * 4
       view.updateProjectionMatrix()
       light.shadow.normalBias = rig === undefined ? clearOfItself(radius, light) : 0
+      light.shadow.intensity = rig === undefined && away.y < 0 ? 0 : 1
     })
     const [across, rise] = disc(spread[4]!, spread[5]!)
     lamp.visible = rig === undefined
