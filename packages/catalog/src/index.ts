@@ -86,8 +86,6 @@ export { photoSizeFor, photoSizes, photoViewPath, readPhotoSize, type PhotoSize 
 export {
   deckRoutes,
   deckExportRoute,
-  mediaViewPath,
-  mediaViewRoute,
   deckPaths,
   oauthPaths,
   signInElsewherePath,
@@ -103,9 +101,8 @@ export {
   signOutPaths,
   waitlistRoutes,
   waitlistPaths,
-  type EditRefusal,
-  type WireRefusal,
 } from "./deck-routes.js"
+export { mediaRoutes, mediaViewPath, mediaViewRoute, type EditRefusal, type WireRefusal } from "./media-routes.js"
 export { oauthRoutes } from "./oauth-routes.js"
 export {
   clientFormat,

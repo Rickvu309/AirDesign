@@ -229,12 +229,12 @@ async function pictureIn(
       (await plainOf(stored, viewing, room)) ??
       viewOf(stored, {
         ...viewing,
-        size,
+        size: asked === "card" ? "card" : size,
         fresh: row.fits,
         charge: async (bytes) => (await db.query(chargeSql, [row.key, bytes, stores])).rows.length > 0,
       }),
   }
-  return shownOf(original, asked, {
+  return shownOf(original, asked === "card" ? "small" : asked, {
     ...viewing,
     bytes: row.bytes,
     held: async () => (await held(db, deck, sha256)) !== undefined,

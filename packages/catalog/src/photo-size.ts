@@ -1,4 +1,4 @@
-import { mediaViewPath } from "./deck-routes.js"
+import { mediaViewPath } from "./media-routes.js"
 
 export const photoSizes = { small: { width: 854, height: 480 }, large: { width: 1600, height: 900 } } as const
 
@@ -13,5 +13,5 @@ export function photoSizeFor(width: number, height: number): PhotoSize | undefin
   )
 }
 
-export const photoViewPath = (deck: string, sha256: string, size: PhotoSize): string =>
+export const photoViewPath = (deck: string, sha256: string, size: PhotoSize | "card"): string =>
   `${mediaViewPath(deck, sha256)}&size=${size}`

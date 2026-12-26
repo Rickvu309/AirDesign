@@ -155,6 +155,19 @@ describe("a picture that gets no small copy", () => {
     60_000,
   )
 
+  it("answers a card with the stored card of an SVG and the small copy of a photo", async () => {
+    const who = await stack.person("opener")
+    const deck = await stack.deckOf(who)
+    const kept = await keepMedia(stack.deck, deck as never, svg(60, 1), who.email, stack.store)
+    if (!kept.ok) throw new Error(kept.refusal)
+    const card = Buffer.from(await (await view(who, deck, kept.sha256, "card")).arrayBuffer())
+    expect(card.equals(stack.store.objects.get(`${keyOf(who, deck, kept.sha256)}.card`)!)).toBe(true)
+    expect(await sharp(card).metadata()).toMatchObject({ format: "png", width: 512, height: 288 })
+    const photo = await stack.upload(who, deck, await grain(4000, 3000).jpeg().toBuffer())
+    const small = await shown(who, deck, photo)
+    expect(Buffer.from(await (await view(who, deck, photo, "card")).arrayBuffer()).equals(small)).toBe(true)
+  }, 60_000)
+
   it("costs no more storage reads than the picture itself, once a large GIF or SVG is known", async () => {
     const who = await stack.person("reader")
     const deck = await stack.deckOf(who)

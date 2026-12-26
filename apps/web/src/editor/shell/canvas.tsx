@@ -274,7 +274,7 @@ export function DoomCanvas(props: CanvasProps) {
     scale,
     onPlaced: (id) => onSelection({ ids: [id], inside: null }),
   })
-  const paintUrl = useHeldFigures(view, pictures.assetUrl)
+  const paintUrl = useHeldFigures(view, props.assets.paintUrl)
 
   const inserts = {
     icon(name: string) {
