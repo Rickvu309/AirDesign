@@ -48,6 +48,8 @@ const events = [
       pictures_in_layers: 60_000_000,
       originals: 60_000_000,
       originals_unused: 1_000_000,
+      hidden_inner_shadow_layers: 12,
+      hidden_inner_shadow_decks: 3,
     },
   },
 ] satisfies readonly Signal[]
