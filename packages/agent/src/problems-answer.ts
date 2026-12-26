@@ -157,17 +157,16 @@ function reachesOut(held: SlideCheck["held"]): boolean {
   })
 }
 
-function stillHolds(check: SlideCheck, fold: doom.Doom, slide: doom.NodeId, look: Look): boolean {
-  if (check.look.theme !== look.theme || check.look.size !== look.size || check.look.language !== look.language)
-    return false
-  const now = heldOf(fold, slide)
-  return (
-    now.length === check.held.length &&
-    now.every(([node, kids], at) => {
-      const [heldNode, heldKids] = check.held[at]!
-      return node === heldNode && kids === heldKids
-    })
-  )
+function heldCheck(key: string, fold: doom.Doom, slide: doom.NodeId, look: Look): SlideCheck | undefined {
+  const check = checks.get(key)
+  if (check === undefined || !doom.sameValue(check.look, look)) return undefined
+  const held = heldOf(fold, slide)
+  if (held.length !== check.held.length) return undefined
+  if (!held.every((layer, at) => layer.every((part, side) => doom.sameValue(part, check.held[at]![side]))))
+    return undefined
+  const now = { ...check, look, held }
+  checks.set(key, now)
+  return now
 }
 
 function forget(key: string): void {
@@ -426,8 +425,8 @@ async function checkedHere(
     const found = new Map<doom.NodeId, SlideCheck>()
     for (const slide of slides) {
       const key = `${deck}/${slide}`
-      const check = checks.get(key)
-      if (check === undefined || !stillHolds(check, fold, slide, look)) continue
+      const check = heldCheck(key, fold, slide, look)
+      if (check === undefined) continue
       found.set(slide, check)
       keep(key, check)
     }
@@ -483,8 +482,8 @@ async function checkedHere(
     })
     const around = each.some(({ shape }) => shape?.items != null)
       ? doom.slidesOf(fold).flatMap(({ id }) => {
-          const check = found.has(id) ? undefined : checks.get(`${deck}/${id}`)
-          return check?.shape === undefined || !stillHolds(check, fold, id, look) ? [] : [check.shape]
+          const shape = found.has(id) ? undefined : heldCheck(`${deck}/${id}`, fold, id, look)?.shape
+          return shape === undefined ? [] : [shape]
         })
       : []
     const unweighed = numbers.filter(({ slide }) => !skipped.some((each) => each.slide === slide))
