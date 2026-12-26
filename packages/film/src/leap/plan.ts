@@ -1,9 +1,11 @@
+import { radians } from "../pose/numbers.js"
 import type { Copies } from "./beats.js"
 import type { Standing } from "./standing.js"
 
 const film = 36
 const lens = 65
 export const halfFilm = film / 2 / lens
+const closing = 0.95
 
 export type Sized = { readonly width: number; readonly height: number; readonly unit: number }
 
@@ -13,12 +15,15 @@ export function planOf(
   turn: number,
   copies: Copies,
   ratio: number,
+  askew = false,
 ) {
   const size = 1 / Math.max(body.right - body.left, body.high - body.low)
   const tall = (body.high - body.low) * size
   const broad = (body.right - body.left) * size
   const deep = 2 * thick * size
   const wide = ratio >= 1
+  const square = wide && ratio < 1.5
+  const low = askew ? (wide ? 16 : 22) : wide ? 24 : 33
   const [x, y] = [
     (box.x - print.x - print.width / 2) * sheet.unit,
     (box.y - print.y - print.height / 2) * sheet.unit,
@@ -42,7 +47,19 @@ export function planOf(
   const fit = (span: number, rise: number) => (Math.max(span, rise * ratio) * lens) / film
   const near = fit(broad * 1.6, tall * 1.5)
   const both = wide ? fit((reach[0] + to[0] + broad * 0.5) * 1.1, tall * 1.75) : fit(sheet.width * 1.02, tall * 2.6)
-  const full = Math.min(fit(columns * stride[0] * 0.6, 1), (rows * stride[1]) / (wide ? 0.82 : 1.65))
-  return { reach, size, tall, broad, wide, from, to, stride, ways, columns, near, both, full }
+  const full = Math.min(
+    fit(columns * stride[0] * 0.6, 1),
+    ((askew && square ? 0.72 : 1) * rows * stride[1]) / (wide ? 0.82 : 1.65),
+  )
+  const zoom = !askew ? 1 : !wide ? 1.8 : square ? 1.3 : 1
+  const last = Math.max(both, full) * closing * zoom
+  const [behind, over] = [((rows - 1) * stride[1]) / 2 + full * 0.03, tall * 0.7]
+  const fills = (angle: number) => {
+    const [up, along] = [Math.sin(angle * radians), Math.cos(angle * radians)]
+    return (behind * up + over * along) * zoom * ratio >= (last + behind * along - over * up) * halfFilm
+  }
+  let high = low + (askew ? 6 : 8)
+  while (askew && high < 34 && !fills(high)) high++
+  return { askew, low, high, zoom, reach, size, tall, broad, wide, from, to, stride, ways, columns, near, both, full }
 }
 export type Plan = ReturnType<typeof planOf>

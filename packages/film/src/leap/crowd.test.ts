@@ -1,6 +1,6 @@
-import type { Matrix4 } from "three"
-import { Vector3 } from "three"
+import { type Matrix4, PerspectiveCamera, Vector3 } from "three"
 import { describe, expect, it } from "vitest"
+import { radians } from "../pose/numbers.js"
 import { copiesOf, jump, land, paperAt } from "./beats.js"
 import { eyeAt } from "./camera.js"
 import { crowdAt, under } from "./crowd.js"
@@ -19,9 +19,9 @@ const standing: Standing = {
 }
 const sheet = { width: 2, height: 1.6, unit: 2 }
 
-function played(many: number, beats: number, ratio = 16 / 9) {
+function played(many: number, beats: number, ratio = 16 / 9, askew = false) {
   const copies = copiesOf(many, beats)
-  const plan = planOf(standing, sheet, -0.15, copies, ratio)
+  const plan = planOf(standing, sheet, -0.15, copies, ratio, askew)
   const crowd = crowdAt(plan, standing, -0.15, copies)
   return {
     copies,
@@ -87,5 +87,30 @@ describe("a thing that leaps out of its photo", () => {
       expect(next.at.distanceTo(now.at)).toBeLessThan(now.focus * 0.12)
       expect(now.at.y).toBeGreaterThan(0.5)
     }
+  })
+
+  it.each([16 / 9, 1, 4 / 5, 9 / 16])("fills the picture to its top with things at an angle, at %f", (ratio) => {
+    const { eye, at } = played(256, 12, ratio, true)
+    const { at: from, look, degrees } = eye(11.9)
+    const lens = new PerspectiveCamera(degrees, ratio, 0.01, 1000)
+    lens.position.copy(from)
+    lens.lookAt(look)
+    lens.updateMatrixWorld()
+    const tops = at(11.9)
+      .map((place) => new Vector3(0, standing.body.high, 0).applyMatrix4(place).project(lens))
+      .filter(({ x, z }) => Math.abs(x) < 0.5 && z < 1)
+    expect(Math.max(...tops.map(({ y }) => y))).toBeGreaterThan(0.9)
+  })
+
+  it.each([16 / 9, 9 / 16])("never shows the back of a thing photographed at an angle, at %f", (ratio) => {
+    const { eye } = played(256, 12, ratio, true)
+    const above = (beat: number) => {
+      const { at, look } = eye(beat)
+      return Math.asin((at.y - look.y) / at.distanceTo(look)) / radians
+    }
+    for (let beat = 0; beat < jump; beat += 0.1) expect(above(beat)).toBeGreaterThan(60)
+    for (let beat = land; beat < 12; beat += 0.1) expect(above(beat)).toBeLessThan(35)
+    for (let beat = 0; beat < 12; beat += 0.02)
+      expect(eye(beat + 0.02).at.distanceTo(eye(beat).at)).toBeLessThan(eye(beat).focus * 0.12)
   })
 })

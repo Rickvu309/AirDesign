@@ -13,7 +13,8 @@ const reaches: Record<Form, Reach> = {
   soft: { around: 40, above: 40 },
 }
 
-const askew: Reach = { around: 12, above: 12 }
+export const askewReach = 12
+const askew: Reach = { around: askewReach, above: askewReach }
 
 export function viewIn(mask: Uint8Array): View {
   const form = formOf(mask)
