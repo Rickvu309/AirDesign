@@ -23,6 +23,7 @@ import type {
 } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
+import type { FilmWatched } from "./film-watched.js"
 import type { NamedImages } from "./named-image.js"
 import type { Truth } from "./redraw-truth.js"
 
@@ -72,9 +73,16 @@ export type SlideShot =
   | { readonly failure: "fonts" }
   | { readonly failure: "refused"; readonly note: string; readonly viewOnly?: true }
 
+export type LookAt = ScreenshotView & { readonly beats?: readonly number[] }
+
+export type FilmShown =
+  | { readonly data: string; readonly film: FilmWatched }
+  | { readonly failure: "fonts" }
+  | { readonly failure: "refused"; readonly note: string }
+
 export type Shot = {
   readonly slide: doom.NodeId
-  readonly view?: ScreenshotView & { readonly width: number }
+  readonly view?: LookAt & { readonly width: number }
 }
 
 type ExportAsk = { readonly format: ExportFormat; readonly slides: readonly doom.NodeId[] }
@@ -372,6 +380,12 @@ export type DeckHost = {
     width?: number,
     view?: ScreenshotView,
   ) => Promise<ReadonlyMap<doom.NodeId, SlideShot> | "no painter">
+  readonly filmed?: (
+    deck: DeckId,
+    fold: doom.Doom,
+    shots: readonly doom.NodeId[],
+    beats?: readonly number[],
+  ) => Promise<FilmShown>
   readonly moments?: (deck: DeckId, fold: doom.Doom, slide: doom.NodeId) => readonly ShotMoment[]
   readonly exportDeck?: (deck: DeckId, fold: doom.Doom, ask: ExportAsk) => Promise<Exported>
   readonly sheet?: (

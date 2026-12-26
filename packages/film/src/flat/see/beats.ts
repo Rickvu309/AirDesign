@@ -1,0 +1,54 @@
+import type { Staged } from "./staged.js"
+
+export type Seen = { readonly shot: number; readonly beat: number; readonly until?: number }
+type Worth = Seen & { readonly weight: number }
+
+export const lastBeat = 0.02
+const weights = { first: 1, last: 3, joining: 3, joined: 2, press: 2.5, lands: 2, between: 1.2 } as const
+const farthest = 1.5
+const least = 0.4
+const longMove = 0.4
+
+function worthIn({ plan: { shot, spans, presses }, before }: Staged, at: number): readonly Worth[] {
+  const found: Worth[] = []
+  const last = shot.beats - lastBeat
+  const add = (weight: number, beat: number) => {
+    if (beat >= 0 && beat <= last) found.push({ shot: at, beat: Math.round(beat * 100) / 100, weight })
+  }
+  add(weights.last, last)
+  if (shot.same === undefined || before === undefined) add(weights.first, 0)
+  else {
+    add(weights.joining, shot.same.beats * 0.45)
+    add(weights.joined, shot.same.beats)
+  }
+  for (const press of presses) add(weights.press, press.at)
+  const moves = [...spans.values()].flatMap((own) => [...own.values()])
+  const looks = shot.camera.flatMap((key, index) => {
+    const from = shot.camera[index - 1]
+    return from === undefined || key.at <= from.at ? [] : [{ start: from.at, end: key.at }]
+  })
+  for (const { start, end } of [...moves, ...looks]) {
+    add(weights.lands, end)
+    if (end - start >= longMove) add(weights.between, (start + end) / 2)
+  }
+  return found
+}
+
+export function beatsWorth(staged: readonly (Staged | undefined)[], most: number): readonly Seen[] {
+  const open = staged.flatMap((each, at) => (each === undefined ? [] : worthIn(each, at)))
+  const chosen: Worth[] = []
+  const gapOf = ({ shot, beat }: Worth) =>
+    Math.min(farthest, ...chosen.filter((each) => each.shot === shot).map((each) => Math.abs(each.beat - beat)))
+  while (chosen.length < most) {
+    let [best, value]: [Worth | undefined, number] = [undefined, least]
+    for (const each of open) {
+      const worth = each.weight * gapOf(each)
+      if (worth > value) [best, value] = [each, worth]
+    }
+    if (best === undefined) break
+    chosen.push(best)
+  }
+  return chosen
+    .toSorted((one, other) => one.shot - other.shot || one.beat - other.beat)
+    .map(({ shot, beat }) => ({ shot, beat }))
+}

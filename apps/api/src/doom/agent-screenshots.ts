@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto"
 
 import type { DeckHost, SlideShot } from "@airdesign/agent"
-import { screenshotWidths, sheetBytes, type StoredPicture } from "@airdesign/catalog"
+import { type DeckId, screenshotBytes, screenshotWidths, sheetBytes } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import type { PictureSources } from "../picture/server-pictures.js"
@@ -34,6 +34,30 @@ type Painting = {
   readonly stores: number
 }
 
+const assetsOf =
+  (
+    { db, originals, stores }: Pick<Painting, "db" | "originals" | "stores">,
+    deck: DeckId,
+    rooms?: ReturnType<typeof pictureRooms>,
+  ): PictureSources["asset"] =>
+  async (sha256) => {
+    const view = await storedMedia(db, deck, sha256, originals, stores, "full", undefined, rooms?.get(sha256))
+    return view === "busy" ? undefined : view
+  }
+
+export function deckFilmer({ shots, email, fonts, ...media }: Omit<Painting, "wait">): NonNullable<DeckHost["filmed"]> {
+  return (deck, fold, asked, beats) =>
+    shots.pictures.film({
+      account: email,
+      key: JSON.stringify([deck, fold.rev, asked, beats]),
+      fold,
+      shots: asked,
+      ...(beats === undefined ? {} : { beats }),
+      bytes: screenshotBytes,
+      sources: { fonts, asset: assetsOf(media, deck) },
+    })
+}
+
 export function deckPainter({
   db,
   email,
@@ -48,11 +72,7 @@ export function deckPainter({
     const usual = Math.min(screenshotWidths.usual, doom.deckOf(fold).size.w)
     const pixels = width ?? usual
     const rooms = pictureRooms(fold, slides, pixels / doom.deckOf(fold).size.w)
-    const asset = async (sha256: StoredPicture) => {
-      const view = await storedMedia(db, deck, sha256, originals, stores, "full", undefined, rooms.get(sha256))
-      return view === "busy" ? undefined : view
-    }
-    const sources = { fonts, asset }
+    const sources = { fonts, asset: assetsOf({ db, originals, stores }, deck, rooms) }
     const onServer = ({ slide, key }: ScreenshotKey, whole = false) =>
       shots.pictures.paint({
         account: email,

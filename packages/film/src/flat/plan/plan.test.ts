@@ -1,0 +1,168 @@
+import type { Hex, Motion, Move, Resolved } from "@airdesign/doom"
+import { describe, expect, it } from "vitest"
+import { moverOf } from "../motion.js"
+import { type Directed, planOf } from "./plan.js"
+
+const layer = (id: string, x: number, y: number, w: number, h: number, more: Partial<Resolved> = {}): Resolved => ({
+  id,
+  type: "frame",
+  box: { x, y, w, h, rotation: 0, flipH: false, flipV: false },
+  opacity: 1,
+  fills: [{ kind: "solid", color: "#ffffff" as Hex, opacity: 1 }],
+  strokes: [],
+  stroke: null,
+  radius: [8, 8, 8, 8],
+  effects: [],
+  geometry: null,
+  text: null,
+  clip: false,
+  mask: false,
+  children: [],
+  ...more,
+})
+
+const button = layer("n:1", 100, 800, 200, 60, { fills: [{ kind: "solid", color: "#2255ff" as Hex, opacity: 1 }] })
+const card = layer("n:2", 600, 200, 800, 500, { children: [layer("n:3", 40, 40, 300, 50)] })
+const pointer = layer("n:4", 1000, 900, 24, 24)
+
+const says = (moves: Record<string, readonly Omit<Move, "id">[]>, more: Partial<Directed> = {}): Directed => ({
+  id: "s:1",
+  size: { w: 1920, h: 1080 },
+  ground: null,
+  layers: [button, card, pointer],
+  timing: { beats: 8 },
+  motion: Object.fromEntries(
+    Object.entries(moves).map(([id, own]): [string, Motion] => [
+      id,
+      { moves: own.map((move, at) => ({ id: at + 1, ...move })) },
+    ]),
+  ),
+  names: {},
+  color: (color) => color as Hex,
+  ...more,
+})
+const mark = (layerId: string, move?: number) => ({ layer: layerId as never, ...(move === undefined ? {} : { move }) })
+const on = (id: string) => id as never
+
+const nowIn = (said: Directed) => {
+  const { shot } = planOf(said)
+  const mover = moverOf(shot)
+  return (id: string, beat: number) => mover.now(id, beat)
+}
+
+describe("when a move starts", () => {
+  it("follows the move it is tied to, and keeps following when that one grows", () => {
+    const tied = (long: number) =>
+      planOf(
+        says({
+          "n:1": [{ at: 1, for: long }],
+          "n:2": [{ after: mark("n:1"), plus: -0.5 }],
+          "n:4": [{ before: mark("n:2", 1), for: 0.5 }],
+        }),
+      ).spans
+    expect([...tied(2).values()].map((own) => own.get(1))).toEqual([
+      { start: 1, end: 3 },
+      { start: 2.5, end: 3.5 },
+      { start: 2, end: 2.5 },
+    ])
+    expect(tied(4).get("n:4")!.get(1)).toEqual({ start: 4, end: 4.5 })
+  })
+
+  it("stops at a circle and names it", () => {
+    const { faults } = planOf(says({ "n:1": [{ after: mark("n:2") }], "n:2": [{ after: mark("n:1") }] }))
+    expect(faults.map(({ why }) => why)).toContain("circle")
+  })
+})
+
+describe("where a layer is", () => {
+  it("shows an entrance's start from the beginning and ends in the design", () => {
+    const now = nowIn(says({ "n:2": [{ at: 2, for: 1, from: { y: 60, opacity: 0 } }] }))
+    expect(now("n:2", 0)).toMatchObject({ y: 60, opacity: 0 })
+    expect(now("n:2", 3)).toMatchObject({ y: 0, opacity: 1 })
+  })
+
+  it("counts every place from the design, however many moves came before", () => {
+    const now = nowIn(
+      says({
+        "n:2": [
+          { at: 1, to: { x: 100 } },
+          { at: 3, to: { x: 200 } },
+        ],
+      }),
+    )
+    expect(now("n:2", 0).x).toBe(0)
+    expect(now("n:2", 2.5).x).toBe(100)
+    expect(now("n:2", 4).x).toBe(200)
+  })
+
+  it("returns to where it was, as often as asked", () => {
+    const now = nowIn(says({ "n:1": [{ at: 1, for: 0.5, to: { scale: 0.9 }, back: true, repeat: 1 }] }))
+    expect([1.5, 2, 2.5, 3].map((beat) => now("n:1", beat).scale)).toEqual([0.9, 1, 0.9, 1])
+  })
+
+  it("meets a layer where that one is at that moment", () => {
+    const { where } = planOf(
+      says({
+        "n:1": [{ at: 0, for: 1, to: { x: 300 } }],
+        "n:4": [{ at: 2, for: 1, to: { on: on("n:1"), y: 10 }, press: true }],
+      }),
+    )
+    const { x, y } = where("n:4", 3)!.node.box
+    expect([x, y]).toEqual([1000, 900])
+    const [, , , , left, top] = where("n:4", 3)!.matrix
+    expect([left + 12, top + 12]).toEqual([500, 840])
+  })
+
+  it("grows a card out of a button: same box at the start, the button out of sight from then on", () => {
+    const said = says({ "n:2": [{ at: 3, for: 1, from: { as: on("n:1") } }] })
+    const { where, shot } = planOf(said)
+    const start = where("n:2", 3)!
+    expect(start.node.box).toMatchObject({ w: 200, h: 60 })
+    expect(start.matrix.slice(4)).toEqual([100, 800])
+    expect(start.node.fills).toMatchObject([{ color: "#2255ff" }])
+    const now = moverOf(shot)
+    expect([2.9, 3, 5].map((beat) => now.now("n:1", beat).opacity)).toEqual([1, 0, 0])
+    expect([3, 4].map((beat) => now.now("n:3", beat).opacity)).toEqual([0, 1])
+    expect(where("n:2", 4)!.matrix.slice(4)).toEqual([600, 200])
+  })
+})
+
+describe("what carries on from the shot before", () => {
+  const next = says(
+    { "n:2": [{ at: 0, for: 1.5, feel: "heavy", from: { as: on("n:1") } }] },
+    { layers: [card], id: "s:2" },
+  )
+  const before = says({}, { layers: [button, pointer] })
+
+  it("hands a layer of that shot to the drawing as one pair", () => {
+    const { shot, faults } = planOf(next, before)
+    expect(shot.same).toEqual({ pairs: [["n:1", "n:2"]], beats: 1.5, ease: "heavy" })
+    expect(faults).toEqual([])
+  })
+
+  it("pairs layers of one name when the shots join by matching", () => {
+    const join = { how: "match", for: 1 } as const
+    const named = says({}, { layers: [card], timing: { beats: 8, join }, names: { "n:2": "Panel", "n:3": "Go" } })
+    const { shot } = planOf(named, { ...before, names: { "n:1": "Go", "n:4": "Pointer" } })
+    expect(shot.same?.pairs).toEqual([["n:1", "n:3"]])
+  })
+
+  it("says so when the layer is in neither shot", () => {
+    expect(planOf(next).faults).toMatchObject([{ why: "gone-layer", layer: "n:2", names: "n:1" }])
+  })
+})
+
+it("takes the camera close to a layer, stays inside the design and comes back", () => {
+  const camera = [
+    { at: 0, x: 960, y: 540, w: 1920 },
+    { at: 2, see: on("n:1"), fill: 0.5, for: 1, feel: "guided" as const },
+  ]
+  const { shot } = planOf(says({}, { timing: { beats: 8, camera } }))
+  expect(shot.camera.at(-1)).toEqual({ at: 3, x: 200, y: 830, w: 400, rotate: 0, ease: "guided" })
+})
+
+it("presses where the pointer lands, with a click", () => {
+  const { presses, shot } = planOf(says({ "n:4": [{ at: 1, for: 1, to: { on: on("n:1") }, press: true }] }))
+  expect(presses).toEqual([{ at: 2, x: 200, y: 830 }])
+  expect(shot.sounds).toEqual([{ at: 2, sound: "click" }])
+})

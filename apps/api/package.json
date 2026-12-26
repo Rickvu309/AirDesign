@@ -26,6 +26,7 @@
     "@airdesign/agent": "workspace:*",
     "@airdesign/catalog": "workspace:*",
     "@airdesign/doom": "workspace:*",
+    "@airdesign/film": "workspace:*",
     "@airdesign/fonts": "workspace:*",
     "@airdesign/mcp": "workspace:*",
     "@airdesign/oauth": "workspace:*",

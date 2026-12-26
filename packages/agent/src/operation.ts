@@ -1,10 +1,11 @@
-import type { DeckId, ExportFormat, PhotoRecipe, ScreenshotView, StoredPicture } from "@airdesign/catalog"
+import type { DeckId, ExportFormat, PhotoRecipe, StoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { refused, type Answer } from "./answer.js"
 import type {
   DeckHost,
   DeckStart,
+  LookAt,
   Opened,
   PhotoEdited,
   PhotoPlaced,
@@ -33,7 +34,7 @@ export type OperationContext = {
   readonly refuse: (answer: Answer) => never
   readonly detached: (node: doom.NodeId) => string
   readonly guarded: (node: doom.NodeId) => boolean
-  readonly screenshot: (slide: doom.NodeId, width: number, limit?: number, view?: ScreenshotView) => void
+  readonly screenshot: (slide: doom.NodeId, width: number, limit?: number, view?: LookAt) => void
   readonly exportDeck: (format: ExportFormat, slides: readonly doom.NodeId[] | undefined) => void
   readonly sheet: () => void
   readonly laid: (slides: readonly doom.NodeId[], view?: doom.Doom, holds?: Holds) => Promise<Laid>

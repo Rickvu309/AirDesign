@@ -1,4 +1,5 @@
 import type { ExportFormat, ScreenshotView } from "@airdesign/catalog"
+import type { FilmTold } from "@airdesign/film/flat"
 
 export type PaintJob = {
   readonly id: number
@@ -27,13 +28,21 @@ export type SheetJob = {
   readonly large?: boolean | undefined
 }
 
+export type FilmJob = {
+  readonly id: number
+  readonly fold?: unknown
+  readonly shots: readonly string[]
+  readonly beats?: readonly number[] | undefined
+  readonly bytes: number
+}
+
 export type Asked =
   | { readonly kind: "family"; readonly name: string }
   | { readonly kind: "file"; readonly name: string; readonly file: string }
   | { readonly kind: "asset"; readonly name: string }
 
 export type Made =
-  | { readonly data: string }
+  | { readonly data: string; readonly film?: FilmTold }
   | { readonly file: string; readonly bytes: Uint8Array }
   | { readonly failure: "fonts" | "bytes" | "failed" | "outside" | "color font" }
 
@@ -49,3 +58,4 @@ export type ToPainter =
   | { readonly job: PaintJob }
   | { readonly export: ExportJob }
   | { readonly sheet: SheetJob }
+  | { readonly film: FilmJob }

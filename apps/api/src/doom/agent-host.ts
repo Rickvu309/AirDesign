@@ -20,7 +20,7 @@ import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import type { DeckCache } from "./deck-cache.js"
 import { deckExporter } from "./agent-export.js"
-import { deckMoments, deckPainter, deckSheet } from "./agent-screenshots.js"
+import { deckFilmer, deckMoments, deckPainter, deckSheet } from "./agent-screenshots.js"
 import type { DeckScreenshots } from "./deck-screenshots.js"
 import {
   createDoom,
@@ -386,6 +386,7 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
             originals: deps.originals,
             stores: limits.stored,
           }),
+          filmed: deckFilmer({ db, email, shots, fonts, originals: deps.originals, stores: limits.stored }),
           moments: deckMoments(shots, email),
           sheet: deckSheet(shots, email),
           look: async (deck, pictures) => {
