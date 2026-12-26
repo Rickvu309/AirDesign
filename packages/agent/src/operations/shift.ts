@@ -34,7 +34,9 @@ export const shift = defineOperation({
           at,
           layers.map(([layer, motion]) => [layer, { ...motion, moves: motion.moves.map(moved) }]),
         )
-      const looks = camera?.map((look) => ({ ...look, at: later(look.at) }))
+      const looks = camera?.map((look) =>
+        (look.with ?? look.after ?? look.before) === undefined ? { ...look, at: later(look.at) } : look,
+      )
       await writeTiming(at, target, { ...timing, beats, ...(looks === undefined ? {} : { camera: looks }) })
       return { beats }
     }),

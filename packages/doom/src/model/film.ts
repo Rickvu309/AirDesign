@@ -25,9 +25,9 @@ const idPattern = "[a-z0-9][a-z0-9-]{0,39}"
 const entryPattern = new RegExp(`^(material|track)\\.${idPattern}$`)
 
 export const readFilmName = matching(new RegExp(`^${idPattern}$`), 40, { code: "short-name" })
-const readShotId: Reader<NodeId> = describe(
+export const readNodeRef: Reader<NodeId> = describe(
   (raw) => readNodeId(raw) ?? wrongForm({ code: "node-id" }),
-  () => "slide-id",
+  () => "node-id",
 )
 const readBeat = finite(0, 100_000)
 
@@ -60,7 +60,7 @@ const readMaterial = object(
     name: readName,
     from: oneOf<{ readonly media: string } | { readonly shot: NodeId; readonly beat: number }>(
       object({ media: readMedia }),
-      object({ shot: readShotId, beat: readBeat }),
+      object({ shot: readNodeRef, beat: readBeat }),
     ),
     thick: finite(0, 2),
     colors: list(readHex, 8, 1),
@@ -81,7 +81,7 @@ const readMaterial = object(
 
 const readTrack = object(
   { media: readMedia, at: readBeat, gain: finite(0, 2) },
-  { name: readName, shot: readShotId, from: seconds, lasts: seconds, fadeIn: seconds, fadeOut: seconds },
+  { name: readName, shot: readNodeRef, from: seconds, lasts: seconds, fadeIn: seconds, fadeOut: seconds },
 )
 
 const filmWide = {

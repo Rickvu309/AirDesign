@@ -22,6 +22,18 @@ export function pieceOf(chars: string, { words, nth = 1 }: NonNullable<Move["par
   return { start, end: start + words.length }
 }
 
+export function spotIn({ text }: Resolved, { start, end }: { readonly start: number; readonly end: number }) {
+  if (text === null) return undefined
+  const { letters, rows } = writtenIn(text)
+  const held = letters.filter((letter) => letter.start >= start && letter.start < end && letter.text.trim() !== "")
+  const [first] = held
+  if (first === undefined) return undefined
+  const { y, high } = rows[first.line]!
+  const own = held.filter(({ line }) => line === first.line)
+  const x = Math.min(...own.map((letter) => letter.x))
+  return { x, y, w: Math.max(...own.map((letter) => letter.x + letter.wide)) - x, h: high }
+}
+
 export function partsIn(node: Resolved, by: Move["by"], piece?: { readonly start: number; readonly end: number }) {
   if (by === "child") return node.children.length
   if (by === undefined || node.text === null) return 1

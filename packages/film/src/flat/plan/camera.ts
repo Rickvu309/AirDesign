@@ -4,12 +4,14 @@ import type { CameraKey, FlatShot, Sight } from "../shot.js"
 import { sighterOf } from "../sight.js"
 import { type pathsIn, placeOf, whereIn } from "./stand.js"
 import { easeOf } from "./tracks.js"
-import type { Fault, Moves, Spans } from "./when.js"
+import { type Fault, type Moves, type Spans, startsBy } from "./when.js"
 
 const usualFill = 0.7
 const nearly = 1e-6
 const faint = 0.1
 
+type Said = NonNullable<Timing["camera"]>[number]
+export type Look = Said & { readonly start: number; readonly end: number; readonly opens: boolean }
 type Standing = {
   readonly paths: ReturnType<typeof pathsIn>
   readonly motion: Moves
@@ -17,7 +19,7 @@ type Standing = {
   readonly mover: Mover
 }
 
-const appears = ({ from }: Move) =>
+export const appears = ({ from }: Move) =>
   from !== undefined &&
   (from.as !== undefined ||
     [from.opacity, from.scale, from.scaleX, from.scaleY, from.reveal, from.typed].some(
@@ -35,9 +37,25 @@ function arrivedBy(id: string, away: boolean, { paths, motion, spans }: Standing
   return Math.max(0, ...ends)
 }
 
+export function looksOf({ beats, camera = [] }: Timing, spans: Spans, faults: Fault[]): readonly Look[] {
+  return camera.map((look) => {
+    const mark = look.with ?? look.after ?? look.before
+    const own = mark === undefined ? [] : [...(spans.get(mark.layer) ?? [])]
+    const each = own.flatMap(([id, span]) => (mark!.move === undefined || mark!.move === id ? [span] : []))
+    if (mark !== undefined && each.length === 0) faults.push({ why: "still-layer", layer: "", names: mark.layer })
+    const long = look.feel === "cut" ? 0 : (look.for ?? 1)
+    const wanted = each.length === 0 ? look.at : startsBy(look, each, long) + (look.plus ?? 0)
+    const start = Math.max(0, wanted)
+    if (start >= beats) faults.push({ why: "late", layer: "" })
+    const opens = mark === undefined && start === 0
+    const end = opens ? 0 : look.before === undefined ? start + long : Math.max(start, wanted + long)
+    return { ...look, start, end, opens }
+  })
+}
+
 export function cameraOf(
   shot: Pick<FlatShot, "id" | "size" | "layers" | "beats" | "ground" | "depth">,
-  { camera = [] }: Timing,
+  looks: readonly Look[],
   standing: Standing,
   faults: Fault[],
 ): readonly CameraKey[] {
@@ -46,36 +64,44 @@ export function cameraOf(
     sighterOf({ ...shot, camera: keys }, standing.mover)(null, beat)
   const within = (middle: number, half: number, whole: number) => Math.min(whole - half, Math.max(half, middle))
 
-  function closeTo(id: string, fill: number, beat: number): Sight {
-    const { x, y, w: across, h } = placeOf(whereIn(standing.paths, standing.mover)(id, beat)!)
-    const away = x + across <= 0 || y + h <= 0 || x >= wide || y >= tall
-    const at = Math.max(beat, arrivedBy(id, away, standing))
-    const seen = sightIn([{ at, see: [id], fill }], at)
+  function closeTo(see: readonly string[], fill: number, beat: number): Sight {
+    const comes = see.map((id) => {
+      const { x, y, w: across, h } = placeOf(whereIn(standing.paths, standing.mover)(id, beat)!)
+      return arrivedBy(id, x + across <= 0 || y + h <= 0 || x >= wide || y >= tall, standing)
+    })
+    const at = Math.max(beat, ...comes)
+    const seen = sightIn([{ at, see, fill }], at)
     const w = Math.min(wide, seen.w)
     return { ...seen, x: within(seen.x, w / 2, wide), y: within(seen.y, (w * tall) / wide / 2, tall), w }
   }
 
   let keys: CameraKey[] = []
-  for (const look of camera.toSorted((one, other) => one.at - other.at)) {
-    if (look.see !== undefined && !standing.paths.has(look.see)) {
-      faults.push({ why: "gone-layer", layer: "", names: look.see })
-      continue
-    }
-    const end = look.at + (look.at === 0 || look.feel === "cut" ? 0 : (look.for ?? 1))
-    const now = sightIn(keys, look.at)
-    const { x, y, w } = look.see === undefined ? now : closeTo(look.see, look.fill ?? usualFill, end)
+  for (const look of looks.toSorted((one, other) => one.start - other.start)) {
+    const named = look.see === undefined ? [] : [look.see, ...(look.also ?? [])]
+    const see = named.filter((id) => standing.paths.has(id))
+    for (const id of named) if (!standing.paths.has(id)) faults.push({ why: "gone-layer", layer: "", names: id })
+    if (see.length === 0 && named.length > 0) continue
+    const { start, end } = look
+    const now = sightIn(keys, start)
+    const fill = look.fill ?? usualFill
+    const { x, y, w } = see.length === 0 ? now : closeTo(see, fill, end)
     const next = {
       x: look.x ?? x,
       y: look.y ?? y,
       w: Math.max(1, look.w ?? w),
       rotate: look.rotate ?? now.rotate,
     }
-    const cut = keys.some(({ at }) => at > look.at + nearly)
+    const cut = keys.some(({ at }) => at > start + nearly)
     if (cut) faults.push({ why: "clash", layer: "" })
-    keys = keys.filter(({ at }) => at <= look.at + nearly)
-    const starts = Math.max(look.at, keys.at(-1)?.at ?? 0)
-    if (end > look.at) keys.push({ at: starts, ...now, ease: cut ? "even" : "cut" })
-    keys.push({ at: Math.max(starts, end), ...next, ease: end > look.at ? easeOf(look.feel) : "cut" })
+    keys = keys.filter(({ at }) => at <= start + nearly)
+    const starts = Math.max(start, keys.at(-1)?.at ?? 0)
+    if (end > start) keys.push({ at: starts, ...now, ease: cut ? "even" : "cut" })
+    const lands = { at: Math.max(starts, end), ease: end > start ? easeOf(look.feel) : "cut" } as const
+    keys.push(
+      look.follow === true && see.length > 0
+        ? { ...lands, see, fill, follow: true, within: shot.id, rotate: next.rotate }
+        : { ...lands, ...next },
+    )
   }
   return keys
 }

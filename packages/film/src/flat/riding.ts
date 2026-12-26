@@ -24,7 +24,7 @@ function placesOf(keys: readonly Key[]) {
   })
 }
 
-type Across = (from: string, to: string, beat: number) => Matrix
+export type Across = (from: string, to: string, beat: number) => Matrix
 
 const middleOf = ({ size = { w: 0, h: 0 } }: Scene) => by(size.w / 2, size.h / 2)
 

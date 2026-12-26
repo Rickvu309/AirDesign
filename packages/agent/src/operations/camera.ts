@@ -10,7 +10,7 @@ export const camera = defineOperation({
   example: "camera({ shot: slide, moves: [{ at: 1, see: get({ target: slide }).children[0], fill: 0.5 }] })",
   run: async (at, { shot, moves }) => {
     const [target, { camera: _was, ...timing }] = flatShot(at, shot)
-    const looks = await looksFrom(at, target, moves)
+    const looks = looksFrom(at, target, moves)
     await writeTiming(at, target, { ...timing, ...(looks.length === 0 ? {} : { camera: looks }) })
   },
 })

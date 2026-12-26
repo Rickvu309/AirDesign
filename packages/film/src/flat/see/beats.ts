@@ -9,9 +9,10 @@ const farthest = 1.5
 const least = 0.4
 const longMove = 0.4
 
-function worthIn({ directed, plan: { spans, presses }, played: { own, next } }: Staged, at: number): readonly Worth[] {
+function worthIn({ plan, played: { own, next } }: Staged, at: number): readonly Worth[] {
   const found: Worth[] = []
   const { beats, same, join } = own
+  const { spans, presses } = plan
   const last = beats - lastBeat
   const add = (weight: number, beat: number) => {
     if (beat >= 0 && beat <= last) found.push({ shot: at, beat: Math.round(beat * 100) / 100, weight })
@@ -31,7 +32,7 @@ function worthIn({ directed, plan: { spans, presses }, played: { own, next } }: 
   if (next?.join !== undefined) add(weights.joining, (next.join.lasts ?? beats) - next.join.beats * 0.12)
   for (const press of presses) add(weights.press, press.at)
   const moves = [...spans.values()].flatMap((own) => [...own.values()])
-  for (const { start, end } of [...moves, ...looksIn(directed)]) {
+  for (const { start, end } of [...moves, ...looksIn(plan)]) {
     add(weights.lands, end)
     if (end - start >= longMove) add(weights.between, (start + end) / 2)
   }

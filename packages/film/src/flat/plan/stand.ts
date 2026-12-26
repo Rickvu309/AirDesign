@@ -2,9 +2,10 @@ import { applyMatrix, identityMatrix, invertMatrix, multiplyMatrix, type Resolve
 import { around, cornersIn, type Matrix, zoomOf } from "../geometry.js"
 import { type Mover, resting } from "../motion.js"
 import { type Posed, posed } from "../posed.js"
+import type { Across } from "../riding.js"
 
 export type Place = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
-type Stand = Pick<Posed, "node" | "matrix"> & { readonly parent: Matrix }
+type Stand = Pick<Posed, "node" | "matrix"> & { readonly parent: Matrix; readonly top: string }
 export type Where = (layer: string, beat: number) => Stand | undefined
 
 export function pathsIn(layers: readonly Resolved[]): ReadonlyMap<string, readonly Resolved[]> {
@@ -28,17 +29,23 @@ export function whereIn(paths: ReturnType<typeof pathsIn>, mover?: Mover): Where
       parent = stand?.inside ?? identityMatrix
       stand = posed(node, mover?.now(node.id, beat) ?? resting, parent)
     }
-    return stand && { node: stand.node, matrix: stand.matrix, parent }
+    return stand && { node: stand.node, matrix: stand.matrix, parent, top: path[0]!.id }
   }
 }
 
 export const placeOf = ({ node: { box }, matrix }: Pick<Stand, "node" | "matrix">): Place =>
   around(cornersIn(matrix, { x: 0, y: 0, w: box.w, h: box.h }))
 
-const centre = ({ node: { box }, matrix }: Stand) => applyMatrix(matrix, { x: box.w / 2, y: box.h / 2 })
+export const seenFrom = (here: Stand, there: Stand, across: Across, beat: number): Stand => ({
+  ...there,
+  matrix: multiplyMatrix(across(there.top, here.top, beat), there.matrix),
+})
 
-export function meeting({ parent }: Stand, { box }: Resolved, there: Stand) {
+const middleOf = ({ x, y, w, h }: Place) => ({ x: x + w / 2, y: y + h / 2 })
+const whole = ({ box: { w, h } }: Resolved): Place => ({ x: 0, y: 0, w, h })
+
+export function meeting({ parent }: Stand, { box }: Resolved, there: Stand, spot: Place = whole(there.node)) {
   const back = invertMatrix(parent)
-  const { x, y } = applyMatrix(back, centre(there))
+  const { x, y } = applyMatrix(back, applyMatrix(there.matrix, middleOf(spot)))
   return { x: x - box.x - box.w / 2, y: y - box.y - box.h / 2, zoom: zoomOf(multiplyMatrix(back, there.matrix)) }
 }

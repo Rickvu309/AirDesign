@@ -5,7 +5,7 @@ import { keepMoves, layerIn, movesUnder } from "./film-moves.js"
 import { type Fields, only, wrongIn } from "./film-photos.js"
 import { filmProblems, timingOf } from "./film-problems.js"
 import { shotFields } from "./film-shot-fields.js"
-import { joinFrom, writeTiming } from "./film-timing.js"
+import { joinFrom, toldTiming, writeTiming } from "./film-timing.js"
 import type { Operation, OperationContext } from "./operation.js"
 import { get } from "./operations/get.js"
 import { insert } from "./operations/insert.js"
@@ -113,7 +113,7 @@ export async function readFlat(at: OperationContext, target: unknown) {
   const read = (await get.run(at, { target } as never)) as Fields
   const moves = Object.fromEntries(movesUnder(at.view, node.id))
   if (node.type !== "slide") return { ...read, moves }
-  return { ...read, ...timingOf(at.view, node.id), moves, problems: filmProblems(at.view, [node.id]) }
+  return { ...read, ...toldTiming(at.view, node.id), moves, problems: filmProblems(at.view, [node.id]) }
 }
 
 export const layerVerbs: readonly string[] = ["group", "ungroup", "replace", "reorder", "balance", "draw", "split"]
