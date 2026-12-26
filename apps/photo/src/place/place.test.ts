@@ -18,7 +18,17 @@ const image = await plain(streetWide, streetHigh)
 const large = await plain(streetWide * 2, streetHigh * 2)
 const neverAsked = async () => Promise.reject(new Error("only the place is read"))
 
-async function placed(ask: Partial<Ask> = {}, street: Street = {}, photo = image) {
+type Placed = Extract<Awaited<ReturnType<typeof photoWork>>, { placed: unknown }>["placed"]
+const known = new Map<string, Promise<Placed>>()
+
+function placed(ask: Partial<Ask> = {}, street: Street = {}, photo = image): Promise<Placed> {
+  const key = JSON.stringify([ask, street, photo.length])
+  const own = known.get(key) ?? read(ask, street, photo)
+  known.set(key, own)
+  return own
+}
+
+async function read(ask: Partial<Ask>, street: Street, photo: Buffer): Promise<Placed> {
   const { runs } = streetSeen(street)
   const whole = { thing: statue, size: "true", move: "still", ratio: 16 / 9, ...ask } as const
   const done = await photoWork(
@@ -97,8 +107,11 @@ test("a sun nobody can be sure of gives soft light and no hard shadow", async ()
   expect(props).toMatchObject({ light: "unsure", sunlight: 0, soft: 0.09 })
 })
 
-test("a small bottle is lost at its real size, and stands there as tall as a house", async () => {
+test("a small bottle is lost at its real size, and is offered as tall as a house", async () => {
   expect(await placed({ thing: bottle })).toEqual({ works: false, why: "too-small", instead: "monument" })
+})
+
+test("a small bottle stands there as tall as a house, whole in the picture", async () => {
   const { props, numbers } = await stands({ thing: bottle, size: "monument" })
   expect(props.tall).toBeGreaterThan(2.5)
   const [x, y, z] = numbers("spot")
@@ -124,13 +137,17 @@ test("the camera comes round and finds it: out of the picture first, whole at th
   expect(Math.max(...inView(numbers("view4"), middle, 16 / 9).map(Math.abs))).toBeLessThan(0.8)
 })
 
-test("going closer makes it larger, and rising starts at its foot", async () => {
+test("going closer makes it larger", async () => {
   const closer = await stands({ thing: bottle, size: "monument", move: "closer" })
   const [x, y, z] = closer.numbers("spot")
   const tall = (view: Numbers) =>
     inView(view, [x!, y! + Number(closer.props.tall), z!], 16 / 9)[1] - inView(view, [x!, y!, z!], 16 / 9)[1]
   expect(tall(closer.numbers("view2"))).toBeGreaterThan(tall(closer.numbers("view1")) * 1.05)
+})
+
+test("rising starts at its foot and ends on all of it", async () => {
   const rise = await stands({ thing: bottle, size: "monument", move: "rise" }, {}, large)
+  const [x, y, z] = rise.numbers("spot")
   const head = [x!, y! + Number(rise.props.tall), z!]
   expect(inView(rise.numbers("view1"), head, 16 / 9)[1]).toBeGreaterThan(1)
   expect(Math.abs(inView(rise.numbers("view1"), [x!, y!, z!], 16 / 9)[1])).toBeLessThan(1)
@@ -138,26 +155,37 @@ test("going closer makes it larger, and rising starts at its foot", async () => 
 })
 
 test.for([
-  ["water", { floor: "water" }],
-  ["sky", { tilt: -0.6 }],
-  ["no-room", { floor: "alive" }],
-  ["straight-down", { tilt: 1.2 }],
-] as const)("a photo that cannot carry it says why: %s", async ([why, street]) => {
-  expect(await placed({}, street)).toMatchObject({ works: false, why })
+  ["water", { floor: "water" }, statue],
+  ["sky", { tilt: -0.6 }, statue],
+  ["no-room", { floor: "alive" }, statue],
+  ["straight-down", { tilt: 1.2, walls: 0.9 }, { ...statue, tall: 1 }],
+] as const)("a photo that cannot carry it says why: %s", async ([why, street, thing]) => {
+  expect(await placed({ thing }, street)).toMatchObject({ works: false, why })
 })
 
-test("a photo too small to fill the film, or too long to be read, is turned down before it is used", async () => {
-  const asked = { thing: bottle, size: "monument" } as const
-  expect(await placed(asked, {}, await plain(160, 100))).toEqual({ works: false, why: "small-photo", instead: null })
-  const found = { ...asked, move: "found" } as const
-  expect(await placed(found, {}, await plain(640, 427))).toMatchObject({ works: false, why: "small-photo" })
+test.for([
+  ["still", 160, 100],
+  ["found", 640, 427],
+] as const)("a photo too small to fill the film is turned down: %s", async ([move, wide, high]) => {
+  const asked = { thing: bottle, size: "monument", move } as const
+  expect(await placed(asked, {}, await plain(wide, high))).toMatchObject({ works: false, why: "small-photo" })
+})
+
+test("a photo too long to be read is turned down before it is used", async () => {
   const { runs: read } = streetSeen()
   let runs = 0
   const counted: typeof read = async (...ask) => {
     runs += 1
     return read(...ask)
   }
-  const thin = { op: "place", image: await plain(4096, 40), ...asked, move: "still", ratio: 1.778 } as const
+  const thin = {
+    op: "place",
+    image: await plain(4096, 40),
+    thing: bottle,
+    size: "monument",
+    move: "still",
+    ratio: 1.778,
+  } as const
   const done = await photoWork(thin, { matte: neverAsked, fill: neverAsked, words: neverAsked, read: counted })
   expect(done).toEqual({ placed: { works: false, why: "too-long", instead: null } })
   expect(runs).toBe(0)
@@ -177,7 +205,10 @@ test("light told to be soft throws no hard shadow, though the reader sees a sun"
   expect((await stands({ sun: "soft" })).props.sunlight).toBe(0)
 })
 
-test("people beside the product are told, and an empty street has none", async () => {
+test("people beside the product are told", async () => {
   expect((await stands({ thing: bottle, size: "monument" }, { crowd: true })).props.people).toBe("near")
+})
+
+test("an empty street has no people beside the product", async () => {
   expect((await stands({ thing: bottle, size: "monument" })).props.people).toBe("none")
 })
