@@ -62,7 +62,7 @@ it("tells which moves lost what they name, and never gives their number to anoth
     ;({ first, third, hand, notes: get().problems.map(({ code, note }) => [code, note]) })`)
   expect(result.third.move).toBe(3)
   expect(result.notes).toEqual([
-    ["move-lost", expect.stringContaining("waits for a move that is not in this shot")],
+    ["move-lost", expect.stringContaining("waits for a move that this shot does not show")],
     ["move-lost", expect.stringContaining("waits for itself")],
     ["move-lost", expect.stringContaining("waits for itself")],
   ])
@@ -70,10 +70,14 @@ it("tells which moves lost what they name, and never gives their number to anoth
     const { children: [card, hand] } = get({ target: shot })
     animate({ target: card, at: 3, to: { on: hand } })
     camera({ shot, moves: [{ at: 0, see: hand }] })
+    const told = () => get({ target: shot }).problems.map(({ note }) => note).join(" ")
+    update({ target: hand, hidden: true })
+    const hidden = told()
     remove({ target: hand })
-    get({ target: shot }).problems.map(({ note }) => note).join(" ")`)
-  expect(later).toContain("goes to or comes from a layer that is gone")
-  expect(later).toContain("The camera looks at a layer that is gone")
+    ;({ hidden, gone: told() })`)
+  expect(later.gone).toContain("goes to or comes from a layer that is gone")
+  expect(later.gone).toContain("The camera looks at a layer that is gone")
+  expect(later.hidden).toBe(later.gone)
 })
 
 it("sends a layer to a point of the shot from inside a turned frame", async () => {
