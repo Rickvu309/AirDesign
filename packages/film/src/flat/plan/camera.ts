@@ -36,7 +36,7 @@ function arrivedBy(id: string, away: boolean, { paths, motion, spans }: Standing
 }
 
 export function cameraOf(
-  shot: Pick<FlatShot, "size" | "layers" | "beats" | "ground" | "depth">,
+  shot: Pick<FlatShot, "id" | "size" | "layers" | "beats" | "ground" | "depth">,
   { camera = [] }: Timing,
   standing: Standing,
   faults: Fault[],

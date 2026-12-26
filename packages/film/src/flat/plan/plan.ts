@@ -153,7 +153,7 @@ export function planOf(shot: Directed, before?: Directed): Plan {
       ...(Object.keys(plays).length === 0 ? {} : { plays }),
       sounds: sounds.toSorted((one, other) => one.at - other.at),
       camera: cameraOf(
-        { size, layers, beats, ground, ...deep },
+        { id, size, layers, beats, ground, ...deep },
         timing,
         { paths, motion, spans, mover: mover! },
         faults,
