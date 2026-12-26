@@ -35,6 +35,17 @@ const toy = async () => {
   return picture.convertToBlob()
 }
 
+const disc = async (colour: string, x: number, y: number, r: number) => {
+  const picture = new OffscreenCanvas(256, 144)
+  const pen = picture.getContext("2d")!
+  pen.fillStyle = "rgb(150, 150, 140)"
+  pen.fillRect(0, 0, 256, 144)
+  pen.fillStyle = colour
+  pen.arc(x, y, r, 0, Math.PI * 2)
+  pen.fill()
+  return picture.convertToBlob()
+}
+
 const land = async () => {
   const depth = new OffscreenCanvas(64, 64)
   const pen = depth.getContext("2d")!
@@ -314,6 +325,23 @@ async function leap(film: Film) {
   return { seen, failed }
 }
 
+async function round(film: Film) {
+  const discs = { cherry: disc("rgb(200, 40, 40)", 80, 60, 36), plum: disc("rgb(90, 60, 200)", 170, 84, 40) }
+  const { opened, failed } = await open(film, { media: async (id) => discs[id as keyof typeof discs] })
+  const size = { width: 128, height: 72 }
+  const looks = []
+  for (const beat of [0.5, 1.5, 3.5]) {
+    const picture = (await opened.draw(film.shots[0], Math.round(beat * 12), size, 2))!
+    looks.push(looksOf(picture, size.width, size.height))
+  }
+  await opened.seek(6)
+  const first = await opened.pick(0.5, 0.5)
+  await opened.seek(42)
+  const last = await opened.pick(0.5, 0.5)
+  await opened.close()
+  return { looks, slots: [first?.slot, last?.slot], failed }
+}
+
 async function video(clip: Film, film: Film) {
   const first = await open(clip, { short: 180 })
   const recording = await first.opened.export()
@@ -367,5 +395,5 @@ async function dropped(film: Film) {
   return found
 }
 
-export const filmTries = { flow, trouble, interrupted, frozen, printed, video, world, leap, dropped }
+export const filmTries = { flow, trouble, interrupted, frozen, printed, video, world, leap, round, dropped }
 Object.assign(window, { filmTries })

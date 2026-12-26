@@ -8,10 +8,12 @@ import { hasOwnPrint, type Solid, solidOf } from "../photo/solid.js"
 import type { Media, Sources } from "../photo/sources.js"
 import { worldOf } from "../photo/world.js"
 import { radians } from "../pose/numbers.js"
+import { roundOf } from "../round/round.js"
 import type { Cast, CastFor } from "../stage/set.js"
 
 const mostCasts = 16
 const idleReading = 3
+const steady = { short: 360, passes: 8 }
 
 type Making = { readonly coming: Promise<string | null>; cast?: Cast }
 export type Detail = { readonly whole: boolean; readonly short: number; readonly passes: number }
@@ -23,7 +25,7 @@ export type Ready = {
 }
 
 type Want = { readonly kind: Kind; readonly plays: boolean; readonly lean?: number }
-type Kind = "print" | "photo" | "world" | "solid" | "leap"
+type Kind = "print" | "photo" | "world" | "solid" | "leap" | "round"
 
 const leaps = ({ set, actors: [lead] }: Shot, material: readonly Material[]): boolean =>
   set?.name === "leap" && material.find(({ id }) => id === lead.cast)?.made?.cut !== undefined
@@ -43,6 +45,7 @@ const makers: Readonly<Record<Kind, Maker>> = {
   world: worldOf,
   photo: async (material, sources) => solidOf(material, sources, true),
   solid: async (material, sources) => solidOf(material, sources, false),
+  round: roundOf,
   leap: async (material, sources, { lean }) => leapOf(material, sources, lean),
 }
 
@@ -147,6 +150,7 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
         return createImageBitmap(file)
       },
       still: async (shot, beat) => still(scene, shot, beat, detail),
+      steady: async (shot, beat) => still(scene, shot, beat, { ...detail, ...steady }),
     }
     const leaping = leaps(shot, scene.material)
     const keys = await Promise.all(
@@ -155,7 +159,7 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
         const material = scene.material.find(({ id }) => id === actor.cast)
         const look = await looks.material(actor.cast)
         if (material === undefined || look === null) return null
-        const kind = leaping ? "leap" : formOf(actor, material)
+        const kind = leaping ? "leap" : shot.set?.name === "round" ? "round" : formOf(actor, material)
         const seen = "shot" in material.from ? [detail.short, detail.passes, scene.shape, scene.bpm, scene.fps] : []
         const plays = "media" in material.from && (await movesIn(material.from.media))
         const { lean } = shot.set?.props ?? {}

@@ -4,6 +4,7 @@ export type Media = (id: string) => Promise<Blob>
 export type Sources = {
   readonly image: (id: string) => Promise<ImageBitmap>
   readonly still: (shot: string, beat: number) => Promise<ImageBitmap>
+  readonly steady: (shot: string, beat: number) => Promise<ImageBitmap>
 }
 
 export const wholeOf = async ({ from }: Material, { image, still }: Sources): Promise<ImageBitmap> =>
