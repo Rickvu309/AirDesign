@@ -1,4 +1,4 @@
-import { mediaViewPath } from "./deck-routes.js"
+import { mediaViewPath } from "./media-routes.js"
 
 export const photoSizes = { small: { width: 854, height: 480 }, large: { width: 1600, height: 900 } } as const
 

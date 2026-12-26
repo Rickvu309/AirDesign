@@ -1,6 +1,15 @@
-import { type FilmFile, type Product, filmFaults, limits, products } from "@airdesign/doom"
+import { type FilmFile, type Product, limits, products } from "@airdesign/doom"
 import * as z from "zod/v4"
 import { creditsRoutes } from "./credits-routes.js"
+import {
+  decode,
+  mediaRoutes,
+  mediaViewRoute,
+  recordAnswer,
+  type Signed,
+  uploadAnswer,
+  wholeAnswer,
+} from "./media-routes.js"
 import { oauthRoutes } from "./oauth-routes.js"
 import { type PhotoRecipe, readPhotoAsk, readPhotoEdit, readPhotoRecipe } from "./photo-recipe.js"
 import { readStoredPicture, type StoredPicture } from "./stored-picture.js"
@@ -16,83 +25,6 @@ import {
   readStar,
   type DeckId,
 } from "./wire.js"
-
-const editRefusals = [
-  "stale",
-  "person-protected",
-  "person",
-  "run-fenced",
-  "dead",
-  "present",
-  "limit",
-  "kind",
-  "last-slide",
-  "field",
-  "deck",
-  "batch",
-  "base",
-  "payload",
-  "owner",
-  "deleted",
-  "store",
-  "fonts",
-  "full",
-] as const
-
-const wireRefusals = [
-  ...editRefusals,
-  "cursor",
-  "session",
-  "storage",
-  "missing",
-  "size",
-  "server",
-  "code",
-  "device",
-  "newer",
-  "pictures",
-  "nested",
-  "large",
-  "busy",
-  "picture",
-  "service",
-  "waiting",
-  "subject",
-  ...filmFaults,
-] as const
-
-export type EditRefusal = (typeof editRefusals)[number]
-
-export type WireRefusal = (typeof wireRefusals)[number]
-
-const decodable: ReadonlySet<string> = new Set(wireRefusals)
-
-export type WireFailure = { readonly ok: false; readonly refusal: WireRefusal }
-export type WireResult<Value> = ({ readonly ok: true } & Value) | WireFailure
-
-function recordAnswer(raw: unknown): raw is Record<string, unknown> {
-  return typeof raw === "object" && raw !== null && !Array.isArray(raw)
-}
-
-function wholeAnswer(raw: unknown): raw is number {
-  return typeof raw === "number" && Number.isSafeInteger(raw) && raw >= 0
-}
-
-function decode<Value>(isValue: (raw: unknown) => raw is Value): (raw: unknown) => WireResult<Value> {
-  return (raw) => {
-    if (recordAnswer(raw)) {
-      if (raw.ok === false && typeof raw.refusal === "string" && isWireRefusal(raw.refusal)) {
-        return { ok: false, refusal: raw.refusal }
-      }
-      if (raw.ok === true && isValue(raw)) return { ...raw, ok: true }
-    }
-    return { ok: false, refusal: "payload" }
-  }
-}
-
-function isWireRefusal(raw: string): raw is WireRefusal {
-  return decodable.has(raw)
-}
 
 type Listed = {
   readonly deck: DeckId
@@ -165,20 +97,6 @@ function deleteAnswer(raw: unknown): raw is { readonly deleted: string[] } {
   )
 }
 
-type Signed = { readonly url: string; readonly expires: string }
-
-function signedAnswer(raw: unknown): raw is Signed & Record<string, unknown> {
-  return recordAnswer(raw) && typeof raw.url === "string" && typeof raw.expires === "string"
-}
-
-function uploadAnswer(raw: unknown): raw is Signed & { readonly headers: Readonly<Record<string, string>> } {
-  return (
-    signedAnswer(raw) &&
-    recordAnswer(raw.headers) &&
-    Object.values(raw.headers).every((value) => typeof value === "string")
-  )
-}
-
 function filmFile(raw: unknown): raw is FilmFile {
   if (!recordAnswer(raw) || typeof raw.type !== "string" || typeof raw.seconds !== "number") return false
   return raw.kind === "sound" || (raw.kind === "video" && wholeAnswer(raw.width) && wholeAnswer(raw.height))
@@ -198,15 +116,6 @@ function filmUploadAnswer(
   raw: unknown,
 ): raw is { readonly file: FilmFile } | (Signed & { readonly headers: Readonly<Record<string, string>> }) {
   return filmAnswer(raw) || uploadAnswer(raw)
-}
-
-function mediaAnswer(raw: unknown): raw is Signed & { readonly bytes: number; readonly sha256: string } {
-  return (
-    signedAnswer(raw) &&
-    wholeAnswer(raw.bytes) &&
-    typeof raw.sha256 === "string" &&
-    /^[0-9a-fA-F]{64}$/.test(raw.sha256)
-  )
 }
 
 function photoAnswer(raw: unknown): raw is {
@@ -236,19 +145,13 @@ export const deckRoutes = {
   trash: { path: "/decks/trash", read: readCapture, result: decode(trashAnswer) },
   restore: { path: "/decks/restore", read: readCapture, result: decode(deckAnswer) },
   delete: { path: "/decks/delete", read: readDecks, result: decode(deleteAnswer) },
-  mediaUpload: { path: "/decks/media/upload", read: readMediaUpload, result: decode(uploadAnswer) },
-  media: { path: "/decks/media", read: readMediaRequest, result: decode(mediaAnswer) },
+  ...mediaRoutes,
   filmUpload: { path: "/decks/film/upload", read: readMediaUpload, result: decode(filmUploadAnswer) },
   filmKeep: { path: "/decks/film/keep", read: readMediaRequest, result: decode(filmAnswer) },
   filmBring: { path: "/decks/film/bring", read: readFilmBring, result: decode(filmBringAnswer) },
   photo: { path: "/decks/photo", read: readPhotoEdit, result: decode(photoAnswer) },
   photoRecipe: { path: "/decks/photo/recipe", read: readPhotoAsk, result: decode(recipeAnswer) },
 } as const
-
-export const mediaViewRoute = { path: "/decks/media/view", method: "GET" } as const
-
-export const mediaViewPath = (deck: string, sha256: string): string =>
-  `${mediaViewRoute.path}?deck=${encodeURIComponent(deck)}&sha256=${encodeURIComponent(sha256)}`
 
 export const deckExportRoute = {
   path: "/decks/export",

@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import * as z from "zod/v4"
 
 import { newerAnswer, newerFormat } from "./deck-format.js"
-import type { WireResult } from "./deck-routes.js"
+import type { WireResult } from "./media-routes.js"
 import { readDeckName } from "./deck-name.js"
 import { storableText } from "./storable-text.js"
 import { type DeckId, deckInput, deckPattern, emailInput, inputRefusal, readInput, recordOf } from "./wire.js"

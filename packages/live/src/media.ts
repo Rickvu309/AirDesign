@@ -1,4 +1,4 @@
-import { deckRoutes } from "@airdesign/catalog"
+import { mediaRoutes } from "@airdesign/catalog"
 import { getPart, hex, owned, putPart } from "./part.js"
 import { post } from "./doom-remote.js"
 import { changeSlot, readSlot } from "./store.js"
@@ -55,9 +55,9 @@ async function sendMedia(
 ): Promise<"sent" | "refused" | "failed"> {
   const bytes = await partOf(sha256)
   if (typeof bytes === "string") return bytes
-  const signed = deckRoutes.mediaUpload.result(
+  const signed = mediaRoutes.mediaUpload.result(
     await post(
-      deckRoutes.mediaUpload.path,
+      mediaRoutes.mediaUpload.path,
       { deck, bytes: bytes.byteLength, sha256, ...(drawn ? { drawn } : {}) },
       signal,
     ),
@@ -106,7 +106,7 @@ export async function flushMedia(deck: string): Promise<{ readonly ok: boolean; 
 
 async function fetchMedia(deck: string, sha256: string): Promise<Uint8Array | undefined> {
   try {
-    const signed = deckRoutes.media.result(await post(deckRoutes.media.path, { deck, sha256 }))
+    const signed = mediaRoutes.media.result(await post(mediaRoutes.media.path, { deck, sha256 }))
     if (!signed.ok) return undefined
     const response = await fetch(signed.url)
     if (!response.ok) return undefined
