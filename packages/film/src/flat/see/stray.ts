@@ -63,7 +63,7 @@ const isAlike = (one: Resolved["box"], other: Resolved["box"]) =>
 export function straysIn(staged: Staged, stands: Places, own: Places, bpm: number): readonly Stray[] {
   const { standAt, beats, tall } = stands
   const { ground, size } = staged.plan.shot
-  const { all, isHidden, clipsOf, platesAt } = platesIn(staged, stands)
+  const { all, isHidden, clipsOf, layered, platesAt } = platesIn(staged, stands)
   const pace = (sliver.speed * size.w * sliver.next * 60) / bpm
   const moved = all.flatMap((layer) => {
     const { id, path } = layer
@@ -124,7 +124,7 @@ export function straysIn(staged: Staged, stands: Places, own: Places, bpm: numbe
 
   for (let beat = sliver.step / 2; beat < beats; beat += sliver.step) {
     const now = new Set<string>()
-    for (const layer of moved) {
+    for (const layer of layered(moved, beat)) {
       const { mover } = layer
       const side = now.has(mover) ? undefined : strayAt(layer, beat)
       if (side === undefined) continue

@@ -3,6 +3,7 @@ import { zoomOf } from "../geometry.js"
 import type { Mover } from "../motion.js"
 import type { CameraKey, FlatShot, Sight } from "../shot.js"
 import { sighterOf } from "../sight.js"
+import { framesAt } from "./out.js"
 import { type pathsIn, placeOf, type Where } from "./stand.js"
 import { lineHeight } from "./text.js"
 import { lengthOf, type Span } from "./when.js"
@@ -27,6 +28,7 @@ type Staged = {
   readonly mover: Mover
   readonly where: Where
   readonly camera: readonly CameraKey[]
+  readonly out: NonNullable<FlatShot["out"]>
 }
 
 export const shifts = ["x", "y", "scale", "scaleX", "scaleY", "w", "h", "on", "as", "lift"] as const
@@ -65,7 +67,7 @@ function legsOf(move: Move, { start, end }: Span): readonly Span[] {
   }))
 }
 
-export function spotsOf({ shot, paths, mover, where, camera }: Staged) {
+export function spotsOf({ shot, paths, mover, where, camera, out }: Staged) {
   const sighted = sighterOf({ ...shot, camera }, mover)
   const tall = shot.size.h / shot.size.w
 
@@ -85,8 +87,8 @@ export function spotsOf({ shot, paths, mover, where, camera }: Staged) {
     if (!meets(box, picture) || box.wide * box.high <= 1e-6) return false
     const path = paths.get(layer) ?? []
     if (path.reduce((held, { id }) => held * mover.now(id, beat).opacity, 1) <= seenFrom) return false
-    return path.slice(0, -1).every(({ id, clip }) => {
-      const window = clip ? boxOf(id, beat, sight, stands) : undefined
+    return framesAt(out, path, beat).frames.every(({ id }) => {
+      const window = boxOf(id, beat, sight, stands)
       return window === undefined || meets(box, window)
     })
   }

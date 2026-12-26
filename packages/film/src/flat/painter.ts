@@ -102,10 +102,9 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
       pool.give(was)
       pool.give(is)
     } else if (body > unseen) {
-      const alone = pool.take(at.layer.region)
-      paintBody(inGroup(at, alone), one)
-      lay(at.layer, alone, body * at.layer.brush.globalAlpha)
-      pool.give(alone)
+      faded(at, body, (into) => {
+        paintBody(into, one)
+      })
     }
     paintText(at, one.node, one.now, one.matrix)
   }
@@ -403,15 +402,21 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
     }
     const reach = around(cornersIn(stands, { x: 0, y: 0, w: node.box.w, h: node.box.h }))
     cut(at, { own: moves, reach, trim }, (into) => {
-      if (through >= 1) {
-        paintRun(into, run)
-        return
-      }
-      const group = pool.take(into.layer.region)
-      paintRun(inGroup(into, group), run)
-      lay(into.layer, group, through * into.layer.brush.globalAlpha)
-      pool.give(group)
+      faded(into, through, (each) => {
+        paintRun(each, run)
+      })
     })
+  }
+
+  function faded(at: At, through: number, paint: (into: At) => void) {
+    if (through >= 1) {
+      paint(at)
+      return
+    }
+    const group = pool.take(at.layer.region)
+    paint(inGroup(at, group))
+    lay(at.layer, group, through * at.layer.brush.globalAlpha)
+    pool.give(group)
   }
 
   function paintOut(id: string, from: (depth: number) => At) {
@@ -423,21 +428,16 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
     const inside = (parent: Matrix, beat: number) =>
       holders.reduce((outer, each) => posed(each, mover.now(each.id, beat), outer).inside, parent)
     const { way } = at
-    const { brush } = at.layer
-    brush.save()
-    brush.globalAlpha *= holders.reduce(
-      (all, each) => all * within(each.opacity * mover.now(each.id, at.beat).opacity),
-      1,
-    )
-    paintNode(
-      {
-        ...at,
-        matrix: inside(at.matrix, at.beat),
-        ...(way === undefined ? {} : { way: (beat: number) => inside(way(beat), beat) }),
-      },
-      path.at(-1)!,
-    )
-    brush.restore()
+    const through = holders.reduce((all, each) => all * within(each.opacity * mover.now(each.id, at.beat).opacity), 1)
+    if (through <= unseen) return
+    const free: At = {
+      ...at,
+      matrix: inside(at.matrix, at.beat),
+      ...(way === undefined ? {} : { way: (beat: number) => inside(way(beat), beat) }),
+    }
+    faded(free, through, (each) => {
+      paintNode(each, path.at(-1)!)
+    })
   }
 
   type Room = { readonly width: number; readonly height: number }

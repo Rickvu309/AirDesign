@@ -332,7 +332,7 @@ const originRule = (origin: Origin, { plan, node }: Field): Origin | undefined =
 
 const motionRule = (motion: Motion, { plan, node }: Field): Motion => {
   let index = 0
-  const pose = <P extends Pose>({ count: _count, text, ...kept }: P) => {
+  const pose = <P extends Pose>({ count: _count, word: _word, text, ...kept }: P) => {
     index += 1
     if (text === undefined) return kept
     const words = plan.fallback(node.id, -index, text)

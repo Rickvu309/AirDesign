@@ -62,7 +62,7 @@ it("tells which moves lost what they name, and never gives their number to anoth
     ;({ first, third, hand, notes: get().problems.map(({ code, note }) => [code, note]) })`)
   expect(result.third.move).toBe(3)
   expect(result.notes).toEqual([
-    ["move-lost", expect.stringContaining("waits for a move that is not in this shot")],
+    ["move-lost", expect.stringContaining("waits for a move that this shot does not show")],
     ["move-lost", expect.stringContaining("waits for itself")],
     ["move-lost", expect.stringContaining("waits for itself")],
   ])
@@ -70,13 +70,17 @@ it("tells which moves lost what they name, and never gives their number to anoth
     const { children: [card, hand] } = get({ target: shot })
     animate({ target: card, at: 3, to: { on: hand } })
     camera({ shot, moves: [{ at: 0, see: hand }] })
+    const told = () => get({ target: shot }).problems.map(({ note }) => note).join(" ")
+    update({ target: hand, hidden: true })
+    const hidden = told()
     remove({ target: hand })
-    get({ target: shot }).problems.map(({ note }) => note).join(" ")`)
-  expect(later).toContain("goes to or comes from a layer that is gone")
-  expect(later).toContain("The camera looks at a layer that is gone")
+    ;({ hidden, gone: told() })`)
+  expect(later.gone).toContain("goes to or comes from a layer that is gone")
+  expect(later.gone).toContain("The camera looks at a layer that is gone")
+  expect(later.hidden).toBe(later.gone)
 })
 
-it("sends a layer to a point and frames it inside a turned frame", async () => {
+it("sends a layer to a point of the shot from inside a turned frame", async () => {
   const { landed } = await openFilm()
   const { result } = await landed(`const shot = insert({ kind: "shot", beats: 8 })
     const rot = insert({ parent: shot, kind: "frame", rotation: 90, box: { x: 400, y: 300, w: 800, h: 400 } })
@@ -84,13 +88,14 @@ it("sends a layer to a point and frames it inside a turned frame", async () => {
     animate({ target: dot, at: 1, to: { place: [960, 540] } })
     animate({ target: dot, at: 3, to: { place: [960, 540], x: 10 } })
     camera({ shot, moves: [{ at: 0, see: [dot], fill: 1 }, { at: 2, see: [rot], fill: 1 }] })
-    ;({ dot, read: get({ target: shot }) })`)
+    ;({ dot, rot, read: get({ target: shot }) })`)
   const [plain, beside] = result.read.moves[result.dot].moves
   expect(plain.to).toEqual({ x: 390, y: 20 })
   expect(beside.to).toEqual({ x: 390, y: 10 })
-  const [near, whole] = result.read.camera
-  expect(near).toMatchObject({ x: expect.closeTo(980), y: expect.closeTo(150) })
-  expect(whole).toMatchObject({ x: expect.closeTo(800), y: expect.closeTo(500), w: expect.closeTo((800 * 16) / 9) })
+  expect(result.read.camera).toEqual([
+    { at: 0, see: result.dot, fill: 1 },
+    { at: 2, see: result.rot, fill: 1 },
+  ])
 })
 
 it("carries several layers over, one after another, and keeps the other moves of each", async () => {
@@ -150,18 +155,6 @@ it("tells at once when an edit in one shot breaks a move in the next", async () 
     ;({ hand })`)
   const { problems } = await landed(`remove({ target: "${result.hand}" })`)
   expect(problems).toMatchObject([{ code: "move-lost" }])
-})
-
-it("keeps the camera inside the shot around several layers", async () => {
-  const { landed } = await openFilm()
-  const { result } = await landed(`${shot}
-    const corner = insert({ parent: shot, ${box(0, 0, 192, 108)} })
-    camera({ shot, moves: [{ at: 0, see: [corner], fill: 0.5 }, { at: 1, see: [corner, hand], fill: 0.1 }] })
-    get({ target: shot }).camera`)
-  expect(result).toMatchObject([
-    { x: 192, y: 108, w: 384 },
-    { x: 960, y: 540, w: 1920 },
-  ])
 })
 
 it("takes a number, words and a camera the way an agent says them", async () => {

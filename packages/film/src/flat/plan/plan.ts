@@ -1,9 +1,11 @@
 import { type Color, type Hex, type Motion, type Move, type Resolved, sameValue, type Timing } from "@airdesign/doom"
 import { type Mover, moverOf } from "../motion.js"
-import type { Carry, FlatShot, Track } from "../shot.js"
-import { cameraOf } from "./camera.js"
+import { type Across, asSeen } from "../riding.js"
+import type { CameraKey, Carry, FlatShot, Track } from "../shot.js"
+import { cameraOf, type Look, looksOf } from "./camera.js"
 import { cuesOf } from "./cues.js"
 import { groupedBy } from "./groups.js"
+import { outsOf } from "./out.js"
 import { pathsIn, placeOf, type Where, whereIn } from "./stand.js"
 import { charsOf } from "./text.js"
 import { easeOf, spreadOf, tracksOf } from "./tracks.js"
@@ -28,6 +30,7 @@ export type Press = {
 export type Plan = {
   readonly shot: FlatShot
   readonly spans: Spans
+  readonly looks: readonly Look[]
   readonly presses: readonly Press[]
   readonly faults: readonly Fault[]
   readonly where: Where
@@ -35,6 +38,7 @@ export type Plan = {
 
 const passes = 4
 const joinBeats = 1
+const still = moverOf({ layers: [], motion: {} })
 
 type Pair = Carry["pairs"][number]
 
@@ -97,25 +101,33 @@ export function planOf(shot: Directed, before?: Directed, closing = false): Plan
   const paths = pathsIn(shot.layers)
   const spans = spansOf(shot.motion, spreadOf(paths), faults)
   const { carry, motion } = carryOf(shot, before, spans, faults)
-  const tools = { paths, spans, color: shot.color }
-  let [mover, where]: [Mover | undefined, Where] = [undefined, whereIn(paths)]
-  let tracks: Record<string, readonly Track[]> = {}
-  let found: Fault[] = []
+  const { layers, id, size, ground, timing } = shot
+  const { beats } = timing
+  const depth = Object.fromEntries(
+    Object.entries(motion).flatMap(([layer, own]) => (own.depth === undefined ? [] : [[layer, own.depth]])),
+  )
+  const scene = { id, size, layers, beats, ground, ...(Object.keys(depth).length === 0 ? {} : { depth }) }
+  const looks = looksOf(timing, spans, faults)
+  let [across, where]: [Across, Where] = [asSeen({ layers }, still), whereIn(paths)]
+  let [tracks, camera]: [Record<string, readonly Track[]>, readonly CameraKey[]] = [{}, []]
+  let [found, unseen]: Fault[][] = [[], []]
+  let mover: Mover = still
   for (let pass = 0; pass < passes; pass += 1) {
     found = []
-    const next = tracksOf(motion, tools, where, found)
-    const same = sameValue(next, tracks)
+    const next = tracksOf(motion, { paths, spans, color: shot.color, across }, where, found)
+    const same = pass > 0 && sameValue(next, tracks)
     tracks = next
-    mover = moverOf({ layers: shot.layers, motion: tracks })
-    where = whereIn(paths, mover)
     if (same) break
+    const flat = moverOf({ ...scene, motion: tracks })
+    camera = cameraOf(scene, looks, { paths, motion, spans, mover: flat }, (unseen = []))
+    mover = moverOf({ ...scene, motion: tracks, camera })
+    across = asSeen({ ...scene, camera }, mover)
+    where = whereIn(paths, mover)
   }
-  faults.push(...found)
-  const { beats } = shot.timing
+  faults.push(...found!, ...unseen!)
   const presses: Press[] = []
-  const [depth, plays]: [Record<string, number>, NonNullable<FlatShot["plays"]>] = [{}, {}]
-  for (const [layer, { moves, depth: near, plays: played }] of Object.entries(motion)) {
-    if (near !== undefined) depth[layer] = near
+  const plays: NonNullable<FlatShot["plays"]> = {}
+  for (const [layer, { moves, plays: played }] of Object.entries(motion)) {
     if (played !== undefined) Object.assign(plays, { [layer]: played })
     for (const move of moves) {
       const { start } = spans.get(layer)!.get(move.id)!
@@ -133,31 +145,25 @@ export function planOf(shot: Directed, before?: Directed, closing = false): Plan
       }
     }
   }
-  const { layers, id, size, ground, timing } = shot
-  const deep = Object.keys(depth).length === 0 ? {} : { depth }
+  const out = outsOf({ paths, motion, spans, where, beats })
   const joins = carry === undefined ? joinOf(timing) : { same: carry }
-  const drawn = { id, size, layers, beats, ground, ...deep }
-  const camera = cameraOf(drawn, timing, { paths, motion, spans, mover: mover! }, faults)
   const sounds = cuesOf({
-    ...{ shot: drawn, motion: shot.motion, paths, spans, mover: mover!, where, presses, camera },
+    ...{ shot: scene, motion: shot.motion, paths, spans, mover, where, presses, camera, out },
     ...{ carry, join: "join" in joins ? joins.join : undefined, sound: timing.sound, closing },
     before: before && { layers: before.layers, beats: before.timing.beats },
   })
   return {
     shot: {
-      id,
-      beats,
-      size,
-      ground,
-      layers,
+      ...scene,
       motion: tracks,
-      ...deep,
       ...(Object.keys(plays).length === 0 ? {} : { plays }),
+      ...(out.length === 0 ? {} : { out }),
       sounds,
       camera,
       ...joins,
     },
     spans,
+    looks,
     presses: presses.toSorted((one, other) => one.at - other.at),
     faults,
     where,

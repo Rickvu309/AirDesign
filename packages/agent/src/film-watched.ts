@@ -86,8 +86,9 @@ const mostNames = 3
 
 const nothing: ReadonlySet<string> = new Set(["gone-words", "no-number", "no-text", "two-pivots", "twice"])
 
+const late = say`starts when the shot is over, so nobody sees it. Start it sooner, or make the shot longer.`
 const faultWords: Readonly<Record<string, Said>> = {
-  late: say`starts when the shot is over, so nobody sees it. Start it sooner, or make the shot longer.`,
+  late,
   clash: say`changes what another move of that layer is still changing, and takes over midway. Let one end before the other starts.`,
   "gone-words": say`moves words that are not in the text. Name words that are there.`,
   "no-number": say`counts, but the text holds no number. Write the number it ends on in the design.`,
@@ -133,6 +134,10 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
         "move-clash",
         say`One camera move starts while another is still going, and cuts it short. Let one end before the next starts.`,
       )
+      continue
+    }
+    if (why === "late" && layer === "") {
+      add("move-late", say`A camera move ${late}`)
       continue
     }
     const words = faultWords[why]

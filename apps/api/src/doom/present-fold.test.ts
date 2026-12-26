@@ -283,14 +283,15 @@ it("keeps what a film plays, and leaves out a material no shot plays and every n
   expect(JSON.stringify(doom.foldToJson(shown))).not.toContain("secret-client")
 })
 
-it("sends how a film's layers move, except on words that are gone, and how long its slides last, and neither from a deck", () => {
+it("sends how a film's layers move, without words that are gone but at the same beats, and how long its slides last, and neither from a deck", () => {
   const moves = [{ id: 1, at: 1, from: { opacity: 0 } }]
   const gone = { id: 2, part: { words: "Globex" }, to: { text: "Initech" } }
+  const meets = (words: string) => ({ id: 3, at: 1, to: { on: startIds.title, stay: true, word: { words } } })
   const block = doom.nodeId("b:9")
   const writes = [
     { node: block, prop: "type", value: "frame" },
     { node: block, prop: "parent", value: { id: startIds.slide, at: later(first) } },
-    { node: block, prop: "motion", value: { moves: [...moves, gone] } },
+    { node: block, prop: "motion", value: { moves: [...moves, gone, meets("Globex")] } },
     { node: startIds.slide, prop: "timing", value: { beats: 4 } },
   ] as const
   const shownOf = (source: doom.Doom) => {
@@ -298,8 +299,21 @@ it("sends how a film's layers move, except on words that are gone, and how long 
     return [doom.propOf(nodes.get(block), "motion"), doom.propOf(nodes.get(startIds.slide), "timing")]
   }
   const film = landed(doom.emptyDoom, startEdit({ product: "motion" }).writes)
-  expect(shownOf(film)).toEqual([{ moves }, { beats: 4 }])
+  const { word: _, ...near } = meets("").to
+  expect(shownOf(film)).toEqual([{ moves: [...moves, { id: 2 }, { id: 3, at: 1, to: near }] }, { beats: 4 }])
   expect(shownOf(landed(doom.emptyDoom, startEdit().writes))).toEqual([undefined, undefined])
+  const title = doom.nodeId("b:8")
+  const holds = { id: 3, at: 1, to: { on: title, stay: true, word: { words: "Zebra" } } }
+  const holding = [
+    { node: title, prop: "type", value: "shape" },
+    { node: title, prop: "parent", value: { id: startIds.slide, at: later(later(first)) } },
+    { node: title, prop: "text", value: { ...notes, chars: "Buy Zebra now" } },
+    { node: block, prop: "motion", value: { moves: [holds] } },
+  ] as const
+  const wordOf = (source: doom.Doom) => doom.propOf(presentFold(source)!.nodes.get(block), "motion")!.moves[0]!.to!.word
+  const told = landed(film, [...writes.slice(0, 2), ...holding])
+  expect(wordOf(told)).toEqual({ words: "Zebra" })
+  expect(wordOf(landed(told, [{ node: title, prop: "hidden", value: true }]))).toBeUndefined()
 })
 
 it("leaves out the marks of fields set by hand, which paint nothing and only an editor reads", () => {

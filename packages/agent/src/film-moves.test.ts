@@ -72,11 +72,11 @@ it("sends a layer inside a card to a point of the shot, and frames several layer
   const { result } = await landed(`${shot}
     animate({ target: send, at: 1, to: { place: [960, 540] } })
     camera({ shot, moves: [{ at: 0, see: card }, { at: 2, see: [send, hand], fill: 1, feel: "guided" }] })
-    ;({ card, read: get({ target: shot }), send })`)
+    ;({ card, read: get({ target: shot }), send, hand })`)
   expect(result.read.moves[result.send].moves[0].to).toEqual({ x: 960 - 1050, y: 540 - 620 })
   expect(result.read.camera).toEqual([
     { at: 0, see: result.card },
-    { at: 2, x: 1270, y: 770, w: expect.closeTo((340 * 1920) / 1080), feel: "guided" },
+    { at: 2, see: [result.send, result.hand], fill: 1, feel: "guided" },
   ])
 })
 
@@ -166,4 +166,41 @@ it("keeps the words of a film out of a deck", async () => {
   const args = { deck: (fields as { deck: string }).deck, script: "animate({ target: get().slides[0], at: 1 })" }
   const answer = await callTool("airdesign_execute", args, { ...session, once: "two" }, decks)
   expect(answer.fields).toMatchObject({ ok: false, note: expect.stringContaining("animate works in a film") })
+})
+
+it("keeps a pointer on one word, takes a row out of its card on an arc, and lets the camera wait and follow", async () => {
+  const { landed } = await openFilm()
+  const { result } = await landed(`${shot}
+    const ask = insert({ parent: shot, kind: "text", text: "Send it now", box: { x: 100, y: 80, w: 700, h: 90 } })
+    const there = animate({ target: hand, at: 1, to: { on: ask, word: "now", stay: true } })
+    const lifted = animate({ target: send, after: there, to: { x: 300, y: 200 }, bend: 0.4, out: true })
+    camera({ shot, moves: [{ at: 0, see: shot }, { after: there, plus: -0.5, see: send, follow: true }] })
+    ;({ ask, there, send, hand, read: get({ target: shot }) })`)
+  const { read, ask, send, hand, there } = result
+  expect(read.moves[hand].moves).toEqual([{ id: 1, at: 1, to: { on: ask, word: { words: "now" }, stay: true } }])
+  expect(read.moves[send].moves).toEqual([{ id: 1, after: there, to: { x: 300, y: 200 }, bend: 0.4, out: true }])
+  expect(read.camera).toEqual([
+    { at: 0, x: 960, y: 540, w: 1920 },
+    { after: there, plus: -0.5, see: send, follow: true },
+  ])
+})
+
+it.each([
+  ["a word of nothing", `animate({ target: hand, at: 1, to: { word: "now" } })`, "word and stay go beside on"],
+  ["a wild arc", `animate({ target: hand, at: 1, to: { x: 9 }, bend: 40 })`, "Give a number from -4 to 4"],
+  ["two starts of a look", `camera({ shot, moves: [{ at: 1, after: hand, see: card }] })`, "Say once when it starts"],
+  [
+    "a look that follows nothing",
+    `camera({ shot, moves: [{ at: 1, x: 9, y: 9, w: 900, follow: true }] })`,
+    "follow goes beside see",
+  ],
+  [
+    "a place beside follow",
+    `camera({ shot, moves: [{ at: 1, see: card, follow: true, w: 900 }] })`,
+    "say how close with fill",
+  ],
+  ["a word the text does not say", `animate({ target: hand, at: 1, to: { on: card, word: "later" } })`, "does not say"],
+])("refuses %s in words an agent can act on", async (_what, line, words) => {
+  const { run } = await openFilm()
+  expect(JSON.stringify(await run(`${shot} ${line}`))).toContain(words)
 })

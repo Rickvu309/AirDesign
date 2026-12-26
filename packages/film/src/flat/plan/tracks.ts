@@ -1,17 +1,19 @@
 import type { Color, Hex, Move, Resolved } from "@airdesign/doom"
 import { rankOf } from "../motion.js"
+import type { Across } from "../riding.js"
 import type { Ease, Key, Pose, Track } from "../shot.js"
+import { gripsOf, type Said, type Turn } from "./grip.js"
 import { groupedBy } from "./groups.js"
 import { type Lines, linesFrom } from "./line.js"
-import { meeting, pathsIn, placeOf, type Where } from "./stand.js"
+import { pathsIn, placeOf, type Where } from "./stand.js"
 import { charsOf, lineHeight, partsIn, pieceOf, restOf } from "./text.js"
 import { type Fault, lengthOf, type Moves, type Spans } from "./when.js"
 
-type Said = NonNullable<Move["from"]>
 type Tools = {
   readonly paths: ReturnType<typeof pathsIn>
   readonly spans: Spans
   readonly color: (color: Color) => Hex
+  readonly across: Across
 }
 type Adding = (layer: string, track: Track) => void
 type Plain = Partial<Pose>
@@ -74,6 +76,7 @@ const becoming = ({ box, radius, fills: [fill] }: Resolved, zoom: number, lines:
 export function tracksOf(motion: Moves, tools: Tools, where: Where, faults: Fault[]) {
   const tracks: Record<string, Track[]> = {}
   const handed = new Map<string, Handed[]>()
+  const { met, heldOn, letGo, curve } = gripsOf(where, tools.across, faults)
   const add: Adding = (layer, track) => (tracks[layer] ??= []).push(track)
 
   for (const [layer, { moves }] of Object.entries(motion)) {
@@ -91,8 +94,9 @@ export function tracksOf(motion: Moves, tools: Tools, where: Where, faults: Faul
       }
       const spanAt = ({ id }: Move) => tools.spans.get(layer)!.get(id)!
       const sorted = own.toSorted((one, other) => spanAt(one).start - spanAt(other).start)
-      for (const move of sorted) play({ layer, node, move, lines, start: spanAt(move).start })
-      const keys = lines.keys()
+      const [bent, holds]: [Key[], Turn["holds"]] = [[], []]
+      for (const move of sorted) play({ layer, node, move, lines, bent, holds, start: spanAt(move).start })
+      const keys = [...holds, ...lines.keys()].toSorted((one, other) => one.at - other.at)
       if (keys.length === 0) continue
       const by = reads(node, first)
       const pivots = new Set(own.flatMap(({ pivot }) => (pivot === undefined ? [] : [pivot.join()])))
@@ -102,7 +106,7 @@ export function tracksOf(motion: Moves, tools: Tools, where: Where, faults: Faul
         return held === undefined ? {} : { [name]: held }
       }
       const { near, every = 0, order } = first
-      add(layer, {
+      const parted = {
         ...(by === undefined ? {} : { by }),
         ...(piece === undefined ? {} : { part: piece }),
         ...(by === undefined || every === 0 ? {} : { each: every }),
@@ -110,30 +114,33 @@ export function tracksOf(motion: Moves, tools: Tools, where: Where, faults: Faul
         ...(near !== undefined && by === "child"
           ? { delays: delaysFrom(near, node, every, where, spanAt(first).start) }
           : {}),
+      }
+      add(layer, {
+        ...parted,
         ...last("pivot"),
         ...last("pin"),
         ...last("side"),
         ...last("caret"),
         keys,
       })
+      if (bent.length > 0) add(layer, { ...parted, keys: bent })
     }
   }
 
-  function met(layer: string, node: Resolved, on: string, beat: number) {
-    const [here, there] = [where(layer, beat), where(on, beat)]
-    return here === undefined || there === undefined ? undefined : { ...meeting(here, node, there), there }
-  }
-
-  type Turn = {
-    readonly layer: string
-    readonly node: Resolved
-    readonly move: Move
-    readonly lines: Lines
-    readonly start: number
-  }
-
-  function plainOf({ layer, node, move, lines }: Turn, said: Said, beat: number): Plain {
-    const { on, as, mask, fill: _fill, ink: _ink, stroke: _stroke, markFill: _markFill, ...numbers } = said
+  function plainOf(turn: Turn, said: Said, beat: number): Plain {
+    const { layer, node, move, lines } = turn
+    const {
+      on,
+      as,
+      word,
+      stay: _stay,
+      mask,
+      fill: _fill,
+      ink: _ink,
+      stroke: _stroke,
+      markFill: _markFill,
+      ...numbers
+    } = said
     const plain: Record<string, unknown> = { ...numbers }
     for (const ink of inks) if (said[ink] !== undefined) plain[ink] = tools.color(said[ink])
     if (mask !== undefined) {
@@ -144,9 +151,8 @@ export function tracksOf(motion: Moves, tools: Tools, where: Where, faults: Faul
     }
     const target = as ?? on
     if (target !== undefined) {
-      const found = met(layer, node, target, beat)
-      if (found === undefined) faults.push({ why: "gone-layer", layer, move: move.id, names: target })
-      else {
+      const found = met(turn, target, beat, as === undefined ? word : undefined)
+      if (found !== undefined) {
         plain.x = found.x + (said.x ?? 0)
         plain.y = found.y + (said.y ?? 0)
         if (as !== undefined) Object.assign(plain, becoming(found.there.node, found.zoom, lines))
@@ -201,8 +207,18 @@ export function tracksOf(motion: Moves, tools: Tools, where: Where, faults: Faul
     const ease = easeOf(move.feel)
     const way = move.for ?? 1
     let clash = false
-    const go = (from: number, to: number, pose: Plain, feel: Ease) => {
+    const go = (from: number, to: number, pose: Plain, feel: Ease, home = false, said: Said = {}) => {
+      if ((pose.x ?? pose.y) !== undefined) {
+        clash = letGo(turn, from) || clash
+        curve(turn, pose, (home ? -1 : 1) * (move.bend ?? 0), from, to, feel)
+      }
+      const on = heldOn(turn, said, to)
+      if (on !== undefined) {
+        for (const name of ["x", "y"] as const) if (to > from) clash = lines.keep(name, from) || clash
+        turn.holds.push({ at: to, ease: to > from ? feel : "cut", on })
+      }
       for (const [name, value] of Object.entries(pose) as [keyof Pose, number | string][]) {
+        if (on !== undefined && (name === "x" || name === "y")) continue
         if (name === "mask") {
           const before = lines.now(name, from)
           if (value === before) lines.set(name, from, value)
@@ -217,18 +233,26 @@ export function tracksOf(motion: Moves, tools: Tools, where: Where, faults: Faul
         const steps = move.steps.toSorted((one, other) => one.at - other.at)
         for (const [index, { at: beat, feel, ...said }] of steps.entries()) {
           const plain = plainOf(turn, said, at + beat)
-          if (index === 0 && beat === 0) set(plain, at)
-          else go(at + (steps[index - 1]?.at ?? 0), at + beat, plain, feel === undefined ? ease : easeOf(feel))
+          const own = feel === undefined ? ease : easeOf(feel)
+          if (index === 0 && beat === 0) {
+            const on = heldOn(turn, said, at)
+            const { x: _x, y: _y, ...rest } = plain
+            set(on === undefined ? plain : rest, at)
+            if (on !== undefined) turn.holds.push({ at, ease: "cut", on })
+          } else go(at + (steps[index - 1]?.at ?? 0), at + beat, plain, own, false, said)
         }
         continue
       }
       const [from, to] = [move.from && plainOf(turn, move.from, at), move.to && plainOf(turn, move.to, at + way)]
       const names = Object.keys({ ...from, ...to }) as (keyof Pose)[]
+      if (names.includes("x") || names.includes("y")) clash = letGo(turn, at) || clash
+      const beside = at > 0 && lines.since("x") < 0 && turn.holds.length === 0 && heldOn(turn, move.from ?? {}, at)
+      if (beside) turn.holds.push({ at: 0, ease: "cut", on: beside })
       const before = Object.fromEntries(names.map((name) => [name, from?.[name] ?? lines.now(name, at)])) as Plain
       const after = Object.fromEntries(names.map((name) => [name, to?.[name] ?? lines.rest(name)])) as Plain
       if (from !== undefined) set(from, at)
-      go(at, at + way, to === undefined ? after : { ...after, ...to }, ease)
-      if (move.back === true) go(at + way, at + 2 * way, before, ease)
+      go(at, at + way, to === undefined ? after : { ...after, ...to }, ease, false, move.to)
+      if (move.back === true) go(at + way, at + 2 * way, before, ease, true)
     }
     handOver(turn, way)
     if (clash) faults.push({ why: "clash", layer, move: move.id })
