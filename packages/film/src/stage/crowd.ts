@@ -10,6 +10,7 @@ import {
 import type { Moment } from "../light/show.js"
 
 const white = new Color(1, 1, 1)
+const startsAgain = 2
 
 type Ends = { readonly places: Float32Array; readonly cuts: Float32Array; count: number }
 
@@ -89,6 +90,7 @@ export function crowdOf(geometry: BufferGeometry, surface: Surface, shade: Surfa
       const shown = share < 0.5 ? open.count : close.count
       const both = Math.min(open.count, close.count)
       const later = open.count > close.count ? open : close
+      const nearer = share < 0.5 ? open : close
       for (const [into, a, b, more, each] of [
         [places, open.places, close.places, later.places, 16],
         [slabs, open.cuts, close.cuts, later.cuts, 2],
@@ -96,6 +98,11 @@ export function crowdOf(geometry: BufferGeometry, surface: Surface, shade: Surfa
         const split = both * each
         for (let at = 0; at < split; at++) into[at] = a[at]! + (b[at]! - a[at]!) * share
         into.set(more.subarray(split, shown * each), split)
+      }
+      for (let at = 0; at < both * 16; at += 16) {
+        const apart = (part: number) => open.places[at + part]! - close.places[at + part]!
+        if (Math.hypot(apart(12), apart(13), apart(14)) > startsAgain)
+          places.set(nearer.places.subarray(at, at + 16), at)
       }
       show(shown)
     },

@@ -12,7 +12,7 @@ const compare = `uniform sampler2D now, before; out vec4 left;
   }`
 
 const noise = { apart: 0.03, share: 0.02 }
-const steps = { apart: 0.06, share: 0.002 }
+const steps = { apart: 0.1, share: 0.006 }
 
 export function cleanCheck({ renderer, draw }: Pick<Show, "renderer" | "draw">, width: number, height: number) {
   const exact = { depthBuffer: false, minFilter: NearestFilter, magFilter: NearestFilter } as const
@@ -28,18 +28,17 @@ export function cleanCheck({ renderer, draw }: Pick<Show, "renderer" | "draw">, 
       ;[now, before] = [before, now]
       return now
     },
-    look(): { readonly clean: boolean; readonly even: boolean } {
+    look(): { readonly clean: boolean; readonly swift: boolean } {
       pass.uniforms.now!.value = now.texture
       pass.uniforms.before!.value = before.texture
       pass.run(tiles)
       renderer.readRenderTargetPixels(tiles, 0, 0, across, down, read)
-      const within = ({ apart, share }: typeof noise) => {
+      const beyond = ({ apart, share }: typeof noise) => {
         let over = 0
         for (let at = 0; at < read.length; at += 4) if (read[at]! / 255 / 4 >= apart) over++
-        return over <= across * down * share
+        return over > across * down * share
       }
-      const even = within(steps)
-      return { clean: even && within(noise), even }
+      return { clean: !beyond(noise), swift: beyond(steps) }
     },
     free() {
       for (const target of [now, before, tiles]) target.dispose()
