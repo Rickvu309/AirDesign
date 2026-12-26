@@ -180,7 +180,7 @@ sheets.forEach(({ sheet, words, col, row, x, y }) => {
     box: { x: 0 - x, y: 200 - y, w: 1920, h: 680 },
   })
   animate({ target: name, show: 18.2 })
-  animate({ target: name, at: 18.2, for: 1.5, feel: "heavy", from: { x: row ? 1500 : -1500 } })
+  animate({ target: name, at: 18.2, for: 1.6, feel: "heavy", from: { y: row ? 640 : -640 } })
 })
 camera({
   shot,

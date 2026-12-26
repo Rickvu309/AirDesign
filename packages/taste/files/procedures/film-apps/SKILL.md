@@ -17,7 +17,9 @@ For an app this guide replaces the steps of `film`. Build the shots from layers,
 
 Ask for two real screenshots when you have none: just before the app does its thing, and the result. Whole, sharp, with sample data. Then say in one sentence what a person does here and gets.
 
-Use only what is there and what the person told you: words, numbers, colors, typeface. You may act out what the screen's own words promise, with the names on the screen. **Never add a number, a customer, a message or a result**, not even a sum that you worked out yourself, not even a small one in a crowd. For a step without a screen, such as taking a photo, show the thing itself as simply as you can. A drawn code that can't be scanned or a drawn map of nowhere counts as made up.
+**A real screen can hold private details of real people**: names beside addresses, phone numbers, messages, payments, balances, keys. Before anything else, list what a stranger must not read. Take those layers out, crop them away, or put plain bars in their place, on every screen and before the camera goes close. Say in your reply what you hid.
+
+Use only what is there and what the person told you: words, numbers, colors, typeface. You may act out what the screen's own words promise, with the names on the screen. **Never add a number, a customer, a message or a result**, not even a sum that you worked out yourself, not even a small one in a crowd. For a step without a screen, such as taking a photo, show the thing itself as simply as you can. A drawn code that can't be scanned or a drawn map of nowhere counts as made up. So does a comparison whose two sides are one and the same picture: show two real ones, or leave it out.
 
 ## 2. Three ideas, and the skeleton of each
 
@@ -53,9 +55,9 @@ Put in the layers and the camera, and look at five pictures: the opening, the mo
 
 Then set the five side by side. The same size and the same place in all five is timid. A flat color with a line of words in each is everybody's film. Repair this before anything moves.
 
-- **The first second** is the trouble or the answer, large, there within a third of a second: 3 to 7 words at 10 to 20% of the picture's height, or the app so close that its own line is that large. No logo, no slow typing.
+- **The first second** is the trouble or the answer, large, there within a third of a second: 3 to 7 words at 10 to 20% of the picture's height, or the app so close that its own line is that large. No logo, no slow typing. By the end of the second second a stranger knows what the app is for.
 - **Words that lead are 8 to 20% of the height. Once in the film 15 to 25%.** Words of the app that are to be read: 5% and more. The whole window is shown to be recognized: hold it, then go close.
-- **A phone in a wide picture is small.** Take its cards out and lay them across the picture. In an upright picture fill the width. **A wide screen in an upright picture is smaller still**: take out the one or two columns that matter and stack them to fill it.
+- **A phone in a wide picture is small.** Take its cards out and lay them across the picture. In an upright picture fill the width. Where a screen has another shape than the film, the ground takes the color of its edge, so that no bars show. **A wide screen in an upright picture is smaller still**: take out the one or two columns that matter and stack them to fill it.
 - **The ground is the app's own**, and it may stay the same for the whole film. When it changes, something in the story brings it.
 - Two or three colors at a time. The strongest belongs to the thing that carries through.
 - Your own captions: 2 to 7 words, in the app's typeface, only what the picture can't say. About one word a second in all.
@@ -69,6 +71,8 @@ Build the huge moment first and the rest around it.
 - **Move, then rest.** In real app films nothing moves for about 42% of the time. A move takes 0.5 to 1 s, a rest 0.7 to 2.5 s.
 - **Many things go fast and in an order that means something**, 0.005 to 0.05 beats apart.
 - **Things come out of something**, from a side or out of their own line, and leave the same way. An answer comes within 0.4 s of its cause.
+- **What carries on is one thing.** The old copy is gone at the beat the new one appears, in the same place. Two copies that slide past each other break it.
+- **Nothing large and bright flickers.** More than three changes from light to dark and back in a second, in any part of the picture, can harm people with epilepsy. Huge words that shake, or whose letters rush across, do that: let them swing twice at most, or come in along their height.
 - **The camera makes one move at a time**, and none while words are to be read. It never whips over an empty ground: there the viewer sees a gray smear and nothing else. Bring the next thing to the camera instead, or let the way there be full of things.
 
 ## 6. The end
@@ -98,7 +102,7 @@ Then look at the whole film as a stranger in a hurry, with the sound off. Write 
 
 - The person's screenshots are in `get().photos`. Bring one in as `insert({ parent: shot, kind: "shape", shape: "rect", name, fill: { image: photo.image }, box })`, then `split` it. As a `picture` it would get a white frame.
 - `get({ target: shot }).nodes` lists every layer with its name, parent and box. A box counts from its parent. Two layers can share a name, so look at the parent too.
-- A layer that travels over the others goes to the shot first: `move({ target, parent: shot, box: { x, y } })`. Inside its card it is cut off at the card's edge.
+- A layer that travels over the others goes to the shot first: `move({ target, parent: shot, box: { x, y } })`. Inside its card it is cut off at the card's edge. One that waits for its turn is hidden with `show`, not parked beside the picture, where a line of it can be seen.
 - `split` leaves a line as a picture when it isn't sure of a letter or the typeface. Words that are seen very large, or that change: set them again as text in the app's typeface, at the place where they stood. Text out of `split` keeps its `**` marks when its words change: `update` it with plain `text` and a `weight` first.
 - `letterSpacing` is in pixels. A design's -0.025 em at size 60 is -1.5.
 - `d` of a path runs from 0 to 1 across its box.
