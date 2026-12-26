@@ -40,6 +40,7 @@ test("a quick export says where the film flashes too fast, how long a better one
   expect([fast.failed, calm.failed]).toEqual([[], []])
   expect([fast.early, fast.seen, fast.other, calm.seen, calm.found]).toEqual([0, 1, 0, 1, []])
   expect(fast.refused).toEqual(["rejected", "rejected"])
+  expect(fast.again).toEqual(["rejected", "rejected", "fulfilled"])
   expect(fast.seconds[0]).toBe(0)
   expect(fast.seconds[1]).toBeGreaterThan(0)
   expect(fast.found).toEqual([{ from: 6, to: 27, count: 4, red: false, everywhere: true }])

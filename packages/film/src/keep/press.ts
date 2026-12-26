@@ -1,5 +1,5 @@
 import type { Quality } from "./pieces.js"
-import { type Head, keep } from "./store.js"
+import type { Head, Pressed } from "./store.js"
 import type { Picture } from "./yuv.js"
 
 const bytesOf = (from: AllowSharedBufferSource): number[] =>
@@ -49,19 +49,23 @@ export function pressOf({ codec, width, height, bitsPerPixel }: Quality, fps: nu
     if (failed !== null) throw new Error("the picture could not be compressed", { cause: failed })
   }
   return {
-    waiting: () => encoder.encodeQueueSize,
+    waiting() {
+      sound()
+      return encoder.encodeQueueSize
+    },
     add({ frame, glance }: Picture, index: number) {
       sound()
       glances.push(glance)
       encoder.encode(frame, { keyFrame: index % fps === 0 })
       frame.close()
     },
-    async finish(key: string, spare: ReadonlySet<string>) {
+    async finish(): Promise<Pressed> {
+      sound()
       await encoder.flush()
       sound()
       encoder.close()
       const glanced = glances.reduce((sum, { length }) => sum + length, 0)
-      await keep(key, { ...shape, width, height, sizes, keys, times, glanced }, [...glances, ...chunks], spare)
+      return { head: { ...shape, width, height, sizes, keys, times, glanced }, glances, packets: chunks }
     },
     drop() {
       if (encoder.state !== "closed") encoder.close()

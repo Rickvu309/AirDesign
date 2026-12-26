@@ -1,18 +1,20 @@
+import { turns } from "../later.js"
+
 const patience = 1000
 
 export function pauses(gl: WebGL2RenderingContext, time: Pick<Performance, "now"> = performance) {
-  const channel = new MessageChannel()
-  const waiting: (() => void)[] = []
-  channel.port1.onmessage = () => waiting.shift()?.()
-  const turn = async () =>
-    new Promise<void>((resolve) => {
-      waiting.push(resolve)
-      channel.port2.postMessage(0)
-    })
+  const turn = turns()
+  const spot = new Uint8Array(4)
+  function finish() {
+    const held = gl.getParameter(gl.READ_FRAMEBUFFER_BINDING) as WebGLFramebuffer | null
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, null)
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, spot)
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, held)
+  }
   let deaf = false
   const until = async (over: () => boolean) => {
     if (deaf) {
-      gl.finish()
+      finish()
       await turn()
       return
     }
@@ -21,8 +23,9 @@ export function pauses(gl: WebGL2RenderingContext, time: Pick<Performance, "now"
       await turn()
       if (over()) return
     } while (time.now() - begun < patience)
-    deaf = true
-    gl.finish()
+    finish()
+    await turn()
+    deaf = !over()
   }
   return {
     turn,

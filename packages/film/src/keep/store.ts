@@ -9,8 +9,9 @@ export type Head = {
   readonly times: readonly number[]
   readonly glanced: number
 }
-export type Kept = { readonly head: Head; readonly body: Uint8Array<ArrayBuffer> }
 type Bytes = Uint8Array<ArrayBuffer>
+export type Kept = { readonly head: Head; readonly packets: readonly Bytes[] }
+export type Pressed = Kept & { readonly glances: readonly Bytes[] }
 
 type SyncFile = {
   readonly truncate: (size: number) => void
@@ -71,7 +72,8 @@ const unpacked = (bytes: Bytes): Kept | null => {
   const length = new DataView(bytes.buffer, bytes.byteOffset).getUint32(0, true)
   if (length === 0) return null
   const head = JSON.parse(new TextDecoder().decode(bytes.subarray(4, 4 + length))) as Head
-  return { head, body: bytes.subarray(4 + length + head.glanced) }
+  let at = 4 + length + head.glanced
+  return { head, packets: head.sizes.map((size) => bytes.subarray(at, (at += size))) }
 }
 
 async function writeFile(key: string, mark: Bytes, rest: readonly Bytes[]) {
@@ -114,15 +116,22 @@ async function clearShelf(spare: ReadonlySet<string>): Promise<void> {
   for (const key of old) await asked("readwrite", (store) => store.delete(key))
 }
 
+export const settingsOf = ({ codec, width, height, description, colorSpace }: Head): VideoDecoderConfig => ({
+  codec,
+  codedWidth: width,
+  codedHeight: height,
+  ...(description !== undefined && { description: new Uint8Array(description) }),
+  ...(colorSpace !== undefined && { colorSpace }),
+})
+
 export async function keep(
   key: string,
-  head: Head,
-  chunks: readonly Bytes[],
+  { head, glances, packets }: Pressed,
   spare: ReadonlySet<string>,
 ): Promise<void> {
   const words = new TextEncoder().encode(JSON.stringify(head))
   const mark = lengthMark(words.length)
-  const rest = [words, ...chunks]
+  const rest = [words, ...glances, ...packets]
   try {
     await writeFile(key, mark, rest)
   } catch (error) {
@@ -159,13 +168,20 @@ const bytesOf = async (from: Blob): Promise<Bytes> => new Uint8Array(await from.
 export const kept = async (key: string): Promise<Kept | null> =>
   readKept(key, async (from) => unpacked(await bytesOf(from)))
 
+async function headIn(from: Blob): Promise<{ readonly head: Head; readonly words: number } | null> {
+  if (from.size < 5) return null
+  const words = 4 + new DataView((await bytesOf(from.slice(0, 4))).buffer).getUint32(0, true)
+  if (words === 4) return null
+  return { head: JSON.parse(new TextDecoder().decode(await bytesOf(from.slice(4, words)))) as Head, words }
+}
+
+export const headOf = async (key: string): Promise<Head | null> =>
+  readKept(key, async (from) => (await headIn(from))?.head ?? null)
+
 export const glancesOf = async (key: string): Promise<Bytes | null> =>
   readKept(key, async (from) => {
-    if (from.size < 5) return null
-    const words = 4 + new DataView((await bytesOf(from.slice(0, 4))).buffer).getUint32(0, true)
-    if (words === 4) return null
-    const { glanced } = JSON.parse(new TextDecoder().decode(await bytesOf(from.slice(4, words)))) as Head
-    return bytesOf(from.slice(words, words + glanced))
+    const found = await headIn(from)
+    return found === null ? null : bytesOf(from.slice(found.words, found.words + found.head.glanced))
   })
 
 export async function keptKeys(): Promise<Set<string>> {

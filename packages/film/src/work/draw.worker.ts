@@ -3,6 +3,7 @@ import { type Later, later } from "../later.js"
 import { cleanCheck } from "../keep/clean.js"
 import type { Piece, Quality } from "../keep/pieces.js"
 import { pressOf } from "../keep/press.js"
+import { keep } from "../keep/store.js"
 import { yuvOf } from "../keep/yuv.js"
 import { openShow, type Size } from "../light/show.js"
 import type { Cost } from "../play/pace.js"
@@ -296,7 +297,7 @@ async function drawPiece(piece: Piece, { scene, quality }: Work) {
       say({ kind: "drawn", key: piece.key, done: (index + 1) / piece.drawn, cost })
     }
     if (gl.isContextLost()) return
-    await press.finish(piece.key, spare)
+    await keep(piece.key, await press.finish(), spare)
     say({ kind: "ready", key: piece.key })
   } finally {
     press.drop()

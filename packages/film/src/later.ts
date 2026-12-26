@@ -13,3 +13,14 @@ export function later<Value>(): Later<Value> {
   })
   return { promise, resolve, reject }
 }
+
+export function turns(): () => Promise<void> {
+  const channel = new MessageChannel()
+  const waiting: (() => void)[] = []
+  channel.port1.onmessage = () => waiting.shift()?.()
+  return async () =>
+    new Promise<void>((resolve) => {
+      waiting.push(resolve)
+      channel.port2.postMessage(0)
+    })
+}

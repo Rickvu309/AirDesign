@@ -9,8 +9,9 @@ import {
   Output,
   type VideoCodec,
 } from "mediabunny"
-import type { Piece } from "./pieces.js"
-import { type Head, kept } from "./store.js"
+import { partsOf } from "./alike.js"
+import type { Piece, Quality } from "./pieces.js"
+import { type Head, settingsOf } from "./store.js"
 
 const rate = 48_000
 const soundBits = 256e3
@@ -74,6 +75,7 @@ async function voiceOf(): Promise<Voice> {
 export async function join(
   pieces: readonly Piece[],
   fps: number,
+  quality: Quality,
   sound: AudioBuffer | null,
   signal?: AbortSignal,
 ): Promise<Blob> {
@@ -83,37 +85,26 @@ export async function join(
   const voice = sound === null ? null : await voiceOf()
   const track = voice === null ? null : new AudioBufferSource({ codec: voice.codec, bitrate: soundBits })
   let sequence = 0
-  for (const piece of pieces) {
+  for (const part of await partsOf(pieces, quality, fps, signal)) {
     signal?.throwIfAborted()
-    const held = await kept(piece.key)
-    if (held === null) throw new Error("a drawn piece is gone")
-    const { head, body } = held
+    const { head, packets } = await part.load()
     if (video === null) {
       video = new EncodedVideoPacketSource(familyOf(head))
       output.addVideoTrack(video, { frameRate: fps })
       if (track !== null) output.addAudioTrack(track)
       await output.start()
     }
-    let at = 0
-    for (const [index, size] of head.sizes.entries()) {
-      const data = body.subarray(at, (at += size))
+    for (const [index, data] of packets.entries()) {
       const time = head.times[index]!
-      if (time >= piece.frames) continue
+      if (time >= part.frames) continue
       const type = head.keys[index] === 1 ? "key" : "delta"
-      const packet = new EncodedPacket(data, type, (piece.at + time) / fps, 1 / fps, sequence)
+      const packet = new EncodedPacket(data, type, (part.at + time) / fps, 1 / fps, sequence)
       await video.add(packet, sequence++ === 0 ? { decoderConfig: settingsOf(head) } : undefined)
     }
   }
+  signal?.throwIfAborted()
   if (sound !== null && track !== null) await track.add(shifted(sound, voice?.late ?? 0))
   await output.finalize()
   if (target.buffer === null) throw new Error("no film file")
   return new Blob([target.buffer], { type: "video/mp4" })
 }
-
-const settingsOf = ({ codec, width, height, description, colorSpace }: Head): VideoDecoderConfig => ({
-  codec,
-  codedWidth: width,
-  codedHeight: height,
-  ...(description !== undefined && { description: new Uint8Array(description) }),
-  ...(colorSpace !== undefined && { colorSpace }),
-})
