@@ -56,3 +56,9 @@ function curveOf(ease: Ease): (time: number) => number {
 export const isFeel = (ease: Ease): boolean => (typeof ease === "string" ? Object.hasOwn(feels, ease) : true)
 
 export const feelAt = (ease: Ease, time: number): number => (time <= 0 ? 0 : time >= 1 ? 1 : curveOf(ease)(time))
+
+export function onceThere(ease: Ease): (time: number) => number {
+  const looks = 400
+  const first = Array.from({ length: looks }, (_, at) => (at + 1) / looks).find((time) => feelAt(ease, time) >= 1)
+  return (time) => (time >= (first ?? 1) ? 1 : feelAt(ease, time))
+}

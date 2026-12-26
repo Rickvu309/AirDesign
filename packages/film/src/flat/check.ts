@@ -1,15 +1,34 @@
 import { isFeel } from "./feel.js"
-import type { Carry, FlatShot, Track } from "./shot.js"
+import type { Carry, FlatShot, MovingGround, Side, Track } from "./shot.js"
+
+const fewest = { plain: 1, flow: 1, dots: 2 } as const
+const sides: readonly Side[] = ["left", "right", "top", "bottom"]
 
 const sound = (values: readonly unknown[]) =>
   values.every((value) => typeof value !== "number" || Number.isFinite(value))
 
-export function checkFlat({ id, beats, size, motion, camera, same, join, out = [] }: FlatShot) {
+export function checkFlat({ id, beats, size, ground, motion, camera, same, join, out = [] }: FlatShot) {
   const refuse = (reason: string): never => {
     throw new Error(`shot ${id} ${reason}`)
   }
   if (!Number.isFinite(beats)) refuse("has no length")
   if (!(size.w > 0 && size.h > 0 && sound([size.w, size.h]))) refuse("has no size")
+  const checkGround = ({ look, colors, side, turns = [], waves = [] }: MovingGround) => {
+    if (!Object.hasOwn(fewest, look)) refuse("has a ground of an unknown look")
+    const lists = [colors, ...turns.map((turn) => turn.colors)]
+    if (lists.some((each) => each.length < fewest[look])) refuse("has a ground of too few colours")
+    if (!lists.flat().every((color) => /^#[\da-f]{6}$/iu.test(color))) refuse("has a ground of an unknown colour")
+    if (![side, ...turns.map((turn) => turn.side)].every((each) => each === undefined || sides.includes(each)))
+      refuse("has a ground with an unknown side")
+    if (!turns.every((turn) => turn.beats > 0 && Number.isFinite(turn.beats))) refuse("turns its ground in no time")
+    if (turns.some(({ ease }) => ease !== undefined && !isFeel(ease))) refuse("turns its ground with an unknown feel")
+    const placed = [
+      ...turns.flatMap(({ at, from = {} }) => [at, ...Object.values(from)]),
+      ...waves.flatMap(Object.values),
+    ]
+    if (!sound(placed)) refuse("moves its ground by something that is no number")
+  }
+  if (ground?.kind === "moving") checkGround(ground)
   const checkTrack = (layer: string, { keys }: Track) => {
     if (!keys.every(({ on, ...key }) => sound([...Object.values(key), on?.x, on?.y, ...(on?.own ?? [])])))
       refuse(`moves ${layer} by something that is no number`)

@@ -301,3 +301,66 @@ export const shrinkingInGroup = (): FlatShot => ({
     ],
   },
 })
+
+export const movingGrounds = (): Film<FilmShot> => {
+  const [cream, sand, peach] = [hexOf([244, 241, 234]), hexOf([241, 227, 207]), hexOf([247, 181, 139])]
+  const blue = hexOf([26, 92, 255])
+  const flows = { kind: "moving", look: "flow", side: "right", colors: [cream, sand, peach] } as const
+  const bare = { beats: 3, size, layers: [], motion: {}, camera: [{ at: 0, ...whole }] }
+  return {
+    ...sampleFilm({ bpm: 120 }),
+    shots: [
+      { ...bare, id: "flows", ground: flows },
+      {
+        ...bare,
+        id: "turns",
+        ground: {
+          ...flows,
+          turns: [{ at: 1, beats: 1, ease: "even", colors: [blue], from: { x: 240, y: 440, w: 300, h: 100 } }],
+        },
+      },
+      {
+        ...bare,
+        id: "answers",
+        ground: { kind: "moving", look: "dots", colors: [cream, sand, blue], waves: [{ at: 1, x: 960, y: 540 }] },
+      },
+    ],
+    material: [],
+  }
+}
+
+export const joinedGrounds = (): Film<FilmShot> => {
+  const [flows] = movingGrounds().shots as readonly [FlatShot, ...FilmShot[]]
+  const [cream, blue] = [hexOf([244, 241, 234]), hexOf([26, 92, 255])]
+  const from = { x: 900, y: 490, w: 120, h: 100 }
+  const grows = { at: -0.1, beats: 1, ease: "even", colors: [blue], from } as const
+  const dotted = { ...flows, ground: { kind: "moving", look: "dots", colors: [cream, blue, blue] } } as const
+  const seenFrom = (x: number) => [{ at: 0, ...whole, x: whole.x + x }]
+  return {
+    ...movingGrounds(),
+    shots: [
+      flows,
+      {
+        ...flows,
+        id: "pushed",
+        ground: { kind: "moving", look: "plain", colors: [cream], turns: [grows] },
+        join: { how: "push", beats: 1, ease: "even" },
+      },
+      { ...flows, id: "again" },
+      { ...flows, id: "carried", same: { pairs: [], beats: 1, ease: "even" } },
+      { ...dotted, id: "dotted" },
+      { ...dotted, id: "beside", camera: seenFrom(5.5 * (1080 / 22)) },
+      { ...dotted, id: "further", camera: seenFrom(11 * (1080 / 22)) },
+      {
+        ...flows,
+        id: "late",
+        ground: {
+          kind: "moving",
+          look: "plain",
+          colors: [cream],
+          turns: [{ at: 1, beats: 1, ease: "cut", colors: [blue] }],
+        },
+      },
+    ],
+  }
+}

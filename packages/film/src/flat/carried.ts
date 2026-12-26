@@ -411,6 +411,7 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
     ...after,
     leaving: {
       ground: before.ground,
+      left: before.beats,
       ...(covers === undefined ? { from: 0, to: beats * leaves } : { from: covers.end, to: covers.end }),
       view: looked(null, before.beats),
     },

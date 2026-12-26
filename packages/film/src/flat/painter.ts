@@ -28,8 +28,9 @@ import { lettering, uncover, within } from "./lettering.js"
 import { grounder } from "./grounds.js"
 import { type Moment, noticed } from "./mean.js"
 import { type Icons, paintIcon } from "./icons.js"
-import { isLeft, moverOf, type Now, sayingAt, type Steered } from "./motion.js"
+import { moverOf, type Now, sayingAt, type Steered } from "./motion.js"
 import { sighterOf } from "./sight.js"
+import { raised } from "./raised.js"
 import { reacher, unseen } from "./reach.js"
 import { backdrops } from "./glass.js"
 import type { Way } from "./smear.js"
@@ -355,17 +356,6 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
     }
   }
 
-  function raised(nodes: readonly Resolved[], beat: number): readonly Resolved[] {
-    if (!nodes.some(({ id }) => mover.moves(id))) return nodes
-    const heights = new Map<string, number>()
-    let last = 0
-    for (const { id } of nodes) {
-      if (!isLeft(id)) last = mover.now(id, beat).lift
-      heights.set(id, last)
-    }
-    return nodes.toSorted((one, other) => heights.get(one.id)! - heights.get(other.id)!)
-  }
-
   function paintAll(at: At, nodes: readonly Resolved[]) {
     const runs: { mask: Resolved | null; nodes: Resolved[] }[] = []
     let mask: Resolved | null = null
@@ -375,7 +365,7 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
       else runs.push({ mask, nodes: [node] })
     }
     for (const { mask: own, nodes: listed } of runs) {
-      const run = raised(listed, at.beat)
+      const run = raised(mover, listed, at.beat)
       if (own === null) {
         paintRun(at, run)
         continue
@@ -451,11 +441,11 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
   function draw(
     brush: Brush,
     size: Room,
-    when: Moment,
+    during: Moment,
     { outer = identityMatrix, region: seen, bare: groundless = false }: Framed = {},
   ) {
-    film.begin(when)
-    const { open, close, most } = when
+    film.begin(during)
+    const { open, close, most } = during
     const middle = (open + close) / 2
     words = sayingAt(mover, middle)
     const region = seen ?? { x: 0, y: 0, w: size.width, h: size.height }
@@ -471,10 +461,13 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
     if (!groundless) {
       const back = from(0)
       const paint = (into: At) => {
-        paintGround(into.layer, into.matrix, middle, { ...size, outer })
+        const { way } = into
+        const when = { beat: middle, during, ...(way === undefined ? {} : { way }) }
+        paintGround(into.layer, into.matrix, when, { ...size, outer })
       }
-      if (shot.ground?.kind === "image" && back.way !== undefined)
-        smeared(back, back.way, film.shownIn(region, back.way), paint)
+      const { ground } = shot
+      const goesAlong = ground?.kind === "image" || (ground?.kind === "moving" && ground.look === "dots")
+      if (goesAlong && back.way !== undefined) smeared(back, back.way, film.shownIn(region, back.way), paint)
       else paint(back)
     }
     const runs: { depth: number; nodes: Resolved[] }[] = []

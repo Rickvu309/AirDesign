@@ -1,7 +1,7 @@
 import type { Resolved } from "@airdesign/doom"
 import { expect, it } from "vitest"
 import { asPlayed, cutsOf, type Film, type FilmShot, isFlat } from "../film.js"
-import { buttonAndCard, flatFilm } from "../testing/flat-film.js"
+import { buttonAndCard, flatFilm, movingGrounds } from "../testing/flat-film.js"
 import { geistFace } from "../testing/laid-text.js"
 import { type Carried, carriedOver } from "./carried.js"
 import { around, cornersIn, sightMatrix } from "./geometry.js"
@@ -155,4 +155,30 @@ it("gives a join to both of its shots, never longer than they have room for", ()
   expect([other!.before?.id, other!.join?.beats, other!.next]).toEqual([first.id, 3, undefined])
   const uneven: Film<FilmShot> = { ...film, fps: 30, shots: [{ ...first, beats: 2.5 }, after] }
   expect((asPlayed(uneven, after) as FlatShot).join?.lasts).toBeCloseTo(38 / 15, 5)
+})
+
+it("keeps the ground of the shot before at the beat it had reached", () => {
+  expect(played().shot.leaving?.left).toBe(first.beats)
+})
+
+it("lets a ground that flows run on through a cut and a join, and leaves every other ground alone", () => {
+  const film = movingGrounds()
+  const startOf = (shot: FlatShot | undefined) => (shot?.ground?.kind === "moving" ? shot.ground.start : "still")
+  const starts = (own: Film<FilmShot>) =>
+    own.shots.map((shot) => {
+      const { before, next, ...played } = asPlayed(own, shot) as FlatShot
+      return [startOf(before), startOf(played), startOf(next)]
+    })
+  const [flows, turns, answers] = film.shots as [FlatShot, FlatShot, FlatShot]
+  const pushed: FlatShot = { ...turns, join: { how: "push", beats: 1, ease: "soft" } }
+  expect(starts(film)).toEqual([
+    ["still", 0, "still"],
+    ["still", 3, "still"],
+    ["still", undefined, "still"],
+  ])
+  expect(starts({ ...film, shots: [flows, pushed, answers] }).slice(0, 2)).toEqual([
+    ["still", 0, 3],
+    [0, 3, "still"],
+  ])
+  expect(starts({ ...film, shots: [answers, turns, flows] }).map(([, own]) => own)).toEqual([undefined, 0, 3])
 })

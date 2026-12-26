@@ -101,13 +101,35 @@ export type Cue = {
   readonly by?: "camera" | "join" | "shot"
 }
 
+type Area = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+
+export type GroundTurn = Omit<Span, "ease"> & {
+  readonly ease?: Ease
+  readonly colors: readonly Hex[]
+  readonly side?: Side
+  readonly from?: Area
+}
+
+export type MovingGround = {
+  readonly kind: "moving"
+  readonly look: "plain" | "flow" | "dots"
+  readonly colors: readonly Hex[]
+  readonly side?: Side
+  readonly start?: number
+  readonly turns?: readonly GroundTurn[]
+  readonly waves?: readonly { readonly at: number; readonly x: number; readonly y: number }[]
+}
+
+type Ground = ResolvedPaint | MovingGround | null
+
 export type FlatShot = {
   readonly id: string
   readonly beats: number
   readonly size: { readonly w: number; readonly h: number }
-  readonly ground: ResolvedPaint | null
+  readonly ground: Ground
   readonly leaving?: {
-    readonly ground: ResolvedPaint | null
+    readonly ground: Ground
+    readonly left: number
     readonly from: number
     readonly to: number
     readonly view: Sight
