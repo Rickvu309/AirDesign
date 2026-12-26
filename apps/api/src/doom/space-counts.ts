@@ -66,12 +66,6 @@ from (
 where holder.email is not null
 order by bytes desc, holder.email limit $1`
 
-const hiddenInnerShadowsSql = `
-select count(*)::float8 as layers, count(distinct n.deck)::float8 as decks
-from deck.doom_node n
-where n.parent is not null and n.node->'effects' @> '[{"kind": "innerShadow"}]' and n.node->'fills' @> '[{}]'
-  and coalesce(n.node->'geometry'->>'kind', 'rect') in ('rect', 'ellipse')`
-
 export async function spaceUsed(deck: Sql): Promise<SpaceUsed> {
   const one = async <Row extends object>(sql: string, values: readonly unknown[] = []) =>
     (await deck.query<Row>(sql, [...values])).rows
@@ -115,7 +109,6 @@ export async function reportSpace(url: string, track: Track, milliseconds = 20_0
     await client.connect()
     const used = await spaceUsed(client)
     const table = (name: string) => used.tables.find((each) => each.name === name)?.bytes ?? 0
-    const { rows } = await client.query<{ layers: number; decks: number }>(hiddenInnerShadowsSql)
     track(undefined, {
       event: "space_used",
       properties: {
@@ -127,8 +120,6 @@ export async function reportSpace(url: string, track: Track, milliseconds = 20_0
         pictures_in_layers: used.pictures.layers.bytes,
         originals: used.originals.bytes,
         originals_unused: used.originals.unused.bytes,
-        hidden_inner_shadow_layers: rows[0]!.layers,
-        hidden_inner_shadow_decks: rows[0]!.decks,
       },
     })
   } finally {

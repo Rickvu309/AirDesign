@@ -92,16 +92,16 @@ export const NodeArt = memo(function NodeArt({
         width: box.w,
         height: box.h,
         pointerEvents: "none",
-        ...(node.opacity === 1 ? {} : { opacity: node.opacity }),
-        ...(box.rotation === 0 ? {} : { transform: `rotate(${String(box.rotation)}deg)` }),
-        ...(look.wholeFilter === undefined ? {} : { filter: look.wholeFilter }),
-        ...(look.textShadow === undefined ? {} : { textShadow: look.textShadow }),
+        opacity: node.opacity === 1 ? undefined : node.opacity,
+        transform: box.rotation === 0 ? undefined : `rotate(${String(box.rotation)}deg)`,
+        filter: look.wholeFilter,
+        textShadow: look.textShadow,
       }}
     >
       {look.inner === undefined ? null : <InnerShadowFilter inner={look.inner} />}
-      <div style={{ ...fill, ...(flipOf(box) === undefined ? {} : { transform: flipOf(box) }) }}>
+      <div style={{ ...fill, transform: flipOf(box) }}>
         {painted || missing ? (
-          <div style={{ ...fill, ...(look.bodyFilter === undefined ? {} : { filter: look.bodyFilter }) }}>
+          <div style={{ ...fill, filter: look.bodyFilter }}>
             {pathFill !== undefined && geometry?.kind === "path" ? (
               <>
                 {look.backdrop === undefined ? null : (
@@ -128,13 +128,16 @@ export const NodeArt = memo(function NodeArt({
                 style={{
                   ...fill,
                   overflow: "hidden",
-                  ...(missing ? { background: "var(--line)" } : {}),
+                  background: missing ? "var(--line)" : undefined,
                   ...(boxy ? { borderRadius: round } : { clipPath: clipped }),
-                  ...(look.boxShadow === undefined ? {} : { boxShadow: look.boxShadow }),
-                  ...(look.backdrop === undefined ? {} : { backdropFilter: look.backdrop }),
+                  boxShadow: look.boxShadow,
+                  backdropFilter: look.backdrop,
                 }}
               >
                 <PaintLayers fills={node.fills} assetUrl={assetUrl} box={box} />
+                {look.insetShadow === undefined ? null : (
+                  <div style={{ ...fill, borderRadius: round, boxShadow: look.insetShadow }} />
+                )}
               </div>
             )}
           </div>

@@ -88,6 +88,7 @@ function paintBoxShadows(content: Content, node: doom.Resolved, shadows: readonl
       paintTint(content, blur(grid, shadow.blur / 2), shadow.color, shadow.opacity)
     })
   }
+  body()
   for (const shadow of insets) {
     const hole = boxOps(node, -shadow.spread, true, shadow.x, shadow.y)
     content.saved(() => {
@@ -108,7 +109,6 @@ function paintBoxShadows(content: Content, node: doom.Resolved, shadows: readonl
       paintTint(content, blur(open, shadow.blur / 2, 1), shadow.color, shadow.opacity)
     })
   }
-  body()
 }
 
 function coverOf(node: doom.Resolved, source: Grid): Float32Array {

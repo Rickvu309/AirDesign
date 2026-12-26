@@ -133,6 +133,19 @@ describe("shadows", () => {
     expect(at(185, 80)).toEqual(white)
   })
 
+  it("paints an inner shadow above an opaque fill, along the edge it is cast from", async () => {
+    const { at } = await show([
+      node("well", {
+        box: box(50, 50, 120, 80),
+        fills: [solid(redHex)],
+        effects: [shadow({ kind: "innerShadow", y: 10, blur: 8 })],
+      }),
+    ])
+    expect(at(110, 53)[0]).toBeLessThan(150)
+    expect(near(at(110, 120), [255, 0, 0], 3)).toBe(true)
+    expect(at(110, 40)).toEqual(white)
+  })
+
   it("shows an inner shadow through a clear fill along the edge it is cast from", async () => {
     const { at } = await show([
       node("well", {
