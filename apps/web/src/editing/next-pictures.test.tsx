@@ -20,6 +20,7 @@ class FakeImage extends EventTarget {
   complete = true
   name = ""
   fetchPriority = ""
+  crossOrigin: string | null = null
   set src(url: string) {
     this.name = url.slice(-1)
     this.complete = false
@@ -42,7 +43,12 @@ afterAll(() => {
 })
 
 const asset = (name: string) => name.repeat(64)
-const image = (name: string): doom.Paint => ({ kind: "image", asset: asset(name), fit: "fill" })
+const image = (name: string, more: { readonly recolor?: doom.Color } = {}): doom.Paint => ({
+  kind: "image",
+  asset: asset(name),
+  fit: "fill",
+  ...more,
+})
 const box = { x: 0, y: 0, w: 100, h: 100, rotation: 0, flipH: false, flipV: false }
 const layer = (name: string, props: Partial<doom.Props> = {}) => ({
   type: "shape" as const,
@@ -168,6 +174,18 @@ it("asks for backgrounds and pictures inside groups, and leaves out hidden layer
   } finally {
     film.mockRestore()
   }
+})
+
+it("asks for a recolored picture the way its mask does, so the browser downloads it once", async () => {
+  const masked = layer("b", { fills: [image("b", { recolor: "#ff0000" })] })
+  await show(
+    doom.doomFromTree({ theme: testTheme, slides: [{ children: [layer("a"), masked] }, { children: [layer("c")] }] })
+      .doom,
+  )
+  expect(wire.map(({ name, picture }) => [name, picture.crossOrigin]).sort()).toEqual([
+    ["a", null],
+    ["b", "anonymous"],
+  ])
 })
 
 it("asks for nothing when the viewer saves data", async () => {

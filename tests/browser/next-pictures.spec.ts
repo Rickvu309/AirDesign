@@ -30,7 +30,8 @@ for (const link of ["present", "guest"] as const)
         readonly headers: Record<string, string>
       }
       stack.originals.put(signed.url, new Uint8Array(bytes), signed.headers)
-      const fills = [{ kind: "image", asset: sha256, fit: "fill" }]
+      const recolor = at === 2 ? { recolor: "#ff0000" } : {}
+      const fills = [{ kind: "image", asset: sha256, fit: "fill", ...recolor }]
       const props = { box: spot(160, 200, 900, 600), fills }
       await landOffScreen(stack, owner, [{ id: `p:${String(at)}`, type: "shape", parent: slide, props }])
       photos.push(sha256)
@@ -55,9 +56,16 @@ for (const link of ["present", "guest"] as const)
         await route.fallback()
       },
     )
+    const painted = (photo = "") =>
+      visitor.evaluate(async (wanted) => {
+        const frame = () => new Promise((done) => requestAnimationFrame(done))
+        while (document.querySelector(`[data-paint="image"][style*="${wanted}"]`) === null) await frame()
+        await frame()
+        await frame()
+      }, photo)
     try {
       await visitor.goto(link === "present" ? presentPagePath(String(shown.token)) : `/s/${owner.deck}`)
-      await expect(visitor.locator('[data-paint="image"]')).toBeVisible()
+      await painted(photos[0])
       await visitor.evaluate(() => document.fonts.ready)
       expect(asked).toEqual([0])
       open()
@@ -65,8 +73,9 @@ for (const link of ["present", "guest"] as const)
       await visitor.keyboard.press("ArrowRight")
       await expect.poll(() => asked).toEqual([0, 1, 2, 3])
       await visitor.keyboard.press("ArrowRight")
+      await painted(photos[2])
       await visitor.keyboard.press("ArrowRight")
-      await expect(visitor.locator('[data-paint="image"]')).toHaveCSS("background-image", new RegExp(String(photos[3])))
+      await painted(photos[3])
       expect(asked).toEqual([0, 1, 2, 3])
     } finally {
       open()
