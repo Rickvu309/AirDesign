@@ -9,9 +9,9 @@ import { askStill } from "./still-line"
 
 const across = 2
 const moments = across * across
-const cellArea = 640 * 360
+const cellArea = 480 * 270
 const gap = 8
-const passes = 6
+const passes = 4
 
 export async function shotSheet(
   player: Pick<OpenFilm, "draw">,
