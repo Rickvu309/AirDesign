@@ -46,6 +46,7 @@ type Look = { readonly short?: number; readonly passes?: number }
 type ExportWish = Look & {
   readonly signal?: AbortSignal
   readonly onProgress?: (share: number) => void
+  readonly onFlashes?: (found: Flashing["found"]) => void
 }
 export type OpenFilm = {
   readonly set: (film: Film, frame?: number) => void
@@ -408,6 +409,8 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
       const all = await piecesOf(now, wanted)
       exporting = all
       await drawnFor(now, all, wanted, wish)
+      const looked = await flashesAcross(all, wanted, now.fps).catch(() => null)
+      if (looked !== null) wish.onFlashes?.(looked.found)
       const mixed = sound === undefined ? null : await sound(now, wish.signal, clock.context)
       return await join(all, now.fps, mixed, wish.signal)
     } finally {

@@ -1,7 +1,7 @@
 import type { OpenFilm } from "@airdesign/film"
 import { act } from "react"
 import { afterAll, beforeEach, expect, it, vi } from "vitest"
-import type { Making } from "./film-export"
+import type { ExportTime, Making } from "./film-export"
 
 const saved = vi.hoisted(() => [] as { readonly name: string; readonly blob: Blob }[])
 vi.mock("@/lib/save-file", () => ({ saveFile: (file: (typeof saved)[number]) => void saved.push(file) }))
@@ -18,14 +18,9 @@ const { secondsLeft, useExportTime, useFilmExport } = await import("./film-expor
 type Wish = NonNullable<Parameters<OpenFilm["export"]>[0]>
 type Ask = { readonly wish: Wish; readonly done: (blob: Blob) => void; readonly fail: (error: Error) => void }
 
-function opened(found: Awaited<ReturnType<OpenFilm["flashes"]>>["found"] = []) {
+function opened() {
   const asks: Ask[] = []
-  const looked: unknown[] = []
   const player = {
-    flashes: async (wish: unknown) => {
-      looked.push(wish)
-      return { seen: 1, found }
-    },
     export: (wish: Wish = {}) =>
       new Promise<Blob>((done, fail) => {
         asks.push({ wish, done, fail })
@@ -41,7 +36,7 @@ function opened(found: Awaited<ReturnType<OpenFilm["flashes"]>>["found"] = []) {
   const root = createRoot(window.document.createElement("div"))
   act(() => root.render(<Probe />))
   const making = (): Making => now!.making
-  return { asks, looked, clock, making, film: () => now!, close: () => act(() => root.unmount()) }
+  return { asks, clock, making, film: () => now!, close: () => act(() => root.unmount()) }
 }
 
 beforeEach(() => {
@@ -73,36 +68,50 @@ it("makes the size asked for, tells how long is left, and saves the file under t
 
 it("draws the quick video with few samples, and tells where that video flashes", async () => {
   const flash = { from: 30, to: 60, count: 3, red: false, everywhere: true }
-  const { asks, looked, making, film, close } = opened([flash])
+  const { asks, making, film, close } = opened()
   act(() => void film().make({ size: 720, quality: "quick" }, "Kite.mp4"))
   expect(asks[0]!.wish).toMatchObject({ short: 720, passes: 8 })
+  asks[0]!.wish.onFlashes?.([flash])
   await act(async () => asks[0]!.done(new Blob([])))
-  expect(looked).toEqual([{ short: 720, passes: 8 }])
   expect(making()).toMatchObject({ kind: "made", flashes: [flash] })
   close()
 })
 
-it("tells the time for the choice on screen as soon as it's known, never the time of the one before", async () => {
-  const answers = new Map<unknown, (seconds: number | null) => void>()
+it("tells the time for the choice on screen as soon as it's known, and nothing when no time can come", async () => {
+  const answers = new Map<string, { tell: (seconds: number | null) => void; refuse: (reason: Error) => void }>()
   const estimate = (wish?: { readonly short?: number; readonly passes?: number }) =>
-    new Promise<number | null>((tell) => answers.set(`${String(wish?.short)} ${String(wish?.passes)}`, tell))
+    new Promise<number | null>((tell, refuse) => answers.set(String(wish?.passes), { tell, refuse }))
   const player = { estimate }
-  let shown: number | null = null
-  function Probe({ quality, drawn = 0 }: { readonly quality: "quick" | "best"; readonly drawn?: number }) {
+  let shown: ExportTime = null
+  function Probe({ quality, drawn }: { readonly quality: "quick" | "best"; readonly drawn: number }) {
     shown = useExportTime(player, { size: 1080, quality }, drawn)
     return null
   }
   const root = createRoot(window.document.createElement("div"))
-  act(() => root.render(<Probe quality="best" />))
-  await act(async () => answers.get("1080 undefined")!(null))
-  expect(shown).toBeNull()
-  act(() => root.render(<Probe quality="best" drawn={0.01} />))
-  await act(async () => answers.get("1080 undefined")!(900))
+  const show = (quality: "quick" | "best", drawn: number) =>
+    act(() => root.render(<Probe quality={quality} drawn={drawn} />))
+  const answer = (passes: string, seconds: number | null) => act(async () => answers.get(passes)!.tell(seconds))
+  show("best", 0)
+  await answer("undefined", null)
+  expect(shown).toBe("soon")
+  show("best", 0.01)
+  await answer("undefined", 900)
   expect(shown).toBe(900)
-  act(() => root.render(<Probe quality="quick" />))
+  show("quick", 0.01)
   expect(shown).toBeNull()
-  await act(async () => answers.get("1080 8")!(120))
+  await answer("8", 120)
   expect(shown).toBe(120)
+  show("quick", 0.97)
+  await answer("8", 30)
+  show("quick", 1)
+  await answer("8", 0)
+  expect(shown).toBe(0)
+  show("best", 1)
+  await answer("undefined", null)
+  expect(shown).toBeNull()
+  show("quick", 0.5)
+  await act(async () => answers.get("8")!.refuse(new Error("no such size")))
+  expect(shown).toBeNull()
   act(() => root.unmount())
 })
 

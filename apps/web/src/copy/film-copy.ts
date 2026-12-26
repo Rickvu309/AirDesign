@@ -6,8 +6,9 @@ const timeLeft = (seconds: number | null) => {
   return minutes === 1 ? "About 1 minute left" : `About ${String(minutes)} minutes left`
 }
 
-const timeTaken = (seconds: number | null, coming: boolean) => {
-  if (seconds === null) return coming ? timing : ""
+const timeTaken = (seconds: number | "soon" | null) => {
+  if (seconds === null) return ""
+  if (seconds === "soon") return timing
   if (seconds < 60) return "Less than a minute"
   const minutes = Math.round(seconds / 60)
   if (minutes < 90) return minutes === 1 ? "About 1 minute" : `About ${String(minutes)} minutes`
@@ -130,8 +131,8 @@ export const filmCopy = {
     quality: "Quality",
     qualities: { quick: "Quick", best: "Best" },
     takes: timeTaken,
-    flashes: (seconds: string) =>
-      `The picture flashes fast at ${seconds}. That can harm people who react to flashing light.`,
+    flashes: (parts: readonly (readonly [string, string])[]) =>
+      `The picture flashes fast from ${parts.map(([from, to]) => `${from} to ${to}`).join(", ")}. That can harm people who react to flashing light.`,
     about: (seconds: number, quality: "quick" | "best") =>
       `An MP4 of ${seconds.toFixed(1)} seconds with sound. ${quality === "quick" ? "Good for a first look. Fast motion is less smooth." : "Your computer draws it."}`,
     make: "Make the video",

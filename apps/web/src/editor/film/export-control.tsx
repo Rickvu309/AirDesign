@@ -55,10 +55,10 @@ function Choice<Each extends string | number>({
 }
 
 function Time({ film, wish }: { readonly film: FilmPlayer; readonly wish: VideoWish }) {
-  const drawn = useWatchedValue(film.drawn)
+  const time = useExportTime(film.player, wish, useWatchedValue(film.drawn))
   return (
     <p className="mr-auto self-center text-[length:var(--type-dense)] text-muted-foreground tabular-nums">
-      {words.takes(useExportTime(film.player, wish, drawn), drawn < 1)}
+      {words.takes(film.trouble === null ? time : null)}
     </p>
   )
 }
@@ -107,6 +107,10 @@ export function ExportControl({
   const [wish, setWish] = useState<VideoWish>({ size: 1080, quality: "best" })
   const { making, make, stop } = useFilmExport(film.player)
   const { kind } = making
+  const harm =
+    making.kind === "made" && making.flashes.length > 0
+      ? words.flashes(making.flashes.map(({ from, to }) => [clockShown(from, fps), clockShown(to, fps)]))
+      : null
   const latest = useRef({ onBusy, say })
   useEffect(() => {
     latest.current = { onBusy, say }
@@ -115,7 +119,8 @@ export function ExportControl({
     latest.current.onBusy(kind === "making")
     if (kind === "made") latest.current.say(words.made)
     if (kind === "failed") toast.refusal(words.failed)
-  }, [kind])
+    if (harm !== null) toast.refusal(harm)
+  }, [kind, harm])
   useEffect(() => () => latest.current.onBusy(false), [])
   const percent = making.kind === "making" ? words.percent(Math.floor(making.share * 100)) : null
   return (
@@ -159,11 +164,9 @@ export function ExportControl({
                   : words.about(frames / fps, wish.quality)}
             </p>
           )}
-          {making.kind === "made" && making.flashes.length > 0 ? (
-            <p className="text-[length:var(--type-dense)] text-pretty text-danger-text">
-              {words.flashes(making.flashes.map(({ from }) => clockShown(from, fps)).join(", "))}
-            </p>
-          ) : null}
+          {harm === null ? null : (
+            <p className="text-[length:var(--type-dense)] text-pretty text-danger-text">{harm}</p>
+          )}
           <div className="flex justify-end gap-2">
             {making.kind === "making" ? null : <Time film={film} wish={wish} />}
             {making.kind === "made" ? (
