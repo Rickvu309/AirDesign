@@ -417,6 +417,7 @@ export function FilmScreen({
           client={client}
           editingRuns={editingRuns}
           player={drawer}
+          redraws={player.redraws}
           photos={photos}
           remote={remote}
           target={aira.target}

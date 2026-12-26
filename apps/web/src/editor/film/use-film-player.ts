@@ -23,6 +23,8 @@ export function useFilmPlayer(deck: string, film: Film | null) {
   const [player, setPlayer] = useState<OpenFilm | null>(null)
   const [trouble, setTrouble] = useState<FilmTrouble | null>(null)
   const [tries, setTries] = useState(0)
+  const [redraws, setRedraws] = useState(0)
+  const failed = useRef(false)
   const [frame] = useState(() => watchedValue(0))
   const [playing] = useState(() => watchedValue(false))
   const [watching] = useState(() => watchedValue(false))
@@ -32,6 +34,10 @@ export function useFilmPlayer(deck: string, film: Film | null) {
     const was = latest.current
     latest.current = film
     if (film === null || player === null) return
+    if (failed.current && was?.material !== film.material) {
+      failed.current = false
+      setRedraws((times) => times + 1)
+    }
     setTrouble((now) => (was?.material !== film.material || now === "silent" ? null : now))
     if (was === null || was === film) {
       player.set(film)
@@ -72,7 +78,10 @@ export function useFilmPlayer(deck: string, film: Film | null) {
             playing.set(false)
             watching.set(false)
           }
-          if (news.kind === "failed") setTrouble("drawing")
+          if (news.kind === "failed") {
+            failed.current = true
+            setTrouble("drawing")
+          }
           if (news.kind === "silent") setTrouble((now) => now ?? "silent")
         },
       }),
@@ -147,11 +156,13 @@ export function useFilmPlayer(deck: string, film: Film | null) {
     ...turns,
     player,
     trouble,
+    redraws,
     frame,
     playing,
     watching,
     setCanvas,
     retry: () => {
+      failed.current = false
       setTrouble(null)
       setTries((was) => was + 1)
     },
