@@ -79,7 +79,7 @@ camera({
 **What changes.** Say only what differs from the design:
 
 - `x` `y`, always counted from the design. `place: [960, 540]` sends its middle to a point of the shot instead, with `x` and `y` from there.
-- `scale` `scaleX` `scaleY` `rotate` `turnX` `turnY` `opacity` `blur` `fill` `ink` `stroke` `lift` (height above the page, in its shadow).
+- `scale` `scaleX` `scaleY` `rotate` `opacity` `blur` `fill` `ink` `stroke` `lift` (height above the page, in its shadow).
 - `w` `h` `radius` change the box itself: corners stay true, what is inside keeps its size. It grows from the middle, or from `pivot`: `[0, 0.5]` keeps the left edge still. `pin: [0, 0]` holds the inside at the top left.
 - `typed` 0 to 1, with `caret: true` beside `from`, not in it; `count`, from a number to the one in the design; `text`, other words of which only the changed letters roll; `reveal` 0 to 1 from a `side`; `mask: true` rises out of its own line; `mark` a marker behind the words; `weight`; `scroll`.
 - `on: layer`: goes to the middle of that layer and keeps its size, with `x` and `y` from there. For a pointer or a dragged thing. It lets go when the move ends: when the card then moves on, give the pointer that same move `with` the card's.

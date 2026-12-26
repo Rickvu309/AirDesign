@@ -41,12 +41,15 @@ export function holdsThrough(last: Uint8Array, first: Uint8Array): boolean {
   return content > 0 && held / content >= shares.holds
 }
 
+export const barely = shares.still
 export const isStill = (change: number): boolean => change < shares.still
 
 export type Calm = { readonly still: number; readonly small: number; readonly big: number }
 
-export function calmOf(changes: readonly number[]): Calm {
-  const share = (holds: (change: number) => boolean) => changes.filter(holds).length / Math.max(1, changes.length)
+export function calmOf(changes: readonly { readonly change: number; readonly beats: number }[]): Calm {
+  const total = changes.reduce((sum, { beats }) => sum + beats, 0)
+  const share = (holds: (change: number) => boolean) =>
+    changes.reduce((sum, { change, beats }) => sum + (holds(change) ? beats : 0), 0) / Math.max(1e-6, total)
   const [still, big] = [share(isStill), share((change) => change >= shares.big)]
   return { still, small: 1 - still - big, big }
 }

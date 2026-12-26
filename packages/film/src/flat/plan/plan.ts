@@ -1,5 +1,5 @@
-import { type Color, type Hex, type Motion, type Resolved, sameValue, type Timing } from "@airdesign/doom"
-import { moverOf } from "../motion.js"
+import { type Color, type Hex, type Motion, type Move, type Resolved, sameValue, type Timing } from "@airdesign/doom"
+import { type Mover, moverOf } from "../motion.js"
 import type { Carry, FlatShot, Track } from "../shot.js"
 import { cameraOf } from "./camera.js"
 import { groupedBy } from "./groups.js"
@@ -22,6 +22,7 @@ export type Press = {
   readonly y: number
   readonly on: string
   readonly by: string
+  readonly move: number
 }
 export type Plan = {
   readonly shot: FlatShot
@@ -34,27 +35,35 @@ export type Plan = {
 const passes = 4
 const joinBeats = 1
 
-function carryOf(shot: Directed, before: Directed | undefined): { carry?: Carry; motion: Moves } {
+type Pair = Carry["pairs"][number]
+
+function carryOf(
+  shot: Directed,
+  before: Directed | undefined,
+  spans: Spans,
+  faults: Fault[],
+): { carry?: Carry; motion: Moves } {
   if (before === undefined) return { motion: shot.motion }
   const [theirs, ours] = [pathsIn(before.layers), pathsIn(shot.layers)]
-  const pairs: (readonly [string, string])[] = []
-  let [beats, feel] = [shot.timing.join?.for ?? joinBeats, shot.timing.join?.feel]
-  const motion = Object.fromEntries(
-    Object.entries(shot.motion).map(([layer, own]): [string, Motion] => [
-      layer,
-      {
-        ...own,
-        moves: own.moves.filter((move) => {
-          const from = move.from?.as
-          if (from === undefined || ours.has(from) || !theirs.has(from)) return true
-          pairs.push([from, layer])
-          beats = move.for ?? joinBeats
-          feel = move.feel
-          return false
-        }),
-      },
-    ]),
-  )
+  const long = shot.timing.beats
+  const pairs: Pair[] = []
+  const motion: Record<string, Motion> = {}
+  for (const [layer, own] of Object.entries(shot.motion)) {
+    const moves = own.moves.flatMap((move): Move[] => {
+      const from = move.from?.as
+      if (from === undefined || ours.has(from) || !theirs.has(from) || !ours.has(layer)) return [move]
+      const { from: _, ...rest } = move
+      const left = move.to === undefined && move.press !== true ? [] : [rest]
+      const at = spans.get(layer)!.get(move.id)!.start
+      if (at >= long) return left
+      if (pairs.some((pair) => pair.from === from || pair.to === layer))
+        faults.push({ why: "twice", layer, move: move.id, names: from })
+      else
+        pairs.push({ from, to: layer, at, beats: Math.min(move.for ?? joinBeats, long - at), ease: easeOf(move.feel) })
+      return left
+    })
+    motion[layer] = { ...own, moves }
+  }
   if (shot.timing.join?.how === "match") {
     const named = (each: Directed, paths: ReturnType<typeof pathsIn>) => groupedBy(paths.keys(), (id) => each.names[id])
     const [old, own] = [named(before, theirs), named(shot, ours)]
@@ -62,22 +71,33 @@ function carryOf(shot: Directed, before: Directed | undefined): { carry?: Carry;
       const [from] = old.get(name) ?? []
       const [to] = ids
       if (name === undefined || from === undefined || to === undefined || ids.length > 1) continue
-      const within = (paths: typeof theirs, id: string, side: 0 | 1) =>
+      const within = (paths: typeof theirs, id: string, side: "from" | "to") =>
         paths.get(id)!.some((node) => node.id !== id && pairs.some((pair) => pair[side] === node.id))
-      if (old.get(name)!.length > 1 || pairs.some(([a, b]) => a === from || b === to)) continue
-      if (!within(theirs, from, 0) && !within(ours, to, 1)) pairs.push([from, to])
+      if (old.get(name)!.length > 1 || pairs.some((pair) => pair.from === from || pair.to === to)) continue
+      if (!within(theirs, from, "from") && !within(ours, to, "to")) pairs.push({ from, to })
     }
   }
-  return pairs.length === 0 ? { motion } : { carry: { pairs, beats, ease: easeOf(feel) }, motion }
+  const { for: beats = joinBeats, feel } = shot.timing.join ?? {}
+  return pairs.length === 0
+    ? { motion }
+    : { carry: { pairs, beats: Math.min(beats, long), ease: easeOf(feel) }, motion }
+}
+
+function joinOf({ join }: Timing): Pick<FlatShot, "join"> {
+  if (join === undefined || join.how === "match") return {}
+  const { how, layer, side, for: beats = joinBeats, feel } = join
+  if (beats <= 0) return {}
+  const named = { ...(layer === undefined ? {} : { layer }), ...(side === undefined ? {} : { side }) }
+  return { join: { how, ...named, beats, ease: easeOf(feel) } }
 }
 
 export function planOf(shot: Directed, before?: Directed): Plan {
   const faults: Fault[] = []
   const paths = pathsIn(shot.layers)
-  const { carry, motion } = carryOf(shot, before)
   const spans = spansOf(shot.motion, spreadOf(paths), faults)
+  const { carry, motion } = carryOf(shot, before, spans, faults)
   const tools = { paths, spans, color: shot.color }
-  let where = whereIn(paths)
+  let [mover, where]: [Mover | undefined, Where] = [undefined, whereIn(paths)]
   let tracks: Record<string, readonly Track[]> = {}
   let found: Fault[] = []
   for (let pass = 0; pass < passes; pass += 1) {
@@ -85,15 +105,16 @@ export function planOf(shot: Directed, before?: Directed): Plan {
     const next = tracksOf(motion, tools, where, found)
     const same = sameValue(next, tracks)
     tracks = next
-    where = whereIn(paths, moverOf({ layers: shot.layers, motion: tracks }))
+    mover = moverOf({ layers: shot.layers, motion: tracks })
+    where = whereIn(paths, mover)
     if (same) break
   }
   faults.push(...found)
   const { beats } = shot.timing
   const [presses, sounds]: [Press[], { at: number; sound: string }[]] = [[], []]
   const [depth, plays]: [Record<string, number>, NonNullable<FlatShot["plays"]>] = [{}, {}]
-  for (const [layer, { moves, depth: deep, plays: played }] of Object.entries(motion)) {
-    if (deep !== undefined) depth[layer] = deep
+  for (const [layer, { moves, depth: near, plays: played }] of Object.entries(motion)) {
+    if (near !== undefined) depth[layer] = near
     if (played !== undefined) Object.assign(plays, { [layer]: played })
     for (const move of moves) {
       const { start, end } = spans.get(layer)!.get(move.id)!
@@ -104,7 +125,7 @@ export function planOf(shot: Directed, before?: Directed): Plan {
         const stand = where(target, lands)
         if (stand !== undefined) {
           const { x, y, w, h } = placeOf(stand)
-          presses.push({ at: lands, x: x + w / 2, y: y + h / 2, on: target, by: layer })
+          presses.push({ at: lands, x: x + w / 2, y: y + h / 2, on: target, by: layer, move: move.id })
         }
       }
       const said = [move.from, move.to, ...(move.steps ?? [])]
@@ -115,7 +136,9 @@ export function planOf(shot: Directed, before?: Directed): Plan {
         sounds.push({ at: move.press === true ? lands : start, sound })
     }
   }
-  const { layers, id, size, ground } = shot
+  const { layers, id, size, ground, timing } = shot
+  const deep = Object.keys(depth).length === 0 ? {} : { depth }
+  const joins = carry === undefined ? joinOf(timing) : { same: carry }
   return {
     shot: {
       id,
@@ -124,11 +147,16 @@ export function planOf(shot: Directed, before?: Directed): Plan {
       ground,
       layers,
       motion: tracks,
-      ...(Object.keys(depth).length === 0 ? {} : { depth }),
+      ...deep,
       ...(Object.keys(plays).length === 0 ? {} : { plays }),
       sounds: sounds.toSorted((one, other) => one.at - other.at),
-      camera: cameraOf(shot.timing, size, where, faults),
-      ...(carry === undefined ? {} : { same: carry }),
+      camera: cameraOf(
+        { size, layers, beats, ground, ...deep },
+        timing,
+        { paths, motion, spans, mover: mover! },
+        faults,
+      ),
+      ...joins,
     },
     spans,
     presses: presses.toSorted((one, other) => one.at - other.at),

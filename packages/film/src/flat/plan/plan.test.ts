@@ -138,15 +138,33 @@ describe("what carries on from the shot before", () => {
 
   it("hands a layer of that shot to the drawing as one pair", () => {
     const { shot, faults } = planOf(next, before)
-    expect(shot.same).toEqual({ pairs: [["n:1", "n:2"]], beats: 1.5, ease: "heavy" })
+    expect(shot.same).toMatchObject({ pairs: [{ from: "n:1", to: "n:2", at: 0, beats: 1.5, ease: "heavy" }] })
     expect(faults).toEqual([])
+  })
+
+  it("carries each pair at its own time, and no longer than the shot lasts", () => {
+    const own = (from: string, at: number, long: number) => [{ at, for: long, from: { as: on(from) } }]
+    const { shot } = planOf(
+      says({ "n:2": own("n:1", 0, 1), "n:5": own("n:4", 7.5, 2) }, { layers: [card, layer("n:5", 0, 0, 9, 9)] }),
+      before,
+    )
+    expect(shot.same?.pairs).toMatchObject([
+      { from: "n:1", to: "n:2", at: 0, beats: 1 },
+      { from: "n:4", to: "n:5", at: 7.5, beats: 0.5 },
+    ])
+  })
+
+  it("joins the way it was told to when nothing is carried", () => {
+    const join = { how: "push", side: "left", for: 0.8 } as const
+    const { shot } = planOf(says({}, { layers: [card], timing: { beats: 8, join } }), before)
+    expect([shot.join, shot.same]).toEqual([{ how: "push", side: "left", beats: 0.8, ease: "soft" }, undefined])
   })
 
   it("pairs layers of one name when the shots join by matching", () => {
     const join = { how: "match", for: 1 } as const
     const named = says({}, { layers: [card], timing: { beats: 8, join }, names: { "n:2": "Panel", "n:3": "Go" } })
     const { shot } = planOf(named, { ...before, names: { "n:1": "Go", "n:4": "Pointer" } })
-    expect(shot.same?.pairs).toEqual([["n:1", "n:3"]])
+    expect(shot.same?.pairs).toEqual([{ from: "n:1", to: "n:3" }])
   })
 
   it("says so when the layer is in neither shot", () => {
@@ -163,8 +181,36 @@ it("takes the camera close to a layer, stays inside the design and comes back", 
   expect(shot.camera.at(-1)).toEqual({ at: 3, x: 200, y: 830, w: 400, rotate: 0, ease: "guided" })
 })
 
+it("looks at a layer as it stands once it has arrived, however small it starts", () => {
+  const camera = [{ at: 1, see: on("n:2"), fill: 0.5, for: 1 }]
+  const { shot } = planOf(
+    says({ "n:2": [{ at: 1, for: 3, from: { scale: 0, x: 900 } }] }, { timing: { beats: 8, camera } }),
+  )
+  expect(shot.camera.at(-1)).toMatchObject({ x: 1000, y: 500, w: expect.closeTo(16_000 / 9) })
+})
+
+it("goes on from where the camera is when one look starts inside another, and says so", () => {
+  const camera = [
+    { at: 1, x: 400, y: 300, w: 800, for: 2, feel: "even" as const },
+    { at: 2, x: 960, y: 540, w: 1920, for: 1 },
+  ]
+  const { shot, faults } = planOf(says({}, { timing: { beats: 8, camera } }))
+  const [first, held, last] = shot.camera.slice(-3) as { at: number; w: number }[]
+  expect([first!.at, held!.at, last!.at]).toEqual([1, 2, 3])
+  expect(held!.w).toBeGreaterThan(800)
+  expect(held!.w).toBeLessThan(1920)
+  expect(faults).toMatchObject([{ why: "clash" }])
+})
+
+it("brings back what a layer holds, and hides what it became again, when it returns", () => {
+  const back = { at: 2, for: 1, to: { as: on("n:1") }, back: true }
+  const now = nowIn(says({ "n:2": [{ at: 0, for: 1, from: { as: on("n:1") } }, back] }))
+  expect([2, 3, 4].map((beat) => now("n:3", beat).opacity)).toEqual([1, 0, 1])
+  expect([1.5, 3.5].map((beat) => now("n:1", beat).opacity)).toEqual([0, 0])
+})
+
 it("presses where the pointer lands, with a click", () => {
   const { presses, shot } = planOf(says({ "n:4": [{ at: 1, for: 1, to: { on: on("n:1") }, press: true }] }))
-  expect(presses).toEqual([{ at: 2, x: 200, y: 830, on: "n:1", by: "n:4" }])
+  expect(presses).toEqual([{ at: 2, x: 200, y: 830, on: "n:1", by: "n:4", move: 1 }])
   expect(shot.sounds).toEqual([{ at: 2, sound: "click" }])
 })

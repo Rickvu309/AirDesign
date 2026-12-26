@@ -164,7 +164,9 @@ type Tempo = Pick<Film, "bpm" | "fps">
 export const framesIn = ({ bpm, fps }: Tempo, beats: number): number => (beats * 60 * fps) / bpm
 export const beatsIn = ({ bpm, fps }: Tempo, frames: number): number => (frames * bpm) / 60 / fps
 
-const played = ({ shots }: Film<FilmShot>) => shots.filter(({ skipped }) => skipped !== true)
+type Reel = Tempo & { readonly shots: readonly FilmShot[] }
+
+const played = ({ shots }: Reel) => shots.filter(({ skipped }) => skipped !== true)
 
 const alone = ({ same: _, sounds: __, join: ___, ...shot }: FlatShot): FlatShot => shot
 
@@ -174,7 +176,7 @@ const spare = ({ beats, same }: FlatShot, before: FilmShot | undefined): number 
   return beats - Math.max(same.beats, ...ends)
 }
 
-function joinInto(film: Film<FilmShot>, all: readonly FilmShot[], at: number): FlatShot["join"] {
+function joinInto(film: Reel, all: readonly FilmShot[], at: number): FlatShot["join"] {
   const [earlier, before, after] = [all[at - 2], all[at - 1], all[at]]
   if (before === undefined || after === undefined || !isFlat(before) || !isFlat(after)) return undefined
   if (after.join === undefined || after.same !== undefined) return undefined
@@ -185,7 +187,7 @@ function joinInto(film: Film<FilmShot>, all: readonly FilmShot[], at: number): F
   return { ...after.join, beats, lasts: beatsIn(film, to! - from!) }
 }
 
-export function asPlayed(film: Film<FilmShot>, shot: FilmShot): FilmShot {
+export function asPlayed(film: Reel, shot: FilmShot): FilmShot {
   if (!isFlat(shot)) return shot
   const all = played(film)
   const at = all.findIndex(({ id }) => id === shot.id)

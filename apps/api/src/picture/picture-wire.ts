@@ -36,13 +36,21 @@ export type FilmJob = {
   readonly bytes: number
 }
 
+export type FilmMade = {
+  readonly sheets: readonly { readonly data: string; readonly shots: readonly string[] }[]
+  readonly film: FilmTold
+  readonly notes: readonly string[]
+  readonly missing: boolean
+}
+
 export type Asked =
   | { readonly kind: "family"; readonly name: string }
   | { readonly kind: "file"; readonly name: string; readonly file: string }
   | { readonly kind: "asset"; readonly name: string }
 
 export type Made =
-  | { readonly data: string; readonly film?: FilmTold }
+  | { readonly data: string }
+  | FilmMade
   | { readonly file: string; readonly bytes: Uint8Array }
   | { readonly failure: "fonts" | "bytes" | "failed" | "outside" | "color font" }
 

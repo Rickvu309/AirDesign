@@ -348,12 +348,12 @@ async function sheet(job: SheetJob): Promise<Made> {
 
 async function filmed(job: FilmJob): Promise<Made> {
   const fold = foldOf(job.fold)
-  const slides = doom.slidesOf(fold).flatMap(({ id }) => (doom.propOf(fold.nodes.get(id), "timing") ? [id] : []))
-  const nodes = await resolved(fold, slides)
+  const { filmSheets, reelOf } = await import("./picture-film.js")
+  const { reel, near } = reelOf(fold, job.shots)
+  const nodes = await resolved(fold, near)
   if (nodes === "fonts") return { failure: "fonts" }
-  const { filmSheet } = await import("./picture-film.js")
-  const layers = new Map(slides.map((slide, at) => [slide as string, nodes[at] ?? []]))
-  const made = await filmSheet(job, fold, layers, asset, {
+  const layers = new Map(near.map((slide, at) => [slide, nodes[at] ?? []]))
+  const made = await filmSheets(job, fold, { reel, layers }, asset, {
     face: (family) => fontBytes({ family }),
     icon: async (name, tint) => {
       const art = await paintedIcon(name, tint)

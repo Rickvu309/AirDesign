@@ -36,8 +36,6 @@ const forms: Readonly<Record<string, string>> = {
   reveal: share,
   typed: share,
   mark: share,
-  turnX: "Give degrees from -25 to 25.",
-  turnY: "Give degrees from -25 to 25.",
   weight: "Give a number from 100 to 900.",
   fill: color,
   ink: color,

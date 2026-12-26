@@ -1,4 +1,4 @@
-import type { Staged } from "./staged.js"
+import { looksIn, type Staged } from "./staged.js"
 
 export type Seen = { readonly shot: number; readonly beat: number; readonly until?: number }
 type Worth = Seen & { readonly weight: number }
@@ -9,25 +9,29 @@ const farthest = 1.5
 const least = 0.4
 const longMove = 0.4
 
-function worthIn({ plan: { shot, spans, presses }, before }: Staged, at: number): readonly Worth[] {
+function worthIn({ directed, plan: { spans, presses }, played: { own, next } }: Staged, at: number): readonly Worth[] {
   const found: Worth[] = []
-  const last = shot.beats - lastBeat
+  const { beats, same, join } = own
+  const last = beats - lastBeat
   const add = (weight: number, beat: number) => {
     if (beat >= 0 && beat <= last) found.push({ shot: at, beat: Math.round(beat * 100) / 100, weight })
   }
   add(weights.last, last)
-  if (shot.same === undefined || before === undefined) add(weights.first, 0)
-  else {
-    add(weights.joining, shot.same.beats * 0.45)
-    add(weights.joined, shot.same.beats)
+  const pairs = (same?.pairs ?? []).map(({ at: from = 0, beats: long = same!.beats }) => ({ from, long }))
+  const [first] = pairs
+  if (first === undefined && join === undefined) add(weights.first, 0)
+  if (first !== undefined) {
+    add(weights.joining, first.from + first.long * 0.45)
+    add(weights.joined, Math.max(...pairs.map(({ from, long }) => from + long)))
   }
+  if (join !== undefined) {
+    add(weights.joining, join.beats * 0.12)
+    add(weights.joined, join.beats / 2)
+  }
+  if (next?.join !== undefined) add(weights.joining, (next.join.lasts ?? beats) - next.join.beats * 0.12)
   for (const press of presses) add(weights.press, press.at)
   const moves = [...spans.values()].flatMap((own) => [...own.values()])
-  const looks = shot.camera.flatMap((key, index) => {
-    const from = shot.camera[index - 1]
-    return from === undefined || key.at <= from.at ? [] : [{ start: from.at, end: key.at }]
-  })
-  for (const { start, end } of [...moves, ...looks]) {
+  for (const { start, end } of [...moves, ...looksIn(directed)]) {
     add(weights.lands, end)
     if (end - start >= longMove) add(weights.between, (start + end) / 2)
   }

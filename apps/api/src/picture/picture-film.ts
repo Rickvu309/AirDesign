@@ -1,9 +1,9 @@
 import * as doom from "@airdesign/doom"
-import { directedOf, type FilmTold, seenFilm } from "@airdesign/film/flat"
+import { directedOf, seenFilm } from "@airdesign/film/flat"
 import { createCanvas, loadImage, Path2D } from "@napi-rs/canvas"
 
 import { numbersFont } from "./picture-view.js"
-import type { FilmJob } from "./picture-wire.js"
+import type { FilmJob, FilmMade } from "./picture-wire.js"
 
 type Source = Parameters<typeof seenFilm>[1]
 
@@ -11,6 +11,9 @@ const sheetLook = {
   one: 1_280,
   few: { most: 9, columns: 3, width: 640 },
   many: { most: 20, columns: 4, width: 480 },
+  shots: 10,
+  sheets: 3,
+  before: 2,
   gap: 16,
   band: 36,
   numbers: 22,
@@ -22,35 +25,38 @@ const tools: Source["tools"] = {
   path: (d) => new Path2D(d) as never,
 }
 
-export async function filmSheet(
-  job: FilmJob,
-  fold: doom.Doom,
-  layers: ReadonlyMap<string, readonly doom.Resolved[]>,
-  asset: (name: string) => Promise<Uint8Array | undefined>,
-  own: Pick<Source, "face" | "icon">,
-): Promise<{ readonly data: string; readonly film: FilmTold } | undefined> {
-  const slides = doom.slidesOf(fold).map(({ id }) => id)
-  const wanted = job.shots.map((id) => slides.indexOf(id as doom.NodeId))
-  const film = await seenFilm(
-    slides.map((id) => directedOf(fold, id, layers.get(id) ?? [])),
-    {
-      ...own,
-      tools,
-      picture: async (name) => {
-        const bytes = await asset(name)
-        if (bytes === undefined) return undefined
-        const source = await loadImage(Buffer.from(bytes))
-        return { source: source as never, width: source.width, height: source.height }
-      },
-    },
+export function reelOf(fold: doom.Doom, shots: readonly string[]) {
+  const reel = doom.slidesOf(fold).flatMap((slide) => {
+    const { id } = slide
+    return doom.propOf(slide, "skipped") !== true || shots.includes(id) ? [id] : []
+  })
+  const near = reel.filter(
+    (id, at) =>
+      doom.propOf(fold.nodes.get(id), "timing") !== undefined &&
+      shots.some((shot) => {
+        const from = at - reel.indexOf(shot as doom.NodeId)
+        return from >= -sheetLook.before && from <= 1
+      }),
   )
-  const look = wanted.length === 1 ? sheetLook.few : sheetLook.many
-  const seen =
-    job.beats === undefined
-      ? film.beats(look.most, wanted)
-      : wanted.flatMap((shot) => job.beats!.map((beat) => ({ shot, beat })))
-  if (seen.length === 0) return undefined
-  const { size } = doom.deckOf(fold)
+  return { reel, near }
+}
+
+const chunksOf = <Each>(all: readonly Each[], most: number): readonly (readonly Each[])[] => {
+  const count = Math.ceil(all.length / most)
+  const size = Math.ceil(all.length / Math.max(1, count))
+  return Array.from({ length: count }, (_, at) => all.slice(at * size, (at + 1) * size))
+}
+
+type Laying = {
+  readonly film: Awaited<ReturnType<typeof seenFilm>>
+  readonly size: { readonly w: number; readonly h: number }
+  readonly look: { readonly columns: number; readonly width: number }
+  readonly bytes: number
+  readonly numbers: readonly number[]
+}
+type Moments = ReturnType<Laying["film"]["beats"]>
+
+function laid(seen: Moments, { film, size, look, bytes, numbers }: Laying): string | undefined {
   const { gap, band } = sheetLook
   const columns = Math.min(look.columns, seen.length)
   const width = seen.length === 1 ? sheetLook.one : look.width
@@ -68,16 +74,82 @@ export async function filmSheet(
   for (const [at, moment] of seen.entries()) {
     const x = gap + (at % columns) * (width + gap)
     const y = gap + Math.floor(at / columns) * (band + height + gap)
-    const until = "until" in moment ? ` to ${String(moment.until)}, still` : ""
-    context.fillText(`Shot ${String(moment.shot + 1)}, beat ${String(moment.beat)}${until}`, x, y + band / 2)
+    const until = moment.until === undefined ? "" : ` to ${String(moment.until)}, still`
+    context.fillText(`Shot ${String(numbers[moment.shot])}, beat ${String(moment.beat)}${until}`, x, y + band / 2)
     const tile = createCanvas(width, height)
     film.draw(moment, tile.getContext("2d") as never, { width, height })
     context.drawImage(tile, x, y + band)
   }
-  const told = film.told(doom.propOf(doom.deckNode(fold), "film")?.bpm ?? 120)
-  for (const quality of sheetLook.qualities) {
-    const data = canvas.toBuffer("image/jpeg", quality).toString("base64")
-    if (data.length <= job.bytes) return { data, film: told }
+  return sheetLook.qualities
+    .map((quality) => () => canvas.toBuffer("image/jpeg", quality).toString("base64"))
+    .reduce<string | undefined>((found, encode) => {
+      if (found !== undefined) return found
+      const data = encode()
+      return data.length <= bytes ? data : undefined
+    }, undefined)
+}
+
+export async function filmSheets(
+  job: FilmJob,
+  fold: doom.Doom,
+  {
+    reel,
+    layers,
+  }: Pick<ReturnType<typeof reelOf>, "reel"> & {
+    readonly layers: ReadonlyMap<doom.NodeId, readonly doom.Resolved[]>
+  },
+  asset: (name: string) => Promise<Uint8Array | undefined>,
+  own: Pick<Source, "face" | "icon">,
+): Promise<FilmMade | undefined> {
+  const shots = job.shots.map((id) => reel.indexOf(id as doom.NodeId))
+  let gone = 0
+  const picture = async (name: string) => {
+    try {
+      const bytes = await asset(name)
+      if (bytes !== undefined) {
+        const source = await loadImage(Buffer.from(bytes))
+        return { source: source as never, width: source.width, height: source.height }
+      }
+    } catch {}
+    gone += 1
+    return undefined
   }
-  return undefined
+  const film = await seenFilm(
+    reel.map((id) => {
+      const own = layers.get(id)
+      return own && directedOf(fold, id, own)
+    }),
+    { ...own, tools, picture },
+    { bpm: doom.propOf(doom.deckNode(fold), "film")?.bpm ?? 120, shots },
+  )
+  const look = shots.length === 1 ? sheetLook.few : sheetLook.many
+  const groups = chunksOf(shots, sheetLook.shots)
+  const { size } = doom.deckOf(fold)
+  const all = doom.slidesOf(fold).map(({ id }) => id)
+  const numbers = reel.map((id) => all.indexOf(id) + 1)
+  const sheets = groups.slice(0, sheetLook.sheets).flatMap((group) => {
+    const seen =
+      job.beats === undefined
+        ? film.beats(look.most, group)
+        : group.flatMap((shot) => job.beats!.map((beat) => ({ shot, beat })))
+    const data = seen.length === 0 ? undefined : laid(seen, { film, size, look, bytes: job.bytes, numbers })
+    return data === undefined ? [] : [{ data, shots: group.map((shot) => reel[shot]!) }]
+  })
+  if (sheets.length === 0) return undefined
+  const left = groups.slice(sheetLook.sheets).flat()
+  return {
+    sheets,
+    film: film.told(),
+    missing: gone > 0,
+    notes: [
+      ...(gone === 0
+        ? []
+        : [
+            `${gone === 1 ? "1 picture" : `${String(gone)} pictures`} of the film could not be loaded, so the shots are drawn without. Ask again in a moment.`,
+          ]),
+      ...(left.length === 0
+        ? []
+        : [`Shots from ${reel[left[0]!]!} on are measured but not pictured. Ask for each with target.`]),
+    ],
+  }
 }

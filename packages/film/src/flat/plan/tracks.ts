@@ -1,6 +1,6 @@
 import type { Color, Hex, Move, Resolved } from "@airdesign/doom"
 import { rankOf } from "../motion.js"
-import type { Ease, Pose, Track } from "../shot.js"
+import type { Ease, Key, Pose, Track } from "../shot.js"
 import { groupedBy } from "./groups.js"
 import { type Lines, linesFrom } from "./line.js"
 import { meeting, pathsIn, placeOf, type Where } from "./stand.js"
@@ -15,7 +15,7 @@ type Tools = {
 }
 type Adding = (layer: string, track: Track) => void
 type Plain = Partial<Pose>
-type Handed = { readonly at: number; readonly shown: 0 | 1 }
+type Handed = { readonly at: number; readonly shown: 0 | 1; readonly again?: true }
 
 export const easeOf = (feel: Move["feel"] = "soft"): Ease =>
   typeof feel === "object" && "x1" in feel ? [feel.x1, feel.y1, feel.x2, feel.y2] : feel
@@ -25,19 +25,21 @@ const comes = 0.35
 const settles = 0.8
 const leaves = 0.4
 
-export const spreadOf =
-  (paths: Tools["paths"]) =>
-  (layer: string, { by, every = 0, part, order = "first" }: Move): number => {
-    const node = paths.get(layer)?.at(-1)
-    if (by === undefined || every === 0 || node === undefined) return 0
-    const count = partsIn(node, by, part && pieceOf(charsOf(node), part))
-    return every * Math.max(0, ...Array.from({ length: count }, (_, at) => rankOf(order, at, count)))
-  }
-
 const reads = (node: Resolved, move: Move): Move["by"] => {
   const masked = [move.from, move.to, ...(move.steps ?? [])].some((pose) => pose?.mask === true)
   return move.by ?? (masked && node.text !== null ? "line" : undefined)
 }
+
+export const spreadOf =
+  (paths: Tools["paths"]) =>
+  (layer: string, move: Move): number => {
+    const { every = 0, part, order = "first" } = move
+    const node = paths.get(layer)?.at(-1)
+    const by = node && reads(node, move)
+    if (by === undefined || every === 0 || node === undefined) return 0
+    const count = partsIn(node, by, part && pieceOf(charsOf(node), part))
+    return every * Math.max(0, ...Array.from({ length: count }, (_, at) => rankOf(order, at, count)))
+  }
 
 const groupOf = (node: Resolved, move: Move) => {
   const by = reads(node, move)
@@ -159,25 +161,38 @@ export function tracksOf(motion: Moves, tools: Tools, where: Where, faults: Faul
   }
 
   function handOver({ layer, node, move, start }: Turn, long: number) {
-    const [from, to] = [move.from?.as, move.to?.as]
+    const { from, to, back = false, repeat = 0 } = move
+    const { once } = lengthOf(move)
     const give = (target: string, one: Handed) => handed.set(target, [...(handed.get(target) ?? []), one])
-    const fade = (first: number, last: number, one: number, other: number) => {
-      for (const { id } of node.children)
-        add(id, {
-          keys: [
-            { at: start + first * long, opacity: one },
-            { at: start + last * long, opacity: other, ease: "even" },
-          ],
-        })
+    const met = (target: string | undefined) => target !== undefined && target !== layer && tools.paths.has(target)
+    const fade = (keys: readonly Key[]) => {
+      for (const { id } of node.children) add(id, { keys })
     }
-    if (from !== undefined && tools.paths.has(from) && from !== layer) {
-      give(from, { at: start, shown: 0 })
-      fade(comes, settles, 0, 1)
+    if (met(from?.as)) {
+      give(from!.as!, { at: start, shown: 0 })
+      fade([
+        { at: start + comes * long, opacity: 0 },
+        { at: start + settles * long, opacity: 1, ease: "even" },
+      ])
     }
-    if (to !== undefined && tools.paths.has(to) && to !== layer) {
-      give(to, { at: start + long, shown: 1 })
-      fade(0, leaves, 1, 0)
+    if (!met(to?.as)) return
+    const rounds = Array.from({ length: repeat + 1 }, (_, round) => start + round * once)
+    for (const at of rounds) {
+      give(to!.as!, { at: at + long, shown: 1 })
+      if (back) give(to!.as!, { at: at + long, shown: 0, again: true })
     }
+    fade(
+      rounds.flatMap((at): Key[] => [
+        { at, opacity: 1, ease: "cut" },
+        { at: at + leaves * long, opacity: 0, ease: "even" },
+        ...(back
+          ? ([
+              { at: at + (2 - leaves) * long, opacity: 0, ease: "cut" },
+              { at: at + 2 * long, opacity: 1, ease: "even" },
+            ] as const)
+          : []),
+      ]),
+    )
   }
 
   function play(turn: Turn) {
@@ -225,12 +240,12 @@ export function tracksOf(motion: Moves, tools: Tools, where: Where, faults: Faul
 
   for (const [layer, events] of handed) {
     const sorted = events.toSorted((one, other) => one.at - other.at)
-    if (sorted[0]!.shown === 1) sorted.shift()
-    if (sorted.length === 0) continue
+    const first = sorted.findIndex(({ shown, again }) => shown === 0 && again !== true)
+    if (first < 0) continue
     add(layer, {
       keys: [
-        { at: sorted[0]!.at - 1, opacity: 1 },
-        ...sorted.map(({ at, shown }) => ({ at, opacity: shown, ease: "cut" as const })),
+        { at: sorted[first]!.at - 1, opacity: 1 },
+        ...sorted.slice(first).map(({ at, shown }) => ({ at, opacity: shown, ease: "cut" as const })),
       ],
     })
   }

@@ -78,7 +78,7 @@ async function darkIn(data: string, columns: number) {
 it("draws a shot at the beats asked for, with every layer where it is then", async () => {
   const { slides, layers, moved } = filmOf([{ beats: 4, children: [rect("Card", at(0, 400, 200, 200))] }])
   const fold = moved({ [layers[0]![0]!]: [{ at: 1, for: 1, to: { x: 1600, opacity: 1 } }] })
-  const [first, second] = await darkIn((await film(fold, slides, [0, 3])).data, 2)
+  const [first, second] = await darkIn((await film(fold, slides, [0, 3])).sheets[0]!.data, 2)
   expect(first).toBeGreaterThan(0)
   expect(second! - first!).toBeGreaterThan(first!)
 })
@@ -94,7 +94,7 @@ it("tells what a join carries, what jumps through it, and what plain cuts leave 
   const { shots } = (await film(moved({ [to!]: [{ at: 0, from: { as: from! } }] }), slides)).film
   expect(shots.map(({ carried, holds }) => ({ carried, holds }))).toEqual([
     { carried: undefined, holds: undefined },
-    { carried: 1, holds: true },
+    { carried: 1, holds: undefined },
     { carried: 0, holds: false },
   ])
   expect(shots[1]!.jumps).toEqual([{ from: layers[0]![1], to: layers[1]![1], by: expect.closeTo(60 / 1920, 3) }])
@@ -116,12 +116,12 @@ it("tells of a press without an effect, words nobody can read, a move nobody see
   const fold = moved({
     [button!]: [leaves, { at: 9, to: { x: 40 } }],
     [pointer!]: [{ at: 1, for: 1, to: { on: button }, press: true }, leaves],
-    [line!]: [{ at: 0, for: 3.5, from: { opacity: 0 } }, leaves],
+    [line!]: [{ at: 0, for: 3.5, feel: "even", from: { opacity: 0 } }, leaves],
   })
   const { shots, calm, rests, ending } = (await film(fold, slides)).film
   const [shot] = shots
   expect(shot!.idle).toEqual([2])
-  expect(shot!.short).toEqual([{ layer: line, seconds: 0.25, needs: expect.closeTo(1.4) }])
+  expect(shot!.short).toEqual([{ layer: line, seconds: 0.375, needs: expect.closeTo(1.4) }])
   expect(shot!.faults).toEqual([{ why: "late", layer: button, move: 2 }])
   expect(shot!.empty![0]).toBeCloseTo(4.5, 0)
   expect(shot!.empty![1]).toBeGreaterThan(7)
@@ -131,4 +131,63 @@ it("tells of a press without an effect, words nobody can read, a move nobody see
   expect(ending).toBeCloseTo(1.75, 0)
   expect(calm.still).toBeGreaterThan(0.4)
   expect(calm.still + calm.small + calm.big).toBeCloseTo(1)
+})
+
+it("plays the join it was given, and calls it no cut", async () => {
+  const wide = (name: string, x: number) => rect(name, at(x, 300, 400, 400))
+  const { slides, moved } = filmOf([
+    { beats: 4, children: [wide("Left", 100)] },
+    { beats: 4, children: [wide("Right", 1400)] },
+  ])
+  const fold = moved({})
+  const nodes = new Map(fold.nodes)
+  const second = nodes.get(slides[1]!)!
+  nodes.set(second.id, { ...second, timing: { beats: 4, join: { how: "push", side: "left", for: 2 } } } as doom.Node)
+  const { sheets, film: told } = await film({ ...fold, nodes }, [slides[1]!], [0, 3])
+  const [joining, there] = await darkIn(sheets[0]!.data, 2)
+  expect(joining).not.toBe(there)
+  expect(told.shots).toMatchObject([{ id: slides[1], join: "push", carried: 0 }])
+  expect(told.shots[0]).not.toHaveProperty("holds")
+})
+
+it("rests on across a cut only when the picture stays, and lets typing count as something happening", async () => {
+  const card = () => rect("Card", at(300, 300, 500, 400))
+  const same = filmOf([
+    { beats: 4, children: [card()] },
+    { beats: 4, children: [card()] },
+  ])
+  const other = filmOf([
+    { beats: 4, children: [card()] },
+    { beats: 4, children: [rect("Card", at(900, 100, 500, 400))] },
+  ])
+  const restsIn = async (each: typeof same) =>
+    (await film(each.moved({}), each.slides)).film.rests.map(({ seconds }) => seconds)
+  expect(await restsIn(same)).toEqual([4])
+  expect(await restsIn(other)).toEqual([2, 2])
+  const { slides, layers, moved } = filmOf([{ beats: 8, children: [words("a", at(300, 300, 400, 100))] }])
+  const typing = moved({ [layers[0]![0]!]: [{ at: 0, for: 8, by: "letter", from: { typed: 0 } }] })
+  const { rests, ending } = (await film(typing, slides)).film
+  expect([rests, ending]).toEqual([[], 0])
+})
+
+it("measures a long film as moving as it is, and pictures every shot of it", async () => {
+  const count = 24
+  const long = filmOf(
+    Array.from({ length: count }, (_, each) => ({ beats: 8, children: [rect("Card", at(each, 300, 500, 400))] })),
+  )
+  const half = [{ at: 0, for: 4, feel: "even", to: { x: 900 } }]
+  const made = await film(long.moved(Object.fromEntries(long.layers.map(([id]) => [id!, half]))), long.slides)
+  expect(made.film.calm.still).toBeCloseTo(0.5, 1)
+  expect(made.sheets.flatMap(({ shots }) => shots)).toEqual(long.slides)
+  expect(made.sheets).toHaveLength(3)
+})
+
+it("says when pictures are missing, and draws the rest", async () => {
+  const fills = [{ kind: "image", asset: "a".repeat(64), fit: "fill" }] as const
+  const photo = { ...rect("Photo", at(300, 300, 500, 400)) }
+  photo.props = { ...photo.props, fills }
+  const { slides, moved } = filmOf([{ beats: 4, children: [photo] }])
+  const { notes, sheets } = await film(moved({}), slides)
+  expect(notes).toEqual([expect.stringContaining("1 picture of the film")])
+  expect(sheets).toHaveLength(1)
 })

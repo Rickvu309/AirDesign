@@ -17,8 +17,6 @@ const poseFields = [
   "scaleX",
   "scaleY",
   "rotate",
-  "turnX",
-  "turnY",
   "opacity",
   "blur",
   "w",

@@ -76,7 +76,11 @@ export type SlideShot =
 export type LookAt = ScreenshotView & { readonly beats?: readonly number[] }
 
 export type FilmShown =
-  | { readonly data: string; readonly film: FilmWatched }
+  | {
+      readonly sheets: readonly { readonly data: string; readonly shots: readonly string[] }[]
+      readonly film: FilmWatched
+      readonly notes: readonly string[]
+    }
   | { readonly failure: "fonts" }
   | { readonly failure: "refused"; readonly note: string }
 

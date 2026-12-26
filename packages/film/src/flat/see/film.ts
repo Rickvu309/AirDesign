@@ -4,11 +4,14 @@ import type { Picture } from "../fills.js"
 import type { Icon } from "../icons.js"
 import { painterOf } from "../painter.js"
 import type { Directed } from "../plan/plan.js"
+import { pathsIn } from "../plan/stand.js"
+import { drawnIn, playerOf } from "../played.js"
+import type { FlatShot } from "../shot.js"
 import { facesIn, openTypeface } from "../typeface.js"
 import { iconId, iconsIn, imagesIn } from "../wants.js"
 import { beatsWorth, lastBeat, type Seen } from "./beats.js"
-import { type Calm, calmOf, changedIn, greyOf, holdsThrough, isEmpty, isStill } from "./calm.js"
-import { stagedOf } from "./staged.js"
+import { barely, type Calm, calmOf, changedIn, greyOf, holdsThrough, isEmpty, isStill } from "./calm.js"
+import { type Staged, stagedOf } from "./staged.js"
 import { type ToldShot, toldOf } from "./told.js"
 
 type Source = {
@@ -23,24 +26,26 @@ export type FilmTold = {
   readonly shots: readonly (ToldShot & { readonly holds?: boolean; readonly empty?: readonly [number, number] })[]
   readonly calm: Calm
   readonly rests: readonly Rest[]
-  readonly ending: number
+  readonly ending?: number
 }
+type Wanted = { readonly bpm: number; readonly shots: readonly number[] }
 
 const look = { open: 0.06, samples: 8 } as const
-const small = { width: 192, step: 0.25, frames: 160, next: 1 / 15, empty: 0.5 } as const
+const small = { width: 192, step: 0.25, frames: 160, least: 40, layers: 60_000, next: 1 / 15, empty: 0.5 } as const
 
 async function gathered<Value>(ids: ReadonlySet<string>, get: (id: string) => Promise<Value | undefined>) {
   const found = await Promise.all([...ids].map(async (id) => [id, await get(id)] as const))
   return new Map(found.flatMap(([id, value]) => (value === undefined ? [] : [[id, value] as const])))
 }
 
-export async function seenFilm(film: readonly (Directed | undefined)[], source: Source) {
-  const staged = stagedOf(film)
-  const drawn = staged.flatMap((each) =>
-    each === undefined ? [] : [{ ...each.shot, layers: [...each.shot.layers, ...(each.kept.bodies?.values() ?? [])] }],
-  )
-  const every = (wants: (shot: (typeof drawn)[number]) => Iterable<string>) =>
-    new Set(drawn.flatMap((shot) => [...wants(shot)]))
+export async function seenFilm(film: readonly (Directed | undefined)[], source: Source, { bpm, shots: asked }: Wanted) {
+  const staged = stagedOf(film, bpm)
+  const shots = [...new Set(asked)].filter((at) => staged[at] !== undefined).toSorted((one, other) => one - other)
+  const carriesNothing = ({ played: { own }, before }: Staged) =>
+    before !== undefined && own.same === undefined && own.join === undefined
+  const ends = shots.flatMap((at) => (carriesNothing(staged[at]!) ? [staged[at]!.before!.plan.shot] : []))
+  const drawn = [...shots.flatMap((at) => drawnIn(staged[at]!.played)), ...ends]
+  const every = (wants: (shot: FlatShot) => Iterable<string>) => new Set(drawn.flatMap((shot) => [...wants(shot)]))
   const [files, pictures, icons] = await Promise.all([
     gathered(
       every(({ layers }) => facesIn(layers).keys()),
@@ -58,7 +63,7 @@ export async function seenFilm(film: readonly (Directed | undefined)[], source: 
     pictures: (asset: string) => pictures.get(asset),
     icons: (name: string, tint: string | undefined) => icons.get(iconId(name, tint)),
   }
-  const painters = staged.map((each) => each && painterOf(each.shot, source.tools, assets, each.kept))
+  const players = new Map(shots.map((at) => [at, playerOf(staged[at]!.played, source.tools, assets)]))
 
   function draw(
     { shot, beat }: Seen,
@@ -66,67 +71,103 @@ export async function seenFilm(film: readonly (Directed | undefined)[], source: 
     size: { readonly width: number; readonly height: number },
     most = look.samples as number,
   ) {
-    const last = (staged[shot]?.shot.beats ?? 0) - lastBeat
+    const last = (staged[shot]?.plan.shot.beats ?? 0) - lastBeat
     const at = Math.min(beat, last)
-    painters[shot]?.draw(brush, size, { open: at, close: at + (most === 1 ? 0 : look.open), most })
+    players.get(shot)?.draw(brush, size, { open: at, close: at + (most === 1 ? 0 : look.open), most })
   }
 
-  const { w, h } = staged.find((each) => each !== undefined)?.shot.size ?? { w: 16, h: 9 }
+  const { w, h } = staged.find((each) => each !== undefined)?.plan.shot.size ?? { w: 16, h: 9 }
   const size = { width: small.width, height: Math.round((small.width * h) / w) }
   const brush = source.tools.sheet(size.width, size.height).getContext("2d")!
+  const taken = () => greyOf({ ...size, data: brush.getImageData(0, 0, size.width, size.height).data })
   const glance = (shot: number, beat: number) => {
     draw({ shot, beat }, brush, size, 1)
-    return greyOf({ ...size, data: brush.getImageData(0, 0, size.width, size.height).data })
+    return taken()
+  }
+  const endOf = (shot: FlatShot) => {
+    const at = shot.beats - lastBeat
+    painterOf(shot, source.tools, assets).draw(brush, size, { open: at, close: at, most: 1 })
+    return taken()
   }
 
-  function told(bpm: number): FilmTold {
-    const total = staged.reduce((sum, each) => sum + (each?.shot.beats ?? 0), 0)
-    const step = Math.max(small.step, total / small.frames)
-    const changes: number[] = []
+  const stirring = shots.reduce(
+    (sum, at) => sum + staged[at]!.stirs.reduce((all, { start, end }) => all + end - start, 0),
+    0,
+  )
+  const fullest = Math.max(1, ...drawn.map(({ layers }) => pathsIn(layers).size))
+  const frames = Math.min(small.frames, Math.max(small.least, small.layers / fullest))
+  const step = Math.max(small.step, stirring / frames)
+
+  function stretchesIn({ stirs, plan }: Staged) {
+    const all: { readonly start: number; readonly end: number; readonly stirs: boolean }[] = []
+    let last = 0
+    for (const { start, end } of stirs) {
+      if (start > last) all.push({ start: last, end: start, stirs: false })
+      const pieces = Math.ceil((end - start) / step)
+      const long = (end - start) / pieces
+      for (let at = 0; at < pieces; at += 1)
+        all.push({ start: start + at * long, end: start + (at + 1) * long, stirs: true })
+      last = end
+    }
+    const { beats } = plan.shot
+    if (beats > last) all.push({ start: last, end: beats, stirs: false })
+    return all
+  }
+
+  function told(): FilmTold {
+    const changes: { readonly change: number; readonly beats: number }[] = []
     const rests: { shot: string; beat: number; seconds: number }[] = []
-    let resting = false
     const measured = new Map<string, { holds?: boolean; empty?: readonly [number, number] }>()
-    for (const [shot, each] of staged.entries()) {
-      if (each === undefined) {
-        resting = false
-        continue
-      }
-      const { beats, id } = each.shot
+    let [resting, last]: [boolean, { at: number; grey: Uint8Array } | undefined] = [false, undefined]
+    for (const shot of shots) {
+      const each = staged[shot]!
+      const { id, beats } = each.plan.shot
+      const first = glance(shot, 0)
+      if (last?.at !== shot - 1 || !isStill(changedIn(last.grey, first))) resting = false
+      const holds = carriesNothing(each) ? holdsThrough(endOf(each.before!.plan.shot), first) : undefined
       let [empty, bare]: [readonly [number, number] | undefined, number | undefined] = [undefined, undefined]
-      const before = staged[shot - 1]
-      const holds = before && holdsThrough(glance(shot - 1, before.shot.beats), glance(shot, 0))
-      for (let beat = 0; beat < beats; beat += step) {
-        const now = glance(shot, beat)
-        const change = changedIn(now, glance(shot, beat + small.next))
-        changes.push(change)
-        if (isStill(change)) {
-          if (!resting) rests.push({ shot: id, beat, seconds: 0 })
-          rests.at(-1)!.seconds += (Math.min(step, beats - beat) * 60) / bpm
+      for (const { start, end, stirs } of stretchesIn(each)) {
+        const long = end - start
+        const middle = (start + end) / 2
+        const tells = each.tells.some((one) => middle > one.start && middle < one.end)
+        const now = glance(shot, middle)
+        const seen = stirs ? changedIn(now, glance(shot, Math.min(end, middle + small.next))) : 0
+        const change = tells ? Math.max(seen, barely) : seen
+        changes.push({ change, beats: long })
+        const still = isStill(change)
+        if (still) {
+          if (!resting) rests.push({ shot: id, beat: start, seconds: 0 })
+          rests.at(-1)!.seconds += (long * 60) / bpm
         }
-        resting = isStill(change)
-        bare = isEmpty(now) ? (bare ?? beat) : undefined
-        if (bare !== undefined && beat - bare >= (empty === undefined ? small.empty : empty[1] - empty[0]))
-          empty = [bare, beat]
+        resting = still
+        bare = !tells && isEmpty(now) ? (bare ?? start) : undefined
+        if (bare !== undefined && end - bare >= (empty === undefined ? small.empty : empty[1] - empty[0]))
+          empty = [bare, end]
       }
+      last = { at: shot, grey: glance(shot, beats) }
       measured.set(id, { ...(holds === undefined ? {} : { holds }), ...(empty === undefined ? {} : { empty }) })
     }
+    const ends = last?.at === film.length - 1
     return {
-      shots: toldOf(staged, bpm).map((each) => ({ ...each, ...measured.get(each.id) })),
+      shots: toldOf(staged, bpm, shots).map((each) => ({ ...each, ...measured.get(each.id) })),
       calm: calmOf(changes),
       rests,
-      ending: resting ? rests.at(-1)!.seconds : 0,
+      ...(ends ? { ending: resting ? rests.at(-1)!.seconds : 0 } : {}),
     }
   }
 
-  function beats(most: number, shots: readonly number[]): readonly Seen[] {
+  function beats(most: number, wanted: readonly number[]): readonly Seen[] {
     const worth = beatsWorth(
-      staged.map((each, at) => (shots.includes(at) ? each : undefined)),
+      staged.map((each, at) => (wanted.includes(at) ? each : undefined)),
       most,
     )
     const kept: (Seen & { readonly grey: Uint8Array })[] = []
     for (const { shot, beat } of worth) {
       const [grey, last] = [glance(shot, beat), kept.at(-1)]
-      if (last?.shot === shot && isStill(changedIn(last.grey, grey))) kept.splice(-1, 1, { ...last, until: beat })
+      const from = last?.until ?? last?.beat ?? 0
+      const stirred = staged[shot]!.stirs.some(({ start, end }) => start < beat && end > from)
+      if (last?.shot === shot && !stirred && isStill(changedIn(last.grey, grey)))
+        kept.splice(-1, 1, { ...last, until: beat })
       else kept.push({ shot, beat, grey })
     }
     return kept.map(({ grey: _, ...seen }) => seen)

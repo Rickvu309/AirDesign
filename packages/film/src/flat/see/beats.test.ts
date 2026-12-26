@@ -38,16 +38,19 @@ const shot = (
 })
 const layer = (id: string) => id as never
 
-const film = stagedOf([
-  shot("s:1", { beats: 6 }, [rect("button", 200), rect("hand", 1400)], {
-    hand: [{ id: 1, at: 2, for: 1.5, to: { on: layer("button") }, press: true }],
-  }),
-  undefined,
-  shot("s:3", { beats: 4 }, [rect("card", 600)], {}),
-  shot("s:4", { beats: 4 }, [rect("plan", 900)], {
-    plan: [{ id: 1, for: 2, from: { as: layer("card") } }],
-  }),
-])
+const film = stagedOf(
+  [
+    shot("s:1", { beats: 6 }, [rect("button", 200), rect("hand", 1400)], {
+      hand: [{ id: 1, at: 2, for: 1.5, to: { on: layer("button") }, press: true }],
+    }),
+    undefined,
+    shot("s:3", { beats: 4 }, [rect("card", 600)], {}),
+    shot("s:4", { beats: 4 }, [rect("plan", 900)], {
+      plan: [{ id: 1, for: 2, from: { as: layer("card") } }],
+    }),
+  ],
+  120,
+)
 const chosen = (most: number, shots = [0, 1, 2, 3]) =>
   beatsWorth(
     film.map((each, at) => (shots.includes(at) ? each : undefined)),

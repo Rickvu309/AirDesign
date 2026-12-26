@@ -13,10 +13,8 @@ import {
 import * as doom from "@airdesign/doom"
 import { paperOf } from "@airdesign/taste"
 
-import type { FilmTold } from "@airdesign/film/flat"
-
 import type { FontSource } from "../platform/font-source.js"
-import type { Asked, FromPainter, Made, SheetJob, ToPainter } from "./picture-wire.js"
+import type { Asked, FilmMade, FromPainter, Made, SheetJob, ToPainter } from "./picture-wire.js"
 
 export const pictureLimits = {
   ms: 5_000,
@@ -78,7 +76,7 @@ type FilmRequest = {
 }
 
 export type ServerFilm =
-  | { readonly data: string; readonly film: FilmTold }
+  | Pick<FilmMade, "sheets" | "film" | "notes">
   | { readonly failure: "fonts" }
   | { readonly failure: "refused"; readonly note: string }
 
@@ -177,7 +175,7 @@ export class ServerPictures {
   private turns = 0
   private readonly held = new Map<string, string>()
   private heldBytes = 0
-  private readonly films = new Map<string, Extract<ServerFilm, { readonly film: FilmTold }>>()
+  private readonly films = new Map<string, Extract<ServerFilm, { readonly film: unknown }>>()
   private idle: NodeJS.Timeout | undefined
   private nextId = 0
   private readonly limits: PictureLimits
@@ -254,9 +252,9 @@ export class ServerPictures {
         ms: this.limits.ms * 2,
         job: (id, sent) => ({ film: { id, ...sent, shots, beats, bytes } }),
         done: (made) => {
-          if ("data" in made && made.film !== undefined) {
-            const film = { data: made.data, film: made.film }
-            this.films.set(key, film)
+          if ("film" in made) {
+            const { missing, ...film } = made
+            if (!missing) this.films.set(key, film)
             const [oldest] = this.films.keys()
             if (this.films.size > heldFilms && oldest !== undefined) this.films.delete(oldest)
             resolve(film)
@@ -268,7 +266,9 @@ export class ServerPictures {
               ? painting
               : why === "lost"
                 ? failed
-                : refused(`the film is too heavy to draw at once (${why.heavy}). Ask for one shot`),
+                : refused(
+                    `${shots.length === 1 ? "the shot" : "the film"} is too heavy to draw at once (${why.heavy}). ${shots.length === 1 ? "Use get for the moves and their problems" : "Ask for one shot"}`,
+                  ),
           ),
       }),
     )

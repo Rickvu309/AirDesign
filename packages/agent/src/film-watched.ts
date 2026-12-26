@@ -12,11 +12,13 @@ type WatchedShot = {
   readonly faults: readonly Fault[]
   readonly carried?: number
   readonly holds?: boolean
+  readonly join?: string
   readonly jumps: readonly { readonly from: string; readonly to: string; readonly by: number }[]
   readonly idle: readonly number[]
   readonly short: readonly { readonly layer: string; readonly seconds: number; readonly needs: number }[]
   readonly empty?: readonly [number, number]
   readonly tallest: number
+  readonly speaks: boolean
   readonly plays: readonly {
     readonly layer: string
     readonly start: number
@@ -28,7 +30,7 @@ export type FilmWatched = {
   readonly shots: readonly WatchedShot[]
   readonly calm: { readonly still: number; readonly small: number; readonly big: number }
   readonly rests: readonly { readonly shot: string; readonly beat: number; readonly seconds: number }[]
-  readonly ending: number
+  readonly ending?: number
 }
 
 type WatchedCode =
@@ -50,7 +52,7 @@ const film = { dead: 3, ending: 1.5, tall: 0.1 } as const
 const mostPlays = 40
 const mostNames = 3
 
-const nothing: ReadonlySet<string> = new Set(["gone-words", "no-number", "no-text", "two-pivots"])
+const nothing: ReadonlySet<string> = new Set(["gone-words", "no-number", "no-text", "two-pivots", "twice"])
 
 const faultWords: Readonly<Record<string, Said>> = {
   late: say`starts when the shot is over, so nobody sees it. Start it sooner, or make the shot longer.`,
@@ -59,6 +61,7 @@ const faultWords: Readonly<Record<string, Said>> = {
   "no-number": say`counts, but the text holds no number. Write the number it ends on in the design.`,
   "no-text": say`changes something that this layer does not have.`,
   "two-pivots": say`turns around another point than the move before it. Give both the same pivot.`,
+  twice: say`carries on a layer that already carries on, or already became this one. Pair each layer once.`,
 }
 
 const rounded = (value: number) => Math.round(value * 10) / 10
@@ -68,7 +71,7 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
   const nameOf = (id: string) => named(fold, id as doom.NodeId)
   const found: WatchedProblem[] = []
   const add = (code: WatchedCode, note: Said, at = node) => found.push({ code, node: at, note })
-  if (shot.carried === 0 && shot.holds === false)
+  if (shot.carried === 0 && shot.join === undefined && shot.holds === false)
     add(
       "join-cut",
       say`Nothing carries on from the shot before. Pair a layer with same, or keep one thing where it was.`,
@@ -80,6 +83,13 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
       to as doom.NodeId,
     )
   for (const { why, layer, move } of shot.faults) {
+    if (why === "clash" && layer === "") {
+      add(
+        "move-clash",
+        say`One camera move starts while another is still going, and cuts it short. Let one end before the next starts.`,
+      )
+      continue
+    }
     const words = faultWords[why]
     if (words === undefined) continue
     const code = why === "late" ? "move-late" : why === "clash" ? "move-clash" : "move-nothing"
@@ -107,7 +117,7 @@ function wholeProblems({ shots, rests, ending }: FilmWatched): readonly WatchedP
   if (last === undefined) return []
   const found: WatchedProblem[] = []
   const add = (code: WatchedCode, id: string, note: Said) => found.push({ code, node: id as doom.NodeId, note })
-  const inside = ending > 0 ? rests.slice(0, -1) : rests
+  const inside = (ending ?? 0) > 0 ? rests.slice(0, -1) : rests
   for (const { shot, beat, seconds } of inside)
     if (seconds > film.dead)
       add(
@@ -115,14 +125,14 @@ function wholeProblems({ shots, rests, ending }: FilmWatched): readonly WatchedP
         shot,
         say`Nothing moves for ${rounded(seconds)} s from beat ${rounded(beat)}. Let the next thing begin sooner.`,
       )
-  if (ending < film.ending)
+  if (ending !== undefined && ending < film.ending)
     add(
       "film-ending",
       last.id,
       say`The last picture stands still for ${rounded(ending)} s. Let the end rest for 1.5 to 3 s.`,
     )
   const tallest = Math.max(...shots.map((shot) => shot.tallest))
-  if (tallest < film.tall)
+  if (shots.some(({ speaks }) => speaks) && tallest < film.tall)
     add(
       "film-timid",
       last.id,
@@ -153,8 +163,10 @@ function toldOf({ shots, calm }: FilmWatched) {
     nothingMoves: percent(calm.still),
     aSmallPartMoves: percent(calm.small),
     aLargePartMoves: percent(calm.big),
-    joins: shots.flatMap(({ id, carried, holds }) =>
-      carried === undefined ? [] : [{ into: id, carried, ...(holds === undefined ? {} : { holds }) }],
+    joins: shots.flatMap(({ id, carried, join, holds }) =>
+      carried === undefined
+        ? []
+        : [{ into: id, ...(join === undefined ? { carried } : { join }), ...(holds === undefined ? {} : { holds }) }],
     ),
   }
 }
@@ -182,7 +194,7 @@ export async function watched(
   const problems: WatchedProblem[] = []
   const left = { images, shown, sheets, notes, problems, wanted, deck }
   if (filmed === undefined || doom.deckProduct(fold) !== "motion") return left
-  const flat = deck.filter((id) => isFlat(fold, id))
+  const flat = deck.filter((id) => isFlat(fold, id) && doom.propOf(fold.nodes.get(id), "skipped") !== true)
   let whole: FilmWatched | undefined
   const plays: Record<string, readonly string[]> = {}
   const take = async (shots: readonly doom.NodeId[], beats?: readonly number[]) => {
@@ -192,20 +204,22 @@ export async function watched(
       if (!notes.includes(note)) notes.push(note)
       return undefined
     }
-    images.push(made.data)
+    images.push(...made.sheets.map(({ data }) => data))
+    notes.push(...made.notes.filter((note) => !notes.includes(note)))
     for (const shot of made.film.shots)
       if (shots.includes(shot.id as doom.NodeId) && !Object.hasOwn(plays, shot.id)) {
         plays[shot.id] = playsOf(fold, shot)
         problems.push(...problemsIn(fold, shot))
       }
-    return made.film
+    return made
   }
   const one = wanted.filter(({ slide }) => isFlat(fold, slide))
   for (const { slide, view } of one) if ((await take([slide], view?.beats)) !== undefined) shown.push(slide)
   if (flat.length > 0) {
-    whole = await take(flat)
-    if (whole !== undefined) {
-      sheets.push([...flat])
+    const made = await take(flat)
+    whole = made?.film
+    if (made !== undefined && whole !== undefined) {
+      sheets.push(...made.sheets.map(({ shots }) => shots as readonly doom.NodeId[] as doom.NodeId[]))
       problems.push(...wholeProblems(whole))
       if (whole.calm.big > busiest)
         notes.push(
@@ -217,6 +231,6 @@ export async function watched(
     ...left,
     ...(images.length === 0 ? {} : { film: { ...(whole && toldOf(whole)), plays } }),
     wanted: wanted.filter((each) => !one.includes(each)),
-    deck: flat.length === deck.length ? [] : deck,
+    deck: deck.every((id) => isFlat(fold, id)) && flat.length > 0 ? [] : deck,
   }
 }

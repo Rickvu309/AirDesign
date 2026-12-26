@@ -14,6 +14,7 @@ export type Fault = {
     | "no-number"
     | "no-text"
     | "two-pivots"
+    | "twice"
   readonly layer: string
   readonly move?: number
   readonly names?: string

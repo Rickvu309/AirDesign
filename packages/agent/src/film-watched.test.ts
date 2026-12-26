@@ -25,9 +25,10 @@ function watching(
   const filmed: Filmed = async (_deck, fold, shots, beats): Promise<FilmShown> => {
     asks.push({ shots, beats })
     const all = [...fold.nodes.values()].filter(({ type }) => type === "slide").map(({ id }) => id)
-    const quiet = { faults: [], jumps: [], idle: [], short: [], tallest: 0.2, plays: [] }
+    const quiet = { faults: [], jumps: [], idle: [], short: [], tallest: 0.2, speaks: true, plays: [] }
     return {
-      data: `moments ${String(asks.length)}`,
+      sheets: [{ data: `moments ${String(asks.length)}`, shots }],
+      notes: [],
       film: {
         shots: all.map((id, at) => ({ id, ...quiet, ...told(id, at) })),
         calm: { still: 1 - big - 0.1, small: 0.1, big },
