@@ -4,7 +4,16 @@ import { say, type Said } from "@airdesign/taste"
 type Shot = doom.FilmShot
 type Eye = Shot["camera"]["from"]
 
-const codes = ["shot-round", "shot-still", "shot-late", "shot-twice", "shot-empty"] as const
+const codes = [
+  "shot-round",
+  "shot-still",
+  "shot-late",
+  "shot-twice",
+  "shot-empty",
+  "shot-bare",
+  "shot-whole",
+  "shot-short",
+] as const
 export type FilmProblem = { readonly code: (typeof codes)[number]; readonly node: doom.NodeId; readonly note: Said }
 
 const flatFrom = 15
@@ -23,7 +32,19 @@ const litAlike = ({ light: one }: Shot, { light: other }: Shot): boolean =>
 
 const crowdOf = ({ actors: [lead] }: Shot) => lead?.clone.how
 
-function wordsFor(shot: Shot, before: Shot | undefined): readonly (readonly [FilmProblem["code"], Said])[] {
+const leapLands = 5
+const seenFalling = 0.6
+const comesIn = ({ at, move }: Shot["actors"][number], beats: number) =>
+  at + (move.how === "drop" && move.amount > 0.3 ? seenFalling * Math.min(1, (beats - at) / 2) : 0)
+
+const repeats = ({ set: was, actors: [one] }: Shot, { set, actors: [other] }: Shot) =>
+  was?.name === set?.name && (set === undefined || one?.cast === other?.cast)
+
+function wordsFor(
+  shot: Shot,
+  before: Shot | undefined,
+  uncut: ReadonlySet<string>,
+): readonly (readonly [FilmProblem["code"], Said])[] {
   const { camera, actors, beats } = shot
   const [lead] = actors
   const found: (readonly [FilmProblem["code"], Said])[] = []
@@ -46,10 +67,24 @@ function wordsFor(shot: Shot, before: Shot | undefined): readonly (readonly [Fil
     if (at >= beats || end > beats)
       found.push(["shot-late", say`Actor ${index + 1} arrives at beat ${end}, and the shot ends at beat ${beats}.`])
   }
+  const bare = Math.min(...actors.map((actor) => comesIn(actor, beats)))
+  const worded = shot.word.place !== "none" && shot.word.text.trim() !== ""
+  if (bare > (before === undefined ? 0.5 : 1) && bare < beats && !worded && shot.set === undefined)
+    found.push(["shot-bare", say`The picture is empty until beat ${Math.round(bare * 10) / 10}.`])
+  if (shot.set?.name === "leap" && beats <= leapLands)
+    found.push([
+      "shot-short",
+      say`leap lands on beat ${leapLands}, and this shot ends at beat ${beats}. Give it 6 or more.`,
+    ])
+  if (shot.set?.name === "leap" && lead !== undefined && uncut.has(lead.cast))
+    found.push([
+      "shot-whole",
+      say`leap needs a photo with its background and the product cut out of it. This photo lacks one of the two, so nothing jumps.`,
+    ])
   if (
     before !== undefined &&
     crowdOf(before) === crowdOf(shot) &&
-    before.set?.name === shot.set?.name &&
+    repeats(before, shot) &&
     litAlike(before, shot) &&
     nearly(before.camera.from, camera.from) &&
     nearly(before.camera.to, camera.to)
@@ -63,6 +98,11 @@ export const shotIn = (view: doom.Doom, slide: doom.NodeId): Shot | undefined =>
 
 export function filmProblems(view: doom.Doom, slides: readonly doom.NodeId[]): readonly FilmProblem[] {
   const wanted = new Set(slides)
+  const uncut = new Set(
+    doom
+      .materialsOf(doom.propOf(doom.deckNode(view), "film"))
+      .flatMap(([id, { made }]) => (made?.cut === undefined ? [id] : [])),
+  )
   let before: Shot | undefined
   return doom.slidesOf(view).flatMap(({ id }) => {
     const shot = shotIn(view, id)
@@ -70,6 +110,6 @@ export function filmProblems(view: doom.Doom, slides: readonly doom.NodeId[]): r
     before = shot
     if (!wanted.has(id)) return []
     if (shot === undefined) return [{ code: "shot-empty" as const, node: id, note: say`This shot is empty.` }]
-    return wordsFor(shot, last).map(([code, note]) => ({ code, node: id, note }))
+    return wordsFor(shot, last, uncut).map(([code, note]) => ({ code, node: id, note }))
   })
 }
