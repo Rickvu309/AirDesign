@@ -1,10 +1,10 @@
 import { BoxGeometry, Matrix4, MeshBasicMaterial, Vector3 } from "three"
 import { expect, it } from "vitest"
-import { crowdOf } from "./crowd.js"
+import { crowdOf, startsAgain } from "./crowd.js"
 
 it("glides a copy between the ends of the shutter, and never drags one that starts again across the picture", () => {
   const [skin, shade] = [new MeshBasicMaterial(), new MeshBasicMaterial()]
-  const crowd = crowdOf(new BoxGeometry(), skin, shade, 8)
+  const crowd = crowdOf(new BoxGeometry(), skin, shade, 8, startsAgain)
   const put = (heights: readonly number[], when: "open" | "close") => {
     crowd.begin()
     for (const height of heights) crowd.put(new Matrix4().makeTranslation(0, height, 0), -1, 1)

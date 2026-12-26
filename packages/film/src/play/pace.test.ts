@@ -52,5 +52,11 @@ it("knows that a frame with fast movement gets more samples than a quick look as
   const pace = paceOf()
   pace.drew(light, { around: 0, drawing: 320, passes: 32, swift: true }, { ...quality, passes: 8 })
   const secondsAt = (passes: number) => pace.secondsFor([{ shot: light, drawn: 100, share: 1 }], { ...quality, passes })
-  expect([secondsAt(4), secondsAt(8), secondsAt(64)]).toEqual([32, 32, 64])
+  expect([secondsAt(4), secondsAt(8), secondsAt(64)]).toEqual([4, 32, 64])
+})
+
+it("remembers when a fast frame was clean before the most samples", () => {
+  const pace = paceOf()
+  pace.drew(light, { around: 0, drawing: 320, passes: 32, swift: true }, { ...quality, passes: 64 })
+  expect(pace.secondsFor([{ shot: light, drawn: 100, share: 1 }], { ...quality, passes: 64 })).toBe(32)
 })

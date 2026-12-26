@@ -11,20 +11,25 @@ type Spent = {
   frames: number
   drawing: number
   passes: number
-  swift: number
   readonly calm: Map<number, number>
+  readonly swift: Map<number, number>
 }
 type Left = Pick<Piece, "shot" | "drawn"> & { readonly share: number }
 
 export const swiftPasses = 32
+const swiftLook = 8
 const fewPasses = 2
 const anyShot = ""
 
 const areaOf = ({ width, height }: Quality) => width * height
 
+const limitFor = (swift: boolean, wanted: number) =>
+  swift && wanted >= swiftLook ? Math.max(swiftPasses, wanted) : wanted
+
 function passesFor({ calm, swift, frames }: Spent, wanted: number): number {
-  let sum = swift * Math.max(swiftPasses, wanted)
+  let sum = 0
   for (const [passes, times] of calm) sum += Math.min(passes, wanted) * times
+  for (const [passes, times] of swift) sum += Math.min(passes, limitFor(true, wanted)) * times
   return Math.max(fewPasses, sum / frames)
 }
 
@@ -36,7 +41,7 @@ export function paceOf() {
 
   function spentOn(area: number, shot: string): Spent {
     const shots = sizes.get(area) ?? new Map<string, Spent>()
-    const spent = shots.get(shot) ?? { around: 0, frames: 0, drawing: 0, passes: 0, swift: 0, calm: new Map() }
+    const spent = shots.get(shot) ?? { around: 0, frames: 0, drawing: 0, passes: 0, calm: new Map(), swift: new Map() }
     sizes.set(area, shots)
     shots.set(shot, spent)
     return spent
@@ -49,14 +54,14 @@ export function paceOf() {
 
   return {
     drew({ id }: Piece["shot"], { around, drawing, passes, swift }: Cost, quality: Quality) {
-      const used = passes < quality.passes ? passes : Infinity
+      const used = passes < limitFor(swift, quality.passes) ? passes : Infinity
       for (const spent of [spentOn(areaOf(quality), id), spentOn(areaOf(quality), anyShot)]) {
         spent.around += around
         spent.frames++
         spent.drawing += drawing
         spent.passes += passes
-        if (swift) spent.swift++
-        else spent.calm.set(used, (spent.calm.get(used) ?? 0) + 1)
+        const kind = swift ? spent.swift : spent.calm
+        kind.set(used, (kind.get(used) ?? 0) + 1)
       }
     },
     secondsFor(left: readonly Left[], quality: Quality): number | null {

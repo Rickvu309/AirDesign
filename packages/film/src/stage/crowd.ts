@@ -10,7 +10,7 @@ import {
 import type { Moment } from "../light/show.js"
 
 const white = new Color(1, 1, 1)
-const startsAgain = 2
+export const startsAgain = 2
 
 type Ends = { readonly places: Float32Array; readonly cuts: Float32Array; count: number }
 
@@ -32,7 +32,13 @@ function sharing(geometry: BufferGeometry): BufferGeometry {
   return shared
 }
 
-export function crowdOf(geometry: BufferGeometry, surface: Surface, shade: Surface, room: number): Crowd {
+export function crowdOf(
+  geometry: BufferGeometry,
+  surface: Surface,
+  shade: Surface,
+  room: number,
+  furthest = Infinity,
+): Crowd {
   const body = sharing(geometry)
   const cuts = new InstancedBufferAttribute(new Float32Array(room * 2), 2).setUsage(DynamicDrawUsage)
   body.setAttribute("cut", cuts)
@@ -101,8 +107,7 @@ export function crowdOf(geometry: BufferGeometry, surface: Surface, shade: Surfa
       }
       for (let at = 0; at < both * 16; at += 16) {
         const apart = (part: number) => open.places[at + part]! - close.places[at + part]!
-        if (Math.hypot(apart(12), apart(13), apart(14)) > startsAgain)
-          places.set(nearer.places.subarray(at, at + 16), at)
+        if (Math.hypot(apart(12), apart(13), apart(14)) > furthest) places.set(nearer.places.subarray(at, at + 16), at)
       }
       show(shown)
     },
