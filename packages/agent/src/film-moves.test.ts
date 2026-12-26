@@ -1,0 +1,169 @@
+import * as doom from "@airdesign/doom"
+import { expect, it } from "vitest"
+
+import { memoryDecks, started } from "./testing/memory-decks.js"
+import { callTool } from "./index.js"
+import { openFilm, photo } from "./testing/open-film.js"
+
+const shot = `const shot = insert({ kind: "shot", name: "Ask", beats: 8, ground: "accent1" })
+  const card = insert({ parent: shot, kind: "frame", name: "Card", box: { x: 400, y: 300, w: 800, h: 400 } })
+  const send = insert({ parent: card, kind: "shape", shape: "rect", name: "Send", box: { x: 600, y: 300, w: 100, h: 40 } })
+  const hand = insert({ parent: shot, kind: "shape", shape: "rect", name: "Hand", box: { x: 1500, y: 900, w: 40, h: 40 } })
+`
+
+it("designs a shot of layers and says how they move, tied to each other", async () => {
+  const { landed, fold } = await openFilm()
+  const { result } = await landed(`${shot}
+    const there = animate({ target: hand, at: 1, feel: "soft", to: { on: send, x: 4 }, press: true })
+    const pressed = animate({ target: send, after: there, for: 0.2, feel: [0.2, 0, 0, 1], to: { scale: 0.9 }, back: true })
+    animate({ targets: [card, hand], show: 0.5 })
+    animate({ target: card, before: send, plus: -0.5, from: { fill: "accent2", as: hand } })
+    ;({ shot, card, send, hand, there, pressed, all: get(), read: get({ target: shot }), one: get({ target: send }) })`)
+  const { send, hand, card } = result
+  expect(result.there).toEqual({ layer: hand, move: 1 })
+  expect(result.all).toMatchObject({ problems: [], shots: [{ name: "Ask", beats: 8, starts: 0, seconds: 4 }] })
+  expect(result.read).toMatchObject({ kind: "slide", beats: 8 })
+  expect(result.read.moves[hand].moves).toEqual([
+    { id: 1, at: 1, feel: "soft", to: { on: send, x: 4 }, press: true },
+    { id: 2, at: 0.5, for: 0, feel: "cut", from: { opacity: 0 } },
+  ])
+  expect(result.one.moves).toEqual({
+    [send]: {
+      moves: [
+        {
+          id: 1,
+          after: { layer: hand, move: 1 },
+          for: 0.2,
+          feel: { x1: 0.2, y1: 0, x2: 0, y2: 1 },
+          to: { scale: 0.9 },
+          back: true,
+        },
+      ],
+    },
+  })
+  expect(result.read.moves[card].moves[1]).toMatchObject({
+    before: { layer: send, move: 1 },
+    plus: -0.5,
+    from: { as: hand },
+  })
+  expect(doom.slidesOf(fold())).toHaveLength(1)
+})
+
+it("changes one move, takes one out, and leaves the others as they were", async () => {
+  const { landed, fold } = await openFilm()
+  const { result } = await landed(`${shot}
+    const first = animate({ target: send, at: 1, to: { x: 10 } })
+    const second = animate({ target: send, at: 2, to: { x: 20 } })
+    animate({ target: first, after: hand, feel: "heavy" })
+    ;({ send, hand, first, second })`)
+  const moves = () => doom.propOf(fold().nodes.get(result.send), "motion")?.moves
+  expect(moves()).toEqual([
+    { id: 1, after: { layer: result.hand }, feel: "heavy", to: { x: 10 } },
+    { id: 2, at: 2, to: { x: 20 } },
+  ])
+  await landed(`remove({ target: ${JSON.stringify(result.first)} })`)
+  expect(moves()).toEqual([{ id: 2, at: 2, to: { x: 20 } }])
+  await landed(`remove({ target: ${JSON.stringify(result.second)} })`)
+  expect(moves()).toBeUndefined()
+})
+
+it("sends a layer inside a card to a point of the shot, and frames several layers", async () => {
+  const { landed } = await openFilm()
+  const { result } = await landed(`${shot}
+    animate({ target: send, at: 1, to: { place: [960, 540] } })
+    camera({ shot, moves: [{ at: 0, see: card }, { at: 2, see: [send, hand], fill: 1, feel: "guided" }] })
+    ;({ card, read: get({ target: shot }), send })`)
+  expect(result.read.moves[result.send].moves[0].to).toEqual({ x: 960 - 1050, y: 540 - 620 })
+  expect(result.read.camera).toEqual([
+    { at: 0, see: result.card },
+    { at: 2, x: 1270, y: 770, w: expect.closeTo((340 * 1920) / 1080), feel: "guided" },
+  ])
+})
+
+it("moves everything from a beat on, with the camera, and leaves what is tied to follow", async () => {
+  const { landed } = await openFilm()
+  const { result } = await landed(`${shot}
+    const early = animate({ target: card, at: 1, from: { opacity: 0 } })
+    const late = animate({ target: hand, at: 4, to: { x: 5 } })
+    animate({ target: send, after: late, to: { x: 5 } })
+    camera({ shot, moves: [{ at: 0, see: card }, { at: 4, see: send }] })
+    const { beats } = shift({ shot, from: 4, by: 1.5 })
+    ;({ beats, card, send, hand, read: get({ target: shot }) })`)
+  const { read, card, send, hand } = result
+  expect(result.beats).toBe(9.5)
+  expect([card, hand, send].map((id) => read.moves[id].moves[0].at)).toEqual([1, 5.5, undefined])
+  expect(read.camera.map(({ at }: { at: number }) => at)).toEqual([0, 5.5])
+})
+
+it("carries a layer of one shot into the next, once, and says what joins them", async () => {
+  const { landed, run } = await openFilm()
+  const { result } = await landed(`${shot}
+    const next = insert({ kind: "shot", name: "Plan", beats: 6, join: { how: "push", side: "left" } })
+    const plan = insert({ parent: next, kind: "shape", shape: "rect", box: { x: 200, y: 200, w: 900, h: 600 } })
+    animate({ target: plan, at: 2, to: { y: 5 } })
+    same({ from: hand, to: plan })
+    const kept = same({ from: send, to: plan, feel: "heavy" })
+    update({ target: next, beats: 7 })
+    ;({ next, plan, send, card, kept, read: get({ target: next }) })`)
+  expect(result.read).toMatchObject({ name: "Plan", beats: 7, starts: 4, join: { how: "push", side: "left" } })
+  expect(result.read.moves[result.plan].moves).toEqual([
+    { id: result.kept.move, at: 0, for: 1, feel: "heavy", from: { as: result.send } },
+    { id: 1, at: 2, to: { y: 5 } },
+  ])
+  await landed(`update({ target: "${result.next}", join: null })`)
+  expect((await landed(`get({ target: "${result.next}" }).join ?? "cut"`)).result).toBe("cut")
+  expect((await run(`same({ from: "${result.plan}", to: "${result.send}" })`)).note).toContain("comes right after")
+})
+
+it("puts a layer above or under another one, in the same frame", async () => {
+  const { landed } = await openFilm()
+  const { result } = await landed(`${shot}
+    const under = insert({ kind: "shape", shape: "rect", under: send, box: { x: 0, y: 0, w: 50, h: 50 } })
+    const above = insert({ kind: "shape", shape: "rect", above: card, box: { x: 0, y: 0, w: 50, h: 50 } })
+    const group1 = group({ targets: [above, hand], name: "Both" })
+    ;({ inCard: get({ target: card }).children, inShot: get({ target: shot }).children, send, card, under, group1 })`)
+  expect(result.inCard).toEqual([result.under, result.send])
+  expect(result.inShot).toEqual([result.card, result.group1])
+})
+
+it("keeps layers out of a shot of a photo, and refuses a move it can't read in words", async () => {
+  const { landed, run } = await openFilm()
+  const { result } = await landed(`${photo}const old = insert({ kind: "shot", photo })\n${shot};({ old, shot, send })`)
+  for (const [script, says] of [
+    [`insert({ parent: "${result.old}", kind: "text", text: "Hi" })`, "is a shot of a photo"],
+    [`insert({ kind: "text", text: "Hi" })`, "Give the shot"],
+    [`camera({ shot: "${result.old}", moves: [] })`, "is a shot of a photo"],
+    [`animate({ target: "${result.shot}", at: 1, to: { x: 1 } })`, "camera({ shot, moves })"],
+    [`animate({ target: "${result.send}", at: 1, after: "${result.send}" })`, "Say once when it starts"],
+    [`animate({ target: "${result.send}", at: 1, to: { left: 4 } })`, "A move takes no left"],
+    [`animate({ target: "${result.send}", at: 1, steps: 4 })`, "Give a list such as"],
+    [`animate({ target: "${result.send}", at: 1, feel: [1, 2] })`, "four numbers"],
+    [`animate({ target: "${result.send}", show: 1, feel: "soft" })`, "Send show alone"],
+    [`animate({ target: { layer: "${result.send}", move: 9 }, at: 1 })`, "has no move 9"],
+    [`animate({ target: "${result.send}", at: 1, feel: "springy" })`, "field feel. Give soft, guided"],
+    [
+      `animate({ target: "${result.send}", at: 1, from: { y: 4, opacity: 40 } })`,
+      "field from.opacity. Give a number from 0",
+    ],
+    [`animate({ target: "${result.send}", at: 1, steps: [{ at: 0 }, { at: 1, scale: -1 }] })`, "field steps.1.scale."],
+    [`animate({ target: "${result.send}", at: 1, by: "syllable" })`, "field by. Give letter, word"],
+    [`animate({ target: "${result.send}", depth: 40 })`, "field depth."],
+    [`camera({ shot: "${result.shot}", moves: [{ at: 0 }, { at: 1, fill: 0 }] })`, "field moves.1.fill."],
+    [`camera({ shot: "${result.shot}", moves: [{ see: "${result.send}" }] })`, "field moves.0.at. Give beats"],
+    [`update({ target: "${result.shot}", join: "melt" })`, "field join.how. Give match"],
+    [`update({ target: "${result.shot}", beats: 4.2 })`, "field beats."],
+    [`update({ target: "${result.shot}", camera: "push" })`, "takes no camera"],
+  ] as const) {
+    const { ok, note } = await run(script)
+    expect({ ok, says: String(note).includes(says) }, `${script}: ${String(note)}`).toEqual({ ok: false, says: true })
+  }
+})
+
+it("keeps the words of a film out of a deck", async () => {
+  const decks = memoryDecks(started)
+  const session = { agent: "aira", once: "one", mint: () => "minted" }
+  const { fields } = await callTool("airdesign_execute", { script: "createDeck()" }, session, decks)
+  const args = { deck: (fields as { deck: string }).deck, script: "animate({ target: get().slides[0], at: 1 })" }
+  const answer = await callTool("airdesign_execute", args, { ...session, once: "two" }, decks)
+  expect(answer.fields).toMatchObject({ ok: false, note: expect.stringContaining("animate works in a film") })
+})

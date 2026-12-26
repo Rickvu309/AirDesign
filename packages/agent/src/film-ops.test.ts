@@ -71,10 +71,10 @@ it("refuses what a film has no word for, and says what it takes", async () => {
   const { run } = await openFilm()
   const shot = (fields: string) => run(`${photo}insert({ kind: "shot", photo, ${fields} })`)
   for (const [script, says] of [
-    ['insert({ kind: "text", text: "Hi" })', 'insert({ kind: "shot" })'],
-    ['group({ targets: ["a"] })', "A film takes no group"],
+    ['insert({ kind: "text", text: "Hi" })', "Give the shot"],
+    ["define({})", "A film takes no define"],
     ["variables({ tempo: 300 })", "field tempo. The wrong form. Accepted form: A number from 60 to 190"],
-    ['insert({ kind: "shot" })', 'insert({ kind: "photo"'],
+    ['insert({ kind: "shot", camera: "push" })', 'insert({ kind: "photo"'],
   ] as const)
     expect((await run(script)).note).toContain(says)
   for (const [fields, says] of [

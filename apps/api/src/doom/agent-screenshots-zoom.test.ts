@@ -69,3 +69,28 @@ it("paints each view on the server although the open tab has the whole slide, an
   expect(new Set(views).size).toBe(5)
   expect(await taken({ zoom: layer!.id })).toBe(views[2])
 })
+
+it("paints a film's shot of layers without an open tab", async () => {
+  const props = {
+    box: { x: 600, y: 300, w: 400, h: 400, rotation: 0, flipH: false, flipV: false },
+    fills: [{ kind: "solid" as const, color: { var: "text" as const } }],
+  }
+  const made = doom.doomFromTree({
+    theme: testTheme,
+    size: { w: 1920, h: 1080, product: "motion" },
+    slides: [{ props: { timing: { beats: 4 } }, children: [{ type: "shape", props }] }],
+  })
+  const screenshots = deckPainter({
+    db: undefined as unknown as Sql,
+    email: "two@example.com",
+    shots,
+    wait: 1,
+    fonts,
+    originals: undefined,
+    stores: 1,
+  })
+  const id = "film" as Parameters<typeof screenshots>[0]
+  const answer = await screenshots(id, made.doom, made.slides, 1280)
+  if (answer === "no painter") throw new Error(answer)
+  expect(String(answer.get(made.slides[0]!)).length).toBeGreaterThan(1_000)
+})

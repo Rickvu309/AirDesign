@@ -1,5 +1,7 @@
 import { admin } from "./admin.js"
+import { animate } from "./animate.js"
 import { balance } from "./balance.js"
+import { camera } from "./camera.js"
 import { copy } from "./copy.js"
 import { createDeck } from "./create-deck.js"
 import { credits } from "./credits.js"
@@ -28,10 +30,12 @@ import { publishTemplate } from "./publish-template.js"
 import { remove } from "./remove.js"
 import { reorder } from "./reorder.js"
 import { replace } from "./replace.js"
+import { same } from "./same.js"
 import { screenshot } from "./screenshot.js"
 import { shapes } from "./shapes.js"
 import { share } from "./share.js"
 import { shareLink } from "./share-link.js"
+import { shift } from "./shift.js"
 import { template } from "./template.js"
 import { templateAccess } from "./template-access.js"
 import { templates } from "./templates.js"
@@ -43,7 +47,9 @@ import { variables } from "./variables.js"
 
 export const operations = {
   admin,
+  animate,
   balance,
+  camera,
   copy,
   createDeck,
   credits,
@@ -72,10 +78,12 @@ export const operations = {
   remove,
   reorder,
   replace,
+  same,
   screenshot,
   shapes,
   share,
   shareLink,
+  shift,
   template,
   templateAccess,
   templates,

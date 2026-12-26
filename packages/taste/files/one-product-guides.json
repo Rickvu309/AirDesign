@@ -27,5 +27,15 @@
     "real-size",
     "three-levels"
   ],
-  "motion": ["film", "film-apps", "film-camera", "film-ideas", "film-light", "film-scenes", "film-sound", "new-film"]
+  "motion": [
+    "film",
+    "film-apps",
+    "film-camera",
+    "film-ideas",
+    "film-light",
+    "film-moves",
+    "film-scenes",
+    "film-sound",
+    "new-film"
+  ]
 }

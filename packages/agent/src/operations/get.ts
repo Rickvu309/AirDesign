@@ -61,7 +61,7 @@ async function nodeRead(at: OperationContext, target: unknown, limit: unknown) {
       laid.problems.filter((found) => found.node === undefined || inside.has(found.node as doom.NodeId)),
       shown,
     ),
-    ...(laid.layout === "measured" && laid.heavy === undefined ? {} : { measured: false }),
+    ...(laid.boxes !== undefined && laid.heavy === undefined ? {} : { measured: false }),
   }
 }
 

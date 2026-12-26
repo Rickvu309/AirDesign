@@ -1,0 +1,148 @@
+import * as doom from "@airdesign/doom"
+
+import { checkTiming } from "./film-move-check.js"
+import { keepMoves, layerIn, movesUnder } from "./film-moves.js"
+import { type Fields, only, wrongIn } from "./film-photos.js"
+import { filmProblems, timingOf } from "./film-problems.js"
+import { shotFields } from "./film-shot-fields.js"
+import { joinFrom, writeTiming } from "./film-timing.js"
+import type { Operation, OperationContext } from "./operation.js"
+import { get } from "./operations/get.js"
+import { insert } from "./operations/insert.js"
+import { update } from "./operations/update.js"
+
+const usualBeats = 8
+const flatFields = ["name", "idea", "beats", "ground", "sound", "join"] as const
+const ofPhotos = shotFields.filter((field) => !flatFields.some((own) => own === field))
+
+export const asksFlat = (asked: Fields) => !ofPhotos.some((field) => asked[field] !== undefined)
+
+export const isFlat = (view: doom.Doom, slide: doom.NodeId) => timingOf(view, slide) !== undefined
+
+function labelsOf(at: OperationContext, { name, idea, ground }: Fields) {
+  for (const [field, value] of Object.entries({ name, idea }))
+    if (value !== undefined && typeof value !== "string") wrongIn(at)(field, `Give ${field} as words.`)
+  if (
+    typeof ground === "string" &&
+    !/^#[\da-f]{6}([\da-f]{2})?$/i.test(ground) &&
+    doom.namedColor(ground) === undefined
+  )
+    wrongIn(at)("ground", "Give a hex of six digits, one of the film's colors, or a fill as a slide takes it.")
+  return {
+    ...(name === undefined ? {} : { name: name as string }),
+    ...(idea === undefined ? {} : { notes: idea as string }),
+  }
+}
+
+async function painted(at: OperationContext, target: doom.NodeId, { ground }: Fields) {
+  if (ground !== undefined) await at.edit({ op: "update", target, fill: ground })
+}
+
+function timingFrom(at: OperationContext, was: doom.Timing, { beats, sound, join }: Fields): doom.Timing {
+  const { join: _join, sound: _sound, ...kept } = was
+  const [nextSound, nextJoin] = [
+    sound === undefined ? was.sound : sound,
+    join === undefined ? was.join : join === null || join === "cut" ? undefined : joinFrom(at, join),
+  ]
+  return {
+    ...kept,
+    ...(beats === undefined ? {} : { beats }),
+    ...(nextSound == null ? {} : { sound: nextSound }),
+    ...(nextJoin === undefined ? {} : { join: nextJoin }),
+  } as doom.Timing
+}
+
+export const insertFlat = (at: OperationContext, empty: doom.NodeId | undefined, asked: Fields) =>
+  at.allOrNothing(() => madeFlat(at, empty, asked))
+
+async function madeFlat(at: OperationContext, empty: doom.NodeId | undefined, asked: Fields) {
+  only(at, asked, ["after", ...flatFields], "A shot made of layers")
+  const { after } = asked
+  const timing = timingFrom(at, { beats: usualBeats }, asked)
+  checkTiming(at, timing)
+  const place = after === undefined ? {} : { after: after === null ? null : at.node(after, "after").id }
+  const added = await at.step({
+    op: "film",
+    shot: { ...place, ...(empty === undefined ? {} : { target: empty }), ...labelsOf(at, asked), timing },
+  })
+  const shot = empty ?? added.find((id) => at.view.nodes.get(id)?.type === "slide")
+  if (shot !== undefined) await painted(at, shot, asked)
+  return shot
+}
+
+export const updateFlat = (at: OperationContext, target: doom.NodeId, asked: Fields) =>
+  at.allOrNothing(async () => {
+    only(at, asked, flatFields, "A shot made of layers")
+    const { beats, sound, join } = asked
+    if ([beats, sound, join].some((value) => value !== undefined))
+      await writeTiming(at, target, timingFrom(at, timingOf(at.view, target)!, asked))
+    const labels = labelsOf(at, asked)
+    if (Object.keys(labels).length > 0) await at.step({ op: "film", shot: { target, ...labels } })
+    await painted(at, target, asked)
+  })
+
+export async function insertLayer(at: OperationContext, fields: Fields) {
+  const { above, under, ...asked } = fields
+  if (above !== undefined && under !== undefined) wrongIn(at)("under", "Give above or under, not both.")
+  const beside = above ?? under
+  const near = beside === undefined ? undefined : layerIn(at, beside, above === undefined ? "under" : "above")
+  const parent = asked.parent ?? (near === undefined ? undefined : doom.parentOf(at.view.nodes.get(near))?.id)
+  if (parent === undefined) wrongIn(at)("parent", "Give the shot, or a frame in it, that holds this layer.")
+  inFlat(at, parent, "parent")
+  const id = await insert.run(at, { ...asked, parent } as never)
+  if (near !== undefined && typeof id === "string")
+    await at.edit({ op: "move", targets: [id], ...(above === undefined ? { before: near } : { after: near }) })
+  return id
+}
+
+function inFlat(at: OperationContext, id: unknown, field: string) {
+  const node = at.node(id, field)
+  const slide = doom.slideOf(at.view, node.id) ?? node.id
+  if (!isFlat(at.view, slide))
+    wrongIn(at)(field, `${slide} is a shot of a photo. Layers go in a shot made without one: insert({ kind: "shot" }).`)
+}
+
+export const updateLayer = (at: OperationContext, fields: Fields) => update.run(at, fields as never)
+
+export async function readFlat(at: OperationContext, target: unknown) {
+  const node = at.node(target, "target")
+  const read = (await get.run(at, { target } as never)) as Fields
+  const moves = Object.fromEntries(movesUnder(at.view, node.id))
+  if (node.type !== "slide") return { ...read, moves }
+  return { ...read, ...timingOf(at.view, node.id), moves, problems: filmProblems(at.view, [node.id]) }
+}
+
+export const layerVerbs: readonly string[] = ["group", "ungroup", "replace", "reorder", "balance", "draw"]
+
+export function onLayers(held: Operation): Operation {
+  if (held.readsNoDeck === true) return held
+  return {
+    ...held,
+    run: async (at, fields) => {
+      const { target, targets, parent } = fields as Fields
+      const named = [target, ...(Array.isArray(targets) ? targets : [targets]), parent]
+      for (const id of named.filter((each) => each !== undefined)) inFlat(at, id, "target")
+      if (held.name !== "replace") return held.run(at, fields)
+      const was = at.node(target, "target").id
+      const motion = doom.propOf(at.view.nodes.get(was), "motion")
+      const now = await held.run(at, fields)
+      if (typeof now === "string") await keepMoves(at, was, motion ?? { moves: [] }, at.node(now, "target").id)
+      return now
+    },
+  }
+}
+
+export function movesLayers(held: Operation): Operation {
+  if (held.readsNoDeck === true) return held
+  return {
+    ...held,
+    run: (at, fields) => {
+      const { target, targets, parent, after, before } = fields as Fields
+      const isShot = (id: unknown) => typeof id === "string" && at.view.nodes.get(id as doom.NodeId)?.type === "slide"
+      if (parent !== undefined) inFlat(at, parent, "parent")
+      const named = [target, ...(Array.isArray(targets) ? targets : [targets]), after, before]
+      for (const id of named) if (id != null && !isShot(id)) inFlat(at, id, "target")
+      return held.run(at, fields)
+    },
+  }
+}

@@ -7,6 +7,8 @@ description: "Run when the film is for an app, a web app or a tool: which screen
 
 The interface is the material. Film the real screens. Never draw a screen the person doesn't have, and never show a number, a customer or a feature that isn't there. When you miss a screen, ask for it.
 
+A shot can also be built from layers, flat and sharp, where buttons press, words are typed and cards open: `film-moves` has the words for it.
+
 ## 1. The one action
 
 What does a person do here, and what do they get? Ask and get a chart. Scan and get paid. Type a command and see it pass. The film is that action, made huge, from start to finish. If it needs a third screen it is a tour: choose a smaller one.

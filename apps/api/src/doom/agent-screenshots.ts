@@ -16,6 +16,10 @@ const tabHeadStart = 3_000
 const tabAnswer = 15_000
 const filmHeadStart = 10_000
 const filmAnswer = 40_000
+const photoShotsNeedATab =
+  "No picture of the shots of a photo: they come from an AirDesign tab with this film open, and none is open. Ask the person to open it."
+
+const ofLayers = (fold: doom.Doom, slide: doom.NodeId) => doom.propOf(fold.nodes.get(slide), "timing") !== undefined
 
 const slideKey = (fold: doom.Doom, slide: doom.NodeId) =>
   createHash("sha256").update(doom.slideKeyText(fold, slide)).digest("hex")
@@ -41,8 +45,6 @@ export function deckPainter({
 }: Painting): NonNullable<DeckHost["screenshots"]> {
   return async (deck, fold, slides, width, view) => {
     const keys = slides.map((slide) => ({ slide, key: slideKey(fold, slide) }))
-    if (doom.deckProduct(fold) === "motion")
-      return shots.take(shelfOf(deck, email), keys, Math.max(wait, filmHeadStart), filmAnswer)
     const usual = Math.min(screenshotWidths.usual, doom.deckOf(fold).size.w)
     const pixels = width ?? usual
     const rooms = pictureRooms(fold, slides, pixels / doom.deckOf(fold).size.w)
@@ -69,6 +71,20 @@ export function deckPainter({
         sources,
       })
     const shelf = shelfOf(deck, email)
+    if (doom.deckProduct(fold) === "motion") {
+      const drawn = await Promise.all(
+        keys.filter(({ slide }) => ofLayers(fold, slide)).map(async (key) => [key.slide, await onServer(key)] as const),
+      )
+      const lit = keys.filter(({ slide }) => !ofLayers(fold, slide))
+      const taken =
+        lit.length === 0 ? undefined : await shots.take(shelf, lit, Math.max(wait, filmHeadStart), filmAnswer)
+      if (taken === "no painter" && drawn.length === 0) return taken
+      const unlit = lit.map(({ slide }) => [slide, { failure: "refused", note: photoShotsNeedATab } as const] as const)
+      return new Map<doom.NodeId, SlideShot>([
+        ...drawn,
+        ...(taken === undefined ? [] : taken === "no painter" ? unlit : taken),
+      ])
+    }
     const usually = pixels === usual && view === undefined
     const tabFirst = async (asked: readonly ScreenshotKey[]) => {
       const taken = usually && asked.length > 0 ? await shots.take(shelf, asked, wait, tabAnswer) : "no painter"

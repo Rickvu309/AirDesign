@@ -1,0 +1,195 @@
+import * as doom from "@airdesign/doom"
+import { expect, it } from "vitest"
+
+import { openFilm, photo } from "./testing/open-film.js"
+
+const box = (x: number, y: number, w: number, h: number) =>
+  `kind: "shape", shape: "rect", box: ${JSON.stringify({ x, y, w, h })}`
+const shot = `const shot = insert({ kind: "shot", name: "Ask", beats: 8 })
+  const card = insert({ parent: shot, kind: "frame", box: { x: 400, y: 300, w: 800, h: 400 } })
+  const send = insert({ parent: card, ${box(600, 300, 100, 40)} })
+  const hand = insert({ parent: shot, ${box(1500, 900, 40, 40)} })
+`
+const next = `const next = insert({ kind: "shot", name: "Plan", beats: 6 })
+  const plan = insert({ parent: next, ${box(200, 200, 900, 600)} })
+  const list = insert({ parent: next, ${box(1200, 200, 300, 600)} })
+`
+const movesOf = (view: doom.Doom, id: string) => doom.propOf(view.nodes.get(id as doom.NodeId), "motion")?.moves
+
+it("keeps the idea of a shot, and answers with its first beat and no word on its layout", async () => {
+  const { landed } = await openFilm()
+  const { result, note } = await landed(`${shot}${next}update({ target: shot, idea: "Someone asks" })
+    ;({ all: get().shots, read: get({ target: shot }) })`)
+  expect(result.all).toMatchObject([
+    { idea: "Someone asks", first: 0 },
+    { first: 8, starts: 4 },
+  ])
+  expect(result.read.problems).toEqual([])
+  expect(result.read).not.toHaveProperty("measured")
+  expect(String(note)).not.toContain("Layout")
+})
+
+it("keeps the moves of a layer that is replaced, and of those tied to it", async () => {
+  const { landed, fold } = await openFilm()
+  const { result } = await landed(`${shot}${next}
+    const there = animate({ target: hand, at: 1, to: { on: send } })
+    animate({ target: send, after: there, to: { scale: 0.9 } })
+    animate({ target: card, after: send, to: { x: 4 } })
+    camera({ shot, moves: [{ at: 1, see: send }] })
+    same({ from: send, to: plan })
+    const round = replace({ target: send, kind: "shape", shape: "ellipse" })
+    ;({ round, hand, card, plan, camera: get({ target: shot }).camera, problems: get().problems })`)
+  const { round, hand, card, plan, camera, problems } = result
+  expect(problems).toEqual([])
+  expect(camera).toEqual([{ at: 1, see: round }])
+  expect(movesOf(fold(), round)).toEqual([{ id: 1, after: { layer: hand, move: 1 }, to: { scale: 0.9 } }])
+  expect(movesOf(fold(), hand)?.[0]?.to).toEqual({ on: round })
+  expect(movesOf(fold(), card)?.[0]?.after).toEqual({ layer: round, move: 1 })
+  expect(movesOf(fold(), plan)?.[0]?.from).toEqual({ as: round })
+})
+
+it("tells which moves lost what they name, and never gives their number to another move", async () => {
+  const { landed } = await openFilm()
+  const { result } = await landed(`${shot}
+    const first = animate({ target: hand, at: 1, to: { x: 1 } })
+    const second = animate({ target: hand, at: 2, to: { x: 2 } })
+    animate({ target: send, after: second, to: { scale: 2 } })
+    const shot2card = insert({ parent: shot, ${box(0, 0, 40, 40)} })
+    remove({ target: second })
+    const third = animate({ target: hand, at: 7, to: { x: 3 } })
+    const wait = animate({ target: shot2card, at: 1, to: { x: 1 } })
+    animate({ target: wait, after: animate({ target: shot2card, after: wait, to: { y: 1 } }) })
+    ;({ first, third, hand, notes: get().problems.map(({ code, note }) => [code, note]) })`)
+  expect(result.third.move).toBe(3)
+  expect(result.notes).toEqual([
+    ["move-lost", expect.stringContaining("waits for a move that is not in this shot")],
+    ["move-lost", expect.stringContaining("waits for itself")],
+    ["move-lost", expect.stringContaining("waits for itself")],
+  ])
+  const { result: later } = await landed(`const shot = get().shots[0].id
+    const { children: [card, hand] } = get({ target: shot })
+    animate({ target: card, at: 3, to: { on: hand } })
+    camera({ shot, moves: [{ at: 0, see: hand }] })
+    remove({ target: hand })
+    get({ target: shot }).problems.map(({ note }) => note).join(" ")`)
+  expect(later).toContain("goes to or comes from a layer that is gone")
+  expect(later).toContain("The camera looks at a layer that is gone")
+})
+
+it("sends a layer to a point and frames it inside a turned frame", async () => {
+  const { landed } = await openFilm()
+  const { result } = await landed(`const shot = insert({ kind: "shot", beats: 8 })
+    const rot = insert({ parent: shot, kind: "frame", rotation: 90, box: { x: 400, y: 300, w: 800, h: 400 } })
+    const dot = insert({ parent: rot, ${box(0, 0, 100, 40)} })
+    animate({ target: dot, at: 1, to: { place: [960, 540] } })
+    animate({ target: dot, at: 3, to: { place: [960, 540], x: 10 } })
+    camera({ shot, moves: [{ at: 0, see: [dot], fill: 1 }, { at: 2, see: [rot], fill: 1 }] })
+    ;({ dot, read: get({ target: shot }) })`)
+  const [plain, beside] = result.read.moves[result.dot].moves
+  expect(plain.to).toEqual({ x: 390, y: 20 })
+  expect(beside.to).toEqual({ x: 390, y: 10 })
+  const [near, whole] = result.read.camera
+  expect(near).toMatchObject({ x: expect.closeTo(980), y: expect.closeTo(150) })
+  expect(whole).toMatchObject({ x: expect.closeTo(800), y: expect.closeTo(500), w: expect.closeTo((800 * 16) / 9) })
+})
+
+it("carries several layers over, one after another, and keeps the other moves of each", async () => {
+  const { landed, fold } = await openFilm()
+  const { result } = await landed(`${shot}${next}
+    const opens = animate({ target: plan, at: 3, from: { as: list } })
+    const [one, two] = same({ from: [send, hand], to: [plan, list], at: 0.5, every: 0.25, for: 2 })
+    animate({ target: list, after: one, to: { opacity: 0 } })
+    const again = same({ from: send, to: plan, feel: "heavy" })
+    ;({ plan, list, opens, one, two, again })`)
+  const { plan, list, opens, one, again } = result
+  expect(again).toEqual(one)
+  expect(movesOf(fold(), plan)).toMatchObject([
+    { id: one.move, at: 0, feel: "heavy" },
+    { id: opens.move, at: 3, from: { as: list } },
+  ])
+  expect(movesOf(fold(), list)).toMatchObject([{ at: 0.75, for: 2 }, { after: { layer: plan, move: one.move } }])
+})
+
+it("shifts what starts at beat 0 without saying so, and leaves what comes over from the shot before", async () => {
+  const { landed, fold } = await openFilm()
+  const { result } = await landed(`${shot}${next}
+    same({ from: hand, to: plan })
+    animate({ target: list, from: { opacity: 0 } })
+    animate({ target: list, plus: 1, to: { x: 4 } })
+    shift({ shot: next, by: 2 })
+    ;({ plan, list })`)
+  expect(movesOf(fold(), result.plan)).toMatchObject([{ at: 0 }])
+  expect(movesOf(fold(), result.list)).toMatchObject([{ at: 2 }, { at: 3 }])
+  expect(movesOf(fold(), result.list)?.[1]).not.toHaveProperty("plus")
+})
+
+it("changes a move from one kind to another, and takes a field out with null", async () => {
+  const { landed, fold } = await openFilm()
+  const { result } = await landed(`${shot}
+    const move = animate({ targets: [send, send], at: 1, to: { x: 4 }, back: true, by: "child", every: 0.1 })
+    animate({ target: move, steps: [{ at: 0, x: 0 }, { at: 1, x: 9 }], by: null, every: null, depth: 2 })
+    ;({ send, move })`)
+  expect(result.move).toEqual({ layer: result.send, move: 1 })
+  expect(movesOf(fold(), result.send)).toEqual([
+    {
+      id: 1,
+      at: 1,
+      steps: [
+        { at: 0, x: 0 },
+        { at: 1, x: 9 },
+      ],
+    },
+  ])
+  await landed(`animate({ target: ${JSON.stringify(result.move)}, to: { x: 2 }, depth: null })`)
+  expect(doom.propOf(fold().nodes.get(result.send), "motion")).toEqual({ moves: [{ id: 1, at: 1, to: { x: 2 } }] })
+})
+
+it("removes moves and layers in one call", async () => {
+  const { landed, fold } = await openFilm()
+  const { result } = await landed(`${shot}
+    const move = animate({ target: send, at: 1, to: { x: 4 } })
+    remove({ targets: [move, hand] })
+    ;({ send, hand, there: get({ target: shot }).children })`)
+  expect(result.there).not.toContain(result.hand)
+  expect(movesOf(fold(), result.send)).toBeUndefined()
+})
+
+it("refuses what can't be, in the words that were sent", async () => {
+  const { landed, run } = await openFilm()
+  const { result } = await landed(`${photo}const old = insert({ kind: "shot", photo })
+    ${shot}${next}const held = animate({ target: send, at: 1, to: { x: 1 } })
+    ;({ old, shot, send, hand, next, plan, held })`)
+  const names = `const { old, shot, send, hand, next, plan, held } = ${JSON.stringify(result)}\n`
+  for (const [script, says] of [
+    [`animate({ target: hand, after: { layer: send, move: 99 }, to: { x: 1 } })`, "has no move 99"],
+    [`animate({ target: held, after: held })`, "can't wait for itself"],
+    [`animate({ target: hand, with: shot, to: { x: 1 } })`, "field with. Give a layer of the same shot."],
+    [`animate({ target: hand, at: 1, to: { on: plan } })`, "field to.on. Give a layer of the same shot."],
+    [`camera({ shot, moves: [{ at: 0, see: plan }] })`, "field moves.0.see. Give a layer of the same shot."],
+    [`camera({ shot, moves: [{ at: 0, see: [send], fill: 0 }] })`, "field moves.0.fill."],
+    [`animate({ target: hand, at: 1, to: { text: 5 } })`, "field to.text. Give the words"],
+    [
+      `animate({ target: hand, at: 1, steps: [{ x: 1 }, { at: 1, x: 2 }] })`,
+      "field steps. Give 2 to 64 steps, each with at",
+    ],
+    [`animate({ target: hand, at: 1, steps: [{ at: 0, x: 1 }, { at: 1, feel: "no" }] })`, "field steps.1.feel."],
+    [`animate({ target: hand, at: 1, to: { x: 1 }, sound: "nope" })`, "field sound. Give one of none, hit"],
+    [`animate({ target: hand, show: false })`, "field show. Give the beat"],
+    [`update({ target: shot, sound: "nope" })`, "field sound. Give one of"],
+    [`update({ target: shot, join: { side: "left" } })`, "field join.how. Say how"],
+    [`update({ target: shot, ground: "beige" })`, "field ground."],
+    [`shift({ shot, by: 0.25 })`, "field by."],
+    [`shift({ shot, by: 300 })`, "field by. A shot lasts at most 256"],
+    [`same({ from: [send, hand], to: plan })`, "as many layers each"],
+    [`move({ targets: [hand], parent: old })`, "is a shot of a photo"],
+    [`insert({ kind: "shot", photo: get().photos[0].id, join: "fade" })`, "takes no join"],
+    [`remove({ target: { layer: send, move: 7 } })`, "has no move 7"],
+  ] as const) {
+    const { ok, note } = await run(`${names}${script}`)
+    expect({ ok, says: String(note).includes(says) }, `${script}: ${String(note)}`).toEqual({ ok: false, says: true })
+  }
+  const caught = await landed(`${names}try { insert({ kind: "shot", name: "A", beats: 4, ground: "beige" }) } catch {}
+    try { shift({ shot: next, by: 0.25 }) } catch {}
+    get().shots.length`)
+  expect(caught.result).toBe(3)
+})
