@@ -108,3 +108,44 @@ test("a row leaves its list whole, and what points at it goes along on top", asy
   const wanted = [[28, 27, 25], [40, 90, 200], white, ground]
   wanted.forEach((colour, at) => expect(far(colours[at]!, colour), JSON.stringify(colours)).toBeLessThan(4))
 })
+
+test("a ground drifts on under a cut, turns from a layer outwards, and answers a press", async ({ page }) => {
+  await openFilmPage(page, built)
+  const { failed, ...seen } = await page.evaluate(
+    async ([near, distant]) => (window as unknown as Tries).filmTries.grounds(near, distant),
+    [
+      [130, 163],
+      [600, 20],
+    ] as const,
+  )
+
+  const [said, blue] = [JSON.stringify(seen), [26, 92, 255]]
+  expect(failed).toEqual([])
+  expect(seen.drifts, said).toBeGreaterThan(4)
+  expect(seen.cut, said).toBeLessThan(4)
+  expect(far(seen.turning[0]!, blue), said).toBeLessThan(3)
+  expect(far(seen.turning[1]!, blue), said).toBeGreaterThan(60)
+  for (const colour of seen.turned) expect(far(colour, blue), said).toBeLessThan(8)
+  expect(seen.waves[0], said).toBe(0)
+  expect(seen.waves[1], said).toBeGreaterThan(100)
+  expect(seen.waves[2], said).toBeLessThan(10)
+})
+
+test("a moving ground goes with its shot through a join, a carry and a camera move", async ({ page }) => {
+  await openFilmPage(page, built)
+  const { failed, ...seen } = await page.evaluate(
+    async (spots) => (window as unknown as Tries).filmTries.groundsJoined(spots),
+    { accent: [270, 330], pushed: [610, 180], beside: [340, 180] } as const,
+  )
+
+  const [said, blue, cream] = [JSON.stringify(seen), [26, 92, 255], [244, 241, 234]]
+  expect(failed).toEqual([])
+  expect(far(seen.halfway.accent!, cream), said).toBeGreaterThan(30)
+  expect(far(seen.halfway.pushed!, blue), said).toBeLessThan(4)
+  expect(far(seen.halfway.beside!, cream), said).toBeLessThan(4)
+  expect(seen.carried, said).toBeLessThan(4)
+  expect(seen.beside, said).toBeGreaterThan(30)
+  expect(seen.further, said).toBeLessThan(8)
+  expect(far(seen.late[0]!, cream), said).toBeLessThan(4)
+  expect(far(seen.late[1]!, blue), said).toBeLessThan(4)
+})

@@ -3,12 +3,12 @@ import { clamp, smooth } from "../../pose/numbers.js"
 import { type Brush, type Layer, lay, setMatrix, sheets, type Tools } from "../brush.js"
 import { overhang } from "../covers.js"
 import { shadowReach } from "../effects.js"
-import { feelAt } from "../feel.js"
+import { onceThere } from "../feel.js"
 import { around, cornersIn, grown, type Matrix, sightMatrix } from "../geometry.js"
 import { meaner, type Moment, stepsFor } from "../mean.js"
 import { moverOf } from "../motion.js"
 import type { painterOf } from "../painter.js"
-import type { Ease, FlatShot, Track } from "../shot.js"
+import type { FlatShot, Track } from "../shot.js"
 import { loosened } from "../riding.js"
 import { sighterOf } from "../sight.js"
 import { foundAt, pathTo, standOf } from "../stood.js"
@@ -47,12 +47,6 @@ function joinIn({ before, after }: Shots, lasts: number): (beat: number) => Join
   if (usual === undefined) return () => (how === "wipe" ? { how, side } : { how: "fade" })
   if (how === "wipe") return (beat) => ({ how, side, card: own(beat) ?? usual })
   return (beat) => ({ how, card: own(beat) ?? usual })
-}
-
-function onceThere(ease: Ease): (time: number) => number {
-  const looks = 400
-  const first = Array.from({ length: looks }, (_, at) => (at + 1) / looks).find((time) => feelAt(ease, time) >= 1)
-  return (time) => (time >= (first ?? 1) ? 1 : feelAt(ease, time))
 }
 
 const only = (path: readonly Resolved[]): Resolved => {

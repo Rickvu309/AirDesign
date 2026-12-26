@@ -187,10 +187,19 @@ function joinInto(film: Reel, all: readonly FilmShot[], at: number): FlatShot["j
   return { ...after.join, beats, lasts: beatsIn(film, to! - from!) }
 }
 
-export function asPlayed(film: Reel, shot: FilmShot): FilmShot {
-  if (!isFlat(shot)) return shot
+const flows = (shot: FilmShot): boolean => isFlat(shot) && shot.ground?.kind === "moving" && shot.ground.look === "flow"
+
+function flowing(all: readonly FilmShot[], shot: FlatShot, at: number): FlatShot {
+  if (shot.ground?.kind !== "moving" || !flows(shot)) return shot
+  const run = all.slice(all.slice(0, Math.max(at, 0)).findLastIndex((each) => !flows(each)) + 1, Math.max(at, 0))
+  return { ...shot, ground: { ...shot.ground, start: run.reduce((sum, { beats }) => sum + beats, 0) } }
+}
+
+export function asPlayed(film: Reel, bare: FilmShot): FilmShot {
+  if (!isFlat(bare)) return bare
   const all = played(film)
-  const at = all.findIndex(({ id }) => id === shot.id)
+  const at = all.findIndex(({ id }) => id === bare.id)
+  const shot = flowing(all, bare, at)
   const [before, next] = at < 0 ? [] : [all[at - 1], all[at + 1]]
   const { join: asked, ...own } = shot
   const [join, joinNext] = at < 0 ? [] : [joinInto(film, all, at), joinInto(film, all, at + 1)]
@@ -198,9 +207,9 @@ export function asPlayed(film: Reel, shot: FilmShot): FilmShot {
   if (!comes && joinNext === undefined) return asked === undefined ? shot : own
   return {
     ...own,
-    ...(comes ? { before: alone(before) } : {}),
+    ...(comes ? { before: flowing(all, alone(before), at - 1) } : {}),
     ...(join === undefined ? {} : { join }),
-    ...(joinNext === undefined ? {} : { next: { ...alone(next as FlatShot), join: joinNext } }),
+    ...(joinNext === undefined ? {} : { next: { ...flowing(all, alone(next as FlatShot), at + 1), join: joinNext } }),
   }
 }
 

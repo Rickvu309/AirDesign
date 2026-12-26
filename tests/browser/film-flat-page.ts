@@ -3,10 +3,12 @@ import { openTypeface } from "../../packages/film/src/flat/typeface.ts"
 import {
   flatFilm,
   halfSeen,
+  joinedGrounds,
   joinedFilm,
   liftedPicture,
   manyCarried,
   takenOut,
+  movingGrounds,
 } from "../../packages/film/src/testing/flat-film.ts"
 import { frameAt } from "./film-engine-shares.ts"
 
@@ -125,6 +127,51 @@ async function lifted(spots: readonly Spot[]) {
   return { colours: spots.map((spot) => colourAt(data, spot, 640)), failed }
 }
 
+const change = (one: Uint8ClampedArray, other: Uint8ClampedArray) =>
+  one.reduce((most, value, at) => Math.max(most, Math.abs(value - other[at]!)), 0)
+
+async function groundsJoined(spots: Readonly<Record<string, Spot>>) {
+  const { film, player, failed } = await opened(joinedGrounds)
+  const at = (shot: number, frame: number) => drawn(player, film.shots[shot]!, frame)
+  const [halfway, again, carried] = [await at(1, 0), await at(2, 35), await at(3, 0)]
+  const [settled, beside, further] = [await at(4, 35), await at(5, 35), await at(6, 35)]
+  const [waits, cut] = [await at(7, 18), await at(7, 26)]
+  await player.close()
+  return {
+    halfway: Object.fromEntries(Object.entries(spots).map(([name, spot]) => [name, colourAt(halfway, spot, 640)])),
+    carried: change(again, carried),
+    beside: change(settled, beside),
+    further: change(settled, further),
+    late: [waits, cut].map((data) => colourAt(data, [320, 180], 640)),
+    failed,
+  }
+}
+
+async function grounds(near: Spot, distant: Spot) {
+  const { film, player, failed } = await opened(movingGrounds)
+  const [flows, turns, answers] = film.shots
+  const [first, last, next] = [
+    await drawn(player, flows, 0),
+    await drawn(player, flows, 35),
+    await drawn(player, turns!, 0),
+  ]
+  const [turning, turned] = [await drawn(player, turns!, 14), await drawn(player, turns!, 30)]
+  const blueIn = async (frame: number) => {
+    const data = await drawn(player, answers!, frame)
+    return data.filter((red, at) => at % 4 === 0 && red < 120 && data[at + 2]! > 200).length
+  }
+  const waves = [await blueIn(11), await blueIn(16), await blueIn(35)]
+  await player.close()
+  return {
+    drifts: change(first, last),
+    cut: change(last, next),
+    turning: [near, distant].map((spot) => colourAt(turning, spot, 640)),
+    turned: [near, distant].map((spot) => colourAt(turned, spot, 640)),
+    waves,
+    failed,
+  }
+}
+
 async function exported(spots: readonly Spot[], seconds: number) {
   const { player, failed } = await opened()
   const file = await player.export()
@@ -141,6 +188,6 @@ async function exported(spots: readonly Spot[], seconds: number) {
   return { long: video.duration, colours: spots.map((spot) => colourAt(data, spot, 640)), failed }
 }
 
-export const flatTries = { carried, exported, half, joined, lifted, manyAtOnce, taken }
+export const flatTries = { carried, exported, grounds, groundsJoined, half, joined, lifted, manyAtOnce, taken }
 
 Object.assign(window, { filmTries: flatTries })
