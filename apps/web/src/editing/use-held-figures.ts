@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { useMemo, useState } from "react"
 
-type AssetUrl = (asset: string) => string | undefined
+type AssetUrl = (asset: string, shown?: { readonly w: number; readonly h: number }) => string | undefined
 
 const inFigure = (view: doom.Doom, id: doom.NodeId): boolean => {
   for (let at: doom.NodeId | undefined = id; at !== undefined; at = doom.parentOf(view.nodes.get(at))?.id)
@@ -21,6 +21,6 @@ export function useHeldFigures(view: doom.Doom, assetUrl: AssetUrl): AssetUrl {
       const last = shown.get(node.id)
       if (url === undefined && last !== undefined) held.set(paint.asset, last)
     }
-    return held.size === 0 ? assetUrl : (asset) => assetUrl(asset) ?? held.get(asset)
+    return held.size === 0 ? assetUrl : (asset, shown) => assetUrl(asset, shown) ?? held.get(asset)
   }, [view, assetUrl, shown])
 }

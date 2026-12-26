@@ -16,8 +16,8 @@ type WithAssets = { readonly view: doom.Doom; readonly assets: readonly string[]
 const withAssets = (view: doom.Doom): WithAssets => ({ view, assets: [...assetsIn(view), ...assetsShown(view)] })
 const sameAssets = (held: WithAssets, next: WithAssets) => sameIds(held.assets, next.assets)
 
-export function useDeckAssetUrls(deck: string, client: LiveView) {
-  return useAssetUrls(deck, useDoomSlice(client, withAssets, sameAssets).view)
+export function useDeckAssetUrls(deck: string, client: LiveView, onScreen: doom.NodeId | undefined) {
+  return useAssetUrls(deck, useDoomSlice(client, withAssets, sameAssets).view, undefined, onScreen)
 }
 
 export function useDeckStoredMeshes(deck: string, client: LiveView): void {

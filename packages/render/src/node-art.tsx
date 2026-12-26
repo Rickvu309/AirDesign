@@ -3,7 +3,7 @@ import { memo, useId, type CSSProperties, type ReactNode } from "react"
 import { kindArt } from "./kind-paint.js"
 import { InnerShadowFilter } from "./inner-shadow.js"
 import { effectLook, type ShadowFrom } from "./node-effects.js"
-import { type AssetUrl, PaintLayers, shownAsset } from "./node-fills.js"
+import { type AssetUrl, PaintLayers, paintedAsset } from "./node-fills.js"
 import { MaskedChildren } from "./mask-layers.js"
 import { NodeStrokes } from "./node-strokes.js"
 import { TextLines } from "./node-text.js"
@@ -78,7 +78,7 @@ export const NodeArt = memo(function NodeArt({
   const clipped = !boxy && outline.fill !== null ? `path("${outline.fill}")` : undefined
   const missing =
     waiting !== undefined &&
-    node.fills.some((paint) => paint.kind === "image" && shownAsset(assetUrl, paint.asset) === undefined)
+    node.fills.some((paint) => paint.kind === "image" && paintedAsset(paint, assetUrl, box) === undefined)
   const unshown = missing && box.w >= labelWidth && box.h >= labelHeight
   const text = node.text === null ? null : <TextLines lines={node.text.lines} />
   return (

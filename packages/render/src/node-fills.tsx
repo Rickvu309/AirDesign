@@ -74,6 +74,12 @@ function shownWhole({ fit, crop }: Extract<Paint, { kind: "image" }>, box: Exten
   return fit === "crop" && crop !== undefined ? { w: box.w / crop.w, h: box.h / crop.h } : box
 }
 
+export const paintedAsset = (
+  paint: Extract<Paint, { kind: "image" }>,
+  assetUrl: AssetUrl,
+  box?: Extent,
+): string | undefined => shownAsset((asset) => assetUrl(asset, shownWhole(paint, box)), paint.asset)
+
 export function paintLook(paint: Paint, assetUrl: AssetUrl, box?: Extent): CSSProperties | null {
   if (paint.kind === "solid") return { background: paint.color }
   if (paint.kind === "gradient")
@@ -83,7 +89,7 @@ export function paintLook(paint: Paint, assetUrl: AssetUrl, box?: Extent): CSSPr
           ? `radial-gradient(${radialText(paint)}, ${stopText(paint.stops)})`
           : `linear-gradient(${String(paint.angle + 90)}deg, ${stopText(paint.stops)})`,
     }
-  const url = shownAsset((asset) => assetUrl(asset, shownWhole(paint, box)), paint.asset)
+  const url = paintedAsset(paint, assetUrl, box)
   if (url === undefined) return null
   const look = imageLook(paint, url)
   return paint.recolor === undefined ? look : recolored(look, paint.recolor)

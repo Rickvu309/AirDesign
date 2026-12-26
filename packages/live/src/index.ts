@@ -1,4 +1,4 @@
-export { flushMedia, keepMedia, ownMedia, placeMedia, readMedia } from "./media.js"
+export { flushMedia, heldMedia, keepMedia, ownMedia, placeMedia, readMedia } from "./media.js"
 export { bringFilmFiles } from "./film-bring.js"
 export { placeFilmFile } from "./film-media.js"
 export { type Clip, shelveClip, shelvedClip } from "./clip.js"

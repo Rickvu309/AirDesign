@@ -13,5 +13,5 @@ export function photoSizeFor(width: number, height: number): PhotoSize | undefin
   )
 }
 
-export const photoViewPath = (deck: string, sha256: string, size: PhotoSize): string =>
+export const photoViewPath = (deck: string, sha256: string, size: PhotoSize | "card"): string =>
   `${mediaViewPath(deck, sha256)}&size=${size}`

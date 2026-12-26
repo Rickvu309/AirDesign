@@ -108,10 +108,15 @@ function AiraLayout({
   const product = doom.deckProduct(view)
   const [working, setWorking] = useState(false)
   const stuck = useNewerReload(client, working)
-  const assets = useAssetUrls(client.deck, view)
-  const { assetUrl } = assets
-  useSlideScreenshots(client, assetUrl)
   const slides = useMemo(() => doom.slidesOf(view).map((slide) => slide.id), [view])
+  const at = Math.max(
+    0,
+    slides.findIndex((slide) => slide === chosen),
+  )
+  const shown = slides[at]
+  const assets = useAssetUrls(client.deck, view, undefined, shown)
+  const { assetUrl, paintUrl } = assets
+  useSlideScreenshots(client, assetUrl)
   const [grid, setGrid] = useState(false)
   const [stage, room] = useRoom("aira")
   const glow = useRef<HTMLDivElement>(null)
@@ -121,11 +126,6 @@ function AiraLayout({
     if (focusOnOpen) stage.current?.focus({ preventScroll: true })
   }, [focusOnOpen, stage])
   const swipe = useRef<{ readonly pointer: number; readonly x: number; readonly y: number } | null>(null)
-  const at = Math.max(
-    0,
-    slides.findIndex((slide) => slide === chosen),
-  )
-  const shown = slides[at]
   const photo = usePhonePhoto(client, view, shown)
   const { size } = doom.deckOf(view)
   const width = room === null ? 0 : fitWidth(room, size, 0, 16)
@@ -218,7 +218,7 @@ function AiraLayout({
                   view={photo.shown}
                   slide={shown}
                   width={width}
-                  assetUrl={assetUrl}
+                  assetUrl={paintUrl}
                   picked={photo.picked}
                   onPick={photo.onPick}
                   pickFrom={photo.pickFrom}
@@ -279,7 +279,7 @@ function AiraLayout({
             view={view}
             slides={slides}
             at={at}
-            assetUrl={assetUrl}
+            assetUrl={paintUrl}
             onChoose={(index) => {
               setGrid(false)
               choose(index)

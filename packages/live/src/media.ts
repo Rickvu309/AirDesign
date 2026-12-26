@@ -121,7 +121,7 @@ async function fetchMedia(deck: string, sha256: string): Promise<Uint8Array | un
   }
 }
 
-async function heldMedia(deck: string): Promise<ReadonlySet<string>> {
+export async function heldMedia(deck: string): Promise<ReadonlySet<string>> {
   try {
     return new Set(await hashes(heldKey(deck)))
   } catch {

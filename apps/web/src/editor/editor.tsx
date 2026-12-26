@@ -161,7 +161,7 @@ function Editing({
     }
     showSlide(next)
   }
-  const assets = useDeckAssetUrls(id, client)
+  const assets = useDeckAssetUrls(id, client, slide)
   useDeckStoredMeshes(id, client)
   const typing = useMemo(typingPreview, [])
   const [textingOn, setTextingOn] = useChangedState<doom.NodeId | undefined>(undefined)
@@ -180,7 +180,7 @@ function Editing({
     slides,
     current: slide,
     onCurrent: choose,
-    assetUrl: assets.assetUrl,
+    assetUrl: assets.paintUrl,
   })
   const present = useDeckPresent(client, slides, strip.current, (at) => {
     const landed = slides[at]
@@ -329,7 +329,7 @@ function Editing({
                 {...(finger ? { onHistory: (kind: "undo" | "redo") => client[kind]() } : {})}
               />
             }
-            assetUrl={assets.assetUrl}
+            assetUrl={assets.paintUrl}
             onShown={gridZoom.onShown}
             onCommands={gridZoom.onCommands}
             selection={selection.ids}
@@ -400,7 +400,7 @@ function Editing({
                           slideNumber={slideNumber(strip.current)}
                           room={room}
                           canvas={measured}
-                          assetUrl={assets.assetUrl}
+                          assetUrl={assets.paintUrl}
                         />
                       ) : (
                         <DoomCanvas
@@ -483,7 +483,7 @@ function Editing({
         client={client}
         slides={slides}
         size={size}
-        assetUrl={assets.assetUrl}
+        assetUrl={assets.paintUrl}
       />
     </div>
   )
