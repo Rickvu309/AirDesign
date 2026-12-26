@@ -9,6 +9,7 @@ import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import { type DeckScreenshots, type ScreenshotKey, shelfOf } from "./deck-screenshots.js"
 import { storedMedia } from "./media.js"
+import { pictureRooms } from "./picture-rooms.js"
 import { serverDraws } from "./slide-painter.js"
 
 const tabHeadStart = 3_000
@@ -44,8 +45,9 @@ export function deckPainter({
       return shots.take(shelfOf(deck, email), keys, Math.max(wait, filmHeadStart), filmAnswer)
     const usual = Math.min(screenshotWidths.usual, doom.deckOf(fold).size.w)
     const pixels = width ?? usual
+    const rooms = pictureRooms(fold, slides, pixels / doom.deckOf(fold).size.w)
     const asset = async (sha256: StoredPicture) => {
-      const view = await storedMedia(db, deck, sha256, originals, stores)
+      const view = await storedMedia(db, deck, sha256, originals, stores, "full", undefined, rooms.get(sha256))
       return view === "busy" ? undefined : view
     }
     const sources = { fonts, asset }

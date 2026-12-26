@@ -4,6 +4,7 @@ dependencies:
   - packages/doom#testing
   - packages/taste#runtime
   - packages/taste#testing
+  - packages/pdf
 public:
   runtime:
     [

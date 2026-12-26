@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { acceptedMedia, cleanSvg, inkBox, inkDrawSize, mediaTypeOf, svgSignature, svgToInk } from "@airdesign/doom"
+import { plainSvg } from "@airdesign/pdf"
 import sharp from "sharp"
 
 import type { Crop, PictureAsked, PictureDone } from "./svg-draw.js"
@@ -95,6 +96,12 @@ async function size(asked: Asked<"size">): Promise<PictureDone> {
     : { id: asked.id, bytes: new Uint8Array(), width: taken.width, height: taken.height }
 }
 
+async function plain({ id, bytes, room }: Asked<"plain">): Promise<PictureDone> {
+  const taken = shownSvg(bytes)
+  if ("refusal" in taken) return { id, ...taken }
+  return plainSvg(taken.bytes, room) ? { id, kind: "svg", bytes: taken.bytes } : { id, refusal: "type" }
+}
+
 async function view(asked: Asked<"view">): Promise<PictureDone> {
   const taken = shownSvg(asked.bytes)
   if ("refusal" in taken) return { id: asked.id, ...taken }
@@ -124,9 +131,9 @@ async function shrink(asked: Asked<"shrink">): Promise<PictureDone> {
   return { id: asked.id, small: bytesOf(small) }
 }
 
-const jobs = { draw: drawn, cut, accept, size, view, shrink } as const
+const jobs = { draw: drawn, cut, accept, size, plain, view, shrink } as const
 
-const read: ReadonlySet<PictureAsked["op"]> = new Set(["accept", "size", "view"])
+const read: ReadonlySet<PictureAsked["op"]> = new Set(["accept", "size", "plain", "view"])
 
 process.on("message", (asked: Exclude<PictureAsked, { readonly op: "photo" }>) => {
   const run = jobs[asked.op] as (asked: PictureAsked) => Promise<PictureDone>

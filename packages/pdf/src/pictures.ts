@@ -65,15 +65,27 @@ export function imageMatrix({ x, y, w, h }: Rect, orientation = 1): Matrix {
   return [ux - e, uy - f, vx - e, vy - f, e, f]
 }
 
+const steadySide = 100
+const everywhere = "-16000 -16000 32000 32000 re f"
+
+function steadySize({ art, width, height }: Extract<Picture, { kind: "svg" }>) {
+  if (art.stretch === true) return { width, height }
+  const [, , w = 0, h = 0] = art.viewBox.split(/[\s,]+/).map(Number)
+  const needed = steadySide / Math.max(w, h)
+  const tens = 10 ** Math.floor(Math.log10(needed))
+  const exact = Math.max(0.001, [1, 2, 5, 10].map((step) => step * tens).find((scale) => scale >= needed) ?? needed)
+  const grow = exact / Math.min(width / w, height / h)
+  return Number.isFinite(grow) && grow > 0 ? { width: width * grow, height: height * grow } : { width, height }
+}
+
 function drawPicture(content: Content, picture: Picture, paint: ImagePaint, rects: readonly Rect[]): void {
   if (picture.kind === "svg") {
     const art = new Content(content.resources)
-    paintSvg(art, picture.art, picture.width, picture.height, {})
+    const { width, height } = steadySize(picture)
+    paintSvg(art, picture.art, width, height, {}, 1, { x: -width, y: -height, w: 3 * width, h: 3 * height })
     const form = content.resources.group(art)
     for (const rect of rects)
-      content.saved(() =>
-        content.transform([rect.w / picture.width, 0, 0, rect.h / picture.height, rect.x, rect.y]).op(`${form} Do`),
-      )
+      content.saved(() => content.transform([rect.w / width, 0, 0, rect.h / height, rect.x, rect.y]).op(`${form} Do`))
     return
   }
   const ref = content.resources.library.image(paint.asset, paint.recolor === undefined ? paint.filters : undefined)
@@ -101,4 +113,6 @@ export function paintImage(content: Content, paint: ImagePaint, w: number, h: nu
       .fillColor(paint.recolor)
       .op(`0 0 ${num(w)} ${num(h)} re f`)
   })
+  if (picture.kind === "svg" && JSON.stringify(picture.art).includes('"evenodd"'))
+    content.saved(() => content.alpha(0).op(everywhere))
 }

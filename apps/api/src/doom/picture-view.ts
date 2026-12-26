@@ -1,7 +1,7 @@
-import { limits, mediaSize, mediaTypeOf } from "@airdesign/doom"
+import { limits, mediaSize, mediaTypeOf, type PixelSize } from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
-import { busy, spent, viewSvg } from "../platform/svg-draw.js"
+import { busy, plainDrawing, spent, viewSvg } from "../platform/svg-draw.js"
 
 export const viewSides = { full: 4096, card: 512 } as const
 
@@ -104,6 +104,24 @@ export async function viewOf(stored: Uint8Array, viewing: Viewing): Promise<Show
   const name = `${viewing.key}.${viewing.size}`
   const known = recent(name)
   return known === undefined ? once(name, () => made(name, stored, viewing)) : (known ?? undefined)
+}
+
+const plainMost = 200_000
+
+export async function plainOf(
+  stored: Uint8Array,
+  { key, lane }: Pick<Viewing, "key" | "lane">,
+  room: PixelSize | undefined,
+): Promise<Uint8Array | undefined> {
+  if (room === undefined || stored.byteLength > plainMost || mediaTypeOf(stored) !== "image/svg+xml") return undefined
+  const name = `${key}.plain.${String(room.width)}x${String(room.height)}`
+  const known = recent(name)
+  if (known !== undefined) return known ?? undefined
+  return once(name, async () => {
+    const made = await plainDrawing(lane, stored, room)
+    if (made === undefined || made === busy) return undefined
+    return keep(name, "refusal" in made ? null : made.bytes)
+  })
 }
 
 type Drawings = ReadonlyMap<ViewSize, Uint8Array>

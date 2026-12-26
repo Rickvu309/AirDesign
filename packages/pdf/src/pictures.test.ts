@@ -47,6 +47,44 @@ describe("pictures", () => {
     expect(at(150, 50)).toEqual(white)
   })
 
+  it("keeps an even-odd drawing off the page from changing how the next shape is filled", async () => {
+    const drawing = (path: string) =>
+      new TextEncoder().encode(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${path}</svg>`)
+    const files: Readonly<Record<string, Uint8Array>> = {
+      odd: drawing(`<path fill-rule="evenodd" d="M5 5h20v20H5z"/>`),
+      star: drawing(`<path fill="${blueHex}" d="M50 0L80 100L0 35H100L20 100Z"/>`),
+    }
+    const { at } = await show(
+      [
+        node("odd", { box: box(-500, 0, 100, 100), fills: [image("odd")] }),
+        node("star", { box: box(0, 0, 100, 100), fills: [image("star")] }),
+      ],
+      [],
+      { asset: (name) => Promise.resolve(files[name]!) },
+    )
+    expect(at(50, 50)).toEqual(blue)
+  })
+
+  it.each([
+    [
+      "its own large units",
+      `<g opacity=".5"><rect x="90000" y="90000" width="10000" height="10000" fill="${blueHex}"/></g>`,
+      `0 0 100000 100000`,
+    ],
+    [
+      "a small scale, turned over",
+      `<g transform="translate(0 100) scale(.001 -.001)" opacity=".5"><rect x="90000" width="10000" height="10000" fill="${blueHex}"/></g>`,
+      `0 0 100 100`,
+    ],
+  ])("shows the far corner of see-through art drawn in %s", async (_, inside, view) => {
+    const art = new TextEncoder().encode(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}">${inside}</svg>`)
+    const { at } = await show([node("art", { box: box(0, 0, 100, 100), fills: [image("art")] })], [], {
+      asset: () => Promise.resolve(art),
+    })
+    near(at(95, 95), [127, 127, 255])
+    expect(at(50, 50)).toEqual(white)
+  })
+
   it("decodes a PNG and keeps its transparency as a soft mask", async () => {
     const png = await halfRed()
     const { bytes, at } = await show(
