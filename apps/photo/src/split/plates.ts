@@ -2,6 +2,7 @@ import { wholeBehind } from "./behind.ts"
 import { beyondEdge, type Fitted } from "./beyond.ts"
 import { colourAt, draw, inside } from "./drawn.ts"
 import { apart, type Bitmap, type Box, commonest, type Fill, type Plate, type Rgb } from "./kinds.ts"
+import { matsOn } from "./mats.ts"
 import { outlineOf, type Region, type Regions, regionsIn } from "./regions.ts"
 import { aroundOf } from "./rims.ts"
 import { settled } from "./settle.ts"
@@ -11,7 +12,6 @@ const slopeMost = 3.5
 const emptiest = 0.1
 const mostBad = 0.03
 const small = 36
-const thickEdge = 3
 const cornerShare = 1 - Math.PI / 4
 
 function shapeOf(picture: Bitmap, { labels, all }: Regions, region: Region): Fitted | null {
@@ -113,23 +113,6 @@ const holds = (outer: Box, inner: Box) =>
   inner.x + inner.w <= outer.x + outer.w + 1 &&
   inner.y + inner.h <= outer.y + outer.h + 1
 
-function isMatted({ rgb, width, height }: Bitmap, { box, radius, edge }: Plate, under: Fill): boolean {
-  if (edge === null || edge.dashed || edge.thick < thickEdge || Math.min(...radius) <= 1.25 * edge.thick) return false
-  const deep = Math.floor(edge.thick / 3)
-  const corners = [box.x + deep, box.x + box.w - 1 - deep].flatMap((x) =>
-    [box.y + deep, box.y + box.h - 1 - deep].map((y) => [x, y] as const),
-  )
-  const seen = corners.filter(([x, y]) => x >= 0 && y >= 0 && x < width && y < height)
-  return (
-    seen.length > 1 &&
-    seen.every(([x, y]) => {
-      const at = (Math.round(y) * width + Math.round(x)) * 3
-      const behind = [0, 1, 2].map((part) => colourAt(under, x, y, part))
-      return apart(rgb, at, edge.rgb, 0) <= plainMost && apart(rgb, at, behind, 0) > plainMost
-    })
-  )
-}
-
 export function platesIn(picture: Bitmap): { readonly plates: Plate[]; readonly drawn: Bitmap } {
   const regions = wholeBehind(picture, regionsIn(picture))
   const plates: Plate[] = []
@@ -140,6 +123,8 @@ export function platesIn(picture: Bitmap): { readonly plates: Plate[]; readonly 
   plates.push({ box: page, radius: [0, 0, 0, 0], fill: { kind: "flat", rgb: ground }, edge: null, shade: null })
   draw(canvas, plates[0]!)
   const paper = { ...picture, rgb: new Uint8Array(picture.rgb.length) }
+  const trial = { picture, under: canvas, paper }
+  const matted = matsOn(trial)
   for (const region of large) {
     const fitted = shapeOf(picture, regions, region)
     if (fitted === null) continue
@@ -163,15 +148,9 @@ export function platesIn(picture: Bitmap): { readonly plates: Plate[]; readonly 
       edge,
       shade,
     }
-    const tries = isMatted(picture, guess, under)
-      ? [
-          { ...guess, radius: [0, 0, 0, 0] as const, fill: { kind: "flat", rgb: edge!.rgb } as const, edge: null },
-          { box, radius, fill, edge: null, shade: null },
-        ]
-      : [guess]
-    for (const each of tries) {
-      const plate = settled({ picture, under: canvas, paper }, each)
-      if (plate === null) continue
+    const single = settled(trial, guess)
+    const both = matted({ guess, inner: { box, radius, fill, edge: null, shade: null }, plate: single, under })
+    for (const plate of both ?? (single === null ? [] : [single])) {
       draw(canvas, plate)
       plates.push(plate)
     }

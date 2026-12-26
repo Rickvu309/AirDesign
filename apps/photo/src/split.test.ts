@@ -235,3 +235,19 @@ test("a round card on a square mat comes back as two shapes", async () => {
   expect(shapes[1]!.radius.map(Math.round)).toEqual([14, 14, 14, 14])
   expect(layers).toHaveLength(3)
 })
+
+test("a white card on a light mat, and a field with a thick border, are never lost", async () => {
+  const { layers } = await split(
+    `<rect width="640" height="400" fill="white"/>
+    <rect x="60" y="40" width="300" height="160" fill="rgb(229,231,235)"/>
+    <rect x="68" y="48" width="284" height="144" rx="14" fill="white"/>
+    <rect x="61.5" y="261.5" width="237" height="57" rx="4" fill="white" stroke="rgb(31,41,55)" stroke-width="3"/>`,
+    [],
+  )
+  const shapes = layers.filter((layer) => layer.kind === "shape" && layer.box.w < 600)
+  expect(shapes.some(({ box }) => box.w >= 284 && box.h >= 144)).toBe(true)
+  expect(shapes).toContainEqual(
+    expect.objectContaining({ box: { x: 60, y: 260, w: 240, h: 60 }, edge: expect.objectContaining({ thick: 3 }) }),
+  )
+  expect(layers.filter(({ kind }) => kind === "picture")).toEqual([])
+})
