@@ -307,12 +307,54 @@ export type PhotoSplit =
     }
   | PhotoRefusal
 
+export type RecordingAsk = {
+  readonly sha256: StoredPicture
+  readonly bytes: number
+  readonly at?: readonly number[]
+}
+export type RecordedBox = TraceCrop
+export type RecordedWords = { readonly box: RecordedBox; readonly text: string; readonly sure: boolean }
+export type RecordedScreen = {
+  readonly from: number
+  readonly to: number
+  readonly like: number | null
+  readonly pointer: RecordedBox | null
+  readonly picture: StoredPicture | null
+  readonly words: readonly RecordedWords[] | null
+}
+export type RecordedEvent = {
+  readonly from: number
+  readonly to: number
+  readonly did: "typed" | "scrolled" | "changed"
+  readonly box: RecordedBox
+  readonly by: number
+  readonly pointer: { readonly x: number; readonly y: number } | null
+  readonly pressed: RecordedBox | null
+  readonly waited: RecordedBox | null
+}
+export type Recorded =
+  | {
+      readonly ok: true
+      readonly send: { readonly url: string; readonly headers: Readonly<Record<string, string>> }
+    }
+  | { readonly ok: true; readonly pictures: readonly StoredPicture[] }
+  | {
+      readonly ok: true
+      readonly seconds: number
+      readonly width: number
+      readonly height: number
+      readonly screens: readonly RecordedScreen[]
+      readonly events: readonly RecordedEvent[]
+    }
+  | PhotoRefusal
+
 export type PhotoEditor = {
   readonly recipes: (deck: DeckId, assets: readonly string[]) => Promise<ReadonlyMap<string, PhotoRecipe>>
   readonly bake: (deck: DeckId, asset: StoredPicture, recipe: PhotoRecipe) => Promise<PhotoEdited>
   readonly shadow: (deck: DeckId, asset: StoredPicture, shade: PhotoShade) => Promise<PhotoShadow>
   readonly place: (deck: DeckId, asset: StoredPicture, ask: PlaceAsk) => Promise<PhotoPlaced>
   readonly split: (deck: DeckId, asset: StoredPicture, ask: SplitAsk) => Promise<PhotoSplit>
+  readonly recording: (deck: DeckId, ask: RecordingAsk) => Promise<Recorded>
 }
 
 export type Models = {

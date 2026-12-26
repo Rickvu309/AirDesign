@@ -1,5 +1,5 @@
 import { extname } from "node:path"
-import type { SplitPart } from "@airdesign/agent"
+import type { DeckHost, SplitPart } from "@airdesign/agent"
 import type { DeckId, PhotoRecipe, StoredPicture } from "@airdesign/catalog"
 import { mediaTypeOf, sameValue } from "@airdesign/doom"
 
@@ -27,6 +27,10 @@ export const photoRefusals = {
     "Screenshots can't be split on this server right now. Try again later, or build the screen from layers yourself.",
   large:
     "This screenshot is too large to split. It can hold 16 million pixels, such as 1,280 by 12,000. Insert a part of the page and split that.",
+  film: "This recording could not be opened. Export it again as an MP4 with H.264 and send that.",
+  reader: "Recordings can't be read on this server right now. Try again later, or work from screenshots.",
+  reading: "The recording is still being read. Make the same call again in about 15 seconds.",
+  long: "This recording is too large to read at once. Send a shorter part of it.",
   subject: "No clear subject was found to cut out. Give cutOut a box around it.",
   waiting: "The photo is still being made. Send the same edit again in about 20 seconds.",
   solid: "The picture has no see-through background, so a shadow has nothing to follow. Cut it out first.",
@@ -67,6 +71,20 @@ type Parted = { readonly width: number; readonly height: number; readonly clear:
 type Split = Parted & {
   readonly ok: true
   readonly layers: readonly SplitPart[]
+}
+
+export type AgentPhoto = NonNullable<DeckHost["photo"]>
+export type Recorded = Awaited<ReturnType<AgentPhoto["recording"]>>
+type RecordedAnswer = Exclude<Extract<Recorded, { readonly ok: true }>, { readonly send: unknown }>
+type RecordedReel = Extract<RecordedAnswer, { readonly screens: unknown }>
+type Reel = Omit<RecordedReel, "ok" | "screens"> & {
+  readonly screens: readonly (Omit<RecordedReel["screens"][number], "picture"> & { readonly picture: string | null })[]
+}
+type RecordedAsk = {
+  readonly deck: DeckId
+  readonly sha256: StoredPicture
+  readonly film: () => AsyncIterable<Uint8Array>
+  readonly at?: readonly number[] | undefined
 }
 
 export type PhotoVisit = {
@@ -276,6 +294,35 @@ export class PhotoBench {
       ...size,
       layers: layers.map((layer) => (layer.kind === "picture" ? { ...layer, sheet: kept[layer.sheet]! } : layer)),
     }
+  }
+
+  async recorded(
+    { db, email, store, stores }: PhotoVisit,
+    { deck, sha256, film, at }: RecordedAsk,
+    ms: number,
+  ): Promise<RecordedAnswer | PhotoRefused> {
+    const { service } = this
+    if (service === undefined) return refused("reader")
+    const wait = late(ms)
+    const key = JSON.stringify(["recording", sha256, at])
+    const read = await Promise.race([this.served(key, () => service.recording(film, at), wait.left), wait.over])
+    wait.stop()
+    if (read === "waiting") return refused("reading")
+    if (!read.ok)
+      return read.refusal === "service" ? refused("reader") : read.refusal === "size" ? refused("long") : read
+    const answer = JSON.parse(Buffer.from(read.bytes).toString()) as Reel | { readonly shots: readonly string[] }
+    const keep = async (picture: string): Promise<StoredPicture | PhotoRefused> => {
+      const kept = await keepMedia(db, deck, Buffer.from(picture, "base64"), email, store, stores)
+      return kept.ok ? kept.sha256 : keptRefusal(kept.refusal)
+    }
+    const kept: (StoredPicture | null)[] = []
+    for (const picture of "shots" in answer ? answer.shots : answer.screens.map((screen) => screen.picture)) {
+      const own = picture === null ? null : await keep(picture)
+      if (own !== null && typeof own === "object") return own
+      kept.push(own)
+    }
+    if ("shots" in answer) return { ok: true, pictures: kept.filter((each) => each !== null) }
+    return { ok: true, ...answer, screens: answer.screens.map((screen, each) => ({ ...screen, picture: kept[each]! })) }
   }
 
   async shadow(

@@ -61,6 +61,7 @@ export function photoSite(): PhotoSite {
         }),
       place: () => answered(async () => ({ ok: false, refusal: "service" })),
       split: () => answered(async () => ({ ok: false, refusal: "service" })),
+      recording: () => answered(async () => ({ ok: false, refusal: "service" })),
     },
   }
 }

@@ -1,3 +1,4 @@
+import { Readable } from "node:stream"
 import { setTimeout } from "node:timers/promises"
 
 import type { PhotoRecipe } from "@airdesign/catalog"
@@ -5,7 +6,7 @@ import { mediaTypeOf } from "@airdesign/doom"
 
 export type Served =
   | { readonly ok: true; readonly bytes: Uint8Array }
-  | { readonly ok: false; readonly refusal: "service" | "busy" | "subject" | "size" }
+  | { readonly ok: false; readonly refusal: "service" | "busy" | "subject" | "size" | "film" }
 
 export type PlaceAsk = {
   readonly wide: number
@@ -27,6 +28,7 @@ export type PhotoService = {
   readonly erase: (upright: Uint8Array, mask: Uint8Array) => Promise<Served>
   readonly place: (upright: Uint8Array, asked: PlaceAsk) => Promise<Served>
   readonly split: (picture: Uint8Array, asked: SplitAsk) => Promise<Served>
+  readonly recording: (film: () => AsyncIterable<Uint8Array>, at?: readonly number[]) => Promise<Served>
 }
 
 const answerMs = 180_000
@@ -36,8 +38,16 @@ const answerBytes = 100_000_000
 const openBrace = 0x7b
 const isJson = (bytes: Uint8Array) => bytes[0] === openBrace
 
-const refusalOf = (status: number) =>
-  status === 413 ? "size" : status === 422 ? "subject" : status === 429 || status === 503 ? "busy" : "service"
+const asItComes = { duplex: "half" } as const
+const widestMoment = 3840
+
+const refusals: Readonly<Record<number, Extract<Served, { readonly ok: false }>["refusal"]>> = {
+  413: "size",
+  415: "film",
+  422: "subject",
+  429: "busy",
+  503: "busy",
+}
 
 async function awake(health: URL, signal: AbortSignal, ms: number): Promise<void> {
   for (let knocks = Math.floor(ms / knockMs); ; knocks -= 1) {
@@ -71,7 +81,7 @@ export function photoService(
   const at = (path: string) => new URL(path, url.endsWith("/") ? url : `${url}/`)
   const asked = async (
     path: string,
-    init: { readonly body: Blob | FormData; readonly type?: string },
+    init: { readonly body: Blob | FormData | ReadableStream; readonly type?: string },
     fits = (bytes: Uint8Array) => mediaTypeOf(bytes) === "image/png",
   ): Promise<Served> => {
     try {
@@ -81,12 +91,13 @@ export function photoService(
         method: "POST",
         headers: { "x-photo-secret": secret, ...(init.type === undefined ? {} : { "content-type": init.type }) },
         body: init.body,
+        ...asItComes,
         redirect: "error",
         signal,
       })
       if (!response.ok) {
         await response.body?.cancel()
-        return { ok: false, refusal: refusalOf(response.status) }
+        return { ok: false, refusal: refusals[response.status] ?? "service" }
       }
       const bytes = await bytesOf(response)
       return bytes === undefined || !fits(bytes) ? { ok: false, refusal: "service" } : { ok: true, bytes }
@@ -120,5 +131,11 @@ export function photoService(
       const query = crop === undefined ? "" : `?box=${[crop.x, crop.y, crop.w, crop.h].join(",")}`
       return asked(`split${query}`, { body: form }, isJson)
     },
+    recording: (film, at) =>
+      asked(
+        at === undefined ? "recording" : `shots?at=${at.join(",")}&wide=${String(widestMoment)}`,
+        { body: Readable.toWeb(Readable.from(film())) as ReadableStream, type: "application/octet-stream" },
+        isJson,
+      ),
   }
 }

@@ -207,6 +207,7 @@ function photoOf({ host: { photo }, opened: { deck } }: Plan): Pick<OperationCon
       shadow: (asset, shade) => photo.shadow(deck, asset, shade),
       place: (asset, ask) => photo.place(deck, asset, ask),
       split: (asset, ask) => photo.split(deck, asset, ask),
+      recording: (ask) => photo.recording(deck, ask),
     },
   }
 }
@@ -478,10 +479,11 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
     images: (names, field) => fetched(plan, op, verb, names, field),
     ...modelsOf(plan),
     ...photoOf(plan),
-    look: async (pictures) => {
+    look: async (pictures, needed = true) => {
       if (plan.looks >= shotsPerCall) return "many"
       plan.looks += 1
       const image = await plan.host.look?.(plan.opened.deck, pictures)
+      if (image === undefined && !needed) return "unseen"
       if (image === undefined)
         stop(plan, op, verb, refused("field", { note: "The photo could not be shown. Ask again in a few seconds." }))
       plan.seen.push(image)
