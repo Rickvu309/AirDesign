@@ -7,6 +7,7 @@ import { cells, distanceInside, maskOf, outlineOf } from "./distance.js"
 import { bledOver, pictureOf, pixelsOf, type Screen, screenOn } from "./picture.js"
 import { type Card, madePrint, realPrint, skinsOf, type Surface } from "./skins.js"
 import { sidesOf } from "./sides.js"
+import { viewIn } from "./view.js"
 import { allOf, type Sources, wholeOf } from "./sources.js"
 import { solidMeshes } from "./solid-mesh.js"
 
@@ -20,6 +21,7 @@ export type Solid = Surface & {
   readonly act?: Act
   readonly round?: RoundPhoto
   readonly form?: Form
+  readonly reach?: number
   readonly fit: number
   readonly tall: number
   readonly foot: number
@@ -83,7 +85,10 @@ export async function solidOf(material: Material, sources: Sources, leaves = fal
   const picture = pictureOf(image, face !== undefined)
   const pixels = pixelsOf(picture)
   const mask = maskOf(pixels)
-  if (!mask.includes(1)) throw new Error("empty picture")
+  if (!mask.includes(1)) {
+    for (const each of [image, deep, photo, hole]) each?.close()
+    throw new Error("empty picture")
+  }
   const inside = distanceInside(mask)
   const outline = outlineOf(mask, inside, pixels)
   const extent = extentOf(inside)
@@ -112,6 +117,7 @@ export async function solidOf(material: Material, sources: Sources, leaves = fal
     meshes,
     sheet: false,
     form,
+    reach: viewIn(mask).around,
     world: null,
     screen:
       shaped !== undefined

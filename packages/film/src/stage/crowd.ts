@@ -16,6 +16,7 @@ type Ends = { readonly places: Float32Array; readonly cuts: Float32Array; count:
 export type Crowd = {
   readonly mesh: InstancedMesh
   readonly room: number
+  readonly shows: (index: number) => boolean
   readonly begin: () => void
   readonly put: (place: Matrix4, from: number, to: number, colour?: Color) => void
   readonly end: (moment: Moment) => void
@@ -57,6 +58,7 @@ export function crowdOf(geometry: BufferGeometry, surface: Surface, shade: Surfa
   return {
     mesh,
     room,
+    shows: (index) => slabs[index * 2]! < slabs[index * 2 + 1]!,
     begin() {
       count = 0
     },

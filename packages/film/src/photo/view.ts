@@ -1,5 +1,7 @@
 import { facesUs, type Form, formOf } from "./body.js"
 import { maskOf } from "./distance.js"
+import { fourSides } from "./loft.js"
+import { outlineIn } from "./outline.js"
 import { pictureOf, pixelsOf } from "./picture.js"
 
 type Reach = { readonly around: number; readonly above: number }
@@ -18,4 +20,24 @@ export function viewIn(mask: Uint8Array): View {
   return { form, ...(form === "flat" && !facesUs(mask) ? askew : reaches[form]) }
 }
 
-export const viewOf = (cut: ImageBitmap): View => viewIn(maskOf(pixelsOf(pictureOf(cut, false))))
+type Turned<Shown> = { readonly cut: Shown; readonly turn: number }
+
+const allAround = { around: 180, above: 25 }
+const widestGap = 180
+
+export function viewAround(front: Uint8Array, sides: readonly Turned<Uint8Array>[]): View {
+  const alone = viewIn(front)
+  const turns = [0, ...sides.map(({ turn }) => ((turn % 360) + 360) % 360)].sort((a, b) => a - b)
+  const gaps = turns.map((turn, at) => (turns[at + 1] ?? 360) - turn)
+  if (Math.max(...gaps) <= widestGap) return { ...alone, ...allAround }
+  const views = [{ cut: front, turn: 0 }, ...sides].map(({ cut, turn }) => ({ outline: outlineIn(cut), turn }))
+  return fourSides(views) === null ? alone : { ...alone, ...allAround }
+}
+
+const maskIn = (cut: ImageBitmap) => maskOf(pixelsOf(pictureOf(cut, false)))
+
+export const viewOf = (cut: ImageBitmap, sides: readonly Turned<ImageBitmap>[] = []): View =>
+  viewAround(
+    maskIn(cut),
+    sides.map((side) => ({ cut: maskIn(side.cut), turn: side.turn })),
+  )

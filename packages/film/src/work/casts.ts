@@ -4,12 +4,15 @@ import { leapOf } from "../leap/leap.js"
 import { avalancheOf } from "../avalanche/avalanche.js"
 import { type Looks, looksIn } from "../keep/looks.js"
 import { clipOf, moves } from "../photo/clip.js"
+import { allRoundOf } from "../photo/all-round.js"
+import { apart } from "../photo/loft.js"
 import { printedOf } from "../photo/print.js"
 import { hasOwnPrint, type Solid, solidOf } from "../photo/solid.js"
 import type { Media, Sources } from "../photo/sources.js"
 import { worldOf } from "../photo/world.js"
 import { radians } from "../pose/numbers.js"
 import { roundOf } from "../round/round.js"
+import { sidesAround } from "../stage/around.js"
 import type { Cast, CastFor } from "../stage/set.js"
 
 const mostCasts = 16
@@ -25,6 +28,9 @@ export type Ready = {
   readonly missing: readonly string[]
 }
 
+type View = NonNullable<Material["sides"]>[number]
+type Other = { readonly cast: Cast; readonly turn: number }
+type Made = { readonly cast: Cast; readonly lost: readonly string[] }
 type Want = { readonly kind: Kind; readonly plays: boolean; readonly lean?: number }
 type Kind = "print" | "photo" | "world" | "solid" | "leap" | "round" | "avalanche"
 
@@ -51,7 +57,8 @@ const makers: Readonly<Record<Kind, Maker>> = {
   leap: async (material, sources, { lean }) => leapOf(material, sources, lean),
 }
 
-const weightOf = ({ cast }: Making): number => (cast?.world ? 5 : cast?.act ? 3 : 1)
+const weightOf = ({ cast }: Making): number =>
+  cast?.world ? 5 : cast?.act ? 3 : cast?.whole ? 2 : (cast?.sides?.length ?? 1)
 
 export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => void) {
   const made = new Map<string, Making>()
@@ -115,13 +122,76 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
     }
   }
 
+  async function othersOf(material: Material, views: readonly View[], sources: Sources) {
+    const others: Other[] = []
+    const lost: string[] = []
+    for (const { cut, turn } of views) {
+      const { id, thick, colors } = material
+      const alone = { id, from: { media: cut }, made: { cut }, thick, colors }
+      try {
+        others.push({ cast: await cast(alone, { kind: "solid", plays: false }, sources), turn })
+      } catch (error) {
+        lost.push(String(error))
+      }
+    }
+    return { others, lost }
+  }
+
+  async function withSides(material: Material, front: Cast, sources: Sources): Promise<Made> {
+    const seen = new Map<string, ImageBitmap>()
+    const lost: string[] = []
+    const views: View[] = []
+    try {
+      for (const view of material.sides ?? [])
+        try {
+          if (!seen.has(view.cut)) seen.set(view.cut, await sources.image(view.cut))
+          views.push(view)
+        } catch (error) {
+          lost.push(String(error))
+        }
+      const image: Sources["image"] = async (id) => {
+        const held = seen.get(id)
+        return held === undefined ? sources.image(id) : createImageBitmap(held)
+      }
+      if (views.length === 0) return { cast: front, lost }
+      const round = await allRoundOf({ ...material, sides: apart(views) }, { ...sources, image })
+      if (round !== null) {
+        const free = () => {
+          front.free()
+          round.free()
+        }
+        return { cast: { ...front, whole: { ...front, ...round }, free }, lost: [...lost, ...round.lost] }
+      }
+      const { others, lost: empty } = await othersOf(material, apart(views), { ...sources, image })
+      const all = [...lost, ...empty]
+      if (others.length === 0) return { cast: front, lost: all }
+      const free = () => {
+        for (const each of [front, ...others.map((other) => other.cast)]) each.free()
+      }
+      return { cast: { ...front, sides: sidesAround(front, others), free }, lost: all }
+    } finally {
+      for (const each of seen.values()) each.close()
+    }
+  }
+
+  async function madeOf(material: Material, want: Want, sources: Sources): Promise<Made> {
+    const front = await cast(material, want, sources)
+    if (want.kind !== "solid" || want.plays || material.face !== undefined || material.sides === undefined)
+      return { cast: front, lost: [] }
+    try {
+      return await withSides(material, front, sources)
+    } catch (error) {
+      return { cast: front, lost: [String(error)] }
+    }
+  }
+
   async function make(key: string, material: Material, want: Want, sources: Sources): Promise<string | null> {
     try {
-      const done = await cast(material, want, sources)
+      const { cast: done, lost } = await madeOf(material, want, sources)
       const entry = made.get(key)
       if (entry === undefined) done.free()
       else entry.cast = done
-      return null
+      return lost.length === 0 ? null : `${material.id}: ${lost.join(", ")}`
     } catch (error) {
       made.delete(key)
       return `${material.id}: ${String(error)}`

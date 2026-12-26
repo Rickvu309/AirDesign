@@ -64,6 +64,8 @@ const paint = `float bare = step(2.999, vColor.r + vColor.g + vColor.b);
   float bright = sqrt(dot(diffuseColor.rgb, vec3(.2126, .7152, .0722)));
   diffuseColor.rgb = mix(vColor.rgb * (.45 + .6 * bright), diffuseColor.rgb, bare);`
 
+const gloss = { roughness: 0.45, specularIntensity: 0.4, clearcoat: 0.12, clearcoatRoughness: 0.2 }
+
 const photographed = (sides: Texture, form: Form) => (shader: Shader) => {
   shader.uniforms.body = { value: new Vector2(form === "soft" ? 1 : 0, form === "turned" ? 1 : 0) }
   shader.uniforms.sides = { value: sides }
@@ -82,6 +84,19 @@ const photographed = (sides: Texture, form: Form) => (shader: Shader) => {
     quiet: "whichSide.x * mix(1., smoothstep(0., .35, vPhotographed), max(body.x, body.y))",
   })
 }
+
+export const roundSkin = (map: Texture): MeshPhysicalMaterial =>
+  look({
+    key: "round",
+    map,
+    ...gloss,
+    extend(shader) {
+      shader.vertexShader = `attribute vec3 faced;\n${shader.vertexShader}`
+      slabs(shader)
+      shader.fragmentShader = swapped(shader.fragmentShader, "#include <color_fragment>", paint)
+      evened(shader, { own: "1.", quiet: "1.", facing: "faced" })
+    },
+  })
 
 const across = "vCut = cut; vPlace = vec3(cut.x, position.yz); transformed = vPlace;"
 const inBody = `vec2 q = vec2(vPlace.x * .5 + .5, .5 - vPlace.y * .5);
@@ -188,10 +203,7 @@ export function skinsOf(
   const skin = look({
     key: "skin",
     map,
-    roughness: 0.45,
-    specularIntensity: 0.4,
-    clearcoat: 0.12,
-    clearcoatRoughness: 0.2,
+    ...gloss,
     extend: photographed(sides, form),
   })
   const flesh = look({
