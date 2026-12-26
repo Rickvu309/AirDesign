@@ -187,6 +187,29 @@ it("waits for the original when a copy is refused, late, or still a drawing", as
   expect(decodes).toEqual([])
 })
 
+it("stays sharp when a copy arrives long after its original", async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true })
+  try {
+    const { source, originals, copies } = lab()
+    const { urls } = await open(deckOf([one, two]), source, [one, two])
+    await originals.get(one)!(png)
+    await act(() => vi.advanceTimersByTimeAsync(10_000))
+    await copies.get(one)!(png)
+    expect(urls.assetUrl(one)).toBeDefined()
+    expect(urls.paintUrl(one, box)).toBe(urls.assetUrl(one))
+  } finally {
+    vi.useRealTimers()
+  }
+})
+
+it("asks for four copies at a time", async () => {
+  const { source, copies, asked } = lab()
+  await open(deckOf([one, two, three, four, five, six]), source, [one, two, three, four, five, six])
+  expect(asked).toEqual([one, two, three, four])
+  await copies.get(two)!()
+  expect(asked).toEqual([one, two, three, four, five])
+})
+
 it("keeps the copy when the connection drops before the original, and swaps it once back online", async () => {
   const { source, originals, copies, asked } = lab()
   const { urls } = await open(deckOf([one, two]), source, [one, two])
@@ -219,6 +242,7 @@ it("reads a small answer and turns away a whole picture sent in its place", asyn
   const answers = new Map([
     ["small", new Response(new Uint8Array([1, 2]), { headers: { "content-length": "2" } })],
     ["whole", new Response(new Uint8Array([1, 2]), { headers: { "content-length": "4000000" } })],
+    ["unsized", new Response(new Uint8Array([1, 2]))],
     ["gone", new Response(null, { status: 404 })],
   ])
   const asked: unknown[] = []
@@ -228,7 +252,9 @@ it("reads a small answer and turns away a whole picture sent in its place", asyn
     if (answer === undefined) throw new TypeError("offline")
     return answer
   })
-  const read = await Promise.all(["small", "whole", "gone", "offline"].map((asset) => smallCopy("deck", asset)))
-  expect(read).toEqual([new Uint8Array([1, 2]), undefined, undefined, undefined])
+  const read = await Promise.all(
+    ["small", "whole", "unsized", "gone", "offline"].map((asset) => smallCopy("deck", asset)),
+  )
+  expect(read).toEqual([new Uint8Array([1, 2]), undefined, undefined, undefined, undefined])
   expect(asked[0]).toBe(photoViewPath("deck", "small", "card"))
 })

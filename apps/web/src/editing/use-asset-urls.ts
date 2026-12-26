@@ -15,9 +15,9 @@ export function assetsIn(view: doom.Doom): readonly string[] {
   return [...found]
 }
 
-export function assetsShown(view: doom.Doom, under: doom.Node | undefined = doom.deckNode(view)): ReadonlySet<string> {
+export function assetsShown(view: doom.Doom, slide?: doom.NodeId): ReadonlySet<string> {
   const found = new Set<string>()
-  const waiting = [under]
+  const waiting: (doom.Node | undefined)[] = [slide === undefined ? doom.deckNode(view) : view.nodes.get(slide)]
   for (let node = waiting.pop(); node !== undefined; node = waiting.pop()) {
     if (doom.propOf(node, "hidden") === true) continue
     for (const paint of doom.propOf(node, "fills") ?? [])
@@ -28,8 +28,7 @@ export function assetsShown(view: doom.Doom, under: doom.Node | undefined = doom
 }
 
 function assetsOn(view: doom.Doom, slide: doom.NodeId | undefined): ReadonlySet<string> {
-  const node = slide === undefined ? undefined : view.nodes.get(slide)
-  return node === undefined ? new Set() : assetsShown(view, node)
+  return slide === undefined ? new Set() : assetsShown(view, slide)
 }
 
 export type AssetSource = {
@@ -187,7 +186,9 @@ export function useAssetUrls(deck: string, view: doom.Doom, source = deviceAsset
       const near = () => assetsOn(view, now.current.onScreen)
       const here = read(wanted.filter((asset) => !away.includes(asset)))
       const shown = near()
-      const copied = copies.first(away.filter((asset) => shown.has(asset))).then(() => copies.rest(away))
+      const copied = copies
+        .first(away.filter((asset) => shown.has(asset)))
+        .then(() => copies.rest(away.filter((asset) => !urls.current.has(asset))))
       await Promise.all([here, readNearFirst(away, near, (asset) => read([asset]), copied)])
     }
     void readAll().then(() => {

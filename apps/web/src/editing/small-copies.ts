@@ -4,11 +4,12 @@ import { photoViewPath } from "@airdesign/catalog"
 const copyBytesMost = 500_000
 const copiesWait = 10_000
 const readsAtOnce = 4
+const copiesAtOnce = 4
 
 export async function smallCopy(deck: string, asset: string): Promise<Uint8Array | undefined> {
   try {
     const answer = await fetch(photoViewPath(deck, asset, "card"), { credentials: "same-origin" })
-    if (answer.ok && Number(answer.headers.get("content-length")) <= copyBytesMost)
+    if (answer.ok && Number(answer.headers.get("content-length") ?? Infinity) <= copyBytesMost)
       return new Uint8Array(await answer.arrayBuffer())
     await answer.body?.cancel()
   } catch {
@@ -26,8 +27,21 @@ export function smallCopies(
   const urls = new Map<string, string>()
   const asked = new Map<string, Promise<void>>()
   const spent: { readonly url: string; readonly sharp: HTMLImageElement }[] = []
+  const queue: (() => void)[] = []
+  let reading = 0
+  const inTurn = async (asset: string) => {
+    if (reading === copiesAtOnce) await new Promise<void>((go) => queue.push(go))
+    else reading += 1
+    try {
+      return away.has(asset) ? await read(asset) : undefined
+    } finally {
+      const next = queue.shift()
+      if (next === undefined) reading -= 1
+      else next()
+    }
+  }
   const load = async (asset: string) => {
-    const bytes = await read(asset)
+    const bytes = await inTurn(asset)
     if (bytes === undefined || !away.has(asset) || doom.shownRaster(bytes) === null) return
     const url = shown(bytes)
     if (url === null) return
