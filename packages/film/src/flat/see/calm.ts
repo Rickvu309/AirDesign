@@ -1,6 +1,6 @@
 const apart = 4
 const shows = 3
-const shares = { still: 0.0008, big: 0.03, empty: 0.002, holds: 0.05 } as const
+const shares = { still: 0.0008, big: 0.03, empty: 0.0003, holds: 0.05 } as const
 
 export type Glance = Uint8ClampedArray
 
