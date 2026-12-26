@@ -4,6 +4,7 @@ import { type Shader, swapped } from "../light/look.js"
 import { blankPaper, pixelsIn } from "../photo/picture.js"
 import { type Solid, solidOf } from "../photo/solid.js"
 import { allOf, type Sources, wholeOf } from "../photo/sources.js"
+import { askewReach } from "../photo/view.js"
 import { clamp, mix, radians, smooth } from "../pose/numbers.js"
 import { copiesOf, jump, land, paperAt, span } from "./beats.js"
 import { eyeAt } from "./camera.js"
@@ -60,7 +61,7 @@ function footed(mesh: BufferGeometry, { lean, base, body }: Standing) {
   mesh.setAttribute("settle", new BufferAttribute(drops, 1))
 }
 
-function actOf(paper: LeapPaper, sheet: Sized, standing: Standing, settled: Settled): Act {
+function actOf(paper: LeapPaper, sheet: Sized, standing: Standing, settled: Settled, askew: boolean): Act {
   const { lean, pale } = standing
   return {
     thing: paper.thing,
@@ -68,10 +69,10 @@ function actOf(paper: LeapPaper, sheet: Sized, standing: Standing, settled: Sett
     on(shot, { ratio }) {
       const turn = numberIn(shot, "turn", usualTurn) * radians
       const copies = copiesOf(numberIn(shot, "many", usualMany), actedBeats(shot))
-      const plan = planOf(standing, sheet, turn, copies, ratio)
-      const { wide, both, full, to } = plan
+      const plan = planOf(standing, sheet, turn, copies, ratio, askew)
+      const { low, wide, both, full, to } = plan
       const crowd = crowdAt(plan, standing, turn, copies)
-      const back = 1 / Math.tan((wide ? 24 : 33) * radians)
+      const back = 1 / Math.tan(low * radians)
       paper.lay(turn, 2 * plan.reach[0] + full * 0.4, pale ? shot.ground : blankPaper)
       return {
         most: 2 ** copies.doublings,
@@ -146,7 +147,7 @@ export async function leapOf(material: Material, sources: Sources, lean?: number
   for (const mesh of solid.meshes) footed(mesh, standing)
   return {
     ...solid,
-    act: actOf(paper, sheet, standing, settled),
+    act: actOf(paper, sheet, standing, settled, solid.reach === askewReach),
     free() {
       paper.free()
       solid.free()

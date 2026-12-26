@@ -5,16 +5,18 @@ import { bump, type Copies, heightOfEye, jump, land, span } from "./beats.js"
 import { halfFilm, type Plan } from "./plan.js"
 
 export function eyeAt(beat: number, played: number, plan: Plan, copies: Copies, ratio: number): Eye {
-  const { tall, wide, from, to, near, both, full } = plan
+  const { askew, low, high, zoom, tall, wide, from, to, near, both, full } = plan
   const copied = copies.doublings > 0
   const turning = smooth(span(beat, 0, 5))
   const going = smooth(span(beat, jump - 0.4, land + 0.5))
   const wider = copied ? smooth(clamp(copies.spread(beat) / copies.doublings)) : 0
   const centring = copied ? smooth(span(beat, 5.5, 6.7)) : 0
   const last = smooth(played)
-  const el = mix(heightOfEye(beat, wide ? 24 : 33), wide ? 32 : 41, wider) * radians
+  const el = mix(heightOfEye(beat, low, askew), high, wider) * radians
   const az = mix(-0.2, 0.05, turning)
+  const closer = zoom ** wider
   const far =
+    closer *
     mix(mix(near, near * 0.94, turning), both, going) *
     (1 + 0.16 * bump(span(beat, jump - 0.3, land + 0.6))) *
     (1 - 0.05 * last) *
@@ -31,7 +33,7 @@ export function eyeAt(beat: number, played: number, plan: Plan, copies: Copies, 
     at: away.multiplyScalar(far).add(look),
     look,
     up: new Vector3(0, 1, 0),
-    degrees: (2 * Math.atan(halfFilm / ratio)) / radians,
+    degrees: (2 * Math.atan(halfFilm / ratio / closer)) / radians,
     focus,
     step: 1,
     lens: 24 / (mix(6, 11, wider) * focus),

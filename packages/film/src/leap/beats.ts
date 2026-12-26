@@ -80,10 +80,18 @@ const looks = [
   [0, 76],
   [1.3, 62],
   [2.8, 38],
+  [4.4, 0],
+] as const
+const looksAskew = [
+  [0, 78],
+  [1.3, 71],
+  [2.8, 64],
+  [jump, 62],
+  [land - 0.05, 0],
 ] as const
 
-export function heightOfEye(beat: number, last: number): number {
-  const keys = [...looks, [4.4, last] as const]
+export function heightOfEye(beat: number, last: number, askew: boolean): number {
+  const keys = (askew ? looksAskew : looks).map(([at, high]) => [at, high === 0 ? last : high] as const)
   const slope = (at: number) => {
     const [before, here, after] = [keys[at - 1], keys[at]!, keys[at + 1]]
     if (before === undefined || after === undefined) return 0
@@ -91,7 +99,7 @@ export function heightOfEye(beat: number, last: number): number {
     return left * right <= 0 ? 0 : (2 * left * right) / (left + right)
   }
   const next = keys.findIndex(([at]) => at > beat)
-  if (next <= 0) return next === 0 ? looks[0][1] : last
+  if (next <= 0) return next === 0 ? keys[0]![1] : last
   const [from, to] = [keys[next - 1]!, keys[next]!]
   const long = to[0] - from[0]
   const t = (beat - from[0]) / long
