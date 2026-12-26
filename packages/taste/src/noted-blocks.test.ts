@@ -30,7 +30,7 @@ it("draws a block again for its notes only when the look differs, not when an eq
   builds.mockClear()
   expect(blockNotes(looking(fold, { theme: structuredClone(theme) }), slides)).toEqual(notes)
   expect(builds).not.toHaveBeenCalled()
-  const dark = { ...theme, colors: { ...theme.colors, accent1: "#804020" as const } }
+  const dark = { ...theme, colors: { ...theme.colors, accent1: theme.colors.text } }
   expect(blockNotes(looking(fold, { theme: dark }), slides)).toEqual(notes)
   expect(builds).toHaveBeenCalledTimes(1)
   builds.mockRestore()

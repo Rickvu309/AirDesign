@@ -26,6 +26,7 @@ const start = doom.doomFromTree({ theme: testTheme, slides: [slide(0), slide(1),
 const fromStorage = (fold: doom.Doom) =>
   doom.readFold(JSON.parse(JSON.stringify(doom.foldToJson(fold))) as doom.FoldJson)!
 
+const { colors } = testTheme
 let edits = 0
 function edited(fold: doom.Doom, writes: readonly Record<string, unknown>[]): doom.Doom {
   edits += 1
@@ -82,7 +83,7 @@ it("checks only the slide that changed while the deck was away", async () => {
 })
 
 it.each([
-  ["a colour", { prop: "theme.colors.background", value: "#101820" }],
+  ["a colour", { prop: "theme.colors.background", value: colors.text }],
   ["a body font", { prop: "theme.fonts.body", value: "Lora" }],
   ["the size", { prop: "size", value: { w: 1600, h: 1200 } }],
   ["the language", { prop: "language", value: "vi" }],
@@ -120,8 +121,8 @@ it("finds in every random history what a server that never saw the deck finds", 
               { node: id, prop: "box", value: box(pick([-40, 120, 900]), pick([80, 420, 980]), pick([90, 700]), 120) },
               { node: id, prop: "opacity", value: pick([0.2, 1]) },
               { node: id, prop: "hidden", value: pick([true, false]) },
-              { node: deckId, prop: "theme.colors.accent1", value: pick(["#102030", "#e0c040"]) },
-              { node: deckId, prop: "theme.colors.background", value: pick(["#ffffff", "#101820"]) },
+              { node: deckId, prop: "theme.colors.accent1", value: pick([colors.accent1, colors.text]) },
+              { node: deckId, prop: "theme.colors.background", value: pick([colors.background, colors.text]) },
               { node: deckId, prop: "values.layout.margin.side", value: pick([60, 120]) },
               { node: deckId, prop: "size", value: pick([doom.deckNode(start)!.size!, { w: 1600, h: 1200 }]) },
               parent,
