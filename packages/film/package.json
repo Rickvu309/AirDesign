@@ -19,6 +19,8 @@
     "typecheck": "tsc -b"
   },
   "dependencies": {
+    "@airdesign/doom": "workspace:*",
+    "harfbuzzjs": "1.6.4",
     "mediabunny": "1.66.8",
     "three": "0.188.0"
   },

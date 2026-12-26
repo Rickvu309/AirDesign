@@ -1,9 +1,11 @@
 import type { Material } from "../film.js"
+import type { Letters } from "../letters/letters.js"
 
 export type Media = (id: string) => Promise<Blob>
 export type Sources = {
   readonly image: (id: string) => Promise<ImageBitmap>
   readonly still: (shot: string, beat: number) => Promise<ImageBitmap>
+  readonly letters: (face?: string) => Promise<Letters>
   readonly steady: (shot: string, beat: number) => Promise<ImageBitmap>
 }
 

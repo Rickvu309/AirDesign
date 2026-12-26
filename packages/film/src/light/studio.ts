@@ -24,6 +24,8 @@ type StudioPlan = {
   readonly cards: readonly Card[]
 }
 
+export const skyShare = 0.52
+
 export const whiteRoom: StudioPlan = {
   zenith: 0.62,
   horizon: 0.55,

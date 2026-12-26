@@ -1,12 +1,13 @@
+import { pathOf } from "../letters/flat.js"
+import type { Letters, Line } from "../letters/letters.js"
 import { clamp } from "./numbers.js"
 
 export type WordPoint = { readonly x: number; readonly y: number; readonly step: number }
 
-const letterHeight = 220
-const lineHeight = letterHeight * 0.8
-const held = new Map<string, readonly WordPoint[]>()
-
-export const wordFace = "film-word"
+const capital = 156
+const lineHeight = capital * 1.13
+const reach = { over: 0.4, under: 0.3 }
+const held = new WeakMap<Letters, Map<string, readonly WordPoint[]>>()
 
 function linesFor(text: string, narrow: boolean): string[] {
   if (!narrow || text.length <= 2) return [text]
@@ -15,28 +16,41 @@ function linesFor(text: string, narrow: boolean): string[] {
   return [text.slice(0, half), text.slice(half)]
 }
 
-export function pointsInWord(text: string, count: number, ratio: number, tall: number): readonly WordPoint[] {
+function write(pen: OffscreenCanvasRenderingContext2D, { glyphs, wide }: Line, middle: number, foot: number) {
+  for (const glyph of glyphs) {
+    pen.setTransform(capital, 0, 0, -capital, middle + (glyph.from - wide / 2) * capital, foot)
+    pen.fill(pathOf(glyph))
+  }
+}
+
+export function pointsInWord(
+  letters: Letters | null,
+  text: string,
+  count: number,
+  ratio: number,
+  tall: number,
+): readonly WordPoint[] {
+  if (letters === null) return []
   const narrow = ratio < 0.8
   const key = [text, count, narrow, tall.toFixed(2)].join("|")
-  const found = held.get(key)
+  const known = held.get(letters) ?? new Map<string, readonly WordPoint[]>()
+  held.set(letters, known)
+  const found = known.get(key)
   if (found !== undefined) return found
   const up = clamp(tall * 0.95, 0.5, 0.95)
   const across = 0.72 / up
-  const lines = linesFor(text, narrow)
+  const lines = linesFor(text, narrow).map((line) => letters.line(line))
   const canvas = new OffscreenCanvas(8, 8)
   const pen = canvas.getContext("2d", { willReadFrequently: true })!
-  const font = `900 ${letterHeight}px ${wordFace}, sans-serif`
-  pen.font = font
-  canvas.width = Math.ceil(Math.max(20, ...lines.map((line) => pen.measureText(line).width))) + 8
-  canvas.height = Math.ceil(lineHeight * lines.length)
+  canvas.width = Math.ceil(Math.max(20, ...lines.map(({ wide }) => wide * capital))) + 8
+  canvas.height = Math.ceil(lineHeight * (lines.length - 1) + capital * (1 + reach.over + reach.under))
   const { width, height } = canvas
-  pen.font = font
-  pen.textAlign = "center"
-  lines.forEach((line, at) => pen.fillText(line, width / 2, letterHeight * 0.745 + at * lineHeight))
+  for (const [at, line] of lines.entries()) write(pen, line, width / 2, capital * (1 + reach.over) + at * lineHeight)
   const pixels = pen.getImageData(0, 0, width, height).data
   const inked = (x: number, y: number) => pixels[(Math.floor(y) * width + Math.floor(x)) * 4 + 3]! > 120
   let area = 0
   for (let at = 3; at < pixels.length; at += 4) if (pixels[at]! > 120) area++
+  if (area === 0) return []
   let step = Math.sqrt(area / Math.max(1, count) / 0.72)
   let spots: WordPoint[] = []
   for (let round = 0; round < 14; round++) {
@@ -57,7 +71,7 @@ export function pointsInWord(text: string, count: number, ratio: number, tall: n
     y: (height / 2 - y) * scale,
     step: gap * scale,
   }))
-  if (held.size > 40) held.clear()
-  held.set(key, points)
+  if (known.size > 40) known.clear()
+  known.set(key, points)
   return points
 }

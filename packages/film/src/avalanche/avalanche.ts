@@ -5,7 +5,7 @@ import type { Act } from "../stage/act.js"
 import { type Solid, solidOf } from "../photo/solid.js"
 import type { Sources } from "../photo/sources.js"
 import { clamp } from "../pose/numbers.js"
-import { groundOf } from "../stage/ground.js"
+import { shadowOn } from "../stage/shadow.js"
 import { wall } from "./fall.js"
 import { bakery, flooding } from "./flood.js"
 import { splitting } from "./split.js"
@@ -69,7 +69,7 @@ function sweep(radius: number): BufferGeometry {
 function actOf(solid: Solid, lit: IUniform<number>): Act & { readonly free: () => void } {
   const thing = thingOf(solid)
   const bake = bakery()
-  const floor = groundOf(sweep(thing.radius))
+  const floor = shadowOn(sweep(thing.radius))
   const all = new Group().add(floor)
   return {
     thing: all,
@@ -119,7 +119,7 @@ function actOf(solid: Solid, lit: IUniform<number>): Act & { readonly free: () =
 }
 
 export async function avalancheOf(material: Material, sources: Sources): Promise<Solid> {
-  const solid = await solidOf(material, sources)
+  const solid = await solidOf(material, sources, "alone")
   const lit = glowing(solid.skin)
   const { free, ...act } = actOf(solid, lit)
   return {

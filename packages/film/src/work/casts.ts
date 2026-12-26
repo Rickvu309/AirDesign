@@ -1,5 +1,6 @@
 import { Color } from "three"
-import { type Actor, beatsIn, heldAt, type Material, type Scene, type Shot } from "../film.js"
+import { type Actor, beatsIn, heldAt, type Material, type Scene, type Shot, wordsIn } from "../film.js"
+import { joined, type Letters, lettersIn, styleOf } from "../letters/letters.js"
 import { leapOf } from "../leap/leap.js"
 import { avalancheOf } from "../avalanche/avalanche.js"
 import { type Looks, looksIn } from "../keep/looks.js"
@@ -13,6 +14,7 @@ import { worldOf } from "../photo/world.js"
 import { radians } from "../pose/numbers.js"
 import { roundOf } from "../round/round.js"
 import { sidesAround } from "../stage/around.js"
+import { faceMark } from "./messages.js"
 import type { Cast, CastFor } from "../stage/set.js"
 
 const mostCasts = 16
@@ -25,6 +27,7 @@ type Still = (scene: Scene, shot: string, beat: number, detail: Detail) => Promi
 export type Ready = {
   readonly castFor: CastFor
   readonly play: (frame: number) => Promise<void>
+  readonly letters: Letters | null
   readonly missing: readonly string[]
 }
 
@@ -50,8 +53,8 @@ type Maker = (material: Material, sources: Sources, want: Want) => Promise<Solid
 const makers: Readonly<Record<Kind, Maker>> = {
   print: printedOf,
   world: worldOf,
-  photo: async (material, sources) => solidOf(material, sources, true),
-  solid: async (material, sources) => solidOf(material, sources, false),
+  photo: async (material, sources) => solidOf(material, sources, "leaves"),
+  solid: async (material, sources) => solidOf(material, sources, "alone"),
   round: roundOf,
   avalanche: avalancheOf,
   leap: async (material, sources, { lean }) => leapOf(material, sources, lean),
@@ -64,6 +67,8 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
   const made = new Map<string, Making>()
   const files = new Map<string, Blob>()
   const moving = new Map<string, Promise<boolean>>()
+  const faces = new Map<string, Promise<Letters>>()
+  const helped = new WeakMap<Letters, Letters>()
   const looked = new WeakMap<Scene, Looks>()
 
   function looksFor(scene: Scene): Looks {
@@ -76,6 +81,31 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
     const file = files.get(id)
     files.delete(id)
     return file ?? media(id)
+  }
+
+  async function letters(face?: string): Promise<Letters> {
+    const style = styleOf(face)
+    const found =
+      faces.get(style.family) ??
+      (async () => lettersIn(await (await media(`${faceMark}${style.family}`)).arrayBuffer(), style))().catch(
+        (error: unknown) => {
+          faces.delete(style.family)
+          throw error
+        },
+      )
+    faces.set(style.family, found)
+    return found
+  }
+
+  async function lettersFor(words: string, face?: string): Promise<Letters> {
+    const own = await letters(face)
+    if (own.lacks(words) === "") return own
+    const usual = await letters()
+    const both = helped.get(own) ?? joined(own, usual)
+    helped.set(own, both)
+    const lost = both.lacks(words)
+    if (lost !== "") throw new Error(`no letters for ${lost}`)
+    return both
   }
 
   async function movesIn(id: string): Promise<boolean> {
@@ -221,6 +251,7 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
         const file = await fetched(id)
         return createImageBitmap(file)
       },
+      letters,
       still: async (shot, beat) => still(scene, shot, beat, detail),
       steady: async (shot, beat) => still(scene, shot, beat, { ...detail, ...steady }),
     }
@@ -246,6 +277,9 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
         return { key, making }
       }),
     )
+    const words = wordsIn(shot)
+    const spoken =
+      words === "" ? null : await lettersFor(words, scene.face).catch((error: unknown) => `the words: ${String(error)}`)
     const missing = await Promise.all(keys.map(async (each) => each?.making.coming))
     const used = new Set(keys.map((each) => each?.key ?? ""))
     const idle = [...made].filter(([key]) => !used.has(key))
@@ -258,7 +292,8 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
         for (const [slot, { at }] of actors.entries())
           await keys[slot]?.making.cast?.play(((beat - at) * 60) / scene.bpm)
       },
-      missing: [...new Set(missing.filter((reason) => typeof reason === "string"))],
+      letters: typeof spoken === "string" ? null : spoken,
+      missing: [...new Set([...missing, spoken].filter((reason) => typeof reason === "string"))],
     }
   }
 }

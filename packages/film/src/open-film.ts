@@ -1,7 +1,6 @@
 import { checkFilm, checkShot, type Film, lengthOf, sceneOf, type Shot } from "./film.js"
 import { type Flashing, flashesAcross } from "./keep/flashes.js"
 import { join } from "./keep/join.js"
-import { nameOf } from "./keep/looks.js"
 import { type Piece, pieceAt, piecesOf, type Quality } from "./keep/pieces.js"
 import { keptKeys } from "./keep/store.js"
 import type { Size } from "./light/show.js"
@@ -10,8 +9,17 @@ import type { Media } from "./photo/sources.js"
 import { clockOf } from "./play/clock.js"
 import { drawerOf } from "./play/drawer.js"
 import { qualityFor } from "./play/quality.js"
-import type { Box, Hit } from "./stage/set.js"
-import type { FromDrawer, FromPlayer, LookAsk, Seen, StillAsk, ToPlayer } from "./work/messages.js"
+import type { Box } from "./stage/seen.js"
+import type { Hit } from "./stage/set.js"
+import {
+  type FromDrawer,
+  type FromPlayer,
+  type LookAsk,
+  nothingSeen,
+  type Seen,
+  type StillAsk,
+  type ToPlayer,
+} from "./work/messages.js"
 
 type FilmNews =
   | { readonly kind: "frame"; readonly frame: number }
@@ -23,7 +31,7 @@ type FilmSource = {
   readonly film: Film
   readonly media: Media
   readonly canvas: HTMLCanvasElement
-  readonly face?: ArrayBuffer
+  readonly face?: (family: string) => Promise<Blob>
   readonly short?: number
   readonly passes?: number
   readonly sound?: (
@@ -48,6 +56,7 @@ export type OpenFilm = {
   readonly playing: () => boolean
   readonly draw: (shot: Shot, frame: number, size: Size, passes?: number) => Promise<ImageBitmap | null>
   readonly boxes: () => Promise<readonly (Box | null)[]>
+  readonly stands: (shot: Shot, frame: number) => Promise<Pick<Seen, "boxes" | "letters">>
   readonly pick: (x: number, y: number) => Promise<Hit | null>
   readonly flashes: (short?: number) => Promise<Flashing>
   readonly export: (wish?: ExportWish) => Promise<Blob>
@@ -67,14 +76,17 @@ type Waiting = {
   readonly tell: () => void
 }
 
+const noFace = async (family: string): Promise<Blob> => {
+  throw new Error(`no typeface ${family}`)
+}
+
 export async function openFilm(source: FilmSource): Promise<OpenFilm> {
-  const { media, canvas, face = null, short = 1080, passes: most = 64, sound, on = () => undefined } = source
+  const { media, canvas, face = noFace, short = 1080, passes: most = 64, sound, on = () => undefined } = source
   const pen = canvas.getContext("2d", { alpha: false })
   if (pen === null) throw new Error("no canvas")
   let { film } = source
   checkFilm(film)
-  const letters = face === null ? "" : await nameOf(face)
-  const madeAt = async (of: Film, at: number) => qualityFor(of, at, most, letters)
+  const madeAt = async (of: Film, at: number) => qualityFor(of, at, most)
   let quality: Quality = await madeAt(film, short)
   let newest = film
   let pieces: readonly Piece[] = []
@@ -100,7 +112,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
 
   function settleAsks() {
     for (const { settle } of stills.values()) settle(null)
-    for (const { settle } of looks.values()) settle({ boxes: [], hit: null })
+    for (const { settle } of looks.values()) settle(nothingSeen)
     stills.clear()
     looks.clear()
     drawing = false
@@ -314,10 +326,15 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   async function look(x: number, y: number): Promise<Seen> {
     const frame = Math.floor(frameNow())
     const piece = pieceAt(pieces, frame)
-    if (piece === undefined || over !== null) return { boxes: [], hit: null }
+    if (piece === undefined) return nothingSeen
+    return lookAt({ scene: sceneOf(film), shot: piece.shot, frame: piece.from + frame - piece.at, x, y })
+  }
+
+  async function lookAt(at: Omit<LookAsk, "id">): Promise<Seen> {
+    if (over !== null) return nothingSeen
     const id = ++asks
     const { promise, resolve } = later<Seen>()
-    const ask = { scene: sceneOf(film), id, shot: piece.shot, frame: piece.from + frame - piece.at, x, y }
+    const ask = { ...at, id }
     looks.set(id, { ask, settle: resolve })
     drawer.ask({ kind: "look", ask })
     return promise
@@ -436,6 +453,11 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
       return promise
     },
     boxes: async () => (await look(-1, -1)).boxes,
+    async stands(shot, frame) {
+      checkShot(shot)
+      const { boxes, letters } = await lookAt({ scene: sceneOf(newest), shot, frame, x: -1, y: -1 })
+      return { boxes, letters }
+    },
     pick: async (x, y) => (await look(x, y)).hit,
     async flashes(size = short) {
       const now = newest

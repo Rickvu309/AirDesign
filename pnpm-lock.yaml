@@ -623,6 +623,12 @@ importers:
 
   packages/film:
     dependencies:
+      '@airdesign/doom':
+        specifier: workspace:*
+        version: link:../doom
+      harfbuzzjs:
+        specifier: 1.6.4
+        version: 1.6.4(patch_hash=a2c1f7c2b6837155a3e9972ca770ec78c73f95c0558beb8da517820d085b3651)
       mediabunny:
         specifier: 1.66.8
         version: 1.66.8

@@ -6,9 +6,8 @@ import { pressOf } from "../keep/press.js"
 import { yuvOf } from "../keep/yuv.js"
 import { openShow, type Size } from "../light/show.js"
 import { openSet } from "../stage/set.js"
-import { wordFace } from "../pose/word-points.js"
 import { castsOf, type Detail, type Ready } from "./casts.js"
-import type { FromDrawer, LiveAsk, LookAsk, StillAsk, ToDrawer } from "./messages.js"
+import { type FromDrawer, type LiveAsk, type LookAsk, nothingSeen, type StillAsk, type ToDrawer } from "./messages.js"
 import { pauses } from "./pauses.js"
 
 const scales = [1, 0.5, 0.25]
@@ -53,7 +52,6 @@ async function media(id: string): Promise<Blob> {
 
 const set = openSet()
 const ready = castsOf(media, shownStill, set.forget)
-const opened = later<undefined>()
 
 let live: LiveAsk | null = null
 type Rough = { readonly ask: LiveAsk; readonly seen: number }
@@ -75,12 +73,13 @@ const unpolished = () => rough !== null && !exportWaits()
 const hurried = () => live !== null || stills.length > 0 || looks.length > 0 || unpolished()
 
 async function stageOf(scene: Scene, shot: Shot, frame: number, size: Size, detail = roughly) {
-  return set.stageFor(scene, shot, await castFor(scene, shot, frame, detail), size)
+  const { castFor: found, letters } = await readyFor(scene, shot, frame, detail)
+  return set.stageFor(scene, shot, found, letters, size)
 }
 
-async function castFor(scene: Scene, shot: Shot, frame: number, detail: Detail): Promise<Ready["castFor"]> {
-  await opened.promise
-  const { castFor: found, play, missing } = await ready(scene, shot, detail)
+async function readyFor(scene: Scene, shot: Shot, frame: number, detail: Detail): Promise<Ready> {
+  const found = await ready(scene, shot, detail)
+  const { play, missing } = found
   if (detail.whole && missing.length > 0) throw new Error(missing.join(", "))
   for (const reason of missing) say({ kind: "failed", key: null, reason })
   await play(frame)
@@ -92,15 +91,14 @@ let inTurn: Promise<unknown> = Promise.resolve()
 async function shownStill(scene: Scene, id: string, beat: number, detail: Detail): Promise<ImageBitmap> {
   const shot = scene.shown.find((each) => each.id === id)
   if (shot === undefined) throw new Error("this shot is gone")
-  await opened.promise
-  const { castFor: found, play, missing } = await ready(scene, shot, detail)
+  const { castFor: found, letters, play, missing } = await ready(scene, shot, detail)
   if (missing.length > 0) throw new Error(missing.join(", "))
   const { short, passes } = detail
   const [width, height] = sizeOf(scene.shape, short)
   const frame = Math.floor(framesIn(scene, Math.min(beat, shot.beats)) + 1e-6)
   const drawn = inTurn.then(async () => {
     await play(frame)
-    const stage = set.stageFor(scene, shot, found, { width, height })
+    const stage = set.stageFor(scene, shot, found, letters, { width, height })
     show.start("shown", stage, frame, { width, height })
     while (show.passesDone() < passes) {
       show.more(leastPasses)
@@ -187,14 +185,18 @@ async function find({ scene, id, shot, frame, x, y }: LookAsk) {
   const stage = await stageOf(scene, shot, frame, { width, height })
   stage.pose(frame + 0.5, { when: "alone" })
   const camera = show.still(stage, frame, { width, height })
-  say({ kind: "looked", id, seen: { boxes: set.boxes(shot, camera), hit: set.pick(camera, x, y) } })
+  say({
+    kind: "looked",
+    id,
+    seen: { boxes: set.boxes(shot, camera), letters: set.letterBoxes(camera), hit: set.pick(camera, x, y) },
+  })
 }
 
 async function errands() {
   while (looks.length > 0 || stills.length > 0) {
     const look = looks.shift()
     if (look !== undefined && !(await attempt(null, async () => find(look))))
-      say({ kind: "looked", id: look.id, seen: { boxes: [], hit: null } })
+      say({ kind: "looked", id: look.id, seen: nothingSeen })
     if (live !== null) return
     const still = stills.shift()
     if (still !== undefined && !(await attempt(null, async () => drawStill(still))))
@@ -243,7 +245,9 @@ async function drawFrame(
   made: NonNullable<typeof film>,
 ): Promise<boolean> {
   const { quality, check, yuv } = made
-  show.start("film", await stageOf(scene, shot, frame, quality, fullOf(quality)), frame, quality)
+  const stage = await stageOf(scene, shot, frame, quality, fullOf(quality))
+  const least = Math.min(quality.passes, stage.samples ?? 0)
+  show.start("film", stage, frame, quality)
   while (show.passesDone() < quality.passes) {
     show.more(Math.min(2, quality.passes - show.passesDone()))
     await pause.untilDrawn()
@@ -256,7 +260,7 @@ async function drawFrame(
     const done = show.passesDone()
     if (done < 4 || done === quality.passes || !Number.isInteger(Math.log2(done))) continue
     show.end(check.next())
-    if (done > 4 && check.clean()) break
+    if (done > 4 && check.clean() && done >= least) break
   }
   show.end(yuv.picture)
   return true
@@ -304,22 +308,8 @@ async function work() {
   working = false
 }
 
-async function open(face: ArrayBuffer | null) {
-  if (face !== null)
-    (self as unknown as { readonly fonts: FontFaceSet }).fonts.add(
-      await new FontFace(wordFace, face, { weight: "100 900" }).load(),
-    )
-  opened.resolve(undefined)
-}
-
 self.addEventListener("message", ({ data }: MessageEvent<ToDrawer>) => {
   switch (data.kind) {
-    case "open":
-      void open(data.face).catch((error: unknown) => {
-        say({ kind: "failed", key: null, reason: String(error) })
-        opened.resolve(undefined)
-      })
-      return
     case "media":
       if (data.blob === null) asked.get(data.id)?.reject(new Error(`no picture ${data.id}`))
       else asked.get(data.id)?.resolve(data.blob)

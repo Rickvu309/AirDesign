@@ -10,6 +10,7 @@ import { sidesOf } from "./sides.js"
 import { viewIn } from "./view.js"
 import { allOf, type Sources, wholeOf } from "./sources.js"
 import { solidMeshes } from "./solid-mesh.js"
+import { trimmed } from "./trim.js"
 
 export type Solid = Surface & {
   readonly meshes: readonly BufferGeometry[]
@@ -68,12 +69,15 @@ const unit = (at: number) => (at / cells) * 2 - 1
 export const hasOwnPrint = ({ made, face }: Material): boolean =>
   face === undefined && made?.cut !== undefined && made.empty !== undefined
 
-export async function solidOf(material: Material, sources: Sources, leaves = false): Promise<Solid> {
+type Use = "leaves" | "alone" | "placed"
+
+export async function solidOf(material: Material, sources: Sources, use: Use = "placed"): Promise<Solid> {
   const { made = {}, face } = material
   const { cut, empty, depth } = made
   const { image: read } = sources
   const shaped = face ?? cut
-  const [image, deep, photo, hole] = await allOf<readonly [ImageBitmap, ...(ImageBitmap | null)[]]>(
+  const leaves = use === "leaves"
+  const [shown, depths, photo, hole] = await allOf<readonly [ImageBitmap, ...(ImageBitmap | null)[]]>(
     [
       shaped === undefined ? wholeOf(material, sources) : read(shaped),
       depth === undefined ? null : read(depth),
@@ -82,6 +86,8 @@ export async function solidOf(material: Material, sources: Sources, leaves = fal
     ],
     (each) => each?.close(),
   )
+  const alone = use === "alone" && face === undefined && shaped !== undefined
+  const [image, deep] = alone ? await trimmed(shown, depths ?? null) : [shown, depths]
   const picture = pictureOf(image, face !== undefined)
   const pixels = pixelsOf(picture)
   const mask = maskOf(pixels)

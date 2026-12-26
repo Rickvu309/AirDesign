@@ -1,9 +1,18 @@
 import type { Scene, Shot } from "../film.js"
 import type { Piece, Quality } from "../keep/pieces.js"
 import type { Size } from "../light/show.js"
-import type { Box, Hit } from "../stage/set.js"
+import type { Box, Letter } from "../stage/seen.js"
+import type { Hit } from "../stage/set.js"
 
-export type Seen = { readonly boxes: readonly (Box | null)[]; readonly hit: Hit | null }
+export const faceMark = "face:"
+
+export type Seen = {
+  readonly boxes: readonly (Box | null)[]
+  readonly letters: readonly Letter[]
+  readonly hit: Hit | null
+}
+
+export const nothingSeen: Seen = { boxes: [], letters: [], hit: null }
 
 export type LiveAsk = {
   readonly scene: Scene
@@ -32,7 +41,6 @@ export type LookAsk = {
 }
 
 export type ToDrawer =
-  | { readonly kind: "open"; readonly face: ArrayBuffer | null }
   | {
       readonly kind: "pieces"
       readonly scene: Scene

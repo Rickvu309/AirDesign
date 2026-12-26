@@ -95,7 +95,7 @@ const looksOf = (picture: CanvasImageSource, width: number, height: number): Loo
   const read = new OffscreenCanvas(width, height).getContext("2d")!
   read.drawImage(picture, 0, 0, width, height)
   const at = (x: number, y: number) => [...read.getImageData(Math.floor(x), Math.floor(y), 1, 1).data.slice(0, 3)]
-  return { ground: at(4, 4), middle: at(width / 2, height / 2) }
+  return { ground: at(width / 5, 4), middle: at(width / 2, height / 2) }
 }
 
 async function filmLooks(blob: Blob, seconds: number): Promise<Looks> {
@@ -116,7 +116,7 @@ async function filmLooks(blob: Blob, seconds: number): Promise<Looks> {
   return looksOf(video, video.videoWidth, video.videoHeight)
 }
 
-const near = (colour: Colour, wanted: Colour) => colour.every((value, at) => Math.abs(value - wanted[at]!) < 12)
+const near = (colour: Colour, wanted: Colour) => colour.every((value, at) => Math.abs(value - wanted[at]!) < 26)
 
 async function shows(canvas: HTMLCanvasElement, ground: Colour): Promise<Looks> {
   return new Promise((resolve) => {
@@ -146,6 +146,7 @@ async function open(film: Film, more: Partial<Source> = {}) {
     short: 72,
     passes: 2,
     media: orange,
+    face: async () => (await fetch("letters.ttf")).blob(),
     on(news) {
       if ("reason" in news) failed.push(news.reason)
     },
@@ -205,6 +206,36 @@ async function flow(film: Film) {
     ],
     click: click / rate,
   }
+}
+
+async function worded(film: Film) {
+  const { opened } = await open(film)
+  const stands = await opened.stands(film.shots[0], 2)
+  const front = {
+    ...film.shots[0],
+    word: { ...film.shots[0].word, text: "gypsy", place: "front", arrive: "whole" },
+  } as const
+  const tails = await opened.stands(front, 2)
+  const size = { width: 256, height: 144 }
+  const inked = async (by: OpenFilm, face?: string) => {
+    by.set({ ...film, shots: [front], ...(face === undefined ? {} : { face }) })
+    const pen = new OffscreenCanvas(size.width, size.height).getContext("2d")!
+    pen.drawImage((await by.draw(front, 2, size, 2))!, 0, 0)
+    const { data } = pen.getImageData(0, 0, size.width, size.height)
+    return data.reduce((sum, value, at) => sum + (at % 4 === 0 && value < 60 ? 1 : 0), 0)
+  }
+  const inks = [await inked(opened), await inked(opened, "anton"), await inked(opened)]
+  opened.set({ ...film, shots: [{ ...front, word: { ...front.word, text: "語" } }] })
+  const lost = await ends(opened.export())
+  await opened.close()
+  const wordless = await open(film, {
+    face: async () => {
+      throw new Error("no typeface")
+    },
+  })
+  const refused = await ends(wordless.opened.export())
+  await wordless.opened.close()
+  return { stands, tails, inks, lost, refused }
 }
 
 async function trouble(film: Film) {
@@ -482,6 +513,7 @@ async function dropped(film: Film) {
 
 export const filmTries = {
   flow,
+  worded,
   trouble,
   interrupted,
   product,

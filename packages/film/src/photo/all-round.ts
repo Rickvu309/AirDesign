@@ -8,6 +8,7 @@ import { bledOver, pictureOf, pixelsIn, pixelsOf } from "./picture.js"
 import { roundSkin, shade, slabs, textureOf } from "./skins.js"
 import type { Solid } from "./solid.js"
 import { allOf, type Sources, wholeOf } from "./sources.js"
+import { trimmed } from "./trim.js"
 import { squareOf, wrapped } from "./wrap.js"
 
 type AllRound = Pick<Solid, "meshes" | "skin" | "shade" | "box" | "free"> & { readonly lost: readonly string[] }
@@ -24,8 +25,12 @@ export async function allRoundOf(material: Material, sources: Sources): Promise<
     ],
     (each) => each.close(),
   )
-  const pictures = images.map((image) => pictureOf(image, false))
-  for (const image of images) image.close()
+  const things = await allOf<readonly Awaited<ReturnType<typeof trimmed>>[]>(
+    images.map(async (image) => trimmed(image, null)),
+    ([image]) => image.close(),
+  )
+  const pictures = things.map(([image]) => pictureOf(image, false))
+  for (const [image] of things) image.close()
   const masks = pictures.map((picture) => maskOf(pixelsOf(picture)))
   const views = masks.flatMap((mask, at) =>
     mask.includes(1) ? [{ at, outline: outlineIn(mask), turn: at === 0 ? 0 : sides[at - 1]!.turn }] : [],

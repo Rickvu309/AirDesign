@@ -77,7 +77,7 @@ export const addShader = `varying vec2 v; uniform sampler2D picture;
 export const depthShader = `varying vec2 v; uniform sampler2D depth; uniform float near, far;
   void main() { gl_FragColor = vec4(near * far / (far - texture2D(depth, v).x * (far - near)), 0., 0., 1.); }`
 
-export const finishShader = `varying vec2 v; uniform sampler2D sum, depth; uniform vec2 pixel; uniform float seed, blur, focus, count, grain;
+export const finishShader = `varying vec2 v; uniform sampler2D sum, depth; uniform vec2 pixel; uniform float seed, blur, focus, count, grade, grain;
   float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
   vec3 at(vec2 p) { vec4 s = texture2D(sum, p); return s.rgb / s.a; }
   float blurOf(vec2 p) { return blur * abs(1. / focus - 1. / texture2D(depth, p).x); }
@@ -97,6 +97,8 @@ export const finishShader = `varying vec2 v; uniform sampler2D sum, depth; unifo
     vec3 c = max(lens(v), 0.), over = max(c - .9, 0.);
     c = min(c, .9) + .1 * (1. - exp(-over / .1));
     c = mix(12.92 * c, 1.055 * pow(max(c, vec3(.0031308)), vec3(1. / 2.4)) - .055, step(.0031308, c));
+    c *= 1. - .16 * grade * smoothstep(.12, .5, dot(v - .5, v - .5));
+    c = mix(c, c * c * (3. - 2. * c), .16 * grade);
     float noise = hash(gl_FragCoord.xy + seed * 17.3) + hash(gl_FragCoord.xy * 1.7 + seed * 31.1 + 9.) - 1.;
     gl_FragColor = vec4(c + noise * grain, 1.);
   }`

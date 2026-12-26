@@ -20,8 +20,10 @@ import {
 } from "three"
 import type { Eye } from "../pose/eye.js"
 import { fract, radians } from "../pose/numbers.js"
+import { daylight } from "./evened.js"
 import { addShader, depthShader, finishShader, passes } from "./passes.js"
-import { studioOf, whiteRoom } from "./studio.js"
+import { skyShare, studioOf, whiteRoom } from "./studio.js"
+import { type Window, windowLight } from "./window.js"
 
 export type Moment =
   | { readonly when: "alone" | "open" | "close" }
@@ -37,13 +39,18 @@ export type Stage = {
   readonly open?: (frame: number) => number
   readonly seen: (camera: PerspectiveCamera, eye: Eye) => void
   readonly reach: () => { readonly at: Vector3; readonly radius: number }
-  readonly lamp: { readonly toward: Vector3; readonly wide: number }
+  readonly lamp: { readonly toward: (frame: number) => Vector3; readonly wide: number }
+  readonly sky: number
+  readonly samples?: number
+  readonly window: (frame: number) => Window
 }
 
 const sky = 3
 const shadowPixels = { small: 1024, large: 2048 }
 export const smallPicture = 480
-const lampPower = 2
+const lampPower = 2.1
+const lampReach = 1.1
+const shadowReach = 0.21
 const lensWidth = 0.0065
 const clearTexels = 3
 const grain = 0.012
@@ -80,7 +87,13 @@ function targetsOf(width: number, height: number) {
 }
 type Targets = ReturnType<typeof targetsOf>
 type Use = "film" | "live" | "still" | "shown"
-type Begun = { readonly stage: Stage; readonly frame: number; readonly targets: Targets; done: number }
+type Begun = {
+  readonly stage: Stage
+  readonly frame: number
+  readonly targets: Targets
+  readonly use: Use
+  done: number
+}
 
 const clearOfItself = (radius: number, { shadow }: DirectionalLight | SpotLight) =>
   (clearTexels * 2 * radius) / shadow.mapSize.x
@@ -107,6 +120,7 @@ export function openShow(canvas: OffscreenCanvas) {
     blur: 0,
     focus: 1,
     count: 1,
+    grade: 1,
     grain,
   })
   const lights = Array.from({ length: sky }, () => {
@@ -120,7 +134,9 @@ export function openShow(canvas: OffscreenCanvas) {
   lamp.castShadow = true
   lamp.shadow.radius = 2
   lamp.shadow.bias = -0.0005
-  lamp.penumbra = 0.4
+  lamp.penumbra = 0.2
+  const window = windowLight()
+  lamp.map = window.texture
   const camera = new PerspectiveCamera()
   const right = new Vector3()
   const up = new Vector3()
@@ -157,12 +173,21 @@ export function openShow(canvas: OffscreenCanvas) {
     }
   }
 
-  function hang({ reach, lamp: { toward, wide } }: Stage, pass: number, spread: readonly number[]) {
+  function hang(
+    { reach, lamp: { toward: aimed, wide }, sky: soft }: Stage,
+    frame: number,
+    pass: number,
+    spread: readonly number[],
+  ) {
+    const toward = aimed(frame)
     const { at, radius } = reach()
     lights.forEach((light, index) => {
       const turn = pass * sky + index + 1
       light.intensity =
-        studio.sample(fract(0.5 + turn * 0.7548776662466927), fract(0.5 + turn * 0.5698402909980532), away) / sky
+        (studio.sample(fract(0.5 + turn * 0.7548776662466927), fract(0.5 + turn * 0.5698402909980532), away) *
+          skyShare *
+          soft) /
+        sky
       light.position.copy(at).addScaledVector(away, radius * 2)
       light.target.position.copy(at)
       light.target.updateMatrixWorld()
@@ -187,8 +212,8 @@ export function openShow(canvas: OffscreenCanvas) {
     lamp.target.position.copy(at)
     lamp.target.updateMatrixWorld()
     lamp.intensity = lampPower * far * far
-    lamp.angle = Math.atan(0.42)
-    lamp.shadow.focus = Math.atan(0.21) / Math.atan(0.42)
+    lamp.angle = Math.atan(lampReach)
+    lamp.shadow.focus = Math.atan(shadowReach) / lamp.angle
     lamp.shadow.camera.near = far - radius * 1.6
     lamp.shadow.camera.far = far + radius * 1.6
     lamp.shadow.camera.updateProjectionMatrix()
@@ -218,11 +243,13 @@ export function openShow(canvas: OffscreenCanvas) {
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
   }
 
-  function dress({ scene, ground }: Stage, height: number) {
+  function dress({ scene, ground, sky: soft }: Stage, height: number) {
     if (scene.environment !== room) {
       scene.environment = room
       scene.add(...lights, ...lights.map(({ target }) => target), lamp, lamp.target)
     }
+    scene.environmentIntensity = skyShare * soft
+    daylight.value = soft
     scene.background = new Color(ground)
     sizeShadows(height)
     glided = false
@@ -234,7 +261,8 @@ export function openShow(canvas: OffscreenCanvas) {
     renderer.setRenderTarget(targets.sum)
     renderer.setClearColor(0, 0)
     renderer.clear()
-    on = { stage, frame, targets, done: 0 }
+    window.paint(stage.window(frame + 0.5))
+    on = { stage, frame, targets, done: 0, use }
   }
 
   async function aside(work: () => Promise<Stage>) {
@@ -244,6 +272,7 @@ export function openShow(canvas: OffscreenCanvas) {
       const stage = await work()
       if (begun === null) return
       dress(stage, begun.targets.height)
+      window.paint(stage.window(begun.frame + 0.5))
       on = { ...begun, stage }
     } finally {
       if (begun !== null) resting.delete(begun.targets)
@@ -269,7 +298,7 @@ export function openShow(canvas: OffscreenCanvas) {
       const eye = stage.eye(at)
       aimCamera(eye, spread, targets)
       stage.seen(camera, eye)
-      hang(stage, pass, spread)
+      hang(stage, at, pass, spread)
       renderer.setRenderTarget(targets.one)
       renderer.render(stage.scene, camera)
       renderer.autoClear = false
@@ -289,7 +318,7 @@ export function openShow(canvas: OffscreenCanvas) {
 
   function end(into: WebGLRenderTarget | null) {
     if (on === null) return
-    const { stage, frame, targets, done } = on
+    const { stage, frame, targets, done, use } = on
     const { focus, degrees, lens } = stage.eye(frame + 0.5)
     const { uniforms } = finish
     uniforms.sum!.value = targets.sum.texture
@@ -297,6 +326,7 @@ export function openShow(canvas: OffscreenCanvas) {
     ;(uniforms.pixel!.value as Vector2).set(1 / targets.width, 1 / targets.height)
     uniforms.seed!.value = Math.floor(frame) % 997
     uniforms.count!.value = done
+    uniforms.grade!.value = use === "shown" ? 0 : 1
     uniforms.focus!.value = focus
     uniforms.blur!.value = (lensWidth * lens * focus * targets.height * 0.5) / Math.tan((degrees * radians) / 2)
     if (into === null) renderer.setSize(targets.width, targets.height, false)

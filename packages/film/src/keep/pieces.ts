@@ -1,7 +1,7 @@
 import { cutsOf, type Film, sceneOf, type Shot } from "../film.js"
 import { keyOf, looksIn } from "./looks.js"
 
-const engineVersion = 9
+const engineVersion = 10
 const pieceSeconds = 2
 
 export type Quality = {
@@ -10,7 +10,6 @@ export type Quality = {
   readonly passes: number
   readonly codec: string
   readonly bitsPerPixel: number
-  readonly letters: string
 }
 export type Piece = {
   readonly key: string
@@ -24,8 +23,8 @@ export type Piece = {
 export async function piecesOf(film: Film, quality: Quality): Promise<Piece[]> {
   const { bpm, fps } = film
   const step = pieceSeconds * fps
-  const { width, height, passes, codec, bitsPerPixel, letters } = quality
-  const same = [engineVersion, bpm, fps, width, height, passes, codec, bitsPerPixel, letters]
+  const { width, height, passes, codec, bitsPerPixel } = quality
+  const same = [engineVersion, bpm, fps, width, height, passes, codec, bitsPerPixel]
   const looks = looksIn(sceneOf(film))
   const all = cutsOf(film).map(async ({ shot, at, frames, drawn }) => {
     const look = await looks.shot(shot)

@@ -1,4 +1,4 @@
-import type { FromDrawer, ToDrawer } from "../work/messages.js"
+import { faceMark, type FromDrawer, type ToDrawer } from "../work/messages.js"
 import type { Media } from "../photo/sources.js"
 
 const mostRestarts = 3
@@ -9,7 +9,7 @@ export type Drawer = {
 }
 
 export function drawerOf(
-  { media, face }: { readonly media: Media; readonly face: ArrayBuffer | null },
+  { media, face }: { readonly media: Media; readonly face: Media },
   hear: (message: Exclude<FromDrawer, { kind: "media" | "lost" }>) => void,
   again: () => void,
   over: (reason: string) => void,
@@ -20,7 +20,7 @@ export function drawerOf(
   async function send(id: string, to: Worker) {
     let blob: Blob | null = null
     try {
-      blob = await media(id)
+      blob = await (id.startsWith(faceMark) ? face(id.slice(faceMark.length)) : media(id))
     } finally {
       to.postMessage({ kind: "media", id, blob } satisfies ToDrawer)
     }
@@ -48,7 +48,6 @@ export function drawerOf(
     made.addEventListener("error", ({ message }) => {
       if (made === worker) restart(message)
     })
-    made.postMessage({ kind: "open", face } satisfies ToDrawer)
     return made
   }
 
