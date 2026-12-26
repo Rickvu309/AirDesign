@@ -372,6 +372,7 @@ export const gestures = [
   { id: "film-step", group: "present", keys: [{ key: "ArrowLeft" }, { key: "ArrowRight" }], where: ["film"] },
   { id: "film-start", group: "present", keys: [{ key: "Home" }], where: ["film"] },
   { id: "film-end", group: "present", keys: [{ key: "End" }], where: ["film"] },
+  { id: "film-take", group: "present", keys: ["1", "2", "3", "4"].map((key) => ({ key })), where: ["film"] },
   { id: "film-shut", group: "present", keys: [{ key: "Escape" }], where: ["film"] },
   { id: "show-presenter", group: "present", keys: [{ key: "p" }], where: ["show"] },
 ] as const satisfies readonly GestureRow[]

@@ -15,7 +15,7 @@ import { startsOf, startsWhile } from "./shot-order"
 import type { FilmPlayer } from "./use-film-player"
 import type { ShotMenu } from "./use-shot-menu"
 import type { ShotMoving } from "./use-shot-move"
-import { calm } from "./idea-tray"
+import { calm } from "./moving-shot"
 import { useRoom } from "./use-room"
 
 const leastBeat = 14

@@ -1,93 +1,30 @@
 import * as doom from "@airdesign/doom"
-import type { Film, Shot } from "@airdesign/film"
-import { Layers2, Orbit, Spline, Video } from "lucide-react"
-import { type RefObject, useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
+import type { Film } from "@airdesign/film"
+import { LayoutGrid, Layers2, Orbit, Spline, Video } from "lucide-react"
+import { type RefObject, useCallback, useId, useMemo, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { floatShadow, surfaceShadow } from "@/components/ui/shadows"
 import { filmCopy } from "@/copy/film-copy"
 import { cn } from "@/lib/class-names"
-import { useWatchedValue } from "../shell/index"
 import { type Idea, type IdeaGroup, ideasFor, type Thing } from "./film-ideas"
-import { framesIn } from "./film-time"
+import { MovingShot, quickPasses } from "./moving-shot"
+import { roomForNew } from "./film-takes"
 import { type FilmCut, shotFrom } from "./read-film"
 import { ratios } from "./shot-pictures"
 import type { FilmPlayer } from "./use-film-player"
+
+export type FilmTool = IdeaGroup | "takes"
 
 export const trayHeight = 94
 export const barHeight = 40
 
 const tileHeight = 58
-const restsAt = 0.6
 const groups = [
   { group: "animate", Icon: Spline },
   { group: "around", Icon: Orbit },
   { group: "clone", Icon: Layers2 },
   { group: "camera", Icon: Video },
 ] as const satisfies readonly { readonly group: IdeaGroup; readonly Icon: typeof Orbit }[]
-
-export const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
-
-const nextFrame = () => new Promise<number>((resolve) => requestAnimationFrame(resolve))
-
-function Moving({
-  player: { player, playing, trouble },
-  film: { bpm, fps, shape, material },
-  shot,
-  watched,
-  allDrawn,
-  onDrawn,
-}: {
-  readonly player: FilmPlayer
-  readonly film: Film
-  readonly shot: Shot
-  readonly watched: boolean
-  readonly allDrawn: boolean
-  readonly onDrawn: () => void
-}) {
-  const canvas = useRef<HTMLCanvasElement>(null)
-  const [shown, setShown] = useState(false)
-  const busy = useWatchedValue(playing)
-  const moves = !busy && trouble === null && (watched || (allDrawn && !shown))
-  const width = Math.round(tileHeight * Math.min(ratios[shape], ratios["16:9"]))
-  const scale = Math.min(2, window.devicePixelRatio)
-  const across = Math.round(width * scale)
-  const down = Math.round(tileHeight * scale)
-  const drawnOnce = useRef(false)
-  useEffect(() => {
-    if (player === null) return
-    let left = false
-    const frames = framesIn({ bpm, fps }, shot.beats)
-    const paint = async (frame: number, passes: number) => {
-      const image = await player.draw(shot, Math.floor(frame), { width: across, height: down }, passes)
-      if (!left && image !== null) canvas.current?.getContext("2d")?.drawImage(image, 0, 0)
-      image?.close()
-      return image !== null
-    }
-    const run = async () => {
-      let drawn = await paint(frames * restsAt, 4)
-      if (left) return
-      if (!drawnOnce.current) {
-        drawnOnce.current = true
-        onDrawn()
-      }
-      if (!moves || calm()) return
-      const began = await nextFrame()
-      while (!left && drawn) {
-        const gone = (((await nextFrame()) - began) / 1000) * fps
-        if (!watched && gone >= frames) {
-          setShown(true)
-          return
-        }
-        drawn = await paint((frames * restsAt + gone) % frames, 2)
-      }
-    }
-    void run()
-    return () => {
-      left = true
-    }
-  }, [player, shot, bpm, fps, material, across, down, moves, watched, onDrawn])
-  return <canvas ref={canvas} width={across} height={down} className="block" style={{ width, height: tileHeight }} />
-}
 
 function Tile({
   idea,
@@ -126,7 +63,12 @@ function Tile({
         onBlur={() => setWatched(false)}
         onClick={() => onPick(idea)}
       >
-        <Moving player={player} film={film} shot={shot} watched={watched} allDrawn={allDrawn} onDrawn={onDrawn} />
+        <MovingShot
+          {...{ player, film, shot, watched, allDrawn, onDrawn }}
+          width={Math.round(tileHeight * Math.min(ratios[film.shape], ratios["16:9"]))}
+          height={tileHeight}
+          stillPasses={quickPasses}
+        />
       </Button>
       <span aria-hidden="true" className="px-0.5 text-[length:var(--type-badge)] leading-none text-foreground">
         {name}
@@ -189,18 +131,22 @@ export function IdeaTray({
   film,
   player,
   onOpen,
+  onAgain,
   onPick,
 }: Choosing & {
-  readonly open: IdeaGroup | null
+  readonly open: FilmTool | null
   readonly opener: RefObject<HTMLButtonElement | null>
-  readonly onOpen: (group: IdeaGroup | null) => void
+  readonly onOpen: (tool: FilmTool | null) => void
+  readonly onAgain: () => void
 }) {
   const row = useId()
+  const saved = (cut.kept.takes?.length ?? 0) + 1
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-3 flex flex-col-reverse items-center gap-2 px-3">
       <div
         role="group"
         aria-label={filmCopy.tools}
+        data-film-tools
         className={cn("pointer-events-auto flex items-center gap-0.5 rounded-xl bg-white p-1", surfaceShadow)}
         style={{ height: barHeight }}
       >
@@ -219,8 +165,28 @@ export function IdeaTray({
             {filmCopy.groups[group]}
           </Button>
         ))}
+        <span aria-hidden="true" className="mx-1 h-4 w-px bg-line" />
+        <Button
+          ref={open === "takes" ? opener : null}
+          type="button"
+          variant="film-tool"
+          size="dense"
+          aria-expanded={open === "takes"}
+          onClick={() => onOpen(open === "takes" ? null : "takes")}
+        >
+          <LayoutGrid aria-hidden="true" />
+          {filmCopy.takes}
+          {saved === 1 ? null : <span className="tabular-nums opacity-70">{saved}</span>}
+        </Button>
+        {open === "takes" && roomForNew(cut.kept, thing) ? (
+          <Button type="button" variant="film-tool" size="dense" onClick={onAgain}>
+            {filmCopy.newTakes}
+          </Button>
+        ) : null}
       </div>
-      {open === null ? null : <Row key={open} id={row} group={open} {...{ cut, thing, film, player, onPick }} />}
+      {open === null || open === "takes" ? null : (
+        <Row key={open} id={row} group={open} {...{ cut, thing, film, player, onPick }} />
+      )}
     </div>
   )
 }

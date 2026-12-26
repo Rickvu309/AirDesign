@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import type { Film } from "@airdesign/film"
-import { useMemo, useRef, useState, useSyncExternalStore } from "react"
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import { Announcer } from "@/components/ui/announcer"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { ActionPill } from "@/components/ui/action-pill"
@@ -23,11 +23,13 @@ import { type EditorStart, useAiraTabTitle } from "../shell/index"
 import { DeckTitle, Island, LiveSaveStatus } from "../slide-list/index"
 import { useViewOnly, ViewOnlyMark } from "../viewer/index"
 import { FilmStage } from "./film-stage"
-import type { Idea, IdeaGroup } from "./film-ideas"
+import { takesFor, withTake } from "./film-takes"
+import { TakesView } from "./takes-view"
 import { shotAt } from "./film-time"
 import { type FilmDraft, FilmTimeline } from "./film-timeline"
 import { lengthWrites, shotWrites, tempoWrites } from "./film-writes"
-import { barHeight, calm, IdeaTray, trayHeight } from "./idea-tray"
+import { barHeight, type FilmTool, IdeaTray, trayHeight } from "./idea-tray"
+import { calm } from "./moving-shot"
 import { type FilmCut, filmOf, readFilm, sameFilm } from "./read-film"
 import { useFilmKeys } from "./use-film-keys"
 import { useFilmPlayer } from "./use-film-player"
@@ -139,27 +141,61 @@ export function FilmScreen({
     shown === null ? 0 : shotAt(shown, player.frame.get()),
   )
   const cut = read.cuts[current]
-  const thing = doom.materialsOf(read.wide).find(([name]) => name === cut?.kept.actors[0]?.cast)?.[1]
+  const thingIn = (of: FilmCut | undefined) =>
+    doom.materialsOf(read.wide).find(([name]) => name === of?.kept.actors[0]?.cast)?.[1]
+  const thing = thingIn(cut)
   const lost = player.trouble === "browser" || player.trouble === "closed"
   const target = viewOnly || lost || cut === undefined || thing === undefined ? null : { cut, thing }
-  const [group, setGroup] = useState<IdeaGroup | null>(null)
-  const open = target === null ? null : group
+  const [tool, setTool] = useState<FilmTool | null>(null)
+  const [asked, setAsked] = useState<{ readonly slide: doom.NodeId; readonly again: number } | null>(null)
+  const again = asked?.again ?? 0
+  const watched = tool === "takes" ? read.cuts.findIndex(({ slide }) => slide === asked?.slide) : -1
+  const compared = read.cuts[watched]
+  const comparedThing = thingIn(compared)
+  const comparing = target === null || compared === undefined || comparedThing === undefined ? null : compared
+  const open = target === null || (tool === "takes" && comparing === null) ? null : tool
+  const comparedShot = compared?.kept
+  const takes = useMemo(
+    () =>
+      comparedShot === undefined || comparedThing === undefined
+        ? []
+        : takesFor(comparedShot, comparedThing, watched, again),
+    [comparedShot, comparedThing, watched, again],
+  )
+  useEffect(() => {
+    if (tool !== "takes" || shown === null) return
+    if (read.cuts[shotAt(shown, player.frame.get())]?.slide !== asked?.slide) setTool(null)
+  }, [tool, asked, shown, read.cuts, player.frame, current])
+  const openTool = (next: FilmTool | null) => {
+    if (next === "takes" && cut !== undefined) setAsked({ slide: cut.slide, again: 0 })
+    if (next === "takes" && player.playing.get()) player.toggle()
+    setTool(next)
+  }
   const opener = useRef<HTMLButtonElement>(null)
   const shut = () => {
     if (moving.cancel()) return true
     if (open === null) return false
-    if (document.activeElement?.closest("[data-film-ideas]") != null) opener.current?.focus()
-    setGroup(null)
+    if (document.activeElement?.closest("[data-film-ideas], [data-film-tools]") != null) opener.current?.focus()
+    openTool(null)
     return true
   }
-  useFilmKeys(shown, player, { shut, change: viewOnly ? null : (kind) => change(kind, current) })
-  const pick = (picked: FilmCut, { shot }: Idea) => {
+  const pick = (picked: FilmCut, shot: doom.FilmShot) => {
     const writes = shotWrites(picked, shot)
     if (writes.length > 0 && !client.push(writes).ok) return
     const changed = filmOf(readFilm(client.view()))
     if (changed !== null && !calm()) player.show(changed, read.cuts.indexOf(picked))
   }
-  const tools = barHeight + (open === null ? 24 : trayHeight + 32)
+  const take = (index: number) => {
+    if (comparing === null || index >= takes.length || moving.move !== null) return
+    shut()
+    pick(comparing, withTake(takes, index) ?? comparing.kept)
+  }
+  useFilmKeys(shown, player, {
+    shut,
+    change: viewOnly ? null : (kind) => change(kind, current),
+    take: comparing === null ? null : take,
+  })
+  const tools = barHeight + (open === null || open === "takes" ? 24 : trayHeight + 32)
   return (
     <div
       className="window-frame flex flex-col"
@@ -179,6 +215,18 @@ export function FilmScreen({
             film={player}
             below={target === null ? 28 : tools}
           >
+            {comparing === null || film === null ? null : (
+              <TakesView
+                slide={comparing.slide}
+                takes={takes}
+                again={again}
+                film={film}
+                player={player}
+                below={tools}
+                onPick={take}
+                onLeave={() => openTool(null)}
+              />
+            )}
             {player.trouble === "browser" ? <Told words={filmCopy.browser} /> : null}
             {player.trouble === "closed" ? <Told words={filmCopy.closed} onRetry={player.retry} /> : null}
             {player.trouble === "drawing" ? (
@@ -193,8 +241,9 @@ export function FilmScreen({
                 opener={opener}
                 film={film}
                 player={player}
-                onOpen={setGroup}
-                onPick={pick}
+                onOpen={openTool}
+                onAgain={() => setAsked({ slide: target.cut.slide, again: again + 1 })}
+                onPick={(picked, { shot }) => pick(picked, shot)}
               />
             )}
           </FilmStage>

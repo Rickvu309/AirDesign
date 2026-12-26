@@ -17,13 +17,15 @@ export function tempoWrites(view: doom.Doom, bpm: number): readonly doom.Write[]
 export const shotWrites = ({ frame, origin, kept }: FilmCut, props: doom.FilmShot): readonly doom.Write[] =>
   doom.sameValue(kept, props) ? [] : [{ node: frame, prop: "origin", value: { ...origin, props } }]
 
-export function lengthWrites(cut: FilmCut, wanted: number): readonly doom.Write[] {
-  const { kept } = cut
-  const beats = bounded(beatLimits, wanted)
-  return shotWrites(cut, {
-    ...kept,
+export function lasting<Take extends Omit<doom.FilmShot, "takes">>(take: Take, beats: number): Take {
+  if (take.beats === beats) return take
+  return {
+    ...take,
     beats,
-    actors: kept.actors.map((actor) => ({ ...actor, at: Math.min(actor.at, beats) })),
-    ...(kept.freeze === undefined ? {} : { freeze: Math.min(kept.freeze, beats) }),
-  })
+    actors: take.actors.map((actor) => ({ ...actor, at: Math.min(actor.at, beats) })),
+    ...(take.freeze === undefined ? {} : { freeze: Math.min(take.freeze, beats) }),
+  }
 }
+
+export const lengthWrites = (cut: FilmCut, wanted: number): readonly doom.Write[] =>
+  shotWrites(cut, lasting(cut.kept, bounded(beatLimits, wanted)))

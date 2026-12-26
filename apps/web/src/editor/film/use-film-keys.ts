@@ -7,11 +7,15 @@ import { type SlideKey, slideChangeOf, useLatestCallback } from "../slide-list/i
 import { lengthOf, steppedBeat } from "./film-time"
 import type { FilmPlayer } from "./use-film-player"
 
-const keepsDelete = "[role=slider], [data-film-ideas]"
+const keepsDelete = "[role=slider], [data-film-ideas], [data-film-tools]"
 
-type Answers = { readonly shut: () => boolean; readonly change: ((change: SlideKey) => void) | null }
+type Answers = {
+  readonly shut: () => boolean
+  readonly change: ((change: SlideKey) => void) | null
+  readonly take: ((index: number) => void) | null
+}
 
-export function useFilmKeys(film: Film | null, { frame, toggle, scrub }: FilmPlayer, { shut, change }: Answers) {
+export function useFilmKeys(film: Film | null, { frame, toggle, scrub }: FilmPlayer, { shut, change, take }: Answers) {
   const down = useLatestCallback((event: KeyboardEvent) => {
     if (film === null || composing(event) || typing(event.target)) return
     const gesture = gestureFor(event, "film")
@@ -24,11 +28,13 @@ export function useFilmKeys(film: Film | null, { frame, toggle, scrub }: FilmPla
     const changed = slideChangeOf(gesture)
     if (changed !== null && change === null) return
     if (changed === "remove" && event.target instanceof Element && event.target.closest(keepsDelete) !== null) return
+    if (gesture === "film-take" && take === null) return
     if (gesture === "film-shut" && !shut()) return
     event.preventDefault()
     if (gesture === "film-play" && !event.repeat) toggle()
     if (gesture === "film-step") scrub(steppedBeat(film, frame.get(), arrowOf(event.key)?.x ?? 0))
     if (changed !== null && !event.repeat) change?.(changed)
+    if (gesture === "film-take" && !event.repeat) take?.(Number(event.key) - 1)
     if (gesture === "film-start") scrub(0)
     if (gesture === "film-end") scrub(lengthOf(film) - 1)
   })
