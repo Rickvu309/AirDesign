@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 
+import { lengthIn } from "./acts/when.js"
 import { checkMotion } from "./film-move-check.js"
 import { layerBeside, type Marked, markOf, motionOf, plain } from "./film-marks.js"
 import { type Fields, listed, only, wrongIn } from "./film-photos.js"
@@ -259,18 +260,19 @@ export async function forgetMove(at: OperationContext, handle: Fields) {
   const [id, motion, gone] = heldMove(at, handle)
   const { at: start, with: beside, after, before, plus = 0 } = gone
   const own = Object.entries({ at: start, with: beside, after, before }).filter(([, value]) => value !== undefined)
-  const freed = (move: doom.Move): doom.Move => {
-    if (move.with?.layer !== id || move.with.move !== gone.id || before !== undefined) return move
+  const freed = (layer: doom.NodeId, move: doom.Move): doom.Move => {
+    if (move.with?.layer !== id || move.with.move !== gone.id) return move
     const { with: _with, plus: later = 0, ...kept } = move
-    return { ...kept, ...Object.fromEntries(own), plus: later + plus }
+    const longer = before === undefined ? 0 : lengthIn(at.view, layer, move) - lengthIn(at.view, id, gone)
+    return { ...kept, ...Object.fromEntries(own), plus: tidy(later + plus + longer) }
   }
   const slide = doom.slideOf(at.view, id)
   const others = slide === undefined ? [] : movesUnder(at.view, slide)
   await writeMotion(at, [
     ...others
       .filter(([layer]) => layer !== id)
-      .map(([layer, held]) => [layer, { ...held, moves: held.moves.map(freed) }] as const),
-    [id, { ...motion, moves: motion.moves.filter((move) => move !== gone).map(freed) }],
+      .map(([layer, held]) => [layer, { ...held, moves: held.moves.map((move) => freed(layer, move)) }] as const),
+    [id, { ...motion, moves: motion.moves.filter((move) => move !== gone).map((move) => freed(id, move)) }],
   ])
 }
 

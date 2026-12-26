@@ -10,6 +10,8 @@ export type Spot = {
   readonly h: number
   readonly middle: Point
   readonly turn: number
+  readonly wide: number
+  readonly high: number
 }
 export function turned({ x, y }: Point, degrees: number): Point {
   const [sin, cos] = [Math.sin((degrees * Math.PI) / 180), Math.cos((degrees * Math.PI) / 180)]
@@ -44,6 +46,6 @@ export async function spotsOf(at: OperationContext, layers: readonly doom.NodeId
     const [middle, ...corners] = points as [Point, ...Point[]]
     const [xs, ys] = [corners.map(({ x }) => x), corners.map(({ y }) => y)]
     const [x, y] = [Math.min(...xs), Math.min(...ys)]
-    return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y, middle, turn }
+    return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y, middle, turn, wide: w, high: h }
   })
 }

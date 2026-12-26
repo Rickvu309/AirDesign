@@ -1,10 +1,10 @@
 import * as doom from "@airdesign/doom"
 
-import { readsIn, spanOf } from "./acts/when.js"
+import { lengthIn, readsIn, spanOf } from "./acts/when.js"
 import { layerBeside, markOf, motionOf } from "./film-marks.js"
 import { movedFrom, namesPlace, nextMoveId, startOf, starts } from "./film-moves.js"
 import { type Fields, only, wrongIn } from "./film-photos.js"
-import { spotsOf, turned } from "./film-spots.js"
+import { type Spot, spotsOf, turned } from "./film-spots.js"
 import type { OperationContext } from "./operation.js"
 
 type Pose = NonNullable<doom.Move["from"]>
@@ -49,22 +49,44 @@ async function delaysOf(
   return each.map((one) => (one - first) * every)
 }
 
-type Whole = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
-const apart = (one: Whole, other: Whole) =>
-  one.x >= other.x + other.w || other.x >= one.x + one.w || one.y >= other.y + other.h || other.y >= one.y + one.h
+type Flat = Pick<Spot, "middle" | "wide" | "high"> & { readonly tilt: number }
 
-async function liesOutside(at: OperationContext, layer: doom.NodeId, { x = 0, y = 0 }: Pose) {
+function apart(layer: Flat, window: Flat): boolean {
+  const { x, y } = turned({ x: layer.middle.x - window.middle.x, y: layer.middle.y - window.middle.y }, -window.tilt)
+  const way = ((layer.tilt - window.tilt) * Math.PI) / 180
+  const [cos, sin] = [Math.abs(Math.cos(way)), Math.abs(Math.sin(way))]
+  const [wide, high] = [layer.wide * cos + layer.high * sin, layer.wide * sin + layer.high * cos]
+  return Math.abs(x) >= (wide + window.wide) / 2 || Math.abs(y) >= (high + window.high) / 2
+}
+
+async function liesOutside(at: OperationContext, layer: doom.NodeId, { x = 0, y = 0, on }: Pose) {
   const frames: doom.NodeId[] = []
   for (let up = doom.parentOf(at.view.nodes.get(layer)); up != null; up = doom.parentOf(at.view.nodes.get(up.id)))
     if (doom.propOf(at.view.nodes.get(up.id), "clip") === true) frames.push(up.id)
-  const [spot, ...windows] = await spotsOf(at, [layer, ...frames])
+  const [spot, goal, ...rest] = await spotsOf(at, [layer, on ?? layer, ...frames])
+  const flat = (each: Spot, id: doom.NodeId): Flat => ({
+    ...each,
+    tilt: each.turn + (doom.propOf(at.view.nodes.get(id), "box")?.rotation ?? 0),
+  })
   const way = turned({ x, y }, spot!.turn)
-  const there = { ...spot!, x: spot!.x + way.x, y: spot!.y + way.y }
-  return [{ x: 0, y: 0, ...doom.deckOf(at.view).size }, ...windows].some((window) => apart(there, window))
+  const there = { ...flat(spot!, layer), middle: { x: goal!.middle.x + way.x, y: goal!.middle.y + way.y } }
+  const { w, h } = doom.deckOf(at.view).size
+  const picture = { middle: { x: w / 2, y: h / 2 }, wide: w, high: h, tilt: 0 }
+  return [picture, ...rest.map((each, index) => flat(each, frames[index]!))].some((window) => apart(there, window))
 }
 
-const hides = ({ opacity = 1, scale = 1, scaleX = 1, scaleY = 1, reveal = 1, typed = 1, mask, as }: Pose) =>
-  mask === true || as !== undefined || Math.min(opacity, scale, scaleX, scaleY, reveal, typed) <= gone
+const hides = ({
+  opacity = 1,
+  scale = 1,
+  scaleX = 1,
+  scaleY = 1,
+  reveal = 1,
+  typed = 1,
+  w = 1,
+  h = 1,
+  mask,
+  as,
+}: Pose) => mask === true || as !== undefined || Math.min(opacity, scale, scaleX, scaleY, reveal, typed, w, h) <= gone
 
 async function wayOut(at: OperationContext, layer: doom.NodeId, { leave, ...asked }: Fields): Promise<Fields> {
   only(at, asked, [...starts, "plus", "for", "feel", "every", "order", "near"], "A layer that leaves")
@@ -84,7 +106,11 @@ async function wayOut(at: OperationContext, layer: doom.NodeId, { leave, ...aske
   })
   const entrances = []
   for (const each of comes) if (hides(each.from) || (await liesOutside(at, layer, each.from))) entrances.push(each)
-  const last = entrances.toSorted((one, other) => one.start - other.start).at(-1)
+  const latest = entrances.toSorted((one, other) => one.start - other.start).at(-1)
+  const whole = entrances.findLast(
+    ({ move, start: one, end }) => (move.by ?? move.part) === undefined && end >= latest!.start && one <= latest!.end,
+  )
+  const last = whole ?? latest
   if (last === undefined)
     return wrongIn(at)(
       "leave",
@@ -112,11 +138,6 @@ async function wayOut(at: OperationContext, layer: doom.NodeId, { leave, ...aske
   }
 }
 
-const lengthIn = (at: OperationContext, [layer, { id, for: long, steps, back, repeat, by, every, part }]: Made) => {
-  const alone = { id, for: long, steps, back, repeat, by, every, part } as doom.Move
-  return spanOf(readsIn(at.view), layer, alone).end
-}
-
 export async function madeMoves(
   at: OperationContext,
   layers: readonly doom.NodeId[],
@@ -136,7 +157,7 @@ export async function madeMoves(
   }
   if (!isRow) return made
   const delays = await delaysOf(at, layers, asked)
-  const ends = delays.map((delay, index) => delay + lengthIn(at, made[index]!))
+  const ends = delays.map((delay, index) => delay + lengthIn(at.view, ...made[index]!))
   const lead = asked.before === undefined ? delays.indexOf(0) : ends.indexOf(Math.max(...ends))
   const [layer, { id: move }] = made[lead]!
   return made.map(([row, { at: _at, with: _with, after: _after, before: _before, plus: _plus, ...own }], index) =>

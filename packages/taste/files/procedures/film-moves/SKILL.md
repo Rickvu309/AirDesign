@@ -168,4 +168,4 @@ You can't judge movement from the design. After every change that moves somethin
 - `film` beside the whole sheet says how much of the time nothing, a small part or a large part moves, what each join `carried`, and in `plays` what moves when. Real app films are calm: nothing moves for about 40% of the time, and a large part for about 35%.
 - `problems` beside a picture name what was measured: a join that carries nothing, words that jump by a few pixels, go before they are read, lie on other words or touch both sides of the picture, a press that changes nothing, an empty picture, a move nobody sees, a picture that flashes more than three times a second, something parked outside whose edge still shows, no words that are ever large, an end that does not rest. Clear them, or know why not.
 
-`shift({ shot, from: 4, by: 1 })` moves everything that starts at beat 4 or later, and makes the shot that much longer. A `by` below zero pulls it all forward.
+`shift({ shot, from: 4, by: 1 })` moves everything that starts at beat 4 or later, with all that is tied to it, and makes the shot that much longer. A `by` below zero pulls it all forward.

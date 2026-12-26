@@ -67,3 +67,8 @@ export function orderedAt(reads: Reads, layer: NodeId, beat: number): readonly O
     })
     .toSorted((one, other) => one.start - other.start)
 }
+
+export function lengthIn(view: doom.Doom, layer: NodeId, move: Move): number {
+  const { at: _at, with: _with, after: _after, before: _before, plus: _plus, ...alone } = move
+  return spanOf(readsIn(view), layer, alone).end
+}

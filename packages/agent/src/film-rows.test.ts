@@ -127,18 +127,37 @@ it("has every row gone by the beat it is given, and keeps to one shot", async ()
   expect(both.note).toContain("Send one animate for each shot")
 })
 
-it("keeps the other rows where they are when one gets a new start, is taken out or is shifted", async () => {
+it("keeps the other rows where they are when one gets a new start or is taken out", async () => {
   const { result, moves, landed, run } = await opened(`
     const come = animate({ targets: [a, b, c], at: 3, every: 0.5, from: { opacity: 0 } })
-    ;({ shot, a, b, c, come })`)
-  const { shot, a, b, c, come } = result
-  await landed(`shift({ shot: "${shot}", from: 3.5, by: 2 })`)
-  expect([a, b, c].map((id) => moves(id)![0]!.plus)).toEqual([undefined, 2.5, 3])
-  await landed(`animate({ target: ${JSON.stringify(come[2])}, at: 5 })`)
-  expect(moves(c)).toEqual([{ id: 1, at: 5, from: { opacity: 0 } }])
-  expect((await run(`animate({ target: ${JSON.stringify(come[1])}, every: 1 })`)).note).toContain(
-    "own plus is its delay",
-  )
+    const next = animate({ target: title, at: 7, to: { x: 1 } })
+    const go = animate({ targets: [a, b, c], before: next, every: 0.2, to: { opacity: 0 } })
+    ;({ b, c, title, come, go })`)
+  const { b, c, title, come, go } = result
+  const sent = (move: unknown, more = "") => `animate({ target: ${JSON.stringify(move)}${more} })`
+  await landed(sent(come[2], ", at: 5"))
+  expect(moves(c)![0]).toEqual({ id: 1, at: 5, from: { opacity: 0 } })
+  expect((await run(sent(come[1], ", every: 1"))).note).toContain("own plus is its delay")
   await landed(`remove({ target: ${JSON.stringify(come[0])} })`)
-  expect(moves(b)).toEqual([{ id: 1, at: 3, plus: 2.5, from: { opacity: 0 } }])
+  expect(moves(b)![0]).toEqual({ id: 1, at: 3, plus: 0.5, from: { opacity: 0 } })
+  await landed(`remove({ target: ${JSON.stringify(go[2])} })`)
+  expect(moves(b)![1]).toMatchObject({ before: { layer: title, move: 1 }, plus: -0.2 })
+})
+
+it("goes back through a menu that opened, a bar that grew and a frame that is turned", async () => {
+  const { result, moves } = await opened(`
+    const menu = insert({ parent: shot, kind: "frame", box: { x: 900, y: 100, w: 300, h: 300 } })
+    insert({ parent: menu, kind: "frame", box: { x: 10, y: 10, w: 100, h: 40 } })
+    act({ do: "open", target: menu, from: spot, at: 1 })
+    animate({ target: a, at: 1, pivot: [0.5, 1], from: { h: 0 } })
+    const tilt = insert({ parent: shot, kind: "frame", clip: true, box: { x: 1040, y: 420, w: 700, h: 500, rotation: 20 } })
+    const strip = insert({ parent: tilt, kind: "frame", box: { x: 20, y: 200, w: 660, h: 100 } })
+    animate({ target: strip, at: 1, from: { x: 700 } })
+    animate({ targets: [menu, a, strip], leave: 5 })
+    ;({ menu, a, strip })`)
+  const out = (id: string) => moves(id)!.at(-1)!
+  expect(out(result.menu)).toMatchObject({ at: 5, to: { opacity: 0, scale: 0.92 } })
+  expect(out(result.menu).by).toBeUndefined()
+  expect(out(result.a)).toMatchObject({ pivot: [0.5, 1], to: { h: 0 } })
+  expect(out(result.strip).to).toEqual({ x: 700 })
 })
