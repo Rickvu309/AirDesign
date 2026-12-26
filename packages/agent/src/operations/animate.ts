@@ -1,23 +1,14 @@
 import type * as doom from "@airdesign/doom"
 
-import {
-  changeMove,
-  handleOf,
-  layerIn,
-  motionOf,
-  moveFields,
-  movedFrom,
-  namesPlace,
-  nextMoveId,
-  spotsOf,
-  writeMotion,
-} from "../film-moves.js"
+import { handleOf, motionOf } from "../film-marks.js"
+import { changeMove, layerIn, moveFields, writeMotion } from "../film-moves.js"
 import { wrongIn } from "../film-photos.js"
+import { madeMoves } from "../film-rows.js"
 import { defineOperation, targeted } from "../operation.js"
 
 export const animate = defineOperation({
   name: "animate",
-  fields: ["target", "targets", "depth", "plays", "show", "hide", ...moveFields],
+  fields: ["target", "targets", "depth", "plays", "show", "hide", "leave", ...moveFields],
   writes: true,
   product: "motion",
   guide: "film-moves",
@@ -34,19 +25,15 @@ export const animate = defineOperation({
       return handle
     }
     const layers = [...new Set(all.map((target) => layerIn(at, target)))]
-    const spots = namesPlace(asked) ? await spotsOf(at, layers) : []
-    const moves = Object.keys(asked).length > 0
-    const handles: { layer: doom.NodeId; move: number }[] = []
+    const made = Object.keys(asked).length === 0 ? [] : await madeMoves(at, layers, asked)
     const written = layers.map((layer, index) => {
       const motion = motionOf(at.view, layer)
       const next = { ...motion, ...beside } as doom.Motion
-      if (!moves) return [layer, next] as const
-      const id = nextMoveId(at, layer)
-      const made = { ...movedFrom(at, asked, { layer, move: id, spot: spots[index] }), id } as doom.Move
-      handles.push({ layer, move: id })
-      return [layer, { ...next, moves: [...motion.moves, made] }] as const
+      const [, move] = made[index] ?? []
+      return [layer, move === undefined ? next : { ...next, moves: [...motion.moves, move] }] as const
     })
     await writeMotion(at, written)
+    const handles = made.map(([layer, { id }]) => ({ layer, move: id }))
     return handles.length === 1 ? handles[0] : handles
   },
 })

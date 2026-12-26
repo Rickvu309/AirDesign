@@ -1,7 +1,8 @@
 import * as doom from "@airdesign/doom"
 
 import { checkTiming } from "./film-move-check.js"
-import { feelOf, layerBeside, markOf, plain, starts } from "./film-moves.js"
+import { layerBeside, markOf, plain } from "./film-marks.js"
+import { feelOf, starts } from "./film-moves.js"
 import { only, wrongIn } from "./film-photos.js"
 import { timingOf } from "./film-problems.js"
 import type { OperationContext } from "./operation.js"

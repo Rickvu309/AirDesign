@@ -59,7 +59,7 @@ camera({
 
 - `insert({ kind: "shot", name, beats, ground, idea, sound, join, after })` without a photo makes one. `beats` goes in halves. `update` takes the same fields but `after`; `move` changes the order. There are 120 beats in a minute until `variables({ tempo })` says otherwise.
 - Everything a slide takes goes inside: `insert({ parent: shot, kind: "text" | "shape" | "frame" | "picture" | "icon" | "path" | "block", … })`, `draw`, `group`, `replace`. **A screenshot of the app becomes such layers with `split({ target, words })`: read `photo` for it.** Then its real buttons, cards and rows can press, open and move. Name each layer. Text takes `size`, `weight: "Bold"`, `lineHeight`, `letterSpacing`, `align`, `font`; shapes and paths take `stroke` and `strokeWidth`. `above: layer` or `under: layer` says where it lies.
-- `get({ target: shot })` gives every layer with its box, the camera, and `moves` by layer. `get().shots` gives the beat of the film on which each shot starts, `first`. `problems` names moves that wait for something that is gone.
+- `get({ target: shot })` gives every layer with its box, the camera, and `moves`, by layer: `moves[card].moves[0].id`. `get().shots` gives the beat of the film on which each shot starts, `first`. `problems` names moves that wait for something that is gone.
 
 ## One move
 
@@ -81,7 +81,7 @@ camera({
 - `x` `y`, always counted from the design. `place: [960, 540]` sends its middle to a point of the shot instead, with `x` and `y` from there.
 - `scale` `scaleX` `scaleY` `rotate` `opacity` `blur` `fill` `ink` `stroke` `lift` (height above the page, in its shadow).
 - `w` `h` `radius` change the box itself: corners stay true, what is inside keeps its size. It grows from the middle, or from `pivot`: `[0, 0.5]` keeps the left edge still. `pin: [0, 0]` holds the inside at the top left.
-- `typed` 0 to 1, with `caret: true` beside `from`, not in it; `count`, from a number to the one in the design, or `to` another (`1904`, `"1,904"` or a time such as `"6:28"`): the number in the design decides the form, so a year, a price in dots or a time is best written in the design and counted `from`; `text`, other words of which only the changed letters roll; `reveal` 0 to 1 from a `side`; `mask: true` rises out of its own line; `mark` a marker behind the words; `weight`; `scroll`.
+- `typed` 0 to 1, with `caret: true` beside `from`, not in it; `count`, from a number to the one in the design, or `to` another (`1904`, `"1,904"` or a time such as `"6:28"`): the number in the design decides the form, so a year, a price in dots or a time is best written in the design and counted `from`; `text`, other words of which only the changed letters roll; `reveal` 0 to 1 from a `side`; `mask: true` rises out of its own line; `mark` a marker behind the words; `weight`, a number or `"Bold"`; `scroll`.
 - `on: layer`: goes to the middle of that layer and keeps its size, with `x` and `y` from there. For a pointer or a dragged thing. `stay: true` beside it holds on when that layer moves later, until the next move that gives a place. `word: "now"` beside it goes to that word of a text.
 - `as: layer`: **becomes** that layer's box, corners and colour. `from: { as: button }` opens a card out of its button.
 
@@ -90,6 +90,10 @@ camera({
 **Out of its frame.** A frame with `clip` cuts what leaves it. `out: true` beside a move lifts the layer above everything while it travels: a photo out of its album, a row out of its list. With `back: true` it slips in again.
 
 **Many at once.** `by: "letter" | "word" | "line" | "child"` with `every` beats between them, `order` (`first` `last` `middle` `edges` `mixed`) or `near: layer`, a ripple from there. `part: "faster"` moves one piece of a text. `pivot: [0, 0]` turns and grows around a corner.
+
+**A list of rows.** `targets` with `every` come one after another, in the same `order` or `near`: `const come = animate({ targets: rows, at: 1, every: 0.12, from: { y: 40, opacity: 0 } })`. The others are tied to the first, so a new start for `come[0]` takes all along, and `after: come` waits for the last.
+
+**Leave the way it came.** `animate({ targets: rows, leave: 6 })` sends layers back through their own entrance, a little faster. `leave: true` goes beside `after`, `with` or `before`.
 
 ## What interfaces do
 

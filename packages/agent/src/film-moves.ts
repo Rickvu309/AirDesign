@@ -1,12 +1,11 @@
 import * as doom from "@airdesign/doom"
 
 import { checkMotion } from "./film-move-check.js"
+import { layerBeside, type Marked, markOf, motionOf, plain } from "./film-marks.js"
 import { type Fields, listed, only, wrongIn } from "./film-photos.js"
 import { timingOf } from "./film-problems.js"
+import { type Spot, spotsOf, turned } from "./film-spots.js"
 import type { OperationContext } from "./operation.js"
-
-type Point = { readonly x: number; readonly y: number }
-type Marked = NonNullable<doom.Move["with"]>
 
 export const starts = ["at", "with", "after", "before"] as const
 const colours = ["fill", "ink", "stroke", "markFill"] as const
@@ -64,52 +63,9 @@ export const moveFields = [
   "sound",
 ] as const
 
-type Spot = {
-  readonly x: number
-  readonly y: number
-  readonly w: number
-  readonly h: number
-  readonly middle: Point
-  readonly turn: number
-}
 type Moved = Marked & { readonly spot?: Spot | undefined }
 
 const tidy = (value: number) => Math.round(value * 1_000) / 1_000
-
-function turned({ x, y }: Point, degrees: number): Point {
-  const [sin, cos] = [Math.sin((degrees * Math.PI) / 180), Math.cos((degrees * Math.PI) / 180)]
-  return { x: x * cos - y * sin, y: x * sin + y * cos }
-}
-
-export const motionOf = (view: doom.Doom, layer: doom.NodeId): doom.Motion =>
-  doom.propOf(view.nodes.get(layer), "motion") ?? { moves: [] }
-
-export const plain = (value: unknown): value is Fields =>
-  typeof value === "object" && value !== null && !Array.isArray(value)
-
-export const handleOf = (value: unknown): Fields | undefined => (plain(value) && "layer" in value ? value : undefined)
-
-export function layerBeside(at: OperationContext, field: string, value: unknown, layer: doom.NodeId, before = false) {
-  const { id } = at.node(value, field)
-  const shots = doom.slidesOf(at.view).map((slide) => slide.id)
-  const [theirs, ours] = [id, layer].map((each) => shots.indexOf(doom.slideOf(at.view, each) ?? each))
-  if (shots.includes(id) || (theirs !== ours && !(before && theirs === ours! - 1)))
-    wrongIn(at)(field, `Give a layer of the same shot${before ? ", or of the shot before it" : ""}.`)
-  return id
-}
-
-export function markOf(at: OperationContext, field: string, value: unknown, { layer, move }: Marked): Marked {
-  const handle = handleOf(value)
-  const id = layerBeside(at, field, handle?.layer ?? value, layer)
-  const { moves } = motionOf(at.view, id)
-  const named = handle?.move ?? moves.findLast((each) => id !== layer || each.id !== move)?.id
-  if (named === undefined)
-    return id === layer ? wrongIn(at)(field, "A move can't wait for itself. Name another one.") : { layer: id }
-  if (!moves.some((each) => each.id === named))
-    wrongIn(at)(field, `${id} has no move ${String(named)}. get({ target: "${id}" }).moves lists them.`)
-  if (id === layer && named === move) wrongIn(at)(field, "A move can't wait for itself. Name another one.")
-  return { layer: id, move: named as number }
-}
 
 export function feelOf(at: OperationContext, field: string, value: unknown): unknown {
   if (!Array.isArray(value)) return value
@@ -172,6 +128,11 @@ function sayable(at: OperationContext, field: string, layer: doom.NodeId, words:
     wrongIn(at)(`${field}.word`, `${layer} does not say "${words}". It says "${chars.slice(0, 80)}".`)
 }
 
+const weights: Readonly<Record<string, number>> = {
+  ...{ thin: 100, extralight: 200, light: 300, regular: 400, medium: 500 },
+  ...{ semibold: 600, bold: 700, extrabold: 800, black: 900 },
+}
+
 function poseOf(at: OperationContext, field: string, value: unknown, to: Moved, more: readonly string[] = []) {
   if (!plain(value))
     return wrongIn(at)(field, "Give an object of what differs from the design, such as { y: 40, opacity: 0 }.")
@@ -183,6 +144,8 @@ function poseOf(at: OperationContext, field: string, value: unknown, to: Moved, 
   for (const name of ["on", "as"] as const)
     if (value[name] !== undefined)
       pose[name] = layerBeside(at, `${field}.${name}`, value[name], to.layer, name === "as" && field === "from")
+  if (typeof value.weight === "string")
+    pose.weight = weights[value.weight.toLowerCase().replace(/[ -]/g, "")] ?? value.weight
   if (typeof value.text === "string") pose.text = plainWords(value.text)
   if (typeof value.count === "string") pose.count = numberIn(at, `${field}.count`, value.count, to.layer)
   if (value.on === undefined && (value.word ?? value.stay) !== undefined)
@@ -235,38 +198,6 @@ export function movedFrom(at: OperationContext, told: Fields, to: Moved): Fields
 
 export const namesPlace = ({ from, to, steps }: Fields) =>
   [from, to, ...(Array.isArray(steps) ? steps : [])].some((pose) => plain(pose) && pose.place !== undefined)
-
-export async function spotsOf(at: OperationContext, layers: readonly doom.NodeId[]): Promise<readonly Spot[]> {
-  const slides = new Set(layers.flatMap((id) => doom.slideOf(at.view, id) ?? []))
-  const { boxes } = await at.laid([...slides])
-  const boxOf = (id: doom.NodeId) => boxes?.get(id) ?? doom.propOf(at.view.nodes.get(id), "box")
-  return layers.map((layer) => {
-    const { w = 0, h = 0 } = boxOf(layer) ?? {}
-    let points: readonly Point[] = [
-      { x: w / 2, y: h / 2 },
-      { x: 0, y: 0 },
-      { x: w, y: 0 },
-      { x: 0, y: h },
-      { x: w, y: h },
-    ]
-    let turn = 0
-    for (let id: doom.NodeId | undefined = layer; id !== undefined; id = doom.parentOf(at.view.nodes.get(id))?.id) {
-      const box = boxOf(id)
-      if (box === undefined) continue
-      const { rotation = 0 } = doom.propOf(at.view.nodes.get(id), "box") ?? {}
-      const [across, down] = [box.w / 2, box.h / 2]
-      points = points.map(({ x, y }) => {
-        const point = turned({ x: x - across, y: y - down }, rotation)
-        return { x: point.x + across + box.x, y: point.y + down + box.y }
-      })
-      if (id !== layer) turn += rotation
-    }
-    const [middle, ...corners] = points as [Point, ...Point[]]
-    const [xs, ys] = [corners.map(({ x }) => x), corners.map(({ y }) => y)]
-    const [x, y] = [Math.min(...xs), Math.min(...ys)]
-    return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y, middle, turn }
-  })
-}
 
 const given = (motion: doom.Motion) =>
   Object.fromEntries(Object.entries(motion).filter(([, value]) => value !== null)) as doom.Motion
