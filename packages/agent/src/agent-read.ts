@@ -278,6 +278,7 @@ export const keptNames = {
   strokes: "stroke",
   hidden: "hidden",
   opacity: "opacity",
+  motion: "motion",
 } as const satisfies { readonly [P in KeptProp]: string }
 
 function keptWords(node: Node): string | undefined {

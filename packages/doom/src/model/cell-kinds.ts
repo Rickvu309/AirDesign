@@ -31,6 +31,8 @@ export const cellKinds = {
   notes: "detaches",
   transition: "detaches",
   skipped: "detaches",
+  motion: "kept",
+  timing: "detaches",
   theme: "whole",
   size: "detaches",
   product: "detaches",

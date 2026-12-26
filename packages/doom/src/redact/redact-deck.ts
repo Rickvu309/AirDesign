@@ -13,7 +13,7 @@ import { type Axes, axisPlace, dataPath, rescaleOf } from "./redact-chart.js"
 import { freshIds } from "./fresh-ids.js"
 import { reworded } from "./redact-shot.js"
 import { type Laid, grownTexts, laidOut } from "./redact-growth.js"
-import type { Bound, NodeType, PropName } from "../model/index.js"
+import type { Bound, Motion, NodeType, Pose, PropName } from "../model/index.js"
 import type { Props, Theme } from "../model/index.js"
 import { isRefusal } from "../model/index.js"
 import { type Secrets, fitsName, fitsPart, leaks, secretsSteps } from "./redact-secrets.js"
@@ -330,6 +330,25 @@ const originRule = (origin: Origin, { plan, node }: Field): Origin | undefined =
   return { ...origin, props: props as unknown as Origin["props"] }
 }
 
+const motionRule = (motion: Motion, { plan, node }: Field): Motion => {
+  let index = 0
+  const pose = <P extends Pose>({ count: _count, text, ...kept }: P) => {
+    index += 1
+    return { ...kept, ...(text === undefined ? {} : { text: plan.fallback(node.id, index, text) }) }
+  }
+  return {
+    ...motion,
+    moves: motion.moves
+      .filter(({ part }) => part === undefined)
+      .map(({ from, to, steps, ...move }) => ({
+        ...move,
+        ...(from === undefined ? {} : { from: pose(from) }),
+        ...(to === undefined ? {} : { to: pose(to) }),
+        ...(steps === undefined ? {} : { steps: steps.map((step) => ({ ...pose(step), at: step.at })) }),
+      })),
+  }
+}
+
 export const redactionRules = {
   type: "structure",
   parent: "structure",
@@ -358,6 +377,8 @@ export const redactionRules = {
   notes: "drop",
   transition: "keep",
   skipped: "keep",
+  motion: motionRule,
+  timing: "keep",
   theme: themeRule,
   size: "keep",
   product: "keep",

@@ -56,6 +56,7 @@ import {
   words,
 } from "./read-kit.js"
 import { readLink } from "./link.js"
+import { type Motion, readMotion, readTiming, type Timing } from "./motion.js"
 import type { Refusal } from "./refusal.js"
 import { type Text, readText } from "./text.js"
 import { type Theme, type ThemeKey, readTheme } from "./theme.js"
@@ -108,6 +109,8 @@ export type Props = {
   readonly notes: Text
   readonly transition: { readonly kind: "none" | "fade" | "push" | "smartMove"; readonly ms: number }
   readonly skipped: boolean
+  readonly motion: Motion
+  readonly timing: Timing
   readonly theme: Theme
   readonly size: { readonly w: Px; readonly h: Px }
   readonly product: Product
@@ -131,7 +134,7 @@ export type PropSpec<K extends PropName> = {
 export const accepts = {
   deck: ["type", "name", "theme", "size", "product", "nameFollows", "language", "definitions", "values", "film"],
   slideRow: ["type", "parent", "name", "hidden"],
-  slide: ["type", "parent", "name", "hidden", "fills", "layout", "notes", "transition", "skipped"],
+  slide: ["type", "parent", "name", "hidden", "fills", "layout", "notes", "transition", "skipped", "timing"],
   frame: [
     "type",
     "parent",
@@ -158,6 +161,7 @@ export const accepts = {
     "origin",
     "bound",
     "hand",
+    "motion",
   ],
   shape: [
     "type",
@@ -184,6 +188,7 @@ export const accepts = {
     "role",
     "bound",
     "hand",
+    "motion",
   ],
 } as const satisfies Readonly<Record<NodeType, readonly PropName[]>>
 
@@ -304,6 +309,8 @@ export const props: { readonly [K in PropName]: PropSpec<K> } = {
   notes: spec(readText, "base"),
   transition: spec(object({ kind: literal(["none", "fade", "push", "smartMove"]), ms: integer(0, 60_000) })),
   skipped: spec(boolean),
+  motion: { read: shaped(refusingWithReason(readMotion), readMotion), conflict: "last" },
+  timing: { read: shaped(refusingWithReason(readTiming), readTiming), conflict: "last" },
   theme: spec(readTheme),
   size: spec(readDeckSize),
   product: spec(literal(products)),

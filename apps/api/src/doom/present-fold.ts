@@ -24,6 +24,8 @@ type Unpainted = {
   hand?: unknown
   locked?: unknown
   nameFollows?: unknown
+  motion?: unknown
+  timing?: unknown
   fills?: readonly doom.Paint[]
   strokes?: readonly doom.Paint[]
 }
@@ -78,6 +80,8 @@ function painted(
     hand: _hand,
     locked: _locked,
     nameFollows: _nameFollows,
+    motion,
+    timing,
     fills,
     strokes,
     ...kept
@@ -92,6 +96,8 @@ function painted(
     ...(shownFills === undefined ? {} : { fills: shownFills }),
     ...(shownStrokes === undefined ? {} : { strokes: shownStrokes }),
     ...(scene === undefined ? {} : { origin: scene }),
+    ...(film === undefined || motion === undefined ? {} : { motion }),
+    ...(film === undefined || timing === undefined ? {} : { timing }),
   } as doom.Node
 }
 

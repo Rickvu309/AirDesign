@@ -1,4 +1,4 @@
-import { cellOf, type Node, type Write } from "../model/index.js"
+import { amongLayers, cellOf, type Node, type Write } from "../model/index.js"
 import type { Geometry } from "../model/index.js"
 import { type NodeId, readNodeId } from "../model/index.js"
 import type { Draw } from "./placeholder-words.js"
@@ -22,6 +22,7 @@ export function freshIds(
     const given = write.value as never
     if (write.prop === "parent" && given !== null) return { ...(given as object), id: id((given as { id: NodeId }).id) }
     if (write.prop === "link") return linked(given)
+    if (write.prop === "motion" || write.prop === "timing") return amongLayers(given, id)
     if (write.prop === "text") {
       const text = given as Text
       return {

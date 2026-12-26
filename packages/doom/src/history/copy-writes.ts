@@ -3,7 +3,7 @@ import { deckNode, namedDefinition, propOf, sameValue } from "../model/index.js"
 import type { End, Geometry } from "../model/index.js"
 import type { NodeId } from "../model/index.js"
 import { type OrderKey, orderKeyBetween } from "../model/index.js"
-import type { Props } from "../model/index.js"
+import { amongLayers, type Props } from "../model/index.js"
 import { type Keyed, shiftWrite, siblingKeys } from "../model/index.js"
 import { propWrites } from "./doom-tree.js"
 import { withMaterials } from "./film-copy.js"
@@ -56,6 +56,7 @@ function copyTree(view: Doom, root: NodeId, slot: Slot, mint: Mint, map: Map<Nod
 }
 
 export function remappedValue(prop: string, value: unknown, map: ReadonlyMap<NodeId, NodeId>): unknown {
+  if (prop === "motion" || prop === "timing") return amongLayers(value, (id) => map.get(id) ?? id)
   const line = value as Geometry
   if (prop !== "geometry" || line.kind !== "line") return value
   return { ...line, start: remapped(line.start, map), end: remapped(line.end, map) }

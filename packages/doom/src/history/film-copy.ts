@@ -60,7 +60,7 @@ function comparing() {
   return (view: Doom, materials: ReadonlyMap<string, Material>) => {
     const known = new Map<string, string>()
     const layerLook = (node: Node, places: ReadonlyMap<NodeId, NodeId>): string => {
-      const line = propOf(node, "geometry")
+      const [line, motion, timing] = [propOf(node, "geometry"), propOf(node, "motion"), propOf(node, "timing")]
       const shot = shotOf(node)
       const looks = new Map(castsAt(node).map((cast) => [cast, materialLook(cast) ?? ""]))
       return lookOf({
@@ -68,6 +68,8 @@ function comparing() {
         ...{ id: 0, rev: 0, parent: 0, skipped: 0 },
         ...(shot === undefined ? {} : { origin: recast(shot, looks) }),
         ...(line === undefined ? {} : { geometry: remappedValue("geometry", line, places) }),
+        ...(motion === undefined ? {} : { motion: remappedValue("motion", motion, places) }),
+        ...(timing === undefined ? {} : { timing: remappedValue("timing", timing, places) }),
         layers: childrenOf(view, node.id).map((layer) => layerLook(layer, places)),
       })
     }
