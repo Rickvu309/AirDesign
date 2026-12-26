@@ -1,6 +1,7 @@
 import type { Film, OpenFilm, Shot } from "@airdesign/film"
 import { useEffect, useRef } from "react"
 import { framesIn } from "./film-time"
+import { askStill } from "./still-line"
 
 const mostPictures = 6
 export const ratios: Readonly<Record<Film["shape"], number>> = { "16:9": 16 / 9, "1:1": 1, "9:16": 9 / 16 }
@@ -13,7 +14,7 @@ type Wanted = {
   readonly height: number
 }
 
-function Picture({ player, film, shot, width, height, at }: Wanted & { readonly at: number }) {
+export function ShotPicture({ player, film, shot, width, height, at }: Wanted & { readonly at: number }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const scale = Math.min(2, window.devicePixelRatio)
   const across = Math.round(width * scale)
@@ -22,12 +23,15 @@ function Picture({ player, film, shot, width, height, at }: Wanted & { readonly 
   useEffect(() => {
     if (player === null) return
     let left = false
-    void player.draw(shot, framesIn({ bpm, fps }, shot.beats * at), { width: across, height: down }).then((image) => {
+    const moment = framesIn({ bpm, fps }, shot.beats * at)
+    const still = askStill(player, [shot, moment, { width: across, height: down }])
+    void still.image.then((image) => {
       if (!left && image !== null) canvas.current?.getContext("2d")?.drawImage(image, 0, 0)
       image?.close()
     })
     return () => {
       left = true
+      still.leave()
     }
   }, [player, shot, bpm, fps, material, at, across, down])
   return <canvas ref={canvas} width={across} height={down} className="shrink-0" style={{ width, height }} />
@@ -39,7 +43,7 @@ export function ShotPictures({ width, height, ...wanted }: Wanted) {
   return (
     <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 flex">
       {Array.from({ length: count }, (_, index) => (
-        <Picture key={index} {...wanted} width={across} height={height} at={(index + 0.5) / count} />
+        <ShotPicture key={index} {...wanted} width={across} height={height} at={(index + 0.5) / count} />
       ))}
     </span>
   )

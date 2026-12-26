@@ -12,15 +12,20 @@ export const blue = [128, 192, 240]
 export const green = [0, 112, 48]
 export const names = ["Out of the box", "Up close"]
 
-export async function openFilm(page: Page, context: BrowserContext, stack: Stack) {
-  await page.setViewportSize({ width: 960, height: 600 })
-  const { deckRoutes, doomRoutes } = await import("../../packages/catalog/src/index.ts")
+export async function emptyFilm(page: Page, context: BrowserContext, stack: Stack) {
   const cookie = await stack.signIn()
   await signInBrowser(context, cookie)
   await forward(page, stack)
   await serveOriginals(page, stack.originals)
   const deck = `film${randomBytes(6).toString("hex")}`
   await stack.createFilm(deck, cookie)
+  return { deck, cookie }
+}
+
+export async function openFilm(page: Page, context: BrowserContext, stack: Stack) {
+  await page.setViewportSize({ width: 960, height: 600 })
+  const { deckRoutes, doomRoutes } = await import("../../packages/catalog/src/index.ts")
+  const { deck, cookie } = await emptyFilm(page, context, stack)
   const bytes = await readFile("tests/fixtures/logos/png-dark-transparent.png")
   const sha256 = createHash("sha256").update(bytes).digest("hex")
   const signed = (await stack.post(deckRoutes.mediaUpload.path, { deck, bytes: bytes.length, sha256 }, cookie))
@@ -68,3 +73,5 @@ export const apart = (one: readonly number[], other: readonly number[]) =>
   Math.max(...one.map((value, at) => Math.abs(value - other[at]!)))
 export const showsGround = (page: Page, wanted: readonly number[]) =>
   expect.poll(async () => apart(await corner(page), wanted), { timeout: 20_000 }).toBeLessThan(24)
+export const newPhoto = async () =>
+  Buffer.concat([await readFile("tests/browser/fixtures/cliff-beach.jpg"), randomBytes(8)])

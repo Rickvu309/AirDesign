@@ -24,6 +24,7 @@ export function useFilmPlayer(deck: string, film: Film | null) {
   const [tries, setTries] = useState(0)
   const [frame] = useState(() => watchedValue(0))
   const [playing] = useState(() => watchedValue(false))
+  const [watching] = useState(() => watchedValue(false))
   const latest = useRef(film)
   const held = useRef<{ readonly frame: number; readonly place: FilmPlace } | null>(null)
   useLayoutEffect(() => {
@@ -65,7 +66,10 @@ export function useFilmPlayer(deck: string, film: Film | null) {
         on: (news) => {
           if (left) return
           if (news.kind === "frame" && ready) frame.set(news.frame)
-          if (news.kind === "stopped") playing.set(false)
+          if (news.kind === "stopped") {
+            playing.set(false)
+            watching.set(false)
+          }
           if (news.kind === "failed") setTrouble("drawing")
           if (news.kind === "silent") setTrouble((now) => now ?? "silent")
         },
@@ -85,25 +89,29 @@ export function useFilmPlayer(deck: string, film: Film | null) {
     return () => {
       left = true
       playing.set(false)
+      watching.set(false)
       setPlayer(null)
       opening.then(
         (opened) => opened.close(),
         () => undefined,
       )
     }
-  }, [canvas, deck, holds, tries, frame, playing])
+  }, [canvas, deck, holds, tries, frame, playing, watching])
   const turns = useMemo(() => {
     let presses = 0
     const pause = () => {
       presses++
       player?.pause()
       playing.set(false)
+      watching.set(false)
     }
     const play = async (opened: OpenFilm, from?: number, to?: number) => {
       const press = ++presses
       playing.set(true)
       const started = await opened.play(from, to).catch(() => false)
-      if (!started && press === presses) playing.set(false)
+      if (started || press !== presses) return
+      playing.set(false)
+      watching.set(false)
     }
     return {
       scrub: (to: number) => {
@@ -121,20 +129,25 @@ export function useFilmPlayer(deck: string, film: Film | null) {
       show: (changed: Film, index: number) => {
         if (player === null) return
         player.set(changed)
+        watching.set(false)
         void play(player, startOf(changed, index), startOf(changed, index + 1) - 1)
       },
       toggle: () => {
         if (playing.get()) pause()
-        else if (player !== null) void play(player)
+        else if (player !== null) {
+          watching.set(true)
+          void play(player)
+        }
       },
     }
-  }, [player, playing, frame])
+  }, [player, playing, watching, frame])
   return {
     ...turns,
     player,
     trouble,
     frame,
     playing,
+    watching,
     setCanvas,
     retry: () => {
       setTrouble(null)

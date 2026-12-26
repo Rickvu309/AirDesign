@@ -1,13 +1,8 @@
-import { randomBytes } from "node:crypto"
-import { readFile } from "node:fs/promises"
-import { join } from "node:path"
 import { expect, type Page } from "@playwright/test"
 import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
 import { test } from "./api-stack"
-import { blue, openFilm, opened, corner, apart, showsGround } from "./film-editor-page"
+import { blue, newPhoto, openFilm, opened, corner, apart, showsGround } from "./film-editor-page"
 
-const newPhoto = async () =>
-  Buffer.concat([await readFile(join(process.cwd(), "tests/browser/fixtures/cliff-beach.jpg")), randomBytes(8)])
 const photosRow = (page: Page) => page.getByLabel(filmCopy.photos.title, { exact: true })
 const dropPhoto = async (page: Page, name: string) =>
   page.locator("[data-film-stage]").evaluate(

@@ -42,6 +42,7 @@ const buttonVariants = cva(
         "ghost-line":
           "text-muted-foreground hover:bg-line hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         ghost,
+        usage: cn(ghost, "rounded-[var(--shape-control)] outline-hidden active:translate-y-0 data-popup-open:bg-line"),
         "panel-choice": "rounded-[var(--shape-control)] bg-line/60 hover:bg-line",
         stage: cn(
           ghost,

@@ -10,6 +10,7 @@ export type AttachmentDetails = {
 export type Attachment = {
   readonly details: AttachmentDetails
   readonly source: SourceBlock
+  readonly picture?: File
 }
 
 type FileRefusal = "type" | "size" | "budget" | "count" | "no-text" | "unreadable"
@@ -40,29 +41,46 @@ function imageSource(bytes: Uint8Array, type: PictureType): SourceBlock {
   return { type: "image", source: { type: "base64", media_type: type, data: base64(bytes) } }
 }
 
-async function resizedImage(image: ImageBitmap, size: PixelSize): Promise<Blob | null> {
+async function resizedImage(image: ImageBitmap, size: PixelSize, quality: number): Promise<Blob | null> {
   const canvas = document.createElement("canvas")
   canvas.width = size.width
   canvas.height = size.height
   const context = canvas.getContext("2d")
   if (context === null) return null
   context.drawImage(image, 0, 0, canvas.width, canvas.height)
-  return new Promise((resolve) => canvas.toBlob(resolve, "image/webp", 0.82))
+  return new Promise((resolve) => canvas.toBlob(resolve, "image/webp", quality))
 }
 
-async function readPicture(file: File, bytes: Uint8Array): Promise<SourceBlock | FileRefusal> {
+const pictureShare = 0.72
+const rawPicture = 72_000
+const smallPicture = 50_000
+const pictureSteps = [
+  [1400, 0.82],
+  [1000, 0.82],
+  [700, 0.82],
+  [700, 0.6],
+  [500, 0.6],
+  [360, 0.5],
+] as const
+
+async function readPicture(
+  file: File,
+  bytes: Uint8Array,
+  room = Number.POSITIVE_INFINITY,
+): Promise<SourceBlock | FileRefusal> {
   const type = pictureType(bytes)
   if (type === undefined) return "unreadable"
-  if (bytes.byteLength <= 72_000) return imageSource(bytes, type)
+  if (bytes.byteLength <= Math.min(rawPicture, room)) return imageSource(bytes, type)
   const image = await createImageBitmap(file)
   try {
-    for (const edge of [1400, 1000, 700]) {
+    for (const [edge, quality] of pictureSteps) {
       const scale = Math.min(1, edge / Math.max(image.width, image.height))
-      const blob = await resizedImage(image, {
+      const size = {
         width: Math.max(1, Math.round(image.width * scale)),
         height: Math.max(1, Math.round(image.height * scale)),
-      })
-      if (blob === null || blob.size > 50_000) continue
+      }
+      const blob = await resizedImage(image, size, quality)
+      if (blob === null || blob.size > Math.min(smallPicture, room)) continue
       const compressed = new Uint8Array(await blob.arrayBuffer())
       const format = pictureType(compressed)
       if (format !== undefined) return imageSource(compressed, format)
@@ -91,7 +109,9 @@ async function readFile(file: File): Promise<Attachment | FileRefusal> {
     const bytes = new Uint8Array(await file.arrayBuffer())
     if (picture && !pdf && !document) {
       const source = await readPicture(file, bytes)
-      return typeof source === "string" ? source : { details: { name, bytes: file.size, kind: "image" }, source }
+      return typeof source === "string"
+        ? source
+        : { details: { name, bytes: file.size, kind: "image" }, source, picture: new File([bytes], name) }
     }
     const contents = pdf
       ? await (await import("./aira-pdf")).readPdf(bytes, { bytesOf, textLimit: airaSourceBytes })
@@ -112,14 +132,31 @@ async function readFile(file: File): Promise<Attachment | FileRefusal> {
   }
 }
 
+const bytesIn = (files: readonly Attachment[]) => sourceBytes(files.map(({ source }) => source))
+
+async function sharingRoom(files: readonly Attachment[]): Promise<readonly Attachment[]> {
+  const pictures = files.filter(({ picture }) => picture !== undefined).length
+  if (pictures === 0 || bytesIn(files) <= airaSourceBytes) return files
+  const taken = bytesIn(files.filter(({ picture }) => picture === undefined))
+  const room = Math.floor(((airaSourceBytes - taken) * pictureShare) / pictures)
+  return Promise.all(
+    files.map(async (each) => {
+      if (each.picture === undefined) return each
+      const bytes = new Uint8Array(await each.picture.arrayBuffer())
+      const source = await readPicture(each.picture, bytes, room).catch(() => "unreadable" as const)
+      return typeof source === "string" ? each : { ...each, source }
+    }),
+  )
+}
+
 export async function readAttachments(
   kept: readonly Attachment[],
   added: readonly File[],
 ): Promise<{ readonly files: readonly Attachment[]; readonly refusal: FileRefusal | undefined }> {
-  const files = [...kept]
+  const read = [...kept]
   let refusal: FileRefusal | undefined
   for (const file of added) {
-    if (files.length === airaFileCap) {
+    if (read.length === airaFileCap) {
       refusal ??= "count"
       break
     }
@@ -128,11 +165,12 @@ export async function readAttachments(
       refusal ??= attachment
       continue
     }
-    if (sourceBytes([...files.map(({ source }) => source), attachment.source]) > airaSourceBytes) {
-      refusal ??= "budget"
-      continue
-    }
-    files.push(attachment)
+    read.push(attachment)
+  }
+  const files: Attachment[] = []
+  for (const attachment of await sharingRoom(read)) {
+    if (bytesIn([...files, attachment]) > airaSourceBytes) refusal ??= "budget"
+    else files.push(attachment)
   }
   return { files, refusal }
 }

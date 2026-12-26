@@ -19,7 +19,7 @@ test("an agent adds a shot to an open film, sees four moments of it from that ta
   const run = (script: string): Promise<readonly Block[]> =>
     stack.toolBlocks("airdesign_execute", { deck, script }, cookie)
   const [landed] = await run(
-    `insert({ kind: "shot", name: "Alone", beats: 1, photo: "box", ground: "${filmGrounds[1]}", after: null })`,
+    `insert({ kind: "shot", name: "Alone", beats: 1, actors: [{ photo: "box", form: "print", size: 0.5 }], ground: "${filmGrounds[1]}", after: null })`,
   )
   await expect(shot(page, "Alone")).toBeVisible()
   const blocks = await run(`screenshot({ target: get().shots[0].id })`)

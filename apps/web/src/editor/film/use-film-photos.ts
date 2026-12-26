@@ -61,6 +61,7 @@ export function useFilmPhotos(
   },
 ) {
   const [coming, setComing] = useState<readonly Working[]>([])
+  const [opening, setOpening] = useState(0)
   const [cutting, setCutting] = useState<ReadonlySet<string>>(new Set())
   const next = useRef(0)
   const left = useRef(new AbortController())
@@ -145,7 +146,8 @@ export function useFilmPhotos(
     const was = cut === undefined ? undefined : castOf(wide, cut.kept).id
     const stop = new AbortController()
     const signal = AbortSignal.any([stop.signal, left.current.signal])
-    const picture = await readPhoto(file)
+    setOpening((now) => now + 1)
+    const picture = await readPhoto(file).finally(() => setOpening((now) => now - 1))
     if (signal.aborted) return
     if (typeof picture === "string") {
       toast.refusal(words.refused[picture])
@@ -196,6 +198,8 @@ export function useFilmPhotos(
 
   return {
     coming: coming as readonly ComingPhoto[],
+    busy: opening > 0 || coming.length > 0,
+    any: coming.length > 0 || doom.materialsOf(film().wide).length > 0,
     cutting,
     add: (files: readonly File[], slide: doom.NodeId | undefined) => {
       for (const [at, file] of files.entries()) void bring(file, at === 0 ? slide : undefined)

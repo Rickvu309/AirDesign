@@ -65,6 +65,17 @@ describe("reading files for Aira", () => {
     })
   })
 
+  it("sends a picture as it is when it fits beside the other files", async () => {
+    const bytes = new Uint8Array(70_000)
+    bytes.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+    const picture = new File([bytes], "Screen.png", { type: "image/png" })
+    const note = new File(["Data"], "Note.txt")
+    const { files, refusal } = await readAttachments([], [picture, note, note, note])
+    expect(refusal).toBeUndefined()
+    expect(files).toHaveLength(4)
+    expect(files[0]?.source.source.data).toBe(btoa(String.fromCharCode(...bytes)))
+  })
+
   it("refuses oversized originals, oversized combined sources and unreadable files", async () => {
     const oversized = new File(["x".repeat(attachmentFileBytes + 1)], "Large.txt")
     const long = new File(["x".repeat(airaSourceBytes / 2)], "Long.txt")

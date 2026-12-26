@@ -142,6 +142,9 @@ export const airaCopy = {
   attachedFiles: "Attached files",
   removeFile: (name: string) => `Remove ${name}`,
   readingFiles: "Reading files…",
+  sendsWhenReady: "This sends when your photos are ready. Change it to stop it.",
+  photosKept: (sent: number) =>
+    `Your photos are all in the film. Aira sees ${sent === 0 ? "none of them" : sent === 1 ? "one of them" : `${String(sent)} of them`} with this message.`,
   reattachFiles: "Attach the original files again to retry.",
   fileRefusal: {
     type: "Choose a PDF, text, Markdown, CSV, PNG, JPEG, or WebP file.",
@@ -228,9 +231,9 @@ export const airaStarters = {
     selection: ["Make this clearer", "Simplify the layout", "Improve the visual hierarchy"],
   },
   motion: {
-    empty: ["Draft a film from my notes", "Announce a product launch", "Tell our story in five shots"],
-    deck: ["Review the flow of this film", "Unify the shot design", "Strengthen the opening"],
-    selection: ["Make this clearer", "Simplify the layout", "Improve the visual hierarchy"],
+    empty: ["Announce a product launch", "Tease something new in ten seconds", "Show what one product can do"],
+    deck: ["Make the opening bolder", "Give it one great moment", "Cut it tighter to the music"],
+    selection: ["Make this shot bolder", "Try another camera", "Fill this shot with many of them"],
   },
 } as const satisfies Readonly<Record<Product, Starters>>
 
