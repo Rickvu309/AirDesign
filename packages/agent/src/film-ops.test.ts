@@ -108,6 +108,28 @@ it("takes null for a sound, a move and copies, and keeps the rest of a camera pa
   expect(result.actors[0].clone).not.toHaveProperty("paint")
 })
 
+it("places words, light and one typeface, and lets null take each back", async () => {
+  const { landed } = await opened()
+  const words = { text: "ONE_\nTWO", place: "behind", x: 0.2, y: 0.1, arrive: "whole", make: "painted", line: "Friday" }
+  const light = { az: -30, window: 0.5, sky: 1.2, sweep: 40 }
+  const { result } = await landed(`${photo}variables({ face: "anton" })
+    const shot = insert({ kind: "shot", photo, words: ${JSON.stringify(words)}, light: ${JSON.stringify(light)} })
+    ;[get().face, get({ target: shot })]`)
+  expect(result).toEqual(["anton", expect.objectContaining({ words: expect.objectContaining(words) })])
+  expect(result[1].light).toMatchObject(light)
+  const { result: after } = await landed(`const [{ id }] = get().shots
+    update({ target: id, words: { line: null, x: null }, light: { window: null } })
+    const cleared = get({ target: id })
+    update({ target: id, words: null })
+    variables({ face: null })
+    ;[cleared.words, cleared.light, get({ target: id }).words, get()]`)
+  expect(after[0]).toMatchObject({ text: words.text, y: 0.1 })
+  expect(Object.keys(after[0])).not.toContain("line")
+  expect(Object.keys(after[1])).not.toContain("window")
+  expect(Object.keys(after[2]).sort()).toEqual(["ink", "place", "size", "text"])
+  expect(after[3]).not.toHaveProperty("face")
+})
+
 it("tells what is wrong with a shot, and only of the shots a call touched", async () => {
   const { landed } = await opened()
   const answer = await landed(`${photo}
@@ -433,13 +455,13 @@ it("looks at the middle of a product that stands on the floor, unless a camera s
     insert({ kind: "shot", photo, floor: false })
     insert({ kind: "shot", photo, actors: [{ clone: { how: "line", gap: 1.6 } }] })
     ${heights}`)
-  expect(result).toEqual([0.5, 0.4, 0.2, 0, 0, 0.5, 0, 0, 0.3].map((y) => [y, y]))
+  expect(result).toEqual([0.5, 0.4, 0.2, 0.5, 0, 0.5, 0, 0, 0.3].map((y) => [y, y]))
   const { result: changed } = await landed(`const [one, , own, worded] = get().shots.map(({ id }) => id)
     update({ target: one, words: "KITE" })
     update({ target: own, words: "KITE", camera: "push" })
     update({ target: worded, words: null })
     ${heights}`)
-  expect(changed.slice(0, 4)).toEqual([0, 0.4, 0.2, 0.5].map((y) => [y, y]))
+  expect(changed.slice(0, 4)).toEqual([0.5, 0.4, 0.2, 0.5].map((y) => [y, y]))
 })
 
 it("names a picture that stays empty, and a leap that can't leap", async () => {

@@ -166,14 +166,19 @@ function cameraOf(raw: unknown, shot: Pick<Shot, "actors" | "camera">, wrong: Wr
 }
 
 const mostLetters = 40
+const wordFields = ["text", "place", "size", "ink", "x", "y", "arrive", "make", "line"] as const
+const lightFields = ["az", "el", "hard", "window", "sky", "sweep"] as const
+
+const filled = <Kept extends object>(fields: Kept): Kept =>
+  Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== null)) as Kept
 
 function wordOf(raw: unknown, was: Word, wrong: Wrong): Word {
-  if (raw === null || raw === "") return { ...was, text: "", place: "none" }
-  const asked = typeof raw === "string" ? { text: raw } : given(raw, "words", ["text", "place", "size", "ink"], wrong)
+  if (raw === null || raw === "") return { text: "", place: "none", size: was.size, ink: was.ink }
+  const asked = typeof raw === "string" ? { text: raw } : given(raw, "words", wordFields, wrong)
   if (typeof asked.text === "string" && [...asked.text].length > mostLetters)
     return wrong("words", `Words on a shot hold at most ${String(mostLetters)} letters.`)
   const place = was.place === "none" && typeof asked.text === "string" ? "behind" : was.place
-  return { ...was, place, ...asked } as Word
+  return filled({ ...was, place, ...asked }) as Word
 }
 
 function setOf(raw: unknown, was: Shot["set"], wrong: Wrong): NonNullable<Shot["set"]> {
@@ -202,13 +207,13 @@ const mostActors = 8
 
 const standing: ReadonlySet<Actor["form"]> = new Set(["solid", "cuts", "print"])
 
-function middleOf({ actors: [lead], floor, word }: Pick<Shot, "actors" | "floor" | "word">): number {
-  if (lead === undefined || !floor || word.place === "behind") return 0
+function middleOf({ actors: [lead], floor }: Pick<Shot, "actors" | "floor">): number {
+  if (lead === undefined || !floor) return 0
   if (lead.clone.how === "line") return 0.3 * lead.size
   return lead.clone.how === "one" && standing.has(lead.form) ? 0.5 * Math.min(1, lead.size) : 0
 }
 
-function aimed(was: Shot | undefined, next: Pick<Shot, "actors" | "floor" | "word">): Camera {
+function aimed(was: Shot | undefined, next: Pick<Shot, "actors" | "floor">): Camera {
   const y = middleOf(next)
   if (was === undefined) return { from: { ...level, y }, to: { ...level, y }, ease: "push" }
   const { from, to, ease } = was.camera
@@ -251,7 +256,7 @@ export function shotFrom(
   const ground = (asked.ground ?? held.ground) as doom.Hex
   const word = asked.words === undefined ? held.word : wordOf(asked.words, held.word, wrong)
   const floor = (asked.floor ?? held.floor) as boolean
-  const next = { ...held, beats, actors, camera: aimed(was, { actors, floor, word }) }
+  const next = { ...held, beats, actors, camera: aimed(was, { actors, floor }) }
   const inked = typeof asked.words === "object" && asked.words !== null && "ink" in asked.words
   const readable = /^#[0-9a-f]{6}$/i.test(ground)
   const stops = held.freeze === undefined ? undefined : Math.min(held.freeze, beats)
@@ -263,7 +268,7 @@ export function shotFrom(
   const light =
     asked.light === undefined
       ? held.light
-      : { ...held.light, ...given(asked.light, "light", ["az", "el", "hard"], wrong) }
+      : filled({ ...held.light, ...given(asked.light, "light", lightFields, wrong) })
   const { freeze: _freeze, thaw: thawed, set: _set, ...rest } = next
   const later = thawed !== undefined && freeze != null && thawed > freeze && thawed < beats ? thawed : undefined
   const thaw = asked.thaw === undefined ? later : asked.thaw

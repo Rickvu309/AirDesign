@@ -91,11 +91,13 @@ insert({
 
 ## 5. Words are things
 
-`words: { text, place, size, ink }`. `place: "behind"` puts large letters behind the product, and the product hangs in the middle of the picture, so aim the camera at `y: 0`. `size` is their share of the picture's width, spaces included.
+`words: { text, place, size, ink }`. `place: "behind"` stands solid letters on the floor behind the product, `"floor"` lays them on it. `make: "painted"` puts them on the wall as paint. `size` is their share of the picture's width.
 
-- **Spaces are room for the product.** `"TWO    "` leaves a gap after the word, `"GR   ND"` one inside it. Set the product's `x` in that gap and look. Word and product then read as one line, equally tall.
+- **`_` keeps a place for the product.** `"TWO_"` stands it after the word, `"GR_ND"` inside it, as tall as the letters. Leave out the product's `x`, `y` and `size`, and nothing can cover a letter. Use it for the name.
+- **Without `_` a wide product hides the word behind it.** Move the letters up with `y`, or to the side with `x`, or give the word its own shot.
+- `text` takes up to three lines, split by `\n`. `line` is one small line under them, such as a date. `arrive: "whole"` brings the word in one piece instead of letter by letter.
+- One typeface for the whole film: `variables({ face })` with `anton` (tall, loud), `archivo` (wide, plain), `bodoni` (fine, for perfume and fashion), `newsreader` (a book) or `geist`. Choose it like the colours, from what the product is.
 - **The name is never covered, cropped or soft.** Not by a handle, not by a shadow, not at the last frame of the move. Look at the first and the last frame of every shot with words.
-- **A wide product covers a word behind it.** Make it smaller and set it under the letters, `size: 0.6, y: -0.45`, or give the word its own shot.
 - A long line goes on wide letters and the camera travels along them, with the product waiting at the end like a full stop: `size: 1.4`, and `x` from left to right.
 - White or cream on a strong ground, or near black on a light one. Letters in the product's colour fight with it.
 

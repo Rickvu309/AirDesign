@@ -1,6 +1,6 @@
 import { screenshotWidths } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { filmMusic } from "@airdesign/taste"
+import { filmFaces, filmMusic } from "@airdesign/taste"
 
 import {
   type Fields,
@@ -146,6 +146,7 @@ function soundOf(view: doom.Doom) {
     tempo: wide?.bpm ?? first.bpm,
     key: wide?.key ?? first.key,
     music: wide?.music ?? first.music,
+    ...(wide?.face === undefined ? {} : { face: wide.face }),
     level: { music: wide?.["level.music"] ?? first.level, moves: wide?.["level.moves"] ?? first.level },
   }
 }
@@ -228,22 +229,23 @@ const get = defineOperation({
 
 const variables = defineOperation({
   name: "variables",
-  fields: ["name", "tempo", "key", "music", "level"],
+  fields: ["name", "tempo", "key", "music", "level", "face"],
   writes: true,
   open: {},
   example: 'variables({ tempo: 124, music: "midnight" })',
   run: async (at, fields) => {
-    only(at, fields, ["name", "tempo", "key", "music", "level"], "A film")
-    const { name, tempo, key, music, level } = fields
+    only(at, fields, ["name", "tempo", "key", "music", "level", "face"], "A film")
+    const { name, tempo, key, music, level, face } = fields
     const wrong = wrongIn(at)
     if (music !== undefined && !filmMusic.some((track) => track === music))
       wrong("music", `Give one of ${listed(filmMusic)}.`)
+    if (face != null && !filmFaces.some((each) => each === face)) wrong("face", `Give one of ${listed(filmFaces)}.`)
     if (level !== undefined && (typeof level !== "object" || level === null))
       wrong("level", "Give { music, moves }, each from 0 to 1.")
     const { music: loud, moves, ...other } = (level ?? {}) as Fields
     only(at, other, [], "level")
     if (name !== undefined) await at.edit({ op: "variables", name })
-    const entries = { bpm: tempo, key, music, "level.music": loud, "level.moves": moves }
+    const entries = { bpm: tempo, key, music, face, "level.music": loud, "level.moves": moves }
     const asked = Object.entries(entries).filter(([, value]) => value !== undefined)
     if (asked.length > 0) await at.step({ op: "film", entries: Object.fromEntries(asked) })
     return { name: doom.deckName(at.view), ...soundOf(at.view) }

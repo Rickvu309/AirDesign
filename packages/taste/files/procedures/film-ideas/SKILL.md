@@ -56,10 +56,10 @@ insert({
   name: "Two",
   beats: 3,
   ground: "#2450b0",
-  words: { text: "TWO    ", size: 0.92, ink: "#fff4e2" },
+  words: { text: "TWO_", size: 0.92, ink: "#fff4e2" },
   sound: "hit",
-  actors: [{ photo: cups, x: 0.98 }],
-  camera: { from: { az: -8, el: 4, far: 4.5, y: 0 }, to: { az: 3, far: 4.2, x: 0.04 } },
+  actors: [{ photo: cups }],
+  camera: { from: { az: -8, el: 4, far: 4.5, y: 0.6 }, to: { az: 3, far: 4.2, y: 0.6 } },
 })
 ```
 
@@ -143,9 +143,9 @@ insert({
   name: "One morning",
   beats: 4,
   ground: "#ff7d55",
-  words: { text: "ONE MORNING    ", size: 1.4, ink: "#fff4e2" },
-  actors: [{ photo: cups, x: 2.5 }],
-  camera: { from: { az: -12, el: 4, far: 4.1, x: -1.6, y: 0 }, to: { az: 4, x: 1.95 }, ease: "glide" },
+  words: { text: "ONE MORNING_", size: 1.4, ink: "#fff4e2" },
+  actors: [{ photo: cups }],
+  camera: { from: { az: -12, el: 4, far: 4.1, x: -1.6, y: 0.6 }, to: { az: 4, x: 1.95 }, ease: "glide" },
 })
 ```
 
