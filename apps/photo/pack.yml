@@ -1,6 +1,6 @@
 layer: app
 metadata:
-  purpose: The photo service, which cuts a subject out of a photo erases things from it, finds where a product can stand in it and splits a screenshot into layers, apart from the API.
+  purpose: The photo service, which cuts a subject out of a photo erases things from it, finds where a product can stand in it and splits a screenshot into layers, and finds the screens in a recording, apart from the API.
 public: []
 max_public_names: 0
 max_lines: 7120
@@ -15,5 +15,6 @@ layout:
   - tsconfig.json
   - src/*.ts
   - src/place/*.ts
+  - src/record/*.ts
   - src/split/*.ts
   - src/testing/*.ts

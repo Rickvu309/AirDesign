@@ -1,4 +1,5 @@
 import { once } from "node:events"
+import { existsSync, readFileSync } from "node:fs"
 import { connect, type AddressInfo } from "node:net"
 import type { Server } from "node:http"
 import { afterEach, expect, onTestFinished, test } from "vitest"
@@ -111,6 +112,95 @@ test.for([
   const { asked, post } = await serve()
   expect((await post("/split", form)).status).toBe(400)
   expect(asked).toEqual([])
+})
+
+const screen = { from: 0, to: 2, like: null, pointer: null }
+const happenings = { seconds: 4, width: 8, height: 6, events: [] }
+
+test("a recording is kept as a file only while it is read, and answers with its screens and their words", async () => {
+  const seen: { readonly file: string; readonly bytes: string }[] = []
+  const said = [{ text: "Plants", box: { x: 0, y: 0, w: 4, h: 2 }, sure: true }]
+  const { post } = await serve({
+    work: async (ask) => {
+      if (ask.op === "words") return { words: said }
+      if (ask.op !== "recording") return { failed: "not asked" }
+      seen.push({ file: ask.file, bytes: readFileSync(ask.file, "utf8") })
+      return {
+        recording: {
+          ...happenings,
+          screens: [
+            { ...screen, picture: Buffer.from("a screen") },
+            { ...screen, picture: null },
+          ],
+        },
+      }
+    },
+  })
+  const answer = await post("/recording", "the film")
+  expect(await answer.json()).toEqual({
+    ...happenings,
+    screens: [
+      {
+        ...screen,
+        picture: Buffer.from("a screen").toString("base64"),
+        words: said,
+      },
+      { ...screen, picture: null, words: [] },
+    ],
+  })
+  expect(seen.map(({ bytes }) => bytes)).toEqual(["the film"])
+  expect(existsSync(seen[0]!.file)).toBe(false)
+})
+
+test("words that cannot be read leave the screens of a recording standing", async () => {
+  const { post } = await serve({
+    work: async (ask) =>
+      ask.op === "recording"
+        ? {
+            recording: {
+              ...happenings,
+              screens: [{ ...screen, picture: Buffer.from("a screen") }],
+            },
+          }
+        : { failed: "child ended" },
+  })
+  expect(await (await post("/recording")).json()).toMatchObject({
+    screens: [{ words: null }],
+  })
+})
+
+test("the pictures at some seconds of a film come in the order they were asked, at that width", async () => {
+  const asked: (PhotoAsk | FilmAsk)[] = []
+  const { post } = await serve({
+    work: async (ask) => {
+      asked.push(ask)
+      return { shots: [Buffer.from("late"), Buffer.from("early")] }
+    },
+  })
+  const answer = await post("/shots?at=12.5,3&wide=1000")
+  expect(await answer.json()).toEqual({
+    shots: ["late", "early"].map((each) => Buffer.from(each).toString("base64")),
+  })
+  expect(asked).toMatchObject([{ op: "shots", seconds: [12.5, 3], widest: 1000 }])
+})
+
+test.for(["at=&wide=1000", "at=3,&wide=1000", "at=63&wide=1000", "at=3&wide=9", `at=${"1,".repeat(20)}1&wide=1000`])(
+  "pictures asked with %s are refused",
+  async (query) => {
+    const { asked, post } = await serve()
+    expect((await post(`/shots?${query}`)).status).toBe(400)
+    expect(asked).toEqual([])
+  },
+)
+
+test("a film that is too large is refused as 413, and one that is not a recording as 415", async () => {
+  const { asked, post } = await serve({ filmBytes: 10 })
+  expect((await post("/recording", "x".repeat(11))).status).toBe(413)
+  expect(asked).toEqual([])
+  const { post: send } = await serve({
+    work: async () => ({ refusal: "film" }),
+  })
+  expect((await send("/recording")).status).toBe(415)
 })
 
 const inPlace = "/place?wide=0.2&tall=0.3&deep=0.1&size=true&move=closer&ratio=1.778"

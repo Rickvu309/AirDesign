@@ -2,7 +2,7 @@ import { quote } from "@airdesign/taste"
 
 import type { Recorded, RecordedBox, RecordedEvent, RecordedScreen, RecordedWords } from "./deck-host.js"
 
-export type Recording = Extract<Recorded, { readonly seconds: number }>
+type Recording = Extract<Recorded, { readonly seconds: number }>
 type Shown = RecordedScreen & { readonly times: readonly string[] }
 
 const mostLines = 220
@@ -126,7 +126,7 @@ export function recordingTold({ seconds, width, height, screens, events }: Recor
     }),
     ...(hidden.length === 0 ? {} : { private: hidden }),
     note: [
-      "words lists only the lines that no earlier screen has. unsure lines may be read wrongly: look at the picture before you use one.",
+      "words leaves out the lines that an earlier screen has. unsure lines may be read wrongly: look at the picture before you use one.",
       hidden.length === 0 ? "" : "Hide what private lists before a film shows that screen.",
       "Names, messages and amounts of real people are not found here, so look for them too.",
       "Places are [x, y, width, height] in the pixels of the picture.",

@@ -811,6 +811,11 @@
       "files": ["apps/photo/licenses/onnxruntime.txt"]
     },
     {
+      "name": "FFmpeg by the FFmpeg developers (https://ffmpeg.org), Debian's own package, installed when the photo service is built and run as a separate program to read screen recordings",
+      "licence": "GPL-2.0-or-later",
+      "files": ["apps/photo/Dockerfile"]
+    },
+    {
       "name": "Font feelings from Google Fonts (https://github.com/google/fonts, tags/all/families.csv), with our own picks added",
       "licence": "The file states no licence of its own; it holds ratings of openly licensed fonts, and no font is copied here",
       "files": ["packages/catalog/src/font-feel.json"]

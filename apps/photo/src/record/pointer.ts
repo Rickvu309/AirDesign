@@ -7,6 +7,15 @@ const busiest = 600
 
 const isPointer = ({ w, h, count }: Patch) => w >= 4 && w <= largest && h >= 7 && h <= largest && count >= leastCells
 
+const alike = (one: Box, other: Box) => Math.abs(one.w - other.w) <= 4 && Math.abs(one.h - other.h) <= 4
+
+function otherEnd(reel: Reel, moved: Uint8Array, end: Box): Box | null {
+  const fresh = Uint8Array.from(moved)
+  for (let y = end.y; y < end.y + end.h; y += 1) fresh.fill(0, y * reel.width + end.x, y * reel.width + end.x + end.w)
+  const own = patchesIn(reel, fresh, 1).filter(isPointer)
+  return own.length === 1 && alike(own[0]!, end) ? own[0]! : null
+}
+
 export function pointerIn(reel: Reel, moved: readonly Uint8Array[]): readonly (Box | null)[] {
   const seen = reel.frames.map((_, at) => {
     const [before, after] = [moved[at - 1], moved[at]]
@@ -19,8 +28,14 @@ export function pointerIn(reel: Reel, moved: readonly Uint8Array[]): readonly (B
     if (own.reduce((sum, { count }) => sum + count, 0) >= busiest) return null
     return own.filter(isPointer).toSorted((a, b) => b.count - a.count)[0] ?? null
   })
-  let last = seen.find((each) => each !== null) ?? null
-  return seen.map((each) => (last = each ?? last))
+  const first = seen.findIndex((each) => each !== null)
+  if (first < 0) return seen
+  let last = otherEnd(reel, moved[first - 1]!, seen[first]!) ?? seen[first]!
+  return seen.map((each, at) => {
+    const from = seen[at - 1] ?? null
+    last = each ?? (from === null ? null : otherEnd(reel, moved[at - 1]!, from)) ?? last
+    return last
+  })
 }
 
 const isCaret = ({ w, h }: Patch) => w <= 3 && h >= 2 * w
