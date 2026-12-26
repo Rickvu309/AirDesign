@@ -3,6 +3,7 @@ import * as doom from "@airdesign/doom"
 import { useEffect, useMemo, useState } from "react"
 import { presentCopy } from "@/copy/present-copy"
 import { productCopy } from "@/copy/product-copy"
+import { useNextPictures } from "@/editing/next-pictures"
 import { reloadOnce } from "@/lib/newer-build"
 import type { LiveView } from "@/lib/doom-slice"
 import { DeckPresentLayer, useDeckPresent } from "./viewer/index"
@@ -39,6 +40,7 @@ export function PresentShowing({ token, deck }: { readonly token: string; readon
   const slides = doom.slidesOf(view).map((slide) => slide.id)
   const present = useDeckPresent(client, slides, 0, noLanding, true)
   const assetUrl = (asset: string) => (hashed.test(asset) ? presentMediaPath(token, asset) : undefined)
+  useNextPictures(view, slides, present.show?.at ?? 0, assetUrl)
   const { start } = present
   useEffect(() => start(0), [start])
   if (slides.length === 0) return <PresentMissing text={presentCopy.empty} />

@@ -13,6 +13,7 @@ public:
   - grid-camera.ts
   - grid-layout.ts
   - hit-test.ts
+  - next-pictures.ts
   - painted-picture.ts
   - save-shown.ts
   - picture-file.ts
