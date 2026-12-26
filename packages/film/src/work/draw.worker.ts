@@ -1,4 +1,4 @@
-import { framesIn, type Scene, type Shot, sizeOf } from "../film.js"
+import { framesIn, isFlat, type Scene, type Shot, sizeOf } from "../film.js"
 import { type Later, later } from "../later.js"
 import { cleanCheck } from "../keep/clean.js"
 import type { Piece, Quality } from "../keep/pieces.js"
@@ -8,7 +8,9 @@ import { yuvOf } from "../keep/yuv.js"
 import { openShow, type Size } from "../light/show.js"
 import { type Cost, swiftPasses } from "../play/pace.js"
 import { openSet } from "../stage/set.js"
+import type { FlatShot } from "../flat/shot.js"
 import { castsOf, type Detail, type Ready } from "./casts.js"
+import { flatsOf } from "./flats.js"
 import { type FromDrawer, type LiveAsk, type LookAsk, nothingSeen, type StillAsk, type ToDrawer } from "./messages.js"
 import { pauses } from "./pauses.js"
 import { watchOf } from "./watch.js"
@@ -18,6 +20,7 @@ const sharpening = [8, 24, 64]
 const leastPasses = 2
 const firstLook = 4
 const queuedFrames = 3
+const flatSamples = 64
 const roughFor = ({ width, height, passes }: Quality): Detail => ({
   whole: false,
   short: Math.min(540, width, height),
@@ -56,9 +59,11 @@ async function media(id: string): Promise<Blob> {
 
 const set = openSet()
 const ready = castsOf(media, shownStill, set.forget)
+const drawFlat = flatsOf(media)
 
 let live: LiveAsk | null = null
-type Rough = { readonly ask: LiveAsk; readonly seen: number }
+type StageAsk = LiveAsk & { readonly shot: Shot }
+type Rough = { readonly ask: StageAsk; readonly seen: number }
 let rough: Rough | null = null
 const stills: StillAsk[] = []
 const looks: LookAsk[] = []
@@ -72,6 +77,8 @@ let working = false
 const watch = watchOf()
 let running = ""
 const pace = new Map<number, number>()
+const flatPace = new Map<number, number>()
+type FlatAsk = Pick<LiveAsk, "scene" | "frame"> & { readonly shot: FlatShot }
 
 const exportWaits = () => awaited && (jobs.length > 0 || wanted.has(running))
 const unpolished = () => rough !== null && !exportWaits()
@@ -93,9 +100,18 @@ async function readyFor(scene: Scene, shot: Shot, frame: number, detail: Detail)
 
 let inTurn: Promise<unknown> = Promise.resolve()
 
+async function flatStill(scene: Scene, shot: FlatShot, beat: number, { short, passes }: Detail): Promise<ImageBitmap> {
+  const [width, height] = sizeOf(scene.shape, short)
+  const frame = Math.floor(framesIn(scene, Math.min(beat, shot.beats)) + 1e-6)
+  const { sheet, missing } = await drawFlat("seen", { scene, shot, frame, size: { width, height }, most: passes })
+  if (missing.length > 0) throw new Error(missing.join(", "))
+  return sheet.transferToImageBitmap()
+}
+
 async function shownStill(scene: Scene, id: string, beat: number, detail: Detail): Promise<ImageBitmap> {
   const shot = scene.shown.find((each) => each.id === id)
   if (shot === undefined) throw new Error("this shot is gone")
+  if (isFlat(shot)) return flatStill(scene, shot, beat, detail)
   const { castFor: found, letters, play, missing } = await ready(scene, shot, detail)
   if (missing.length > 0) throw new Error(missing.join(", "))
   const { short, passes } = detail
@@ -130,7 +146,7 @@ function tellLive(shown: number) {
   say({ kind: "live", shown, image }, [image])
 }
 
-async function sharpen(ask: LiveAsk, seen = 0) {
+async function sharpen(ask: StageAsk, seen = 0) {
   const { scene, shot, shown, size } = ask
   for (const enough of sharpening) {
     while (show.passesDone() < enough) {
@@ -158,8 +174,28 @@ async function polish({ ask, seen }: Rough) {
   await sharpen(ask, seen)
 }
 
+async function seenFlat({ scene, shot, frame }: FlatAsk, size: Size, most: number): Promise<ImageBitmap> {
+  const { sheet, missing } = await drawFlat("seen", { scene, shot, frame, size, most })
+  for (const reason of missing) say({ kind: "failed", key: null, reason })
+  return sheet.transferToImageBitmap()
+}
+
+async function liveFlat(ask: LiveAsk & FlatAsk, time: Pick<Performance, "now">) {
+  const { shown, size, budget, rests } = ask
+  const scale = rests ? 1 : (scales.find((each) => (flatPace.get(each) ?? 0) <= budget) ?? scales.at(-1)!)
+  const began = time.now()
+  const image = await seenFlat(ask, scaled(size, scale), rests ? flatSamples : firstLook * 2)
+  say({ kind: "live", shown, image }, [image])
+  const spent = time.now() - began
+  flatPace.set(scale, (flatPace.get(scale) ?? spent) * 0.6 + spent * 0.4)
+}
+
 async function drawLive(ask: LiveAsk, time: Pick<Performance, "now"> = performance) {
   const { scene, shot, frame, shown, size, budget, rests } = ask
+  if (isFlat(shot)) {
+    await liveFlat({ ...ask, shot }, time)
+    return
+  }
   const scale = scaleFor(budget)
   const stage = await stageOf(scene, shot, frame, size)
   const began = time.now()
@@ -172,10 +208,15 @@ async function drawLive(ask: LiveAsk, time: Pick<Performance, "now"> = performan
   pace.set(scale, (pace.get(scale) ?? each) * 0.6 + each * 0.4)
   if (!rests) return
   if (scale < 1) show.start("live", stage, frame, size)
-  await sharpen(ask)
+  await sharpen({ ...ask, shot })
 }
 
 async function drawStill({ scene, id, shot, frame, size, passes }: StillAsk) {
+  if (isFlat(shot)) {
+    const image = await seenFlat({ scene, shot, frame }, size, Math.max(passes, swiftPasses))
+    say({ kind: "still", id, image }, [image])
+    return
+  }
   const stage = await stageOf(scene, shot, frame, size, closeOf(size, passes))
   show.start("still", stage, frame, size)
   show.more(passes)
@@ -186,6 +227,10 @@ async function drawStill({ scene, id, shot, frame, size, passes }: StillAsk) {
 }
 
 async function find({ scene, id, shot, frame, x, y }: LookAsk) {
+  if (isFlat(shot)) {
+    say({ kind: "looked", id, seen: nothingSeen })
+    return
+  }
   const [width, height] = sizeOf(scene.shape, 360)
   const stage = await stageOf(scene, shot, frame, { width, height })
   stage.pose(frame + 0.5, { when: "alone" })
@@ -243,6 +288,17 @@ function filmFor(quality: Quality) {
   return film
 }
 
+async function flatFrame(ask: FlatAsk, key: string, { quality, yuv }: NonNullable<typeof film>) {
+  if (hurried()) await watch.away(hurry)
+  if (!wanted.has(key)) return null
+  const began = watch.at()
+  const most = quality.passes < swiftPasses ? swiftPasses : flatSamples
+  const { sheet, steps, missing } = await drawFlat("film", { ...ask, size: quality, most })
+  if (missing.length > 0) throw new Error(missing.join(", "))
+  show.flat(sheet, yuv.picture)
+  return { drawing: watch.at() - began, passes: steps, swift: false }
+}
+
 async function drawFrame(
   { key, shot }: Piece,
   scene: Scene,
@@ -250,6 +306,7 @@ async function drawFrame(
   made: NonNullable<typeof film>,
 ): Promise<Omit<Cost, "around"> | null> {
   const { quality, check, yuv } = made
+  if (isFlat(shot)) return flatFrame({ scene, shot, frame }, key, made)
   const stage = await stageOf(scene, shot, frame, quality, fullOf(quality))
   const least = Math.min(quality.passes, stage.samples ?? 0)
   let limit = quality.passes

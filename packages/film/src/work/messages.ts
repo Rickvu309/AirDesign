@@ -1,4 +1,4 @@
-import type { Scene, Shot } from "../film.js"
+import type { FilmShot, Scene } from "../film.js"
 import type { Piece, Quality } from "../keep/pieces.js"
 import type { Size } from "../light/show.js"
 import type { Cost } from "../play/pace.js"
@@ -6,6 +6,7 @@ import type { Box, Letter } from "../stage/seen.js"
 import type { Hit } from "../stage/set.js"
 
 export const faceMark = "face:"
+export const iconMark = "icon:"
 
 export type Seen = {
   readonly boxes: readonly (Box | null)[]
@@ -17,7 +18,7 @@ export const nothingSeen: Seen = { boxes: [], letters: [], hit: null }
 
 export type LiveAsk = {
   readonly scene: Scene
-  readonly shot: Shot
+  readonly shot: FilmShot
   readonly frame: number
   readonly shown: number
   readonly size: Size
@@ -27,7 +28,7 @@ export type LiveAsk = {
 export type StillAsk = {
   readonly scene: Scene
   readonly id: number
-  readonly shot: Shot
+  readonly shot: FilmShot
   readonly frame: number
   readonly size: Size
   readonly passes: number
@@ -35,7 +36,7 @@ export type StillAsk = {
 export type LookAsk = {
   readonly scene: Scene
   readonly id: number
-  readonly shot: Shot
+  readonly shot: FilmShot
   readonly frame: number
   readonly x: number
   readonly y: number

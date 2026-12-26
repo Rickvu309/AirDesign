@@ -1,0 +1,210 @@
+import { beforeAll, describe, expect, it } from "vitest"
+import { geistFace, laidText } from "../../testing/laid-text.js"
+import { moverOf } from "../motion.js"
+import type { Track } from "../shot.js"
+import type { TypePiece, Typeface } from "../type-pieces.js"
+import { formOf, valueOf, written } from "./count.js"
+import { cutsOf, wordStarts } from "./letters.js"
+import { typePieces } from "./pieces.js"
+import { pairedWords } from "./same.js"
+
+let face: Typeface
+beforeAll(async () => {
+  face = await geistFace()
+})
+
+type Layer = ReturnType<typeof laidText>
+const drawn = (layer: Layer, tracks: readonly Track[], beat: number) =>
+  typePieces(layer, moverOf({ layers: [layer], motion: { [layer.id]: tracks } }), face, beat)
+const inked = (pieces: readonly TypePiece[]) => pieces.filter(({ glyphs }) => glyphs.length > 0)
+const glyphsOf = (pieces: readonly TypePiece[]) => pieces.flatMap(({ glyphs }) => glyphs)
+const designOf = (layer: Layer) =>
+  layer.text!.lines.flatMap(({ runs, x, w, ink, align, y, baseline }) =>
+    runs.flatMap(({ glyphs }) =>
+      glyphs!.map((glyph) => ({
+        id: glyph.id,
+        x: x + (align === "center" ? (w - ink) / 2 : 0) + glyph.x,
+        y: y + baseline!,
+      })),
+    ),
+  )
+
+const twoLines = () => laidText(face, [["Your files, one"], ["search ", { text: "away", color: "#1a5cff" }]])
+const rise: Track = {
+  by: "word",
+  each: 0.2,
+  keys: [
+    { at: 1, y: 110, mask: 1 },
+    { at: 2, y: 0, mask: 0 },
+  ],
+}
+
+describe("type at rest", () => {
+  it("is the design's own glyphs, one piece a run, before and after it moves", () => {
+    const layer = twoLines()
+    for (const tracks of [[], [rise]]) {
+      const pieces = drawn(layer, tracks, 9)
+      expect(pieces).toHaveLength(3)
+      expect(pieces.every(({ now, clip }) => now === undefined && clip === undefined)).toBe(true)
+      expect(glyphsOf(pieces)).toEqual(designOf(layer))
+    }
+  })
+})
+
+describe("type in parts", () => {
+  it("raises words one after another out of their own line", () => {
+    const pieces = inked(drawn(twoLines(), [rise], 1.5))
+    expect(pieces).toHaveLength(5)
+    const ys = pieces.map(({ now }) => now!.y)
+    expect(ys).toEqual(ys.toSorted((one, other) => one - other))
+    const [first, last] = [pieces[0]!, pieces.at(-1)!]
+    expect(first.clip!.y + first.clip!.h).toBeLessThan(last.clip!.y + last.clip!.h)
+  })
+
+  it("puts two moves together, a line that turns and a word that grows in it", () => {
+    const layer = laidText(face, [["No more tabs"]])
+    const turn: Track = { by: "line", keys: [{ at: 0, rotate: 90 }] }
+    const grow: Track = { by: "word", keys: [{ at: 0, scale: 2 }] }
+    const [first] = drawn(layer, [grow, turn], 0)
+    const alone = drawn(layer, [turn], 0)[0]!
+    expect(first!.now).toMatchObject({ rotate: 90, scaleX: 2, scaleY: 2 })
+    const middle = alone.box.x + alone.box.w / 2
+    expect(first!.box.x + first!.box.w / 2 + first!.now!.x).toBeCloseTo(middle)
+    expect(first!.now!.y).toBeCloseTo(first!.box.x + first!.box.w / 2 - middle)
+  })
+
+  it("makes room in the line for a part that grows", () => {
+    const layer = laidText(face, [["No more tabs"]])
+    const grow: Track = { part: { start: 3, end: 7 }, keys: [{ at: 0, scale: 1.5 }] }
+    const [before, grown, after] = drawn(layer, [grow], 0)
+    const right = grown!.box.x + grown!.box.w / 2 + (grown!.box.w * 1.5) / 2
+    expect(before!.now).toBeUndefined()
+    expect(after!.box.x).toBeGreaterThan(right)
+    expect(drawn(layer, [], 0)[0]!.box.w + grown!.box.w / 2).toBeCloseTo(after!.box.x + after!.box.w)
+  })
+
+  it("splits as people read", () => {
+    const words = (text: string) => wordStarts(text).map((start, at, all) => text.slice(start, all[at + 1]).trim())
+    expect(words("Don't wait, go!")).toEqual(["Don't", "wait,", "go!"])
+    expect(words("今日は速い。").length).toBeGreaterThan(1)
+    expect(words("(beta) v2.0")).toEqual(["(beta)", "v2.0"])
+    const glyph = (cluster: number) => ({ id: 1, cluster, x: 0, advance: 1, dx: 0, dy: 0 })
+    expect(cutsOf("مرحبا", [4, 3, 2, 1, 0].map(glyph)).map(({ text }) => text)).toEqual(["مرحبا"])
+    expect(cutsOf("e\u0301a", [0, 1, 2].map(glyph)).map(({ text }) => text)).toEqual(["e\u0301", "a"])
+  })
+})
+
+describe("typing", () => {
+  it("shows whole letters one after another, with a caret after the last until it is done", () => {
+    const layer = laidText(face, [["Việt Nam, "], ["go."]])
+    const typing: Track = {
+      keys: [
+        { at: 0, typed: 0 },
+        { at: 4, typed: 1, ease: "even" },
+      ],
+    }
+    expect(drawn(layer, [typing], 0)).toEqual([])
+    const counts = Array.from({ length: 41 }, (_, at) => glyphsOf(drawn(layer, [typing], at / 10)).length)
+    expect(counts).toEqual(counts.toSorted((one, other) => one - other))
+    expect(counts.at(-1)).toBe(designOf(layer).length)
+    const half = drawn(layer, [typing], 2)
+    expect(half.at(-1)).toMatchObject({ glyphs: [], color: "#111111" })
+    expect(half.at(-1)!.bars![0]!.x).toBeGreaterThan(glyphsOf(half).at(-1)!.x)
+    expect(drawn(layer, [typing], 4).every(({ bars }) => bars === undefined)).toBe(true)
+  })
+})
+
+describe("counting", () => {
+  it("keeps the form of the number in the design", () => {
+    for (const [text, value, shown] of [
+      ["$1,204", 87, "87"],
+      ["1.204.500 đ", 56789, "56.789"],
+      ["98%", 4.4, "4"],
+      ["$4.2M", 0.31, "0.3"],
+      ["1 204,50 kr", 1000.5, "1 000,50"],
+      ["1,204.50", 999, "999.00"],
+      ["12", -3.2, "−3"],
+    ] as const) {
+      const form = formOf(text)!
+      expect(written(value, form)).toBe(shown)
+      expect(text).toContain(written(valueOf(form), form))
+    }
+  })
+
+  it("keeps every digit in its place while it runs, and ends in the design", () => {
+    const layer = laidText(face, [["$1,204"]], { align: "center" })
+    const at = (count: number) => glyphsOf(drawn(layer, [{ keys: [{ at: 0, count }] }], 0))
+    const xs = at(1111).map(({ x }) => Math.round(x))
+    expect(at(1198).map(({ x }) => Math.round(x))).toEqual(xs)
+    expect(at(1204)).toEqual(designOf(layer))
+    expect(at(9)).toHaveLength(2)
+  })
+})
+
+describe("other words in the same place", () => {
+  const swap = (at: number) =>
+    drawn(
+      laidText(face, [["Plan your ", { text: "launch", color: "#1a5cff" }, " faster"]]),
+      [
+        {
+          keys: [
+            { at: 0, text: "Plan your week faster" },
+            { at: 1, text: "Plan your launch faster", ease: "even" },
+          ],
+        },
+      ],
+      at,
+    )
+
+  it("rolls only the letters that change, in the colour of the word they stand for", () => {
+    const [start, middle, end] = [swap(0), swap(0.5), swap(1)]
+    expect(glyphsOf(end)).toEqual(glyphsOf(drawn(laidText(face, [["Plan your ", "launch", " faster"]]), [], 0)))
+    const rolling = middle.filter(({ clip }) => clip !== undefined)
+    expect(rolling.length).toBeGreaterThan(0)
+    expect(rolling.every(({ color }) => color === "#1a5cff")).toBe(true)
+    expect(start[1]!.color).toBe("#1a5cff")
+    const last = (pieces: readonly TypePiece[]) => Math.max(...glyphsOf(pieces).map(({ x }) => x))
+    expect(last(middle)).toBeGreaterThan(last(start))
+    expect(last(middle)).toBeLessThan(last(end))
+  })
+
+  it("pairs the words that stay and the words that take each other's place", () => {
+    const { same, changed } = pairedWords(["Plan", "your", "week"], ["Plan", "all", "of", "your", "year"])
+    expect(same).toEqual([
+      [0, 0],
+      [1, 3],
+    ])
+    expect(changed).toEqual([[2, 4]])
+  })
+})
+
+describe("marks and weight", () => {
+  it("draws a marker behind a part, line after line", () => {
+    const layer = laidText(face, [["Ship it before"], ["lunch, not later"]])
+    const bars = (mark: number) =>
+      drawn(layer, [{ part: { start: 8, end: 20 }, keys: [{ at: 0, mark, markFill: "#ffee00" }] }], 0)[0]!
+    expect(bars(0.3)).toMatchObject({ color: "#ffee00", glyphs: [], bars: [{}] })
+    expect(bars(1).bars).toHaveLength(2)
+    const full = bars(1).bars!
+    expect(bars(0.3).bars![0]!.w).toBeCloseTo(0.3 * (full[0]!.w + full[1]!.w))
+  })
+
+  it("grows bold letter by letter and stays in the middle", () => {
+    const layer = laidText(face, [["Louder"]], { align: "center", weight: 300 })
+    const bold: Track = {
+      by: "letter",
+      each: 1,
+      keys: [
+        { at: 0, weight: 300 },
+        { at: 1, weight: 900 },
+      ],
+    }
+    const pieces = drawn(layer, [bold], 3)
+    expect(new Set(pieces.map((piece) => piece.face.weight))).toEqual(new Set([900, 300]))
+    const middle = (all: readonly TypePiece[]) => (all[0]!.box.x + all.at(-1)!.box.x + all.at(-1)!.box.w) / 2
+    expect(middle(pieces)).toBeCloseTo(600, 1)
+    expect(pieces.at(-1)!.box.x + pieces.at(-1)!.box.w).toBeGreaterThan(
+      drawn(layer, [], 0)[0]!.box.x + drawn(layer, [], 0)[0]!.box.w,
+    )
+  })
+})

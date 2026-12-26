@@ -1,4 +1,4 @@
-import { cutsOf, type Film, sceneOf, type Shot } from "../film.js"
+import { cutsOf, type Film, type FilmShot, sceneOf } from "../film.js"
 import { keyOf, looksIn } from "./looks.js"
 
 const engineVersion = 20
@@ -13,14 +13,14 @@ export type Quality = {
 }
 export type Piece = {
   readonly key: string
-  readonly shot: Shot
+  readonly shot: FilmShot
   readonly from: number
   readonly drawn: number
   readonly at: number
   readonly frames: number
 }
 
-export async function piecesOf(film: Film, quality: Quality): Promise<Piece[]> {
+export async function piecesOf(film: Film<FilmShot>, quality: Quality): Promise<Piece[]> {
   const { bpm, fps } = film
   const step = pieceSeconds * fps
   const { width, height, passes, codec, bitsPerPixel } = quality

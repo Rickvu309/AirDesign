@@ -71,6 +71,9 @@ export function passes(renderer: WebGLRenderer) {
   }
 }
 
+export const copyShader = `uniform sampler2D sheet; out vec4 seen;
+  void main() { seen = vec4(texelFetch(sheet, ivec2(gl_FragCoord.xy), 0).rgb, 1.); }`
+
 export const addShader = `varying vec2 v; uniform sampler2D picture;
   void main() { gl_FragColor = vec4(min(texture2D(picture, v).rgb, vec3(8.)), 1.); }`
 

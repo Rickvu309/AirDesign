@@ -1,4 +1,16 @@
-import { actedBeats, type CameraFrame, type Film, framesIn, lengthOf, type Move, seenAt, type Shot } from "../film.js"
+import {
+  actedBeats,
+  type CameraFrame,
+  type Film,
+  type FilmShot,
+  framesIn,
+  isFlat,
+  lengthOf,
+  type Move,
+  seenAt,
+  type Shot,
+} from "../film.js"
+import type { FlatShot } from "../flat/shot.js"
 import { radians } from "../pose/numbers.js"
 import { accentsOf, landingOf } from "../pose/timing.js"
 
@@ -73,7 +85,26 @@ function travelOf(a: CameraFrame, b: CameraFrame): number {
 
 type Drafted = Omit<Moment, "strong"> & { readonly worded: boolean }
 
-function momentOf(shot: Shot, from: number, sound: string): Drafted {
+const flatMoment = ({ id, beats, sounds = [] }: FlatShot, from: number, sound: string): Drafted => ({
+  id,
+  from,
+  beats,
+  many: 1,
+  move: "still",
+  gesture: "still",
+  amount: 0,
+  every: 0,
+  accents: sounds.length === 0 ? [0] : sounds.map(({ at }) => at),
+  landing: null,
+  sound,
+  ease: "glide",
+  travel: 0,
+  turns: 0,
+  worded: false,
+})
+
+function momentOf(shot: FilmShot, from: number, sound: string): Drafted {
+  if (isFlat(shot)) return flatMoment(shot, from, sound)
   const [lead] = shot.actors
   const { how, amount, every } = lead.move
   const last = shot.thaw === undefined ? (shot.freeze ?? shot.beats) : shot.beats
@@ -127,7 +158,7 @@ function strongCuts(shots: readonly Drafted[]): ReadonlySet<number> {
   return picked
 }
 
-export function heardOf(film: Film): Heard {
+export function heardOf(film: Film<FilmShot>): Heard {
   const { bpm, fps, score } = film
   let beat = 0
   const drafted = film.shots
