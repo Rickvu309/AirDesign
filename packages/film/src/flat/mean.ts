@@ -4,7 +4,7 @@ import { halve } from "./effects.js"
 export type Moment = { readonly open: number; readonly close: number; readonly most: number }
 
 const apart = 1.5
-const noticed = 0.4
+export const noticed = 0.4
 
 export const stepsFor = (travel: number, most: number) =>
   travel >= noticed

@@ -1,6 +1,7 @@
 import { invertMatrix, multiplyMatrix, type Resolved, roundedRectPath } from "@airdesign/doom"
 import { clamp, smooth } from "../../pose/numbers.js"
 import { type Brush, type Layer, lay, setMatrix, sheets, type Tools } from "../brush.js"
+import { overhang } from "../covers.js"
 import { shadowReach } from "../effects.js"
 import { feelAt } from "../feel.js"
 import { around, cornersIn, grown, type Matrix, sightMatrix } from "../geometry.js"
@@ -8,6 +9,7 @@ import { meaner, type Moment, stepsFor } from "../mean.js"
 import { moverOf } from "../motion.js"
 import type { painterOf } from "../painter.js"
 import type { Ease, FlatShot, Track } from "../shot.js"
+import { loosened } from "../riding.js"
 import { sighterOf } from "../sight.js"
 import { foundAt, pathTo, standOf } from "../stood.js"
 import { type Card, type Join, type Joined, joinedAt, type Laid } from "./join.js"
@@ -21,6 +23,7 @@ function cardIn(shot: FlatShot, id: string | undefined): (beat: number) => Card 
   if (path === null) return () => undefined
   const mover = moverOf(shot)
   const sightOf = sighterOf(shot, mover)
+  const outAt = loosened(shot)
   return (beat) => {
     const found = foundAt(path, mover, beat)
     const view = sightMatrix(sightOf(found.top, beat), shot.size.w, shot.size.h)
@@ -29,7 +32,8 @@ function cardIn(shot: FlatShot, id: string | undefined): (beat: number) => Card 
     if (area.w < 1 || area.h < 1) return undefined
     const { radius, zoom } = standOf(found, view)
     const round = geometry?.kind === "ellipse" ? Math.min(area.w, area.h) / 2 : radius
-    return { area, radius: round, reach: shadowReach([...found.shadows.under, ...found.shadows.traced]) * zoom }
+    const shade = shadowReach([...found.shadows.under, ...found.shadows.traced]) * zoom
+    return { area, radius: round, reach: shade + overhang(found, { mover, view, beat, out: outAt(beat) }) }
   }
 }
 

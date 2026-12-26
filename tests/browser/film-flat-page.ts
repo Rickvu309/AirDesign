@@ -6,6 +6,7 @@ import {
   joinedFilm,
   liftedPicture,
   manyCarried,
+  takenOut,
 } from "../../packages/film/src/testing/flat-film.ts"
 
 type Spot = readonly [number, number]
@@ -109,6 +110,13 @@ async function half(spots: readonly Spot[]) {
   return { colours: spots.map((spot) => [moves, rests].map((data) => colourAt(data, spot, 640))), failed }
 }
 
+async function taken(spots: readonly Spot[]) {
+  const { film, player, failed } = await opened(takenOut)
+  const data = await drawn(player, film.shots[0], 30)
+  await player.close()
+  return { colours: spots.map((spot) => colourAt(data, spot, 640)), failed }
+}
+
 async function lifted(spots: readonly Spot[]) {
   const { film, player, failed } = await opened(liftedPicture)
   const data = await drawn(player, film.shots[0], 0)
@@ -136,6 +144,6 @@ async function exported(spots: readonly Spot[], seconds: number) {
   return { long: video.duration, colours: spots.map((spot) => colourAt(data, spot, 640)), failed }
 }
 
-export const flatTries = { carried, exported, half, joined, lifted, manyAtOnce }
+export const flatTries = { carried, exported, half, joined, lifted, manyAtOnce, taken }
 
 Object.assign(window, { filmTries: flatTries })

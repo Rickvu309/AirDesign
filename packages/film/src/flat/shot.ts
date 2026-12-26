@@ -35,7 +35,13 @@ export type Pose = {
   readonly speed: number
 }
 
-export type Key = { readonly at: number; readonly ease?: Ease } & Partial<Pose>
+export type On = {
+  readonly layer: string
+  readonly x: number
+  readonly y: number
+  readonly own?: readonly [number, number]
+}
+export type Key = { readonly at: number; readonly ease?: Ease; readonly on?: On } & Partial<Pose>
 export type Part = "letter" | "word" | "line" | "child"
 export type Order = "first" | "last" | "middle" | "edges" | "mixed"
 export type Side = "left" | "right" | "top" | "bottom"
@@ -64,6 +70,7 @@ export type CameraKey = { readonly at: number; readonly ease?: Ease; readonly ro
 
 export type Sight = { readonly x: number; readonly y: number; readonly w: number; readonly rotate: number }
 
+export type Out = { readonly layer: string; readonly from: number; readonly to?: number }
 type Play = { readonly from?: number; readonly speed?: number; readonly hold?: boolean }
 
 type Span = { readonly at: number; readonly beats: number; readonly ease: Ease }
@@ -98,6 +105,7 @@ export type FlatShot = {
   readonly plays?: Readonly<Record<string, Play>>
   readonly sounds?: readonly { readonly at: number; readonly sound: string }[]
   readonly camera: readonly CameraKey[]
+  readonly out?: readonly Out[]
   readonly same?: Carry
   readonly join?: Link
   readonly before?: FlatShot

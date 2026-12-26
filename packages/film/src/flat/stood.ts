@@ -16,7 +16,7 @@ export function pathTo(nodes: readonly Resolved[], id: string): readonly Resolve
   return null
 }
 
-export function foundAt(path: readonly Resolved[], mover: Mover, beat: number): Found {
+export function foundAt(path: readonly Resolved[], mover: Pick<Mover, "now">, beat: number): Found {
   let opacity = 1
   let inside: Matrix = identityMatrix
   let one: Posed | null = null

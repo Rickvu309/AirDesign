@@ -1,6 +1,7 @@
 import type { Region } from "./brush.js"
 import { around, cornersIn } from "./geometry.js"
-import { between, type Mover, type Now, usual } from "./motion.js"
+import { between, usual } from "./line.js"
+import type { Mover, Now } from "./motion.js"
 import type { CameraKey, FlatShot, Seeing, Sight } from "./shot.js"
 import { foundAt, pathTo } from "./stood.js"
 
@@ -8,20 +9,25 @@ const usualFill = 0.6
 const calmed = { beats: 0.3, apart: 0.025 }
 const closest = 1 / 40
 const shown = 0.1
+const remembered = 256
+
+export const nearer = (depth = 0) => Math.max(0.05, 1 + depth)
 
 type Sighter = (id: string | null, beat: number) => Sight
 
 export function sighterOf(
   {
+    id: whose,
     camera,
     size,
     depth,
     layers,
     ground,
     beats,
-  }: Pick<FlatShot, "camera" | "size" | "depth" | "layers" | "ground" | "beats">,
-  mover: Mover,
+  }: Pick<FlatShot, "id" | "camera" | "size" | "depth" | "layers" | "ground" | "beats">,
+  { eye, ...own }: Mover,
 ): Sighter {
+  const mover = eye ?? own
   const { w, h } = size
   const middle = { x: w / 2, y: h / 2 }
   const paths = new Map(
@@ -32,7 +38,6 @@ export function sighterOf(
         return path === null ? [] : [[id, path] as const]
       }),
   )
-  const nearer = (id: string) => Math.max(0.05, 1 + (depth?.[id] ?? 0))
   const inside = (at: number, wide: number, from: number, whole: number) =>
     wide >= whole ? from + whole / 2 : Math.min(from + whole - wide / 2, Math.max(from + wide / 2, at))
 
@@ -44,14 +49,14 @@ export function sighterOf(
     const least = (of: "scale" | "scaleX" | "scaleY") => Math.max(now[of], end[of] < shown ? 1 : end[of])
     return { ...now, scale: least("scale"), scaleX: least("scaleX"), scaleY: least("scaleY") }
   }
-  const settled: Mover = { ...mover, now: grownUp }
+  const settled = { now: grownUp }
 
   function spotsOf(ids: readonly string[], beat: number) {
     return ids.flatMap((id) => {
       const path = paths.get(id)
       if (path === undefined) return []
       const { node, matrix, top } = foundAt(path, settled, beat)
-      const near = nearer(top)
+      const near = nearer(depth?.[top])
       return cornersIn(matrix, { x: 0, y: 0, w: node.box.w, h: node.box.h }).map(({ x, y }) => ({
         x: middle.x + (x - middle.x) / near,
         y: middle.y + (y - middle.y) / near,
@@ -69,7 +74,7 @@ export function sighterOf(
     const { near } = spots[0]!
     const share = Math.max((box.w * near) / w, (box.h * near) / h) / fill
     const bounds = within === undefined ? [] : spotsOf([within], beat)
-    const kept = bounds.length > 0 ? around(bounds) : ground?.kind === "image" ? whole : null
+    const kept = bounds.length > 0 ? around(bounds) : within === whose || ground?.kind === "image" ? whole : null
     const most = kept === null ? Infinity : Math.max(w * closest, Math.min(kept.w, (kept.h * w) / h))
     const wide = Math.min(most, Math.max(closest, share ** (1 / near)) * w)
     const at = { x: box.x + box.w / 2, y: box.y + box.h / 2 }
@@ -103,7 +108,15 @@ export function sighterOf(
   const line = camera
     .toSorted((one, other) => one.at - other.at)
     .map((key) => ({ at: key.at, value: key, feel: key.ease ?? usual }))
+  const known = new Map<number, Sight>()
   function sightAt(beat: number): Sight {
+    const sight = known.get(beat) ?? lookAt(beat)
+    if (known.size >= remembered) known.clear()
+    known.set(beat, sight)
+    return sight
+  }
+
+  function lookAt(beat: number): Sight {
     const found = between(line, beat)
     if (found === undefined) return { ...middle, w, rotate: 0 }
     const [from, to] = [sightFor(found.from, beat), sightFor(found.to, beat)]

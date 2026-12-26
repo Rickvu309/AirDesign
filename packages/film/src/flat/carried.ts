@@ -6,6 +6,8 @@ import { coversAll, seenArea } from "./covers.js"
 import { grown, type Matrix, shared, sightMatrix, zoomOf } from "./geometry.js"
 import { leftId, mixed, moverOf, type Mover, type Now } from "./motion.js"
 import { sighterOf } from "./sight.js"
+import { repointed } from "./repointed.js"
+import { loosened } from "./riding.js"
 import { between, foundAt, type Found, nearTurn, ownStand, pathTo, spun, type Stand, standOf } from "./stood.js"
 import type { Carry, FlatShot, Track } from "./shot.js"
 import { anchorIn, inkOf, onlyColor, sameLook, sizeOf } from "./worded.js"
@@ -98,6 +100,7 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
   const beside = new Map<string, readonly Resolved[]>()
   const freed = new Set<string>()
   const freeId = (id: string) => `free:${id}`
+  const wasOut = new Set(loosened(before)(before.beats - 1e-6))
 
   const places = new Map(eachIn(after.layers).map(({ id }, at) => [id, at]))
   const joins = pairs
@@ -118,7 +121,11 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
   for (const { id } of eachIn(before.layers))
     motion[leftId(id)] = (before.motion[id] ?? []).map((track) => ({
       ...track,
-      keys: track.keys.map((key) => ({ ...key, at: key.at - before.beats })),
+      keys: track.keys.map(({ on, ...key }) => ({
+        ...key,
+        at: key.at - before.beats,
+        ...(on === undefined ? {} : { on: { ...on, layer: leftId(on.layer) } }),
+      })),
     }))
 
   const copied = (was: Found, name: string, more: Partial<Resolved>, now: (beat: number) => Now): Resolved => {
@@ -276,7 +283,7 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
     const source = path.at(-1)!
     const { id } = source
     const top = path[0]!.id
-    const free = held(path, old, span)
+    const free = held(path, old, span) || old.some((each) => wasOut.has(each.id))
     const around = (beat: number) => (free ? holderAt(path, beat) : identityMatrix)
     const sight = across(was.top, top)
     const own = (beat: number) => {
@@ -393,6 +400,13 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
     taken.push(...areas)
   }
 
+  const partsOf = (id: string) => [
+    freeId(id),
+    ...[...(beside.get(id) ?? []), ...loose.flatMap((each) => (each.id === id ? each.copies : []))].map(
+      (copy) => copy.id,
+    ),
+  ]
+
   const shot = {
     ...after,
     leaving: {
@@ -404,10 +418,22 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
       ...rests([...under, ...upon.filter((layer) => !above.has(layer))], "rest", stays),
       ...layers,
       ...lifted,
-      ...rests([...above], "over", fades),
+      ...rests(above.size === 0 ? [] : [...under.filter(({ mask }) => mask).slice(-1), ...above], "over", fades),
     ],
     depth,
     motion,
+    out: [
+      ...(after.out ?? []).flatMap((each) => [each.layer, ...partsOf(each.layer)].map((layer) => ({ ...each, layer }))),
+      ...[...wasOut].flatMap((id) => {
+        const join = joins.find(({ was }) => was.source.id === id)
+        if (join === undefined) return [{ layer: leftId(id), from: 0 }]
+        return partsOf(join.path.at(-1)!.id).map((layer) => ({ layer, from: 0, to: join.span.end }))
+      }),
+    ],
   }
-  return { shot, steered, bodies }
+  const landed = joins.map(({ was, path }) => {
+    const { id } = path.at(-1)!
+    return { was, layer: freed.has(id) ? freeId(id) : id, view: across(was.top, path[0]!.id) }
+  })
+  return { shot: { ...shot, motion: repointed(shot, steered, landed) }, steered, bodies }
 }

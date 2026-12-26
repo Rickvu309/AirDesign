@@ -94,3 +94,17 @@ test("a join lies half over the end of one shot and half over the start of the n
   for (const each of still) expect(each, said).toBe(0)
   for (const each of joins) expect(each, said).toBeGreaterThan(0.1)
 })
+
+test("a row leaves its list whole, and what points at it goes along on top", async ({ page }) => {
+  await openFilmPage(page, built)
+  const { colours, failed } = await page.evaluate(async (at) => (window as unknown as Tries).filmTries.taken(at), [
+    [425, 100],
+    [380, 100],
+    [125, 100],
+    [510, 310],
+  ] as const)
+
+  expect(failed).toEqual([])
+  const wanted = [[28, 27, 25], [40, 90, 200], white, ground]
+  wanted.forEach((colour, at) => expect(far(colours[at]!, colour), JSON.stringify(colours)).toBeLessThan(4))
+})
