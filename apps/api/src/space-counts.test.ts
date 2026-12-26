@@ -155,6 +155,37 @@ it("reports the totals once with no address and no deck", async () => {
   expect(JSON.stringify(sent)).not.toContain(deck)
 })
 
+it("counts a filled box or ellipse with an inner shadow, and no other layer", async () => {
+  const deck = await stack.deckOf(owner)
+  const counted = async () => {
+    const sent: Signal[] = []
+    await reportSpace((await postgresInfo()).deck, (_email, signal) => void sent.push(signal))
+    const [signal] = sent
+    if (signal?.event !== "space_used") throw new Error("No count was sent")
+    return [signal.properties.hidden_inner_shadow_layers, signal.properties.hidden_inner_shadow_decks]
+  }
+  const before = await counted()
+  const cast = { color: { var: "text" }, x: 0, y: 4, blur: 8, spread: 0 }
+  const layer = (node: string, kind: string, geometry: object, filled: boolean) => [
+    { node, prop: "type", value: "shape" },
+    { node, prop: "parent", value: { id: startIds.slide, at: orderKeyBetween(null, null) } },
+    { node, prop: "box", value: box },
+    { node, prop: "geometry", value: geometry },
+    { node, prop: "effects", value: [{ kind, ...cast }] },
+    ...(filled ? [{ node, prop: "fills", value: [{ kind: "solid", color: { var: "accent1" } }] }] : []),
+  ]
+  const rect = { kind: "rect" }
+  const layers = [
+    layer("p:10", "innerShadow", rect, true),
+    layer("p:11", "innerShadow", { kind: "ellipse" }, true),
+    layer("p:12", "dropShadow", rect, true),
+    layer("p:13", "innerShadow", rect, false),
+    layer("p:14", "innerShadow", { kind: "preset", name: "triangle" }, true),
+  ]
+  expect(await stack.edit(owner, deck, layers.flat() as never)).toMatchObject({ ok: true })
+  expect(await counted()).toEqual([before[0]! + 2, before[1]! + 1])
+})
+
 it("stops a count that waits too long and reports nothing", async () => {
   const sent: unknown[] = []
   await stack.admin.query("begin")

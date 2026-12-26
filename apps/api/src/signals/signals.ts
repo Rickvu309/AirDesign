@@ -52,6 +52,8 @@ const allowed = {
     pictures_in_layers: number,
     originals: number,
     originals_unused: number,
+    hidden_inner_shadow_layers: number,
+    hidden_inner_shadow_decks: number,
   },
   truth_broken: { invariant: truths, kind: truthKinds, block: kitBlock, count: number },
 } satisfies Record<string, Record<string, (value: unknown) => boolean>>
