@@ -188,6 +188,22 @@ const blank = (ground: doom.Hex): Shot => ({
 
 const mostActors = 8
 
+const standing: ReadonlySet<Actor["form"]> = new Set(["solid", "cuts", "print"])
+
+function middleOf({ actors: [lead], floor, word }: Pick<Shot, "actors" | "floor" | "word">): number {
+  if (lead === undefined || !floor || word.place === "behind") return 0
+  if (lead.clone.how === "line") return 0.3 * lead.size
+  return lead.clone.how === "one" && standing.has(lead.form) ? 0.5 * Math.min(1, lead.size) : 0
+}
+
+function aimed(was: Shot | undefined, next: Pick<Shot, "actors" | "floor" | "word">): Camera {
+  const y = middleOf(next)
+  if (was === undefined) return { from: { ...level, y }, to: { ...level, y }, ease: "push" }
+  const { from, to, ease } = was.camera
+  const held = middleOf(was)
+  return from.y === held && to.y === held ? { from: { ...from, y }, to: { ...to, y }, ease } : was.camera
+}
+
 export function shotFrom(
   asked: Fields,
   was: Shot | undefined,
@@ -220,9 +236,10 @@ export function shotFrom(
   }
   const actors = made.map(({ actor }) => ({ ...actor, at: was === undefined ? actor.at : Math.min(actor.at, beats) }))
   if (actors.length === 0) return wrong("actors", "A shot keeps at least one actor.")
-  const next = { ...held, beats, actors }
   const ground = (asked.ground ?? held.ground) as doom.Hex
   const word = asked.words === undefined ? held.word : wordOf(asked.words, held.word, wrong)
+  const floor = (asked.floor ?? held.floor) as boolean
+  const next = { ...held, beats, actors, camera: aimed(was, { actors, floor, word }) }
   const inked = typeof asked.words === "object" && asked.words !== null && "ink" in asked.words
   const readable = /^#[0-9a-f]{6}$/i.test(ground)
   const stops = held.freeze === undefined ? undefined : Math.min(held.freeze, beats)
@@ -238,9 +255,9 @@ export function shotFrom(
   const shot = {
     ...rest,
     camera:
-      asked.camera === undefined && was !== undefined ? held.camera : cameraOf(asked.camera ?? "push", next, wrong),
+      asked.camera === undefined && was !== undefined ? next.camera : cameraOf(asked.camera ?? "push", next, wrong),
     ground,
-    floor: asked.floor ?? held.floor,
+    floor,
     word:
       inked || !readable || (was !== undefined && !recolored)
         ? word

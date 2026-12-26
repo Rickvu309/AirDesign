@@ -75,9 +75,15 @@ insert({
 **Fields of an actor**, all optional but `photo`:
 
 - `form`: `solid` (default), `cuts` (slices along its height), `print` (the photo on paper), `world`, or `photo`, which goes only with the moves `out`, `back` and `still`.
-- `clone: { how, n, gap, paint }`. `how`: `rows` on the floor, `wall` facing you, `stack` in towers, `line`, `ring`, `sun` (circles, face on), `sphere`, `spiral`, `tunnel` (you fly through), `swarm`, `rain`, `avalanche`, `table`, or `word`, which spells the letters in `word: "KITE"`, 14 at most. `gap` 1 is loose, `.5` is close, and close looks better. `paint: "#…"` paints every copy but the first, so one real product stands among them. Fill the picture: `rows` need 600 to 1,200 to reach the horizon.
+- `clone: { how, n, gap, paint }`. `how`: `rows` on the floor, `wall` facing you, `stack` in towers, `line`, `ring`, `sun` (circles, face on), `sphere`, `spiral`, `tunnel` (you fly through), `swarm`, `rain`, `avalanche`, `table`, or `word`, which spells the letters in `word: "KITE"`, 14 at most. `gap` 1 is loose, and close looks better: in `rows`, `.5` for a tall thing and `.9` for a wide one such as a shoe, which runs into its neighbour below that. A wide thing needs 1.6 in a `line` or on a `table`. `paint: "#…"` paints every copy but the first, so one real product stands among them. Fill the picture: `rows` need 600 to 1,200 to reach the horizon.
 - `move: { how, amount, every }`. For one: `drop` lands on beat 1, `turn`, `spin`, `flip`, `open` for slices. For many: `hop`, `wave` (keep `amount` under .5), `double` (twice as many each `every` beats), `gather`, `burst`, `chase`. `every` is in beats: 1 is on each beat.
 - `size`, `turn`, `tilt`, `x`, `y`, `z`, and `at`, the beat it arrives.
+
+**Shots that are directed already.** `set: { name }` beside `photo` plays one with its own camera, so leave out `camera`, `clone` and `move`. Take one at most in a film, where it is the great moment or the opening.
+
+- `leap`: the person's own photo lies there as a print, the product jumps out of it on beat 4 and lands on beat 5. Give it 6 beats for the leap alone, or 12 and it multiplies into a crowd. It needs a photo that still has its background.
+- `avalanche`: one product, then thousands of it break loose and rush past you. 8 beats or more.
+- `round`: 4 to 8 photos with one round thing in each, one actor for each photo. The circle stays in its place, turning, while everything around it changes on the beat. Give it about a beat for each photo.
 
 ## 5. Words are things
 
@@ -85,6 +91,7 @@ insert({
 
 - **Spaces are room for the product.** `"TWO    "` leaves a gap after the word, `"GR   ND"` one inside it. Set the product's `x` in that gap and look. Word and product then read as one line, equally tall.
 - **The name is never covered, cropped or soft.** Not by a handle, not by a shadow, not at the last frame of the move. Look at the first and the last frame of every shot with words.
+- **A wide product covers a word behind it.** Make it smaller and set it under the letters, `size: 0.6, y: -0.45`, or give the word its own shot.
 - A long line goes on wide letters and the camera travels along them, with the product waiting at the end like a full stop: `size: 1.4`, and `x` from left to right.
 - White or cream on a strong ground, or near black on a light one. Letters in the product's colour fight with it.
 

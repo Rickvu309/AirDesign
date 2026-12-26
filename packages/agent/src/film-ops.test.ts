@@ -99,6 +99,7 @@ it("tells what is wrong with a shot, and only of the shots a call touched", asyn
     "shot-round",
     "shot-still",
     "shot-late",
+    "shot-bare",
     "shot-twice",
   ])
   const { problems } = await landed(`update({ target: get().shots[0].id, camera: "push" })`)
@@ -257,4 +258,47 @@ it("orders shots as its guide says, and a shot cuts in silence unless a sound is
   expect(result.shots.map(({ name }: { name: string }) => name)).toEqual(["First", "Second", "Moment"])
   const read = await landed(`get().shots.map(({ id }) => get({ target: id }).sound)`)
   expect(read.result).toEqual(["none", "none", "drop"])
+})
+
+it("looks at the middle of a product that stands on the floor, unless a camera says where", async () => {
+  const { landed } = await opened()
+  const heights = "get().shots.map(({ id }) => get({ target: id }).camera).map(({ from, to }) => [from.y, to.y])"
+  const { result } = await landed(`${photo}
+    insert({ kind: "shot", photo, camera: "push" })
+    insert({ kind: "shot", photo, camera: { from: { az: 9 }, to: { az: 1 } }, actors: [{ size: 0.8 }] })
+    insert({ kind: "shot", photo, camera: { from: { y: 0.2 }, to: { az: 5 } } })
+    insert({ kind: "shot", photo, words: "KITE", camera: "pull" })
+    insert({ kind: "shot", photo, actors: [{ clone: { how: "rows" } }] })
+    insert({ kind: "shot", photo, actors: [{ size: 3 }] })
+    insert({ kind: "shot", photo, actors: [{ form: "world" }] })
+    insert({ kind: "shot", photo, floor: false })
+    insert({ kind: "shot", photo, actors: [{ clone: { how: "line", gap: 1.6 } }] })
+    ${heights}`)
+  expect(result).toEqual([0.5, 0.4, 0.2, 0, 0, 0.5, 0, 0, 0.3].map((y) => [y, y]))
+  const { result: changed } = await landed(`const [one, , own, worded] = get().shots.map(({ id }) => id)
+    update({ target: one, words: "KITE" })
+    update({ target: own, words: "KITE", camera: "push" })
+    update({ target: worded, words: null })
+    ${heights}`)
+  expect(changed.slice(0, 4)).toEqual([0, 0.4, 0.2, 0.5].map((y) => [y, y]))
+})
+
+it("names a picture that stays empty, and a leap that can't leap", async () => {
+  const { landed } = await opened()
+  const { problems } = await landed(`${photo}
+    insert({ kind: "shot", name: "Falls", photo, actors: [{ move: "drop" }] })
+    insert({ kind: "shot", name: "Falls later", photo, camera: "hold", actors: [{ move: "drop" }] })
+    insert({ kind: "shot", name: "Late", photo, camera: "pull", actors: [{ at: 2 }] })
+    insert({ kind: "shot", name: "Named", photo, words: "KITE", actors: [{ move: "drop" }] })
+    insert({ kind: "shot", name: "Plain", photo, beats: 6, set: { name: "leap" } })
+    const whole = insert({ kind: "photo", name: "Whole", image: "brand:acme.example" })
+    insert({ kind: "shot", name: "Leaps", photo: whole, beats: 6, set: { name: "leap" } })
+    insert({ kind: "shot", name: "Short", photo: whole, beats: 4, set: { name: "leap" } })`)
+  expect(problems.map(({ code, note }: { code: string; note: string }) => [code, note.slice(0, 34)])).toEqual([
+    ["shot-bare", "The picture is empty until beat 0."],
+    ["shot-bare", "The picture is empty until beat 2."],
+    ["shot-whole", "leap needs a photo with its backgr"],
+    ["shot-short", "leap lands on beat 5, and this sho"],
+    ["shot-twice", "This shot is seen from the same pl"],
+  ])
 })
