@@ -1,5 +1,8 @@
+import { wholeBehind } from "./behind.ts"
+import { beyondEdge, type Fitted } from "./beyond.ts"
 import { colourAt, draw, inside } from "./drawn.ts"
 import { apart, type Bitmap, type Box, commonest, type Fill, type Plate, type Rgb } from "./kinds.ts"
+import { matsOn } from "./mats.ts"
 import { outlineOf, type Region, type Regions, regionsIn } from "./regions.ts"
 import { aroundOf } from "./rims.ts"
 import { settled } from "./settle.ts"
@@ -11,8 +14,6 @@ const mostBad = 0.03
 const small = 36
 const cornerShare = 1 - Math.PI / 4
 
-type Fitted = { readonly box: Box; readonly radius: Plate["radius"] }
-
 function shapeOf(picture: Bitmap, { labels, all }: Regions, region: Region): Fitted | null {
   const { x, y, w, h, count } = region
   if (count < emptiest * w * h) return null
@@ -20,6 +21,8 @@ function shapeOf(picture: Bitmap, { labels, all }: Regions, region: Region): Fit
   const outline = outlineOf(labels, picture.width, region)
   const missing = (column: number, row: number) =>
     outline[row * w + column] === 0 && !smaller.has(labels[(y + row) * picture.width + x + column]!)
+  const whole = beyondEdge(picture, region, missing)
+  if (whole !== null) return whole
   const [halfW, halfH] = [w >> 1, h >> 1]
   const corner = (right: boolean, low: boolean) => {
     let lost = 0
@@ -33,15 +36,21 @@ function shapeOf(picture: Bitmap, { labels, all }: Regions, region: Region): Fit
     const radius = Math.sqrt(lost / cornerShare)
     return radius < 1.2 ? 0 : Math.min(radius + 0.4, Math.min(w, h) / 2)
   }
-  const radius = [corner(false, false), corner(true, false), corner(true, true), corner(false, true)] as const
-  let bad = 0
-  for (let row = 0; row < h; row += 1)
-    for (let column = 0; column < w; column += 1) {
-      const far = inside({ x: 0, y: 0, w, h }, radius, column + 0.5, row + 0.5)
-      const lost = missing(column, row)
-      if ((far > 0.8 && lost) || (far < -0.8 && !lost)) bad += 1
-    }
-  if (bad > mostBad * w * h + 2) return null
+  const corners = [corner(false, false), corner(true, false), corner(true, true), corner(false, true)] as const
+  const badWith = (sizes: Plate["radius"]) => {
+    let bad = 0
+    for (let row = 0; row < h; row += 1)
+      for (let column = 0; column < w; column += 1) {
+        const far = inside({ x: 0, y: 0, w, h }, sizes, column + 0.5, row + 0.5)
+        if ((far > 0.8 && missing(column, row)) || (far < -0.8 && outline[row * w + column] !== 0)) bad += 1
+      }
+    return bad
+  }
+  const half = Math.min(w, h) / 2
+  const round = [half, half, half, half] as const
+  const most = mostBad * w * h + 2
+  const radius = [corners, round].find((sizes) => badWith(sizes) <= most)
+  if (radius === undefined) return null
   const mean = radius.reduce((sum, each) => sum + each, 0) / 4
   const even = radius.every((each) => Math.abs(each - mean) < Math.max(1.5, mean * 0.25))
   if (!even && Math.min(w, h) < small) return null
@@ -105,7 +114,7 @@ const holds = (outer: Box, inner: Box) =>
   inner.y + inner.h <= outer.y + outer.h + 1
 
 export function platesIn(picture: Bitmap): { readonly plates: Plate[]; readonly drawn: Bitmap } {
-  const regions = regionsIn(picture)
+  const regions = wholeBehind(picture, regionsIn(picture))
   const plates: Plate[] = []
   const large = regions.all.toSorted((a, b) => b.w * b.h - a.w * a.h)
   const ground = commonest(picture.rgb, rimCells(picture))
@@ -114,6 +123,8 @@ export function platesIn(picture: Bitmap): { readonly plates: Plate[]; readonly 
   plates.push({ box: page, radius: [0, 0, 0, 0], fill: { kind: "flat", rgb: ground }, edge: null, shade: null })
   draw(canvas, plates[0]!)
   const paper = { ...picture, rgb: new Uint8Array(picture.rgb.length) }
+  const trial = { picture, under: canvas, paper }
+  const matted = matsOn(trial)
   for (const region of large) {
     const fitted = shapeOf(picture, regions, region)
     if (fitted === null) continue
@@ -126,7 +137,7 @@ export function platesIn(picture: Bitmap): { readonly plates: Plate[]; readonly 
       draw(canvas, plates[0])
       continue
     }
-    const under = plates.findLast((plate) => holds(plate.box, box))!.fill
+    const under = plates.findLast((plate) => holds(plate.box, region))!.fill
     const own = [0, 1, 2].map((part) => colourAt(fill, box.x + box.w / 2, box.y + box.h / 2, part)) as unknown as Rgb
     const { edge, shade, grown } = aroundOf(picture, box, own, under)
     const [top, right, bottom, left] = grown
@@ -137,10 +148,12 @@ export function platesIn(picture: Bitmap): { readonly plates: Plate[]; readonly 
       edge,
       shade,
     }
-    const plate = settled({ picture, under: canvas, paper }, guess)
-    if (plate === null) continue
-    draw(canvas, plate)
-    plates.push(plate)
+    const single = settled(trial, guess)
+    const both = matted({ guess, inner: { box, radius, fill, edge: null, shade: null }, plate: single, under })
+    for (const plate of both ?? (single === null ? [] : [single])) {
+      draw(canvas, plate)
+      plates.push(plate)
+    }
   }
   return { plates, drawn: canvas }
 }

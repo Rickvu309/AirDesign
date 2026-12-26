@@ -57,7 +57,8 @@ const { id, layers, unsure } = split({ target: shot, words: ["Orders today", "Ne
 
 - Look at the screenshot first and give `words`: every line of text you read on it, spelled and accented exactly as shown. A line becomes text only when it fits the picture letter by letter. Always do this for Vietnamese and other accented text, which stays a picture without your words.
 - Text nobody is sure of stays a sharp picture and is listed in `unsure`. Never type a guess over it. Read it on the screenshot, then `split({ target: "<its id>", words: "<the line>" })`.
-- `layers` lists the most useful layers by id, name, color and place. A layer inside a button or card is inside its frame, so moving the card moves all of it.
+- `layers` lists the most useful layers by id, name, color and place. A layer inside a button or card is inside its frame, so moving the card moves all of it. The parts of one line of a list, or of one tab, are in a frame named after it, such as "Row Ana".
+- Two screenshots of one page, before and after a press: split the first, then `split({ target: second, words, like: id })` with the id of the first one's frame. The same thing gets the same name in both, so a film can carry it over, and `compared` says what changed, moved, was added or is gone.
 - Take the sharpest screenshot you have, at least 1,200 pixels wide and at most 16 million pixels in all. Place it at the size it will have in the end: words smaller than 1 pixel there are refused. Split only the screens whose parts you change or move. A screen that only sits there stays a picture.
 - Small words and pale colors in the frame are the app's own. Leave them, even when an answer lists them as problems.
 - Compare a screenshot with the original afterwards. When one part looks wrong, crop that part from the original picture over it.

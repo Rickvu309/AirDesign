@@ -24,6 +24,7 @@ export type WordsLayer = Placed & {
   readonly ascent: number
   readonly descent: number
   readonly color: Rgb
+  readonly near?: boolean
 }
 export type PictureLayer = Placed & {
   readonly kind: "picture"
@@ -46,6 +47,8 @@ const longName = 32
 const tightest = 1
 const loosest = 1.9
 const farthest = 160
+const large = 26
+const [offLarge, offSmall] = [0.22, 0.38]
 
 const holds = (a: Box, b: Box) => {
   const [x, y] = [b.x + b.w / 2, b.y + b.h / 2]
@@ -54,8 +57,19 @@ const holds = (a: Box, b: Box) => {
   return x > a.x && y > a.y && x < a.x + a.w && y < a.y + a.h && wide * high > 0.9 * b.w * b.h
 }
 
+const seenOf = (page: Box, box: Box): Box => {
+  const [x, y] = [Math.max(page.x, box.x), Math.max(page.y, box.y)]
+  return {
+    x,
+    y,
+    w: Math.min(page.x + page.w, box.x + box.w) - x,
+    h: Math.min(page.y + page.h, box.y + box.h) - y,
+  }
+}
+
 const homeOf = (plates: readonly Plate[], box: Box, upTo = plates.length) => {
-  for (let at = upTo - 1; at > 0; at -= 1) if (holds(plates[at]!.box, box)) return at
+  const [page, own] = [plates[0]!.box, seenOf(plates[0]!.box, box)]
+  for (let at = upTo - 1; at > 0; at -= 1) if (holds(seenOf(page, plates[at]!.box), own)) return at
   return 0
 }
 
@@ -248,6 +262,7 @@ export function layersOf({ texts, plates, pieces, bare }: Seen): Layer[] {
     }
     const { lines } = own
     const [first, last] = [lines[0]!.look, lines.at(-1)!.look]
+    const near = lines.every(({ look }) => look.wrong > (look.size >= large ? offLarge : offSmall))
     return {
       ...base,
       kind: "words",
@@ -261,6 +276,7 @@ export function layersOf({ texts, plates, pieces, bare }: Seen): Layer[] {
       ascent: first.cut.ascent,
       descent: first.cut.descent,
       color: first.colour,
+      ...(near ? { near } : {}),
       box: { ...own.box, x: Math.min(...lines.map(({ look }) => look.x)) },
     }
   })

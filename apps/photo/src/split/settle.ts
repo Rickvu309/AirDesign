@@ -5,17 +5,33 @@ const worst = 40
 const halo = 6
 const strip = 14
 const mostHalo = 48
+const covered = 24
 const mustGain = 0.8
 const samples = 60
 const roundMost = 80
+const nearlyHalf = 0.47
+const perhapsRound = 0.2
 const mustDiffer = 0.6
+const roundWays = [
+  ...[0, 0.5, 1, 1.5, 2].map((by) => [by, by, by, by] as const),
+  ...([1, 2] as const).flatMap((by) => [
+    [by, 0, 0, 0] as const,
+    [0, by, 0, 0] as const,
+    [0, 0, by, 0] as const,
+    [0, 0, 0, by] as const,
+    [by, 0, by, 0] as const,
+    [0, by, 0, by] as const,
+  ]),
+]
 
+type Four = [number, number, number, number]
 type Trial = { readonly picture: Bitmap; readonly under: Bitmap; readonly paper: Bitmap }
 
 const clipped = ({ x, y, w, h }: Box, { width, height }: Bitmap): Box => {
   const [left, top] = [Math.max(0, Math.floor(x)), Math.max(0, Math.floor(y))]
   const [right, bottom] = [Math.min(width, Math.ceil(x + w)), Math.min(height, Math.ceil(y + h))]
-  return { x: left, y: top, w: Math.max(0, right - left), h: Math.max(0, bottom - top) }
+  if (right <= left || bottom <= top) return { x: 0, y: 0, w: 0, h: 0 }
+  return { x: left, y: top, w: right - left, h: bottom - top }
 }
 
 function wrong({ picture, under, paper }: Trial, plate: Plate, windows: readonly Box[]): number {
@@ -68,37 +84,57 @@ function least<T>(choices: readonly T[], cost: (choice: T) => number): T {
 
 function rounded(trial: Trial, plate: Plate): Plate {
   const half = Math.min(plate.box.w, plate.box.h) / 2
-  const corners = cornersOf(plate.box, Math.min(half, Math.max(...plate.radius) + 8))
+  const reach = Math.max(...plate.radius) + 8
+  const corners = cornersOf(plate.box, Math.min(half, reach))
   const sizes = (own: number) => {
     const near = Array.from({ length: 21 }, (_, at) => Math.round(2 * own) / 2 - 4 + at / 2)
-    return [...near.filter((each) => each >= 1 && each < half), 0, half]
+    return [own, 0, ...near.filter((each) => each >= 1 && each < half), ...(half <= reach ? [half] : [])]
   }
   const mean = plate.radius.reduce((sum, each) => sum + each, 0) / 4
   const same = least(
     sizes(mean).map((each) => [each, each, each, each] as const),
     (radius) => wrong(trial, { ...plate, radius }, corners),
   )
-  const radius = same.map((own, corner) => {
+  const radius = same.map((shared, corner) => {
     const one = (size: number) =>
       wrong(trial, { ...plate, radius: same.map((each, at) => (at === corner ? size : each)) as never }, [
         corners[corner]!,
       ])
-    const other = least(sizes(plate.radius[corner]!), one)
+    const guess = plate.radius[corner]!
+    const own = least([guess, shared], one)
+    const other = least(sizes(guess), one)
     return one(other) < mustDiffer * one(own) ? other : own
   })
   return { ...plate, radius: (plate.edge?.dashed === true ? same : radius) as never }
 }
 
+function snapped(trial: Trial, plate: Plate): Plate {
+  const { x, y, w, h } = plate.box
+  if ([x, y, w, h].every(Number.isInteger)) return plate
+  const between = (left: number, top: number, right: number, low: number): Plate => ({
+    ...plate,
+    box: { x: left, y: top, w: right - left, h: low - top },
+  })
+  const near = between(...([x, y, x + w, y + h].map(Math.round) as Four))
+  const out = between(Math.floor(x), Math.floor(y), Math.ceil(x + w), Math.ceil(y + h))
+  return least([near, out, plate], (each) => wrong(trial, each, sidesOf(out.box, 2)))
+}
+
 function fitted(trial: Trial, plate: Plate): Plate {
   const { x, y, w, h } = plate.box
-  if (Math.min(w, h) > roundMost || plate.edge !== null) return rounded(trial, plate)
-  const around = [{ x: x - 3, y: y - 3, w: w + 6, h: h + 6 }]
-  const wider = [0, 0.5, 1, 1.5, 2].map((by): Plate => {
-    const half = Math.min(w, h) / 2 + by
-    const box = { x: x - by, y: y - by, w: w + 2 * by, h: h + 2 * by }
-    return { ...plate, box, radius: [half, half, half, half] }
-  })
-  return least([rounded(trial, plate), ...wider], (each) => wrong(trial, each, around))
+  const side = Math.min(w, h)
+  const share = Math.min(...plate.radius) / side
+  if (share <= (side > roundMost ? nearlyHalf : perhapsRound) || plate.edge !== null) return rounded(trial, plate)
+  const around = [{ x: x - 5, y: y - 5, w: w + 10, h: h + 10 }]
+  const cost = (each: Plate) => wrong(trial, each, around)
+  const widerThan = ({ box: own }: Plate) =>
+    roundWays.map(([left, top, right, low]): Plate => {
+      const box = { x: own.x - left, y: own.y - top, w: own.w + left + right, h: own.h + top + low }
+      const half = Math.min(box.w, box.h) / 2
+      return { ...plate, box, radius: [half, half, half, half] }
+    })
+  const first = least(widerThan(plate), cost)
+  return least([rounded(trial, plate), first, ...widerThan(first)], cost)
 }
 
 function shaded(trial: Trial, plate: Plate): Plate {
@@ -134,8 +170,10 @@ function gain({ picture, under, paper }: Trial, plate: Plate): number {
     paper.rgb.set(under.rgb.subarray(from, from + w * 3), from)
     draw(paper, plate, { x, y: row, w, h: 1 })
     for (let at = from; at < from + w * 3; at += across * 3) {
-      before += Math.min(worst, apart(picture.rgb, at, under.rgb, at))
-      after += Math.min(worst, apart(picture.rgb, at, paper.rgb, at))
+      const [was, is] = [apart(picture.rgb, at, under.rgb, at), apart(picture.rgb, at, paper.rgb, at)]
+      if (was > covered && is > covered) continue
+      before += was
+      after += is
     }
   }
   return after / Math.max(1, before)
@@ -146,6 +184,6 @@ export function settled(trial: Trial, guess: Plate): Plate | null {
   const plain = { ...guess, edge: null }
   const edged =
     guess.edge === null || guess.edge.dashed ? guess : least([guess, plain], (plate) => wrong(trial, plate, windows))
-  const plate = shaded(trial, fitted(trial, edged))
+  const plate = shaded(trial, fitted(trial, snapped(trial, edged)))
   return gain(trial, plate) < mustGain ? plate : null
 }

@@ -1,8 +1,9 @@
 import * as doom from "@airdesign/doom"
 import { quote } from "@airdesign/taste"
 
-import type { SplitPart } from "./deck-host.js"
+import type { SplitLayer } from "./split-groups.js"
 import type { Split } from "./split-layers.js"
+import type { Likeness } from "./split-like.js"
 
 const mostTold = 60
 const mostUnsure = 80
@@ -12,12 +13,13 @@ const worth: Readonly<Record<string, number>> = {
   bar: 2,
   card: 3,
   row: 4,
-  tag: 5,
-  words: 6,
-  photo: 7,
-  box: 8,
-  icon: 9,
-  line: 10,
+  group: 5,
+  tag: 6,
+  words: 7,
+  photo: 8,
+  box: 9,
+  icon: 10,
+  line: 11,
 }
 
 function colourWord([r, g, b]: readonly number[]): string {
@@ -30,7 +32,7 @@ function colourWord([r, g, b]: readonly number[]): string {
   return least > 200 ? `pale ${own}` : most < 90 ? `dark ${own}` : own
 }
 
-function whereOf({ box }: SplitPart, { width, height }: Split): string {
+function whereOf({ box }: SplitLayer, { width, height }: Split): string {
   const third = (middle: number, names: readonly [string, string, string]) =>
     names[middle < 1 / 3 ? 0 : middle < 2 / 3 ? 1 : 2]
   const up = third((box.y + box.h / 2) / height, ["top", "", "bottom"])
@@ -38,10 +40,11 @@ function whereOf({ box }: SplitPart, { width, height }: Split): string {
   return [up, side].filter((each) => each !== "").join(" ") || "middle"
 }
 
-const kindOf = (part: SplitPart) => (part.kind === "words" ? "words" : part.role)
+const kindOf = (part: SplitLayer) => (part.kind === "words" ? "words" : part.role)
 
-function colourOf(part: SplitPart): string {
+function colourOf(part: SplitLayer): string {
   if (part.kind === "words") return colourWord(part.color)
+  if (part.kind === "group") return ""
   if (part.kind === "picture") return part.colour === null ? "" : colourWord(part.colour)
   const { fill } = part
   return colourWord(fill.kind === "flat" ? fill.rgb : fill.at)
@@ -63,7 +66,18 @@ function idsOf(view: doom.Doom, group: doom.NodeId, split: Split): ReadonlyMap<n
   return ids
 }
 
-export function splitAnswer(view: doom.Doom, id: doom.NodeId, split: Split) {
+function nearNote(parts: readonly SplitLayer[]): string[] {
+  const near = parts.flatMap((part) => (part.kind === "words" && part.near === true ? [part] : []))
+  if (near.length === 0) return []
+  const shown = near.slice(0, 3).map(({ name }) => quote(name))
+  const rest = near.length > shown.length ? ` and ${String(near.length - shown.length)} more` : ""
+  const faces = [...new Set(near.map(({ family }) => family))].join(", ")
+  return [
+    `No font here is exactly like the one of ${shown.join(", ")}${rest}, so the nearest is used: ${faces}. Where the exact letters matter, as in a logo, put a crop of the screenshot there instead.`,
+  ]
+}
+
+export function splitAnswer(view: doom.Doom, id: doom.NodeId, split: Split, likeness?: Likeness) {
   const ids = idsOf(view, id, split)
   const parts = split.layers.filter(({ parent }) => parent >= 0)
   const unsure = parts.flatMap((part) =>
@@ -72,10 +86,17 @@ export function splitAnswer(view: doom.Doom, id: doom.NodeId, split: Split) {
   const doubted = new Set(unsure.map((each) => each.id))
   const listed = parts
     .filter((part) => !doubted.has(ids.get(part.id)!))
-    .toSorted((a, b) => (worth[kindOf(a)] ?? 8) - (worth[kindOf(b)] ?? 8) || b.box.w * b.box.h - a.box.w * a.box.h)
+    .toSorted((a, b) => (worth[kindOf(a)] ?? 9) - (worth[kindOf(b)] ?? 9) || b.box.w * b.box.h - a.box.w * a.box.h)
+  const plain = (part: SplitLayer) => (part.kind === "words" ? part.text : part.name)
+  const again = new Map<string, number>()
+  for (const part of parts) again.set(plain(part), (again.get(plain(part)) ?? 0) + 1)
+  const homeOf = (part: SplitLayer) => {
+    const home = again.get(plain(part))! > 1 ? parts.find(({ id: own }) => own === part.parent) : undefined
+    return home === undefined ? "" : `in ${quote(home.name)}`
+  }
   const told = listed.slice(0, mostTold).map((part) => {
     const still = part.kind === "picture" && part.role === "words" ? "words, still a picture" : ""
-    const looks = [still, colourOf(part), whereOf(part, split)].filter((each) => each !== "").join(", ")
+    const looks = [still, colourOf(part), whereOf(part, split), homeOf(part)].filter((each) => each !== "").join(", ")
     return `${ids.get(part.id)!} ${quote(part.name)} (${looks})`
   })
   const notes = [
@@ -87,10 +108,12 @@ export function splitAnswer(view: doom.Doom, id: doom.NodeId, split: Split) {
           `${String(unsure.length)} pieces of text could not be read for sure, so they stay sharp pictures, listed in unsure with what they seem to say. Look at the screenshot and send the right words for the ones you will change or bring close, each with split({ target: "<its id>", words: "<the line>" }).${unsure.length > mostUnsure ? ` The first ${String(mostUnsure)} are listed.` : ""} Next time give words, every line you read on the screenshot, in the first call.`,
         ]
       : []),
+    ...nearNote(parts),
   ]
   return {
     id,
     layers: told,
+    ...(likeness === undefined ? {} : { compared: likeness.tell(ids) }),
     ...(unsure.length > 0 ? { unsure: unsure.slice(0, mostUnsure) } : {}),
     ...(notes.length > 0 ? { note: notes.join(" ") } : {}),
   }

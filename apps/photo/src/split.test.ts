@@ -145,3 +145,109 @@ test("words cut out on their own keep their place and no page behind them", asyn
   expect(clear).toBe(true)
   expect(layers.filter((layer) => layer.kind === "words")).toMatchObject([{ text: "Monthly revenue" }])
 })
+
+test("a circle, a card and a button cut by the edge of the screen come back whole", async () => {
+  const { layers } = await split(
+    `<rect width="640" height="400" fill="rgb(240,242,246)"/>
+    <circle cx="20" cy="120" r="70" fill="rgb(74,108,247)"/>
+    <circle cx="560" cy="20" r="50" fill="rgb(31,157,97)"/>
+    <rect x="200" y="300" width="240" height="180" rx="16" fill="white"/>
+    <rect x="560" y="180" width="160" height="44" rx="22" fill="rgb(34,34,34)"/>`,
+    [],
+  )
+  const shapes = layers.filter((layer): layer is ShapeLayer => layer.kind === "shape")
+  const cornered = (box: object) =>
+    shapes.find((each) => expect.objectContaining(near(box, 0)).asymmetricMatch(each.box))
+  expect(cornered({ x: -50, y: 50, w: 140, h: 140 })?.radius[0]).toBeCloseTo(70, -0.5)
+  expect(cornered({ x: 510, y: -30, w: 100, h: 100 })?.radius[0]).toBeCloseTo(50, -0.5)
+  expect(cornered({ x: 200, y: 300, w: 240 })!.box.h).toBeGreaterThan(110)
+  expect(cornered({ x: 560, y: 180, h: 44 })!.box.w).toBeGreaterThan(95)
+  expect(layers.filter(({ kind }) => kind === "picture")).toEqual([])
+})
+
+test("a card that ends at the edge of the screen with square corners stays inside it", async () => {
+  const { layers } = await split(
+    `<rect width="640" height="400" fill="rgb(240,242,246)"/><rect x="0" y="80" width="180" height="320" fill="white"/>`,
+    [],
+  )
+  expect(layers.filter(({ box }) => box.x < 0 || box.y < 0 || box.y + box.h > height)).toEqual([])
+  expect(layers.find(({ box }) => box.w === 180)?.box).toEqual({ x: 0, y: 80, w: 180, h: 320 })
+})
+
+const blankWith = (shapes: string) =>
+  split(`<rect width="640" height="400" fill="rgb(240,242,246)"/>${shapes}`, []).then(({ layers }) => layers)
+
+test("a bar that is part full comes back as a whole track with the full part on it", async () => {
+  const layers = await blankWith(
+    `<rect x="60" y="100" width="400" height="40" rx="20" fill="rgb(210,216,228)"/>
+    <rect x="60" y="100" width="150" height="40" rx="20" fill="rgb(74,108,247)"/>
+    <rect x="60" y="200" width="400" height="40" rx="10" fill="rgb(210,216,228)"/>
+    <rect x="160" y="200" width="150" height="40" rx="10" fill="rgb(255,143,163)"/>`,
+  )
+  const [first, second] = [100, 200].map((top) => layers.filter(({ box }) => Math.abs(box.y - top) <= 1))
+  expect(first).toMatchObject([
+    { kind: "shape", box: { x: 60, y: 100, w: 400, h: 40 }, fill: { rgb: [210, 216, 228] } },
+    { kind: "shape", box: { x: 60, y: 100, w: 150, h: 40 }, fill: { rgb: [74, 108, 247] } },
+  ])
+  expect(second).toMatchObject([
+    { kind: "shape", box: { x: 60, y: 200, w: 400, h: 40 }, fill: { rgb: [210, 216, 228] } },
+    { kind: "shape", box: { x: 160, y: 200, w: 150, h: 40 }, fill: { rgb: [255, 143, 163] } },
+  ])
+  expect(first![1]!.parent).toBe(first![0]!.id)
+  expect(layers).toHaveLength(5)
+})
+
+test("a round table with seats close around it comes back round", async () => {
+  const seats = [0, 60, 120, 180, 240, 300].map((turn) => {
+    const [x, y] = [Math.cos((turn * Math.PI) / 180), Math.sin((turn * Math.PI) / 180)]
+    return `<circle cx="${String(320 + 125 * x)}" cy="${String(200 + 125 * y)}" r="30" fill="white"/>`
+  })
+  const layers = await blankWith(`<circle cx="320" cy="200" r="80" fill="rgb(230,210,180)"/>${seats.join("")}`)
+  const table = layers.find((layer) => layer.kind === "shape" && layer.box.w > 150 && layer.box.w < 200)
+  expect(table).toMatchObject({ box: { x: 240, y: 120, w: 160, h: 160 }, radius: [80, 80, 80, 80] })
+  expect(layers.filter(({ kind }) => kind === "picture")).toEqual([])
+})
+
+test("a circle in the corner of the screen doesn't stop the reading", async () => {
+  const layers = await blankWith(`<circle cx="640" cy="400" r="45" fill="rgb(74,108,247)"/>`)
+  expect(layers.some(({ box }) => Math.abs(box.x - 595) <= 2 && Math.abs(box.y - 355) <= 2)).toBe(true)
+})
+
+test("a bar with small corners on top and square ones below stays that way", async () => {
+  const layers = await blankWith(
+    `<path d="M20 400V48a8 8 0 0 1 8-8H612a8 8 0 0 1 8 8V400Z" fill="rgb(8,9,9)"/>
+    <rect x="20" y="104" width="600" height="1" fill="rgb(29,30,31)"/>`,
+  )
+  const bar = layers.find((layer) => layer.kind === "shape" && layer.box.y === 40)
+  expect(bar?.kind === "shape" && bar.radius.map(Math.round)).toEqual([8, 8, 0, 0])
+})
+
+test("a round card on a square mat comes back as two shapes", async () => {
+  const layers = await blankWith(
+    `<rect x="100" y="60" width="400" height="240" fill="rgb(205,210,220)"/>
+    <rect x="108" y="68" width="384" height="224" rx="14" fill="rgb(8,9,9)"/>`,
+  )
+  const shapes = layers.filter((layer): layer is ShapeLayer => layer.kind === "shape" && layer.box.w < 600)
+  expect(shapes).toMatchObject([
+    { box: { x: 100, y: 60, w: 400, h: 240 }, radius: [0, 0, 0, 0], edge: null },
+    { box: { x: 108, y: 68, w: 384, h: 224 }, edge: null },
+  ])
+  expect(shapes[1]!.radius.map(Math.round)).toEqual([14, 14, 14, 14])
+  expect(layers).toHaveLength(3)
+})
+
+test("a white card on a light mat, and a field with a thick border, are never lost", async () => {
+  const { layers } = await split(
+    `<rect width="640" height="400" fill="white"/>
+    <rect x="60" y="40" width="300" height="160" fill="rgb(229,231,235)"/>
+    <rect x="68" y="48" width="284" height="144" rx="14" fill="white"/>
+    <rect x="61.5" y="261.5" width="237" height="57" rx="4" fill="white" stroke="rgb(31,41,55)" stroke-width="3"/>`,
+    [],
+  )
+  const shapes = layers.filter((layer) => layer.kind === "shape" && layer.box.w < 600)
+  expect(shapes.some(({ box }) => box.w >= 284 && box.h >= 144)).toBe(true)
+  expect(shapes).toContainEqual(
+    expect.objectContaining({ box: { x: 60, y: 260, w: 240, h: 60 }, edge: expect.objectContaining({ thick: 3 }) }),
+  )
+  expect(layers.filter(({ kind }) => kind === "picture")).toEqual([])
+})

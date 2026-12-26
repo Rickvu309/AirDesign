@@ -155,6 +155,77 @@ describe("the split operation", () => {
     expect(doom.propOf(holder!, "box")?.rotation).toBe(20)
   })
 
+  it("holds the parts of each line of a list in a frame named after the line, where they were", async () => {
+    const { run, insert, fold, named, names, later } = await opened()
+    const words = splitScreen.find((part) => part.kind === "words")!
+    const people = ["Ana", "Bo", "Cam"].flatMap((name, at) =>
+      [name, `${String(at + 3)} shifts`].map((text, column) => ({
+        ...words,
+        id: 1 + at * 2 + column,
+        parent: 0,
+        name: text,
+        text,
+        box: { x: 200 + column * 400, y: 100 + at * 80, w: 100, h: 20 },
+        baseline: 120 + at * 80,
+      })),
+    )
+    later.push({ ...screen, layers: [splitScreen[0]!, ...people] })
+    const { result } = await run(`split({ target: "${await insert()}" })`)
+    expect(names(result.id)).toEqual(["Row Ana", "Row Bo", "Row Cam"])
+    expect(names(named("Row Bo").id)).toEqual(["Bo", "4 shifts"])
+    expect(result.layers).toContainEqual(expect.stringContaining('"Row Bo"'))
+    const row = doom.propOf(named("Row Bo"), "box")!
+    expect(row).toMatchObject({ x: 100, y: 90, w: 250, h: 10 })
+    expect(doom.propOf(named("4 shifts"), "box")!.x).toBe(200)
+    expect(doom.propOf(fold().nodes.get(named("Row Bo").id)!, "fills")).toBeUndefined()
+  })
+
+  it("gives the same thing the same name on a second screenshot of the page, and says what changed", async () => {
+    const { run, insert, named, names, later } = await opened()
+    const first = (await run(`split({ target: "${await insert()}" })`)).result.id
+    const title = splitScreen.find(({ name }) => name === "Orders today")!
+    const moved = splitScreen.map((part): SplitPart => {
+      if (part.name === "Card Orders today" && part.kind === "shape")
+        return { ...part, name: "Card Orders", fill: { kind: "flat", rgb: [20, 160, 90] } }
+      if (part !== title || part.kind !== "words") return part
+      return { ...part, name: "Orders sent", text: "Orders sent" }
+    })
+    const box = { x: 900, y: 700, w: 120, h: 20 }
+    const extra = { ...title, id: 90, parent: 0, name: "New order", text: "New order", box } as SplitPart
+    later.push({ ...screen, layers: [...moved, extra] })
+    const button = named("Button New order").id
+    expect((await run(`remove({ targets: ["${button}"] })`)).ok).toBe(true)
+    const { result } = await run(`split({ target: "${await insert()}", like: "${first}" })`)
+    expect(names(result.id)[0]).toBe("Card Orders today")
+    const { changed, added, gone } = result.compared
+    expect(changed).toEqual([
+      expect.stringMatching(/"Orders today" now says "Orders sent"$/u),
+      expect.stringMatching(/"Card Orders today" has another color$/u),
+    ])
+    expect(added.map((line: string) => line.replace(/^\S+ /u, ""))).toEqual(['"Button New order"', '"New order"'])
+    expect(gone).toEqual([])
+  })
+
+  it("says what like takes", async () => {
+    const { run, insert, named } = await opened()
+    const id = await insert()
+    const answer = await run(`split({ target: "${id}", like: "${named("Behind").id}" })`)
+    expect(answer.ok).toBe(false)
+    expect(JSON.stringify(answer)).toContain("the frame that an earlier split made")
+  })
+
+  it("tells two equal words apart by what holds them, and names a font it had to replace", async () => {
+    const { run, insert, later } = await opened()
+    const words = splitScreen.find((part) => part.kind === "words")!
+    const again: SplitPart = { ...words, id: 90, parent: 0, name: `${words.name} 2`, near: true } as SplitPart
+    later.push({ ...screen, layers: [...splitScreen, again] })
+    const { result } = await run(`split({ target: "${await insert()}" })`)
+    const lines = result.layers.filter((line: string) => line.includes(' "Orders today'))
+    expect(lines.filter((line: string) => line.endsWith('in "Card Orders today")'))).toHaveLength(1)
+    expect(lines).toHaveLength(2)
+    expect(result.note).toContain('exactly like the one of "Orders today 2", so the nearest is used: Inter.')
+  })
+
   it("is one step to undo", async () => {
     const { call, deck, run, insert, named, names, fold } = await opened()
     const id = await insert()
