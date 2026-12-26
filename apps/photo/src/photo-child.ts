@@ -1,4 +1,4 @@
-import { fillWith, matteWith, openModel, readersOf, type Run } from "./models.ts"
+import { fillWith, matteWith, openModel, readersOf, type Run, wordsOf } from "./models.ts"
 import { photoWork } from "./photo-work.ts"
 import type { ChildSetup, PhotoAsk, PhotoDone } from "./photo-wire.ts"
 
@@ -8,9 +8,10 @@ let opened: Promise<Run> | undefined
 const run = () => (opened ??= openModel(setup))
 const { model } = setup
 const engines = {
-  matte: matteWith(model === "lama" || model === "place" ? "birefnet" : model, run),
+  matte: matteWith(model === "lama" || model === "place" || model === "split" ? "birefnet" : model, run),
   fill: fillWith(run),
   read: readersOf(setup),
+  words: wordsOf(setup),
 }
 
 async function answer(ask: PhotoAsk): Promise<void> {

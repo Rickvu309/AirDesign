@@ -65,7 +65,7 @@ camera({
 ## The shot
 
 - `insert({ kind: "shot", name, beats, ground, idea, sound, join, after })` without a photo makes one. `beats` goes in halves. `update` takes the same fields but `after`; `move` changes the order. There are 120 beats in a minute until `variables({ tempo })` says otherwise.
-- Everything a slide takes goes inside: `insert({ parent: shot, kind: "text" | "shape" | "frame" | "picture" | "icon" | "path" | "block", … })`, `draw`, `group`, `replace`. Name each layer. Text takes `size`, `weight: "Bold"`, `lineHeight`, `letterSpacing`, `align`, `font`; shapes and paths take `stroke` and `strokeWidth`. `above: layer` or `under: layer` says where it lies.
+- Everything a slide takes goes inside: `insert({ parent: shot, kind: "text" | "shape" | "frame" | "picture" | "icon" | "path" | "block", … })`, `draw`, `group`, `replace`. **A screenshot of the app becomes such layers with `split({ target, words })`: read `photo` for it.** Then its real buttons, cards and rows can press, open and move. Name each layer. Text takes `size`, `weight: "Bold"`, `lineHeight`, `letterSpacing`, `align`, `font`; shapes and paths take `stroke` and `strokeWidth`. `above: layer` or `under: layer` says where it lies.
 - `get({ target: shot })` gives every layer with its box, the camera, and `moves` by layer. `get().shots` gives the beat of the film on which each shot starts, `first`. `problems` names moves that wait for something that is gone.
 
 ## One move

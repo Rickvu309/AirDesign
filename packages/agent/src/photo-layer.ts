@@ -25,7 +25,7 @@ export function photoLayer(view: doom.Doom, node: doom.Node): doom.Node | undefi
   return inside.length === 1 && only !== undefined && shownImage(only) !== undefined ? only : undefined
 }
 
-function painted({ fit, crop }: Image, { w, h }: Box, { width, height }: Size): TraceCrop {
+export function painted({ fit, crop }: Image, { w, h }: Box, { width, height }: Size): TraceCrop {
   if (fit === "crop" && crop !== undefined) {
     const [across, down] = [w / crop.w, h / crop.h]
     return {

@@ -23,6 +23,7 @@
     "typecheck": "tsc -b"
   },
   "dependencies": {
+    "harfbuzzjs": "1.6.4",
     "onnxruntime-node": "1.31.1",
     "sharp": "0.35.5"
   },

@@ -1,6 +1,7 @@
 import { extname } from "node:path"
+import type { SplitPart } from "@airdesign/agent"
 import type { DeckId, PhotoRecipe, StoredPicture } from "@airdesign/catalog"
-import { sameValue } from "@airdesign/doom"
+import { mediaTypeOf, sameValue } from "@airdesign/doom"
 
 import { keepPhotoEdit, openPhoto } from "../doom/media-edit.js"
 import { heldBytes, keepMedia, storedPixelSize } from "../doom/media.js"
@@ -9,7 +10,7 @@ import type { Sql } from "../platform/pool.js"
 import { busy, DrawingBudget, PictureWorker, pictureLimits, spent } from "../platform/svg-draw.js"
 import type { Finished, FinishAsk, PhotoAsk, Place, Shaded, ShadowAsk, Upright } from "./photo-asks.js"
 import { KeptAnswers } from "./photo-kept.js"
-import type { PhotoService, PlaceAsk, Served } from "./photo-service.js"
+import type { PhotoService, PlaceAsk, Served, SplitAsk } from "./photo-service.js"
 
 export const photoRefusals = {
   owner: "This deck belongs to another account, or you can only view it.",
@@ -22,6 +23,10 @@ export const photoRefusals = {
   busy: "AirDesign is busy with other photos. Try again in a minute.",
   service: "Cutting out and erasing are not available on this server right now. The other photo edits work.",
   place: "Photos of places can't be read on this server right now. Use another set, or try again later.",
+  split:
+    "Screenshots can't be split on this server right now. Try again later, or build the screen from layers yourself.",
+  large:
+    "This screenshot is too large to split. It can hold 16 million pixels, such as 1,280 by 12,000. Insert a part of the page and split that.",
   subject: "No clear subject was found to cut out. Give cutOut a box around it.",
   waiting: "The photo is still being made. Send the same edit again in about 20 seconds.",
   solid: "The picture has no see-through background, so a shadow has nothing to follow. Cut it out first.",
@@ -52,6 +57,17 @@ type Placed =
       readonly fresh: boolean
     })
   | ({ readonly ok: true } & Extract<Answered, { readonly works: false }>)
+
+type Sheeted = SplitPart extends infer Part
+  ? Part extends { readonly sheet: unknown }
+    ? Omit<Part, "sheet"> & { readonly sheet: number }
+    : Part
+  : never
+type Parted = { readonly width: number; readonly height: number; readonly clear: boolean }
+type Split = Parted & {
+  readonly ok: true
+  readonly layers: readonly SplitPart[]
+}
 
 export type PhotoVisit = {
   readonly db: Sql
@@ -214,6 +230,52 @@ export class PhotoBench {
     const kept = await keepMedia(db, deck, Buffer.from(answer.depth, "base64"), email, store, stores)
     if (!kept.ok) return keptRefusal(kept.refusal)
     return { ok: true, works: true, props: answer.props, depth: kept.sha256, fresh: kept.fresh }
+  }
+
+  private async parted(lane: string, asset: string, bytes: Uint8Array, ask: SplitAsk, left: () => boolean) {
+    const { service } = this
+    if (service === undefined) return refused("split")
+    const type = mediaTypeOf(bytes)
+    const upright =
+      type === "image/png" || type === "image/webp"
+        ? { bytes }
+        : await this.asked<Upright>(lane, { kind: "upright", bytes, whole: true })
+    if ("ok" in upright) return upright
+    const key = JSON.stringify(["split", asset, ask])
+    const answer = await this.served(key, () => service.split(upright.bytes, ask), left)
+    if (answer.ok) return answer
+    return answer.refusal === "service" ? refused("split") : answer.refusal === "size" ? refused("large") : answer
+  }
+
+  async split(
+    { db, email, store, stores }: PhotoVisit,
+    { deck, asset, ...ask }: { readonly deck: DeckId; readonly asset: StoredPicture } & SplitAsk,
+    ms: number,
+    made: (sheet: StoredPicture) => void,
+  ): Promise<Split | PhotoRefused> {
+    const bytes = (await heldBytes(db, deck, [asset], store)).get(asset)
+    if (bytes === undefined) return refused("missing")
+    const wait = late(ms)
+    const parted = await Promise.race([this.parted(email, asset, bytes, ask, wait.left), wait.over])
+    wait.stop()
+    if (parted === "waiting") return refused("waiting")
+    if (!parted.ok) return parted
+    const { sheets, layers, ...size } = JSON.parse(Buffer.from(parted.bytes).toString()) as Parted & {
+      readonly sheets: readonly string[]
+      readonly layers: readonly Sheeted[]
+    }
+    const kept: StoredPicture[] = []
+    for (const sheet of sheets) {
+      const own = await keepMedia(db, deck, Buffer.from(sheet, "base64"), email, store, stores)
+      if (!own.ok) return keptRefusal(own.refusal)
+      if (own.fresh) made(own.sha256)
+      kept.push(own.sha256)
+    }
+    return {
+      ok: true,
+      ...size,
+      layers: layers.map((layer) => (layer.kind === "picture" ? { ...layer, sheet: kept[layer.sheet]! } : layer)),
+    }
   }
 
   async shadow(

@@ -249,6 +249,7 @@ leavingRoots
 limits
 limitsOf
 lineArrowheads
+lineBaseline
 lineIcon
 liveClone
 liveRuns

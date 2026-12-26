@@ -12,19 +12,16 @@ export class NotAPhoto extends Error {}
 
 const bytesOf = (data: Buffer) => new Uint8Array(data.buffer, data.byteOffset, data.length)
 
-async function opened(bytes: Uint8Array) {
+async function opened(bytes: Uint8Array, whole = false) {
   const type = mediaTypeOf(bytes)
   if (type === undefined || type === null || type === "image/svg+xml") throw new NotAPhoto()
   const picture = sharp(bytes, { limitInputPixels: limits.pixels })
   const about = await picture.metadata()
   if ((about.pages ?? 1) > 1) throw new NotAPhoto()
-  return {
-    seeThrough: about.hasAlpha,
-    upright: picture
-      .autoOrient()
-      .resize(longestSide, longestSide, { fit: "inside", withoutEnlargement: true })
-      .toColourspace("srgb"),
-  }
+  const fits = whole && about.width * about.height <= longestSide ** 2
+  const turned = picture.autoOrient()
+  const sized = fits ? turned : turned.resize(longestSide, longestSide, { fit: "inside", withoutEnlargement: true })
+  return { seeThrough: about.hasAlpha, upright: sized.toColourspace("srgb") }
 }
 
 export async function pixelsOf(bytes: Uint8Array): Promise<Pixels & { readonly seeThrough: boolean }> {
@@ -33,8 +30,8 @@ export async function pixelsOf(bytes: Uint8Array): Promise<Pixels & { readonly s
   return { data: bytesOf(data), width: info.width, height: info.height, seeThrough }
 }
 
-export async function uprightJpeg(bytes: Uint8Array) {
-  const { upright } = await opened(bytes)
+export async function uprightJpeg(bytes: Uint8Array, whole = false) {
+  const { upright } = await opened(bytes, whole)
   const { data, info } = await upright
     .flatten({ background: { r: 255, g: 255, b: 255 } })
     .jpeg({ quality: 95, chromaSubsampling: "4:4:4" })

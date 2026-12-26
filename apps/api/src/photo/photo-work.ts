@@ -9,8 +9,8 @@ import { cutByFrame, shadowPicture, shadowUnder, workSide } from "./photo-shadow
 import { straightened } from "./photo-straighten.js"
 import { tableOf, tablePoints } from "./photo-tone.js"
 
-async function upright({ bytes, marks }: UprightAsk): Promise<Upright> {
-  const made = await uprightJpeg(bytes)
+async function upright({ bytes, marks, whole }: UprightAsk): Promise<Upright> {
+  const made = await uprightJpeg(bytes, whole)
   return { bytes: made.bytes, ...(marks === undefined ? {} : { mask: await maskOf(marks, made.width, made.height) }) }
 }
 

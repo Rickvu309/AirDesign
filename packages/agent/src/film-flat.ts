@@ -116,7 +116,9 @@ export async function readFlat(at: OperationContext, target: unknown) {
   return { ...read, ...timingOf(at.view, node.id), moves, problems: filmProblems(at.view, [node.id]) }
 }
 
-export const layerVerbs: readonly string[] = ["group", "ungroup", "replace", "reorder", "balance", "draw"]
+export const layerVerbs: readonly string[] = ["group", "ungroup", "replace", "reorder", "balance", "draw", "split"]
+
+const idIn = (now: unknown) => (typeof now === "object" && now !== null && "id" in now ? now.id : now)
 
 export function onLayers(held: Operation): Operation {
   if (held.readsNoDeck === true) return held
@@ -126,11 +128,12 @@ export function onLayers(held: Operation): Operation {
       const { target, targets, parent } = fields as Fields
       const named = [target, ...(Array.isArray(targets) ? targets : [targets]), parent]
       for (const id of named.filter((each) => each !== undefined)) inFlat(at, id, "target")
-      if (held.name !== "replace") return held.run(at, fields)
+      if (held.name !== "replace" && held.name !== "split") return held.run(at, fields)
       const was = at.node(target, "target").id
       const motion = doom.propOf(at.view.nodes.get(was), "motion")
       const now = await held.run(at, fields)
-      if (typeof now === "string") await keepMoves(at, was, motion ?? { moves: [] }, at.node(now, "target").id)
+      const id = idIn(now)
+      if (typeof id === "string") await keepMoves(at, was, motion ?? { moves: [] }, at.node(id, "target").id)
       return now
     },
   }

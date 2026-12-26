@@ -8,6 +8,7 @@ export type UprightAsk = {
   readonly kind: "upright"
   readonly bytes: Uint8Array
   readonly marks?: readonly PhotoMark[] | undefined
+  readonly whole?: boolean | undefined
 }
 export type Upright =
   | { readonly bytes: Uint8Array; readonly mask?: Uint8Array | undefined }

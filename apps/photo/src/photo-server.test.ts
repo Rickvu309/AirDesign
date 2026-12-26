@@ -77,6 +77,42 @@ test("an erase carries its image and mask", async () => {
   ])
 })
 
+const formWith = (words: readonly string[], image = true) => {
+  const form = new FormData()
+  if (image) form.set("image", new Blob(["the screen"]), "screen.png")
+  for (const each of words) form.append("words", each)
+  return form
+}
+
+test("a split carries its picture, its words and its part, and answers with layers and sheets", async () => {
+  const asked: PhotoAsk[] = []
+  const { post } = await serve({
+    work: async (ask) => {
+      asked.push(ask)
+      return { split: { width: 8, height: 6, clear: false, layers: [], sheets: [Buffer.from("a sheet")] } }
+    },
+  })
+  const answer = await post("/split?box=0,0.5,1,0.5", formWith(["Đặt lịch", "Hôm nay"]))
+  expect(await answer.json()).toEqual({
+    width: 8,
+    height: 6,
+    clear: false,
+    layers: [],
+    sheets: [Buffer.from("a sheet").toString("base64")],
+  })
+  expect(asked).toMatchObject([{ op: "split", words: ["Đặt lịch", "Hôm nay"], crop: { x: 0, y: 0.5, w: 1, h: 0.5 } }])
+})
+
+test.for([
+  ["no picture", formWith(["Hôm nay"], false)],
+  ["more words than a screen has", formWith(Array.from({ length: 401 }, () => "Hôm nay"))],
+  ["more letters than a screen has", formWith(Array.from({ length: 81 }, () => "a".repeat(100)))],
+] as const)("a split with %s is refused", async ([, form]) => {
+  const { asked, post } = await serve()
+  expect((await post("/split", form)).status).toBe(400)
+  expect(asked).toEqual([])
+})
+
 const inPlace = "/place?wide=0.2&tall=0.3&deep=0.1&size=true&move=closer&ratio=1.778"
 
 test("a place is asked with the product's size, and answered as numbers and a depth picture", async () => {

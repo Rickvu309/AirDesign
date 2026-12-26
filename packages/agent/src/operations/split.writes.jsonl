@@ -1,0 +1,58 @@
+{"node":"m20nb81st4y2:1","prop":"type","value":"shape"}
+{"node":"m20nb81st4y2:1","prop":"parent","value":{"id":"n:3","at":"a1"}}
+{"node":"m20nb81st4y2:1","prop":"fills","value":[{"kind":"image","asset":"1010101010101010101010101010101010101010101010101010101010101010","fit":"fit"}]}
+{"node":"m20nb81st4y2:1","prop":"name","value":"Orders"}
+{"node":"m20nb81st4y2:1","prop":"box","value":{"x":200,"y":100,"w":1200,"h":800,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:1","prop":"geometry","value":{"kind":"rect"}}
+{"node":"m20nb81st4y2:2","prop":"type","value":"frame"}
+{"node":"m20nb81st4y2:2","prop":"parent","value":{"id":"n:3","at":"a2"}}
+{"node":"m20nb81st4y2:2","prop":"name","value":"Orders"}
+{"node":"m20nb81st4y2:2","prop":"box","value":{"x":200,"y":100,"w":1200,"h":800,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:2","prop":"clip","value":true}
+{"node":"m20nb81st4y2:3","prop":"type","value":"shape"}
+{"node":"m20nb81st4y2:3","prop":"parent","value":{"id":"m20nb81st4y2:2","at":"a0"}}
+{"node":"m20nb81st4y2:3","prop":"name","value":"Page"}
+{"node":"m20nb81st4y2:3","prop":"box","value":{"x":0,"y":150.390625,"w":1200,"h":499.21875,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:3","prop":"geometry","value":{"kind":"rect"}}
+{"node":"m20nb81st4y2:3","prop":"fills","value":[{"kind":"solid","color":"#f7f8fa"}]}
+{"node":"m20nb81st4y2:4","prop":"type","value":"frame"}
+{"node":"m20nb81st4y2:4","prop":"parent","value":{"id":"m20nb81st4y2:2","at":"a1"}}
+{"node":"m20nb81st4y2:4","prop":"name","value":"Card Orders today"}
+{"node":"m20nb81st4y2:4","prop":"box","value":{"x":100,"y":250.391,"w":600,"h":300,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:4","prop":"fills","value":[{"kind":"solid","color":"#ffffff"}]}
+{"node":"m20nb81st4y2:4","prop":"radius","value":12}
+{"node":"m20nb81st4y2:4","prop":"strokes","value":[{"kind":"solid","color":"#e3e6eb"}]}
+{"node":"m20nb81st4y2:4","prop":"stroke","value":{"weight":1,"align":"inside","dash":"solid"}}
+{"node":"m20nb81st4y2:4","prop":"effects","value":[{"kind":"dropShadow","color":"#000000","x":0,"y":4,"blur":14,"spread":0,"opacity":0.1}]}
+{"node":"m20nb81st4y2:5","prop":"type","value":"frame"}
+{"node":"m20nb81st4y2:5","prop":"parent","value":{"id":"m20nb81st4y2:4","at":"a0"}}
+{"node":"m20nb81st4y2:5","prop":"name","value":"Button New order"}
+{"node":"m20nb81st4y2:5","prop":"box","value":{"x":400,"y":230,"w":160,"h":40,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:5","prop":"fills","value":[{"kind":"solid","color":"#2347c5"}]}
+{"node":"m20nb81st4y2:5","prop":"radius","value":8}
+{"node":"m20nb81st4y2:6","prop":"type","value":"shape"}
+{"node":"m20nb81st4y2:6","prop":"parent","value":{"id":"m20nb81st4y2:5","at":"a0"}}
+{"node":"m20nb81st4y2:6","prop":"name","value":"New order"}
+{"node":"m20nb81st4y2:6","prop":"box","value":{"x":0,"y":12,"w":160,"h":16.8,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:6","prop":"geometry","value":{"kind":"rect"}}
+{"node":"m20nb81st4y2:6","prop":"text","value":{"chars":"New order","spans":[{"end":9,"bold":false,"size":14,"font":"Inter Medium","color":"#ffffff"}],"paras":[{"align":"center","lineHeight":1.2}],"style":"body","resize":"height","alignV":"top","wrap":"none"}}
+{"node":"m20nb81st4y2:7","prop":"type","value":"shape"}
+{"node":"m20nb81st4y2:7","prop":"parent","value":{"id":"m20nb81st4y2:4","at":"a1"}}
+{"node":"m20nb81st4y2:7","prop":"name","value":"Orders today"}
+{"node":"m20nb81st4y2:7","prop":"box","value":{"x":30,"y":28,"w":150,"h":28.8,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:7","prop":"geometry","value":{"kind":"rect"}}
+{"node":"m20nb81st4y2:7","prop":"text","value":{"chars":"Orders today","spans":[{"end":12,"bold":false,"size":24,"font":"Inter SemiBold","color":"#171c26"}],"paras":[{"lineHeight":1.2}],"style":"body","resize":"widthAndHeight","alignV":"top","wrap":"none"}}
+{"node":"m20nb81st4y2:8","prop":"type","value":"shape"}
+{"node":"m20nb81st4y2:8","prop":"parent","value":{"id":"m20nb81st4y2:4","at":"a2"}}
+{"node":"m20nb81st4y2:8","prop":"name","value":"Icon Orders today"}
+{"node":"m20nb81st4y2:8","prop":"box","value":{"x":540,"y":30,"w":20,"h":20,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:8","prop":"geometry","value":{"kind":"rect"}}
+{"node":"m20nb81st4y2:8","prop":"fills","value":[{"kind":"image","asset":"e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5","fit":"crop","crop":{"x":0,"y":0,"w":0.25,"h":0.5}}]}
+{"node":"m20nb81st4y2:9","prop":"type","value":"shape"}
+{"node":"m20nb81st4y2:9","prop":"parent","value":{"id":"m20nb81st4y2:2","at":"a2"}}
+{"node":"m20nb81st4y2:9","prop":"name","value":"Words"}
+{"node":"m20nb81st4y2:9","prop":"box","value":{"x":100,"y":650.391,"w":90,"h":20,"rotation":0,"flipH":false,"flipV":false}}
+{"node":"m20nb81st4y2:9","prop":"geometry","value":{"kind":"rect"}}
+{"node":"m20nb81st4y2:9","prop":"fills","value":[{"kind":"image","asset":"e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5","fit":"crop","crop":{"x":0.25,"y":0,"w":0.5,"h":0.5}}]}
+{"node":"m20nb81st4y2:2","prop":"parent","value":{"id":"n:3","at":"a0V"}}
+{"node":"m20nb81st4y2:1","prop":"parent","value":null}

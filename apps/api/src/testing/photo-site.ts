@@ -60,6 +60,7 @@ export function photoSite(): PhotoSite {
           return png(sharp(upright).composite([{ input: filled }]))
         }),
       place: () => answered(async () => ({ ok: false, refusal: "service" })),
+      split: () => answered(async () => ({ ok: false, refusal: "service" })),
     },
   }
 }

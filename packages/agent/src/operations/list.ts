@@ -36,6 +36,7 @@ import { shapes } from "./shapes.js"
 import { share } from "./share.js"
 import { shareLink } from "./share-link.js"
 import { shift } from "./shift.js"
+import { split } from "./split.js"
 import { template } from "./template.js"
 import { templateAccess } from "./template-access.js"
 import { templates } from "./templates.js"
@@ -84,6 +85,7 @@ export const operations = {
   share,
   shareLink,
   shift,
+  split,
   template,
   templateAccess,
   templates,

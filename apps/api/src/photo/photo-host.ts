@@ -40,6 +40,10 @@ export function agentPhoto(
       if (placed.works && placed.fresh) made(deck, placed.depth)
       return placed
     },
+    split: async (deck, asset, ask) => {
+      const parted = await bench.split(visit, { deck, asset, ...ask }, until - now(), (sheet) => made(deck, sheet))
+      return parted.ok ? parted : said(parted)
+    },
   })
 }
 

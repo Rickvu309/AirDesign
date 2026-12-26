@@ -17,10 +17,16 @@ export type PlaceAsk = {
   readonly sun?: "soft" | readonly [turn: number, high: number]
 }
 
+export type SplitAsk = {
+  readonly crop?: { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+  readonly words: readonly string[]
+}
+
 export type PhotoService = {
   readonly cutOut: (upright: Uint8Array, asked: NonNullable<PhotoRecipe["cutOut"]>) => Promise<Served>
   readonly erase: (upright: Uint8Array, mask: Uint8Array) => Promise<Served>
   readonly place: (upright: Uint8Array, asked: PlaceAsk) => Promise<Served>
+  readonly split: (picture: Uint8Array, asked: SplitAsk) => Promise<Served>
 }
 
 const answerMs = 180_000
@@ -28,6 +34,7 @@ const wakeMs = 20_000
 const knockMs = 500
 const answerBytes = 100_000_000
 const openBrace = 0x7b
+const isJson = (bytes: Uint8Array) => bytes[0] === openBrace
 
 const refusalOf = (status: number) =>
   status === 413 ? "size" : status === 422 ? "subject" : status === 429 || status === 503 ? "busy" : "service"
@@ -104,7 +111,14 @@ export function photoService(
       const query = new URLSearchParams({ size, move })
       for (const [name, value] of Object.entries(numbers)) query.set(name, String(value))
       const body = blob(upright, "image/jpeg")
-      return asked(`place?${query.toString()}`, { body, type: "image/jpeg" }, (bytes) => bytes[0] === openBrace)
+      return asked(`place?${query.toString()}`, { body, type: "image/jpeg" }, isJson)
+    },
+    split: (picture, { crop, words }) => {
+      const form = new FormData()
+      form.set("image", blob(picture, "application/octet-stream"), "image")
+      for (const line of words) form.append("words", line)
+      const query = crop === undefined ? "" : `?box=${[crop.x, crop.y, crop.w, crop.h].join(",")}`
+      return asked(`split${query}`, { body: form }, isJson)
     },
   }
 }

@@ -7,7 +7,7 @@ description: "Run when the film is for an app, a web app or a tool: which screen
 
 The interface is the material. Film the real screens. Never draw a screen the person doesn't have, and never show a number, a customer or a feature that isn't there. When you miss a screen, ask for it.
 
-A shot can also be built from layers, flat and sharp, where buttons press, words are typed and cards open: `film-moves` has the words for it.
+A shot can also be built from layers, flat and sharp, where buttons press, words are typed and cards open: `film-moves` has the words for it, and `split` turns a real screenshot into those layers.
 
 ## 1. The one action
 

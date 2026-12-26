@@ -9,4 +9,4 @@ public:
   - photo-host.ts
   - photo-service.ts
 max_public_names: 14
-max_lines: 2100
+max_lines: 2340
