@@ -93,7 +93,7 @@ insert({
 - `bubbles`: a drop carries the product upside down, bursts, and the real one stands there among bubbles.
 - `thread`: from inside a wall of thick thread, the product pushes out and is held by it.
 - `place`: a photo of a real place with the product in its sun, true size or tall as a house.
-- `screen`: for an app, a web app or a tool. Two real screenshots, before a press and after it: the press makes the second one stand up, tear, pull straight, sort or pour, and it lands as the real screen. Read `film-apps` too.
+- `screen`: two real screenshots of an app, before a press and after it, lifted into solid pieces. Films for apps are mostly better flat and sharp: read `film-apps`.
 
 ## 5. Words are things
 

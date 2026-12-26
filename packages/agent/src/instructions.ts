@@ -43,7 +43,7 @@ const others = {
   deck: "Read any other guide with airdesign_read_skill when its case comes up.",
   page: "Read any other guide with airdesign_read_skill when its case comes up, with `page/` before its name, such as `page/compose`, for its wording on a page.",
   motion:
-    "Read `film-ideas` with airdesign_read_skill once you have chosen your idea. For an app, a web app or a tool, read `film-apps` before you choose.",
+    "Read `film-ideas` with airdesign_read_skill once you have chosen your idea. For an app, a web app or a tool, read `film-apps` first and work through it instead of `film`.",
 } as const satisfies Readonly<Record<Product, string>>
 
 const noteOn = (product: Product, names: readonly string[]) =>

@@ -1,80 +1,110 @@
 ---
 name: film-apps
-description: "Run when the film is for an app, a web app or a tool: which screens to ask for, the one action, and the shot made from them."
+description: "Run when the film is for an app, a web app or a tool: the idea, its skeleton, the stills, the moves and the check, from real screens."
 ---
 
-# A film for an app
+# A launch film for an app
 
-The interface is the material. Film the real screens. Never draw a screen the person doesn't have, and never show a number, a customer or a feature that isn't there. When you miss a screen, ask for it.
+**It shows one request and its answer, so close and so large that a stranger feels it work.** Somebody has a trouble they know. The app does one thing about it. One thing from the screen lives through all of it, and at the end it is the name.
 
-A shot can also be built from layers, flat and sharp, where buttons press, words are typed and cards open: `film-moves` has the words for it, and `split` turns a real screenshot into those layers.
+For an app this guide replaces the steps of `film`. Build the shots from layers, as `film-moves` says, and take the real screens apart with `split`: `photo` explains it. `film-examples` tells three finished films, and `film-scripts` shows how two of them were built. Read them after you have written your own ideas, not before.
 
-## 1. The one action
+**The app decides how the film looks.** A quiet tool may stay in its own window to the end. A map is a place to travel. A noisy app may be big words in full color. A flat color for each scene with one huge line on it, then the name on an empty ground, is the look that everybody makes.
 
-What does a person do here, and what do they get? Ask and get a chart. Scan and get paid. Type a command and see it pass. The film is that action, made huge, from start to finish. If it needs a third screen it is a tour: choose a smaller one.
+**The question for every film: could it belong to another app?** Put another app's name at the end. If it still works, start again.
 
-**Ask for two screenshots of the same size**: one just before the press, one with the result. Whole screens, sharp, at the shape of the film where that is possible: beside a narrower one the film shows its background colour. Look at both and say what a stranger must not read: names, addresses, balances, keys. Ask for a screen with sample data instead of hiding it.
+## 1. Look at the screens
 
-## 2. The shot
+Ask for two real screenshots when you have none: just before the app does its thing, and the result. Whole, sharp, with sample data. Then say in one sentence what a person does here and gets.
 
-The screenshots the person gave are in the film as photos. `before` and `after` are their ids, from `get().photos`.
+Use only what is there and what the person told you: words, numbers, colors, typeface. You may act out what the screen's own words promise, with the names on the screen. **Never add a number, a customer, a message or a result**, not even a sum that you worked out yourself, not even a small one in a crowd. For a step without a screen, such as taking a photo, show the thing itself as simply as you can. A drawn code that can't be scanned or a drawn map of nowhere counts as made up.
 
-```js
-insert({
-  kind: "shot",
-  name: "Send",
-  beats: 16,
-  ground: "#f4f2ee",
-  light: { az: -56, el: 27, hard: 0.85, sweep: 34 },
-  actors: [{ photo: before }, { photo: after }],
-  set: {
-    name: "screen",
-    props: { verb: "stand", press: "0.72 0.81 0.05 0.08", words: "0.24 0.7 0.4 0.06", hero: "0.2 0.18 0.5 0.55" },
-  },
-})
-```
+## 2. Three ideas, and the skeleton of each
 
-`verb` is what the press causes. Take it from what the product does for people, in their words, and say why before you choose:
+Each idea answers four questions in a line or two:
 
-| The product                                           | `verb`  | What happens                                                             |
-| ----------------------------------------------------- | ------- | ------------------------------------------------------------------------ |
-| Makes something from a sentence: charts, pages, plans | `stand` | Bars rise as towers, cards and rows as pages of a pop-up book            |
-| Splits, cuts, cancels: bills, tickets, contracts      | `tear`  | The screen tears apart along its lines, and the pieces find their places |
-| Tidies, connects, checks: code, links, schedules      | `pull`  | Everything hangs loose until one cord pulls it straight                  |
-| Ranks, plans, chooses: lists, boards, prices          | `sort`  | Rows and cards trade places until each is home                           |
-| Collects, imports, fills: inboxes, records, carts     | `pour`  | Everything falls in and settles where it belongs                         |
+- **What is the trouble, in the person's own words?** Their message often has the line already.
+- **What happens to the thing, in one verb you could act out with your hands?** Falls, folds, is torn up, sinks, turns. "Turns gray", "gets stricter" and "is shown" are not such verbs: then nothing happens, and the film is cards to read.
+- **What is the huge moment?** The second in which that verb is **larger than the picture**. If the verb is a wobble, the wobble runs off the edges. If it takes things away, the thing that goes is huge as it goes.
+- **How is the name made of the film's thing?** The four hours slide together and are the mark. The word that fell is the first half of the name.
 
-If two fit, take the one a stranger would name when they see the result. A second film for the same person gets another verb only when the product does another thing.
+Then write its **skeleton in one line**, the order of what is seen, without the app's name. This is the one that comes to mind first, and nearly every agent builds it: _trouble close, the whole window, a button is pressed, one huge moment, the whole window, the name in the middle._ **Your three ideas have three other skeletons.** Some that carry a film:
 
-Each place is `"x y width height"` in shares of its own screenshot, from 0 to 1, close around the thing.
+- **One ride.** The camera follows one line, road or thread and never leaves it. Something happens on the way at least every two seconds.
+- **The answer first.** The result, huge. Then how it came about. Then the same result, and now it means something.
+- **A fixed look.** The camera stands, and days, people or places go past.
+- **Pull back.** So close that it is only a shape, then wider, and each time it was part of something else.
+- **The pile.** The trouble grows until it fills the picture, then goes.
+- **Side by side.** The old way and this way on one clock, and one of them is done.
+- **The number.** One figure stays in the picture, and everything happens to it.
+- **The talk.** Only words, large, question and answer. The last answer is the app.
 
-- `press`, on the first: the button. Without it the shot guesses, and it guesses wrong on a screen with many buttons.
-- `words`, on the first: the line a person types there, such as a prompt or a search. The picture opens close on it while it is written. **Leave it out when nothing is typed**: then the picture opens on the whole screen, flat and sharp, and dives to the button.
-- `hero`, on the second: what they came for. The verb acts on this. The biggest group of like shapes is the best one: bars, cards, rows, or the lines of a list. Photos in it stay whole and stand up like cards. Cards on a page with a colour gradient or a photo behind them stay flat, so name a group on a plain page. So do cards that have only a wide soft shadow and no line or colour of their own. Rows parted only by thin lines don't stand up: give them `sort`, `tear` or `pull`.
+Press a button in the film only when the press itself is what is special about this app. Take the idea that could not be about any other app and that you could tell a friend in one sentence. Say why the other two lost.
 
-The light above is a low sun: long shadows make small pieces read. Keep it low, and turn it to the other side when the button sits on the left.
+## 3. Five lines with beats
 
-It keeps its own camera, so leave out `camera`, `move` and `clone`. One screenshot alone works too: then the same screen stands up and lies down again.
+Write what is seen, what happens and why, what carries on, and what is read. Three to five beats of story, 10 to 18 seconds in all, the huge moment at 40 to 70%. One of the lines is the real screen, whole or nearly, sharp and calm for at least 1.5 seconds. If a line needs "and also", cut it.
 
-## 3. Around it
+**Between every two lines write the join**: which thing crosses over, from what into what. "This leaves, that arrives" is a slideshow. Find another join, or drop one of the two pictures.
 
-- **The first second is a screen that reads.** From the frame at 1.0 s, with the sound off, a stranger can say what this app is for.
-- **One cause for everything.** The press sinks the button, the button wakes the screen. Put a finger on each motion and say what caused it. Cut the ones with no answer.
-- **The last frame is the real screen.** Hold it. Nothing moves after it lands. Then the name, in a shot of its own, set the way the app sets things.
-- The whole film is short: this shot, and the name, 20 to 28 beats together. Add a third shot only when it shows what the person does with the result. Where `film` asks for more shots or a later great moment, this guide wins.
+## 4. The stills
 
-The name stands in the app's own colour, and the finished screen drops in beside it. The `_` keeps its place, so it can't cover a letter:
+Put in the layers and the camera, and look at five pictures: the opening, the moment before, the huge one, the result, the end. Each is a finished poster: one thing leads and is far larger than the rest, nothing is cut by accident, nothing floats small on an empty ground.
 
-```js
-insert({
-  kind: "shot",
-  name: "Name",
-  beats: 6,
-  ground: "#1f7a4d",
-  words: { text: "Rotafold_", line: "Fill the week", place: "behind", size: 0.94, ink: "#ffffff" },
-  actors: [{ photo: after, at: 1, move: { how: "drop" } }],
-  camera: { from: { az: -4, el: 5, far: 4.4, y: 0.38 }, to: { az: 2, far: 4 } },
-})
-```
+Then set the five side by side. The same size and the same place in all five is timid. A flat color with a line of words in each is everybody's film. Repair this before anything moves.
 
-**It goes wrong when** a laptop or a phone floats at an angle on a gradient, glass cards hang in the air, captions list features one after another, everything moves all the time, or the film claims a waiting time nobody measured.
+- **The first second** is the trouble or the answer, large, there within a third of a second: 3 to 7 words at 10 to 20% of the picture's height, or the app so close that its own line is that large. No logo, no slow typing.
+- **Words that lead are 8 to 20% of the height. Once in the film 15 to 25%.** Words of the app that are to be read: 5% and more. The whole window is shown to be recognized: hold it, then go close.
+- **A phone in a wide picture is small.** Take its cards out and lay them across the picture. In an upright picture fill the width. **A wide screen in an upright picture is smaller still**: take out the one or two columns that matter and stack them to fill it.
+- **The ground is the app's own**, and it may stay the same for the whole film. When it changes, something in the story brings it.
+- Two or three colors at a time. The strongest belongs to the thing that carries through.
+- Your own captions: 2 to 7 words, in the app's typeface, only what the picture can't say. About one word a second in all.
+
+## 5. The moves
+
+Build the huge moment first and the rest around it.
+
+- **Every motion has a cause.** The word falls because nobody needs it, the line closes up because the word is gone, the clock runs back because the line is shorter.
+- **One thing leads at a time**, and what follows starts 0.1 to 0.3 beats before the leader has landed.
+- **Move, then rest.** In real app films nothing moves for about 42% of the time. A move takes 0.5 to 1 s, a rest 0.7 to 2.5 s.
+- **Many things go fast and in an order that means something**, 0.005 to 0.05 beats apart.
+- **Things come out of something**, from a side or out of their own line, and leave the same way. An answer comes within 0.4 s of its cause.
+- **The camera makes one move at a time**, and none while words are to be read. It never whips over an empty ground: there the viewer sees a gray smear and nothing else. Bring the next thing to the camera instead, or let the way there be full of things.
+
+## 6. The end
+
+**The last event finishes on the name, and the name is made of the film's own thing.** The camera comes to rest on it where it stands in the app, the pieces close and are the mark, the last word drops into its place. Letters that only fade, slide or smear in are a title card, and so is a line of words alone on an empty ground before the name.
+
+Then it stands for about 2 s. It is 15 to 25% of the height, or as wide as four fifths of the picture when it is long or the picture is upright, and it never touches an edge. Most films need no line under it.
+
+## 7. Look
+
+Clear each problem that `screenshot()` names, or say why it is none. Then look at every rest, and at 12 pictures across every important move. Two things must never lie on each other as a heap of letters: what was there leaves before the next large words arrive.
+
+Then look at the whole film as a stranger in a hurry, with the sound off. Write down what they would say it does, where they would have scrolled on, and which picture they would send to a friend. If that is "none", go back to step 2, not to the easing. Name which of these it is nearest to, and repair that:
+
+| What you see                                                         | What to do                                                   |
+| -------------------------------------------------------------------- | ------------------------------------------------------------ |
+| **Tour**: three features and no story                                | Keep one request and its answer                              |
+| **Cards**: things to read, one after another, in one place and size  | Let the picture change with the story: closer, larger, empty |
+| **Slides**: a caption, a cut, a caption, a cut                       | Let one thing live through the change and become the next    |
+| **Recording**: the whole window, small words, a wandering pointer    | Take out the two or three layers that matter, and go close   |
+| **Fidget**: everything moves and nothing can be read                 | One leader at a time, then rest                              |
+| **Timid**: small things in the middle of an empty ground             | Let the verb fill the picture once                           |
+| **Unseen**: slogans and shapes, and nobody has seen the app          | Show its real screen, sharp, for 1.5 s                       |
+| **Template**: glow, glass, a gradient, a tilted laptop on it, purple | Take color, type and shape from this app                     |
+
+## What the tool wants you to know
+
+- The person's screenshots are in `get().photos`. Bring one in as `insert({ parent: shot, kind: "shape", shape: "rect", name, fill: { image: photo.image }, box })`, then `split` it. As a `picture` it would get a white frame.
+- `get({ target: shot }).nodes` lists every layer with its name, parent and box. A box counts from its parent. Two layers can share a name, so look at the parent too.
+- A layer that travels over the others goes to the shot first: `move({ target, parent: shot, box: { x, y } })`. Inside its card it is cut off at the card's edge.
+- `split` leaves a line as a picture when it isn't sure of a letter or the typeface. Words that are seen very large, or that change: set them again as text in the app's typeface, at the place where they stood. Text out of `split` keeps its `**` marks when its words change: `update` it with plain `text` and a `weight` first.
+- `letterSpacing` is in pixels. A design's -0.025 em at size 60 is -1.5.
+- `d` of a path runs from 0 to 1 across its box.
+- A shot is 1920 by 1080, upright 1080 by 1920, square 1080 by 1080. The camera on the whole of it: `x: 960, y: 540, w: 1920`, upright `x: 540, y: 960, w: 1080`.
+- In `to`, `from` and `steps`, `x` and `y` count from the design, and `w`, `h`, `radius` and `scale` are what they become. `scale` takes along what is inside a frame, `w` and `h` do not.
+- A box a little too narrow wraps its line without a word of warning. Give words that move alone room to spare.
+- One call makes at most 500 changes and shows at most 12 beats.
+
+The ready-made set `screen` in `film-scenes` lifts two screenshots into solid pieces. Take it only when the idea needs depth.
