@@ -5,38 +5,62 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { toast } from "@/components/ui/toast"
 import { filmCopy } from "@/copy/film-copy"
 import { useOpenProduct } from "@/lib/open-product"
-import { type Making, useFilmExport, type VideoSize, videoSizes } from "./film-export"
+import { type Making, useExportTime, useFilmExport, type VideoWish, videoQualities, videoSizes } from "./film-export"
+import { useWatchedValue } from "../shell/index"
+import { clockShown } from "./film-time"
 import type { FilmPlayer } from "./use-film-player"
 
 const words = filmCopy.export
 
-function Sizes({ size, onSize }: { readonly size: VideoSize; readonly onSize: (size: VideoSize) => void }) {
-  const label = useId()
+function Choice<Each extends string | number>({
+  label,
+  all,
+  names,
+  chosen,
+  onChoose,
+}: {
+  readonly label: string
+  readonly all: readonly Each[]
+  readonly names: Readonly<Record<Each, string>>
+  readonly chosen: Each
+  readonly onChoose: (each: Each) => void
+}) {
+  const id = useId()
   return (
     <div className="flex items-center gap-4">
-      <span id={label} className="text-[length:var(--type-dense)] text-muted-foreground">
-        {words.size}
+      <span id={id} className="w-14 shrink-0 text-[length:var(--type-dense)] text-muted-foreground">
+        {label}
       </span>
       <div
         role="radiogroup"
-        aria-labelledby={label}
-        className="grid flex-1 grid-cols-3 gap-1 rounded-[var(--shape-card)] bg-canvas p-1"
+        aria-labelledby={id}
+        className="grid flex-1 auto-cols-fr grid-flow-col gap-1 rounded-[var(--shape-card)] bg-canvas p-1"
       >
-        {videoSizes.map((each) => (
+        {all.map((each) => (
           <Button
             key={each}
             type="button"
             variant="choice"
             size="choice"
             role="radio"
-            aria-checked={each === size}
-            onClick={() => onSize(each)}
+            aria-checked={each === chosen}
+            onClick={() => onChoose(each)}
           >
-            {words.sizes[each]}
+            {names[each]}
           </Button>
         ))}
       </div>
     </div>
+  )
+}
+
+function Time({ film, wish }: { readonly film: FilmPlayer; readonly wish: VideoWish }) {
+  const time = useExportTime(film.player, wish, useWatchedValue(film.drawn))
+  return (
+    <p className="flex min-h-6 items-center gap-4 text-[length:var(--type-dense)] text-muted-foreground">
+      <span className="w-14 shrink-0">{words.time}</span>
+      <span className="tabular-nums">{words.takes(film.trouble === null ? time : "unknown")}</span>
+    </p>
   )
 }
 
@@ -68,20 +92,26 @@ function Progress({ making }: { readonly making: Extract<Making, { kind: "making
 export function ExportControl({
   film,
   name,
-  seconds,
+  frames,
+  fps,
   onBusy,
   say,
 }: {
   readonly film: FilmPlayer
   readonly name: string
-  readonly seconds: number
+  readonly frames: number
+  readonly fps: number
   readonly onBusy: (busy: boolean) => void
   readonly say: (text: string) => void
 }) {
   const product = useOpenProduct()
-  const [size, setSize] = useState<VideoSize>(1080)
+  const [wish, setWish] = useState<VideoWish>({ size: 1080, quality: "best" })
   const { making, make, stop } = useFilmExport(film.player)
   const { kind } = making
+  const harm =
+    making.kind === "made" && making.flashes.length > 0
+      ? words.flashes(making.flashes.map(({ from, to }) => [clockShown(from, fps), clockShown(to, fps)]))
+      : null
   const latest = useRef({ onBusy, say })
   useEffect(() => {
     latest.current = { onBusy, say }
@@ -90,7 +120,8 @@ export function ExportControl({
     latest.current.onBusy(kind === "making")
     if (kind === "made") latest.current.say(words.made)
     if (kind === "failed") toast.refusal(words.failed)
-  }, [kind])
+    if (harm !== null) toast.refusal(harm)
+  }, [kind, harm])
   useEffect(() => () => latest.current.onBusy(false), [])
   const percent = making.kind === "making" ? words.percent(Math.floor(making.share * 100)) : null
   return (
@@ -103,13 +134,40 @@ export function ExportControl({
       </PopoverTrigger>
       <PopoverContent align="end" sideOffset={8} aria-label={words.title} className="w-84">
         <div className="flex flex-col gap-4 p-1.5">
-          {making.kind === "making" ? <Progress making={making} /> : <Sizes size={size} onSize={setSize} />}
+          {making.kind === "making" ? (
+            <Progress making={making} />
+          ) : (
+            <div className="flex flex-col gap-2">
+              <Choice
+                label={words.quality}
+                all={videoQualities}
+                names={words.qualities}
+                chosen={wish.quality}
+                onChoose={(quality) => setWish({ ...wish, quality })}
+              />
+              <Choice
+                label={words.size}
+                all={videoSizes}
+                names={words.sizes}
+                chosen={wish.size}
+                onChoose={(size) => setWish({ ...wish, size })}
+              />
+              <Time film={film} wish={wish} />
+            </div>
+          )}
           {making.kind === "failed" ? (
             <p className="text-[length:var(--type-dense)] text-danger-text">{words.failed}</p>
           ) : (
             <p className="text-[length:var(--type-dense)] text-pretty text-muted-foreground">
-              {making.kind === "making" ? words.working : making.kind === "made" ? words.made : words.about(seconds)}
+              {making.kind === "making"
+                ? words.working
+                : making.kind === "made"
+                  ? words.made
+                  : words.about(frames / fps, wish.quality)}
             </p>
+          )}
+          {harm === null ? null : (
+            <p className="text-[length:var(--type-dense)] text-pretty text-danger-text">{harm}</p>
           )}
           <div className="flex justify-end gap-2">
             {making.kind === "made" ? (
@@ -126,7 +184,7 @@ export function ExportControl({
                 key="make"
                 type="button"
                 size="dense-dialog"
-                onClick={() => void make(size, `${exportBaseName(name, product)}.mp4`)}
+                onClick={() => void make(wish, `${exportBaseName(name, product)}.mp4`)}
               >
                 {words.make}
               </Button>

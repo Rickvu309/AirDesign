@@ -28,6 +28,7 @@ export function useFilmPlayer(deck: string, film: Film | null) {
   const [frame] = useState(() => watchedValue(0))
   const [playing] = useState(() => watchedValue(false))
   const [watching] = useState(() => watchedValue(false))
+  const [drawn] = useState(() => watchedValue(0))
   const latest = useRef(film)
   const held = useRef<{ readonly frame: number; readonly place: FilmPlace } | null>(null)
   useLayoutEffect(() => {
@@ -74,6 +75,7 @@ export function useFilmPlayer(deck: string, film: Film | null) {
         on: (news) => {
           if (left) return
           if (news.kind === "frame" && ready) frame.set(news.frame)
+          if (news.kind === "ready") drawn.set(news.share)
           if (news.kind === "stopped") {
             playing.set(false)
             watching.set(false)
@@ -107,7 +109,7 @@ export function useFilmPlayer(deck: string, film: Film | null) {
         () => undefined,
       )
     }
-  }, [canvas, deck, holds, tries, frame, playing, watching])
+  }, [canvas, deck, holds, tries, frame, playing, watching, drawn])
   const turns = useMemo(() => {
     let presses = 0
     const pause = () => {
@@ -160,6 +162,7 @@ export function useFilmPlayer(deck: string, film: Film | null) {
     frame,
     playing,
     watching,
+    drawn,
     setCanvas,
     retry: () => {
       failed.current = false

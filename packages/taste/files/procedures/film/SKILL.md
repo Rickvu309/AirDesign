@@ -96,7 +96,7 @@ insert({
 
 `words: { text, place, size, ink }`. `place: "behind"` stands solid letters on the floor behind the product, `"floor"` lays them on it. `make: "painted"` puts them on the wall as paint. `size` is their share of the picture's width.
 
-- **`_` keeps a place for the product.** `"TWO_"` stands it after the word, `"GR_ND"` inside it, as tall as the letters. Leave out the product's `x`, `y` and `size`, and nothing can cover a letter. Use it for the name. It works once, for one product with `place: "behind"`: beside a crowd or on the floor it is written as a line. Keep the letters solid with it: a wide product can cover painted ones.
+- **`_` keeps a place for the product.** `"TWO_"` stands it after the word, `"GR_ND"` inside it, as tall as the letters. Leave out the product's `x`, `y` and `size`, and nothing can cover a letter. Use it for the name. It works once, for one product with `place: "behind"`: beside a crowd or on the floor it is written as a line. With painted letters move the camera by `far` and keep its swing under 4 degrees and the product unturned, or one can be covered.
 - **Without `_` a wide product hides the word behind it.** Move the letters up with `y`, or to the side with `x`, or give the word its own shot.
 - `text` takes up to three lines, split by `\n`. `line` is one small line under them, such as a date. `arrive: "whole"` brings the word in one piece instead of letter by letter.
 - One typeface for the whole film: `variables({ face })` with `anton` (tall, loud), `archivo` (wide, plain), `bodoni` (fine, for perfume and fashion), `newsreader` (a book) or `geist`. Choose it like the colours, from what the product is.
