@@ -413,6 +413,68 @@ async function video(clip: Film, film: Film) {
   return { looks, exported, failed }
 }
 
+async function kept(film: Film) {
+  const painted: number[] = []
+  let ended = false
+  const { canvas, failed, opened } = await open(film, {
+    on(news) {
+      if ("reason" in news) failed.push(news.reason)
+      if (news.kind === "stopped") ended = true
+    },
+  })
+  await opened.export()
+  const pen = canvas.getContext("2d")!
+  const draw = pen.drawImage.bind(pen) as (...from: unknown[]) => void
+  pen.drawImage = (...from: unknown[]) => {
+    draw(...from)
+    if (from[0] instanceof VideoFrame) painted.push(from[0].timestamp)
+  }
+  const until = async (done: () => boolean) => {
+    while (!done()) await new Promise(requestAnimationFrame)
+  }
+  const goTo = async (frame: number) => {
+    opened.seek(frame)
+    await until(() => painted.at(-1) === frame)
+    return canvas.toDataURL()
+  }
+  await goTo(0)
+  return { failed, opened, painted, until, goTo, ended: () => ended }
+}
+
+async function jumped(film: Film, frames: readonly number[]) {
+  const { failed, opened, goTo } = await kept(film)
+  const steps: string[] = []
+  for (let frame = 0; frame < lengthOf(film); frame++) steps.push(await goTo(frame))
+  await goTo(0)
+  const same: boolean[] = []
+  for (const frame of frames) same.push((await goTo(frame)) === steps[frame])
+  await opened.close()
+  return { failed, same, pictures: new Set(steps).size }
+}
+
+async function stalled(film: Film, frame: number) {
+  const { failed, opened, painted, until, ended } = await kept(film)
+  await opened.play(0)
+  await until(() => painted.at(-1)! > 0)
+  while (opened.frame() < frame);
+  await until(() => ended() && painted.at(-1) === lengthOf(film) - 1)
+  await opened.close()
+  return { failed, last: painted.at(-1) }
+}
+
+async function sought(film: Film, frames: readonly number[]) {
+  const { failed, opened, painted, until, goTo } = await kept(film)
+  for (const frame of frames) {
+    opened.seek(frame)
+    await new Promise(requestAnimationFrame)
+  }
+  await until(() => painted.at(-1) === frames.at(-1))
+  const from = painted.length
+  await goTo(frames.at(-1)! + 1)
+  await opened.close()
+  return { failed, after: painted.slice(from) }
+}
+
 const breaks = `const real = OffscreenCanvas.prototype.transferToImageBitmap
 let pictures = 0
 OffscreenCanvas.prototype.transferToImageBitmap = function () {
@@ -452,6 +514,9 @@ export const filmTries = {
   trouble,
   interrupted,
   product,
+  jumped,
+  stalled,
+  sought,
   frozen,
   printed,
   video,
