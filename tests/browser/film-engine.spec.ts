@@ -1,7 +1,7 @@
 import { expect, test } from "./deck-test"
 import type { Film } from "../../packages/film/src/index.ts"
 import { sampleActor, sampleFilm, sampleShot } from "../../packages/film/src/testing/sample-film.ts"
-import { buildFilmPage, dropFilmPage, openFilmPage } from "./film-engine"
+import { buildFilmPage, dropFilmPage, openFilmPage, toyShot } from "./film-engine"
 import type { filmTries } from "./film-engine-page"
 
 type Tries = { readonly filmTries: typeof filmTries }
@@ -298,20 +298,6 @@ test("a photo opens into a world, and stands up out of its own print", async ({ 
   for (const { middle } of tried.looks.slice(0, 2)) expect(apart(middle, [240, 140, 40])).toBeLessThan(14)
   expect(orangeIn(tried.looks[2]!)).toBeGreaterThan(40)
   expect(apart(tried.looks[2]!.ground, green)).toBeLessThan(20)
-})
-
-const toyShot = (set: string, beats: number, many: number): Film => ({
-  ...film,
-  shots: [
-    sampleShot({
-      beats,
-      ground: "rgb(250, 200, 30)",
-      floor: true,
-      actors: [sampleActor({ cast: "toy" })],
-      set: { name: set, props: { many } },
-    }),
-  ],
-  material: [{ ...film.material[0]!, id: "toy", made: { cut: "toy" } }],
 })
 
 test("a thing leaps out of its photo, leaves a hole, and fills the frame with itself", async ({ page }) => {

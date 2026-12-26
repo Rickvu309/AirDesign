@@ -1,4 +1,5 @@
 import { type Film, lengthOf, type OpenFilm, openFilm } from "../../packages/film/src/index.ts"
+import { sharesOf } from "./film-engine-shares.ts"
 
 type Colour = readonly number[]
 type Looks = { readonly ground: Colour; readonly middle: Colour }
@@ -406,27 +407,15 @@ async function world(film: Film) {
   return { looks, failed }
 }
 
-async function staged(film: Film, beats: readonly number[]) {
-  const { opened, failed } = await open(film, { media: async (id) => (id === "toy" ? toy() : scene()) })
+async function staged(first: Film, beats: readonly number[], next?: Film) {
+  const { opened, failed } = await open(first, { media: async (id) => (id === "toy" ? toy() : scene()) })
   const size = { width: 128, height: 72 }
-  const [shot] = film.shots
   const seen = []
-  for (const beat of beats) {
-    const picture = (await opened.draw(shot, Math.round(beat * 12), size, 2))!
-    const read = new OffscreenCanvas(size.width, size.height).getContext("2d")!
-    read.drawImage(picture, 0, 0)
-    const { data } = read.getImageData(0, 0, size.width, size.height)
-    const share = (is: (red: number, green: number, blue: number) => boolean) => {
-      let count = 0
-      for (let at = 0; at < data.length; at += 4) if (is(data[at]!, data[at + 1]!, data[at + 2]!)) count++
-      return count / size.width / size.height
-    }
-    seen.push({
-      thing: share((red, green, blue) => red > 110 && green < 100 && blue < 100),
-      photo: share((red, green, blue) => blue > red + 60 && green > red + 60),
-      bare: share((_red, green, blue) => blue < 90 && green > 140),
-      paper: share((red, green, blue) => Math.min(red, green, blue) > 215),
-    })
+  const drawn = [first, ...(next === undefined ? [] : [next])].flatMap((film) => beats.map((beat) => ({ film, beat })))
+  for (const { film, beat } of drawn) {
+    if (film === next) opened.set(film)
+    const picture = (await opened.draw(film.shots[0], Math.round(beat * 12), size, 2))!
+    seen.push(sharesOf(picture, size))
   }
   await opened.close()
   return { seen, failed }

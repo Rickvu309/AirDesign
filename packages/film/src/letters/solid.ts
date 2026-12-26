@@ -7,7 +7,7 @@ export const letterDepth = 0.2
 const parts = 1000
 const closeness = 0.4
 
-function shapesOf({ steps }: Glyph) {
+export function shapesOf({ steps }: Glyph) {
   const drawn = steps.map(({ type, values }) => `${type}${values.map((value) => value * parts).join(" ")}`).join("")
   const path = new ShapePath()
   for (const step of pathSegments(combinePaths("union", [drawn], closeness))) {
