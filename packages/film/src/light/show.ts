@@ -57,6 +57,7 @@ export type Stage = StageLight & {
   readonly reach: () => { readonly at: Vector3; readonly radius: number }
   readonly samples?: number
   readonly rig?: Rig
+  readonly plain?: (frame: number) => number
 }
 
 const sky = 3
@@ -274,7 +275,7 @@ export function openShow(canvas: OffscreenCanvas) {
     lamp.shadow.camera.updateProjectionMatrix()
   }
 
-  function aimCamera(eye: Eye, spread: readonly number[], { width, height }: Size, farthest = 0) {
+  function aimCamera(eye: Eye, spread: readonly number[], { width, height }: Size, farthest = 0, soft = 1) {
     camera.near = Math.max(0.02, eye.focus * 0.02)
     camera.far = Math.max(120, eye.focus * 1.6, farthest)
     camera.fov = eye.degrees
@@ -293,8 +294,8 @@ export function openShow(canvas: OffscreenCanvas) {
     camera.position.addScaledVector(right, across).addScaledVector(up, rise)
     camera.updateMatrixWorld()
     const { elements } = camera.projectionMatrix
-    elements[8] = (-elements[0]! * across) / eye.focus + (centred(spread[2]!) * 2) / width
-    elements[9] = (-elements[5]! * rise) / eye.focus + (centred(spread[3]!) * 2) / height
+    elements[8] = (-elements[0]! * across) / eye.focus + (centred(spread[2]!) * 2 * soft) / width
+    elements[9] = (-elements[5]! * rise) / eye.focus + (centred(spread[3]!) * 2 * soft) / height
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
   }
 
@@ -359,7 +360,7 @@ export function openShow(canvas: OffscreenCanvas) {
       const spread = rooted.map((root) => fract(pass * root))
       stage.pose(at, glided ? { when: "between", share } : { when: "alone" })
       const eye = stage.eye(at)
-      aimCamera(eye, spread, targets, stage.farthest)
+      aimCamera(eye, spread, targets, stage.farthest, 1 - (stage.plain?.(at) ?? 0))
       stage.seen(camera, eye)
       hang(stage, at, pass, spread)
       if (stage.rig?.before !== undefined) before(stage.rig.before, stage, targets)
@@ -392,7 +393,9 @@ export function openShow(canvas: OffscreenCanvas) {
     ;(uniforms.pixel!.value as Vector2).set(1 / targets.width, 1 / targets.height)
     uniforms.seed!.value = Math.floor(frame) % 997
     uniforms.count!.value = done
-    uniforms.grade!.value = use === "shown" || stage.air !== undefined ? 0 : 1
+    const finished = 1 - (stage.plain?.(frame + 0.5) ?? 0)
+    uniforms.grade!.value = use === "shown" || stage.air !== undefined ? 0 : finished
+    uniforms.grain!.value = grain * finished
     uniforms.focus!.value = focus
     uniforms.exposure!.value = exposure
     uniforms.blur!.value = (lensWidth * lens * focus * targets.height * 0.5) / Math.tan((degrees * radians) / 2)

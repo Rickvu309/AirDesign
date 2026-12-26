@@ -7,7 +7,7 @@ description: "Run before using a shot with `set`: the beats, settings and weak s
 
 `set: { name, props }` beside `photo` plays one, with its own camera, light and movement. Leave out `camera`, `clone` and `move`. One scene a film, at most, and the shots around it are quiet. Look at it with `screenshot` at three beats: the start, the great moment and the end.
 
-Choose by what the product is, not by which is loudest. A name worth shouting wants `poster`. A small thing that looks good in numbers wants `tray`. Something soft or quiet wants `thread`. Anything you pour, drink or put on your skin wants `bubbles`. A photo with a good background wants `leap`.
+Choose by what the product is, not by which is loudest. A name worth shouting wants `poster`. A small thing that looks good in numbers wants `tray`. Something soft or quiet wants `thread`. Anything you pour, drink or put on your skin wants `bubbles`. A photo with a good background wants `leap`. An app or a tool wants `screen`.
 
 ## `leap`
 
@@ -103,3 +103,9 @@ insert({
 - `turn` and `lean`, in degrees, stand the product another way. `freeze` does nothing here.
 
 **Fails** when the liquid has the colour of the label, and with things that must stay dry: a book, a phone, a shoe with a suede top. It needs a product seen from the front, cut out of its photo. Give the name its own shot, before or after.
+
+## `screen`
+
+Two real screenshots, one just before a press and one after it, as two actors in that order. The button sinks, a wave runs out of it, the pieces of the next screen rise as solids and do what the product does, and the last frame is the real screenshot, flat and sharp. 14 to 20 beats, no words. `film-apps` says which screens to ask for and what `props` need.
+
+**Fails** when the screenshots are crops, photos of a screen, or a page that is one large picture: there are no pieces to lift.

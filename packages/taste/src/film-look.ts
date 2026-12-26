@@ -5,7 +5,7 @@ import { inkArt } from "./film-ink-art.js"
 export const filmMusic = ["juice", "midnight", "parade"] as const
 export const filmSounds = ["none", "hit", "slice", "glass", "flutter", "rise", "drop", "breath"] as const
 export const filmFaces = ["anton", "archivo", "bodoni", "newsreader", "geist"] as const
-export const filmSets = ["avalanche", "bubbles", "leap", "poster", "round", "thread", "tray"] as const
+export const filmSets = ["avalanche", "bubbles", "leap", "poster", "round", "screen", "thread", "tray"] as const
 
 const painted = /^(.+)-p([0-9a-f]{6})$/
 
