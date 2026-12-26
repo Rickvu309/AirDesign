@@ -88,8 +88,12 @@ function stirsIn(directed: Directed, { spans }: Plan, { own, next }: Played): Pi
   }
 }
 
+const ringsIn = ({ motion }: Directed) =>
+  Object.values(motion).some(({ moves }) => moves.some(({ sound }) => sound === "name"))
+
 export function stagedOf(film: readonly (Directed | undefined)[], bpm: number): readonly (Staged | undefined)[] {
-  const plans = film.map((directed, at) => directed && planOf(directed, film[at - 1]))
+  const rings = film.slice(0, -1).some((shot) => shot !== undefined && ringsIn(shot))
+  const plans = film.map((directed, at) => directed && planOf(directed, film[at - 1], !rings && at === film.length - 1))
   const staged: (Staged | undefined)[] = []
   for (const [at, directed] of film.entries()) {
     const plan = plans[at]

@@ -3,9 +3,10 @@
   "licences": {
     "VCSL": "https://raw.githubusercontent.com/sgossner/VCSL/master/LICENSE",
     "VSCO 2 CE": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/LICENSE",
-    "Freesound": "Each sound page linked below names http://creativecommons.org/publicdomain/zero/1.0/"
+    "Freesound": "Each sound page linked below names http://creativecommons.org/publicdomain/zero/1.0/",
+    "Designer's Choice": "https://archive.org/details/Designers-Choice-Collection-Computers names http://creativecommons.org/publicdomain/zero/1.0/, read 2026-12-26"
   },
-  "changes": "Each take was trimmed, high-passed, levelled and joined into four mono MP3 sheets. kit.json says where each take starts. Several takes can come from one recording.",
+  "changes": "Each take was trimmed, high-passed, levelled and joined into five mono MP3 sheets. kit.json says where each take starts. Several takes can come from one recording.",
   "takes": {
     "marimba": [
       "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Marimba/Marimba_hit_Outrigger_F1_loud_01.wav",
@@ -284,6 +285,18 @@
       "https://freesound.org/people/Nightflame/sounds/422511/",
       "https://freesound.org/people/Nox_Sound/sounds/473583/",
       "https://freesound.org/people/Nightflame/sounds/422499/"
+    ],
+    "tap": [
+      "https://archive.org/download/Designers-Choice-Collection-Computers/COMPUTERS/KEYBOARD%20%26%20MOUSE/CMPTKey-Blue%20Snowball%20Microphone%2C%20CU_Typing_Nicholas%20Judy_DC01.wav"
+    ],
+    "space": [
+      "https://archive.org/download/Designers-Choice-Collection-Computers/COMPUTERS/KEYBOARD%20%26%20MOUSE/CMPTKey-Blue%20Snowball%20Microphone%2C%20CU_Space%20Bar_Nicholas%20Judy_DC01.wav"
+    ],
+    "down": [
+      "https://archive.org/download/Designers-Choice-Collection-Computers/COMPUTERS/KEYBOARD%20%26%20MOUSE/CMPTKey-Blue%20Snowball%20Microphone_Logitech%20M185%20Mouse%2C%20Clicking_Nicholas%20Judy_DC01.wav"
+    ],
+    "up": [
+      "https://archive.org/download/Designers-Choice-Collection-Computers/COMPUTERS/KEYBOARD%20%26%20MOUSE/CMPTKey-Blue%20Snowball%20Microphone_Logitech%20M185%20Mouse%2C%20Clicking_Nicholas%20Judy_DC01.wav"
     ]
   }
 }

@@ -4,7 +4,7 @@ import type { Moment } from "./heard.js"
 export type Grain = { readonly late: number; readonly pan: number; readonly loud: number; readonly up: number }
 
 const heardAtMost = { still: 6, spin: 8, flip: 10, wave: 16, double: 24, burst: 26, gather: 28, drop: 22 } as const
-const first: Grain = { late: 0, pan: 0, loud: 1, up: 0 }
+export const alone: Grain = { late: 0, pan: 0, loud: 1, up: 0 }
 
 export function crowdAt(
   { gesture, many, every, accents }: Moment,
@@ -12,7 +12,7 @@ export function crowdAt(
   roll: () => number,
 ): readonly Grain[] {
   const clones = Math.max(1, Math.round(gesture === "double" ? Math.min(many, 2 ** Math.min(accent, 12)) : many))
-  if (clones === 1) return [first]
+  if (clones === 1) return [alone]
   const waiting = gesture === "gather" && accent < accents.length - 1
   const count = Math.min(clones, waiting ? 6 : heardAtMost[gesture])
   const beat = Math.min(1, every > 0 ? every : 1)
@@ -46,7 +46,7 @@ export function crowdAt(
         return { late: 0.22 * up, pan: wild * 0.7, loud: loud * 0.6, up }
     }
   }
-  return [first, ...Array.from({ length: count - 1 }, (_, index) => grain(index))]
+  return [alone, ...Array.from({ length: count - 1 }, (_, index) => grain(index))]
 }
 
 export function powerOf({ gesture, accents, strong, landing, amount }: Moment, accent: number): number {

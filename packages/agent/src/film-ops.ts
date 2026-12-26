@@ -32,7 +32,7 @@ import { filmProblems, shotIn, timingOf } from "./film-problems.js"
 import { type Photos, photoOf, shotFields, shotFrom, toldShot } from "./film-shot-fields.js"
 import { defineOperation, type Operation, type OperationContext, roots, targeted } from "./operation.js"
 
-const first = { bpm: 120, key: 0, music: "juice", level: 0.8 } as const
+const first = { bpm: 120, key: 0, music: "juice", bed: "calm", level: 0.8 } as const
 
 const entriesOf = (photos: Photos): Fields =>
   Object.fromEntries([...photos].map(([id, photo]) => [`material.${id}`, photo]))
@@ -189,10 +189,12 @@ const remove: Operation = defineOperation({
 
 function soundOf(view: doom.Doom) {
   const wide = wideOf(view)
+  const shots = doom.slidesOf(view).filter((slide) => doom.propOf(slide, "skipped") !== true)
+  const layered = shots.length > 0 && shots.every(({ id }) => isFlat(view, id))
   return {
     tempo: wide?.bpm ?? first.bpm,
     key: wide?.key ?? first.key,
-    music: wide?.music ?? first.music,
+    music: wide?.music ?? (layered ? first.bed : first.music),
     ...(wide?.face === undefined ? {} : { face: wide.face }),
     level: { music: wide?.["level.music"] ?? first.level, moves: wide?.["level.moves"] ?? first.level },
   }

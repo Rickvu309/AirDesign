@@ -25,7 +25,7 @@ function watching(
   const filmed: Filmed = async (_deck, fold, shots, beats): Promise<FilmShown> => {
     asks.push({ shots, beats })
     const all = [...fold.nodes.values()].filter(({ type }) => type === "slide").map(({ id }) => id)
-    const quiet = { faults: [], jumps: [], idle: [], short: [], tallest: 0.2, speaks: true, plays: [] }
+    const quiet = { faults: [], jumps: [], idle: [], short: [], tallest: 0.2, speaks: true, plays: [], sounds: [] }
     return {
       sheets: [{ data: `moments ${String(asks.length)}`, shots }],
       notes: [],
@@ -53,6 +53,7 @@ it("shows a whole film of layers as it moves, with how calm it is and what its j
     aLargePartMoves: "70%",
     joins: [{ into: result.next, carried: 2, holds: true }],
     plays: { [result.one]: [], [result.next]: [] },
+    sounds: { [result.one]: [], [result.next]: [] },
   })
   expect(String(note)).toContain("moves in 70% of the film")
 })
@@ -63,7 +64,7 @@ it("shows one shot at the beats asked for, and refuses beats it does not have", 
   const { result, screenshots, film } = await landed(`${two}screenshot({ target: next, beats: [2, 2.5] }); ({ next })`)
   expect(asks).toEqual([{ shots: [result.next], beats: [2, 2.5] }])
   expect(screenshots).toEqual([result.next])
-  expect(film).toEqual({ plays: { [result.next]: [] } })
+  expect(film).toEqual({ plays: { [result.next]: [] }, sounds: { [result.next]: [] } })
   await landed(`screenshot({ target: "${result.next}", beats: { from: 1, to: 6 } })`)
   expect(asks[1]!.beats).toHaveLength(12)
   expect([asks[1]!.beats![0], asks[1]!.beats!.at(-1)]).toEqual([1, 6])
@@ -131,7 +132,15 @@ it("says what moves when, and what the whole film lacks", async () => {
   let layers: string[] = []
   const play = (at: number) => ({ layer: layers[at % 2]!, start: 1.02, end: 2 + at / 10 })
   const { host } = watching(
-    () => ({ tallest: 0.06, plays: [...[0, 1, 2, 3].map(play), { ...play(0), start: 3, press: true }] }),
+    () => ({
+      tallest: 0.06,
+      plays: [...[0, 1, 2, 3].map(play), { ...play(0), start: 3, press: true }],
+      sounds: [
+        { at: 0, sound: "swish", by: "join" },
+        { at: 1.02, end: 2.51, sound: "keys", layer: layers[0]!, move: 2 },
+        ...Array.from({ length: 60 }, (_, at) => ({ at: 3 + at / 10, sound: "land" })),
+      ],
+    }),
     0.3,
     {
       rests: [
@@ -146,5 +155,8 @@ it("says what moves when, and what the whole film lacks", async () => {
   layers = [result.card, result.plan]
   const { film, problems } = await landed("screenshot()")
   expect(film.plays[result.next]).toEqual(["1 to 2.3: Card, Plan card, Card and 1 more", "3 to 2: Card presses"])
+  const heard = film.sounds[result.next] as readonly string[]
+  expect(heard.slice(0, 2)).toEqual(["0: swish, join", "1 to 2.5: keys, Card move 2"])
+  expect(heard.at(-1)).toBe("2 more, to beat 8.9")
   expect((problems as { code: string }[]).map(({ code }) => code)).toEqual(["shot-dead", "film-ending", "film-timid"])
 })

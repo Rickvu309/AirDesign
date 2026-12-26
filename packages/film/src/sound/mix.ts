@@ -1,10 +1,12 @@
 import type { Film, FilmShot } from "../film.js"
+import { calm } from "./calm.js"
 import { heardOf, type Heard, secondsOf } from "./heard.js"
 import { juice } from "./juice.js"
 import { type Bus, busOf, type Kit, play } from "./kit.js"
 import { glue, limit, loudness, rate } from "./level.js"
 import { midnight } from "./midnight.js"
 import { type Felt, playMoves } from "./moves.js"
+import { drawBed } from "./pad.js"
 import { parade } from "./parade.js"
 import type { Hit, Part, Track } from "./pen.js"
 import { type Plan, planOf } from "./plan.js"
@@ -20,6 +22,7 @@ const usual = 0.8
 const near = 0.15
 const most = 12
 const tracks: ReadonlyMap<string, Track> = new Map([
+  ["calm", calm],
   ["juice", juice],
   ["midnight", midnight],
   ["parade", parade],
@@ -113,6 +116,7 @@ async function perform(kit: Kit, film: Heard, plan: Plan, rest: Rest): Promise<S
   const send = new Float32Array(length)
   const [drums, tones] = [busOf(length, send), busOf(length, send)]
   await strike(kit, part, beat, drums, tones, rest)
+  if (part.bed !== undefined) await drawBed(tones, part.bed, beat, rest)
   await rest()
   const front = busOf(length, new Float32Array(length))
   const felt = await playMoves(kit, film, plan, front, rest)

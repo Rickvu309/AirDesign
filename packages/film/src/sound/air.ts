@@ -55,6 +55,15 @@ export function puff(bus: Bus, from: number, length: number, db: number, lean: n
   })
 }
 
+export function passing(bus: Bus, from: number, length: number, db: number, [start, end]: readonly [number, number]) {
+  const most = 0.42 * 10 ** (db / 20)
+  wind(bus, { from, to: from + length, seed: `pass${String(from)}`, ring: 0.9, wet: 0.25 }, (time) => {
+    const part = Math.min(1, time / length)
+    const swell = Math.sin(Math.PI * part ** 0.8) ** 2
+    return { loud: most * swell, hz: 320 + 1300 * swell, pan: start + (end - start) * part }
+  })
+}
+
 export function whistle(bus: Bus, from: number, to: number) {
   wind(bus, { from, to, seed: `fall${String(from)}`, ring: 3, wet: 0.2 }, (time) => {
     const part = time / (to - from)

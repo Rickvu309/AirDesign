@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 
 import { inkArt } from "./film-ink-art.js"
 
-export const filmMusic = ["juice", "midnight", "parade"] as const
+export const filmMusic = ["calm", "juice", "midnight", "parade", "none"] as const
 export const filmSounds = ["none", "hit", "slice", "glass", "flutter", "rise", "drop", "breath"] as const
 export const filmFaces = ["anton", "archivo", "bodoni", "newsreader", "geist"] as const
 export const filmSets = [

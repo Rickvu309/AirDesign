@@ -1,9 +1,10 @@
 import { cameraAir, puff, riser, thump, whistle } from "./air.js"
-import { crowdAt, type Grain, powerOf } from "./crowd.js"
+import { alone, crowdAt, type Grain, powerOf } from "./crowd.js"
 import { type Heard, isFast, type Moment, secondsOf } from "./heard.js"
 import { type Bus, type Kit, play, type Voice } from "./kit.js"
 import { diceOf, type Plan } from "./plan.js"
 import type { Rest } from "./rest.js"
+import { playCues } from "./touches.js"
 
 export type Felt = { readonly at: number; readonly power: number }
 
@@ -17,10 +18,10 @@ const homing: Readonly<Record<string, string>> = {
   drop: "wood",
   breath: "flap",
 }
-const decibels = (loud: number) => 20 * Math.log10(Math.max(loud, 1e-4))
+export const decibels = (loud: number) => 20 * Math.log10(Math.max(loud, 1e-4))
 
 type Say = (name: string, voice: Voice) => void
-type Hand = {
+export type Hand = {
   readonly say: Say
   readonly roll: () => number
   readonly any: () => number
@@ -270,6 +271,16 @@ export async function playMoves(
     const hand = { say, roll, any, near, tuned }
     const start = shot.from * beat
     if (shot.strong) ways = [cutInto(hand, shot, index, start, beat, ways), ...ways].slice(0, 3)
+    if (shot.cues !== undefined)
+      felt.push(
+        ...playCues(
+          shot.cues,
+          { ...hand, bus, start, stop: (shot.from + shot.beats) * beat, beat, key },
+          (sound, hit) => {
+            speak(bus, hand, { ...shot, sound }, beat, hit, alone)
+          },
+        ),
+      )
     for (const [accent, inside] of shot.accents.entries()) {
       const at = start + inside * beat
       const lands = inside === shot.landing
@@ -295,6 +306,6 @@ export async function playMoves(
     if (gesture === "drop" && landing !== null && landing > 0.75) whistle(bus, start, stop)
     await rest()
   }
-  cameraAir(bus, film)
+  if (film.shots.some(({ cues }) => cues === undefined)) cameraAir(bus, film)
   return felt
 }
