@@ -92,6 +92,43 @@ test("a film that is interrupted while it is drawn comes out the same", async ({
   expect(tried.apart).toBeLessThanOrEqual(12)
 })
 
+const long: Film = {
+  ...film,
+  fps: 30,
+  shots: [{ ...film.shots[0], beats: 4, floor: false, actors: [{ ...ball, form: "print" }] }],
+}
+
+test("a jump in a kept film shows the frame asked for, the same as going there step by step", async ({ page }) => {
+  await openFilmPage(page, built)
+  const tried = await page.evaluate(
+    async (first) => (window as unknown as Tries).filmTries.jumped(first, [20, 45, 28, 59, 8]),
+    long,
+  )
+
+  expect(tried.failed).toEqual([])
+  expect(tried.pictures).toBeGreaterThan(50)
+  expect(tried.same).toEqual([true, true, true, true, true])
+})
+
+test("a kept film plays on to its last frame after the page stalls", async ({ page }) => {
+  await openFilmPage(page, built)
+  const tried = await page.evaluate(async (first) => (window as unknown as Tries).filmTries.stalled(first, 20), long)
+
+  expect(tried).toEqual({ failed: [], last: 59 })
+})
+
+test("many fast seeks in a kept film end on the last one", async ({ page }) => {
+  await openFilmPage(page, built)
+  const tried = await page.evaluate(
+    async (first) =>
+      (window as unknown as Tries).filmTries.sought(first, [20, 5, 50, 12, 45, 3, 58, 24, 9, 40, 18, 52]),
+    long,
+  )
+
+  expect(tried.failed).toEqual([])
+  expect(tried.after).toEqual([53])
+})
+
 test("a shot printed inside another shot is drawn there, also two deep", async ({ page }) => {
   const still = { az: 0, el: 0, far: 4.2, mm: 50, x: 0, y: 0, roll: 0 }
   const showing = (id: string, cast: string, ground: string) =>
