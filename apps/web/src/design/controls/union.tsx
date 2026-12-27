@@ -17,7 +17,7 @@ function heldOf(control: ControlProps["control"]): Readonly<Record<string, unkno
     : null
 }
 
-export function UnionControl({ control, palette, onChange, inner }: ControlProps) {
+export function UnionControl({ control, palette, onChange, onDraft, onCancelDraft, inner }: ControlProps) {
   const label = useId()
   const cases = control.desc.kind === "union" ? control.desc.cases : {}
   const held = heldOf(control)
@@ -103,7 +103,9 @@ export function UnionControl({ control, palette, onChange, inner }: ControlProps
         : inner({
             control: partControl(control, chosen, chosenDesc, held?.[chosen]),
             palette,
-            onChange: (next) => onChange({ [chosen]: next }),
+            onChange: (next, options) => onChange({ [chosen]: next }, options),
+            onDraft: onDraft === undefined ? undefined : (next) => onDraft({ [chosen]: next }),
+            onCancelDraft,
             inner,
           })}
     </div>

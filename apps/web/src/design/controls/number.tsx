@@ -2,7 +2,7 @@ import { Input } from "@/components/ui/input"
 import { controlLabel } from "@/design/controls/control-label"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { textCopy } from "@/copy/text-copy"
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
 import { designCopy } from "@/copy/design-copy"
 import type { ControlProps } from "@/design/panel"
 import { EditorIcon } from "@/components/ui/editor-icons"
@@ -29,6 +29,8 @@ function stepOf(event: KeyboardEvent<HTMLInputElement>, unit: number): number {
 export type Scrub = { readonly value: number; readonly x: number }
 
 const scrubPixels = 2
+const arrowStepIdle = 600
+let numberStepSessions = 0
 
 export function scrubbed(
   scrub: Scrub,
@@ -54,12 +56,14 @@ export function NumberField({
   step = 1,
   scale,
   onDraft,
-}: ControlProps & {
+  onCancelDraft,
+}: Omit<ControlProps, "onDraft"> & {
   unit: string
   kind: string
   step?: number
   scale?: number
-  onDraft?: (value: number) => void
+  onDraft?: ((value: number) => void) | undefined
+  onCancelDraft?: (() => void) | undefined
 }) {
   const size = control.trait === "text" && control.field === "size"
   const look = control.look
@@ -71,7 +75,27 @@ export function NumberField({
   const field = useRef<HTMLInputElement>(null)
   const row = useRef<HTMLLabelElement>(null)
   const scrub = useRef<Scrub | null>(null)
+  const scrubHost = useRef<{ readonly target: HTMLSpanElement; readonly pointerId: number } | null>(null)
   const drafted = useRef<number | null>(null)
+  const arrowStep = useRef<string | null>(null)
+  const arrowTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const cancelRef = useRef<() => void>(() => undefined)
+
+  function clearArrowStep() {
+    if (arrowTimer.current !== null) clearTimeout(arrowTimer.current)
+    arrowTimer.current = null
+    arrowStep.current = null
+  }
+
+  function nextArrowStep(): string {
+    arrowStep.current ??= `number:${control.trait}.${control.field}:${String((numberStepSessions += 1))}`
+    if (arrowTimer.current !== null) clearTimeout(arrowTimer.current)
+    arrowTimer.current = setTimeout(() => {
+      arrowTimer.current = null
+      arrowStep.current = null
+    }, arrowStepIdle)
+    return arrowStep.current
+  }
 
   function readNumber(value: number) {
     return scale === undefined || control.desc.kind !== "number"
@@ -79,32 +103,83 @@ export function NumberField({
       : clampedOf({ ...control.desc, unit: "count" }, Math.round(value * scale))
   }
 
-  function commit(text: string) {
+  function commit(text: string, stepKey?: string) {
     setDraft(null)
     if (untouched(text, held)) return
     const typed = typedNumber(text)
     if (typed === null || !Number.isFinite(typed)) return
     const read = readNumber(typed)
-    if (read !== null && (read !== control.value || control.inherited)) onChange(read)
+    if (read !== null && (read !== control.value || control.inherited))
+      onChange(read, stepKey === undefined ? undefined : { step: stepKey })
   }
+
+  function releaseScrubCapture() {
+    const capture = scrubHost.current
+    scrubHost.current = null
+    if (capture !== null && capture.target.hasPointerCapture?.(capture.pointerId))
+      capture.target.releasePointerCapture(capture.pointerId)
+  }
+
+  function cancelScrub() {
+    if (scrub.current === null) return
+    scrub.current = null
+    releaseScrubCapture()
+    const hadDraft = drafted.current !== null
+    drafted.current = null
+    setDraft(null)
+    if (hadDraft) onCancelDraft?.()
+  }
+
+  useEffect(() => {
+    cancelRef.current = cancelScrub
+  })
+
+  useEffect(() => {
+    function onWindowKeyDown(event: globalThis.KeyboardEvent) {
+      if (composing(event) || event.key !== "Escape" || scrub.current === null) return
+      event.preventDefault()
+      event.stopPropagation()
+      cancelRef.current()
+    }
+    window.addEventListener("keydown", onWindowKeyDown, true)
+    return () => {
+      window.removeEventListener("keydown", onWindowKeyDown, true)
+      clearArrowStep()
+      cancelRef.current()
+    }
+  }, [])
 
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (composing(event)) return
-    if (event.key === "Enter") commit(event.currentTarget.value)
-    if (event.key === "Escape") setDraft(null)
+    if (event.key === "Enter") {
+      clearArrowStep()
+      commit(event.currentTarget.value)
+    }
+    if (event.key === "Escape") {
+      clearArrowStep()
+      if (scrub.current !== null) {
+        event.preventDefault()
+        event.stopPropagation()
+        cancelScrub()
+        return
+      }
+      setDraft(null)
+    }
     const moved = stepOf(event, step)
     if (moved === 0) return
     event.preventDefault()
-    commit(String(steppedFrom(event.currentTarget.value, held, typedNumber) + moved))
+    commit(String(steppedFrom(event.currentTarget.value, held, typedNumber) + moved), nextArrowStep())
   }
 
   function startScrub(event: PointerEvent<HTMLSpanElement>) {
     if (event.button !== 0 || shown === "") return
     event.preventDefault()
+    clearArrowStep()
     field.current?.blur()
     field.current?.focus()
     event.currentTarget.setPointerCapture(event.pointerId)
     scrub.current = { value: held.exact ?? Number(shown), x: event.clientX }
+    scrubHost.current = { target: event.currentTarget, pointerId: event.pointerId }
   }
 
   function moveScrub(event: PointerEvent<HTMLSpanElement>) {
@@ -117,17 +192,24 @@ export function NumberField({
       scrub.current = { ...from, x: to.x }
       return
     }
-    scrub.current = scrubAfter(to, Number(numberShown({ ...control, value: read }, scale).text))
+    const nextText = numberShown({ ...control, value: read }, scale).text
+    scrub.current = scrubAfter(to, Number(nextText))
     if (onDraft === undefined) return onChange(read)
     drafted.current = read
+    setDraft(nextText)
     onDraft(read)
   }
 
   function endScrub() {
+    if (scrub.current === null) return
     scrub.current = null
+    scrubHost.current = null
     const last = drafted.current
     drafted.current = null
-    if (last !== null) onChange(last)
+    setDraft(null)
+    if (last === null) return
+    if (last !== control.value || control.inherited) onChange(last)
+    else onCancelDraft?.()
   }
 
   const suffix = size ? "" : unit
@@ -168,7 +250,7 @@ export function NumberField({
           onPointerDown={startScrub}
           onPointerMove={moveScrub}
           onPointerUp={endScrub}
-          onPointerCancel={endScrub}
+          onPointerCancel={cancelScrub}
         >
           {Icon ? (
             <Icon size={14} className="size-3.5" strokeWidth={1.5} aria-hidden />
@@ -201,7 +283,8 @@ export function NumberField({
           value={value}
           onChange={(event) => setDraft(event.target.value)}
           onBlur={(event) => {
-            if (draft !== null) commit(event.currentTarget.value)
+            clearArrowStep()
+            if (scrub.current === null && draft !== null) commit(event.currentTarget.value)
           }}
           onKeyDown={onKeyDown}
         />
@@ -222,7 +305,7 @@ export function NumberField({
         onPointerDown={size ? startScrub : undefined}
         onPointerMove={size ? moveScrub : undefined}
         onPointerUp={size ? endScrub : undefined}
-        onPointerCancel={size ? endScrub : undefined}
+        onPointerCancel={size ? cancelScrub : undefined}
       >
         {size ? textCopy.size : control.label}
       </span>

@@ -16,11 +16,15 @@ export function SlideBackground({
   shown,
   palette,
   onFill,
+  onDraft,
+  onCancelDraft,
   paint,
 }: {
   shown: Pick<DesignShown, "background" | "fill" | "templateColors">
   palette: Palette
-  onFill: (paint: PanelPaint) => void
+  onFill: (paint: PanelPaint, options?: { readonly step?: string }) => void
+  onDraft?: ((paint: PanelPaint) => void) | undefined
+  onCancelDraft?: (() => void) | undefined
   paint: Desc
 }) {
   const { background } = shown
@@ -54,14 +58,18 @@ export function SlideBackground({
       <UnionControl
         control={control}
         palette={palette}
-        onChange={(value) => onFill(value as PanelPaint)}
+        onChange={(value, options) => onFill(value as PanelPaint, options)}
+        onDraft={onDraft === undefined ? undefined : (value) => onDraft(value as PanelPaint)}
+        onCancelDraft={onCancelDraft}
         inner={(props) =>
           props.control.field === "paint.solid" ? (
             <ColorPicker
               title={designCopy.background}
               value={background.value}
               palette={palette}
-              onPick={(solid) => onFill({ solid })}
+              onPick={(solid, options) => onFill({ solid }, options)}
+              onDraft={onDraft === undefined ? undefined : (solid) => onDraft({ solid })}
+              onCancelDraft={onCancelDraft}
               trigger={
                 <Button
                   type="button"

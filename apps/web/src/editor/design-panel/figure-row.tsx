@@ -58,6 +58,11 @@ export function FigureRow({
     live.current = null
     writeTurn(client, block, pose, held)
   }
+  const cancelled = () => {
+    setDraft(null)
+    live.current?.end()
+    live.current = null
+  }
   const angle = (degrees: number) => ({ ...shown, azimuth: wrapped(degrees) })
   const apart = (percent: number) => ({ ...shown, apart: percent / 100 })
   return (
@@ -70,6 +75,7 @@ export function FigureRow({
           kind="angle"
           onChange={(value) => written(angle(value as number))}
           onDraft={(value) => drafted(angle(value))}
+          onCancelDraft={cancelled}
         />
         <NumberField
           control={field("apart", designCopy.figureApart, Math.round(shown.apart * 100), 0, 100)}
@@ -78,6 +84,7 @@ export function FigureRow({
           kind="percent"
           onChange={(value) => written(apart(value as number))}
           onDraft={(value) => drafted(apart(value))}
+          onCancelDraft={cancelled}
         />
       </div>
     </DesignSection>

@@ -166,6 +166,8 @@ export function PickerBody({
   palette,
   picking = false,
   onPick,
+  onDraft,
+  onCancelDraft,
   onSwatch,
   onAdd,
   onBack,
@@ -175,7 +177,9 @@ export function PickerBody({
   value: doom.Color | undefined
   palette: Palette
   picking?: boolean
-  onPick: (color: doom.Color) => void
+  onPick: (color: doom.Color, options?: { readonly step?: string }) => void
+  onDraft?: ((color: doom.Color) => void) | undefined
+  onCancelDraft?: (() => void) | undefined
   onSwatch?: () => void
   onAdd?: () => void
   onBack?: () => void
@@ -214,7 +218,13 @@ export function PickerBody({
       />
       {picking ? (
         <>
-          <CustomColor value={value} palette={palette} onPick={onPick} />
+          <CustomColor
+            value={value}
+            palette={palette}
+            onPick={onPick}
+            onDraft={onDraft}
+            onCancelDraft={onCancelDraft}
+          />
           {tintShown.length > 0 ? (
             <div className="flex flex-col gap-2">
               <span className="text-[length:var(--type-caption)] text-quiet">{colorCopy.tints}</span>
@@ -305,6 +315,8 @@ export function ColorPicker({
   trigger,
   children,
   onPick,
+  onDraft,
+  onCancelDraft,
 }: {
   title: string
   value: doom.Color | undefined
@@ -315,13 +327,18 @@ export function ColorPicker({
   align?: "start" | "center" | "end"
   trigger: ReactElement
   children: ReactNode
-  onPick: (color: doom.Color) => void
+  onPick: (color: doom.Color, options?: { readonly step?: string }) => void
+  onDraft?: ((color: doom.Color) => void) | undefined
+  onCancelDraft?: (() => void) | undefined
 }) {
   const [open, setOpen] = useState(false)
   const [picking, setPicking] = useState(false)
   function setShown(next: boolean) {
     setOpen(next)
-    if (!next) setPicking(false)
+    if (!next) {
+      setPicking(false)
+      onCancelDraft?.()
+    }
   }
   return (
     <Popover modal={false} open={open} onOpenChange={setShown}>
@@ -342,8 +359,13 @@ export function ColorPicker({
           palette={palette}
           picking={picking}
           onPick={onPick}
+          onDraft={onDraft}
+          onCancelDraft={onCancelDraft}
           onAdd={() => setPicking(true)}
-          onBack={() => setPicking(false)}
+          onBack={() => {
+            setPicking(false)
+            onCancelDraft?.()
+          }}
           onClose={() => setShown(false)}
           {...(closesOnSwatch ? { onSwatch: () => setShown(false) } : {})}
         />

@@ -47,6 +47,8 @@ const toolOf = {
 
 const nudge = 1
 const nudgeFar = 10
+const nudgeStepIdle = 600
+let nudgeSessions = 0
 
 function live(args: KeyArgs): KeyArgs {
   const now = args.client.view()
@@ -61,6 +63,29 @@ export function useCanvasKeys(args: KeyArgs) {
   })
   useEffect(() => {
     let turning: Turning | null = null
+    let nudgeStep: {
+      readonly key: string
+      readonly ids: string
+      readonly timer: ReturnType<typeof setTimeout>
+    } | null = null
+    function clearNudgeStep() {
+      if (nudgeStep !== null) clearTimeout(nudgeStep.timer)
+      nudgeStep = null
+    }
+    function nextNudgeStep(ids: readonly doom.NodeId[]): string {
+      const target = ids.join(",")
+      const key =
+        nudgeStep !== null && nudgeStep.ids === target ? nudgeStep.key : `nudge:${String((nudgeSessions += 1))}`
+      if (nudgeStep !== null) clearTimeout(nudgeStep.timer)
+      nudgeStep = {
+        key,
+        ids: target,
+        timer: setTimeout(() => {
+          nudgeStep = null
+        }, nudgeStepIdle),
+      }
+      return key
+    }
     function settle() {
       if (turning === null) return
       endTurn(turning, latest.current.client, true)
@@ -98,6 +123,7 @@ export function useCanvasKeys(args: KeyArgs) {
         gestureFor(event, "slide")
       if (gesture === null) return
       const handled = () => event.preventDefault()
+      if (gesture !== "nudge" && gesture !== "nudge-far") clearNudgeStep()
       if (arranged(gesture, a)) {
         if (gesture !== "copy" && gesture !== "cut") handled()
         return
@@ -162,7 +188,7 @@ export function useCanvasKeys(args: KeyArgs) {
         handled()
         const by = gesture === "nudge" ? nudge : nudgeFar
         const writes = moveWrites(a.view, a.geometry, a.selection.ids, { x: step.x * by, y: step.y * by })
-        a.client.push(writes)
+        a.client.push(writes, { step: nextNudgeStep(a.selection.ids) })
       }
     }
     function up(event: KeyboardEvent) {
@@ -184,6 +210,7 @@ export function useCanvasKeys(args: KeyArgs) {
     return () => {
       window.removeEventListener("keydown", down)
       window.removeEventListener("keyup", up)
+      clearNudgeStep()
       settle()
       document.removeEventListener("copy", copied)
       document.removeEventListener("cut", copied)

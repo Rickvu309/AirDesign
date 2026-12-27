@@ -8,6 +8,7 @@ import { ColorPicker } from "@/design/color-picker"
 import { ColorField, fieldLook } from "@/design/controls/color"
 import { colorRows, idsWithColor, replaceColorWrites } from "./design-selection-colors"
 import { namedColorRows } from "./design-selection-names"
+import { designShown } from "./design-shown"
 import { DesignSection } from "./design-sections"
 import type { Selection } from "../deck-session/index"
 import type { EditorClient } from "../deck-session/index"
@@ -45,7 +46,15 @@ export function SelectionColors({
               title={selectionColorsCopy.section}
               value={color}
               palette={palette}
-              onPick={(picked) => client.push(replaceColorWrites(view, theme, scope, hex, picked))}
+              onPick={(picked, options) => {
+                designShown(client).set([])
+                client.push(
+                  replaceColorWrites(view, theme, scope, hex, picked),
+                  options?.step === undefined ? undefined : { step: options.step },
+                )
+              }}
+              onDraft={(picked) => designShown(client).set(replaceColorWrites(view, theme, scope, hex, picked))}
+              onCancelDraft={() => designShown(client).set([])}
               trigger={<Button type="button" variant="ghost" aria-labelledby={`${id}-${hex}`} className={fieldLook} />}
             >
               <ColorField id={`${id}-${hex}`} css={`#${hex}`} name={name} disclosure={false} />

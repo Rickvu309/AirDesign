@@ -9,7 +9,7 @@ function cleared(fields: readonly (readonly [string, Desc])[], changed: string):
 }
 
 export function RecordControl(props: ControlProps) {
-  const { control, palette, onChange, inner } = props
+  const { control, palette, onChange, onDraft, onCancelDraft, inner } = props
   const fields = control.desc.kind === "record" ? Object.entries(control.desc.fields) : []
   const held =
     typeof control.value === "object" && control.value !== null
@@ -25,7 +25,10 @@ export function RecordControl(props: ControlProps) {
     return inner?.({
       control: each,
       palette,
-      onChange: (next) => onChange({ ...held, ...cleared(fields, name), [name]: next }),
+      onChange: (next, options) => onChange({ ...held, ...cleared(fields, name), [name]: next }, options),
+      onDraft:
+        onDraft === undefined ? undefined : (next) => onDraft({ ...held, ...cleared(fields, name), [name]: next }),
+      onCancelDraft,
       inner,
     })
   }

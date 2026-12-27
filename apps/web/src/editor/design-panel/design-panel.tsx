@@ -3,7 +3,7 @@ import { toast } from "@/components/ui/toast"
 import * as doom from "@airdesign/doom"
 import { readableAccent, style } from "@airdesign/taste"
 import { sameSlideView, useDoomSlide } from "@airdesign/render"
-import { memo, useCallback, useMemo } from "react"
+import { memo, useCallback, useEffect, useMemo } from "react"
 import { designCopy, designFileCopy } from "@/copy/design-copy"
 import { editorCopy } from "@/copy/editor-copy"
 import { panelOfMany, type PanelModel, type PanelPaint } from "@/design/panel"
@@ -19,6 +19,7 @@ import { pickPicture } from "./picture-picker"
 import { RemoveAutoLayoutButton } from "./remove-auto-layout"
 import { frameAction } from "./frame-action"
 import { changeWrites, linkOf, type ChangeContext } from "./design-changes"
+import { designShown } from "./design-shown"
 import { storePicture, useShownPicture } from "../deck-session/index"
 import { nodeModel } from "./design-model"
 import { paintDesc } from "./design-model-fills"
@@ -89,6 +90,8 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
   const { view, slides } = usePanelView(client, slide)
   const blocks = useDeckBlocks(client)
   const ids = selection.ids.filter((id) => view.nodes.has(id))
+  const selectionKey = ids.join(",")
+  useEffect(() => () => designShown(client).set([]), [client, slide, selectionKey])
   const painted = useDoomSlide(view, slide, 1)
   const geometry = useMemo(() => geometryOf(painted.nodes ?? []), [painted.nodes])
   const theme = doom.deckOf(view).theme
@@ -164,10 +167,21 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
                   templateColors: palette.templateColors,
                 }}
                 palette={palette}
-                onFill={(paint) => {
+                onDraft={(paint) => {
+                  if (isImagePick(paint)) return
+                  const next = fillWrite(background, paint)
+                  if (next !== undefined) designShown(client).set([{ node: slide, prop: "fills", value: next }])
+                }}
+                onCancelDraft={() => designShown(client).set([])}
+                onFill={(paint, options) => {
+                  designShown(client).set([])
                   if (isImagePick(paint)) return pickPicture((file) => replaceImage([slide], file))
                   const next = fillWrite(background, paint)
-                  if (next !== undefined) client.push([{ node: slide, prop: "fills", value: next }])
+                  if (next !== undefined)
+                    client.push(
+                      [{ node: slide, prop: "fills", value: next }],
+                      options?.step === undefined ? undefined : { step: options.step },
+                    )
                 }}
               />
             )
@@ -273,12 +287,22 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
           onSelection={onSelection}
         />
       }
-      onChange={(control, value) => {
+      onDraft={(control, value) => {
+        if (control.trait === "fills" && control.field === "paint" && isImagePick(value)) return
+        if (control.trait === "link" && words !== null) return
+        designShown(client).set(changeWrites(context, control, value))
+      }}
+      onCancelDraft={() => designShown(client).set([])}
+      onChange={(control, value, options) => {
+        designShown(client).set([])
         if (control.trait === "fills" && control.field === "paint" && isImagePick(value))
           return pickPicture((file) => replaceImage(ids, file))
         const link = control.trait === "link" && words !== null ? linkOf(value) : undefined
         if (link !== undefined) return props.onLinkWords(link)
-        client.push(changeWrites(context, control, value))
+        client.push(
+          changeWrites(context, control, value),
+          options?.step === undefined ? undefined : { step: options.step },
+        )
         if (
           control.trait === "image" &&
           control.field === "mode" &&

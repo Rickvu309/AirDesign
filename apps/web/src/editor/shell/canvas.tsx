@@ -1,6 +1,6 @@
 import { orderKeyBetween, propOf } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
-import { deckLocale, useDoomSlide } from "@airdesign/render"
+import { useDoomSlide } from "@airdesign/render"
 import { newTextSize } from "@airdesign/taste"
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import type { Flight } from "../canvas-gestures/index"
@@ -11,7 +11,7 @@ import type { AssetUrls } from "@/editing/use-asset-urls"
 import { useHeldFigures } from "@/editing/use-held-figures"
 import { useDoomPictures } from "../deck-session/index"
 import { cropModeWrites, croppedPaint } from "../canvas-gestures/index"
-import { liveWrites, usePhotoShown } from "../photo-edit/index"
+import { useCanvasShown } from "./canvas-shown"
 import { usePictureNatural } from "./use-picture-natural"
 import { useCanvasPinch } from "./canvas-pinch"
 import { useLatestCallback } from "../slide-list/index"
@@ -39,7 +39,6 @@ import type { AiraTarget } from "@/aira/aira-target"
 import type { EditingRuns } from "@/editing/use-editing-now"
 import { canvasInset, type CanvasEdges, type ZoomKey } from "@/editing/canvas-zoom"
 
-const author: doom.Author = { kind: "person", id: "preview" }
 const emptyGeometry: SlideGeometry = { roots: [], byId: new Map() }
 
 export type CanvasCommands = {
@@ -130,19 +129,7 @@ export function DoomCanvas(props: CanvasProps) {
   const caret = session === null || words === null ? null : { ...words, node: session.node }
   const caretKey = caret === null ? "" : JSON.stringify(caret)
   useEffect(() => onWords?.(caret), [onWords, caretKey])
-  const photo = usePhotoShown(client)
-  const shown = useMemo(() => {
-    const photoWrites = liveWrites(view, photo)
-    const edits = [
-      ...(photoWrites.length === 0 ? [] : [{ once: "photo-preview", author, writes: photoWrites }]),
-      ...(preview === null ? [] : [{ once: "preview", author, writes: preview.writes }]),
-      ...(text.preview.length === 0 ? [] : [{ once: "text-preview", author, writes: text.preview }]),
-    ]
-    if (edits.length === 0) return view
-    const shown = doom.viewOf(view, edits)
-    deckLocale(shown, { before: view, writes: edits.flatMap((edit) => edit.writes) })
-    return shown
-  }, [view, preview, text.preview, photo])
+  const { shown, photo } = useCanvasShown(client, view, preview, text.preview)
   const painted = useDoomSlide(shown, slide, 1)
   const geometry = useMemo(() => (painted.nodes === null ? emptyGeometry : geometryOf(painted.nodes)), [painted.nodes])
   const current = kept(selection, geometry)
