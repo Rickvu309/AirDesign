@@ -11,6 +11,7 @@ import {
   type TextStyleName,
   type Theme,
 } from "@airdesign/doom"
+import type { CaretText } from "../text/index"
 import { hundredths } from "./design-values"
 
 export type TextLook = {
@@ -24,7 +25,11 @@ export type TextLook = {
   readonly color: Color
 }
 
-function lookFrom(font: string, style: Theme["textStyles"][TextStyleName], span: Span | undefined): TextLook {
+function lookFrom(
+  font: string,
+  style: Theme["textStyles"][TextStyleName],
+  span: Omit<Span, "end"> | undefined,
+): TextLook {
   const painted = paintedFace(font, style.weight, span?.bold)
   return {
     size: span?.size ?? style.size,
@@ -82,11 +87,15 @@ function agreed<T>(values: readonly T[]): { readonly value: T; readonly mixed: b
   return { value: first, mixed: values.some((value) => !sameValue(value, first)) }
 }
 
-export function shownText(text: Text, theme: Theme): TextShown {
-  const looks = looksOf(text, theme)
+function shownFrom(
+  style: TextStyleName,
+  looks: readonly TextLook[],
+  paras: readonly Para[],
+  alignV: Text["alignV"],
+): TextShown {
   const pick = <K extends keyof TextLook>(key: K) => agreed(looks.map((look) => look[key]))
   return {
-    style: text.style,
+    style,
     look: {
       size: pick("size"),
       font: pick("font"),
@@ -97,12 +106,23 @@ export function shownText(text: Text, theme: Theme): TextShown {
       strike: pick("strike"),
       color: pick("color"),
     },
-    align: agreed(text.paras.map((para) => para.align ?? "left")),
-    alignV: { value: text.alignV, mixed: false },
+    align: agreed(paras.map((para) => para.align ?? "left")),
+    alignV: { value: alignV, mixed: false },
     list: agreed(
-      text.paras.map((para) => (para.list === "bullet" ? "bullets" : para.list === "number" ? "numbers" : "none")),
+      paras.map((para) => (para.list === "bullet" ? "bullets" : para.list === "number" ? "numbers" : "none")),
     ),
   }
+}
+
+export function shownText(text: Text, theme: Theme): TextShown {
+  return shownFrom(text.style, looksOf(text, theme), text.paras, text.alignV)
+}
+
+export function shownCaretText(caret: CaretText, theme: Theme): TextShown {
+  const style = theme.textStyles[caret.style]
+  const themeFont = theme.fonts[caret.fontRole ?? style.font]
+  const looks = caret.looks.map((look) => lookFrom(look.font ?? themeFont, style, look))
+  return shownFrom(caret.style, looks, caret.paras, caret.alignV)
 }
 
 export const sizeToHundredths = (px: number): number => Math.round(px * hundredths)

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { propOf } from "@airdesign/doom"
 import { blankTextOf, draftWrites, holdsPaint, leaveWrites } from "./text-leave"
 import {
+  formatText,
   insertSlice,
   linkedWords,
   linkWords,
@@ -16,6 +17,7 @@ import {
   withParagraphs,
   type Look,
   type Mark,
+  type TextFormat,
   type TextSlice,
 } from "./text-edit"
 import { refusalText, tellRefusal, type EditorClient } from "../deck-session/index"
@@ -57,6 +59,7 @@ export type TextSession = {
   replace(from: number, to: number, insert: string, run?: Run): void
   paste(from: number, to: number, slice: TextSlice): void
   mark(mark: Mark): void
+  format(format: TextFormat): void
   link(link: string | null): void
   align(align: NonNullable<doom.Para["align"]>): void
   list(kind: "bullet" | "number"): void
@@ -269,7 +272,11 @@ export function useTextSession(
     })
   }
 
-  function change(next: Partial<Session> & { readonly draft: doom.Text }, changed: Changed | null = null) {
+  function change(
+    next: Partial<Session> & { readonly draft: doom.Text },
+    changed: Changed | null = null,
+    refocus = true,
+  ) {
     const now = ref.current
     if (now === null) return
     if (next.draft !== now.draft) {
@@ -281,7 +288,7 @@ export function useTextSession(
       }
       history.current = recorded(history.current, keptOf(now), changed, next.anchor ?? now.anchor)
     }
-    set({ ...now, ...next, sync: now.sync + 1 })
+    set({ ...now, ...next, sync: refocus ? now.sync + 1 : now.sync })
   }
 
   function turnText(kind: "undo" | "redo"): boolean {
@@ -329,6 +336,12 @@ export function useTextSession(
         return
       }
       change({ draft: toggleMark(now.draft, low, high, mark, baseOf(now.draft, doom.deckOf(viewRef.current).theme)) })
+    },
+    format(format) {
+      const now = live()
+      if (now === null) return
+      const next = formatText(now.draft, now.anchor, now.focus, now.pending, doom.deckOf(viewRef.current).theme, format)
+      change(next, null, format.kind !== "size" && format.kind !== "color")
     },
     link(link) {
       const now = live()

@@ -18,7 +18,7 @@ import { BrandColor } from "./brand-color"
 import { pickPicture } from "./picture-picker"
 import { RemoveAutoLayoutButton } from "./remove-auto-layout"
 import { frameAction } from "./frame-action"
-import { changeWrites, linkOf, type ChangeContext } from "./design-changes"
+import { changeWrites, linkOf, textFormatOf, type ChangeContext } from "./design-changes"
 import { storePicture, useShownPicture } from "../deck-session/index"
 import { nodeModel } from "./design-model"
 import { paintDesc } from "./design-model-fills"
@@ -38,7 +38,7 @@ import { FaceRow } from "./face-row"
 import { FigureRow } from "./figure-row"
 import type { EditorClient } from "../deck-session/index"
 import { sameIds, useDoomSlice } from "@/lib/doom-slice"
-import type { CaretWords } from "../text/index"
+import type { CaretText, TextFormat } from "../text/index"
 import { PhotoEditList, photoOn } from "../photo-edit/index"
 import { useOpenProduct } from "@/lib/open-product"
 
@@ -49,9 +49,10 @@ type Props = {
   readonly slideNumber: number
   readonly selection: Selection
   readonly onSelection: (selection: Selection) => void
-  readonly words: CaretWords | null
+  readonly caret: CaretText | null
   readonly onCrop: (id: doom.NodeId) => void
   readonly onLinkWords: (link: string | null) => void
+  readonly onFormatText: (format: TextFormat) => void
 }
 
 function backgroundFill(held: PanelPaint): PanelPaint | null {
@@ -194,9 +195,10 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
   const applyAccent = (accent: doom.Hex) => {
     if (!blocks.held()) pushLook(client, { colors: { accent1: accent } })
   }
-  const words = ids.length === 1 && props.words?.node === only ? props.words : null
+  const caret = ids.length === 1 && props.caret?.node === only ? props.caret : null
+  const words = caret?.words ?? null
   const pictureAlpha = ids.length === 1 ? shownPicture?.alpha : undefined
-  const models = ids.map((id) => nodeModel({ view, id, theme, slides, words, pictureAlpha }))
+  const models = ids.map((id) => nodeModel({ view, id, theme, slides, caret, words, pictureAlpha }))
   const [first, ...rest] = models
   if (first === undefined) return null
   const model: PanelModel = rest.length === 0 ? first : panelOfMany([first, ...rest])
@@ -278,6 +280,11 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
           return pickPicture((file) => replaceImage(ids, file))
         const link = control.trait === "link" && words !== null ? linkOf(value) : undefined
         if (link !== undefined) return props.onLinkWords(link)
+        if (caret !== null && (control.trait === "text" || control.trait === "textFill")) {
+          const format = textFormatOf(control, value)
+          if (format !== null) props.onFormatText(format)
+          return
+        }
         client.push(changeWrites(context, control, value))
         if (
           control.trait === "image" &&

@@ -7,6 +7,7 @@ import { defaultStroke, fillWrite, strokePaintWrite, wholeFraction } from "./des
 import { sizeFromHundredths, textWithWeight } from "./design-text-values"
 import { propOf } from "@airdesign/doom"
 import type { SlideGeometry } from "@/editing/slide-geometry"
+import type { TextFormat } from "../text/index"
 import { shapeWrite, shownShape } from "./design-shape-values"
 
 export type ChangeContext = {
@@ -220,6 +221,41 @@ export function linkOf(value: unknown): string | null | undefined {
   const target = value as { readonly kind?: string; readonly url?: string; readonly slide?: string } | null
   if (target === null || target.kind === "none") return null
   return target.kind === "url" ? addressOf(target.url) : target.slide
+}
+
+export function textFormatOf(control: PanelControl, value: unknown): TextFormat | null {
+  if (control.trait === "textFill" && control.field === "value") {
+    const color = onlyColor(value)
+    return color === undefined ? null : { kind: "color", color }
+  }
+  if (control.trait !== "text") return null
+  switch (control.field) {
+    case "style":
+      return typeof value === "string" ? { kind: "style", style: value as doom.TextStyleName } : null
+    case "weight": {
+      const picked = typeof value === "string" ? readStyleName(value) : undefined
+      return picked === undefined ? null : { kind: "weight", weight: picked.weight, italic: picked.italic }
+    }
+    case "size":
+      return typeof value === "number" ? { kind: "size", size: sizeFromHundredths(value) } : null
+    case "bold":
+    case "italic":
+    case "underline":
+    case "strike":
+      return typeof value === "boolean" ? { kind: "mark", mark: control.field, on: value } : null
+    case "align":
+      return typeof value === "string" ? { kind: "align", align: value as NonNullable<doom.Para["align"]> } : null
+    case "alignV":
+      return value === "top" || value === "center" || value === "bottom" ? { kind: "alignV", alignV: value } : null
+    case "list":
+      return value === "none" || value === "bullets" || value === "numbers" ? { kind: "list", list: value } : null
+    case "fill": {
+      const color = onlyColor(value)
+      return color === undefined ? null : { kind: "color", color }
+    }
+    default:
+      return null
+  }
 }
 
 export function changeWrites(context: ChangeContext, control: PanelControl, value: unknown): Writes {

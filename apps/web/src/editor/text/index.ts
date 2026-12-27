@@ -1,10 +1,12 @@
 export { blankLine } from "./text-blank-line"
 export {
-  type CaretWords,
+  type CaretText,
   type LinkedWords,
   type Look,
   type Mark,
+  type TextFormat,
   baseOf,
+  caretText,
   insertSlice,
   linkWords,
   linkedWords,

@@ -1,56 +1,75 @@
 import { productDefaults } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react"
-import { TemplateOverlays, templatePills, useTemplateMode, useTemplateStart } from "./shell/index"
-import { HeadRow, HeadRule, PanelHead } from "./slide-list/index"
+import { replaceDeckAddress } from "@/lib/slide-address"
+import { watchedValue } from "@/lib/watched"
+import {
+  DoomCanvas,
+  EditorToolbar,
+  GridLiveCanvas,
+  OpeningPage,
+  PanelToggle,
+  PresentSplit,
+  ResizablePanel,
+  Roomed,
+  SlidesZoomMenu,
+  TemplateOverlays,
+  idleCommands,
+  idleRun,
+  templatePills,
+  useAiraTabTitle,
+  useAiraTarget,
+  useCanvasRoom,
+  useChangedState,
+  useCurrentSlide,
+  useDeckAssetUrls,
+  useDeckMeasure,
+  useDeckStoredMeshes,
+  useEditorNotice,
+  useKeptOpen,
+  useKeptPanel,
+  useSlideIds,
+  useTemplateMode,
+  useTemplateStart,
+  type CanvasCommands,
+  type ShownPanel,
+} from "./shell/index"
+import {
+  HeadRow,
+  HeadRule,
+  PanelHead,
+  SlideSidebar,
+  addAfterKey,
+  useCompactEditor,
+  useFingerPointer,
+  useLatestCallback,
+  useSlideStrip,
+} from "./slide-list/index"
 import { ExportControl } from "@/export/export-control"
 import { useExport, usePrintKeyHeld } from "@/export/export-flow"
-import { ResizablePanel } from "./shell/index"
-import { useKeptOpen, useKeptPanel, type ShownPanel } from "./shell/index"
-import { PanelToggle } from "./shell/index"
-import { SlideSidebar } from "./slide-list/index"
-import { useCanvasRoom, useChangedState } from "./shell/index"
-import { watchedValue } from "@/lib/watched"
-import { useCompactEditor, useFingerPointer } from "./slide-list/index"
-import { idleRun } from "./shell/index"
-import { EditorToolbar } from "./shell/index"
-import { EditorToaster } from "./deck-session/index"
-import { ThinNoticeView } from "./deck-session/index"
-import { useEditorNotice } from "./shell/index"
+import {
+  EditorToaster,
+  SlideNotes,
+  ThinNoticeView,
+  Thumb,
+  noSelection,
+  typingPreview,
+  useAgentSlide,
+  type Selection,
+} from "./deck-session/index"
 import { SlideScreenshots } from "@/editing/use-slide-screenshots"
 import { usePresentKeys } from "@/present/present-keys"
 import { cn } from "@/lib/class-names"
 import type { Zoom } from "./canvas-gestures/index"
-import { Roomed } from "./shell/index"
-import { SlidesZoomMenu } from "./shell/index"
-import { useAiraTabTitle } from "./shell/index"
-import { useAiraTarget } from "./shell/index"
 import { AiraDeckPanel } from "@/aira/aira-deck-panel"
 import { DesignPanel } from "./design-panel/index"
-import { DoomCanvas, type CanvasCommands } from "./shell/index"
-import type { CaretWords } from "./text/index"
-import { EditorGrid } from "./grid/index"
-import { GridLiveCanvas } from "./shell/index"
-import { SlideNotes } from "./deck-session/index"
-import { useViewOnly, ViewedSidebar, ViewedSlide, ViewOnlyMark } from "./viewer/index"
-import { DeckPresentLayer, useDeckPresent } from "./viewer/index"
-import { PresentSplit } from "./shell/index"
-import { Thumb } from "./deck-session/index"
-import { typingPreview } from "./deck-session/index"
-import { noSelection, type Selection } from "./deck-session/index"
-import { useCurrentSlide } from "./shell/index"
+import type { CaretText, TextFormat } from "./text/index"
+import { EditorGrid, useGridHistoryKeys, useSlideStepKeys } from "./grid/index"
+import { DeckPresentLayer, ViewOnlyMark, ViewedSidebar, ViewedSlide, useDeckPresent, useViewOnly } from "./viewer/index"
 import { useDoomSlice } from "@/lib/doom-slice"
 import { useGridZoom } from "./use-grid-zoom"
 import { useEditorSizes } from "./use-editor-sizes"
 import { usePanelToggleFocus } from "./use-panel-toggle-focus"
-import { useDeckAssetUrls, useDeckMeasure, useDeckStoredMeshes } from "./shell/index"
-import { OpeningPage } from "./shell/index"
-import { useSlideStepKeys } from "./grid/index"
-import { useAgentSlide } from "./deck-session/index"
-import { useLatestCallback } from "./slide-list/index"
-import { useSlideIds } from "./shell/index"
-import { useGridHistoryKeys } from "./grid/index"
-import { addAfterKey, useSlideStrip } from "./slide-list/index"
 import type { Tool } from "./canvas-gestures/index"
 import { useDeckSize, useDoomDeck, useNewFile, type EditorClient, type OpenOptions } from "./deck-session/index"
 import { useSaveNotice } from "@/editing/save-shown"
@@ -125,9 +144,9 @@ function Editing({
   const openPanel = usePanelToggleFocus(open, setOpen)
   const [actionsOpen, setActionsOpen] = useState(false)
   const [toolbarHost] = useState(() => watchedValue<HTMLElement | null>(null))
-  const idle: CanvasCommands = { zoomTo: setZoom, zoomSelection: null, linkWords: () => undefined }
+  const idle = idleCommands(setZoom)
   const commands = useRef<CanvasCommands>(idle)
-  const [words, setWords] = useChangedState<CaretWords | null>(null)
+  const [caret, setCaret] = useChangedState<CaretText | null>(null)
   const presentButton = useRef<HTMLButtonElement>(null)
   const canvas = useCanvasRoom()
   const size = useDeckSize(client)
@@ -202,6 +221,7 @@ function Editing({
     if (grid) closeGrid()
   })
   const onLinkWords = useCallback((link: string | null) => commands.current.linkWords(link), [])
+  const onFormatText = useCallback((format: TextFormat) => commands.current.formatText(format), [])
   const finishAiraAway = useAiraTabTitle(title)
   const exporting = useExport(
     {
@@ -267,7 +287,7 @@ function Editing({
     onExport: (format: "pdf" | "pptx") => exporting.control.openDialog("export", format),
     onTryAgain: tryAgain,
     onTyping,
-    onWords: setWords,
+    onCaret: setCaret,
     cropping,
     onCropping: setCropping,
     ...(start.shapes === undefined ? {} : { shapes: start.shapes }),
@@ -467,9 +487,10 @@ function Editing({
                 slideNumber={slideNumber(strip.current)}
                 selection={selection}
                 onSelection={setSelection}
-                words={words}
+                caret={caret}
                 onCrop={setCropping}
                 onLinkWords={onLinkWords}
+                onFormatText={onFormatText}
               />
             ) : null}
           </ResizablePanel>
