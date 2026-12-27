@@ -19,6 +19,16 @@ export function useCanvasHover({
   readonly chainAt: (point: HoverPoint, geometry: SlideGeometry, view: doom.Doom) => readonly Placed[] | null
 }) {
   const point = useRef<HoverPoint | null>(null)
+  const queued = useRef<HoverPoint | null>(null)
+  const frame = useRef(0)
+
+  function cancel() {
+    queued.current = null
+    if (frame.current !== 0) {
+      cancelAnimationFrame(frame.current)
+      frame.current = 0
+    }
+  }
 
   function update(at: HoverPoint) {
     const a = latest.current
@@ -26,6 +36,26 @@ export function useCanvasHover({
     a.setHover(
       chain === null ? null : unitOf(chain, a.selection.inside, a.deep === true || at.metaKey || at.ctrlKey).id,
     )
+  }
+
+  function schedule(at: HoverPoint) {
+    queued.current = at
+    if (frame.current !== 0) return
+    frame.current = requestAnimationFrame(() => {
+      frame.current = 0
+      const next = queued.current
+      queued.current = null
+      if (next === null) return
+      const a = latest.current
+      if (active.current !== null || a.panning || a.texting) return
+      update(next)
+    })
+  }
+
+  function clear() {
+    cancel()
+    point.current = null
+    latest.current.setHover(null)
   }
 
   function restore() {
@@ -36,9 +66,15 @@ export function useCanvasHover({
   }
 
   useEffect(() => {
-    if (panning) latest.current.setHover(null)
-    else restore()
+    if (panning) {
+      cancel()
+      latest.current.setHover(null)
+    } else {
+      restore()
+    }
   }, [panning])
 
-  return { point, update, restore }
+  useEffect(() => cancel, [])
+
+  return { point, update, schedule, cancel, clear, restore }
 }

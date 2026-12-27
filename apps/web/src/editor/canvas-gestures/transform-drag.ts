@@ -217,7 +217,18 @@ function freelyResized(
   }
 }
 
+const heldTargets = new WeakMap<SlideGeometry, { readonly key: string; readonly targets: SnapTargets }>()
+
 function targetsFor(input: TransformInput, members: readonly Member[]): SnapTargets {
+  const key = `${String(input.size.w)}x${String(input.size.h)} ${members.map((member) => member.id).join(" ")}`
+  const held = heldTargets.get(input.geometry)
+  if (held?.key === key) return held.targets
+  const targets = freshTargets(input, members)
+  heldTargets.set(input.geometry, { key, targets })
+  return targets
+}
+
+function freshTargets(input: TransformInput, members: readonly Member[]): SnapTargets {
   const first = input.geometry.byId.get(members[0]!.id)
   const holder = first?.parent == null ? undefined : input.geometry.byId.get(first.parent)
   const siblings = holder === undefined ? input.geometry.roots : holder.children

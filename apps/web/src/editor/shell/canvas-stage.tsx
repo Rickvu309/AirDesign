@@ -31,6 +31,8 @@ import { useOpenProduct } from "@/lib/open-product"
 
 type TextApi = ReturnType<typeof useTextSession>
 
+const emptyBackground: readonly doom.ResolvedPaint[] = []
+
 export function CanvasStage({
   placed,
   stage,
@@ -283,7 +285,7 @@ export function CanvasStage({
                   >
                     <SlidePaint
                       nodes={flying}
-                      background={[]}
+                      background={emptyBackground}
                       size={size}
                       width={size.w * scale}
                       assetUrl={assetUrl}

@@ -1,8 +1,108 @@
 import * as doom from "@airdesign/doom"
 import { type Silhouette } from "@airdesign/render"
-import { apply, invert, type Placed, type Point } from "./slide-geometry"
+import { apply, invert, type Bounds, type Placed, type Point } from "./slide-geometry"
 
 type Skip = (id: doom.NodeId) => boolean
+
+const eps = 1e-4
+const emptyBounds: Bounds = { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity }
+const extents = new WeakMap<Placed, Bounds>()
+
+function inBounds(bounds: Bounds, at: Point, pad: number): boolean {
+  return (
+    at.x >= bounds.left - pad && at.x <= bounds.right + pad && at.y >= bounds.top - pad && at.y <= bounds.bottom + pad
+  )
+}
+
+function expandBounds(bounds: Bounds, pad: number): Bounds {
+  return pad <= 0
+    ? bounds
+    : {
+        left: bounds.left - pad,
+        top: bounds.top - pad,
+        right: bounds.right + pad,
+        bottom: bounds.bottom + pad,
+      }
+}
+
+function unionBounds(a: Bounds, b: Bounds): Bounds {
+  return {
+    left: Math.min(a.left, b.left),
+    top: Math.min(a.top, b.top),
+    right: Math.max(a.right, b.right),
+    bottom: Math.max(a.bottom, b.bottom),
+  }
+}
+
+function presetBounds(placed: Placed, geometry: Extract<doom.Resolved["geometry"], { kind: "preset" }>): Bounds {
+  const { w, h } = placed.node.box
+  const paths = doom.presetOutline(geometry.name, w, h, geometry.adjust)
+  if (paths === null) return placed.bounds
+  let left = Infinity
+  let top = Infinity
+  let right = -Infinity
+  let bottom = -Infinity
+  for (const path of paths) {
+    for (const ring of path.rings) {
+      for (const point of ring) {
+        const at = apply(placed.matrix, point)
+        if (at.x < left) left = at.x
+        if (at.y < top) top = at.y
+        if (at.x > right) right = at.x
+        if (at.y > bottom) bottom = at.y
+      }
+    }
+  }
+  return left <= right ? { left, top, right, bottom } : placed.bounds
+}
+
+function ownExtent(placed: Placed): Bounds | null {
+  if (placed.reveals !== null) return null
+  const { node, bounds } = placed
+  const { geometry, stroke, strokes, box } = node
+  if (geometry?.kind === "line") {
+    if (geometry.label !== undefined || geometry.arrows.some(doom.isCardinality)) return null
+    return expandBounds(bounds, (stroke?.weight ?? 1) / 2)
+  }
+  if (!paints(node)) return emptyBounds
+  if (geometry?.kind === "preset") return presetBounds(placed, geometry)
+  if (geometry?.kind === "path") {
+    const sides = strokes[0]?.kind === "solid" ? stroke?.sides : undefined
+    const stroked = stroke !== null && strokes.length > 0 && stroke.weight > 0 && sides === undefined
+    if (!stroked) return bounds
+    const localBounds = geometry.bounds ?? pathBounds.get(geometry)
+    if (localBounds === undefined) return null
+    const overhang = Math.max(
+      0,
+      -localBounds.x,
+      -localBounds.y,
+      localBounds.x + localBounds.width - box.w,
+      localBounds.y + localBounds.height - box.h,
+    )
+    return expandBounds(bounds, stroke.weight / 2 + overhang)
+  }
+  return bounds
+}
+
+function subtreeExtent(placed: Placed): Bounds | null {
+  const cached = extents.get(placed)
+  if (cached !== undefined) return cached
+  let extent = ownExtent(placed)
+  if (extent === null) return null
+  if (placed.children.length > 0) {
+    if (placed.node.clip) {
+      extent = unionBounds(extent, placed.bounds)
+    } else {
+      for (const child of placed.children) {
+        const childExtent = subtreeExtent(child)
+        if (childExtent === null) return null
+        extent = unionBounds(extent, childExtent)
+      }
+    }
+  }
+  extents.set(placed, extent)
+  return extent
+}
 
 function paints(node: doom.Resolved): boolean {
   if (node.fills.length > 0 || node.strokes.length > 0) return true
@@ -149,18 +249,32 @@ export function hitChain(
   reach: number,
   skip: Skip = () => false,
 ): readonly Placed[] | null {
+  const pad = reach + eps
   for (let index = nodes.length - 1; index >= 0; index -= 1) {
     const placed = nodes[index]!
+    const extent = subtreeExtent(placed)
+    if (extent !== null && !inBounds(extent, at, pad)) continue
     if (skip(placed.id)) continue
     if (placed.maskedBy !== null && !holds(placed.maskedBy, at)) continue
     if (placed.reveals !== null) {
       if (holds(placed.reveals, at)) return [placed]
       continue
     }
+    const hasChildren = placed.children.length > 0
+    const clipped = placed.node.clip
+    if (hasChildren && !clipped) {
+      const below = hitChain(placed.children, at, reach, skip)
+      if (below !== null) return [placed, ...below]
+      const own = ownExtent(placed)
+      if (own !== null && !inBounds(own, at, pad)) continue
+      const local = apply(invert(placed.matrix), at)
+      if (bodyHit(placed, local, reach)) return [placed]
+      continue
+    }
     const local = apply(invert(placed.matrix), at)
     const { w, h } = placed.node.box
-    const reachable = !placed.node.clip || (local.x >= 0 && local.y >= 0 && local.x <= w && local.y <= h)
-    const below = reachable && placed.children.length > 0 ? hitChain(placed.children, at, reach, skip) : null
+    const reachable = !clipped || (local.x >= 0 && local.y >= 0 && local.x <= w && local.y <= h)
+    const below = reachable && hasChildren ? hitChain(placed.children, at, reach, skip) : null
     if (below !== null) return [placed, ...below]
     if (bodyHit(placed, local, reach)) return [placed]
   }

@@ -40,6 +40,7 @@ import type { EditingRuns } from "@/editing/use-editing-now"
 import { canvasInset, type CanvasEdges, type ZoomKey } from "@/editing/canvas-zoom"
 
 const emptyGeometry: SlideGeometry = { roots: [], byId: new Map() }
+const emptyNodes: readonly doom.Resolved[] = []
 
 export type CanvasCommands = {
   zoomTo: (zoom: Zoom) => void
@@ -401,7 +402,7 @@ export function DoomCanvas(props: CanvasProps) {
       selected={current}
       onSelection={onSelection}
       client={client}
-      nodes={painted.nodes ?? []}
+      nodes={painted.nodes ?? emptyNodes}
       background={painted.background}
       assetUrl={paintUrl}
       session={text.session}
