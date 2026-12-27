@@ -85,6 +85,16 @@ function pasteHeld(context: ArrangeContext, copy: Clip): void {
     .then(() => pasteNow({ ...context, view: context.client.view() }, copy))
 }
 
+export function hasHeldClip(): boolean {
+  return held !== null
+}
+
+export function pasteHeldClip(context: ArrangeContext): boolean {
+  if (held === null) return false
+  pasteHeld(context, held)
+  return true
+}
+
 export function pastedLayers(context: ArrangeContext, data: DataTransfer | null): boolean {
   const mark = markIn(data?.getData("text/html") ?? "")
   if (mark === undefined) return false

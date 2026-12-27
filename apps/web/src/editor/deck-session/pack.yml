@@ -21,7 +21,8 @@ door:
     figure-writes.ts: [figureWrites, finishFigures, writeTurn]
     grid-move.ts: [GridMoveSide, gridAnchor, gridMovePlacement, sameGroups]
     held-undo.ts: [HeldUndo, holdUndo]
-    layer-menu.tsx: [LayerMenu]
+    layer-menu-items.ts: [LayerMenuItem, layerMenuItems]
+    layer-menu.tsx: [LayerMenu, layerMenuText]
     left-deck.ts: [whenLeft]
     look-writes.ts: [pushLook]
     notes.tsx: [SlideNotes, notesOf]
@@ -43,5 +44,5 @@ door:
     use-new-file.ts: [useNewFile]
     use-pictures.ts: [useDoomPictures]
     use-rebuild-notice.ts: [useRebuildNotice]
-max_public_names: 77
+max_public_names: 85
 max_lines: 2860

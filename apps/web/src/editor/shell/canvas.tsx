@@ -1,7 +1,7 @@
 import { orderKeyBetween } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 import { deckLocale, useDoomSlide } from "@airdesign/render"
-import { newTextSize, placedPictures } from "@airdesign/taste"
+import { newTextSize } from "@airdesign/taste"
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import type { Flight } from "../canvas-gestures/index"
 import type { Preview } from "../canvas-gestures/index"
@@ -29,9 +29,11 @@ import { useCanvasKeys } from "../grid/index"
 import { unpanned, useCanvasPan } from "../canvas-gestures/index"
 import { useCanvasPointer, type DrawRequest, type Tool } from "../canvas-gestures/index"
 import { idleRun } from "./actions-popover"
-import type { CanvasCard, StoredLogo } from "../canvas-gestures/index"
-import { drawIntent, iconIntent, iconSwapIntents, insertionTarget } from "../canvas-gestures/index"
-import { intentWrites } from "../deck-session/index"
+import type { CanvasCard } from "../canvas-gestures/index"
+import { drawIntent, hasHeldClip } from "../canvas-gestures/index"
+import { intentWrites, type LayerMenuItem } from "../deck-session/index"
+import { useCanvasRun } from "./canvas-run"
+import { runLayerMenuItem } from "./layer-actions"
 import type { RightPanel } from "./editor-toolbar"
 import type { ShapesShown } from "./shape-tool"
 import type { EditorClient } from "../deck-session/index"
@@ -276,50 +278,18 @@ export function DoomCanvas(props: CanvasProps) {
   })
   const paintUrl = useHeldFigures(view, props.assets.paintUrl)
 
-  const inserts = {
-    icon(name: string) {
-      const swapped = iconSwapIntents(view, current.ids, name)
-      if (swapped !== null) {
-        const made = intentWrites(view, swapped)
-        if (made !== null) client.push(made.writes)
-        return
-      }
-      const { parent, inside, anchor } = insertionTarget(view, { slide, size, geometry, selected: current.ids })
-      const id = client.mint()
-      const made = intentWrites(view, [iconIntent(view, parent, name, inside, anchor)], { mint: () => id })
-      if (made !== null && client.push(made.writes).ok) onSelection({ ids: [id], inside: null })
-    },
-    picture(file: File, name?: string) {
-      pictures.add(file, name)
-    },
-    stored(): readonly StoredLogo[] {
-      return placedPictures(client.view())
-        .filter((picture) => picture.name !== "")
-        .map(({ asset, name }) => ({ asset, name, url: pictures.assetUrl(asset) }))
-    },
-    reuse(asset: string, name: string) {
-      pictures.reuse(asset, name)
-    },
-  }
-
-  const latestInserts = useRef(inserts)
-  useLayoutEffect(() => {
-    latestInserts.current = inserts
+  const run = useCanvasRun({
+    client,
+    view,
+    geometry,
+    measure: props.measure,
+    selection: current,
+    slide,
+    size,
+    onSelection,
+    pictures,
+    onExport: props.onExport,
   })
-  const latestExport = useRef(props.onExport)
-  useEffect(() => {
-    latestExport.current = props.onExport
-  })
-  const run = useMemo(
-    () => ({
-      icon: (name: string) => latestInserts.current.icon(name),
-      picture: (file: File, name?: string) => latestInserts.current.picture(file, name),
-      stored: () => latestInserts.current.stored(),
-      reuse: (asset: string, name: string) => latestInserts.current.reuse(asset, name),
-      exportAs: (format: "pdf" | "pptx") => latestExport.current(format),
-    }),
-    [],
-  )
 
   const { cropping, onCropping } = props
   const [lone] = current.ids
@@ -531,6 +501,18 @@ export function DoomCanvas(props: CanvasProps) {
       run={run}
       panel={props.panel}
       shapes={props.shapes}
+      canPaste={hasHeldClip}
+      onLayerAction={(item: LayerMenuItem, nextSelection: Selection) =>
+        runLayerMenuItem(item, {
+          client,
+          view,
+          geometry,
+          measure: props.measure,
+          selection: nextSelection,
+          slide,
+          onSelection,
+        })
+      }
     />
   )
 }

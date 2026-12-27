@@ -428,3 +428,90 @@ it("names every pack tab in one labelled group, outside the listbox the search c
     await act(async () => panel.root.unmount())
   }
 })
+
+it("discovers and runs selected layer actions by typing group, front, lock, flip, or mask", async () => {
+  const host = window.document.createElement("div")
+  window.document.body.append(host)
+  const root = createRoot(host)
+  const runGroup = vi.fn()
+  const runFront = vi.fn()
+  const runLock = vi.fn()
+  const runFlip = vi.fn()
+  const runUnmask = vi.fn()
+  const finish = vi.fn()
+  const run = {
+    ...idleRun,
+    layers: () => [
+      {
+        key: "layer-group",
+        label: editorCopy.groupLayers,
+        shortcut: editorCopy.groupKey,
+        words: "group combine",
+        run: runGroup,
+      },
+      {
+        key: "layer-front",
+        label: editorCopy.bringToFront,
+        shortcut: editorCopy.bringToFrontKey,
+        words: "bring to front top arrange",
+        run: runFront,
+      },
+      {
+        key: "layer-lock",
+        label: editorCopy.lockLayer,
+        shortcut: editorCopy.lockKey,
+        words: "lock freeze",
+        run: runLock,
+      },
+      {
+        key: "layer-flip-horizontal",
+        label: editorCopy.flipHorizontal,
+        shortcut: editorCopy.flipHorizontalKey,
+        words: "flip horizontal mirror",
+        run: runFlip,
+      },
+      { key: "layer-unmask", label: editorCopy.removeMask, words: "remove mask unmask", run: runUnmask },
+    ],
+  }
+  try {
+    await act(async () =>
+      root.render(openedAs("deck", createElement(ActionsPanel, { run, finish, onFeedback: vi.fn() }))),
+    )
+    const input = host.querySelector("input")!
+    const type = (text: string) =>
+      act(async () => {
+        const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")?.set
+        setter?.call(input, text)
+        input.dispatchEvent(new window.Event("input", { bubbles: true }))
+      })
+    const pressEnter = () =>
+      act(async () => {
+        input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }))
+      })
+
+    await type("group")
+    expect(host.querySelectorAll("[data-actions-group='layer'] [role='option']")).toHaveLength(1)
+    await pressEnter()
+    expect(runGroup).toHaveBeenCalledTimes(1)
+    expect(finish).toHaveBeenCalledTimes(1)
+
+    await type("front")
+    await pressEnter()
+    expect(runFront).toHaveBeenCalledTimes(1)
+
+    await type("lock")
+    await pressEnter()
+    expect(runLock).toHaveBeenCalledTimes(1)
+
+    await type("flip")
+    await pressEnter()
+    expect(runFlip).toHaveBeenCalledTimes(1)
+
+    await type("mask")
+    await pressEnter()
+    expect(runUnmask).toHaveBeenCalledTimes(1)
+  } finally {
+    await act(async () => root.unmount())
+    host.remove()
+  }
+})
