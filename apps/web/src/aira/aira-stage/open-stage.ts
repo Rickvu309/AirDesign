@@ -447,9 +447,10 @@ export function openStage(canvas: HTMLCanvasElement, panel: HTMLElement, first: 
   function show(next: Scene) {
     const before = scene
     scene = next
-    measure()
-    if (!placed) return
     const cues = cuesBetween(before, next)
+    const typingOnly = placed && cues.length === 1 && cues[0]?.act === "type"
+    if (!typingOnly) measure()
+    if (!placed) return
     if (quiet()) {
       if (cues.length > 0) settle()
       return

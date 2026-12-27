@@ -48,6 +48,47 @@ function sinceKept(messages: readonly ModelMessage[]) {
 
 const notKept: ReadonlySet<number> = new Set([400, 412])
 
+type TextBatcher = {
+  readonly push: (text: string) => void
+  readonly flush: () => void
+}
+
+function batchText(update: ((event: AiraEvent) => void) | undefined): TextBatcher {
+  if (update === undefined) return { push: () => undefined, flush: () => undefined }
+  let pending = ""
+  let frame: number | undefined
+  const schedule = typeof globalThis.requestAnimationFrame === "function" ? globalThis.requestAnimationFrame : undefined
+  const unschedule = typeof globalThis.cancelAnimationFrame === "function" ? globalThis.cancelAnimationFrame : undefined
+  const flush = () => {
+    if (frame !== undefined) {
+      unschedule?.(frame)
+      frame = undefined
+    }
+    if (pending === "") return
+    const text = pending
+    pending = ""
+    update({ type: "text", text })
+  }
+  const push = (text: string) => {
+    if (text === "") return
+    if (schedule === undefined) {
+      update({ type: "text", text })
+      return
+    }
+    pending += text
+    if (frame === undefined) {
+      frame = schedule(() => {
+        frame = undefined
+        if (pending === "") return
+        const chunk = pending
+        pending = ""
+        update({ type: "text", text: chunk })
+      })
+    }
+  }
+  return { push, flush }
+}
+
 async function takeTurn(
   send: typeof fetch,
   ask: string,
@@ -58,6 +99,7 @@ async function takeTurn(
   early?: EarlyCalls,
 ): Promise<Turned> {
   const cut: Turned = { kind: "dropped", end: "connection-lost" }
+  const textBatch = batchText(update)
   try {
     const post = (body: { readonly after?: string; readonly messages: readonly ModelMessage[] }) =>
       send(airaRoutes.turn.path, {
@@ -78,9 +120,12 @@ async function takeTurn(
       if (line === undefined) continue
       if (line.type === "text") {
         early?.text(line.text)
-        update?.({ type: "text", text: line.text })
-      } else if (line.type === "tool-start") update?.(line)
-      else if (line.type === "tool") {
+        textBatch.push(line.text)
+      } else if (line.type === "tool-start") {
+        textBatch.flush()
+        update?.(line)
+      } else if (line.type === "tool") {
+        textBatch.flush()
         const { input, summary, ...call } = line
         update?.({ ...call, ...(summary === undefined ? {} : { summary }) })
         early?.call({ type: "tool_use", id: call.id, name: call.name, input })
@@ -92,6 +137,8 @@ async function takeTurn(
     }
   } catch {
     return signal.aborted ? { kind: "ended", end: "stopped" } : cut
+  } finally {
+    textBatch.flush()
   }
   return signal.aborted ? { kind: "ended", end: "stopped" } : cut
 }
