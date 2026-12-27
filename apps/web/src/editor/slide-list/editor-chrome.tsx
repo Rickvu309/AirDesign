@@ -110,7 +110,7 @@ export function GridHead({ title, save, canAdd, onAdd, onSlides, onRename, onTra
         {...(onRename === undefined ? {} : { onRename })}
         {...(onTrash === undefined ? {} : { onTrash })}
       />
-      {save === null ? null : <LiveSaveStatus source={save} />}
+      {save === null ? null : <LiveSaveStatus source={save} className="max-w-52 shrink-0" />}
       <Button
         type="button"
         variant="ghost"
@@ -211,7 +211,7 @@ export function SidebarHead({
           </Button>
         )}
       </div>
-      {save === null ? null : <LiveSaveStatus source={save} />}
+      {save === null ? null : <LiveSaveStatus source={save} className="mt-1 self-start" />}
     </div>
   )
 }
