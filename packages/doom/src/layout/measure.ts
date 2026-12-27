@@ -14,6 +14,7 @@ import { listNumbers } from "../model/index.js"
 import { resolveColor } from "../model/index.js"
 import type { Px } from "../model/index.js"
 import { lineBaseline } from "./line-baseline.js"
+import { cachedLayout, cachedMeasure } from "./measure-cache.js"
 import type { ResolvedLine } from "../model/index.js"
 import {
   type Cased,
@@ -99,6 +100,7 @@ function lookOf(span: Span | undefined, base: Base, theme: Theme): CasedLook {
 }
 
 function cased(char: string, mode: Cased, after: string | undefined): string {
+  if (mode === null) return char
   const turned =
     mode === "upper"
       ? char.toUpperCase()
@@ -472,22 +474,5 @@ export function measureWith(widths: FontWidths, probe?: MeasureProbe): Measure {
 }
 
 export function measureWithLayout(layout: MeasureLayout): Measure {
-  return cachedMeasure(measureOnce({}, undefined, layout))
-}
-
-function cachedMeasure(measure: Measure): Measure {
-  const known = new WeakMap<Text, WeakMap<Theme, Map<Px | null, Measured>>>()
-  return (text, theme, width, fit) => {
-    if (fit !== undefined) return measure(text, theme, width, fit)
-    let themes = known.get(text)
-    if (themes === undefined) known.set(text, (themes = new WeakMap()))
-    let widthsOf = themes.get(theme)
-    if (widthsOf === undefined) themes.set(theme, (widthsOf = new Map()))
-    let measured = widthsOf.get(width)
-    if (measured === undefined) {
-      measured = measure(text, theme, width)
-      if (!measured.lines.some((line) => line.pending)) widthsOf.set(width, measured)
-    }
-    return measured
-  }
+  return cachedMeasure(measureOnce({}, undefined, cachedLayout(layout)))
 }
