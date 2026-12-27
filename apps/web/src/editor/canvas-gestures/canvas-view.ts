@@ -27,8 +27,13 @@ export function steppedScale(scale: number, direction: 1 | -1): number {
   return boundedScale(found ?? scale)
 }
 
-export function wheelScale(scale: number, deltaY: number): number {
-  return boundedScale(scale * Math.exp(-deltaY * 0.01))
+const wheelPixels = [1, 16, 800] as const
+const wheelZoomCap = 16
+
+export function wheelScale(scale: number, deltaY: number, deltaMode = 0): number {
+  const pixels = deltaY * (wheelPixels[deltaMode] ?? 1)
+  const step = Math.max(-wheelZoomCap, Math.min(wheelZoomCap, pixels))
+  return boundedScale(scale * Math.exp(-step * 0.01))
 }
 
 export function percentOf(scale: number): number {

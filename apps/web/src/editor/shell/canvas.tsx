@@ -13,18 +13,17 @@ import { useDoomPictures } from "../deck-session/index"
 import { cropModeWrites, croppedPaint } from "../canvas-gestures/index"
 import { liveWrites, usePhotoShown } from "../photo-edit/index"
 import { usePictureNatural } from "./use-picture-natural"
-import { anchorOffset, type ZoomAnchor } from "./canvas-anchor"
 import { useCanvasPinch } from "./canvas-pinch"
 import { useLatestCallback } from "../slide-list/index"
-import { useCanvasWheel } from "./use-canvas-wheel"
+import { useCanvasZoom } from "./use-canvas-zoom"
 import { useTextAboveKeyboard } from "./keyboard-lift"
-import { scaleOf, scaleToFill, steppedScale, type Size, type Zoom } from "../canvas-gestures/index"
+import { scaleToFill, steppedScale, type Size, type Zoom } from "../canvas-gestures/index"
 import { kept, type Rect, type Selection } from "../deck-session/index"
 import { aroundPlaced, apply, geometryOf, invert, type Point, type SlideGeometry } from "@/editing/slide-geometry"
 import { linkedWords, useTextSession, type CaretWords } from "../text/index"
 import type { Watched } from "@/lib/watched"
 import { useCanvasKeys } from "../grid/index"
-import { unpanned, useCanvasPan } from "../canvas-gestures/index"
+import { useCanvasPan } from "../canvas-gestures/index"
 import { useCanvasPointer, type DrawRequest, type Tool } from "../canvas-gestures/index"
 import { idleRun } from "./actions-popover"
 import type { CanvasCard, StoredLogo } from "../canvas-gestures/index"
@@ -95,12 +94,6 @@ export function DoomCanvas(props: CanvasProps) {
   const [marquee, setMarquee] = useState<Rect | null>(null)
   const [hover, setHover] = useState<doom.NodeId | null>(null)
   const { actionsOpen, onActionsOpen: setActionsOpen } = props
-  const anchor = useRef<ZoomAnchor | null>(null)
-  const unmeasured = useRef<{
-    readonly next: Zoom
-    readonly about?: { readonly clientX: number; readonly clientY: number } | undefined
-    readonly point?: Point | undefined
-  } | null>(null)
 
   const { size } = doom.deckOf(view)
   const viewport = props.viewport
@@ -153,55 +146,19 @@ export function DoomCanvas(props: CanvasProps) {
   const current = kept(selection, geometry)
   const panning = space || tool === "hand"
 
-  function zoomTo(next: Zoom, about?: { readonly clientX: number; readonly clientY: number }, point?: Point) {
-    const element = stage.current
-    const paper = slideBox.current
-    if (
-      element !== null &&
-      viewport !== null &&
-      (element.clientWidth !== viewport.w || element.clientHeight !== viewport.h)
-    ) {
-      unmeasured.current = { next, about, point }
-      return
-    }
-    if (next === "fit") {
-      anchor.current = null
-      pan.moveTo(unpanned)
-    } else if (element !== null && paper !== null) {
-      const rect = element.getBoundingClientRect()
-      const at =
-        about !== undefined
-          ? { x: about.clientX - rect.left, y: about.clientY - rect.top }
-          : point !== undefined
-            ? { x: canvasInset.side + room.w / 2, y: edges.head + canvasInset.gap + room.h / 2 }
-            : { x: rect.width / 2, y: rect.height / 2 }
-      const box = paper.getBoundingClientRect()
-      const held = {
-        point: point ?? { x: (rect.left + at.x - box.left) / scale, y: (rect.top + at.y - box.top) / scale },
-        at,
-      }
-      if (scaleOf(next, room, size) === scale) pan.moveTo(anchorOffset(element, paper, held, scale, pan.position()))
-      else anchor.current = held
-    }
-    props.onZoom(next)
-  }
-
-  useLayoutEffect(() => {
-    const asked = unmeasured.current
-    unmeasured.current = null
-    if (asked !== null) zoomTo(asked.next, asked.about, asked.point)
-  }, [viewport?.w, viewport?.h])
-
-  useLayoutEffect(() => {
-    const held = anchor.current
-    const element = stage.current
-    const paper = slideBox.current
-    anchor.current = null
-    if (held === null || element === null || paper === null) return
-    pan.moveTo(anchorOffset(element, paper, held, scale, pan.position()))
-  }, [scale])
-
-  useCanvasWheel({ stage, viewport, scale, pan, zoomTo })
+  const { zoomTo, liveScale, flushGlide } = useCanvasZoom({
+    stage,
+    slideBox,
+    viewport,
+    room,
+    size,
+    edges,
+    zoom,
+    scale,
+    slide,
+    pan,
+    onZoom: props.onZoom,
+  })
 
   const theme = doom.deckOf(shown).theme
 
@@ -416,7 +373,7 @@ export function DoomCanvas(props: CanvasProps) {
     if (props.card !== undefined) return
     if (key === "fit") zoomTo("fit")
     else if (key === "actual") zoomTo(1)
-    else if (key === "in" || key === "out") zoomTo(steppedScale(scale, key === "in" ? 1 : -1))
+    else if (key === "in" || key === "out") zoomTo(steppedScale(liveScale(), key === "in" ? 1 : -1))
     else {
       const frame = aroundPlaced(current.ids.flatMap((id) => geometry.byId.get(id) ?? []))
       if (frame === null) return
@@ -505,6 +462,7 @@ export function DoomCanvas(props: CanvasProps) {
       onCropEnd={() => onCropping(null)}
       keepUrl={props.assets.keepUrl}
       onPointerDown={(event) => {
+        flushGlide()
         if (event.pointerType === "touch" && event.isPrimary) beforeTouch.current = current
         if (!pinches || !pinch.down(event)) pointer.down(event)
       }}
@@ -517,7 +475,10 @@ export function DoomCanvas(props: CanvasProps) {
       onPointerCancel={(event) => {
         if (!pinches || !pinch.up(event)) pointer.cancel()
       }}
-      onDoubleClick={pointer.double}
+      onDoubleClick={(event) => {
+        flushGlide()
+        pointer.double(event)
+      }}
       onDragOver={pictures.over}
       onDrop={pictures.drop}
       pictureNotice={pictures.notice}

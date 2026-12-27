@@ -32,4 +32,13 @@ describe("canvas view", () => {
     expect(wheelScale(1, -50)).toBeGreaterThan(1)
     expect(wheelScale(1, 50)).toBeLessThan(1)
   })
+
+  it("normalizes line and page wheel modes while keeping fine trackpad deltas smooth", () => {
+    const lineNotch = wheelScale(1, -3, 1)
+    expect(lineNotch).toBeGreaterThan(1.15)
+    expect(lineNotch).toBeLessThan(1.2)
+    expect(wheelScale(1, -1, 2)).toBeCloseTo(lineNotch)
+    expect(wheelScale(1, -120, 0)).toBeCloseTo(lineNotch)
+    expect(wheelScale(1, -4, 0)).toBeCloseTo(Math.exp(0.04))
+  })
 })
