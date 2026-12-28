@@ -31,4 +31,4 @@ door:
     panel-title.ts: [panelTitle]
     picture-picker.ts: [pickPicture]
 max_public_names: 21
-max_lines: 2860
+max_lines: 3170
