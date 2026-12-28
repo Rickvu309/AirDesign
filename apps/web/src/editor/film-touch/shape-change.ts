@@ -21,10 +21,13 @@ const isHidden = (view: doom.Doom, id: doom.NodeId) => doom.propOf(view.nodes.ge
 const tidy = (value: number) => Math.round(value * 1000) / 1000
 
 const placing: ReadonlySet<doom.Write["prop"]> = new Set(["box", "hidden", "parent", "geometry", "radius", "layout"])
-export const places = (writes: readonly doom.Write[]) => writes.some(({ prop }) => placing.has(prop))
+const places = (writes: readonly doom.Write[]) => writes.some(({ prop }) => placing.has(prop))
+
+const rewords = (was: doom.Doom, { node, prop, value }: doom.Write) =>
+  prop === "text" && (value as doom.Text | null)?.chars !== doom.propOf(was.nodes.get(node), "text")?.chars
 
 export function changedBy(was: doom.Doom, now: doom.Doom, writes: readonly doom.Write[]): Changed | null {
-  if (writes.some(({ prop }) => prop === "geometry")) return null
+  if (!places(writes) || writes.some((write) => write.prop === "geometry" || rewords(was, write))) return null
   const all = writes.flatMap(({ node, prop, value }) => {
     const [before, later] = [boxOf(was, node), boxOf(now, node)]
     if (before === undefined || later === undefined) return []
@@ -38,13 +41,17 @@ export function changedBy(was: doom.Doom, now: doom.Doom, writes: readonly doom.
 export function joinedTo(last: Changed | null, next: Changed | null): Changed | null {
   if (last === null || next === null || last.size !== next.size) return next
   const onward = [...next].every(([id, { was }]) => doom.sameValue(last.get(id)?.now, was))
-  return onward ? new Map([...next].map(([id, place]) => [id, { ...place, was: last.get(id)!.was }])) : next
+  if (!onward) return next
+  const both = [...next].map(([id, place]) => [id, { ...place, was: last.get(id)!.was }] as const)
+  return both.every(([, { was, now, out }]) => out === null && doom.sameValue(was, now)) ? null : new Map(both)
 }
 
 export const stillStands = (seen: doom.Doom, changed: Changed) =>
   [...changed].every(
     ([id, { now, out }]) => doom.sameValue(boxOf(seen, id), now) && isHidden(seen, id) === (out !== null),
   )
+
+export const takenOut = (changed: Changed) => [...changed.values()].some(({ out }) => out !== null)
 
 function movedBy(box: Box, { was, now }: Place, by: number): Box {
   const [w, h] = [was.w === 0 ? 1 : now.w / was.w, was.h === 0 ? 1 : now.h / was.h]

@@ -45,6 +45,8 @@ export const filmShapeCopy = {
   askAira: (shape: Shape) => `Ask Aira to fit this ${lower(shape)}`,
   changedIn: (shape: Shape) => `Changed in ${lower(shape)} only`,
   changeInAll: "Change in all",
+  goneIn: (shape: Shape) => `Deleted in ${lower(shape)} only`,
+  goneInAll: "Delete in all",
   sameAs: (made: Shape) => `Same as ${lower(made)}`,
   everyFormat: (made: Shape) => `This would change every format. Do it in ${lower(made)}.`,
   more: (shape: Shape) => `More for ${lower(shape)}`,
