@@ -1,8 +1,9 @@
+import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 import { filmShapeCopy } from "@/copy/film-shape-copy"
-import { calmWish, flashesNow, momentsOf } from "./flash-warning"
+import { calmWish, momentsOf, sameVideo } from "./flash-warning"
 import { filmOf, readFilm } from "@/film-read/read-film"
-import { filmWith, shot } from "./testing/film-file"
+import { edited, filmWith, shot } from "./testing/film-file"
 
 it("counts a moment once when it flashes in several formats, and tells Aira when and where", () => {
   const moments = momentsOf([
@@ -23,14 +24,15 @@ it("counts a moment once when it flashes in several formats, and tells Aira when
   expect(calmWish(moments.slice(0, 1), film, 1)).toContain("0:01.0 to 0:02.0 in shot 1.")
 })
 
-it("finds a flash again after the video was changed, names every shot it runs over, and forgets one whose shot is gone", () => {
-  const made = { ...filmOf(readFilm(filmWith(shot, shot, shot)))!, bpm: 60, fps: 60 }
-  const [one, two, three] = made.shots
-  const long = 60 * one.beats
-  const flashes = [{ shape: "wide" as const, from: long + 30, to: 2 * long + 30 }]
-  const longer = { ...made, shots: [{ ...one, beats: one.beats * 2 }, two!, three!] as typeof made.shots }
-  const moved = flashesNow(flashes, made, longer)
-  expect(moved).toEqual([{ shape: "wide", from: 2 * long + 30, to: 3 * long + 30 }])
-  expect(calmWish(momentsOf(moved), longer, 1)).toContain("in shots 2 to 3.")
-  expect(flashesNow(flashes, made, { ...made, shots: [one, three!] })).toEqual([])
+it("holds a warning while the video is as it was made, and lets it go once a person changed something", () => {
+  const made = filmWith(shot, shot)
+  const [one, two] = doom.slidesOf(made)
+  const lasts = (view: doom.Doom, beats: number) =>
+    edited(view, [{ node: "f:0", prop: "origin", value: { block: doom.shotBlock, props: { ...shot, beats } } }])
+  const changed = lasts(made, 6)
+  expect(sameVideo(made, made)).toBe(true)
+  expect(sameVideo(made, edited(made, [{ node: one!.id, prop: "name", value: "Start" }]))).toBe(true)
+  expect(sameVideo(made, changed)).toBe(false)
+  expect(sameVideo(made, lasts(changed, shot.beats))).toBe(true)
+  expect(sameVideo(made, edited(made, [{ node: two!.id, prop: "parent", value: null }]))).toBe(false)
 })

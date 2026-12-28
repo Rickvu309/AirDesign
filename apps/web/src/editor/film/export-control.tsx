@@ -24,7 +24,7 @@ import { type FilmFormats, useFilmFormats } from "./film-formats"
 import { useWatchedValue } from "@/lib/watched"
 import { lengthOf } from "@/film-watch/film-time"
 import type { FilmPlayer } from "@/film-watch/use-film-player"
-import { flashesNow, FlashWarning, momentsOf } from "./flash-warning"
+import { FlashWarning, momentsOf, sameVideo } from "./flash-warning"
 
 const words = filmCopy.export
 
@@ -169,7 +169,11 @@ function failedWords({ kind, row, saves }: Done): string | null {
   )
 }
 
-type Exported = Cover & { readonly lost: readonly string[]; readonly asked: string }
+type Exported = Cover & {
+  readonly lost: readonly string[]
+  readonly asked: string
+  readonly view: doom.Doom
+}
 
 export function ExportControl({
   client,
@@ -211,8 +215,10 @@ export function ExportControl({
   const isKept = exported !== null && (kind === "making" || (done !== null && done.saves.length > 0))
   const { lost, trying } = isKept ? { lost: exported.lost, trying: false } : typefaces
   const flashes = done?.flashes ?? []
-  const moments = momentsOf(exported === null ? [] : flashesNow(flashes, exported.film, shown))
-  const flashing = momentsOf(flashes).length
+  const moments = momentsOf(flashes)
+  const flashing = moments.length
+  const now = useViewWhile(client, flashing > 0)
+  const stands = useMemo(() => exported !== null && sameVideo(exported.view, now), [exported, now])
   const asked = [every ? "every" : shape, wish.size, wish.quality].join(" ")
   const isAgain = kind === "made" && exported?.asked === asked
   const failed = done === null ? null : failedWords(done)
@@ -241,15 +247,23 @@ export function ExportControl({
   const cover = shape === first ? file : named(shape)
   const videos = async (live: () => boolean) => {
     if (!every) return [{ shape, name: `${cover}.mp4` }]
-    const each = await read(client.view())
+    const view = client.view()
+    const each = await read(view)
     const [one] = each
     const lost = [...new Set(each.flatMap((video) => video.lost))]
     if (one !== undefined && live())
-      setExported({ film: one.film, size: wish.size, name: `${named(one.shape)}.png`, lost, asked })
+      setExported({ film: one.film, size: wish.size, name: `${named(one.shape)}.png`, lost, asked, view })
     return each.map(({ film, shape }) => ({ film, shape, name: `${named(shape)}.mp4` }))
   }
   const start = () => {
-    setExported({ film: shown, size: wish.size, name: `${cover}.png`, lost: typefaces.lost, asked })
+    setExported({
+      film: shown,
+      size: wish.size,
+      name: `${cover}.png`,
+      lost: typefaces.lost,
+      asked,
+      view: client.view(),
+    })
     setTurn(0)
     void make(wish, videos)
   }
@@ -301,7 +315,7 @@ export function ExportControl({
             <p className="text-[length:var(--type-dense)] text-pretty text-danger-text">{failed}</p>
           )}
           <FlashWarning
-            moments={moments}
+            moments={stands ? moments : []}
             turn={turn}
             film={shown}
             shape={shape}
