@@ -2,6 +2,7 @@ import { createHash } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import { expect, type Page } from "@playwright/test"
 import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
+import { filmTimeCopy } from "../../apps/web/src/copy/film-time-copy.ts"
 import { undoCopy } from "../../apps/web/src/copy/undo-copy.ts"
 import { test } from "./api-stack"
 import { filmGrounds } from "./film-editor-art"
@@ -56,7 +57,7 @@ test("a film an agent makes from layers plays in the open tab, and a person cuts
   const length = page.getByRole("slider", { name: filmCopy.length("Harbour") })
   await length.focus()
   await page.keyboard.press("ArrowRight")
-  await expect(length).toHaveAttribute("aria-valuetext", filmCopy.beats(3))
+  await expect(length).toHaveAttribute("aria-valuetext", filmTimeCopy.lasts(3 / 2))
   await shot(page, "Words").focus()
   await page.keyboard.press("Home")
   await page.keyboard.press("ControlOrMeta+d")

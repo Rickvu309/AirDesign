@@ -1,7 +1,9 @@
 import type { KeyboardEvent as ReactKeyboardEvent } from "react"
 import { composing } from "@/lib/composing"
 
-const overlay = '[role="menu"], [data-slot="popover-content"], [role="dialog"], [role="alertdialog"]'
+const overlay = ['[role="menu"]', '[data-slot="popover-content"]', '[role="dialog"]', '[role="alertdialog"]']
+  .map((each) => `${each}:not([data-beside])`)
+  .join(", ")
 
 export function editorOwnsKey(event: KeyboardEvent | ReactKeyboardEvent): boolean {
   if (document.querySelector("[data-editor-frame][inert]") !== null) return false

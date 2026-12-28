@@ -1,17 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import {
-  beatsOf,
-  clockShown,
-  frameAt,
-  lengthOf,
-  placeAt,
-  rulerStep,
-  shotAt,
-  startOf,
-  steppedBeat,
-} from "@/film-watch/film-time"
-import { lengthLimits, lengthWrites } from "./film-writes"
+import { beatsOf, clockShown, frameAt, lengthOf, placeAt, shotAt, startOf, steppedBeat } from "@/film-watch/film-time"
+import { roomIn, lengthWrites } from "./film-writes"
 import { filmOf, readFilm, sameFilm } from "@/film-read/read-film"
 import { musicLevel, musicWrites } from "../film-sound/index"
 import { actor, deckOf, edited, filmWith, ink, kite, picture, shot, photoCuts } from "./testing/film-file"
@@ -96,7 +86,7 @@ describe("changing a film", () => {
   it("keeps half a beat, and never makes a short shot longer", () => {
     const view = filmWith({ ...shot, beats: 0.5 }, shot)
     const [half, whole] = photoCuts(view)
-    expect([lengthLimits(half!).min, lengthLimits(whole!).min]).toEqual([0.5, 1])
+    expect([half!, whole!].map((cut) => roomIn(cut, undefined).least)).toEqual([0.5, 1])
     expect(lengthWrites(view, half!, 0.1)).toEqual([])
   })
 
@@ -158,9 +148,5 @@ describe("time in a film", () => {
 
   it("shows minutes, seconds and tenths", () => {
     expect([0, 95, 1950].map((frame) => clockShown(frame, 30))).toEqual(["0:00.0", "0:03.1", "1:05.0"])
-  })
-
-  it("numbers fewer beats when they are narrow", () => {
-    expect([60, 14, 3].map((width) => rulerStep(width))).toEqual([1, 4, 16])
   })
 })

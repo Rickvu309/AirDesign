@@ -1,19 +1,12 @@
 import { expect, type Page } from "@playwright/test"
 import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
+import { filmTimeCopy } from "../../apps/web/src/copy/film-time-copy.ts"
 import { productCopy } from "../../apps/web/src/copy/product-copy.ts"
 import { slideListCopy, slideMenuCopy } from "../../apps/web/src/copy/slide-list-copy.ts"
 import { undoCopy } from "../../apps/web/src/copy/undo-copy.ts"
 import { test } from "./api-stack"
 import { covers } from "./gesture"
-import { blue, green, names, openFilm, opened, shot, clock, showsGround } from "./film-editor-page"
-
-async function drag(page: Page, from: ReturnType<Page["locator"]>, dx: number) {
-  await from.hover()
-  const box = (await from.boundingBox())!
-  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
-  await page.mouse.down()
-  await page.mouse.move(x + dx, y, { steps: 4 })
-}
+import { blue, green, names, openFilm, opened, shot, clock, showsGround, drag } from "./film-editor-page"
 
 test("a film plays shot by shot, and its lengths change under the hand and stay", async ({ page, context, stack }) => {
   covers("film-play", "film-step", "film-start", "film-end")
@@ -43,15 +36,15 @@ test("a film plays shot by shot, and its lengths change under the hand and stay"
   const length = page.getByRole("slider", { name: filmCopy.length("Out of the box") })
   const { width } = (await shot(page, "Out of the box").boundingBox())!
   await drag(page, length, width / 2)
-  await expect(length).toHaveAttribute("aria-valuetext", filmCopy.beats(6))
+  await expect(length).toHaveAttribute("aria-valuetext", filmTimeCopy.lasts(6 / 2))
   await page.keyboard.press("Escape")
-  await expect(length).toHaveAttribute("aria-valuetext", filmCopy.beats(4))
+  await expect(length).toHaveAttribute("aria-valuetext", filmTimeCopy.lasts(4 / 2))
   await page.mouse.up()
   await drag(page, length, width / 2)
   await page.mouse.up()
   await expect(clock(page)).toHaveText("0:03.0 / 0:05.0")
   await page.getByRole("button", { name: undoCopy.undo }).click()
-  await expect(length).toHaveAttribute("aria-valuetext", filmCopy.beats(4))
+  await expect(length).toHaveAttribute("aria-valuetext", filmTimeCopy.lasts(4 / 2))
   await expect(clock(page)).toHaveText("0:02.0 / 0:04.0")
   await page.getByRole("button", { name: undoCopy.redo }).click()
   await expect(clock(page)).toHaveText("0:03.0 / 0:05.0")
@@ -88,7 +81,7 @@ test("play answers every press, and plays a film to the end it has after a chang
 
   await page.getByRole("button", { name: undoCopy.undo }).focus()
   await page.keyboard.press(" ")
-  await expect(length).toHaveAttribute("aria-valuetext", filmCopy.beats(4))
+  await expect(length).toHaveAttribute("aria-valuetext", filmTimeCopy.lasts(4 / 2))
   await expect(play!).toBeVisible()
 })
 
@@ -207,6 +200,7 @@ test("a choice that makes a shot longer plays to the shot's new end and stops th
     await page.getByRole("slider", { name: filmCopy.length(name) }).focus()
     for (let beats = 4; beats > 1; beats--) await page.keyboard.press("ArrowDown")
   }
+  await shot(page, names[0]!).focus()
   await page.keyboard.press("Home")
   await expect(clock(page)).toHaveText("0:00.0 / 0:01.0")
   const { groups, ideas, choice } = filmCopy
@@ -324,7 +318,7 @@ test("a shot is carried to a new place, copied and deleted, and the playhead sta
   const order = (...wanted: readonly string[]) =>
     expect
       .poll(() => tiles.evaluateAll((all) => all.map((tile) => tile.getAttribute("aria-label"))))
-      .toEqual(wanted.map((name, at) => filmCopy.shot(at + 1, name, 4)))
+      .toEqual(wanted.map((name, at) => filmCopy.shot(at + 1, name, filmTimeCopy.lasts(2))))
   const [box, close] = ["Out of the box", "Up close"] as const
   await order(box, close)
   const { width } = (await shot(page, box).boundingBox())!

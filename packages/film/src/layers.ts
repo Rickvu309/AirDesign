@@ -1,5 +1,8 @@
-import type { Doom, NodeId, Resolved } from "@airdesign/doom"
-import { directedOf, ringsIn } from "./flat/see/staged.js"
+import type { Doom, NodeId, Resolved, Timing } from "@airdesign/doom"
+import { type Moment, momentsIn } from "./flat/pace/moments.js"
+import { paceOf } from "./flat/pace/pace.js"
+import type { Stretch } from "./flat/pace/clock.js"
+import { directedOf, ringsIn, type Staged, stagedOf } from "./flat/see/staged.js"
 import type { FlatShot } from "./flat/shot.js"
 import { type Directed, type Plan, planOf } from "./flat/plan/plan.js"
 
@@ -26,3 +29,32 @@ export function layersShot(
   const { shot, spans, looks } = planOf(directed, before?.directed, closing)
   return { directed, shot, spans, looks, rings: ringsIn(directed) }
 }
+
+export type ShotTimes = ReturnType<typeof paceOf> & {
+  readonly paced: (beats: number, before: Directed | undefined) => Pick<LayersRead, "directed" | "shot">
+  readonly stirs: readonly Stretch[]
+  readonly moments: readonly Moment[]
+}
+
+function timesOf(staged: Staged, bpm: number, closing: boolean, stored: Timing | undefined): ShotTimes {
+  const { directed } = staged
+  const pace = paceOf(staged, bpm, closing, stored ?? directed.timing)
+  return {
+    ...pace,
+    stirs: staged.stirs,
+    moments: momentsIn(staged),
+    paced: (beats, before) => {
+      const { motion, timing } = pace.retimed(beats)
+      const unseen = directed.unseen && { unseen: motion(directed.unseen) }
+      const made = { ...directed, ...unseen, motion: motion(directed.motion), timing: timing(directed.timing) }
+      return { directed: made, shot: planOf(made, before, closing).shot }
+    },
+  }
+}
+
+export const timesIn = (
+  film: readonly (Directed | undefined)[],
+  bpm: number,
+  stored: readonly (Timing | undefined)[] = [],
+): readonly (ShotTimes | undefined)[] =>
+  stagedOf(film, bpm).map((staged, at) => staged && timesOf(staged, bpm, at === film.length - 1, stored[at]))

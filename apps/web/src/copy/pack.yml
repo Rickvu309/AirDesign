@@ -38,6 +38,7 @@ public:
   - fill-copy.ts
   - film-copy.ts
   - film-shape-copy.ts
+  - film-time-copy.ts
   - format-copy.ts
   - geometry-copy.ts
   - home-copy.ts

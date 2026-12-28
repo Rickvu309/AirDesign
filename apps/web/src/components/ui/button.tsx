@@ -100,6 +100,7 @@ const buttonVariants = cva(
         "filter-touch": "h-10 gap-1.5 px-2.5 max-[374px]:px-2",
         "new-file": "h-7 gap-1.5 px-3 text-[length:var(--type-dense)] max-lg:gap-1 max-lg:px-2",
         compact: "h-7 gap-1 px-2.5 text-[length:var(--type-dense)]",
+        moment: "-ml-1 h-5 px-1 text-[length:var(--type-badge)] leading-none font-normal active:translate-y-0",
         segment: "h-7 rounded-[calc(var(--shape-control)-2px)] px-0 text-[length:var(--type-dense)] leading-ui-tight",
         dense: "h-8 gap-1.5 px-3 text-[length:var(--type-dense)]",
         "wrap-dense":
