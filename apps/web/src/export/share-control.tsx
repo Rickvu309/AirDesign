@@ -22,12 +22,14 @@ export function ShareControl({
   readonly live: boolean
   readonly start: { readonly share?: ShareState }
   readonly look?: ComponentProps<typeof Button>
-  readonly more?: ReactNode
+  readonly more?: (close: () => void) => ReactNode
   readonly onOpen?: (open: boolean) => void
 }) {
   const button = useRef<HTMLButtonElement>(null)
+  const leaves = useRef(false)
   const [open, setOpen] = useState(false)
-  const turn = (next: boolean) => {
+  const turn = (next: boolean, leaving = false) => {
+    leaves.current = leaving
     setOpen(next)
     onOpen?.(next)
   }
@@ -55,9 +57,9 @@ export function ShareControl({
         failed={shared.failed}
         onRetry={shared.reload}
         actions={shared.actions}
-        more={more}
+        more={more?.(() => turn(false, true))}
         open={open}
-        finalFocus={button}
+        finalFocus={() => (leaves.current ? false : button.current)}
         onClose={() => turn(false)}
       />
     </>

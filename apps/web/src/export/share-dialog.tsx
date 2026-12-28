@@ -74,7 +74,7 @@ export function ShareDialog({
   onExport?: () => void
   onMakeTemplate?: (options: { keepImages: boolean }) => void
   onClose?: () => void
-  finalFocus?: RefObject<HTMLElement | null>
+  finalFocus?: RefObject<HTMLElement | null> | (() => HTMLElement | false | null)
   more?: ReactNode
 }) {
   const primaryButton = useRef<HTMLButtonElement>(null)
@@ -100,9 +100,11 @@ export function ShareDialog({
           data-export-dialog={tab === "export" ? (exporting ? "exporting" : "choosing") : undefined}
           aria-busy={exporting}
           variant="sheet"
-          {...(more === undefined ? {} : { className: "[--share-room:calc(100dvh-19rem)]" })}
+          {...(more === undefined
+            ? {}
+            : { className: "flex max-h-[calc(100dvh-1.5rem)] flex-col [--share-room:none]" })}
         >
-          <div className="flex h-13 items-center justify-between gap-3 border-b border-line pr-3 pl-5">
+          <div className="flex h-13 shrink-0 items-center justify-between gap-3 border-b border-line pr-3 pl-5">
             {making ? (
               <Button variant="muted" size="back" className="-ml-2" onClick={() => setMakingStep(false)}>
                 <ArrowLeft className="size-3.5" aria-hidden="true" />
@@ -147,41 +149,43 @@ export function ShareDialog({
             </div>
           </div>
 
-          {share === null || making || tab === "export" ? more : null}
-          {tab === "export" && choice !== undefined ? (
-            <ExportForm
-              choice={choice}
-              count={count}
-              skipped={skipped}
-              exporting={exporting}
-              {...(progress === undefined ? {} : { progress })}
-              primaryButton={primaryButton}
-              onChoice={onChoice}
-              onExport={onExport}
-              onClose={onClose}
-            />
-          ) : making && onMakeTemplate !== undefined ? (
-            <MakeTemplateStep
-              primaryButton={primaryButton}
-              onBack={() => setMakingStep(false)}
-              onMakeTemplate={onMakeTemplate}
-            />
-          ) : share === null ? (
-            <ShareLoading failed={failed} onRetry={onRetry} />
-          ) : (
-            <ShareBody
-              key={share.key}
-              share={share}
-              actions={actions}
-              {...(view === undefined ? {} : { view })}
-              {...(firstSlide === undefined ? {} : { firstSlide })}
-              primaryButton={primaryButton}
-              canMakeTemplate={canMakeTemplate}
-              onMakingStep={() => setMakingStep(true)}
-              onClose={onClose}
-              first={more}
-            />
-          )}
+          <div className={more === undefined ? "contents" : "min-h-0 overflow-y-auto overscroll-contain"}>
+            {share === null || making || tab === "export" ? more : null}
+            {tab === "export" && choice !== undefined ? (
+              <ExportForm
+                choice={choice}
+                count={count}
+                skipped={skipped}
+                exporting={exporting}
+                {...(progress === undefined ? {} : { progress })}
+                primaryButton={primaryButton}
+                onChoice={onChoice}
+                onExport={onExport}
+                onClose={onClose}
+              />
+            ) : making && onMakeTemplate !== undefined ? (
+              <MakeTemplateStep
+                primaryButton={primaryButton}
+                onBack={() => setMakingStep(false)}
+                onMakeTemplate={onMakeTemplate}
+              />
+            ) : share === null ? (
+              <ShareLoading failed={failed} onRetry={onRetry} />
+            ) : (
+              <ShareBody
+                key={share.key}
+                share={share}
+                actions={actions}
+                {...(view === undefined ? {} : { view })}
+                {...(firstSlide === undefined ? {} : { firstSlide })}
+                primaryButton={primaryButton}
+                canMakeTemplate={canMakeTemplate}
+                onMakingStep={() => setMakingStep(true)}
+                onClose={onClose}
+                first={more}
+              />
+            )}
+          </div>
         </DialogPopup>
       </DialogPortal>
     </Dialog>

@@ -2,11 +2,12 @@ import { expect, type BrowserContext, type Page } from "@playwright/test"
 import { airaCopy, airaStarters } from "../../apps/web/src/copy/aira-copy.ts"
 import { deckViewCopy } from "../../apps/web/src/copy/deck-view-copy.ts"
 import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
+import { filmShapeCopy } from "../../apps/web/src/copy/film-shape-copy.ts"
 import { templateCopy } from "../../apps/web/src/copy/template-copy.ts"
 import * as doom from "../../packages/doom/src/index.ts"
 import { type Stack, test } from "./api-stack"
 import { landProps } from "./editor-deck"
-import { filmGrounds } from "./film-editor-art"
+import { filmGrounds, flashGrounds } from "./film-editor-art"
 import { emptyFilm, newPhoto, scripted } from "./film-editor-page"
 
 const { opening } = filmCopy.start
@@ -235,4 +236,36 @@ test("a phone saves the video and hands it to another app from the window that c
   await stack.toolBlocks("airdesign_execute", { deck, script }, cookie)
   await expect(dialog.getByRole("button", { name: words.phone.save })).toBeVisible()
   await expect(dialog.getByRole("button", { name: words.phone.send })).toHaveCount(0)
+})
+
+test("a phone that saved a video with fast flashes hands Aira the words to calm them", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const { deck, cookie } = await uprightFilm(page, context, stack, 1)
+  const grounds = JSON.stringify(flashGrounds)
+  const script = `variables({ tempo: 190 }); for (let at = 0; at < 10; at += 1) insert({ kind: "shot", name: "Blink", beats: 0.5, ground: ${grounds}[at % 2] })`
+  await stack.toolBlocks("airdesign_execute", { deck, script }, cookie)
+  await expect(page.locator("[data-film-clock]")).toHaveText(/ 0:0[1-3]$/)
+  await page.getByRole("button", { name: templateCopy.share, exact: true }).click()
+  const dialog = page.getByRole("dialog")
+  await dialog.getByRole("button", { name: filmCopy.export.phone.save }).click()
+  const calm = dialog.getByRole("button", { name: filmShapeCopy.calmFlashes(1) })
+  await expect(calm).toBeVisible()
+  const usual = page.viewportSize()
+  await page.setViewportSize({ width: 320, height: 568 })
+  await expect.poll(async () => (await dialog.boundingBox())?.y).toBeGreaterThan(0)
+  const everyone = dialog.getByRole("radio", { name: templateCopy.deckAccessLabels.everyone })
+  await everyone.scrollIntoViewIfNeeded()
+  await expect(everyone).toBeInViewport({ ratio: 1 })
+  if (usual !== null) await page.setViewportSize(usual)
+  await calm.click()
+  await expect(dialog).toHaveCount(0)
+  const composer = page.getByRole("textbox")
+  await expect(composer).toHaveValue(/0:0\d\.\d.+shots? \d/)
+  await expect(composer).toBeInViewport({ ratio: 1 })
+  await expect(composer).toBeFocused()
+  await page.keyboard.type(", please")
+  await expect(composer).toHaveValue(/, please$/)
 })
