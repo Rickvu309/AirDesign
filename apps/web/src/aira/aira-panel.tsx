@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from "react"
-import { Button } from "@/components/ui/button"
 import { Conversation, ConversationContent, ConversationScrollButton } from "@/components/ai-elements/conversation"
 import { useConversationFollow } from "@/components/ai-elements/conversation-follow"
 import { airaBackOn, airaCopy, airaFileCopy } from "@/copy/aira-copy"
 import { productCopy } from "@/copy/product-copy"
-import { EditorIcon } from "@/components/ui/editor-icons"
 import { airaChat, askAira, retryAira, settledByRuns, type AiraChat, type AskOptions } from "@/aira/aira-loop"
 import { resumeAira } from "@/aira/aira-resume"
 import { type UndoRun, undoExchange } from "@/aira/aira-undo"
@@ -16,13 +14,14 @@ import { AiraQueue, type QueuedRequest } from "@/aira/aira-queue"
 import { targetKey, type AiraRequest, type AiraTarget } from "@/aira/aira-target"
 import { ExchangeView, retryable } from "@/aira/aira-reply"
 import { resetsWhen } from "@/aira/aira-usage"
-import { AiraUsageButton } from "@/aira/aira-usage-button"
 import { AiraWelcome, type WelcomePlace } from "@/aira/aira-welcome"
+import { AiraIdeas, AiraOpeningHead, useOpening } from "@/aira/aira-opening"
+import { cn } from "@/lib/class-names"
+import { AiraPanelHead } from "@/aira/aira-panel-head"
 import { AiraStage } from "@/aira/aira-stage/aira-stage"
 import { airaScene } from "@/aira/aira-scene"
 import { chatTitle } from "@/aira/aira-history"
 import { deviceChats, useChatHistory, type ChatStore } from "@/aira/aira-history-hook"
-import { AiraHistoryMenu } from "@/aira/aira-history-menu"
 import type { ShownRuns } from "@/aira/agent-runs-group"
 import { signInAddress } from "@/account/sign-in-address"
 import { useWeekUsage } from "@/aira/usage-load"
@@ -61,6 +60,7 @@ export function AiraPanel({
   onNow,
   starter,
   photos,
+  opening,
 }: {
   deck: string
   hidden: boolean
@@ -119,7 +119,6 @@ export function AiraPanel({
   useEffect(() => {
     onWorking?.(working)
   }, [working, onWorking])
-  useAiraNow(airaNow(chat.exchanges, answering, !busy && queued.length === 0), onNow)
   const {
     usage,
     available,
@@ -138,8 +137,10 @@ export function AiraPanel({
       : last?.end === "malformed"
         ? airaCopy.malformedBlocked
         : limit
+  useAiraNow({ ...airaNow(chat.exchanges, answering, !busy && queued.length === 0), closed: off || notOffered }, onNow)
   const { dropping, transfer } = useAiraFileDrop(blocked === undefined && !working && !attached.reading, attach)
   const empty = chat.exchanges.length === 0
+  const open = empty && !off && !notOffered ? opening : undefined
   const asked = chat.exchanges[0]?.asked || chat.exchanges[0]?.files?.[0]?.name
   const { viewport, content, away, toLatest, readHere, onScroll } = useConversationFollow(empty)
   const history = useChatHistory({
@@ -301,9 +302,16 @@ export function AiraPanel({
     }
   }, [loaded, online, start.request])
 
+  const tray = open === undefined ? undefined : photos?.tray
+  const chips = !tray ? attached.files : attached.files.filter(({ origin }) => origin === undefined)
+  const opensLater = useOpening(open, history.read, field)
+  const prefill = (text: string) => {
+    setDraft(text)
+    field.current?.focus()
+  }
   const coming = photos?.coming === true
   const { held, hold, release } = useHeldSend(coming || attached.reading, submit)
-  useAiraRemote(remote, { ask, attach: (files) => void attach(files), hold, release, setDraft, field, stopper })
+  useAiraRemote(remote, { ask, attach: (files) => void attach(files), release, setDraft, field, stopper })
 
   function retry(request?: string) {
     if (busy || blocked !== undefined) return
@@ -389,46 +397,42 @@ export function AiraPanel({
   }
 
   return (
-    <div ref={panel} className="relative flex min-h-0 flex-1 flex-col" hidden={hidden} data-aira-panel {...transfer}>
-      <div data-slot="conversation-head" className="flex h-11 shrink-0 items-center justify-between gap-2 pr-3 pl-3">
-        <span className="flex min-w-0 flex-1">
-          <AiraHistoryMenu
-            title={title}
-            asked={asked}
-            chats={history.chats}
-            openId={history.openId}
-            now={now()}
-            disabled={busy}
-            onPick={pick}
-            {...(runs === undefined ? {} : { runs })}
-          />
-        </span>
-        <span className="flex shrink-0 items-center gap-0.5">
-          <AiraUsageButton usage={usage} onOpen={() => void refreshUsage()} />
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className={"size-7 rounded-md text-quiet outline-hidden active:translate-y-0"}
-            aria-label={airaCopy.newChat}
-            disabled={empty || busy}
-            onClick={newChat}
-          >
-            <EditorIcon name="pen" size={15} />
-          </Button>
-        </span>
-      </div>
-      {empty ? (
+    <div
+      ref={panel}
+      className={cn(
+        "relative flex min-h-0 flex-1 flex-col",
+        open !== undefined && "justify-center-safe overflow-y-auto py-20",
+        opensLater && "invisible",
+      )}
+      hidden={hidden}
+      data-aira-panel
+      {...transfer}
+    >
+      <AiraPanelHead
+        floating={open !== undefined}
+        title={title}
+        asked={asked}
+        chats={history.chats}
+        openId={history.openId}
+        now={now()}
+        busy={busy}
+        empty={empty}
+        usage={usage}
+        runs={runs}
+        onPick={pick}
+        onUsage={() => void refreshUsage()}
+        onNewChat={newChat}
+      />
+      {open !== undefined ? (
+        <AiraOpeningHead {...open} />
+      ) : empty ? (
         <AiraWelcome
           off={off}
           notOffered={notOffered}
           context={target !== undefined ? "selection" : hasSlides ? "deck" : "empty"}
           place={welcome}
           starter={starter}
-          onStarter={(text) => {
-            setDraft(text)
-            field.current?.focus()
-          }}
+          onStarter={prefill}
         />
       ) : (
         <div className="relative flex min-h-0 flex-1 flex-col">
@@ -483,6 +487,7 @@ export function AiraPanel({
         onSend={busy || blocked !== undefined ? undefined : sendQueued}
       />
       <AiraComposer
+        opening={open}
         target={target}
         onRemoveTarget={() => {
           setDismissal({ key: selectedKey, dismissed: true })
@@ -506,7 +511,12 @@ export function AiraPanel({
         working={working}
         blocked={blocked}
         field={field}
-        files={attached.files.map(({ details }) => details)}
+        tray={tray?.((gone) => {
+          release()
+          attached.forget(gone)
+        })}
+        carrying={attached.files.length > 0}
+        files={chips.map(({ details }) => details)}
         reading={attached.reading}
         holding={held}
         dropping={dropping}
@@ -514,7 +524,7 @@ export function AiraPanel({
         onFiles={(picked) => void attach(picked)}
         onRemove={(index) => {
           release()
-          attached.remove(index)
+          attached.remove(attached.files.indexOf(chips[index]!))
         }}
         onFocusChange={(focused) => {
           inComposer.current = focused
@@ -526,6 +536,7 @@ export function AiraPanel({
         onSend={coming && !working ? hold : submit}
         onStop={() => stopper.current?.abort()}
       />
+      {open === undefined ? null : <AiraIdeas ideas={open.ideas} shown={draft === ""} onPick={prefill} />}
       <AiraStage scene={airaScene(chat, activity, answering, draft)} />
     </div>
   )

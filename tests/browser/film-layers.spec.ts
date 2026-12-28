@@ -56,7 +56,7 @@ test("a film an agent makes from layers plays in the open tab, and a person cuts
     .json as { readonly url: string; readonly headers: Record<string, string> }
   stack.originals.put(signed.url, new Uint8Array(bytes), signed.headers)
   await page.goto(`/s/${deck}`)
-  await expect(page.getByText(filmCopy.start.title)).toBeVisible()
+  await expect(page.getByText(filmCopy.start.opening.title)).toBeVisible()
   const made = await stack.toolBlocks("airdesign_execute", { deck, script: script(sha256) }, cookie)
   expect(made[0]?.text).toContain('"ok":true')
 

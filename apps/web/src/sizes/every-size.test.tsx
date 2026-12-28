@@ -55,7 +55,6 @@ const aira = {
   write: vi.fn(),
   stop: vi.fn(),
   attach: vi.fn(),
-  begin: vi.fn(),
   wait: vi.fn(),
 } satisfies AiraRemote
 const onAgent = vi.fn()

@@ -1,5 +1,6 @@
 import { airaTextCap } from "@airdesign/catalog"
 import { AiraTargetChip } from "@/aira/aira-target-chip"
+import type { AiraOpening } from "@/aira/aira-opening"
 import type { AiraTarget } from "@/aira/aira-target"
 import { useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react"
 import { Paperclip } from "lucide-react"
@@ -48,6 +49,8 @@ function StopLook() {
 const fileStatus = "px-3 pt-2 text-xs leading-snug"
 
 export function AiraComposer({
+  opening,
+  tray,
   plan,
   target,
   onRemoveTarget,
@@ -57,6 +60,7 @@ export function AiraComposer({
   blocked,
   field,
   files,
+  carrying = files.length > 0,
   reading,
   holding = false,
   fileError,
@@ -68,6 +72,8 @@ export function AiraComposer({
   onStop,
   onFocusChange,
 }: {
+  opening?: AiraOpening | undefined
+  tray?: ReactNode
   plan: ReactNode
   target: AiraTarget | undefined
   onRemoveTarget: () => void
@@ -77,6 +83,7 @@ export function AiraComposer({
   blocked: string | undefined
   field: RefObject<HTMLTextAreaElement | null>
   files: readonly AttachmentDetails[]
+  carrying?: boolean
   reading: boolean
   holding?: boolean
   fileError: string | undefined
@@ -98,16 +105,17 @@ export function AiraComposer({
   }
   const morphs = morph.turn > 0 && morph.instant !== true
   const waiting = blocked !== undefined
-  const hint = blocked ?? (answering ? airaCopy.answerAira : working ? airaCopy.addToRequest : airaCopy.askAira)
+  const hint =
+    blocked ?? (answering ? airaCopy.answerAira : working ? airaCopy.addToRequest : (opening?.hint ?? airaCopy.askAira))
   function onKey(event: KeyboardEvent<HTMLTextAreaElement>) {
     if (composing(event) || event.key !== "Enter" || event.shiftKey) return
     event.preventDefault()
-    setKeyed(!working && !waiting && !reading && !holding && (draft.trim() !== "" || files.length > 0))
+    setKeyed(!working && !waiting && !reading && !holding && (draft.trim() !== "" || carrying))
     onSend()
   }
   return (
     <form
-      className="relative flex shrink-0 flex-col px-3 pb-3"
+      className={cn("relative flex shrink-0 flex-col px-3 pb-3", opening !== undefined && "mx-auto w-full max-w-180")}
       onSubmit={(event) => {
         event.preventDefault()
         setKeyed(false)
@@ -119,6 +127,7 @@ export function AiraComposer({
         className={cn("flex-col", dropping && "outline-2 outline-[var(--field-edge)]")}
       >
         {plan}
+        {tray}
         <AiraFileChips files={files} className="px-2 pt-2" onRemove={onRemove} disabled={reading} />
         <div
           aria-live="assertive"
@@ -138,7 +147,11 @@ export function AiraComposer({
           </div>
         )}
         <div
-          className={cn("flex min-h-12 cursor-text items-end gap-2 py-2 pr-2 pl-3", waiting && "cursor-not-allowed")}
+          className={cn(
+            "flex min-h-12 cursor-text items-end gap-2 py-2 pr-2 pl-3",
+            opening !== undefined && "flex-col items-stretch pt-3 pl-4",
+            waiting && "cursor-not-allowed",
+          )}
           onClick={() => field.current?.focus()}
         >
           <PromptInputTextarea
@@ -149,7 +162,10 @@ export function AiraComposer({
             value={draft}
             disabled={waiting}
             data-focus-edge
-            className="py-1.5 outline-hidden placeholder:text-muted-foreground"
+            className={cn(
+              "py-1.5 outline-hidden placeholder:text-muted-foreground",
+              opening !== undefined && "min-h-14 text-[length:var(--type-field)]",
+            )}
             onChange={(event) => onDraft(event.target.value)}
             onKeyDown={onKey}
             onFocus={() => onFocusChange(true)}
@@ -157,7 +173,9 @@ export function AiraComposer({
               if (!event.currentTarget.disabled) onFocusChange(false)
             }}
           />
-          <span className="flex h-8 shrink-0 items-center gap-1">
+          <span
+            className={cn("flex h-8 shrink-0 items-center gap-1", opening !== undefined && "justify-between -ml-2")}
+          >
             <input
               ref={picker}
               type="file"
@@ -172,9 +190,12 @@ export function AiraComposer({
             />
             {working && answering ? null : (
               <PromptInputButton
-                className="size-8 rounded-full text-quiet hover:bg-line hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
-                aria-label={airaCopy.attachFiles}
-                title={airaCopy.attachFiles}
+                className={cn(
+                  "h-8 min-w-8 gap-1.5 rounded-full text-quiet hover:bg-line hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40",
+                  opening !== undefined && "px-2.5 text-[length:var(--type-dense)]",
+                )}
+                aria-label={opening?.attach ?? airaCopy.attachFiles}
+                title={opening === undefined ? airaCopy.attachFiles : undefined}
                 disabled={waiting || working || reading}
                 onClick={(event) => {
                   event.stopPropagation()
@@ -182,6 +203,7 @@ export function AiraComposer({
                 }}
               >
                 <Paperclip size={16} aria-hidden="true" />
+                {opening?.attach}
               </PromptInputButton>
             )}
             {working && answering ? (
@@ -228,7 +250,7 @@ export function AiraComposer({
                   type="submit"
                   className={cn(sendLook, "disabled:cursor-not-allowed disabled:opacity-40", morphs && "aira-morph-in")}
                   aria-label={answering ? airaCopy.answer : airaCopy.send}
-                  disabled={waiting || reading || holding || (draft.trim() === "" && (answering || files.length === 0))}
+                  disabled={waiting || reading || holding || (draft.trim() === "" && (answering || !carrying))}
                 >
                   <span className="aira-morph-mark grid">
                     <EditorIcon name="up" size={16} />

@@ -34,6 +34,19 @@ it("makes a film from one photo, shot by shot, as one edit each", async () => {
   })
 })
 
+it("asks for a name until the film has one", async () => {
+  const { landed, fold } = await openFilm()
+  const asks = "variables({ name })"
+  await landed(`variables({ name: "Blank film" })`)
+  expect((await landed(`insert({ kind: "shot", name: "One" })`)).note).toContain(asks)
+  expect((await landed("get()")).note).not.toContain(asks)
+  expect(
+    (await landed(`variables({ name: "Kite, now in red" }); insert({ kind: "shot", name: "Two" })`)).note,
+  ).not.toContain(asks)
+  expect(doom.deckName(fold())).toBe("Kite, now in red")
+  expect((await landed(`insert({ kind: "shot", name: "Three" })`)).note).not.toContain(asks)
+})
+
 it("tells what is wrong with a shot, and only of the shots a call touched", async () => {
   const { landed } = await openFilm()
   const answer = await landed(`${photo}

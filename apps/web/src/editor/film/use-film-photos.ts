@@ -30,6 +30,7 @@ export type ComingPhoto = {
   readonly key: number
   readonly name: string
   readonly url: string
+  readonly file: File
   readonly cutting: boolean
 }
 type Working = ComingPhoto & { readonly stop: AbortController }
@@ -71,6 +72,7 @@ export function useFilmPhotos(
   const [cutting, setCutting] = useState<ReadonlySet<string>>(new Set())
   const next = useRef(0)
   const left = useRef(new AbortController())
+  const files = useRef(new Map<string, readonly File[]>())
   const latest = useRef(tell)
   useEffect(() => {
     latest.current = tell
@@ -164,7 +166,7 @@ export function useFilmPhotos(
     const key = next.current++
     const name = nameFor(file.name)
     const url = mediaUrl(picture.bytes) ?? ""
-    setComing((held) => [...held, { key, name, url, cutting: false, stop }])
+    setComing((held) => [...held, { key, name, url, file, cutting: false, stop }])
     latest.current.say(words.adding(name))
     try {
       const asset = await placeMedia(deck, picture.bytes, signal, "own").catch(() => undefined)
@@ -175,7 +177,10 @@ export function useFilmPhotos(
       }
       setComing((held) => held.map((each) => (each.key === key ? { ...each, cutting: true } : each)))
       const material = await lifting(name, asset, picture.bytes, signal)
-      if (!signal.aborted) land(materialId(asset), material, slide, was)
+      if (signal.aborted) return
+      const id = materialId(asset)
+      files.current.set(id, [...(files.current.get(id) ?? []), file])
+      land(id, material, slide, was)
     } finally {
       URL.revokeObjectURL(url)
       setComing((held) => held.filter((each) => each.key !== key))
@@ -207,7 +212,6 @@ export function useFilmPhotos(
   return {
     coming: coming as readonly ComingPhoto[],
     busy: opening > 0 || coming.length > 0,
-    any: coming.length > 0 || doom.materialsOf(film().wide).length > 0,
     cutting,
     add: (files: readonly File[], slide: doom.NodeId | undefined) => {
       for (const [at, file] of files.entries()) void bring(file, at === 0 ? slide : undefined)
@@ -215,6 +219,13 @@ export function useFilmPhotos(
     stop: (key: number) => {
       coming.find((each) => each.key === key)?.stop.abort()
       setComing((held) => held.filter((each) => each.key !== key))
+    },
+    remove: (id: string): readonly File[] => {
+      const node = doom.deckNode(client.view())!.id
+      if (!push([{ node, prop: doom.filmWriteKey(`material.${id}`), value: null }])) return []
+      const gone = files.current.get(id) ?? []
+      files.current.delete(id)
+      return gone
     },
     use,
     useEverywhere,

@@ -40,6 +40,7 @@ export async function sharingStack(
     readonly imageNet?: PinnedNet
     readonly logoNet?: PinnedNet
     readonly photoService?: PhotoService
+    readonly films?: boolean
   } = {},
 ) {
   const info = await postgresInfo()

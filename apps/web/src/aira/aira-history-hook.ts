@@ -55,6 +55,7 @@ export function useChatHistory({
 }) {
   const [chats, setChats] = useState<readonly SavedChat[]>([])
   const [openId, setOpenId] = useState("")
+  const [read, setRead] = useState(false)
   const open = useRef<Open | null>(null)
   const queue = useRef<SaveQueue>({ writing: false, next: [] })
   const kept = useRef<readonly SavedChat[]>([])
@@ -139,6 +140,7 @@ export function useChatHistory({
         const read = newestOfEach([...readAll(raw), ...shelved])
         for (const chat of read) if (shelved.includes(chat)) keep.current(chat)
         const newest = newestFirst(read)[0]
+        setRead(true)
         kept.current = newestFirst([...read.filter((chat) => chat.id !== open.current?.id), ...kept.current])
         setChats(kept.current)
         if (newest !== undefined && open.current === null && isEmpty.current()) {
@@ -201,5 +203,5 @@ export function useChatHistory({
 
   const current = chats.find((chat) => chat.id === openId)
   const conversation = () => open.current ?? undefined
-  return { chats, current, openId, conversation, follow, remember, start, pick }
+  return { read, chats, current, openId, conversation, follow, remember, start, pick }
 }

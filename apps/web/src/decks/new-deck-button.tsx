@@ -12,6 +12,7 @@ import { homeCopy } from "@/copy/home-copy"
 import { productCopy } from "@/copy/product-copy"
 import { DeckGlyph } from "@/decks/deck-glyph"
 import { PageSize } from "@/decks/page-size"
+import { buildSettings } from "@/lib/build-settings"
 import type { NewFile } from "@/lib/new-file"
 
 export type NewDeckActions = { onNew?: (file: NewFile) => void }
@@ -55,6 +56,11 @@ export function NewDeckButton({ onNew }: NewDeckActions) {
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
+      {buildSettings.films ? (
+        <Button variant="outline-field" type="button" size="new-page" onClick={() => onNew?.({ product: "motion" })}>
+          {homeCopy.newFilm}
+        </Button>
+      ) : null}
     </div>
   )
 }

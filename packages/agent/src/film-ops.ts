@@ -1,6 +1,6 @@
 import { screenshotWidths } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { filmFaces, filmMusic } from "@airdesign/taste"
+import { filmFaces, filmMusic, startRules } from "@airdesign/taste"
 
 import {
   type Fields,
@@ -81,6 +81,11 @@ function besideEmpty(at: OperationContext, targets: readonly unknown[]): readonl
   return targets.filter((id) => id !== empty)
 }
 
+const unnamed = (view: doom.Doom): readonly string[] =>
+  ["", startRules.deckName.motion].includes(doom.deckName(view))
+    ? [`The film has no name of its own yet. Name it after the app and what is new, with variables({ name }).`]
+    : []
+
 async function writeShot(at: OperationContext, target: doom.NodeId | undefined, asked: Fields) {
   const { after, name, idea, ...look } = asked
   const place = after === undefined ? {} : { after: after === null ? null : at.node(after, "after").id }
@@ -146,6 +151,7 @@ const insert = defineOperation({
     if (kind !== "shot") return insertLayer(at, fields)
     const empty = given.after === undefined ? emptyIn(at.view) : undefined
     const asked = { ...labelsIn(at.view, empty), ...given }
+    at.noted(unnamed)
     if (!asksFlat(asked)) only(at, asked, ["after", ...shotFields], "A shot of a photo")
     const shot = await at.allOrNothing(async () => {
       const made = asksFlat(asked) ? await insertFlat(at, undefined, asked) : await addedShot(at, asked)

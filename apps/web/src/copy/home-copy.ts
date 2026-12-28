@@ -63,6 +63,7 @@ export const homeCopy = {
   renameFailed: "Couldn’t rename file",
   headlineShow: { opening: "What do you", styled: "want", closing: "to", answer: "launch?", hand: "You" },
   newPage: "New page",
+  newFilm: "New film",
   makes: (name: string) => `What to make: ${name}`,
   pageOf: (size: string) => `${size} page`,
   chose: { deck: "Make this a deck.", page: "Make this a page." },

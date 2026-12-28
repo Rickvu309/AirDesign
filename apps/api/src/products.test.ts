@@ -132,6 +132,17 @@ describe("a file's product on the server", () => {
     })
   })
 
+  it("lets a person make a film on a server that opens films", async () => {
+    const open = await sharingStack({ films: true })
+    try {
+      const person = await open.person("director")
+      const deck = `film${randomBytes(6).toString("hex")}`
+      expect(await open.post(doomRoutes.create.path, { deck, product: "motion" }, person)).toMatchObject({ ok: true })
+    } finally {
+      await open.close()
+    }
+  })
+
   it("leaves a film out of the lists of a tab whose code cannot read one, and keeps the rest", async () => {
     const page = await fileOf("page")
     const [kept, trashed] = [await film(), await film()]

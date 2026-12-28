@@ -2,12 +2,13 @@ import type * as doom from "@airdesign/doom"
 import type { OpenFilm } from "@airdesign/film"
 import { createContext, type RefObject, useContext, useMemo } from "react"
 import { AiraDeckPanel, type SlidePicture } from "@/aira/aira-deck-panel"
-import type { AiraRemote } from "@/aira/aira-remote"
+import type { AiraNow, AiraRemote } from "@/aira/aira-remote"
 import type { AiraTarget } from "@/aira/aira-target"
 import { filmCopy } from "@/copy/film-copy"
 import type { EditorClient } from "../deck-session/index"
 import { type EditorStart, ResizablePanel } from "../shell/index"
-import { type AnyFilm, filmOf, type ReadLayers, readFilm } from "./read-film"
+import { FilmTray } from "./film-tray"
+import { type AnyFilm, filmOf, type FilmRead, type ReadLayers, readFilm } from "./read-film"
 import { ratios, ShotPicture } from "./shot-pictures"
 import type { FilmPhotos } from "./use-film-photos"
 import type { EditingRuns } from "@/editing/use-editing-now"
@@ -31,6 +32,8 @@ const noPicture = () => undefined
 
 export function FilmAira({
   client,
+  deck,
+  wide,
   editingRuns,
   player,
   redraws,
@@ -43,12 +46,16 @@ export function FilmAira({
   start,
   compact,
   shown,
+  starting,
+  onNow,
   onAdd,
   onSlide,
   onWorking,
   onFinishedAway,
 }: {
   readonly client: EditorClient
+  readonly deck: string
+  readonly wide: FilmRead["wide"]
   readonly editingRuns: EditingRuns
   readonly player: OpenFilm | null
   readonly redraws: number
@@ -61,6 +68,8 @@ export function FilmAira({
   readonly start: EditorStart
   readonly compact: boolean
   readonly shown: boolean
+  readonly starting: boolean
+  readonly onNow: (now: AiraNow) => void
   readonly onAdd: (files: readonly File[]) => void
   readonly onSlide: (slide: doom.NodeId) => void
   readonly onWorking: (working: boolean) => void
@@ -68,17 +77,17 @@ export function FilmAira({
 }) {
   const drawer = useMemo(() => ({ drawer: { player, redraws }, layers }), [player, redraws, layers])
   const coming = photos.busy
-  const brought = useMemo(() => ({ take: onAdd, coming }), [onAdd, coming])
-  const brief = photos.any && !hasShots
-  const starter = useMemo(
-    () =>
-      brief ? { label: filmCopy.start.brief, onPick: () => remote.current?.begin(filmCopy.start.brief) } : undefined,
-    [brief, remote],
-  )
+  const brought = {
+    take: onAdd,
+    coming,
+    tray: (onRemoved: (files: readonly File[]) => void) => (
+      <FilmTray deck={deck} wide={wide} photos={photos} onRemoved={onRemoved} />
+    ),
+  }
   return (
     <Drawer value={drawer}>
       <div className={shown ? "contents" : "hidden"}>
-        <ResizablePanel panel="agent" compact={compact}>
+        <ResizablePanel panel="agent" compact={compact} whole={starting}>
           <AiraDeckPanel
             deck={client}
             editingRuns={editingRuns}
@@ -91,8 +100,9 @@ export function FilmAira({
             onWorking={onWorking}
             onFinishedAway={onFinishedAway}
             remote={remote}
-            starter={starter}
             photos={brought}
+            opening={starting ? filmCopy.start.opening : undefined}
+            onNow={onNow}
             {...(start.aira === undefined ? {} : { start: start.aira })}
           />
         </ResizablePanel>

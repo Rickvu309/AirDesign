@@ -15,7 +15,6 @@ import {
   recordOf,
   wholeInput,
 } from "./wire.js"
-import { offeredProducts } from "./products.js"
 import { readStoredPicture } from "./stored-picture.js"
 
 export const doomRefusals = [
@@ -274,7 +273,7 @@ const readDoomCreate = readInput(
   z.strictObject({
     deck: deckInput,
     source: z.enum(["web", "aira"]).optional(),
-    product: z.enum(offeredProducts).optional(),
+    product: z.enum(doom.products).optional(),
     format: z.string().optional(),
   }),
   inputRefusal,

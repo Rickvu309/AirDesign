@@ -218,6 +218,7 @@ async function startStack(
     fonts,
     ...(imageNet === undefined ? {} : { imageNet }),
     ...(photoService === undefined ? {} : { photoService }),
+    films: process.env.VITE_AIR_MOTION === "on",
     ...(pictures === undefined ? {} : { pictures }),
     send: async (mail) => {
       appendFileSync(mailFile, `${JSON.stringify(mail)}\n`)
