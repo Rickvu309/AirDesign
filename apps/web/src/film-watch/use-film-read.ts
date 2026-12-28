@@ -40,13 +40,17 @@ function useLayers(client: LiveView) {
     () => (loaded === null || loaded === "failed" ? null : layersReader(loaded.plan, measure, kept.cuts)),
     [loaded, measure, kept],
   )
-  return { layers, failed: loaded === "failed", retry: () => setLoaded(null) }
+  const trial = useMemo(
+    () => (loaded === null || loaded === "failed" ? null : layersReader(loaded.plan, measure, new Map())),
+    [loaded, measure],
+  )
+  return { layers, trial, failed: loaded === "failed", retry: () => setLoaded(null) }
 }
 
 const asMade = (view: doom.Doom) => view
 
 export function useFilmRead(client: LiveView, seen: (view: doom.Doom) => doom.Doom = asMade) {
-  const { layers, failed, retry } = useLayers(client)
+  const { layers, trial, failed, retry } = useLayers(client)
   const select = useCallback((view: doom.Doom) => readFilm(seen(view), layers), [layers, seen])
   const now = useDoomSlice(client, select, sameFilm)
   const [opened, setOpened] = useState(!now.waits)
@@ -66,5 +70,5 @@ export function useFilmRead(client: LiveView, seen: (view: doom.Doom) => doom.Do
     }
   }, [now, layers, client, seen])
   const lost = failed && now.waits
-  return { read: now, layers, opening: !opened && !lost, failed: lost, retry }
+  return { read: now, layers, trial, opening: !opened && !lost, failed: lost, retry }
 }

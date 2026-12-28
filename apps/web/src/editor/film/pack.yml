@@ -12,8 +12,10 @@ dependencies:
   - apps/web/src/design
   - apps/web/src/editing
   - apps/web/src/editor/deck-session
+  - apps/web/src/editor/design-panel
   - apps/web/src/editor/film-shape
   - apps/web/src/editor/film-sound
+  - apps/web/src/editor/film-touch
   - apps/web/src/editor/grid
   - apps/web/src/editor/photo-edit
   - apps/web/src/editor/shell
@@ -30,4 +32,4 @@ door:
   index.ts:
     film-screen.tsx: [FilmScreen]
 max_public_names: 3
-max_lines: 4650
+max_lines: 5110

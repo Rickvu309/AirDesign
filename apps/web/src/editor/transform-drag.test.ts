@@ -302,6 +302,24 @@ describe("resizing", () => {
     expect(fills(stretched.writes)).toEqual(paint)
   })
 
+  it("keeps the shape of any picture in a video, unless Control stretches it", () => {
+    const fills = [{ kind: "image", asset: "a".repeat(64), fit: "fit" }] as const
+    const deck = grow([{ type: "shape", name: "photo", props: { box: spot(100, 100, 200, 100), fills } }])
+    const id = deck.ids.photo!
+    const file = doom.deckNode(deck.view)!
+    const nodes = new Map(deck.view.nodes).set(file.id, { ...file, product: "motion" })
+    const video = { ...deck, view: { ...deck.view, nodes } }
+    const pulled = (extra: Partial<TransformInput>) =>
+      boxOf(
+        transformedBy(input(video, [id], "bottom-right", { x: 300, y: 200 }, { x: 400, y: 200 }, extra)).writes,
+        id,
+      ) as { w: number; h: number }
+    const kept = pulled({})
+    expect(kept.w).toBeGreaterThan(200)
+    expect(kept.w / kept.h).toBeCloseTo(2, 1)
+    expect(pulled({ breakAspect: true })).toEqual(spot(100, 100, 300, 100))
+  })
+
   it("still resizes one edge of a picture that is not cropped", () => {
     const picture = grow([
       {

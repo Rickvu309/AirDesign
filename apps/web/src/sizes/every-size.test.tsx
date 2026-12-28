@@ -53,6 +53,7 @@ let tell: (now: AiraNow) => void
 const aira = {
   ask: vi.fn((_: string) => true),
   write: vi.fn(),
+  focus: vi.fn(),
   stop: vi.fn(),
   attach: vi.fn(),
   wait: vi.fn(),

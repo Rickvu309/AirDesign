@@ -1,0 +1,27 @@
+layer: feature
+dependencies:
+  - packages/doom#runtime
+  - packages/film
+  - packages/render#runtime
+  - apps/web/src/components
+  - apps/web/src/copy
+  - apps/web/src/design
+  - apps/web/src/editing
+  - apps/web/src/editor/canvas-gestures
+  - apps/web/src/editor/deck-session
+  - apps/web/src/editor/grid
+  - apps/web/src/editor/slide-list
+  - apps/web/src/editor/text
+  - apps/web/src/film-read
+  - apps/web/src/film-watch
+  - apps/web/src/lib
+enforce_folder_privacy: true
+public: [index.ts]
+door:
+  index.ts:
+    film-edit.ts: [byHand]
+    film-spots.ts: [PictureSpot]
+    film-touch.tsx: [FilmTouch, Standing]
+    thing-name.ts: [thingName]
+max_public_names: 6
+max_lines: 1150

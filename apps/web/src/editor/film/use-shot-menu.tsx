@@ -1,3 +1,5 @@
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
+import { filmCopy } from "@/copy/film-copy"
 import { type PointerEvent, type MouseEvent, type ReactNode, useLayoutEffect, useRef, useState } from "react"
 import { type SlideKey, SlideMenu, type SlideMenuAnchor } from "../slide-list/index"
 import type { FilmCut } from "@/film-read/read-film"
@@ -14,9 +16,14 @@ const pointAt = ({ clientX, clientY }: MouseEvent | PointerEvent): SlideMenuAnch
   getBoundingClientRect: () => new DOMRect(clientX, clientY, 0, 0),
 })
 
-export function useShotMenu(cuts: readonly FilmCut[], onChoose: (change: SlideKey, index: number) => void) {
+export function useShotMenu(
+  cuts: readonly FilmCut[],
+  onChoose: (change: SlideKey, index: number) => void,
+  onAsk: (slide: FilmCut["slide"]) => void,
+) {
   const [opened, setOpened] = useState<Opened | null>(null)
   const left = useRef<{ readonly opener: HTMLElement | null; readonly keyboard: boolean } | null>(null)
+  const asking = useRef(false)
   const index = cuts.findIndex(({ slide }) => slide === opened?.slide)
   if (opened !== null && index === -1) setOpened(null)
   useLayoutEffect(() => {
@@ -40,10 +47,16 @@ export function useShotMenu(cuts: readonly FilmCut[], onChoose: (change: SlideKe
         onChoose={(change) => onChoose(change, index)}
         onOpenChange={(next, keyboard) => {
           if (next) return
-          left.current = { opener: opened.opener, keyboard }
           setOpened(null)
+          if (asking.current) onAsk(opened.slide)
+          else left.current = { opener: opened.opener, keyboard }
+          asking.current = false
         }}
-      />
+      >
+        <DropdownMenuItem variant="editor" onClick={() => (asking.current = true)}>
+          {filmCopy.touch.ask}
+        </DropdownMenuItem>
+      </SlideMenu>
     )
   return {
     menu,

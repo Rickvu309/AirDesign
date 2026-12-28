@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { type RefObject, useEffect, useRef } from "react"
 import { composing, typing } from "@/lib/composing"
 import { arrowOf, gestureFor } from "@/lib/gestures"
 import { editorOwnsKey } from "../grid/index"
@@ -9,7 +9,10 @@ import type { AnyFilm } from "@/film-read/read-film"
 
 const keepsDelete = "[role=slider], [data-film-ideas], [data-film-tools]"
 
+const always: ReadonlySet<string> = new Set(["film-play", "film-start", "film-end"])
+
 type Answers = {
+  readonly held: RefObject<boolean>
   readonly shut: () => boolean
   readonly change: ((change: SlideKey) => void) | null
   readonly take: ((index: number) => void) | null
@@ -18,13 +21,14 @@ type Answers = {
 export function useFilmKeys(
   film: AnyFilm | null,
   { frame, toggle, scrub }: FilmPlayer,
-  { shut, change, take }: Answers,
+  { held, shut, change, take }: Answers,
 ) {
+  const inPicture = useRef(false)
   const down = useLatestCallback((event: KeyboardEvent) => {
     if (film === null || composing(event) || typing(event.target)) return
     if (event.target instanceof Element && event.target.closest("[data-aira-panel]") !== null) return
     const gesture = gestureFor(event, "film")
-    if (gesture === null || !editorOwnsKey(event)) return
+    if (gesture === null || (held.current && !always.has(gesture)) || !editorOwnsKey(event)) return
     if (gesture === "film-play" && event.target instanceof HTMLElement) {
       const pressed = event.target.closest<HTMLElement>("button:not([data-film-shot] *), a")
       if (pressed?.matches(":focus-visible") === true) return
@@ -32,6 +36,7 @@ export function useFilmKeys(
     }
     const changed = slideChangeOf(gesture)
     if (changed !== null && change === null) return
+    if (changed === "remove" && inPicture.current) return
     if (changed === "remove" && event.target instanceof Element && event.target.closest(keepsDelete) !== null) return
     if (gesture === "film-take" && take === null) return
     if (gesture === "film-shut" && !shut()) return
@@ -44,7 +49,18 @@ export function useFilmKeys(
     if (gesture === "film-end") scrub(lengthOf(film) - 1)
   })
   useEffect(() => {
+    const pressed = ({ target }: Event) => {
+      if (!(target instanceof Element)) return
+      if (target.closest("[data-film-touch]") !== null) inPicture.current = true
+      else if (target.closest("[data-film-shot]") !== null) inPicture.current = false
+    }
     window.addEventListener("keydown", down)
-    return () => window.removeEventListener("keydown", down)
+    window.addEventListener("pointerdown", pressed, { capture: true })
+    window.addEventListener("focusin", pressed, { capture: true })
+    return () => {
+      window.removeEventListener("keydown", down)
+      window.removeEventListener("pointerdown", pressed, { capture: true })
+      window.removeEventListener("focusin", pressed, { capture: true })
+    }
   }, [down])
 }

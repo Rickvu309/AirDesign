@@ -49,7 +49,7 @@ export function userMessage(
       : [
           {
             type: "text" as const,
-            text: `${airaTargetPrefix}${JSON.stringify({ slides: target.slides, layers: target.layers })}`,
+            text: `${airaTargetPrefix}${JSON.stringify({ slides: target.slides, layers: target.layers, playhead: target.moment })}`,
           },
         ]
   const instruction = text === "" ? [] : [{ type: "text" as const, text }]

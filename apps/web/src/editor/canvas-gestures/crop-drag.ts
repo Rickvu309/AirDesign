@@ -34,6 +34,8 @@ function pictureIn(view: doom.Doom, id: doom.NodeId) {
   return paint?.kind === "image" ? { fills, at, paint } : null
 }
 
+export const holdsPicture = (view: doom.Doom, id: doom.NodeId): boolean => pictureIn(view, id) !== null
+
 export const croppedPaint = (view: doom.Doom, id: doom.NodeId): doom.ImagePaint | null => {
   const held = pictureIn(view, id)
   return held !== null && held.paint.fit === "crop" ? held.paint : null

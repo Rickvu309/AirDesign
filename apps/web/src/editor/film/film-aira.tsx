@@ -2,7 +2,7 @@ import type * as doom from "@airdesign/doom"
 import type { OpenFilm } from "@airdesign/film"
 import { createContext, type RefObject, useCallback, useContext, useMemo } from "react"
 import { AiraDeckPanel, type SlidePicture } from "@/aira/aira-deck-panel"
-import type { AiraNow, AiraRemote } from "@/aira/aira-remote"
+import type { AiraNow, AiraReach, AiraRemote } from "@/aira/aira-remote"
 import type { AiraTarget } from "@/aira/aira-target"
 import { filmCopy } from "@/copy/film-copy"
 import { useDoomSlice } from "@/lib/doom-slice"
@@ -43,6 +43,7 @@ export function FilmAira({
   photos,
   remote,
   target,
+  pointing,
   hasShots,
   slides,
   start,
@@ -65,6 +66,7 @@ export function FilmAira({
   readonly photos: FilmPhotos
   readonly remote: RefObject<AiraRemote | null>
   readonly target: AiraTarget | undefined
+  readonly pointing: AiraReach["pointing"]
   readonly hasShots: boolean
   readonly slides: readonly doom.NodeId[]
   readonly start: EditorStart
@@ -79,7 +81,8 @@ export function FilmAira({
 }) {
   const drawer = useMemo(() => ({ drawer: { player, redraws }, layers }), [player, redraws, layers])
   const chosen = target?.slides
-  const read = useCallback((view: doom.Doom) => filmSuggestions(view, chosen ?? []), [chosen])
+  const things = target?.layers.length
+  const read = useCallback((view: doom.Doom) => filmSuggestions(view, chosen ?? [], things), [chosen, things])
   const suggestions = useDoomSlice(client, read, sameSuggestions)
   return (
     <Drawer value={drawer}>
@@ -90,6 +93,7 @@ export function FilmAira({
             editingRuns={editingRuns}
             Slide={ShotThumb}
             target={hasShots ? target : undefined}
+            pointing={pointing}
             hasSlides={hasShots}
             assetUrl={noPicture}
             slides={slides}

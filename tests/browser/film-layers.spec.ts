@@ -5,7 +5,7 @@ import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
 import { undoCopy } from "../../apps/web/src/copy/undo-copy.ts"
 import { test } from "./api-stack"
 import { filmGrounds } from "./film-editor-art"
-import { blue, clock, emptyFilm, green, opened, shot, showsGround } from "./film-editor-page"
+import { blue, clock, emptyFilm, green, holds, opened, shot, showsGround } from "./film-editor-page"
 
 const script = (photo: string) => `
 const one = insert({ kind: "shot", name: "Words", beats: 4, ground: "${filmGrounds[0]}" })
@@ -16,30 +16,6 @@ animate({ target: card, at: 1, for: 1, to: { x: 1120 } })
 const two = insert({ kind: "shot", name: "Harbour", beats: 2, ground: "${filmGrounds[1]}" })
 insert({ parent: two, kind: "shape", shape: "rect", name: "Picture", fill: { image: "${photo}" }, box: { x: 720, y: 300, w: 480, h: 480 } })
 `
-
-const drawnIn = (page: Page, [x, y, w, h]: readonly [number, number, number, number]) =>
-  page.locator("[data-film-stage]").evaluate(
-    (canvas: HTMLCanvasElement, box) => {
-      const [left, top, width, height] = box.map((part, at) =>
-        Math.round((part / (at % 2 === 0 ? 1920 : 1080)) * (at % 2 === 0 ? canvas.width : canvas.height)),
-      ) as [number, number, number, number]
-      const { data } = canvas.getContext("2d")!.getImageData(left, top, width, height)
-      const [red, green, blue] = [data[0]!, data[1]!, data[2]!]
-      let other = 0
-      for (let at = 0; at < data.length; at += 4)
-        if (Math.max(...[red, green, blue].map((part, by) => Math.abs(part - data[at + by]!))) > 60) other += 1
-      return other / (data.length / 4)
-    },
-    [x, y, w, h] as const,
-  )
-
-const holds = (page: Page, box: Parameters<typeof drawnIn>[1], least: number, most = 1) =>
-  expect
-    .poll(async () => {
-      const share = await drawnIn(page, box)
-      return share >= least && share <= most ? "right" : share
-    })
-    .toBe("right")
 
 test("a film an agent makes from layers plays in the open tab, and a person cuts it like any other", async ({
   page,

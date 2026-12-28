@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { dragButton, freesAspect } from "./use-canvas-pointer"
+import { dragButton, freesAspect } from "./pointer-keys"
 
 const event = (ctrlKey: boolean, fn: boolean) => ({
   ctrlKey,

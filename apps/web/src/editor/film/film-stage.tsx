@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { FilmSheet } from "@/film-watch/film-sheet"
 import type { FilmPlayer } from "@/film-watch/use-film-player"
+import type { PictureSpot } from "../film-touch/index"
 import { ratios } from "./shot-pictures"
 import { useRoom } from "./use-room"
 import type { AnyFilm } from "@/film-read/read-film"
@@ -20,16 +21,19 @@ export function FilmStage({
   ground,
   film,
   below,
+  over,
   children,
 }: {
   readonly shape: AnyFilm["shape"]
   readonly ground: string
   readonly film: FilmPlayer
   readonly below: number
+  readonly over?: (picture: PictureSpot) => ReactNode
   readonly children?: ReactNode
 }) {
   const [room, setHost] = useRoom()
   const { width, height } = fitted(room, shape, below)
+  const top = edge.top + (room.height - edge.top - below - height) / 2
   return (
     <div ref={setHost} className="relative min-h-0 flex-1 overflow-hidden bg-canvas">
       <FilmSheet
@@ -38,8 +42,9 @@ export function FilmStage({
         width={width}
         height={height}
         className="left-1/2 -translate-x-1/2 rounded-xs shadow-[0_0_0_1px_var(--black-6),0_12px_40px_var(--black-8)]"
-        style={{ top: edge.top + (room.height - edge.top - below - height) / 2 }}
+        style={{ top }}
       />
+      {over?.({ left: (room.width - width) / 2, top, width, height })}
       {children}
     </div>
   )

@@ -3,11 +3,8 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { leaveWithSignOut } from "@/account/sign-out"
 import { ActionPill } from "@/components/ui/action-pill"
 import { Announcer } from "@/components/ui/announcer"
-import { AirdesignMark } from "@/components/ui/airdesign-mark"
-import { StatusPill } from "@/components/ui/status-pill"
 import { cn } from "@/lib/class-names"
 import { filmCopy } from "@/copy/film-copy"
-import { productCopy } from "@/copy/product-copy"
 import { useSaveNotice } from "@/editing/save-shown"
 import { SlideScreenshots } from "@/editing/use-slide-screenshots"
 import { useEditingNow } from "@/editing/use-editing-now"
@@ -19,26 +16,33 @@ import {
   deckName,
   type EditorClient,
   EditorToaster,
-  renameDeck,
+  noSelection,
+  type Selection,
   type ThinNotice,
   ThinNoticeView,
 } from "../deck-session/index"
+import { DesignPanel } from "../design-panel/index"
 import { useGridHistoryKeys } from "../grid/index"
 import {
   type EditorStart,
+  PanelSwitch,
   PanelToggle,
+  ResizablePanel,
   useAiraTabTitle,
-  useAiraTarget,
   useChangedState,
   useKeptOpen,
+  useKeptPanel,
 } from "../shell/index"
-import { DeckTitle, Island, LiveSaveStatus, useCompactEditor, useLatestCallback } from "../slide-list/index"
-import { useViewOnly, ViewOnlyMark } from "../viewer/index"
 import { musicWrites } from "../film-sound/index"
+import { useCompactEditor, useLatestCallback } from "../slide-list/index"
+import { useViewOnly } from "../viewer/index"
+import { byHand, FilmTouch } from "../film-touch/index"
 import { FilmShapeControl, useFilmShape, useNewShape } from "../film-shape/index"
 import { ExportControl } from "./export-control"
 import { materialIn } from "./film-photos"
 import { FilmAira } from "./film-aira"
+import { FilmDrop } from "./film-drop"
+import { FilmHead } from "./film-head"
 import { FilmStage } from "./film-stage"
 import { FilmStart } from "./film-start"
 import { groundOf } from "@/film-watch/shot-ground"
@@ -50,6 +54,8 @@ import { lengthWrites, shotWrites } from "./film-writes"
 import { barHeight, type FilmTool, IdeaTray, trayHeight } from "./idea-tray"
 import { type AnyFilm, type FilmCut, filmOf, isPhotoCut, type PhotoCut, readFilm } from "@/film-read/read-film"
 import { useFilmKeys } from "./use-film-keys"
+import { useFilesForAira } from "./use-files-for-aira"
+import { useFilmTarget } from "./use-film-target"
 import { useFilmName } from "./use-film-name"
 import { useFilmPhotos } from "./use-film-photos"
 import { filmMedia } from "@/film-read/film-media"
@@ -66,7 +72,10 @@ import { onceAsked } from "./once-asked"
 import { placeNear } from "./shot-order"
 import { shotSheet } from "./shot-sheet"
 
-const noLayers: readonly doom.NodeId[] = []
+const nothingPicked: { readonly slide: doom.NodeId | undefined; readonly selection: Selection } = {
+  slide: undefined,
+  selection: noSelection,
+}
 
 function drafted(film: AnyFilm, draft: FilmDraft): AnyFilm {
   const [first, ...rest] = film.shots
@@ -75,41 +84,6 @@ function drafted(film: AnyFilm, draft: FilmDraft): AnyFilm {
 }
 
 const stillThere = (draft: FilmDraft, cuts: readonly FilmCut[]) => cuts.some(({ slide }) => slide === draft.slide)
-
-function Head({
-  client,
-  start,
-  viewOnly,
-  viewer,
-}: {
-  readonly client: EditorClient
-  readonly start: EditorStart
-  readonly viewOnly: boolean
-  readonly viewer: boolean
-}) {
-  const title = useDoomSlice(client, deckName)
-  const save = useMemo(() => ({ client, sample: start.save }), [client, start.save])
-  return (
-    <div className="absolute top-3 left-3 z-10">
-      <Island>
-        <a
-          href="/"
-          aria-label={productCopy.goToDecks}
-          className="flex size-8 shrink-0 items-center justify-center rounded-md hover:bg-black/4"
-        >
-          <AirdesignMark size={20} />
-        </a>
-        <DeckTitle
-          title={title}
-          className="max-w-60 pr-2 pl-0.5"
-          {...(viewOnly ? {} : { onRename: (name: string) => renameDeck(client, name) })}
-        />
-        {viewOnly ? null : <LiveSaveStatus source={save} className="max-w-52 shrink-0" />}
-        <ViewOnlyMark shown={viewer} />
-      </Island>
-    </div>
-  )
-}
 
 export function FilmScreen({
   client,
@@ -127,7 +101,8 @@ export function FilmScreen({
   const { viewOnly, viewer } = useViewOnly(client, start.viewOnly)
   const shape = useFilmShape(client)
   const { seen } = shape
-  const { read, layers, opening, failed, retry } = useFilmRead(client, seen)
+  const { read, layers, trial, opening, failed, retry } = useFilmRead(client, seen)
+  const hand = useMemo(() => byHand(client, trial), [client, trial])
   const film = useMemo(() => (opening || failed ? null : filmOf(read)), [read, opening, failed])
   const [held, setDraft] = useState<FilmDraft | null>(null)
   const draft = held !== null && !viewOnly && stillThere(held, read.cuts) ? held : null
@@ -153,7 +128,6 @@ export function FilmScreen({
         ),
       )
   })
-  const shotMenu = useShotMenu(read.cuts, change)
   const push = (writes: readonly doom.Write[]) => {
     if (writes.length > 0) client.push(writes)
   }
@@ -212,11 +186,19 @@ export function FilmScreen({
     return true
   }
   const slides = useMemo(() => read.cuts.map(({ slide }) => slide), [read.cuts])
-  const aira = useAiraTarget({ client, slides, slide: cut?.slide, grid: false, layers: noLayers })
+  const [picks, setPicks] = useState(nothingPicked)
+  const selection = picks.slide === cut?.slide ? picks.selection : noSelection
+  const here = cut?.slide
   const remote = useRef<AiraRemote | null>(null)
+  const aira = useFilmTarget({ client, slides, here, things: selection.ids, film: shown, player, remote })
+  const choose = (slide: doom.NodeId, next: Selection) => {
+    setPicks({ slide, selection: next })
+    aira.onChosen(slide, next.ids)
+  }
   const editingRuns = useEditingNow(client, now)
   const compact = useCompactEditor()
   const [airaShown, setAiraShown] = useKeptOpen("slides", compact && film !== null)
+  const [panel, setPanel] = useKeptPanel(id)
   const [talk, setTalk] = useState<AiraNow | null>(null)
   const onNow = useMemo(() => onceAsked(id, setTalk), [id])
   const blank = film === null && !opening && !failed && !viewOnly
@@ -226,22 +208,9 @@ export function FilmScreen({
   const airaOpen = begun || airaShown || starting
   const [airaWorking, setAiraWorking] = useChangedState(false)
   const finishedAway = useAiraTabTitle(name)
-  const here = cut?.slide
-  const { pickSlide } = aira
-  const aimed = useRef<doom.NodeId | undefined>(undefined)
-  const aim = (slide: doom.NodeId | undefined) => {
-    aimed.current = slide
-    pickSlide(slide)
-  }
   useEffect(() => {
-    const seen = shown === null ? undefined : read.cuts[shotAt(shown, player.frame.get())]?.slide
-    if (aimed.current === seen) return
-    aimed.current = undefined
-    pickSlide(undefined)
-  }, [here, pickSlide, shown, read.cuts, player.frame])
-  useEffect(() => {
-    client.reportSelection(here === undefined ? undefined : { slide: here, ids: [] })
-  }, [client, here])
+    client.reportSelection(here === undefined ? undefined : { slide: here, ids: selection.ids })
+  }, [client, here, selection.ids])
   const watching = useSyncExternalStore(player.watching.subscribe, player.watching.get)
   const busy = draft !== null || moving.move !== null || tool !== null || exporting || watching
   const showShot = useShownShots(client, { player, layers, seen, busy, talk })
@@ -264,17 +233,28 @@ export function FilmScreen({
   const notice: ThinNotice | null = stuck ? "newer" : saved
   const bringPhotos = useLatestCallback((files: readonly File[]) => photos.add(files, undefined))
   const goToShot = useLatestCallback(showShot)
-  const givePhotos = (files: readonly File[]) => {
-    if (files.length > 0) remote.current?.attach(files)
+  const openAira = () => {
+    setPanel("agent")
+    setAiraShown(true)
   }
   const askAira = (text: string) => {
-    setAiraShown(true)
+    openAira()
     remote.current?.write(text)
   }
   const sendAira = (text: string) => {
     if (talk?.answering === true || remote.current?.ask(text) !== true) askAira(text)
-    else setAiraShown(true)
+    else openAira()
   }
+  const askAbout = (slide?: doom.NodeId) => {
+    openAira()
+    aira.ask(slide)
+  }
+  const shotMenu = useShotMenu(read.cuts, change, askAbout)
+  const givePhotos = useFilesForAira(airaWorking, (files) => {
+    openAira()
+    remote.current?.attach(files)
+    remote.current?.focus()
+  })
   const stopPhoto = (key: number) => {
     remote.current?.wait()
     photos.stop(key)
@@ -284,17 +264,24 @@ export function FilmScreen({
     openTool("photos")
     photos.add(files, target.cut.slide)
   }
-  const dropping = usePhotoDrop(viewOnly ? null : film === null ? givePhotos : target === null ? null : addPhotos)
+  const dropping = usePhotoDrop(viewOnly ? null : film === null || target === null ? givePhotos : addPhotos)
   const take = (index: number) => {
     if (comparing === null || index >= takes.length || moving.move !== null) return
     shut()
     pick(comparing, withTake(takes, index) ?? comparing.kept)
   }
+  const holding = useRef(false)
+  const [hold] = useState(() => (now: boolean) => {
+    holding.current = now
+  })
   useFilmKeys(shown, player, {
+    held: holding,
     shut,
     change: viewOnly ? null : (kind) => change(kind, current),
     take: comparing === null ? null : take,
   })
+  const touched = viewOnly || lost || shape.other !== null || cut === undefined || isPhotoCut(cut) ? null : cut
+  const designing = panel === "design" && touched !== null
   const tools = barHeight + (open === null || open === "takes" ? 24 : trayHeight + 32)
   return (
     <div
@@ -304,7 +291,7 @@ export function FilmScreen({
       data-film-ready={player.player === null ? undefined : id}
     >
       <EditorToaster />
-      <Head client={client} start={start} viewOnly={viewOnly} viewer={viewer} />
+      <FilmHead client={client} start={start} viewOnly={viewOnly} viewer={viewer} />
       {capture === null ? null : <SlideScreenshots client={client} capture={capture} />}
       <ThinNoticeView notice={notice} onTryAgain={() => void client.saved().then(() => window.location.reload())} />
       <div className={cn("flex min-w-0 flex-1 flex-col", starting && "hidden")}>
@@ -315,6 +302,9 @@ export function FilmScreen({
             </div>
           ) : (
             <div className="absolute top-3 right-3 z-10 flex items-center gap-2">
+              {touched === null || !airaOpen ? null : (
+                <PanelSwitch active={designing ? "design" : "agent"} onPick={setPanel} />
+              )}
               <PanelToggle
                 open={airaOpen}
                 working={airaWorking}
@@ -371,6 +361,25 @@ export function FilmScreen({
               ground={groundOf(shown.shots[0])}
               film={player}
               below={target === null ? 28 : tools}
+              over={(spot) =>
+                touched === null ? null : (
+                  <FilmTouch
+                    key={touched.slide}
+                    deck={id}
+                    client={hand}
+                    cut={touched}
+                    film={shown}
+                    player={player}
+                    trial={trial}
+                    spot={spot}
+                    selection={selection}
+                    onSelection={(next) => choose(touched.slide, next)}
+                    onStanding={aira.onStanding}
+                    onHold={hold}
+                    onAsk={() => askAbout()}
+                  />
+                )
+              }
             >
               {comparing === null || film === null ? null : (
                 <TakesView
@@ -409,14 +418,7 @@ export function FilmScreen({
                   onPick={(picked, { shot }) => pick(picked, shot)}
                 />
               )}
-              {dropping.over ? (
-                <div
-                  data-film-drop
-                  className="pointer-events-none absolute inset-2 flex items-start justify-center rounded-xl pt-16 ring-2 ring-ring ring-inset"
-                >
-                  <StatusPill layout="message">{filmCopy.photos.drop}</StatusPill>
-                </div>
-              ) : null}
+              {dropping.over ? <FilmDrop words={(target === null ? filmCopy.start : filmCopy.photos).drop} /> : null}
             </FilmStage>
           )}
         </div>
@@ -431,7 +433,6 @@ export function FilmScreen({
             moving={moving}
             shotMenu={shotMenu}
             onDraft={setDraft}
-            onShot={aim}
             onMusic={(level) => push(musicWrites(client.view(), level))}
             onLength={(cut, beats) => push(lengthWrites(client.view(), cut, beats))}
             onHistory={(kind) => client[kind]()}
@@ -448,11 +449,12 @@ export function FilmScreen({
           photos={photos}
           remote={remote}
           target={aira.target}
+          pointing={aira.pointing}
           hasShots={film !== null || opening}
           slides={slides}
           start={start}
           compact={compact}
-          shown={airaOpen}
+          shown={airaOpen && !designing}
           starting={starting}
           deck={id}
           wide={read.wide}
@@ -463,14 +465,22 @@ export function FilmScreen({
           onFinishedAway={finishedAway}
         />
       )}
-      {film === null && dropping.over ? (
-        <div
-          data-film-drop
-          className="pointer-events-none absolute inset-2 flex items-start justify-center rounded-xl pt-16 ring-2 ring-ring ring-inset"
-        >
-          <StatusPill layout="message">{filmCopy.start.drop}</StatusPill>
-        </div>
-      ) : null}
+      {touched === null || !designing || !airaOpen ? null : (
+        <ResizablePanel panel="design" compact={compact}>
+          <DesignPanel
+            deck={id}
+            client={hand}
+            slide={touched.slide}
+            slideNumber={current + 1}
+            selection={selection}
+            onSelection={(next) => choose(touched.slide, next)}
+            words={null}
+            onCrop={() => undefined}
+            onLinkWords={() => undefined}
+          />
+        </ResizablePanel>
+      )}
+      {film === null && dropping.over ? <FilmDrop words={filmCopy.start.drop} /> : null}
       {viewOnly ? null : shotMenu.menu}
       <Announcer message={said} />
     </div>

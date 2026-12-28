@@ -37,6 +37,13 @@ export const filmCopy = {
     names.length === 1
       ? `${names.join()} couldn't load, so its words are in another typeface.`
       : `${names.slice(0, -1).join(", ")} and ${names.slice(-1).join()} couldn't load, so their words are in another typeface.`,
+  touch: {
+    picture: "Video picture",
+    parents: "What it stands in",
+    ask: "Ask Aira about this",
+    asked: (name: string, others: number) => (others === 0 ? name : `${name} and ${String(others)} more`),
+    travels: "This is on its way here from somewhere else. Move to a moment where it stands still, then drag it.",
+  },
   start: {
     opening: {
       title: "What are you launching?",
@@ -51,6 +58,7 @@ export const filmCopy = {
     working: "Aira is making your video",
     lands: "Each shot appears here as soon as it's made.",
     drop: "Drop to give them to Aira",
+    later: "Aira is working. Your files go into your next message.",
     photos: "Pictures in this video",
     remove: (name: string) => `Remove ${name}`,
     connect: "Connect your own agent on Home, then ask it for a video.",
@@ -71,6 +79,7 @@ export const filmCopy = {
       pressed: (button: string) => `Go closer on “${button}”`,
       shorter: (seconds: number) => `Cut this part to ${String(seconds)} seconds`,
     },
+    thing: ["Make this land harder", "Bring it in a little later", "Give it a better way out"],
     anyShot: { opening: "Make this part bolder", moment: "Move the camera closer", time: "Give this part more time" },
   },
   browser: "This browser can't play this video. Open it in the latest Chrome, Edge or Safari.",

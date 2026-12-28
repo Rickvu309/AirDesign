@@ -24,6 +24,7 @@ import { rebase as rebaseGesture, type CanvasGesture, type Moving } from "./canv
 import { updateMarquee } from "./marquee-drag"
 import { heldBy } from "./transform-drag"
 import { endTurn, startTurn, turnTo } from "./turn-drag"
+import { dragButton, freesAspect } from "./pointer-keys"
 import { gripOf, holdsPicture, inEditor } from "./pressed-target"
 import type { EditorClient } from "../deck-session/index"
 
@@ -68,23 +69,14 @@ export type PointerArgs = {
   readonly onCropEnd: () => void
   readonly onBlank?: () => void
   readonly pointAt?: (client: Point) => Point
+  readonly chainUnder?: (client: Point) => readonly Placed[] | null
+  readonly deep?: boolean
   readonly slide: doom.NodeId
   readonly setFlight: (flight: Flight | null) => void
   readonly carry?: GridCarry
 }
 
 const threshold = 3
-
-export function dragButton(event: { readonly button: number; readonly ctrlKey: boolean }): boolean {
-  return event.button === 0 || event.button === 1 || (event.button === 2 && event.ctrlKey)
-}
-
-export function freesAspect(
-  event: { readonly ctrlKey: boolean; getModifierState(name: string): boolean },
-  fnHeld: boolean,
-): boolean {
-  return event.ctrlKey || fnHeld || event.getModifierState("Fn")
-}
 
 export function useCanvasPointer(args: PointerArgs) {
   const latest = useRef(args)
@@ -148,7 +140,11 @@ export function useCanvasPointer(args: PointerArgs) {
     event: { readonly clientX: number; readonly clientY: number },
     geometry: SlideGeometry,
     view: doom.Doom,
-  ) => hitChain(geometry.roots, toSlide(event), 4.5 / screenScale(), (id) => doom.lockedIn(view, id))
+  ) => {
+    const { chainUnder } = latest.current
+    if (chainUnder !== undefined) return chainUnder({ x: event.clientX, y: event.clientY })
+    return hitChain(geometry.roots, toSlide(event), 4.5 / screenScale(), (id) => doom.lockedIn(view, id))
+  }
 
   const carry = useLayerCarry({ latest, active, toSlide, screenScale, advance, copied })
 
@@ -467,7 +463,7 @@ export function useCanvasPointer(args: PointerArgs) {
         return
       }
       const chain = chainAt(event, a.geometry, a.view)
-      const deep = event.metaKey || event.ctrlKey
+      const deep = a.deep === true || event.metaKey || event.ctrlKey
       if (chain === null) {
         const blank = a.onBlank !== undefined && a.tool === "move"
         if (blank && a.geometry.roots.length === 0) return
