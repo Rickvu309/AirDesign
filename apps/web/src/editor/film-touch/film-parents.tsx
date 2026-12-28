@@ -24,7 +24,7 @@ export function FilmParents({
   readonly spot: PictureSpot
   readonly onHover: (id: doom.NodeId | null) => void
   readonly onPick: (id: doom.NodeId) => void
-  readonly onAsk: () => void
+  readonly onAsk: (() => void) | null
   readonly children?: ReactNode
 }) {
   const wide = Math.max(least, spot.width)
@@ -67,7 +67,7 @@ export function FilmParents({
         </nav>
       )}
       {children}
-      {id === undefined ? null : (
+      {id === undefined || onAsk === null ? null : (
         <Button type="button" variant="muted" size="panel-caption" className="ml-auto" onClick={onAsk}>
           {filmCopy.touch.ask}
         </Button>

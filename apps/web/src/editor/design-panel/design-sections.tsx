@@ -10,6 +10,7 @@ import { panelSections } from "@/design/panel-order"
 import { foldOpen, setFold, useFolds } from "@/design/panel-folds"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { cn } from "@/lib/class-names"
+import { useOpenProduct } from "@/lib/open-product"
 import { linkCopy } from "@/copy/link-copy"
 import { LayerName } from "./layer-name-edit"
 import { panelTitle } from "./panel-title"
@@ -268,16 +269,19 @@ export function ElementDesign({
   block?: string | undefined
 }) {
   const folds = useFolds()
+  const product = useOpenProduct()
   const { kind } = model
   const fill = model.sections
     .find((section) => section.trait === "fills")
     ?.strips.flat()
     .find((control) => control.kind === "union")
-  const sections = panelSections(kind, model.selectionKinds).flatMap<PanelSection | "selectionColors">((section) => {
-    if (section === "selectionColors") return selectionColors === null ? [] : [section]
-    const modelSection = model.sections.find(({ trait }) => trait === section)
-    return modelSection === undefined ? [] : [modelSection]
-  })
+  const sections = panelSections(kind, model.selectionKinds, product).flatMap<PanelSection | "selectionColors">(
+    (section) => {
+      if (section === "selectionColors") return selectionColors === null ? [] : [section]
+      const modelSection = model.sections.find(({ trait }) => trait === section)
+      return modelSection === undefined ? [] : [modelSection]
+    },
+  )
   const last = sections.length - 1
   const named =
     layerName !== undefined && onLayerName !== undefined ? (
@@ -294,6 +298,17 @@ export function ElementDesign({
         <BlockMark name={block} />
       </span>
     )
+  const head = (
+    <>
+      <DesignHead actions={titleActions} ruled={afterTitle === null}>
+        {title}
+      </DesignHead>
+      {afterAlignment}
+      {afterTitle}
+    </>
+  )
+  const [lead] = sections
+  const aligned = lead !== undefined && lead !== "selectionColors" && lead.label === null
   return (
     <div
       className="design-panel-chrome flex min-h-0 flex-1 flex-col overflow-y-auto outline-none"
@@ -304,15 +319,7 @@ export function ElementDesign({
       data-keeps-selection
       tabIndex={-1}
     >
-      {sections.every((section) => section === "selectionColors" || section.label !== null) ? (
-        <>
-          <DesignHead actions={titleActions} ruled={afterTitle === null}>
-            {title}
-          </DesignHead>
-          {afterAlignment}
-          {afterTitle}
-        </>
-      ) : null}
+      {aligned ? null : head}
       {sections.length === 0 ? (
         <p className="px-4 py-4 text-[length:var(--type-caption)] text-quiet">{designCopy.nothing}</p>
       ) : null}
@@ -344,7 +351,7 @@ export function ElementDesign({
         if (section.label === null)
           return (
             <div key={section.trait} data-design-alignment>
-              <DesignSection title={null}>
+              <DesignSection title={null} last={at === last}>
                 <SectionStrips
                   strips={section.strips}
                   palette={palette}
@@ -353,11 +360,7 @@ export function ElementDesign({
                   onCancelDraft={onCancelDraft}
                 />
               </DesignSection>
-              <DesignHead actions={titleActions} ruled={afterTitle === null}>
-                {title}
-              </DesignHead>
-              {afterAlignment}
-              {afterTitle}
+              {at === 0 ? head : null}
             </div>
           )
         const reset = section.strips

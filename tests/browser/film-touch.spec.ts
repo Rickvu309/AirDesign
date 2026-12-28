@@ -1,5 +1,8 @@
 import { expect, type Locator, type Page } from "@playwright/test"
 import * as doom from "../../packages/doom/src/index.ts"
+import { designCopy } from "../../apps/web/src/copy/design-copy.ts"
+import { editorCopy } from "../../apps/web/src/copy/editor-copy.ts"
+import { fillCopy } from "../../apps/web/src/copy/fill-copy.ts"
 import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
 import { shortcutCopy } from "../../apps/web/src/copy/shortcut-copy.ts"
 import { undoCopy } from "../../apps/web/src/copy/undo-copy.ts"
@@ -196,4 +199,87 @@ test("what a person moves, types and deletes stays true while the camera looks a
   await beatFrom(keyNames.End, 0)
   await expect(outlined(page)).toHaveCount(0)
   await expect(parents(page)).toHaveCount(0)
+})
+
+const crowded = `
+const one = insert({ kind: "shot", name: "Bill", beats: 4, ground: "${filmGrounds[0]}" })
+insert({ parent: one, kind: "text", name: "Title", text: "Due today", size: 100, weight: "Bold", box: { x: 300, y: 400, w: 1000, h: 130 } })
+insert({ parent: one, kind: "text", name: "Line", text: "Pay in one tap", size: 60, box: { x: 300, y: 545, w: 1000, h: 90 } })
+`
+
+test("the question for Aira stands at the picked thing without covering its neighbour, and colour leads the panel", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.setViewportSize({ width: 1200, height: 720 })
+  const { deck, cookie } = await emptyFilm(page, context, stack)
+  await stack.toolBlocks("airdesign_execute", { deck, script: crowded }, cookie)
+  await page.goto(`/s/${deck}`)
+  await opened(page)
+  const stage = (await page.locator("[data-film-stage]").boundingBox())!
+  const at = (x: number, y: number) => [stage.x + (x * stage.width) / 1920, stage.y + (y * stage.width) / 1920] as const
+  const pick = async (x: number, y: number, name: string) => {
+    await expect(async () => {
+      await page.mouse.click(...at(x, y))
+      await expect(parents(page)).toHaveText([name], { timeout: 500 })
+    }).toPass()
+  }
+  const ask = page.locator("[data-ask-here]")
+  const apart = async () => {
+    const [here, thing] = [(await ask.boundingBox())!, (await outlined(page).boundingBox())!]
+    const [over, under] = [thing.y - here.y - here.height, here.y - thing.y - thing.height]
+    return { over: over > 4 && over < 40, under: under > 4 && under < 40 }
+  }
+  await pick(400, 590, "Pay in one tap")
+  await expect(ask).toHaveText(filmCopy.touch.ask)
+  await expect.poll(apart).toEqual({ over: false, under: true })
+  await page.mouse.dblclick(...at(800, 465))
+  await expect(page.locator("[data-text-editor]")).toHaveText("Due today")
+  await expect(ask).toHaveCount(0)
+  await page.keyboard.press("Escape")
+  await expect.poll(apart).toEqual({ over: true, under: false })
+  const carry = async (kind: string) => {
+    const dataTransfer = await page.evaluateHandle(() => {
+      const held = new DataTransfer()
+      held.items.add(new File(["x"], "notes.txt", { type: "text/plain" }))
+      return held
+    })
+    await page.locator("[data-film-touch]").dispatchEvent(kind, { dataTransfer })
+  }
+  await carry("dragover")
+  await expect(ask).toBeHidden()
+  await expect(ask).toHaveCount(1)
+  await carry("dragleave")
+  await expect(ask).toBeVisible()
+
+  const was = await middle(outlined(page))
+  await page.mouse.move(was.x, was.y)
+  await page.mouse.down()
+  await expect(ask).toHaveCount(0)
+  await page.mouse.move(was.x + 40, was.y - 90, { steps: 3 })
+  await page.mouse.up()
+  await expect(ask).toBeVisible()
+
+  await page.getByRole("button", { name: editorCopy.designPanel, exact: true }).click()
+  const sections = page.locator(
+    "[data-design-panel] [data-design-section], [data-design-panel] [data-design-alignment]",
+  )
+  await expect(sections.first()).toHaveAttribute("data-design-section", fillCopy.section)
+  await expect(sections.last()).toHaveAttribute("data-design-alignment")
+  const opacity = (await page.locator("[data-design-panel]").getByText(designCopy.opacity).boundingBox())!
+  const line = [300, 545, 700, 90] as const
+  await page.mouse.click(...at(400, 590))
+  await expect(parents(page)).toHaveText(["Pay in one tap"])
+  await holds(page, line, 0.02)
+  await page.mouse.move(opacity.x + 10, opacity.y + opacity.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(opacity.x - 260, opacity.y + opacity.height / 2, { steps: 4 })
+  await holds(page, line, 0, 0.002)
+  await page.keyboard.press("Escape")
+  await holds(page, line, 0.02)
+  await page.mouse.up()
+  await ask.press("Enter")
+  await expect(page.locator("form [data-aira-target]")).toHaveText("Pay in one tap")
 })

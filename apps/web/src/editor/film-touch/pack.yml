@@ -3,12 +3,14 @@ dependencies:
   - packages/doom#runtime
   - packages/film
   - packages/render#runtime
+  - apps/web/src/aira-body
   - apps/web/src/components
   - apps/web/src/copy
   - apps/web/src/design
   - apps/web/src/editing
   - apps/web/src/editor/canvas-gestures
   - apps/web/src/editor/deck-session
+  - apps/web/src/editor/design-panel
   - apps/web/src/editor/film-shape
   - apps/web/src/editor/grid
   - apps/web/src/editor/slide-list
@@ -26,4 +28,4 @@ door:
     thing-name.ts: [thingName]
     use-hand.ts: [useHand]
 max_public_names: 7
-max_lines: 1760
+max_lines: 2120

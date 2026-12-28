@@ -132,7 +132,7 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
       >
         <DesignHead>{designFileCopy[product].slide(props.slideNumber)}</DesignHead>
         <HiddenLockedLayers view={view} slide={slide} push={client.push} />
-        {panelSections("slide").map((section) => {
+        {panelSections("slide", [], product).map((section) => {
           if (section === "theme")
             return (
               <ThemePicker

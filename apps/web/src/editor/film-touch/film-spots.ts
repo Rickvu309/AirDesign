@@ -104,6 +104,14 @@ export function standingNow(scene: Scene, ids: readonly doom.NodeId[]): SlideGeo
 const paints = ({ node: { fills, strokes, text, geometry } }: Placed) =>
   fills.length > 0 || strokes.length > 0 || text !== null || geometry?.kind === "icon"
 
+export function besides(scene: Scene, ids: readonly doom.NodeId[]): readonly Placed["bounds"][] {
+  const inside = (id: doom.NodeId) => ancestorsOf(scene.geometry, id).some((each) => ids.includes(each.id))
+  const drawn = [...scene.geometry.byId.values()].flatMap((placed) =>
+    paints(placed) && !inside(placed.id) ? [placed.id] : [],
+  )
+  return [...standingNow(scene, drawn).byId.values()].map(({ bounds }) => bounds)
+}
+
 export function chainsUnder(
   { stood, slide, size, geometry }: Scene,
   at: Point,
