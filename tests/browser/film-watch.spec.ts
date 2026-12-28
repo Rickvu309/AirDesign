@@ -186,6 +186,44 @@ test("a video that fills a short phone keeps its name and a free way to try agai
   await expect(phone.getByRole("heading")).toBeInViewport()
 })
 
+test("turning a phone keeps a keyboard on Pause, and its controls in sight only while it is used", async ({
+  page,
+  context,
+  stack,
+  browser,
+  baseURL,
+}) => {
+  const file = await emptyFilm(page, context, stack)
+  await sharedFilm(page, stack, file)
+  const phone = await (
+    await browser.newContext({
+      baseURL: baseURL!,
+      viewport: { width: 844, height: 390 },
+      hasTouch: true,
+      isMobile: true,
+    })
+  ).newPage()
+  await forward(phone, stack)
+  await serveOriginals(phone, stack.originals)
+  await phone.goto(`/s/${file.deck}`)
+  const film = phone.locator("[data-film-watch]")
+  const over = film.locator("[data-film-over]")
+  await expect(film.locator("[data-film-begin]")).toBeEnabled({ timeout: 20_000 })
+  await film.locator("[data-film-begin]").focus()
+  await phone.keyboard.press("Enter")
+  const pause = film.getByRole("button", { name: filmCopy.pause })
+  await expect(pause).toBeFocused()
+  expect(await shownOf(over)).toBe(1)
+  await phone.setViewportSize({ width: 390, height: 844 })
+  await expect(over).toHaveCount(0)
+  await expect(film.getByRole("button")).toBeFocused()
+  await phone.setViewportSize({ width: 844, height: 390 })
+  await film.getByRole("button").blur()
+  await film.locator("[data-film-press]").tap()
+  if (await film.getByRole("button", { name: filmCopy.play }).isVisible()) await film.locator("[data-film-press]").tap()
+  await expect.poll(() => shownOf(over)).toBe(0)
+})
+
 test("a phone plays a film above Aira", async ({ page, context, stack }) => {
   const file = await emptyFilm(page, context, stack)
   await sharedFilm(page, stack, file)

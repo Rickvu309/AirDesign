@@ -55,7 +55,7 @@ function PageHead({
       className={cn(
         "flex h-14 shrink-0 items-center justify-between gap-3 px-4 sm:px-6",
         over && "absolute inset-x-0 top-0 z-10 motion-safe:transition-opacity motion-safe:duration-200",
-        over && hidden && "pointer-events-none opacity-0 focus-within:opacity-100",
+        over && hidden && "pointer-events-none opacity-0 focus-within:pointer-events-auto focus-within:opacity-100",
       )}
     >
       <a href="/" aria-label={sharedDeckCopy.home} className={cn("rounded-md", over && "bg-white p-0.5")}>

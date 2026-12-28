@@ -257,7 +257,7 @@ export function FilmWatch({
     </div>
   )
   return (
-    <section ref={section} aria-label={filmCopy.stage} data-film-watch style={{ width }}>
+    <section ref={section} aria-label={filmCopy.stage} data-film-watch className="relative" style={{ width }}>
       <Stage width={width} height={height} bleed={bleed}>
         <div className="size-full cursor-pointer" onClick={press} data-film-press>
           <FilmSheet film={player} ground={groundOf(film.shots[0])} width={width} height={height} />
@@ -265,23 +265,24 @@ export function FilmWatch({
         {fills ? null : begin}
         <FilmTrouble film={player} under={fills} />
         {named}
-        {fills && !lost ? (
-          <div
-            data-film-over
-            className={cn(
-              "pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent px-4 pt-24 pb-3 text-white motion-safe:transition-opacity motion-safe:duration-200",
-              playing && !keyed ? "opacity-0" : "*:pointer-events-auto",
-            )}
-            onFocus={({ target }) => setKeyed(target.matches(":focus-visible"))}
-            onBlur={() => setKeyed(false)}
-          >
-            {begin}
-            {over}
-            {bar}
-          </div>
-        ) : null}
       </Stage>
-      {fills ? null : bar}
+      {lost ? null : (
+        <div
+          data-film-over={fills ? "" : undefined}
+          className={cn(
+            fills &&
+              "pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent px-4 pt-24 pb-3 text-white motion-safe:transition-opacity motion-safe:duration-200",
+            fills && (playing && !keyed ? "opacity-0" : "*:pointer-events-auto"),
+          )}
+          onFocus={({ target }) => setKeyed(target.matches(":focus-visible"))}
+          onKeyDownCapture={() => setKeyed(true)}
+          onBlur={() => setKeyed(false)}
+        >
+          {fills ? begin : null}
+          {over}
+          {bar}
+        </div>
+      )}
     </section>
   )
 }
