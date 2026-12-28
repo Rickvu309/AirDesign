@@ -87,7 +87,7 @@ export function painterOf(
   const film = filmer(mover, reaches, pool)
   const trailsOf = trailer({ mover, piecesOf })
   const { exactly, smeared, standing, windowed } = film
-  const covered = covererOf({ mover, hides: fills.hides, gone: (id) => away.has(id) })
+  const covered = covererOf({ mover, hides: fills.hides, gone: (id) => away.has(id), moment: film.moment })
   const cut = cutter(film, tools, pool, () => hurried)
 
   function paintOwn(at: At, one: Posed) {

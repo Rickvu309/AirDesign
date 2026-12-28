@@ -144,6 +144,11 @@ export async function keep(
   await makeRoom(spare).catch(() => undefined)
 }
 
+export async function forget(key: string): Promise<void> {
+  await (await directory()).removeEntry(key).catch(() => undefined)
+  await asked("readwrite", (store) => store.delete(key)).catch(() => undefined)
+}
+
 async function readKept<Value>(key: string, read: (from: Blob) => Promise<Value | null>): Promise<Value | null> {
   try {
     const found = await read(await (await (await directory()).getFileHandle(key)).getFile())

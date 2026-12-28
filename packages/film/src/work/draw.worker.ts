@@ -1,6 +1,6 @@
 import { framesIn, isFlat, type Scene, type Shot, sizeOf } from "../film.js"
 import { type Later, later } from "../later.js"
-import { byHand, isBlack, looker } from "../keep/by-hand.js"
+import { byHand, isBlack } from "../keep/by-hand.js"
 import { cleanCheck } from "../keep/clean.js"
 import type { Piece, Quality } from "../keep/pieces.js"
 import { pressOf } from "../keep/press.js"
@@ -87,7 +87,6 @@ let film: { quality: Quality; yuv: ReturnType<typeof yuvOf>; check: ReturnType<t
 let awaited = false
 let flatSheet: OffscreenCanvas | null = null
 let helper: { readonly of: Size; readonly picture: ReturnType<typeof byHand> } | null = null
-const looksBlack = looker()
 let working = false
 const watch = watchOf()
 let running = ""
@@ -393,7 +392,7 @@ async function drawFrame(
 }
 
 function seenRight(picture: Picture, { width, height }: Quality): Picture {
-  if (flatSheet === null || !isBlack(picture.glance) || looksBlack(flatSheet)) return picture
+  if (flatSheet === null || !isBlack(picture.glance)) return picture
   if (helper?.of.width !== width || helper.of.height !== height)
     helper = { of: { width, height }, picture: byHand(width, height) }
   picture.frame.close()

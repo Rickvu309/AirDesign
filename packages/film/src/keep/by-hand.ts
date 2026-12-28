@@ -2,24 +2,15 @@ import { bytesIn, gridFor } from "./glance.js"
 import { frameOf, type Picture } from "./yuv.js"
 
 const dark = 3
-const seen = 12
-const small = { width: 64, height: 36 }
 
-export const isBlack = (glance: Uint8Array): boolean => glance.every((value, at) => at % 2 === 1 || value < dark)
+export const brightestIn = (glance: Uint8Array): number =>
+  glance.reduce((most, value, at) => (at % 2 === 1 ? most : Math.max(most, value)), 0)
+export const isBlack = (glance: Uint8Array): boolean => brightestIn(glance) < dark
 
 function penOf(width: number, height: number) {
   const pen = new OffscreenCanvas(width, height).getContext("2d", { alpha: false, willReadFrequently: true })
   if (pen === null) throw new Error("no canvas")
   return pen
-}
-
-export function looker() {
-  const { width, height } = small
-  const pen = penOf(width, height)
-  return function looksBlack(source: CanvasImageSource): boolean {
-    pen.drawImage(source, 0, 0, width, height)
-    return pen.getImageData(0, 0, width, height).data.every((value, at) => at % 4 === 3 || value < seen)
-  }
 }
 
 const linear = Float32Array.from({ length: 256 }, (_, value) => {
@@ -80,6 +71,14 @@ function coloursIn(pixels: Pixels, width: number, height: number): Uint8Array<Ar
       data[into + whole / 4] = Math.round(128 + ((224 / 255) * (red - luma)) / 1.5748)
     }
   return data
+}
+
+export function glancer(width: number, height: number) {
+  const pen = penOf(width, height)
+  return function glance(source: CanvasImageSource): Uint8Array<ArrayBuffer> {
+    pen.drawImage(source, 0, 0, width, height)
+    return glanceIn(pen.getImageData(0, 0, width, height).data, width, height)
+  }
 }
 
 export function byHand(width: number, height: number) {

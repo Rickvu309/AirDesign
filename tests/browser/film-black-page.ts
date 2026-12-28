@@ -1,4 +1,4 @@
-import { byHand, isBlack, looker } from "../../packages/film/src/keep/by-hand.ts"
+import { byHand, isBlack } from "../../packages/film/src/keep/by-hand.ts"
 import { pressOf } from "../../packages/film/src/keep/press.ts"
 import { refuseBlack } from "../../packages/film/src/keep/proof.ts"
 import { keep } from "../../packages/film/src/keep/store.ts"
@@ -43,8 +43,26 @@ async function twoWays() {
   }
 }
 
-async function refused(shades: readonly [seen: number, filed: number]) {
-  const [seen, filed] = shades.map((shade) => drawn(shade))
+function plain(shade: number, caret = false) {
+  const sheet = new OffscreenCanvas(width, height)
+  const pen = sheet.getContext("2d")!
+  pen.fillStyle = `rgb(${String(shade)} ${String(shade)} ${String(shade)})`
+  pen.fillRect(0, 0, width, height)
+  pen.fillStyle = "white"
+  if (caret) pen.fillRect(100, 60, 1, 8)
+  return sheet
+}
+
+const looks = {
+  bright: () => drawn(1),
+  black: () => plain(0),
+  nearlyBlack: () => plain(10),
+  caret: () => plain(0, true),
+}
+type Seen = keyof typeof looks
+
+async function refused(shades: readonly [seen: Seen, filed: Seen]) {
+  const [seen, filed] = shades.map((shade) => looks[shade]())
   const hand = byHand(width, height)
   const press = pressOf(quality, 30)
   for (let index = 0; index < 31; index++) {
@@ -65,12 +83,12 @@ async function refused(shades: readonly [seen: number, filed: number]) {
 }
 
 const blacks = () => {
-  const [hand, looksBlack] = [byHand(width, height), looker()]
+  const hand = byHand(width, height)
   return [0, 1].map((shade) => {
     const sheet = drawn(shade)
     const { frame, glance } = hand(sheet)
     frame.close()
-    return [isBlack(glance), looksBlack(sheet)]
+    return isBlack(glance)
   })
 }
 
