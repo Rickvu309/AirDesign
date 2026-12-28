@@ -56,6 +56,16 @@ test("words on a smooth change of colour become text", async () => {
   expect(words).toEqual(["Ship every single week"])
 })
 
+test("a line that starts on a pale bar and runs past its end becomes text, and the bar stays whole", async () => {
+  const bar = `${plain}<rect x="40" y="52" width="70" height="48" rx="6" fill="rgb(236,244,255)"/>`
+  const { picture, runs } = await screenOf(bar, [line("Search engines")], width, height)
+  const { layers } = await splitIn(picture, runs)
+  expect(layers.filter(({ kind }) => kind === "words")).toMatchObject([{ text: "Search engines" }])
+  const shapes = layers.filter(({ kind, box }) => kind === "shape" && box.w < 100)
+  expect(shapes).toMatchObject([{ box: { x: 40, y: 52, w: 70, h: 48 } }])
+  expect(layers.filter(({ kind }) => kind === "picture")).toEqual([])
+})
+
 test("a line that crosses two grounds is told as a picture of words, not lost as loose shapes", async () => {
   const two = `<rect width="640" height="400" fill="white"/><rect x="0" y="40" width="190" height="200" fill="rgb(40,60,110)"/>`
   const { words, unsure } = await read([line("Straddling title line", { colour: [224, 60, 60] })], [], two)

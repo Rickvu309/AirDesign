@@ -1,10 +1,11 @@
 import { type Choices, choicesIn, lettersOf } from "./agree.ts"
 import { gapsIn, type Ink, inkIn } from "./ink.ts"
-import { apart, type Bitmap, type Box, type Fill, type Line } from "./kinds.ts"
+import { apart, type Bitmap, type Box, type Line } from "./kinds.ts"
 import { levelled } from "./level.ts"
+import { type Ground, stepIn, withoutStep } from "./step.ts"
 import { lineBoxes, readLine, type TextRuns } from "./words.ts"
 
-export type Text = Line & { readonly ink: Ink; readonly ground?: Fill | undefined }
+export type Text = Line & { readonly ink: Ink; readonly ground?: Ground | undefined }
 
 const wide = 0.95
 const narrow = 0.28
@@ -79,7 +80,7 @@ async function trimmed(picture: Bitmap, ink: Ink, runs: TextRuns, choices: Choic
   if (doubts.length === 0) return box
   let own: Part = { from: 0, to: box.w }
   const whole = await readLine(picture, padded(box), runs)
-  if (choices(whole.text).length > 0) return box
+  const isKnown = choices(whole.text).length > 0
   for (const doubt of doubts) {
     const { top, bottom } = highIn(ink, doubt)
     const part = { x: box.x + doubt.from, y: box.y + top, w: doubt.to - doubt.from, h: bottom - top }
@@ -89,6 +90,8 @@ async function trimmed(picture: Bitmap, ink: Ink, runs: TextRuns, choices: Choic
     const fits = top >= rest.top - 1 && bottom <= rest.bottom + 1 && bottom - top > 0.6 * (rest.bottom - rest.top)
     if (sure > 0.85 && wordy.test(text) && (fits || text.length > 1)) continue
     const next = leads ? nextInk(ink, doubt.to) - doubt.to : doubt.from - lastInk(ink, doubt.from)
+    const isPart = text !== "" && (leads ? whole.text.startsWith(text) : whole.text.endsWith(text))
+    if (isKnown && (isPart || next < tracked * box.h)) continue
     if (next < tracked * box.h && whole.sure > 0.9 && (leads ? /^\p{L}{3}/u : /\p{L}{3}[.!?:]?$/u).test(whole.text)) {
       const letter = leads ? whole.text[0]! : whole.text.at(-1)!
       if (text === letter) continue
@@ -99,7 +102,8 @@ async function trimmed(picture: Bitmap, ink: Ink, runs: TextRuns, choices: Choic
       padded({ ...box, x: box.x + without.from, w: without.to - without.from }),
       runs,
     )
-    if (lettersOf(whole.text).length - lettersOf(left.text).length >= severalLetters) continue
+    const lost = lettersOf(whole.text).length - lettersOf(left.text).length
+    if (isKnown ? left.text !== whole.text : lost >= severalLetters) continue
     own = without
   }
   return { ...box, x: box.x + own.from, w: own.to - own.from }
@@ -214,7 +218,12 @@ export async function textsIn(raw: Bitmap, runs: TextRuns, said: readonly string
   const texts: Text[] = []
   const choices = choicesIn(said)
   const boxes = await lineBoxes(raw, runs)
-  const grounds = boxes.map((box) => levelled(raw, picture, box, boxes) ?? undefined)
+  const grounds = boxes.map((box): Ground | undefined => {
+    const step = stepIn(raw, box)
+    if (step === null) return levelled(raw, picture, box, boxes) ?? undefined
+    withoutStep(raw, picture, box, step)
+    return step
+  })
   for (const [at, box] of boxes.entries()) {
     const ground = grounds[at]
     const seen = inkIn(picture, whole(picture, box))

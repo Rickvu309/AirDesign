@@ -1,8 +1,9 @@
 import type { Bitmap, Box, Plate } from "./kinds.ts"
-import { colourAt, draw } from "./drawn.ts"
+import { draw } from "./drawn.ts"
 import { type Mark, marksIn, owners } from "./marks.ts"
 import { around, joined, lay, type Piece, pieceOf } from "./pieces.ts"
 import { platesIn } from "./plates.ts"
+import { groundAt } from "./step.ts"
 import { type Text, textsIn } from "./texts.ts"
 import { looksOf, type Laid, write } from "./looks.ts"
 import type { Cut } from "./faces.ts"
@@ -42,7 +43,7 @@ function without(picture: Bitmap, texts: readonly Text[]): Bitmap {
           )
             for (let part = 0; part < 3; part += 1)
               rgb[(row * width + column) * 3 + part] =
-                ground === undefined ? behind[part]! : Math.round(colourAt(ground, column, row, part))
+                ground === undefined ? behind[part]! : Math.round(groundAt(ground, column, row, part))
       }
   }
   return { rgb, width, height }
