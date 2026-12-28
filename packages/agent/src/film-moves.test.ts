@@ -270,3 +270,22 @@ it.each([
   const { run } = await openFilm()
   expect(JSON.stringify(await run(`${shot} ${line}`))).toContain(words)
 })
+
+it("takes a mask beside from or to as the pose's own, and leaves a move's own poses alone", async () => {
+  const { landed, run, fold } = await openFilm()
+  const { result } = await landed(`${shot}
+    animate({ target: card, at: 1, mask: true, from: { y: 60 } })
+    animate({ target: send, at: 1, mask: true })
+    animate({ target: hand, at: 1, mask: true, to: { y: 60 } })
+    ;({ card, send, hand })`)
+  const moveOf = (id: doom.NodeId) => doom.propOf(fold().nodes.get(id), "motion")?.moves[0]
+  const poses = [result.card, result.send, result.hand].map(moveOf)
+  expect(poses).toMatchObject([
+    { from: { mask: true, y: 60 } },
+    { from: { mask: true } },
+    { to: { mask: true, y: 60 } },
+  ])
+  const bare = await run(`animate({ target: { layer: "${result.card}", move: 1 }, mask: true })`)
+  expect(bare.ok).toBe(false)
+  expect(moveOf(result.card)).toMatchObject({ from: { mask: true, y: 60 } })
+})

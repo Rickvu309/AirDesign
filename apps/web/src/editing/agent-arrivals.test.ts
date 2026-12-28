@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { agentArrivals, agentSlide, agentSlides } from "./agent-arrivals"
+import { agentArrivals, agentShots, agentSlide, agentSlides } from "./agent-arrivals"
 import { testTheme } from "@airdesign/doom/testing"
 
 const grown = doom.doomFromTree({
@@ -133,6 +133,25 @@ describe("what an agent just put on the deck", () => {
     expect(agentSlide(started, theirs, grown.doom.rev)).toBeUndefined()
     const text = landed(started, { author: agent(), writes: made("t:7", slide) })
     expect(agentSlide(started, text, grown.doom.rev)).toBeUndefined()
+  })
+
+  it("names the shots an agent changed in their order, a new one alone, and none for a person", () => {
+    const second = landed(started, {
+      author: agent(),
+      writes: [...slideMade("s:8"), ...made("t:8", doom.nodeId("s:8"))],
+    })
+    const both = landed(second, { author: agent(), writes: [named(doom.nodeId("t:8"), "Two"), named(card!, "One")] })
+    expect(agentShots(second, both, second.rev)).toEqual([slide, "s:8"])
+    const gone = landed(second, {
+      author: agent(),
+      writes: [{ node: doom.nodeId("t:8"), prop: "parent", value: null }],
+    })
+    expect(agentShots(second, gone, second.rev)).toEqual(["s:8"])
+    const more = landed(second, { author: agent(), writes: [...slideMade("s:9"), named(card!, "One")] })
+    expect(agentShots(second, more, second.rev)).toEqual(["s:9"])
+    const mine = landed(second, { author: person, writes: [named(card!, "Mine")] })
+    expect(agentShots(second, mine, second.rev)).toBeUndefined()
+    expect(agentShots(second, both, both.rev)).toBeUndefined()
   })
 
   it("names every fresh agent-made slide, and none for a person, undo, caught-up, or re-ordered edit", () => {

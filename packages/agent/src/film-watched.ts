@@ -4,6 +4,7 @@ import { bare, joined, quote, say, type Said } from "@airdesign/taste"
 
 import type { DeckHost, Shot } from "./deck-host.js"
 import { isFlat } from "./film-flat.js"
+import { stillOf } from "./film-still.js"
 import { named } from "./layer-words.js"
 
 type Moment = { readonly shot: string; readonly beat: number }
@@ -356,7 +357,10 @@ type Watching = {
   readonly sheets: readonly (readonly doom.NodeId[])[]
   readonly notes: readonly string[]
   readonly problems: readonly WatchedProblem[]
-  readonly film?: Partial<ReturnType<typeof toldOf>> & { readonly plays: Plays; readonly sounds: Plays }
+  readonly film?: Partial<ReturnType<typeof toldOf> & { readonly still: Plays }> & {
+    readonly plays: Plays
+    readonly sounds: Plays
+  }
   readonly wanted: readonly Shot[]
   readonly deck: readonly doom.NodeId[]
 }
@@ -414,7 +418,9 @@ export async function watched(
   }
   return {
     ...left,
-    ...(images.length === 0 ? {} : { film: { ...(whole && toldOf(whole)), plays, sounds } }),
+    ...(images.length === 0
+      ? {}
+      : { film: { ...(whole && { ...toldOf(whole), still: stillOf(fold, whole.rests) }), plays, sounds } }),
     wanted: wanted.filter((each) => !one.includes(each)),
     deck: deck.every((id) => isFlat(fold, id)) && flat.length > 0 ? [] : deck,
   }

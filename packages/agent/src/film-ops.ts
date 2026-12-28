@@ -11,6 +11,7 @@ import {
   photosIn,
   thickness,
   updatePhoto,
+  tempoOf,
   wideOf,
   wrongIn,
 } from "./film-photos.js"
@@ -36,7 +37,7 @@ import { heard } from "./film-said.js"
 import { type Photos, photoOf, shotFields, shotFrom, toldShot } from "./film-shot-fields.js"
 import { defineOperation, type Operation, type OperationContext, roots, targeted } from "./operation.js"
 
-const first = { bpm: 120, key: 0, music: "juice", bed: "calm", level: 0.8 } as const
+const first = { key: 0, music: "juice", bed: "calm", level: 0.8 } as const
 
 const entriesOf = (photos: Photos): Fields =>
   Object.fromEntries([...photos].map(([id, photo]) => [`material.${id}`, photo]))
@@ -235,7 +236,7 @@ function soundOf(view: doom.Doom) {
   const shots = doom.slidesOf(view).filter((slide) => doom.propOf(slide, "skipped") !== true)
   const layered = shots.length > 0 && shots.every(({ id }) => isFlat(view, id))
   return {
-    tempo: wide?.bpm ?? first.bpm,
+    tempo: tempoOf(view),
     key: wide?.key ?? first.key,
     music: wide?.music ?? (layered ? first.bed : first.music),
     ...(wide?.face === undefined ? {} : { face: wide.face }),
@@ -246,7 +247,7 @@ function soundOf(view: doom.Doom) {
 const rounded = (value: number) => Math.round(value * 100) / 100
 
 function shotsOf(view: doom.Doom) {
-  const { tempo } = soundOf(view)
+  const tempo = tempoOf(view)
   let beat = 0
   return doom.slidesOf(view).map((slide) => {
     const beats = shotIn(view, slide.id)?.beats ?? timingOf(view, slide.id)?.beats ?? 0

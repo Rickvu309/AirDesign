@@ -51,22 +51,19 @@ export function agentArrivals(
   return written
 }
 
-export function agentSlides(before: doom.Doom, after: doom.Doom, caught: doom.Rev): ReadonlySet<doom.NodeId> {
+function agentWrote(before: doom.Doom, after: doom.Doom, caught: doom.Rev): ReadonlySet<doom.NodeId> {
   if (before === after) return noSlides
   const fresh = freshAgentRevs(before, after, caught)
   if (fresh.size === 0) return noSlides
-  const written = new Set(
-    [...after.revs]
-      .filter(([id, revs]) => before.revs.get(id) !== revs && [...revs.values()].some((at) => fresh.has(at)))
-      .map(([id]) => (after.nodes.get(id)?.type === "slide" ? id : doom.slideOf(after, id))),
-  )
-  return new Set(
-    doom
-      .slidesOf(after)
-      .filter(({ id }) => !before.nodes.has(id) && written.has(id))
-      .map(({ id }) => id),
-  )
+  const written = [...after.revs]
+    .filter(([id, revs]) => before.revs.get(id) !== revs && [...revs.values()].some((at) => fresh.has(at)))
+    .map(([id]) => (after.nodes.get(id)?.type === "slide" ? id : (doom.slideOf(after, id) ?? doom.slideOf(before, id))))
+  const held = new Set(written)
+  return new Set(doom.slidesOf(after).flatMap(({ id }) => (held.has(id) ? [id] : [])))
 }
+
+export const agentSlides = (before: doom.Doom, after: doom.Doom, caught: doom.Rev): ReadonlySet<doom.NodeId> =>
+  new Set([...agentWrote(before, after, caught)].filter((id) => !before.nodes.has(id)))
 
 export function agentSlide(before: doom.Doom, after: doom.Doom, caught: doom.Rev): doom.NodeId | undefined {
   const made = agentSlides(before, after, caught)
@@ -76,6 +73,12 @@ export function agentSlide(before: doom.Doom, after: doom.Doom, caught: doom.Rev
     (latest, id) => (latest === undefined || madeAt(id) >= madeAt(latest) ? id : latest),
     undefined,
   )
+}
+
+export function agentShots(before: doom.Doom, after: doom.Doom, caught: doom.Rev): readonly doom.NodeId[] | undefined {
+  const made = agentSlide(before, after, caught)
+  const wrote = made === undefined ? [...agentWrote(before, after, caught)] : [made]
+  return wrote.length === 0 ? undefined : wrote
 }
 
 function isLayer(view: doom.Doom, id: doom.NodeId): boolean {

@@ -22,7 +22,7 @@ import {
   EditorToaster,
   renameDeck,
   type ThinNotice,
-  useAgentSlide,
+  useAgentShots,
   ThinNoticeView,
 } from "../deck-session/index"
 import { useGridHistoryKeys } from "../grid/index"
@@ -247,17 +247,30 @@ export function FilmScreen({
   useEffect(() => {
     client.reportSelection(here === undefined ? undefined : { slide: here, ids: [] })
   }, [client, here])
-  const showShot = (slide: doom.NodeId) => {
+  const unseen = useRef<{ readonly slides: readonly doom.NodeId[]; readonly frame: number } | null>(null)
+  const showShots = (slides: readonly doom.NodeId[]) => {
     const now = readFilm(client.view(), layers)
     const changed = filmOf(now)
-    const index = now.cuts.findIndex((each) => each.slide === slide)
-    if (changed === null || index === -1) return
-    if (calm()) player.land(changed, index)
-    else player.show(changed, index)
+    const isAsked = ({ slide }: FilmCut) => slides.includes(slide)
+    const first = now.cuts.findIndex(isAsked)
+    const isRead = layers !== null || now.cuts.filter(isAsked).length === slides.length
+    const ready = changed !== null && player.player !== null && isRead
+    unseen.current = ready ? null : { slides, frame: player.frame.get() }
+    if (!ready || first === -1) return
+    if (calm()) player.land(changed, first)
+    else player.show(changed, first, now.cuts.findLastIndex(isAsked))
   }
+  const showShot = (slide: doom.NodeId) => showShots([slide])
   const watching = useSyncExternalStore(player.watching.subscribe, player.watching.get)
   const busy = draft !== null || moving.move !== null || tool !== null || exporting || watching
-  useAgentSlide(client, busy, showShot)
+  useAgentShots(client, busy, showShots)
+  const showUnseen = useLatestCallback(() => {
+    const waiting = unseen.current
+    if (waiting === null || film === null || player.player === null) return
+    unseen.current = null
+    if (!busy && waiting.frame === player.frame.get()) showShots(waiting.slides)
+  })
+  useEffect(showUnseen, [film, layers, player.player, busy, showUnseen])
   const pick = (picked: PhotoCut, shot: doom.FilmShot) => {
     const writes = shotWrites(picked, shot)
     if (writes.length === 0 || client.push(writes).ok) showShot(picked.slide)

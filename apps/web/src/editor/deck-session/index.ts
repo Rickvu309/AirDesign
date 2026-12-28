@@ -41,7 +41,7 @@ export { type ThinNotice, ThinNoticeView } from "./thin-notice.js"
 export { Thumb } from "./thumb.js"
 export { toggleIntents } from "./toggle-intents.js"
 export { TypedThumb, type TypingPreview, typingPreview } from "./typing-preview.js"
-export { useAgentSlide } from "./use-agent-slide.js"
+export { useAgentShots, useAgentSlide } from "./use-agent-slide.js"
 export { useCanvasView } from "./use-canvas-view.js"
 export {
   type EditorClient,

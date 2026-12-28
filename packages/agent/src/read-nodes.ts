@@ -21,6 +21,7 @@ type ReadNode = {
   }
   readonly text?: string
   readonly textStyle?: string
+  readonly weight?: "Bold"
   readonly fill?: string
   readonly color?: string
   readonly photo?: PhotoRecipe
@@ -33,6 +34,21 @@ type Photos = ReadonlyMap<string, PhotoRecipe>
 const imagesOf = (node: doom.Node) =>
   (doom.propOf(node, "fills") ?? []).flatMap((paint) => (paint.kind === "image" ? [paint.asset] : []))
 
+const boldAll = ({ spans }: doom.Text) => spans.length > 0 && spans.every(({ bold }) => bold === true)
+
+const restingText = (text: doom.Text): doom.Text => ({
+  ...text,
+  spans: text.spans.map(({ bold: _bold, ...span }) => span),
+})
+
+function wordsOf(view: doom.Doom, text: doom.Text | undefined) {
+  if (text === undefined) return {}
+  const said = { text: textRead(text).words, textStyle: text.style }
+  return doom.deckProduct(view) === "motion" && boldAll(text)
+    ? { ...said, text: textRead(restingText(text)).words, weight: "Bold" as const }
+    : said
+}
+
 function readNode(view: doom.Doom, node: doom.Node, boxes: Laid["boxes"], photos: Photos): ReadNode {
   const photo = imagesOf(node)
     .map((asset) => photos.get(asset))
@@ -42,8 +58,7 @@ function readNode(view: doom.Doom, node: doom.Node, boxes: Laid["boxes"], photos
   const box = boxes?.get(node.id) ?? doom.propOf(node, "box")
   const text = doom.propOf(node, "text")
   const fill = paintWords(doom.propOf(node, "fills") ?? [])
-  const read = text === undefined ? undefined : { ...textRead(text), style: text.style }
-  const color = read?.color
+  const color = text === undefined ? undefined : textRead(text).color
   const bound = doom.propOf(node, "bound")
   return {
     id: node.id,
@@ -52,7 +67,7 @@ function readNode(view: doom.Doom, node: doom.Node, boxes: Laid["boxes"], photos
     ...(role === undefined ? {} : { role }),
     parent: doom.parentOf(node)?.id,
     ...(box === undefined ? {} : { box: { x: box.x, y: box.y, w: box.w, h: box.h, rotation: box.rotation } }),
-    ...(read === undefined ? {} : { text: read.words, textStyle: read.style }),
+    ...wordsOf(view, text),
     ...(fill === "" ? {} : { fill }),
     ...(color === undefined ? {} : { color: colorWords(color) }),
     ...(bound === undefined ? {} : { bound }),

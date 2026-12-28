@@ -95,6 +95,36 @@ it("shows and hides in one call, and tells of a second move that does what the f
   expect(again.note).not.toContain("Change one with update")
 })
 
+it("tells once of many layers whose moves meet, each with its two moves", async () => {
+  const { landed } = await openFilm()
+  const { result, note } = await landed(`const shot = insert({ kind: "shot", beats: 8 })
+    const rows = [100, 300, 500].map((y) => insert({ parent: shot, kind: "text", text: "Hi", box: { x: 100, y, w: 900, h: 100 } }))
+    animate({ targets: rows, at: 1, to: { y: 0 } })
+    animate({ targets: rows, at: 1, to: { y: 40 } })
+    rows`)
+  expect(note.split("already changes")).toHaveLength(2)
+  expect(note).toContain(`The same goes for ${result[1]} (moves 1 and 2), ${result[2]} (moves 1 and 2).`)
+})
+
+it("gives bold words plain with their weight, and keeps the weight when they are rewritten", async () => {
+  const { landed } = await openFilm()
+  const { result } = await landed(`const shot = insert({ kind: "shot", beats: 8 })
+    insert({ parent: shot, kind: "text", text: "Close orders", weight: "Bold", box: { x: 100, y: 100, w: 900, h: 100 } })
+    insert({ parent: shot, kind: "text", text: "Now **open**", box: { x: 100, y: 300, w: 900, h: 100 } })
+    const words = () => get({ target: shot }).nodes.map(({ text, weight }) => [text, weight ?? null])
+    const before = words()
+    for (const { id, text } of get({ target: shot }).nodes) if (text === "Close orders") update({ target: id, text: "Start the bake" })
+    ;({ before, after: words() })`)
+  expect(result.before).toEqual([
+    ["Close orders", "Bold"],
+    ["Now **open**", null],
+  ])
+  expect(result.after).toEqual([
+    ["Start the bake", "Bold"],
+    ["Now **open**", null],
+  ])
+})
+
 it("resizes a drawing with all its parts, also one that was cut at its edge", async () => {
   const { landed } = await openFilm()
   const { result } = await landed(`const shot = insert({ kind: "shot", beats: 4 })

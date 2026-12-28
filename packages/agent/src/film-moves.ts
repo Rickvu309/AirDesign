@@ -98,7 +98,15 @@ function plainWords(said: string): string {
   return parts.length % 2 === 1 ? parts.join("") : said
 }
 
-export function besidePose(at: OperationContext, asked: Fields): Fields {
+function maskInside(asked: Fields, fresh: boolean): Fields {
+  const { mask, ...rest } = asked
+  const name = rest.from === undefined && rest.to !== undefined ? "to" : "from"
+  const pose = rest[name] ?? (fresh && rest.steps === undefined ? {} : undefined)
+  return mask === undefined || !plain(pose) ? asked : { ...rest, [name]: { mask, ...pose } }
+}
+
+export function besidePose(at: OperationContext, told: Fields, fresh = true): Fields {
+  const asked = maskInside(told, fresh)
   const next: Record<string, unknown> = { ...asked }
   for (const [name, other] of [
     ["show", "hide"],
