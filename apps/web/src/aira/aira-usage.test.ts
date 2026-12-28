@@ -16,10 +16,10 @@ describe("weekly usage readout", () => {
     expect(usagePercent({ used: 40, allowed: null, resets })).toBe(0)
   })
 
-  it("says the reset in the person's own clock", () => {
-    expect(resetsWhen(resets, { locale: "en-US", timeZone: "Asia/Ho_Chi_Minh" })).toBe("Mon 7:00 AM")
-    expect(resetsWhen(resets, { locale: "en-US", timeZone: "Asia/Singapore" })).toBe("Mon 8:00 AM")
-    expect(resetsWhen(resets, { locale: "en-US", timeZone: "America/Los_Angeles" })).toBe("Sun 4:00 PM")
-    expect(resetsWhen(resets, { locale: "fr-FR", timeZone: "Europe/Paris" })).toBe("lun. 01:00")
+  it("says the reset with its date, in the person's own clock", () => {
+    expect(resetsWhen(resets, { locale: "en-US", timeZone: "Asia/Ho_Chi_Minh" })).toBe("Mon, Nov 16, 7:00 AM")
+    expect(resetsWhen(resets, { locale: "en-US", timeZone: "Asia/Singapore" })).toBe("Mon, Nov 16, 8:00 AM")
+    expect(resetsWhen(resets, { locale: "en-US", timeZone: "America/Los_Angeles" })).toBe("Sun, Nov 15, 4:00 PM")
+    expect(resetsWhen(resets, { locale: "fr-FR", timeZone: "Europe/Paris" })).toBe("lun. 16 nov., 1:00")
   })
 })

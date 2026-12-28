@@ -7,7 +7,8 @@ import { forward, signInBrowser, test } from "./api-stack"
 
 test.use({ viewport: { width: 1600, height: 1000 }, locale: "en-US", timezoneId: "Asia/Ho_Chi_Minh" })
 
-const resets = usageResetsOn("Mon 7:00 AM")
+const resets = usageResetsOn("Mon, Nov 16, 7:00 AM")
+const resetsNextWeek = /Resets Mon, [A-Z][a-z]{2} \d{1,2}, 7:00 AM/
 const spentColor = "rgb(217, 63, 63)"
 
 test("the usage ring shows before any ask, stays current, and See all opens the Usage page", async ({
@@ -26,7 +27,7 @@ test("the usage ring shows before any ask, stays current, and See all opens the 
   await ring.click()
   const pop = page.getByRole("dialog", { name: productCopy.usageTitle })
   await expect(pop).toContainText("0%")
-  await expect(pop).toContainText(usageResetsOn("Mon 7:00 AM"))
+  await expect(pop).toContainText(resetsNextWeek)
   await ring.click()
   await stack.exhaust(cookie)
   await ring.click()
@@ -41,7 +42,7 @@ test("the usage ring shows before any ask, stays current, and See all opens the 
     "page",
   )
   await expect(page.getByRole("heading", { name: productCopy.usageTitle, exact: true })).toBeVisible()
-  await expect(page.getByText(resets, { exact: true })).toBeVisible()
+  await expect(page.getByText(resetsNextWeek)).toBeVisible()
   await expect(page.getByText(usageUsedOf(100), { exact: true })).toBeVisible()
   await expect(page.getByRole("meter", { name: productCopy.usageTitle })).toHaveAttribute("aria-valuenow", "100")
   await expect(page.locator("[data-usage-fill]")).toHaveCSS("background-color", spentColor)

@@ -3,7 +3,7 @@ import { settingsCopy as words } from "@/copy/settings-copy"
 export const settingsCopy = {
   ...words,
   weeklyUsage: "Weekly usage",
-  resets: "Resets Mon 8:00 AM",
+  resets: "Resets Mon, Jan 4, 8:00 AM",
   reset: "Reset",
   used: "62% used",
   credits: "Credits",
