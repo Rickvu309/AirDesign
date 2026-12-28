@@ -120,11 +120,15 @@ async function view(asked: Asked<"view">): Promise<PictureDone> {
 
 const profileMost = 4_096
 
+function moves({ buffer, byteOffset, length }: Uint8Array): boolean {
+  const bytes = Buffer.from(buffer, byteOffset, length)
+  return bytes.subarray(0, Math.max(0, bytes.indexOf("IDAT"))).includes("acTL")
+}
+
 async function shrink(asked: Asked<"shrink">): Promise<PictureDone> {
   const read = () => sharp(asked.bytes, { limitInputPixels: asked.pixels })
   const { pages = 1, space, icc } = await read().metadata()
-  if (pages > 1 || Buffer.from(asked.bytes.buffer, asked.bytes.byteOffset, asked.bytes.length).includes("acTL"))
-    return { id: asked.id, whole: true }
+  if (pages > 1 || moves(asked.bytes)) return { id: asked.id, whole: true }
   const fitted = read().autoOrient().resize(asked.width, asked.height, { fit: "outside", withoutEnlargement: true })
   const wide = space === "srgb" && icc !== undefined && icc.length <= profileMost
   const small = await (wide ? fitted.keepIccProfile() : fitted).webp({ quality: 80, effort: 2 }).toBuffer()
