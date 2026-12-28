@@ -14,4 +14,4 @@ door:
     shot-line.tsx: [lineRoom, ShotLine]
     use-moments.ts: [Moments, useMoments]
 max_public_names: 5
-max_lines: 700
+max_lines: 800

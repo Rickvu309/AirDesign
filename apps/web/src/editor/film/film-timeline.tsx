@@ -213,7 +213,8 @@ export function FilmTimeline({
   readonly shotMenu: ShotMenu
 }) {
   const [room, setHost] = useRoom()
-  const tileHeight = tileHeights[useMediaQuery("(max-height: 799px)") ? "short" : "tall"]
+  const isLow = useMediaQuery("(max-height: 799px)")
+  const tileHeight = tileHeights[isLow ? "short" : "tall"]
   const scroller = useRef<HTMLDivElement>(null)
   const touched = useRef(false)
   const total = beatsOf(shown)
@@ -236,7 +237,7 @@ export function FilmTimeline({
     const track = event.currentTarget.getBoundingClientRect()
     player.scrub(framesIn(shown, (event.clientX - track.left) / beatWidth))
   }
-  const lines = lineRoom(present, beatWidth)
+  const lines = lineRoom(present, beatWidth, isLow)
   const secondsIn = (beats: number) => (beats * 60) / film.bpm
   const lengthsOf = (all: readonly number[]) => new Map(cuts.map(({ slide }, index) => [slide, all[index] ?? 0]))
   const [limit, setLimit] = useState<{ readonly handle: HTMLElement; readonly slide: FilmCut["slide"] } | null>(null)
@@ -373,7 +374,7 @@ export function FilmTimeline({
                           "absolute inset-0 transition-opacity duration-150",
                           index === current || index === carried
                             ? null
-                            : "opacity-65 group-hover/tile:opacity-100 group-focus-visible/shot:opacity-100",
+                            : "opacity-85 group-hover/tile:opacity-100 group-focus-visible/shot:opacity-100",
                         )}
                         style={{ backgroundColor: groundOf(cut.shot) }}
                       >
@@ -417,13 +418,21 @@ export function FilmTimeline({
                     >
                       {time.short(secondsIn(beats))}
                     </span>
-                    {timed === undefined ? null : (
+                    {timed === undefined || (isLow && index !== current) ? null : (
                       <ShotLine
                         slide={cut.slide}
                         times={timed}
                         beats={beats}
                         at={{ start: starts[index] ?? 0, bpm: film.bpm, beatWidth, total }}
                         selected={index === current}
+                        low={
+                          isLow
+                            ? {
+                                frame: player.frame,
+                                beat: () => beatsIn(shown, player.frame.get()) - (starts[index] ?? 0),
+                              }
+                            : null
+                        }
                         pulls={
                           readOnly || draft !== null
                             ? null

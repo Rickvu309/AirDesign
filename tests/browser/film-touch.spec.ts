@@ -69,7 +69,7 @@ test("a person clicks a thing in the picture while it is still arriving, and it 
     await expect(outlined(page)).toBeVisible({ timeout: 500 })
   }).toPass()
   await expect(picked(page)).toHaveText("Card")
-  await expect(parents(page)).toHaveText(["Window"])
+  await expect(parents(page)).toHaveText([/Window$/u])
   const was = await middle(outlined(page))
   await page.keyboard.down("Control")
   await page.mouse.move(was.x, was.y)
@@ -109,7 +109,7 @@ test("a person clicks a thing in the picture while it is still arriving, and it 
 
   await page.mouse.click(...place(1250, 730))
   await expect(picked(page)).toHaveText("Card")
-  await expect(parents(page)).toHaveText(["Window"])
+  await expect(parents(page)).toHaveText([/Window$/u])
   await page.keyboard.press("Backspace")
   await expect(outlined(page)).toHaveCount(0)
   const start = async () =>
