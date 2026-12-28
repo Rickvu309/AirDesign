@@ -6,7 +6,7 @@ import { shortcutCopy } from "../../apps/web/src/copy/shortcut-copy.ts"
 import { undoCopy } from "../../apps/web/src/copy/undo-copy.ts"
 import { test } from "./api-stack"
 import { filmGrounds } from "./film-editor-art"
-import { emptyFilm, opened, shot } from "./film-editor-page"
+import { emptyFilm, holds, opened, shot } from "./film-editor-page"
 
 const script = `
 const one = insert({ kind: "shot", name: "Loan", beats: 6, ground: "${filmGrounds[0]}" })
@@ -39,6 +39,7 @@ test("words typed in the picture are saved by a click beside it, and Undo never 
   const beside = () => page.mouse.click(stage.x - 12, stage.y + stage.height / 2)
   const picture = async () => (await page.locator("[data-film-stage]").screenshot()).toString("base64")
   await beside()
+  await holds(page, [300, 400, 1300, 280], 0.05)
   const drill = await picture()
   const type = async (chars: string) => {
     await page.mouse.dblclick(...place(500, 520))
