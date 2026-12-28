@@ -379,6 +379,7 @@ export function FilmScreen({
                     onStanding={aira.onStanding}
                     onHold={hold}
                     onAsk={() => askAbout()}
+                    onFit={edits.working ? null : sendAira}
                     format={format}
                     aimed={dropping.aimed}
                     onAim={dropping.onAim}

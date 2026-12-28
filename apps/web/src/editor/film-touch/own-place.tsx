@@ -2,7 +2,6 @@ import * as doom from "@airdesign/doom"
 import { Button } from "@/components/ui/button"
 import { filmShapeCopy as words } from "@/copy/film-shape-copy"
 import { useDoomSlice } from "@/lib/doom-slice"
-import { placeAgain } from "../film-shape/index"
 import { type Changed, takenOut } from "./shape-change"
 import type { Format } from "./use-hand"
 
@@ -12,15 +11,18 @@ function speaksOf(view: doom.Doom, ids: readonly doom.NodeId[], changed: Changed
 }
 
 export function OwnPlace({
-  format,
+  format: { client, shape, made, changed, lost, standing, inAll, asMade, bringBack, done },
   slide,
   ids,
+  name,
+  ask,
 }: {
   readonly format: Format
   readonly slide: doom.NodeId
   readonly ids: readonly doom.NodeId[]
+  readonly name: (id: doom.NodeId) => string
+  readonly ask: ((text: string) => void) | null
 }) {
-  const { client, shape, made, changed, standing, inAll } = format
   const stands = useDoomSlice(client, standing)
   if (!stands || changed === null) return null
   const mine = [...changed.keys()]
@@ -29,20 +31,38 @@ export function OwnPlace({
     ? ids.length === 0 && [...changed.values()].some((place) => place.slide === slide)
     : speaksOf(client.view(), ids, changed)
   if (!here) return null
+  const offer = (label: string, act: () => unknown, disabled = false) => (
+    <Button
+      type="button"
+      variant="muted"
+      size="panel-caption"
+      disabled={disabled}
+      onClick={({ detail }) => void (detail > 1 ? undefined : act())}
+    >
+      {label}
+    </Button>
+  )
+  if (lost !== null)
+    return (
+      <>
+        <span role="status" className="px-2">
+          {words.lostIn[lost.why](lost.shape)}
+        </span>
+        {offer(
+          words.fitThere,
+          () => {
+            done()
+            ask?.(words.askPlace(mine.map(name), lost.into, lost.from))
+          },
+          ask === null,
+        )}
+      </>
+    )
   return (
     <>
       <span className="px-2">{out ? words.goneIn(shape) : words.changedIn(shape)}</span>
-      <Button type="button" variant="muted" size="panel-caption" onClick={inAll}>
-        {out ? words.goneInAll : words.changeInAll}
-      </Button>
-      <Button
-        type="button"
-        variant="muted"
-        size="panel-caption"
-        onClick={() => client.push(placeAgain(client.view(), mine, shape))}
-      >
-        {words.sameAs(made)}
-      </Button>
+      {offer(out ? words.goneInAll : words.changeInAll, inAll)}
+      {out ? offer(words.bringBack, bringBack) : offer(words.sameAs(made), asMade)}
     </>
   )
 }

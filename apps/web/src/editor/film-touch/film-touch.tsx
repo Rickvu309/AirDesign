@@ -71,6 +71,7 @@ export function FilmTouch({
   onSelection,
   onHold,
   onAsk,
+  onFit,
   onStanding,
   format,
   aimed,
@@ -87,6 +88,7 @@ export function FilmTouch({
   readonly onSelection: (next: Selection) => void
   readonly onHold: (held: boolean) => void
   readonly onAsk: () => void
+  readonly onFit: ((text: string) => void) | null
   readonly onStanding: (standing: Standing) => void
   readonly format: Format | null
   readonly aimed: doom.NodeId | null
@@ -411,7 +413,9 @@ export function FilmTouch({
           }}
           onAsk={ask === null && !quiet ? onAsk : null}
         >
-          {format === null ? null : <OwnPlace format={format} slide={slide} ids={current.ids} />}
+          {format === null ? null : (
+            <OwnPlace format={format} slide={slide} ids={current.ids} name={nameNow} ask={onFit} />
+          )}
         </FilmParents>
       )}
       {current.ids.length === 0 && session === null ? null : (

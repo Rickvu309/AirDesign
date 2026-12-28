@@ -67,6 +67,10 @@ test("a person moves a thing in the upright video only, and takes it back to whe
   await page.keyboard.press("Delete")
   await expect(outlined(page)).toBeHidden()
   await expect(button(filmShapeCopy.goneInAll)).toBeVisible()
+  await button(filmShapeCopy.bringBack).click()
+  await expect(button(filmShapeCopy.goneInAll)).toBeHidden()
+  await pick()
+  await page.keyboard.press("Shift+ArrowDown")
   await button(filmShapeCopy.sameAs("wide")).click()
   await expect(button(filmShapeCopy.askAira("tall"))).toBeVisible()
 })
@@ -155,6 +159,47 @@ test("a line deleted in one format is never offered again after the next change"
   await expect(outlined(page)).toBeHidden()
   await expect(gone).toBeHidden()
   await expect(button(filmShapeCopy.goneInAll)).toBeHidden()
+})
+
+const upright = `variables({ size: { w: 1080, h: 1920 } })
+const one = insert({ kind: "shot", name: "Words", beats: 4, ground: "${filmGrounds[0]}" })
+const line = insert({ parent: one, kind: "text", name: "Sum", text: "Send money", size: 90, box: { x: 60, y: 300, w: 960, h: 120 } })
+const card = insert({ parent: one, kind: "shape", shape: "rect", name: "Card", fill: "${filmGrounds[1]}", box: { x: 40, y: 480, w: 1000, h: 1100 } })
+;({ line, card })`
+
+test("a move that would hide a line in another format is not made there, and Aira can be asked", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.setViewportSize({ width: 1280, height: 720 })
+  const { deck, cookie } = await emptyFilm(page, context, stack)
+  const made = await stack.toolBlocks("airdesign_execute", { deck, script: upright }, cookie)
+  const { line, card } = JSON.parse(made[0]!.text!).result as { readonly line: string; readonly card: string }
+  const lay = `format({ to: "16:9" })
+update({ target: "${line}", box: { x: 100, y: 300, w: 800, h: 120 } })
+update({ target: "${card}", box: { x: 1000, y: 60, w: 840, h: 960 } })`
+  await stack.toolBlocks("airdesign_execute", { deck, script: lay }, cookie)
+  await page.goto(`/s/${deck}`)
+  await opened(page)
+  const button = (name: string) => page.getByRole("button", { name, exact: true })
+  await button(filmShapeCopy.names.wide).click()
+  const stage = page.locator("[data-film-stage]")
+  await expect.poll(async () => (await stage.boundingBox())!.width).toBeGreaterThan(500)
+  await expect(async () => {
+    const { x, y, width } = (await stage.boundingBox())!
+    await page.mouse.click(x + (250 * width) / 1920, y + (350 * width) / 1920)
+    await expect(outlined(page)).toBeVisible({ timeout: 500 })
+  }).toPass()
+  for (let press = 0; press < 20; press += 1) await page.keyboard.press("Shift+ArrowDown")
+  await button(filmShapeCopy.changeInAll).click()
+  await expect(page.getByText(filmShapeCopy.lostIn.hidden("tall"))).toBeVisible()
+  stack.aira({ name: "added-results-grid.sse" })
+  await button(filmShapeCopy.fitThere).click()
+  const asked = filmShapeCopy.askPlace(["Send money"], ["tall"], "wide")
+  await expect(page.locator("[data-editor-panel]").getByText(asked)).toBeVisible()
+  await expect(button(filmShapeCopy.changeInAll)).toBeHidden()
 })
 
 test("a click in a format nobody laid out offers to have Aira fit it, right there", async ({

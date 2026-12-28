@@ -47,6 +47,14 @@ export const filmShapeCopy = {
   changeInAll: "Change in all",
   goneIn: (shape: Shape) => `Deleted in ${lower(shape)} only`,
   goneInAll: "Delete in all",
+  bringBack: "Bring it back",
+  lostIn: {
+    hidden: (shape: Shape) => `It would be hidden in ${lower(shape)}`,
+    crowded: (shape: Shape) => `It wouldn't fit in ${lower(shape)}`,
+  },
+  fitThere: "Ask Aira to fit it there",
+  askPlace: (things: readonly string[], to: readonly Shape[], from: Shape) =>
+    `Place ${things.map((each) => `“${each}”`).join(" and ")} in ${to.map(lower).join(" and ")} so that it can be seen and read, close to where it is in ${lower(from)}.`,
   sameAs: (made: Shape) => `Same as ${lower(made)}`,
   everyFormat: (made: Shape) => `This would change every format. Do it in ${lower(made)}.`,
   more: (shape: Shape) => `More for ${lower(shape)}`,

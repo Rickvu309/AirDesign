@@ -4,12 +4,14 @@ import { placesIn } from "./flat/see/places.js"
 import { pullsOf } from "./flat/pace/pull.js"
 import { paceOf } from "./flat/pace/pace.js"
 import type { Stretch } from "./flat/pace/clock.js"
+import { type Lost, lostIn } from "./flat/see/lands.js"
 import { directedOf, ringsIn, type Staged, stagedOf } from "./flat/see/staged.js"
 import type { FlatShot } from "./flat/shot.js"
 import { type Directed, type Plan, planOf } from "./flat/plan/plan.js"
 
 export { filmPicture } from "./film-picture.js"
 export { foundIn } from "./flat/found.js"
+export type { Lost }
 export { changeSeenAt, momentIn } from "./flat/moment.js"
 
 export type LayersRead = {
@@ -65,3 +67,10 @@ export const timesIn = (
   stored: readonly (Timing | undefined)[] = [],
 ): readonly (ShotTimes | undefined)[] =>
   stagedOf(film, bpm).map((staged, at) => staged && timesOf(staged, bpm, at === film.length - 1, stored[at]))
+
+type Film = readonly (Directed | undefined)[]
+
+export function lostAt(was: Film, now: Film, at: number, bpm: number, moved: ReadonlySet<string>): Lost | null {
+  const [before, later] = [stagedOf(was, bpm)[at], stagedOf(now, bpm)[at]]
+  return before === undefined || later === undefined ? null : lostIn(before, later, bpm, moved)
+}
