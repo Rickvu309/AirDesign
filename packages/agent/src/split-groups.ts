@@ -24,6 +24,7 @@ const near = 3
 const nearShare = 0.2
 const sameSize = 0.15
 const sameColour = 30
+const [cornerWide, cornerNear] = [1.6, 6]
 const longName = 32
 const gutter = 12
 const deepest = 8
@@ -285,6 +286,14 @@ function rowNameFor(band: Band, role: SplitGroup["role"]): string {
 export const isLeftOut = (layer: SplitLayer) =>
   layer.kind === "group" && (layer.role === "status" || layer.role === "message")
 
+function isInCorner({ kind, box }: SplitPart, holder: SplitPart | undefined): boolean {
+  if (kind !== "picture" || holder?.kind !== "shape") return false
+  const [round, over] = [Math.max(holder.radius[0], holder.radius[1]), holder.box]
+  const sides = [box.x - over.x, box.x + box.w - over.x - over.w]
+  const isSmall = box.w < cornerWide * round && box.h < cornerWide * round
+  return isSmall && Math.abs(box.y - over.y) < cornerNear && sides.some((off) => Math.abs(off) < cornerNear)
+}
+
 export function withGroups(layers: readonly SplitPart[]): SplitLayer[] {
   const homes = new Map<number, SplitPart[]>()
   for (const layer of layers) homes.set(layer.parent, [...(homes.get(layer.parent) ?? []), layer])
@@ -326,9 +335,10 @@ export function withGroups(layers: readonly SplitPart[]): SplitLayer[] {
       const parts = inside.filter(({ parent }) => !held.has(parent))
       const says = (part: SplitPart): boolean =>
         classOf(part) === "words" || inside.some((each) => each.parent === part.id && says(each))
+      const holders = new Map(layers.map((layer) => [layer.id, layer]))
       const spoken = new Set(parts.filter(says).map(({ parent }) => parent))
       taken(
-        parts.filter(({ parent }) => spoken.has(parent)),
+        parts.filter((part) => spoken.has(part.parent) || isInCorner(part, holders.get(part.parent))),
         isPlain ? `Message from ${over.from}` : "Message on top",
         "message",
       )

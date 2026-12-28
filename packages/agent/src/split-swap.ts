@@ -171,8 +171,9 @@ export function swapOf(
     if (made.says !== undefined) changed.set(id, made.says)
     if (made.moved === true) moved.push(id)
     if (made.kept === true) kept.push(id)
-    if (made.unsure !== undefined) unsure.push({ id, reads: made.unsure })
-    if (made.left !== undefined) left.push({ id, reads: made.left })
+    const isBarred = match.isLeftOut(pair.old) && above(own).some(({ held }) => held.props.hidden === true)
+    if (made.unsure !== undefined && !isBarred) unsure.push({ id, reads: made.unsure })
+    if (made.left !== undefined && !isBarred) left.push({ id, reads: made.left })
   }
   const placed = placedWith(match, wide, boxOf)
   for (const cover of covers) {

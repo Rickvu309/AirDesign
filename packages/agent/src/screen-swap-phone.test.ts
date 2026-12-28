@@ -103,6 +103,17 @@ it("hides a phone's bar that only the new screenshot has, and doesn't call it ne
   expect(answer.result.added).toEqual([])
 })
 
+it("doesn't ask to check a word in the phone's own bar, which nobody sees", async () => {
+  const network = (text: string) =>
+    ({ ...drawn("Network", [920, 70, 60, 34]), role: "words", text, unsure: true }) as SplitPart
+  const sure = says("LTE", [920, 70, 60, 34])
+  for (const was of [network("4G"), sure]) {
+    const { result } = (await swapping([...bar("9:07"), was, ...app], [...bar("9:41"), network("LTE"), ...app])).answer
+    expect(result).not.toHaveProperty("unsure")
+    expect(result).not.toHaveProperty("left")
+  }
+})
+
 it("keeps a phone's bar that was asked for, with its new time", async () => {
   const { shown } = await swapping(
     [...bar("9:07"), ...app],

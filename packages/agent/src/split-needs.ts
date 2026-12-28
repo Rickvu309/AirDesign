@@ -93,7 +93,7 @@ function phoneNotes(split: Split, ids: ReadonlyMap<number, doom.NodeId>): string
     ...(messages.length === 0
       ? []
       : [
-          `A message lay over the top of the app, so it is left out too: ${names(messages)}, and the app's own ground shows there. Tell the person in one line, and that a screenshot without it shows what was under it.`,
+          `A message lay over the top of the app, so it is left out too: ${names(messages.slice(0, 1))}, and the app's own ground shows there. Tell the person in one line, and that a screenshot without it shows what was under it.`,
         ]),
     ...(cut.length === 0 ? [] : [`The app's own ${listed(cut)} lay half under it and are hidden with it.`]),
     ...(over === undefined ? [] : [maybeNote(over.from)]),

@@ -187,3 +187,19 @@ it("keeps a card that the app's own button lies on", async () => {
   expect(isHidden("Mum")).toBe(false)
   expect(answer.result.note).toContain('from "Mum", may be a message')
 })
+
+it("takes the message's shadow in the round corners of the card under it out too", async () => {
+  const card = { ...header, name: "Card", box: boxOf([60, 300, 1050, 400]), radius: [66, 66, 66, 66] }
+  const at = bar.length + over.length + 1
+  const corner = { ...drawn("Corner", [60, 296, 60, 50]), parent: at }
+  const { isHidden } = await splitting(phone, [
+    ...bar,
+    { ...over[0]!, box: boxOf([20, 140, 1130, 190]) },
+    ...over.slice(1),
+    card,
+    corner,
+    ...app,
+    tabs,
+  ])
+  expect([isHidden("Message from Mum"), isHidden("Message from Mum 2"), isHidden("Card")]).toEqual([true, true, false])
+})
