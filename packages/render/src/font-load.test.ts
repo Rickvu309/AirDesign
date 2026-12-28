@@ -142,3 +142,103 @@ it("can recover a face in the same document after its file failed to load", asyn
   expect(await loader.load("Geist")).toBeNull()
   expect(loader.ready("Geist")).toBe(true)
 })
+
+const staticFamilyFaces = (family: string) =>
+  ["100", "200", "300", "400", "500", "600", "700", "800", "900"].flatMap((weight) => [
+    { url: `/fonts/file?family=${family.toLowerCase()}&w=${weight}&s=normal`, style: "normal" as const, weight },
+    { url: `/fonts/file?family=${family.toLowerCase()}&w=${weight}&s=italic`, style: "italic" as const, weight },
+  ])
+
+it("loads manifest-only face metadata without installing any font binaries and deduplicates requests", async () => {
+  const requests: string[] = []
+  let fullInstalls = 0
+  let singleInstalls = 0
+  const network: typeof fetch = async (url) => {
+    requests.push(String(url))
+    return Response.json({ ok: true, family: "Poppins", faces: staticFamilyFaces("Poppins") })
+  }
+  const loader = new FontLoader(
+    document,
+    network,
+    async () => {
+      fullInstalls += 1
+    },
+    async () => {
+      singleInstalls += 1
+    },
+  )
+  let notifications = 0
+  loader.subscribe(() => {
+    notifications += 1
+  })
+  const first = loader.loadFaces("Poppins")
+  const second = loader.loadFaces("poppins")
+  expect(second).toBe(first)
+  expect(await first).toBeNull()
+  expect(loader.facesReady("Poppins")).toBe(true)
+  expect(loader.ready("Poppins")).toBe(false)
+  expect(loader.faces("Poppins")).toHaveLength(18)
+  expect(requests).toEqual(["/fonts/family?family=Poppins"])
+  expect(fullInstalls).toBe(0)
+  expect(singleInstalls).toBe(0)
+  expect(notifications).toBe(1)
+  expect(loader.version()).toBe(1)
+  expect(await loader.loadFace("Poppins", 700)).toBeNull()
+  expect(requests).toEqual(["/fonts/family?family=Poppins"])
+  expect(singleInstalls).toBe(1)
+  expect(fullInstalls).toBe(0)
+})
+
+it("settles unknown families and retries unavailable ones in loadFaces", async () => {
+  let status = 503
+  let calls = 0
+  const loader = new FontLoader(document, async () => {
+    calls += 1
+    if (status === 200) {
+      return Response.json({
+        ok: true,
+        family: "Merriweather",
+        faces: [{ url: "/fonts/file?merriweather-400", style: "normal", weight: "400" }],
+      })
+    }
+    return new Response(null, { status })
+  })
+  expect(await loader.loadFaces("Merriweather")).toEqual({ family: "Merriweather", refusal: "unavailable" })
+  expect(loader.facesReady("Merriweather")).toBe(false)
+  status = 200
+  expect(await loader.loadFaces("Merriweather")).toBeNull()
+  expect(loader.facesReady("Merriweather")).toBe(true)
+  expect(calls).toBe(2)
+
+  const missingLoader = new FontLoader(document, async () => new Response(null, { status: 404 }))
+  expect(await missingLoader.loadFaces("UnknownFont")).toEqual({ family: "UnknownFont", refusal: "unknown" })
+  expect(missingLoader.facesReady("UnknownFont")).toBe(true)
+  expect(missingLoader.faces("UnknownFont")).toBeUndefined()
+})
+
+it("installs only the single requested face in loadFace and retries on failure", async () => {
+  const installedUrls: string[] = []
+  let fail = true
+  const loader = new FontLoader(
+    document,
+    async () => Response.json({ ok: true, family: "Poppins", faces: staticFamilyFaces("Poppins") }),
+    async () => {
+      throw new Error("full install should not run")
+    },
+    async (file) => {
+      if (fail) throw new Error("transient")
+      installedUrls.push(file.url)
+    },
+  )
+  expect(await loader.loadFace("Poppins", 700)).toEqual({ family: "Poppins", refusal: "unavailable" })
+  expect(loader.faceReady("Poppins", 700)).toBe(false)
+  expect(loader.servedFaceFamily("Poppins", 700)).toBeUndefined()
+  fail = false
+  const pending = loader.loadFace("Poppins", 700)
+  expect(loader.loadFace("poppins", 700, false)).toBe(pending)
+  expect(await pending).toBeNull()
+  expect(loader.faceReady("Poppins", 700)).toBe(true)
+  expect(loader.ready("Poppins")).toBe(false)
+  expect(installedUrls).toEqual(["/fonts/file?family=poppins&w=700&s=normal"])
+  expect(loader.servedFaceFamily("Poppins", 700)).toContain("airdesign-face-")
+})
