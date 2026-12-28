@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
+import { leaveWithSignOut } from "@/account/sign-out"
 import { Announcer } from "@/components/ui/announcer"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { ActionPill } from "@/components/ui/action-pill"
@@ -140,6 +141,7 @@ export function FilmScreen({
   const shown = useMemo(() => (film === null || draft === null ? film : drafted(film, draft)), [film, draft])
   const player = useFilmPlayer(id, shown)
   useGridHistoryKeys(!viewOnly, client)
+  useEffect(leaveWithSignOut, [])
   const saved = useSaveNotice(client, start.save)
   const name = useDoomSlice(client, deckName)
   const [exporting, setExporting] = useState(false)
