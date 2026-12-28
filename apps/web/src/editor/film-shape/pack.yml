@@ -1,0 +1,19 @@
+layer: feature
+dependencies:
+  - packages/doom#runtime
+  - packages/doom#testing
+  - apps/web/src/aira
+  - apps/web/src/components
+  - apps/web/src/copy
+  - apps/web/src/editor/deck-session
+  - apps/web/src/editor/slide-list
+  - apps/web/src/lib
+  - apps/web/src/samples
+enforce_folder_privacy: true
+public: [index.ts]
+door:
+  index.ts:
+    film-shape.tsx: [FilmShapeControl]
+    use-film-shape.ts: [useFilmShape, useNewShape]
+max_public_names: 4
+max_lines: 300

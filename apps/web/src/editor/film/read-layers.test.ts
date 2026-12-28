@@ -38,7 +38,7 @@ it("keeps each shot it has read until something in that shot, or in the one befo
   const layers = reader()
   const was = readFilm(view, layers)
   expect(sameFilm(was, readFilm(view, layers))).toBe(true)
-  const longer = readFilm(edited(view, lengthWrites(was.cuts[2]!, 3.3)), layers)
+  const longer = readFilm(edited(view, lengthWrites(view, was.cuts[2]!, 3.3)), layers)
   expect(longer.cuts[1]).toBe(was.cuts[1])
   expect(longer.cuts[2]!.shot.beats).toBe(3.5)
   const moved = {
@@ -62,4 +62,13 @@ it("keeps the music calm when nobody chose any and every shot is made of layers"
   const photo = { node: doom.slidesOf(view)[0]!.id, prop: "skipped", value: true }
   expect(filmOf(readFilm(view, reader()))!.score!.music).toBe("juice")
   expect(filmOf(readFilm(edited(view, [photo]), reader()))!.score!.music).toBe("calm")
+})
+
+it("makes a shot longer in the shape on screen, and leaves the film as it was made and its other shapes alone", () => {
+  const looks = (x: number) => [{ at: 0, x, y: 540, w: 900 }]
+  const timing = { beats: 6, camera: looks(960), shapes: { tall: { camera: looks(500) } } }
+  const wide = edited(view, [{ node: "first:1", prop: "timing", value: timing }])
+  const read = readFilm(doom.inShape(wide, "tall"), reader())
+  const longer = edited(wide, lengthWrites(wide, read.cuts[1]!, 8))
+  expect(doom.propOf(longer.nodes.get("first:1" as doom.NodeId), "timing")).toEqual({ ...timing, beats: 8 })
 })

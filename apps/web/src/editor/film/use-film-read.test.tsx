@@ -48,6 +48,7 @@ beforeEach(() => {
   Object.assign(network, { lost: false, font: false, waits: [] })
 })
 
+const asMade = (view: doom.Doom) => view
 const settled = () => act(() => vi.dynamicImportSettled())
 
 async function reading(first: doom.Doom) {
@@ -62,7 +63,7 @@ async function reading(first: doom.Doom) {
   } as unknown as EditorClient
   let now!: ReturnType<typeof useFilmRead>
   function Reading() {
-    now = useFilmRead(client)
+    now = useFilmRead(client, asMade)
     return null
   }
   const root = createRoot(window.document.createElement("div"))
@@ -127,7 +128,7 @@ it("keeps showing a shot as it was while its new typeface loads, and never write
   network.font = true
   const timing = { beats: 2, sound: "boom", join: { how: "push", for: 2 } } as const
   await film.lands([{ node: two!, prop: "timing", value: timing }])
-  await film.lands(lengthWrites(film.now().read.cuts[2]!, 5))
+  await film.lands(lengthWrites(film.view(), film.now().read.cuts[2]!, 5))
   await film.lands([{ node: one!, prop: "name", value: "First" }])
   expect(film.now().opening).toBe(false)
   expect(film.now().read.cuts[2]!.shot).toEqual({ ...was, beats: 5 })

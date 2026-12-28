@@ -42,9 +42,9 @@ function useLayers(client: EditorClient) {
   return { layers, failed: loaded === "failed", retry: () => setLoaded(null) }
 }
 
-export function useFilmRead(client: EditorClient) {
+export function useFilmRead(client: EditorClient, seen: (view: doom.Doom) => doom.Doom) {
   const { layers, failed, retry } = useLayers(client)
-  const select = useCallback((view: doom.Doom) => readFilm(view, layers), [layers])
+  const select = useCallback((view: doom.Doom) => readFilm(seen(view), layers), [layers, seen])
   const now = useDoomSlice(client, select, sameFilm)
   const [opened, setOpened] = useState(!now.waits)
   if (!opened && !now.waits) setOpened(true)

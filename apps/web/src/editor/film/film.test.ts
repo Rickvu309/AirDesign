@@ -65,7 +65,7 @@ describe("reading a film from its file", () => {
   it("keeps each shot it has read until that shot changes", () => {
     const view = filmWith(shot, shot)
     const was = readFilm(view)
-    const longer = readFilm(edited(view, lengthWrites(was.cuts[1]!, 6)))
+    const longer = readFilm(edited(view, lengthWrites(view, was.cuts[1]!, 6)))
     expect(sameFilm(was, readFilm(view))).toBe(true)
     expect(sameFilm(was, longer)).toBe(false)
     expect(longer.cuts[0]).toBe(was.cuts[0])
@@ -77,19 +77,20 @@ describe("changing a film", () => {
   it("shortens a shot together with what happens late in it", () => {
     const late = { ...shot, actors: [{ ...actor, at: 3.5 }], freeze: 3, thaw: 4 }
     const view = filmWith(late)
-    const kept = photoCuts(edited(view, lengthWrites(photoCuts(view)[0]!, 2)))[0]!.kept
+    const kept = photoCuts(edited(view, lengthWrites(view, photoCuts(view)[0]!, 2)))[0]!.kept
     expect(kept).toMatchObject({ beats: 2, freeze: 2, actors: [{ at: 2 }] })
     expect(kept).not.toHaveProperty("thaw")
   })
 
   it("keeps half a beat, and never makes a short shot longer", () => {
-    const [half, whole] = photoCuts(filmWith({ ...shot, beats: 0.5 }, shot))
+    const view = filmWith({ ...shot, beats: 0.5 }, shot)
+    const [half, whole] = photoCuts(view)
     expect([lengthLimits(half!).min, lengthLimits(whole!).min]).toEqual([0.5, 1])
-    expect(lengthWrites(half!, 0.1)).toEqual([])
+    expect(lengthWrites(view, half!, 0.1)).toEqual([])
   })
 
   it("writes nothing for the length a shot has", () => {
-    expect(lengthWrites(photoCuts(filmWith(shot))[0]!, 4)).toEqual([])
+    expect(lengthWrites(filmWith(shot), photoCuts(filmWith(shot))[0]!, 4)).toEqual([])
   })
 
   it("holds the tempo between 60 and 190", () => {

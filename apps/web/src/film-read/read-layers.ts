@@ -9,7 +9,7 @@ type Kept = {
   readonly cut: LayersCut
 }
 
-export type KeptCuts = Map<doom.NodeId, Kept>
+export type KeptCuts = Map<string, Kept>
 
 export function layersReader(plan: typeof layersShot, measure: doom.Measure, kept: KeptCuts): ReadLayers {
   return (view, { id }, before, closing) => {
@@ -17,7 +17,9 @@ export function layersReader(plan: typeof layersShot, measure: doom.Measure, kep
     const timing = doom.propOf(slide, "timing")
     if (timing === undefined) return null
     const parts = [measure, closing, before?.directed, doom.deckNode(view), slide, ...doom.descendantsOf(view, id)]
-    const was = kept.get(id)
+    const { w, h } = doom.deckOf(view).size
+    const name = `${id} ${String(w)} ${String(h)}`
+    const was = kept.get(name)
     if (was !== undefined && sameIds(was.parts, parts)) return was.cut
     const layers = doom.resolveSlide(view, id, measure)
     const made = plan(view, id, layers, before, closing)
@@ -37,7 +39,7 @@ export function layersReader(plan: typeof layersShot, measure: doom.Measure, kep
         ? { stood: { ...stood, shot: { ...stood.shot, beats: shot.beats }, timing } }
         : {}),
     }
-    kept.set(id, { parts, cut })
+    kept.set(name, { parts, cut })
     return cut
   }
 }
