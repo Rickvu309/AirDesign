@@ -28,6 +28,7 @@ type KeyArgs = {
   readonly onSpace: (down: boolean) => void
   readonly cancelDrag: () => boolean
   readonly dragging: () => boolean
+  readonly onHistory: (kind: "undo" | "redo") => void
   readonly onEditText: (id: doom.NodeId) => void
   readonly onActions: () => void
   readonly cropping: boolean
@@ -118,8 +119,7 @@ export function useCanvasKeys(args: KeyArgs) {
       if (gesture === "undo" || gesture === "redo") {
         handled()
         if (a.dragging()) return
-        if (gesture === "undo") a.client.undo()
-        else a.client.redo()
+        a.onHistory(gesture)
       } else if (gesture === "pan") {
         if (event.target instanceof HTMLElement && event.target.closest("[data-view-toggle]") !== null) return
         handled()

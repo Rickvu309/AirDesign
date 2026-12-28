@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { SlidePaint, useDoomSlide } from "@airdesign/render"
-import { type DragEvent, type PointerEvent, useEffect, useMemo, useRef, useState } from "react"
+import { type DragEvent, type MouseEvent, type PointerEvent, useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "@/components/ui/toast"
 import { filmCopy } from "@/copy/film-copy"
 import {
@@ -44,7 +44,12 @@ import { useStood } from "./use-stood"
 const nothing: SlideGeometry = { roots: [], byId: new Map() }
 const author: doom.Author = { kind: "person", id: "preview" }
 const nowhere = () => undefined
+const keepsTyping = "[data-film-touch], [data-keeps-typing]"
 const unmoved = { position: () => ({ x: 0, y: 0 }), moveTo: nowhere }
+
+type Early =
+  | { readonly event: PointerEvent<HTMLDivElement>; readonly held: boolean }
+  | { readonly twice: MouseEvent<HTMLDivElement> }
 
 export type Standing = {
   readonly left: readonly doom.NodeId[]
@@ -156,9 +161,11 @@ export function FilmTouch({
     text.finish()
     if (typed !== null) onSelection({ ids: [typed], inside: null })
   }
-  const starts = useLatestCallback(() =>
-    client.typing(typed === null ? null : (said.said.get(typed) ?? { node: typed })),
-  )
+  const turns = useLatestCallback(text.turn)
+  const starts = useLatestCallback(() => {
+    if (typed === null) client.typing(null)
+    else client.typing(said.said.get(typed) ?? { node: typed }, turns)
+  })
   const moves = useLatestCallback((from: number) => {
     if (playing.get() || frame.get() !== from) leaveText()
   })
@@ -204,24 +211,44 @@ export function FilmTouch({
     deep: true,
   })
 
-  const early = useRef<{ readonly event: PointerEvent<HTMLDivElement>; readonly held: boolean } | null>(null)
-  const letGo = () => {
-    if (early.current !== null) early.current = { ...early.current, held: false }
+  const early = useRef<Early | null>(null)
+  const settled = () => !playing.get() && stood?.frame === frame.get()
+  const wait = (press: Early) => {
+    if (playing.get()) scrub(frame.get())
+    early.current = press
   }
+  const letGo = () => {
+    if (early.current !== null && "event" in early.current) early.current = { ...early.current, held: false }
+  }
+
+  const elsewhere = useLatestCallback(({ target }: Event) => {
+    if (target instanceof Element && target.closest(keepsTyping) !== null) return
+    early.current = null
+    if (session !== null) leaveText()
+  })
+  useEffect(() => {
+    window.addEventListener("pointerdown", elsewhere, { capture: true })
+    const stop = playing.subscribe(() => {
+      if (playing.get()) early.current = null
+    })
+    return () => {
+      window.removeEventListener("pointerdown", elsewhere, { capture: true })
+      stop()
+    }
+  }, [playing, elsewhere])
 
   function press(event: PointerEvent<HTMLDivElement>) {
     const at = { x: event.clientX, y: event.clientY }
-    if (playing.get() || stood?.frame !== frame.get()) {
-      if (playing.get()) scrub(frame.get())
-      early.current = { event, held: true }
+    const inText = event.target instanceof Element && event.target.closest("[data-text-editor]") !== null
+    if (inText) return
+    if (session !== null) leaveText()
+    if (!settled()) {
+      wait({ event, held: true })
       return
     }
-    const inText = event.target instanceof Element && event.target.closest("[data-text-editor]") !== null
     const onGrip = event.target instanceof Element && event.target.closest("[data-grip]") !== null
     const last = onGrip ? current.ids[0] : under(at)?.at(-1)?.id
-    if (inText) return
     if (last === undefined) {
-      if (session !== null) leaveText()
       onSelection(noSelection)
       return
     }
@@ -229,7 +256,6 @@ export function FilmTouch({
     if (where === null) return
     if (where.travels && current.ids.includes(last)) toast.refusal(filmCopy.touch.travels)
     if (where.travels) {
-      if (session !== null) leaveText()
       onSelection({ ids: [last], inside: null })
       return
     }
@@ -238,15 +264,17 @@ export function FilmTouch({
   }
 
   const caught = useLatestCallback(() => {
-    if (early.current === null || stood?.frame !== frame.get()) return
-    const { event, held: down } = early.current
+    if (early.current === null || !settled()) return
+    const pressed = early.current
     early.current = null
-    if (down) {
-      press(event)
+    if ("event" in pressed && pressed.held) {
+      press(pressed.event)
       return
     }
+    const event = "twice" in pressed ? pressed.twice : pressed.event
     const last = under({ x: event.clientX, y: event.clientY })?.at(-1)?.id
     onSelection(last === undefined ? noSelection : { ids: [last], inside: null })
+    if ("twice" in pressed) pointer.double(event)
   })
   useEffect(caught, [stood, caught])
 
@@ -295,7 +323,10 @@ export function FilmTouch({
         early.current = null
         pointer.cancel()
       }}
-      onDoubleClick={pointer.double}
+      onDoubleClick={(event) => {
+        if (settled() || session !== null) pointer.double(event)
+        else wait({ twice: event })
+      }}
       onDragOver={aimAt}
       onDragLeave={(event) => {
         if (!(event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget))) onAim(null)
@@ -365,6 +396,7 @@ export function FilmTouch({
           onSelection={onSelection}
           cancelDrag={pointer.cancelDrag}
           dragging={pointer.dragging}
+          onHistory={text.turn}
           onEditText={(id) => text.begin(id, { kind: "all" })}
           travels={current.ids.some((id) => spotOf(scene, id)?.travels === true)}
           onHold={onHold}

@@ -161,14 +161,38 @@ export function filmEdit(
   return lastOf([...started, ...sightKept(view, started, cuts, cutsOf)])
 }
 
-export type Hand = EditorClient & { readonly typing: (said: Said | null) => void }
+type Turn = (kind: "undo" | "redo") => void
+
+export type Hand = EditorClient & {
+  readonly typing: (said: Said | null, turn?: Turn) => void
+  readonly turn: Turn
+}
+
+export function turnsOf(client: EditorClient): {
+  readonly turn: Turn
+  readonly follow: (typing: Turn | undefined) => void
+} {
+  let typing: Turn | undefined
+  return {
+    turn: (kind) => {
+      if (typing === undefined) client[kind]()
+      else typing(kind)
+    },
+    follow: (next) => {
+      typing = next
+    },
+  }
+}
 
 export function byHand(client: EditorClient, layers: ReadLayers | null): Hand {
   let typed: Typed | null = null
+  const turns = turnsOf(client)
   const cutsOf: CutsOf = (view) => readFilm(view, layers).cuts
   return {
     ...client,
-    typing: (said) => {
+    turn: turns.turn,
+    typing: (said, turn) => {
+      turns.follow(turn)
       const view = client.view()
       typed = said === null ? null : typedFrom(view, cutsOf(view), said)
     },

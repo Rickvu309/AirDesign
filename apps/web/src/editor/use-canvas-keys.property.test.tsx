@@ -98,6 +98,7 @@ it("a key command keeps a size another tab gave a layer after the last paint", a
             onSpace: () => undefined,
             cancelDrag: () => false,
             dragging: () => false,
+            onHistory: () => undefined,
             onEditText: () => undefined,
             onActions: () => undefined,
             cropping: false,

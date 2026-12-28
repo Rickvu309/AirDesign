@@ -148,3 +148,28 @@ test("an undo inside the text refused after an agent wrote the title still leave
   await expect.poll(() => deckName(stack, opened)).toBe(name)
   expect(await charsOf(stack, opened, title)).toBe(original)
 })
+
+test("undo with the keyboard elsewhere takes back the words being typed, on the slide as in the file", async ({
+  page,
+  context,
+  stack,
+}) => {
+  covers("edit-text", "undo")
+  await page.clock.install()
+  const opened = await openEditor(page, context, stack)
+  const original = await charsOf(stack, opened, title)
+  const editor = page.locator("[data-text-editor]")
+  await editTitle(page)
+  await page.keyboard.type("Temporary", { delay: 10 })
+  await page.clock.runFor(1000)
+  await expect.poll(() => charsOf(stack, opened, title)).toBe("Temporary")
+  await page.locator("[data-panel-toggle]").focus()
+  await page.keyboard.press("ControlOrMeta+z")
+  await expect(editor).toHaveText(original ?? "")
+  await expect(editor).toBeFocused()
+  await page.clock.runFor(1000)
+  await expect.poll(() => charsOf(stack, opened, title)).toBe(original)
+  await page.keyboard.press("Escape")
+  await expect(editor).toHaveCount(0)
+  await expect.poll(() => charsOf(stack, opened, title)).toBe(original)
+})

@@ -2,6 +2,7 @@ import { type OrderKey } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import { propOf } from "@airdesign/doom"
+import { typing } from "@/lib/composing"
 import { blankTextOf, draftWrites, holdsPaint, leaveWrites } from "./text-leave"
 import {
   insertSlice,
@@ -31,6 +32,7 @@ export type Created = {
 export type Entry =
   | { readonly kind: "all" }
   | { readonly kind: "end" }
+  | { readonly kind: "unasked" }
   | { readonly kind: "point"; readonly x: number; readonly y: number }
 
 export type Session = {
@@ -62,10 +64,11 @@ export type TextSession = {
   list(kind: "bullet" | "number"): void
   indent(by: 1 | -1): void
   select(anchor: number, focus: number): void
-  host(selected: (() => Caret | null) | null): void
+  host(selected: (() => Caret | null) | null, compose?: () => void): void
   flush(): void
   finish(): void
   step(kind: "undo" | "redo"): void
+  turn(kind: "undo" | "redo"): void
 }
 
 type Caret = { readonly anchor: number; readonly focus: number }
@@ -103,6 +106,7 @@ export function useTextSession(
   const [refused, setRefused] = useState(false)
   const notices = useSyncExternalStore(client.subscribe, client.notices)
   const selected = useRef<(() => Caret | null) | null>(null)
+  const composed = useRef<(() => void) | undefined>(undefined)
   const history = useRef<TextHistory>(noHistory)
   const viewRef = useRef(view)
   useEffect(() => {
@@ -161,7 +165,7 @@ export function useTextSession(
       return
     }
     reopened.current = json
-    begin(found.node, { kind: "end" })
+    begin(found.node, { kind: typing(document.activeElement) ? "unasked" : "end" })
     const opened = ref.current as Session | null
     if (opened === null) return
     pushed.current = json
@@ -169,6 +173,7 @@ export function useTextSession(
   }, [notices])
 
   function finish() {
+    composed.current?.()
     const now = ref.current
     if (now === null) return
     if (refused) pushed.current = ""
@@ -293,6 +298,14 @@ export function useTextSession(
     return true
   }
 
+  function stepText(kind: "undo" | "redo") {
+    composed.current?.()
+    if (turnText(kind) || kind === "redo") return
+    flush()
+    set(null)
+    client.undo()
+  }
+
   const sessionApi: TextSession = {
     session,
     refused,
@@ -362,16 +375,16 @@ export function useTextSession(
       history.current = moved(history.current)
       set({ ...now, anchor, focus, pending: null })
     },
-    host(read) {
+    host(read, compose) {
       selected.current = read
+      composed.current = compose
     },
     flush,
     finish,
-    step(kind) {
-      if (turnText(kind) || kind === "redo") return
-      flush()
-      set(null)
-      client.undo()
+    step: stepText,
+    turn(kind) {
+      if (ref.current === null) client[kind]()
+      else stepText(kind)
     },
   }
   return sessionApi

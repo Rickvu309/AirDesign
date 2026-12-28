@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import type { EditorClient } from "../deck-session/index"
-import { after, type CutsOf, filmEdit, type Hand, lastOf, sightKept } from "./film-edit"
+import { after, type CutsOf, filmEdit, type Hand, lastOf, sightKept, turnsOf } from "./film-edit"
 import { charsOf, type Typed, typedFrom } from "./film-words"
 import { type Changed, changedBy, keptWrites, places } from "./shape-change"
 import { scaleOf } from "./shape-scale"
@@ -67,10 +67,13 @@ export function byHandIn(
 ): Hand {
   const cutsOf: CutsOf = (view) => readFilm(view, layers).cuts
   let typed: Typed | null = null
+  const turns = turnsOf(client)
   return {
     ...client,
     view: () => seen(client.view()),
-    typing: (said) => {
+    turn: turns.turn,
+    typing: (said, turn) => {
+      turns.follow(turn)
       const view = client.view()
       typed = said === null ? null : typedFrom(view, cutsOf(view), said)
     },

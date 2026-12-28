@@ -110,6 +110,7 @@ export function TextHost(props: {
     const sync = focused.current?.element !== element || focused.current.sync !== session.sync
     if (sync) {
       focused.current = { element, sync: session.sync }
+      if (session.entry.kind === "unasked" && session.sync === 1) return
       element.focus({ preventScroll: true })
     } else if (element.ownerDocument.activeElement !== element) return
     if (sync && session.entry.kind === "point" && session.sync === 1) {
@@ -181,7 +182,9 @@ export function TextHost(props: {
         current.step(type === "historyUndo" ? "undo" : "redo")
       }
     }
-    latest.current.api.host(selected)
+    latest.current.api.host(selected, () => {
+      if (marked.current !== null) element.blur()
+    })
     doc.addEventListener("selectionchange", listen)
     element.addEventListener("focusout", listen)
     element.addEventListener("beforeinput", before)
