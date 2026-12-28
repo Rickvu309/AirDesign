@@ -9,7 +9,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { homeCopy, pageSizeWords, productWords } from "@/copy/home-copy"
+import { homeCopy, pageSizeWords } from "@/copy/home-copy"
 import { DeckGlyph } from "@/decks/deck-glyph"
 import { FileShape, PageSize } from "@/decks/page-size"
 import { ProductGlyph } from "@/decks/product-mark"
@@ -18,8 +18,7 @@ import type { StartOfRequest } from "@/decks/request-words/start-of-request"
 
 export function FileChoice({ file, onChoose }: { file: StartOfRequest; onChoose: (file: StartOfRequest) => void }) {
   const chosen = file.product === "page" ? file.format : file.product
-  const name =
-    file.product === "page" ? homeCopy.pageOf(pageSizeWords[file.format].name) : productWords[file.product].mark
+  const name = file.product === "page" ? homeCopy.pageOf(pageSizeWords[file.format].name) : homeCopy.kinds[file.product]
   function choose(value: string) {
     const format = pageFormats.find((each) => each === value)
     onChoose(format ? { product: "page", format } : { product: value === "motion" ? "motion" : "deck" })
@@ -46,16 +45,16 @@ export function FileChoice({ file, onChoose }: { file: StartOfRequest; onChoose:
         <DropdownMenuRadioGroup value={chosen} onValueChange={choose}>
           <DropdownMenuRadioItem value="deck" closeOnClick>
             <FileShape of="deck" />
-            {productWords.deck.mark}
+            {homeCopy.kinds.deck}
           </DropdownMenuRadioItem>
           {buildSettings.films && (
             <DropdownMenuRadioItem value="motion" closeOnClick>
               <ProductGlyph product="motion" size={16} />
-              {productWords.motion.mark}
+              {homeCopy.kinds.motion}
             </DropdownMenuRadioItem>
           )}
           <DropdownMenuGroup>
-            <DropdownMenuLabel>{productWords.page.mark}</DropdownMenuLabel>
+            <DropdownMenuLabel>{homeCopy.kinds.page}</DropdownMenuLabel>
             {pageFormats.map((format) => (
               <DropdownMenuRadioItem key={format} value={format} closeOnClick>
                 <PageSize format={format} />

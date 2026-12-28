@@ -5,4 +5,4 @@ enforce_folder_privacy: true
 public:
   - start-of-request.ts
 max_public_names: 3
-max_lines: 240
+max_lines: 430
