@@ -22,6 +22,7 @@ type ImageRefusal =
   | "small"
   | "lookups"
   | "busy"
+  | "stopped"
 
 export type NamedImage =
   | {
@@ -58,6 +59,8 @@ export const imageReasons = {
   lookups:
     "this account looked up as many new brands this hour as this server allows. Use an image already in the deck, or try again later.",
   busy: "AirDesign is busy reading other pictures right now. Try again in a minute.",
+  stopped:
+    "AirDesign had to stop before it had read the whole file. Try again. If it stops again, use a simpler picture.",
 } as const satisfies Record<ImageRefusal, string>
 
 const usable = (name: string) =>

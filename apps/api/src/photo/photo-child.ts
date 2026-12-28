@@ -17,3 +17,5 @@ process.on("message", ({ id, photo }: { readonly id: number; readonly photo: Pho
     () => process.send?.({ id, failed: true }),
   )
 })
+
+process.send?.({ ready: true })

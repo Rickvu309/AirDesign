@@ -117,8 +117,11 @@ export default async function drive(kit) {
     const answer = await value.json().catch(() => ({}))
     expect(ms, `${label} (${String(value.status)}) answered inside the picture child's bound`).toBeLessThan(childBound)
     expect(
-      value.status === 415 || value.status === 413 || String(answer.image) === answer.image,
-      `${label} was refused or cleaned, answered ${String(value.status)} ${JSON.stringify(answer).slice(0, 200)}`,
+      value.status === 415 ||
+        value.status === 413 ||
+        answer.refusal === "stopped" ||
+        String(answer.image) === answer.image,
+      `${label} was refused, stopped or cleaned, answered ${String(value.status)} ${JSON.stringify(answer).slice(0, 200)}`,
     ).toBe(true)
     if (String(answer.image) === answer.image) stored.push(answer.image)
   }

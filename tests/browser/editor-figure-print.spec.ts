@@ -14,10 +14,13 @@ import {
   waitingTurn,
 } from "./figure-deck"
 import { covers } from "./gesture"
+import { quietThread, tracedSpans } from "./renderer-thread"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
-test("turning a studio figure draws it on a worker, so no task holds the page over 50 ms while it is dragged", async ({
+const pageWork = 12
+
+test("turning a studio figure draws it on a worker, so the page never works long at a time while it is dragged", async ({
   page,
   context,
   stack,
@@ -38,28 +41,25 @@ test("turning a studio figure draws it on a worker, so no task holds the page ov
   await page.mouse.move(x, y)
   await page.mouse.down()
   await page.mouse.move(x + 8, y + 2)
-  await page.evaluate(() => {
-    const seen: number[] = []
-    Object.assign(window, { longTasks: seen })
-    new PerformanceObserver((list) => {
-      for (const entry of list.getEntries()) seen.push(entry.duration)
-    }).observe({ type: "longtask" })
-  })
-  for (let step = 2; step <= 12; step += 1) await page.mouse.move(x + step * 8, y + step * 2)
   const canvas = page.locator(`canvas[data-figure-live="${figure}"]`)
-  await expect
-    .poll(() =>
-      canvas.evaluate((el: HTMLCanvasElement) =>
-        el
-          .getContext("2d")!
-          .getImageData(0, 0, el.width, el.height)
-          .data.some((v) => v !== 0),
-      ),
-    )
-    .toBe(true)
-  const held = await page.evaluate(() => (window as unknown as { longTasks: number[] }).longTasks)
+  const device = await context.newCDPSession(page)
+  const spans = await tracedSpans(device, async () => {
+    for (let step = 2; step <= 12; step += 1) await page.mouse.move(x + step * 8, y + step * 2)
+    await expect
+      .poll(() =>
+        canvas.evaluate((el: HTMLCanvasElement) =>
+          el
+            .getContext("2d")!
+            .getImageData(0, 0, el.width, el.height)
+            .data.some((v) => v !== 0),
+        ),
+      )
+      .toBe(true)
+  })
   await page.mouse.up()
-  expect(held.filter((ms) => ms > 50)).toEqual([])
+  const { tasks, longTasks } = quietThread(spans, pageWork)
+  expect(tasks).toBeGreaterThan(0)
+  expect(longTasks).toEqual([])
   expect(workers.some((url) => url.includes("figure-draw"))).toBe(true)
   await expect.poll(() => cameraOf(stack, opened, figure), { timeout: 30_000 }).not.toEqual(props.camera)
   await expect(page.locator("[data-figure-live]")).toHaveCount(0)

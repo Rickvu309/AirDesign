@@ -321,8 +321,8 @@ async function drawn(svg, doom, cutToInk) {
   }
   const taken = doom.acceptedMedia(new TextEncoder().encode(small))
   if (typeof taken === "string") return undefined
-  const cut = await cutToInk(taken).catch(() => undefined)
-  if (cut === undefined || cut.bytes.byteLength > fileBudget) return undefined
+  const cut = await cutToInk(taken)
+  if (typeof cut === "string" || cut.bytes.byteLength > fileBudget) return undefined
   return { svg: new TextDecoder().decode(cut.bytes), width: cut.width, height: cut.height }
 }
 

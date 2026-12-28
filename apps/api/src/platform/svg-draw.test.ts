@@ -40,6 +40,37 @@ it("draws one account's pictures in turn with another's, and answers past its sh
   expect(done.indexOf("honest")).toBeLessThan(done.indexOf("flood 3"))
 }, 30_000)
 
+it("starts a picture's time once the child has loaded, so a slow start refuses no picture and charges nobody", async () => {
+  const charged: number[] = []
+  const worker = new PictureWorker({
+    limits: { ...pictureLimits, drawMs: 2_000 },
+    file: new URL("./testing/late-picture-child.ts", import.meta.url),
+    now: () => performance.now(),
+    budget: {
+      admit: async () => ({ ms: 0, pooled: false }),
+      spend: (_lane, ms) => void charged.push(ms),
+    },
+  })
+  expect(await worker.draw("one@example.com", ask)).toMatchObject({ width: 1, height: 1 })
+  expect(charged).toHaveLength(1)
+  expect(charged[0]).toBeLessThan(2_000)
+}, 30_000)
+
+it("gives up on a child that never loads, so the next picture gets its turn and nobody is charged", async () => {
+  const charged: number[] = []
+  const worker = new PictureWorker({
+    limits: { ...pictureLimits, startMs: 500 },
+    file: new URL("../picture/testing/silent-child.ts", import.meta.url),
+    now: () => performance.now(),
+    budget: { admit: async () => ({ ms: 0, pooled: false }), spend: (_lane, ms) => void charged.push(ms) },
+  })
+  expect(await Promise.all([worker.draw("one@example.com", ask), worker.draw("two@example.com", ask)])).toEqual([
+    undefined,
+    undefined,
+  ])
+  expect(charged).toEqual([0, 0])
+}, 30_000)
+
 it("draws an SVG's words in the faces AirDesign ships, whatever fonts the server has", async () => {
   const worker = new PictureWorker()
   const inkWidth = async (family: string) => {

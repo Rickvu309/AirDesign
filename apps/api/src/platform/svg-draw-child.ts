@@ -4,7 +4,7 @@ import { acceptedMedia, cleanSvg, inkBox, inkDrawSize, mediaTypeOf, svgSignature
 import { plainSvg } from "@airdesign/pdf"
 import sharp from "sharp"
 
-import type { Crop, PictureAsked, PictureDone } from "./svg-draw.js"
+import type { Crop, PictureAsked, PictureDone, PictureReady } from "./svg-draw.js"
 
 const memoryBytes = Number(process.argv[2]) * 1_048_576
 
@@ -16,7 +16,7 @@ const trusted: ReadonlySet<string> = new Set(
   JSON.parse(readFileSync(new URL("../../logos/trusted-logos.json", import.meta.url), "utf8")) as string[],
 )
 
-const answer = (done: PictureDone) => process.send?.(done)
+const answer = (done: PictureDone | PictureReady) => process.send?.(done)
 
 const bytesOf = (data: Buffer) => new Uint8Array(data.buffer, data.byteOffset, data.length)
 
@@ -137,10 +137,16 @@ async function shrink(asked: Asked<"shrink">): Promise<PictureDone> {
 
 const jobs = { draw: drawn, cut, accept, size, plain, view, shrink } as const
 
-const read: ReadonlySet<PictureAsked["op"]> = new Set(["accept", "size", "plain", "view"])
+const read: ReadonlySet<PictureAsked["op"]> = new Set(["accept", "cut", "size", "plain", "view"])
+
+const words = new TextEncoder().encode(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><text y="8">A</text></svg>',
+)
+const ready = () => void answer({ ready: true })
+const loaded = sharp(words).raw().toBuffer().then(ready, ready)
 
 process.on("message", (asked: Exclude<PictureAsked, { readonly op: "photo" }>) => {
   const run = jobs[asked.op] as (asked: PictureAsked) => Promise<PictureDone>
   const failed: PictureDone = read.has(asked.op) ? { id: asked.id, refusal: "type" } : { id: asked.id, failed: true }
-  run(asked).then(answer, () => answer(failed))
+  loaded.then(() => run(asked)).then(answer, () => answer(failed))
 })
