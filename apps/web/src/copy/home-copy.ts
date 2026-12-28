@@ -66,7 +66,7 @@ export const homeCopy = {
   autoSizeNote: "Aira picks",
   makes: (name: string) => `What to make: ${name}`,
   pageOf: (size: string) => `${size} page`,
-  chose: { deck: "Make this a deck.", page: "Make this a page." },
+  chose: { deck: "Make this a deck.", page: "Make this a page.", motion: "Make this a video." },
 } as const
 
 export type SizeWords = { readonly name: string; readonly size: string }
