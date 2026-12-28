@@ -305,7 +305,7 @@ export function AiraPanel({
 
   const tray = open === undefined ? undefined : photos?.tray
   const chips = !tray ? attached.files : attached.files.filter(({ origin }) => origin === undefined)
-  const opensLater = useOpening(open, history.read, field)
+  const opensLater = useOpening(open, history.read, welcome === "docked" ? undefined : field)
   const prefill = (text: string) => {
     setDraft(text)
     field.current?.focus()

@@ -157,7 +157,7 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
       if (fresh) {
         latest.current.arrived?.(deck)
         latest.current.made?.(opened.deck)
-        forgetOpeningDeck(deck)
+        if (start?.product !== "motion") forgetOpeningDeck(deck)
       }
       void opened.deck.sync()
       let gone = false
