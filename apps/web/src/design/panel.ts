@@ -46,13 +46,15 @@ export type PanelControl = {
 }
 
 export type PanelGradient = {
-  readonly stops: readonly { readonly pos: number; readonly color: Color; readonly opacity?: number }[]
+  readonly stops: readonly { readonly pos: number; readonly color: Color; readonly opacity: number }[]
   readonly shade:
     | { readonly linear: { readonly angle: number; readonly scaled: boolean } }
     | {
         readonly path: {
-          readonly kind: "circle"
-          readonly focus: { readonly l: number; readonly t: number; readonly r: number; readonly b: number }
+          readonly centerX: number
+          readonly centerY: number
+          readonly width: number
+          readonly height: number
         }
       }
   readonly rotateWithShape: boolean

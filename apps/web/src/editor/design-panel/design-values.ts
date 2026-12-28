@@ -6,30 +6,62 @@ export const wholeFraction = 100_000
 const degreeAngle = 60_000
 
 const wholeCircle = 21_600_000
-const middle = 50_000
+
+const panelAngle = (degrees: number) => ((Math.round(degrees * degreeAngle) % wholeCircle) + wholeCircle) % wholeCircle
+
+type Gradient = Extract<doom.Paint, { kind: "gradient" }>
+type Path = Extract<PanelGradient["shade"], { path: unknown }>["path"]
+
+const pathOf = ({ center = doom.gradientMiddle, radius = doom.gradientMiddle }: Gradient): Path => ({
+  centerX: Math.round(center.x * wholeFraction),
+  centerY: Math.round(center.y * wholeFraction),
+  width: Math.round(radius.x * 2 * wholeFraction),
+  height: Math.round(radius.y * 2 * wholeFraction),
+})
 
 function panelPaintOf(paint: doom.Paint): PanelPaint {
   if (paint.kind === "solid") return { solid: paint.color }
   if (paint.kind === "image") return { image: paint.asset }
-  const stops = paint.stops.map(({ at, ...stop }) => ({ ...stop, pos: Math.round(at * wholeFraction) }))
+  const stops = paint.stops.map(({ at, color, opacity = 1 }) => ({
+    pos: Math.round(at * wholeFraction),
+    color,
+    opacity: Math.round(opacity * wholeFraction),
+  }))
   const shade =
     paint.shape === "radial"
-      ? { path: { kind: "circle" as const, focus: { l: middle, t: middle, r: middle, b: middle } } }
+      ? { path: pathOf(paint) }
       : {
           linear: {
-            angle: ((Math.round(paint.angle * degreeAngle) % wholeCircle) + wholeCircle) % wholeCircle,
+            angle: panelAngle(paint.angle),
             scaled: false,
           },
         }
   return { gradient: { stops, shade, rotateWithShape: true } }
 }
 
-const placeOf = ({ center, radius }: Extract<doom.Paint, { kind: "gradient" }>) => ({
-  ...(center === undefined ? {} : { center }),
-  ...(radius === undefined ? {} : { radius }),
-})
+const isMiddle = ({ x, y }: doom.Point) => x === doom.gradientMiddle.x && y === doom.gradientMiddle.y
 
-export function doomPaintOf(value: unknown, kept: doom.Paint | undefined): doom.Paint | null {
+function placeOf(path: Path, kept: Gradient | undefined, shown: Path | undefined): Pick<Gradient, "center" | "radius"> {
+  const held = kept?.shape === "radial" ? pathOf(kept) : undefined
+  const { center: c = doom.gradientMiddle, radius: r = doom.gradientMiddle } = kept ?? {}
+  const settled = (field: keyof Path, whole: number, stored: number) =>
+    held !== undefined && (path[field] === held[field] || path[field] === shown?.[field]) ? stored : path[field] / whole
+  const center = { x: settled("centerX", wholeFraction, c.x), y: settled("centerY", wholeFraction, c.y) }
+  const radius = { x: settled("width", 2 * wholeFraction, r.x), y: settled("height", 2 * wholeFraction, r.y) }
+  return { ...(isMiddle(center) ? {} : { center }), ...(isMiddle(radius) ? {} : { radius }) }
+}
+
+const fadeOf = (opacity: number | undefined, kept: number | undefined) => {
+  if (kept !== undefined && opacity === Math.round(kept * wholeFraction)) return { opacity: kept }
+  return opacity === undefined || opacity >= wholeFraction ? {} : { opacity: opacity / wholeFraction }
+}
+
+const shownPath = (shown: unknown): Path | undefined => {
+  const shade = (shown as { readonly gradient?: PanelGradient } | null | undefined)?.gradient?.shade
+  return shade !== undefined && "path" in shade ? shade.path : undefined
+}
+
+export function doomPaintOf(value: unknown, kept: doom.Paint | undefined, shown?: unknown): doom.Paint | null {
   if (typeof value !== "object" || value === null) return null
   const extra = {
     ...(kept?.opacity === undefined ? {} : { opacity: kept.opacity }),
@@ -40,17 +72,22 @@ export function doomPaintOf(value: unknown, kept: doom.Paint | undefined): doom.
   }
   if ("gradient" in value) {
     const gradient = value.gradient as PanelGradient
-    const stops = gradient.stops.flatMap((stop) => {
+    const held = kept?.kind === "gradient" ? kept : undefined
+    const sameStops = held?.stops.length === gradient.stops.length
+    const stops = gradient.stops.flatMap((stop, index) => {
       const color = doom.readColor(stop.color)
       if (color === undefined) return []
-      const faded = stop.opacity === undefined ? {} : { opacity: stop.opacity }
-      return [{ at: Math.min(1, Math.max(0, stop.pos / wholeFraction)), color, ...faded }]
+      const before = sameStops ? held.stops[index] : undefined
+      const unmoved = before !== undefined && stop.pos === Math.round(before.at * wholeFraction)
+      const at = unmoved ? before.at : Math.min(1, Math.max(0, stop.pos / wholeFraction))
+      return [{ at, color, ...fadeOf(stop.opacity, before?.opacity) }]
     })
     if (stops.length < 2) return null
-    const radial = "path" in gradient.shade
-    const angle = "linear" in gradient.shade ? Math.round(gradient.shade.linear.angle / degreeAngle) : 0
-    const place = radial && kept?.kind === "gradient" ? placeOf(kept) : {}
-    return { kind: "gradient", shape: radial ? "radial" : "linear", angle, stops, ...place, ...extra }
+    const turn = "linear" in gradient.shade ? gradient.shade.linear.angle : 0
+    const unturned = held?.shape === "linear" && turn === panelAngle(held.angle)
+    const angle = unturned ? held.angle : Math.round(turn / degreeAngle)
+    const place = "path" in gradient.shade ? placeOf(gradient.shade.path, held, shownPath(shown)) : {}
+    return { kind: "gradient", shape: "path" in gradient.shade ? "radial" : "linear", angle, stops, ...place, ...extra }
   }
   if ("image" in value && typeof value.image === "string")
     return kept?.kind === "image" && kept.asset === value.image
@@ -67,6 +104,7 @@ export function shownFill(fills: readonly doom.Paint[] | undefined): PanelPaint 
 export function fillWrite(
   fills: readonly doom.Paint[] | undefined,
   value: unknown,
+  shown?: unknown,
 ): readonly doom.Paint[] | null | undefined {
   const held = fills ?? []
   const at = held.findLastIndex((paint) => paint.visible !== false)
@@ -76,7 +114,7 @@ export function fillWrite(
     const rest = held.filter((_, index) => index !== at)
     return rest.length === 0 ? null : rest
   }
-  const next = doomPaintOf(value, kept)
+  const next = doomPaintOf(value, kept, shown)
   if (next === null) return undefined
   return at < 0 ? [...held, next] : held.map((paint, index) => (index === at ? next : paint))
 }

@@ -60,14 +60,27 @@ export const solid = (color: IntentColor): Paint => ({ kind: "solid", color: col
 
 const faded = (opacity: number | undefined) => (opacity === undefined ? {} : { opacity })
 
+const spotOf = (name: "center" | "radius", spot: readonly [number, number] | undefined) =>
+  spot === undefined ? {} : { [name]: { x: spot[0], y: spot[1] } }
+
 function paintOf(paint: IntentPaint): Paint {
   if (typeof paint !== "object") return solid(paint)
   if ("color" in paint) return { ...solid(paint.color), ...faded(paint.opacity) }
   if ("image" in paint) return { kind: "image", asset: paint.image, fit: paint.fit ?? "fit", ...faded(paint.opacity) }
   const last = paint.gradient.length - 1
-  const shape = paint.radial === true ? ("radial" as const) : ("linear" as const)
-  const stops = paint.gradient.map((color, at) => ({ at: paint.stops?.[at] ?? at / last, color: colorOf(color) }))
-  return { kind: "gradient", shape, angle: paint.angle ?? 0, stops, ...faded(paint.opacity) }
+  const radial = paint.radial ?? (paint.center !== undefined || paint.radius !== undefined)
+  const stops = paint.gradient.map((color, at) => {
+    const opacity = paint.opacities?.[at] ?? 1
+    return { at: paint.stops?.[at] ?? at / last, color: colorOf(color), ...(opacity < 1 ? { opacity } : {}) }
+  })
+  return {
+    kind: "gradient",
+    shape: radial ? "radial" : "linear",
+    angle: paint.angle ?? 0,
+    stops,
+    ...(radial ? { ...spotOf("center", paint.center), ...spotOf("radius", paint.radius) } : {}),
+    ...faded(paint.opacity),
+  }
 }
 
 function paintsOf(fill: IntentFill): readonly Paint[] {

@@ -1,4 +1,5 @@
 import type { IntentBox, IntentFill, IntentLook, IntentPaint, IntentTracks } from "../model/index.js"
+import { gradientSchema } from "./intent-gradient.js"
 import { type Align9, type Track, readAlign, readTrack, sizeMode } from "../model/index.js"
 import { languageField } from "../model/index.js"
 import { readRotation } from "../model/index.js"
@@ -50,7 +51,7 @@ import { pathLimit, readPathData } from "../model/index.js"
 import { shapeNames } from "../layout/index.js"
 import { cropField, paragraphAligns, pickFrom } from "../model/index.js"
 import { rangesOf, wordLooksOf } from "./word-looks.js"
-import { gradientMost, imageFits, paintReaders, readColor } from "./intent-paint.js"
+import { imageFits, paintReaders, readColor } from "./intent-paint.js"
 import { type NamedLook, namedValues } from "./intent-named.js"
 import { readDeckSize, type Props } from "../model/index.js"
 import { type ValueChanges, readValueChanges } from "../model/index.js"
@@ -173,18 +174,7 @@ const paintSchemas = [
     required: ["image"],
     properties: { image: { type: "string" }, fit: { enum: imageFits }, opacity: fraction },
   },
-  {
-    type: "object",
-    additionalProperties: false,
-    required: ["gradient"],
-    properties: {
-      gradient: { type: "array", items: colorSchema, minItems: 2, maxItems: gradientMost },
-      stops: { type: "array", items: fraction, minItems: 2, maxItems: gradientMost },
-      angle: { type: "number" },
-      radial: { type: "boolean" },
-      opacity: fraction,
-    },
-  },
+  gradientSchema(colorSchema, fraction),
 ]
 const readIntentPaint = union<IntentPaint>({ code: "fill" }, paintReaders)
 

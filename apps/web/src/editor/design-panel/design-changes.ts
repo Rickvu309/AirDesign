@@ -110,7 +110,9 @@ function textChange(context: ChangeContext, control: PanelControl, value: unknow
 function paintChange(context: ChangeContext, control: PanelControl, value: unknown): Writes | null {
   switch (keyOf(control)) {
     case "fills.paint":
-      return setEach(context, "fills", (id) => fillWrite(propOf(context.view.nodes.get(id), "fills"), value))
+      return setEach(context, "fills", (id) =>
+        fillWrite(propOf(context.view.nodes.get(id), "fills"), value, control.value),
+      )
     case "textFill.value": {
       const color = onlyColor(value)
       return color === undefined ? [] : look(context, { color })

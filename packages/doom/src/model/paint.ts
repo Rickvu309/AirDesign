@@ -102,8 +102,9 @@ export const readSides: Reader<Sides> = object({ t: size, r: size, b: size, l: s
 
 const fraction = finite(0, 1)
 const filter = finite(-1, 1)
-const reach = finite(-10, 10)
-const spread = finite(0.001, 100)
+export const gradientRange = { center: [-10, 10], radius: [0.001, 100] } as const
+const reach = finite(...gradientRange.center)
+const spread = finite(...gradientRange.radius)
 const onPaint = { opacity: fraction, visible: boolean }
 
 const shortAsset = words(128, 1)

@@ -79,7 +79,6 @@ const asked = [
   raw({ radius: { x: 0.2, y: 0.2 } }, {}),
   `{...${plain}, center: {x: .2, y: .2}}`,
   `{...${plain}, radius: {x: .2, y: .2}}`,
-  `{...${plain}, opacities: [1, 0]}`,
   `{gradient: [{color: "accent1", opacity: 0}, "text"]}`,
 ]
 const ways = (fill: string) => [
@@ -89,7 +88,7 @@ const ways = (fill: string) => [
   `draw({parent, paths: [{d: "M0 0H9V9Z", fill: ${fill}}]})`,
 ]
 
-it("takes those fields from no other operation an agent can call", async () => {
+it("takes those fields in their stored form from no operation an agent can call", async () => {
   const { run, view } = await canvas()
   const box = "const box = {x: 0, y: 0, w: 90, h: 90}\n"
   const made = await run(`${box}insert({parent, kind: "shape", box, fill: ${plain}, name: "Card"})`)

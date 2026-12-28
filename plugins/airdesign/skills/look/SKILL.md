@@ -5,7 +5,7 @@ description: "Run before designing: everything a layer and a slide can take in `
 
 # Everything you can use
 
-This is the whole surface. Every field below is yours to set on any layer, with raw values, whenever the design wants it. Sizes are pixels on the deck's slide: 1920 by 1080 for 16:9, 1440 by 1080 for 4:3. A field a kind does not take is refused with the list of fields it does take.
+This is the whole surface. Every field below is yours to set on any layer, with raw values, whenever the design wants it. Sizes are pixels on the deck's slide: 1920 by 1080 for 16:9, 1440 by 1080 for 4:3. A refused field answers with the fields its kind takes.
 
 ## Layer kinds and their fields
 
@@ -23,34 +23,34 @@ This is the whole surface. Every field below is yours to set on any layer, with 
 - Theme names: `text`, `background`, `text2`, `background2`, `accent1`, `accent2`, `accent3`, `accent4`, `accent5`, `accent6`, `link`, and the signed colours `positive`, `negative`, `total`. A theme name follows the deck when its theme changes.
 - A tint of a theme name: `+1` to `+100` lightens, `-1` to `-100` darkens, such as `accent1+70` or `text-20`.
 - Any colour as `#rrggbb`.
-- `variables({ colors: { accent1, background, text, ... } })` sets the deck's own palette, so the whole deck takes your colours. `looks({ query })` gives whole directions. `palettes({ query: "calm spa" })` finds ready ones by mood, subject or colour, each with `colors` to pass straight in.
+- `variables({ colors: { accent1, background, text, ... } })` sets the palette of the whole deck. `looks({ query })` gives whole directions. `palettes({ query: "calm spa" })` finds ready ones by mood, subject or colour, each with `colors` to pass in.
 
 ## Paint
 
-- `fill`: a colour, `"none"`, `{ color, opacity? }`, `{ image, fit?, opacity? }`, or `{ gradient: [colours], stops?, angle?, radial?, opacity? }`. A gradient takes 2 to 16 colours, spread evenly unless `stops` gives each a place from 0 to 1, in order; `angle` is in degrees; `radial: true` runs from the centre out and ignores `angle`. `opacity` is 0 to 1.
+- `fill`: a colour, `"none"`, `{ color, opacity? }`, `{ image, fit?, opacity? }`, or `{ gradient: [colours], stops?, angle?, radial?, opacities?, center?, radius?, opacity? }`. A gradient takes 2 to 16 colours, spread evenly unless `stops` places each from 0 to 1, in order; `angle` is in degrees; `radial: true` runs from the centre out and ignores `angle`. `opacities` fades each colour: end a glow or scrim at 0. `center: [x, y]` (-10 to 10) and `radius: [x, y]` (0.001 to 100) place a radial one in fractions of the box, `[0.5, 0.5]` by default. Opacity is 0 to 1.
 - Stack fills as a list of 1 to 8 of those, the last on top: `fill: [{ image, fit: "fill" }, { gradient: ["text", "text"], angle: 90, opacity: 0.6 }]` lays a scrim over a photo in one layer.
 - `stroke`: a colour or `"none"`. `strokeWidth`: 0 to 200. `dash`: `solid`, `dash`, `dot`.
 - `strokeSides: { t?, r?, b?, l? }`, each 0 to 200, draws only the sides named, at those widths: `{ b: 2 }` is a rule under a header. `"none"` goes back to the full outline.
 - `radius`: 0 to 10,000, or four corners `[topLeft, topRight, bottomRight, bottomLeft]`. A new shape takes the theme's card radius unless you give one; `radius: 0` is square, and half the short side is a pill.
 - `opacity`: 0 to 1.
-- `effect`: `soft`, `lifted`, `glow`, `none`, the theme's three shadows. `effectOpacity`: 0 to 1, how strong that shadow is.
+- `effect`: `soft`, `lifted`, `glow`, `none`, the theme's three shadows. `effectOpacity`: 0 to 1, its strength.
 - `dropShadow` and `innerShadow`: `{ color, x, y, blur, spread, opacity? }` or `"none"`. `x`, `y` and `spread` run -1,000 to 1,000, `blur` 0 to 1,000. A `dropShadow` replaces the drop shadows of `effect`.
-- `blur`: 0 to 1,000, blurs the layer itself, a frame together with its layers. A blurred ellipse with a gradient fill makes a soft glow or a colour wash behind other layers. Screenshots and exported files show it as on screen; there the layer is a picture, so its words cannot be selected or edited.
+- `blur`: 0 to 1,000, blurs the layer itself, a frame together with its layers. A blurred ellipse with a gradient fill makes a soft glow or a colour wash. In screenshots and exports the layer is a picture, so its words cannot be selected or edited.
 - `backgroundBlur`: 0 to 1,000, blurs what lies behind the layer, for frosted glass over a photo. The PDF leaves it out, so give the layer a fill that reads alone.
 - `mask: true` makes a layer the mask of the layers after it in its frame. `clip: true` on a frame cuts its children at its edge.
 
 ## Type
 
-- `textStyle`: `display`, `bigNumber`, `title`, `heading`, `body`, `body2`, `caption`, `label`. Each sets size, font, weight, line height and spacing together; read them in `variables({})` as `text.<style>`.
-- Or set type directly, on top of a text style or without one:
+- `textStyle`: `display`, `bigNumber`, `title`, `heading`, `body`, `body2`, `caption`, `label`. Each sets size, font, weight, line height and spacing; read them in `variables({})` as `text.<style>`.
+- Or set type directly, with or without a text style:
   - `size`: 1 to 2,000.
   - `font`: any Google Fonts family by its name. `fonts({ query: "elegant serif vietnamese" })` finds them by feel, kind and language. `variables({ fonts: { heading, body } })` sets the deck's two families.
   - `weight`: `Thin`, `ExtraLight`, `Light`, `Regular`, `Medium`, `SemiBold`, `Bold`, `ExtraBold`, `Black`.
   - `lineHeight`: 0.5 to 5, a multiple of the size. `letterSpacing`: -100 to 100 pixels.
   - `case`: `none`, `upper`, `lower`, `title`. `italic`, `underline`, `strike`: true or false.
-  - `color`: the colour of the words.
+  - `color`: the words' colour.
 - `text` is markdown, up to 8,000 bytes: `**bold**`, `*italic*`, `++underline++`, `~~strike~~`, `[label](url)`, `- ` bullets and `1. ` lists, indented for nested levels, a blank line between paragraphs. `insert: { at, text, link }` on `update` adds linked words without replacing the rest.
-- `ranges` styles part of a text, over the layer's own look: `ranges: [{ find: "42%", size: 160, color: "accent1" }]` sets a large number beside small words. Each of up to 400 takes `color`, `size`, `font`, `weight`, `letterSpacing`, `case`, `italic`, `underline`, `strike`, and `align` for the whole paragraph. `find` is the words as shown, without markdown marks. If the text holds them more than once, add `nth`, counted from 1. `get` prints `ranges` in the same form.
+- `ranges` styles part of a text, over the layer's own look: `ranges: [{ find: "42%", size: 160, color: "accent1" }]` sets a large number beside small words. Each of up to 400 takes `color`, `size`, `font`, `weight`, `letterSpacing`, `case`, `italic`, `underline`, `strike`, and `align` for the whole paragraph. `find` is the words as shown, without markdown marks. If they appear more than once, add `nth`, from 1. `get` prints `ranges` in the same form.
 - Placement: `align` (`left`, `center`, `right`, `justify`, or a place such as `top-left` that sets `alignV` too), `alignV` (`top`, `center`, `bottom`), `padding` (0 to 1,000, or `{ t, r, b, l }` with all four), `spaceBefore`, `spaceAfter` (0 to 1,000).
 - A text layer's height follows its words from the box top. With `alignV: "center"` or `"bottom"` it keeps the box height while the words fit. `resize` chooses: `height` follows the words down, `widthAndHeight` also ends the box at the last word with no wrapping, `fixed` keeps the box. In a frame's layout, `sizing` comes first.
 - `link`: a URL, a slide id to jump to, or `"none"`, on a text, shape or path layer.
@@ -72,7 +72,7 @@ Any other outline is a `path`: `d` holds SVG path commands, up to 4,000 characte
 
 ## Geometry
 
-`box: { x, y, w, h }`, any part of it on `update`. `rotation` in degrees. `flip`: `none`, `h`, `v`, `hv`. Layers paint in order, the last on top, and may overlap, bleed off the slide edge or sit under a mask.
+`box: { x, y, w, h }`, any part of it on `update`. `rotation` in degrees. `flip`: `none`, `h`, `v`, `hv`. Layers paint in order, the last on top, and may overlap or bleed off the slide edge.
 
 ## Frames
 
@@ -92,8 +92,8 @@ Any other outline is a `path`: `d` holds SVG path commands, up to 4,000 characte
 - `fill: { image }` takes an https URL (PNG, JPEG, GIF, WebP, SVG), `brand:<name or domain>` for a logo, or a hash from `get().pictures`. `photos({ query, from? })` finds photos, art, icons, 3D objects, illustrations, shapes, patterns and textures; read `pictures` first.
 - `fit`: `fit` (the default, shows all of it), `fill` (covers the box), `crop`, `tile`. `crop: { left?, top?, right?, bottom? }` in percent, 0 to 99. `recolor`: a colour every visible pixel takes, or `"none"`.
 - A picture takes `shape`, `radius`, `stroke`, `opacity`, `effect` and `mask`. A shape, frame or slide can take a picture as its `fill`, to put words over a photo: `{ image, fit: "fill" }` covers it, and `fit` there is `fill`, `fit` or `tile`.
-- With the default `fit` and no `crop`, a picture with no see-through parts on a slide that is not white arrives inside a light card frame; insert returns the card.
-- `icon`: a Lucide name such as `trending-up`, or a pack name such as `aws/lambda`. `icons({ query, pack? })` finds them. A Lucide icon takes its colour from `stroke`. Leave `stroke` out on a pack icon: it keeps the vendor's own colours.
+- With the default `fit` and no `crop`, an opaque picture on a slide that is not white arrives inside a light card frame; insert returns the card.
+- `icon`: a Lucide name such as `trending-up`, or a pack name such as `aws/lambda`. `icons({ query, pack? })` finds them. A Lucide icon takes its colour from `stroke`. Leave `stroke` out on a pack icon to keep the vendor's colours.
 
 ## Slides
 

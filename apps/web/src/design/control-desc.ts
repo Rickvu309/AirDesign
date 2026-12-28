@@ -1,7 +1,13 @@
 export type NumberUnit = "emu" | "angle" | "fraction" | "hundredth-point" | "count"
 
 export type Desc =
-  | { readonly kind: "number"; readonly unit: NumberUnit; readonly min: number; readonly max: number }
+  | {
+      readonly kind: "number"
+      readonly unit: NumberUnit
+      readonly min: number
+      readonly max: number
+      readonly seed?: number
+    }
   | { readonly kind: "flag" }
   | { readonly kind: "choice"; readonly options: readonly string[] }
   | { readonly kind: "mark" }

@@ -74,6 +74,7 @@ const fieldForms = {
     "An object with image: an https address, brand:<name or domain> for a logo, a data: image, or an asset read from the deck.",
   "named-icon": "An icon name such as star, arrow-right or trending-up.",
   "gradient-stops": "One stop from 0 to 1 for each gradient colour, each at or after the one before.",
+  "gradient-opacities": "One opacity from 0 to 1 for each gradient colour.",
   "adjust-handles": "A shape with handles, such as roundRect, rightArrow or star5.",
   "short-name": "A name of up to 40 small letters, digits and dashes, such as juice.",
   "half-beats": "A length in whole or half beats, such as 4 or 4.5.",
