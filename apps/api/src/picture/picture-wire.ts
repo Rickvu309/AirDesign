@@ -36,6 +36,16 @@ export type FilmJob = {
   readonly bytes: number
 }
 
+export type CardJob = {
+  readonly id: number
+  readonly fold?: unknown
+  readonly shots: readonly string[]
+  readonly side: number
+  readonly bytes: number
+}
+
+export type CardMade = { readonly card: string }
+
 export type FilmMade = {
   readonly sheets: readonly { readonly data: string; readonly shots: readonly string[] }[]
   readonly film: FilmTold
@@ -51,8 +61,11 @@ export type Asked =
 export type Made =
   | { readonly data: string }
   | FilmMade
+  | CardMade
   | { readonly file: string; readonly bytes: Uint8Array }
-  | { readonly failure: "fonts" | "bytes" | "failed" | "outside" | "color font" }
+  | { readonly failure: "fonts" | "missing" | "bytes" | "failed" | "outside" | "color font" }
+
+export type Halt = "busy" | "lost" | { readonly heavy: string }
 
 export type FromPainter =
   | { readonly ask: number; readonly question: Asked }
@@ -67,3 +80,4 @@ export type ToPainter =
   | { readonly export: ExportJob }
   | { readonly sheet: SheetJob }
   | { readonly film: FilmJob }
+  | { readonly card: CardJob }

@@ -5,6 +5,8 @@ import {
   deckRoutes,
   doomRoutes,
   formatHeader,
+  guestCardPath,
+  guestCardPicturePath,
   guestFoldPath,
   guestMediaPath,
   shareRoutes,
@@ -14,6 +16,7 @@ import {
 import * as doom from "@airdesign/doom"
 import { filmMaterial, filmShot, movieFile, seededDraw, shotWrites, wavFile } from "@airdesign/doom/testing"
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
+import sharp from "sharp"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
 import { createDoom } from "./doom/doom-deck.js"
@@ -105,6 +108,76 @@ it("lets a signed-out guest play a film: its shots, materials, sound and video, 
   expect((await media(voice)).status).toBe(404)
   await linked(deck, "restricted")
   expect((await media(video)).status).toBe(404)
+})
+
+const card = doom.nodeId("c:1")
+
+async function layeredFilm(): Promise<string> {
+  const deck = `layers${randomBytes(6).toString("hex")}`
+  await createDoom(stack.deck, { deck: deck as DeckId }, owner.email, { product: "motion", name: "Umfell launch" })
+  const box = { x: 400, y: 200, w: 900, h: 600, rotation: 0, flipH: false, flipV: false }
+  expect(
+    await stack.edit(owner, deck, [
+      { node: startIds.slide, prop: "timing", value: { beats: 4 } },
+      { node: card, prop: "type", value: "shape" },
+      { node: card, prop: "parent", value: { id: startIds.slide, at: doom.orderKeyBetween(null, null) } },
+      { node: card, prop: "box", value: box },
+      { node: card, prop: "geometry", value: { kind: "rect" } },
+      { node: card, prop: "fills", value: [{ kind: "solid", color: { var: "text" } }] },
+    ] as never),
+  ).toMatchObject({ ok: true })
+  return deck
+}
+
+const cardOf = async (deck: string) => (await ask(stack.base, "GET", guestCardPath(deck))).json as Answer
+const pictureOf = (deck: string) => fetch(`${stack.base}${guestCardPicturePath(deck, 1)}`)
+
+it("gives a chat the name and a picture of a film anyone with the link can open, and of nothing else", async () => {
+  const deck = await layeredFilm()
+  expect(await cardOf(deck)).toMatchObject({ ok: false, refusal: "deck" })
+  expect((await pictureOf(deck)).status).toBe(404)
+  await linked(deck, "everyone")
+  expect(await cardOf(deck)).toMatchObject({
+    ok: true,
+    name: "Umfell launch",
+    picture: { width: 1280, height: 720 },
+  })
+  const sent = await pictureOf(deck)
+  expect([sent.status, sent.headers.get("content-type")]).toEqual([200, "image/jpeg"])
+  expect(sent.headers.get("x-robots-tag")).toContain("noindex")
+  const picture = sharp(Buffer.from(await sent.arrayBuffer()))
+  expect(await picture.metadata()).toMatchObject({ width: 1280, height: 720 })
+  const inside = await picture.extract({ left: 400, top: 250, width: 300, height: 150 }).toBuffer()
+  const { dominant } = await sharp(inside).stats()
+  expect(Math.max(dominant.r, dominant.g, dominant.b)).toBeLessThan(80)
+  await linked(deck, "restricted")
+  expect((await pictureOf(deck)).status).toBe(404)
+
+  await stack
+    .post(deckRoutes.filmUpload.path, { deck, bytes: video.length, sha256: named(video) }, owner)
+    .then((signed) => stack.store.put(signed.url, video, signed.headers))
+  await stack.post(deckRoutes.filmKeep.path, { deck, sha256: named(video) }, owner)
+  await linked(deck, "everyone")
+  const recording = [{ kind: "image", asset: named(video), fit: "fill" }]
+  expect(
+    await stack.edit(owner, deck, [{ node: card, prop: "fills", value: recording, base: 2 }] as never),
+  ).toMatchObject({
+    ok: true,
+  })
+  expect(await cardOf(deck)).toMatchObject({ ok: true, name: "Umfell launch", picture: null })
+  expect((await pictureOf(deck)).status).toBe(404)
+
+  const empty = `empty${randomBytes(6).toString("hex")}`
+  await createDoom(stack.deck, { deck: empty as DeckId }, owner.email, { product: "motion" })
+  await linked(empty, "everyone")
+  expect(await cardOf(empty)).toMatchObject({ ok: true, picture: null })
+  const photos = await film()
+  await linked(photos, "everyone")
+  expect(await cardOf(photos)).toMatchObject({ ok: true, picture: null })
+  expect((await pictureOf(photos)).status).toBe(404)
+  const slides = await stack.deckOf(owner)
+  await linked(slides, "everyone")
+  expect(await cardOf(slides)).toMatchObject({ ok: false, refusal: "deck" })
 })
 
 async function templateOf(deck: string): Promise<string> {

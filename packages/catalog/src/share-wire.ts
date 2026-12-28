@@ -230,11 +230,22 @@ export function presentMediaPath(token: string, sha256: string): string {
 }
 
 const readGuestMedia = readInput(z.strictObject({ deck: deckInput, sha256: storedPictureInput }), inputRefusal)
+const readGuestCardPicture = readInput(
+  z.strictObject({ deck: deckInput, rev: z.string().regex(/^\d{1,15}$/) }),
+  inputRefusal,
+)
+const guestCard = z.object({
+  name: z.string(),
+  rev: z.number(),
+  picture: z.object({ width: z.number(), height: z.number() }).nullable(),
+})
 const guestShow = presentShow.extend({ owner: z.string().nullable(), role: z.enum(deckRoles) })
 
 export const guestRoutes = {
   fold: { path: "/decks/guest/fold", read: readDeck, result: decodeAnswer(guestShow) },
   media: { path: "/decks/guest/media", read: readGuestMedia },
+  card: { path: "/decks/guest/card", read: readDeck, result: decodeAnswer(guestCard) },
+  cardPicture: { path: "/decks/guest/card/picture", read: readGuestCardPicture },
 } as const
 
 export function guestFoldPath(deck: string): string {
@@ -243,6 +254,14 @@ export function guestFoldPath(deck: string): string {
 
 export function guestMediaPath(deck: string, sha256: string): string {
   return `${guestRoutes.media.path}?deck=${encodeURIComponent(deck)}&sha256=${encodeURIComponent(sha256)}`
+}
+
+export function guestCardPath(deck: string): string {
+  return `${guestRoutes.card.path}?deck=${encodeURIComponent(deck)}`
+}
+
+export function guestCardPicturePath(deck: string, rev: number): string {
+  return `${guestRoutes.cardPicture.path}?deck=${encodeURIComponent(deck)}&rev=${String(rev)}`
 }
 
 export const templateRoutes = {

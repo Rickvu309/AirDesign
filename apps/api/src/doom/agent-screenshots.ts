@@ -34,7 +34,7 @@ type Painting = {
   readonly stores: number
 }
 
-const assetsOf =
+export const assetsOf =
   (
     { db, originals, stores }: Pick<Painting, "db" | "originals" | "stores">,
     deck: DeckId,
