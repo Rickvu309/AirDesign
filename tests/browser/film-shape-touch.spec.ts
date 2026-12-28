@@ -113,3 +113,38 @@ test("a person types in the upright video, and moves a thing in every format at 
   }
   await expect.poll(saved).toEqual(["Paid today", 458])
 })
+
+test("a click in a format nobody laid out offers to have Aira fit it, right there", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.setViewportSize({ width: 1280, height: 720 })
+  const { deck, cookie } = await emptyFilm(page, context, stack)
+  await stack.toolBlocks("airdesign_execute", { deck, script: film }, cookie)
+  await page.goto(`/s/${deck}`)
+  await opened(page)
+  await page.getByRole("button", { name: filmShapeCopy.names.tall, exact: true }).click()
+  const stage = page.locator("[data-film-stage]")
+  await expect.poll(async () => (await stage.boundingBox())!.width).toBeLessThan(400)
+  const { x, y, width, height } = (await stage.boundingBox())!
+  const [left, top] = [x + width / 2, y + height / 2]
+  const here = page.locator("[data-fit-here]").getByRole("button", { name: filmShapeCopy.askAira("tall") })
+  await page.mouse.click(left, top)
+  await expect(here).toBeVisible()
+  const box = (await here.boundingBox())!
+  expect(Math.abs(box.x + box.width / 2 - left)).toBeLessThan(2)
+  expect(box.y - top).toBeGreaterThan(0)
+  expect(box.y - top).toBeLessThan(30)
+  await page.keyboard.press("Escape")
+  await expect(here).toBeHidden()
+  await page.mouse.click(left, top)
+  await page.mouse.click(x - 60, top)
+  await expect(here).toBeHidden()
+  await page.mouse.click(left, top)
+  stack.aira({ name: "added-results-grid.sse" })
+  await here.click()
+  await expect(here).toBeHidden()
+  await expect(page.locator("[data-editor-panel]").getByText(filmShapeCopy.ask("tall"))).toBeVisible()
+})

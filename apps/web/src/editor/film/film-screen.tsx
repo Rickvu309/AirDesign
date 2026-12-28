@@ -1,7 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import { leaveWithSignOut } from "@/account/sign-out"
-import { ActionPill } from "@/components/ui/action-pill"
 import { Announcer } from "@/components/ui/announcer"
 import { cn } from "@/lib/class-names"
 import { filmCopy } from "@/copy/film-copy"
@@ -37,7 +36,7 @@ import { musicWrites } from "../film-sound/index"
 import { useCompactEditor, useLatestCallback } from "../slide-list/index"
 import { useViewOnly } from "../viewer/index"
 import { FilmTouch, useHand } from "../film-touch/index"
-import { FilmShapeControl, useFilmShape, useNewShape } from "../film-shape/index"
+import { FilmShapeControl, FitHere, useFilmShape, useNewShape } from "../film-shape/index"
 import { ExportControl } from "./export-control"
 import { materialIn } from "./film-photos"
 import { FilmAira } from "./film-aira"
@@ -63,6 +62,7 @@ import { filmMedia } from "@/film-read/film-media"
 import { FilmTrouble, Told } from "@/film-watch/film-told"
 import { useFilmPlayer } from "@/film-watch/use-film-player"
 import { useFilmRead } from "@/film-watch/use-film-read"
+import { TypefaceNote } from "./typeface-note"
 import { useLostTypefaces } from "./use-lost-typefaces"
 import { useShownShots } from "./use-shown-shots"
 import { useShotChanges } from "./use-shot-changes"
@@ -142,7 +142,6 @@ export function FilmScreen({
     [drawer, asSaved, layers, shape.other],
   )
   const typefaces = useLostTypefaces(client, { read, opening, seen })
-  const lostTypeface = typefaces.lost.length === 0 ? null : filmCopy.lostTypeface(typefaces.lost)
   const lost = player.trouble === "browser" || player.trouble === "closed"
   const target = viewOnly || lost || photoCut === undefined ? null : { cut: photoCut, thing }
   const [tool, setTool] = useState<FilmTool | null>(null)
@@ -279,8 +278,9 @@ export function FilmScreen({
     change: viewOnly ? null : (kind) => change(kind, current),
     take: comparing === null ? null : take,
   })
-  const touched =
-    viewOnly || lost || cut === undefined || isPhotoCut(cut) || cut.directed.band !== undefined ? null : cut
+  const flat = viewOnly || lost || cut === undefined || isPhotoCut(cut) ? null : cut
+  const touched = flat?.directed.band === undefined ? flat : null
+  const edits = { slide: cut?.slide, ask: sendAira, working: airaWorking && talk?.answering !== true, say }
   const designing = panel === "design" && touched !== null && other === null
   const tools = barHeight + (open === null || open === "takes" ? 24 : trayHeight + 32)
   return (
@@ -316,13 +316,7 @@ export function FilmScreen({
               {film === null ? null : (
                 <ShareControl client={client} deck={id} name={name} live={shareLive} start={start} />
               )}
-              {film === null || lost ? null : (
-                <FilmShapeControl
-                  client={client}
-                  choice={shape}
-                  edits={{ slide: cut?.slide, ask: sendAira, working: airaWorking && talk?.answering !== true, say }}
-                />
-              )}
+              {film === null || lost ? null : <FilmShapeControl client={client} choice={shape} edits={edits} />}
               {film === null || lost ? null : (
                 <ExportControl
                   client={client}
@@ -363,7 +357,11 @@ export function FilmScreen({
               film={player}
               below={target === null ? 28 : tools}
               over={(spot) =>
-                touched === null ? null : (
+                touched === null ? (
+                  flat === null ? null : (
+                    <FitHere shape={shape.shape} picture={spot} film={player} edits={edits} />
+                  )
+                ) : (
                   <FilmTouch
                     key={`${touched.slide} ${shape.shape}`}
                     deck={id}
@@ -398,15 +396,7 @@ export function FilmScreen({
                 />
               )}
               <FilmTrouble film={player} />
-              {player.trouble === null && lostTypeface !== null ? (
-                <div role="status" className="absolute inset-x-0 top-20 flex justify-center px-6">
-                  {typefaces.trying ? (
-                    <ActionPill text={filmCopy.loadingTypeface(typefaces.lost)} />
-                  ) : (
-                    <ActionPill text={lostTypeface} action={filmCopy.retry} onAct={typefaces.again} />
-                  )}
-                </div>
-              ) : null}
+              {player.trouble === null ? <TypefaceNote typefaces={typefaces} /> : null}
               {target === null || film === null ? null : (
                 <IdeaTray
                   {...target}

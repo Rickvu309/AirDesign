@@ -6,14 +6,16 @@ dependencies:
   - apps/web/src/copy
   - apps/web/src/editor/deck-session
   - apps/web/src/editor/slide-list
+  - apps/web/src/film-watch
   - apps/web/src/lib
   - apps/web/src/samples
 enforce_folder_privacy: true
 public: [index.ts]
 door:
   index.ts:
+    fit-here.tsx: [FitHere]
     film-shape.tsx: [FilmShapeControl]
     start-again.ts: [ownsPlace, placeAgain]
     use-film-shape.ts: [useFilmShape, useNewShape]
-max_public_names: 6
-max_lines: 300
+max_public_names: 7
+max_lines: 365
