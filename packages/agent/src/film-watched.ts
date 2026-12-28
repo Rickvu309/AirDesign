@@ -45,6 +45,7 @@ type WatchedShot = {
     readonly size: number
     readonly needs: number
   }
+  readonly cut?: { readonly layer: string; readonly start: number; readonly end: number; readonly share: number }
   readonly empty?: readonly [number, number]
   readonly tallest: number
   readonly speaks: boolean
@@ -84,6 +85,7 @@ type WatchedCode =
   | "words-over"
   | "words-edge"
   | "words-small"
+  | "words-cut"
   | "layer-stray"
   | "shot-empty"
   | "shot-dead"
@@ -195,7 +197,7 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
   for (const layer of shot.edges ?? [])
     add(
       "words-edge",
-      say`${nameOf(layer)} touches both sides of the picture. Leave 4% at each side, or go so close that it is clearly cut.`,
+      say`${nameOf(layer)} touches both sides of the picture. Leave 4% at each side.`,
       layer as doom.NodeId,
     )
   if (shot.small !== undefined) {
@@ -203,6 +205,14 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
     add(
       "words-small",
       say`The picture stands still from beat ${rounded(start)} to ${rounded(end)}, and its largest words, ${nameOf(layer)}, show at ${Math.round(size)} px. On a phone nobody can read less than ${Math.round(needs)}. Go closer with the camera, or make the words that matter larger.`,
+      layer as doom.NodeId,
+    )
+  }
+  if (shot.cut !== undefined) {
+    const { layer, start, end, share } = shot.cut
+    add(
+      "words-cut",
+      say`The picture stands still from beat ${rounded(start)} to ${rounded(end)} while its edge cuts off ${Math.round(share * 100)}% of ${nameOf(layer)}, its largest words. That reads as a mistake. Make them fit, or keep them moving.`,
       layer as doom.NodeId,
     )
   }
