@@ -36,15 +36,17 @@ const mostSecrets = 400
 const [digits, signs] = [3, 3]
 const unspaced = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u
 
+const inner = /[\p{L}\p{N}\p{Sc}](?:.*[\p{L}\p{N}\p{Sc}])?/u
+
 const wordsOf = (text: string) =>
   text
     .normalize("NFKC")
     .toLowerCase()
-    .replaceAll(/(\d[\d.,]*)\s*(\p{Sc})/gu, "$2$1")
+    .replaceAll(/(\d[\d.,]*)\s*(\p{Sc}?)/gu, (all, amount: string, sign: string) => (sign ? sign + amount : all))
     .replaceAll(/(\p{Sc})\s+(?=\d)/gu, "$1")
     .replaceAll(/['’]s(?!\p{L})/gu, "")
     .split(/[\s/]+/u)
-    .map((word) => word.replaceAll(/^[^\p{L}\p{N}\p{Sc}]+|[^\p{L}\p{N}\p{Sc}]+$/gu, "").replace(/[.,]00$/u, ""))
+    .map((word) => (inner.exec(word)?.[0] ?? "").replace(/[.,]00$/u, ""))
     .filter((word) => word !== "")
 const sayOf = (text: string) => wordsOf(text).join(" ")
 const linesOf = (text: string) => text.split("\n").filter((line) => sayOf(line) !== "")
