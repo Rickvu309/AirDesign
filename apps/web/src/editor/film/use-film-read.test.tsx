@@ -7,7 +7,7 @@ import type { EditorClient } from "../deck-session/index"
 import { lengthWrites } from "./film-writes"
 import { edited, filmWith, layersWith, shot } from "./testing/film-file"
 
-const network = vi.hoisted(() => ({ lost: false, font: false, waits: [] as (() => void)[] }))
+const network = vi.hoisted(() => ({ lost: false, font: false, waits: [] as (() => void)[], asked: [] as doom.Doom[] }))
 vi.mock("@airdesign/film/layers", async (original) => {
   const { layersShot } = await original<typeof film>()
   return {
@@ -23,8 +23,9 @@ vi.mock("@airdesign/render", async (original) => {
     ...(await original<typeof render>()),
     useDoomMeasure: () => measure,
     hasPendingText: () => network.font,
-    waitForDoomFonts: () =>
+    waitForDoomFonts: (_page: Document, view: doom.Doom) =>
       new Promise<boolean>((done) => {
+        network.asked.push(view)
         network.waits.push(() => done(true))
       }),
   }
@@ -45,13 +46,13 @@ afterAll(() => {
 })
 
 beforeEach(() => {
-  Object.assign(network, { lost: false, font: false, waits: [] })
+  Object.assign(network, { lost: false, font: false, waits: [], asked: [] })
 })
 
 const asMade = (view: doom.Doom) => view
 const settled = () => act(() => vi.dynamicImportSettled())
 
-async function reading(first: doom.Doom) {
+async function reading(first: doom.Doom, seen = asMade) {
   let view = first
   const heard = new Set<() => void>()
   const client = {
@@ -63,7 +64,7 @@ async function reading(first: doom.Doom) {
   } as unknown as EditorClient
   let now!: ReturnType<typeof useFilmRead>
   function Reading() {
-    now = useFilmRead(client, asMade)
+    now = useFilmRead(client, seen)
     return null
   }
   const root = createRoot(window.document.createElement("div"))
@@ -145,4 +146,12 @@ it("waits for the typefaces of shots that come while it waits", async () => {
   await film.adds("three", 3)
   expect(network.waits).toHaveLength(2)
   expect(film.beats()).toEqual([4, 6, 2, 3])
+})
+
+it("waits for the typefaces of the format on screen, not of the wide film", async () => {
+  network.font = true
+  const wide = layersWith(filmWith(shot), "one", 6)
+  const tall = doom.inShape(wide, "tall")
+  await reading(wide, () => tall)
+  expect(network.asked).toEqual([tall])
 })

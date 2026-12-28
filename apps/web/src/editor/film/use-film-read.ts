@@ -51,7 +51,7 @@ export function useFilmRead(client: EditorClient, seen: (view: doom.Doom) => doo
   useEffect(() => {
     if (!now.waits || layers === null) return
     let left = false
-    const view = client.view()
+    const view = seen(client.view())
     const slides = doom.slidesOf(view).map(({ id }) => id)
     void waitForDoomFonts(document, view, slides, true)
       .catch(() => false)
@@ -61,7 +61,7 @@ export function useFilmRead(client: EditorClient, seen: (view: doom.Doom) => doo
     return () => {
       left = true
     }
-  }, [now, layers, client])
+  }, [now, layers, client, seen])
   const lost = failed && now.waits
   return { read: now, layers, opening: !opened && !lost, failed: lost, retry }
 }
