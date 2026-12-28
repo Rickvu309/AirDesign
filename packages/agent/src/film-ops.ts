@@ -1,3 +1,4 @@
+import { removeLayers } from "./film-gone.js"
 import { screenshotWidths } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { filmFaces, filmMusic, startRules } from "@airdesign/taste"
@@ -214,7 +215,7 @@ const remove: Operation = defineOperation({
     if (moves.length > 0) {
       const others = targets.filter((each) => handleOf(each) === undefined)
       await at.allOrNothing(async () => {
-        for (const move of moves) await forgetMove(at, move as Fields)
+        for (const move of moves as Fields[]) if (!others.includes(move.layer)) await forgetMove(at, move)
         if (others.length > 0) await remove.run(at, { targets: others })
       })
       return
@@ -222,7 +223,7 @@ const remove: Operation = defineOperation({
     const photos = photosIn(at.view)
     const gone = targets.filter((id): id is string => typeof id === "string" && photos.has(id))
     if (gone.length === 0) {
-      await at.edit({ targets, op: "remove" })
+      await removeLayers(at, targets)
       return
     }
     const lost = [...photos.keys()].filter((id) => gone.includes(photoOf(photos, id).photo))
@@ -236,7 +237,7 @@ const remove: Operation = defineOperation({
       )
     await at.step({ op: "film", entries: Object.fromEntries(lost.map((id) => [`material.${id}`, null])) })
     const shots = targets.filter((id) => !gone.includes(id as string))
-    if (shots.length > 0) await at.edit({ targets: shots, op: "remove" })
+    if (shots.length > 0) await removeLayers(at, shots)
   },
 })
 

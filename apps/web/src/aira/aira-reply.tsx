@@ -69,6 +69,11 @@ const staysOf = (exchange: AiraExchange) =>
     waiting: exchange.waiting ?? [],
   })
 
+function undoneNote(exchange: AiraExchange): string {
+  const files = new Set(exchange.others?.map(({ deck }) => deck)).size
+  return [staysOf(exchange), files === 0 ? "" : airaCopy.othersNotUndone(files)].filter(Boolean).join(" ")
+}
+
 function Undone({ stays }: { readonly stays: string }) {
   const plain = stays === ""
   return (
@@ -361,7 +366,7 @@ function endingOf(
   const undoable = undoOffered(exchange)
   const undoOffer = undoable ? onUndo : undefined
   const note = undoNoteOf(exchange)
-  if (exchange.end === "undone") return <Undone stays={staysOf(exchange)} />
+  if (exchange.end === "undone") return <Undone stays={undoneNote(exchange)} />
   if (exchange.run !== undefined && exchange.end !== "working") {
     return (
       <>
