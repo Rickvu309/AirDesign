@@ -15,7 +15,7 @@ import { joiningFades } from "./fades.js"
 import { trailer, type Trails } from "./trails.js"
 import { lettering, uncover, within } from "./lettering.js"
 import { goesAlong, grounder } from "./grounds.js"
-import { type Moment, noticed } from "./mean.js"
+import { inHaste, type Moment, noticed } from "./mean.js"
 import { type Icons, paintIcon } from "./icons.js"
 import { moverOf, type Now, sayingAt, type Steered } from "./motion.js"
 import { sighterOf } from "./sight.js"
@@ -32,6 +32,7 @@ import type { FlatShot } from "./shot.js"
 import { pathTo } from "./stood.js"
 import { drawnPart, paintStrokes } from "./strokes.js"
 import type { TypePiece, Typeface } from "./type-pieces.js"
+import { covererOf } from "./covered.js"
 import { cutter } from "./cut-edges.js"
 import { cornersOfBox, square } from "./edges.js"
 import { countParts, type Posed, posed } from "./posed.js"
@@ -60,7 +61,8 @@ export function painterOf(
   const sightOf = sighterOf(sees, steered === undefined && sees === shot ? mover : moverOf(sees))
   let words = mover
   const pool = sheets(tools)
-  const fills = filler(tools, pool, assets.pictures)
+  let hurried = false
+  const fills = filler(tools, pool, assets.pictures, () => hurried)
   const shades = shadower(tools, pool)
   const paintBackdrop = backdrops(tools, pool, shades)
   const paintJoined = joiningFades(tools, pool)
@@ -85,7 +87,8 @@ export function painterOf(
   const film = filmer(mover, reaches, pool)
   const trailsOf = trailer({ mover, piecesOf })
   const { exactly, smeared, standing, windowed } = film
-  const cut = cutter(film, tools, pool)
+  const covered = covererOf({ mover, hides: fills.hides, gone: (id) => away.has(id) })
+  const cut = cutter(film, tools, pool, () => hurried)
 
   function paintOwn(at: At, one: Posed) {
     const body = within(one.now.body)
@@ -112,7 +115,8 @@ export function painterOf(
     paintText(at, one.node, one.now, one.matrix)
   }
 
-  function paintBody(at: At, { node, now, matrix, shadows }: Posed, id = node.id) {
+  function paintBody(at: At, one: Posed, id = one.node.id) {
+    const { node, now, matrix, shadows } = one
     const { layer } = at
     const { brush, region } = layer
     const stir = () => stirs.of(id)
@@ -127,7 +131,7 @@ export function painterOf(
     paintBackdrop(at, node, art, silhouette)
     if (hasBody(node)) {
       shades.drops(layer, node, outline, art, shadows.under)
-      if (!paintSteadily(brush, node, art, stir)) fills.body(brush, node, outline)
+      if (!paintSteadily(brush, node, art, stir) && !covered(one, at.beat)) fills.body(brush, node, outline)
       shades.inners(layer, node, outline, art)
     }
     const share = traced ? within(now.reveal) : 1
@@ -402,6 +406,7 @@ export function painterOf(
     { outer = identityMatrix, region: seen, bare: groundless = false, drifts }: Framed = {},
   ) {
     film.begin(during)
+    hurried = inHaste(during)
     const { open, close, most } = during
     const middle = (open + close) / 2
     words = sayingAt(mover, middle)

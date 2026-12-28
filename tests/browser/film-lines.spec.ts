@@ -59,3 +59,21 @@ test("a picture in a circle is as sharp as the same picture in a square", async 
   expect(shades).toBeGreaterThan(5)
   expect(apart).toBeLessThanOrEqual(1)
 })
+
+test("a dark screenshot that fills its white card has no light hair around it", async ({ page }) => {
+  await openFilmPage(page, built)
+  const brightest = async (hole: boolean) =>
+    page.evaluate(async (open) => (window as unknown as Tries).filmTries.brightestInCard(open), hole)
+  expect(await brightest(false)).toBe(0)
+  expect(await brightest(true)).toBe(255)
+})
+
+test("a picture drawn live while playing takes the quick edge, every other picture the smooth one", async ({
+  page,
+}) => {
+  await openFilmPage(page, built)
+  const soft = async (most: number) =>
+    page.evaluate(async (steps) => (window as unknown as Tries).filmTries.softPixels(steps), most)
+  expect(await soft(8)).toBe(0)
+  for (const most of [1, 32, 64]) expect(await soft(most), String(most)).toBeGreaterThan(10)
+})

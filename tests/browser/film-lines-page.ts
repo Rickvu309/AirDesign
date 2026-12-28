@@ -1,6 +1,8 @@
 import type { Resolved } from "../../packages/doom/src/index.ts"
 import type { FlatShot } from "../../packages/film/src/flat/shot.ts"
 import { hexOf } from "../../packages/film/src/flat/hex.ts"
+import { painterOf } from "../../packages/film/src/flat/painter.ts"
+import { openTypeface } from "../../packages/film/src/flat/typeface.ts"
 import { openFilm } from "../../packages/film/src/index.ts"
 import { layer } from "../../packages/film/src/testing/flat-film.ts"
 import { sampleFilm } from "../../packages/film/src/testing/sample-film.ts"
@@ -180,5 +182,51 @@ async function inCircle() {
   }
 }
 
-export const lineTries = { seen, edges, inCircle }
+async function darkPicture(hole: boolean) {
+  const sheet = new OffscreenCanvas(500, 500)
+  const pen = sheet.getContext("2d")!
+  pen.fillRect(0, 0, 500, 500)
+  if (hole) pen.clearRect(200, 200, 100, 100)
+  return sheet.convertToBlob()
+}
+
+async function brightestInCard(hole: boolean) {
+  const shot: FlatShot = {
+    ...shotOf("camera"),
+    ground: ink,
+    layers: [
+      layer("card", [100, 100, 300, 300], {
+        clip: true,
+        radius: round,
+        fills: [white],
+        children: [layer("screen", [0, 0, 300, 300], { fills: shown, radius: round })],
+      }),
+    ],
+  }
+  const { pen, show, close } = await opened([shot], async () => darkPicture(hole))
+  const found = []
+  for (const frame of [20, 33, 46]) {
+    await show(shot, frame)
+    found.push(
+      pen.getImageData(80, 80, 340, 340).data.reduce((most, each, at) => (at % 4 ? most : Math.max(most, each)), 0),
+    )
+  }
+  await close()
+  return Math.max(...found)
+}
+
+async function softPixels(most: number) {
+  const tools = {
+    sheet: (width: number, height: number) => new OffscreenCanvas(width, height),
+    path: (d?: string) => new Path2D(d),
+  }
+  const assets = { typeface: await openTypeface(new Map()), pictures: () => undefined, icons: () => undefined }
+  const pen = new OffscreenCanvas(size.w, size.h).getContext("2d")!
+  const shot: FlatShot = { ...shotOf("camera"), camera: [], ground: ink, layers: [cutOut.card] }
+  painterOf(shot, tools, assets).draw(pen, { width: size.w, height: size.h }, { open: 1, close: 1.02, most })
+  const { x, y } = cutOut.card.box
+  return pen.getImageData(x, y, 20, 20).data.filter((each, at) => at % 4 === 0 && each > 0 && each < 255).length
+}
+
+export const lineTries = { seen, edges, inCircle, brightestInCard, softPixels }
 Object.assign(window, { filmTries: lineTries })
