@@ -9,6 +9,7 @@ it("holds one row of defaults per product, and Air Deck's says what the app does
     formats: ["wide", "standard"],
     outputs: ["pdf", "pptx", "png"],
     present: true,
+    templateImages: false,
   })
 })
 
@@ -21,7 +22,7 @@ it("lets a caller make a page, and refuses a word that names no product", () => 
 
 it("reads a film but offers it to nobody yet, neither a person nor an agent", () => {
   expect(offeredProducts).toEqual(["deck", "page"])
-  expect(productDefaults.motion).toEqual({ formats: ["wide"], outputs: [], present: false })
+  expect(productDefaults.motion).toEqual({ formats: ["wide"], outputs: [], present: false, templateImages: true })
   expect(readCreateDeck({ product: "motion" })).toMatchObject({ ok: false, field: "product", form: "deck, page" })
 })
 
@@ -31,7 +32,7 @@ it("gives a page its own named sizes", () => {
 })
 
 it("lets a page leave as a PDF or a PNG, and never presents it", () => {
-  expect(productDefaults.page).toMatchObject({ outputs: ["pdf", "png"], present: false })
+  expect(productDefaults.page).toMatchObject({ outputs: ["pdf", "png"], present: false, templateImages: false })
   expect(productDefaults["deck"].outputs).toEqual(["pdf", "pptx", "png"])
 })
 

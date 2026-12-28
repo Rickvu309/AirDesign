@@ -17,6 +17,7 @@ dependencies:
   - apps/web/src/editor/shell
   - apps/web/src/editor/slide-list
   - apps/web/src/editor/viewer
+  - apps/web/src/export
   - apps/web/src/lib
   - apps/web/src/samples
 enforce_folder_privacy: true

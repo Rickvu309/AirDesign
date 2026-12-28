@@ -1,4 +1,4 @@
-import { shareRoutes, templateRoutes } from "@airdesign/catalog"
+import { productDefaults, shareRoutes, templateRoutes } from "@airdesign/catalog"
 import { limits, type Product } from "@airdesign/doom"
 import { useEffect, useState } from "react"
 import { toast } from "@/components/ui/toast"
@@ -28,7 +28,7 @@ async function madeTemplateDeck(
 
 export function useMakeTemplate(open: (deck: string) => void = (deck) => window.location.assign(`/s/${deck}`)) {
   const [making, setMaking] = useState(false)
-  async function make(deck: string, product: Product, keepImages = false) {
+  async function make(deck: string, product: Product, keepImages: boolean = productDefaults[product].templateImages) {
     if (making) return
     setMaking(true)
     const made = await madeTemplateDeck(deck, product, keepImages)
