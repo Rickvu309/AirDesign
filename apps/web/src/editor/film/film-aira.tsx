@@ -8,7 +8,7 @@ import { filmCopy } from "@/copy/film-copy"
 import { useDoomSlice } from "@/lib/doom-slice"
 import type { EditorClient } from "../deck-session/index"
 import { type EditorStart, ResizablePanel } from "../shell/index"
-import { FilmTray } from "./film-tray"
+import { broughtTo } from "./film-tray"
 import { type AnyFilm, filmOf, type FilmRead, type ReadLayers, readFilm } from "@/film-read/read-film"
 import { filmSuggestions, sameSuggestions } from "./film-starters"
 import { ratios, ShotPicture } from "./shot-pictures"
@@ -81,15 +81,6 @@ export function FilmAira({
   const chosen = target?.slides
   const read = useCallback((view: doom.Doom) => filmSuggestions(view, chosen ?? []), [chosen])
   const suggestions = useDoomSlice(client, read, sameSuggestions)
-  const coming = photos.busy
-  const brought = {
-    take: onAdd,
-    record: photos.record,
-    coming,
-    tray: (onRemoved: (files: readonly File[]) => void) => (
-      <FilmTray deck={deck} wide={wide} photos={photos} onRemoved={onRemoved} />
-    ),
-  }
   return (
     <Drawer value={drawer}>
       <div className={shown ? "contents" : "hidden"}>
@@ -107,7 +98,7 @@ export function FilmAira({
             onFinishedAway={onFinishedAway}
             remote={remote}
             suggestions={suggestions}
-            photos={brought}
+            photos={broughtTo(deck, wide, photos, onAdd)}
             opening={starting ? filmCopy.start.opening : undefined}
             onNow={onNow}
             {...(start.aira === undefined ? {} : { start: start.aira })}

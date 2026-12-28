@@ -6,6 +6,8 @@ import { geometryOf, type Placed } from "@/editing/slide-geometry"
 import { useHeldFigures } from "@/editing/use-held-figures"
 import { cn } from "@/lib/class-names"
 
+export const phoneSpace = "pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]"
+
 export type Room = { readonly width: number; readonly height: number }
 
 export function useRoom(layout: string): [RefObject<HTMLElement | null>, Room | null] {

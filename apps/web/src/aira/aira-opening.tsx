@@ -13,11 +13,11 @@ export type AiraOpening = {
 export function useOpening(
   opening: AiraOpening | undefined,
   ready: boolean,
-  field: RefObject<HTMLTextAreaElement | null>,
+  field: RefObject<HTMLTextAreaElement | null> | undefined,
 ): boolean {
   const opened = opening !== undefined && ready
   useEffect(() => {
-    if (opened && document.activeElement === document.body) field.current?.focus()
+    if (opened && document.activeElement === document.body) field?.current?.focus()
   }, [opened, field])
   return opening !== undefined && !ready
 }
@@ -54,7 +54,15 @@ export function AiraIdeas({
       )}
     >
       {ideas.map((idea) => (
-        <Button key={idea} type="button" variant="outline" size="compact" data-aira-chip onClick={() => onPick(idea)}>
+        <Button
+          key={idea}
+          type="button"
+          variant="outline"
+          size="compact"
+          className="pointer-coarse:min-h-10"
+          data-aira-chip
+          onClick={() => onPick(idea)}
+        >
           {idea}
         </Button>
       ))}

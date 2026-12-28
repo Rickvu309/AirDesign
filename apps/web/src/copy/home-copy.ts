@@ -63,6 +63,7 @@ export const homeCopy = {
   renameFailed: "Couldn’t rename file",
   headlineShow: { opening: "What do you", styled: "want", closing: "to", answer: "launch?", hand: "You" },
   newFile: "New",
+  newVideo: "New video",
   kinds: { deck: "Deck", page: "Page", motion: "Motion" },
   autoSize: "Auto",
   makes: (name: string) => `What to make: ${name}`,
