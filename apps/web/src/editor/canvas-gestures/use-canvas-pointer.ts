@@ -154,6 +154,7 @@ export function useCanvasPointer(args: PointerArgs) {
     if (gesture.kind === "move") {
       const moved = movedBy({
         view: gesture.view,
+        under: gesture.under,
         geometry: gesture.geometry,
         ids: gesture.ids,
         by: { x: at.x - gesture.origin.x, y: at.y - gesture.origin.y },

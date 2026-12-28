@@ -26,7 +26,7 @@ function parentSpace(geometry: SlideGeometry, placed: Placed, by: Point): Point 
   return parent === undefined ? by : linear(invert(parent.matrix), by)
 }
 
-function shiftedEnd(end: doom.End, by: Point): doom.End {
+export function shiftedEnd(end: doom.End, by: Point): doom.End {
   return "node" in end ? end : { x: Math.round(end.x + by.x), y: Math.round(end.y + by.y) }
 }
 
@@ -35,6 +35,7 @@ export function moveWrites(
   geometry: SlideGeometry,
   ids: readonly doom.NodeId[],
   by: Point,
+  under: doom.Doom = view,
 ): readonly doom.Write[] {
   return ids.flatMap((id): doom.Write[] => {
     const placed = geometry.byId.get(id)
@@ -52,12 +53,14 @@ export function moveWrites(
       ]
     const stored = doom.propOf(node, "box") ?? doom.unfittedBox(placed.node.box)
     const next = { ...stored, x: Math.round(stored.x + local.x), y: Math.round(stored.y + local.y) }
-    return next.x === stored.x && next.y === stored.y ? [] : [{ node: id, prop: "box", value: next }]
+    const now = under === view ? stored : (doom.propOf(under.nodes.get(id), "box") ?? stored)
+    return next.x === now.x && next.y === now.y ? [] : [{ node: id, prop: "box", value: next }]
   })
 }
 
 type MoveInput = {
   readonly view: doom.Doom
+  readonly under?: doom.Doom | undefined
   readonly geometry: SlideGeometry
   readonly ids: readonly doom.NodeId[]
   readonly by: Point
@@ -111,7 +114,7 @@ export function movedBy(input: MoveInput): Moved {
   const free = axisLocked(input.by, input.lockAxis)
   if (!input.snap) {
     const by = { x: Math.round(free.x), y: Math.round(free.y) }
-    return { by, guides: [], writes: moveWrites(input.view, input.geometry, input.ids, by) }
+    return { by, guides: [], writes: moveWrites(input.view, input.geometry, input.ids, by, input.under) }
   }
   const snapped = snapMove(
     shifted(start, free),
@@ -119,5 +122,5 @@ export function movedBy(input: MoveInput): Moved {
     reachOf(input.size.w * input.scale, input.size.w),
   )
   const by = { x: Math.round(snapped.box.left - start.left), y: Math.round(snapped.box.top - start.top) }
-  return { by, guides: snapped.guides, writes: moveWrites(input.view, input.geometry, input.ids, by) }
+  return { by, guides: snapped.guides, writes: moveWrites(input.view, input.geometry, input.ids, by, input.under) }
 }

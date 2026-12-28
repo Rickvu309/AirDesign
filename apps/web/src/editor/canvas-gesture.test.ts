@@ -14,12 +14,54 @@ describe("a gesture that an agent edit overtakes", () => {
   const agentBox = spot(120, 140, 300, 150, 30)
   const resized = landed(pressed.view, [{ node: a, prop: "box", value: agentBox }])
   const moving = (view: typeof pressed.view) => {
-    const base = rebased(pressed, view, slide, pressed.measure)
+    const base = rebased(pressed, view, slide, pressed.measure, [a])
     return movedBy({ ...base, ids: [a], by: { x: 50, y: 0 }, snap: false, lockAxis: false, scale: 1, size })
   }
 
-  it("moves the agent's box instead of writing back the pressed size and rotation", () => {
-    expect(moving(resized).writes).toEqual([{ node: a, prop: "box", value: { ...agentBox, x: 170 } }])
+  it("keeps the agent's size and rotation, and the place under the hand", () => {
+    expect(moving(resized).writes).toEqual([{ node: a, prop: "box", value: { ...agentBox, x: 150, y: 100 } }])
+  })
+
+  it("stays under the hand however often the agent moves it, and does not start again without a change", () => {
+    const once = rebased(pressed, resized, slide, pressed.measure, [a])
+    expect(rebased(once, resized, slide, pressed.measure, [a])).toBe(once)
+    const twice = landed(resized, [{ node: a, prop: "box", value: spot(900, 600, 300, 150) }])
+    const base = rebased(once, twice, slide, pressed.measure, [a])
+    const { writes } = movedBy({ ...base, ids: [a], by: { x: 50, y: 0 }, snap: false, lockAxis: false, scale: 1, size })
+    expect(writes).toEqual([{ node: a, prop: "box", value: spot(150, 100, 300, 150) }])
+  })
+
+  const dragged = (base: Pick<typeof pressed, "view" | "geometry">, ids: doom.NodeId[], x: number) =>
+    movedBy({ ...base, ids, by: { x, y: 0 }, snap: false, lockAxis: false, scale: 1, size }).writes
+
+  it("goes back to where the hand took it, and not to the agent's place", () => {
+    const base = rebased(pressed, resized, slide, pressed.measure, [a])
+    expect(dragged(base, [a], 0)).toEqual([{ node: a, prop: "box", value: { ...agentBox, x: 100, y: 100 } }])
+    expect(dragged(pressed, [a], 0)).toEqual([])
+  })
+
+  it("keeps a shape and an arrow together when the agent moves both", () => {
+    const lineAt = (x: number) => ({
+      kind: "line" as const,
+      start: { x, y: 150 },
+      end: { x: x + 200, y: 150 },
+      route: "straight" as const,
+      arrows: ["none", "arrow"] as const,
+    })
+    const both = grow([
+      { type: "shape", name: "a", props: { box: spot(100, 100, 200, 100), fills: paint } },
+      { type: "shape", name: "l", props: { geometry: lineAt(300) } },
+    ])
+    const [box, line] = [both.ids.a!, both.ids.l!]
+    const moved = landed(both.view, [
+      { node: box, prop: "box", value: spot(700, 100, 200, 100) },
+      { node: line, prop: "geometry", value: lineAt(900) },
+    ])
+    const base = rebased(both, moved, both.slides[0]!, both.measure, [box, line])
+    expect(dragged(base, [box, line], 50)).toEqual([
+      { node: box, prop: "box", value: spot(150, 100, 200, 100) },
+      { node: line, prop: "geometry", value: lineAt(350) },
+    ])
   })
 
   it("resizes from the agent's box, changing only the dragged edge", () => {

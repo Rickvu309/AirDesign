@@ -7,6 +7,7 @@ import type { Selection } from "../deck-session/index"
 import { geometryOf, type Placed, type Point, type SlideGeometry } from "@/editing/slide-geometry"
 import type { Frame, Least } from "./transform-drag"
 import type { TransformGrip } from "./transform-math"
+import { shiftedEnd } from "./move-writes"
 import type { Turning } from "./turn-drag"
 
 export type CanvasGesture =
@@ -17,6 +18,7 @@ export type CanvasGesture =
       readonly origin: Point
       readonly ids: readonly doom.NodeId[]
       view: doom.Doom
+      under?: doom.Doom
       geometry: SlideGeometry
       readonly alone: Selection | null
       readonly selected: Selection
@@ -75,10 +77,50 @@ export type CanvasGesture =
 
 export type Moving = Extract<CanvasGesture, { kind: "move" }>
 
-export type GestureBase = { readonly view: doom.Doom; readonly geometry: SlideGeometry }
+export type GestureBase = { readonly view: doom.Doom; readonly geometry: SlideGeometry; readonly under?: doom.Doom }
 
-export function rebased(base: GestureBase, now: doom.Doom, slide: doom.NodeId, measure: doom.Measure): GestureBase {
-  return base.view === now ? base : { view: now, geometry: geometryOf(doom.resolveSlide(now, slide, measure)) }
+const author: doom.Author = { kind: "person", id: "held" }
+
+function lineOf(node: doom.Node) {
+  const geometry = doom.propOf(node, "geometry")
+  return geometry?.kind === "line" ? geometry : undefined
+}
+
+function heldLine(id: doom.NodeId, was: doom.Node, is: doom.Node): readonly doom.Write[] {
+  const [from, line] = [lineOf(was), lineOf(is)]
+  if (from === undefined || line === undefined) return []
+  const pairs = [[from.start, line.start] as const, [from.end, line.end] as const]
+  const by = pairs.flatMap(([a, b]) => ("node" in a || "node" in b ? [] : [{ x: a.x - b.x, y: a.y - b.y }]))[0]
+  if (by === undefined || (by.x === 0 && by.y === 0)) return []
+  const value = { ...line, start: shiftedEnd(line.start, by), end: shiftedEnd(line.end, by) }
+  return [{ node: id, prop: "geometry", value }]
+}
+
+function heldBox(id: doom.NodeId, was: doom.Node, is: doom.Node): readonly doom.Write[] {
+  const [from, box] = [doom.propOf(was, "box"), doom.propOf(is, "box")]
+  if (from === undefined || box === undefined || (from.x === box.x && from.y === box.y)) return []
+  return [{ node: id, prop: "box", value: { ...box, x: from.x, y: from.y } }]
+}
+
+function heldIn(now: doom.Doom, pressed: doom.Doom, ids: readonly doom.NodeId[]): doom.Doom {
+  const writes = ids.flatMap((id): readonly doom.Write[] => {
+    const [was, is] = [pressed.nodes.get(id), now.nodes.get(id)]
+    if (!doom.isLive(was) || !doom.isLive(is) || doom.parentOf(was)?.id !== doom.parentOf(is)?.id) return []
+    return lineOf(is) === undefined ? heldBox(id, was, is) : heldLine(id, was, is)
+  })
+  return writes.length === 0 ? now : doom.viewOf(now, [{ once: "held", author, writes }])
+}
+
+export function rebased<Base extends GestureBase>(
+  base: Base,
+  now: doom.Doom,
+  slide: doom.NodeId,
+  measure: doom.Measure,
+  held: readonly doom.NodeId[] = [],
+): Base | Required<GestureBase> {
+  if ((base.under ?? base.view) === now) return base
+  const view = heldIn(now, base.view, held)
+  return { view, under: now, geometry: geometryOf(doom.resolveSlide(view, slide, measure)) }
 }
 
 export function recopied(
@@ -97,11 +139,12 @@ export function rebase(
   measure: doom.Measure,
   mint: () => doom.NodeId,
 ): void {
-  const next = rebased(gesture, now, slide, measure)
-  if (next.view === gesture.view) return
+  const next: GestureBase = rebased(gesture, now, slide, measure, gesture.kind === "move" ? gesture.ids : [])
+  if (next === gesture) return
   gesture.view = next.view
   gesture.geometry = next.geometry
   if (gesture.kind !== "move") return
+  gesture.under = now
   gesture.lifted = null
   gesture.copies = recopied(gesture.copies, next.view, gesture.ids, mint)
 }
