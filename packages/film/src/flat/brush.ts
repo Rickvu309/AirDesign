@@ -58,7 +58,7 @@ export function swap(onto: Layer, from: Layer) {
   brush.restore()
 }
 
-export function lay(onto: Layer, from: Layer, alpha = 1) {
+export function lay(onto: Pick<Layer, "brush" | "region">, from: Layer, alpha = 1) {
   const { brush, region } = onto
   const { x, y, w, h } = from.region
   brush.save()

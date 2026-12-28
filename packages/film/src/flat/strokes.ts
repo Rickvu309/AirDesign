@@ -10,13 +10,18 @@ import {
   strokeDash,
 } from "@airdesign/doom"
 import type { Brush, Tools } from "./brush.js"
+import { borderAlong } from "./borders.js"
 import { gradientOver } from "./fills.js"
 import { around } from "./geometry.js"
+import type { Hairline, Stir } from "./hairlines.js"
 
 type Line = Extract<NonNullable<Resolved["geometry"]>, { kind: "line" }>
 type Point = { readonly x: number; readonly y: number }
 
+type Thin = (weight: number, way?: keyof Stir) => Hairline
+
 const bends = 16
+const thinnest = 0.01
 
 function cubicAt(from: Point, c1: Point, c2: Point, to: Point, t: number): Point {
   const u = 1 - t
@@ -158,7 +163,14 @@ function boundsOf(d: string) {
   return around(tracesOf(d).flat())
 }
 
-export function paintStrokes(brush: Brush, { path }: Tools, node: Resolved, outline: Outline, share: number) {
+export function paintStrokes(
+  brush: Brush,
+  { path }: Tools,
+  node: Resolved,
+  outline: Outline,
+  share: number,
+  thin: Thin,
+) {
   const { stroke, strokes, geometry, box } = node
   const [first] = strokes
   if (stroke === null || first === undefined || ownsArt(geometry) || share <= 0) return
@@ -166,12 +178,21 @@ export function paintStrokes(brush: Brush, { path }: Tools, node: Resolved, outl
   const { sides } = stroke
   if (sides !== undefined && first.kind === "solid") {
     brush.save()
-    brush.globalAlpha *= first.opacity
+    const through = brush.globalAlpha * first.opacity
     brush.fillStyle = first.color
-    if (sides.t) brush.fillRect(0, 0, w, sides.t)
-    if (sides.b) brush.fillRect(0, h - sides.b, w, sides.b)
-    if (sides.l) brush.fillRect(0, 0, sides.l, h)
-    if (sides.r) brush.fillRect(w - sides.r, 0, sides.r, h)
+    const [t, b] = [sides.t, sides.b].map((side) => thin(side ?? 0, "down"))
+    const [l, r] = [sides.l, sides.r].map((side) => thin(side ?? 0, "across"))
+    const edge = ({ width, strength }: Hairline, area: (deep: number) => readonly [number, number, number, number]) => {
+      if (width === 0) return
+      brush.globalAlpha = through * strength
+      brush.fillRect(...area(width))
+    }
+    const faint = [t!, b!, l!, r!].some(({ strength }) => strength < 1)
+    const [top, tall] = faint ? [t!.width, h - t!.width - b!.width] : [0, h]
+    edge(t!, (deep) => [0, 0, w, deep])
+    edge(b!, (deep) => [0, h - deep, w, deep])
+    edge(l!, (deep) => [0, top, deep, tall])
+    edge(r!, (deep) => [w - deep, top, deep, tall])
     brush.restore()
     return
   }
@@ -181,18 +202,26 @@ export function paintStrokes(brush: Brush, { path }: Tools, node: Resolved, outl
   const round = open || stroke.dash === "dot"
   const holes = holesOf(node, stroke.weight)
   const shape = outline.fill ?? outline.stroke[0] ?? ""
+  const flat = geometry?.kind === "line" ? thinnest : 0
+  const lies = h <= w * flat ? "down" : w <= h * flat ? "across" : undefined
+  const headless = geometry?.kind !== "line" || geometry.arrows.every((kind) => kind === "none")
+  const whole = stroke.dash === "solid" || !round
+  const { width, strength } = headless && whole ? thin(stroke.weight, lies) : { width: stroke.weight, strength: 1 }
+  const along = share < 1 || holes !== null ? null : borderAlong(node, shape, width)
   brush.save()
-  if (holes !== null) brush.clip(path(holes), "evenodd")
+  if (along !== null) brush.translate(along.inset, along.inset)
+  else if (holes !== null) brush.clip(path(holes), "evenodd")
   else if (align === "inside") brush.clip(path(shape))
   else if (align === "outside") {
-    const reach = stroke.weight * 2
+    const reach = width * 2
     const [wide, tall] = [w + 2 * reach, h + 2 * reach]
     brush.clip(
       path(`M${String(-reach)} ${String(-reach)}h${String(wide)}v${String(tall)}h${String(-wide)}Z${shape}`),
       "evenodd",
     )
   }
-  brush.lineWidth = align === "center" ? stroke.weight : stroke.weight * 2
+  brush.globalAlpha *= strength
+  brush.lineWidth = align === "center" || along !== null ? width : width * 2
   brush.lineCap = round && !(headed && stroke.dash !== "dot") ? "round" : "butt"
   brush.lineJoin = round ? "round" : "miter"
   brush.miterLimit = 4
@@ -200,7 +229,7 @@ export function paintStrokes(brush: Brush, { path }: Tools, node: Resolved, outl
   const inked = (paint: ResolvedPaint, d: string) =>
     paint.kind === "solid" ? paint.color : paint.kind === "gradient" ? gradientOver(brush, paint, boundsOf(d)) : null
   for (const paint of strokes)
-    for (const d of outline.stroke) {
+    for (const d of along === null ? outline.stroke : [along.d]) {
       const ink = inked(paint, d)
       if (ink === null) continue
       brush.save()

@@ -10,18 +10,7 @@ import {
 import { type Brush, lay, type Layer, type Region, setMatrix, sheets, swap, type Tools } from "./brush.js"
 import { average, hasBody, radiusOf, shadower } from "./effects.js"
 import { filler, type Pictures } from "./fills.js"
-import {
-  around,
-  cornersIn,
-  flipOf,
-  grown,
-  joined,
-  type Matrix,
-  shared,
-  sightMatrix,
-  turnOf,
-  zoomOf,
-} from "./geometry.js"
+import { around, cornersIn, flipOf, grown, joined, type Matrix, shared, turnOf, zoomOf } from "./geometry.js"
 import { joiningFades } from "./fades.js"
 import { trailer, type Trails } from "./trails.js"
 import { lettering, uncover, within } from "./lettering.js"
@@ -34,6 +23,7 @@ import { masked, placedIn } from "./placed.js"
 import { raised } from "./raised.js"
 import { reacher, unseen } from "./reach.js"
 import { inBandsOf } from "./in-bands.js"
+import { hairline, paintSteadily, stirrer } from "./hairlines.js"
 import { backdrops, glazed } from "./glass.js"
 import type { Way } from "./smear.js"
 import { type At, type Drawing, filmer, inGroup } from "./filmed.js"
@@ -42,8 +32,11 @@ import type { FlatShot } from "./shot.js"
 import { pathTo } from "./stood.js"
 import { drawnPart, paintStrokes } from "./strokes.js"
 import type { TypePiece, Typeface } from "./type-pieces.js"
-import { type Posed, posed } from "./posed.js"
+import { cutter } from "./cut-edges.js"
+import { cornersOfBox, square } from "./edges.js"
+import { countParts, type Posed, posed } from "./posed.js"
 import { typePieces } from "./type/pieces.js"
+import { type Room, viewsOf } from "./views.js"
 import { writer } from "./writing.js"
 
 type Assets = { readonly typeface: Typeface; readonly pictures: Pictures; readonly icons: Icons }
@@ -66,9 +59,8 @@ export function painterOf(
   const mover = moverOf(shot, steered, sees)
   const sightOf = sighterOf(sees, steered === undefined && sees === shot ? mover : moverOf(sees))
   let words = mover
-  const { path } = tools
   const pool = sheets(tools)
-  const fills = filler(tools, assets.pictures)
+  const fills = filler(tools, pool, assets.pictures)
   const shades = shadower(tools, pool)
   const paintBackdrop = backdrops(tools, pool, shades)
   const paintJoined = joiningFades(tools, pool)
@@ -78,6 +70,8 @@ export function painterOf(
   const loosenedAt = loosened(shot)
   const banded = inBandsOf(shot, tools, mover)
   const paintGround = grounder(shot, tools, pool, fills)
+  const stirs = stirrer(shot.layers, mover)
+  const { depthOf, wayFor, waysIn } = viewsOf(shot, sightOf)
   const living = new Set<string>()
   const enliven = ({ id, children }: Resolved): boolean => {
     const inner = children.map(enliven).includes(true)
@@ -91,6 +85,7 @@ export function painterOf(
   const film = filmer(mover, reaches, pool)
   const trailsOf = trailer({ mover, piecesOf })
   const { exactly, smeared, standing, windowed } = film
+  const cut = cutter(film, tools, pool)
 
   function paintOwn(at: At, one: Posed) {
     const body = within(one.now.body)
@@ -103,7 +98,7 @@ export function painterOf(
         lay(each, layer)
         each.brush.globalAlpha = layer.brush.globalAlpha
       }
-      paintBody({ ...at, layer: was }, posed(old, mover.now(old.id, at.beat), at.matrix))
+      paintBody({ ...at, layer: was }, posed(old, mover.now(old.id, at.beat), at.matrix), one.node.id)
       paintBody({ ...at, layer: is }, one)
       average(was, is, body)
       swap(layer, was)
@@ -117,9 +112,10 @@ export function painterOf(
     paintText(at, one.node, one.now, one.matrix)
   }
 
-  function paintBody(at: At, { node, now, matrix, shadows }: Posed) {
+  function paintBody(at: At, { node, now, matrix, shadows }: Posed, id = node.id) {
     const { layer } = at
     const { brush, region } = layer
+    const stir = () => stirs.of(id)
     const outline = outlineOf(node)
     const art = multiplyMatrix(matrix, flipOf(node.box))
     const lines = node.geometry?.kind === "line" || node.geometry?.kind === "path" || node.geometry?.kind === "icon"
@@ -131,11 +127,13 @@ export function painterOf(
     paintBackdrop(at, node, art, silhouette)
     if (hasBody(node)) {
       shades.drops(layer, node, outline, art, shadows.under)
-      fills.body(brush, node, outline)
+      if (!paintSteadily(brush, node, art, stir)) fills.body(brush, node, outline)
       shades.inners(layer, node, outline, art)
     }
     const share = traced ? within(now.reveal) : 1
-    paintStrokes(brush, tools, node, outline, share)
+    paintStrokes(brush, tools, node, outline, share, (weight, way) =>
+      hairline(weight, zoomOf(art), () => (way === undefined ? Math.max(stir().across, stir().down) : stir()[way])),
+    )
     paintIcon(brush, tools, assets.icons, node, (d) => drawnPart(d, share))
     brush.restore()
   }
@@ -203,37 +201,6 @@ export function painterOf(
     })
   }
 
-  type Edge = {
-    readonly own: Way | null
-    readonly reach: Region
-    readonly trim: (into: Layer, before: Matrix) => void
-  }
-  function cut(at: At, { own, reach, trim }: Edge, draw: Drawing) {
-    const { layer, way: _, ...rest } = at
-    if (own === null || film.rests(own, reach)) {
-      layer.brush.save()
-      trim(layer, identityMatrix)
-      draw(at)
-      layer.brush.restore()
-      return
-    }
-    const [group, edge] = [pool.take(layer.region), pool.take(layer.region)]
-    smeared({ ...rest, layer: edge, matrix: identityMatrix }, own, reach, ({ layer: into, matrix }) => {
-      into.brush.save()
-      trim(into, matrix)
-      into.brush.setTransform(1, 0, 0, 1, 0, 0)
-      into.brush.fillStyle = "black"
-      into.brush.fillRect(0, 0, into.region.w, into.region.h)
-      into.brush.restore()
-    })
-    draw(inGroup(at, group))
-    group.brush.globalCompositeOperation = "destination-in"
-    lay(group, edge)
-    lay(layer, group, layer.brush.globalAlpha)
-    pool.give(group)
-    pool.give(edge)
-  }
-
   const insideOf =
     (source: Resolved, way: Way): Way =>
     (beat) =>
@@ -252,16 +219,10 @@ export function painterOf(
     }
     const { w, h } = node.box
     const round = node.geometry?.kind === "ellipse" ? outlineOf(node).fill! : roundedRectPath(w, h, node.radius)
-    const trim = ({ brush, region }: Layer, before: Matrix) => {
-      setMatrix(brush, multiplyMatrix(before, stands), region)
-      brush.clip(path(round))
-    }
     const reach = around(cornersIn(stands, { x: 0, y: 0, w, h }))
-    cut(at, { own: way === undefined ? null : standing(source, way), reach, trim }, draw)
+    const own = way === undefined ? null : standing(source, way)
+    cut(at, { own, reach, matrix: stands, d: round, box: { w, h }, corners: cornersOfBox(node) }, draw)
   }
-
-  const countParts = ({ node: { fills: paints, strokes, text, children, effects }, shadows: { under } }: Posed) =>
-    paints.length + strokes.length + (text === null ? 0 : 1) + children.length + effects.length + under.length
 
   function paintNode(at: At, source: Resolved) {
     if (away.has(source.id)) return
@@ -275,12 +236,9 @@ export function painterOf(
         paintNode(into, source)
       }
       if (way !== undefined && windowed(at, { own: way, within: way, nodes: all, all }, draw)) return
-      const trim = ({ brush, region }: Layer, before: Matrix) => {
-        setMatrix(brush, multiplyMatrix(before, held), region)
-        brush.clip(path(roundedRectPath(box.w, box.h, [0, 0, 0, 0])))
-      }
       const reach = around(cornersIn(held, { x: 0, y: 0, w: box.w, h: box.h }))
-      cut(at, { own: way ?? null, reach, trim }, (into) => {
+      const d = roundedRectPath(box.w, box.h, square)
+      cut(at, { own: way ?? null, reach, matrix: held, d, box, corners: square }, (into) => {
         paintNode({ ...into, clipped: source.id }, source)
       })
       return
@@ -385,13 +343,18 @@ export function painterOf(
       }
       if (windowed(at, { own: moves, within: way, nodes: run, all: [own, ...run] }, draw)) return
     }
-    const trim = ({ brush, region }: Layer, before: Matrix) => {
-      setMatrix(brush, multiplyMatrix(multiplyMatrix(before, stands), flipOf(node.box)), region)
-      uncover(brush, now, node.box, 4_000)
-      brush.clip(path(outlineOf(node).fill ?? roundedRectPath(node.box.w, node.box.h, node.radius)))
+    const { box } = node
+    const edge = {
+      matrix: multiplyMatrix(stands, flipOf(box)),
+      d: outlineOf(node).fill ?? roundedRectPath(box.w, box.h, node.radius),
+      box,
+      corners: cornersOfBox(node),
+      uncovered: (brush: Brush) => {
+        uncover(brush, now, box, 4_000)
+      },
     }
     const reach = around(cornersIn(stands, { x: 0, y: 0, w: node.box.w, h: node.box.h }))
-    cut(at, { own: moves, reach, trim }, (into) => {
+    cut(at, { ...edge, own: moves, reach }, (into) => {
       faded(into, through, (each) => {
         paintRun(each, run)
       })
@@ -430,19 +393,13 @@ export function painterOf(
     })
   }
 
-  type Room = { readonly width: number; readonly height: number }
-  type Framed = { readonly outer?: Matrix; readonly region?: Region; readonly bare?: boolean }
-
-  const wayFor =
-    ({ width, height }: Room, id: string | null, outer: Matrix = identityMatrix): Way =>
-    (beat) =>
-      multiplyMatrix(outer, sightMatrix(sightOf(id, beat), width, height))
+  type Framed = { readonly outer?: Matrix; readonly region?: Region; readonly bare?: boolean; readonly drifts?: Way }
 
   function draw(
     brush: Brush,
     size: Room,
     during: Moment,
-    { outer = identityMatrix, region: seen, bare: groundless = false }: Framed = {},
+    { outer = identityMatrix, region: seen, bare: groundless = false, drifts }: Framed = {},
   ) {
     film.begin(during)
     const { open, close, most } = during
@@ -450,10 +407,11 @@ export function painterOf(
     words = sayingAt(mover, middle)
     const room = { ...size, outer }
     const region = seen ?? { x: 0, y: 0, w: size.width, h: size.height }
-    const depthOf = ({ id }: Resolved) => shot.depth?.[id] ?? 0
-    const ways = new Map<number, Way>([[0, wayFor(size, null, outer)]])
-    for (const node of shot.layers) if (!ways.has(depthOf(node))) ways.set(depthOf(node), wayFor(size, node.id, outer))
-    const wayOf = (depth: number) => ways.get(depth)!
+    const wayOf = waysIn(size, outer)
+    stirs.begin(during, size.width, (top) => {
+      const way = wayOf(depthOf(top))
+      return drifts === undefined ? way : (beat) => multiplyMatrix(drifts(beat), way(beat))
+    })
     const layer: Layer = { brush, sheet: brush.canvas, region }
     const from = (depth: number): At => {
       const way = wayOf(depth)
