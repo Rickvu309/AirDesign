@@ -105,6 +105,7 @@ export async function photoOf(original: Original, shrinking: Shrinking, wait = c
     return original.show(stored)
   }
   if ((await original.show(stored)) !== stored) return undefined
+  if (failedOnce.has(name) && later.has(name)) return stored
   const copy = once(name, () => copied(name, stored, shrinking.lane, shrinking)).catch(() => undefined)
   quietly(async () => (await copy) === busy && copyLater(name, original, shrinking))
   const first = await Promise.race([copy, pause(wait)])

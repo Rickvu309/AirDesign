@@ -62,6 +62,17 @@ it("tries a copy once more when the worker is lost long after the original was s
   expect([...store.objects.keys()]).toEqual(["media/lost/photo.card"])
 })
 
+it("leaves a lost copy to its second try when someone opens the photo before it", async () => {
+  const store = new LocalOriginalStore()
+  shrink.mockResolvedValue(undefined)
+  expect(await asked(store, "media/again/photo")).toBe(photo)
+  expect(await asked(store, "media/again/photo")).toBe(photo)
+  expect(shrink).toHaveBeenCalledTimes(1)
+  shrink.mockResolvedValue({ small })
+  await vi.advanceTimersByTimeAsync(minute)
+  expect([...store.objects.keys()]).toEqual(["media/again/photo.card"])
+})
+
 it("gives up on a photo the worker is lost on twice, and still copies the photo behind it", async () => {
   const store = new LocalOriginalStore()
   const deadly = photo.slice()
