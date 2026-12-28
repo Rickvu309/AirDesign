@@ -5,7 +5,7 @@ import { slideListCopy, slideMenuCopy } from "../../apps/web/src/copy/slide-list
 import { undoCopy } from "../../apps/web/src/copy/undo-copy.ts"
 import { test } from "./api-stack"
 import { covers } from "./gesture"
-import { blue, green, names, openFilm, opened, shot, clock, tempo, showsGround } from "./film-editor-page"
+import { blue, green, names, openFilm, opened, shot, clock, showsGround } from "./film-editor-page"
 
 async function drag(page: Page, from: ReturnType<Page["locator"]>, dx: number) {
   await from.hover()
@@ -15,11 +15,7 @@ async function drag(page: Page, from: ReturnType<Page["locator"]>, dx: number) {
   await page.mouse.move(x + dx, y, { steps: 4 })
 }
 
-test("a film plays shot by shot, and its tempo and lengths change under the hand and stay", async ({
-  page,
-  context,
-  stack,
-}) => {
+test("a film plays shot by shot, and its lengths change under the hand and stay", async ({ page, context, stack }) => {
   covers("film-play", "film-step", "film-start", "film-end")
   const deck = await openFilm(page, context, stack)
   await page.goto(`/s/${deck}`)
@@ -42,10 +38,6 @@ test("a film plays shot by shot, and its tempo and lengths change under the hand
   await shot(page, "Up close").focus()
   await page.keyboard.press("Enter")
   await expect(clock(page)).toHaveText("0:02.0 / 0:04.0")
-  await drag(page, tempo(page), -180)
-  await expect(clock(page)).toHaveText("0:04.0 / 0:08.0")
-  await page.mouse.up()
-  await expect(tempo(page)).toHaveAttribute("aria-valuenow", "60")
   await showsGround(page, green)
 
   const length = page.getByRole("slider", { name: filmCopy.length("Out of the box") })
@@ -57,17 +49,16 @@ test("a film plays shot by shot, and its tempo and lengths change under the hand
   await page.mouse.up()
   await drag(page, length, width / 2)
   await page.mouse.up()
-  await expect(clock(page)).toHaveText("0:06.0 / 0:10.0")
+  await expect(clock(page)).toHaveText("0:03.0 / 0:05.0")
   await page.getByRole("button", { name: undoCopy.undo }).click()
   await expect(length).toHaveAttribute("aria-valuetext", filmCopy.beats(4))
-  await page.getByRole("button", { name: undoCopy.undo }).click()
   await expect(clock(page)).toHaveText("0:02.0 / 0:04.0")
   await page.getByRole("button", { name: undoCopy.redo }).click()
-  await expect(clock(page)).toHaveText("0:04.0 / 0:08.0")
+  await expect(clock(page)).toHaveText("0:03.0 / 0:05.0")
   await expect(page.getByRole("status").filter({ hasText: productCopy.saved })).toBeAttached()
 
   await page.reload()
-  await expect(clock(page)).toHaveText("0:00.0 / 0:08.0")
+  await expect(clock(page)).toHaveText("0:00.0 / 0:05.0")
 })
 
 test("play answers every press, and plays a film to the end it has after a change", async ({
@@ -86,19 +77,69 @@ test("play answers every press, and plays a film to the end it has after a chang
   })
   await expect(play!).toBeVisible()
 
-  await tempo(page).focus()
+  const length = page.getByRole("slider", { name: filmCopy.length("Up close") })
+  await length.focus()
   await page.keyboard.press(" ")
   await expect(pause!).toBeVisible()
-  await page.keyboard.press("Shift+ArrowDown")
-  await expect(clock(page)).toContainText("/ 0:04.3")
+  await page.keyboard.press("ArrowDown")
+  await expect(clock(page)).toContainText("/ 0:03.5")
   await expect(play!).toBeVisible({ timeout: 15_000 })
-  await expect(clock(page)).toHaveText("0:04.3 / 0:04.3")
+  await expect(clock(page)).toHaveText("0:03.4 / 0:03.5")
 
-  await page.keyboard.press("Tab")
-  await expect(page.getByRole("button", { name: undoCopy.undo })).toBeFocused()
+  await page.getByRole("button", { name: undoCopy.undo }).focus()
   await page.keyboard.press(" ")
-  await expect(tempo(page)).toHaveAttribute("aria-valuenow", "120")
+  await expect(length).toHaveAttribute("aria-valuetext", filmCopy.beats(4))
   await expect(play!).toBeVisible()
+})
+
+test("a click on the speaker mutes, resting on it opens volume and music, and it closes when the hand leaves", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const deck = await openFilm(page, context, stack)
+  await page.goto(`/s/${deck}`)
+  await opened(page)
+  const { mute, unmute, volume, music, name } = filmCopy.sound
+  const speaker = (label: string) => page.getByRole("button", { name: label, exact: true })
+  const panel = page.getByRole("dialog", { name })
+  const stage = page.locator("[data-film-stage]")
+  const leave = () => stage.hover({ position: { x: 300, y: 20 } })
+  await speaker(mute).click()
+  await leave()
+  await speaker(unmute).hover()
+  await expect(panel).toBeVisible()
+  await speaker(unmute).click()
+  await leave()
+  await expect(panel).toBeHidden()
+
+  await speaker(mute).hover()
+  await expect(panel).toBeVisible()
+  await page.keyboard.press(" ")
+  await expect(panel).toBeHidden()
+  await page.getByRole("button", { name: filmCopy.pause }).click()
+  await speaker(mute).hover()
+  await expect(panel).toBeVisible()
+  await speaker(mute).click()
+  await expect(page.getByRole("slider", { name: volume })).toHaveValue("0")
+  await speaker(unmute).click()
+  await expect(page.getByRole("slider", { name: volume })).toHaveValue("100")
+  await page.getByRole("slider", { name: volume }).fill("40")
+  await page.getByRole("switch", { name: music }).click()
+  await expect(page.getByRole("switch", { name: music })).not.toBeChecked()
+  await leave()
+  await expect(panel).toBeHidden()
+
+  await page.getByRole("button", { name: undoCopy.undo }).click()
+  await speaker(mute).focus()
+  await page.keyboard.press("ArrowUp")
+  await expect(page.getByRole("switch", { name: music })).toBeChecked()
+  await expect(page.getByRole("slider", { name: volume })).toHaveValue("40")
+  await page.keyboard.press("Escape")
+  await speaker(mute).press("Enter")
+  await page.reload()
+  await opened(page)
+  await expect(speaker(unmute)).toBeVisible()
 })
 
 test("the choices under the stage show the film's own thing", async ({ page, context, stack }) => {
@@ -162,18 +203,16 @@ test("a choice that makes a shot longer plays to the shot's new end and stops th
   const deck = await openFilm(page, context, stack)
   await page.goto(`/s/${deck}`)
   await opened(page)
-  await drag(page, tempo(page), 300)
-  await page.mouse.up()
   for (const name of names) {
     await page.getByRole("slider", { name: filmCopy.length(name) }).focus()
     for (let beats = 4; beats > 1; beats--) await page.keyboard.press("ArrowDown")
   }
   await page.keyboard.press("Home")
-  await expect(clock(page)).toHaveText("0:00.0 / 0:00.6")
+  await expect(clock(page)).toHaveText("0:00.0 / 0:01.0")
   const { groups, ideas, choice } = filmCopy
   await page.getByRole("button", { name: groups.animate, exact: true }).click()
   await page.getByRole("button", { name: choice(groups.animate, ideas.out) }).click()
-  await expect(clock(page)).toHaveText("0:01.2 / 0:01.5", { timeout: 15_000 })
+  await expect(clock(page)).toHaveText("0:01.9 / 0:02.5", { timeout: 15_000 })
   await expect(page.getByRole("button", { name: filmCopy.play, exact: true })).toBeVisible()
   await expect(shot(page, "Out of the box")).toHaveAttribute("aria-current", "true")
 })
@@ -261,8 +300,11 @@ test("the takes not picked are kept, new ones take their place, and undo brings 
   await expect(view).toHaveCount(0)
   await open.click()
   expect(await names()).toEqual([third, second, plays, fourth])
-  await tempo(page).press("Shift+ArrowDown")
-  await expect(tempo(page)).not.toHaveAttribute("aria-valuenow", "120")
+  await page.getByRole("button", { name: filmCopy.sound.mute }).hover()
+  await page.getByRole("switch", { name: filmCopy.sound.music }).click()
+  await expect(page.getByRole("switch", { name: filmCopy.sound.music })).not.toBeChecked()
+  await page.locator("[data-film-clock]").hover()
+  await expect(page.getByRole("dialog", { name: filmCopy.sound.name })).toBeHidden()
   expect(await names()).toEqual([third, second, plays, fourth])
   await page.keyboard.press("Home")
   await expect(shot(page, "Out of the box")).toHaveAttribute("aria-current", "true")

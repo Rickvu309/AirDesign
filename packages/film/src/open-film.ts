@@ -63,6 +63,7 @@ export type OpenFilm = {
   readonly pause: () => void
   readonly seek: (frame: number) => void
   readonly touch: (frame: number) => void
+  readonly loud: (share: number) => void
   readonly frame: () => number
   readonly playing: () => boolean
   readonly draw: (shot: FilmShot, frame: number, size: Size, passes?: number) => Promise<ImageBitmap | null>
@@ -567,6 +568,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     touch(frame) {
       clock.touch(frame / film.fps)
     },
+    loud: clock.loud,
     frame: frameNow,
     playing: clock.playing,
     async draw(shot, frame, size, passes = 4) {

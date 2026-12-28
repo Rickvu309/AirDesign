@@ -2,7 +2,6 @@ import { createHash, randomBytes } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import { expect, type BrowserContext, type Page } from "@playwright/test"
 import * as doom from "../../packages/doom/src/index.ts"
-import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
 import { sampleActor, sampleShot } from "../../packages/film/src/testing/sample-film.ts"
 import { forward, signInBrowser, type Stack } from "./api-stack"
 import { landProps, serveOriginals } from "./editor-deck"
@@ -67,7 +66,6 @@ export const scripted = (id: string, input: object) => ({
 export const opened = (page: Page) => expect(page.locator("[data-film-ready]")).toBeVisible({ timeout: 20_000 })
 export const shot = (page: Page, name: string) => page.getByRole("button", { name: new RegExp(`^Shot \\d, ${name}`) })
 export const clock = (page: Page) => page.locator("[data-film-clock]")
-export const tempo = (page: Page) => page.getByRole("slider", { name: filmCopy.tempo })
 export const corner = (page: Page) =>
   page.locator("[data-film-stage]").evaluate((canvas: HTMLCanvasElement) => {
     const [red, green, blue] = canvas.getContext("2d")!.getImageData(8, 8, 1, 1).data

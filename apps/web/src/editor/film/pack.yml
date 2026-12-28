@@ -13,6 +13,7 @@ dependencies:
   - apps/web/src/editing
   - apps/web/src/editor/deck-session
   - apps/web/src/editor/film-shape
+  - apps/web/src/editor/film-sound
   - apps/web/src/editor/grid
   - apps/web/src/editor/photo-edit
   - apps/web/src/editor/shell

@@ -11,8 +11,9 @@ import {
   startOf,
   steppedBeat,
 } from "@/film-watch/film-time"
-import { lengthLimits, lengthWrites, tempoWrites } from "./film-writes"
+import { lengthLimits, lengthWrites } from "./film-writes"
 import { filmOf, readFilm, sameFilm } from "@/film-read/read-film"
+import { musicLevel, musicWrites } from "../film-sound/index"
 import { actor, deckOf, edited, filmWith, ink, kite, picture, shot, photoCuts } from "./testing/film-file"
 
 describe("reading a film from its file", () => {
@@ -103,10 +104,13 @@ describe("changing a film", () => {
     expect(lengthWrites(filmWith(shot), photoCuts(filmWith(shot))[0]!, 4)).toEqual([])
   })
 
-  it("holds the tempo between 60 and 190", () => {
-    const view = filmWith(shot)
-    const tempo = (bpm: number) => readFilm(edited(view, tempoWrites(view, bpm))).wide?.bpm
-    expect([tempo(20), tempo(122.5), tempo(400)]).toEqual([60, 122.5, 190])
+  it("turns the music off and on again, also in a film that was made without any", () => {
+    const made = filmWith(shot)
+    const heard = (view: doom.Doom) => musicLevel(filmOf(readFilm(view))!)
+    const off = edited(made, musicWrites(made, 0))
+    const none = edited(made, [{ node: deckOf(made), prop: "film.music", value: "none" }])
+    expect([made, off, edited(off, musicWrites(off, 0.4))].map(heard)).toEqual([0.8, 0, 0.4])
+    expect([none, edited(none, musicWrites(none, 0.8))].map(heard)).toEqual([0, 0.8])
   })
 })
 

@@ -22,8 +22,7 @@ const beats = (count: number) => (count === 1 ? "1 beat" : `${String(count)} bea
 export const filmCopy = {
   play: "Play",
   pause: "Pause",
-  tempo: "Tempo",
-  bpm: "bpm",
+  sound: { name: "Sound", mute: "Mute", unmute: "Unmute", volume: "Volume", music: "Music" },
   timeline: "Timeline",
   actions: "Shot actions",
   stage: "Video",

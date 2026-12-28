@@ -34,6 +34,7 @@ import {
 } from "../shell/index"
 import { DeckTitle, Island, LiveSaveStatus, useCompactEditor, useLatestCallback } from "../slide-list/index"
 import { useViewOnly, ViewOnlyMark } from "../viewer/index"
+import { musicWrites } from "../film-sound/index"
 import { FilmShapeControl, useFilmShape, useNewShape } from "../film-shape/index"
 import { ExportControl } from "./export-control"
 import { materialIn } from "./film-photos"
@@ -45,7 +46,7 @@ import { takesFor, withTake } from "./film-takes"
 import { TakesView } from "./takes-view"
 import { shotAt } from "@/film-watch/film-time"
 import { type FilmDraft, FilmTimeline } from "./film-timeline"
-import { lengthWrites, shotWrites, tempoWrites } from "./film-writes"
+import { lengthWrites, shotWrites } from "./film-writes"
 import { barHeight, type FilmTool, IdeaTray, trayHeight } from "./idea-tray"
 import { type AnyFilm, type FilmCut, filmOf, isPhotoCut, type PhotoCut, readFilm } from "@/film-read/read-film"
 import { useFilmKeys } from "./use-film-keys"
@@ -68,14 +69,12 @@ import { shotSheet } from "./shot-sheet"
 const noLayers: readonly doom.NodeId[] = []
 
 function drafted(film: AnyFilm, draft: FilmDraft): AnyFilm {
-  if (draft.kind === "tempo") return { ...film, bpm: draft.bpm }
   const [first, ...rest] = film.shots
   const lasts = (shot: AnyFilm["shots"][number]) => (shot.id === draft.slide ? { ...shot, beats: draft.beats } : shot)
   return { ...film, shots: [lasts(first), ...rest.map(lasts)] }
 }
 
-const stillThere = (draft: FilmDraft, cuts: readonly FilmCut[]) =>
-  draft.kind === "tempo" || cuts.some(({ slide }) => slide === draft.slide)
+const stillThere = (draft: FilmDraft, cuts: readonly FilmCut[]) => cuts.some(({ slide }) => slide === draft.slide)
 
 function Head({
   client,
@@ -427,13 +426,13 @@ export function FilmScreen({
             film={film}
             shown={shown}
             player={player}
-            span={draft?.kind === "length" ? draft.span : null}
+            span={draft?.span ?? null}
             readOnly={viewOnly}
             moving={moving}
             shotMenu={shotMenu}
             onDraft={setDraft}
             onShot={aim}
-            onTempo={(bpm) => push(tempoWrites(client.view(), bpm))}
+            onMusic={(level) => push(musicWrites(client.view(), level))}
             onLength={(cut, beats) => push(lengthWrites(client.view(), cut, beats))}
             onHistory={(kind) => client[kind]()}
           />

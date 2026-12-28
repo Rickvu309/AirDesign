@@ -7,6 +7,8 @@ const mostLatency = 0.08
 
 export function clockOf(time: Pick<Performance, "now"> = performance) {
   const context = new AudioContext({ latencyHint: "interactive", sampleRate: rate })
+  let master: GainNode | null = null
+  let level = 1
   let playing: { readonly source: AudioBufferSourceNode; readonly loud: GainNode } | null = null
   let sound: AudioBuffer | null = null
   let heard = false
@@ -19,6 +21,14 @@ export function clockOf(time: Pick<Performance, "now"> = performance) {
   const now = () =>
     heard ? context.currentTime - Math.min(mostLatency, context.outputLatency || 0) : time.now() / 1000
   const at = () => (on ? Math.min(until, from + Math.max(0, now() - began)) : from)
+
+  function out(): GainNode {
+    if (master === null) {
+      master = new GainNode(context, { gain: level })
+      master.connect(context.destination)
+    }
+    return master
+  }
 
   function quiet() {
     if (playing === null) return
@@ -33,7 +43,7 @@ export function clockOf(time: Pick<Performance, "now"> = performance) {
     if (!heard || sound === null || seconds >= sound.duration) return
     const source = new AudioBufferSourceNode(context, { buffer: sound })
     const loud = new GainNode(context)
-    source.connect(loud).connect(context.destination)
+    source.connect(loud).connect(out())
     source.start(context.currentTime + lead, seconds, Math.max(0, until - seconds))
     playing = { source, loud }
   }
@@ -58,6 +68,10 @@ export function clockOf(time: Pick<Performance, "now"> = performance) {
     use(next: AudioBuffer | null) {
       sound = next
       if (on) begin(at())
+    },
+    loud(share: number) {
+      level = share
+      master?.gain.setTargetAtTime(share, context.currentTime, 0.01)
     },
     async start(seconds: number, end: number): Promise<boolean> {
       const mine = ++turn
@@ -90,7 +104,7 @@ export function clockOf(time: Pick<Performance, "now"> = performance) {
       loud.gain.setValueAtTime(0, start)
       loud.gain.linearRampToValueAtTime(0.7, start + 0.012)
       loud.gain.linearRampToValueAtTime(0, start + 0.11)
-      source.connect(loud).connect(context.destination)
+      source.connect(loud).connect(out())
       source.start(start, seconds, 0.12)
     },
     async close() {

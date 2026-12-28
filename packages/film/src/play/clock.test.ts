@@ -41,3 +41,36 @@ it("does not start when it is stopped while the sound is still waking", async ()
   expect(await started).toBe(false)
   expect([clock.playing(), clock.at()]).toEqual([false, 1])
 })
+
+it("plays as loud as it was told before the sound was there, and changes while it plays", async () => {
+  const joined: object[] = []
+  const levels: number[] = []
+  class Gain {
+    gain
+    constructor(_: unknown, { gain = 1 } = {}) {
+      this.gain = { value: gain, setTargetAtTime: (level: number) => levels.push(level) }
+    }
+    connect(next: object) {
+      joined.push(this)
+      return next
+    }
+  }
+  vi.stubGlobal("GainNode", Gain)
+  vi.stubGlobal(
+    "AudioBufferSourceNode",
+    class {
+      connect = (next: object) => next
+      start = () => undefined
+      stop = () => undefined
+    },
+  )
+  const clock = clockOf()
+  clock.loud(0.25)
+  clock.use({ duration: 9 } as AudioBuffer)
+  const started = clock.start(0, 4)
+  ready()
+  await started
+  expect(joined).toContainEqual({ gain: expect.objectContaining({ value: 0.25 }) })
+  clock.loud(0)
+  expect(levels).toEqual([0])
+})
