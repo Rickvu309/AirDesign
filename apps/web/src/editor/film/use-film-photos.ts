@@ -167,7 +167,7 @@ export function useFilmPhotos(
     const cut = await cutOf(photoAsk(deck), asset, signal)
     if (signal.aborted) return whole
     if (typeof cut === "string") {
-      toast.refusal(cut === "failed" ? words.notCut : words.whole)
+      if (film().cuts.length > 0) toast.refusal(cut === "failed" ? words.notCut : words.whole)
       return whole
     }
     return withCut(whole, cut.asset, (await colorsIn(cut.asset)) ?? whole.colors)

@@ -313,7 +313,7 @@ export const reach: Readonly<Record<string, Entry>> = {
     props: ["type", "parent"],
   },
 
-  "strip:deck-name": { agent: "op.variables", props: ["name"] },
+  "strip:deck-name": { agent: "op.variables", props: ["name", "nameFollows"] },
   "notes:slide-notes": { agent: "update.notes", writes: "notes", on: "slide", props: ["notes"] },
   "panel:theme": { agent: "variables.theme", props: ["theme"] },
   "panel:slide-background": { agent: "update.fill", writes: "fills", on: "slide", props: ["fills"] },

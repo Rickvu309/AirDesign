@@ -14,7 +14,7 @@ const shapes: Readonly<Record<FileFormat | "deck", { readonly w: number; readonl
   poster: { w: 9.9, h: 14 },
 }
 
-const sizeNote = "ml-auto pl-4 text-[length:var(--type-caption)] text-muted-foreground tabular-nums"
+export const sizeNote = "ml-auto pl-4 text-[length:var(--type-caption)] text-muted-foreground tabular-nums"
 
 export function FileShape({ of }: { of: keyof typeof shapes }) {
   const { w, h } = shapes[of]

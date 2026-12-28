@@ -1,4 +1,4 @@
-import { productNouns } from "@airdesign/catalog"
+import { spokenNouns } from "@airdesign/catalog"
 
 import { escaped, type Mail, type Sender } from "../platform/mail.js"
 import { hostedInviteMails, type InviteMails } from "../platform/mail-limit.js"
@@ -22,7 +22,7 @@ const copy = {
 } as const
 
 function askOf({ kind, product }: ShareInvite) {
-  const { one } = productNouns[product].file
+  const { one } = spokenNouns[product].file
   if (kind === "template") return { body: copy.templateBody(one), action: copy.templateButton }
   return { body: copy.fileBody(one), action: copy.fileButton(one) }
 }

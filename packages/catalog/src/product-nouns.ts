@@ -9,9 +9,14 @@ export const productNouns = {
   motion: { file: { one: "film", other: "films" }, unit: { one: "shot", other: "shots" } },
 } as const satisfies Readonly<Record<Product, Nouns>>
 
+export const spokenNouns = {
+  ...productNouns,
+  motion: { file: { one: "video", other: "videos" }, unit: productNouns.motion.unit },
+} as const satisfies Readonly<Record<Product, Nouns>>
+
 const opening = (word: string) => word.charAt(0).toUpperCase() + word.slice(1)
 
-const wordsInside = ({ file, unit }: Nouns) => ({
+export const wordsInside = ({ file, unit }: Nouns) => ({
   file: file.one,
   File: opening(file.one),
   unit: unit.one,

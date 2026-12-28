@@ -12,7 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { homeCopy } from "@/copy/home-copy"
-import { FileSize } from "@/decks/page-size"
+import { FileSize, sizeNote } from "@/decks/page-size"
 import { ProductGlyph } from "@/decks/product-mark"
 import { buildSettings } from "@/lib/build-settings"
 import type { NewFile } from "@/lib/new-file"
@@ -34,6 +34,7 @@ function Sizes({ product, onNew }: NewFileActions & { readonly product: Product 
         <DropdownMenuItem className={tappable} onClick={() => onNew?.({ product })}>
           <AiraIcon size={16} />
           {homeCopy.autoSize}
+          <span className={sizeNote}>{homeCopy.autoSizeNote}</span>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         {productDefaults[product].formats.map((format) => (

@@ -133,7 +133,7 @@ describe("a new page file", () => {
 it.each([
   ["deck", "Blank deck"],
   ["page", "Blank page"],
-  ["motion", "Blank film"],
+  ["motion", "Blank video"],
 ] as const)("names a new %s file %s until its first title does", (product, name) => {
   const start = doom.applyEdit(doom.emptyDoom, { ...startEdit({ product }), rev: doom.rev(1) })
   if (doom.isRefusal(start)) throw new Error(JSON.stringify(start))

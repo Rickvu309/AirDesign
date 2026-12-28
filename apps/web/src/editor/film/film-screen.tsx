@@ -49,6 +49,7 @@ import { lengthWrites, shotWrites, tempoWrites } from "./film-writes"
 import { barHeight, type FilmTool, IdeaTray, trayHeight } from "./idea-tray"
 import { type AnyFilm, type FilmCut, filmOf, isPhotoCut, type PhotoCut, readFilm } from "@/film-read/read-film"
 import { useFilmKeys } from "./use-film-keys"
+import { useFilmName } from "./use-film-name"
 import { useFilmPhotos } from "./use-film-photos"
 import { filmMedia } from "@/film-read/film-media"
 import { FilmTrouble, Told } from "@/film-watch/film-told"
@@ -218,6 +219,7 @@ export function FilmScreen({
   const [airaShown, setAiraShown] = useKeptOpen("slides", compact && film !== null)
   const [talk, setTalk] = useState<AiraNow | null>(null)
   const blank = film === null && !opening && !failed && !viewOnly
+  useFilmName(client, blank ? talk : null)
   const starting = blank && (talk === null || (talk.count === 0 && talk.closed !== true))
   const [begun, setBegun] = useState(blank)
   const airaOpen = begun || airaShown || starting

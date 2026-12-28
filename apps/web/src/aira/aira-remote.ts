@@ -9,6 +9,7 @@ import {
 import type { WelcomeStarter, WelcomeSuggestions } from "@/aira/aira-welcome"
 import type { AiraOpening } from "@/aira/aira-opening"
 import type { AiraEnd, AiraExchange, OtherFile } from "@/aira/aira-chat"
+import { chatTitle } from "@/aira/aira-history"
 
 export type AiraRemote = {
   readonly ask: (text: string) => boolean
@@ -29,6 +30,7 @@ export type AiraNow = {
   readonly count: number
   readonly said?: number
   readonly asked?: string | undefined
+  readonly title?: string | undefined
   readonly end?: AiraEnd | undefined
   readonly answering: boolean
   readonly closed?: boolean
@@ -49,16 +51,20 @@ function unfinishedIn(exchanges: readonly AiraExchange[]): readonly OtherFile[] 
   return [...left.values()]
 }
 
-export const airaNow = (exchanges: readonly AiraExchange[], answering: boolean, settled: boolean): AiraNow => ({
-  count: exchanges.length,
-  said: exchanges.reduce((sum, { steps }) => sum + 1 + steps.filter(({ kind }) => kind === "added").length, 0),
-  asked: exchanges.at(-1)?.asked,
-  end: exchanges.at(-1)?.end,
-  answering,
-  settled,
-  others: exchanges.at(-1)?.others ?? [],
-  unfinished: unfinishedIn(exchanges),
-})
+export function airaNow(exchanges: readonly AiraExchange[], answering: boolean, settled: boolean): AiraNow {
+  const last = exchanges.at(-1)
+  return {
+    count: exchanges.length,
+    said: exchanges.reduce((sum, { steps }) => sum + 1 + steps.filter(({ kind }) => kind === "added").length, 0),
+    asked: last?.asked,
+    title: last === undefined ? undefined : chatTitle(last.asked.replace("https://", "").replace("http://", "")),
+    end: last?.end,
+    answering,
+    settled,
+    others: last?.others ?? [],
+    unfinished: unfinishedIn(exchanges),
+  }
+}
 
 export type AiraReach = {
   readonly remote?: RefObject<AiraRemote | null>

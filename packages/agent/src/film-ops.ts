@@ -84,10 +84,12 @@ function besideEmpty(at: OperationContext, targets: readonly unknown[]): readonl
   return targets.filter((id) => id !== empty)
 }
 
-const unnamed = (view: doom.Doom): readonly string[] =>
-  ["", startRules.deckName.motion].includes(doom.deckName(view))
-    ? [`The film has no name of its own yet. Name it after the app and what is new, with variables({ name }).`]
-    : []
+const unnamed =
+  (began: doom.Doom) =>
+  (view: doom.Doom): readonly string[] =>
+    doom.deckNameFollows(view, startRules) && doom.deckName(view) === doom.deckName(began)
+      ? [`The film has no name of its own yet. Name it after the app and what is new, with variables({ name }).`]
+      : []
 
 async function writeShot(at: OperationContext, target: doom.NodeId | undefined, asked: Fields) {
   const { after, name, idea, ...look } = asked
@@ -161,7 +163,7 @@ const insert = defineOperation({
     if (kind !== "shot") return insertLayer(at, fields)
     const empty = given.after === undefined ? emptyIn(at.view) : undefined
     const asked = { ...labelsIn(at.view, empty), ...given }
-    at.noted(unnamed)
+    at.noted(unnamed(at.began))
     if (!asksFlat(asked)) only(at, asked, ["after", ...shotFields], "A shot of a photo")
     const shot = await at.allOrNothing(async () => {
       const made = asksFlat(asked) ? await insertFlat(at, undefined, asked) : await addedShot(at, asked)

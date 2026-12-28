@@ -83,9 +83,14 @@ export function chatTitle(asked: string): string {
   const end = /[.!?](?=\s|$)/u.exec(line)
   const sentence = (end === null ? line : line.slice(0, end.index + 1)).replace(/\s+/gu, " ").trim()
   const space = sentence.lastIndexOf(" ", titleLength)
-  const cut = sentence.length <= titleLength ? sentence : sentence.slice(0, space > 0 ? space : titleLength)
+  const cut =
+    sentence.length <= titleLength
+      ? sentence
+      : space > 0
+        ? sentence.slice(0, space)
+        : [...sentence].slice(0, titleLength).join("")
   const title = cut.replace(/(?<![\s.,;:!?…\-\u2013\u2014])[\s.,;:!?…\-\u2013\u2014]+$/u, "")
-  return title === "" ? line.slice(0, titleLength) : title
+  return title === "" ? [...line].slice(0, titleLength).join("") : title
 }
 
 function withoutResults(message: ModelMessage): ModelMessage {
