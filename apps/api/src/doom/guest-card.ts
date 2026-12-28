@@ -7,6 +7,7 @@ import type { Sql } from "../platform/pool.js"
 import { assetsOf } from "./agent-screenshots.js"
 import { guestRefused } from "./guest-deck.js"
 import type { Sent } from "./media.js"
+import { nameCard } from "./name-card.js"
 import { type ShownHead, shownFold } from "./present-link.js"
 
 const filmSql = `select id, rev, created from deck.doom
@@ -43,30 +44,37 @@ async function shownFilm({ db, pictures }: Drawing, deck: DeckId) {
       doom.propOf(slide, "timing") !== undefined && doom.propOf(slide, "skipped") !== true && inside.length > 0
     return isDrawn && ![slide, ...inside].some((node) => paintsAny(node, recordings)) ? [slide.id] : []
   })
-  const key = JSON.stringify([deck, head.created.getTime(), Number(fold.rev)])
-  return { fold, name, shots, key, pictured: shots.length > 0 && !pictures.cardFailed(key) }
+  const own = { key: JSON.stringify([deck, head.created.getTime(), Number(fold.rev)]), fold, shots }
+  const cards = [...(shots.length > 0 ? [own] : []), nameCard(name)].flatMap((card) =>
+    card === undefined || pictures.cardFailed(card.key) ? [] : [card],
+  )
+  return { name, rev: Number(fold.rev), cards }
 }
 
-const drawn = (
-  { pictures, fonts, ...media }: Drawing,
-  deck: DeckId,
-  { key, fold, shots }: NonNullable<Awaited<ReturnType<typeof shownFilm>>>,
-) => pictures.card({ key, fold, shots, sources: { fonts, asset: assetsOf(media, deck) } })
+type Card = NonNullable<Awaited<ReturnType<typeof shownFilm>>>["cards"][number]
+
+const drawn = ({ pictures, fonts, ...media }: Drawing, deck: DeckId, card: Card) =>
+  pictures.card({ ...card, sources: { fonts, asset: assetsOf(media, deck) } })
 
 export async function guestCard(drawing: Drawing, deck: DeckId) {
   const film = await shownFilm(drawing, deck)
   if (film === undefined) return guestRefused
-  const { fold, name, pictured } = film
-  if (pictured) drawn(drawing, deck, film).catch(() => undefined)
+  const { name, rev, cards } = film
+  const [card] = cards
+  if (card !== undefined) drawn(drawing, deck, card).catch(() => undefined)
   return {
     ok: true,
     name,
-    rev: Number(fold.rev),
-    picture: pictured ? filmCardSize(doom.deckOf(fold).size) : null,
+    rev,
+    picture: card === undefined ? null : filmCardSize(doom.deckOf(card.fold).size),
   } as const
 }
 
 export async function guestCardPicture(drawing: Drawing, deck: DeckId): Promise<Sent> {
   const film = await shownFilm(drawing, deck)
-  return film?.pictured === true ? drawn(drawing, deck, film) : undefined
+  for (const card of film?.cards ?? []) {
+    const picture = await drawn(drawing, deck, card)
+    if (picture !== undefined) return picture
+  }
+  return undefined
 }
