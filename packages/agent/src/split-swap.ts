@@ -30,7 +30,7 @@ type Laid = {
   readonly original: { readonly box: doom.Props["box"]; readonly fills: doom.Props["fills"] }
   readonly messages: Messages
 }
-export type Messages = { readonly old?: string | undefined; readonly over?: TraceCrop | undefined }
+type Messages = { readonly old?: string | undefined; readonly over?: TraceCrop | undefined }
 export type Swap = {
   readonly intent: Redraw
   readonly changed: ReadonlyMap<doom.NodeId, string>
