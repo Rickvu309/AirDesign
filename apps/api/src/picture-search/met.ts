@@ -3,6 +3,7 @@ import { limits, mediaSize } from "@airdesign/doom"
 import { fetchBytes } from "../platform/image-fetch.js"
 import type { PinnedNet } from "../platform/pinned-net.js"
 import { imageAddress } from "../platform/web-address.js"
+import { bareWork } from "./bare.js"
 import {
   altOf,
   askJson,
@@ -30,6 +31,7 @@ const objectWait = 2_000
 const mostCopies = 3
 const headWait = 2_000
 const headCap = 65_536
+const nudes = /\bnudes\b/i
 const flat = /print|painting|textile|drawing|watercolor|photograph|book|poster|paper/i
 
 type Work = Omit<Found, "width" | "height"> & { readonly late: boolean; readonly key: string }
@@ -44,6 +46,11 @@ function workOf(raw: unknown, words: readonly string[]): Work | undefined {
   const kind = nameOf(field(raw, "classification"))
   const maker = nameOf(field(raw, "artistDisplayName"))
   const said = `${title} ${kind}`.toLowerCase()
+  const tags = listOf(field(raw, "tags")).map((tag) => nameOf(field(tag, "term")))
+  const bare =
+    bareWork(title, kind, tags.join(". ")) ??
+    (flat.test(kind) && tags.some((tag) => nudes.test(tag)) ? "art" : undefined)
+  if (bare === "people") return undefined
   return {
     key: maker === "" ? page.href : `${maker} ${title}`,
     late: !flat.test(kind) && !words.some((word) => said.includes(word)),
@@ -53,6 +60,7 @@ function workOf(raw: unknown, words: readonly string[]): Work | undefined {
     credit: `${lined(maker, title, nameOf(field(raw, "objectDate")))}. The Metropolitan Museum of Art`,
     licence: "CC0",
     page: page.href,
+    ...(bare === undefined ? {} : { held: "bare" as const }),
   }
 }
 

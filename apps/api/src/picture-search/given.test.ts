@@ -76,9 +76,9 @@ describe("real-world photos", () => {
     const old = await alts(commons(pages).world({ ...ask, query: "hanoi 1931" }))
     expect(old[0]).toBe("Hanoi street 1931")
     const wanted = photosOf(await commons(pages).world({ ...ask, query: "hanoi manuscript" }))
-    expect(wanted.every(({ dated }) => dated === undefined)).toBe(true)
+    expect(wanted.every(({ held }) => held === undefined)).toBe(true)
     const cat = file(1, "Hanoi cat", { DateTimeOriginal: "2019-01-01", Categories: "Black and white cats" })
-    expect(photosOf(await commons([cat]).world(ask))[0]?.dated).toBeUndefined()
+    expect(photosOf(await commons([cat]).world(ask))[0]?.held).toBeUndefined()
   })
 })
 

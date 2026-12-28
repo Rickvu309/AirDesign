@@ -1,8 +1,10 @@
 import type { PinnedNet } from "../platform/pinned-net.js"
+import { bareWork } from "./bare.js"
 import { metWorks } from "./met.js"
 import {
   altOf,
   askJson,
+  bareLast,
   byTurns,
   field,
   type Found,
@@ -39,6 +41,9 @@ function fromCleveland(raw: unknown): Found | undefined {
   if (field(raw, "share_license_status") !== "CC0") return undefined
   const title = altOf(field(raw, "title"))
   const maker = nameOf(field(listOf(field(raw, "creators"))[0], "description"))
+  const kind = nameOf(field(raw, "type"))
+  const bare = bareWork(title, kind, [field(raw, "description"), field(raw, "did_you_know")].join(". "))
+  if (bare === "people") return undefined
   return {
     image: image.href,
     preview: preview.href,
@@ -48,6 +53,7 @@ function fromCleveland(raw: unknown): Found | undefined {
     credit: `${lined(maker, title, nameOf(field(raw, "creation_date")))}. Cleveland Museum of Art`,
     licence: "CC0",
     page: page.href,
+    ...(bare === undefined ? {} : { held: "bare" as const }),
   }
 }
 
@@ -57,7 +63,7 @@ async function cleveland(net: PinnedNet, { query }: PictureAsk, over?: AbortSign
     cc0: "1",
     has_image: "1",
     limit: asked,
-    fields: "title,creators,creation_date,technique,images,url,share_license_status",
+    fields: "title,creators,creation_date,technique,images,url,share_license_status,type,description,did_you_know",
   })
   const answer = await askJson(net, `https://openaccess-api.clevelandart.org/api/artworks/?${search}`, over)
   if (!answer.ok) return answer
@@ -72,7 +78,10 @@ export const artPictures =
     const works = byTurns(first.ok ? first.photos : [], second.ok ? second.photos : [])
     return {
       ok: true,
-      photos: works.filter((work) => isLarge(work) && shaped(work, ask)),
+      photos: bareLast(
+        works.filter((work) => isLarge(work) && shaped(work, ask)),
+        ask.query,
+      ),
       missing: [first, second].some((each) => !each.ok || each.missing === true),
     }
   }
