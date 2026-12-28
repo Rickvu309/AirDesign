@@ -48,7 +48,26 @@ export function markOn(text: doom.Text, from: number, to: number, mark: Mark, ba
   return inside.length > 0 && inside.every((run) => lit(run.look, mark, base))
 }
 
-export type CaretWords = LinkedWords & { readonly node: doom.NodeId }
+export type CaretText = {
+  readonly node: doom.NodeId
+  readonly words: LinkedWords | null
+  readonly style: doom.TextStyleName
+  readonly alignV: doom.Text["alignV"]
+  readonly resize: doom.Text["resize"]
+  readonly fontRole?: doom.Text["fontRole"]
+  readonly looks: readonly Look[]
+  readonly paras: readonly doom.Para[]
+}
+
+export type TextFormat =
+  | { readonly kind: "mark"; readonly mark: Mark; readonly on: boolean }
+  | { readonly kind: "size"; readonly size: number }
+  | { readonly kind: "color"; readonly color: doom.Color }
+  | { readonly kind: "weight"; readonly weight: number; readonly italic: boolean }
+  | { readonly kind: "style"; readonly style: doom.TextStyleName }
+  | { readonly kind: "align"; readonly align: NonNullable<doom.Para["align"]> }
+  | { readonly kind: "alignV"; readonly alignV: doom.Text["alignV"] }
+  | { readonly kind: "list"; readonly list: "none" | "bullets" | "numbers" }
 
 export type LinkedWords =
   | { readonly from: number; readonly to: number; readonly link: string | undefined; readonly mixed: false }
@@ -70,6 +89,93 @@ export function linkedWords(text: doom.Text, anchor: number, focus: number): Lin
   while (runs[first - 1]?.look.link === link) first -= 1
   while (runs[last + 1]?.look.link === link) last += 1
   return { from: runs[first]!.start, to: runs[last]!.end, link, mixed: false }
+}
+
+export function caretText(
+  node: doom.NodeId,
+  draft: doom.Text,
+  anchor: number,
+  focus: number,
+  pending: Look | null,
+): CaretText {
+  const [low, high] = [Math.min(anchor, focus), Math.max(anchor, focus)]
+  const runs = doom.textRuns(draft)
+  const looks =
+    low === high
+      ? [pending ?? doom.lookAt(draft, low)]
+      : runs.filter((run) => run.end > low && run.start < high).map((run) => run.look)
+  const paras = doom.paragraphsTouching(draft.chars, low, high).map((at) => draft.paras[at] ?? {})
+  return {
+    node,
+    words: linkedWords(draft, anchor, focus),
+    style: draft.style,
+    alignV: draft.alignV,
+    resize: draft.resize,
+    ...(draft.fontRole === undefined ? {} : { fontRole: draft.fontRole }),
+    looks: looks.length === 0 ? [pending ?? {}] : looks,
+    paras,
+  }
+}
+
+function applyLook(
+  draft: doom.Text,
+  low: number,
+  high: number,
+  pending: Look | null,
+  change: (look: Look) => Look,
+): { readonly draft: doom.Text; readonly pending: Look | null } {
+  if (low === high) return { draft, pending: change(pending ?? doom.lookAt(draft, low)) }
+  return { draft: doom.withRange(draft, low, high, change), pending: null }
+}
+
+export function formatText(
+  draft: doom.Text,
+  anchor: number,
+  focus: number,
+  pending: Look | null,
+  theme: doom.Theme,
+  format: TextFormat,
+): { readonly draft: doom.Text; readonly pending: Look | null } {
+  const [low, high] = [Math.min(anchor, focus), Math.max(anchor, focus)]
+  switch (format.kind) {
+    case "mark": {
+      const face = baseOf(draft, theme)
+      return applyLook(draft, low, high, pending, (look) => withMark(look, format.mark, format.on, face))
+    }
+    case "size":
+      return applyLook(draft, low, high, pending, (look) => ({ ...look, size: format.size }))
+    case "color":
+      return applyLook(draft, low, high, pending, (look) => ({ ...look, color: format.color }))
+    case "weight": {
+      const themeFont = doom.textFont(draft, theme)
+      return applyLook(draft, low, high, pending, (look) => {
+        const stored = doom.storedFace(doom.familyOf(look.font ?? themeFont), format.weight)
+        const { font: _font, ...rest } = look
+        const next: Look = { ...rest, bold: stored.bold, italic: format.italic }
+        return stored.font === themeFont ? next : { ...next, font: stored.font }
+      })
+    }
+    case "style":
+      return { draft: doom.styleWrite(draft, format.style), pending: null }
+    case "align":
+      return { draft: withParagraphs(draft, low, high, (para) => ({ ...para, align: format.align })), pending }
+    case "alignV":
+      return { draft: { ...draft, alignV: format.alignV }, pending }
+    case "list":
+      return {
+        draft: withParagraphs(draft, low, high, (para) => {
+          if (format.list === "bullets" && para.list === "bullet") return para
+          if (format.list === "numbers" && para.list === "number") return para
+          if (format.list === "none") {
+            const { list: _list, level: _level, startAt: _startAt, ...rest } = para
+            return rest
+          }
+          const { list: _list, startAt: _startAt, ...rest } = para
+          return { ...rest, list: format.list === "bullets" ? "bullet" : "number" }
+        }),
+        pending,
+      }
+  }
 }
 
 export function linkWords(text: doom.Text, from: number, to: number, link: string | null): doom.Text {

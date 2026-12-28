@@ -20,7 +20,7 @@ import { useTextAboveKeyboard } from "./keyboard-lift"
 import { scaleToFill, steppedScale, type Size, type Zoom } from "../canvas-gestures/index"
 import { kept, type Rect, type Selection } from "../deck-session/index"
 import { aroundPlaced, apply, geometryOf, invert, type Point, type SlideGeometry } from "@/editing/slide-geometry"
-import { linkedWords, useTextSession, type CaretWords } from "../text/index"
+import { caretText, useTextSession, type CaretText, type TextFormat } from "../text/index"
 import type { Watched } from "@/lib/watched"
 import { useCanvasKeys } from "../grid/index"
 import { useCanvasPan } from "../canvas-gestures/index"
@@ -38,15 +38,10 @@ import { useCanvasView } from "../deck-session/index"
 import type { AiraTarget } from "@/aira/aira-target"
 import type { EditingRuns } from "@/editing/use-editing-now"
 import { canvasInset, type CanvasEdges, type ZoomKey } from "@/editing/canvas-zoom"
+import type { CanvasCommands } from "./canvas-commands"
 
 const author: doom.Author = { kind: "person", id: "preview" }
 const emptyGeometry: SlideGeometry = { roots: [], byId: new Map() }
-
-export type CanvasCommands = {
-  zoomTo: (zoom: Zoom) => void
-  zoomSelection: (() => void) | null
-  linkWords: (link: string | null) => void
-}
 
 export type CanvasProps = {
   readonly deck: string
@@ -79,7 +74,7 @@ export type CanvasProps = {
   readonly onTryAgain: (notice: ThinNotice) => void
   readonly onTyping?: (writes: readonly doom.Write[], slide: doom.NodeId | undefined) => void
   readonly onExport: (format: "pdf" | "pptx") => void
-  readonly onWords?: (words: CaretWords | null) => void
+  readonly onCaret?: (caret: CaretText | null) => void
   readonly cropping: doom.NodeId | null
   readonly onCropping: (id: doom.NodeId | null) => void
   readonly card?: CanvasCard
@@ -114,22 +109,22 @@ export function DoomCanvas(props: CanvasProps) {
     editingFirst.current = undefined
     if (node !== undefined) text.begin(node, { kind: "all" })
   }, [text])
-  const { onTyping, onWords } = props
+  const { onTyping, onCaret } = props
   const typedOn =
     text.session === null ? undefined : doom.slideOf(view, text.session.created?.parent.id ?? text.session.node)
   useEffect(() => onTyping?.(text.preview, typedOn), [onTyping, text.preview, typedOn])
   useEffect(
     () => () => {
       onTyping?.([], undefined)
-      onWords?.(null)
+      onCaret?.(null)
     },
-    [onTyping, onWords],
+    [onTyping, onCaret],
   )
   const session = text.session
-  const words = session === null ? null : linkedWords(session.draft, session.anchor, session.focus)
-  const caret = session === null || words === null ? null : { ...words, node: session.node }
+  const caret =
+    session === null ? null : caretText(session.node, session.draft, session.anchor, session.focus, session.pending)
   const caretKey = caret === null ? "" : JSON.stringify(caret)
-  useEffect(() => onWords?.(caret), [onWords, caretKey])
+  useEffect(() => onCaret?.(caret), [onCaret, caretKey])
   const photo = usePhotoShown(client)
   const shown = useMemo(() => {
     const photoWrites = liveWrites(view, photo)
@@ -376,6 +371,7 @@ export function DoomCanvas(props: CanvasProps) {
   const zoomCommand = useLatestCallback((next: Zoom) => zoomTo(next))
   const zoomSelectionCommand = useLatestCallback(() => onZoomKey("selection"))
   const linkCommand = useLatestCallback((link: string | null) => text.link(link))
+  const formatCommand = useLatestCallback((format: TextFormat) => text.format(format))
   const selected = current.ids.length > 0
   const { onCommands } = props
   useLayoutEffect(() => {
@@ -383,9 +379,10 @@ export function DoomCanvas(props: CanvasProps) {
       zoomTo: zoomCommand,
       zoomSelection: selected ? zoomSelectionCommand : null,
       linkWords: linkCommand,
+      formatText: formatCommand,
     })
     return () => onCommands(null)
-  }, [onCommands, selected, zoomCommand, zoomSelectionCommand, linkCommand])
+  }, [onCommands, selected, zoomCommand, zoomSelectionCommand, linkCommand, formatCommand])
 
   return (
     <CanvasStage

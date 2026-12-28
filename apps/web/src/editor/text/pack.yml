@@ -7,11 +7,13 @@ door:
     text-blank-line.ts: [blankLine]
     text-edit.ts:
       [
-        CaretWords,
+        CaretText,
         LinkedWords,
         Look,
         Mark,
+        TextFormat,
         baseOf,
+        caretText,
         insertSlice,
         linkWords,
         linkedWords,

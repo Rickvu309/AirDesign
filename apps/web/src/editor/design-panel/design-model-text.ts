@@ -10,7 +10,7 @@ import { arrange, resolveControl } from "@/design/panel-arrangement"
 import { choiceDesc, type Desc } from "@/design/control-desc"
 import { servedFaces } from "@/design/served-faces"
 import { doomControl, flagDesc, type Held } from "./design-controls"
-import { shownText, sizeToHundredths, type TextShown } from "./design-text-values"
+import { shownCaretText, shownText, sizeToHundredths, type TextShown } from "./design-text-values"
 import type { ModelInput } from "./design-model"
 import { paintedFace, propOf } from "@airdesign/doom"
 
@@ -71,9 +71,11 @@ function weight(shown: TextShown): PanelControl {
 
 export function textSections(input: ModelInput, kind: PanelKind): PanelSection[] {
   const text = propOf(input.view.nodes.get(input.id), "text")
-  if (text === undefined) return []
+  const caret = input.caret?.node === input.id ? input.caret : null
+  if (text === undefined && caret === null) return []
   const { theme } = input
-  const shown = shownText(text, theme)
+  const shown = caret === null ? shownText(text!, theme) : shownCaretText(caret, theme)
+  const resize = caret?.resize ?? text!.resize
   const { look } = shown
   const bold = textControl("bold", formatCopy.named.bold, flagDesc, look.bold)
   const italic = textControl("italic", formatCopy.named.italic, flagDesc, look.italic)
@@ -92,9 +94,7 @@ export function textSections(input: ModelInput, kind: PanelKind): PanelSection[]
     textControl("strike", formatCopy.named.strike, flagDesc, look.strike),
     textControl("align", formatCopy.alignGroup, choiceDesc(doom.paragraphAligns), shown.align),
     textControl("list", textCopy.list, choiceDesc(lists), shown.list),
-    ...(heightHeld.has(text.resize)
-      ? [textControl("alignV", textCopy.alignV, choiceDesc(vertical), shown.alignV)]
-      : []),
+    ...(heightHeld.has(resize) ? [textControl("alignV", textCopy.alignV, choiceDesc(vertical), shown.alignV)] : []),
     fill,
   ]
   const named = kind === "text" ? controls.filter((control) => control !== fill) : controls

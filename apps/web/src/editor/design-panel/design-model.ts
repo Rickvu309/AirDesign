@@ -13,13 +13,14 @@ import { shownShape } from "./design-shape-values"
 import { propOf } from "@airdesign/doom"
 import { designCopy } from "@/copy/design-copy"
 import { wholeFraction } from "./design-values"
-import type { LinkedWords } from "../text/index"
+import type { CaretText, LinkedWords } from "../text/index"
 
 export type ModelInput = {
   readonly view: doom.Doom
   readonly id: doom.NodeId
   readonly theme: doom.Theme
   readonly slides: readonly doom.NodeId[]
+  readonly caret?: CaretText | null | undefined
   readonly words?: LinkedWords | null | undefined
   readonly pictureAlpha?: boolean | undefined
 }
@@ -38,9 +39,10 @@ function alignmentSection(): PanelSection {
 }
 
 function linkSection(input: ModelInput): PanelSection[] {
-  const mixed = input.words?.mixed === true
+  const words = input.caret?.node === input.id ? input.caret.words : input.words
+  const mixed = words?.mixed === true
   const product = doom.deckProduct(input.view)
-  const held = input.words == null ? propOf(input.view.nodes.get(input.id), "link") : input.words.link
+  const held = words == null ? propOf(input.view.nodes.get(input.id), "link") : words.link
   const slide = held !== undefined && input.slides.includes(held as doom.NodeId)
   const target = held === undefined ? undefined : slide ? { kind: "slide", slide: held } : { kind: "url", url: held }
   const control = doomControl(

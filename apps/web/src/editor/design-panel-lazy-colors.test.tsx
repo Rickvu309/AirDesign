@@ -177,9 +177,10 @@ describe("DesignPanel lazy deck colors", () => {
             slideNumber: 1,
             selection: { ids: [], inside: null },
             onSelection: () => {},
-            words: null,
+            caret: null,
             onCrop: () => {},
             onLinkWords: () => {},
+            onFormatText: () => {},
           }),
         ),
       )

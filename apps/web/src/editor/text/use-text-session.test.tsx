@@ -123,3 +123,130 @@ it("new text keeps the size it was started at, whether typed or pasted", async (
   expect(latest.current!.session?.draft.spans).toEqual([])
   await act(async () => root.unmount())
 })
+
+it("applies inline marks, size, color, weight, style, align, alignV, and list on the active session with live preview", async () => {
+  const { pushed, latest, root, Probe } = harness()
+  await act(async () => root.render(<Probe slide={first} />))
+  await act(async () => latest.current!.begin(title, { kind: "end" }))
+  await act(async () => latest.current!.replace(0, 2, "Key point\nSecond line"))
+  await act(async () => latest.current!.select(0, 3))
+
+  const beforeSync = latest.current!.session!.sync
+  await act(async () => latest.current!.format({ kind: "mark", mark: "bold", on: true }))
+  expect(latest.current!.session!.sync).toBe(beforeSync + 1)
+  await act(async () => latest.current!.format({ kind: "mark", mark: "italic", on: true }))
+  await act(async () => latest.current!.format({ kind: "mark", mark: "underline", on: true }))
+  await act(async () => latest.current!.format({ kind: "mark", mark: "strike", on: true }))
+
+  const red: doom.Color = { var: "accent1" }
+  const syncBeforeColor = latest.current!.session!.sync
+  await act(async () => latest.current!.format({ kind: "color", color: red }))
+  expect(latest.current!.session!.sync).toBe(syncBeforeColor)
+  await act(async () => latest.current!.format({ kind: "size", size: 48 }))
+  expect(latest.current!.session!.sync).toBe(syncBeforeColor)
+
+  await act(async () => latest.current!.format({ kind: "weight", weight: 600, italic: false }))
+
+  const previewText = latest.current!.preview.find((write) => write.prop === "text")?.value as doom.Text
+  expect(previewText.chars).toBe("Key point\nSecond line")
+  expect(previewText.spans).toEqual([
+    { end: 3, bold: false, italic: false, underline: true, strike: true, color: red, size: 48, font: "Inter SemiBold" },
+    { end: 21 },
+  ])
+
+  await act(async () => latest.current!.select(10, 16))
+  await act(async () => latest.current!.format({ kind: "align", align: "right" }))
+  await act(async () => latest.current!.format({ kind: "list", list: "bullets" }))
+  await act(async () => latest.current!.format({ kind: "alignV", alignV: "center" }))
+  expect(latest.current!.session!.draft.paras).toEqual([{}, { align: "right", list: "bullet" }])
+  expect(latest.current!.session!.draft.alignV).toBe("center")
+
+  await act(async () => latest.current!.format({ kind: "list", list: "numbers" }))
+  expect(latest.current!.session!.draft.paras[1]).toEqual({ align: "right", list: "number" })
+  await act(async () => latest.current!.format({ kind: "list", list: "none" }))
+  expect(latest.current!.session!.draft.paras[1]).toEqual({ align: "right" })
+
+  await act(async () => latest.current!.format({ kind: "style", style: "heading" }))
+  expect(latest.current!.session!.draft.style).toBe("heading")
+  expect(latest.current!.session!.draft.spans[0]).toEqual({
+    end: 3,
+    italic: false,
+    underline: true,
+    strike: true,
+    color: red,
+  })
+
+  await act(async () => latest.current!.finish())
+  const committed = pushed.flat().findLast((write) => write.prop === "text")?.value as doom.Text
+  expect(committed.chars).toBe("Key point\nSecond line")
+  expect(committed.style).toBe("heading")
+  expect(committed.alignV).toBe("center")
+  expect(committed.paras).toEqual([{}, { align: "right" }])
+  expect(committed.spans[0]).toEqual({ end: 3, italic: false, underline: true, strike: true, color: red })
+  await act(async () => root.unmount())
+})
+
+it("applies collapsed caret pending marks to subsequently typed text and preserves them across block controls", async () => {
+  const { latest, root, Probe } = harness()
+  await act(async () => root.render(<Probe slide={first} />))
+  await act(async () => latest.current!.begin(title, { kind: "end" }))
+  await act(async () => latest.current!.select(2, 2))
+
+  const blue: doom.Color = { var: "accent2" }
+  await act(async () => latest.current!.format({ kind: "mark", mark: "bold", on: true }))
+  await act(async () => latest.current!.format({ kind: "color", color: blue }))
+  await act(async () => latest.current!.format({ kind: "size", size: 28 }))
+  await act(async () => latest.current!.format({ kind: "align", align: "center" }))
+  expect(latest.current!.session!.pending).toEqual({ bold: true, color: blue, size: 28 })
+
+  await act(async () => latest.current!.replace(2, 2, " there"))
+  expect(latest.current!.session!.draft.chars).toBe("Hi there")
+  expect(latest.current!.session!.draft.spans).toEqual([{ end: 2 }, { end: 8, bold: true, color: blue, size: 28 }])
+  expect(latest.current!.session!.draft.paras).toEqual([{ align: "center" }])
+  await act(async () => root.unmount())
+})
+
+it("preserves partial-range formatting across rapid typing within 700ms idle flush and undoes cleanly inside the session", async () => {
+  vi.useFakeTimers()
+  try {
+    const { pushed, latest, root, Probe } = harness()
+    await act(async () => root.render(<Probe slide={first} />))
+    await act(async () => latest.current!.begin(title, { kind: "end" }))
+    await act(async () => latest.current!.replace(0, 2, "Key point", "typing"))
+
+    vi.advanceTimersByTime(200)
+    await act(async () => latest.current!.select(0, 3))
+    await act(async () => latest.current!.format({ kind: "mark", mark: "bold", on: true }))
+    await act(async () => latest.current!.format({ kind: "color", color: { var: "accent1" } }))
+    await act(async () => latest.current!.select(9, 9))
+    await act(async () => latest.current!.replace(9, 9, "!", "typing"))
+
+    expect(pushed).toEqual([])
+    await act(async () => {
+      vi.advanceTimersByTime(700)
+    })
+    expect(pushed.length).toBe(1)
+    const flushed = pushed[0]!.find((write) => write.prop === "text")?.value as doom.Text
+    expect(flushed.chars).toBe("Key point!")
+    expect(flushed.spans).toEqual([{ end: 3, bold: true, color: { var: "accent1" } }, { end: 10 }])
+
+    await act(async () => latest.current!.step("undo"))
+    expect(latest.current!.session!.draft.chars).toBe("Key point")
+    expect(latest.current!.session!.draft.spans).toEqual([
+      { end: 3, bold: true, color: { var: "accent1" } },
+      { end: 9 },
+    ])
+
+    await act(async () => latest.current!.step("undo"))
+    expect(latest.current!.session!.draft.spans).toEqual([{ end: 3, bold: true }, { end: 9 }])
+
+    await act(async () => latest.current!.step("undo"))
+    expect(latest.current!.session!.draft.spans).toEqual([])
+
+    await act(async () => latest.current!.step("redo"))
+    expect(latest.current!.session!.draft.spans).toEqual([{ end: 3, bold: true }, { end: 9 }])
+    await act(async () => root.unmount())
+  } finally {
+    vi.useRealTimers()
+  }
+})

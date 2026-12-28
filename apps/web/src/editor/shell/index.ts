@@ -1,5 +1,6 @@
 export { ActionsPanel, idleRun } from "./actions-popover"
-export { type CanvasCommands, DoomCanvas } from "./canvas"
+export { DoomCanvas } from "./canvas"
+export { type CanvasCommands, idleCommands } from "./canvas-commands"
 export { anchorOffset } from "./canvas-anchor"
 export { Roomed } from "./canvas-roomed"
 export { useDeckAssetUrls, useDeckMeasure, useDeckStoredMeshes } from "./deck-slices"
