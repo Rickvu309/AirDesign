@@ -24,6 +24,13 @@ export function shapeOf({ w, h }: Size): FilmShape {
 export const shapesIn = (fold: Doom): readonly FilmShape[] =>
   filmShapes.filter((shape) => slidesOf(fold).some((slide) => propOf(slide, "timing")?.shapes?.[shape] !== undefined))
 
+function lineIn(drawn: Props["geometry"] | undefined, line: NonNullable<LayerIn["line"]>) {
+  if (drawn?.kind !== "line") return {}
+  const { start, end } = drawn
+  const own = { ...("node" in start ? {} : { start: line.start }), ...("node" in end ? {} : { end: line.end }) }
+  return { geometry: { ...drawn, ...said(own) } }
+}
+
 const movedIn = (move: Move, { from, to, steps }: NonNullable<LayerIn["moves"]>[number]): Move => ({
   ...move,
   ...(move.from === undefined ? {} : { from: { ...move.from, ...from } }),
@@ -41,7 +48,7 @@ function layerIn(fold: Doom, node: Node, laying: Laying, own: LayerIn): Node {
     ...(hidden === undefined ? {} : { hidden }),
     ...(radius === undefined ? {} : { radius }),
     ...(layout === undefined ? {} : { layout }),
-    ...(line && { geometry: { ...propOf(sized, "geometry"), ...line } }),
+    ...(line && lineIn(propOf(sized, "geometry"), line)),
     ...(text && { text: wordsIn(text, own) }),
     ...(propOf(sized, "motion") && {
       motion: {

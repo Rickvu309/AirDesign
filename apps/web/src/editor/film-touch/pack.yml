@@ -9,6 +9,7 @@ dependencies:
   - apps/web/src/editing
   - apps/web/src/editor/canvas-gestures
   - apps/web/src/editor/deck-session
+  - apps/web/src/editor/film-shape
   - apps/web/src/editor/grid
   - apps/web/src/editor/slide-list
   - apps/web/src/editor/text
@@ -23,5 +24,6 @@ door:
     film-spots.ts: [PictureSpot]
     film-touch.tsx: [FilmTouch, Standing]
     thing-name.ts: [thingName]
-max_public_names: 6
-max_lines: 1150
+    use-hand.ts: [useHand]
+max_public_names: 7
+max_lines: 1760

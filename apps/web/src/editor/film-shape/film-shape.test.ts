@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 import { sampleDeck } from "@/samples/sample-slides"
 import { shapeView } from "./shape-view"
-import { startAgain } from "./start-again"
+import { ownsPlace, placeAgain, startAgain } from "./start-again"
 
 function edited(view: doom.Doom, writes: readonly object[]): doom.Doom {
   const landed = doom.applyEdit(view, {
@@ -75,4 +75,39 @@ it("shows a shape without laying a shot out again that nobody touched", () => {
   expect(doom.deckNode(now)).toBe(doom.deckNode(was))
   expect(doom.propOf(now.nodes.get("a:3" as doom.NodeId), "box")!.x).toBe(300 * (1080 / 1920))
   expect(shapeView(null)(view)).toBe(view)
+})
+
+it("takes one thing back to the wide place, with what it holds and the camera look that was held for it", () => {
+  const { view, one } = film()
+  const other = { at: 2, for: 1, x: 100, y: 100, w: 500 }
+  const camera = [{ at: 0, see: "a:1" }, other]
+  const tall = {
+    camera: [
+      { at: 0, x: 7, y: 7, w: 700 },
+      { ...other, x: 9 },
+    ],
+  }
+  const held = edited(view, [{ node: one, prop: "timing", value: { beats: 4, camera, shapes: { tall } } }])
+  const card = "a:1" as doom.NodeId
+  expect(ownsPlace(held, [card], "tall")).toBe(true)
+  const again = edited(held, placeAgain(held, [card], "tall"))
+  expect(ownsPlace(again, [card], "tall")).toBe(false)
+  expect(doom.shapesIn(again)).toEqual(["tall"])
+  const looks = doom.propOf(again.nodes.get(one), "timing")!.shapes!.tall!.camera
+  expect(looks).toEqual([camera[0], tall.camera[1]])
+})
+
+it("keeps a line on the thing it is tied to, whatever place one format held for that end", () => {
+  const { view, one } = film()
+  const tied = { node: "a:1", site: "r" }
+  const line = { kind: "line", start: tied, end: { x: 900, y: 300 }, route: "straight", arrows: ["none", "none"] }
+  const own = { moves: [], shapes: { tall: { line: { start: { x: 1, y: 1 }, end: { x: 2, y: 2 } } } } }
+  const drawn = edited(view, [
+    { node: "l:1", prop: "type", value: "shape" },
+    { node: "l:1", prop: "parent", value: { id: one, at: doom.orderKeyBetween(null, null) } },
+    { node: "l:1", prop: "geometry", value: line },
+    { node: "l:1", prop: "motion", value: own },
+  ])
+  const seen = doom.propOf(doom.inShape(drawn, "tall").nodes.get("l:1" as doom.NodeId), "geometry")
+  expect(seen).toMatchObject({ start: tied, end: { x: 2, y: 2 } })
 })
