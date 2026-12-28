@@ -32,7 +32,13 @@ const figures = new Map(
     [...new Set(alike.filter((group) => group.includes(own)).join(""))].filter((each) => each !== own),
   ]),
 )
-figures.set("0", [...figures.get("0")!, "O"])
+figures.set("0", [...figures.get("0")!, "O", "o"])
+
+for (const small of "cosuvwxz") {
+  const large = small.toUpperCase()
+  others.set(small, [...(others.get(small) ?? []), large])
+  others.set(large, [...(others.get(large) ?? []), small])
+}
 
 const [least, leastAgreed] = [-0.05, -0.2]
 const readable = 11

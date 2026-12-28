@@ -7,6 +7,7 @@ type Said = { readonly ink: Ink; readonly unsure?: boolean | undefined }
 
 const fewest = 8
 const longLine = 4
+const manyLong = 12
 const steep = 0.02
 const [squeezed, busy] = [0.4, 8]
 const soft = 0.62
@@ -61,22 +62,15 @@ export function troubleIn(picture: Bitmap, texts: readonly Said[], full = pictur
   if (texts.length < fewest) return undefined
   const inks = texts.map(({ ink }) => ink)
   const by = Math.floor(full.width / picture.width)
-  const isSoft =
-    at(
-      inks.map((ink) => sharpIn(full, by, ink)),
-      0.5,
-    ) < soft
-  if (isSoft) {
-    const slopes = inks.filter(({ box }) => box.w > longLine * box.h).map(slopeOf)
-    return Math.abs(at(slopes, 0.5)) > steep && at(slopes, 0.25) * at(slopes, 0.75) > 0 ? "angled" : "photo"
-  }
+  const sharps = inks.map((ink) => sharpIn(full, by, ink))
+  const slopes = inks.filter(({ box }) => box.w > longLine * box.h).map(slopeOf)
+  const isLeaning = (share: number) =>
+    Math.abs(at(slopes, 0.5)) > steep && at(slopes, share) * at(slopes, 1 - share) > 0
+  if (at(sharps, 0.5) < soft) return isLeaning(0.25) ? "angled" : "photo"
+  if (slopes.length >= manyLong && isLeaning(0.1)) return "angled"
   const grains = inks.map(({ box }) => grainBy(picture, box))
-  const high =
-    by *
-    at(
-      inks.map(({ box }) => box.h),
-      0.5,
-    )
+  const heights = inks.map(({ box }) => box.h)
+  const high = by * at(heights, 0.5)
   const isSqueezed = high < low && at(grains, 0.25) > squeezed && at(grains, 0.5) < busy
   const doubts = texts.filter(({ unsure }) => unsure === true).length
   return (isSqueezed || high < tiny) && doubts > mostUnsure * texts.length ? "small" : undefined

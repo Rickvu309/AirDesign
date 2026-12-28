@@ -8,6 +8,7 @@ const barHigh = 0.065
 const [bandFrom, bandTo] = [0.045, 0.12]
 const [leftmost, rightmost] = [0.45, 0.75]
 const [cardWide, cardHigh] = [0.85, 0.2]
+const sameHigh = 0.25
 const slim = 0.4
 const fewestSlivers = 3
 const clock = /^\d{1,2}[:.]\d\d(?: ?[AaPp]\.?[Mm]\.?)?$/u
@@ -35,18 +36,30 @@ export function bandOf(parts: readonly Part[], size: Sized): string | undefined 
   const [from, to] = [bandFrom * size.height, bandTo * size.height]
   const inBand = parts.filter((part) => part.kind === "words" && middleOf(part) > from && middleOf(part) < to)
   const time = inBand.find(({ text, box }) => lately.test(text ?? "") && box.x > rightmost * size.width)
-  const isUnder = ({ kind, box }: Part) =>
-    kind !== "words" &&
-    kind !== "group" &&
-    box.w > cardWide * size.width &&
-    box.h < cardHigh * size.height &&
-    box.y < middleOf(time!) &&
-    box.y + box.h > middleOf(time!)
-  if (time === undefined || !parts.some(isUnder)) return undefined
+  if (time === undefined) return undefined
+  const under = parts.filter(({ kind, box }) => {
+    const isWide = kind !== "words" && kind !== "group" && box.w > cardWide * size.width
+    const [middle, bottom] = [middleOf(time), box.y + box.h]
+    return isWide && box.h < cardHigh * size.height && box.y < middle && bottom > middle
+  })
+  if (under.length === 0) return undefined
   const beside = inBand
     .filter(({ box }) => box.x < leftmost * size.width)
     .toSorted((a, b) => Math.abs(middleOf(a) - middleOf(time)) - Math.abs(middleOf(b) - middleOf(time)))[0]
-  return beside?.text ?? ""
+  const near = 0.01 * size.width
+  const below = parts.filter(({ box }) => box.y > Math.max(...under.map((own) => own.box.y + own.box.h)) - near)
+  const isAnother = under.some(({ box }) =>
+    below.some((part) => {
+      const isSameWide = Math.abs(part.box.x - box.x) < near && Math.abs(part.box.w - box.w) < 2 * near
+      return part.kind !== "words" && isSameWide && Math.abs(part.box.h - box.h) < sameHigh * box.h
+    }),
+  )
+  const lines = below.filter(({ kind }) => kind === "words")
+  const isRow =
+    beside !== undefined &&
+    lines.some(({ box }) => Math.abs(box.x - beside.box.x) < near) &&
+    lines.some(({ box }) => Math.abs(box.x + box.w - time.box.x - time.box.w) < near)
+  return isAnother || isRow ? undefined : (beside?.text ?? "")
 }
 
 export function cutRows<Own extends Part>(parts: readonly Own[], { height }: Sized): (readonly Own[])[] {

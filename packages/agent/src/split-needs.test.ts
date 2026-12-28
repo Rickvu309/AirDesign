@@ -97,3 +97,13 @@ it("puts the slivers of a row cut off at the bottom into one group", async () =>
   const { named, names } = await splitting([1440, 900], [says("Whole", [300, 400, 90, 20]), ...slivers])
   expect(names(named("Cut row").id)).toHaveLength(4)
 })
+
+it("doesn't take the first of a list of cards for a message over the app", async () => {
+  const card = (y: number) => [
+    drawn("Card", [30, y, 1110, 170]),
+    says("Tove Lind", [160, y + 30, 200, 34]),
+    says(y < 300 ? "now" : "5 min", [y < 300 ? 1050 : 1020, y + 35, y < 300 ? 60 : 90, 30]),
+  ]
+  const { answer } = await splitting(phone, [...bar, ...card(150), ...card(340), ...card(530), ...app])
+  expect(answer.result.note).not.toContain("lie over")
+})

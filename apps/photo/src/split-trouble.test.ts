@@ -71,12 +71,30 @@ test("sharp letters on grain or on a colour that runs into another are no photo"
   expect((await read(listOf(16), { as: (picture) => grainy(picture, 2) })).trouble).toBeUndefined()
 })
 
+const turned =
+  (by: number) =>
+  ({ rgb, width: across, height: down }: Bitmap): Bitmap => ({
+    width: across,
+    height: down,
+    rgb: rgb.map((_, at) => {
+      const cell = Math.floor(at / 3)
+      const row = Math.min(down - 1, Math.max(0, Math.floor(cell / across) - Math.round((cell % across) * by)))
+      return rgb[(row * across + (cell % across)) * 3 + (at % 3)]!
+    }),
+  })
+
+test("sharp letters that all lean the same way are a photo taken at an angle", async () => {
+  const long = Array.from({ length: 14 }, (_, at) => ({ ...listOf(12)[5]!, baseline: 30 + at * 25, size: 12 }))
+  expect(await read(long, { as: turned(0.05) })).toEqual({ trouble: "angled", words: [] })
+  expect((await read(long)).trouble).toBeUndefined()
+})
+
 test("small words that can't be read for sure make a picture too small, small words that can don't", async () => {
   expect(await read(listOf(8, 0.6))).toMatchObject({ trouble: "small", words: [] })
   expect((await read(listOf(8))).trouble).toBeUndefined()
 })
 
-test.each(["sso", "Os"])("%s looks the same in capitals, so it is never guessed", async (text) => {
+test.each(["sso", "Os", "lan"])("%s could be other letters, so it is never guessed", async (text) => {
   const lines = [...listOf(16), { text, x: 400, baseline: 60, size: 16, weight: 400, colour: ink } as const]
   expect((await read(lines)).words).not.toContain(text)
   expect((await read(lines, { said: [text] })).words).toContain(text)
