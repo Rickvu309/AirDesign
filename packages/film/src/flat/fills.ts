@@ -105,7 +105,12 @@ function developed(data: Uint8ClampedArray, { exposure = 0, contrast = 0, satura
   }
 }
 
-type Boxed = { readonly w: number; readonly h: number; readonly corners: ReturnType<typeof cornersOfBox> }
+type Boxed = {
+  readonly w: number
+  readonly h: number
+  readonly corners: ReturnType<typeof cornersOfBox>
+  readonly oval?: boolean
+}
 const spareOf = (from: number, side: number, room: number, need: number) => {
   const beyond = (over: number) => (over < -1e-3 ? 0 : Math.max(0, need - over))
   return [beyond(-from), beyond(from + side - room)] as const
@@ -114,11 +119,12 @@ const spareOf = (from: number, side: number, room: number, need: number) => {
 type Placed = { readonly picture: Picture; readonly places: readonly Rect[] }
 
 export function filler({ sheet, path }: Tools, pool: Sheets, pictures: Pictures) {
-  function paintShaped(brush: Brush, source: CanvasImageSource, place: Rect, shape: Path2D) {
+  function paintShaped(brush: Brush, source: CanvasImageSource, place: Rect, shape: Path2D, held?: Rect) {
     const { a, b, c, d, e, f } = brush.getTransform()
     const matrix: Matrix = [a, b, c, d, e, f]
     const room = { x: 0, y: 0, w: brush.canvas.width, h: brush.canvas.height }
-    const area = shared(grown(around(cornersIn(matrix, place)), 1), room)
+    const spanOf = (rect: Rect) => grown(around(cornersIn(matrix, rect)), 1)
+    const area = shared(spanOf(place), held === undefined ? room : shared(spanOf(held), room))
     if (area.w === 0) return
     const group = pool.take(area)
     group.brush.imageSmoothingEnabled = true
@@ -132,7 +138,7 @@ export function filler({ sheet, path }: Tools, pool: Sheets, pictures: Pictures)
     pool.give(group)
   }
 
-  function paintPicture(brush: Brush, { picture, places }: Placed, shape: Path2D, { w, h, corners }: Boxed) {
+  function paintPicture(brush: Brush, { picture, places }: Placed, shape: Path2D, { w, h, corners, oval }: Boxed) {
     const { source, width, height } = picture
     brush.imageSmoothingEnabled = true
     brush.imageSmoothingQuality = "high"
@@ -146,7 +152,8 @@ export function filler({ sheet, path }: Tools, pool: Sheets, pictures: Pictures)
     }
     if (place === undefined || others.length > 0 || zoom === 0) return hard()
     if (cutsCleanly([a, b, c, d, e, f], { w, h }, corners, { w: across, h: down })) return hard()
-    if (corners === null) return paintShaped(brush, source, place, shape)
+    if (corners === null)
+      return paintShaped(brush, source, place, shape, oval === true ? { x: 0, y: 0, w, h } : undefined)
     const ink = brush.createPattern(source, "no-repeat")
     if (ink === null) return hard()
     const need = 0.5 * Math.max(1 / zoom, place.w / width)
@@ -229,7 +236,8 @@ export function filler({ sheet, path }: Tools, pool: Sheets, pictures: Pictures)
       brush.setLineDash([])
       brush.stroke(shape)
     }
-    for (const paint of fills) fill(brush, paint, shape, { w: box.w, h: box.h, corners: cornersOfBox(node) }, rule)
+    const boxed = { w: box.w, h: box.h, corners: cornersOfBox(node), oval: geometry?.kind === "ellipse" }
+    for (const paint of fills) fill(brush, paint, shape, boxed, rule)
   }
 
   return { fill, body }
