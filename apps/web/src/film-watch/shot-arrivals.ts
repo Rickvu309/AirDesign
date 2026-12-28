@@ -1,6 +1,7 @@
 import type { AnyFilm } from "@/film-read/read-film"
 import { frameAt, lengthOf, placeAt } from "./film-time"
 
+type Turn = "working" | "done" | "cut"
 type Stretch = { readonly from?: number; readonly to: number }
 
 function spanOf(film: AnyFilm, shot: string) {
@@ -12,6 +13,10 @@ function spanOf(film: AnyFilm, shot: string) {
 export function shotArrivals() {
   let waiting: readonly string[] = []
   let stays = false
+  let came: ReadonlySet<string> = new Set()
+  let old: ReadonlySet<string> | null = null
+  let made = false
+  let seen = { from: 0, to: 0 }
   let run: { readonly last: string; readonly to: number } | null = null
 
   function reach(film: AnyFilm, first: string) {
@@ -27,18 +32,41 @@ export function shotArrivals() {
     return to === null ? null : { last, to }
   }
 
+  function forget() {
+    waiting = []
+    came = new Set()
+    old = null
+    made = false
+    run = null
+  }
+
+  function wholeOnce(film: AnyFilm): Stretch | null {
+    if (!made) return null
+    const whole = { from: 0, to: lengthOf(film) - 1 }
+    const fresh = film.shots.length > 0 && film.shots.every(({ id }) => came.has(id) && old?.has(id) !== true)
+    made = false
+    old = null
+    return !fresh || (seen.from === whole.from && seen.to === whole.to) ? null : whole
+  }
+
   return {
     add(shots: readonly string[]) {
-      if (!stays) waiting = [...waiting.filter((each) => !shots.includes(each)), ...shots]
+      if (stays) return
+      waiting = [...waiting.filter((each) => !shots.includes(each)), ...shots]
+      came = new Set([...came, ...shots])
     },
-    forget() {
-      waiting = []
-      run = null
+    turn(end: Turn, film: AnyFilm | null) {
+      if (end === "working" && old === null) {
+        came = new Set()
+        old = new Set(film?.shots.map(({ id }) => id))
+      }
+      if (end === "cut") old = null
+      made = end === "done" && old !== null
     },
+    forget,
     stay() {
       stays = true
-      waiting = []
-      run = null
+      forget()
     },
     stays: () => stays,
     follow() {
@@ -52,14 +80,16 @@ export function shotArrivals() {
         if (run === null) return null
         const { to } = run
         run = reach(film, run.last) ?? run
+        seen = { ...seen, to: run.to }
         return run.to === to ? null : { to: run.to }
       }
       const first = waiting.find((shot) => spanOf(film, shot) !== null)
       const span = first === undefined ? null : spanOf(film, first)
-      if (first === undefined || span === null) return null
+      if (first === undefined || span === null) return wholeOnce(film)
       waiting = waiting.filter((each) => each !== first)
       run = reach(film, first)
-      return { from: span.from, to: run?.to ?? span.to }
+      seen = { from: span.from, to: run?.to ?? span.to }
+      return seen
     },
   }
 }

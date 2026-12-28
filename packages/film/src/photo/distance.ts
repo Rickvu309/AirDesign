@@ -2,15 +2,29 @@ export const cells = 512
 
 const outside = 1e9
 
-function nearest(line: Float64Array, valley: Int32Array, edge: Float64Array, write: (at: number, far: number) => void) {
-  const cross = (q: number, v: number) => (line[q]! + q * q - (line[v]! + v * v)) / (2 * q - 2 * v)
+type Valleys = { readonly line: Float64Array; readonly at: Int32Array; readonly edge: Float64Array }
+
+function nearest(field: Float32Array, from: number, step: number, { line, at: valley, edge }: Valleys) {
+  const first = field[from]!
+  let same = true
+  for (let at = 0; at < cells; at++) {
+    const far = field[from + at * step]!
+    line[at] = far
+    if (far !== first) same = false
+  }
+  if (same) return
   let k = 0
   valley[0] = 0
   edge[0] = -outside
   edge[1] = outside
   for (let q = 1; q < cells; q++) {
-    let s = cross(q, valley[k]!)
-    while (s <= edge[k]!) s = cross(q, valley[--k]!)
+    const high = line[q]! + q * q
+    let v = valley[k]!
+    let s = (high - (line[v]! + v * v)) / (2 * q - 2 * v)
+    while (s <= edge[k]!) {
+      v = valley[--k]!
+      s = (high - (line[v]! + v * v)) / (2 * q - 2 * v)
+    }
     valley[++k] = q
     edge[k] = s
     edge[k + 1] = outside
@@ -18,26 +32,19 @@ function nearest(line: Float64Array, valley: Int32Array, edge: Float64Array, wri
   k = 0
   for (let q = 0; q < cells; q++) {
     while (edge[k + 1]! < q) k++
-    write(q, (q - valley[k]!) ** 2 + line[valley[k]!]!)
+    const v = valley[k]!
+    field[from + q * step] = (q - v) * (q - v) + line[v]!
   }
 }
 
 export function distanceInside(mask: Uint8Array): Float32Array {
-  const field = Float32Array.from(mask, (inside) => (inside ? 1e6 : 0))
-  const line = new Float64Array(cells)
-  const valley = new Int32Array(cells)
-  const edge = new Float64Array(cells + 1)
-  for (const [step, stride] of [
-    [cells, 1],
-    [1, cells],
-  ] as const)
-    for (let row = 0; row < cells; row++) {
-      for (let at = 0; at < cells; at++) line[at] = field[row * stride + at * step]!
-      nearest(line, valley, edge, (at, far) => {
-        field[row * stride + at * step] = far
-      })
-    }
-  return field.map(Math.sqrt)
+  const field = new Float32Array(cells * cells)
+  for (let at = 0; at < field.length; at++) field[at] = mask[at] ? 1e6 : 0
+  const valleys = { line: new Float64Array(cells), at: new Int32Array(cells), edge: new Float64Array(cells + 1) }
+  for (let row = 0; row < cells; row++) nearest(field, row, cells, valleys)
+  for (let row = 0; row < cells; row++) nearest(field, row * cells, 1, valleys)
+  for (let at = 0; at < field.length; at++) field[at] = Math.sqrt(field[at]!)
+  return field
 }
 
 const rim = 3

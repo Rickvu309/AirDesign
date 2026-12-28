@@ -49,7 +49,7 @@ test("a photo thrown whole is shown, and cutting it out later changes what is th
       {
         ...shot,
         actors: [shot.actors[0], { ...shot.actors[0], cast: "petal" }],
-        set: { name: "poster", props: { piece: 0.4 } },
+        set: { name: "poster", props: { piece: 0.4, many: 40 } },
       },
     ],
     material: [toy!, whole],
@@ -92,7 +92,7 @@ test("a drop carries the product in, bursts, and leaves the product standing", a
 const inThread = (props: Record<string, number | string> = {}): Film => {
   const plain = toyShot("thread", 12, 1)
   const word = { text: "", place: "front", size: 1, ink: "rgb(255, 255, 255)" } as const
-  const set = { name: "thread", props: { colors: "rgb(30, 160, 60)", many: 160, ...props } }
+  const set = { name: "thread", props: { colors: "rgb(30, 160, 60)", many: 110, ...props } }
   return { ...plain, shots: [{ ...plain.shots[0], word, set }] }
 }
 
