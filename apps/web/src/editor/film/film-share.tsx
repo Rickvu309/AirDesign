@@ -19,7 +19,7 @@ import { useOpenProduct } from "@/lib/open-product"
 import { type Watched, watchedValue, useWatchedValue } from "@/lib/watched"
 import type { EditorClient } from "../deck-session/index"
 import { useExportTime, useFilmExport, type VideoWish } from "./film-export"
-import { momentsOf } from "./flash-warning"
+import { calmWish, momentsOf } from "./flash-warning"
 import { changedMind, videoSender } from "./send-video"
 
 const words = filmCopy.export
@@ -77,12 +77,14 @@ export function FilmShare({
   shown,
   shape,
   onBusy,
+  onAsk,
 }: {
   readonly client: EditorClient
   readonly film: WatchPlayer | null
   readonly shown: AnyFilm
   readonly shape: FilmShape
   readonly onBusy: (busy: boolean) => void
+  readonly onAsk: (text: string) => void
 }) {
   const name = useDoomSlice(client, deckName)
   const product = useOpenProduct()
@@ -94,7 +96,8 @@ export function FilmShare({
   const [taken, setTaken] = useState<AnyFilm | null>(null)
   const same = useMemo(() => taken === shown || sameValue(taken, shown), [taken, shown])
   const saved = kind === "made" && same ? making.saves[0] : undefined
-  const flashes = saved !== undefined && kind === "made" ? momentsOf(making.flashes).length : 0
+  const moments = saved !== undefined && kind === "made" ? momentsOf(making.flashes) : []
+  const flashes = moments.length
   const send = saved === undefined ? null : videoSender(saved.file)
   const cannot = film?.trouble === "browser"
   const news =
@@ -137,7 +140,7 @@ export function FilmShare({
         children:
           percent === null ? <EditorIcon name="upload" size={22} /> : <span className="tabular-nums">{percent}</span>,
       }}
-      more={
+      more={(close) => (
         <section aria-label={words.phone.title} className="flex flex-col gap-3 px-5 pt-4 pb-2">
           {cannot ? (
             <Said>{words.phone.cannot}</Said>
@@ -150,7 +153,23 @@ export function FilmShare({
           ) : player === null ? null : (
             <Ready player={player} drawn={film?.drawn ?? undrawn} film={shown} />
           )}
-          {harm === null ? null : <Said harm>{harm}</Said>}
+          {harm === null ? null : (
+            <>
+              <Said harm>{harm}</Said>
+              <Button
+                type="button"
+                variant="outline-field"
+                size="dialog-press"
+                className="h-12"
+                onClick={() => {
+                  close()
+                  onAsk(calmWish(moments, shown, 1))
+                }}
+              >
+                {filmShapeCopy.calmFlashes(flashes)}
+              </Button>
+            </>
+          )}
           <Announcer message={news === null ? null : { text: [news, harm ?? ""].join(" ").trim(), odd: false }} />
           {cannot ? null : (
             <div className="flex gap-2 *:h-12 *:flex-1">
@@ -187,7 +206,7 @@ export function FilmShare({
             </div>
           )}
         </section>
-      }
+      )}
     />
   )
 }
