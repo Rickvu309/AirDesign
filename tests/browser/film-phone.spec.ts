@@ -81,6 +81,31 @@ test("a message waiting for its picture is still there when a person goes back a
   await expect(page.getByText(airaCopy.addPicturesAgain)).toBeVisible()
 })
 
+test("a picture that arrived isn't asked for again when a person leaves before it is saved", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const { deck } = await emptyFilm(page, context, stack)
+  await page.goto(`/s/${deck}`)
+  const composer = page.getByRole("textbox")
+  await composer.fill("A launch video for Umfell")
+  let saving = 0
+  await page.route("**/doom/edit", (route) => {
+    saving += 1
+    return saving === 1 ? undefined : route.fallback()
+  })
+  await page
+    .locator("input[type=file]")
+    .setInputFiles({ name: "kettle.jpg", mimeType: "image/jpeg", buffer: await newPhoto() })
+  await expect.poll(() => saving).toBe(1)
+  await page.reload()
+  await expect(composer).toHaveValue("A launch video for Umfell")
+  await expect(page.getByRole("img", { name: "Kettle" })).toBeVisible()
+  await expect(page.getByText(airaCopy.addPicturesAgain)).toHaveCount(0)
+})
+
 test("an upright film is large above Aira, and makes room while somebody writes", async ({ page, context, stack }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const { deck, cookie } = await emptyFilm(page, context, stack)

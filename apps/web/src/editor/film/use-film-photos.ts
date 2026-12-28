@@ -192,14 +192,8 @@ export function useFilmPhotos(
 
   const settled = (key: number) => {
     underway.current.delete(key)
-    const saved = () => {
-      if (underway.current.size > 0 || client.pending().length > 0) return false
-      notePicturesComing(deck, false)
-      return true
-    }
-    if (saved()) return
-    const stop = client.subscribe(() => {
-      if (saved()) stop()
+    setTimeout(() => {
+      if (underway.current.size === 0) notePicturesComing(deck, false)
     })
   }
 
