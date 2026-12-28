@@ -1,8 +1,9 @@
 import type { SplitPart } from "./deck-host.js"
+import { cutRows, statusBar } from "./split-phone.js"
 
 export type SplitGroup = Pick<SplitPart, "id" | "parent" | "name" | "box"> & {
   readonly kind: "group"
-  readonly role: "row" | "group"
+  readonly role: "row" | "group" | "status"
 }
 export type SplitLayer = SplitPart | SplitGroup
 
@@ -292,8 +293,36 @@ export function withGroups(layers: readonly SplitPart[]): SplitLayer[] {
   }
   let next = Math.max(...layers.map(({ id }) => id)) + 1
   const [first, moved] = [new Map<number, SplitGroup>(), new Map<number, number>()]
-  for (const [parent, parts] of homes) {
+  const page = layers.find(({ parent }) => parent < 0)
+  const put = (group: SplitGroup, held: ReadonlySet<number>, parts: readonly SplitPart[]) => {
+    first.set(parts.find(({ id }) => held.has(id))!.id, group)
+    for (const id of held) moved.set(id, group.id)
+  }
+  const size = page === undefined ? undefined : { width: page.box.w, height: page.box.h }
+  const onPage = page === undefined ? [] : (homes.get(page.id) ?? [])
+  const taken = (own: readonly SplitPart[], name: string, role: SplitGroup["role"]) => {
+    if (own.length < leastItems) return
+    const all = own.map(itemOf)
+    const [x, y] = [fromOf(all, "x"), fromOf(all, "y")]
+    const box = { x, y, w: toOf(all, "x") - x, h: toOf(all, "y") - y }
+    put(
+      { id: next, parent: page!.id, name: only(name), box, kind: "group", role },
+      new Set(own.map(({ id }) => id)),
+      own,
+    )
+    next += 1
+  }
+  if (size !== undefined) {
+    taken(statusBar(onPage, size), "Status bar", "status")
+    for (const row of cutRows(
+      onPage.filter(({ id }) => !moved.has(id)),
+      size,
+    ))
+      taken(row, "Cut row", "group")
+  }
+  for (const [parent, own] of homes) {
     if (parent < 0) continue
+    const parts = own.filter(({ id }) => !moved.has(id))
     const [items, lines] = [false, true].map((line) => parts.map(itemOf).filter((item) => isLine(item) === line)) as [
       Item[],
       Item[],
@@ -314,8 +343,7 @@ export function withGroups(layers: readonly SplitPart[]): SplitLayer[] {
           ({ from: a, to: b }) => a.x >= box.x && a.y >= box.y && b.x <= box.x + box.w && b.y <= box.y + box.h,
         )
         const held = new Set([...band, ...within].map(({ part }) => part.id))
-        first.set(parts.find(({ id }) => held.has(id))!.id, group)
-        for (const id of held) moved.set(id, group.id)
+        put(group, held, parts)
       }
     }
   }

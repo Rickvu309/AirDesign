@@ -42,7 +42,10 @@ export function photoSwapRoute<Visit>({ jsonRoute }: JsonHttp<Visit>, at: At<Vis
       size: async (asset) => (await storedPixelSize(photo.db, deck, asset, photo.store)) ?? undefined,
     })
     if (swapped.ok) return swapped
-    return swapped.refusal === "limit" || swapped.refusal === "other" || swapped.refusal === "unsplit"
+    return swapped.refusal === "limit" ||
+      swapped.refusal === "other" ||
+      swapped.refusal === "unsplit" ||
+      swapped.refusal === "blurry"
       ? { ok: false, refusal: swapped.refusal }
       : wired(swapped.refusal as PhotoRefused["refusal"])
   })

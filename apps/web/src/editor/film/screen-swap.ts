@@ -155,7 +155,9 @@ export async function swapInto(
   }
   if (!answer.ok) {
     const elsewhere = answer.refusal === "other" || answer.refusal === "unsplit"
-    toast.refusal(answer.refusal === "other" ? words.other : elsewhere ? words.unsplit : words.failed)
+    const isBlurry = answer.refusal === "blurry"
+    const why = isBlurry ? words.blurry : elsewhere ? words.unsplit : words.failed
+    toast.refusal(answer.refusal === "other" ? words.other : why)
     return elsewhere ? "elsewhere" : "failed"
   }
   const before = client.view()

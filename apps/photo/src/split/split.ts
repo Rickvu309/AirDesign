@@ -15,6 +15,7 @@ const rounds = 3
 const solid = 0.3
 const mostly = 0.5
 const lineHigh = 1.5
+const round = 0.08
 
 export type Seen = {
   readonly texts: Laid[]
@@ -80,6 +81,8 @@ const wordsAsPicture = (picture: Bitmap, bare: Bitmap, { ink, text, unsure }: La
   }
 }
 
+const isRing = (text: string, { w, h }: Box) => /^[Oo0]$/u.test(text) && Math.abs(w / h - 1) < round
+
 const inBox = (line: Box, { x, y, w, h }: Box) => {
   const [middle, level] = [x + w / 2 - line.x, y + h / 2 - line.y]
   return middle >= 0 && level >= 0 && middle <= line.w && level <= line.h && h <= lineHigh * line.h
@@ -126,7 +129,9 @@ export async function see(
   const trouble = troubleIn(picture, laid, by)
   const found =
     trouble === undefined ? laid : laid.map((own) => (own.given === true ? own : { ...own, look: null, unsure: true }))
-  const texts = found.filter(({ look, text, unsure }) => look !== null || unsure === true || [...text].length > 2)
+  const texts = found.filter(
+    ({ look, text, unsure, box }) => look !== null || (unsure === true && !isRing(text, box)) || [...text].length > 2,
+  )
   const bare = without(picture, texts)
   let { plates, drawn } = platesIn(bare)
   let own = owners(bare, plates)

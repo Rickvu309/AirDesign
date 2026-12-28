@@ -7,6 +7,7 @@ import { withGroups } from "./split-groups.js"
 import { checkedSwap } from "./split-check.js"
 import { layersIn, shapeLook, type Split } from "./split-layers.js"
 import { isSamePage, scaleFor, snap } from "./split-page.js"
+import { blurryFor } from "./split-needs.js"
 import { screenshotFills, shownOf, shownParts } from "./split-piece.js"
 import { type Swap, swapOf } from "./split-swap.js"
 
@@ -14,7 +15,7 @@ type Refused = Extract<PhotoSplit, { readonly ok: false }>
 type Spot = { readonly x: number; readonly y: number; readonly scale: number }
 export type Swapped =
   | ({ readonly ok: true; readonly whole?: true } & Swap)
-  | { readonly ok: false; readonly refusal: "unsplit" | "other"; readonly note: string }
+  | { readonly ok: false; readonly refusal: "unsplit" | "other" | "blurry"; readonly note: string }
   | Refused
 export type SwapAsk = {
   readonly view: doom.Doom
@@ -74,7 +75,7 @@ function wholeSwap(layer: doom.Node, asset: StoredPicture, [was, now]: readonly 
   return { ok: true, whole: true, ...noChange, intent, names }
 }
 
-const refuse = (refusal: "unsplit" | "other", note: string) => ({ ok: false, refusal, note }) as const
+const refuse = (refusal: "unsplit" | "other" | "blurry", note: string) => ({ ok: false, refusal, note }) as const
 
 const grouped = (split: Extract<PhotoSplit, { readonly ok: true }>): Split => {
   const layers = withGroups(split.layers)
@@ -141,6 +142,8 @@ export async function screenSwap({ view, target, asset, words, split, size }: Sw
   ])
   if (!old.ok) return old
   if (!fresh.ok) return fresh
+  const blurry = blurryFor(fresh, words)
+  if (blurry !== undefined) return refuse("blurry", blurry)
   const [before, after] = [grouped(old), grouped(fresh)]
   const at = { x: box.x + shown.at.x, y: box.y + shown.at.y, scale: shown.at.w / before.width }
   if (!isSamePage(before, after))

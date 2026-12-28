@@ -16,6 +16,7 @@ import {
   castOf,
   castWrites,
   freeName,
+  inOrder,
   isLifted,
   isWhole,
   type Material,
@@ -328,7 +329,7 @@ export function useFilmPhotos(
     cutting,
     add: (files: readonly File[], slide: doom.NodeId | undefined) => {
       let before = Promise.resolve()
-      for (const [at, file] of files.entries()) {
+      for (const [at, file] of inOrder(files).entries()) {
         const earlier = before
         before = new Promise((pass) => {
           void bring(file, at === 0 ? slide : undefined, earlier, pass).finally(() => earlier.then(pass))

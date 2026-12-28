@@ -320,6 +320,7 @@ export type PhotoSplit =
       readonly width: number
       readonly height: number
       readonly clear: boolean
+      readonly trouble?: "angled" | "photo" | "small"
       readonly layers: readonly SplitPart[]
     }
   | PhotoRefusal

@@ -10,6 +10,7 @@ import { outOf } from "../split-check.js"
 import type { Split } from "../split-layers.js"
 import { likenessOf } from "../split-like.js"
 import { screenSwap } from "../screen-swap.js"
+import { photoRefusal } from "../split-needs.js"
 import { pieceOf, placedAt, shownOf } from "../split-piece.js"
 import { splitAnswer, swapAnswer } from "../split-words.js"
 
@@ -125,6 +126,8 @@ export const split = defineOperation({
       ...(shown.crop === undefined ? {} : { crop: shown.crop }),
     })
     if (!answered.ok) return at.refuse(told(false, { ...answered, field: "target" }))
+    const angled = photoRefusal(answered)
+    if (angled !== undefined) return at.refuse(refused("field", { field: "target", note: angled }))
     checkFit(at, answered, shown.at.w)
     const grouped = withGroups(answered.layers)
     const found = { ...answered, layers: grouped.length > mostLayers ? answered.layers : grouped }

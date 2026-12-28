@@ -188,6 +188,7 @@ export const filmCopy = {
     more: (names: string, count: number) => `${names} and ${String(count)} more`,
     other: "This looks like another screen, so it's with your message to Aira.",
     unsplit: "This part of the video can't take a new screenshot, so it's with your message to Aira.",
+    blurry: "This is a photo of a screen or too small to read. Drop the screenshot itself. The video is as it was.",
     failed: "The new screenshot couldn't be put in. The video is as it was. Try again.",
   },
   export: {

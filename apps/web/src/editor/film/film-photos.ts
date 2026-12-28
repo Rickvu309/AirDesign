@@ -23,6 +23,17 @@ export function nameFor(file: string, screen = false): string | undefined {
   return name === "" || name.length > longest || fromCamera.test(name) ? undefined : name
 }
 
+type Taken = { readonly name: string; readonly lastModified: number }
+const dated = /\d{4}[-_. ]?\d\d[-_. ]?\d\d/
+
+export function inOrder<Own extends Taken>(files: readonly Own[]): readonly Own[] {
+  const stems = new Set(files.map(({ name }) => name.replace(/\d+/g, "#")))
+  const isNumbered = stems.size === 1 && !files.some(({ name }) => dated.test(name))
+  if (isNumbered) return files.toSorted((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }))
+  const times = new Set(files.map(({ lastModified }) => lastModified))
+  return times.size === files.length ? files.toSorted((a, b) => a.lastModified - b.lastModified) : files
+}
+
 export function freeName(name: string, taken: readonly string[]): string {
   let free = name
   for (let count = 2; taken.includes(free); count += 1) free = `${name} ${String(count)}`
