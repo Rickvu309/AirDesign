@@ -54,8 +54,8 @@ export function outsOf({ paths, motion, spans, where, beats }: Standing): readon
 
   const pointers = order.filter((layer) =>
     motion[layer]?.moves.some(
-      ({ press, from, to, steps = [] }) =>
-        press === true || [from, to, ...steps].some((pose) => pose?.on !== undefined),
+      (move) =>
+        move.press === true || [move.from, move.to, ...(move.steps ?? [])].some((pose) => pose?.on !== undefined),
     ),
   )
   const arrivals = order.flatMap((layer) => {

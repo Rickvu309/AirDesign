@@ -2,6 +2,7 @@ import type { Move } from "@airdesign/doom"
 import type { Fault } from "../plan/when.js"
 import type { Cue, FlatShot } from "../shot.js"
 import { lastBeat } from "./beats.js"
+import { type Brief, briefsIn } from "./brief.js"
 import { type Places, placesIn, staysIn } from "./places.js"
 import { turnsIn, type Staged } from "./staged.js"
 import { type Over, oversIn } from "./over.js"
@@ -21,6 +22,7 @@ export type ToldShot = {
   readonly join?: string
   readonly jumps: readonly Jump[]
   readonly idle: readonly number[]
+  readonly briefs: readonly Brief[]
   readonly short: readonly Short[]
   readonly overs: readonly Over[]
   readonly strays: readonly Stray[]
@@ -119,6 +121,11 @@ export function toldOf(
     return { ...seen, into: { pair, stays: staysIn(...pair) } }
   })
   const shorts = shortsIn(film)
+  const cutsTo = (at: number): Places | undefined => {
+    const next = staged[at + 1]
+    const { same, join } = next?.plan.shot ?? {}
+    return next === undefined || (same ?? join) !== undefined ? undefined : aloneIn(next)
+  }
   return shots.flatMap((at) => {
     const each = film[at]
     if (each === undefined) return []
@@ -133,6 +140,7 @@ export function toldOf(
         ...(own.join === undefined ? {} : { join: own.join.how }),
         jumps: into === undefined ? [] : jumpsInto(each.staged, before!, into.pair, into.stays),
         idle: idleIn(each.staged, at < staged.length - 1),
+        briefs: briefsIn(each.staged, aloneIn(each.staged), bpm, cutsTo(at)),
         short: shorts[at]!,
         overs,
         strays,

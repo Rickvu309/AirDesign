@@ -425,3 +425,18 @@ it("hears rows tied to the first as one run, which the first one's sound changes
   expect(said(two)).toContain("ding")
   expect(own.map(({ layer }) => layer)).toEqual(["r:0", "r:1", "r:2"])
 })
+
+it("clicks when a layer gives way by itself, keeps its other sounds, and clicks on the last beat of a shot", () => {
+  const gives = { for: 0.1, back: true, press: "own", to: { scale: 0.96 } } as const
+  const moves: Said = {
+    "n:1": [
+      { at: 0, for: 1, from: { x: -500 } },
+      { at: 2, ...gives },
+    ],
+  }
+  expect(said(heard(moves))).toEqual(["land", "click"])
+  expect(said(heard({ ...moves, "n:2": [{ at: 2, ...gives }] }))).toEqual(["land", "click"])
+  const softer: Said = { "n:1": moves["n:1"]!.map((move, at) => (at === 1 ? { ...move, sound: { loud: 0.5 } } : move)) }
+  expect(heard(softer)).toMatchObject([{ sound: "land" }, { sound: "click", loud: 0.5 }])
+  expect(said(heard(moves, { timing: { beats: 2.1 } }))).toEqual(["land", "click"])
+})

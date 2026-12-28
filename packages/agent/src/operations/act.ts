@@ -24,6 +24,7 @@ type Asked = {
 type Act = { readonly takes: readonly string[]; readonly play: (asked: Asked) => Played }
 
 const mostMoves = 32
+const noHand = "Played without a hand. To show who does it, give pointer: an arrow, or a round layer for a finger."
 const mostBeats = 256
 const starts = ["at", "with", "after", "plus"] as const
 
@@ -46,16 +47,16 @@ const worded = ({ laid, target, wrong }: Asked) =>
 const acts: Readonly<Record<string, Act>> = {
   press: {
     takes: ["pointer", "selects"],
-    play: ({ laid, target, layer, many }) =>
-      press(laid, { target, pointer: layer("pointer"), selects: many("selects") ?? [] }),
+    play: ({ laid, target, maybe, many }) =>
+      press(laid, { target, pointer: maybe("pointer"), selects: many("selects") ?? [] }),
   },
-  tap: { takes: ["pointer"], play: ({ laid, target, layer }) => tap(laid, { target, pointer: layer("pointer") }) },
+  tap: { takes: ["pointer"], play: ({ laid, target, maybe }) => tap(laid, { target, pointer: maybe("pointer") }) },
   drag: {
     takes: ["pointer", "to", "carry", "over", "selects"],
     play: (asked) => {
-      const { laid, target, layer, many, wrong } = asked
+      const { laid, target, maybe, many, wrong } = asked
       const [carry, selects] = [many("carry") ?? [], many("selects") ?? []]
-      const pointer = layer("pointer")
+      const pointer = maybe("pointer")
       const played = drag(laid, { target, pointer, to: goalOf(asked), over: many("over"), carry, selects })
       if (played.hidden !== undefined)
         wrong(
@@ -270,6 +271,7 @@ export const act = defineOperation({
         return [layer, { ...motion, moves: [...(kept.get(layer) ?? motion.moves), ...moves] }]
       }),
     )
-    return { ...lands, moves: handles }
+    const handless = pointer === undefined && held.takes.includes("pointer")
+    return { ...lands, moves: handles, ...(handless ? { note: noHand } : {}) }
   },
 })

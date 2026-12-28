@@ -3,7 +3,7 @@ import type { NodeId } from "@airdesign/doom"
 import { clamp, far, inColumn, inLine, type Laid, middle, type Moved, type Place, type Played } from "./act.js"
 import { type Point, settle, standing, tidy } from "./act.js"
 
-type Aim = { readonly pointer: NodeId; readonly target: NodeId; readonly selects?: readonly NodeId[] }
+type Aim = { readonly pointer: NodeId | undefined; readonly target: NodeId; readonly selects?: readonly NodeId[] }
 type Drag = Aim & {
   readonly to: NodeId | Point
   readonly carry: readonly NodeId[]
@@ -17,11 +17,15 @@ const dip = 0.1
 const rests = 0.12
 const onTop = 0.01
 const handOnTop = 3 * onTop
+const [pressed, tapped] = [0.955, 0.965] as const
+const grips = { feel: "snappy", pivot: tip } as const
 const down = { for: dip, feel: "snappy", back: true } as const
 
 const reach = ({ size }: Laid, from: Point, to: Point) => tidy(clamp(0.55 + (far(from, to) / size.w) * 2.1, 0.6, 1.5))
 
-function meet(laid: Laid, { pointer, target }: Aim, aside: Point) {
+type Hand = Aim & { readonly pointer: NodeId }
+
+function meet(laid: Laid, { pointer, target }: Hand, aside: Point) {
   const [there, hand] = [laid.place(target), laid.place(pointer)]
   const centre = middle(there)
   const point = { x: centre.x + there.w * aside.x + hand.w / 2, y: centre.y + there.h * aside.y + hand.h / 2 }
@@ -30,7 +34,7 @@ function meet(laid: Laid, { pointer, target }: Aim, aside: Point) {
   return { point, to }
 }
 
-function arrive(laid: Laid, aim: Aim, aside: Point) {
+function arrive(laid: Laid, aim: Hand, aside: Point) {
   const long = reach(laid, middle(laid.place(aim.pointer)), meet(laid, aim, aside).point)
   const there = laid.later(long + rests)
   return { long, there, ...meet(there, aim, aside) }
@@ -51,11 +55,20 @@ const appears =
   (at: number) =>
   (layer: NodeId): Moved => ({ layer, at, move: { for: 0, feel: "cut", from: { opacity: 0 } } })
 
-export function press(laid: Laid, { pointer, target, selects = [] }: Aim): Played {
+const gives = (laid: Laid, target: NodeId, by: number) => ({ scale: tidy(laid.own(target).scale * by) })
+const itself = { press: "own" } as const
+const alone = (laid: Laid, { target, selects = [] }: Aim, by: number): Played => ({
+  lands: { layer: target, at: 0, move: { ...down, ...itself, to: gives(laid, target, by) } },
+  beside: selects.map(appears(dip)),
+})
+
+export function press(laid: Laid, aim: Aim): Played {
+  const { pointer, target, selects = [] } = aim
+  if (pointer === undefined) return alone(laid, aim, pressed)
   const { long, there, to } = arrive(laid, { pointer, target }, onButton)
   const at = long + rests
   return {
-    lands: { layer: target, at, move: { ...down, to: { scale: tidy(there.own(target).scale * 0.955) } } },
+    lands: { layer: target, at, move: { ...down, to: gives(there, target, pressed) } },
     beside: [
       ...wakes(there, pointer, long),
       { layer: pointer, at: 0, move: { for: long, feel: "soft", pivot: tip, to } },
@@ -65,11 +78,13 @@ export function press(laid: Laid, { pointer, target, selects = [] }: Aim): Playe
   }
 }
 
-export function tap(laid: Laid, { pointer, target }: Aim): Played {
+export function tap(laid: Laid, aim: Aim): Played {
+  const { pointer, target } = aim
+  if (pointer === undefined) return alone(laid, aim, tapped)
   const { w, h } = laid.place(target)
   const on = { on: target, x: tidy(w * 0.06), y: tidy(h * 0.08) }
   return {
-    lands: { layer: target, at: 0.2, move: { ...down, to: { scale: tidy(laid.own(target).scale * 0.965) } } },
+    lands: { layer: target, at: 0.2, move: { ...down, to: gives(laid, target, tapped) } },
     beside: [
       { layer: pointer, at: 0, move: { for: 0, feel: "cut", to: { ...on, opacity: 0, scale: 1.5, lift: handOnTop } } },
       { layer: pointer, at: 0, move: { for: 0.2, feel: "snappy", press: true, to: { opacity: 1, scale: 1 } } },
@@ -108,7 +123,8 @@ function passing(laid: Laid, { pointer, target, to, carry, over, selects = [] }:
 
 export function drag(before: Laid, asked: Drag): Played {
   const { pointer, target, to, selects = [] } = asked
-  const { there: laid, ...hand } = arrive(before, { pointer, target }, onCard)
+  const hand = pointer === undefined ? undefined : arrive(before, { pointer, target }, onCard)
+  const laid = hand?.there ?? before
   const carried = [...new Set([...asked.carry, ...selects])].filter((each) => !laid.within(each, target))
   const [start, own, place] = [middle(laid.place(target)), laid.own(target), standing(laid, target)]
   const { axis, rows, slot } = passing(laid, asked)
@@ -121,7 +137,7 @@ export function drag(before: Laid, asked: Drag): Played {
         ? middle(laid.place(to))
         : to
       : laid.goes(target, { x: own.x, y: own.y, [along]: own[along] + slides })
-  const lift = hand.long + rests
+  const lift = hand === undefined ? 0 : hand.long + rests
   const go = lift + 0.2
   const goes = tidy(clamp(0.7 + reach(laid, start, end) * 0.6, 1, 1.6))
   const land = go + goes
@@ -153,30 +169,39 @@ export function drag(before: Laid, asked: Drag): Played {
     const at = go + goes * clamp(0.28 + passed * 0.34, 0.2, 0.8)
     return { layer: each.layer, at, move: { for: 0.45, feel: settle, to: { [along]: goal } } }
   })
+  const held = (layer: NodeId, { long, to, point }: NonNullable<typeof hand>): readonly (readonly Moved[])[] => [
+    [
+      ...wakes(laid, layer, long),
+      { layer, at: 0, move: { for: long, feel: "soft", pivot: tip, to } },
+      { layer, at: lift, move: { for: dip, ...grips, press: true, to: { scale: 0.86, lift: high + 1 } } },
+    ],
+    travels(layer, point),
+    [{ layer, at: land + 0.1, move: { for: dip, ...grips, sound: "click", to: { scale: 1, lift: handOnTop } } }],
+  ]
   const { w, h } = laid.place(target)
   const lies = { ...beyond(laid.place(target)), w, h }
-  const hidden = laid.hides(target, lies, [pointer, ...carried, ...rows])
+  const hidden = laid.hides(target, lies, [...(pointer === undefined ? [] : [pointer]), ...carried, ...rows])
   const stays = hidden === undefined ? 0 : onTop
   const high = Math.round(clamp(Math.min(w, h) * 0.15, 3, 30))
   const tilt = rows.length === 0 ? [{}, {}] : [{ rotate: 1.4 }, { rotate: 0 }]
   const [lands, ...rest] = travels(target, start)
+  const pressing = pointer === undefined ? itself : {}
+  const [comes = [], follows = [], lets = []] = pointer === undefined || hand === undefined ? [] : held(pointer, hand)
   const snaps = { for: 0.2, feel: "snappy" } as const
   return {
     lands,
     hidden: hidden?.beside === false ? hidden.by : undefined,
     beside: [
-      ...wakes(laid, pointer, hand.long),
-      { layer: pointer, at: 0, move: { for: hand.long, feel: "soft", pivot: tip, to: hand.to } },
-      {
-        layer: pointer,
-        at: lift,
-        move: { for: dip, feel: "snappy", pivot: tip, press: true, to: { scale: 0.86, lift: high + 1 } },
-      },
+      ...comes,
       ...selects.map(appears(lift + dip)),
-      { layer: target, at: lift, move: { ...snaps, to: { scale: tidy(own.scale * 1.035), lift: high, ...tilt[0] } } },
+      {
+        layer: target,
+        at: lift,
+        move: { ...snaps, ...pressing, to: { scale: tidy(own.scale * 1.035), lift: high, ...tilt[0] } },
+      },
       ...carried.map((layer): Moved => ({ layer, at: lift, move: { ...snaps, to: { lift: high } } })),
       ...rest,
-      ...travels(pointer, hand.point),
+      ...follows,
       ...carried.flatMap((layer) => travels(layer, middle(laid.place(layer)))),
       ...makesRoom,
       {
@@ -185,11 +210,7 @@ export function drag(before: Laid, asked: Drag): Played {
         move: { for: 0.3, feel: "snappy", to: { scale: own.scale, lift: stays, ...tilt[1] } },
       },
       ...carried.map((layer): Moved => ({ layer, at: land, move: { ...snaps, to: { lift: stays } } })),
-      {
-        layer: pointer,
-        at: land + 0.1,
-        move: { for: dip, feel: "snappy", pivot: tip, sound: "click", to: { scale: 1, lift: handOnTop } },
-      },
+      ...lets,
     ],
   }
 }
