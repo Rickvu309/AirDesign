@@ -19,7 +19,7 @@ const legsIn = ({ steps, back, repeat = 0 }: Move) =>
   Math.max(1, steps?.filter(({ at }) => at > 0).length ?? (back === true ? 2 : 1)) * (1 + repeat)
 const travels = ({ steps, back, repeat = 0 }: Move) => steps !== undefined || back === true || repeat > 0
 
-function followedIn({ plan }: Staged, { paths, placeAt }: Places, inSeconds: (beats: number) => number) {
+export function followedIn({ plan }: Staged, { paths, placeAt }: Places, inSeconds: (beats: number) => number) {
   return (layer: string, move: Move, { start, end }: Stretch): number => {
     const path = paths.get(layer)
     if (path === undefined) return followed.least

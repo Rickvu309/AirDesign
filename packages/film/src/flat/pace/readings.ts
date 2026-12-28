@@ -51,7 +51,8 @@ export function readingsIn(staged: Staged, places: Places, bpm: number) {
       if (high < reading.letter) return []
       const stands = inSeconds(over.reduce((long, { start, end }) => long + end - start, 0))
       const steady = stands * Math.min(1, (moves * calmer) / reading.speed)
-      return [{ over, seconds: Math.max(reading.start + words * reading.each, steady) }]
+      const least = reading.start + words * reading.each
+      return [{ layer, over, stands, least, seconds: Math.max(least, steady) }]
     })
   })
 }

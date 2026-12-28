@@ -52,7 +52,7 @@ export function useLengths(
     const shots = cuts.map(({ slide }) => memory.asMade(view, slide))
     return { shots, stood: seen(standing(view, shots)) }
   }, [client, cuts, memory, seen])
-  const times = useShotTimes(cuts, film?.bpm, made)
+  const { times, present } = useShotTimes(cuts, film?.bpm, made)
   const shots = useMemo(() => made.shots.map((shot, at) => ({ ...shot, times: times[at] })), [made, times])
   const [held, setDraft] = useState<FilmDraft | null>(null)
   const slides = new Set<doom.NodeId>(cuts.map(({ slide }) => slide))
@@ -75,5 +75,5 @@ export function useLengths(
     client.push(changed.flatMap(({ writes }) => writes))
   }
   const rooms = cuts.map((cut, at) => roomIn(cut, shots[at]!, film?.bpm ?? 120))
-  return { rooms, times, draft, shown, onDraft: setDraft, onLength }
+  return { rooms, times, present, draft, shown, onDraft: setDraft, onLength }
 }

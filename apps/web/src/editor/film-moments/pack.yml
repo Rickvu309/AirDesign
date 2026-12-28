@@ -1,0 +1,17 @@
+layer: feature
+dependencies:
+  - packages/doom#runtime
+  - packages/film
+  - apps/web/src/components
+  - apps/web/src/copy
+  - apps/web/src/film-read
+  - apps/web/src/editor/deck-session
+  - apps/web/src/lib
+enforce_folder_privacy: true
+public: [index.ts]
+door:
+  index.ts:
+    shot-line.tsx: [lineRoom, ShotLine]
+    use-moments.ts: [Moments, useMoments]
+max_public_names: 5
+max_lines: 700

@@ -1,5 +1,6 @@
 import { expect, type Page } from "@playwright/test"
 import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
+import { filmMomentsCopy } from "../../apps/web/src/copy/film-moments-copy.ts"
 import { filmTimeCopy } from "../../apps/web/src/copy/film-time-copy.ts"
 import { undoCopy } from "../../apps/web/src/copy/undo-copy.ts"
 import { test } from "./api-stack"
@@ -35,7 +36,8 @@ test("a person sees what happens in a shot, goes there, and makes it shorter wit
   await page.goto(`/s/${deck}`)
   await opened(page)
   const button = (name: string) => page.getByRole("button", { name, exact: true })
-  const happens = (kind: Parameters<typeof filmTimeCopy.happens>[0]) => button(filmTimeCopy.happens(kind, "Card")!)
+  const happens = (kind: Parameters<typeof filmMomentsCopy.happens>[0]) =>
+    button(filmMomentsCopy.happens(kind, "Card")!)
   await expect(clock(page)).toHaveText("0:00.0 / 0:08.0")
   await happens("moves").click()
   await expect(clock(page)).toHaveText("0:05.0 / 0:08.0")

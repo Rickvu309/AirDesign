@@ -38,6 +38,7 @@ public:
   - fill-copy.ts
   - film-copy.ts
   - film-shape-copy.ts
+  - film-moments-copy.ts
   - film-time-copy.ts
   - format-copy.ts
   - geometry-copy.ts
@@ -66,5 +67,5 @@ public:
   - text-copy.ts
   - undo-copy.ts
   - usage-copy.ts
-max_public_names: 315
+max_public_names: 346
 max_lines: 4800
