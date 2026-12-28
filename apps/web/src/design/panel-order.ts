@@ -1,10 +1,13 @@
+import type { Product } from "@airdesign/doom"
 import type { SectionName } from "./panel"
 
 export type PanelKind = "text" | "shape" | "picture" | "icon" | "connector" | "group" | "frame" | "many"
 
 type PanelSectionName = SectionName | "selectionColors" | "theme" | "background"
 
-const panelOrder: Readonly<Record<PanelKind | "slide", readonly PanelSectionName[]>> = {
+type PanelOrder = Readonly<Record<PanelKind | "slide", readonly PanelSectionName[]>>
+
+const panelOrder: PanelOrder = {
   text: ["alignment", "appearance", "text", "link", "textFill"],
   shape: ["alignment", "appearance", "fills", "border", "selectionColors", "geometry"],
   picture: ["alignment", "appearance", "pictureFill", "border"],
@@ -16,10 +19,24 @@ const panelOrder: Readonly<Record<PanelKind | "slide", readonly PanelSectionName
   slide: ["theme", "background", "selectionColors"],
 }
 
+const videoOrder: PanelOrder = {
+  text: ["textFill", "text", "appearance", "alignment"],
+  shape: ["fills", "selectionColors", "appearance", "geometry", "border", "alignment"],
+  picture: ["pictureFill", "appearance", "border", "alignment"],
+  icon: ["pictureFill", "appearance", "alignment"],
+  connector: ["border", "text", "appearance", "alignment"],
+  group: ["selectionColors", "appearance", "alignment"],
+  frame: ["fills", "selectionColors", "appearance", "border", "alignment"],
+  many: ["textFill", "fills", "selectionColors", "text", "appearance", "border", "alignment"],
+  slide: ["background", "selectionColors"],
+}
+
 export function panelSections(
   kind: PanelKind | "slide",
   selection: readonly PanelKind[] = [],
+  product: Product = "deck",
 ): readonly PanelSectionName[] {
-  const offered = selection.map((each) => panelOrder[each])
-  return panelOrder[kind].filter((section) => offered.every((kinds) => kinds.includes(section)))
+  const order = product === "motion" ? videoOrder : panelOrder
+  const offered = selection.map((each) => order[each])
+  return order[kind].filter((section) => offered.every((kinds) => kinds.includes(section)))
 }

@@ -50,6 +50,21 @@ describe("the colour list", () => {
     expect(markup).not.toContain(`aria-label="${colorCopy.hue}"`)
   })
 
+  it("shows only the video's own colours in a video, and presses one a layer takes from the theme", () => {
+    const own: Palette = { ...palette, deck: ["C00000", "8FAADC", "4472C4"] }
+    const markup = renderToStaticMarkup(
+      openedAs("motion", <PickerBody title="Fill" value={tint} palette={own} onPick={() => undefined} />),
+    )
+    expect(markup).toContain(colorFileCopy.motion.own)
+    expect(markup).not.toContain(colorCopy.template)
+    expect(buttons(markup)).toEqual([
+      { name: colorCopy.add, pressed: "" },
+      { name: "C00000", pressed: "false" },
+      { name: "8FAADC", pressed: "true" },
+      { name: "4472C4", pressed: "false" },
+    ])
+  })
+
   it("opens Add color onto the picker, where the tint in use is pressed and the template colors stay out of a hex field", () => {
     const open = renderToStaticMarkup(
       openedAs("deck", <PickerBody title="Fill" picking value={tint} palette={palette} onPick={() => undefined} />),

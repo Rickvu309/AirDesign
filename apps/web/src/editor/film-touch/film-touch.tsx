@@ -14,11 +14,14 @@ import {
 } from "@/editing/slide-geometry"
 import { CanvasOverlay, type Preview, useCanvasPointer } from "../canvas-gestures/index"
 import { kept, noSelection, type Selection, useCanvasView } from "../deck-session/index"
+import { useDesignShown } from "../design-panel/index"
 import { useFingerPointer, useLatestCallback } from "../slide-list/index"
 import { TextHost, useTextSession } from "../text/index"
+import { AskHere, askPlace, usePressed } from "./ask-here"
 import { FilmParents } from "./film-parents"
 import { OwnPlace } from "./own-place"
 import {
+  besides,
   chainsUnder,
   leftFrom,
   lessLayer,
@@ -95,6 +98,8 @@ export function FilmTouch({
   const picture = useRef<HTMLDivElement>(null)
   const [preview, setPreview] = useState<Preview | null>(null)
   const [hover, setHover] = useState<doom.NodeId | null>(null)
+  const [pressed, onPressed] = usePressed()
+  const [carried, setCarried] = useState(false)
   const finger = useFingerPointer()
   const { size, theme } = doom.deckOf(view)
   const scale = spot.width / size.w
@@ -110,10 +115,11 @@ export function FilmTouch({
   const { session } = text
   const typing = session?.node ?? null
   if (typing !== typed) setTyped(typing)
+  const tuned = useDesignShown(client)
   const shown = useMemo(() => {
-    const writes = [...(preview?.writes ?? []), ...text.preview]
+    const writes = [...(preview?.writes ?? []), ...tuned, ...text.preview]
     return writes.length === 0 ? view : doom.viewOf(view, [{ once: "preview", author, writes }])
-  }, [view, preview, text.preview])
+  }, [view, preview, tuned, text.preview])
   const painted = useDoomSlide(shown, slide, 1)
   const geometry = useMemo(() => (painted.nodes === null ? nothing : geometryOf(painted.nodes)), [painted.nodes])
   const tried = useRef<AnyFilm["shots"][number]>(undefined)
@@ -280,6 +286,7 @@ export function FilmTouch({
 
   const aimAt = (event: DragEvent) => {
     if (!event.dataTransfer.types.includes("Files")) return
+    setCarried(true)
     if (playing.get()) scrub(frame.get())
     const at = { x: event.clientX, y: event.clientY }
     onAim(carriesPicture(event.dataTransfer) ? screenUnder(view, allUnder(at)) : null)
@@ -293,6 +300,16 @@ export function FilmTouch({
     ...(aimed === null ? [] : [aimed]),
     ...(typed === null ? [] : [typed]),
   ])
+  const quiet = session !== null || preview !== null || pressed
+  const ask = quiet
+    ? null
+    : askPlace({
+        things: current.ids.flatMap((id) => standing.byId.get(id) ?? []),
+        others: besides(scene, current.ids),
+        scale,
+        picture: spot,
+        finger,
+      })
   const lead = preview === null || current.ids[0] === undefined ? null : spotOf(scene, current.ids[0])
   const over =
     preview === null || lead === null
@@ -313,7 +330,10 @@ export function FilmTouch({
       role="application"
       aria-label={filmCopy.touch.picture}
       className="absolute inset-0 touch-none overflow-hidden outline-none select-none"
-      onPointerDown={press}
+      onPointerDown={(event) => {
+        if (event.button === 0) onPressed()
+        press(event)
+      }}
       onPointerMove={pointer.move}
       onPointerUp={(event) => {
         letGo()
@@ -329,8 +349,11 @@ export function FilmTouch({
       }}
       onDragOver={aimAt}
       onDragLeave={(event) => {
-        if (!(event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget))) onAim(null)
+        if (event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget)) return
+        setCarried(false)
+        onAim(null)
       }}
+      onDrop={() => setCarried(false)}
     >
       <div ref={picture} className="absolute" style={spot}>
         {session === null || painted.nodes === null ? null : (
@@ -371,6 +394,7 @@ export function FilmTouch({
           finger={finger}
         />
         <ScreenAimed corners={aimed === null ? undefined : standing.byId.get(aimed)?.corners} scale={scale} />
+        {ask === null ? null : <AskHere at={ask} away={carried} onAsk={onAsk} />}
       </div>
       {session !== null ? null : (
         <FilmParents
@@ -380,7 +404,7 @@ export function FilmTouch({
           spot={spot}
           onHover={setHover}
           onPick={(id) => onSelection({ ids: [id], inside: null })}
-          onAsk={onAsk}
+          onAsk={ask === null && !quiet ? onAsk : null}
         >
           {format === null ? null : <OwnPlace format={format} slide={slide} ids={current.ids} />}
         </FilmParents>
