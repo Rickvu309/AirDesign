@@ -8,12 +8,14 @@ import {
 } from "react"
 import type { WelcomeStarter, WelcomeSuggestions } from "@/aira/aira-welcome"
 import type { AiraOpening } from "@/aira/aira-opening"
+import type { AiraPointing } from "@/aira/use-target-until-dismissed"
 import type { AiraEnd, AiraExchange, OtherFile } from "@/aira/aira-chat"
 import { chatTitle } from "@/aira/aira-history"
 
 export type AiraRemote = {
   readonly ask: (text: string) => boolean
   readonly write: (text: string) => void
+  readonly focus: () => void
   readonly stop: () => void
   readonly attach: (files: readonly File[]) => void
   readonly wait: () => void
@@ -73,6 +75,7 @@ export type AiraReach = {
   readonly suggestions?: WelcomeSuggestions | undefined
   readonly photos?: AiraPhotos
   readonly opening?: AiraOpening | undefined
+  readonly pointing?: AiraPointing | undefined
 }
 
 export function useAiraNow(now: AiraNow, onNow: AiraReach["onNow"]) {
@@ -102,14 +105,18 @@ export function useAiraRemote(
 ) {
   const add = (text: string) =>
     setDraft((held) => (held.trim() === "" ? text : held.endsWith(text) ? held : `${held}\n\n${text}`))
+  const focus = () => {
+    requestAnimationFrame(() => field.current?.focus())
+  }
   useImperativeHandle(remote, () => ({
     ask: (text) => ask(text),
     attach,
     wait: release,
     write: (text) => {
       add(text)
-      requestAnimationFrame(() => field.current?.focus())
+      focus()
     },
+    focus,
     stop: () => stopper.current?.abort(),
   }))
 }

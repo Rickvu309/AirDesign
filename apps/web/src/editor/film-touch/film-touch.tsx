@@ -31,7 +31,8 @@ import { type AnyFilm, type LayersCut, readFilm, type ReadLayers } from "@/film-
 import { placeAt } from "@/film-watch/film-time"
 import type { FilmPlayer } from "@/film-watch/use-film-player"
 import type { Hand } from "./film-edit"
-import { wordsAt } from "./film-words"
+import { wordsAt, wordsNow } from "./film-words"
+import { thingName } from "./thing-name"
 import { placedByOthers } from "./thing-placed"
 import { TouchKeys } from "./touch-keys"
 import { useStood } from "./use-stood"
@@ -40,6 +41,11 @@ const nothing: SlideGeometry = { roots: [], byId: new Map() }
 const author: doom.Author = { kind: "person", id: "preview" }
 const nowhere = () => undefined
 const unmoved = { position: () => ({ x: 0, y: 0 }), moveTo: nowhere }
+
+export type Standing = {
+  readonly left: readonly doom.NodeId[]
+  readonly named: { readonly id: doom.NodeId; readonly name: string } | null
+}
 
 export function FilmTouch({
   deck,
@@ -52,6 +58,8 @@ export function FilmTouch({
   selection,
   onSelection,
   onHold,
+  onAsk,
+  onStanding,
 }: {
   readonly deck: string
   readonly client: Hand
@@ -63,6 +71,8 @@ export function FilmTouch({
   readonly selection: Selection
   readonly onSelection: (next: Selection) => void
   readonly onHold: (held: boolean) => void
+  readonly onAsk: () => void
+  readonly onStanding: (standing: Standing) => void
 }) {
   const { slide } = cut
   const { view, slides } = useCanvasView(client, slide)
@@ -112,6 +122,17 @@ export function FilmTouch({
   const alive = kept(selection, geometry)
   const seen = alive.ids.filter((id) => !leftFrom(scene, id))
   const current = seen.length === alive.ids.length ? alive : { ...alive, ids: seen }
+
+  const nameNow = (id: doom.NodeId) => thingName(view, id, wordsNow(view, cut, id, beat))
+  const [first] = current.ids
+  const present: Standing = {
+    left: alive.ids.filter((id) => !seen.includes(id)),
+    named: first === undefined ? null : { id: first, name: nameNow(first) },
+  }
+  const told = stood === null ? null : JSON.stringify(present)
+  useEffect(() => {
+    if (told !== null) onStanding(JSON.parse(told) as Standing)
+  }, [told, onStanding])
 
   const pictureAt = ({ x, y }: Point): Point => {
     const box = picture.current?.getBoundingClientRect()
@@ -295,14 +316,15 @@ export function FilmTouch({
           finger={finger}
         />
       </div>
-      {current.ids.length !== 1 || session !== null ? null : (
+      {first === undefined || session !== null ? null : (
         <FilmParents
-          view={view}
+          name={nameNow}
           geometry={geometry}
-          id={current.ids[0]!}
+          ids={current.ids}
           spot={spot}
           onHover={setHover}
           onPick={(id) => onSelection({ ids: [id], inside: null })}
+          onAsk={onAsk}
         />
       )}
       {current.ids.length === 0 && session === null ? null : (

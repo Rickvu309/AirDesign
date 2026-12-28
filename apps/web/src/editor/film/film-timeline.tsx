@@ -173,7 +173,6 @@ export function FilmTimeline({
   readOnly,
   moving,
   shotMenu,
-  onShot,
   ...edits
 }: Edits & {
   readonly cuts: readonly FilmCut[]
@@ -184,7 +183,6 @@ export function FilmTimeline({
   readonly readOnly: boolean
   readonly moving: ShotMoving
   readonly shotMenu: ShotMenu
-  readonly onShot: (slide: FilmCut["slide"]) => void
 }) {
   const [room, setHost] = useRoom()
   const scroller = useRef<HTMLDivElement>(null)
@@ -253,7 +251,6 @@ export function FilmTimeline({
               event.currentTarget.setPointerCapture(event.pointerId)
               seekTo(event)
               const slide = cuts.find((cut) => cut.slide === tile?.getAttribute("data-film-shot"))?.slide
-              if (slide !== undefined) onShot(slide)
               if (readOnly || tile === null || slide === undefined || scroller.current === null) return
               moving.take(event, { slide, tile, beatWidth, strip: scroller.current })
             }}
@@ -311,7 +308,6 @@ export function FilmTimeline({
                       }}
                       onClick={(event) => {
                         if (event.detail !== 0 && !touched.current) return
-                        onShot(cut.slide)
                         player.scrub(startOf(shown, index))
                       }}
                     >

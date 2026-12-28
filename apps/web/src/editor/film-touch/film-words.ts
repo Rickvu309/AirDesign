@@ -47,6 +47,9 @@ function saidAt(view: doom.Doom, { spans }: LayersCut, node: doom.NodeId, beat: 
   return said
 }
 
+export const wordsNow = (view: doom.Doom, cut: LayersCut, node: doom.NodeId, beat: number): string | undefined =>
+  charsOf(view, saidAt(view, cut, node, beat))
+
 function besideIn(cuts: readonly FilmCut[]): readonly Beside[] {
   return cuts.slice(1).flatMap((cut, at): Beside[] => {
     const before = cuts[at]!

@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { leaveWithSignOut } from "@/account/sign-out"
 import { ActionPill } from "@/components/ui/action-pill"
 import { Announcer } from "@/components/ui/announcer"
-import { StatusPill } from "@/components/ui/status-pill"
 import { cn } from "@/lib/class-names"
 import { filmCopy } from "@/copy/film-copy"
 import { useSaveNotice } from "@/editing/save-shown"
@@ -30,7 +29,6 @@ import {
   PanelToggle,
   ResizablePanel,
   useAiraTabTitle,
-  useAiraTarget,
   useChangedState,
   useKeptOpen,
   useKeptPanel,
@@ -43,6 +41,7 @@ import { FilmShapeControl, useFilmShape, useNewShape } from "../film-shape/index
 import { ExportControl } from "./export-control"
 import { materialIn } from "./film-photos"
 import { FilmAira } from "./film-aira"
+import { FilmDrop } from "./film-drop"
 import { FilmHead } from "./film-head"
 import { FilmStage } from "./film-stage"
 import { FilmStart } from "./film-start"
@@ -55,6 +54,8 @@ import { lengthWrites, shotWrites } from "./film-writes"
 import { barHeight, type FilmTool, IdeaTray, trayHeight } from "./idea-tray"
 import { type AnyFilm, type FilmCut, filmOf, isPhotoCut, type PhotoCut, readFilm } from "@/film-read/read-film"
 import { useFilmKeys } from "./use-film-keys"
+import { useFilesForAira } from "./use-files-for-aira"
+import { useFilmTarget } from "./use-film-target"
 import { useFilmName } from "./use-film-name"
 import { useFilmPhotos } from "./use-film-photos"
 import { filmMedia } from "@/film-read/film-media"
@@ -127,7 +128,6 @@ export function FilmScreen({
         ),
       )
   })
-  const shotMenu = useShotMenu(read.cuts, change)
   const push = (writes: readonly doom.Write[]) => {
     if (writes.length > 0) client.push(writes)
   }
@@ -188,11 +188,17 @@ export function FilmScreen({
   const slides = useMemo(() => read.cuts.map(({ slide }) => slide), [read.cuts])
   const [picks, setPicks] = useState(nothingPicked)
   const selection = picks.slide === cut?.slide ? picks.selection : noSelection
-  const aira = useAiraTarget({ client, slides, slide: cut?.slide, grid: false, layers: selection.ids })
+  const here = cut?.slide
   const remote = useRef<AiraRemote | null>(null)
+  const aira = useFilmTarget({ client, slides, here, things: selection.ids, film: shown, player, remote })
+  const choose = (slide: doom.NodeId, next: Selection) => {
+    setPicks({ slide, selection: next })
+    aira.onChosen(slide, next.ids)
+  }
   const editingRuns = useEditingNow(client, now)
   const compact = useCompactEditor()
   const [airaShown, setAiraShown] = useKeptOpen("slides", compact && film !== null)
+  const [panel, setPanel] = useKeptPanel(id)
   const [talk, setTalk] = useState<AiraNow | null>(null)
   const onNow = useMemo(() => onceAsked(id, setTalk), [id])
   const blank = film === null && !opening && !failed && !viewOnly
@@ -202,19 +208,6 @@ export function FilmScreen({
   const airaOpen = begun || airaShown || starting
   const [airaWorking, setAiraWorking] = useChangedState(false)
   const finishedAway = useAiraTabTitle(name)
-  const here = cut?.slide
-  const { pickSlide } = aira
-  const aimed = useRef<doom.NodeId | undefined>(undefined)
-  const aim = (slide: doom.NodeId | undefined) => {
-    aimed.current = slide
-    pickSlide(slide)
-  }
-  useEffect(() => {
-    const seen = shown === null ? undefined : read.cuts[shotAt(shown, player.frame.get())]?.slide
-    if (aimed.current === seen) return
-    aimed.current = undefined
-    pickSlide(undefined)
-  }, [here, pickSlide, shown, read.cuts, player.frame])
   useEffect(() => {
     client.reportSelection(here === undefined ? undefined : { slide: here, ids: selection.ids })
   }, [client, here, selection.ids])
@@ -240,17 +233,28 @@ export function FilmScreen({
   const notice: ThinNotice | null = stuck ? "newer" : saved
   const bringPhotos = useLatestCallback((files: readonly File[]) => photos.add(files, undefined))
   const goToShot = useLatestCallback(showShot)
-  const givePhotos = (files: readonly File[]) => {
-    if (files.length > 0) remote.current?.attach(files)
+  const openAira = () => {
+    setPanel("agent")
+    setAiraShown(true)
   }
   const askAira = (text: string) => {
-    setAiraShown(true)
+    openAira()
     remote.current?.write(text)
   }
   const sendAira = (text: string) => {
     if (talk?.answering === true || remote.current?.ask(text) !== true) askAira(text)
-    else setAiraShown(true)
+    else openAira()
   }
+  const askAbout = (slide?: doom.NodeId) => {
+    openAira()
+    aira.ask(slide)
+  }
+  const shotMenu = useShotMenu(read.cuts, change, askAbout)
+  const givePhotos = useFilesForAira(airaWorking, (files) => {
+    openAira()
+    remote.current?.attach(files)
+    remote.current?.focus()
+  })
   const stopPhoto = (key: number) => {
     remote.current?.wait()
     photos.stop(key)
@@ -260,7 +264,7 @@ export function FilmScreen({
     openTool("photos")
     photos.add(files, target.cut.slide)
   }
-  const dropping = usePhotoDrop(viewOnly ? null : film === null ? givePhotos : target === null ? null : addPhotos)
+  const dropping = usePhotoDrop(viewOnly ? null : film === null || target === null ? givePhotos : addPhotos)
   const take = (index: number) => {
     if (comparing === null || index >= takes.length || moving.move !== null) return
     shut()
@@ -277,7 +281,6 @@ export function FilmScreen({
     take: comparing === null ? null : take,
   })
   const touched = viewOnly || lost || shape.other !== null || cut === undefined || isPhotoCut(cut) ? null : cut
-  const [panel, setPanel] = useKeptPanel(id)
   const designing = panel === "design" && touched !== null
   const tools = barHeight + (open === null || open === "takes" ? 24 : trayHeight + 32)
   return (
@@ -370,8 +373,10 @@ export function FilmScreen({
                     trial={trial}
                     spot={spot}
                     selection={selection}
-                    onSelection={(selection) => setPicks({ slide: touched.slide, selection })}
+                    onSelection={(next) => choose(touched.slide, next)}
+                    onStanding={aira.onStanding}
                     onHold={hold}
+                    onAsk={() => askAbout()}
                   />
                 )
               }
@@ -413,14 +418,7 @@ export function FilmScreen({
                   onPick={(picked, { shot }) => pick(picked, shot)}
                 />
               )}
-              {dropping.over ? (
-                <div
-                  data-film-drop
-                  className="pointer-events-none absolute inset-2 flex items-start justify-center rounded-xl pt-16 ring-2 ring-ring ring-inset"
-                >
-                  <StatusPill layout="message">{filmCopy.photos.drop}</StatusPill>
-                </div>
-              ) : null}
+              {dropping.over ? <FilmDrop words={(target === null ? filmCopy.start : filmCopy.photos).drop} /> : null}
             </FilmStage>
           )}
         </div>
@@ -435,7 +433,6 @@ export function FilmScreen({
             moving={moving}
             shotMenu={shotMenu}
             onDraft={setDraft}
-            onShot={aim}
             onMusic={(level) => push(musicWrites(client.view(), level))}
             onLength={(cut, beats) => push(lengthWrites(client.view(), cut, beats))}
             onHistory={(kind) => client[kind]()}
@@ -452,6 +449,7 @@ export function FilmScreen({
           photos={photos}
           remote={remote}
           target={aira.target}
+          pointing={aira.pointing}
           hasShots={film !== null || opening}
           slides={slides}
           start={start}
@@ -475,21 +473,14 @@ export function FilmScreen({
             slide={touched.slide}
             slideNumber={current + 1}
             selection={selection}
-            onSelection={(selection) => setPicks({ slide: touched.slide, selection })}
+            onSelection={(next) => choose(touched.slide, next)}
             words={null}
             onCrop={() => undefined}
             onLinkWords={() => undefined}
           />
         </ResizablePanel>
       )}
-      {film === null && dropping.over ? (
-        <div
-          data-film-drop
-          className="pointer-events-none absolute inset-2 flex items-start justify-center rounded-xl pt-16 ring-2 ring-ring ring-inset"
-        >
-          <StatusPill layout="message">{filmCopy.start.drop}</StatusPill>
-        </div>
-      ) : null}
+      {film === null && dropping.over ? <FilmDrop words={filmCopy.start.drop} /> : null}
       {viewOnly ? null : shotMenu.menu}
       <Announcer message={said} />
     </div>

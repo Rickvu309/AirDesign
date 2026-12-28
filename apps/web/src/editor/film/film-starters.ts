@@ -91,9 +91,9 @@ function filmStarters(view: doom.Doom, only: readonly string[] = []): readonly s
 
 type Suggestions = { readonly deck: readonly string[]; readonly selection?: readonly string[] }
 
-export const filmSuggestions = (view: doom.Doom, chosen: readonly string[]): Suggestions => ({
+export const filmSuggestions = (view: doom.Doom, chosen: readonly string[], things = 0): Suggestions => ({
   deck: filmStarters(view),
-  ...(chosen.length === 0 ? {} : { selection: filmStarters(view, chosen) }),
+  ...(chosen.length === 0 ? {} : { selection: things === 0 ? filmStarters(view, chosen) : filmCopy.starters.thing }),
 })
 
 export const sameSuggestions = (held: Suggestions, next: Suggestions): boolean =>

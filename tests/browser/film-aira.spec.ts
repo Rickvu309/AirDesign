@@ -47,8 +47,6 @@ insert({ kind: "shot", name: "Boil", beats: 1, photo: photo.id })`
   await expect(shot(page, "Boil")).toBeVisible()
   await expect(start).toHaveCount(0)
   await expect(page.getByRole("button", { name: "Rename video: A kettle that sings" })).toBeVisible()
-  await shot(page, "Boil").click()
-  await expect(side.getByText("Shot 1", { exact: true })).toBeVisible()
 })
 
 test("a film Aira has just made plays once from its start, without a press", async ({ page, context, stack }) => {

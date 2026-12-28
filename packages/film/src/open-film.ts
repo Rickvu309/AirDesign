@@ -17,6 +17,7 @@ import { latest } from "./play/latest.js"
 import { type Cost, paceOf } from "./play/pace.js"
 import { qualityFor } from "./play/quality.js"
 import { type Trial, trialOf } from "./play/trial.js"
+import { samplesIn } from "./samples.js"
 import type { Box } from "./stage/seen.js"
 import type { Hit } from "./stage/set.js"
 import {
@@ -88,18 +89,11 @@ const quietly = 260
 const liveShare = 0.8
 const patience = 90
 const lateness = 0.1
-const fewestSamples = 4
-const mostSamples = 64
 
 type Waiting = {
   readonly left: Set<string>
   readonly whole: Later<undefined>
   readonly tell: () => void
-}
-
-function samplesIn(passes: number): number {
-  if (!Number.isFinite(passes)) throw new Error(`no such number of samples: ${passes}`)
-  return Math.min(mostSamples, Math.max(fewestSamples, Math.round(passes)))
 }
 
 const noIcon = async (name: string): Promise<Blob> => {

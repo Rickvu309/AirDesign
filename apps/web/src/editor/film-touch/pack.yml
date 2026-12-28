@@ -21,6 +21,7 @@ door:
   index.ts:
     film-edit.ts: [byHand]
     film-spots.ts: [PictureSpot]
-    film-touch.tsx: [FilmTouch]
-max_public_names: 5
+    film-touch.tsx: [FilmTouch, Standing]
+    thing-name.ts: [thingName]
+max_public_names: 6
 max_lines: 1150

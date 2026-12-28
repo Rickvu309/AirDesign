@@ -12,7 +12,7 @@ import {
   type RotateGrip,
   type TransformGrip,
 } from "./transform-math"
-import { croppedPaint } from "./crop-drag"
+import { croppedPaint, holdsPicture } from "./crop-drag"
 import { memberOf, type Member } from "./selection-frame"
 import { isLine, lineRotateWrites, lineScaleWrites, type FrameBox } from "./transform-lines"
 import { apply, invert, type Bounds, type Placed, type Point, type SlideGeometry } from "@/editing/slide-geometry"
@@ -237,8 +237,9 @@ function gripSigns(grip: ResizeGrip): { readonly sx: number; readonly sy: number
 
 function keepsRatio(input: TransformInput, members: readonly Member[]): boolean {
   const [only] = members
-  const cropped = members.length === 1 && only !== undefined && croppedPaint(input.view, only.id)?.crop !== undefined
-  return cropped ? input.breakAspect !== true : input.keepRatio
+  if (members.length !== 1 || only === undefined) return input.keepRatio
+  const whole = doom.deckProduct(input.view) === "motion" && holdsPicture(input.view, only.id)
+  return whole || croppedPaint(input.view, only.id)?.crop !== undefined ? input.breakAspect !== true : input.keepRatio
 }
 
 function snappedKeepRatio(

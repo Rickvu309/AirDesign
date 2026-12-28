@@ -65,6 +65,7 @@ export function AiraPanel({
   suggestions,
   photos,
   opening,
+  pointing,
 }: {
   deck: string
   hidden: boolean
@@ -91,7 +92,7 @@ export function AiraPanel({
   const [draft, setDraft] = useKeptDraft(deck, start.draft)
   const attached = useAiraFiles(start.files ?? [], () => field.current?.focus())
   const [queued, setQueued] = useState<readonly QueuedRequest[]>(start.queued ?? [])
-  const { target, dismiss } = useTargetUntilDismissed(selected ?? start.target)
+  const { target, dismiss, pinned, sent } = useTargetUntilDismissed(selected ?? start.target, pointing)
   const [undoing, setUndoing] = useState(false)
   const [settling, setSettling] = useState(false)
   const [activity, setActivity] = useState<ReplyActivity | undefined>(start.activity)
@@ -343,8 +344,9 @@ export function AiraPanel({
     requestNotification?.()
   }
 
-  function submit() {
-    if (attached.settled() && ask(draft, target, attached.files)) {
+  function submit(about = pinned()) {
+    if (attached.settled() && ask(draft, about, attached.files)) {
+      if (!answering) sent()
       setDraft("")
       attached.clear()
     }
@@ -529,7 +531,7 @@ export function AiraPanel({
           release()
           setDraft(text)
         }}
-        onSend={coming && !working ? hold : submit}
+        onSend={() => (coming && !working ? hold(pinned()) : submit())}
         onStop={() => stopper.current?.abort()}
       />
       {open === undefined ? null : <AiraIdeas ideas={open.ideas} shown={draft === ""} onPick={prefill} />}

@@ -3,6 +3,7 @@ import type { DoomDeck } from "@airdesign/live"
 import { pendingDoomFonts, sameSlideView } from "@airdesign/render"
 import { memo, useCallback, useMemo, type ComponentType, type RefObject } from "react"
 import type { AiraTarget } from "@/aira/aira-target"
+import type { AiraPointing } from "@/aira/use-target-until-dismissed"
 import { AiraPanel } from "@/aira/aira-panel"
 import type { AiraNow, AiraPhotos, AiraRemote } from "@/aira/aira-remote"
 import type { AiraOpening } from "@/aira/aira-opening"
@@ -60,6 +61,7 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
   suggestions,
   photos,
   opening,
+  pointing,
 }: {
   readonly deck: Pick<
     DoomDeck,
@@ -82,6 +84,7 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
   readonly suggestions?: WelcomeSuggestions | undefined
   readonly photos?: AiraPhotos
   readonly opening?: AiraOpening | undefined
+  readonly pointing?: AiraPointing | undefined
 }) {
   const undo = useMemo(() => undoAgentRun(deck), [deck])
   const runSlides = useMemo((): RunSlides => {
@@ -127,6 +130,7 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
       {...(suggestions === undefined ? {} : { suggestions })}
       {...(photos === undefined ? {} : { photos })}
       opening={opening}
+      pointing={pointing}
     />
   )
 })
