@@ -1,12 +1,12 @@
+import type { blackTries } from "../film-pages/black-pictures"
 import { expect, test } from "./deck-test"
-import type { blackTries } from "./film-black-page"
 import { buildFilmPage, dropFilmPage, openFilmPage } from "./film-engine"
 
 type Tries = { readonly filmTries: typeof blackTries }
 
 let built = ""
 test.beforeAll(async () => {
-  built = await buildFilmPage("film-black-page.ts")
+  built = await buildFilmPage("../film-pages/black-pictures.ts")
 })
 test.afterAll(async () => {
   await dropFilmPage(built)

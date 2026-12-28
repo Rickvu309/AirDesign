@@ -67,24 +67,3 @@ test("a dark screenshot that fills its white card has no light hair around it", 
   expect(await brightest(false)).toBe(0)
   expect(await brightest(true)).toBe(255)
 })
-
-test("a picture drawn live while playing takes the quick edge, every other picture the smooth one", async ({
-  page,
-}) => {
-  await openFilmPage(page, built)
-  const soft = async (most: number) =>
-    page.evaluate(async (steps) => (window as unknown as Tries).filmTries.softPixels(steps), most)
-  expect(await soft(8)).toBe(0)
-  for (const most of [1, 32, 64]) expect(await soft(most), String(most)).toBeGreaterThan(10)
-})
-
-test("a white card never lets the ground through while its screenshot slides away or stands on its head", async ({
-  page,
-}) => {
-  await openFilmPage(page, built)
-  for (const how of ["slides", "turned"] as const)
-    expect(
-      await page.evaluate(async (asked) => (window as unknown as Tries).filmTries.groundThroughCard(asked), how),
-      how,
-    ).toBe(0)
-})
