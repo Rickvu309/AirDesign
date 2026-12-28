@@ -24,6 +24,7 @@ import { type FromDrawer, type FromPlayer, nothingSeen, type Seen, type ToPlayer
 
 type FilmNews =
   | { readonly kind: "frame"; readonly frame: number }
+  | { readonly kind: "painted" }
   | { readonly kind: "stopped"; readonly frame: number }
   | { readonly kind: "ready"; readonly share: number }
   | { readonly kind: "failed" | "silent"; readonly reason: string }
@@ -179,6 +180,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   function paint(image: ImageBitmap | VideoFrame) {
     pen!.drawImage(image, 0, 0, canvas.width, canvas.height)
     image.close()
+    on({ kind: "painted" })
   }
 
   function heardDrawer(message: Exclude<FromDrawer, { kind: "media" | "lost" }>) {
