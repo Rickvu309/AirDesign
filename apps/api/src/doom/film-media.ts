@@ -12,7 +12,7 @@ import { pictureReader } from "./picture-reader.js"
 
 const refused = (refusal: WireRefusal) => ({ ok: false as const, refusal })
 
-export const filmRoom = { deck: 1_000_000_000, waiting: 20, tries: 3, waits: "90 minutes" } as const
+export const filmRoom = { deck: 1_000_000_000, waiting: 20, tries: 5, waits: "90 minutes" } as const
 
 type Asked = { readonly deck: DeckId; readonly sha256: StoredPicture }
 type Row = { readonly key: string; readonly film: FilmFile | null }
@@ -27,21 +27,20 @@ select key from deck.original_delete
 where owner = $1 and arriving and starts_with(key, $2) and right(key, 64) = $3
 order by expires desc, key`
 const waitSql = `
-insert into deck.original_delete (key, owner, expires, arriving)
-select $1, $2, now() + $3::interval, true
-where (
-  select count(distinct (split_part(key, '/', 2), right(key, 64))) from deck.original_delete
+with waiting as (
+  select split_part(key, '/', 2) || right(key, 64) as file from deck.original_delete
   where owner = $2 and arriving and expires > now()
-    and (split_part(key, '/', 2), right(key, 64)) <> (split_part($1, '/', 2), right($1, 64))
-) < $4
+), asked as (select split_part($1, '/', 2) || right($1, 64) as file)
+insert into deck.original_delete (key, owner, expires, arriving)
+select $1, $2, now() + $3::interval, true from asked
+where (select count(distinct file) from waiting where file <> asked.file) < $4
+  and (select count(*) from waiting where file = asked.file) < $5
 returning key`
 const letGoSql = `
-with past as (${ownKeys} offset $5), locked as (
-  select key from deck.original_delete where key in (select key from past) order by key for update
+with own as (${ownKeys}), locked as (
+  select key from deck.original_delete where key in (select key from own) order by key for update
 )
-update deck.original_delete queued
-set arriving = false, expires = least(queued.expires, now() + $4 * interval '1 millisecond')
-from locked where queued.key = locked.key`
+update deck.original_delete queued set arriving = false from locked where queued.key = locked.key`
 const arrivingSql = "select 1 from deck.original_delete where key = $1 and arriving for update"
 const failedSql = `
 update deck.original_delete
@@ -90,16 +89,13 @@ async function arrivingKeys(db: Sql, asked: Asked, email: string): Promise<reado
   return (await db.query<{ key: string }>(ownKeys, ownKeysOf(asked, email))).rows.map(({ key }) => key)
 }
 
-const letGo = (db: Sql, asked: Asked, email: string, but = 0) =>
-  db.query(letGoSql, [...ownKeysOf(asked, email), originalLifetime, but])
+const letGo = (db: Sql, asked: Asked, email: string) => db.query(letGoSql, ownKeysOf(asked, email))
 
 async function expected(db: Sql, asked: Asked, email: string): Promise<string | undefined> {
   return withLock(db, `films:${email}`, async (client) => {
     const key = filmKey(asked.deck, asked.sha256, randomBytes(16).toString("hex"))
-    const waits = await client.query(waitSql, [key, email, filmRoom.waits, filmRoom.waiting])
-    if (waits.rows.length === 0) return undefined
-    await letGo(client, asked, email, filmRoom.tries)
-    return key
+    const waits = await client.query(waitSql, [key, email, filmRoom.waits, filmRoom.waiting, filmRoom.tries])
+    return waits.rows.length === 0 ? undefined : key
   })
 }
 

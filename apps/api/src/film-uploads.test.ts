@@ -2,6 +2,7 @@ import { shareRoutes } from "@airdesign/catalog"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
 
 import { filmRoom } from "./doom/film-media.js"
+import { drainOriginals } from "./doom/original.js"
 import { filmFiles, named, voice } from "./testing/film-files.js"
 import { type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
 
@@ -123,13 +124,38 @@ it("never saves bytes sent after the check, when the upload ran out and was aske
   expect(await rows(deck)).toEqual([])
 })
 
-it("holds one file to a few uploads at once, and lets the oldest go", async () => {
+it("hands out only a few places for one file, and lets the first upload finish beside the others", async () => {
   const who = await stack.person("again")
   const deck = await film(who)
   const bytes = voice()
-  for (let time = 0; time < filmRoom.tries + 2; time += 1)
-    expect(await ask(deck, bytes.length, named(bytes), who)).toMatchObject({ ok: true })
-  expect(await waiting(who, named(bytes))).toBe(filmRoom.tries)
+  const asked = await Promise.all(
+    Array.from({ length: filmRoom.tries + 6 }, () => ask(deck, bytes.length, named(bytes), who)),
+  )
+  const places = asked.filter((answer) => answer.ok === true)
+  expect(places).toHaveLength(filmRoom.tries)
+  expect(asked.filter((answer) => answer.refusal === "waiting")).toHaveLength(6)
+  const [first] = places
+  stack.store.put(first!.url, bytes, first!.headers)
+  expect(await keep(deck, named(bytes), who)).toMatchObject({ ok: true })
+})
+
+it("sweeps an upload that ends long after another tab kept the file", async () => {
+  const deck = await film()
+  const bytes = voice()
+  const slow = await ask(deck, bytes.length, named(bytes))
+  await send(deck, bytes)
+  const pass = (minutes: number) =>
+    stack.admin.query(
+      "update deck.original_delete set expires = expires - $1 * interval '1 minute' where right(key, 64) = $2",
+      [minutes, named(bytes)],
+    )
+  await pass(16)
+  await drainOriginals(stack.deck, stack.store, { batch: 1_000 })
+  stack.store.put(slow.url, bytes, slow.headers)
+  await pass(80)
+  await drainOriginals(stack.deck, stack.store, { batch: 1_000 })
+  const [row] = await rows(deck)
+  expect([...stack.store.objects.keys()].filter((key) => key.endsWith(named(bytes)))).toEqual([row.key])
 })
 
 it("brings a file beside an upload of the same file that is found wrong", async () => {
