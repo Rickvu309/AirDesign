@@ -8,7 +8,7 @@ const edge = 64
 const room = { x: edge, y: 130, w: size.w - 2 * edge, h: size.h - 130 - edge } as const
 const letters = [144, 120, 96, 80, 64, 52, 44] as const
 const line = 1.08
-const fancy = /[\u{1D400}-\u{1D7FF}]/gu
+const fancy = /[\u{1D400}-\u{1D7FF}\u{FF01}-\u{FF5E}]/gu
 const seen = /[\p{L}\p{N}\p{P}\p{S}]/u
 const drawn =
   /^[\p{Script=Common}\p{Script=Inherited}\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Thai}\p{Script=Devanagari}]+$/u
