@@ -60,6 +60,10 @@ export async function openFilm(page: Page, context: BrowserContext, stack: Stack
   return deck
 }
 
+export const scripted = (id: string, input: object) => ({
+  name: "scripted-tool.sse",
+  fill: { id, name: "airdesign_execute", input: JSON.stringify(JSON.stringify(input)) },
+})
 export const opened = (page: Page) => expect(page.locator("[data-film-ready]")).toBeVisible({ timeout: 20_000 })
 export const shot = (page: Page, name: string) => page.getByRole("button", { name: new RegExp(`^Shot \\d, ${name}`) })
 export const clock = (page: Page) => page.locator("[data-film-clock]")

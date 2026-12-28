@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { EditorMenuAction, EditorMenuContent } from "@/components/ui/editor-menu"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { filmShapeCopy as words } from "@/copy/film-shape-copy"
 import { useDoomSlice } from "@/lib/doom-slice"
 import type { EditorClient } from "../deck-session/index"
@@ -24,7 +23,11 @@ function Frame({ shape }: { readonly shape: doom.FilmShape }) {
   )
 }
 
-type Edits = { readonly ask: (text: string) => void; readonly say: (text: string) => void }
+type Edits = {
+  readonly ask: (text: string) => void
+  readonly working: boolean
+  readonly say: (text: string) => void
+}
 type Shapes = { readonly shape: doom.FilmShape; readonly made: doom.FilmShape }
 type Standing = "laid" | "small" | null
 
@@ -32,26 +35,6 @@ function standingOf(view: doom.Doom, slide: doom.NodeId, shape: doom.FilmShape):
   const layered = doom.propOf(view.nodes.get(slide), "timing") !== undefined
   if (layered && !doom.laidFor(view, slide, shape)) return "small"
   return doom.shapesIn(view).includes(shape) ? "laid" : null
-}
-
-function NotLaid({ shape, made, ask }: Shapes & Pick<Edits, "ask">) {
-  return (
-    <Popover>
-      <PopoverTrigger render={<Button type="button" variant="quiet" size="sm" />}>{words.notLaid}</PopoverTrigger>
-      <PopoverContent align="end" sideOffset={12} aria-label={words.notLaid} className="w-72">
-        <div className="flex flex-col gap-2 p-1.5">
-          <p className="text-[length:var(--type-dense)] text-pretty text-muted-foreground">
-            {words.shrunk(shape, made)}
-          </p>
-          <div className="flex justify-end">
-            <Button type="button" size="dense-dialog" onClick={() => ask(words.ask(shape))}>
-              {words.askAira}
-            </Button>
-          </div>
-        </div>
-      </PopoverContent>
-    </Popover>
-  )
 }
 
 function More({ shape, made, onAgain }: Shapes & { readonly onAgain: () => void }) {
@@ -73,7 +56,7 @@ function InOther({
   client,
   shape,
   made,
-  edits: { slide, ask, say },
+  edits: { slide, ask, working, say },
 }: Shapes & { readonly client: EditorClient; readonly edits: Edits & { readonly slide: doom.NodeId } }) {
   const standing = useDoomSlice(
     client,
@@ -84,7 +67,9 @@ function InOther({
     <>
       <HeadRule />
       {standing === "small" ? (
-        <NotLaid shape={shape} made={made} ask={ask} />
+        <Button type="button" variant="quiet" size="sm" disabled={working} onClick={() => ask(words.ask(shape))}>
+          {words.askAira(shape)}
+        </Button>
       ) : (
         <More
           shape={shape}

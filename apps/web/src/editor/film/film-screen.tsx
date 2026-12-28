@@ -268,6 +268,10 @@ export function FilmScreen({
     setAiraShown(true)
     remote.current?.write(text)
   }
+  const sendAira = (text: string) => {
+    if (talk?.answering === true || remote.current?.ask(text) !== true) askAira(text)
+    else setAiraShown(true)
+  }
   const stopPhoto = (key: number) => {
     remote.current?.wait()
     photos.stop(key)
@@ -320,7 +324,11 @@ export function FilmScreen({
                 <ShareControl client={client} deck={id} name={name} live={shareLive} start={start} />
               )}
               {film === null || lost ? null : (
-                <FilmShapeControl client={client} choice={shape} edits={{ slide: cut?.slide, ask: askAira, say }} />
+                <FilmShapeControl
+                  client={client}
+                  choice={shape}
+                  edits={{ slide: cut?.slide, ask: sendAira, working: airaWorking && talk?.answering !== true, say }}
+                />
               )}
               {film === null || lost ? null : (
                 <ExportControl
