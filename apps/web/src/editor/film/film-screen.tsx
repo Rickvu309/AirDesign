@@ -61,6 +61,7 @@ import { useShownShots } from "./use-shown-shots"
 import { useShotChanges } from "./use-shot-changes"
 import { useShotMenu } from "./use-shot-menu"
 import { useShotMove } from "./use-shot-move"
+import { onceAsked } from "./once-asked"
 import { placeNear } from "./shot-order"
 import { shotSheet } from "./shot-sheet"
 
@@ -218,6 +219,7 @@ export function FilmScreen({
   const compact = useCompactEditor()
   const [airaShown, setAiraShown] = useKeptOpen("slides", compact && film !== null)
   const [talk, setTalk] = useState<AiraNow | null>(null)
+  const onNow = useMemo(() => onceAsked(id, setTalk), [id])
   const blank = film === null && !opening && !failed && !viewOnly
   useFilmName(client, blank ? talk : null)
   const starting = blank && (talk === null || (talk.count === 0 && talk.closed !== true))
@@ -455,7 +457,7 @@ export function FilmScreen({
           starting={starting}
           deck={id}
           wide={read.wide}
-          onNow={setTalk}
+          onNow={onNow}
           onAdd={bringPhotos}
           onSlide={goToShot}
           onWorking={setAiraWorking}

@@ -31,12 +31,15 @@ public:
   - editor.tsx
   - editor-sample.tsx
   - editor-screens.tsx
+  - film-talk.tsx
   - guest-page.tsx
   - phone-photo.tsx
   - present-page.tsx
   - shared-deck-screens.tsx
   - template-mode-screens.tsx
 door:
+  film-talk.tsx:
+    film/film-talk.tsx: [FilmTalk]
   guest-page.tsx:
     guest/index.ts: [GuestPage, GuestView]
 max_public_names: 19

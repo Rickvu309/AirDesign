@@ -1,17 +1,21 @@
 import * as doom from "@airdesign/doom"
-import { httpDoomRemote, openDoomDeck, type DoomDeck, type DoomRemote } from "@airdesign/live"
+import { createDoomDeck, httpDoomRemote, openDoomDeck, type DoomDeck, type DoomRemote } from "@airdesign/live"
 import { RotateCwSquare } from "lucide-react"
 import {
+  lazy,
+  Suspense,
   useEffect,
   useMemo,
   useRef,
   useState,
   useSyncExternalStore,
+  type ComponentProps,
+  type ComponentType,
   type KeyboardEvent,
-  type PointerEvent,
   type ReactNode,
+  type PointerEvent,
 } from "react"
-import { WatchedFilm } from "@/film-watch/watched-film"
+import { leaveSizeOnAuto } from "@/aira/auto-size"
 import { AiraDeckPanel, type SlidePicture } from "@/aira/aira-deck-panel"
 import type { AiraTarget } from "@/aira/aira-target"
 import { ActionPill } from "@/components/ui/action-pill"
@@ -20,14 +24,19 @@ import { EditorIcon } from "@/components/ui/editor-icons"
 import { Skeleton } from "@/components/ui/skeleton"
 import { airaFileCopy } from "@/copy/aira-copy"
 import { deckViewCopy, emptyDeckViewCopy } from "@/copy/deck-view-copy"
+import { pageLoadCopy } from "@/copy/page-load-copy"
 import { productCopy } from "@/copy/product-copy"
 import { slideViewCopy } from "@/copy/slide-view-copy"
 import { useSmallFirstUrls } from "@/editing/use-asset-urls"
 import { useEditingNow } from "@/editing/use-editing-now"
 import { useSlideScreenshots } from "@/editing/use-slide-screenshots"
 import { cn } from "@/lib/class-names"
+import { useDoomSlice } from "@/lib/doom-slice"
 import { composing } from "@/lib/composing"
-import { slideAddressOf, slideAddressRead } from "@/lib/slide-address"
+import { forgetOnceEdited, noteOpeningDeck } from "@/lib/first-request"
+import { autoSized, newFileStart } from "@/lib/new-file"
+import { browserRecovery, recovered } from "@/lib/page-load"
+import { replaceDeckAddress, slideAddressOf, slideAddressRead } from "@/lib/slide-address"
 import { canEditSideways } from "@/lib/screen-layout"
 import { slideNumber } from "@/lib/slide-numbering"
 import { reloadOnce, useNewerReload } from "@/lib/newer-build"
@@ -37,22 +46,13 @@ import { GuestPage } from "@/editor/guest-page"
 import { PhonePhoto, usePhonePhoto } from "@/editor/phone-photo"
 import { PhoneSlideGrid } from "./phone-slide-grid"
 import { roundButton, SlidePager } from "./slide-pager"
+import type { PhoneFilm } from "./phone-film"
 import { useSlideArrival } from "./use-slide-arrival"
-import { useViewDeck, type OpenDeck } from "./use-view-deck"
-import { fitWidth, stepOf, useRoom, ViewSlide } from "./view-slide"
+import { useViewDeck, type OpenDeck as Opens } from "./use-view-deck"
+import { fitWidth, phoneSpace, stepOf, useRoom, ViewSlide } from "./view-slide"
 import { OpenProduct } from "@/lib/open-product"
 
 const sharedRemote = httpDoomRemote()
-const watchBar = 52
-const space = "pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]"
-
-const openEditable: OpenDeck<DoomDeck> = async (remote, id) => {
-  const opened = await openDoomDeck(remote, id)
-  if (opened.ok) void opened.deck.sync()
-  return opened
-}
-
-const reloadNewer = () => void reloadOnce()
 
 const ChatSlide: SlidePicture = (props) => <ViewSlide {...props} picked={[]} onPick={undefined} />
 
@@ -64,7 +64,7 @@ function deckListAddress() {
     : "/"
 }
 
-function Header({
+function PhoneHeader({
   back,
   children,
   end,
@@ -77,7 +77,7 @@ function Header({
     <header
       className={cn(
         "flex shrink-0 items-center gap-1 border-b border-line bg-background pt-[max(0.25rem,env(safe-area-inset-top))] pb-1",
-        space,
+        phoneSpace,
       )}
     >
       <a
@@ -93,21 +93,108 @@ function Header({
   )
 }
 
+function DeckHead({ client, end }: { readonly client: DoomDeck; readonly end?: ReactNode }) {
+  const name = useDoomSlice(client, doom.deckName)
+  return (
+    <PhoneHeader back={deckViewCopy.back} end={end}>
+      <h1 className="w-full truncate text-center text-base leading-6 font-semibold" title={name}>
+        {name}
+      </h1>
+      <DeckSaveLine client={client} />
+    </PhoneHeader>
+  )
+}
+
+function PhoneNewer({ client }: { readonly client: DoomDeck }) {
+  return (
+    <div className={cn("absolute inset-x-0 top-3 z-10 flex justify-center", phoneSpace)} data-phone-newer>
+      <ActionPill
+        text={productCopy.newerVersion}
+        action={productCopy.reload}
+        onAct={() => void client.saved().then(() => window.location.reload())}
+      />
+    </div>
+  )
+}
+
+const FilmLost = () => (
+  <main className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
+    <p role="alert" className="text-balance">
+      {pageLoadCopy.failed}
+    </p>
+    <Button type="button" className="h-11" onClick={() => window.location.reload()}>
+      {productCopy.reload}
+    </Button>
+  </main>
+)
+
+const reported = browserRecovery((error) => window.reportError(error))
+const FilmView = lazy(async (): Promise<{ default: ComponentType<ComponentProps<typeof PhoneFilm>> }> => ({
+  default: (await recovered(() => import("./phone-film").then((module) => module.PhoneFilm), reported)) ?? FilmLost,
+}))
+
+const openEditable: Opens<DoomDeck> = async (remote, id) => {
+  const opened = await openDoomDeck(remote, id)
+  if (!opened.ok) return opened
+  forgetOnceEdited(opened.deck)
+  void opened.deck.sync()
+  return opened
+}
+
+const making =
+  (onFull: () => void): Opens<DoomDeck> =>
+  async (remote, id) => {
+    const start = newFileStart(window.location.search)
+    noteOpeningDeck(id)
+    const made = await createDoomDeck(remote, id, { start })
+    if (!made.ok) {
+      if (made.refusal === "limit") onFull()
+      return made
+    }
+    if (autoSized(start)) leaveSizeOnAuto(id)
+    forgetOnceEdited(made.deck)
+    replaceDeckAddress(window.history, window.location, id)
+    void made.deck.sync()
+    return made
+  }
+
+const reloadNewer = () => void reloadOnce()
+
+type Shown = {
+  readonly client: DoomDeck
+  readonly chosen: string | null
+  readonly onChoose: (slide: doom.NodeId) => void
+}
+
+function FilmLayout(shown: Shown) {
+  const [busy, setBusy] = useState(false)
+  const stuck = useNewerReload(shown.client, busy)
+  return (
+    <OpenProduct value="motion">
+      <DeckHead client={shown.client} />
+      <div className="relative flex min-h-0 flex-1 flex-col">
+        <Suspense fallback={<div aria-busy="true" className="flex-1" />}>
+          <FilmView {...shown} Slide={ChatSlide} onBusy={setBusy} />
+        </Suspense>
+        {stuck ? <PhoneNewer client={shown.client} /> : null}
+      </div>
+    </OpenProduct>
+  )
+}
+
 function AiraLayout({
   client,
+  product,
   chosen,
   onChoose,
   focusOnOpen,
   now = Date.now,
-}: {
-  readonly client: DoomDeck
-  readonly chosen: string | null
-  readonly onChoose: (slide: doom.NodeId) => void
+}: Shown & {
+  readonly product: Exclude<doom.Product, "motion">
   readonly focusOnOpen: boolean
   readonly now?: () => number
 }) {
   const view = useSyncExternalStore(client.subscribe, client.view)
-  const product = doom.deckProduct(view)
   const [working, setWorking] = useState(false)
   const stuck = useNewerReload(client, working)
   const slides = useMemo(() => doom.slidesOf(view).map((slide) => slide.id), [view])
@@ -130,16 +217,14 @@ function AiraLayout({
   const swipe = useRef<{ readonly pointer: number; readonly x: number; readonly y: number } | null>(null)
   const photo = usePhonePhoto(client, view, shown, assetUrl)
   const { size } = doom.deckOf(view)
-  const film = product === "motion"
-  const width = room === null ? 0 : fitWidth(room, size, 0, film ? 16 + watchBar : 16)
-  const name = doom.deckName(view)
+  const width = room === null ? 0 : fitWidth(room, size, 0, 16)
   const sideways = canEditSideways()
   const target = useMemo<AiraTarget | undefined>(
     () =>
-      shown === undefined || film
+      shown === undefined
         ? undefined
         : { label: airaFileCopy[product].targetSlide(slideNumber(at)), slides: [shown], layers: [] },
-    [shown, at, product, film],
+    [shown, at, product],
   )
 
   function choose(index: number) {
@@ -172,10 +257,10 @@ function AiraLayout({
 
   return (
     <OpenProduct value={product}>
-      <Header
-        back={deckViewCopy.back}
+      <DeckHead
+        client={client}
         end={
-          slides.length > 1 && !film ? (
+          slides.length > 1 ? (
             <Button
               variant="ghost"
               size="icon"
@@ -189,40 +274,26 @@ function AiraLayout({
             </Button>
           ) : null
         }
-      >
-        <h1 className="w-full truncate text-center text-base leading-6 font-semibold" title={name}>
-          {name}
-        </h1>
-        <DeckSaveLine client={client} />
-      </Header>
+      />
       <div className="relative flex min-h-0 flex-1 flex-col">
-        <div className={cn("flex shrink-0 flex-col bg-canvas", space)} data-phone-slide>
+        <div className={cn("flex shrink-0 flex-col bg-canvas", phoneSpace)} data-phone-slide>
           <main
             ref={stage}
             className="flex min-w-0 items-end justify-center outline-hidden [touch-action:pan-y_pinch-zoom]"
             style={{
-              height: `max(${film ? "9rem" : "6rem"}, min(calc((100vw - 2rem) * ${String(size.h / size.w)} + ${film ? "4.25rem" : "1rem"}), ${sideways ? "calc(45dvh - 2rem)" : "45dvh"}, calc(100dvh - 24rem)))`,
+              height: `max(6rem, min(calc((100vw - 2rem) * ${String(size.h / size.w)} + 1rem), ${sideways ? "calc(45dvh - 2rem)" : "45dvh"}, calc(100dvh - 24rem)))`,
             }}
             tabIndex={0}
             aria-label={slideViewCopy[product].slide}
             aria-keyshortcuts={slides.length > 1 ? deckViewCopy.keys.slide : undefined}
             onKeyDown={step}
-            onPointerDown={film ? undefined : startSwipe}
+            onPointerDown={startSwipe}
             onPointerUp={endSwipe}
             onPointerCancel={() => {
               swipe.current = null
             }}
           >
-            {film ? (
-              <WatchedFilm
-                client={client}
-                from={{ deck: client.deck }}
-                width={width}
-                ratio={size.w / size.h}
-                shot={chosen}
-                onShot={onChoose}
-              />
-            ) : shown === undefined ? (
+            {shown === undefined ? (
               <p className="self-center text-sm text-muted-foreground">{emptyDeckViewCopy[product]}</p>
             ) : width > 0 ? (
               <div ref={photo.slideBox} className="relative">
@@ -240,7 +311,7 @@ function AiraLayout({
               </div>
             ) : null}
           </main>
-          {slides.length > 1 && !film ? (
+          {slides.length > 1 ? (
             <SlidePager look="phone" at={at} count={slides.length} onChoose={choose} onKeyDown={step} />
           ) : (
             <span className="h-3" />
@@ -277,15 +348,7 @@ function AiraLayout({
             />
           </div>
         </div>
-        {stuck ? (
-          <div className={cn("absolute inset-x-0 top-3 z-10 flex justify-center", space)} data-phone-newer>
-            <ActionPill
-              text={productCopy.newerVersion}
-              action={productCopy.reload}
-              onAct={() => void client.saved().then(() => window.location.reload())}
-            />
-          </div>
-        ) : null}
+        {stuck ? <PhoneNewer client={client} /> : null}
         {grid ? (
           <PhoneSlideGrid
             view={view}
@@ -305,6 +368,8 @@ function AiraLayout({
 
 function OpenDeck({
   id,
+  open,
+  failed,
   remote,
   chosen,
   onChoose,
@@ -313,6 +378,8 @@ function OpenDeck({
   retried,
 }: {
   readonly id: string
+  readonly open: Opens<DoomDeck>
+  readonly failed: { readonly title: string; readonly body: string; readonly again: boolean }
   readonly remote: DoomRemote
   readonly chosen: string | null
   readonly onChoose: (slide: doom.NodeId) => void
@@ -320,7 +387,7 @@ function OpenDeck({
   readonly onSignIn: () => void
   readonly retried: boolean
 }) {
-  const opening = useViewDeck(id, remote, openEditable, undefined, reloadNewer)
+  const opening = useViewDeck(id, remote, open, undefined, reloadNewer)
   const unavailable = opening.status === "unavailable" || opening.status === "newer"
   const retry = useRef<HTMLButtonElement>(null)
   const missing = useRef<HTMLHeadingElement>(null)
@@ -328,13 +395,17 @@ function OpenDeck({
     if (unavailable && retried) retry.current?.focus({ preventScroll: true })
     if (opening.status === "missing" && retried) missing.current?.focus({ preventScroll: true })
   }, [opening.status, unavailable, retried])
-  if (opening.status === "ready")
-    return <AiraLayout client={opening.deck} focusOnOpen={retried} chosen={chosen} onChoose={onChoose} />
+  if (opening.status === "ready") {
+    const product = doom.deckProduct(opening.deck.view())
+    const shown = { client: opening.deck, chosen, onChoose }
+    if (product !== "motion") return <AiraLayout {...shown} product={product} focusOnOpen={retried} />
+    return <FilmLayout {...shown} />
+  }
   if (opening.status === "signed-out") return <GuestPage id={id} onFailed={onSignIn} />
   if (opening.status === "loading")
     return (
       <>
-        <Header back={deckViewCopy.back} />
+        <PhoneHeader back={deckViewCopy.back} />
         <main role="status" aria-busy="true" className="flex min-h-0 flex-1 flex-col">
           <span className="sr-only">{deckViewCopy.opening}</span>
           <Skeleton className="flex-1" />
@@ -343,15 +414,15 @@ function OpenDeck({
     )
   return (
     <>
-      <Header back={deckViewCopy.back} />
+      <PhoneHeader back={deckViewCopy.back} />
       <main className="flex flex-1 flex-col items-center justify-center gap-2 px-6 text-center">
         <h1 ref={missing} tabIndex={-1} className="text-[length:var(--type-title)] font-semibold">
-          {unavailable ? productCopy.deckOpenFailed : productCopy.deckNotFoundTitle}
+          {unavailable ? failed.title : productCopy.deckNotFoundTitle}
         </h1>
         <p className="max-w-70 text-sm text-muted-foreground">
-          {unavailable ? productCopy.decksFailedBody : productCopy.deckNotFoundBody}
+          {unavailable ? failed.body : productCopy.deckNotFoundBody}
         </p>
-        {unavailable && (
+        {unavailable && failed.again && (
           <Button ref={retry} type="button" className="mt-3 h-11" onClick={onRetry}>
             {productCopy.payTryAgain}
           </Button>
@@ -362,22 +433,34 @@ function OpenDeck({
 }
 
 export default function MobileDeckView({
-  id,
+  id: asked,
   onSignIn,
   remote = sharedRemote,
+  mint = crypto.randomUUID,
 }: {
-  readonly id: string
+  readonly id: string | null
   readonly onSignIn: () => void
   readonly remote?: DoomRemote
+  readonly mint?: () => string
 }) {
   usePageMark("own-insets")
+  const [id] = useState(() => asked ?? mint.call(crypto))
   const [chosen, setChosen] = useState(() => slideAddressRead(window.location.search))
   const [attempt, setAttempt] = useState(0)
+  const [full, setFull] = useState(false)
+  const [open] = useState(() => (asked === null ? making(() => setFull(true)) : openEditable))
+  const failed = {
+    title: asked === null ? productCopy.deckFullTitle : productCopy.deckOpenFailed,
+    body: full ? productCopy.deckFullBody : productCopy.decksFailedBody,
+    again: !full,
+  }
   return (
     <div data-mobile-deck className="relative flex h-dvh flex-col overflow-hidden overscroll-none bg-background">
       <OpenDeck
         key={attempt}
         id={id}
+        open={open}
+        failed={failed}
         remote={remote}
         retried={attempt > 0}
         onSignIn={onSignIn}

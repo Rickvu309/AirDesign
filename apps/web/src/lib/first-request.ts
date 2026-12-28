@@ -54,3 +54,17 @@ export function noteOpeningDeck(deck: string): void {
 export function forgetOpeningDeck(deck: string): void {
   keepOpening(openingDecks().filter((noted) => noted !== deck))
 }
+
+export function forgetOnceEdited(file: {
+  readonly deck: string
+  readonly view: () => unknown
+  readonly subscribe: (listener: () => void) => () => void
+}): void {
+  if (!openingDecks().includes(file.deck)) return
+  const blank = file.view()
+  const done = file.subscribe(() => {
+    if (file.view() === blank) return
+    done()
+    forgetOpeningDeck(file.deck)
+  })
+}

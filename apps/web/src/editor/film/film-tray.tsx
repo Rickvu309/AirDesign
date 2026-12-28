@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { X } from "lucide-react"
 import type { ReactNode } from "react"
+import type { AiraPhotos } from "@/aira/aira-remote"
 import { Button } from "@/components/ui/button"
 import { filmCopy } from "@/copy/film-copy"
 import { cn } from "@/lib/class-names"
@@ -65,7 +66,7 @@ function Kept({
   return <Thumb url={shown?.url} name={material.name} onRemove={onRemove} />
 }
 
-export function FilmTray({
+function FilmTray({
   deck,
   wide,
   photos,
@@ -102,3 +103,15 @@ export function FilmTray({
     </ul>
   )
 }
+
+export const broughtTo = (
+  deck: string,
+  wide: FilmRead["wide"],
+  photos: FilmPhotos,
+  take: AiraPhotos["take"],
+): AiraPhotos => ({
+  take,
+  record: photos.record,
+  coming: photos.busy,
+  tray: (onRemoved) => <FilmTray deck={deck} wide={wide} photos={photos} onRemoved={onRemoved} />,
+})

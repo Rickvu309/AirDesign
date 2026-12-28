@@ -15,7 +15,6 @@ import { namedIn, starredIn, withDevice, type Deck, type Listing } from "@/decks
 import { DeckBrowser } from "@/decks/deck-browser"
 import { discardOpenings } from "@/decks/discard-opening"
 import { startNewFile } from "@/decks/start-new-file"
-import { openingDecks } from "@/lib/first-request"
 import { DeckCard, DeckGrid } from "@/decks/deck-card"
 import { clearGridShift, gridShift } from "@/decks/grid-shift"
 import { DeckActions, DeckRowMenu } from "@/decks/deck-menu"
@@ -40,6 +39,7 @@ import {
 import { ProductFilter } from "@/decks/product-filter"
 import { useMakeTemplate } from "@/decks/deck-template"
 import { signOut } from "@/account/sign-out"
+import { buildSettings } from "@/lib/build-settings"
 import { cn } from "@/lib/class-names"
 
 function DeckGridSkeleton({ section, mobile }: { section: HomeSection; mobile: boolean }) {
@@ -163,7 +163,7 @@ export function Home({
       const result = await post(deckRoutes.list.path, {})
       if (ask !== asks.current) return
       if (result.ok) {
-        const hidden = mobile ? new Set(openingDecks()) : await discardOpenings()
+        const hidden = await discardOpenings()
         const visible = {
           ...result,
           decks: result.decks.filter((deck: Deck) => !hidden.has(deck.deck)),
@@ -219,6 +219,7 @@ export function Home({
   }
 
   const { move, restore } = trashMoves(refresh)
+  const newVideo = () => startNewFile(navigate)({ product: "motion" })
 
   function star(deck: Deck) {
     const starred = deck.starred !== true
@@ -461,6 +462,7 @@ export function Home({
         query={query}
         onSearch={search}
         onSignOut={() => void signOut()}
+        onNew={buildSettings.films ? newVideo : undefined}
       >
         {content}
       </MobileHome>

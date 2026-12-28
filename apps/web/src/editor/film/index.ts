@@ -1,1 +1,1 @@
-export { FilmScreen } from "./film-screen"
+export { FilmScreen } from "./film-screen.js"

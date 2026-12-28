@@ -7,8 +7,8 @@ import { DecksShell } from "@/decks/decks-shell"
 const words = {
   deck: { title: productCopy.deckNotFoundTitle, body: productCopy.deckNotFoundBody },
   address: { title: productCopy.addressNotFoundTitle, body: productCopy.addressNotFoundBody },
-  full: { title: homeCopy.deckFullTitle, body: homeCopy.deckFullBody },
-  unmade: { title: homeCopy.deckFullTitle, body: productCopy.decksFailedBody },
+  full: { title: productCopy.deckFullTitle, body: productCopy.deckFullBody },
+  unmade: { title: productCopy.deckFullTitle, body: productCopy.decksFailedBody },
   unopened: { title: productCopy.deckOpenFailed, body: productCopy.decksFailedBody },
 } as const
 

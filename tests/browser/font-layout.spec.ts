@@ -202,7 +202,7 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
     "start-rules",
     "deck-routes",
     "skeleton",
-    "screen-layout",
+    "sonner",
     "product-words",
     "editor-copy",
     "save-account-name",

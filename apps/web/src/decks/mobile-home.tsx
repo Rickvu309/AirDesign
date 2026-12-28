@@ -2,6 +2,8 @@ import type { ReactNode } from "react"
 import { useAccountProfile } from "@/account/account-profile"
 import { ChristmasTurn } from "@/christmas/christmas"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { Button } from "@/components/ui/button"
+import { EditorIcon } from "@/components/ui/editor-icons"
 import { Input } from "@/components/ui/input"
 import { homeCopy } from "@/copy/home-copy"
 import { settingsCopy } from "@/copy/settings-copy"
@@ -18,6 +20,7 @@ export function MobileHome({
   query,
   onSearch,
   onSignOut,
+  onNew,
   children,
 }: {
   section: "recents" | "all-decks" | "trash"
@@ -26,6 +29,7 @@ export function MobileHome({
   query: string
   onSearch: (query: string) => void
   onSignOut: () => void
+  onNew?: (() => void) | undefined
   children: ReactNode
 }) {
   usePageMark("own-insets")
@@ -111,6 +115,21 @@ export function MobileHome({
         </nav>
       </header>
       {children}
+      {onNew === undefined ? null : (
+        <>
+          <div aria-hidden="true" className="h-20" />
+          <div className="pointer-events-none fixed inset-x-0 bottom-0 z-10 flex justify-center pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+            <span className="pointer-events-auto">
+              <Button type="button" variant="signature" size="pill" data-new-video onClick={onNew}>
+                <span className="flex items-center gap-2">
+                  <EditorIcon name="plus" size={16} />
+                  {homeCopy.newVideo}
+                </span>
+              </Button>
+            </span>
+          </div>
+        </>
+      )}
     </main>
   )
 }

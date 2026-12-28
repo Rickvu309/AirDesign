@@ -12,7 +12,7 @@ import { redrawBlocks, refitBlocks } from "@airdesign/taste"
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { useDoomSlice, type LiveView } from "@/lib/doom-slice"
 import { discardOpening } from "@/decks/discard-opening"
-import { forgetOpeningDeck, noteOpeningDeck } from "@/lib/first-request"
+import { forgetOnceEdited, forgetOpeningDeck, noteOpeningDeck } from "@/lib/first-request"
 import { reloadOnce } from "@/lib/newer-build"
 import type { NewFile } from "@/lib/new-file"
 import { loadDeckBlocks } from "./deck-blocks"
@@ -157,8 +157,9 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
       if (fresh) {
         latest.current.arrived?.(deck)
         latest.current.made?.(opened.deck)
-        forgetOpeningDeck(deck)
+        if (start?.product !== "motion") forgetOpeningDeck(deck)
       }
+      forgetOnceEdited(opened.deck)
       void opened.deck.sync()
       let gone = false
       void opened.deck.follow(stop.signal).then((followed) => {

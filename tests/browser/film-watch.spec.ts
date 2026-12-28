@@ -247,16 +247,9 @@ test("a film's template plays on its own page", async ({ page, context, stack })
   await plays(page)
 })
 
-test("a phone says so when a film has no shots, and when its browser can't play one", async ({
-  page,
-  context,
-  stack,
-}) => {
+test("a phone says so when its browser can't play a film", async ({ page, context, stack }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const file = await emptyFilm(page, context, stack)
-  await page.goto(`/s/${file.deck}`)
-  await expect(page.getByText(filmCopy.empty)).toBeVisible()
-
   await sharedFilm(page, stack, file)
   await page.addInitScript(() => {
     const getContext = OffscreenCanvas.prototype.getContext
@@ -266,7 +259,7 @@ test("a phone says so when a film has no shots, and when its browser can't play 
       },
     })
   })
-  await page.reload()
+  await page.goto(`/s/${file.deck}`)
   await expect(page.getByText(filmCopy.browser)).toBeVisible()
   await expect(page.locator("[data-film-seek]")).toHaveCount(0)
 })

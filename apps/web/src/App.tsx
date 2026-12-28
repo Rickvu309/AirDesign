@@ -23,6 +23,7 @@ import { messengerRoute } from "./account/messenger-route"
 import { useMessenger } from "./account/use-messenger"
 import { followDeckLinks } from "./lib/deck-links"
 import { PageToaster } from "@/components/ui/page-notice"
+import { newFileStart } from "./lib/new-file"
 import { useScreenLayout } from "./lib/screen-layout"
 import { lazyPage } from "./page-load-failed"
 
@@ -51,6 +52,8 @@ function signIn() {
   window.location.assign(signInAddress(window.location))
 }
 
+const filmAsked = () => newFileStart(window.location.search).product === "motion"
+
 function currentPath(): string {
   return window.location.pathname.replace(/\/$/, "") || "/"
 }
@@ -62,8 +65,8 @@ function useRoute() {
   const requestedPath = switched ? currentPath() : route.path
   const fromAira = switched ? route.layout === "aira" && layout === "editor" : route.fromAira
   const aira = layout === "aira"
-  const path =
-    aira && (requestedPath === "/s" || requestedPath === "/trash" || requestedPath === "/aira") ? "/" : requestedPath
+  const elsewhere = requestedPath === "/s" ? !filmAsked() : requestedPath === "/trash" || requestedPath === "/aira"
+  const path = aira && elsewhere ? "/" : requestedPath
   useEffect(() => {
     if (path !== requestedPath) window.history.replaceState(window.history.state, "", path)
     if (path !== route.path || layout !== route.layout) setRoute({ path, layout, fromAira })
@@ -146,10 +149,10 @@ function AppRoutes({ path, layout, fromAira, navigate, open, onFirstFile }: Rout
   if (path === settingsPaths.usage) return <UsagePage navigate={navigate} />
   const editorPath = /^\/s(?:\/([A-Za-z0-9_-]{1,64}))?$/.exec(path)
   const deck = editorPath?.[1]
-  if (aira && deck !== undefined)
+  if (aira && editorPath !== null)
     return (
       <Suspense>
-        <MobileDeckView key={deck} id={deck} onSignIn={signIn} />
+        <MobileDeckView key={deck} id={deck ?? null} onSignIn={signIn} />
       </Suspense>
     )
   if (editorPath !== null)
