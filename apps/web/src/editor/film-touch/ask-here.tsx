@@ -9,7 +9,6 @@ const size = { width: 164, height: 32 }
 const edge = 8
 const near = 14
 const hands = { mouse: { reach: 24, clear: 28 }, finger: { reach: 36, clear: 40 } } as const
-const label = { away: 17, width: 100, height: 22 }
 
 type Bounds = Placed["bounds"]
 
@@ -38,13 +37,6 @@ function unionOf(all: readonly Bounds[]): Bounds {
     right: Math.max(...all.map(({ right }) => right)),
     bottom: Math.max(...all.map(({ bottom }) => bottom)),
   }
-}
-
-function labelOf([, , right, left]: readonly Point[], middle: Point): Bounds {
-  const base = { x: (right!.x + left!.x) / 2, y: (right!.y + left!.y) / 2 }
-  const [x, y] = [base.x - middle.x, base.y - middle.y]
-  const by = label.away / (Math.hypot(x, y) || 1)
-  return around({ x: base.x + x * by, y: base.y + y * by }, label.width, label.height)
 }
 
 export function askPlace({
@@ -84,7 +76,6 @@ export function askPlace({
   if (seen.left >= seen.right || seen.top >= seen.bottom) return null
   const kept = [
     ...corners.map((corner) => around(corner, reach * 2, reach * 2)),
-    labelOf(corners, { x: (left + right) / 2, y: (top + bottom) / 2 }),
     ...others.map((each) => drawn(each, scale)).filter((each) => !holds(each, seen)),
   ]
   const x = between(edge, (seen.left + seen.right - size.width) / 2, width - size.width)

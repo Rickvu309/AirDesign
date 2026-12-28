@@ -129,9 +129,10 @@ export function CanvasOverlay(props: {
   readonly scale: number
   readonly size: { readonly w: number; readonly h: number }
   readonly finger: boolean
+  readonly sizes?: "always" | "pulled"
 }) {
   const { view, preview, geometry, selected, hovered, marquee, scale, size } = props
-  const { flight } = props
+  const { flight, sizes = "always" } = props
   const guides = flight?.guides ?? preview?.guides ?? []
   const carried = flight === null ? undefined : shift(flight.by, scale)
   const landing = flight === null ? undefined : shift(flight.offset, scale)
@@ -194,7 +195,12 @@ export function CanvasOverlay(props: {
           frame={frame}
           scale={scale}
           finger={props.finger}
-          label={preview?.label ?? `${String(Math.round(frame.w))} × ${String(Math.round(frame.h))}`}
+          label={
+            preview?.label ??
+            (sizes === "pulled" && preview === null
+              ? null
+              : `${String(Math.round(frame.w))} × ${String(Math.round(frame.h))}`)
+          }
         />
       )}
       {turn === null ? null : <TurnGrip at={turn} scale={scale} large={props.finger} />}

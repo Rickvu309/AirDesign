@@ -369,7 +369,7 @@ export function ElementDesign({
         return (
           <DesignSection
             key={section.trait}
-            title={section.trait === "text" && kind === "text" ? null : section.label}
+            title={section.trait === "text" && kind === "text" && product !== "motion" ? null : section.label}
             last={at === last}
             action={
               section.trait === "link" ? (

@@ -7,9 +7,6 @@ import type { VideoFile } from "./send-video"
 
 export const videoSizes = [720, 1080, 2160] as const
 export type VideoSize = (typeof videoSizes)[number]
-export const videoQualities = ["quick", "best"] as const
-type VideoQuality = (typeof videoQualities)[number]
-export type VideoWish = { readonly size: VideoSize; readonly quality: VideoQuality }
 type Video = { readonly name: string; readonly shape: doom.FilmShape; readonly film?: AnyFilm }
 type Saved = { readonly shape: doom.FilmShape; readonly file: VideoFile; readonly save: () => void }
 type Row = { readonly shape: doom.FilmShape; readonly at: number; readonly count: number }
@@ -38,8 +35,6 @@ const nothing: Done = { saves: [], flashes: [] }
 export const idle: Making = { kind: "idle" }
 export const begun: Making = { kind: "making", share: 0, left: null, row: null }
 export const cutShort: Making = { kind: "failed", row: null, ...nothing }
-const samples = { quick: { passes: 8 }, best: {} } as const
-const drawnAs = ({ size, quality }: VideoWish) => ({ short: size, ...samples[quality] })
 
 export function secondsLeft(first: number, share: number, elapsed: number): number | null {
   const done = share - first
@@ -53,24 +48,23 @@ export type ReadFilms = () => Promise<readonly AnyFilm[]>
 
 export function useExportTime(
   player: Estimator | null,
-  { size, quality }: VideoWish,
+  size: VideoSize,
   drawn: number,
   films: ReadFilms | null = null,
 ): ExportTime {
   const [told, setTold] = useState<{
-    readonly of: string
+    readonly size: VideoSize
     readonly films: ReadFilms | null
     readonly time: ExportTime
   } | null>(null)
-  const of = `${String(size)} ${quality}`
-  const time = told?.of === of && told.films === films ? told.time : null
+  const time = told?.size === size && told.films === films ? told.time : null
   const news = time === "soon" ? drawn : Math.floor(drawn * 20)
   useEffect(() => {
     let left = false
     const tell = (time: ExportTime) => {
-      if (!left) setTold({ of, films, time })
+      if (!left) setTold({ size, films, time })
     }
-    const look = drawnAs({ size, quality })
+    const look = { short: size }
     const estimated = async (from: Estimator) => {
       if (films === null) return from.estimate(look)
       return inAll(await Promise.all((await films()).map(async (film) => from.estimate({ ...look, film }))))
@@ -83,7 +77,7 @@ export function useExportTime(
     return () => {
       left = true
     }
-  }, [player, of, films, size, quality, news])
+  }, [player, films, size, news])
   return time === "soon" && drawn === 1 ? "unknown" : time
 }
 
@@ -107,7 +101,7 @@ export function useFilmExport(
     },
     [],
   )
-  const make = async (wish: VideoWish, videos: (live: () => boolean) => Promise<readonly Video[]>) => {
+  const make = async (size: VideoSize, videos: (live: () => boolean) => Promise<readonly Video[]>) => {
     if (player === null || running.current !== null) return
     const mine = { halt: new AbortController(), done: nothing }
     running.current = mine
@@ -128,7 +122,7 @@ export function useFilmExport(
         row = all.length > 1 ? { shape, at: at + 1, count: all.length } : null
         let flashes: readonly Flash[] = []
         const blob = await player.export({
-          ...drawnAs(wish),
+          short: size,
           ...(film === undefined ? {} : { film }),
           signal: mine.halt.signal,
           onProgress: (share) => tell((at + share) / all.length),

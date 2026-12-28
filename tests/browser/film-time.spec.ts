@@ -42,7 +42,7 @@ test("a person sees what happens in a shot, goes there, and makes it shorter wit
   await happens("moves").click()
   await expect(clock(page)).toHaveText("0:05.0 / 0:08.0")
   await expect.poll(() => cardStands(page)).toBe("right")
-  await expect(page.getByRole("navigation", { name: filmCopy.touch.parents }).getByRole("button")).toHaveText(["Card"])
+  await expect(page.locator("form [data-aira-target]")).toHaveText("Card")
   await happens("comes").click()
   await expect(clock(page)).toHaveText("0:01.0 / 0:08.0")
   await expect.poll(() => cardStands(page)).toBe("left")

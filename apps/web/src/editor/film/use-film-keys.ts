@@ -13,6 +13,7 @@ const always: ReadonlySet<string> = new Set(["film-play", "film-start", "film-en
 
 type Answers = {
   readonly held: RefObject<boolean>
+  readonly things: readonly unknown[]
   readonly shut: () => boolean
   readonly change: ((change: SlideKey) => void) | null
   readonly take: ((index: number) => void) | null
@@ -21,10 +22,13 @@ type Answers = {
 export function useFilmKeys(
   film: AnyFilm | null,
   { frame, toggle, scrub }: FilmPlayer,
-  { held, shut, change, take }: Answers,
+  { held, things, shut, change, take }: Answers,
 ) {
   const inPicture = useRef(false)
   const byPointer = useRef(false)
+  useEffect(() => {
+    if (things.length > 0) inPicture.current = true
+  }, [things])
   const down = useLatestCallback((event: KeyboardEvent) => {
     if (event.key === "Tab") byPointer.current = false
     if (film === null || composing(event) || typing(event.target)) return

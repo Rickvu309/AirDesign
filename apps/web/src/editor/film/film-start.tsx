@@ -35,7 +35,7 @@ function Large({
   return (
     <li
       className="relative flex min-w-0 items-center justify-center"
-      style={{ flex: `${String(ratio)} 1 0` }}
+      style={{ flex: `${String(ratio)} 1 0`, aspectRatio: ratio }}
       {...(coming ? { "data-film-coming": "" } : {})}
     >
       {url === undefined ? null : (
@@ -106,6 +106,8 @@ export function FilmStart({
   ]
   const page = useSitePicture(own.length > 0 ? undefined : talk?.site)
   const shown = own.length > 0 || page === undefined ? own : [<Large key={page.url} url={page.url} name={page.name} />]
+  const rows = rowsOf(shown)
+  const filled = (small || rows.length > 1) && "flex-1"
   return (
     <div
       data-film-start
@@ -118,10 +120,10 @@ export function FilmStart({
         <div
           role="group"
           aria-label={words.photos}
-          className={cn("flex min-h-0 w-full flex-1 flex-col", small ? "gap-3" : "gap-6")}
+          className={cn("flex min-h-0 w-full flex-col", small ? "gap-3" : "gap-6", filled)}
         >
-          {rowsOf(shown).map((row, at) => (
-            <ul key={at} className={cn("flex min-h-0 flex-1 justify-center", small ? "gap-3" : "gap-6")}>
+          {rows.map((row, at) => (
+            <ul key={at} className={cn("flex min-h-0 justify-center", small ? "gap-3" : "gap-6", filled)}>
               {row}
             </ul>
           ))}

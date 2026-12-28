@@ -34,13 +34,13 @@ it("stands close above a thing, and further from a narrow or turned one, where i
   expect(place([thing(600, 400, 700, 600)])).toEqual({ x: 243, y: 140 })
   expect(place([thing(600, 400, 700, 600)], [], { finger: true })).toEqual({ x: 243, y: 128 })
   expect(place([thing(500, 400, 700, 600, Math.PI / 4)])?.y).toBeLessThan(130)
-  expect(place([thing(400, 400, 900, 600, Math.PI)])?.y).toBeCloseTo(140)
+  expect(place([thing(400, 400, 900, 600, Math.PI)])?.y).toBeCloseTo(154)
 })
 
 it("goes under, right or left of the thing when something else is above it", () => {
   const [title, line, foot] = [thing(400, 240, 1000, 390), thing(400, 410, 1000, 500), thing(400, 510, 1000, 900)]
   expect(place([line])).toEqual({ x: 268, y: 159 })
-  expect(place([line], [title])).toEqual({ x: 268, y: 278 })
+  expect(place([line], [title])).toEqual({ x: 268, y: 264 })
   expect(place([line], [title, foot])).toEqual({ x: 528, y: 211.5 })
   expect(place([line], [title, foot, thing(1020, 0, 1920, 1080)])).toEqual({ x: 8, y: 211.5 })
   expect(place([line], [title, foot, thing(0, 0, 390, 1080), thing(1010, 0, 1920, 1080)])).toBeNull()
@@ -48,7 +48,7 @@ it("goes under, right or left of the thing when something else is above it", () 
 })
 
 it("stays inside the picture, and stands nowhere when there is no room", () => {
-  expect(place([thing(400, 20, 900, 200)])).toEqual({ x: 243, y: 128 })
+  expect(place([thing(400, 20, 900, 200)])).toEqual({ x: 243, y: 114 })
   expect(place([thing(-200, 400, 500, 600)])?.x).toBe(43)
   expect(place([thing(-200, 400, 500, 600)], [thing(0, 0, 1920, 1080)])?.x).toBe(43)
   expect(place([thing(1700, 400, 2400, 600)])?.x).toBe(788)

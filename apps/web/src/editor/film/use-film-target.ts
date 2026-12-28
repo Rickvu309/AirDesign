@@ -24,6 +24,7 @@ export function useFilmTarget({
   film,
   player: { frame, playing },
   remote,
+  onSent,
 }: {
   readonly client: EditorClient
   readonly slides: readonly doom.NodeId[]
@@ -32,6 +33,7 @@ export function useFilmTarget({
   readonly film: AnyFilm | null
   readonly player: Pick<FilmPlayer, "frame" | "playing">
   readonly remote: RefObject<AiraRemote | null>
+  readonly onSent: () => void
 }) {
   const [about, setAbout] = useState<About | null>(null)
   const [standing, setStanding] = useState(allThere)
@@ -59,6 +61,10 @@ export function useFilmTarget({
     target,
     pointing: {
       drop: () => setAbout(null),
+      sent: () => {
+        setAbout(null)
+        onSent()
+      },
       moment: ({ slides: [slide] }: AiraTarget): AiraMoment | undefined => {
         if (film === null) return undefined
         const { shot, beats } = placeAt(film, frame.get())

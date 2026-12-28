@@ -207,7 +207,6 @@ insert({ parent: one, kind: "text", name: "Said", text: "Hello", font: "${family
 
   await page.getByRole("button", { name: filmCopy.export.action }).click()
   await page.getByRole("radio", { name: filmCopy.export.sizes[720] }).click()
-  await page.getByRole("radio", { name: filmCopy.export.qualities.quick }).click()
   const video = page.waitForEvent("download")
   await page.getByRole("button", { name: filmCopy.export.make }).click()
   expect((await readFile(await (await video).path())).includes("mp4a")).toBe(true)

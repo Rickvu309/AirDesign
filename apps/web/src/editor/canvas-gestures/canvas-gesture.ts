@@ -120,7 +120,8 @@ export function rebased<Base extends GestureBase>(
 ): Base | Required<GestureBase> {
   if ((base.under ?? base.view) === now) return base
   const view = heldIn(now, base.view, held)
-  return { view, under: now, geometry: geometryOf(doom.resolveSlide(view, slide, measure)) }
+  const geometry = geometryOf(doom.resolveSlide(view, slide, measure))
+  return { view, under: now, geometry: base.geometry.again?.(geometry) ?? geometry }
 }
 
 export function recopied(

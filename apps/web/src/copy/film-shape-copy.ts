@@ -1,3 +1,5 @@
+import { madeIn } from "./film-copy.ts"
+
 const names = { wide: "Wide", tall: "Upright", square: "Square" } as const
 type Shape = keyof typeof names
 
@@ -36,8 +38,8 @@ export const filmShapeCopy = {
   calmFlashes: (count: number) => `Ask Aira to calm ${count === 1 ? "it" : "them"}`,
   calm: (parts: readonly Part[]) =>
     `Calm the fast flashes in this video, so that they harm nobody: ${parts.map(({ from, to, shots: [one, other], shapes }) => `${from} to ${to} in ${one === other ? `shot ${String(one)}` : `shots ${String(one)} to ${String(other)}`}${shapes.length === 0 ? "" : ` (${shapes.map(lower).join(", ")})`}`).join("; ")}.`,
-  about: (seconds: number, count: number, quality: "quick" | "best") =>
-    `${count === 2 ? "Two" : "Three"} MP4s of ${seconds.toFixed(1)} seconds with sound, made one after another.${quality === "quick" ? " Fast motion is less smooth." : ""}`,
+  about: (seconds: number, count: number, takes: Parameters<typeof madeIn>[0]) =>
+    `${count === 2 ? "Two" : "Three"} MP4s of ${seconds.toFixed(1)} seconds with sound${madeIn(takes)}`,
   make: "Make the videos",
   makeAgain: "Make again",
   saveLabel: "Save",

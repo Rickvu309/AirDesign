@@ -43,6 +43,7 @@ import { placedByOthers } from "./thing-placed"
 import { TouchKeys } from "./touch-keys"
 import type { Format } from "./use-hand"
 import { useStood } from "./use-stood"
+import { besideWords, spokenIn, wordsFramed } from "./words-frame"
 
 const nothing: SlideGeometry = { roots: [], byId: new Map() }
 const author: doom.Author = { kind: "person", id: "preview" }
@@ -87,7 +88,7 @@ export function FilmTouch({
   readonly selection: Selection
   readonly onSelection: (next: Selection) => void
   readonly onHold: (held: boolean) => void
-  readonly onAsk: () => void
+  readonly onAsk: (() => void) | null
   readonly onFit: ((text: string) => void) | null
   readonly onStanding: (standing: Standing) => void
   readonly format: Format | null
@@ -109,7 +110,7 @@ export function FilmTouch({
   const rest = useMemo(() => (resting.nodes === null ? null : geometryOf(resting.nodes)), [resting.nodes])
   const { player: opened, playing, frame, scrub } = player
   const [typed, setTyped] = useState<doom.NodeId | null>(null)
-  const stood = useStood({ player: opened, frame, playing }, film, rest, typed)
+  const stood = useStood({ player: opened, frame, playing }, film, rest, typed, preview !== null)
   const beat = stood === null ? 0 : placeAt(film, stood.frame).beats
   const said = useMemo(() => wordsAt(view, cut, beat), [view, cut, beat])
   const placed = useMemo(() => placedByOthers(view, cut, beat), [view, cut, beat])
@@ -124,6 +125,11 @@ export function FilmTouch({
   }, [view, preview, tuned, text.preview])
   const painted = useDoomSlide(shown, slide, 1)
   const geometry = useMemo(() => (painted.nodes === null ? nothing : geometryOf(painted.nodes)), [painted.nodes])
+  const spoken = useMemo(
+    () => spokenIn(geometry, said, slide, painted.measure),
+    [geometry, said, slide, painted.measure],
+  )
+  const words = useMemo(() => wordsFramed(geometry, spoken), [geometry, spoken])
   const tried = useRef<AnyFilm["shots"][number]>(undefined)
 
   useEffect(() => {
@@ -161,7 +167,16 @@ export function FilmTouch({
     const box = picture.current?.getBoundingClientRect()
     return box === undefined ? { x: 0, y: 0 } : { x: (x - box.left) / scale, y: (y - box.top) / scale }
   }
-  const allUnder = (client: Point) => chainsUnder(scene, pictureAt(client), (id) => doom.lockedIn(view, id))
+  const allUnder = (client: Point) => {
+    const at = pictureAt(client)
+    const reach = (finger ? 22 : 8) / scale
+    return chainsUnder(
+      scene,
+      at,
+      (id) => doom.lockedIn(view, id),
+      (placed) => besideWords(placed, spoken, at, reach),
+    )
+  }
   const under = (client: Point): readonly Placed[] | null => allUnder(client)[0] ?? null
   const held = useRef<Matrix>(doom.identityMatrix)
 
@@ -194,7 +209,7 @@ export function FilmTouch({
     pan: unmoved,
     client,
     view,
-    geometry,
+    geometry: words,
     measure: painted.measure,
     selection: current,
     onSelection,
@@ -298,13 +313,17 @@ export function FilmTouch({
 
   useEffect(() => () => onAim(null), [onAim])
 
-  const standing = standingNow(scene, [
+  const boxes = standingNow(scene, [
     ...current.ids,
     ...(hover === null ? [] : [hover]),
     ...(aimed === null ? [] : [aimed]),
     ...(typed === null ? [] : [typed]),
   ])
-  const quiet = session !== null || preview !== null || pressed
+  const standing = wordsFramed(boxes, spoken, (id) => {
+    const [was, now] = [view, shown].map((each) => doom.propOf(each.nodes.get(id), "box"))
+    return { w: was?.w === now?.w, h: was?.h === now?.h }
+  })
+  const quiet = onAsk === null || session !== null || preview !== null || pressed
   const ask = quiet
     ? null
     : askPlace({
@@ -396,9 +415,10 @@ export function FilmTouch({
           scale={scale}
           size={size}
           finger={finger}
+          sizes="pulled"
         />
         <ScreenAimed corners={aimed === null ? undefined : standing.byId.get(aimed)?.corners} scale={scale} />
-        {ask === null ? null : <AskHere at={ask} away={carried} onAsk={onAsk} />}
+        {ask === null || onAsk === null ? null : <AskHere at={ask} away={carried} onAsk={onAsk} />}
       </div>
       {session !== null ? null : (
         <FilmParents

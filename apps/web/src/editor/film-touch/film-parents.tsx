@@ -7,6 +7,7 @@ import type { PictureSpot } from "./film-spots"
 
 const gap = 2
 const least = 580
+const inset = 6
 
 export function FilmParents({
   name,
@@ -29,31 +30,32 @@ export function FilmParents({
 }) {
   const wide = Math.max(least, spot.width)
   const [id, ...others] = ids
+  const parents = id === undefined || others.length > 0 ? [] : ancestorsOf(geometry, id).slice(0, -1)
   return (
     <div
-      className="absolute flex h-6 max-w-full -translate-x-1/2 items-center text-[length:var(--type-caption)] whitespace-nowrap text-quiet"
-      style={{ left: spot.left + spot.width / 2, top: spot.top + spot.height + gap, width: wide }}
+      className="absolute flex h-6 max-w-full items-center text-[length:var(--type-caption)] whitespace-nowrap text-quiet"
+      style={{
+        left: `max(0px, min(${String(spot.left - inset)}px, 100% - ${String(wide)}px))`,
+        top: spot.top + spot.height + gap,
+        width: wide,
+      }}
       onPointerDown={(event) => event.stopPropagation()}
       onPointerMove={(event) => event.stopPropagation()}
       onDoubleClick={(event) => event.stopPropagation()}
     >
-      {id === undefined ? null : others.length > 0 ? (
-        <span className="truncate px-2">{filmCopy.touch.asked(name(id), others.length)}</span>
-      ) : (
+      {parents.length === 0 ? null : (
         <nav
           data-film-parents
           aria-label={filmCopy.touch.parents}
           className="flex min-w-0 items-center overflow-hidden"
         >
-          {ancestorsOf(geometry, id).map((each, at) => (
+          {parents.map((each) => (
             <Fragment key={each.id}>
-              {at === 0 ? null : <span aria-hidden="true">›</span>}
               <Button
                 type="button"
                 variant="muted"
                 size="panel-caption"
-                aria-current={each.id === id ? "true" : undefined}
-                onPointerEnter={() => onHover(each.id === id ? null : each.id)}
+                onPointerEnter={() => onHover(each.id)}
                 onPointerLeave={() => onHover(null)}
                 onClick={() => {
                   onHover(null)
@@ -62,13 +64,14 @@ export function FilmParents({
               >
                 {name(each.id)}
               </Button>
+              <span aria-hidden="true">›</span>
             </Fragment>
           ))}
         </nav>
       )}
       {children}
       {id === undefined || onAsk === null ? null : (
-        <Button type="button" variant="muted" size="panel-caption" className="ml-auto" onClick={onAsk}>
+        <Button type="button" variant="muted" size="panel-caption" onClick={onAsk}>
           {filmCopy.touch.ask}
         </Button>
       )}

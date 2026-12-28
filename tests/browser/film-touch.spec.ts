@@ -41,6 +41,7 @@ const standsAt = (outline: Locator, at: { readonly x: number; readonly y: number
 
 const outlined = (page: Page) => page.locator("[data-selection-outline]")
 const parents = (page: Page) => page.locator("[data-film-parents]").getByRole("button")
+const picked = (page: Page) => page.locator("form [data-aira-target]")
 
 test("a person clicks a thing in the picture while it is still arriving, and it lands where they drop it", async ({
   page,
@@ -67,7 +68,8 @@ test("a person clicks a thing in the picture while it is still arriving, and it 
     await page.mouse.click(...place(1250, 730))
     await expect(outlined(page)).toBeVisible({ timeout: 500 })
   }).toPass()
-  await expect(parents(page)).toHaveText(["Window", "Card"])
+  await expect(picked(page)).toHaveText("Card")
+  await expect(parents(page)).toHaveText(["Window"])
   const was = await middle(outlined(page))
   await page.keyboard.down("Control")
   await page.mouse.move(was.x, was.y)
@@ -84,7 +86,8 @@ test("a person clicks a thing in the picture while it is still arriving, and it 
   await standsAt(outlined(page), was)
 
   await parents(page).first().click()
-  await expect(parents(page)).toHaveText(["Window"])
+  await expect(picked(page)).toHaveText("Window")
+  await expect(parents(page)).toHaveCount(0)
 
   const saved = async () => doom.readFold((await stack.post(doomRoutes.open.path, { deck }, cookie)).json.fold)!
   const words = async () =>
@@ -96,7 +99,7 @@ test("a person clicks a thing in the picture while it is still arriving, and it 
   await page.keyboard.press("Escape")
   await expect(page.locator("[data-text-editor]")).toHaveCount(0)
   await expect.poll(words).toEqual(["Paid early", "Paid early"])
-  await expect(parents(page)).toHaveCount(1)
+  await expect(picked(page)).toHaveCount(1)
   await page.getByRole("button", { name: undoCopy.undo }).focus()
   await page.keyboard.press("Enter")
   await expect.poll(words).toEqual(["Due today", "Due today"])
@@ -105,7 +108,8 @@ test("a person clicks a thing in the picture while it is still arriving, and it 
   await expect.poll(words).toEqual(["Paid early", "Paid early"])
 
   await page.mouse.click(...place(1250, 730))
-  await expect(parents(page)).toHaveText(["Window", "Card"])
+  await expect(picked(page)).toHaveText("Card")
+  await expect(parents(page)).toHaveText(["Window"])
   await page.keyboard.press("Backspace")
   await expect(outlined(page)).toHaveCount(0)
   const start = async () =>
@@ -157,7 +161,7 @@ test("what a person moves, types and deletes stays true while the camera looks a
     await page.mouse.click(x, y)
     await expect(outlined(page)).toBeVisible({ timeout: 500 })
   }).toPass()
-  await expect(parents(page)).toHaveText(["Card"])
+  await expect(picked(page)).toHaveText("Card")
   const [was, before] = [await middle(outlined(page)), await boxes()]
   await page.keyboard.down("Control")
   await page.mouse.move(was.x, was.y)
@@ -188,17 +192,17 @@ test("what a person moves, types and deletes stays true while the camera looks a
 
   await beatFrom(keyNames.Home, 0)
   await page.mouse.click(stage.x + (350 * stage.width) / 1920, stage.y + (780 * stage.width) / 1920)
-  await expect(parents(page)).toHaveText(["Memo"])
+  await expect(picked(page)).toHaveText("Memo")
   await page.keyboard.press("Backspace")
   await expect(outlined(page)).toHaveCount(0)
   await page.keyboard.press("Backspace")
   await expect(shot(page, "Bill")).toBeVisible()
 
   await page.mouse.click(stage.x + (1400 * stage.width) / 1920, stage.y + (720 * stage.width) / 1920)
-  await expect(parents(page)).toHaveText(["Card"])
+  await expect(picked(page)).toHaveText("Card")
   await beatFrom(keyNames.End, 0)
   await expect(outlined(page)).toHaveCount(0)
-  await expect(parents(page)).toHaveCount(0)
+  await expect(picked(page)).toHaveCount(0)
 })
 
 const crowded = `
@@ -218,24 +222,26 @@ test("the question for Aira stands at the picked thing without covering its neig
   await stack.toolBlocks("airdesign_execute", { deck, script: crowded }, cookie)
   await page.goto(`/s/${deck}`)
   await opened(page)
-  const stage = (await page.locator("[data-film-stage]").boundingBox())!
-  const at = (x: number, y: number) => [stage.x + (x * stage.width) / 1920, stage.y + (y * stage.width) / 1920] as const
-  const pick = async (x: number, y: number, name: string) => {
-    await expect(async () => {
-      await page.mouse.click(...at(x, y))
-      await expect(parents(page)).toHaveText([name], { timeout: 500 })
-    }).toPass()
-  }
   const ask = page.locator("[data-ask-here]")
+  const over = async (x: number, y: number) => {
+    const stage = (await page.locator("[data-film-stage]").boundingBox())!
+    return [stage.x + (x * stage.width) / 1920, stage.y + (y * stage.width) / 1920] as const
+  }
+  await expect(async () => {
+    await page.mouse.click(...(await over(400, 590)))
+    await expect(picked(page)).toHaveText("Pay in one tap", { timeout: 500 })
+  }).toPass()
+  await expect(ask).toHaveCount(0)
+  await page.getByRole("button", { name: editorCopy.sidePanel, exact: true }).click()
+  await expect(outlined(page)).toHaveCount(1)
   const apart = async () => {
     const [here, thing] = [(await ask.boundingBox())!, (await outlined(page).boundingBox())!]
-    const [over, under] = [thing.y - here.y - here.height, here.y - thing.y - thing.height]
-    return { over: over > 4 && over < 40, under: under > 4 && under < 40 }
+    const [above, under] = [thing.y - here.y - here.height, here.y - thing.y - thing.height]
+    return { over: above > 4 && above < 40, under: under > 4 && under < 40 }
   }
-  await pick(400, 590, "Pay in one tap")
   await expect(ask).toHaveText(filmCopy.touch.ask)
   await expect.poll(apart).toEqual({ over: false, under: true })
-  await page.mouse.dblclick(...at(800, 465))
+  await page.mouse.dblclick(...(await over(500, 465)))
   await expect(page.locator("[data-text-editor]")).toHaveText("Due today")
   await expect(ask).toHaveCount(0)
   await page.keyboard.press("Escape")
@@ -262,6 +268,7 @@ test("the question for Aira stands at the picked thing without covering its neig
   await page.mouse.up()
   await expect(ask).toBeVisible()
 
+  await page.getByRole("button", { name: editorCopy.sidePanel, exact: true }).click()
   await page.getByRole("button", { name: editorCopy.designPanel, exact: true }).click()
   const sections = page.locator(
     "[data-design-panel] [data-design-section], [data-design-panel] [data-design-alignment]",
@@ -270,8 +277,8 @@ test("the question for Aira stands at the picked thing without covering its neig
   await expect(sections.last()).toHaveAttribute("data-design-alignment")
   const opacity = (await page.locator("[data-design-panel]").getByText(designCopy.opacity).boundingBox())!
   const line = [300, 545, 700, 90] as const
-  await page.mouse.click(...at(400, 590))
-  await expect(parents(page)).toHaveText(["Pay in one tap"])
+  await page.mouse.click(...(await over(400, 590)))
+  await expect(outlined(page)).toHaveCount(1)
   await holds(page, line, 0.02)
   await page.mouse.move(opacity.x + 10, opacity.y + opacity.height / 2)
   await page.mouse.down()

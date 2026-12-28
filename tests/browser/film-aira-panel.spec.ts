@@ -175,9 +175,8 @@ test("a message about a thing in the picture carries its name, its shot and the 
     await expect(chip).toHaveText("Due today", { timeout: 500 })
   }).toPass()
   stack.aira({ name: "scripted-text.sse", fill: { text: JSON.stringify("Harder now.") } })
-  await page.getByRole("button", { name: filmCopy.touch.ask }).click()
   const composer = side(page).getByRole("textbox")
-  await expect(composer).toBeFocused()
+  await composer.click()
   await page.keyboard.type(filmCopy.starters.thing[0])
   const [turn] = await Promise.all([page.waitForRequest(`**${airaRoutes.turn.path}`), page.keyboard.press("Enter")])
   expect(turn.postData()).toContain(String.raw`\"playhead\":{\"second\":1,\"beat\":2}`)
@@ -188,13 +187,18 @@ test("a message about a thing in the picture carries its name, its shot and the 
     const tile = (await shot(page, name).boundingBox())!
     await page.mouse.click(tile.x + tile.width * share, tile.y + tile.height * 0.8)
   }
+  await expect(outline).toHaveCount(0)
+  await page.mouse.click(stage.x + stage.width / 2, stage.y + stage.height / 2)
   await expect(outline).toBeVisible()
+  await chip.getByRole("button", { name: airaCopy.removeTarget }).click()
+  await expect(chip).toHaveCount(0)
   await lookAt("Settled", 0.5)
   await expect(shot(page, "Settled")).toHaveAttribute("aria-current", "true")
   await lookAt("Bill", 0.4)
   await expect(outline).toBeVisible()
   await expect(chip).toHaveCount(0)
   await page.getByRole("button", { name: filmCopy.touch.ask }).click()
+  await expect(composer).toBeFocused()
   await expect(chip).toHaveText("Due today")
   await lookAt("Bill", 0.9)
   await expect(outline).toHaveCount(0)
@@ -223,7 +227,7 @@ test("a message about a thing in the picture carries its name, its shot and the 
   await composer.fill("Calmer music")
   await composer.press("Enter")
   await expect(side(page).getByText(airaCopy.sendsWhenReady)).toBeVisible()
-  await page.getByRole("button", { name: filmCopy.touch.ask }).click()
+  await page.mouse.click(stage.x + stage.width / 2, stage.y + stage.height / 2)
   await expect(chip).toHaveText("Due today")
   const [whole] = await Promise.all([
     page.waitForRequest(`**${airaRoutes.turn.path}`),

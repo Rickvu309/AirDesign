@@ -1,6 +1,7 @@
 layer: feature
 dependencies:
   - packages/doom#runtime
+  - packages/doom#testing
   - packages/film
   - packages/render#runtime
   - apps/web/src/aira-body
@@ -28,4 +29,4 @@ door:
     thing-name.ts: [thingName]
     use-hand.ts: [useHand]
 max_public_names: 7
-max_lines: 2120
+max_lines: 2380
