@@ -3,17 +3,19 @@ import { isFreed, isLeft, type Mover } from "./motion.js"
 
 export function raised(mover: Mover, nodes: readonly Resolved[], beat: number): readonly Resolved[] {
   if (!nodes.some(({ id }) => mover.moves(id))) return nodes
-  const heights = new Map<string, number>()
-  let [frame, last] = [0, 0]
-  for (const { id } of nodes) {
-    if (isLeft(id)) {
-      heights.set(id, last)
-      continue
+  let [height, frame, above] = [0, 0, 0]
+  const places = nodes.map((node, at) => {
+    const { id } = node
+    const own = () => mover.now(id, beat).lift
+    if (isFreed(id)) {
+      if (!isLeft(id)) above = Math.max(0, own())
+    } else {
+      ;[frame, above] = [at, 0]
+      if (!isLeft(id)) height = own()
     }
-    const { lift } = mover.now(id, beat)
-    last = isFreed(id) ? Math.max(frame, lift) : lift
-    if (!isFreed(id)) frame = lift
-    heights.set(id, last)
-  }
-  return nodes.toSorted((one, other) => heights.get(one.id)! - heights.get(other.id)!)
+    return { node, height, frame, above }
+  })
+  return places
+    .toSorted((one, other) => one.height - other.height || one.frame - other.frame || one.above - other.above)
+    .map(({ node }) => node)
 }

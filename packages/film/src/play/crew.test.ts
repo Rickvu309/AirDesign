@@ -117,6 +117,28 @@ test("closing stops every worker", () => {
   expect(workers.map(({ gone }) => gone)).toEqual([true, true])
 })
 
+test("a late ask after the end starts no new worker", () => {
+  const { crew, ask } = crewWith()
+  crew.close()
+  ask(piecesNamed("abc"))
+  expect(workers).toHaveLength(1)
+})
+
+test("each worker learns how many of its finished pieces have been heard, and a new one starts at none", () => {
+  const { ask } = crewWith()
+  const heardBy = (worker: FakeWorker) => {
+    const last = worker.heard.findLast((message) => message.kind === "pieces")
+    return last?.heard
+  }
+  ask(piecesNamed("abcdef"))
+  workers[0]!.say({ kind: "ready", key: "a" })
+  workers[0]!.say({ kind: "failed", key: "c", reason: "no picture" })
+  expect(workers.map(heardBy)).toEqual([2, 0])
+  workers[0]!.say({ kind: "lost" })
+  ask(piecesNamed("def"))
+  expect(heardBy(workers[2]!)).toBe(0)
+})
+
 test("a typeface that both ask for is fetched once, and once more after it failed", async () => {
   const { ask, media } = crewWith()
   ask(piecesNamed("abc"))

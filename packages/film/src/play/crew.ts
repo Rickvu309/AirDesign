@@ -1,10 +1,10 @@
 import { isFlat } from "../film.js"
 import type { Piece } from "../keep/pieces.js"
-import type { FromDrawer, ToDrawer } from "../work/messages.js"
-import { type Drawer, drawerOf } from "./drawer.js"
+import type { FromDrawer } from "../work/messages.js"
+import { type Drawer, drawerOf, type Order } from "./drawer.js"
 import { handsFor, shared } from "./hands.js"
 
-type Asked = Extract<ToDrawer, { kind: "pieces" }>
+type Asked = Extract<Order, { kind: "pieces" }>
 type Source = Parameters<typeof drawerOf>[0]
 type Heard = Parameters<Parameters<typeof drawerOf>[1]>[0]
 
@@ -32,6 +32,7 @@ export function crewOf(
   let given: readonly (readonly string[])[] = []
   let asked: Asked | null = null
   let lost = false
+  let closed = false
 
   const heard = (message: Exclude<FromDrawer, { kind: "media" | "lost" }>) => {
     hear(message)
@@ -43,8 +44,7 @@ export function crewOf(
   }
 
   const lead = drawerOf(source, heard, again, (reason) => {
-    asked = null
-    for (const each of helpers.splice(0)) each.close()
+    close()
     over(reason)
   })
 
@@ -52,7 +52,7 @@ export function crewOf(
     lost || !pieces.every(({ shot }) => isFlat(shot)) ? 1 : Math.min(most, Math.max(1, pieces.length))
 
   function share() {
-    if (asked === null) return
+    if (asked === null || closed) return
     const { pieces, ...rest } = asked
     const count = hands(pieces)
     while (helpers.length < count - 1) helpers.push(helper())
@@ -75,8 +75,14 @@ export function crewOf(
     return drawerOf(source, heardHelper, share, retire)
   }
 
+  function close() {
+    closed = true
+    for (const each of [lead, ...helpers]) each.close()
+  }
+
   return {
     hands,
+    close,
     ask(message) {
       if (message.kind !== "pieces") {
         lead.ask(message)
@@ -84,9 +90,6 @@ export function crewOf(
       }
       asked = message
       share()
-    },
-    close() {
-      for (const each of [lead, ...helpers]) each.close()
     },
   }
 }

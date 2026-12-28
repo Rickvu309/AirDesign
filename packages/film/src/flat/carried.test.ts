@@ -128,6 +128,13 @@ it("carries a layer over its own frame only: a pointer that lies above the frame
   expect(painted.filter((id) => order.includes(id))).toEqual(order)
 })
 
+it("a lifted card passes over the cards of its own frame, not over what lies above the frame", () => {
+  const nodes = ["list", "free:one", "free:two", "pointer"].map((id) => ({ ...second.layers[0]!, id, children: [] }))
+  const motion = { "free:one": [{ keys: [{ at: 0, lift: 20 }] }] }
+  const painted = raised(moverOf({ ...second, layers: nodes, motion }), nodes, 0.5).map(({ id }) => id)
+  expect(painted).toEqual(["list", "free:two", "free:one", "pointer"])
+})
+
 it("sends each pair at its own time, and keeps it where it stood until then", () => {
   const [says] = first.layers.filter(({ id }) => id !== "send")
   const lone = { ...second.layers[0]!, id: "later", children: [] }

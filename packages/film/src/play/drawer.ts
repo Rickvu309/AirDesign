@@ -4,8 +4,11 @@ import { plainPicture } from "./plain-picture.js"
 
 const mostRestarts = 3
 
+type Pieces = Extract<ToDrawer, { kind: "pieces" }>
+export type Order = Exclude<ToDrawer, Pieces> | Omit<Pieces, "heard">
+
 export type Drawer = {
-  readonly ask: (message: ToDrawer) => void
+  readonly ask: (message: Order) => void
   readonly close: () => void
 }
 
@@ -16,6 +19,7 @@ export function drawerOf(
   over: (reason: string) => void,
 ): Drawer {
   let restarts = 0
+  let heard = 0
   let worker = start()
 
   async function send(id: string, to: Worker) {
@@ -42,6 +46,11 @@ export function drawerOf(
           return
         case "ready":
           restarts = 0
+          heard += 1
+          hear(data)
+          return
+        case "failed":
+          if (data.key !== null) heard += 1
           hear(data)
           return
         default:
@@ -61,12 +70,13 @@ export function drawerOf(
       return
     }
     worker = start()
+    heard = 0
     again()
   }
 
   return {
     ask(message) {
-      worker.postMessage(message)
+      worker.postMessage((message.kind === "pieces" ? { ...message, heard } : message) satisfies ToDrawer)
     },
     close() {
       worker.terminate()

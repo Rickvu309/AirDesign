@@ -11,8 +11,15 @@ const always: Span = [-Infinity, Infinity]
 const longest = 24
 const at = (beat: number): Span => [beat, beat]
 
-const lettersIn = ({ text }: Resolved): number =>
-  (text?.lines ?? []).reduce((sum, { runs }) => sum + runs.reduce((all, run) => all + run.text.length, 0), 0)
+function lettersIn({ text }: Resolved, tracks: readonly Track[]): number {
+  const runs = (text?.lines ?? []).flatMap((line) =>
+    (line.label === undefined ? [] : [line.label.run]).concat(line.runs),
+  )
+  const own = runs.reduce((sum, run) => sum + Math.max(run.text.length, run.display?.length ?? 0), 0)
+  const keys = tracks.flatMap((track) => track.keys)
+  const said = Math.max(0, ...keys.map((key) => key.text?.length ?? 0))
+  return own + said + (keys.some(({ count }) => count !== undefined) ? longest : 0)
+}
 
 const eachIn = (nodes: readonly Resolved[]): Resolved[] => nodes.flatMap((node) => [node, ...eachIn(node.children)])
 
@@ -38,17 +45,17 @@ const by =
 const touching = (changes: readonly Span[], from: number, to: number) =>
   changes.some(([begins, ends]) => ends >= from && begins <= to)
 
-const written = ({ keys }: Track): number =>
-  Math.max(...keys.map(({ text = "", count }) => (count === undefined ? text.length : text.length + longest)))
-
-function changesOf(track: Track, letters: number, beats: number): readonly Span[] {
+function changesOf(track: Track, parts: number, beats: number): readonly Span[] {
   const { keys, each = 0, delays = [], caret } = track
+  if (keys.some((key, at) => key.at < (keys[at - 1]?.at ?? key.at))) return [always]
+  const late = [0, each * parts, ...delays]
+  const [least, last] = [Math.min(...late), Math.max(...late)]
   const names = new Set(keys.flatMap((key) => Object.keys(key) as (keyof Key)[]))
   for (const name of ["at", "ease", "on"] as const) names.delete(name)
   const placed = rides(track)
     ? keys.filter(({ on, x, y }) => on !== undefined || x !== undefined || y !== undefined)
     : []
-  const blinks = caret === true ? Math.ceil(beats / toggles) + 1 : 0
+  const blinksFrom = (from: number) => (caret === true ? Math.ceil((beats - least - from) / toggles) + 1 : 0)
   const changes = [
     ...[...names].flatMap((name) =>
       between(
@@ -60,10 +67,11 @@ function changesOf(track: Track, letters: number, beats: number): readonly Span[
       placed,
       by(({ on, x, y }) => [on, x, y]),
     ),
-    ...keys.flatMap((key) => Array.from({ length: blinks }, (_, turn) => at(key.at + turn * toggles))),
+    ...placed.map((key) => at(key.at)),
+    ...keys.flatMap((key) =>
+      Array.from({ length: Math.max(0, blinksFrom(key.at)) }, (_, turn) => at(key.at + turn * toggles)),
+    ),
   ]
-  const late = [0, each * (letters + written(track)), ...delays]
-  const [least, last] = [Math.min(...late), Math.max(...late)]
   return changes.map(([from, to]) => [from + least, to + last])
 }
 
@@ -94,11 +102,11 @@ function sightChanges(camera: readonly CameraKey[], changes: readonly Span[]): r
 export function stillOf(played: Played): (from: number, to: number) => boolean {
   const { layers, motion, camera, out = [], ground, leaving, beats } = played.shot
   const near = camera.some((key) => "see" in key && key.follow === true) ? calmed.beats + calmed.apart : 0
-  const moves = eachIn(layers).flatMap((node) =>
-    (motion[node.id] ?? []).flatMap((track) =>
-      changesOf(track, Math.max(node.children.length, lettersIn(node)), beats),
-    ),
-  )
+  const moves = eachIn(layers).flatMap((node) => {
+    const tracks = motion[node.id] ?? []
+    const parts = Math.max(node.children.length, lettersIn(node, tracks))
+    return tracks.flatMap((track) => changesOf(track, parts, beats))
+  })
   const seen = [...carryChanges(played), ...moves].map(([from, to]): Span => [from - near, to + near])
   const changes = [
     ...seen,

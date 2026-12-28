@@ -69,6 +69,7 @@ const stills: StillAsk[] = []
 const looks: LookAsk[] = []
 let jobs: Piece[] = []
 let wanted = new Set<string>()
+const ended: string[] = []
 let spare: ReadonlySet<string> = new Set()
 type Work = { readonly scene: Scene; readonly quality: Quality }
 let film: { quality: Quality; yuv: ReturnType<typeof yuvOf>; check: ReturnType<typeof cleanCheck> } | null = null
@@ -285,6 +286,7 @@ async function attempt(key: string | null, work: () => Promise<void>): Promise<b
     await work()
     return true
   } catch (error) {
+    if (key !== null) ended.push(key)
     say({ kind: "failed", key, reason: String(error) })
     return false
   }
@@ -393,6 +395,7 @@ async function drawPiece(piece: Piece, { scene, quality }: Work) {
     }
     if (gl.isContextLost()) return
     await keep(piece.key, await press.finish(), spare)
+    ended.push(piece.key)
     say({ kind: "ready", key: piece.key })
   } finally {
     last?.frame.close()
@@ -427,7 +430,7 @@ self.addEventListener("message", ({ data }: MessageEvent<ToDrawer>) => {
       return
     case "pieces":
       wanted = new Set(data.pieces.map(({ key }) => key))
-      jobs = data.pieces.filter(({ key }) => key !== running)
+      jobs = data.pieces.filter(({ key }) => key !== running && !ended.includes(key, data.heard))
       spare = new Set(data.spare)
       task = { scene: data.scene, quality: data.quality }
       roughly = roughFor(data.quality)

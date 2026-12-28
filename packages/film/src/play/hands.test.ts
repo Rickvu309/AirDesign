@@ -26,6 +26,48 @@ test("leaves a worker the piece it is drawing, also when it has just finished th
   expect(keysOf(shared(piecesNamed("bcdef"), [["a", "c"], ["b"]], 2, 2))).toEqual(["cd", "be"])
 })
 
+test("leaves the piece that waits with the same worker, unless nearer ones have come", () => {
+  expect(
+    keysOf(
+      shared(
+        piecesNamed("bcde"),
+        [
+          ["b", "d"],
+          ["a", "c"],
+        ],
+        2,
+        2,
+      ),
+    ),
+  ).toEqual(["bd", "ce"])
+  expect(
+    keysOf(
+      shared(
+        piecesNamed("cdef"),
+        [
+          ["c", "e"],
+          ["d", "f"],
+        ],
+        2,
+        2,
+      ),
+    ),
+  ).toEqual(["ce", "df"])
+  expect(
+    keysOf(
+      shared(
+        piecesNamed("xyzabcd"),
+        [
+          ["a", "c"],
+          ["b", "d"],
+        ],
+        2,
+        2,
+      ),
+    ),
+  ).toEqual(["ax", "by"])
+})
+
 test("drops a piece that nobody wants any more and starts at the new place", () => {
   expect(keysOf(shared(piecesNamed("xyz"), [["a"], ["b"]], 2, 2))).toEqual(["xz", "y"])
 })

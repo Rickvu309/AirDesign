@@ -209,6 +209,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
         break
       case "failed":
         drawing = false
+        if (message.key !== null) partly.delete(message.key)
         if (message.key !== null && waiting?.left.has(message.key) === true)
           waiting.whole.reject(new Error(message.reason))
         on({ kind: "failed", reason: message.reason })
