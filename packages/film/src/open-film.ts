@@ -3,7 +3,7 @@ import { layersIn, type Placed } from "./flat/under.js"
 import type { FlatShot } from "./flat/shot.js"
 import type { Flashing } from "./keep/flash-watch.js"
 import { flashesAcross } from "./keep/flashes.js"
-import { join, voiceLateness } from "./keep/join.js"
+import { fetchVoice, join } from "./keep/join.js"
 import { type Piece, pieceAt, piecesOf, type Quality } from "./keep/pieces.js"
 import { keptKeys } from "./keep/store.js"
 import type { Size } from "./light/show.js"
@@ -49,6 +49,7 @@ type Which = { readonly film?: Film<FilmShot> }
 type ExportWish = Look &
   Which & {
     readonly signal?: AbortSignal
+    readonly onWait?: () => void
     readonly onProgress?: (share: number) => void
     readonly onFlashes?: (found: Flashing["found"]) => void
   }
@@ -484,7 +485,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     exporting = []
     try {
       checkFilm(now)
-      if (sound !== undefined) await voiceLateness()
+      if (sound !== undefined) fetchVoice()
       const mixed = sound === undefined ? null : await sound(now, wish.signal, clock.context)
       const wanted = await madeAt(now, wish)
       const all = await piecesOf(now, wanted)
@@ -492,7 +493,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
       await drawnFor(now, all, wanted, wish)
       const looked = await flashesAcross(all, wanted, now.fps).catch(() => null)
       if (looked !== null) wish.onFlashes?.(looked.found)
-      return await join(all, now.fps, wanted, mixed, wish.signal)
+      return await join(all, now.fps, wanted, mixed, wish)
     } finally {
       exporting = null
     }

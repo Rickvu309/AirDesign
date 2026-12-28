@@ -3,6 +3,9 @@ import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState }
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { filmCopy } from "@/copy/film-copy"
+import { FirstPicture } from "@/film-first/first-picture"
+import { useFirstInPlayer } from "@/film-first/use-first-picture"
+import { useLostTypefaces } from "@/film-first/use-lost-typefaces"
 import { filmMedia } from "@/film-read/film-media"
 import { type AnyFilm, filmOf } from "@/film-read/read-film"
 import { cn } from "@/lib/class-names"
@@ -12,7 +15,7 @@ import { gestureFor } from "@/lib/gestures"
 import { useWatchedValue } from "@/lib/watched"
 import { EdgeBands } from "./edge-bands"
 import { FilmSheet } from "./film-sheet"
-import { frameAt, lengthOf, shotAt, startOf, timeShown } from "./film-time"
+import { frameAt, lengthOf, shotAt, startOf, stillAt, timeShown } from "./film-time"
 import { FilmTrouble, Told } from "./film-told"
 import { SeekLine } from "./seek-line"
 import { servedFiles } from "./served-files"
@@ -21,6 +24,8 @@ import { type FilmFiles, useFilmPlayer, type WatchPlayer } from "./use-film-play
 import { useFilmRead } from "./use-film-read"
 
 const roomForButton = 560
+
+const asMade = (view: doom.Doom) => view
 
 export type WatchProps = {
   readonly client: LiveView
@@ -99,6 +104,8 @@ export function FilmWatch({
   const { read, opening, failed, retry } = useFilmRead(client)
   const film = useMemo(() => (opening || failed ? null : filmOf(read)), [read, opening, failed])
   const player = useFilmPlayer(files, film)
+  useLostTypefaces(client, { read, opening, seen: asMade })
+  const [calm, setCalm] = useState<{ readonly film: AnyFilm; readonly frame: number } | null>(null)
   const [begun, setBegun] = useState(false)
   const [keyed, setKeyed] = useState(false)
   const resumes = useRef(false)
@@ -125,6 +132,14 @@ export function FilmWatch({
     return watching.subscribe(hear)
   }, [opened, watching])
   if (playing && !begun) setBegun(true)
+  const first = useFirstInPlayer(client, player, {
+    still: useMemo(
+      () => (film === null || calm?.film !== film || read.waits ? null : stillAt(film, calm.frame)),
+      [film, calm, read.waits],
+    ),
+    rests: !begun && !playing,
+    acted: begun,
+  })
   const height = Math.round(width / ratio)
   const frame = begun ? at : 0
   const last = film === null ? 0 : lengthOf(film) - 1
@@ -133,12 +148,13 @@ export function FilmWatch({
   useEffect(() => {
     if (opened === null || film === null || begun) return
     let left = false
-    calmFrame(film).then(
-      (calm) => {
-        if (!left && !player.playing.get()) opened.seek(calm)
-      },
-      () => undefined,
-    )
+    void calmFrame(film)
+      .catch(() => 0)
+      .then((at) => {
+        if (left) return
+        if (!player.playing.get()) opened.seek(at)
+        setCalm({ film, frame: at })
+      })
     return () => {
       left = true
     }
@@ -208,16 +224,25 @@ export function FilmWatch({
       <div className="absolute inset-x-0 bottom-0 p-4">{over}</div>
     )
   if (film === null && empty !== undefined && !opening && !failed) return empty
-  if (film === null)
-    return (
+  const fills = over !== undefined
+  if (film === null) {
+    const stage = (
       <Stage width={width} height={height} bleed={bleed}>
         {opening ? <div aria-busy="true" className="size-full" /> : null}
+        {opening && first !== null ? <FirstPicture address={first.address} className="inset-0 size-full" /> : null}
         {failed ? <Told words={filmCopy.closed} onRetry={retry} /> : null}
         {!opening && !failed ? <Told words={filmCopy.empty} /> : null}
         {named}
       </Stage>
     )
-  const fills = over !== undefined
+    if (!opening || fills) return stage
+    return (
+      <div style={{ width }}>
+        {stage}
+        <div className="mt-2 h-11" />
+      </div>
+    )
+  }
   const roomy = fills || width >= roomForButton
   const label = playing ? filmCopy.pause : ended ? filmCopy.watch.again : filmCopy.play
   const begin =
@@ -291,6 +316,7 @@ export function FilmWatch({
       <Stage width={width} height={height} bleed={bleed}>
         <div className="size-full cursor-pointer" onClick={press} data-film-press>
           <FilmSheet film={player} ground={groundOf(film.shots[0])} width={width} height={height} />
+          {first === null ? null : <FirstPicture address={first.address} className="inset-0 size-full" />}
         </div>
         {fills ? null : begin}
         <FilmTrouble film={player} under={fills} />

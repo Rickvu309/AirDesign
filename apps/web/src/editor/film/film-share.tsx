@@ -18,7 +18,8 @@ import { useDoomSlice } from "@/lib/doom-slice"
 import { useOpenProduct } from "@/lib/open-product"
 import { type Watched, watchedValue, useWatchedValue } from "@/lib/watched"
 import type { EditorClient } from "../deck-session/index"
-import { useExportTime, useFilmExport } from "./film-export"
+import { leftSaid, shareSaid, useExportTime, useFilmExport } from "./film-export"
+import { filmOnceWhole } from "./film-formats"
 import { momentsOf } from "./flash-warning"
 import { changedMind, videoSender } from "./send-video"
 
@@ -90,6 +91,7 @@ export function FilmShare({
   const { kind } = making
   const busy = kind === "making"
   const [open, setOpen] = useState(false)
+  const [lost, setLost] = useState<readonly string[]>([])
   const [taken, setTaken] = useState<AnyFilm | null>(null)
   const same = useMemo(() => taken === shown || sameValue(taken, shown), [taken, shown])
   const saved = kind === "made" && same ? making.saves[0] : undefined
@@ -119,9 +121,14 @@ export function FilmShare({
   useScreenAwake(busy)
   const start = () => {
     setTaken(shown)
-    void make(size, async () => [{ shape, name: `${exportBaseName(name, product)}.mp4` }])
+    setLost([])
+    void make(size, async (live, waits) => {
+      const whole = await filmOnceWhole(client.view(), shape, (names) => waits({ for: "typeface", names }))
+      if (live()) setLost(whole?.lost ?? [])
+      return [{ shape, name: `${exportBaseName(name, product)}.mp4`, ...(whole === null ? {} : { film: whole.film }) }]
+    })
   }
-  const percent = busy ? words.percent(Math.floor(making.share * 100)) : null
+  const percent = busy ? shareSaid(making) : null
   return (
     <ShareControl
       client={client}
@@ -144,7 +151,9 @@ export function FilmShare({
             <Said>{words.phone.cannot}</Said>
           ) : busy ? (
             <Said>
-              <span className="tabular-nums">{words.left(making.left)}</span>. {words.phone.working}
+              <span className="tabular-nums">{leftSaid(making)}</span>
+              {making.share === 0 || making.waits !== undefined ? " " : ". "}
+              {words.phone.working}
             </Said>
           ) : news !== null ? (
             <Said harm={kind === "failed"}>{news}</Said>
@@ -152,6 +161,7 @@ export function FilmShare({
             <Ready player={player} drawn={film?.drawn ?? undrawn} film={shown} />
           )}
           {harm === null ? null : <Said harm>{harm}</Said>}
+          {lost.length === 0 || kind === "idle" ? null : <Said harm>{filmCopy.lostTypeface(lost)}</Said>}
           <Announcer message={news === null ? null : { text: [news, harm ?? ""].join(" ").trim(), odd: false }} />
           {cannot ? null : (
             <div className="flex gap-2 *:h-12 *:flex-1">
@@ -168,7 +178,13 @@ export function FilmShare({
                 }}
               >
                 <span className="tabular-nums">
-                  {percent !== null ? words.phone.stop(percent) : saved === undefined ? words.phone.save : words.again}
+                  {percent !== null
+                    ? words.phone.stop(percent)
+                    : busy
+                      ? words.stop
+                      : saved === undefined
+                        ? words.phone.save
+                        : words.again}
                 </span>
               </Button>
               {send === null ? null : (

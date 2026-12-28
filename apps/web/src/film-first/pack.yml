@@ -1,0 +1,13 @@
+layer: shared
+dependencies:
+  - packages/doom#runtime
+  - packages/film
+  - packages/render
+  - apps/web/src/film-read
+  - apps/web/src/lib
+public:
+  - first-picture.tsx
+  - use-first-picture.ts
+  - use-lost-typefaces.ts
+max_public_names: 10
+max_lines: 280

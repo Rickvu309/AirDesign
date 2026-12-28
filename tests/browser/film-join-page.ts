@@ -82,7 +82,7 @@ async function stopped(looks: readonly Look[]) {
       if (++decoders === pieces.length) stop.abort("stopped")
     }
   }
-  return join(pieces, fps, now, null, stop.signal).then(
+  return join(pieces, fps, now, null, { signal: stop.signal }).then(
     () => "a film",
     (reason: unknown) => String(reason),
   )

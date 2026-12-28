@@ -24,6 +24,7 @@ dependencies:
   - apps/web/src/editor/slide-list
   - apps/web/src/editor/viewer
   - apps/web/src/export
+  - apps/web/src/film-first
   - apps/web/src/film-read
   - apps/web/src/film-watch
   - apps/web/src/lib

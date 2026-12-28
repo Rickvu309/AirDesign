@@ -47,6 +47,18 @@ describe("the browser's font catalog", () => {
       expect(catalog.catalogFamily(name)).toEqual(full.catalogFamily(name))
   })
 
+  it("calls a typeface the same before and after the catalog arrives", async () => {
+    const { open, onDemand } = gatedCatalog()
+    vi.doMock("./catalog.js", async () => onDemand)
+    const { servedFontName } = await import("./family.js")
+    const names = ["Lora", "Arial Narrow", "Calibri Light", "Montserrat SemiBold", "Inter Black"]
+    const before = names.map(servedFontName)
+    open()
+    await (await onDemand).loadFontCatalog()
+    expect(before).toEqual(names.map(servedFontName))
+    vi.doUnmock("./catalog.js")
+  })
+
   it("asks again after a failed load", async () => {
     const { refuse, factory, onDemand } = gatedCatalog()
     const catalog = await onDemand

@@ -13,6 +13,7 @@ import {
   Output,
   type VideoCodec,
 } from "mediabunny"
+import { later } from "../later.js"
 import { partsOf } from "./alike.js"
 import type { Piece, Quality } from "./pieces.js"
 import { refuseBlack } from "./proof.js"
@@ -82,6 +83,7 @@ function shifted(sound: AudioBuffer, late: number): AudioBuffer {
   return early
 }
 
+const atOnce = 100
 let choosing: Promise<number> | null = null
 
 async function chosen(): Promise<number> {
@@ -92,7 +94,7 @@ async function chosen(): Promise<number> {
   return lateness()
 }
 
-export async function voiceLateness(): Promise<number> {
+async function voiceLateness(): Promise<number> {
   choosing ??= chosen()
   try {
     return await choosing
@@ -102,18 +104,41 @@ export async function voiceLateness(): Promise<number> {
   }
 }
 
+export const fetchVoice = (): void => {
+  voiceLateness().catch(() => undefined)
+}
+
+type Wait = { readonly signal?: AbortSignal; readonly onWait?: () => void }
+
+async function voiceReady({ signal, onWait }: Wait): Promise<number> {
+  signal?.throwIfAborted()
+  const stopped = later<never>()
+  const stop = () => {
+    stopped.reject(signal?.reason)
+  }
+  const slow = setTimeout(() => onWait?.(), atOnce)
+  signal?.addEventListener("abort", stop, { once: true })
+  try {
+    return await Promise.race([voiceLateness(), stopped.promise])
+  } finally {
+    clearTimeout(slow)
+    signal?.removeEventListener("abort", stop)
+  }
+}
+
 export async function join(
   pieces: readonly Piece[],
   fps: number,
   quality: Quality,
   sound: AudioBuffer | null,
-  signal?: AbortSignal,
+  wait: Wait = {},
 ): Promise<Blob> {
+  const { signal } = wait
   await refuseBlack(pieces, signal)
   const target = new BufferTarget()
   const output = new Output({ format: new Mp4OutputFormat({ fastStart: "in-memory" }), target })
   let video: EncodedVideoPacketSource | null = null
-  const late = sound === null ? 0 : await voiceLateness()
+  const late = sound === null ? 0 : await voiceReady(wait)
   const track = sound === null ? null : new AudioBufferSource({ codec, bitrate: soundBits })
   let sequence = 0
   for (const part of await partsOf(pieces, quality, fps, signal)) {

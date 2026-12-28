@@ -1,6 +1,7 @@
 import type * as doom from "@airdesign/doom"
 import type { OpenFilm } from "@airdesign/film"
 import { useCallback, useEffect, useRef, useState } from "react"
+import { filmCopy } from "@/copy/film-copy"
 import { saveFile } from "@/lib/save-file"
 import type { AnyFilm } from "@/film-read/read-film"
 import type { VideoFile } from "./send-video"
@@ -13,9 +14,16 @@ type Row = { readonly shape: doom.FilmShape; readonly at: number; readonly count
 export type Flash = { readonly shape: doom.FilmShape; readonly from: number; readonly to: number }
 export type ExportTime = number | "soon" | "unknown" | null
 type Done = { readonly saves: readonly Saved[]; readonly flashes: readonly Flash[] }
+export type Waits = { readonly for: "sound" } | { readonly for: "typeface"; readonly names: readonly string[] }
 export type Making =
   | { readonly kind: "idle" }
-  | { readonly kind: "making"; readonly share: number; readonly left: number | null; readonly row: Row | null }
+  | {
+      readonly kind: "making"
+      readonly share: number
+      readonly left: number | null
+      readonly row: Row | null
+      readonly waits?: Waits | undefined
+    }
   | ({ readonly kind: "made" | "failed" | "stopped"; readonly row: Row | null; readonly isBlack?: boolean } & Done)
 
 type Exporter = Pick<OpenFilm, "export">
@@ -35,6 +43,17 @@ const nothing: Done = { saves: [], flashes: [] }
 export const idle: Making = { kind: "idle" }
 export const begun: Making = { kind: "making", share: 0, left: null, row: null }
 export const cutShort: Making = { kind: "failed", row: null, ...nothing }
+
+type InMaking = Extract<Making, { kind: "making" }>
+
+export const shareSaid = ({ share }: InMaking): string | null =>
+  share === 0 ? null : filmCopy.export.percent(Math.floor(share * 100))
+
+export function leftSaid({ share, left, waits }: InMaking): string {
+  if (waits?.for === "typeface") return filmCopy.loadingTypeface(waits.names)
+  if (waits?.for === "sound") return filmCopy.export.soundComes
+  return share === 0 ? filmCopy.export.starting : filmCopy.export.left(left)
+}
 
 export function secondsLeft(first: number, share: number, elapsed: number): number | null {
   const done = share - first
@@ -101,7 +120,10 @@ export function useFilmExport(
     },
     [],
   )
-  const make = async (size: VideoSize, videos: (live: () => boolean) => Promise<readonly Video[]>) => {
+  const make = async (
+    size: VideoSize,
+    videos: (live: () => boolean, waits: (now: Waits) => void) => Promise<readonly Video[]>,
+  ) => {
     if (player === null || running.current !== null) return
     const mine = { halt: new AbortController(), done: nothing }
     running.current = mine
@@ -114,9 +136,12 @@ export function useFilmExport(
       const left = secondsLeft(first.share, share, (time.now() - first.at) / 1000)
       setMaking({ kind: "making", share, left, row })
     }
+    const wait = (waits: Waits) => {
+      if (live()) setMaking((now) => (now.kind === "making" ? { ...now, waits } : now))
+    }
     setMaking(begun)
     try {
-      const all = await videos(live)
+      const all = await videos(live, wait)
       for (const [at, { name, shape, film }] of all.entries()) {
         if (!live()) return
         row = all.length > 1 ? { shape, at: at + 1, count: all.length } : null
@@ -125,6 +150,7 @@ export function useFilmExport(
           short: size,
           ...(film === undefined ? {} : { film }),
           signal: mine.halt.signal,
+          onWait: () => wait({ for: "sound" }),
           onProgress: (share) => tell((at + share) / all.length),
           onFlashes: (found) => {
             flashes = joined(shape, found)

@@ -4,6 +4,7 @@ dependencies:
   - packages/film
   - apps/web/src/components
   - apps/web/src/copy
+  - apps/web/src/film-first
   - apps/web/src/film-read
   - apps/web/src/lib
 public:

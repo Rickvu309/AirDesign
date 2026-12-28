@@ -3,7 +3,7 @@ import { fontRoutes } from "../../packages/fonts/src/index.ts"
 import { expect, type Page } from "@playwright/test"
 import { designCopy } from "../../apps/web/src/copy/design-copy"
 import { test, type Stack } from "./api-stack"
-import { designDoom, painted, pick, reloadDesign, saved, undoOnStage } from "./editor-design"
+import { designDoom, painted, pick, reloadDesign, saved, undoOnStage, words } from "./editor-design"
 import { accent, landNodes, type Opened, spot } from "./editor-deck"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
@@ -47,6 +47,33 @@ test("remove auto layout keeps the frame and every child where they were painted
   await undoOnStage(page)
   await expect.poll(async () => (await saved(stack, opened, "t:1")).layout?.mode).toBe("column")
   expect((await saved(stack, opened, "t:3")).sizing).toEqual({ w: "fill", h: "fixed" })
+})
+
+test("remove auto layout works when the list of typefaces never answers", async ({ page, context, stack }) => {
+  await page.route(/\/assets\/catalog-/, () => undefined)
+  const opened = await designDoom(page, context, stack, (slide) => [
+    {
+      id: "t:1",
+      type: "frame",
+      parent: slide,
+      props: {
+        name: "Stack",
+        box: spot(400, 200, 10, 10),
+        fills: [{ kind: "solid", color: { var: "background2" } }],
+        layout: flow,
+        sizing: { w: "hug", h: "hug" },
+      },
+    },
+    {
+      id: "t:2",
+      type: "shape",
+      parent: "t:1",
+      props: { name: "Said", box: spot(0, 0, 600, 160), text: words("Hello") },
+    },
+  ])
+  await pick(page, "t:1", 410, 210)
+  await page.locator("[data-auto-layout]").getByRole("button", { name: designCopy.removeAutoLayout }).click()
+  await expect.poll(async () => (await saved(stack, opened, "t:1")).layout?.mode).not.toBe(flow.mode)
 })
 
 const narrow = "Liberation Sans Narrow"

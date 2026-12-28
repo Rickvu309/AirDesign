@@ -2,16 +2,16 @@ import * as doom from "@airdesign/doom"
 import { fellBackFonts, retryFallenFonts, slowFonts, waitForDoomFonts } from "@airdesign/render"
 import { useCallback, useEffect, useState } from "react"
 import type { FilmRead } from "@/film-read/read-film"
-import type { EditorClient } from "../deck-session/index"
-import { typefaceWait } from "@/film-watch/use-film-read"
+import type { LiveView } from "@/lib/doom-slice"
 
 type Seen = (view: doom.Doom) => doom.Doom
 
+export const typefaceWait = 3000
 const soon = 5000
 const none: readonly string[] = []
 
 export function useLostTypefaces(
-  client: EditorClient,
+  client: LiveView,
   { read, opening, seen }: { readonly read: FilmRead; readonly opening: boolean; readonly seen: Seen },
 ) {
   const [lost, setLost] = useState(none)
@@ -55,3 +55,5 @@ export function useLostTypefaces(
   }, [waits, isFirst, again])
   return { lost, trying, again }
 }
+
+export type Typefaces = ReturnType<typeof useLostTypefaces>

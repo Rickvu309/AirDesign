@@ -2,11 +2,10 @@ import * as doom from "@airdesign/doom"
 import type { layersShot } from "@airdesign/film/layers"
 import { deckLocale, useDoomMeasure, waitForDoomFonts } from "@airdesign/render"
 import { useCallback, useEffect, useMemo, useState } from "react"
+import { typefaceWait } from "@/film-first/use-lost-typefaces"
 import { type LiveView, useDoomSlice } from "@/lib/doom-slice"
 import { hasLayers, readFilm, sameFilm } from "@/film-read/read-film"
 import { type KeptCuts, layersReader } from "@/film-read/read-layers"
-
-export const typefaceWait = 3000
 
 const wholeView = (view: doom.Doom) => view
 const sameLocale = (held: doom.Doom, next: doom.Doom) => deckLocale(held) === deckLocale(next)

@@ -27,6 +27,12 @@ export function shotAt(film: AnyFilm, frame: number): number {
   return next === -1 ? shots.length - 1 : next
 }
 
+export function stillAt(film: AnyFilm, frame: number) {
+  const index = shotAt(film, frame)
+  const shot = played(film)[index]
+  return shot === undefined ? null : { shot, frame: frame - startOf(film, index) }
+}
+
 export type FilmPlace = { readonly shot: string; readonly beats: number }
 
 export function placeAt(film: AnyFilm, frame: number): FilmPlace {

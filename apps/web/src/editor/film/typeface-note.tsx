@@ -1,13 +1,15 @@
 import { ActionPill } from "@/components/ui/action-pill"
 import { filmCopy } from "@/copy/film-copy"
-import type { useLostTypefaces } from "./use-lost-typefaces"
+import type { Typefaces } from "@/film-first/use-lost-typefaces"
 
 export function TypefaceNote({
   typefaces: { lost, trying, again },
+  trouble,
 }: {
-  readonly typefaces: ReturnType<typeof useLostTypefaces>
+  readonly typefaces: Typefaces
+  readonly trouble: string | null
 }) {
-  if (lost.length === 0) return null
+  if (trouble !== null || lost.length === 0) return null
   return (
     <div role="status" className="absolute inset-x-0 top-20 flex justify-center px-6">
       {trying ? (

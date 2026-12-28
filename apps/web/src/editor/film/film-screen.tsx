@@ -42,7 +42,7 @@ import { materialIn } from "./film-photos"
 import { FilmAira } from "./film-aira"
 import { FilmHead } from "./film-head"
 import { useFilmHistory } from "./film-history"
-import { FilmStage } from "./film-stage"
+import { FilmStage, OpeningStage } from "./film-stage"
 import { FilmStart } from "./film-start"
 import { groundOf } from "@/film-watch/shot-ground"
 import { takesFor, withTake } from "./film-takes"
@@ -62,8 +62,9 @@ import { filmMedia } from "@/film-read/film-media"
 import { FilmTrouble, Told } from "@/film-watch/film-told"
 import { useFilmPlayer } from "@/film-watch/use-film-player"
 import { useFilmRead } from "@/film-watch/use-film-read"
+import { useLostTypefaces } from "@/film-first/use-lost-typefaces"
+import { useFirstInEditor } from "@/film-first/use-first-picture"
 import { TypefaceNote } from "./typeface-note"
-import { useLostTypefaces } from "./use-lost-typefaces"
 import { useShotsToCome } from "./use-shots-to-come"
 import { useShownShots } from "./use-shown-shots"
 import { useShotChanges } from "./use-shot-changes"
@@ -140,6 +141,7 @@ export function FilmScreen({
     [drawer, asSaved, layers, shape.other],
   )
   const typefaces = useLostTypefaces(client, { read, opening, seen })
+  const first = useFirstInEditor(client, player, read, seen)
   const lost = player.trouble === "browser" || player.trouble === "closed"
   const target = viewOnly || lost || photoCut === undefined ? null : { cut: photoCut, thing }
   const [tool, setTool] = useState<FilmTool | null>(null)
@@ -343,7 +345,7 @@ export function FilmScreen({
             failed ? (
               <Told words={filmCopy.closed} onRetry={retry} />
             ) : opening ? (
-              <div aria-busy="true" className="flex-1" />
+              <OpeningStage shape={read.shape} first={first} />
             ) : viewOnly ? (
               <Told words={filmCopy.empty} />
             ) : (
@@ -362,6 +364,7 @@ export function FilmScreen({
               ground={groundOf(shown.shots[0])}
               film={player}
               below={target === null ? 28 : tools}
+              first={first}
               over={(spot) =>
                 touched === null ? (
                   flat === null ? null : (
@@ -403,7 +406,7 @@ export function FilmScreen({
                 />
               )}
               <FilmTrouble film={player} />
-              {player.trouble === null ? <TypefaceNote typefaces={typefaces} /> : null}
+              <TypefaceNote typefaces={typefaces} trouble={player.trouble} />
               {target === null || film === null ? null : (
                 <IdeaTray
                   {...target}

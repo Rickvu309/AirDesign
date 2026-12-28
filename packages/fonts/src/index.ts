@@ -1,5 +1,3 @@
-import { loadFontCatalog } from "./source.js"
-
 export { fontCatalogLoaded, fontRevision, loadFontCatalog, resolveFont, type FontFamily } from "./source.js"
 export { fontFaces, type FontFile } from "./metadata.js"
 export { fallbackFont, fontFamily, fontRoutes, servedFontAlias, servedFontName } from "./family.js"
@@ -23,7 +21,7 @@ export type { FontLayoutEngine, LayoutFace } from "./layout-contract.js"
 export const loadFontLayout = async (
   scripts?: readonly import("./script-fonts.js").DictionaryScript[],
 ): Promise<import("./layout-contract.js").FontLayoutEngine> => {
-  const [layout] = await Promise.all([import("./layout.js"), loadFontCatalog()])
+  const layout = await import("./layout.js")
   return layout.createFontLayout(scripts)
 }
 

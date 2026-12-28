@@ -13,17 +13,20 @@ import type { EditorClient } from "../deck-session/index"
 import {
   begun,
   cutShort,
+  leftSaid,
   type Making,
   type ReadFilms,
+  shareSaid,
   useExportTime,
   useFilmExport,
   type VideoSize,
+  type Waits,
   videoSizes,
 } from "./film-export"
 import { type Cover, SaveCover } from "./film-cover"
 import { type Unfinished, unfinishedExport, useExportMark } from "./unfinished-export"
 import { useWhenOpen } from "./use-when-open"
-import { type FilmFormats, useFilmFormats } from "./film-formats"
+import { type FilmFormats, filmOnceWhole, useFilmFormats } from "./film-formats"
 import { useWatchedValue } from "@/lib/watched"
 import { lengthOf } from "@/film-watch/film-time"
 import type { FilmPlayer } from "@/film-watch/use-film-player"
@@ -91,26 +94,23 @@ function About({
 }
 
 function Progress({ making }: { readonly making: Extract<Making, { kind: "making" }> }) {
-  const percent = Math.floor(making.share * 100)
-  const { row } = making
+  const { row, share } = making
+  const said = shareSaid(making)
   return (
     <div className="flex flex-col gap-2">
       <div className="flex justify-between text-[length:var(--type-dense)] tabular-nums">
-        <span className="font-medium text-foreground">{words.percent(percent)}</span>
-        <span className="text-muted-foreground">{words.left(making.left)}</span>
+        {said === null ? null : <span className="font-medium text-foreground">{said}</span>}
+        <span className="text-muted-foreground">{leftSaid(making)}</span>
       </div>
       <div
         role="progressbar"
         aria-label={words.making}
-        aria-valuenow={percent}
+        aria-valuenow={Math.floor(share * 100)}
         aria-valuemin={0}
         aria-valuemax={100}
         className="h-1.5 overflow-hidden rounded-full bg-line"
       >
-        <div
-          className="h-full origin-left rounded-full bg-primary"
-          style={{ transform: `scaleX(${String(making.share)})` }}
-        />
+        <div className="h-full origin-left rounded-full bg-primary" style={{ transform: `scaleX(${String(share)})` }} />
       </div>
       {row === null ? null : (
         <p className="text-[length:var(--type-dense)] text-foreground">
@@ -272,13 +272,18 @@ export function ExportControl({
     if (flashing > 0) toast.refusal(filmShapeCopy.flashNote(flashing))
   }, [kind, made, failed, flashing])
   useEffect(() => () => latest.current.onBusy(false), [])
-  const percent = making.kind === "making" ? words.percent(Math.floor(making.share * 100)) : null
+  const percent = making.kind === "making" ? (shareSaid(making) ?? words.percent(0)) : null
   const file = exportBaseName(name, product)
   const named = (each: doom.FilmShape) => `${file} ${filmShapeCopy.suffix(each)}`
-  const videos = async (live: () => boolean, order: Order) => {
-    const { of, size, film, view } = order
-    if (of !== "every") return [{ shape: of, film, name: `${of === first ? file : named(of)}.mp4` }]
-    const each = await read(view)
+  const videos = async (live: () => boolean, waits: (now: Waits) => void, order: Order) => {
+    const { of, size, view } = order
+    const onWait = (names: readonly string[]) => waits({ for: "typeface", names })
+    if (of !== "every") {
+      const whole = await filmOnceWhole(view, of, onWait)
+      if (whole !== null && live()) setExported((was) => (was === null ? was : { ...was, ...whole }))
+      return [{ shape: of, film: whole?.film ?? order.film, name: `${of === first ? file : named(of)}.mp4` }]
+    }
+    const each = await read(view, onWait)
     const [one] = each
     const lost = [...new Set(each.flatMap((video) => video.lost))]
     if (one !== undefined && live())
@@ -289,9 +294,9 @@ export function ExportControl({
     const { size, of, film, view } = order
     const cover = of === "every" || of === first ? file : named(of)
     setTried({ making: { size, of }, isCut: false })
-    setExported({ film, size, name: `${cover}.png`, lost: typefaces.lost, asked: askedFor(order), view })
+    setExported({ film, size, name: `${cover}.png`, lost: [], asked: askedFor(order), view })
     setTurn(0)
-    void make(size, (live) => videos(live, order))
+    void make(size, (live, waits) => videos(live, waits, order))
   }
   const makeSmaller = () => {
     setSize(usual)

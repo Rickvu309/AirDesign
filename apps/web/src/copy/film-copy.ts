@@ -230,6 +230,8 @@ export const filmCopy = {
     percent: (share: number) => `${String(share)}%`,
     done: (percent: string) => `Making the video, ${percent} done`,
     left: timeLeft,
+    starting: "Getting the video ready…",
+    soundComes: "Getting the sound ready…",
     stop: "Stop",
     made: "The video is in your downloads.",
     again: "Save it again",
