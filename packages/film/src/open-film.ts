@@ -50,11 +50,13 @@ type FilmSource = {
   readonly on?: (news: FilmNews) => void
 }
 type Look = { readonly short?: number; readonly passes?: number }
-type ExportWish = Look & {
-  readonly signal?: AbortSignal
-  readonly onProgress?: (share: number) => void
-  readonly onFlashes?: (found: Flashing["found"]) => void
-}
+type Which = { readonly film?: Film<FilmShot> }
+type ExportWish = Look &
+  Which & {
+    readonly signal?: AbortSignal
+    readonly onProgress?: (share: number) => void
+    readonly onFlashes?: (found: Flashing["found"]) => void
+  }
 export type OpenFilm = {
   readonly set: (film: Film<FilmShot>, frame?: number) => void
   readonly play: (from?: number, to?: number) => Promise<boolean>
@@ -73,7 +75,7 @@ export type OpenFilm = {
   }>
   readonly try: (shot: FlatShot | null) => void
   readonly flashes: (look?: Look) => Promise<Flashing>
-  readonly estimate: (look?: Look) => Promise<number | null>
+  readonly estimate: (look?: Look & Which) => Promise<number | null>
   readonly export: (wish?: ExportWish) => Promise<Blob>
   readonly close: () => Promise<void>
 }
@@ -457,7 +459,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     while (running?.signal?.aborted === true) await running.work.catch(() => undefined)
     if (over !== null) throw new Error(over)
     if (exporting !== null) throw new Error("the film is being exported already")
-    const work = exportOf(newest, wish)
+    const work = exportOf(wish.film ?? newest, wish)
     running = { work, signal: wish.signal }
     try {
       return await work
@@ -585,7 +587,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
       return flashesAcross(await piecesOf(now, wanted), wanted, now.fps)
     },
     async estimate(look) {
-      const now = newest
+      const now = look?.film ?? newest
       checkFilm(now)
       const wanted = await madeAt(now, look)
       const all = new Map((await piecesOf(now, wanted)).map((piece) => [piece.key, piece]))

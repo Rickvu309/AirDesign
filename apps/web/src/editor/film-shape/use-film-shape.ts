@@ -1,6 +1,5 @@
 import * as doom from "@airdesign/doom"
 import { useMemo, useState } from "react"
-import { filmShapeCopy } from "@/copy/film-shape-copy"
 import { sameIds, useDoomSlice } from "@/lib/doom-slice"
 import type { EditorClient } from "../deck-session/index"
 import { shapeView } from "./shape-view"
@@ -15,8 +14,7 @@ export function useFilmShape(client: EditorClient) {
   const shape = offered ? (chosen ?? made) : made
   const other = shape === made ? null : shape
   const seen = useMemo(() => shapeView(other), [other])
-  const named = (name: string) => (other === null ? name : filmShapeCopy.named(name, other))
-  return { made, shape, other, offered, seen, choose, named }
+  return { made, shape, other, offered, seen, choose }
 }
 
 export function useNewShape(client: EditorClient, choose: (shape: doom.FilmShape) => void, held: boolean) {

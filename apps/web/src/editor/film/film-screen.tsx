@@ -42,7 +42,7 @@ import { FilmStart } from "./film-start"
 import { groundOf } from "@/film-watch/shot-ground"
 import { takesFor, withTake } from "./film-takes"
 import { TakesView } from "./takes-view"
-import { lengthOf, shotAt } from "@/film-watch/film-time"
+import { shotAt } from "@/film-watch/film-time"
 import { type FilmDraft, FilmTimeline } from "./film-timeline"
 import { lengthWrites, shotWrites, tempoWrites } from "./film-writes"
 import { barHeight, type FilmTool, IdeaTray, trayHeight } from "./idea-tray"
@@ -320,10 +320,11 @@ export function FilmScreen({
               )}
               {film === null || lost ? null : (
                 <ExportControl
+                  client={client}
                   film={player}
-                  name={shape.named(name)}
-                  frames={lengthOf(film)}
-                  fps={film.fps}
+                  name={name}
+                  shown={film}
+                  shape={shape.shape}
                   onBusy={setExporting}
                   say={say}
                 />
