@@ -11,6 +11,8 @@ import {
 } from "@airdesign/doom"
 
 import { definitionNamed, leastBox, widthToHold } from "./catalog/index.js"
+import { waitingMeshesOf } from "./families/figures/index.js"
+import { CallBudgetError } from "./tree/index.js"
 import { claimOf, type Figure, figuresIn, roundsTo, sameFigure } from "./title-figures.js"
 import { variablesOf } from "./variables/index.js"
 
@@ -195,9 +197,17 @@ function heldWidth(
 ) {
   const byTheme = widths.get(look.theme) ?? widths.set(look.theme, new WeakMap()).get(look.theme)!
   const known = byTheme.get(origin) ?? byTheme.set(origin, new Map()).get(origin)!
-  const key = `${look.size.product}/${String(look.size.w)}/${String(room.w)}/${String(room.h)}/${String(widest)}`
-  if (!known.has(key)) known.set(key, widthToHold(origin, look, room, widest))
-  return known.get(key)
+  const values = Object.entries(look.values ?? {}).toSorted(([a], [b]) => (a < b ? -1 : 1))
+  const key = JSON.stringify([look.size.product, look.size.w, look.size.h, room.w, room.h, widest, values])
+  if (known.has(key)) return known.get(key)
+  try {
+    const found = widthToHold(origin, look, room, widest)
+    if (waitingMeshesOf(origin.props).length === 0) known.set(key, found)
+    return found
+  } catch (error) {
+    if (error instanceof CallBudgetError) return undefined
+    throw error
+  }
 }
 
 function placed(
