@@ -11,6 +11,7 @@ import { cn } from "@/lib/class-names"
 import { useNextPictures } from "@/editing/next-pictures"
 import type { LiveView } from "@/lib/doom-slice"
 import { useWidth } from "@/lib/use-width"
+import { useFittingView } from "@/film-watch/fitting-shape"
 import { WatchedFilm } from "@/film-watch/watched-film"
 import { DeckPresentLayer, useDeckPresent } from "./deck-present"
 import { followLink, linkAt } from "./present-links"
@@ -44,10 +45,16 @@ type SharedPage = {
   readonly action?: ReactNode
 }
 
-function PageHead({ action }: Pick<SharedPage, "action">) {
+function PageHead({ action, over = false }: Pick<SharedPage, "action"> & { readonly over?: boolean }) {
   return (
-    <header className="flex h-14 shrink-0 items-center justify-between gap-3 px-4 sm:px-6">
-      <a href="/" aria-label={sharedDeckCopy.home} className="rounded-md">
+    <header
+      className={cn(
+        "flex h-14 shrink-0 items-center justify-between gap-3 px-4 sm:px-6",
+        over &&
+          "absolute inset-x-0 top-0 z-10 not-has-focus-visible:group-has-[[data-film-runs]]/film:pointer-events-none not-has-focus-visible:group-has-[[data-film-runs]]/film:opacity-0 motion-safe:transition-opacity motion-safe:duration-200",
+      )}
+    >
+      <a href="/" aria-label={sharedDeckCopy.home} className={cn("rounded-md", over && "bg-white p-0.5")}>
         <AirdesignMark size={28} />
       </a>
       {action}
@@ -56,24 +63,45 @@ function PageHead({ action }: Pick<SharedPage, "action">) {
 }
 
 function SharedFilm({ name, view, assetUrl, line, action }: SharedPage) {
-  const client = useMemo<LiveView>(() => ({ view: () => view, subscribe: () => () => undefined }), [view])
-  const { size } = doom.deckOf(view)
-  const ratio = size.w / size.h
+  const { shown, ratio, fills } = useFittingView(view)
+  const client = useMemo<LiveView>(() => ({ view: () => shown, subscribe: () => () => undefined }), [shown])
   const [width, setHost] = useWidth()
+  const told = (
+    <div
+      className={cn(
+        "flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-[length:var(--type-body)] leading-5",
+        !fills && "mt-1 px-4 sm:px-0",
+      )}
+    >
+      <h1 className="font-semibold wrap-anywhere">{name}</h1>
+      {line === undefined ? null : <p className={fills ? "text-white/70" : "text-muted-foreground"}>{line}</p>}
+    </div>
+  )
   return (
-    <main className="flex min-h-dvh flex-col bg-canvas text-foreground" data-present-page="film">
-      <PageHead action={action} />
-      <div className="flex flex-1 flex-col items-center justify-center pb-4 sm:px-6">
+    <main
+      className={cn("group/film relative flex min-h-dvh flex-col text-foreground", fills ? "bg-black" : "bg-canvas")}
+      data-present-page="film"
+    >
+      <PageHead action={action} over={fills} />
+      <div className={cn("flex flex-1 flex-col items-center justify-center", !fills && "pb-4 sm:px-6")}>
         <div
           ref={setHost}
           className="w-full"
-          style={{ maxWidth: `max(17.5rem, calc((100svh - 12rem) * ${String(ratio)}))` }}
+          style={{
+            maxWidth: fills
+              ? `calc(100svh * ${String(ratio)})`
+              : `max(17.5rem, calc((100svh - 12rem) * ${String(ratio)}))`,
+          }}
         >
-          <WatchedFilm client={client} from={{ urlOf: assetUrl }} width={width} ratio={ratio} bleed />
-          <div className="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 px-4 text-[length:var(--type-body)] leading-5 sm:px-0">
-            <h1 className="font-semibold wrap-anywhere">{name}</h1>
-            {line === undefined ? null : <p className="text-muted-foreground">{line}</p>}
-          </div>
+          <WatchedFilm
+            client={client}
+            from={{ urlOf: assetUrl }}
+            width={width}
+            ratio={ratio}
+            bleed
+            over={fills ? told : undefined}
+          />
+          {fills ? null : told}
         </div>
       </div>
     </main>

@@ -27,6 +27,7 @@ export type WatchProps = {
   readonly width: number
   readonly ratio: number
   readonly bleed?: boolean
+  readonly over?: ReactNode
   readonly shot?: string | null
   readonly onShot?: (shot: doom.NodeId) => void
 }
@@ -67,7 +68,7 @@ function Stage({
     <div
       className={cn(
         "relative overflow-hidden rounded-[var(--shape-card)] bg-white shadow-[0_0_0_1px_var(--black-7),0_1px_2px_var(--black-3),0_12px_32px_var(--black-4)]",
-        bleed && "max-sm:rounded-none",
+        bleed && "max-sm:rounded-none [@media(max-height:479.98px)]:rounded-none",
       )}
       style={{ width, height }}
     >
@@ -76,7 +77,7 @@ function Stage({
   )
 }
 
-export function FilmWatch({ client, from, width, ratio, bleed = false, shot = null, onShot }: WatchProps) {
+export function FilmWatch({ client, from, width, ratio, bleed = false, over, shot = null, onShot }: WatchProps) {
   const files = useFiles(from)
   const { read, opening, failed, retry } = useFilmRead(client)
   const film = useMemo(() => (opening || failed ? null : filmOf(read)), [read, opening, failed])
@@ -93,7 +94,7 @@ export function FilmWatch({ client, from, width, ratio, bleed = false, shot = nu
   const height = Math.round(width / ratio)
   const frame = begun ? at : 0
   const last = film === null ? 0 : lengthOf(film) - 1
-  const over = begun && !playing && at >= last
+  const ended = begun && !playing && at >= last
 
   useEffect(() => {
     if (opened === null || film === null || begun) return
@@ -171,70 +172,98 @@ export function FilmWatch({ client, from, width, ratio, bleed = false, shot = nu
         {!opening && !failed ? <Told words={filmCopy.empty} /> : null}
       </Stage>
     )
-  const roomy = width >= roomForButton
+  const fills = over !== undefined
+  const roomy = fills || width >= roomForButton
   const lost = player.trouble === "browser" || player.trouble === "closed"
-  const label = playing ? filmCopy.pause : over ? filmCopy.watch.again : filmCopy.play
+  const label = playing ? filmCopy.pause : ended ? filmCopy.watch.again : filmCopy.play
+  const begin =
+    lost || begun || !roomy ? null : (
+      <div
+        className={cn(
+          fills ? "mb-3 w-fit" : "absolute bottom-5 left-5",
+          opened === null && "motion-safe:animate-pulse",
+        )}
+      >
+        <Button
+          type="button"
+          variant="play"
+          size="icon"
+          aria-label={label}
+          aria-busy={opened === null}
+          disabled={opened === null}
+          data-film-begin
+          className="size-16"
+          onClick={press}
+        >
+          <EditorIcon name="play" size={22} />
+        </Button>
+      </div>
+    )
+  const bar = lost ? null : (
+    <div className={cn("flex h-11 items-center gap-3", !fills && "mt-2", !fills && bleed && "max-sm:px-4")}>
+      {begun || !roomy ? (
+        <Button
+          ref={small}
+          type="button"
+          variant="play"
+          size="icon"
+          className="size-9"
+          aria-label={label}
+          disabled={opened === null}
+          data-film-begin={begun ? undefined : ""}
+          onClick={press}
+        >
+          <EditorIcon name={playing ? "pause" : "play"} size={14} />
+        </Button>
+      ) : null}
+      <SeekLine
+        film={film}
+        frame={frame}
+        disabled={opened === null}
+        onHold={() => {
+          resumes.current = player.playing.get()
+        }}
+        onSeek={seek}
+        onRelease={() => {
+          if (resumes.current && sought.current < last) toggle()
+          resumes.current = false
+        }}
+      />
+      <span className="shrink-0 text-[length:var(--type-dense)] tabular-nums" data-film-clock>
+        <span className="font-medium">{timeShown(frame, film.fps)}</span>
+        <span className="opacity-60"> / {timeShown(lengthOf(film), film.fps)}</span>
+      </span>
+    </div>
+  )
   return (
-    <section ref={section} aria-label={filmCopy.stage} data-film-watch style={{ width }}>
+    <section
+      ref={section}
+      aria-label={filmCopy.stage}
+      data-film-watch
+      data-film-runs={playing ? "" : undefined}
+      style={{ width }}
+    >
       <Stage width={width} height={height} bleed={bleed}>
         <div className="size-full cursor-pointer" onClick={press} data-film-press>
           <FilmSheet film={player} ground={groundOf(film.shots[0])} width={width} height={height} />
         </div>
-        {lost || begun || !roomy ? null : (
-          <div className={cn("absolute bottom-5 left-5", opened === null && "motion-safe:animate-pulse")}>
-            <Button
-              type="button"
-              variant="play"
-              size="icon"
-              aria-label={label}
-              aria-busy={opened === null}
-              disabled={opened === null}
-              data-film-begin
-              className="size-16"
-              onClick={press}
-            >
-              <EditorIcon name="play" size={22} />
-            </Button>
-          </div>
-        )}
+        {fills ? null : begin}
         <FilmTrouble film={player} />
+        {fills && !lost ? (
+          <div
+            data-film-over
+            className={cn(
+              "pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent px-4 pt-24 pb-3 text-white motion-safe:transition-opacity motion-safe:duration-200",
+              playing ? "opacity-0 has-focus-visible:opacity-100" : "*:pointer-events-auto",
+            )}
+          >
+            {begin}
+            {over}
+            {bar}
+          </div>
+        ) : null}
       </Stage>
-      {lost ? null : (
-        <div className={cn("mt-2 flex h-11 items-center gap-3", bleed && "max-sm:px-4")}>
-          {begun || !roomy ? (
-            <Button
-              ref={small}
-              type="button"
-              variant="play"
-              size="icon"
-              className="size-9"
-              aria-label={label}
-              disabled={opened === null}
-              data-film-begin={begun ? undefined : ""}
-              onClick={press}
-            >
-              <EditorIcon name={playing ? "pause" : "play"} size={14} />
-            </Button>
-          ) : null}
-          <SeekLine
-            film={film}
-            frame={frame}
-            disabled={opened === null}
-            onHold={() => {
-              resumes.current = player.playing.get()
-            }}
-            onSeek={seek}
-            onRelease={() => {
-              if (resumes.current && sought.current < last) toggle()
-              resumes.current = false
-            }}
-          />
-          <span className="shrink-0 text-[length:var(--type-dense)] text-muted-foreground tabular-nums" data-film-clock>
-            <span className="font-medium text-foreground">{timeShown(frame, film.fps)}</span> /{" "}
-            {timeShown(lengthOf(film), film.fps)}
-          </span>
-        </div>
-      )}
+      {fills ? null : bar}
     </section>
   )
 }

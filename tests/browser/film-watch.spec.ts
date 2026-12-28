@@ -17,7 +17,9 @@ const two = insert({ kind: "shot", name: "Name", beats: 2, ground: "${green}" })
 insert({ parent: two, kind: "text", name: "Latebird", text: "Latebird", size: 300, weight: "Bold", box: { x: 160, y: 380, w: 1600, h: 360 } })
 `
 
-async function sharedFilm(page: Page, stack: Stack, file: { readonly deck: string; readonly cookie: string }) {
+type File = { readonly deck: string; readonly cookie: string }
+
+async function sharedFilm(page: Page, stack: Stack, file: File, laid?: string) {
   const { deckRoutes, doomRoutes, shareRoutes } = await import("../../packages/catalog/src/index.ts")
   const made = await stack.toolBlocks("airdesign_execute", { deck: file.deck, script }, file.cookie)
   expect(made[0]?.text).toContain('"ok":true')
@@ -46,6 +48,10 @@ async function sharedFilm(page: Page, stack: Stack, file: { readonly deck: strin
     box: spot(160, 160, 1600, 760),
     fills: [{ kind: "image", asset: sha256, fit: "fill" }],
   })
+  if (laid !== undefined) {
+    const told = await stack.toolBlocks("airdesign_execute", { deck: file.deck, script: laid }, file.cookie)
+    expect(told[0]?.text).toContain('"ok":true')
+  }
   const link = { deck: file.deck, access: "everyone", role: "can-view" }
   expect((await stack.post(shareRoutes.link.path, link, file.cookie)).json).toMatchObject({ ok: true })
 }
@@ -96,6 +102,55 @@ test("a guest opens a film's link, plays it to its end and goes back to its star
   await serveOriginals(visitor, stack.originals)
   await visitor.goto(`/s/${file.deck}`)
   await plays(visitor)
+})
+
+const shownOf = (layer: Locator) => layer.evaluate((element) => Number(getComputedStyle(element).opacity))
+
+const tall = `format({ to: "9:16" })
+update({ target: "p:1", box: { x: 90, y: 700, w: 900, h: 520 } })`
+
+test("a link plays the shape that fits the screen, and an upright one fills a phone", async ({
+  page,
+  context,
+  stack,
+  browser,
+  baseURL,
+}) => {
+  const file = await emptyFilm(page, context, stack)
+  await sharedFilm(page, stack, file, tall)
+  const phone = await (
+    await browser.newContext({
+      baseURL: baseURL!,
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true,
+    })
+  ).newPage()
+  await forward(phone, stack)
+  await serveOriginals(phone, stack.originals)
+  await phone.goto(`/s/${file.deck}`)
+  const film = phone.locator("[data-film-watch]")
+  const [stage, over] = [film.locator("[data-film-stage]"), film.locator("[data-film-over]")]
+  const [begin, clock] = [film.locator("[data-film-begin]"), film.locator("[data-film-clock]")]
+  await expect(begin).toBeEnabled({ timeout: 20_000 })
+  expect(await stage.boundingBox()).toMatchObject({ x: 0, width: 390, height: 693 })
+  await expect(over.getByRole("heading")).toBeVisible()
+  await expect.poll(() => shownOf(over)).toBe(1)
+  await begin.tap()
+  await expect.poll(() => shownOf(over)).toBe(0)
+  await expect.poll(() => shownOf(phone.locator("[data-present-page] > header"))).toBe(0)
+  await expect(clock).toHaveText("0:01 / 0:03", { timeout: 10_000 })
+  await stage.tap()
+  await expect.poll(() => shownOf(over)).toBe(1)
+  const place = await film.getByRole("slider").getAttribute("aria-valuenow")
+
+  await phone.setViewportSize({ width: 844, height: 390 })
+  await expect.poll(() => stage.boundingBox()).toMatchObject({ width: 693, height: 390 })
+  await expect(over).toBeVisible()
+  await expect(film.getByRole("slider")).toHaveAttribute("aria-valuenow", place!)
+  await phone.setViewportSize({ width: 1280, height: 800 })
+  await expect.poll(async () => (await stage.boundingBox())?.width ?? 0).toBeGreaterThan(1000)
+  await expect(over).toHaveCount(0)
 })
 
 test("a phone plays a film above Aira", async ({ page, context, stack }) => {
