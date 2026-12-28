@@ -101,7 +101,7 @@ export function besidePose(at: OperationContext, asked: Fields): Fields {
     ["show", "hide"],
     ["hide", "show"],
   ] as const) {
-    if (asked[name] !== false) continue
+    if (asked[name] !== false || !starts.some((field) => asked[field] !== undefined)) continue
     delete next[name]
     next[other] ??= true
   }
