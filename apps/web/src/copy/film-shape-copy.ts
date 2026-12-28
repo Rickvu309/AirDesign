@@ -2,20 +2,16 @@ const names = { wide: "Wide", tall: "Upright", square: "Square" } as const
 type Shape = keyof typeof names
 
 const lower = (shape: Shape) => names[shape].toLowerCase()
-
-const inDownloads = (saved: readonly Shape[]) =>
-  saved.length === 1
-    ? `${names[saved[0]!]} is in your downloads.`
-    : `${names[saved[0]!]} and ${lower(saved[1]!)} are in your downloads.`
+const listed = (shapes: readonly Shape[]) =>
+  shapes.map((each, at) => (at === 0 ? names[each] : lower(each))).join(" and ")
+const inDownloads = (all: readonly Shape[]) => `${listed(all)} ${all.length === 1 ? "is" : "are"} in your downloads.`
 
 export const filmShapeCopy = {
   label: "Format",
   names,
   suffix: lower,
-  every: (all: readonly Shape[], shown: Shape) => {
-    if (all.length === 3) return "All three"
-    return all.includes(shown) ? "Both" : `${names[all[0]!]} and ${lower(all[1]!)}`
-  },
+  every: (all: readonly Shape[], shown: Shape) =>
+    all.length === 3 ? "All three" : all.includes(shown) ? "Both" : listed(all),
   making: (shape: Shape, at: number, count: number) => `${names[shape]}, ${String(at)} of ${String(count)}`,
   allMade: (count: number) =>
     `${count === 2 ? "Both" : "All three"} videos are in your downloads. If your browser held one back, save it here.`,
