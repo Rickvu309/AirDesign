@@ -1,7 +1,10 @@
 import { expect } from "@playwright/test"
 import { airaCopy, airaStarters } from "../../apps/web/src/copy/aira-copy.ts"
 import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
+import * as doom from "../../packages/doom/src/index.ts"
 import { test } from "./api-stack"
+import { landProps } from "./editor-deck"
+import { filmGrounds } from "./film-editor-art"
 import { emptyFilm, newPhoto } from "./film-editor-page"
 
 const { opening } = filmCopy.start
@@ -47,4 +50,37 @@ insert({ kind: "shot", name: "Boil", beats: 1, photo: photo.id })`
   await expect(page.locator("[data-film-begin]")).toBeEnabled({ timeout: 20_000 })
   await expect(page.locator("[data-film-watch]")).toBeInViewport()
   await expect(composer).toBeInViewport()
+})
+
+test("an upright film is large above Aira, and makes room while somebody writes", async ({ page, context, stack }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const { deck, cookie } = await emptyFilm(page, context, stack)
+  const { doomRoutes } = await import("../../packages/catalog/src/index.ts")
+  const view = doom.readFold((await stack.post(doomRoutes.open.path, { deck }, cookie)).json.fold)!
+  await landProps(stack, { deck, cookie }, doom.deckNode(view)!.id, { size: { w: 1080, h: 1920 } })
+  const script = `const one = insert({ kind: "shot", name: "Words", beats: 4, ground: "${filmGrounds[0]}" })
+insert({ parent: one, kind: "text", name: "Said", text: "Cook it first", size: 210, weight: "Bold", box: { x: 90, y: 700, w: 900, h: 500 } })`
+  await stack.toolBlocks("airdesign_execute", { deck, script }, cookie)
+  await page.goto(`/s/${deck}`)
+  const picture = page.locator("[data-film-stage]")
+  const composer = page.getByRole("textbox")
+  const wide = async () => (await picture.boundingBox())!.width
+  await expect(page.locator("[data-film-begin]")).toBeEnabled({ timeout: 20_000 })
+  await expect.poll(wide).toBeGreaterThan(260)
+  await expect(composer).toBeInViewport({ ratio: 1 })
+
+  await composer.click()
+  await expect.poll(wide).toBeLessThan(200)
+  await composer.fill("Make the words land harder")
+  stack.aira({ name: "added-results-grid.sse" })
+  await composer.press("Enter")
+  await expect.poll(wide).toBeGreaterThan(260)
+  await expect(composer).not.toBeFocused()
+  await expect(composer).toBeInViewport({ ratio: 1 })
+  const asked = page.locator("[data-role=user]").getByText("Make the words land harder")
+  await expect(asked).toBeVisible()
+  await composer.click()
+  await expect.poll(wide).toBeLessThan(200)
+  await page.getByRole("button", { name: airaCopy.newChat }).click()
+  await expect(asked).toHaveCount(0)
 })

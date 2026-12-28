@@ -15,6 +15,55 @@ import { fitWidth, phoneSpace, useRoom } from "./view-slide"
 
 const playBar = 52
 
+const watching = "calc(100dvh - 18.5rem)"
+const typing = "min(45dvh, calc(100dvh - 24rem))"
+
+const fieldOf = (target: EventTarget | null) => (target instanceof HTMLTextAreaElement ? target : null)
+
+function leaveSentField() {
+  const field = fieldOf(document.activeElement)
+  if (field?.value === "") field.blur()
+}
+
+const tapEnds = 100
+
+function useWriting(): boolean {
+  const [writes, setWrites] = useState(false)
+  useEffect(() => {
+    let isPressed = false
+    let later: number | undefined
+    const settle = () => {
+      window.clearTimeout(later)
+      later = window.setTimeout(() => {
+        if (!isPressed) setWrites(fieldOf(document.activeElement) !== null)
+      }, tapEnds)
+    }
+    const press = () => {
+      isPressed = true
+    }
+    const lift = () => {
+      isPressed = false
+      settle()
+    }
+    const enter = ({ target }: FocusEvent) => {
+      if (fieldOf(target) !== null) setWrites(true)
+    }
+    const heard = [
+      ["pointerdown", press],
+      ["pointerup", lift],
+      ["pointercancel", lift],
+      ["focusin", enter],
+      ["focusout", settle],
+    ] as const
+    for (const [kind, hear] of heard) document.addEventListener(kind, hear as EventListener, true)
+    return () => {
+      for (const [kind, hear] of heard) document.removeEventListener(kind, hear as EventListener, true)
+      window.clearTimeout(later)
+    }
+  }, [])
+  return writes
+}
+
 export function PhoneFilm({
   client,
   chosen,
@@ -35,7 +84,11 @@ export function PhoneFilm({
   const [working, setWorking] = useState(false)
   const [talk, setTalk] = useState<AiraNow | null>(null)
   const [sending, setSending] = useState(false)
+  const writes = useWriting()
   useEffect(() => onBusy(working || sending), [working, sending, onBusy])
+  useEffect(() => {
+    if (working) leaveSentField()
+  }, [working])
   const editingRuns = useEditingNow(client, now)
   const [stage, room] = useRoom("aira")
   const { size } = doom.deckOf(view)
@@ -53,7 +106,7 @@ export function PhoneFilm({
           ref={stage}
           className="flex items-end justify-center"
           style={{
-            height: `max(9rem, min(calc((100vw - 2rem) * ${String(size.h / size.w)} + 4.25rem), 45dvh, calc(100dvh - 24rem)))`,
+            height: `max(9rem, min(calc((100vw - 2rem) * ${String(size.h / size.w)} + 4.25rem), ${writes ? typing : watching}))`,
           }}
         >
           {blank ? (
