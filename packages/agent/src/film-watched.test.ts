@@ -162,7 +162,8 @@ it("says what moves when, and what the whole film lacks", async () => {
     0.3,
     {
       rests: [
-        { shot: "n:3", beat: 2, seconds: 3.5 },
+        { shot: "n:3", beat: 0, seconds: 1.8 },
+        { shot: "n:3", beat: 2, seconds: 2.4 },
         { shot: "n:3", beat: 7, seconds: 0.4 },
       ],
       ending: 0.4,

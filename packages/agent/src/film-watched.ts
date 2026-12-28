@@ -102,7 +102,7 @@ type WatchedCode =
 type WatchedProblem = { readonly code: WatchedCode; readonly node: doom.NodeId; readonly note: Said }
 
 const busiest = 0.6
-const film = { dead: 3, ending: 1.5, tall: 0.1 } as const
+const film = { dead: 2, ending: 1.5, tall: 0.1 } as const
 const mostPlays = 40
 const mostSounds = 60
 const mostNames = 3
@@ -188,7 +188,7 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
     add(
       "words-short",
       outside === undefined
-        ? say`${nameOf(layer)} stands still for ${rounded(seconds)} s and takes ${rounded(needs)} s to read. Hold it longer, or say less.`
+        ? say`${nameOf(layer)} stands still for ${rounded(seconds)} s and takes ${rounded(needs)} s to read. Say less, let its lines come one after another, or hold it longer, up to ${film.dead} s.`
         : say`${nameOf(layer)} stands still, but for ${rounded(outside)} s a part of it lies outside the picture, so nobody can read it all. Let the camera show more, or bring the words in.`,
       layer as doom.NodeId,
     )
@@ -218,7 +218,7 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
   for (const layer of shot.edges ?? [])
     add(
       "words-edge",
-      say`${nameOf(layer)} touches both sides of the picture. Leave 4% at each side.`,
+      say`${nameOf(layer)} touches both sides of the picture. Make it smaller or break the line, and leave 4% at each side.`,
       layer as doom.NodeId,
     )
   if (shot.small !== undefined) {
