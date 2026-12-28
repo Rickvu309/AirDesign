@@ -35,14 +35,14 @@ export function ShareDialog({
   deckName,
   view,
   firstSlide,
-  tab,
-  onTab,
+  tab = "share",
+  onTab = () => undefined,
   share,
   failed = false,
   onRetry = () => undefined,
   actions = quietShareActions,
   choice,
-  count,
+  count = 0,
   skipped = [],
   open = true,
   exporting = false,
@@ -55,14 +55,14 @@ export function ShareDialog({
   deckName: string
   view?: doom.Doom
   firstSlide?: doom.NodeId
-  tab: ShareTab
-  onTab: (next: ShareTab) => void
+  tab?: ShareTab
+  onTab?: (next: ShareTab) => void
   share: ShareState | null
   failed?: boolean
   onRetry?: () => void
   actions?: ShareActions
-  choice: ExportChoice
-  count: number
+  choice?: ExportChoice
+  count?: number
   skipped?: readonly boolean[]
   open?: boolean
   exporting?: boolean
@@ -102,6 +102,10 @@ export function ShareDialog({
                 <ArrowLeft className="size-3.5" aria-hidden="true" />
                 <span>{templateCopy.backToShare}</span>
               </Button>
+            ) : choice === undefined ? (
+              <span aria-hidden="true" className="text-[length:var(--type-dense)] font-semibold text-foreground">
+                {templateCopy.share}
+              </span>
             ) : (
               <div role="tablist" aria-label={templateCopy.share} className="flex h-full items-stretch gap-5">
                 {(["share", "export"] as const).map((item) => {
@@ -137,7 +141,7 @@ export function ShareDialog({
             </div>
           </div>
 
-          {tab === "export" ? (
+          {tab === "export" && choice !== undefined ? (
             <ExportForm
               choice={choice}
               count={count}

@@ -11,6 +11,7 @@ type ProductDefaults = {
   readonly formats: readonly [FileFormat, ...FileFormat[]]
   readonly outputs: readonly ExportFormat[]
   readonly present: boolean
+  readonly templateImages: boolean
 }
 
 export const offeredProducts = ["deck", "page"] as const satisfies readonly Product[]
@@ -19,9 +20,9 @@ const pageOutputs: ProductDefaults["outputs"] = ["pdf", "png"]
 const noOutputs: ProductDefaults["outputs"] = []
 
 export const productDefaults = {
-  deck: { formats: slideFormats, outputs: exportFormats, present: true },
-  page: { formats: pageFormats, outputs: pageOutputs, present: false },
-  motion: { formats: ["wide"], outputs: noOutputs, present: false },
+  deck: { formats: slideFormats, outputs: exportFormats, present: true, templateImages: false },
+  page: { formats: pageFormats, outputs: pageOutputs, present: false, templateImages: false },
+  motion: { formats: ["wide"], outputs: noOutputs, present: false, templateImages: true },
 } as const satisfies Readonly<Record<Product, ProductDefaults>>
 
 export type FormatOf<P extends Product> = (typeof productDefaults)[P]["formats"][number]

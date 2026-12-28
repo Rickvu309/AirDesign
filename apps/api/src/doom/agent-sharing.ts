@@ -79,7 +79,7 @@ export async function agentSharing(ask: ShareAsk, deps: SharingDeps): Promise<Sh
       return deck === undefined
         ? shared({ ok: false, refusal: "field" })
         : shared(
-            await makeTemplate(db, { deck, keepImages: ask.keepImages ?? false }, email, {
+            await makeTemplate(db, { deck, keepImages: ask.keepImages }, email, {
               store: deps.originals,
               mint: deps.mint,
               people,

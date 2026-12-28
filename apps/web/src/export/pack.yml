@@ -10,9 +10,10 @@ public:
   - export-control.tsx
   - export-flow.ts
   - export-routes.ts
+  - share-control.tsx
   - share-dialog.tsx
   - share-samples.ts
   - share-state.ts
   - use-share.ts
-max_public_names: 27
-max_lines: 2410
+max_public_names: 28
+max_lines: 2475

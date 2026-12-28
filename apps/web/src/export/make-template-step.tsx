@@ -1,3 +1,4 @@
+import { productDefaults } from "@airdesign/catalog"
 import { useId, useState, type RefObject } from "react"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
@@ -16,7 +17,7 @@ export function MakeTemplateStep({
 }) {
   const product = useOpenProduct()
   const keepImagesId = useId()
-  const [keepImages, setKeepImages] = useState(false)
+  const [keepImages, setKeepImages] = useState<boolean>(productDefaults[product].templateImages)
   return (
     <div>
       <div className="flex flex-col gap-4 px-5 py-5">

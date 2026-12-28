@@ -27,7 +27,7 @@ export function useTemplateMode(
   const product = useOpenProduct()
   const template = useMakeTemplate()
   const canMake = start.templateAccess === undefined && start.canMakeTemplate !== false
-  const make = (keepImages = false) => void template.make(deck, product, keepImages)
+  const make = (keepImages?: boolean) => void template.make(deck, product, keepImages)
   return {
     access: start.templateAccess,
     canMake,

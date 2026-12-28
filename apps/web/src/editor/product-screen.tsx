@@ -12,6 +12,7 @@ export function ProductScreen({
   readonly client: EditorClient
   readonly id: string
   readonly start: EditorStart
+  readonly shareLive: boolean
   readonly children: ReactNode
 }) {
   const product = doom.deckProduct(opened.client.view())

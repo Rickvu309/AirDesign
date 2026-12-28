@@ -1,4 +1,5 @@
 import {
+  productDefaults,
   readableFrom,
   templateLimits,
   type AgentTemplateScope,
@@ -166,7 +167,7 @@ export async function templateOfDeck(db: Sql, parsed: { readonly deck: DeckId },
 
 export async function makeTemplate(
   db: Sql,
-  parsed: { readonly deck: DeckId; readonly keepImages: boolean },
+  parsed: { readonly deck: DeckId; readonly keepImages: boolean | undefined },
   email: string,
   made: {
     readonly store: OriginalStore | undefined
@@ -185,7 +186,11 @@ export async function makeTemplate(
     const source = doom.readFold(opened.fold)
     if (source === undefined) return refused("payload")
     if (doom.deepestLayer(source) > doom.limits.depth) return refused("nested")
-    const redaction = await made.redact(source, parsed.keepImages, email)
+    const redaction = await made.redact(
+      source,
+      parsed.keepImages ?? productDefaults[doom.deckProduct(source)].templateImages,
+      email,
+    )
     if (redaction === "limit") return refused("limit")
     if ("refusal" in redaction) return { ok: false, refusal: "allowance", resets: redaction.resets } as const
     const author = (await made.people([email])).get(email)

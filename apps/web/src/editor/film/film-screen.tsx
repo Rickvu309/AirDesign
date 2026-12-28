@@ -12,6 +12,7 @@ import { productCopy } from "@/copy/product-copy"
 import { useSaveNotice } from "@/editing/save-shown"
 import { SlideScreenshots } from "@/editing/use-slide-screenshots"
 import { useEditingNow } from "@/editing/use-editing-now"
+import { ShareControl } from "@/export/share-control"
 import type { AiraNow, AiraRemote } from "@/aira/aira-remote"
 import { useDoomSlice } from "@/lib/doom-slice"
 import { useNewerReload } from "@/lib/newer-build"
@@ -126,11 +127,13 @@ export function FilmScreen({
   client,
   id,
   start,
+  shareLive,
   now = Date.now,
 }: {
   readonly client: EditorClient
   readonly id: string
   readonly start: EditorStart
+  readonly shareLive: boolean
   readonly now?: () => number
 }) {
   const { viewOnly, viewer } = useViewOnly(client, start.viewOnly)
@@ -320,6 +323,9 @@ export function FilmScreen({
                   setAiraShown(open)
                 }}
               />
+              {film === null ? null : (
+                <ShareControl client={client} deck={id} name={name} live={shareLive} start={start} />
+              )}
               {film === null || lost ? null : (
                 <ExportControl
                   film={player}
