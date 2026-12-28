@@ -124,9 +124,9 @@ export async function see(
   said: readonly string[],
   full = picture,
 ): Promise<Seen> {
-  const { level, texts: read } = await textsIn(picture, runs, said)
+  const { level, texts: read, leans } = await textsIn(picture, runs, said)
   const laid = looksOf(level, read, cuts, said)
-  const trouble = troubleIn(picture, laid, full)
+  const trouble = troubleIn(picture, { texts: laid, leans }, full)
   const found =
     trouble === undefined ? laid : laid.map((own) => (own.given === true ? own : { ...own, look: null, unsure: true }))
   const texts = found.filter(

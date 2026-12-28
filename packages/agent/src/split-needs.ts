@@ -9,6 +9,7 @@ import { appWordsIn, messageOver } from "./split-phone.js"
 const mostRead = 40
 const mostTold = 20
 const atEdge = 1.5
+const nearlyAll = 0.85
 const how =
   "On a Mac that is Shift, Command and 4, on Windows the Windows key, Shift and S, on a phone its two side buttons."
 
@@ -20,11 +21,25 @@ function readOn({ layers }: Pick<Split, "layers">): string {
   return lines.length > shown.length ? `${shown.join(", ")} and more` : shown.join(", ")
 }
 
-type Photo = Pick<Split, "layers" | "trouble">
+function isWhole({ layers, clear, width, height }: Split): boolean {
+  if (clear || layers.filter(({ kind }) => kind === "shape").length > 1) return false
+  const pictures = layers.filter(({ kind }) => kind === "picture")
+  const sure = layers.filter(({ kind }) => kind === "words").length
+  const isMost = pictures.some(({ box }) => box.w * box.h > nearlyAll * width * height)
+  return isMost && sure <= pictures.filter((part) => textOf(part) !== "").length
+}
 
-export function photoRefusal(split: Photo): string | undefined {
-  if (split.trouble !== "angled") return undefined
-  return `This is a photo of a screen, taken at an angle, so its words and buttons can't become sharp layers. Tell the person so in one line and ask for the screenshot itself. ${how} Don't wait for it: go on now and draw the few parts you need new and large, with the words you can read on the photo yourself, and ask them to check those words. It seems to say: ${readOn(split)}.`
+export function photoRefusal(split: Split): string | undefined {
+  const isLeaning = split.trouble === "angled"
+  if (!isLeaning && !isWhole(split)) return undefined
+  const read = readOn(split)
+  return [
+    isLeaning
+      ? "This is a photo of a screen, taken at an angle, so its words and buttons can't become sharp layers. Tell"
+      : "This is one photo, not a screenshot, so nothing in it comes apart and it stays as it is. If it's a photo of something else, use it whole. If it shows an app on a screen, tell",
+    `the person so in one line and ask for the screenshot itself. ${how} Don't wait for it: go on now and draw the few parts you need new and large, with the words you can read on the photo yourself, and ask them to check those words.`,
+    ...(read === "" ? [] : [`It seems to say: ${read}.`]),
+  ].join(" ")
 }
 
 const troubles = {
@@ -33,12 +48,11 @@ const troubles = {
     "This picture is too small to read for sure, and it turns soft up close. A chat often makes pictures smaller, so ask the person for the original file.",
 } as const
 
-export function blurryFor(split: Photo, words: readonly string[]): string | undefined {
+export function blurryFor(split: Split, words: readonly string[]): string | undefined {
   const { trouble } = split
-  if (trouble === undefined) return undefined
-  if (trouble === "angled")
-    return `Nothing was changed. This is a photo of a screen, taken at an angle. Tell the person so in one line and ask for the screenshot itself. ${how} If only a word or a number is new on it, change that one yourself with update and ask them to check it.`
-  if (words.length > 0) return undefined
+  if (trouble === "angled" || isWhole(split))
+    return `Nothing was changed. This is a photo, not a screenshot. Tell the person so in one line and ask for the screenshot itself. ${how} If only a word or a number is new on it, change that one yourself with update and ask them to check it.`
+  if (trouble === undefined || words.length > 0) return undefined
   return `Nothing was changed. ${troubles[trouble]} If this is all they have, give words, every line you read on it.`
 }
 

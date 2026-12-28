@@ -46,6 +46,27 @@ it.each([
   expect(answer.result.note.split(". ").slice(0, 2).join(". ")).toContain(told)
 })
 
+it("leaves a photo of a laptop on a desk whole and asks for the screenshot, though a line on it can be read", async () => {
+  const room = drawn("Picture", [0, 0, 2400, 1600])
+  const scraps = [{ ...drawn("Words", [900, 700, 300, 20]), text: "font-style" }, says("272", [900, 760, 40, 20])]
+  for (const parts of [[room], [room, ...scraps]]) {
+    const { answer, names, id } = await splitting([2400, 1600], parts)
+    expect(answer.ok).toBe(false)
+    expect(answer.note).toContain("ask for the screenshot itself")
+    expect(names(id as never)).toEqual([])
+  }
+})
+
+it("takes a screenshot apart that is mostly a map, with its search field and its button on top", async () => {
+  const field = { ...splitScreen[0]!, parent: 0, box: boxOf([20, 20, 700, 60]) }
+  const { answer } = await splitting(phone, [
+    drawn("Map", [0, 100, 1170, 2432]),
+    field,
+    says("Search", [40, 30, 90, 34]),
+  ])
+  expect(answer.ok).toBe(true)
+})
+
 it("keeps a phone's clock, signal and battery together in one group", async () => {
   const { answer, named, names, isHidden } = await splitting(phone, [...bar, ...app])
   expect(names(named("Status bar").id)).toEqual(["9:07", "Signal", "Battery"])
