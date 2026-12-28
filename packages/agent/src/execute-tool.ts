@@ -9,7 +9,9 @@ import { resultOf, unsaid } from "./script-result.js"
 import { readAnswer } from "./deck-read.js"
 import { wordsAhead } from "./agent-read.js"
 import type { DeckHost, Opened } from "./deck-host.js"
-import { OpRefused, newPlan, opRefusal, runDeckless, runOperation, type Plan } from "./execute-ops.js"
+import { OpRefused, leaveFormat, newPlan, opRefusal, runDeckless, runOperation, type Plan } from "./execute-ops.js"
+import { alsoIn } from "./film-formats.js"
+import { seenAs } from "./format-call.js"
 import { exported } from "./execute-exports.js"
 import { accountContext } from "./account-context.js"
 import type { AccountOperation, Creation } from "./operation.js"
@@ -346,6 +348,7 @@ async function executeOn(
           })
     return withFetched(stopped(plan, end, input.script, later), plan.found)
   }
+  await leaveFormat(plan)
   const compiled =
     plan.intents.length === 0
       ? undefined
@@ -360,7 +363,10 @@ async function executeOn(
       return refused("store")
     }
   }
-  const sent = compiled === undefined ? undefined : await landEdit(opened, compiled, host, lastRead ?? opened.fold.rev)
+  const sent =
+    compiled === undefined
+      ? undefined
+      : await landEdit(opened, compiled, host, lastRead ?? opened.fold.rev, (after) => seenAs(plan, after))
   if (sent !== undefined && !("landed" in sent)) return nothingLanded(sent.fields)
   const landed = sent
   await marked(crossing, landed)
@@ -385,6 +391,9 @@ async function executeOn(
     ...(cut.length === 0 ? [] : [`A drawing is cut off. ${cut.join(" ")}`]),
     ...(landed === undefined ? [] : problemsNote(landed.problems)),
     ...(runId === undefined ? [] : ["Send runId with your next call, and to airdesign_stop_run when you are done."]),
+    ...(compiled === undefined || plan.format !== undefined
+      ? []
+      : alsoIn(opened.fold, compiled.after, plan.everyFormat)),
     ...shots.notes,
     ...exports.notes,
     ...(kept.cut === undefined ? [] : [kept.cut]),

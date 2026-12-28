@@ -65,7 +65,11 @@ export function fitKind(verb: LookVerb, kind: NodeKind, look: object, node?: Nod
 
 export function onwards(draft: Draft): Draft {
   const applied = applyStep(draft.doom, {
-    ...onTop(draft.doom, { once: "draft", author: { kind: "person", id: "draft" }, writes: draft.writes }),
+    ...onTop(draft.doom, {
+      once: `draft#${String(draft.doom.rev)}`,
+      author: { kind: "person", id: "draft" },
+      writes: draft.writes,
+    }),
     rev: rev(draft.doom.rev + 1),
   })
   if (isRefusal(applied)) throw new Stop(applied)

@@ -29,8 +29,10 @@ export function lasting<Take extends Omit<doom.FilmShot, "takes">>(take: Take, b
   return kept
 }
 
-export function lengthWrites(cut: FilmCut, wanted: number): readonly doom.Write[] {
+export function lengthWrites(view: doom.Doom, cut: FilmCut, wanted: number): readonly doom.Write[] {
   if (isPhotoCut(cut)) return shotWrites(cut, lasting(cut.kept, bounded(beatLimits, wanted)))
   const beats = bounded(beatLimits, Math.round(wanted * 2) / 2)
-  return cut.timing.beats === beats ? [] : [{ node: cut.slide, prop: "timing", value: { ...cut.timing, beats } }]
+  const timing = doom.propOf(view.nodes.get(cut.slide), "timing")
+  if (timing === undefined || timing.beats === beats) return []
+  return [{ node: cut.slide, prop: "timing", value: { ...timing, beats } }]
 }

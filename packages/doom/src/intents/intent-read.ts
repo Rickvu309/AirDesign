@@ -118,6 +118,7 @@ export type Intent =
         readonly timing?: Timing
       }
       readonly motion?: ReadonlyMap<NodeId, Motion | null>
+      readonly scaled?: { readonly target: NodeId; readonly by: number }
     }
   | {
       readonly op: "repaint"

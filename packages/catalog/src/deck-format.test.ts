@@ -71,7 +71,7 @@ it("names this code's format in one header, and reads a caller's number or none"
 
 it("names a film only to a caller whose code reads one, and a deck or a page to any", () => {
   expect(readableProducts(String(deckFormat))).toEqual(["deck", "page", "motion"])
-  for (const older of ["15", "14", "13", "12", "11", "10", "9", "8", "0", undefined, "one"])
+  for (const older of ["16", "15", "14", "13", "12", "11", "10", "9", "8", "0", undefined, "one"])
     expect(readableProducts(older)).toEqual(["deck", "page"])
 })
 
@@ -99,6 +99,7 @@ const shapes: Readonly<Record<number, string>> = {
   14: "84e8e206722ab43d",
   15: "bc99d43fe690ecc8",
   16: "591a7179bf496479",
+  17: "f88301e7a82518b5",
 }
 
 function canonical(shape: unknown): unknown {

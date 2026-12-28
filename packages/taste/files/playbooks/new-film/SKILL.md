@@ -22,4 +22,6 @@ For anything else, work through `film`, one section a step, and finish each befo
 
 Read `film-camera` and `film-light` before you build a shot, and `film-sound` before you write the board. Read `film-scenes` before you use a ready-made one. Read `film-moves` before you build a shot from layers, such as an interface or a line of type. Read `film-grounds` when its ground should move.
 
+**Upright or square, for phones and feeds:** a named place is enough to know the format. "For Instagram" or "for TikTok" is upright. A film of layers is one film in every format, never a second file and never a crop. Finish the wide one, then read `film-formats` and use `format({ to: "9:16" })` or `"1:1"`.
+
 **Reply:** the idea in one sentence with the second it happens, what you guessed, and any fact or photo that would lift it.

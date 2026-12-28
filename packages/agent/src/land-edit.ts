@@ -284,6 +284,7 @@ export async function landEdit(
   compiled: doom.IntentEdit,
   host: DeckHost,
   lastRead: doom.Rev,
+  shown: (after: doom.Doom) => doom.Doom = (after) => after,
 ): Promise<Landed | Answer> {
   if (compiled.edit.writes.length === 0)
     return {
@@ -331,7 +332,7 @@ export async function landEdit(
     : pinned
   const landed = await host.edit(opened.deck, edit)
   if (!landed.ok) return hostRefused(landed)
-  const laid = await layoutOf(host, opened.deck, compiled.after, () =>
+  const laid = await layoutOf(host, opened.deck, shown(compiled.after), () =>
     doom.touchedSlides(opened.fold, compiled.after, compiled.edit.writes),
   )
   return {

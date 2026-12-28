@@ -42,16 +42,16 @@ function useLayers(client: EditorClient) {
   return { layers, failed: loaded === "failed", retry: () => setLoaded(null) }
 }
 
-export function useFilmRead(client: EditorClient) {
+export function useFilmRead(client: EditorClient, seen: (view: doom.Doom) => doom.Doom) {
   const { layers, failed, retry } = useLayers(client)
-  const select = useCallback((view: doom.Doom) => readFilm(view, layers), [layers])
+  const select = useCallback((view: doom.Doom) => readFilm(seen(view), layers), [layers, seen])
   const now = useDoomSlice(client, select, sameFilm)
   const [opened, setOpened] = useState(!now.waits)
   if (!opened && !now.waits) setOpened(true)
   useEffect(() => {
     if (!now.waits || layers === null) return
     let left = false
-    const view = client.view()
+    const view = seen(client.view())
     const slides = doom.slidesOf(view).map(({ id }) => id)
     void waitForDoomFonts(document, view, slides, true)
       .catch(() => false)
@@ -61,7 +61,7 @@ export function useFilmRead(client: EditorClient) {
     return () => {
       left = true
     }
-  }, [now, layers, client])
+  }, [now, layers, client, seen])
   const lost = failed && now.waits
   return { read: now, layers, opening: !opened && !lost, failed: lost, retry }
 }

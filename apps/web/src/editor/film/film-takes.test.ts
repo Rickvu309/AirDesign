@@ -46,7 +46,7 @@ describe("the takes of a shot", () => {
     const view = filmWith({ ...shot, actors: [{ ...actor, at: 4 }], freeze: 4 })
     const cut = cutOf(view)
     const picked = edited(view, shotWrites(cut, withTake(takesFor(cut.kept, thing, 0, 0), 2)!))
-    const short = edited(picked, lengthWrites(cutOf(picked), 1))
+    const short = edited(picked, lengthWrites(picked, cutOf(picked), 1))
     const back = withTake(takesFor(cutOf(short).kept, thing, 0, 0), 2)!
     expect(back).toMatchObject({ beats: 1, freeze: 1, actors: [{ at: 1 }] })
     expect(cutOf(edited(short, shotWrites(cutOf(short), back))).kept.beats).toBe(1)

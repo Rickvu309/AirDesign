@@ -1,0 +1,11 @@
+dependencies: [packages/doom/src/model]
+enforce_folder_privacy: true
+public: [index.ts]
+max_public_names: 14
+max_lines: 810
+door:
+  index.ts:
+    beats-alone.ts: [beatsAlone, lengthAlone]
+    film-shape.ts: [NotKept, inShape, keptIn, shapeOf, shapeSizes, shapesIn, withoutGone]
+    laid-for.ts: [barsIn, laidFor, lostSights]
+    sized-layer.ts: [scaledWrites]

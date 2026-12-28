@@ -22,7 +22,6 @@ import {
   EditorToaster,
   renameDeck,
   type ThinNotice,
-  useAgentShots,
   ThinNoticeView,
 } from "../deck-session/index"
 import { useGridHistoryKeys } from "../grid/index"
@@ -36,6 +35,7 @@ import {
 } from "../shell/index"
 import { DeckTitle, Island, LiveSaveStatus, useCompactEditor, useLatestCallback } from "../slide-list/index"
 import { useViewOnly, ViewOnlyMark } from "../viewer/index"
+import { FilmShapeControl, useFilmShape, useNewShape } from "../film-shape/index"
 import { ExportControl } from "./export-control"
 import { materialIn } from "./film-photos"
 import { FilmAira } from "./film-aira"
@@ -48,13 +48,13 @@ import { lengthOf, shotAt } from "./film-time"
 import { type FilmDraft, FilmTimeline } from "./film-timeline"
 import { lengthWrites, shotWrites, tempoWrites } from "./film-writes"
 import { barHeight, type FilmTool, IdeaTray, trayHeight } from "./idea-tray"
-import { calm } from "./moving-shot"
 import { type AnyFilm, type FilmCut, filmOf, isPhotoCut, type PhotoCut, readFilm } from "@/film-read/read-film"
 import { useFilmKeys } from "./use-film-keys"
 import { useFilmPhotos } from "./use-film-photos"
 import { useFilmPlayer } from "./use-film-player"
 import { useFilmRead } from "./use-film-read"
 import { usePhotoDrop } from "./use-photo-drop"
+import { useShownShots } from "./use-shown-shots"
 import { useShotChanges } from "./use-shot-changes"
 import { useShotMenu } from "./use-shot-menu"
 import { useShotMove } from "./use-shot-move"
@@ -137,7 +137,9 @@ export function FilmScreen({
   readonly now?: () => number
 }) {
   const { viewOnly, viewer } = useViewOnly(client, start.viewOnly)
-  const { read, layers, opening, failed, retry } = useFilmRead(client)
+  const shape = useFilmShape(client)
+  const { seen } = shape
+  const { read, layers, opening, failed, retry } = useFilmRead(client, seen)
   const film = useMemo(() => (opening || failed ? null : filmOf(read)), [read, opening, failed])
   const [held, setDraft] = useState<FilmDraft | null>(null)
   const draft = held !== null && !viewOnly && stillThere(held, read.cuts) ? held : null
@@ -149,7 +151,7 @@ export function FilmScreen({
   const saved = useSaveNotice(client, start.save)
   const name = useDoomSlice(client, deckName)
   const [exporting, setExporting] = useState(false)
-  const { said, say, move, change } = useShotChanges({ client, cuts: read.cuts, layers, land: player.land })
+  const { said, say, move, change } = useShotChanges({ client, cuts: read.cuts, layers, seen, land: player.land })
   const moving = useShotMove((slide, beat) => {
     const from = read.cuts.findIndex((cut) => cut.slide === slide)
     if (from !== -1)
@@ -177,10 +179,10 @@ export function FilmScreen({
   const asSaved = draft === null && (player.trouble === null || player.trouble === "silent")
   const capture = useMemo(
     () =>
-      drawer === null || !asSaved
+      drawer === null || !asSaved || shape.other !== null
         ? null
         : (view: doom.Doom, slide: doom.NodeId) => shotSheet(drawer, filmOf(readFilm(view, layers)), slide),
-    [drawer, asSaved, layers],
+    [drawer, asSaved, layers, shape.other],
   )
   const lost = player.trouble === "browser" || player.trouble === "closed"
   const target = viewOnly || lost || photoCut === undefined ? null : { cut: photoCut, thing }
@@ -247,27 +249,10 @@ export function FilmScreen({
   useEffect(() => {
     client.reportSelection(here === undefined ? undefined : { slide: here, ids: [] })
   }, [client, here])
-  const showShot = (slide: doom.NodeId) => {
-    const now = readFilm(client.view(), layers)
-    const changed = filmOf(now)
-    const index = now.cuts.findIndex((each) => each.slide === slide)
-    if (changed === null || index === -1) return
-    if (calm()) player.land(changed, index)
-    else player.show(changed, index)
-  }
   const watching = useSyncExternalStore(player.watching.subscribe, player.watching.get)
   const busy = draft !== null || moving.move !== null || tool !== null || exporting || watching
-  const { follow, forget } = player
-  useAgentShots(client, busy, (shots) => {
-    const [first] = shots
-    if (!calm()) player.arrive(shots)
-    else if (first !== undefined && !player.stays()) showShot(first)
-  })
-  const messages = talk?.said
-  useEffect(follow, [messages, follow])
-  useEffect(() => {
-    if (busy) forget()
-  }, [busy, forget])
+  const showShot = useShownShots(client, { player, layers, seen, busy, messages: talk?.said })
+  useNewShape(client, shape.choose, busy || viewOnly)
   const pick = (picked: PhotoCut, shot: doom.FilmShot) => {
     const writes = shotWrites(picked, shot)
     if (writes.length === 0 || client.push(writes).ok) showShot(picked.slide)
@@ -288,6 +273,10 @@ export function FilmScreen({
   const goToShot = useLatestCallback(showShot)
   const givePhotos = (files: readonly File[]) => {
     if (files.length > 0) remote.current?.attach(files)
+  }
+  const askAira = (text: string) => {
+    setAiraShown(true)
+    remote.current?.write(text)
   }
   const stopPhoto = (key: number) => {
     remote.current?.wait()
@@ -323,7 +312,11 @@ export function FilmScreen({
       <ThinNoticeView notice={notice} onTryAgain={() => void client.saved().then(() => window.location.reload())} />
       <div className={cn("flex min-w-0 flex-1 flex-col", starting && "hidden")}>
         <div className="relative flex min-h-0 flex-1 flex-col bg-canvas">
-          {viewOnly ? null : (
+          {viewOnly ? (
+            <div className="absolute top-3 right-3 z-10">
+              <FilmShapeControl client={client} choice={shape} />
+            </div>
+          ) : (
             <div className="absolute top-3 right-3 z-10 flex items-center gap-2">
               <PanelToggle
                 open={airaOpen}
@@ -337,9 +330,12 @@ export function FilmScreen({
                 <ShareControl client={client} deck={id} name={name} live={shareLive} start={start} />
               )}
               {film === null || lost ? null : (
+                <FilmShapeControl client={client} choice={shape} edits={{ slide: cut?.slide, ask: askAira, say }} />
+              )}
+              {film === null || lost ? null : (
                 <ExportControl
                   film={player}
-                  name={name}
+                  name={shape.named(name)}
                   frames={lengthOf(film)}
                   fps={film.fps}
                   onBusy={setExporting}
@@ -430,7 +426,7 @@ export function FilmScreen({
             onDraft={setDraft}
             onShot={aim}
             onTempo={(bpm) => push(tempoWrites(client.view(), bpm))}
-            onLength={(cut, beats) => push(lengthWrites(cut, beats))}
+            onLength={(cut, beats) => push(lengthWrites(client.view(), cut, beats))}
             onHistory={(kind) => client[kind]()}
           />
         )}

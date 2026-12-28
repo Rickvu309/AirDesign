@@ -49,7 +49,7 @@ export function deckFilmer({ shots, email, fonts, ...media }: Omit<Painting, "wa
   return (deck, fold, asked, beats) =>
     shots.pictures.film({
       account: email,
-      key: JSON.stringify([deck, fold.rev, asked, beats]),
+      key: JSON.stringify([deck, fold.rev, doom.deckOf(fold).size, asked, beats]),
       fold,
       shots: asked,
       ...(beats === undefined ? {} : { beats }),

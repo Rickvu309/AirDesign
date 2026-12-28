@@ -187,7 +187,7 @@ it("shows a film's template only to a tab that can read it", async () => {
   const [{ handle }] = (await stack.admin.query("select handle from session.account where email = $1", [owner.email]))
     .rows as [{ handle: string }]
   for (const [format, shows] of [
-    ["16", true],
+    ["17", true],
     ["12", false],
   ] as const) {
     const community = await asked(templateRoutes.list.path, { scope: "community" }, format)
@@ -198,5 +198,5 @@ it("shows a film's template only to a tab that can read it", async () => {
     expect((community.products as string[]).includes("motion")).toBe(shows)
   }
   for (const { path } of [templateRoutes.get, templateRoutes.preview, templateRoutes.published])
-    expect((await asked(path, { template }, "12")).format).toBe(16)
+    expect((await asked(path, { template }, "12")).format).toBe(17)
 })

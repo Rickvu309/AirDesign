@@ -15,6 +15,7 @@ import {
   wideOf,
   wrongIn,
 } from "./film-photos.js"
+import { formatOf } from "./film-formats.js"
 import { placedShot, placesOf } from "./film-place.js"
 import {
   asksFlat,
@@ -298,10 +299,12 @@ const get = defineOperation({
     const shots = shotsOf(view)
     if (target === undefined) {
       const { w, h } = doom.deckOf(view).size
+      const formats = doom.shapesIn(view)
       return {
         name: doom.deckName(view),
         product: at.product,
         size: { w, h },
+        ...(formats.length === 0 ? {} : { formats: formats.map(formatOf) }),
         ...soundOf(view),
         photos: toldPhotos(photos),
         shots,
@@ -326,6 +329,9 @@ const get = defineOperation({
   },
 })
 
+const otherSize =
+  'A film starts wide. Finish it, then lay the same film out upright with format({ to: "9:16" }), or square with "1:1". Read film-formats.'
+
 const variables = defineOperation({
   name: "variables",
   fields: ["name", "tempo", "key", "music", "level", "face"],
@@ -333,6 +339,7 @@ const variables = defineOperation({
   open: {},
   example: 'variables({ tempo: 124, music: "midnight" })',
   run: async (at, fields) => {
+    if ("size" in fields) wrongIn(at)("size", otherSize)
     only(at, fields, ["name", "tempo", "key", "music", "level", "face"], "A film")
     const { name, tempo, key, music, level, face } = fields
     const wrong = wrongIn(at)
@@ -377,11 +384,14 @@ function beatsAsked(at: OperationContext, shot: doom.NodeId, beats: unknown): re
 
 const screenshot = defineOperation({
   name: "screenshot",
-  fields: ["target", "beats"],
+  fields: ["target", "beats", "formats"],
   open: {},
   example: "screenshot({ target: shot, beats: [2, 2.5, 3] })",
-  run: async (at, { target, beats, ...rest }) => {
-    only(at, rest, ["target", "beats"], "screenshot")
+  run: async (at, { target, beats, formats, ...rest }) => {
+    only(at, rest, ["target", "beats", "formats"], "screenshot")
+    if (formats !== undefined && typeof formats !== "boolean")
+      wrongIn(at)("formats", "Give true: the same picture in every format of the film.")
+    if (formats === true) at.everyFormat()
     const photo = typeof target === "string" ? photosIn(at.view).get(target) : undefined
     if (photo !== undefined) return lookAt(at, photo)
     const flat = doom.slidesOf(at.view).filter(({ id }) => isFlat(at.view, id)).length
@@ -418,7 +428,7 @@ const copy = defineOperation({
 const own: readonly Operation[] = [insert, update, remove, get, variables, screenshot, copy]
 const refusing: readonly string[] = ["exportDeck", "presentLink"]
 
-const directing: readonly string[] = ["animate", "act", "camera", "shift", "same"]
+const directing: readonly string[] = ["animate", "act", "camera", "shift", "same", "format"]
 
 const verbs: readonly string[] = [...own.map(({ name }) => name), "move", ...directing, ...layerVerbs]
 

@@ -21,11 +21,13 @@ export function useShotChanges({
   client,
   cuts,
   layers,
+  seen,
   land,
 }: {
   readonly client: EditorClient
   readonly cuts: readonly FilmCut[]
   readonly layers: ReadLayers | null
+  readonly seen: (view: doom.Doom) => doom.Doom
   readonly land: FilmPlayer["land"]
 }) {
   const words = slideListCopy[useOpenProduct()]
@@ -37,7 +39,7 @@ export function useShotChanges({
     return pushed.ok && !("unchanged" in pushed)
   }
   const landOn = (slide: doom.NodeId | undefined) => {
-    const read = readFilm(client.view(), layers)
+    const read = readFilm(seen(client.view()), layers)
     const film = filmOf(read)
     const index = read.cuts.findIndex((cut) => cut.slide === slide)
     if (film !== null && index !== -1) land(film, index)

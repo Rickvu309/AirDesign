@@ -85,9 +85,13 @@ export const shift = defineOperation({
             by,
           ),
         )
-      const looks = camera?.map((look) =>
-        (look.with ?? look.after ?? look.before) === undefined ? { ...look, at: later(look.at) } : look,
-      )
+      const moment = (look: NonNullable<doom.Timing["camera"]>[number]) =>
+        (look.with ?? look.after ?? look.before) === undefined ? { ...look, at: later(look.at) } : look
+      const looks = camera?.map(moment)
+      const shapes = Object.entries(timing.shapes ?? {}).map(([shape, own]) => [
+        shape,
+        own.camera === undefined ? own : { ...own, camera: own.camera.map(moment) },
+      ])
       const turns = timing.ground?.turns?.map((turn) => (turn.after === undefined ? started(turn) : turn))
       await writeTiming(at, target, {
         ...timing,
@@ -95,6 +99,7 @@ export const shift = defineOperation({
         ...(looks === undefined ? {} : { camera: looks }),
         ...(sounds === undefined ? {} : { sounds: sounds.map((one) => (one.at === undefined ? one : started(one))) }),
         ...(turns === undefined ? {} : { ground: { ...timing.ground!, turns } }),
+        ...(shapes.length === 0 ? {} : { shapes: Object.fromEntries(shapes) }),
       })
       return { beats }
     }),

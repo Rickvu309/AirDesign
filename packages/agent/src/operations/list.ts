@@ -13,6 +13,7 @@ import { find } from "./find.js"
 import { findings } from "./findings.js"
 import { floorPlan } from "./floor-plan.js"
 import { fonts } from "./fonts.js"
+import { format } from "./format.js"
 import { get } from "./get.js"
 import { group } from "./group.js"
 import { handleFeedback } from "./handle-feedback.js"
@@ -64,6 +65,7 @@ export const operations = {
   findings,
   floorPlan,
   fonts,
+  format,
   get,
   group,
   handleFeedback,

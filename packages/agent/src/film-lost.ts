@@ -16,6 +16,7 @@ export function lostIn(view: doom.Doom, slide: doom.NodeId, before: doom.NodeId 
   const layersOf = (shot: doom.NodeId | undefined): ReadonlySet<doom.NodeId> =>
     new Set(shot === undefined ? [] : shownIn(view, shot))
   const [here, earlier] = [layersOf(slide), layersOf(before)]
+  const within = new Set(doom.descendantsOf(view, slide).map(({ id }) => id))
   const movesOf = (id: doom.NodeId) => doom.propOf(view.nodes.get(id), "motion")?.moves ?? []
   const waits = ({ layer, move }: Waiting): readonly Waiting[] =>
     marks.flatMap((name) => {
@@ -38,11 +39,22 @@ export function lostIn(view: doom.Doom, slide: doom.NodeId, before: doom.NodeId 
     return false
   }
   const absent = (mark: { readonly layer: doom.NodeId; readonly move?: number | undefined }) => {
-    const theirs = here.has(mark.layer) ? movesOf(mark.layer) : []
+    const theirs = within.has(mark.layer) ? movesOf(mark.layer) : []
     return mark.move === undefined ? theirs.length === 0 : !theirs.some(({ id }) => id === mark.move)
   }
   const misses = (one: Pick<doom.Move, (typeof marks)[number]>) => marks.flatMap((name) => one[name] ?? []).some(absent)
+  const waited = (open: readonly Waiting[], met = new Map<string, Waiting>()): readonly Waiting[] => {
+    const fresh = open.filter(({ layer, move }) => !met.has(`${layer} ${String(move)}`))
+    for (const one of fresh) met.set(`${one.layer} ${String(one.move)}`, one)
+    return fresh.length === 0 ? [...met.values()] : waited(fresh.flatMap(waits), met)
+  }
   const found: Said[] = []
+  const moving = [...here].flatMap((layer) => movesOf(layer).map(({ id }) => ({ layer, move: id })))
+  for (const { layer, move } of waited(moving))
+    if (!here.has(layer) && misses(movesOf(layer).find(({ id }) => id === move)!))
+      found.push(
+        say`${named(view, layer)}, which is hidden, waits for a move that is gone, so what waits for it plays too soon. Say again when move ${move} starts.`,
+      )
   for (const layer of here)
     for (const move of movesOf(layer)) {
       const lost = (words: Said) => found.push(say`Move ${move.id} of ${named(view, layer)} ${words}`)
@@ -65,7 +77,7 @@ export function lostIn(view: doom.Doom, slide: doom.NodeId, before: doom.NodeId 
   if (camera.some(misses))
     found.push(say`The camera waits for a move that this shot does not show, so it plays at beat 0. Send camera again.`)
   for (const [index, one] of sounds.entries())
-    if (misses(one))
+    if (misses(one) || marks.some((name) => one[name] !== undefined && !here.has(one[name].layer)))
       found.push(say`sounds.${index} follows a move that this shot does not show, so it is silent. Send sounds again.`)
   for (const { layer, after } of ground?.turns ?? []) {
     if (after !== undefined && absent(after))

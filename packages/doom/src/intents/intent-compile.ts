@@ -8,6 +8,7 @@ import { compileReorder } from "./intent-reorder.js"
 import { compileReplace } from "./intent-replace.js"
 import { compileRebuild } from "./intent-rebuild.js"
 import { compileRepaint } from "./intent-repaint.js"
+import { resettled } from "./intent-formats.js"
 import type { Intent, IntentRefusal } from "./intent-read.js"
 import { type Draft, type Reading, Stop, draftOf } from "./intent-draft.js"
 import type { NodeId } from "../model/index.js"
@@ -95,9 +96,16 @@ export function compileIntent(
   starts: StartRules,
   reading: Reading = {},
 ): readonly Write[] | IntentRefusal {
-  const draft = draftOf(doom, mint, placement, reading)
+  const minted: NodeId[] = []
+  const mints = () => {
+    const id = mint()
+    minted.push(id)
+    return id
+  }
+  const draft = draftOf(doom, mints, placement, reading)
   try {
     compileOne(draft, intent, starts)
+    draft.writes.push(...resettled(draft, intent, [...minted], (each, next) => compileOne(each, next, starts)))
     draft.writes.push(...namedWrites(draft, intent))
     return freeLineEnds(doom, draft.writes, reading.measure ?? estimate, doom, reading.read ?? doom)
   } catch (thrown) {

@@ -1,23 +1,71 @@
 import * as doom from "@airdesign/doom"
-import type { Said } from "@airdesign/taste"
+import { say, type Said } from "@airdesign/taste"
 
 import { shotsPerCall } from "./budget.js"
 import { contactSheets, shotsWithDeck } from "./contact-sheets.js"
-import type { DeckHost, Shot } from "./deck-host.js"
+import type { DeckHost, Opened, Shot } from "./deck-host.js"
 import type { Plan } from "./execute-ops.js"
+import { formatOf } from "./film-formats.js"
+import { seenAs } from "./format-call.js"
+import { isFlat } from "./film-flat.js"
 import { shotIn } from "./film-problems.js"
 import { seenProblems } from "./film-seen.js"
-import { watched } from "./film-watched.js"
+import { barred, flatter, notLaid } from "./film-framed.js"
+import { watched, withLead } from "./film-watched.js"
 
+type Problem = { readonly code: string; readonly node: doom.NodeId; readonly note: Said }
+type Watched = Awaited<ReturnType<typeof watched>>
 type Taken = {
   readonly images: readonly string[]
   readonly shown: readonly doom.NodeId[]
   readonly notes: readonly string[]
   readonly sheets: readonly (readonly doom.NodeId[])[]
   readonly status?: "no-painter"
-  readonly problems?: readonly { readonly code: string; readonly node: doom.NodeId; readonly note: Said }[]
-  readonly film?: Awaited<ReturnType<typeof watched>>["film"]
+  readonly problems?: readonly Problem[]
+  readonly film?: Watched["film"]
   readonly rev?: number
+}
+
+function unlaid(source: doom.Doom, shots: readonly doom.NodeId[], shape: doom.FilmShape): readonly Problem[] {
+  const seen = doom.inShape(source, shape)
+  return [
+    ...shots.filter((id) => !doom.laidFor(source, id, shape)).map((id) => notLaid(id, say`${formatOf(shape)}`)),
+    ...shots.flatMap((id) => {
+      const layers = doom.barsIn(source, seen, id)
+      return layers.length === 0 ? [] : [barred(seen, layers)]
+    }),
+  ]
+}
+
+async function inOthers(plan: Plan, host: DeckHost, { deck, fold }: Opened, wanted: readonly Shot[], known: Watched) {
+  const told = new Set(known.problems.map(({ note }) => note))
+  const [images, notes, problems]: [string[], string[], Problem[]] = [[], [], []]
+  if (!plan.everyFormat) return { images, notes, problems }
+  const source = doom.shapeOf(doom.deckOf(fold).size)
+  const here = plan.format?.shape ?? source
+  const others = [source, ...doom.shapesIn(fold)].filter((shape) => shape !== here)
+  if (others.length === 0) notes.push('The film has one format so far. Lay out another: format({ to: "9:16" }).')
+  const counted: string[] = []
+  for (const shape of others) {
+    const view = doom.inShape(fold, shape)
+    const all = plan.wholeDeck ? doom.slidesOf(view).map(({ id }) => id) : []
+    const made = await watched(host, { deck, fold: view }, wanted, all)
+    const shots = [...wanted.map(({ slide }) => slide), ...all].filter((id) => isFlat(view, id))
+    const same = shape === source ? [] : unlaid(fold, [...new Set(shots)], shape)
+    const flat = here === source ? flatter(known.nearer, made.nearer) : []
+    images.push(...made.images)
+    notes.push(...made.notes.filter((note) => !notes.includes(note)))
+    problems.push(
+      ...withLead(say`In ${formatOf(shape)}`, [
+        ...made.problems.filter(({ note }) => !told.has(note)),
+        ...same,
+        ...flat,
+      ]),
+    )
+    counted.push(`${String(made.images.length)} in ${formatOf(shape)}`)
+  }
+  if (counted.length > 0) notes.push(`After the pictures in ${formatOf(here)} come ${counted.join(", then ")}.`)
+  return { images, notes, problems }
 }
 
 const layerOf = ({ view }: Shot) => (typeof view?.zoom === "string" ? view.zoom : undefined)
@@ -28,7 +76,8 @@ export async function screenshots(plan: Plan, host: DeckHost): Promise<Taken> {
   const notes: string[] = []
   const sheets: doom.NodeId[][] = []
   if (plan.shots.length === 0 && !plan.wholeDeck) return { images, shown, notes, sheets }
-  const now = await host.open(plan.opened.deck)
+  const opened = await host.open(plan.opened.deck)
+  const now = opened.ok ? { ...opened, fold: seenAs(plan, opened.fold) } : opened
   if (!now.ok || host.screenshots === undefined)
     return { images, shown, sheets, notes: ["No screenshots: the deck could not be painted."] }
   const most = plan.shotLimit ?? shotsPerCall
@@ -50,7 +99,13 @@ export async function screenshots(plan: Plan, host: DeckHost): Promise<Taken> {
   shown.push(...watching.shown)
   notes.push(...watching.notes)
   sheets.push(...watching.sheets.map((each) => [...each]))
-  const seenFilm = { problems: watching.problems, rev: now.rev, ...(film === undefined ? {} : { film }) }
+  const others = await inOthers(plan, host, opened.ok ? opened : now, named, watching)
+  images.push(...others.images)
+  notes.push(...others.notes)
+  const seen = [...shown, ...sheets.flat()].filter((id, at, all) => isFlat(now.fold, id) && all.indexOf(id) === at)
+  const same = plan.format === undefined || !opened.ok ? [] : unlaid(opened.fold, seen, plan.format.shape)
+  const told = [...watching.problems, ...same, ...others.problems]
+  const seenFilm = { problems: told, rev: now.rev, ...(film === undefined ? {} : { film }) }
   if (wanted.length === 0 && deck.length === 0) return { images, shown, notes, sheets, ...seenFilm }
   const taken = await shotsWithDeck(host.screenshots, now, wanted, deck, plan.shotWidth)
   if (taken === "no painter")
@@ -88,10 +143,9 @@ export async function screenshots(plan: Plan, host: DeckHost): Promise<Taken> {
     sheets.push(...laid.sheets)
     notes.push(...laid.notes)
   }
-  const seen = [...new Set([...shown, ...sheets.flat()])]
-  const problems = seen.flatMap((slide) => {
+  const problems = [...new Set([...shown, ...sheets.flat()])].flatMap((slide) => {
     const shot = shotIn(now.fold, slide)
     return shot === undefined ? [] : seenProblems(slide, shot, host.moments?.(plan.opened.deck, now.fold, slide) ?? [])
   })
-  return { images, shown, notes, sheets, ...seenFilm, problems: [...watching.problems, ...problems] }
+  return { images, shown, notes, sheets, ...seenFilm, problems: [...told, ...problems] }
 }
