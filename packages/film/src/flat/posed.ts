@@ -11,6 +11,9 @@ export type Posed = {
   readonly shadows: { readonly under: readonly Shadow[]; readonly traced: readonly Shadow[] }
 }
 
+export const countParts = ({ node: { fills, strokes, text, children, effects }, shadows: { under } }: Posed) =>
+  fills.length + strokes.length + (text === null ? 0 : 1) + children.length + effects.length + under.length
+
 const spare = 1
 
 const holds = ({ w, h }: Resolved["box"], inner: Resolved["box"]) =>

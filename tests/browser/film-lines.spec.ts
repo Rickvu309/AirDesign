@@ -1,0 +1,41 @@
+import { expect, test } from "./deck-test"
+import { buildFilmPage, dropFilmPage, openFilmPage } from "./film-engine"
+import type { lineTries } from "./film-lines-page"
+
+type Tries = { readonly filmTries: typeof lineTries }
+type Mover = Parameters<typeof lineTries.seen>[0]
+
+let built = ""
+test.beforeAll(async () => {
+  built = await buildFilmPage("film-lines-page.ts")
+})
+test.afterAll(async () => {
+  await dropFilmPage(built)
+})
+
+test("thin lines keep their strength while a video drifts, and are sharp once it rests", async ({ page }) => {
+  await openFilmPage(page, built)
+  const seen = async (mover: Mover, from: number, count: number) =>
+    page.evaluate(async (asked) => (window as unknown as Tries).filmTries.seen(asked.mover, asked.frames), {
+      mover,
+      frames: Array.from({ length: count }, (_, at) => from + at),
+    })
+
+  const [resting] = await seen("nothing", 30, 1)
+  for (const [name, line] of Object.entries(resting!.lines)) expect(line, name).toEqual({ strongest: 255, ink: 255 })
+
+  for (const [mover, from, count] of [
+    ["camera", 20, 30],
+    ["layer", 20, 30],
+    ["join", 60, 20],
+  ] as const) {
+    const pictures = await seen(mover, from, count)
+    for (const name of Object.keys(resting!.lines)) {
+      const strengths = pictures.map(({ lines }) => lines[name]!.strongest)
+      const said = `${mover} ${name} ${strengths.join(" ")}`
+      expect(Math.max(...strengths) - Math.min(...strengths), said).toBeLessThan(45)
+      for (const { lines } of pictures) expect(Math.abs(lines[name]!.ink - 255), said).toBeLessThan(45)
+    }
+    for (const { dots } of pictures) expect(dots, mover).toBeGreaterThan(resting!.dots * 0.4)
+  }
+})

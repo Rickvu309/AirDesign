@@ -154,13 +154,19 @@ export function joinerOf(shots: Shots, paint: Paint, tools: Tools) {
     const margin = steps === 1 ? 0 : Math.ceil(Math.min(travel, width / 2))
     const region = grown(frame, margin)
 
-    const drawn = (painter: Painter, matrix: Matrix, offset: number, bare = false): Drawing => {
+    const drawn = (painter: Painter, stands: (joined: Joined) => Matrix, offset: number, bare = false): Drawing => {
       const sheet = pool.take(region)
-      const outer = seen(matrix)
-      painter.draw(sheet.brush, room, { open: open + offset, close: close + offset, most }, { outer, region, bare })
-      return { sheet, at: invertMatrix(outer) }
+      const outer = seen(stands(middle))
+      const back = invertMatrix(outer)
+      const drifts = (beat: number) => multiplyMatrix(seen(stands(at(beat - offset))), back)
+      const during = { open: open + offset, close: close + offset, most }
+      painter.draw(sheet.brush, room, during, { outer, region, bare, drifts })
+      return { sheet, at: back }
     }
-    const matrixOf = (shot: Laid["shot"]) => middle.laid.find((each) => each.shot === shot)!.matrix
+    const matrixOf =
+      (shot: Laid["shot"]) =>
+      ({ laid }: Joined) =>
+        laid.find((each) => each.shot === shot)!.matrix
     const lifts = 1 - smooth((open + close) / 2 / beats / blends + 0.5 / blends)
     const pictures = {
       before: drawn(painters.before, matrixOf("before"), lasts),
@@ -169,7 +175,7 @@ export function joinerOf(shots: Shots, paint: Paint, tools: Tools) {
     const near =
       middle.carried === undefined || painters.carried === null
         ? null
-        : drawn(painters.carried, middle.carried, lasts, true)
+        : drawn(painters.carried, ({ carried }) => carried ?? middle.carried!, lasts, true)
 
     const full = painters.full === null || lifts <= 0 ? null : drawn(painters.full, matrixOf("before"), lasts)
 
