@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { togglable } from "./toggle-intents"
 
-export type LayerMenuGroup = "clipboard" | "order" | "structure" | "transform" | "mask" | "state"
+type LayerMenuGroup = "clipboard" | "order" | "structure" | "transform" | "mask" | "state"
 
 export type LayerMenuKind =
   | "copy"
@@ -33,7 +33,7 @@ export type LayerMenuItem = {
   readonly disabled?: boolean
 }
 
-export type LayerMenuOptions = {
+type LayerMenuOptions = {
   readonly canPaste?: boolean
 }
 
