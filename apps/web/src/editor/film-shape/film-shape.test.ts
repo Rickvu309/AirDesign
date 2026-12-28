@@ -1,8 +1,8 @@
 import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 import { sampleDeck } from "@/samples/sample-slides"
-import { sameAgain, shotDiffers } from "./shape-differs"
 import { shapeView } from "./shape-view"
+import { startAgain } from "./start-again"
 
 function edited(view: doom.Doom, writes: readonly object[]): doom.Doom {
   const landed = doom.applyEdit(view, {
@@ -44,20 +44,22 @@ function film() {
   return { view: made, one, two }
 }
 
-it("tells what differs in a shot, thing by thing, and takes a thing back whole", () => {
+it("starts one shape again from the wide video, in every shot, and leaves the other shape alone", () => {
   const { view, one, two } = film()
-  expect(shotDiffers(view, one, "tall")).toEqual([
-    { node: one, in: ["camera"], inside: 0 },
-    { node: "a:1", in: ["moves", "hidden"], inside: 1 },
-  ])
-  expect(shotDiffers(view, two, "tall")).toEqual([])
-  const card = edited(view, sameAgain(view, "a:1" as doom.NodeId, "tall"))
-  expect(shotDiffers(card, one, "tall").map(({ node }) => node)).toEqual([one])
-  expect(doom.propOf(card.nodes.get("a:2" as doom.NodeId), "motion")).toBeUndefined()
-  const looked = edited(card, sameAgain(card, one, "tall"))
-  expect(shotDiffers(looked, one, "tall")).toEqual([])
-  expect(shotDiffers(looked, one, "square")).toHaveLength(1)
-  expect(doom.shapesIn(looked)).toEqual(["tall", "square"])
+  const wide = (each: doom.Doom) => doom.inShape(each, "square")
+  const again = edited(view, startAgain(view, "tall"))
+  expect(doom.shapesIn(again)).toEqual(["square"])
+  expect(doom.propOf(again.nodes.get(one), "timing")).toEqual({
+    beats: 4,
+    shapes: { square: { camera: [{ at: 0, x: 960, y: 540, w: 1920 }] } },
+  })
+  expect(doom.propOf(again.nodes.get("a:1" as doom.NodeId), "motion")).toEqual({
+    moves: [{ id: 1, at: 1, for: 1, to: { x: 200 } }],
+  })
+  expect(doom.propOf(again.nodes.get("a:2" as doom.NodeId), "motion")).toBeUndefined()
+  expect(again.nodes.get(two)).toBe(view.nodes.get(two))
+  expect(startAgain(again, "tall")).toEqual([])
+  expect(wide(again).nodes.get(one)).toEqual({ ...wide(view).nodes.get(one), rev: again.rev })
 })
 
 it("shows a shape without laying a shot out again that nobody touched", () => {

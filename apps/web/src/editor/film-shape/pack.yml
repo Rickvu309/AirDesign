@@ -2,7 +2,6 @@ layer: feature
 dependencies:
   - packages/doom#runtime
   - packages/doom#testing
-  - apps/web/src/aira
   - apps/web/src/components
   - apps/web/src/copy
   - apps/web/src/editor/deck-session
@@ -16,4 +15,4 @@ door:
     film-shape.tsx: [FilmShapeControl]
     use-film-shape.ts: [useFilmShape, useNewShape]
 max_public_names: 4
-max_lines: 300
+max_lines: 250

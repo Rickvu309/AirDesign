@@ -217,7 +217,7 @@ export const reach: Readonly<Record<string, Entry>> = {
   "gesture:rotate": { agent: "update.rotation", writes: "box", on: "card", props: ["box"] },
   "gesture:film-take": { agent: "block.props", props: ["origin"] },
   "film:shot-length": { agent: "execute.update", props: ["origin", "timing"] },
-  "film:same-in-format": { agent: "execute.update", props: ["motion", "timing"] },
+  "film:start-format-again": { agent: "execute.update", props: ["motion", "timing"] },
   "gesture:turn": { agent: "block.props", props: ["origin"] },
   "gesture:turn-step": { agent: "block.props", props: ["origin"] },
   "gesture:flip-horizontal": { agent: "update.flip", writes: "box", on: "card", props: ["box"] },

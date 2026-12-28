@@ -27,7 +27,7 @@ const pictured = (page: Page, [x, y]: readonly [number, number]) =>
     [x, y] as const,
   )
 
-test("a person looks at one film in three shapes, sees what differs in one, and takes it back", async ({
+test("a person looks at one film in three shapes, and starts one again from the wide one", async ({
   page,
   context,
   stack,
@@ -69,12 +69,11 @@ test("a person looks at one film in three shapes, sees what differs in one, and 
   await button(filmShapeCopy.names.wide).click()
   await expect.poll(() => pictured(page, [0.1, 0.5])).toBe("wide card")
   await upper.click()
-  await button(filmShapeCopy.count(1)).click()
-  await expect(page.getByText(filmShapeCopy.differs(["place", "size"], 0))).toBeVisible()
-  await button(filmShapeCopy.sameFor("Card", "wide")).click()
+  await button(filmShapeCopy.more("tall")).click()
+  await page.getByRole("menuitem", { name: filmShapeCopy.again("wide") }).click()
   await expect.poll(() => pictured(page, [0.5, 0.8])).toBe("upright ground")
   await expect(button(filmShapeCopy.notLaid)).toBeVisible()
-  await expect(page.getByText(filmShapeCopy.nowSame("Card", "wide"))).toBeAttached()
+  await expect(page.getByText(filmShapeCopy.begun("tall", "wide"))).toBeAttached()
 
   await button(filmShapeCopy.names.wide).click()
   await stack.toolBlocks("airdesign_execute", { deck, script: `format({ to: "1:1" })\n${moved(card)}` }, cookie)
