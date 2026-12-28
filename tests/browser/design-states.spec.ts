@@ -78,7 +78,7 @@ test("loads product copy through workspace exports under Playwright", async () =
 test("every named state of this design shard is reached and scanned in one stack", async ({ browser }) => {
   test.setTimeout(
     keptWait(240_000, {
-      why: "sweeps every named design state of its shard in one test, about 90 seconds on ci",
+      why: "sweeps every named design state of its shard in one test, about 150 seconds on ci",
       until: "2027-02-18",
       approval: keptWaitApproval,
     }),
