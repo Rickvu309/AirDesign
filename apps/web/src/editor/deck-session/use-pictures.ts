@@ -11,12 +11,9 @@ import { pastedPicture } from "./pasted-picture"
 import { isModelFile, keptIn, modelBytes, modelWrites } from "./model-drop"
 import { logoNatural, pictureBox } from "./picture-box"
 import { storePictures, storedWrites } from "./stored-pictures"
+import { typing } from "@/lib/composing"
 import type { Point } from "@/editing/slide-geometry"
 import type { EditorClient } from "./use-deck"
-
-function typing(target: EventTarget | null): boolean {
-  return target instanceof HTMLElement && (target.isContentEditable || target.closest("input, textarea") !== null)
-}
 
 export type Pictures = {
   readonly assetUrl: (asset: string) => string | undefined

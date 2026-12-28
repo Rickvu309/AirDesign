@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { SlidePaint, useDoomSlide } from "@airdesign/render"
-import { type PointerEvent, useEffect, useMemo, useRef, useState } from "react"
+import { type DragEvent, type PointerEvent, useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "@/components/ui/toast"
 import { filmCopy } from "@/copy/film-copy"
 import {
@@ -19,7 +19,7 @@ import { TextHost, useTextSession } from "../text/index"
 import { FilmParents } from "./film-parents"
 import { OwnPlace } from "./own-place"
 import {
-  chainUnder,
+  chainsUnder,
   leftFrom,
   lessLayer,
   onlyLayer,
@@ -33,6 +33,8 @@ import { placeAt } from "@/film-watch/film-time"
 import type { FilmPlayer } from "@/film-watch/use-film-player"
 import type { Hand } from "./film-edit"
 import { wordsAt, wordsNow } from "./film-words"
+import { ScreenAimed } from "./screen-aimed"
+import { carriesPicture, screenUnder } from "./screen-under"
 import { thingName } from "./thing-name"
 import { placedByOthers } from "./thing-placed"
 import { TouchKeys } from "./touch-keys"
@@ -63,6 +65,8 @@ export function FilmTouch({
   onAsk,
   onStanding,
   format,
+  aimed,
+  onAim,
 }: {
   readonly deck: string
   readonly client: Hand
@@ -77,6 +81,8 @@ export function FilmTouch({
   readonly onAsk: () => void
   readonly onStanding: (standing: Standing) => void
   readonly format: Format | null
+  readonly aimed: doom.NodeId | null
+  readonly onAim: (screen: doom.NodeId | null) => void
 }) {
   const { slide } = cut
   const { view, slides } = useCanvasView(client, slide)
@@ -142,8 +148,8 @@ export function FilmTouch({
     const box = picture.current?.getBoundingClientRect()
     return box === undefined ? { x: 0, y: 0 } : { x: (x - box.left) / scale, y: (y - box.top) / scale }
   }
-  const under = (client: Point): readonly Placed[] | null =>
-    chainUnder(scene, pictureAt(client), (id) => doom.lockedIn(view, id))
+  const allUnder = (client: Point) => chainsUnder(scene, pictureAt(client), (id) => doom.lockedIn(view, id))
+  const under = (client: Point): readonly Placed[] | null => allUnder(client)[0] ?? null
   const held = useRef<Matrix>(doom.identityMatrix)
 
   const leaveText = () => {
@@ -244,9 +250,19 @@ export function FilmTouch({
   })
   useEffect(caught, [stood, caught])
 
+  const aimAt = (event: DragEvent) => {
+    if (!event.dataTransfer.types.includes("Files")) return
+    if (playing.get()) scrub(frame.get())
+    const at = { x: event.clientX, y: event.clientY }
+    onAim(carriesPicture(event.dataTransfer) ? screenUnder(view, allUnder(at)) : null)
+  }
+
+  useEffect(() => () => onAim(null), [onAim])
+
   const standing = standingNow(scene, [
     ...current.ids,
     ...(hover === null ? [] : [hover]),
+    ...(aimed === null ? [] : [aimed]),
     ...(typed === null ? [] : [typed]),
   ])
   const lead = preview === null || current.ids[0] === undefined ? null : spotOf(scene, current.ids[0])
@@ -280,6 +296,10 @@ export function FilmTouch({
         pointer.cancel()
       }}
       onDoubleClick={pointer.double}
+      onDragOver={aimAt}
+      onDragLeave={(event) => {
+        if (!(event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget))) onAim(null)
+      }}
     >
       <div ref={picture} className="absolute" style={spot}>
         {session === null || painted.nodes === null ? null : (
@@ -319,6 +339,7 @@ export function FilmTouch({
           size={size}
           finger={finger}
         />
+        <ScreenAimed corners={aimed === null ? undefined : standing.byId.get(aimed)?.corners} scale={scale} />
       </div>
       {session !== null ? null : (
         <FilmParents

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { airaCopy } from "@/copy/aira-copy"
+import { typing } from "@/lib/composing"
 import { readAttachments, type Attachment } from "@/aira/aira-attachments"
 
 export function useAiraFiles(start: readonly Attachment[], focus: () => void) {
@@ -46,7 +47,7 @@ export function useAiraFiles(start: readonly Attachment[], focus: () => void) {
     later.current = []
     setReading(true)
     setError(undefined)
-    focus()
+    if (!typing(document.activeElement)) focus()
     let next = files
     let refusal: Awaited<ReturnType<typeof readAttachments>>["refusal"]
     for (let more: typeof picked = picked; more.length > 0; more = later.current.splice(0)) {

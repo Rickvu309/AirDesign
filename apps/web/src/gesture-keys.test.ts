@@ -64,6 +64,7 @@ const controlKeys: Readonly<Record<string, readonly string[]>> = {
   "apps/web/src/editor/photo-edit/photo-parts.tsx": [" ", "Enter"],
   "apps/web/src/editor/photo-edit/photo-slider.tsx": list,
   "apps/web/src/editor/photo-edit/photo-surface.tsx": [" ", "Enter"],
+  "apps/web/src/editor/film/use-film-keys.ts": ["Tab"],
   "apps/web/src/editor/photo-edit/photo-tools.tsx": [" ", "Enter", "Escape"],
   "apps/web/src/editor/shell/actions-popover.tsx": [...arrows, "Enter"],
   "apps/web/src/decks/files-wall/carry.ts": ["Escape"],

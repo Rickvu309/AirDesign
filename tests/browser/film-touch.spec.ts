@@ -93,6 +93,13 @@ test("a person clicks a thing in the picture while it is still arriving, and it 
   await page.keyboard.press("Escape")
   await expect(page.locator("[data-text-editor]")).toHaveCount(0)
   await expect.poll(words).toEqual(["Paid early", "Paid early"])
+  await expect(parents(page)).toHaveCount(1)
+  await page.getByRole("button", { name: undoCopy.undo }).focus()
+  await page.keyboard.press("Enter")
+  await expect.poll(words).toEqual(["Due today", "Due today"])
+  await expect(page.locator("[data-text-editor]")).toHaveCount(0)
+  await page.getByRole("button", { name: undoCopy.redo }).click()
+  await expect.poll(words).toEqual(["Paid early", "Paid early"])
 
   await page.mouse.click(...place(1250, 730))
   await expect(parents(page)).toHaveText(["Window", "Card"])

@@ -2,7 +2,7 @@ import { useEffect } from "react"
 import { toast } from "@/components/ui/toast"
 import { filmCopy } from "@/copy/film-copy"
 import { composing, typing } from "@/lib/composing"
-import { arrowOf } from "@/lib/gestures"
+import { arrowOf, gestureFor } from "@/lib/gestures"
 import { editorOwnsKey, useCanvasKeys } from "../grid/index"
 
 const nowhere = () => undefined
@@ -21,6 +21,14 @@ export function TouchKeys({
     onHold(true)
     return () => onHold(false)
   }, [onHold])
+  useEffect(() => {
+    const down = (event: KeyboardEvent) => {
+      const onButton = event.target instanceof Element && event.target.closest("button, a") !== null
+      if (onButton && gestureFor(event, "element") === "edit-text") event.stopImmediatePropagation()
+    }
+    window.addEventListener("keydown", down)
+    return () => window.removeEventListener("keydown", down)
+  }, [])
   useEffect(() => {
     if (!travels) return
     const down = (event: KeyboardEvent) => {

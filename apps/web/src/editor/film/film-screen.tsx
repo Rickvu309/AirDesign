@@ -41,7 +41,6 @@ import { FilmShapeControl, useFilmShape, useNewShape } from "../film-shape/index
 import { ExportControl } from "./export-control"
 import { materialIn } from "./film-photos"
 import { FilmAira } from "./film-aira"
-import { FilmDrop } from "./film-drop"
 import { FilmHead } from "./film-head"
 import { useFilmHistory } from "./film-history"
 import { FilmStage } from "./film-stage"
@@ -56,6 +55,7 @@ import { barHeight, type FilmTool, IdeaTray, trayHeight } from "./idea-tray"
 import { filmOf, isPhotoCut, type PhotoCut, readFilm } from "@/film-read/read-film"
 import { useFilmKeys } from "./use-film-keys"
 import { useFilesForAira } from "./use-files-for-aira"
+import { useFilmDrop } from "./use-film-drop"
 import { useFilmTarget } from "./use-film-target"
 import { useFilmName } from "./use-film-name"
 import { useFilmPhotos } from "./use-film-photos"
@@ -64,7 +64,6 @@ import { FilmTrouble, Told } from "@/film-watch/film-told"
 import { useFilmPlayer } from "@/film-watch/use-film-player"
 import { useFilmRead } from "@/film-watch/use-film-read"
 import { useLostTypefaces } from "./use-lost-typefaces"
-import { usePhotoDrop } from "./use-photo-drop"
 import { useShownShots } from "./use-shown-shots"
 import { useShotChanges } from "./use-shot-changes"
 import { useShotMenu } from "./use-shot-menu"
@@ -218,8 +217,10 @@ export function FilmScreen({
       if (slide === cut?.slide && !player.playing.get()) showShot(slide)
     },
     look: (node) => {
-      const slide = doom.slideOf(client.view(), node)
-      if (slide !== undefined) showShot(slide)
+      const at = doom.slideOf(client.view(), node)
+      if (at === undefined) return
+      showShot(at)
+      choose(at, { ids: [node], inside: null })
     },
   })
   const stuck = useNewerReload(
@@ -248,11 +249,7 @@ export function FilmScreen({
     aira.ask(slide)
   }
   const shotMenu = useShotMenu(read.cuts, change, askAbout)
-  const givePhotos = useFilesForAira(airaWorking, (files) => {
-    openAira()
-    remote.current?.attach(files)
-    remote.current?.focus()
-  })
+  const givePhotos = useFilesForAira(airaWorking, remote, openAira)
   const stopPhoto = (key: number) => {
     remote.current?.wait()
     photos.stop(key)
@@ -262,7 +259,11 @@ export function FilmScreen({
     openTool("photos")
     photos.add(files, target.cut.slide)
   }
-  const dropping = usePhotoDrop(viewOnly ? null : film === null || target === null ? givePhotos : addPhotos)
+  const dropping = useFilmDrop(photos, {
+    take: viewOnly ? null : target === null ? givePhotos : addPhotos,
+    give: givePhotos,
+    words: (target === null ? filmCopy.start : filmCopy.photos).drop,
+  })
   const take = (index: number) => {
     if (comparing === null || index >= takes.length || moving.move !== null) return
     shut()
@@ -378,6 +379,8 @@ export function FilmScreen({
                     onHold={hold}
                     onAsk={() => askAbout()}
                     format={format}
+                    aimed={dropping.aimed}
+                    onAim={dropping.onAim}
                   />
                 )
               }
@@ -420,7 +423,7 @@ export function FilmScreen({
                 />
               )}
               <SwapNotes notes={photos.notes} below={target === null ? 28 : tools} onAnswer={photos.answer} />
-              {dropping.over ? <FilmDrop words={(target === null ? filmCopy.start : filmCopy.photos).drop} /> : null}
+              {dropping.mark}
             </FilmStage>
           )}
         </div>
@@ -485,7 +488,7 @@ export function FilmScreen({
           />
         </ResizablePanel>
       )}
-      {film === null && dropping.over ? <FilmDrop words={filmCopy.start.drop} /> : null}
+      {film === null ? dropping.mark : null}
       {viewOnly ? null : shotMenu.menu}
       <Announcer message={said} />
     </div>
