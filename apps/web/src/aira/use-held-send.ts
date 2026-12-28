@@ -5,8 +5,11 @@ export function useHeldSend<T>(waiting: boolean, send: (kept: T) => void) {
   const ready = kept !== null && !waiting
   useEffect(() => {
     if (!ready) return
-    setKept(null)
-    send(kept.value)
+    const onceTheTabStays = setTimeout(() => {
+      setKept(null)
+      send(kept.value)
+    })
+    return () => clearTimeout(onceTheTabStays)
   }, [ready])
   return { held: kept !== null, hold: (value: T) => setKept({ value }), release: () => setKept(null) }
 }

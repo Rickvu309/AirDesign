@@ -55,6 +55,27 @@ export function forgetOpeningDeck(deck: string): void {
   keepOpening(openingDecks().filter((noted) => noted !== deck))
 }
 
+const drafts = new Map<string, string>()
+const draftKey = (deck: string) => `airdesign.aira-draft.${deck}`
+const comingKey = (deck: string) => `airdesign.pictures-coming.${deck}`
+
+export function keptDraft(deck: string): string {
+  return drafts.get(deck) ?? stored(draftKey(deck)) ?? ""
+}
+
+export function keepDraft(deck: string, draft: string): void {
+  drafts.set(deck, draft)
+  store(draftKey(deck), draft === "" ? undefined : draft)
+}
+
+export function notePicturesComing(deck: string, coming: boolean): void {
+  store(comingKey(deck), coming ? "yes" : undefined)
+}
+
+export function picturesCutShort(deck: string): boolean {
+  return stored(comingKey(deck)) !== undefined
+}
+
 export function forgetOnceEdited(file: {
   readonly deck: string
   readonly view: () => unknown

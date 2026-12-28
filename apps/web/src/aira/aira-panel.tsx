@@ -27,14 +27,14 @@ import { deviceChats, useChatHistory, type ChatStore } from "@/aira/aira-history
 import type { ShownRuns } from "@/aira/agent-runs-group"
 import { signInAddress } from "@/account/sign-in-address"
 import { useWeekUsage } from "@/aira/usage-load"
-import { clearFirstRequest } from "@/lib/first-request"
+import { clearFirstRequest, notePicturesComing } from "@/lib/first-request"
 import { useAiraFileDrop } from "@/aira/use-aira-file-drop"
 import type { Attachment } from "@/aira/aira-attachments"
 import { useHeldSend } from "@/aira/use-held-send"
 import { useAiraFiles } from "@/aira/use-aira-files"
 import { useBroughtFiles } from "@/aira/use-brought-files"
 import { askToNotify, canAskToNotify, isLongRun, notifyFinished } from "@/aira/aira-notice"
-import { useKeptDraft } from "@/aira/aira-draft"
+import { useKeptDraft, useLostPictures } from "@/aira/aira-draft"
 import { useOpenProduct } from "@/lib/open-product"
 import type { AiraStart } from "@/aira/aira-start"
 import { airaNow, useAiraNow, useAiraRemote, type AiraReach } from "@/aira/aira-remote"
@@ -313,6 +313,7 @@ export function AiraPanel({
     field.current?.focus()
   }
   const { held, hold, release } = useHeldSend(coming || attached.reading, submit)
+  useLostPictures(deck, () => attached.setError(airaCopy.addPicturesAgain))
   useAiraRemote(remote, { ask, attach: (files) => void attach(files), release, setDraft, field, stopper })
 
   function retry(request?: string) {
@@ -349,6 +350,7 @@ export function AiraPanel({
       if (!answering) sent(about[0])
       setDraft("")
       attached.clear()
+      notePicturesComing(deck, false)
     }
   }
 

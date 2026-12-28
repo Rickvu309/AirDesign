@@ -45,7 +45,7 @@ it("a recording holds the message until it is kept, then goes along with what Ai
   const { result, take, record, lost, keep } = box()
   await act(async () => result.current.brought.attach([recording]))
   expect(record).toHaveBeenCalledWith(recording)
-  expect(take).toHaveBeenCalledWith([])
+  expect(take).toHaveBeenCalledWith([], lost)
   expect(result.current.brought.coming).toBe(true)
   await act(async () => result.current.brought.attach([brief]))
   await keep("Read it with recording().")

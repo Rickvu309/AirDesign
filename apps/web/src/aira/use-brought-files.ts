@@ -46,7 +46,7 @@ export function useBroughtFiles(
       const recordings = picked.filter(isRecording)
       const others = picked.filter((file) => !isRecording(file))
       const pictures = others.filter(({ type }) => type.startsWith("image/"))
-      photos.take(pictures)
+      photos.take(pictures, lost)
       if (ready) for (const file of recordings) void record(file, photos.record)
       return attached.attach(others, ready, pictures.length === others.length)
     },

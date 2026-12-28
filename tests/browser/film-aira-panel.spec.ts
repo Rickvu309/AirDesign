@@ -119,6 +119,38 @@ animate({ target: said, at: 3, for: 0.5, to: { opacity: 0 } })
 insert({ kind: "shot", name: "Settled", beats: 2, ground: "${filmGrounds[1]}" })
 `
 
+test("a message whose picture can't be uploaded stays in the box and isn't sent without it", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 720 })
+  const { deck } = await emptyFilm(page, context, stack)
+  await page.goto(`/s/${deck}`)
+  const { airaRoutes } = await import("../../packages/catalog/src/index.ts")
+  let asked = 0
+  await page.route(`**${airaRoutes.turn.path}`, (route) => {
+    asked += 1
+    return route.abort()
+  })
+  let refuse = () => {}
+  const refused = new Promise<void>((resolve) => (refuse = resolve))
+  await page.route("**/decks/media/upload", (route) => refused.then(() => route.abort()))
+  await side(page)
+    .locator("input[type=file]")
+    .setInputFiles([jpeg("front.jpg", await newPhoto())])
+  await expect(side(page).locator("[data-film-tray-picture]")).toHaveCount(1)
+  const composer = side(page).getByRole("textbox")
+  await composer.fill("A kettle that sings")
+  await composer.press("Enter")
+  await expect(side(page).getByText(airaCopy.sendsWhenReady)).toBeVisible()
+  refuse()
+  await expect(page.getByText(filmCopy.photos.refused.unsent)).toBeVisible()
+  await expect(side(page).getByText(airaCopy.sendsWhenReady)).toHaveCount(0)
+  await expect(composer).toHaveValue("A kettle that sings")
+  expect(asked).toBe(0)
+})
+
 test("a message about a thing in the picture carries its name, its shot and the moment, and only once", async ({
   page,
   context,

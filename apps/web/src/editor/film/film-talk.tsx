@@ -51,7 +51,7 @@ export function FilmTalk({
   useEffect(() => onSending(busy), [busy, onSending])
   const told = useMemo(() => onceAsked(client.deck, onNow), [client, onNow])
   const suggestions = useDoomSlice(client, suggested, sameSuggestions)
-  const take = useCallback((files: readonly File[]) => photos.add(files, undefined), [photos])
+  const take = useCallback((files: readonly File[], lost?: () => void) => photos.add(files, undefined, lost), [photos])
   return (
     <>
       <EditorToaster />

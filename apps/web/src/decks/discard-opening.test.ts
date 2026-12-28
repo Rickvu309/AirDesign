@@ -1,12 +1,14 @@
 import { deckRoutes, doomRoutes } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
+import * as live from "@airdesign/live"
 import { afterEach, expect, it, vi } from "vitest"
 import { discardOpening, discardOpenings } from "./discard-opening"
-import { forgetOpeningDeck, noteOpeningDeck, openingDecks } from "@/lib/first-request"
+import { forgetOpeningDeck, keepDraft, noteOpeningDeck, openingDecks } from "@/lib/first-request"
 
 afterEach(() => {
   for (const deck of openingDecks()) forgetOpeningDeck(deck)
   vi.unstubAllGlobals()
+  vi.restoreAllMocks()
 })
 
 function files(revs: Readonly<Record<string, number>>, deletes = true) {
@@ -73,6 +75,25 @@ it("keeps a file that was edited after it opened, and forgets it", async () => {
   expect(await discardOpening("deck")).toBe("edited")
   expect(trashed).toEqual([])
   expect([...left.keys()]).toEqual(["deck"])
+  expect(openingDecks()).toEqual([])
+})
+
+it("keeps a blank file while words to Aira wait in it, and drops it once they are gone", async () => {
+  const { left } = files({ deck: 1 })
+  noteOpeningDeck("deck")
+  keepDraft("deck", "A launch video for Umfell")
+  expect([...(await discardOpenings())]).toEqual([])
+  expect([...left.keys()]).toEqual(["deck"])
+  keepDraft("deck", "")
+  expect(await discardOpening("deck")).toBe("gone")
+})
+
+it("keeps a blank file somebody asked Aira about in another tab", async () => {
+  const { trashed } = files({ deck: 1 })
+  vi.spyOn(live, "readChats").mockResolvedValue([{ id: "a" }])
+  noteOpeningDeck("deck")
+  expect(await discardOpening("deck")).toBe("edited")
+  expect(trashed).toEqual([])
   expect(openingDecks()).toEqual([])
 })
 

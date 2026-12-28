@@ -1,5 +1,6 @@
 import { expect } from "@playwright/test"
 import { airaCopy, airaStarters } from "../../apps/web/src/copy/aira-copy.ts"
+import { deckViewCopy } from "../../apps/web/src/copy/deck-view-copy.ts"
 import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
 import * as doom from "../../packages/doom/src/index.ts"
 import { test } from "./api-stack"
@@ -50,6 +51,34 @@ insert({ kind: "shot", name: "Boil", beats: 1, photo: photo.id })`
   await expect(page.locator("[data-film-begin]")).toBeEnabled({ timeout: 20_000 })
   await expect(page.locator("[data-film-watch]")).toBeInViewport()
   await expect(composer).toBeInViewport()
+})
+
+test("a message waiting for its picture is still there when a person goes back and opens the video again", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const { deck } = await emptyFilm(page, context, stack)
+  await page.addInitScript((opening) => sessionStorage.setItem("airdesign.opening-deck", opening), deck)
+  await page.goto(`/s/${deck}`)
+  const composer = page.getByRole("textbox")
+  await composer.fill("A launch video for Umfell")
+  const asked = stack.photos.asked()
+  stack.photos.hold()
+  await page
+    .locator("input[type=file]")
+    .setInputFiles({ name: "kettle.jpg", mimeType: "image/jpeg", buffer: await newPhoto() })
+  await expect(page.getByRole("img", { name: "Kettle" })).toBeVisible()
+  await composer.press("Enter")
+  await expect(page.getByText(airaCopy.sendsWhenReady)).toBeVisible()
+  await expect.poll(() => stack.photos.asked()).toBeGreaterThan(asked)
+  await page.getByRole("link", { name: deckViewCopy.back }).click()
+  await expect(composer).toHaveCount(0)
+  stack.photos.release()
+  await page.goBack()
+  await expect(composer).toHaveValue("A launch video for Umfell")
+  await expect(page.getByText(airaCopy.addPicturesAgain)).toBeVisible()
 })
 
 test("an upright film is large above Aira, and makes room while somebody writes", async ({ page, context, stack }) => {

@@ -81,3 +81,17 @@ it("remembers the last four opening decks across reloads and forgets each by nam
   for (const deck of ["a", "b", "c", "d"]) next.noteOpeningDeck(deck)
   expect((await fresh()).openingDecks()).toEqual(["a", "b", "c", "d"])
 })
+
+it("keeps words nobody sent yet with their own file across a reload, and notes pictures that never arrived", async () => {
+  installStorage()
+  const api = await fresh()
+  api.keepDraft("one", "A launch video")
+  api.keepDraft("two", "Louder")
+  api.keepDraft("two", "")
+  api.notePicturesComing("one", true)
+  const reloaded = await fresh()
+  expect([reloaded.keptDraft("one"), reloaded.keptDraft("two")]).toEqual(["A launch video", ""])
+  expect([reloaded.picturesCutShort("one"), reloaded.picturesCutShort("two")]).toEqual([true, false])
+  reloaded.notePicturesComing("one", false)
+  expect((await fresh()).picturesCutShort("one")).toBe(false)
+})
