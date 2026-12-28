@@ -1,5 +1,4 @@
-import type { Move, Resolved } from "@airdesign/doom"
-import { formOf, valueOf } from "../type/count.js"
+import { type Move, numberFormOf, numberValueOf, type Resolved } from "@airdesign/doom"
 import { writtenIn } from "../type/letters.js"
 import type { Rest } from "./line.js"
 
@@ -48,7 +47,7 @@ export const lineHeight = ({ text }: Resolved) => Math.max(0, ...(text?.lines.ma
 
 export function restOf(node: Resolved, chars: string): Rest {
   const [run] = node.text?.lines[0]?.runs ?? []
-  const form = formOf(chars)
+  const form = numberFormOf(chars)
   const [fill] = node.fills
   const [stroke] = node.strokes
   return {
@@ -58,6 +57,6 @@ export function restOf(node: Resolved, chars: string): Rest {
     ...(fill?.kind === "solid" ? { fill: fill.color } : {}),
     ...(stroke?.kind === "solid" ? { stroke: stroke.color } : {}),
     ...(run === undefined ? {} : { ink: run.color, text: chars, weight: run.face?.weight ?? (run.bold ? 700 : 400) }),
-    ...(form === undefined ? {} : { count: valueOf(form) }),
+    ...(form === undefined ? {} : { count: numberValueOf(form) }),
   }
 }

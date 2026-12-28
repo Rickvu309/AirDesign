@@ -1,4 +1,4 @@
-import { applyMatrix, channels, contrastRatio, type Hex } from "@airdesign/doom"
+import { applyMatrix } from "@airdesign/doom"
 import type { Region } from "../brush.js"
 import { around, cornersIn, type Matrix, overlap, zoomOf } from "../geometry.js"
 import { textOf } from "../plan/plan.js"
@@ -17,7 +17,6 @@ const lying = {
   seen: 0.25,
   most: 3,
   sizes: 4,
-  ghost: 1.5,
 } as const
 const grid = { across: 24, down: 3 } as const
 
@@ -31,19 +30,12 @@ const pointsIn = (matrix: Matrix, { x, y, w, h }: Region): readonly Spot[] =>
 
 export function oversIn(staged: Staged, places: Places, own: Places, bpm: number): readonly Over[] {
   const { standAt, beats, tall } = places
-  const { ground } = staged.plan.shot
-  const { all, isHidden, clipsOf, layered, platesAt } = platesIn(staged, places)
+  const { all, isHidden, clipsOf, layered, platesAt, isGhost } = platesIn(staged, places)
   const texts = all.flatMap((layer) => {
     const words = own.paths.has(layer.id) ? textOf(layer.path.at(-1)!).trim() : ""
     return words === "" ? [] : [{ ...layer, words }]
   })
   type Text = (typeof texts)[number]
-
-  function isGhost(text: Text, ink: Hex | undefined, middle: Spot, plates: readonly Plate[]): boolean {
-    const beneath = plates.findLast(({ at, quads }) => at < text.at && quads.every((quad) => holds(quad, middle)))
-    const color = beneath === undefined ? ground?.kind === "solid" && ground.color : beneath.color
-    return !!ink && !!color && contrastRatio(channels(ink), channels(color)) < lying.ghost
-  }
 
   function shownAt(text: Text, beat: number) {
     if (isHidden(text, beat)) return []
@@ -62,7 +54,7 @@ export function oversIn(staged: Staged, places: Places, own: Places, bpm: number
     if (Math.max(under.letter, over.letter) > lying.sizes * Math.min(under.letter, over.letter)) return false
     const covering = plates()
     const middle = ({ area }: Shown) => ({ x: area.x + area.w / 2, y: area.y + area.h / 2 })
-    if ([under, over].some((each) => isGhost(each.text, each.ink, middle(each), covering))) return false
+    if ([under, over].some((each) => isGhost(each.text.at, each.ink, middle(each), covering))) return false
     const above = covering.filter(({ at, id }) => at > under.text.at && !under.text.path.some((node) => node.id === id))
     const clips = [...clipsOf(under.text, beat), ...clipsOf(over.text, beat)]
     const seen = (point: Spot) =>

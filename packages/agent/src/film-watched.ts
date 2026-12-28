@@ -32,6 +32,13 @@ type WatchedShot = {
     readonly end: number
   }[]
   readonly edges?: readonly string[]
+  readonly small?: {
+    readonly layer: string
+    readonly start: number
+    readonly end: number
+    readonly size: number
+    readonly needs: number
+  }
   readonly empty?: readonly [number, number]
   readonly tallest: number
   readonly speaks: boolean
@@ -70,6 +77,7 @@ type WatchedCode =
   | "words-short"
   | "words-over"
   | "words-edge"
+  | "words-small"
   | "layer-stray"
   | "shot-empty"
   | "shot-dead"
@@ -175,6 +183,14 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
       say`${nameOf(layer)} touches both sides of the picture. Leave 4% at each side, or go so close that it is clearly cut.`,
       layer as doom.NodeId,
     )
+  if (shot.small !== undefined) {
+    const { layer, start, end, size, needs } = shot.small
+    add(
+      "words-small",
+      say`The picture stands still from beat ${rounded(start)} to ${rounded(end)}, and its largest words, ${nameOf(layer)}, show at ${Math.round(size)} px. On a phone nobody can read less than ${Math.round(needs)}. Go closer with the camera, or make the words that matter larger.`,
+      layer as doom.NodeId,
+    )
+  }
   if (shot.empty !== undefined)
     add("shot-empty", say`The picture is empty from beat ${rounded(shot.empty[0])} to ${rounded(shot.empty[1])}.`)
   return found

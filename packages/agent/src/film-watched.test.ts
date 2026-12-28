@@ -94,6 +94,7 @@ it("names what goes wrong in the shots it shows, and only there", async () => {
     overs: [{ over: layer, under: layer, start: 4.1, end: 5.36 }],
     strays: [{ layer, side: "right", start: 2.26, end: 4 }],
     edges: [layer],
+    small: { layer, start: 2, end: 5, size: 35.6, needs: 49.9 },
     jumps: [{ from: layer, to: layer, by: 0.01 }],
   })
   let layer = ""
@@ -113,6 +114,7 @@ it("names what goes wrong in the shots it shows, and only there", async () => {
     "words-over",
     "layer-stray",
     "words-edge",
+    "words-small",
     "shot-empty",
   ])
   expect(problems[1].note).toContain("jumps 19 px")
@@ -120,6 +122,7 @@ it("names what goes wrong in the shots it shows, and only there", async () => {
   expect(problems[6].note).toContain("stands still for 0.5 s and takes 1.4 s")
   expect(problems[7].note).toContain("lie over each other from beat 4.1 to 5.4")
   expect(problems[8].note).toContain("shows at the right edge of the picture from beat 2.3 to 4.")
+  expect(problems[10].note).toContain("show at 36 px. On a phone nobody can read less than 50")
   expect(problems[9].note).toContain("touches both sides")
 })
 

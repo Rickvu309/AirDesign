@@ -51,6 +51,7 @@ door:
     film-shot.ts: [Shot, castsOf, recast, shotBlock]
     motion.ts:
       [Motion, Move, Pose, Timing, amongLayers, feels, joins, moveSides, partings, partOrders, readMotion, readTiming]
+    number-form.ts: [NumberForm, numberFormOf, numberValueOf]
     hand-marks.ts: [blockMark, drawnFresh, handOf, handWriteKey, marksAfter]
     delta-map.ts: [deltaOver]
     doom-walk.ts:

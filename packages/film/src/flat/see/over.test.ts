@@ -70,6 +70,32 @@ it("is quiet when words take turns, lie apart, are covered or are the same", () 
   expect(told([ask, words("again", "Any time works")], { ask: [goes], again: [comes] }).overs).toEqual([])
 })
 
+it("takes a faint gradient for what it is, not for a card that covers", () => {
+  const even = [0, 1].map((at) => ({ at, opacity: 1 }))
+  const veil = (
+    share: number,
+    stops: readonly { readonly at: number; readonly opacity: number }[] = even,
+  ): Resolved => ({
+    ...plate("veil"),
+    fills: [
+      {
+        kind: "gradient",
+        shape: "linear",
+        angle: 0,
+        opacity: 1,
+        stops: stops.map(({ at, opacity }) => ({ at, color: hexOf([255, 255, 255]), opacity: opacity * share })),
+      },
+    ],
+  })
+  const [ask, answer] = [words("ask", "Any time works"), words("answer", "One hour left")]
+  expect(told([ask, veil(0.1), answer], {}).overs).toHaveLength(1)
+  expect(told([ask, veil(1), answer], {}).overs).toEqual([])
+  const late = [0, 0.02, 1].map((at) => ({ at, opacity: at === 0 ? 0 : 1 }))
+  const early = [0, 0.96, 0.98, 1].map((at) => ({ at, opacity: at === 0 || at === 0.96 ? 0 : 1 }))
+  expect(told([ask, veil(1, late), answer], {}).overs).toEqual([])
+  expect(told([ask, veil(1, early), answer], {}).overs).toHaveLength(1)
+})
+
 it("sees a layer that left its frame above everything, at the place where it stands", () => {
   const note = words("note", "One hour left", { x: 0, y: 100 })
   const frame = { ...plate("frame"), clip: true, children: [note] }

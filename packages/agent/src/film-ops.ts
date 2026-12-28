@@ -30,6 +30,7 @@ import {
 import { handleOf } from "./film-marks.js"
 import { forgetMove } from "./film-moves.js"
 import { filmProblems, shotIn, timingOf } from "./film-problems.js"
+import { heard } from "./film-said.js"
 import { type Photos, photoOf, shotFields, shotFrom, toldShot } from "./film-shot-fields.js"
 import { defineOperation, type Operation, type OperationContext, roots, targeted } from "./operation.js"
 
@@ -385,6 +386,9 @@ function filmOperationOf(verb: string, held: Operation): Operation | undefined {
 
 export function operationIn(product: doom.Product, verb: string, held: Operation): Operation | string {
   if (held.readsNoDeck === true) return held
-  if (product === "motion") return filmOperationOf(verb, held) ?? `A film takes no ${verb}. Use ${verbs.join(", ")}.`
+  if (product === "motion") {
+    const own = filmOperationOf(verb, held)
+    return own === undefined ? `A film takes no ${verb}. Use ${verbs.join(", ")}.` : heard(own)
+  }
   return held.product === undefined ? held : `${verb} works in a film, and this file is none.`
 }

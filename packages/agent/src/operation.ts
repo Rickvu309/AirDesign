@@ -61,6 +61,7 @@ export type OperationContext = {
   readonly read: () => void
   readonly retired: (note: string) => void
   readonly swapped: (notes: readonly string[]) => void
+  readonly noted: (notes: (view: doom.Doom) => readonly string[]) => void
   readonly cut: (drawing: string, notes: readonly string[]) => void
 }
 
