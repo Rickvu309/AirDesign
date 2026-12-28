@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import { Filmstrip } from "@airdesign/render"
 import { useLayoutEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { slideViewCopy } from "@/copy/slide-view-copy"
@@ -32,7 +33,8 @@ export function PhoneSlideGrid({
   const columns = columnsAt(inner)
   const width = Math.max(0, Math.floor((inner - gap * (columns - 1)) / columns))
   const rowRoom = room === null ? 0 : room.height - 2 * padding - numberHeight
-  const picture = fitWidth({ width, height: Math.max(width, rowRoom) }, doom.deckOf(view).size)
+  const { size } = doom.deckOf(view)
+  const picture = fitWidth({ width, height: Math.max(width, rowRoom) }, size)
   useLayoutEffect(() => {
     if (width > 0) current.current?.scrollIntoView({ block: "nearest" })
   }, [width])
@@ -41,6 +43,7 @@ export function PhoneSlideGrid({
       ref={list}
       aria-label={slideViewCopy[product].listName}
       data-phone-slide-grid
+      data-slide-list
       className="absolute inset-0 overflow-y-auto overscroll-contain bg-canvas px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
     >
       <ol className="grid" style={{ gridTemplateColumns: `repeat(${String(columns)}, minmax(0, 1fr))`, gap }}>
@@ -58,13 +61,20 @@ export function PhoneSlideGrid({
                 )}
               >
                 {width > 0 ? (
-                  <ViewSlide
-                    view={view}
-                    slide={slide}
+                  <Filmstrip
+                    className="bg-white"
                     width={picture}
-                    assetUrl={assetUrl}
-                    picked={[]}
-                    onPick={undefined}
+                    height={Math.round((picture * size.h) / size.w)}
+                    paint={() => (
+                      <ViewSlide
+                        view={view}
+                        slide={slide}
+                        width={picture}
+                        assetUrl={assetUrl}
+                        picked={[]}
+                        onPick={undefined}
+                      />
+                    )}
                   />
                 ) : null}
               </span>
