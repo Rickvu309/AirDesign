@@ -5,7 +5,7 @@ import type { Split } from "./split-layers.js"
 import { type Held, heldOf, partHeld, thingsIn } from "./split-like.js"
 import { alike } from "./split-merge.js"
 import { type Pair, pairsOf, type Thing } from "./split-pairs.js"
-import { insideOf, type Over } from "./split-phone.js"
+import { appWordsIn, insideOf, type Over } from "./split-phone.js"
 
 export type Spot = { readonly x: number; readonly y: number }
 export type Screen = {
@@ -121,7 +121,9 @@ export function matchOf(
   const film = partsOf(heldOf(view, parts), wide, () => ({})).filter(({ thing }) => !aside.has(thing.key))
   const things = (each: readonly Part[]) => each.map(({ thing }) => thing)
   const [wasBy, nowBy, filmBy] = [byKey(was), byKey(now), byKey(film)]
-  const isCarded = ({ layer }: ScreenPart) => card !== undefined && insideOf([layer], card).length > 0
+  const inCard = card === undefined ? [] : was.filter(({ layer }) => insideOf([layer], card).length > 0)
+  const own = new Set(appWordsIn(inCard.map(({ layer }) => layer)))
+  const isCarded = (part: ScreenPart) => inCard.includes(part) && !own.has(saysOf(part))
   const isLifted = (part: ScreenPart) => card?.stays === false && isCarded(part)
   const pairs = pairsOf(things(now), things(was)).filter(
     (pair) => !isLifted(wasBy.get(pair.was.key)!) && !isBlock(pair.now, pair.was) && !isBlock(pair.was, pair.now),

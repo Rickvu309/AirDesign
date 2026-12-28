@@ -152,3 +152,17 @@ it("names a second card from the same sender when it says something else", async
   expect((await swapping(maybe, other)).answer.result.note).toContain('from "Mum", may be a message')
   expect((await swapping(maybe, maybe)).answer.result).not.toHaveProperty("note")
 })
+
+it("keeps a line hidden that stood half under a card that was perhaps a message", async () => {
+  const under = [says("Tom Reed", [200, 310, 200, 34]), says("See you", [200, 360, 160, 34])]
+  const half = { ...drawn("Edge", [190, 335, 220, 12]), text: "Tom Reed" } as SplitPart
+  const card = [drawn("Banner", [20, 140, 1130, 200]), ...message.slice(1), half, ...under, ...priced]
+  const deck = await splitDeck(undefined, { width, height })
+  const target = await phoneIn(deck, card)
+  await deck.run(`update({ target: "${deck.named("Tom Reed").id}", hidden: true })`)
+  deck.later.push(screen(card), screen([title, half, ...under, ...priced]))
+  expect((await deck.run(`split({ target: "${target}", image: "brand:figma.com" })`)).ok).toBe(true)
+  const shown = shownIn(deck.fold(), target)
+  expect(shown).toContain("Good morning")
+  expect(shown).not.toContain("Tom Reed")
+})
