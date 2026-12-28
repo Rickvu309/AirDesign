@@ -20,7 +20,7 @@ export type CachedFaceInterval = {
   readonly ascent: number
   readonly descent: number
 }
-export type CachedLine = {
+type CachedLine = {
   readonly advance: number
   readonly faces: readonly CachedFaceInterval[]
   readonly glyphs: readonly LayoutGlyph[]
