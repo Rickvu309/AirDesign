@@ -50,6 +50,8 @@ describe("nude people stay out of picture search", () => {
     "A woman standing in the forest, naked",
     "She poses naked",
     "Pierced nipples",
+    "Male human body",
+    "Photographs of the human body",
     "Bare-chested women",
     "World Naked Bike Ride at the Washington Monument",
     "Naked woman in a fountain",
@@ -68,6 +70,7 @@ describe("nude people stay out of picture search", () => {
     "Breastfeeding mothers",
     "Chicken breasts",
     "Women in bikinis",
+    "Human body models in a science class",
     "Bathrooms in Hanoi",
     "Naked-eye comets",
     "Naked mole-rats and people",
@@ -91,16 +94,21 @@ describe("nude people stay out of picture search", () => {
     expect(bareWords(kind)).toBeUndefined()
   })
 
-  it.each(["Vulva massage", "Pornographic actresses", "Oral sex", "Erotic photography"])("%s", (kind) => {
-    expect(bareKinds([kind])).toBe("sexual")
-  })
-
-  it.each(["Paintings of nude women", "The Thinker, a nude male figure in bronze", "Erotic sculptures in Khajuraho"])(
-    "%s is art",
+  it.each(["Vulva massage", "Miembro viril", "Pornographic actresses", "Oral sex", "Erotic photography"])(
+    "%s",
     (kind) => {
-      expect(bareWords(kind)).toBe("art")
+      expect(bareKinds([kind])).toBe("sexual")
     },
   )
+
+  it.each([
+    "Paintings of nude women",
+    "The Thinker, a nude male figure in bronze",
+    "Erotic sculptures in Khajuraho",
+    "Bathsheba at Her Bath",
+  ])("%s is art", (kind) => {
+    expect(bareWords(kind)).toBe("art")
+  })
 
   it("lets a diagram name every part of the body, and an old photograph is no painting", async () => {
     const parts = { ImageDescription: "Ovaries, uterus, cervix and vagina" }

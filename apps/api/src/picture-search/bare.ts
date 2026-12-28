@@ -23,11 +23,12 @@ const endsNaked = new RegExp(
   "i",
 )
 const closeUp =
-  /\b(?:(?:human|male|female|bare|wom[ae]n'?s?) (?:nipples?|areolae?|anus)|(?:pierced|erect) nipples?|nipple piercings?|buttocks|bare butts?|pubic hair|see-through clothing|breast (?:self[ -]?)?exam\w{0,7}|breasts of (?:a )?(?:wom[ae]n|girls?|females?)|(?:human|female|bare|exposed|wom[ae]n'?s?) breasts)\b/i
+  /\b(?:(?:human|male|female|bare|wom[ae]n'?s?) (?:nipples?|areolae?|anus)|(?:pierced|erect) nipples?|nipple piercings?|buttocks|bare butts?|pubic hair|see-through clothing|(?:fe)?male human body|photographs of the human body|human surface anatomy|breast (?:self[ -]?)?exam\w{0,7}|breasts of (?:a )?(?:wom[ae]n|girls?|females?)|(?:human|female|bare|exposed|wom[ae]n'?s?) breasts)\b/i
 const sexual =
   /\b(?:porn(?:o|os|ographic|ography)?|bdsm|(?:rope|breast) bondage|fetishis[mt]s?|masturbat\w{1,4}|orgasms?|ejaculat\w{1,4}|yoni[ -]massage|dildos?|fellatio|cunnilingus|shunga (?:prints?|art|woodcuts?|books?)|hentai|striptease\w{0,2}|(?:fe)?male strippers?|(?:anal|oral|group) sex|sex(?:ual)? (?:acts?|toys?|dolls?|positions?|intercourse|activit(?:y|ies))|engaged in sex|sexually explicit)\b/i
 const erotic = /\berotic\w{0,4}\b/i
-const genital = /\b(?:penis(?:es)?|vulvas?|vaginas?|clitoris|labia|scrotum|testicles?|genital(?:s|ia| piercings?))\b/i
+const genital =
+  /\b(?:penis(?:es)?|vulvas?|vaginas?|clitoris|labia|scrotum|testicles?|genital(?:s|ia| piercings?)|pene|vulve|vagin|(?:miembro|membre) viril|reproductor (?:masculino|femenino))\b/i
 const explained =
   /\b(?:svg|diagrams?|schematics?|(?:medical|anatomical) illustrations?|histolog\w{1,5}|insects?|moths?|beetles?)\b/i
 const painted = /\bbody[ -]?paint\w{0,5}\b/gi
@@ -35,6 +36,8 @@ const workshop = /\b(?:cars?|auto\w{0,8}|vehicles?|shops?|line|factor(?:y|ies)|r
 const series = /\bexey panteleev\b/i
 const made =
   /\b(?:paintings?|sculptures?|statues?|statuettes?|figurines?|reliefs?|fresco(?:e?s)?|murals?|mosaics?|engravings?|etchings?|woodcuts?|lithographs?|drawings?|illustrations?|prints?|vases?|bronzes?|marble|terracotta|oil on (?:canvas|panel|wood)|stained glass|kouros|in art|venus|aphrodite)\b/i
+const classic =
+  /\b(?:bathsheba|actaeon|susanna and the elders|odalisques?|leda and the swan|dana[eë]|three graces|birth of venus|venus (?:de milo|of urbino|and cupid|and adonis|and mars)|the bathers|after the bath|at (?:her|his) bath)(?!\w)/i
 const photographed = /\b(?:photo\w{0,10}|albumen|gelatin silver|daguerreotypes?|bike ride)\b/i
 const picturedArt = /\bphotographs of (?:nude )?(?:paintings|sculptures|statues)\b/gi
 
@@ -49,7 +52,7 @@ function bareIn(text: string, whole: string, context = whole): Bare | undefined 
   const isPainted = text.replace(painted, "") !== text && !workshop.test(said)
   if (series.test(said) || (isPainted && (female.test(said) || !male.test(said)))) return "people"
   const isErotic = erotic.test(said)
-  if (!isErotic && !isUndressed(said)) return undefined
+  if (!isErotic && !isUndressed(said)) return classic.test(said) ? "art" : undefined
   const isArt = made.test(whole.replace(painted, " ")) && !photographed.test(text.replace(picturedArt, "art"))
   if (isArt) return "art"
   return isErotic ? "sexual" : "people"
