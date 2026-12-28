@@ -33,6 +33,7 @@ export type WatchProps = {
   readonly shot?: string | null
   readonly onShot?: (shot: doom.NodeId) => void
   readonly onPlayer?: (player: WatchPlayer | null) => void
+  readonly empty?: ReactNode
 }
 
 function useFiles(from: WatchProps["from"]): FilmFiles {
@@ -92,6 +93,7 @@ export function FilmWatch({
   shot = null,
   onShot,
   onPlayer,
+  empty,
 }: WatchProps) {
   const files = useFiles(from)
   const { read, opening, failed, retry } = useFilmRead(client)
@@ -106,11 +108,23 @@ export function FilmWatch({
   const follows = useRef(false)
   const at = useWatchedValue(player.frame)
   const playing = useWatchedValue(player.playing)
-  const { player: opened, scrub, toggle, trouble, drawn } = player
+  const { player: opened, scrub, toggle, trouble, drawn, watching } = player
+  const { arrive, airaTurn, follow, forget, land, show, stays } = player
+  const hands = useMemo(
+    () => ({ arrive, airaTurn, follow, forget, land, show, stays, watching }),
+    [arrive, airaTurn, follow, forget, land, show, stays, watching],
+  )
   useEffect(() => {
-    onPlayer?.({ player: opened, trouble, drawn })
+    onPlayer?.({ player: opened, trouble, drawn, hands })
     return () => onPlayer?.(null)
-  }, [opened, trouble, drawn, onPlayer])
+  }, [opened, trouble, drawn, hands, onPlayer])
+  useEffect(() => {
+    if (opened === null) return
+    const hear = () => opened.loud(watching.get() ? 1 : 0)
+    hear()
+    return watching.subscribe(hear)
+  }, [opened, watching])
+  if (playing && !begun) setBegun(true)
   const height = Math.round(width / ratio)
   const frame = begun ? at : 0
   const last = film === null ? 0 : lengthOf(film) - 1
@@ -121,14 +135,14 @@ export function FilmWatch({
     let left = false
     calmFrame(film).then(
       (calm) => {
-        if (!left) scrub(calm)
+        if (!left && !player.playing.get()) opened.seek(calm)
       },
       () => undefined,
     )
     return () => {
       left = true
     }
-  }, [opened, film, begun, scrub])
+  }, [opened, film, begun, player.playing])
 
   const press = () => {
     if (opened === null) return
@@ -193,6 +207,7 @@ export function FilmWatch({
     over === undefined || (film !== null && !lost) ? null : (
       <div className="absolute inset-x-0 bottom-0 p-4">{over}</div>
     )
+  if (film === null && empty !== undefined && !opening && !failed) return empty
   if (film === null)
     return (
       <Stage width={width} height={height} bleed={bleed}>
@@ -250,7 +265,7 @@ export function FilmWatch({
         frame={frame}
         disabled={opened === null}
         onHold={() => {
-          resumes.current = player.playing.get()
+          resumes.current = player.watching.get()
         }}
         onSeek={seek}
         onRelease={() => {

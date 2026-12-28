@@ -42,8 +42,8 @@ door:
   film-share.tsx:
     film/film-share.tsx: [FilmShare]
   film-talk.tsx:
-    film/film-talk.tsx: [FilmTalk]
+    film/film-talk.tsx: [FilmStart, FilmTalk]
   guest-page.tsx:
     guest/index.ts: [GuestPage, GuestView]
-max_public_names: 20
+max_public_names: 22
 max_lines: 1390

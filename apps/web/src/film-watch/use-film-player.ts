@@ -253,4 +253,8 @@ export function useFilmPlayer(files: FilmFiles, film: AnyFilm | null) {
 }
 
 export type FilmPlayer = ReturnType<typeof useFilmPlayer>
-export type WatchPlayer = Pick<FilmPlayer, "player" | "trouble" | "drawn">
+export type ShownPlayer = Pick<
+  FilmPlayer,
+  "arrive" | "airaTurn" | "follow" | "forget" | "land" | "show" | "stays" | "watching"
+>
+export type WatchPlayer = Pick<FilmPlayer, "player" | "trouble" | "drawn"> & { readonly hands: ShownPlayer }
