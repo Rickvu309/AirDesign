@@ -18,6 +18,7 @@ const strayed = 26
 const full = 0.85
 const photoSide = 40
 const faint = 3
+const plainly = 30
 const rim = 1
 const visible = 9
 
@@ -108,8 +109,10 @@ export function pieceOf(bare: Bitmap, drawn: Bitmap, own: Uint16Array, mark: Mar
   const most = mark.cells.reduce((far, cell) => Math.max(far, apart(rgb, cell * 3, drawn.rgb, cell * 3)), 0)
   const strong = mark.cells.filter((cell) => apart(rgb, cell * 3, drawn.rgb, cell * 3) > 0.8 * most)
   const colour = mark.line ?? commonest(rgb, strong)
-  const stray = mark.cells.filter((cell) => share(rgb, cell * 3, drawn.rgb, colour, 0).off > strayed)
-  const single = stray.length < 0.03 * mark.cells.length + 1
+  const isOne = (cells: readonly number[]) =>
+    cells.filter((cell) => share(rgb, cell * 3, drawn.rgb, colour, 0).off > strayed).length < 0.03 * cells.length + 1
+  const single =
+    isOne(mark.cells) && isOne(mark.cells.filter((cell) => apart(rgb, cell * 3, drawn.rgb, cell * 3) > plainly))
   const rgba = new Uint8Array(box.w * box.h * 4)
   for (let row = 0; row < box.h; row += 1)
     for (let column = 0; column < box.w; column += 1) {

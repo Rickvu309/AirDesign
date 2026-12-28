@@ -240,7 +240,19 @@ export function layersOf({ texts, plates, pieces, bare }: Seen): Layer[] {
             : shapeName(own.plate, inside, page, wordsBy(own, spoken))
     names.set(own, { name: only(name), role })
   }
-  return drawn.map((own, id): Layer => {
+  const coversHalf = (over: Box, { x, y, w, h }: Box) => {
+    const wide = Math.min(over.x + over.w, x + w) - Math.max(over.x, x)
+    const high = Math.min(over.y + over.h, y + h) - Math.max(over.y, y)
+    return Math.min(wide, high) > 0 && wide * high > 0.5 * w * h
+  }
+  const orderOf = (own: Drawn, at: number) => {
+    if (own.kind !== "picture" || own.piece.kind !== "photo") return at
+    const above = drawn.findIndex(
+      (each, id) => id > 0 && each.kind === "shape" && each.home === own.home && coversHalf(own.box, each.box),
+    )
+    return above < 0 ? at : above - 0.5
+  }
+  const layers = drawn.map((own, id): Layer => {
     const { name, role } = names.get(own)!
     const base = { id, parent: id === 0 ? -1 : own.home, name, box: own.box }
     if (own.kind === "shape") {
@@ -280,4 +292,5 @@ export function layersOf({ texts, plates, pieces, bare }: Seen): Layer[] {
       box: { ...own.box, x: Math.min(...lines.map(({ look }) => look.x)) },
     }
   })
+  return layers.toSorted((a, b) => orderOf(drawn[a.id]!, a.id) - orderOf(drawn[b.id]!, b.id))
 }

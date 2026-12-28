@@ -10,6 +10,8 @@ import { settled } from "./settle.ts"
 const plainMost = 3
 const slopeMost = 3.5
 const emptiest = 0.1
+const mostShadow = 0.25
+const wideRim = 5
 const mostBad = 0.03
 const small = 36
 const cornerShare = 1 - Math.PI / 4
@@ -65,7 +67,8 @@ export function fillOf({ rgb, width }: Bitmap, labels: Int32Array, { x, y, w, h,
       if (labels[row * width + column] === label) cells.push(row * width + column)
   const flat = commonest(rgb, cells)
   const off = cells.reduce((sum, cell) => sum + (apart(rgb, cell * 3, flat, 0) > plainMost ? 1 : 0), 0)
-  if (off < 0.04 * cells.length) return { kind: "flat", rgb: flat }
+  const plain: Fill = { kind: "flat", rgb: flat }
+  if (off < 0.04 * cells.length) return plain
   const sums = { n: 0, x: 0, y: 0, xx: 0, xy: 0, yy: 0 }
   const by = [0, 1, 2].map(() => ({ c: 0, cx: 0, cy: 0 }))
   for (const cell of cells) {
@@ -91,7 +94,8 @@ export function fillOf({ rgb, width }: Bitmap, labels: Int32Array, { x, y, w, h,
     sums.yy - (sums.y * sums.y) / n,
   ]
   const whole = sxx * syy - sxy * sxy
-  if (whole < 1e-6) return null
+  const shadowed = off < mostShadow * cells.length ? plain : null
+  if (whole < 1e-6) return shadowed
   const lines = by.map(({ c, cx, cy }) => {
     const [sx, sy] = [cx - (c * sums.x) / n, cy - (c * sums.y) / n]
     const across = (sx * syy - sy * sxy) / whole
@@ -104,7 +108,7 @@ export function fillOf({ rgb, width }: Bitmap, labels: Int32Array, { x, y, w, h,
   for (const cell of cells)
     for (let part = 0; part < 3; part += 1)
       wrong += (rgb[cell * 3 + part]! - colourAt(fill, cell % width, Math.floor(cell / width), part)) ** 2
-  return Math.sqrt(wrong / cells.length / 3) < slopeMost ? fill : null
+  return Math.sqrt(wrong / cells.length / 3) < slopeMost ? fill : shadowed
 }
 
 const holds = (outer: Box, inner: Box) =>
@@ -117,6 +121,7 @@ export function platesIn(picture: Bitmap): { readonly plates: Plate[]; readonly 
   const regions = wholeBehind(picture, regionsIn(picture))
   const plates: Plate[] = []
   const large = regions.all.toSorted((a, b) => b.w * b.h - a.w * a.h)
+  const sizes = new Map(regions.all.map(({ label, w, h }) => [label, w * h]))
   const ground = commonest(picture.rgb, rimCells(picture))
   const page = { x: 0, y: 0, w: picture.width, h: picture.height }
   const canvas = { ...picture, rgb: new Uint8Array(picture.rgb.length) }
@@ -148,7 +153,12 @@ export function platesIn(picture: Bitmap): { readonly plates: Plate[]; readonly 
       edge,
       shade,
     }
-    const single = settled(trial, guess)
+    const isLaidLater = (cell: number) => {
+      const label = regions.labels[cell]!
+      return label !== region.label && (sizes.get(label) ?? Infinity) < region.w * region.h
+    }
+    const isMat = Math.min(region.w, region.h) > 2 * small && region.count > wideRim * 2 * (region.w + region.h)
+    const single = settled(trial, guess, isMat ? isLaidLater : undefined)
     const both = matted({ guess, inner: { box, radius, fill, edge: null, shade: null }, plate: single, under })
     for (const plate of both ?? (single === null ? [] : [single])) {
       draw(canvas, plate)

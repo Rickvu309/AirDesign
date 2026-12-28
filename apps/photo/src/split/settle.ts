@@ -161,7 +161,7 @@ function shaded(trial: Trial, plate: Plate): Plate {
   return { ...plate, shade: least([null, shade], cost) }
 }
 
-function gain({ picture, under, paper }: Trial, plate: Plate): number {
+function gain({ picture, under, paper }: Trial, plate: Plate, isLeft?: (cell: number) => boolean): number {
   const { x, y, w, h } = clipped(plate.box, picture)
   const [across, down] = [Math.max(1, Math.floor(w / samples)), Math.max(1, Math.floor(h / samples))]
   let [before, after] = [0, 0]
@@ -170,6 +170,7 @@ function gain({ picture, under, paper }: Trial, plate: Plate): number {
     paper.rgb.set(under.rgb.subarray(from, from + w * 3), from)
     draw(paper, plate, { x, y: row, w, h: 1 })
     for (let at = from; at < from + w * 3; at += across * 3) {
+      if (isLeft?.(at / 3) === true) continue
       const [was, is] = [apart(picture.rgb, at, under.rgb, at), apart(picture.rgb, at, paper.rgb, at)]
       if (was > covered && is > covered) continue
       before += was
@@ -179,11 +180,12 @@ function gain({ picture, under, paper }: Trial, plate: Plate): number {
   return after / Math.max(1, before)
 }
 
-export function settled(trial: Trial, guess: Plate): Plate | null {
+export function settled(trial: Trial, guess: Plate, isLaidLater?: (cell: number) => boolean): Plate | null {
   const windows = sidesOf(guess.box, halo)
   const plain = { ...guess, edge: null }
   const edged =
     guess.edge === null || guess.edge.dashed ? guess : least([guess, plain], (plate) => wrong(trial, plate, windows))
   const plate = shaded(trial, fitted(trial, snapped(trial, edged)))
-  return gain(trial, plate) < mustGain ? plate : null
+  if (gain(trial, plate) < mustGain) return plate
+  return isLaidLater !== undefined && gain(trial, plate, isLaidLater) < mustGain ? plate : null
 }
