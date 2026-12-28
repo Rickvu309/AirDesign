@@ -19,6 +19,9 @@ const mostGrids = 4
 const mostly = 0.6
 const nearlyAll = 0.75
 const half = 0.5
+const close = 0.4
+const loose = 2
+const leastStacks = 3
 
 export const isWritten = ({ sort }: Thing) => sort === "words" || sort === "picture"
 export const hasLetters = ({ text }: Pick<Thing, "text">) => /\p{L}{2}/u.test(text)
@@ -241,8 +244,51 @@ function gridsIn(things: readonly Thing[]): Grid[] {
   return grids
 }
 
-export function sharedGrids(sides: readonly [readonly Thing[], readonly Thing[]], twins: ReadonlyMap<Thing, Thing>) {
-  let [now, was] = sides.map(gridsIn) as [Grid[], Grid[]]
+function stacked(things: readonly Thing[]): Grid[] {
+  const columns: Thing[][] = []
+  for (const each of things.toSorted((a, b) => a.box.y - b.box.y)) {
+    const own = columns.find(([first]) => Math.abs(first!.box.x - each.box.x) < sameStart)
+    if (own === undefined) columns.push([each])
+    else own.push(each)
+  }
+  const stacks = columns.flatMap((column) => {
+    const gaps = column.slice(1).map(({ box }, at) => box.y - column[at]!.box.y - column[at]!.box.h)
+    const found: Thing[][] = [[column[0]!]]
+    for (const [at, gap] of gaps.entries()) {
+      const around = Math.max(gaps[at - 1] ?? 0, gaps[at + 1] ?? 0)
+      if (gap < close * around && gap < column[at]!.box.h * loose) found.at(-1)!.push(column[at + 1]!)
+      else found.push([column[at + 1]!])
+    }
+    const whole = found.filter((stack) => stack.length > 1 && stack.length <= mostHeld)
+    return whole.length < leastStacks ? [] : whole
+  })
+  const held = new Set(stacks.flat())
+  const alongside = things.flatMap((each) => {
+    const at = middleOf(each, "y")
+    const found = stacks.filter((stack) => at > stack[0]!.box.y && at < stack.at(-1)!.box.y + stack.at(-1)!.box.h)
+    return held.has(each) || found.length !== 1 ? [] : [[found[0]!, each] as const]
+  })
+  const edges = ({ box }: Thing) => [box.x, box.x + box.w]
+  const beside = alongside.filter(([, each]) => {
+    const inRow = alongside.filter(([, other]) =>
+      edges(other).some((x, at) => Math.abs(x - edges(each)[at]!) < sameStart),
+    )
+    return new Set(inRow.map(([stack]) => stack)).size >= nearlyAll * stacks.length
+  })
+  const cells = stacks.map((stack) => ({
+    members: [...stack, ...beside.flatMap(([own, each]) => (own === stack ? [each] : []))],
+    x: stack[0]!.box.x,
+    y: stack[0]!.box.y,
+    beside: true,
+  }))
+  return cells.length < leastStacks ? [] : [cells]
+}
+
+type Sides = readonly [readonly Thing[], readonly Thing[]]
+type Twins = ReadonlyMap<Thing, Thing>
+
+function agreed(grids: readonly [Grid[], Grid[]], twins: Twins): [Grid[], Grid[]] {
+  let [now, was] = grids
   const holds = (others: readonly Grid[]) => {
     const unitOf = unitBy(others)
     return (cells: Grid) => {
@@ -261,5 +307,14 @@ export function sharedGrids(sides: readonly [readonly Thing[], readonly Thing[]]
     count = now.length + was.length
     ;[now, was] = [now.filter(holds(was)), was.filter(holds(now))]
   }
-  return [unitBy(now), unitBy(was)] as const
+  return [now, was]
+}
+
+export function sharedGrids(sides: Sides, twins: Twins) {
+  const first = agreed([gridsIn(sides[0]), gridsIn(sides[1])], twins)
+  const [now, was] = first.map(unitBy) as [ReadonlyMap<Thing, Unit>, ReadonlyMap<Thing, Unit>]
+  const free = (side: readonly Thing[], held: ReadonlyMap<Thing, Unit>) =>
+    stacked(side.filter((each) => isWritten(each) && !held.has(each)))
+  const more = agreed([free(sides[0], now), free(sides[1], was)], twins)
+  return [unitBy([...first[0], ...more[0]]), unitBy([...first[1], ...more[1]])] as const
 }

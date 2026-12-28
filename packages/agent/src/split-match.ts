@@ -88,10 +88,16 @@ function untouched(film: readonly Part[], was: readonly Part[]): Map<Thing, Thin
   return found
 }
 
+const picturesIn = ({ held }: Part) =>
+  (held.props.fills ?? []).flatMap((fill) => (fill.kind === "image" ? [fill.asset as string] : []))
+
 function filmPairs(film: readonly Part[], was: readonly Part[]): Pair[] {
   const things = (parts: readonly Part[]) => parts.map(({ thing }) => thing)
-  const known = [...untouched(film, was)].map(([now, then]) => ({ now, was: then }))
-  return pairsOf(things(film), things(was), known)
+  const own = untouched(film, was)
+  const known = [...own].map(([now, then]) => ({ now, was: then }))
+  const cut = new Set(was.flatMap(picturesIn))
+  const isLaidOn = (part: Part) => !own.has(part.thing) && picturesIn(part).some((asset) => !cut.has(asset))
+  return pairsOf(things(film.filter((part) => !isLaidOn(part))), things(was), known)
 }
 
 export const isUnsure = ({ layer }: ScreenPart) => layer.kind === "picture" && layer.unsure === true

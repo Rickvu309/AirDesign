@@ -1,7 +1,7 @@
 import { hides, isOver } from "./split-hidden.js"
 import type { Match, Part, ScreenPart } from "./split-match.js"
 
-export type Lifted = { readonly after: Part; readonly own: Part }
+export type Lifted = { readonly over: Part; readonly own: Part }
 
 export function liftedIn(match: Match, isOut: (own: Part) => boolean): Lifted[] {
   const { film, now, oldOf, filmFor } = match
@@ -24,7 +24,7 @@ export function liftedIn(match: Match, isOut: (own: Part) => boolean): Lifted[] 
       .toSorted((a, b) => b.order - a.order)[0]
     const wasSeen = !solid.some((each) => at.get(each)! > at.get(own)! && isOver(each.thing, own.thing))
     const goes = over !== undefined && over.order >= place.order && over.base !== own && wasSeen
-    if (goes) lifted.push({ after: over.base, own })
+    if (goes) lifted.push({ over: over.base, own })
     stands.set(part, goes ? over : place)
     if (hides(own.held)) under.push(part)
   }

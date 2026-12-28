@@ -9,6 +9,7 @@ const level = 0.2
 const sameHeight = 0.6
 const numbered = 0.6
 const known = 0.5
+const evenly = 0.05
 
 const middleOf = ({ box }: Thing) => box.y + box.h / 2
 
@@ -139,6 +140,7 @@ export function rowsOf(now: readonly Thing[], was: readonly Thing[]) {
   const heldBy = (lines: Lines, things: readonly Thing[]) => [
     ...new Set(things.flatMap((each) => (lines.unitOf(each) === undefined ? [] : [lines.unitOf(each)!.members]))),
   ]
+  const isStrange = ({ now: a, was: b }: Pair) => (twins.get(a) ?? b) !== b || (twins.get(b) ?? a) !== a
   const joinedUnits = () => {
     const theirs = heldBy(old, was)
     const found = heldBy(fresh, now).flatMap((mine) =>
@@ -152,7 +154,7 @@ export function rowsOf(now: readonly Thing[], was: readonly Thing[]) {
           (sum, { now: { text } }) => sum + rare(text) * (hasLetters({ text }) ? 1 : numbered),
           0,
         )
-        const strange = seats.filter((pair) => (twins.get(pair.now) ?? pair.was) !== pair.was)
+        const strange = seats.filter(isStrange)
         return worth < known || strange.length >= same.length ? [] : [{ mine, its, seats, worth }]
       }),
     )
@@ -173,7 +175,7 @@ export function rowsOf(now: readonly Thing[], was: readonly Thing[]) {
     seated,
     twins: new Map(now.flatMap((a) => (twins.has(a) ? [[a, twins.get(a)!] as const] : []))),
     still: stillIn(now, was),
-    joined: joins.flatMap(({ seats }) => seats),
+    joined: joins.flatMap(({ seats }) => seats.filter((pair) => !isStrange(pair))),
     alike: (a: Thing, b: Thing) => {
       const [[above, below], [over, under]] = [fresh.around(a), old.around(b)]
       return inCommon(a, b, false) + rowsAround * (inCommon(above, over, true) + inCommon(below, under, true))
@@ -203,7 +205,7 @@ export function rowsOf(now: readonly Thing[], was: readonly Thing[]) {
             : old.mates(each.was).some((at) => seated(pair.now, at))
           votes += together ? names(each) : seat ? -names(each) : 0
         }
-        return votes > 0
+        return votes > -evenly
       })
     },
     elsewhere: (pairs: readonly Pair[]) => {

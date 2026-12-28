@@ -165,12 +165,15 @@ export function swapOf(
   }
   const { gone, emptied } = goneFrom(match)
   const lifted = liftedIn(match, ({ held }) => props.get(held.key as doom.NodeId)?.["hidden"] === true)
-  const boxes = lifted.map(({ after, own }) => places.under(own, match.above(after)[0]))
+  const boxes = lifted.map(({ over, own }) => {
+    const holds = view.nodes.get(over.held.key as doom.NodeId)!.type !== "shape"
+    return places.under(own, holds ? over : match.above(over)[0])
+  })
   for (const [at, { own }] of lifted.entries()) set(own.held.key as doom.NodeId, { box: boxes[at] })
   for (const { own: cover, under } of covers) {
-    const over = lifted.filter(
-      ({ after, own }) => under.includes(own) && cover !== undefined && film.indexOf(cover) < film.indexOf(after),
-    )
+    if (cover === undefined) continue
+    const isUnder = (over: Part) => film.indexOf(cover) < film.indexOf(over) || match.above(cover).includes(over)
+    const over = lifted.filter(({ over, own }) => under.includes(own) && isUnder(over))
     for (const { own } of over) {
       set(own.held.key as doom.NodeId, { hidden: true })
       veiled.push(saysOf(both(own)!.fresh))

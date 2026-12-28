@@ -25,8 +25,8 @@ const words = (id: number, text: string, x: number, y: number, unsure = false): 
   return unsure ? { ...blurred, ...own } : { ...plain, ...own, size: 16, baseline: y + 12 }
 }
 const screen = (layers: readonly SplitPart[]) => {
-  const whole = { ...page, box: { x: 0, y: 0, w: 1200, h: 800 } }
-  return { ok: true, width: 1200, height: 800, clear: false, layers: [whole, ...layers] } as const
+  const whole = { ...page, box: { x: 0, y: 0, w: 1200, h: 1200 } }
+  return { ok: true, width: 1200, height: 1200, clear: false, layers: [whole, ...layers] } as const
 }
 const grid = (all: readonly Card[], unsure?: string) =>
   screen([
@@ -77,5 +77,60 @@ describe("cards in a grid", () => {
       .descendantsOf(fold(), id)
       .filter((node) => shown.has(node.id) && doom.propOf(node, "fills")?.some(({ kind }) => kind === "image"))
     expect(pictures).toEqual([])
+  })
+
+  it("keeps a picture that lies over an amount, however often the screenshot changes", async () => {
+    const { seen, edit, swap, id, named } = await swappedFilm(grid(cards))
+    const under = seen().find(({ text }) => text === "€2,264")!
+    const box = `{ x: ${String(under.x - 4)}, y: ${String(under.y - 4)}, w: 90, h: 30 }`
+    await edit(
+      `insert({ parent: "${id}", kind: "picture", name: "Sticker", fill: { image: "brand:stripe.com" }, box: ${box} })`,
+    )
+    const first = grid([newest, ...cards])
+    const second = grid(cards.toSpliced(2, 1))
+    await swap(first)
+    await swap(second, first)
+    const texts = seen().map(({ text }) => text)
+    expect(texts).toEqual(expect.arrayContaining(["€8,102", "€6,951"]))
+    const sticker = seen().find((each) => each.id === named("Sticker").id)!
+    expect(sticker.text).toBeUndefined()
+    const word = seen().find(({ text }) => text === "€2,264")!
+    expect(word.x).toBeGreaterThan(sticker.x)
+    expect(word.x).toBeLessThan(sticker.x + sticker.w)
+    expect(Math.abs(word.y - sticker.y)).toBeLessThan(sticker.h)
+  })
+})
+
+const facts = (all: readonly (readonly [label: string, value: string])[]) =>
+  screen([
+    words(90, "Order", 260, 30),
+    ...menu.map((text, at) => words(91 + at, text, 30, 100 + at * 36)),
+    ...all.flatMap(([label, value], at) => {
+      const [x, y] = [260 + (at % 2) * 300, 118 + Math.floor(at / 2) * 66]
+      return [words(at * 2 + 1, label, x, y), words(at * 2 + 2, value, x, y + 22)]
+    }),
+  ])
+
+describe("labels with a value under each", () => {
+  it("keeps a colour with its label when the fields before it change places", async () => {
+    const all = [
+      ["Ship to", "30 days"],
+      ["Carrier", "DHL"],
+      ["Order date", "€1,730"],
+      ["Contact", "30 days"],
+      ["Note", "DHL"],
+      ["Buyer", "€5,657"],
+      ["Invoice", "2 March"],
+    ] as const
+    const { seen, edit, swap } = await swappedFilm(facts(all))
+    const own = seen().findIndex(({ text }) => text === "Note") + 1
+    const value = seen()[own]!
+    expect(value.text).toBe("DHL")
+    await edit(`update({ target: "${value.id}", color: "accent1" })`)
+    await swap(facts(all.toSpliced(2, 1)))
+    const [label, after] = ["Note", undefined].map((text) =>
+      seen().find((each) => (text ? each.text === text : each.id === value.id))!,
+    )
+    expect([after!.x, after!.y]).toEqual([label!.x, expect.closeTo(label!.y + 22, 0)])
   })
 })

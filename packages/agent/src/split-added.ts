@@ -57,11 +57,14 @@ export function addedTo({ view, frame, match, under, keptOut, places, lifted }: 
     return { type: "shape", name: part.thing.name, props: { ...look, geometry: { kind: "rect" } } }
   }
   const added: Added[] = []
-  for (const { after, own } of lifted) {
-    const [base, id] = [after.held.key as doom.NodeId, own.held.key as doom.NodeId]
-    const beside = added.find((each) => each.after === base)
-    if (beside === undefined)
-      added.push({ parent: doom.parentOf(view.nodes.get(base)!)!.id, after: base, lifted: [id], pieces: [] })
+  const leaves = new Set(lifted.map(({ own }) => own.held.key))
+  for (const { over, own } of lifted) {
+    const [base, id] = [view.nodes.get(over.held.key as doom.NodeId)!, own.held.key as doom.NodeId]
+    const [holds, parent] = [base.type !== "shape", base.type === "shape" ? doom.parentOf(base)!.id : base.id]
+    const stays = holds ? doom.childrenOf(view, base.id).filter((each) => !leaves.has(each.id)) : [base]
+    const after = stays.at(-1)?.id ?? null
+    const beside = added.find((each) => each.parent === parent && each.after === after)
+    if (beside === undefined) added.push({ parent, after, lifted: [id], pieces: [] })
     else beside.lifted!.push(id)
   }
   const names: string[] = []
