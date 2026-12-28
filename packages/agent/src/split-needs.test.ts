@@ -158,7 +158,7 @@ it("names the app's own words that a message covers half", async () => {
   expect(answer.result.note).toContain('The app\'s own "Tom Reed" lay half under it')
 })
 
-it.each(["2 phút trước", "vừa xong", "1h ago", "Chat • now"])("knows a message by its time, %s", async (time) => {
+it.each(["2 phút trước", "vừa xong", "1h ago", "Chat \u2022 now"])("knows a message by its time, %s", async (time) => {
   const half = drawn("Photo", [60, 290, 1050, 180])
   const parts = [over[0]!, over[1]!, says(time, [900, 190, 210, 30]), over[3]!]
   const { isHidden } = await splitting(phone, [...bar, half, ...parts, ...app, tabs])

@@ -21,7 +21,7 @@ const spread = 0.9
 const clock = /^\d{1,2}[:.]\d\d(?: ?[AaPp]\.?[Mm]\.?)?$/u
 const signal = /^(?:\d{1,3} ?%?|[2-5]\.?5?G\+?|LTE\+?|H\+?|E|Vo ?LTE|Vo ?Wi-?Fi|Wi-?Fi)$/iu
 const lately =
-  /(?:^|[•·∙] ?)(?:(?:just )?now|yesterday|\d{1,2} ?(?:m|min|h|hr)(?: ago)?|bay gio?|vu?a xong|hom qua|\d{1,2} ?(?:ph|phut|gio?)(?: tru?o?c)?)$/u
+  /(?:^|[\u2022\u00b7\u2219] ?)(?:(?:just )?now|yesterday|\d{1,2} ?(?:m|min|h|hr)(?: ago)?|bay gio?|vu?a xong|hom qua|\d{1,2} ?(?:ph|phut|gio?)(?: tru?o?c)?)$/u
 
 const isPhone = ({ width, height }: Sized) => height > narrow * width && height < tall * width
 const middleOf = ({ box }: Part) => box.y + box.h / 2
@@ -51,7 +51,7 @@ export function messageOver(parts: readonly Part[], size: Sized): Over | undefin
   const [from, to] = [bandFrom * size.height, bandTo * size.height]
   const inBand = parts.filter((part) => saidIn(part) !== "" && middleOf(part) > from && middleOf(part) < to)
   const isAtRight = ({ box }: Part) => box.x > rightmost * size.width && box.x + box.w > rightEnd * size.width
-  const time = inBand.find((part) => isLately(part) && (isAtRight(part) || /[•·∙]/u.test(saidIn(part))))
+  const time = inBand.find((part) => isLately(part) && (isAtRight(part) || /[\u2022\u00b7\u2219]/u.test(saidIn(part))))
   if (time === undefined) return undefined
   const under = parts.filter(({ kind, box }) => {
     const isWide = kind !== "words" && kind !== "group" && box.w > cardWide * size.width
