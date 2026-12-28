@@ -187,7 +187,7 @@ function Editing({
     strip.current,
     presentable,
     choose,
-    assets.load,
+    assets.lead,
   )
   useGridHistoryKeys(grid, client)
   const chooseTarget = (id: doom.NodeId) => {

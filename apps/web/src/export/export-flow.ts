@@ -18,7 +18,7 @@ export type ExportTarget = {
   readonly current: number
   readonly skipped: readonly boolean[]
   readonly assetUrl: (asset: string) => string | undefined
-  readonly load?: (assets: readonly string[]) => Promise<boolean> | undefined
+  readonly load?: (assets: readonly string[], stop: AbortSignal) => Promise<boolean> | undefined
 }
 
 export type ExportStart = "choosing" | "failed" | "share"
@@ -92,14 +92,15 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
     retryFallenFonts(document)
     const next = { view: target.live.view(), slides, run: runs.current, format }
     started.current = next
-    const loading = target.load?.(slides.flatMap((slide) => picturesOn(next.view, slide)))
-    if (loading !== undefined) return void loadFirst(next, loading)
+    const stop = new AbortController()
+    const drawings = slides.flatMap((slide) => picturesOn(next.view, slide))
+    const loading = target.load?.(drawings, stop.signal)
+    if (loading !== undefined) return void loadFirst(next, loading, stop)
     setPrinting(next)
     if (format === "png") void savePng(next)
   }
 
-  async function loadFirst(next: Printing, loading: Promise<boolean>) {
-    const stop = new AbortController()
+  async function loadFirst(next: Printing, loading: Promise<boolean>, stop: AbortController) {
     saving.current = stop
     setPrinting({ ...next, loading: true })
     const loaded = await loading

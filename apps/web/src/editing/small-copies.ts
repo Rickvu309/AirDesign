@@ -33,6 +33,8 @@ export function smallCopies(
   const sizes = new Map<string, { readonly width: number; readonly height: number }>()
   const none = new Set<string>()
   const drawings = new Set<string>()
+  const sharp = new Set<string>()
+  const decoding = new Set<string>()
   const asked = new Map<string, Promise<void>>()
   const spent: { readonly url: string; readonly sharp: HTMLImageElement }[] = []
   const inTurn = newestFirst(copiesAtOnce)
@@ -54,6 +56,23 @@ export function smallCopies(
     asked.set(asset, asking)
     return asking
   }
+  const decode = (asset: string, url: string, decoded: () => void) => {
+    const picture = new Image()
+    picture.src = url
+    const swap = () => {
+      if (urls.has(asset)) decoded()
+    }
+    picture.decode().then(swap, swap)
+    return picture
+  }
+  const sharpen = (asset: string, url: string) => {
+    if (!drawings.has(asset) || !urls.has(asset) || decoding.has(asset)) return
+    decoding.add(asset)
+    decode(asset, url, () => {
+      sharp.add(asset)
+      changed()
+    })
+  }
   return {
     async first(assets: readonly string[]) {
       for (const asset of assets) away.add(asset)
@@ -73,9 +92,15 @@ export function smallCopies(
       const { width, height } = sizes.get(asset) ?? { width: drawnSide, height: drawnSide }
       return w <= width * stretch + 1 && h <= height * stretch + 1
     },
+    sharpen,
+    thumbOf(asset: string, whole: string | undefined): string | undefined {
+      if (away.has(asset)) void ask(asset)
+      return urls.get(asset) ?? whole
+    },
     urlOf(asset: string, whole: string | undefined): string | undefined {
       if (whole === undefined && away.has(asset)) void ask(asset)
-      return urls.get(asset) ?? whole
+      if (whole !== undefined) sharpen(asset, whole)
+      return whole !== undefined && sharp.has(asset) ? whole : (urls.get(asset) ?? whole)
     },
     again(assets: Iterable<string>) {
       for (const asset of assets)
@@ -85,17 +110,15 @@ export function smallCopies(
         }
     },
     whole(asset: string, url: string) {
+      if (drawings.has(asset)) return changed()
       away.delete(asset)
       const small = urls.get(asset)
       if (small === undefined) return
-      const sharp = new Image()
-      const swap = () => {
-        if (!urls.delete(asset)) return
-        spent.push({ url: small, sharp })
+      const picture = decode(asset, url, () => {
+        urls.delete(asset)
+        spent.push({ url: small, sharp: picture })
         changed()
-      }
-      sharp.src = url
-      sharp.decode().then(swap, swap)
+      })
     },
     swapped() {
       for (const { url } of spent.splice(0)) URL.revokeObjectURL(url)

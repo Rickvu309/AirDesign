@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { mediaViewPath } from "@airdesign/catalog"
 import { heldMedia, ownMedia, readMedia } from "@airdesign/live"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { drawingViews } from "./drawing-views"
+import { type DrawingLead, drawingViews } from "./drawing-views"
 import { readNearFirst, sharpSide, smallCopies, smallCopy } from "./small-copies"
 
 const sha = /^[0-9a-f]{64}$/
@@ -35,9 +35,9 @@ export type AssetSource = {
 
 const svg = "image/svg+xml"
 
-async function serverView(deck: string, sha256: string): Promise<Uint8Array | undefined> {
+async function serverView(deck: string, sha256: string, signal?: AbortSignal): Promise<Uint8Array | undefined> {
   try {
-    const answer = await fetch(mediaViewPath(deck, sha256), { credentials: "same-origin" })
+    const answer = await fetch(mediaViewPath(deck, sha256), { credentials: "same-origin", signal: signal ?? null })
     return answer.ok ? new Uint8Array(await answer.arrayBuffer()) : undefined
   } catch {
     return undefined
@@ -107,7 +107,8 @@ export type AssetUrls = {
   readonly paintUrl: AssetUrl
   readonly thumbAt: ThumbAt
   readonly landed: (asset: string) => boolean
-  readonly load: (assets: readonly string[]) => Promise<boolean> | undefined
+  readonly load: (assets: readonly string[], stop?: AbortSignal) => Promise<boolean> | undefined
+  readonly lead: (lead: DrawingLead) => void
 }
 
 type Read = (assets: readonly string[]) => Promise<void>
@@ -253,15 +254,19 @@ export function useSmallFirstUrls(
       () => setCopied((was) => was + 1),
     ),
   )
-  const base = useRef<Pick<ReturnType<typeof useAssetUrls>, "keepUrl" | "loseUrl">>(undefined)
+  const base = useRef<ReturnType<typeof useAssetUrls>>(undefined)
   const [drawings] = useState(() =>
     drawingViews(
-      async (asset) => {
+      async (asset, stop) => {
         await copies.first([asset])
-        return now.current.source.view(now.current.deck, asset)
+        return stop.aborted ? undefined : now.current.source.view(now.current.deck, asset, stop)
       },
       (asset, bytes) => base.current?.keepUrl(asset, bytes),
       (asset) => base.current?.loseUrl(asset),
+      (asset) => {
+        const url = base.current?.assetUrl(asset)
+        if (url !== undefined) copies.sharpen(asset, url)
+      },
     ),
   )
   useEffect(() => {
@@ -273,9 +278,10 @@ export function useSmallFirstUrls(
     shut.current = false
     return () => {
       shut.current = true
+      drawings.close()
       copies.close()
     }
-  }, [copies])
+  }, [copies, drawings])
   const first = useMemo<ReadFirst>(() => {
     let copied = Promise.resolve()
     const restOf = async (assets: readonly string[], known: (asset: string) => boolean) => {
@@ -284,6 +290,7 @@ export function useSmallFirstUrls(
         if (shut.current) return
         if (drawings.has(asset) && !known(asset)) await copies.first([asset])
       }
+      drawings.rest()
     }
     return {
       async read(view, wanted, known, read) {
@@ -310,10 +317,11 @@ export function useSmallFirstUrls(
       again: copies.again,
     }
   }, [copies, drawings])
-  const { assetUrl: keptUrl, keepUrl, loseUrl } = useAssetUrls(deck, view, source, first)
+  const kept = useAssetUrls(deck, view, source, first)
+  const { assetUrl: keptUrl, keepUrl } = kept
   useEffect(() => {
-    base.current = { keepUrl, loseUrl }
-  }, [keepUrl, loseUrl])
+    base.current = kept
+  })
   const urls = useMemo(() => {
     const assetUrl = (asset: string) => {
       const whole = keptUrl(asset)
@@ -323,6 +331,10 @@ export function useSmallFirstUrls(
     const paintUrl: AssetUrl = (asset, shown) => {
       const whole = assetUrl(asset)
       return shown === undefined ? whole : copies.urlOf(asset, whole)
+    }
+    const outgrown: AssetUrl = (asset, shown) => {
+      if (keptUrl(asset) === undefined) drawings.want(asset, true)
+      return paintUrl(asset, shown)
     }
     const thumbs = new Map<number, AssetUrl>()
     const thumbAt: ThumbAt = (width, slide) => {
@@ -335,8 +347,8 @@ export function useSmallFirstUrls(
       if (known !== undefined) return known
       const thumbUrl: AssetUrl = (asset, shown) => {
         if (shown === undefined || !copies.fills(asset, { w: shown.w * scale, h: shown.h * scale }))
-          return paintUrl(asset, shown)
-        return copies.urlOf(asset, keptUrl(asset))
+          return outgrown(asset, shown)
+        return copies.thumbOf(asset, keptUrl(asset))
       }
       thumbs.set(scale, thumbUrl)
       return thumbUrl
@@ -349,11 +361,11 @@ export function useSmallFirstUrls(
     }
   }, [keptUrl, copies, copied, drawings])
   const load = useCallback(
-    (assets: readonly string[]) => {
+    (assets: readonly string[], stop?: AbortSignal) => {
       const waiting = assets.filter((asset) => drawings.has(asset) && keptUrl(asset) === undefined)
-      return waiting.length === 0 ? undefined : drawings.all(waiting)
+      return waiting.length === 0 ? undefined : drawings.all(waiting, stop)
     },
     [drawings, keptUrl],
   )
-  return { ...urls, keepUrl, load }
+  return { ...urls, keepUrl, load, lead: drawings.lead }
 }

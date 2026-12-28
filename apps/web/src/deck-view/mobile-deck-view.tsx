@@ -21,6 +21,7 @@ import { airaFileCopy } from "@/copy/aira-copy"
 import { deckViewCopy, emptyDeckViewCopy } from "@/copy/deck-view-copy"
 import { productCopy } from "@/copy/product-copy"
 import { slideViewCopy } from "@/copy/slide-view-copy"
+import { useDrawingsAhead } from "@/editing/next-pictures"
 import { useSmallFirstUrls } from "@/editing/use-asset-urls"
 import { useEditingNow } from "@/editing/use-editing-now"
 import { useSlideScreenshots } from "@/editing/use-slide-screenshots"
@@ -117,6 +118,7 @@ function AiraLayout({
   const assets = useSmallFirstUrls(client.deck, view, shown)
   const { assetUrl, paintUrl, thumbAt } = assets
   useSlideScreenshots(client, assetUrl, undefined, assets)
+  useDrawingsAhead(assets.lead, client.view, slides, at, false)
   const [grid, setGrid] = useState(false)
   const [stage, room] = useRoom("aira")
   const glow = useRef<HTMLDivElement>(null)

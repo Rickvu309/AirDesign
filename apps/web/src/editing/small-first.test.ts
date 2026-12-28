@@ -285,7 +285,7 @@ it("asks for the large drawing when a thumbnail outgrows the small one, and keep
   expect(near()).toBe("blob:1")
   await act(async () => decodes[0]!.done())
   expect(near()).toBe("blob:2")
-  expect(urls.thumbAt(197, slide)(one, slide)).toBe("blob:2")
+  expect(urls.thumbAt(197, slide)(one, slide)).toBe("blob:1")
   expect(large).toEqual([one])
 })
 

@@ -1,10 +1,12 @@
 import * as doom from "@airdesign/doom"
 import { warmDoomFonts } from "@airdesign/render"
 import { useEffect, useRef } from "react"
-import { assetsShown } from "./use-asset-urls"
+import { picturesOn } from "./slide-screenshot-report"
+import { type AssetUrls, assetsShown } from "./use-asset-urls"
 
 const ahead = 2
 const fontWait = 10_000
+const drawingBytesMost = 30_000_000
 
 type Pictures = Map<string, HTMLImageElement>
 
@@ -83,4 +85,29 @@ export function useNextPictures(
       window.removeEventListener("online", load)
     }
   }, [view, at])
+}
+
+export function useDrawingsAhead(
+  lead: AssetUrls["lead"],
+  view: () => doom.Doom,
+  slides: readonly doom.NodeId[],
+  at: number,
+  presenting: boolean,
+): void {
+  const opened = useRef<number | null>(at)
+  const latest = useRef(view)
+  useEffect(() => {
+    latest.current = view
+  })
+  useEffect(() => {
+    if (opened.current !== at || presenting) opened.current = null
+    const soon = opened.current === null ? 2 : 1
+    const after = slides.slice(at)
+    lead({
+      slides: presenting ? after : savesData() ? after.slice(0, soon) : [...after, ...slides.slice(0, at)],
+      on: (slide) => picturesOn(latest.current(), slide),
+      soon,
+      bytesMost: presenting ? Infinity : drawingBytesMost,
+    })
+  }, [lead, slides, at, presenting])
 }
