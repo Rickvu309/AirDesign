@@ -27,6 +27,7 @@ export type AiraPhotos = {
 
 export type AiraNow = {
   readonly count: number
+  readonly said?: number
   readonly asked?: string | undefined
   readonly end?: AiraEnd | undefined
   readonly answering: boolean
@@ -50,6 +51,7 @@ function unfinishedIn(exchanges: readonly AiraExchange[]): readonly OtherFile[] 
 
 export const airaNow = (exchanges: readonly AiraExchange[], answering: boolean, settled: boolean): AiraNow => ({
   count: exchanges.length,
+  said: exchanges.reduce((sum, { steps }) => sum + 1 + steps.filter(({ kind }) => kind === "added").length, 0),
   asked: exchanges.at(-1)?.asked,
   end: exchanges.at(-1)?.end,
   answering,

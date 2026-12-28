@@ -4,6 +4,7 @@ import { filmMedia } from "@/film-read/film-media"
 import { watchedValue } from "../shell/index"
 import { type FilmPlace, frameAt, lengthOf, placeAt, startOf } from "./film-time"
 import type { AnyFilm } from "@/film-read/read-film"
+import { shotArrivals } from "./shot-arrivals"
 
 type FilmTrouble = "browser" | "closed" | "drawing" | "silent"
 
@@ -23,6 +24,8 @@ export function useFilmPlayer(deck: string, film: AnyFilm | null) {
   const [watching] = useState(() => watchedValue(false))
   const [drawn] = useState(() => watchedValue(0))
   const latest = useRef(film)
+  const [arrivals] = useState(shotArrivals)
+  const goOn = useRef(() => undefined as void)
   const held = useRef<{ readonly frame: number; readonly place: FilmPlace } | null>(null)
   useLayoutEffect(() => {
     const was = latest.current
@@ -73,6 +76,8 @@ export function useFilmPlayer(deck: string, film: AnyFilm | null) {
           if (news.kind === "stopped") {
             playing.set(false)
             watching.set(false)
+            arrivals.ended()
+            goOn.current()
           }
           if (news.kind === "failed") {
             failed.current = true
@@ -103,11 +108,12 @@ export function useFilmPlayer(deck: string, film: AnyFilm | null) {
         () => undefined,
       )
     }
-  }, [canvas, deck, holds, tries, frame, playing, watching, drawn])
+  }, [canvas, deck, holds, tries, frame, playing, watching, drawn, arrivals])
   const turns = useMemo(() => {
     let presses = 0
     const pause = () => {
       presses++
+      arrivals.forget()
       player?.pause()
       playing.set(false)
       watching.set(false)
@@ -116,9 +122,16 @@ export function useFilmPlayer(deck: string, film: AnyFilm | null) {
       const press = ++presses
       playing.set(true)
       const started = await opened.play(from, to).catch(() => false)
-      if (started || press !== presses) return
-      playing.set(false)
+      if (press !== presses) return
+      playing.set(started)
+      if (started) return
       watching.set(false)
+      arrivals.ended()
+    }
+    const playOn = () => {
+      const now = latest.current
+      const stretch = player === null || now === null ? null : arrivals.next(now, playing.get())
+      if (player !== null && stretch !== null) void play(player, stretch.from, stretch.to)
     }
     const hold = (changed: AnyFilm, index: number) => {
       const to = startOf(changed, index)
@@ -129,6 +142,7 @@ export function useFilmPlayer(deck: string, film: AnyFilm | null) {
     return {
       scrub: (to: number) => {
         pause()
+        arrivals.stay()
         if (player === null) frame.set(to)
         else player.seek(to)
       },
@@ -136,24 +150,42 @@ export function useFilmPlayer(deck: string, film: AnyFilm | null) {
         pause()
         player?.set(changed, hold(changed, index))
       },
-      show: (changed: AnyFilm, first: number, last = first) => {
+      show: (changed: AnyFilm, index: number) => {
         if (player === null) return
-        const from = hold(changed, first)
+        arrivals.forget()
+        const from = hold(changed, index)
         player.set(changed)
         watching.set(false)
-        void play(player, from, startOf(changed, last + 1) - 1)
+        void play(player, from, startOf(changed, index + 1) - 1)
       },
+      arrive: (shots: readonly string[]) => {
+        arrivals.add(shots)
+        playOn()
+      },
+      follow: arrivals.follow,
+      stays: arrivals.stays,
+      forget: arrivals.forget,
+      playOn,
       toggle: () => {
-        if (playing.get()) pause()
-        else if (player !== null) {
+        if (playing.get()) {
+          pause()
+          arrivals.stay()
+        } else if (player !== null) {
+          arrivals.forget()
+          arrivals.follow()
           watching.set(true)
           void play(player)
         }
       },
     }
-  }, [player, playing, watching, frame])
+  }, [player, playing, watching, frame, arrivals])
+  const { playOn, ...hands } = turns
+  useLayoutEffect(() => {
+    goOn.current = playOn
+    playOn()
+  }, [film, playOn])
   return {
-    ...turns,
+    ...hands,
     player,
     trouble,
     redraws,
