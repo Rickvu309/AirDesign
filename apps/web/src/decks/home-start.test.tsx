@@ -1,6 +1,7 @@
 import { act } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest"
+import { homeCopy } from "@/copy/home-copy"
 import { productCopy } from "@/copy/product-copy"
 import { Home } from "@/decks/home"
 import { clearFirstRequest, handFirstRequest } from "@/lib/first-request"
@@ -15,7 +16,6 @@ const listing = {
 let host: HTMLDivElement
 let root: Root
 let close: () => void
-const opened: string[] = []
 
 beforeAll(async () => {
   const name = "jsdom"
@@ -41,7 +41,6 @@ afterEach(async () => {
   clearFirstRequest()
   if (root) await act(async () => root.unmount())
   host?.remove()
-  opened.length = 0
 })
 
 afterAll(() => {
@@ -62,31 +61,29 @@ async function show(section: "recents" | "all-decks" | "trash" = "recents") {
   host = document.createElement("div")
   document.body.append(host)
   root = createRoot(host)
-  await act(async () => root.render(<Home section={section} navigate={(path) => opened.push(path)} />))
+  await act(async () => root.render(<Home section={section} navigate={() => undefined} />))
   expect(host.querySelector('[aria-busy="true"]')).not.toBeNull()
   await act(async () => sendListing())
   expect(host.querySelector('[aria-busy="true"]')).toBeNull()
 }
 
-it("starts an empty home from one New deck button", async () => {
+it("starts an empty home from one New button", async () => {
   await show()
   expect(host.textContent).toContain(productCopy.noDecksTitle)
-  expect(named(productCopy.newDeck)).toHaveLength(1)
+  expect(named(homeCopy.newFile)).toHaveLength(1)
   expect(named(productCopy.blankDeck)).toHaveLength(0)
-  await act(async () => named(productCopy.newDeck)[0]?.click())
-  expect(opened).toEqual(["/s"])
 })
 
 it("starts All files the same way when none are listed", async () => {
   await show("all-decks")
   expect(host.querySelector("h1")?.textContent).toBe("All files")
-  expect(named(productCopy.newDeck)).toHaveLength(1)
+  expect(named(homeCopy.newFile)).toHaveLength(1)
   expect(named(productCopy.blankDeck)).toHaveLength(0)
 })
 
-it("offers no deck start on Trash", async () => {
+it("offers no new file on Trash", async () => {
   await show("trash")
-  expect(named(productCopy.newDeck)).toHaveLength(0)
+  expect(named(homeCopy.newFile)).toHaveLength(0)
   expect(named(productCopy.blankDeck)).toHaveLength(0)
 })
 

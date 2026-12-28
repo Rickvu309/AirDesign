@@ -385,7 +385,7 @@ for (const [place, section, search, mobile] of pageOnly)
     decks = [{ ...poster, starred: true }]
     trash = [{ deck: "flyer", name: "Old flyer", product: "page" }]
     await show(section, search, mobile)
-    expect(words().replaceAll("New deck", "")).not.toMatch(/\bdecks?\b/i)
+    expect(words()).not.toMatch(/\bdecks?\b/i)
   })
 
 it("never calls a page a deck when Trash is emptied", async () => {
@@ -403,7 +403,7 @@ it("never says deck to a person who has nothing yet", async () => {
   trash = []
   await show("recents")
   expect(host.textContent).toContain("No files yet")
-  expect(words().replaceAll("New deck", "")).not.toMatch(/\bdecks?\b/i)
+  expect(words()).not.toMatch(/\bdecks?\b/i)
 })
 
 const square: File = { deck: "ad", name: "Hush One", product: "page", size: { w: 1080, h: 1080 } }

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import { BrowseHeader } from "@/decks/browse-header"
-import type { NewDeckActions } from "@/decks/new-deck-button"
+import type { NewFileActions } from "@/decks/new-file-button"
 import type { StarredFile } from "@/decks/deck-listing"
 import { DecksShell } from "@/decks/decks-shell"
 import type { DeckSection } from "@/decks/deck-routes"
@@ -12,7 +12,7 @@ export function DeckBrowser({
   view,
   scope,
   firstVisit = false,
-  newDeck,
+  newFile,
   trailing,
   children,
   account,
@@ -28,7 +28,7 @@ export function DeckBrowser({
   view?: "grid" | "list" | undefined
   scope?: "recents" | "all" | undefined
   firstVisit?: boolean
-  newDeck?: NewDeckActions | undefined
+  newFile?: NewFileActions | undefined
   trailing?: ReactNode
   children: ReactNode
   account?: { email: string } | undefined
@@ -54,7 +54,7 @@ export function DeckBrowser({
           filter={filter}
           view={view}
           scope={scope}
-          newDeck={newDeck}
+          newFile={newFile}
           trailing={trailing}
           links={links}
         />

@@ -6,7 +6,7 @@ import { fileWords, homeCopy } from "./home-copy"
 import { disconnectBodyOf, emptyTrashTitleOf, productCopy } from "./product-copy"
 import { settingsCopy } from "./settings-copy"
 
-const meansOnlyDecks: readonly string[] = [productCopy.newDeck, settingsCopy.slideSizeBody]
+const meansOnlyDecks: readonly string[] = [settingsCopy.slideSizeBody]
 
 const wordsIn = (value: unknown): readonly string[] => {
   if (typeof value === "string") return [value]

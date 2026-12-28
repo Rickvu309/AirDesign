@@ -100,7 +100,6 @@ export const productCopy = {
   agentsFailed: "Unable to load your agents. Check your connection and try again.",
   disconnect: "Disconnect",
   disconnectFailed: "Unable to disconnect. Check your connection and try again.",
-  newDeck: "New deck",
   describeDeck: "Describe what you want to make",
   describeDeckExample: "A deck for the board, or a poster for our launch",
   storyHeadline: "What do you want to make?",

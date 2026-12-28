@@ -39,7 +39,7 @@ const keyNames = { mod: "ControlOrMeta", cmd: "ControlOrMeta", ctrl: "Control", 
 export const grammar = [
   "sign in [as <email>]           the proof account drive@example.com unless named; steps that need it sign in first",
   "new deck [style <id>] [format wide|standard]",
-  "                               a blank deck from Home's New deck; with a style or format, the agent's createDeck makes it",
+  "                               a blank deck from New on Home; with a style or format, the agent's createDeck makes it",
   "new page <format>              a blank page portrait, square, story, a4 or poster, at the address Home's New sends",
   "open last|<deck>|/<path>       reopen this run's last deck, a deck by id, or an app path ({deck} is the open deck)",
   "slide <n>                      show slide n",

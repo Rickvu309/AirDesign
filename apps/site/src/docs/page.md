@@ -8,7 +8,7 @@ order: 1.5
 
 Show one message on one page, to post or print.
 
-1. Open [studio.airdesign.app](https://studio.airdesign.app) and sign in. On a computer, open Home, choose New page, beside New deck, and pick a size. The page starts blank.
+1. Open [studio.airdesign.app](https://studio.airdesign.app) and sign in. On a computer, open Home, choose New, and pick a size under Page. The page starts blank.
 2. Ask for the design. Tell Aira, the agent in the app, what the page must say, or [connect your own agent](/docs/agent/) and ask it there. You can change anything on the page by hand.
 3. Export it: open Share, choose Export, then pick PNG or PDF.
 

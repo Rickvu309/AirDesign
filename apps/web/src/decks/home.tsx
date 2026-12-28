@@ -480,7 +480,7 @@ export function Home({
         onOpen: wall && searching && best !== undefined ? () => navigate(deckPath(best)) : undefined,
       }}
       starred={listing === null ? undefined : starredFiles(listing.decks, listing.trash)}
-      newDeck={{ onNew: startNewFile(navigate) }}
+      newFile={{ onNew: startNewFile(navigate) }}
       onSignOut={() => void signOut()}
       onNavigate={navigate}
       trailing={

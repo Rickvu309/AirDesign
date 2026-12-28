@@ -1,7 +1,8 @@
 import { writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { expect } from "@playwright/test"
-import { exportCopy, productCopy, settingsCopy, templateCopy } from "../bin/product-copy.mjs"
+import { exportCopy, settingsCopy, templateCopy } from "../bin/product-copy.mjs"
+import { newDoomDeck } from "../bin/new-deck.mjs"
 
 const ratioOf = (box) => Math.round((box.width / box.height) * 100) / 100
 
@@ -40,8 +41,7 @@ export default async function drive(kit) {
   )
 
   await page.goto("/")
-  await page.getByRole("button", { name: productCopy.newDeck, exact: true }).first().click()
-  await page.locator("[data-editor-ready]").waitFor()
+  await newDoomDeck(page)
   const deck = new URL(page.url()).pathname.slice("/s/".length)
   expect(await sizeOf(deck)).toEqual({ w: 1440, h: 1080 })
   const canvas = await page.locator("[data-slide-box]").boundingBox()
@@ -50,7 +50,7 @@ export default async function drive(kit) {
   expect(Math.abs(thumb.width / thumb.height - 4 / 3)).toBeLessThan(0.03)
   await capture("slide-size-editor")
   note(
-    `New deck from Home is 1440 x 1080 on the server; canvas ${canvas.width} x ${canvas.height}, filmstrip ${thumb.width} x ${thumb.height}.`,
+    `A new deck from Home is 1440 x 1080 on the server; canvas ${canvas.width} x ${canvas.height}, filmstrip ${thumb.width} x ${thumb.height}.`,
   )
 
   const titleId = "s:4"
