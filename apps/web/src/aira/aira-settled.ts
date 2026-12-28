@@ -1,4 +1,4 @@
-import type { AiraExchange } from "./aira-loop"
+import type { AiraChat, AiraExchange } from "./aira-loop"
 
 export function settledByRuns(exchange: AiraExchange, undoneRun: (run: string) => boolean | undefined): AiraExchange {
   if ((exchange.end !== "done" && exchange.end !== "undone") || exchange.runs.length === 0) return exchange
@@ -17,3 +17,8 @@ export function settledByRuns(exchange: AiraExchange, undoneRun: (run: string) =
   } = exchange
   return undone ? { ...settled, end: "undone" } : { ...settled, end: "done" }
 }
+
+export const settledChat = (chat: AiraChat, undoneRun: (run: string) => boolean | undefined): AiraChat => ({
+  ...chat,
+  exchanges: chat.exchanges.map((each) => settledByRuns(each, undoneRun)),
+})

@@ -21,5 +21,5 @@ public:
   - auto-size.ts
   - layer-label.ts
   - usage-load.ts
-max_public_names: 42
+max_public_names: 47
 max_lines: 7790

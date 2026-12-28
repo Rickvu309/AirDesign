@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { airaChat, type AiraChat } from "@/aira/aira-loop"
-import { undoExchange } from "@/aira/aira-undo"
+import { takeBackRuns, undoExchange } from "@/aira/aira-undo"
 import { undoAgentRun } from "./agent-undo"
 import { testTheme } from "@airdesign/doom/testing"
 
@@ -149,4 +149,33 @@ it("preserves the size refusal for the exchange's undo notice", async () => {
   const open = client({ "run-2": { ok: false, reason: "size" } })
   const result = await undoExchange(done, 0, undoAgentRun(open))
   expect(result?.exchanges[0]).toMatchObject({ end: "done", undoFailed: "size" })
+})
+
+describe("Undo in a video's bar", () => {
+  const stays = { kept: [], left: [], waiting: [] }
+  const shown = (end: Partial<AiraChat["exchanges"][number]>) => async () => ({
+    ...done,
+    exchanges: [{ ...done.exchanges[0]!, ...end }],
+  })
+  const take = (end: Partial<AiraChat["exchanges"][number]>) =>
+    takeBackRuns(done, ["run-1", "run-2"], () => Promise.reject(new Error("not under her answer")), shown(end))
+
+  it("goes through Undo under her answer while the chat shows it, and says how that ended", async () => {
+    expect(await take({ end: "undone" })).toBe("undone")
+    expect(await take({ kept: ["Revenue"] })).toBe("kept")
+    expect(await take({ undoRefused: true })).toBe("refused")
+    expect(await take({ undoFailed: "expired" })).toBe("refused")
+    expect(await take({ undoFailed: true })).toBe("failed")
+  })
+
+  it("takes back an answer from an earlier chat, last run first", async () => {
+    const asked: string[] = []
+    const undo = async (_: string, run: string) => {
+      asked.push(run)
+      return { ...stays, undone: true }
+    }
+    expect(await takeBackRuns(airaChat(deck), ["run-1", "run-2"], undo, shown({}))).toBe("undone")
+    expect(asked).toEqual(["run-2", "run-1"])
+    expect(await takeBackRuns(airaChat(deck), ["run-1"], async () => "failed", shown({}))).toBe("failed")
+  })
 })

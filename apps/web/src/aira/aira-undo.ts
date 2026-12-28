@@ -1,5 +1,5 @@
 import type { UndoStays } from "@airdesign/catalog"
-import { type AiraChat, airaStep } from "./aira-loop"
+import { type AiraChat, type AiraExchange, airaStep } from "./aira-loop"
 
 type RunUndone = (UndoStays & { readonly undone: boolean }) | "refused" | "failed" | "size" | "expired"
 export type UndoRun = (deck: string, run: string) => Promise<RunUndone>
@@ -31,4 +31,31 @@ export async function undoExchange(chat: AiraChat, exchange: number, undo: UndoR
     undone &&= result.undone
   }
   return airaStep(chat, { type: undone ? "undone" : "undo-stays", exchange, kept, later, left, waiting })
+}
+
+export type TakenBack = "undone" | "kept" | "refused" | "failed"
+
+const takenBack = (exchange: AiraExchange | undefined): TakenBack => {
+  if (exchange === undefined) return "kept"
+  if (exchange.end === "undone") return "undone"
+  if (exchange.undoRefused === true) return "refused"
+  if (exchange.undoFailed === undefined) return "kept"
+  return exchange.undoFailed === true ? "failed" : "refused"
+}
+
+export async function takeBackRuns(
+  chat: AiraChat,
+  runs: readonly string[],
+  undo: UndoRun,
+  underAnswer: (exchange: number) => Promise<AiraChat | undefined>,
+): Promise<TakenBack> {
+  const shown = chat.exchanges.findIndex((exchange) => exchange.runs[0] === runs[0])
+  if (shown !== -1) return takenBack((await underAnswer(shown))?.exchanges[shown])
+  let taken: TakenBack = "undone"
+  for (const run of [...runs].reverse()) {
+    const result = await undo(chat.deck, run)
+    if (typeof result === "string") return result === "failed" ? "failed" : "refused"
+    if (!result.undone) taken = "kept"
+  }
+  return taken
 }

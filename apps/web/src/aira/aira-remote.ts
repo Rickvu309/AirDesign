@@ -8,6 +8,7 @@ import {
 } from "react"
 import type { WelcomeStarter, WelcomeSuggestions } from "@/aira/aira-welcome"
 import type { AiraOpening } from "@/aira/aira-opening"
+import type { TakenBack } from "@/aira/aira-undo"
 import type { AiraPointing } from "@/aira/use-target-until-dismissed"
 import type { AiraEnd, AiraExchange, OtherFile } from "@/aira/aira-chat"
 import { chatTitle, pastGreeting } from "@/aira/aira-chat-title"
@@ -19,7 +20,11 @@ export type AiraRemote = {
   readonly stop: () => void
   readonly attach: (files: readonly File[]) => void
   readonly wait: () => void
+  readonly ready: () => Promise<Answered>
+  readonly takeBack: (runs: readonly string[]) => Promise<TakenBack | "working">
 }
+
+export type Answered = Pick<AiraNow, "end" | "answers" | "busy">
 
 export type AiraPhotos = {
   readonly take: (files: readonly File[], lost?: () => void) => void
@@ -34,9 +39,11 @@ export type AiraNow = {
   readonly asked?: string | undefined
   readonly title?: string | undefined
   readonly end?: AiraEnd | undefined
+  readonly answers?: readonly (readonly string[])[]
   readonly answering: boolean
   readonly closed?: boolean
   readonly settled: boolean
+  readonly busy?: boolean
   readonly others: readonly OtherFile[]
   readonly unfinished: readonly OtherFile[]
 }
@@ -64,6 +71,7 @@ export function airaNow(exchanges: readonly AiraExchange[], answering: boolean, 
     asked: last?.asked,
     title: about === "" ? undefined : chatTitle(about),
     end: last?.end,
+    answers: exchanges.flatMap(({ runs }) => (runs.length === 0 ? [] : [runs])),
     answering,
     settled,
     others: last?.others ?? [],
@@ -97,6 +105,8 @@ export function useAiraRemote(
     setDraft,
     field,
     stopper,
+    ready,
+    takeBack,
   }: {
     readonly ask: (text: string) => boolean
     readonly attach: (files: readonly File[]) => void
@@ -104,6 +114,8 @@ export function useAiraRemote(
     readonly setDraft: Dispatch<SetStateAction<string>>
     readonly field: RefObject<HTMLTextAreaElement | null>
     readonly stopper: RefObject<AbortController | null>
+    readonly ready: AiraRemote["ready"]
+    readonly takeBack: AiraRemote["takeBack"]
   },
 ) {
   const add = (text: string) =>
@@ -120,6 +132,8 @@ export function useAiraRemote(
       focus()
     },
     focus,
+    ready,
+    takeBack,
     stop: () => stopper.current?.abort(),
   }))
 }

@@ -5,9 +5,9 @@ import { useConversationFollow } from "@/components/ai-elements/conversation-fol
 import { airaBackOn, airaCopy, airaFileCopy } from "@/copy/aira-copy"
 import { productCopy } from "@/copy/product-copy"
 import { airaChat, askAira, retryAira, type AiraChat, type AskOptions } from "@/aira/aira-loop"
-import { settledByRuns } from "@/aira/aira-settled"
+import { settledChat } from "@/aira/aira-settled"
 import { resumeAira } from "@/aira/aira-resume"
-import { type UndoRun, undoExchange } from "@/aira/aira-undo"
+import { takeBackRuns, type UndoRun, undoExchange } from "@/aira/aira-undo"
 import { airaActivityAfter, airaActivityCopy, type ReplyActivity } from "@/aira/aira-activity"
 import { useWatched, type RunSlides } from "@/aira/aira-run-views"
 import { AiraPlanDock } from "@/aira/aira-plan-dock"
@@ -104,6 +104,7 @@ export function AiraPanel({
   const answerer = useRef<{ id: string; resolve: (text: string) => void } | undefined>(undefined)
   const stopper = useRef<AbortController | null>(null)
   const finishing = useRef<Promise<AiraChat | undefined>>(Promise.resolve(undefined))
+  const taking = useRef<Promise<AiraChat | undefined>>(finishing.current)
   const field = useRef<HTMLTextAreaElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const inComposer = useRef(false)
@@ -139,7 +140,10 @@ export function AiraPanel({
       : last?.end === "malformed"
         ? airaCopy.malformedBlocked
         : limit
-  useAiraNow({ ...airaNow(chat.exchanges, answering, !busy && queued.length === 0), closed: off || notOffered }, onNow)
+  useAiraNow(
+    { ...airaNow(chat.exchanges, answering, !busy && queued.length === 0), closed: off || notOffered, busy },
+    onNow,
+  )
   const { coming, attach } = useBroughtFiles(photos, attached, blocked === undefined && !working, () => release())
   const { dropping, transfer } = useAiraFileDrop(blocked === undefined && !working && !attached.reading, attach)
   const empty = chat.exchanges.length === 0
@@ -314,7 +318,16 @@ export function AiraPanel({
   }
   const { held, hold, release } = useHeldSend(coming || attached.reading, submit)
   useLostPictures(deck, () => attached.setError(airaCopy.addPicturesAgain))
-  useAiraRemote(remote, { ask, attach: (files) => void attach(files), release, setDraft, field, stopper })
+  useAiraRemote(remote, {
+    ask,
+    attach: (files) => void attach(files),
+    release,
+    setDraft,
+    field,
+    stopper,
+    ready,
+    takeBack,
+  })
 
   function retry(request?: string) {
     if (busy || blocked !== undefined) return
@@ -325,9 +338,8 @@ export function AiraPanel({
       now.openingSources === undefined &&
       (now.requestAt === undefined || now.requestAt === now.history.length)
     ) {
-      setDraft(last.asked)
+      prefill(last.asked)
       attached.setError(airaCopy.reattachFiles)
-      field.current?.focus()
       return
     }
     toLatest()
@@ -354,16 +366,30 @@ export function AiraPanel({
     }
   }
 
-  async function undo(exchange: number, focus = true) {
+  const undone = (exchange: number, focus = true) => (taking.current = taken(exchange, focus))
+
+  async function taken(exchange: number, focus: boolean) {
     setUndoing(true)
-    const now = latest.current
-    const settled = { ...now, exchanges: now.exchanges.map((each) => settledByRuns(each, undoneRun)) }
-    const next = await undoExchange(settled, exchange, undoRun)
+    const next = await undoExchange(settledChat(latest.current, undoneRun), exchange, undoRun)
     setUndoing(false)
-    if (next === undefined) return false
+    if (next === undefined) return undefined
     returnToComposer.current = focus && document.activeElement === document.body
     shown(next)
-    return next.exchanges[exchange]?.end === "undone"
+    return next
+  }
+
+  const undo = async (exchange: number, focus = true) =>
+    (await undone(exchange, focus))?.exchanges[exchange]?.end === "undone"
+
+  async function ready() {
+    const now = () => airaNow(latest.current.exchanges, false, true)
+    if (now().end !== "working") await Promise.all([finishing.current, taking.current])
+    return now()
+  }
+
+  async function takeBack(runs: readonly string[]) {
+    if ((await ready()).end === "working") return "working"
+    return takeBackRuns(latest.current, runs, undoRun, (exchange) => undone(exchange, false))
   }
 
   function newChat() {

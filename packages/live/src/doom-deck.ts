@@ -26,7 +26,16 @@ import { caughtUpTo, offline, reachOf } from "./doom-reach.js"
 import { watchNewer } from "./doom-newer.js"
 import { judged, senderOf } from "./doom-send.js"
 import { dropNotices, lostBlockEdits, setAsideBy } from "./doom-set-aside.js"
-import { forgetSteps, heldBySteps, joinStep, recordStep, relaySteps, type Step, topStep } from "./doom-steps.js"
+import {
+  forgetSteps,
+  heldBySteps,
+  joinStep,
+  newestStep,
+  recordStep,
+  relaySteps,
+  type Step,
+  topStep,
+} from "./doom-steps.js"
 import { statusOf, type DeckStatus } from "./doom-status.js"
 import { keepDoom, type DoomStorage } from "./doom-storage.js"
 import { openAsk } from "./open-ask.js"
@@ -54,6 +63,7 @@ import {
 export type { DoomDeck } from "./doom-deck-types.js"
 
 const estimate = doom.measureWith({})
+const nothing = { ok: false, reason: "nothing" } as const
 
 export function connected(
   wire: DoomRemote,
@@ -418,6 +428,7 @@ export function connected(
   }
 
   function turn(from: Step[], to: Step[]): Turned {
+    if (!edits()) return nothing
     const now = view()
     const top = topStep(from, now, undoReach())
     if (typeof top === "string") return { ok: false, reason: top }
@@ -574,12 +585,13 @@ export function connected(
     push,
     role: () => role,
     lost: () => lost,
-    undo: () => (edits() ? turn(undoSteps, redoSteps) : { ok: false, reason: "nothing" }),
-    redo: () => (edits() ? turn(redoSteps, undoSteps) : { ok: false, reason: "nothing" }),
-    undoRun: (run) => (edits() ? runTurns.undoRun(run) : Promise.resolve({ ok: false, reason: "nothing" })),
-    redoRun: (run) => (edits() ? runTurns.redoRun(run) : Promise.resolve({ ok: false, reason: "nothing" })),
+    undo: () => turn(undoSteps, redoSteps),
+    redo: () => turn(redoSteps, undoSteps),
+    newest: (kind) => newestStep(kind, undoSteps, redoSteps, view()),
+    undoRun: (run) => (edits() ? runTurns.undoRun(run) : Promise.resolve(nothing)),
+    redoRun: (run) => (edits() ? runTurns.redoRun(run) : Promise.resolve(nothing)),
     runTimes: runTurns.runTimes,
-    redoable: (run) => (edits() ? runTurns.redoable(run) : Promise.resolve({ ok: false, reason: "nothing" })),
+    redoable: (run) => (edits() ? runTurns.redoable(run) : Promise.resolve(nothing)),
     sync,
     catchUp,
     ...following.shown,
