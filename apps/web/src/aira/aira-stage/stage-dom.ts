@@ -5,6 +5,7 @@ import { clamp, mixInk } from "@/motion/motion"
 import { readTyped } from "./typed-words"
 
 const strip = 40
+const normalLine = 1.2
 const pop = [{ transform: "scale(1.2, 0.78)" }, { transform: "scale(0.95, 1.07)", offset: 0.4 }, { transform: "none" }]
 
 export function readStage(canvas: HTMLCanvasElement, pen: CanvasRenderingContext2D, panel: HTMLElement) {
@@ -82,7 +83,7 @@ export function readStage(canvas: HTMLCanvasElement, pen: CanvasRenderingContext
           x,
           width,
           bottom: y + height - Number.parseFloat(style.paddingBottom),
-          lineHeight: Number.parseFloat(style.lineHeight),
+          lineHeight: Number.parseFloat(style.lineHeight) || Number.parseFloat(style.fontSize) * normalLine,
         },
         (each) => pen.measureText(each).width,
       )
