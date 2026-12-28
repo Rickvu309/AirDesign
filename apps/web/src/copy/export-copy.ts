@@ -11,6 +11,7 @@ export const exportCopy = {
   exporting: "Exporting…",
   exportingProgress: (done: number, total: number) => `Exporting ${String(done)} of ${String(total)}…`,
   cancel: "Cancel",
+  drawingsMissing: "Unable to export. Some drawings didn’t load.",
   tryAgain: "Try again",
 } as const
 

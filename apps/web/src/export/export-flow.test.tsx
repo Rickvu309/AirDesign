@@ -54,8 +54,8 @@ const target: ExportTarget = {
   assetUrl: () => undefined,
 }
 
-function Harness({ slides = target.slides }: Partial<Pick<ExportTarget, "slides">>) {
-  flow = useExport({ ...target, slides })
+function Harness({ slides = target.slides, load }: Partial<Pick<ExportTarget, "slides" | "load">>) {
+  flow = useExport({ ...target, slides, ...(load === undefined ? {} : { load }) })
   return null
 }
 
@@ -224,6 +224,25 @@ it("exports the same pages again, whatever the dialog now holds, and asks once n
   expect({ open: flow.control.open, tab: flow.control.tab }).toEqual({ open: true, tab: "export" })
   await act(async () => flow.control.close())
   await act(async () => root.render(openedAs("deck", <Harness />)))
+})
+
+it("waits for drawings still loading before it prints, and stops when the person closes the dialog", async () => {
+  let done = (_loaded: boolean) => {}
+  const load = () => new Promise<boolean>((resolve) => (done = resolve))
+  await act(async () => root.render(openedAs("deck", <Harness load={load} />)))
+  await act(async () => flow.control.setChoice({ ...flow.control.choice, format: "pdf" }))
+  await act(async () => flow.control.print())
+  expect(flow.control.printing?.loading).toBe(true)
+  await act(async () => done(true))
+  expect(flow.control.printing).toMatchObject({ format: "pdf" })
+  expect(flow.control.printing?.loading).toBeUndefined()
+  await act(async () => flow.control.print())
+  await act(async () => flow.control.close())
+  await act(async () => done(true))
+  expect(flow.control.printing).toBeNull()
+  await act(async () => flow.control.print())
+  await act(async () => done(false))
+  expect([flow.control.printing, flow.failed]).toEqual([null, "drawings"])
 })
 
 it("stops painting when the editor closes mid-export", async () => {

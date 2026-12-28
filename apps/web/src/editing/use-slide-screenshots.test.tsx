@@ -3,17 +3,24 @@ import { createRoot, type Root } from "react-dom/client"
 import { afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest"
 import { quietFor, useSlideScreenshots } from "./use-slide-screenshots"
 
-const world = vi.hoisted(() => ({ reported: 0 }))
+type Report = {
+  readonly ready: (slide: string) => boolean
+  readonly capture: (slide: string) => Promise<unknown>
+}
+
+const world = vi.hoisted(() => ({ reported: 0, report: undefined as Report | undefined }))
 
 vi.mock("./slide-screenshot-report", () => ({
-  reportSlideScreenshots: async () => {
+  reportSlideScreenshots: async (report: Report) => {
     world.reported += 1
+    world.report = report
     return true
   },
   unresolvedAssets: () => [],
+  picturesOn: (_view: unknown, slide: string) => [`${slide} drawing`],
 }))
 
-vi.mock("./slide-capture", () => ({ captureSlide: async () => null }))
+vi.mock("./slide-capture", () => ({ captureSlide: async () => "shot" }))
 
 let root: Root | null = null
 
@@ -32,6 +39,7 @@ beforeAll(async () => {
 beforeEach(() => {
   vi.useFakeTimers()
   world.reported = 0
+  world.report = undefined
 })
 
 afterEach(async () => {
@@ -64,9 +72,12 @@ function fakeClient() {
   }
 }
 
-async function mount(client: ReturnType<typeof fakeClient>["client"]): Promise<void> {
+async function mount(
+  client: ReturnType<typeof fakeClient>["client"],
+  pictures?: Parameters<typeof useSlideScreenshots>[3],
+): Promise<void> {
   function Host() {
-    useSlideScreenshots(client as never, () => undefined)
+    useSlideScreenshots(client as never, () => undefined, undefined, pictures)
     return null
   }
   root = createRoot(document.createElement("div"))
@@ -118,4 +129,32 @@ it("reports a change at once when the last report is a quiet moment old, as when
   held.notify()
   await pass(0)
   expect(world.reported).toBe(2)
+})
+
+it("loads a slide's drawings before it takes the screenshot, and takes none when one does not come", async () => {
+  vi.useRealTimers()
+  const { client, state } = fakeClient()
+  state.wanted = true
+  const asked: string[] = []
+  let done = (_loaded: boolean) => {}
+  await mount(client, {
+    landed: (asset) => asset !== "far drawing",
+    load: (assets) => {
+      asked.push(...assets)
+      return new Promise((resolve) => (done = resolve))
+    },
+  })
+  await vi.waitFor(() => expect(world.report).toBeDefined())
+  expect([world.report!.ready("near"), world.report!.ready("far")]).toEqual([true, false])
+  expect(asked).toEqual([])
+  const taken = vi.fn()
+  const taking = world.report!.capture("near").then(taken)
+  expect(asked).toEqual(["near drawing"])
+  expect(taken).not.toHaveBeenCalled()
+  done(true)
+  await taking
+  expect(taken).toHaveBeenCalledWith("shot")
+  const late = world.report!.capture("near")
+  done(false)
+  expect(await late).toBeNull()
 })

@@ -244,7 +244,7 @@ export function DoomCanvas(props: CanvasProps) {
     slide,
     size,
     onSelection,
-    pictures,
+    pictures: { ...pictures, assetUrl: (asset) => props.assets.thumbAt(0, size)(asset, { w: 0, h: 0 }) },
     onExport: props.onExport,
   })
 

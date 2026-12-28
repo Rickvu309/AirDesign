@@ -36,6 +36,15 @@ it("paints an SVG another person or agent added only from the server's drawing o
   expect(arrived.sort()).toEqual(["mine", "photo", "theirs"])
 })
 
+it("names another person's SVG and leaves its drawing to be asked for", async () => {
+  vi.stubGlobal("fetch", async () => Promise.reject(new Error("asked")))
+  const { readViews } = await import("./use-asset-urls")
+  const named: string[] = []
+  const views = await readViews("deck", ["theirs", "mine", "photo"], undefined, (sha256) => named.push(sha256))
+  expect(named).toEqual(["theirs"])
+  expect([...views.keys()]).toEqual(["mine", "photo"])
+})
+
 it("never paints the stored SVG when the server refuses to draw it", async () => {
   vi.stubGlobal("fetch", async () => new Response(null, { status: 404 }))
   const { readViews } = await import("./use-asset-urls")

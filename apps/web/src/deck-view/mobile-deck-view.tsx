@@ -27,6 +27,7 @@ import { deckViewCopy, emptyDeckViewCopy } from "@/copy/deck-view-copy"
 import { pageLoadCopy } from "@/copy/page-load-copy"
 import { productCopy } from "@/copy/product-copy"
 import { slideViewCopy } from "@/copy/slide-view-copy"
+import { useDrawingsAhead } from "@/editing/next-pictures"
 import { useSmallFirstUrls } from "@/editing/use-asset-urls"
 import { useEditingNow } from "@/editing/use-editing-now"
 import { useSlideScreenshots } from "@/editing/use-slide-screenshots"
@@ -204,8 +205,9 @@ function AiraLayout({
   )
   const shown = slides[at]
   const assets = useSmallFirstUrls(client.deck, view, shown)
-  const { assetUrl, paintUrl } = assets
-  useSlideScreenshots(client, assetUrl)
+  const { assetUrl, paintUrl, thumbAt } = assets
+  useSlideScreenshots(client, assetUrl, undefined, assets)
+  useDrawingsAhead(assets.lead, client.view, slides, at, false)
   const [grid, setGrid] = useState(false)
   const [stage, room] = useRoom("aira")
   const glow = useRef<HTMLDivElement>(null)
@@ -215,7 +217,7 @@ function AiraLayout({
     if (focusOnOpen) stage.current?.focus({ preventScroll: true })
   }, [focusOnOpen, stage])
   const swipe = useRef<{ readonly pointer: number; readonly x: number; readonly y: number } | null>(null)
-  const photo = usePhonePhoto(client, view, shown, assetUrl)
+  const photo = usePhonePhoto(client, view, shown, assets.landed)
   const { size } = doom.deckOf(view)
   const width = room === null ? 0 : fitWidth(room, size, 0, 16)
   const sideways = canEditSideways()
@@ -334,7 +336,7 @@ function AiraLayout({
             <AiraDeckPanel
               deck={client}
               editingRuns={editingRuns}
-              assetUrl={assetUrl}
+              assetUrl={thumbAt(0, size)}
               Slide={ChatSlide}
               target={target}
               hasSlides={slides.length > 0}
@@ -354,7 +356,7 @@ function AiraLayout({
             view={view}
             slides={slides}
             at={at}
-            assetUrl={paintUrl}
+            thumbAt={thumbAt}
             onChoose={(index) => {
               setGrid(false)
               choose(index)

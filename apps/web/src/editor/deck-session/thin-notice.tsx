@@ -11,6 +11,7 @@ type Shown = { readonly text: string; readonly action?: string }
 
 const plainNotices = {
   "export-failed": { text: productCopy.exportFailed, action: exportCopy.tryAgain },
+  "export-drawings": { text: exportCopy.drawingsMissing, action: exportCopy.tryAgain },
   "picture-type": { text: pictureCopy["picture-type"] },
   "picture-size": { text: pictureCopy["picture-size"] },
   "picture-unread": { text: pictureCopy["picture-unread"] },

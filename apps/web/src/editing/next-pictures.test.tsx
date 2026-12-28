@@ -1,4 +1,5 @@
 import * as doom from "@airdesign/doom"
+import type { DrawingLead } from "./drawing-views"
 import { testTheme } from "@airdesign/doom/testing"
 import { act } from "react"
 import { afterAll, afterEach, beforeEach, expect, it, vi } from "vitest"
@@ -10,7 +11,7 @@ for (const name of ["window", "document", "HTMLElement", "Element", "Node"])
   vi.stubGlobal(name, name === "window" ? window : Reflect.get(window, name))
 vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true)
 const { createRoot } = await import("react-dom/client")
-const { useNextPictures } = await import("./next-pictures")
+const { useDrawingsAhead, useNextPictures } = await import("./next-pictures")
 
 type Asked = { readonly name: string; readonly picture: FakeImage }
 let wire: Asked[] = []
@@ -209,6 +210,37 @@ it("stops at a picture that fails and tries it once more when the connection ret
   expect(onTheWire()).toBe("b")
   await settle("b")
   expect(onTheWire()).toBe("c")
+})
+
+it("plans the whole deck's drawings up to 30 MB, every later slide while presenting, and none ahead when the browser saves data", async () => {
+  const view = deckOf(["a", "b", "c", "d"])
+  const slides = doom.slidesOf(view).map(({ id }) => id)
+  const root = createRoot(window.document.createElement("div"))
+  const leads: DrawingLead[] = []
+  const lead = (now: DrawingLead) => void leads.push(now)
+  function Ahead({ at, presenting }: { readonly at: number; readonly presenting: boolean }) {
+    useDrawingsAhead(lead, () => view, slides, at, presenting)
+    return null
+  }
+  const plan = async (at: number, presenting: boolean) => {
+    await act(async () => root.render(<Ahead at={at} presenting={presenting} />))
+    const now = leads.at(-1)!
+    return [
+      now.slides
+        .flatMap(now.on)
+        .map((each) => each[0])
+        .join(""),
+      now.soon,
+      now.bytesMost,
+    ]
+  }
+  close = () => act(async () => root.unmount())
+  expect(await plan(0, false)).toEqual(["abcd", 1, 30_000_000])
+  expect(await plan(2, false)).toEqual(["cdab", 2, 30_000_000])
+  expect(await plan(1, true)).toEqual(["bcd", 2, Infinity])
+  connection.saveData = true
+  expect(await plan(0, false)).toEqual(["ab", 2, 30_000_000])
+  expect(await plan(0, true)).toEqual(["abcd", 2, Infinity])
 })
 
 const copy = (each: string) => `/copy/${each.toUpperCase()}`
