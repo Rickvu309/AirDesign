@@ -252,7 +252,7 @@ async function find({ scene, id, shot, frame, x, y }: LookAsk) {
   say({
     kind: "looked",
     id,
-    seen: { boxes: set.boxes(shot, camera), letters: set.letterBoxes(camera), hit: set.pick(camera, x, y) },
+    seen: { boxes: set.boxes(shot, camera), letters: set.letterBoxes(camera), hit: set.pick(camera, x, y), layers: [] },
   })
 }
 
@@ -270,6 +270,7 @@ async function errands() {
 
 async function hurry() {
   while (hurried()) {
+    await pause.turn()
     const now = live
     live = null
     if (now !== null) await attempt(null, async () => drawLive(now))

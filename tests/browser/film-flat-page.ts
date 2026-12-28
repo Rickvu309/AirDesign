@@ -1,4 +1,5 @@
 import { type OpenFilm, openFilm } from "../../packages/film/src/index.ts"
+import { isFlat } from "../../packages/film/src/film.ts"
 import { openTypeface } from "../../packages/film/src/flat/typeface.ts"
 import {
   flatFilm,
@@ -210,6 +211,62 @@ async function recorded(frames: readonly number[]) {
   return { seen, kept, failed: [...bar.failed, ...failed] }
 }
 
+async function touched() {
+  const { film, player, failed } = await opened()
+  const [press] = film.shots
+  const canvas = document.querySelector("canvas")!
+  const middleOf = async () => {
+    const { layers } = await player.layers()
+    const { matrix, w, h } = layers.find(({ id }) => id === "send")!
+    const [a, b, c, d, x, y] = matrix
+    return [a * (w / 2) + c * (h / 4) + x, b * (w / 2) + d * (h / 4) + y] as const
+  }
+  const shown = (spot: Spot) => {
+    const data = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height).data
+    return colourAt(data, [Math.round(spot[0] * canvas.width), Math.round(spot[1] * canvas.height)], canvas.width)
+  }
+  const becomes = async (spot: Spot, orange: boolean) => {
+    const until = performance.now() + 4000
+    const is = () => shown(spot)[2]! < 100
+    while (is() !== orange && performance.now() < until) await new Promise(requestAnimationFrame)
+    return is() === orange
+  }
+  if (press === undefined || !isFlat(press)) throw new Error("no flat shot")
+  const movedTo = (y: number) => ({
+    ...press,
+    layers: press.layers.map((each) => (each.id === "send" ? { ...each, box: { ...each.box, y } } : each)),
+  })
+  const moved = movedTo(860)
+  player.seek(18)
+  const was = await middleOf()
+  const seen = [await becomes(was, true)]
+  const names = (await player.layers()).under(...was).map(({ id }) => id)
+  player.try(moved)
+  const is = await middleOf()
+  seen.push(await becomes(is, true), await becomes(was, false))
+  player.try(null)
+  seen.push(await becomes(was, true), await becomes(is, false))
+  player.try(moved)
+  player.set({ ...film, shots: [moved, ...film.shots.slice(1)] })
+  seen.push(await becomes(is, true), await becomes(was, false))
+  const long = performance.now() + 1500
+  let followed = false
+  for (let step = 0; !followed && performance.now() < long; step++) {
+    for (let more = 0; more < 5; more++) player.try(movedTo(660 + (step % 2) + more / 5))
+    await new Promise(requestAnimationFrame)
+    followed = shown(was)[2]! < 100
+  }
+  seen.push(followed)
+  player.set({ ...film, shots: [moved, ...film.shots.slice(1)] })
+  player.try(press)
+  const kept = (await middleOf())[1]
+  seen.push(await becomes(was, true), kept === was[1])
+  for (let frame = 0; frame < 8; frame++) await new Promise(requestAnimationFrame)
+  seen.push(shown(was)[2]! < 100)
+  await player.close()
+  return { names, down: is[1] - was[1], seen, failed }
+}
+
 async function paused(frames: readonly number[]) {
   const { film, player, failed } = await opened(pausingBar)
   const kept = await coveredIn(await player.export(), frames, film.fps)
@@ -236,6 +293,7 @@ export const flatTries = {
   paused,
   recorded,
   taken,
+  touched,
 }
 
 Object.assign(window, { filmTries: flatTries })

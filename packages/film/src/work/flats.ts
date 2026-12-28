@@ -217,7 +217,7 @@ export function flatsOf(media: Media) {
       (box) =>
         box !== null && at.x >= box.x && at.x <= box.x + box.width && at.y >= box.y && at.y <= box.y + box.height,
     )
-    return { boxes, letters: [], hit: slot < 0 ? null : { slot } }
+    return { boxes, letters: [], hit: slot < 0 ? null : { slot }, layers: player.placed(beat) }
   }
 
   return { drawFlat, findFlat, standsStill }

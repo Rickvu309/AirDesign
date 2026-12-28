@@ -12,17 +12,21 @@ import { pieceMatrix, type writer } from "./writing.js"
 
 export const within = (value: number) => Math.min(1, Math.max(0, value))
 
-export function uncover(
-  brush: Brush,
-  { reveal, side }: Now,
-  { w, h }: { readonly w: number; readonly h: number },
-  reach: number,
-) {
-  if (reveal >= 1) return
+type Size = { readonly w: number; readonly h: number }
+
+export function shownPart({ reveal, side }: Now, { w, h }: Size, reach: number) {
   const kept = within(reveal)
-  const [left, top] = [side === "right" ? w * (1 - kept) : -reach, side === "bottom" ? h * (1 - kept) : -reach]
-  const right = side === "left" ? w * kept : w + reach
-  const bottom = side === "top" ? h * kept : h + reach
+  return {
+    left: side === "right" ? w * (1 - kept) : -reach,
+    top: side === "bottom" ? h * (1 - kept) : -reach,
+    right: side === "left" ? w * kept : w + reach,
+    bottom: side === "top" ? h * kept : h + reach,
+  }
+}
+
+export function uncover(brush: Brush, now: Now, size: Size, reach: number) {
+  if (now.reveal >= 1) return
+  const { left, top, right, bottom } = shownPart(now, size, reach)
   brush.beginPath()
   brush.rect(left, top, right - left, bottom - top)
   brush.clip()

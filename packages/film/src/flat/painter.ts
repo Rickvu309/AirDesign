@@ -30,6 +30,7 @@ import { type Moment, noticed } from "./mean.js"
 import { type Icons, paintIcon } from "./icons.js"
 import { moverOf, type Now, sayingAt, type Steered } from "./motion.js"
 import { sighterOf } from "./sight.js"
+import { masked, placedIn } from "./placed.js"
 import { raised } from "./raised.js"
 import { reacher, unseen } from "./reach.js"
 import { backdrops } from "./glass.js"
@@ -53,10 +54,16 @@ const bare = (source: Resolved): Resolved => ({ ...source, children: [] })
 type Kept = {
   readonly steered?: Steered
   readonly bodies?: ReadonlyMap<string, Resolved>
+  readonly lands?: ReadonlyMap<string, number>
   readonly sees?: FlatShot
 }
 
-export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steered, bodies, sees = shot }: Kept = {}) {
+export function painterOf(
+  shot: FlatShot,
+  tools: Tools,
+  assets: Assets,
+  { steered, bodies, lands, sees = shot }: Kept = {},
+) {
   const mover = moverOf(shot, steered, sees)
   const sightOf = sighterOf(sees, steered === undefined && sees === shot ? mover : moverOf(sees))
   let words = mover
@@ -356,14 +363,7 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
   }
 
   function paintAll(at: At, nodes: readonly Resolved[]) {
-    const runs: { mask: Resolved | null; nodes: Resolved[] }[] = []
-    let mask: Resolved | null = null
-    for (const node of nodes) {
-      if (node.mask) mask = node
-      else if (runs.at(-1)?.mask === mask) runs.at(-1)!.nodes.push(node)
-      else runs.push({ mask, nodes: [node] })
-    }
-    for (const { mask: own, nodes: listed } of runs) {
+    for (const { mask: own, nodes: listed } of masked(nodes)) {
       const run = raised(mover, listed, at.beat)
       if (own === null) {
         paintRun(at, run)
@@ -493,5 +493,10 @@ export function painterOf(shot: FlatShot, tools: Tools, assets: Assets, { steere
     return ids.map((id) => found.get(id) ?? null)
   }
 
-  return { draw, cornersOf }
+  const placed = (before: string, beat: number, outer?: Matrix) => {
+    const viewOf = (id: string) => wayFor({ width: 1, height: shot.size.h / shot.size.w }, id, outer)(beat)
+    return placedIn({ shot, before, mover, out: loosenedAt(beat), viewOf, bodies, lands }, beat)
+  }
+
+  return { draw, cornersOf, placed }
 }

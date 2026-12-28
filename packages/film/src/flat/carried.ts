@@ -16,6 +16,7 @@ export type Carried = {
   readonly shot: FlatShot
   readonly steered: ReadonlyMap<string, (beat: number) => Now>
   readonly bodies: ReadonlyMap<string, Resolved>
+  readonly lands: ReadonlyMap<string, number>
 }
 
 const leaves = 0.4
@@ -96,6 +97,7 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
   const add = (id: string, track: Track) => (motion[id] = [...(motion[id] ?? []), track])
   const steered = new Map<string, (beat: number) => Now>()
   const bodies = new Map<string, Resolved>()
+  const lands = new Map<string, number>()
   const moving: Mover = { ...arriving, now: (id, beat) => steered.get(id)?.(beat) ?? arriving.now(id, beat) }
   const beside = new Map<string, readonly Resolved[]>()
   const freed = new Set<string>()
@@ -303,9 +305,10 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
       eased: (beat) => feelAt(feel, Math.max(0, beat - span.at) / (span.end - span.at)),
     })
     const kept = (beat: number) => arriving.now(id, beat)
+    for (const each of [id, freeId(id), ...copies.map((copy) => copy.id)]) lands.set(each, span.end)
     if (free) {
       freed.add(id)
-      const lands = (beat: number) => along(beat, span.share(settles), span.end)
+      const landed = (beat: number) => along(beat, span.share(settles), span.end)
       const landing = (beat: number) => {
         const now = to(beat)
         const holder = holderAt(path, beat)
@@ -314,12 +317,12 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
       }
       steered.set(freeId(id), (beat) => {
         const now = beat < span.end ? to(beat) : kept(beat)
-        return { ...now, opacity: now.opacity * Math.min(1, 2 - 2 * lands(beat)) }
+        return { ...now, opacity: now.opacity * Math.min(1, 2 - 2 * landed(beat)) }
       })
       steered.set(id, (beat) => {
         if (beat >= span.end) return kept(beat)
-        const now = lands(beat) > 0 ? landing(beat) : kept(beat)
-        return { ...now, opacity: now.opacity * Math.min(1, 2 * lands(beat)) }
+        const now = landed(beat) > 0 ? landing(beat) : kept(beat)
+        return { ...now, opacity: now.opacity * Math.min(1, 2 * landed(beat)) }
       })
       loose.push({ id, top, copies })
     } else {
@@ -437,5 +440,5 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
     const { id } = path.at(-1)!
     return { was, layer: freed.has(id) ? freeId(id) : id, view: across(was.top, path[0]!.id) }
   })
-  return { shot: { ...shot, motion: repointed(shot, steered, landed) }, steered, bodies }
+  return { shot: { ...shot, motion: repointed(shot, steered, landed) }, steered, bodies, lands }
 }

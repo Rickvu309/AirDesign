@@ -94,6 +94,15 @@ export function rider(scene: Scene, mover: Mover, across: Across) {
   }
 }
 
+export const ridesAt = (tracks: readonly Track[] = [], beat: number): boolean =>
+  tracks.some(({ by, part, keys }) => {
+    if (by !== undefined || part !== undefined) return false
+    const places = placesOf(keys)
+    const next = places.findIndex(({ at }) => at > beat)
+    const [from, to] = [places.at(next < 0 ? -1 : Math.max(0, next - 1)), places[next]]
+    return (from !== undefined && "on" in from.value) || (to !== undefined && "on" in to.value && to.feel !== "cut")
+  })
+
 type Span = { readonly from: number; readonly to: number }
 
 const meeting = (one: Span, other: Span): Span => ({
