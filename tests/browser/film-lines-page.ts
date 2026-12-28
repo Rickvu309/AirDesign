@@ -146,5 +146,39 @@ async function edges(frames: readonly number[]) {
   return places
 }
 
-export const lineTries = { seen, edges }
+async function finePicture() {
+  const sheet = new OffscreenCanvas(500, 500)
+  const pen = sheet.getContext("2d")!
+  pen.fillStyle = "white"
+  for (let at = 0; at < 500; at += 7) pen.fillRect(at, 0, 3, 500)
+  return sheet.convertToBlob()
+}
+
+async function inCircle() {
+  const oval = { kind: "ellipse" } as const
+  const shot: FlatShot = {
+    ...shotOf("camera"),
+    camera: [],
+    ground: { kind: "solid", color: "#000000", opacity: 1 },
+    layers: [
+      layer("square", [100, 100, 200, 200], { fills: shown }),
+      layer("circle", [400, 100, 200, 200], { fills: shown, geometry: oval }),
+    ],
+  }
+  const player = await openFilm({
+    film: { shape: "16:9", bpm: 120, fps: 30, material: [], shots: [shot] },
+    canvas: document.querySelector("canvas")!,
+    media: finePicture,
+  })
+  const pen = new OffscreenCanvas(size.w, size.h).getContext("2d", { willReadFrequently: true })!
+  pen.drawImage((await player.draw(shot, 0, { width: size.w, height: size.h }, 64))!, 0, 0)
+  await player.close()
+  const [square, circle] = [150, 450].map((left) => pen.getImageData(left, 150, 100, 100).data)
+  return {
+    shades: new Set(square).size,
+    apart: Math.max(...Array.from(square!, (each, at) => Math.abs(each - circle![at]!))),
+  }
+}
+
+export const lineTries = { seen, edges, inCircle }
 Object.assign(window, { filmTries: lineTries })

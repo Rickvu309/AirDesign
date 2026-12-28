@@ -60,7 +60,7 @@ export function painterOf(
   const sightOf = sighterOf(sees, steered === undefined && sees === shot ? mover : moverOf(sees))
   let words = mover
   const pool = sheets(tools)
-  const fills = filler(tools, assets.pictures)
+  const fills = filler(tools, pool, assets.pictures)
   const shades = shadower(tools, pool)
   const paintBackdrop = backdrops(tools, pool, shades)
   const paintJoined = joiningFades(tools, pool)

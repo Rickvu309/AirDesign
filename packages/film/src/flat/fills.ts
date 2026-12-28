@@ -8,8 +8,9 @@ import {
   roundedRectPath,
   straightStops,
 } from "@airdesign/doom"
-import type { Brush, Sheet, Tools } from "./brush.js"
+import { type Brush, lay, setMatrix, type Sheet, type Sheets, type Tools } from "./brush.js"
 import { cornersOfBox, cutsCleanly, insideBy, outsideOf } from "./edges.js"
+import { around, cornersIn, grown, type Matrix, shared } from "./geometry.js"
 
 type Image = Extract<ResolvedPaint, { kind: "image" }>
 type Gradient = Extract<ResolvedPaint, { kind: "gradient" }>
@@ -105,9 +106,32 @@ function developed(data: Uint8ClampedArray, { exposure = 0, contrast = 0, satura
 }
 
 type Boxed = { readonly w: number; readonly h: number; readonly corners: ReturnType<typeof cornersOfBox> }
+const spareOf = (from: number, side: number, room: number, need: number) => {
+  const beyond = (over: number) => (over < -1e-3 ? 0 : Math.max(0, need - over))
+  return [beyond(-from), beyond(from + side - room)] as const
+}
+
 type Placed = { readonly picture: Picture; readonly places: readonly Rect[] }
 
-export function filler({ sheet, path }: Tools, pictures: Pictures) {
+export function filler({ sheet, path }: Tools, pool: Sheets, pictures: Pictures) {
+  function paintShaped(brush: Brush, source: CanvasImageSource, place: Rect, shape: Path2D) {
+    const { a, b, c, d, e, f } = brush.getTransform()
+    const matrix: Matrix = [a, b, c, d, e, f]
+    const room = { x: 0, y: 0, w: brush.canvas.width, h: brush.canvas.height }
+    const area = shared(grown(around(cornersIn(matrix, place)), 1), room)
+    if (area.w === 0) return
+    const group = pool.take(area)
+    group.brush.imageSmoothingEnabled = true
+    group.brush.imageSmoothingQuality = "high"
+    setMatrix(group.brush, matrix, area)
+    group.brush.drawImage(source, place.x, place.y, place.w, place.h)
+    group.brush.globalCompositeOperation = "destination-in"
+    group.brush.fillStyle = "black"
+    group.brush.fill(shape)
+    lay({ brush, region: room }, group, brush.globalAlpha)
+    pool.give(group)
+  }
+
   function paintPicture(brush: Brush, { picture, places }: Placed, shape: Path2D, { w, h, corners }: Boxed) {
     const { source, width, height } = picture
     brush.imageSmoothingEnabled = true
@@ -122,14 +146,17 @@ export function filler({ sheet, path }: Tools, pictures: Pictures) {
     }
     if (place === undefined || others.length > 0 || zoom === 0) return hard()
     if (cutsCleanly([a, b, c, d, e, f], { w, h }, corners, { w: across, h: down })) return hard()
+    if (corners === null) return paintShaped(brush, source, place, shape)
     const ink = brush.createPattern(source, "no-repeat")
     if (ink === null) return hard()
-    const spare = 0.5 * Math.max(1 / zoom, place.w / width)
-    const [wide, tall] = [(place.w + 2 * spare) / width, (place.h + 2 * spare) / height]
-    ink.setTransform({ a: wide, b: 0, c: 0, d: tall, e: place.x - spare, f: place.y - spare })
+    const need = 0.5 * Math.max(1 / zoom, place.w / width)
+    const [left, right] = spareOf(place.x, place.w, w, need)
+    const [top, bottom] = spareOf(place.y, place.h, h, need)
+    const [wide, tall] = [(place.w + left + right) / width, (place.h + top + bottom) / height]
+    ink.setTransform({ a: wide, b: 0, c: 0, d: tall, e: place.x - left, f: place.y - top })
     brush.fillStyle = ink
-    const inset = 0.5 / zoom
-    if (corners === null || Math.min(w, h) <= 4 * inset) {
+    const inset = 0.48 / zoom
+    if (Math.min(w, h) <= 4 * inset) {
       brush.fill(shape)
       return
     }

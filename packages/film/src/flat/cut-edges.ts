@@ -1,7 +1,7 @@
 import { identityMatrix, multiplyMatrix } from "@airdesign/doom"
 import { type Brush, lay, type Layer, type Region, setMatrix, type Sheets, type Tools } from "./brush.js"
-import { type At, type Drawing, type filmer, inGroup } from "./filmed.js"
 import { type Corners, cutsCleanly, outsideOf, type Size } from "./edges.js"
+import { type At, type Drawing, type filmer, inGroup } from "./filmed.js"
 import { grown, type Matrix, shared } from "./geometry.js"
 import type { Way } from "./smear.js"
 

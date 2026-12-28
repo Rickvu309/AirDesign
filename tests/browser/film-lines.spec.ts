@@ -52,3 +52,10 @@ test("the edge of a cut picture or card glides instead of jumping from pixel to 
     expect(Math.abs(seen.at(-1)! - seen[0]!), name).toBeGreaterThan(1.5)
   }
 })
+
+test("a picture in a circle is as sharp as the same picture in a square", async ({ page }) => {
+  await openFilmPage(page, built)
+  const { shades, apart } = await page.evaluate(async () => (window as unknown as Tries).filmTries.inCircle())
+  expect(shades).toBeGreaterThan(5)
+  expect(apart).toBeLessThanOrEqual(1)
+})
