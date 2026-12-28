@@ -1,5 +1,6 @@
 import { accountRoutes, oauthRoutes, signOutRoutes } from "@airdesign/catalog"
 import { useEffect, useRef, useState } from "react"
+import { forgetFilms } from "@/account/sign-out"
 import type { ConsentAgent } from "@/connect/agent-pair"
 import { ConnectError } from "@/connect/connect-error"
 import { ApproveAgent } from "@/connect/approve-agent"
@@ -252,8 +253,12 @@ export function OAuthAuthorize() {
 
   async function switchAccount() {
     const reply = await post(signOutRoutes.session.path, {})
-    if (reply?.response.ok) window.location.assign(signInAddress())
-    else setView({ kind: "unavailable" })
+    if (reply?.response.ok !== true) {
+      setView({ kind: "unavailable" })
+      return
+    }
+    await forgetFilms()
+    window.location.assign(signInAddress())
   }
 
   async function allow(consent: Consent) {

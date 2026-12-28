@@ -210,9 +210,9 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
     "screen-layout",
     "newer-build",
     "usage-load",
-    "season",
     "save-account-name",
     "switch",
+    "season",
     "copy-icon-swap",
   ])
   const chunk = assets.find((name) => /^layout-[\w-]{8}\.js$/.test(name))
