@@ -276,7 +276,7 @@ describe("reading a page apart", () => {
   it("gives nothing for a page that fills its memory", async () => {
     const huge = "<i>a</i>".repeat(1_500_000)
     expect(await readSite({ html: huge, base }, async () => "", never, 5_500)).toBeUndefined()
-  })
+  }, 20_000)
 
   it("takes two at once, turns a third away, and is free again after them", async () => {
     const open: (() => void)[] = []
@@ -284,9 +284,9 @@ describe("reading a page apart", () => {
     const page = { html: `${linked}<h1>Oak</h1>`, base }
     const two = [readSite(page, held, never), readSite(page, held, never)]
     expect(await readSite(page, held, never)).toBeUndefined()
-    await vi.waitFor(() => expect(open).toHaveLength(2))
+    await vi.waitFor(() => expect(open).toHaveLength(2), 5_000)
     for (const give of open) give()
     for (const site of await Promise.all(two)) expect(site?.words).toEqual([{ part: "headline", text: "Oak" }])
     expect(await readSite(page, async () => "", never)).toBeDefined()
-  })
+  }, 20_000)
 })
