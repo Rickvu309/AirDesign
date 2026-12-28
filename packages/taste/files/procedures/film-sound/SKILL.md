@@ -31,6 +31,7 @@ What moves makes its own quiet sound, on the beat you see it, on its side of the
 ## Music and hits
 
 - `variables({ tempo, key, music })`. `juice` is bright and bouncing, `midnight` is slow and deep, `parade` is proud and marching, `calm` is a soft bed for app films. Tempo 84 to 96 for something precious, 108 to 118 for most, 124 to 132 for sport and play.
+- **Their own song**: `variables({ song: { sha256, bytes, name } })` with an MP3, M4A or WAV takes the music's place. It starts at a good part by itself, or at `from`, in seconds, while enough of it is left for the film. `song: { from: 20 }` alone moves the start, `song: null` or another `music` takes it out. It never moves your cuts. Say once that they need the rights, unless the app already did.
 - In a film of photos, `sound` on a shot plays on its first beat, where the picture cuts: `hit`, `slice`, `glass`, `flutter`, `rise`, `drop`, `breath`. A shot without `sound` cuts in silence. The music plays by itself.
 - **Three to five sounds in a film, not one on each cut.** `hit` on the first shot, `rise` on the breath, `drop` on the great moment, `hit` where the name lands. A sound that is everywhere is nowhere.
 - In a film of photos `breath` or `rise` takes the music down, so the moment after it is louder without being louder.

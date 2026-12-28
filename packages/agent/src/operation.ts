@@ -17,6 +17,8 @@ import type {
   RecordingAsk,
   SplitAsk,
   TraceCrop,
+  SongAsk,
+  SongKept,
   TraceResult,
 } from "./deck-host.js"
 import type { NamedImages } from "./named-image.js"
@@ -62,6 +64,7 @@ export type OperationContext = {
     readonly split: (asset: StoredPicture, ask: SplitAsk) => Promise<PhotoSplit>
     readonly recording: (ask: RecordingAsk) => Promise<Recorded>
   }
+  readonly songs?: (ask: SongAsk) => Promise<SongKept>
   readonly pictures: (nodes: readonly doom.Node[]) => Promise<ReadonlyMap<string, doom.Natural>>
   readonly named: (name: unknown, ids: readonly string[]) => void
   readonly filmNames: () => Promise<readonly string[]>

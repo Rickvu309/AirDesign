@@ -5,7 +5,8 @@ import { shotMemory } from "../film-time/index"
 import { lengthWrites, roomIn } from "./film-writes"
 import { filmOf, readFilm, sameFilm } from "@/film-read/read-film"
 import { filmCopy } from "@/copy/film-copy"
-import { isSong, musicLevel, musicWrites, songName, songWrites } from "../film-sound/index"
+import { isSong } from "@/lib/song-file"
+import { musicLevel, musicWrites, songName, songWrites } from "../film-sound/index"
 import { actor, deckOf, edited, filmWith, ink, kite, picture, shot, photoCuts } from "./testing/film-file"
 
 describe("reading a film from its file", () => {

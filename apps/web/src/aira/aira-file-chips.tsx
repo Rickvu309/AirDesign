@@ -1,9 +1,10 @@
-import { FileText, Image, Video, X } from "lucide-react"
+import { FileText, Image, Music, Video, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { airaCopy } from "@/copy/aira-copy"
 import { cn } from "@/lib/class-names"
 import type { AttachmentDetails } from "@/aira/aira-attachments"
 import { isRecording } from "@/aira/use-brought-files"
+import { isSong } from "@/lib/song-file"
 
 const sizeNumber = new Intl.NumberFormat("en", { maximumFractionDigits: 1 })
 
@@ -42,7 +43,14 @@ export function AiraFileChips({
         </li>
       ) : null}
       {files.map(({ name, bytes, kind }, index) => {
-        const Icon = kind === "image" ? Image : isRecording({ type: "", name }) ? Video : FileText
+        const Icon =
+          kind === "image"
+            ? Image
+            : isRecording({ type: "", name })
+              ? Video
+              : isSong({ type: "", name })
+                ? Music
+                : FileText
         return (
           <li key={index} className={cn(chip, onRemove === undefined ? "pr-2" : "pr-1")}>
             <Icon size={14} className="shrink-0 text-quiet" aria-hidden="true" />

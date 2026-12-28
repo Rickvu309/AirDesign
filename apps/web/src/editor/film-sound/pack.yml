@@ -1,6 +1,7 @@
 layer: feature
 dependencies:
   - packages/doom#runtime
+  - packages/doom#testing
   - packages/film
   - packages/live
   - apps/web/src/components
@@ -14,7 +15,7 @@ public: [index.ts]
 door:
   index.ts:
     music.ts: [musicLevel, musicWrites, songWrites]
-    own-song.ts: [isSong, Music, songName, useMusic]
+    own-song.ts: [Music, songForAira, songName, useMusic]
     sound-control.tsx: [SoundControl]
 max_public_names: 9
 max_lines: 400

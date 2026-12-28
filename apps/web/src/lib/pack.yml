@@ -5,22 +5,23 @@ public:
   - composing.ts
   - deck-links.ts
   - doom-slice.ts
-  - first-request.ts
   - fields-of.ts
+  - first-request.ts
   - gestures.ts
   - layer-box.ts
-  - newer-build.ts
   - new-file.ts
+  - newer-build.ts
   - open-product.ts
   - page-load.ts
   - page-mark.ts
   - quiet-focus.ts
   - save-file.ts
   - screen-layout.ts
-  - slide-numbering.ts
   - slide-address.ts
+  - slide-numbering.ts
+  - song-file.ts
   - testing/opened-as.ts
   - use-width.ts
   - watched.ts
-max_public_names: 77
+max_public_names: 85
 max_lines: 1190

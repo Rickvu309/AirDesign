@@ -369,6 +369,12 @@ export type Recorded =
     }
   | PhotoRefusal
 
+export type SongAsk = Pick<RecordingAsk, "sha256" | "bytes">
+export type SongKept =
+  | Extract<Recorded, { readonly send: unknown }>
+  | { readonly ok: true; readonly seconds: number }
+  | { readonly ok: false; readonly refusal: string; readonly note: string }
+
 export type PhotoEditor = {
   readonly recipes: (deck: DeckId, assets: readonly string[]) => Promise<ReadonlyMap<string, PhotoRecipe>>
   readonly bake: (deck: DeckId, asset: StoredPicture, recipe: PhotoRecipe) => Promise<PhotoEdited>
@@ -433,6 +439,7 @@ export type DeckHost = {
   readonly uploadLink?: (deck: DeckId) => Promise<UploadLink>
   readonly photos?: (ask: PhotoAsk) => Promise<PhotosFound>
   readonly photo?: PhotoEditor
+  readonly songs?: (deck: DeckId, ask: SongAsk) => Promise<SongKept>
   readonly look?: (deck: DeckId, pictures: readonly StoredPicture[]) => Promise<string | undefined>
   readonly traceImage?: (deck: DeckId, asset: StoredPicture, size: number, crop?: TraceCrop) => Promise<TraceResult>
   readonly measure?: (

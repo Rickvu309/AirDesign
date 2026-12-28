@@ -1,8 +1,10 @@
+import { createHash } from "node:crypto"
 import { expect, type Page } from "@playwright/test"
 import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
 import * as doom from "../../packages/doom/src/index.ts"
 import { test } from "./api-stack"
-import { openFilm, opened } from "./film-editor-page"
+import { airaCopy } from "../../apps/web/src/copy/aira-copy.ts"
+import { openFilm, opened, scripted } from "./film-editor-page"
 
 const rate = 8000
 const quiet = 4
@@ -61,7 +63,7 @@ test("a song dropped on the video takes the place of its music from its good par
   const panel = page.getByRole("dialog", { name: words.name })
   await speaker.hover()
   await expect(panel.getByRole("button", { name: words.own })).toBeVisible()
-  await page.locator("input[type=file][accept*=mp3]").setInputFiles({
+  await page.getByLabel(words.ownFile, { exact: true }).setInputFiles({
     name: "notes.txt",
     mimeType: "text/plain",
     buffer: Buffer.from("notes"),
@@ -112,4 +114,35 @@ test("adding a song can be stopped, which leaves the music as it was, and the ke
   await expect(panel.getByRole("button", { name: words.own })).toBeFocused()
   await expect(page.getByText(words.taken("Spring launch"))).toHaveCount(0)
   await expect(page.getByText(words.refused.unsent)).toHaveCount(0)
+})
+
+test("a song given to Aira's message box is hers to use, and she makes it the video's music", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  const deck = await openFilm(page, context, stack)
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await page.goto(`/s/${deck}`)
+  await opened(page)
+  const side = page.locator("[data-editor-panel]")
+  const bytes = song(20)
+  await side
+    .locator("input[type=file]")
+    .setInputFiles({ name: "Spring_launch.wav", mimeType: "audio/wav", buffer: bytes })
+  await expect(page.getByText(words.rights)).toBeVisible({ timeout: 20_000 })
+  await expect(side.getByLabel(airaCopy.attachedFiles).getByText("Spring_launch.wav")).toBeVisible()
+  const sha256 = createHash("sha256").update(bytes).digest("hex")
+  const own = JSON.stringify({ sha256, bytes: bytes.length, name: "Spring launch" })
+  stack.aira(scripted("toolu_song", { deck, summary: "Song", script: `variables({ song: ${own} })` }), {
+    name: "scripted-text.sse",
+    fill: { text: JSON.stringify("Your song plays now.") },
+  })
+  await side.getByRole("textbox").fill("Use this")
+  await side.getByRole("textbox").press("Enter")
+  await expect(side.getByText("Your song plays now.")).toBeVisible({ timeout: 20_000 })
+  await page.getByRole("button", { name: words.mute, exact: true }).hover()
+  const panel = page.getByRole("dialog", { name: words.name })
+  await expect(panel.getByText("Spring launch", { exact: true })).toBeVisible()
 })

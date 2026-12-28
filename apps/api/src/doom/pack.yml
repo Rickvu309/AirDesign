@@ -28,6 +28,7 @@ public:
   - doom-write.ts
   - edit-by.ts
   - film-media.ts
+  - film-song.ts
   - history-backlog.ts
   - history-trim.ts
   - idle-runs.ts

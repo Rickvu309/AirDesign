@@ -15,6 +15,8 @@ export const madeIn = (seconds: number | "soon" | "unknown" | null) => {
   return `, in about ${String(Math.round(minutes / 60))} hours.`
 }
 
+const rights = "Use music you have the rights to."
+
 export const filmCopy = {
   play: "Play",
   pause: "Pause",
@@ -31,7 +33,8 @@ export const filmCopy = {
     stop: "Stop",
     takeOut: "Take out",
     unnamed: "Your song",
-    taken: (song: string) => `${song} is the music now. Use music you have the rights to.`,
+    taken: (song: string) => `${song} is the music now. ${rights}`,
+    rights,
     refused: {
       type: "Music has to be an MP3, M4A or WAV file.",
       unread: "This browser couldn't play that song. Try an MP3.",

@@ -6,11 +6,12 @@ import { filmCopy } from "@/copy/film-copy"
 import type { AnyFilm } from "@/film-read/read-film"
 import { lengthOf } from "@/film-watch/film-time"
 import { useDoomSlice } from "@/lib/doom-slice"
+import { isSong } from "@/lib/song-file"
 import type { EditorClient } from "../deck-session/index"
 import { musicLevel, musicWrites, songIn, songWrites, usualLevel } from "./music"
 
 const words = filmCopy.sound
-const longest = 80
+const longest = 40
 
 export type Music = {
   readonly song: string | null
@@ -21,15 +22,12 @@ export type Music = {
   readonly takeOut: () => void
 }
 
-export const isSong = ({ type, name }: Pick<File, "type" | "name">): boolean =>
-  type.startsWith("audio/") || /\.(?:mp3|m4a|wav)$/iu.test(name)
-
 export function songName(file: string): string {
   const name = file
     .replace(/\.[^.]+$/u, "")
     .replaceAll("_", " ")
     .trim()
-  return name === "" ? words.unnamed : name.slice(0, longest).trim()
+  return name === "" ? words.unnamed : [...name].slice(0, longest).join("").trim()
 }
 
 const refusalOf = (why: string) =>
@@ -42,6 +40,32 @@ const nameIn = (view: doom.Doom) => {
 
 const partOf = (file: File) => async (at: number, bytes: number) =>
   new Uint8Array(await file.slice(at, at + bytes).arrayBuffer())
+
+type Placed = { readonly media: string; readonly from: number; readonly seconds: number } | { readonly refusal: string }
+
+async function placedSong(deck: string, file: File, seconds: number, signal: AbortSignal): Promise<Placed> {
+  const read = await doom.readFilmFile(file.size, partOf(file))
+  if (typeof read === "string") return { refusal: refusalOf(read) }
+  if (read.kind !== "sound" || read.type === "audio/ogg") return { refusal: words.refused.type }
+  const { songStart } = await import("@airdesign/film")
+  const from = await songStart(file, seconds, signal)
+  if (from === null) return { refusal: words.refused.unread }
+  const placed = await placeFilmFile(deck, file, signal)
+  return placed.ok ? { media: placed.sha256, from, seconds: read.seconds } : { refusal: refusalOf(placed.refusal) }
+}
+
+export async function songForAira(
+  deck: string,
+  file: File,
+  signal: AbortSignal,
+): Promise<{ readonly told: string } | { readonly refusal: string }> {
+  const placed = await placedSong(deck, file, 0, signal).catch(() => ({ refusal: words.refused.unsent }))
+  if ("refusal" in placed) return placed
+  const song = `{ sha256: "${placed.media}", bytes: ${String(file.size)}, name: ${JSON.stringify(songName(file.name))} }`
+  return {
+    told: `This is a song of ${String(Math.round(placed.seconds))} seconds. It is already in the video's files. variables({ song: ${song} }) makes it the video's music, starting at a good part by itself. The app has told them about the rights.`,
+  }
+}
 
 type Given = {
   readonly client: EditorClient
@@ -73,20 +97,15 @@ export function useMusic({ client, deck, film, say }: Given): Music {
   )
 
   async function bring(file: File, name: string, signal: AbortSignal): Promise<string | null> {
-    const read = await doom.readFilmFile(file.size, partOf(file))
-    if (typeof read === "string") return refusalOf(read)
-    if (read.kind !== "sound" || read.type === "audio/ogg") return words.refused.type
-    const { songStart } = await import("@airdesign/film")
     const shown = latest.current
     const seconds = shown === null ? null : lengthOf(shown) / shown.fps
-    const from = await songStart(file, seconds ?? 0, signal)
-    if (from === null) return words.refused.unread
-    const placed = await placeFilmFile(deck, file, signal)
-    if (!placed.ok) return refusalOf(placed.refusal)
+    const placed = await placedSong(deck, file, seconds ?? 0, signal)
+    if ("refusal" in placed) return placed.refusal
     signal.throwIfAborted()
     const now = latest.current
     const level = now === null || musicLevel(now) > 0 ? [] : musicWrites(client.view(), usualLevel)
-    const own = { media: placed.sha256, at: 0, gain: 1, name, ...(seconds === null ? {} : { from }) }
+    const from = seconds === null ? {} : { from: placed.from }
+    const own = { media: placed.media, at: 0, gain: 1, name, ...from }
     if (!client.push([...songWrites(client.view(), own), ...level]).ok) return words.refused.unsent
     wasOff.current = level.length > 0
     return null
