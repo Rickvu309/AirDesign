@@ -434,13 +434,15 @@ export default function MobileDeckView({
   id: asked,
   onSignIn,
   remote = sharedRemote,
+  mint = crypto.randomUUID,
 }: {
   readonly id: string | null
   readonly onSignIn: () => void
   readonly remote?: DoomRemote
+  readonly mint?: () => string
 }) {
   usePageMark("own-insets")
-  const [id] = useState(() => asked ?? crypto.randomUUID())
+  const [id] = useState(() => asked ?? mint.call(crypto))
   const [chosen, setChosen] = useState(() => slideAddressRead(window.location.search))
   const [attempt, setAttempt] = useState(0)
   const [full, setFull] = useState(false)
