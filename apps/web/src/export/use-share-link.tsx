@@ -1,12 +1,14 @@
-import { type ReactNode, useState } from "react"
+import { type MouseEvent, type ReactNode, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
 import { templateCopy } from "@/copy/template-copy"
 import type { DeckLink, ShareActions, ShareState } from "@/export/share-state"
+import { cn } from "@/lib/class-names"
 import { useOpenProduct } from "@/lib/open-product"
 
 const shownFor = 1800
 const words = templateCopy.closedLink
+const isRepeat = ({ detail }: MouseEvent) => detail > 1
 
 export function useShareLink(share: ShareState, { setLink }: Pick<ShareActions, "setLink">) {
   const isVideo = useOpenProduct() === "motion"
@@ -27,15 +29,15 @@ export function useShareLink(share: ShareState, { setLink }: Pick<ShareActions, 
     setBusy(false)
     return changed
   }
-  const letAnyoneView = async () => {
-    if (busy) return false
+  const letAnyoneView = async (event: MouseEvent) => {
+    if (busy || isRepeat(event)) return false
     const isOpen = await change({ access: "everyone", role: "can-view" })
     setBefore(isOpen ? { access: "restricted", role: share.deckLinkRole ?? "can-view" } : null)
     setInvited(false)
     return isOpen
   }
-  const copy = async () => {
-    if (busy && opensFirst) return
+  const copy = async (event: MouseEvent) => {
+    if (opensFirst && (busy || isRepeat(event))) return
     try {
       if (navigator.clipboard === undefined) throw new Error(templateCopy.copyFailed)
       await navigator.clipboard.writeText(share.linkUrl)
@@ -43,7 +45,7 @@ export function useShareLink(share: ShareState, { setLink }: Pick<ShareActions, 
       toast.refusal(templateCopy.copyFailed)
       return
     }
-    if (opensFirst && !(await letAnyoneView())) return
+    if (opensFirst && !(await letAnyoneView(event))) return
     setInvited(isClosed && !opensFirst)
     show()
   }
@@ -65,10 +67,15 @@ export function useShareLink(share: ShareState, { setLink }: Pick<ShareActions, 
       : undefined
   const told: ReactNode =
     !opened && !invited ? null : (
-      <div className="flex items-center justify-between gap-2 text-pretty text-[length:var(--type-caption)] leading-[1.45] text-muted-foreground">
+      <div
+        className={cn(
+          "flex items-center gap-2 text-pretty text-[length:var(--type-caption)] leading-[1.45] text-muted-foreground",
+          !isVideo && "justify-between",
+        )}
+      >
         {opened ? (isVideo ? words.watched : words.viewed) : words.invited}
         {offered === undefined ? null : (
-          <Button type="button" variant="outline-field" size="sm-press" onClick={() => void offered.press()}>
+          <Button type="button" variant="outline-field" size="sm-press" onClick={(event) => void offered.press(event)}>
             {offered.label}
           </Button>
         )}
@@ -76,7 +83,7 @@ export function useShareLink(share: ShareState, { setLink }: Pick<ShareActions, 
     )
   return {
     copied,
-    copy: () => void copy(),
+    copy: (event: MouseEvent) => void copy(event),
     label: copied ? templateCopy.linkCopied : opensFirst ? words.open : templateCopy.copyLink,
     told,
   }

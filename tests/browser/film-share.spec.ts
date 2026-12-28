@@ -31,7 +31,7 @@ test("one press copies a film's link and opens it to everyone, and Undo closes i
   await guest.goto(link)
   await expect(guest.locator("[data-film-begin]")).toBeEnabled({ timeout: 20_000 })
 
-  await dialog.getByRole("button", { name: templateCopy.closedLink.undo }).click()
+  await dialog.getByRole("button", { name: templateCopy.closedLink.undo }).dblclick({ delay: 60 })
   await expect(dialog.getByRole("button", { name: templateCopy.closedLink.open })).toBeVisible()
   await guest.reload()
   await expect(guest.getByRole("heading", { name: sharedDeckCopy.closedTitle })).toBeVisible()

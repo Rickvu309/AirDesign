@@ -89,6 +89,9 @@ async function shown(
 const button = (page: HTMLElement, name: string) =>
   [...page.querySelectorAll("button")].find((each) => each.textContent?.trim() === name)
 
+const pressAgain = (pressed: HTMLElement | undefined) =>
+  pressed?.dispatchEvent(new window.MouseEvent("click", { bubbles: true, detail: 2 }))
+
 it("lets the owner invite, change roles and make a template from a deck", async () => {
   const page = await shown(shareSamples.deck)
   expect(page.querySelector(`input[placeholder="${templateCopy.invitePlaceholder}"]`)).not.toBeNull()
@@ -237,6 +240,7 @@ it("opens a private video to viewers once its link is copied, and Undo puts back
   expect(setLink).toHaveBeenLastCalledWith({ access: "everyone", role: "can-view" })
   expect(host.textContent).toContain(opened)
   await act(async () => button(host, undo)!.click())
+  await act(async () => pressAgain(button(host, open)))
   expect(setLink).toHaveBeenLastCalledWith({ access: "restricted", role: "can-edit" })
   expect(button(host, open)).toBeDefined()
   expect(host.textContent).not.toContain(opened)
@@ -264,6 +268,7 @@ it("says a copied link to a private file is private, and opens it to viewers onl
     expect(own.textContent).not.toContain(invited)
     await act(async () => button(own, templateCopy.copyLink)!.click())
     expect(own.textContent).toContain(invited)
+    await act(async () => pressAgain(button(own, offer)))
     expect(setLink).not.toHaveBeenCalled()
     await act(async () => button(own, offer)!.click())
     expect(setLink).toHaveBeenCalledExactlyOnceWith({ access: "everyone", role: "can-view" })
