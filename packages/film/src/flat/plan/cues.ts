@@ -1,9 +1,12 @@
-import { type Move, numberFormOf, type Resolved } from "@airdesign/doom"
+import { type Move, numberFormOf, type Resolved, type Timing } from "@airdesign/doom"
 import type { Mover } from "../motion.js"
 import type { Carry, Cue, FlatShot } from "../shot.js"
 import { writtenIn } from "../type/letters.js"
 import { shownBy, typedShares } from "../type/typed.js"
+import type { Look } from "./camera.js"
+import { addedOf, arriving, flownOf, givenOf, isSilent, joinedOf, strongOf, tuned } from "./given.js"
 import { nameIn } from "./name.js"
+import { rowKey, runsOf } from "./runs.js"
 import {
   between,
   comes,
@@ -30,10 +33,11 @@ type Heard = Parameters<typeof spotsOf>[0] & {
   readonly carry?: Carry | undefined
   readonly before?: { readonly layers: readonly Resolved[]; readonly beats: number } | undefined
   readonly join?: FlatShot["join"]
-  readonly sound?: string | undefined
+  readonly timing: Timing
+  readonly looks: readonly Look[]
   readonly closing: boolean
 }
-type Found = Cue & { readonly muted?: true }
+type Found = Cue & { readonly muted?: true; readonly added?: true }
 
 const far = { child: 0.015, layer: 0.06, away: 0.15, camera: 0.25 } as const
 const grown = { layer: 1.4, new: 0.35 } as const
@@ -49,7 +53,6 @@ const most = 32
 const frame = 0.02
 const opens = 0.945
 const solid = 0.1
-const arriving: ReadonlySet<string> = new Set(["land", "ding", "name", "drop", "hit", "glass"])
 
 function spaced<Each extends { readonly at: number }>(all: readonly Each[], gap: number): readonly Each[] {
   let last = -Infinity
@@ -66,10 +69,11 @@ const weight = ({ wide, high }: Spot, way: number) =>
   kept(0.3 + 0.7 * Math.sqrt(kept(wide) * kept(high)) + 0.5 * way, 0.3, 1)
 
 export function cuesOf(heard: Heard): readonly Cue[] {
-  const { shot, motion, paths, spans, mover, presses, camera, carry, before, closing } = heard
+  const { shot, motion, paths, spans, mover, presses, camera, carry, before, closing, timing } = heard
   const spots = spotsOf(heard)
   const { sighted, spotOf, stirsOf, travelsOf, rolledOf, lineOf } = spots
 
+  const runs = runsOf(motion)
   const pointers = new Set(
     presses.flatMap(({ at, by, on }) => {
       const there = spotOf(by, at)
@@ -128,8 +132,7 @@ export function cuesOf(heard: Heard): readonly Cue[] {
     return [...(each.length === 0 ? [] : [ticks]), { at: ends, sound: "ding", loud: 0.7, ...place }]
   }
 
-  function rows(node: Resolved, span: Span): readonly Cue[] {
-    const found = node.children.slice(0, most).flatMap(({ id }) => stirsOf(id, span))
+  function rows(found: readonly Travel[]): readonly Cue[] {
     const landed = found
       .filter(({ to, way, grows, slow }) => to.seen && !slow && (way >= far.child || grows >= grown.layer))
       .toSorted((one, other) => one.at - other.at)
@@ -211,11 +214,14 @@ export function cuesOf(heard: Heard): readonly Cue[] {
     if (says(move, ["count"])) return counted(layer, node, span)
     if (pointers.has(layer)) return []
     if (rides(layer, move)) return carried(layer, move)
-    if (move.by === "child") return rows(node, span)
+    if (move.by === "child") return rows(node.children.slice(0, most).flatMap(({ id }) => stirsOf(id, span)))
     if (move.by !== undefined || move.part !== undefined || says(move, ["mask", "reveal"]))
       return pieces(layer, move, span)
     if (says(move, ["scroll"])) return rolled(layer, span)
-    if (!says(move, shifts)) return []
+    if (!says(move, shifts) || runs.tied.has(rowKey(layer, move.id))) return []
+    const run = runs.rows.get(rowKey(layer, move.id))
+    if (run !== undefined)
+      return rows(run.slice(0, most).flatMap((row) => stirsOf(row.layer, spans.get(row.layer)!.get(row.move)!)))
     return travelsOf(layer, move, span).flatMap((travel) => went(layer, move, travel))
   }
 
@@ -229,33 +235,28 @@ export function cuesOf(heard: Heard): readonly Cue[] {
     const span = spans.get(layer)!.get(move.id)!
     const own = usual(layer, move, span)
     const mine = { layer, move: move.id }
-    if (move.sound === undefined) return own.map((cue) => ({ ...cue, ...mine }))
-    if (move.sound === "none") return own.map((cue) => ({ ...cue, ...mine, muted: true }))
-    const same = own.filter(({ sound }) => sound === move.sound)
+    const given = givenOf(move)
+    const { play } = given
+    if (isSilent(given)) return own.map((cue) => ({ ...cue, ...mine, muted: true }))
+    if (play === undefined) return own.map((cue) => ({ ...cue, ...mine }))
+    const same = own.filter(({ sound }) => sound === play)
     if (same.length > 0) return same.map((cue) => ({ ...cue, ...mine }))
-    const loud = move.sound === "name" ? 1 : 0.8
+    const loud = strongOf(play)
     const [main] = own.toSorted((one, other) => other.loud - one.loud)
-    if (main !== undefined && main.sound === "land") return [{ ...main, loud, ...mine, sound: move.sound }]
-    const late = arriving.has(move.sound) ? arrivalOf(layer, move, span) : span.start
+    if (main !== undefined && main.sound === "land") return [{ ...main, loud, ...mine, sound: play }]
+    const late = arriving.has(play) ? arrivalOf(layer, move, span) : span.start
     const at = main?.at ?? late
     const spot = spotOf(layer, at)
-    return [{ at, sound: move.sound, loud, ...(spot && placed(spot)), ...mine }]
+    return [{ at, sound: play, loud, ...(spot && placed(spot)), ...mine }]
   }
 
-  function flown(): readonly Cue[] {
-    return camera.slice(1).flatMap((key, index): Cue[] => {
-      const { at: from } = camera[index]!
-      const long = key.at - from
-      if (key.ease === "cut" || long <= 0.05) return []
-      const [one, other] = [sighted(null, from), sighted(null, key.at)]
-      const way = Math.hypot(other.x - one.x, other.y - one.y) / Math.min(one.w, other.w)
-      const travel = way + Math.abs(Math.log(other.w / one.w))
-      if (travel < far.camera || isSlow(travel, long)) return []
-      const pan = kept((other.x - one.x) / shot.size.w, -0.5, 0.5)
-      return [
-        { at: from, sound: "swish", loud: kept(0.25 + (0.3 * travel) / long, 0.25, 0.8), pan, long, by: "camera" },
-      ]
-    })
+  function aired(from: number, to: number) {
+    const [one, other] = [sighted(null, from), sighted(null, to)]
+    const way = Math.hypot(other.x - one.x, other.y - one.y) / Math.min(one.w, other.w)
+    const travel = way + Math.abs(Math.log(other.w / one.w))
+    if (travel < far.camera || isSlow(travel, to - from)) return undefined
+    const pan = kept((other.x - one.x) / shot.size.w, -0.5, 0.5)
+    return { loud: kept(0.25 + (0.3 * travel) / (to - from), 0.25, 0.8), pan }
   }
 
   function brought({ from, to, at = 0, beats = carry!.beats }: Carry["pairs"][number]) {
@@ -291,9 +292,12 @@ export function cuesOf(heard: Heard): readonly Cue[] {
   }
 
   function alone(cues: readonly Found[]): readonly Found[] {
-    const said = ({ layer, move, sound }: Cue) =>
-      layer !== undefined && motion[layer]?.moves.some(({ id, sound: own }) => id === move && own === sound) === true
-    const rank = (cue: Cue) => (cue.sound === "name" ? 2 : Number(said(cue)))
+    const said = ({ layer, move, sound, added, muted }: Found) =>
+      added === true ||
+      (muted !== true &&
+        layer !== undefined &&
+        motion[layer]?.moves.some((own) => own.id === move && givenOf(own).play === sound) === true)
+    const rank = (cue: Found) => (cue.sound === "name" ? 2 : Number(said(cue)))
     const louder = cues.toSorted((one, other) => rank(other) - rank(one) || other.loud - one.loud)
     const held: Found[] = []
     for (const cue of louder) {
@@ -308,7 +312,8 @@ export function cuesOf(heard: Heard): readonly Cue[] {
         if (sound === "click") return near < beside.press
         if (other.layer === layer && layer !== undefined && near < beside.own) return true
         const close = Math.hypot((other.pan ?? 0) - pan, (other.up ?? 0.5) - up) < beside.place
-        if (other.muted === true || said(other)) return near < beside.beats && close && cue.by === undefined
+        if ((other.muted === true && other.by === undefined) || said(other))
+          return near < beside.beats && close && cue.by === undefined
         return sound === "pop" ? near < beside.pop : near < beside.beats && (sound === "swish" || close)
       })
       if (said(cue) || (!covered && !(sound === "land" && crowd.length >= together))) held.push(cue)
@@ -322,8 +327,8 @@ export function cuesOf(heard: Heard): readonly Cue[] {
     if (name === undefined) return cues
     const bell = { at: name.at, sound: "name", loud: 1 }
     const { layer, move } = name
-    if (move === undefined) return heard.sound === "none" ? cues : [...cues, { ...bell, layer }]
-    if (move.sound !== undefined) return cues
+    if (move === undefined) return sound === "none" ? cues : [...cues, { ...bell, layer }]
+    if (givenOf(move).play !== undefined || isSilent(givenOf(move))) return cues
     const mine = (cue: Cue) => cue.layer === layer && cue.move === move.id && cue.sound !== "keys"
     return [...cues.filter((cue) => !mine(cue)), { ...bell, layer, move: move.id }]
   }
@@ -333,10 +338,24 @@ export function cuesOf(heard: Heard): readonly Cue[] {
 
   const theirs = whereIn(pathsIn(before?.layers ?? []))
   const moves = Object.entries(motion).flatMap(([layer, own]) => own.moves.flatMap((move) => heardIn(layer, move)))
-  const { sound } = heard
+  const { sound, sounds = [], join } = timing
   const asked: Cue[] = sound === undefined || sound === "none" ? [] : [{ at: 0, sound, loud: 1, by: "shot" }]
-  const cues = [...asked, ...moves, ...(sound === "none" ? [] : flown()), ...(sound === undefined ? joined() : [])]
+  const shown = Object.fromEntries(Object.entries(motion).filter(([layer]) => paths.has(layer)))
+  const placedAt = (layer: string, beat: number) => {
+    const spot = spotOf(layer, beat)
+    return spot === undefined ? {} : placed(spot)
+  }
+  const added = addedOf(sounds, shown, spans, placedAt).map((cue) => ({ ...cue, added: true as const }))
+  const looks = heard.looks.filter((look) => sound !== "none" || look.sound !== undefined)
+  const flown = flownOf(camera, looks, sound === "none" ? () => undefined : aired)
+  const silent = before === undefined || (sound !== undefined && (join?.sound ?? "none") === "none")
+  const crossed = silent ? [] : joinedOf(joined(), join?.sound)
+  const cues: readonly Found[] = [...asked, ...added, ...moves, ...flown, ...crossed]
+  const given = ({ layer, move }: Cue) => motion[layer ?? ""]?.moves.find(({ id }) => id === move)
   return alone(closing ? named(cues) : cues)
-    .flatMap(({ muted, ...cue }) => (muted === true || cue.at >= shot.beats ? [] : [within(cue)]))
+    .map((cue) => tuned(givenOf(given(cue) ?? {}))(cue))
+    .flatMap(({ muted, added: _, ...cue }) =>
+      muted === true || cue.loud <= 0 || cue.at >= shot.beats ? [] : [within(cue)],
+    )
     .toSorted((one, other) => one.at - other.at)
 }

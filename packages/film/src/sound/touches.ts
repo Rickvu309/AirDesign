@@ -138,7 +138,13 @@ export function playCues(cues: readonly Cue[], desk: Desk, speak: Spoken): reado
         passing(bus, at, Math.max(0.12, flies === 0 ? 0.35 : flies), db - 9, [-pan - 0.2, pan + 0.2])
         break
       case "rise":
-        riser(bus, at, cue.layer === undefined ? Math.max(at + beat, desk.stop) : at + 1.5 * beat, desk.key)
+        riser(
+          bus,
+          at,
+          cue.layer === undefined ? Math.max(at + beat, desk.stop) : at + 1.5 * beat,
+          desk.key,
+          cue.by === "shot" ? loud : loud / 0.8,
+        )
         break
       case "name":
         named(desk, at, db)

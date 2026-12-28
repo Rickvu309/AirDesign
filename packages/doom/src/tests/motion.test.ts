@@ -57,11 +57,13 @@ const motion = {
       at: 5,
       to: { on: ids.side, word: { words: "Acme", nth: 1 }, stay: true, x: 4 },
       bend: -0.6,
+      press: "own",
       out: true,
     },
     {
       id: 3,
       with: { layer: ids.side },
+      sound: { play: "land", loud: 0.5, plus: -0.25 },
       steps: [
         { at: 0, x: 0, turnY: -20 },
         { at: 1, x: 80, feel: { x1: 0.2, y1: 0, x2: 0, y2: 1.4 }, count: 47_300_000 },
@@ -73,10 +75,15 @@ const motion = {
 const timing = {
   beats: 8.5,
   sound: "hit",
-  join: { how: "through", layer: ids.side, for: 1.5, feel: "whip" },
+  sounds: [
+    { play: "glass", at: 4, loud: 0.5 },
+    { play: "rise", before: { layer: ids.side, move: 1 }, plus: -1 },
+  ],
+  bed: 0.4,
+  join: { how: "through", layer: ids.side, for: 1.5, feel: "whip", sound: "none" },
   camera: [
     { at: 0, x: 0, y: 0, w: 1920 },
-    { at: 4, see: ids.card, fill: 0.8, feel: "heavy" },
+    { at: 4, see: ids.card, fill: 0.8, feel: "heavy", sound: "none" },
     { at: 0, after: { layer: ids.card, move: 1 }, plus: 0.5, see: ids.side, also: [ids.card, ids.title], follow: true },
   ],
 }
@@ -116,12 +123,16 @@ describe("how a layer moves and how long its slide lasts", () => {
     ["an arc past four times its way", one({ bend: 5 })],
     ["a word of a text with no words", one({ to: { on: ids.title, word: { words: "" } } })],
     ["code", one({ to: { x: "t => t * 2" } })],
+    ["a press nobody knows", one({ press: "hers" })],
+    ["a sound three times as loud", one({ sound: { loud: 3 } })],
   ])("refuses %s", (_what, value) => {
     expect(isRefusal(tryLand(sampleDeck(), [moving(ids.card, value)]))).toBe(true)
   })
 
   it("counts a slide's length in half beats, and keeps motion off a slide and length off a layer", () => {
     expect(isRefusal(tryLand(sampleDeck(), [timed({ beats: 3.3 })]))).toBe(true)
+    for (const sound of [{ play: "hit" }, { play: "hit", at: 1, after: { layer: ids.side } }, { at: 1 }])
+      expect(isRefusal(tryLand(sampleDeck(), [timed({ beats: 4, sounds: [sound] })]))).toBe(true)
     expect(isRefusal(tryLand(sampleDeck(), [moving(ids.slide, motion)]))).toBe(true)
     expect(isRefusal(tryLand(sampleDeck(), [{ node: ids.card, prop: "timing", value: timing }]))).toBe(true)
   })
@@ -183,6 +194,7 @@ describe("a template made from a shot that moves", () => {
       at: 5,
       to: { on: expect.any(String), stay: true, x: 4 },
       bend: -0.6,
+      press: "own",
       out: true,
     })
     expect(card.moves[0]).toEqual({ ...enters, from: { ...enters.from, as: expect.any(String) } })

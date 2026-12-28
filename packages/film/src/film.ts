@@ -168,7 +168,7 @@ type Reel = Tempo & { readonly shots: readonly FilmShot[] }
 
 const played = ({ shots }: Reel) => shots.filter(({ skipped }) => skipped !== true)
 
-const alone = ({ same: _, sounds: __, join: ___, ...shot }: FlatShot): FlatShot => shot
+const alone = ({ same: _, sounds: __, bed: ____, join: ___, ...shot }: FlatShot): FlatShot => shot
 
 const spare = ({ beats, same }: FlatShot, before: FilmShot | undefined): number => {
   if (same === undefined || before === undefined || !isFlat(before)) return beats / 2

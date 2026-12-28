@@ -55,6 +55,7 @@ function hum({ left, right }: Bus, at: number, { note = 36, len = 1, db }: Hit, 
 }
 
 const early = 190
+const turns = 0.75
 
 function duck(gains: Float32Array, at: number, depth: number, back: number) {
   const start = Math.round(at * rate)
@@ -65,6 +66,19 @@ function duck(gains: Float32Array, at: number, depth: number, back: number) {
     if (start + index < 0) continue
     const gain = 1 - (index < 0 ? depth * (1 + index / early) : less)
     if (gain < gains[start + index]!) gains[start + index] = gain
+  }
+}
+
+function weigh(stem: Pair, { shots }: Heard, beat: number) {
+  if (shots.every(({ bed }) => bed === undefined)) return
+  const step = rate * turns * beat
+  let [at, now] = [0, shots[0].bed ?? 1]
+  for (const [index, { from, beats, bed = 1 }] of shots.entries()) {
+    const end = index === shots.length - 1 ? stem[0].length : Math.round((from + beats) * beat * rate)
+    for (; at < end; at++) {
+      now += Math.max(-1 / step, Math.min(1 / step, bed - now))
+      for (const samples of stem) samples[at]! *= now
+    }
   }
 }
 
@@ -125,6 +139,7 @@ async function perform(kit: Kit, film: Heard, plan: Plan, rest: Rest): Promise<S
   const moves: Pair = [front.left, front.right]
   await rest()
   await reverb(send, ...music, part.room, rest)
+  weigh(music, film, beat)
   await reverb(front.send, ...moves, { ...part.room, seconds: Math.min(1.5, part.room.seconds) }, rest)
   for (const stem of [music, moves])
     for (const samples of stem) {

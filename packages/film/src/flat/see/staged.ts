@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { asPlayed } from "../../film.js"
+import { givenOf, isSilent } from "../plan/given.js"
 import { type Directed, type Plan, planOf } from "../plan/plan.js"
 import { pathsIn } from "../plan/stand.js"
 import { type Played, playedOf } from "../played.js"
@@ -86,8 +87,11 @@ function stirsIn(directed: Directed, plan: Plan, { own, next }: Played): Pick<St
   }
 }
 
-export const ringsIn = ({ motion }: Directed) =>
-  Object.values(motion).some(({ moves }) => moves.some(({ sound }) => sound === "name"))
+export const ringsIn = ({ motion, timing }: Directed) =>
+  timing.sounds?.some(({ play, loud }) => play === "name" && loud !== 0) === true ||
+  Object.values(motion).some(({ moves }) =>
+    moves.some((move) => givenOf(move).play === "name" && !isSilent(givenOf(move))),
+  )
 
 export function stagedOf(film: readonly (Directed | undefined)[], bpm: number): readonly (Staged | undefined)[] {
   const rings = film.slice(0, -1).some((shot) => shot !== undefined && ringsIn(shot))

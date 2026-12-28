@@ -58,6 +58,7 @@ export type Moment = {
   readonly turns: number
   readonly strong: boolean
   readonly cues?: readonly Cue[]
+  readonly bed?: number
 }
 
 export type Heard = {
@@ -86,7 +87,7 @@ function travelOf(a: CameraFrame, b: CameraFrame): number {
 
 type Drafted = Omit<Moment, "strong"> & { readonly worded: boolean }
 
-const flatMoment = ({ id, beats, sounds = [] }: FlatShot, from: number): Drafted => ({
+const flatMoment = ({ id, beats, sounds = [], bed }: FlatShot, from: number): Drafted => ({
   id,
   from,
   beats,
@@ -103,6 +104,7 @@ const flatMoment = ({ id, beats, sounds = [] }: FlatShot, from: number): Drafted
   turns: 0,
   worded: false,
   cues: sounds,
+  ...(bed === undefined ? {} : { bed }),
 })
 
 function momentOf(shot: FilmShot, from: number, sound: string): Drafted {

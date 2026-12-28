@@ -88,6 +88,14 @@ const readMark: Reader<{ readonly layer: NodeId; readonly move?: number }> = obj
 
 const starts = { with: readMark, after: readMark, before: readMark, plus: finite(-longest, longest) }
 
+const twice = finite(0, 2)
+const readSound = oneOf<string | { readonly play?: string; readonly loud?: number; readonly plus?: number }>(
+  readFilmName,
+  object({}, { play: readFilmName, loud: twice, plus: starts.plus }),
+)
+
+const readPress = oneOf<boolean | "own">(boolean, literal(["own"]))
+
 const moveShape = object(
   { id: integer(1, 10_000) },
   {
@@ -109,20 +117,23 @@ const moveShape = object(
     pin: pair(share),
     caret: boolean,
     repeat: integer(0, 1_000),
-    press: boolean,
-    sound: readFilmName,
+    press: readPress,
+    sound: readSound,
     out: boolean,
     bend: over,
   },
 )
 export type Move = ReturnType<typeof moveShape>
 
+type Start = Pick<Move, "at" | "with" | "after" | "before">
+const startsIn = ({ at, with: beside, after, before }: Start) =>
+  [at, beside, after, before].filter((start) => start !== undefined).length
+
 const readMove: Reader<Move> = describe(
   (raw) => {
     const move = moveShape(raw)
-    const { at, with: beside, after, before, from, to, steps } = move
-    const said = [at, beside, after, before].filter((start) => start !== undefined)
-    return said.length > 1 || (steps && (from ?? to)) ? reject() : move
+    const { from, to, steps } = move
+    return startsIn(move) > 1 || (steps && (from ?? to)) ? reject() : move
   },
   () => ({ one: shapeOf(moveShape) }),
 )
@@ -161,7 +172,18 @@ const readLook = object(
     rotate: degrees,
     for: beats,
     feel: readFeel,
+    sound: readFilmName,
   },
+)
+
+const heardShape = object({ play: readFilmName }, { at: beats, ...starts, loud: twice })
+type Heard = ReturnType<typeof heardShape>
+const readHeard: Reader<Heard> = describe(
+  (raw) => {
+    const heard = heardShape(raw)
+    return startsIn(heard) === 1 ? heard : reject()
+  },
+  () => ({ sound: shapeOf(heardShape), one: "start" }),
 )
 
 const timingShape = object(
@@ -169,7 +191,12 @@ const timingShape = object(
   {
     camera: list(readLook, 64),
     sound: readFilmName,
-    join: object({ how: literal(joins) }, { layer: readNodeRef, side: literal(moveSides), for: beats, feel: readFeel }),
+    sounds: list(readHeard, 32),
+    bed: twice,
+    join: object(
+      { how: literal(joins) },
+      { layer: readNodeRef, side: literal(moveSides), for: beats, feel: readFeel, sound: readFilmName },
+    ),
   },
 )
 export type Timing = ReturnType<typeof timingShape>

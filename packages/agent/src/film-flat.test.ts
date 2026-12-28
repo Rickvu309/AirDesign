@@ -227,6 +227,46 @@ it("removes moves and layers in one call", async () => {
   expect(movesOf(fold(), result.send)).toBeUndefined()
 })
 
+it("keeps the sounds of a shot, beside its moves and in time with them", async () => {
+  const { landed, fold } = await openFilm()
+  const { result } = await landed(`${shot}
+    const flies = animate({ target: hand, at: 1, to: { x: 40 }, sound: { loud: 0.5 } })
+    update({ target: shot, bed: 0.4, sounds: [{ play: "breath", at: 2 }, { play: "glass", after: hand, plus: 0.5 }] })
+    camera({ shot, moves: [{ at: 3, see: send, sound: "none" }] })
+    shift({ shot, by: 1 })
+    ;({ shot, hand, read: get({ target: shot }) })`)
+  expect(movesOf(fold(), result.hand)).toMatchObject([{ at: 2, sound: { loud: 0.5 } }])
+  expect(result.read).toMatchObject({
+    bed: 0.4,
+    camera: [{ at: 4, sound: "none" }],
+    sounds: [
+      { play: "breath", at: 3 },
+      { play: "glass", after: { layer: result.hand, move: 1 }, plus: 0.5 },
+    ],
+  })
+  const { result: bare } = await landed(`update({ target: "${result.shot}", bed: null, sounds: null })
+    get({ target: "${result.shot}" })`)
+  expect([bare.bed, bare.sounds]).toEqual([undefined, undefined])
+})
+
+it("says when an extra sound follows a move that is gone, and gives its number to no other move", async () => {
+  const { landed } = await openFilm()
+  const { result } = await landed(`${shot}
+    const flies = animate({ target: hand, at: 1, to: { x: 40 } })
+    update({ target: shot, sounds: [{ play: "glass", after: flies }, { play: "hit", at: 1, plus: 2 }] })
+    remove({ target: flies })
+    const next = animate({ target: hand, at: 6, to: { x: 80 } })
+    shift({ shot, from: 2, by: 2 })
+    ;({ next, sounds: get({ target: shot }).sounds, problems: get().problems })`)
+  expect(result.next.move).toBe(2)
+  expect(result.sounds[1]).toEqual({ play: "hit", at: 5 })
+  expect(JSON.stringify(result.problems)).toContain("sounds.0 follows a move that this shot does not show")
+  const { result: unseen } = await landed(`update({ target: "${String(result.next.layer)}", hidden: true })
+    update({ target: get().shots[0].id, sounds: [{ play: "hit", after: ${JSON.stringify(result.next)} }] })
+    get().problems`)
+  expect(JSON.stringify(unseen)).toContain("sounds.0 follows a move that this shot does not show")
+})
+
 it("refuses what can't be, in the words that were sent", async () => {
   const { landed, run } = await openFilm()
   const { result } = await landed(`${photo}const old = insert({ kind: "shot", photo })
@@ -249,6 +289,20 @@ it("refuses what can't be, in the words that were sent", async () => {
     [`animate({ target: hand, at: 1, to: { x: 1 }, sound: "nope" })`, "field sound. Give one of none, hit"],
     [`animate({ target: hand, show: false })`, "field show. Give the beat"],
     [`update({ target: shot, sound: "nope" })`, "field sound. Give one of"],
+    [`animate({ target: hand, at: 1, to: { x: 1 }, sound: { play: "nope" } })`, "field sound. Give one of none, hit"],
+    [`animate({ target: hand, at: 1, to: { x: 1 }, sound: { loud: 5 } })`, "{ play, loud, plus }"],
+    [`camera({ shot, moves: [{ at: 0, see: send, sound: "nope" }] })`, "field sound. Give one of"],
+    [`update({ target: shot, sounds: "hit" })`, "field sounds. Give a list"],
+    [`update({ target: shot, sounds: [{ at: 1 }] })`, "field sounds.0.play. Say which"],
+    [`update({ target: shot, sounds: [{ play: "hit" }] })`, "field sounds.0.at. Say once when it plays"],
+    [`update({ target: shot, sounds: [{ play: "none", at: 1 }] })`, "field sounds.0.play. Give one of"],
+    [`update({ target: shot, sounds: [{ play: "hit", at: 1, loud: 9 }] })`, "field sounds.0.loud. Give a number"],
+    [`animate({ target: hand, at: 1, to: { x: 1 }, sound: null })`, "field sound. Give one of none, hit"],
+    [`camera({ shot, moves: [{ at: 0, see: send, sound: null }] })`, "field sound. Give one of"],
+    [`update({ target: shot, beats: null })`, "field beats."],
+    [`update({ target: shot, sounds: [{ play: "hit", after: hand }] })`, "has no move"],
+    [`insert({ kind: "shot", sounds: [{ play: "hit", after: held }] })`, "has no layers yet"],
+    [`update({ target: shot, bed: 3 })`, "field bed. Give how loud"],
     [`update({ target: shot, join: { side: "left" } })`, "field join.how. Say how"],
     [`update({ target: shot, ground: "beige" })`, "field ground."],
     [`update({ target: shot, ground: null })`, "field ground."],

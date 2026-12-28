@@ -139,6 +139,7 @@ export type FlatShot = {
   readonly depth?: Readonly<Record<string, number>>
   readonly plays?: Readonly<Record<string, Play>>
   readonly sounds?: readonly Cue[]
+  readonly bed?: number
   readonly camera: readonly CameraKey[]
   readonly out?: readonly Out[]
   readonly same?: Carry
