@@ -219,6 +219,8 @@ function withLast(sent: ModelMessage, text: string, over = 0): ModelMessage {
 export const withAutoSize = (sent: ModelMessage, product: Product) =>
   withLast(sent, `${airaNotePrefix}${autoSizeNote(product)}`)
 
+export const withAppNote = (sent: ModelMessage, text: string) => withLast(sent, `${airaNotePrefix}${text}`)
+
 export function withFilm(sent: ModelMessage, film: string): ModelMessage {
   const last = typeof sent.content === "string" ? undefined : sent.content.at(-1)
   if (last?.type !== "text" || !isNote(last)) return withLast(sent, `${filmWords}${film}`)

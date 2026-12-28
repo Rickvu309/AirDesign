@@ -37,6 +37,7 @@ export type OperationContext = {
   readonly refuse: (answer: Answer) => never
   readonly detached: (node: doom.NodeId) => string
   readonly guarded: (node: doom.NodeId) => boolean
+  readonly madeHere: (node: doom.NodeId, prop: "type" | "timing") => boolean
   readonly screenshot: (slide: doom.NodeId, width: number, limit?: number, view?: LookAt) => void
   readonly exportDeck: (format: ExportFormat, slides: readonly doom.NodeId[] | undefined) => void
   readonly sheet: () => void

@@ -12,6 +12,7 @@ import {
 } from "../model/index.js"
 import { create, type Draft, onwards, put, stop } from "./intent-draft.js"
 import type { Intent } from "./intent-read.js"
+import { reshapedWrites } from "./intent-reshape.js"
 import { compileSet } from "./intent-set.js"
 import { addSlide } from "./intent-slide.js"
 import type { StartRules } from "./start-rules.js"
@@ -27,7 +28,7 @@ function shotFrame(draft: Draft, slide: NodeId): NodeId {
 
 export function compileFilm(
   draft: Draft,
-  { entries = {}, shot, motion = new Map(), scaled }: FilmIntent,
+  { entries = {}, shot, motion = new Map(), scaled, into }: FilmIntent,
   starts: StartRules,
 ): void {
   const deck = deckNode(draft.doom) ?? stop("missing")
@@ -36,6 +37,7 @@ export function compileFilm(
   for (const [layer, moves] of motion)
     draft.writes.push({ node: layer, prop: "motion", value: moves && withoutGone(moves) })
   if (scaled !== undefined) draft.writes.push(...scaledWrites(draft.doom, scaled.target, scaled.by))
+  if (into !== undefined) draft.writes.push(...reshapedWrites(draft.doom, into))
   if (shot === undefined) return
   const { target, after, name, notes, props, timing } = shot
   const group = after === null ? slideRowAt(draft.doom, "first") : undefined

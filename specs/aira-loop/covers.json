@@ -3,15 +3,21 @@
   "covers": [
     {
       "file": "apps/web/src/aira/aira-loop.ts",
-      "names": ["askAira", "retryAira", "converse", "continues", "landedIn"],
-      "digest": "f72baa10cad0",
-      "blob": "74d410380a6507ade50303bbaf87c63b5a044cdb"
+      "names": ["askAira", "retryAira", "converse"],
+      "digest": "3fd8bdd55b93",
+      "blob": "8ba044484bc7c2fce0e5ffed2e959a7dbf1f6ff0"
+    },
+    {
+      "file": "apps/web/src/aira/aira-landed.ts",
+      "names": ["continues", "landedIn"],
+      "digest": "35b02a440ccb",
+      "blob": "83cf720918206c05cf90092b74926c587b4b783f"
     },
     {
       "file": "apps/web/src/aira/aira-stop.ts",
       "names": ["stopAsk"],
       "digest": "b645b3736522",
-      "blob": "70813a2d750f61921845fc32b571c801b3ebab35"
+      "blob": "67a7e93b6fb64d5ab867ee64fe6d165c8084f901"
     },
     {
       "file": "apps/web/src/aira/aira-early.ts",
@@ -23,13 +29,13 @@
       "file": "apps/web/src/aira/aira-tool-call.ts",
       "names": ["callTool", "closeRuns", "changes"],
       "digest": "d9ca9c10ad87",
-      "blob": "a7ef5a3f0cb0c33f09e40854f04771d6b82523f4"
+      "blob": "fdb6588e3493a68dfc81eaf6c08bcbe55402b773"
     },
     {
       "file": "apps/web/src/aira/aira-panel.tsx",
       "names": ["AiraPanel"],
-      "digest": "77a2fd9b2d4d",
-      "blob": "2e2c2bb6a61ca0079069811b82083a235fdb6d67"
+      "digest": "a977c0d07693",
+      "blob": "a4ce5a24ac6b727f58de17b5d71851c5228c37a1"
     },
     {
       "file": "apps/api/src/aira/aira-route.ts",

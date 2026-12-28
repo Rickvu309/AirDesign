@@ -55,7 +55,7 @@ import { imageFits, paintReaders, readColor } from "./intent-paint.js"
 import { type NamedLook, namedValues } from "./intent-named.js"
 import { type PropName, readDeckSize, type Props } from "../model/index.js"
 import { type ValueChanges, readValueChanges } from "../model/index.js"
-import type { Motion, Shot, Timing, Variables } from "../model/index.js"
+import type { FilmShape, Motion, Shot, Timing, Variables } from "../model/index.js"
 
 export type { IntentBox, IntentFill, IntentGradient, IntentLook } from "../model/index.js"
 export type { IntentColor } from "../model/index.js"
@@ -133,6 +133,7 @@ export type Intent =
       }
       readonly motion?: ReadonlyMap<NodeId, Motion | null>
       readonly scaled?: { readonly target: NodeId; readonly by: number }
+      readonly into?: FilmShape
     }
   | {
       readonly op: "repaint"
