@@ -16,6 +16,7 @@ import { Announcer, type Announcement } from "@/components/ui/announcer"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import { slideViewCopy } from "@/copy/slide-view-copy"
 import type { Zoom } from "@/editing/canvas-zoom"
+import type { AssetUrls } from "@/editing/use-asset-urls"
 import { gestureFor } from "@/lib/gestures"
 import { cn } from "@/lib/class-names"
 import { GridHead, Island, type GridHeadProps } from "../slide-list/index"
@@ -85,7 +86,7 @@ export function EditorGrid({
   right,
   pill,
   bar,
-  assetUrl,
+  thumbAt,
   onShown,
   onSlidePicks,
   onCommands,
@@ -106,7 +107,7 @@ export function EditorGrid({
   readonly right: ReactNode
   readonly pill?: ReactNode
   readonly bar: ReactNode
-  readonly assetUrl: (asset: string) => string | undefined
+  readonly thumbAt: AssetUrls["thumbAt"]
   readonly onShown: (shown: GridShownZoom) => void
   readonly onSlidePicks: (ids: readonly doom.NodeId[]) => void
   readonly onCommands: (commands: GridCommands | null) => void
@@ -199,6 +200,7 @@ export function EditorGrid({
   }
   const shown = camera.gliding.current ? camera.viewNow() : camera.view
   const scale = shown.scale
+  const assetUrl = thumbAt(size.w * scale, size)
   const painted = new Set(gridShown(layout, shown, camera.room, paintMargin))
   const placement = gridZoomPlacement(layout, scale)
   const deckOf: MarqueeDeck = { current, order }

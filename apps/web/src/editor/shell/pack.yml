@@ -54,6 +54,7 @@ door:
     use-canvas-room.ts: [useCanvasRoom]
     use-changed-state.ts: [useChangedState]
     use-current-slide.ts: [useCurrentSlide]
+    use-editor-present.ts: [useEditorPresent]
     use-slide-ids.ts: [useSlideIds]
     watched.ts: [useWatchedValue, watchedValue]
     history-buttons.tsx: [HistoryButtons]

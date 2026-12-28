@@ -6,6 +6,7 @@ describe("which notice the editor shows when an export fails too", () => {
     expect(noticeShown("set-aside", "paint")).toBe("export-failed")
     expect(noticeShown(null, "fonts")).toBe("export-fonts")
     expect(noticeShown(null, "capacity")).toBe("export-capacity")
+    expect(noticeShown(null, "drawings")).toBe("export-drawings")
   })
 
   it("keeps the warning that edits are at risk in view when an export fails", () => {
