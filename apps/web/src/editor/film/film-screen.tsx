@@ -5,12 +5,13 @@ import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { ActionPill } from "@/components/ui/action-pill"
 import { Button } from "@/components/ui/button"
 import { StatusPill } from "@/components/ui/status-pill"
+import { cn } from "@/lib/class-names"
 import { filmCopy } from "@/copy/film-copy"
 import { productCopy } from "@/copy/product-copy"
 import { useSaveNotice } from "@/editing/save-shown"
 import { SlideScreenshots } from "@/editing/use-slide-screenshots"
 import { useEditingNow } from "@/editing/use-editing-now"
-import type { AiraRemote } from "@/aira/aira-remote"
+import type { AiraNow, AiraRemote } from "@/aira/aira-remote"
 import { useDoomSlice } from "@/lib/doom-slice"
 import { useNewerReload } from "@/lib/newer-build"
 import {
@@ -218,8 +219,11 @@ export function FilmScreen({
   const editingRuns = useEditingNow(client, now)
   const compact = useCompactEditor()
   const [airaShown, setAiraShown] = useKeptOpen("slides", compact && film !== null)
-  const [begun, setBegun] = useState(film === null && !opening && !failed)
-  const airaOpen = begun || airaShown
+  const [talk, setTalk] = useState<AiraNow | null>(null)
+  const blank = film === null && !opening && !failed && !viewOnly
+  const starting = blank && (talk === null || (talk.count === 0 && talk.closed !== true))
+  const [begun, setBegun] = useState(blank)
+  const airaOpen = begun || airaShown || starting
   const [airaWorking, setAiraWorking] = useChangedState(false)
   const finishedAway = useAiraTabTitle(name)
   const here = cut?.slide
@@ -294,16 +298,16 @@ export function FilmScreen({
   return (
     <div
       {...dropping.drop}
-      className="window-frame flex"
+      className="window-frame relative flex bg-canvas"
       data-editor-frame={id}
       data-film-ready={player.player === null ? undefined : id}
     >
       <EditorToaster />
+      <Head client={client} start={start} viewOnly={viewOnly} viewer={viewer} />
       {capture === null ? null : <SlideScreenshots client={client} capture={capture} />}
       <ThinNoticeView notice={notice} onTryAgain={() => void client.saved().then(() => window.location.reload())} />
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className={cn("flex min-w-0 flex-1 flex-col", starting && "hidden")}>
         <div className="relative flex min-h-0 flex-1 flex-col bg-canvas">
-          <Head client={client} start={start} viewOnly={viewOnly} viewer={viewer} />
           {viewOnly ? null : (
             <div className="absolute top-3 right-3 z-10 flex items-center gap-2">
               <PanelToggle
@@ -339,7 +343,7 @@ export function FilmScreen({
                 wide={read.wide}
                 photos={photos}
                 working={airaWorking}
-                onAdd={givePhotos}
+                closed={talk?.closed === true}
                 onStop={stopPhoto}
               />
             )
@@ -412,14 +416,6 @@ export function FilmScreen({
             onHistory={(kind) => client[kind]()}
           />
         )}
-        {film === null && dropping.over ? (
-          <div
-            data-film-drop
-            className="pointer-events-none absolute inset-2 flex items-start justify-center rounded-xl pt-16 ring-2 ring-ring ring-inset"
-          >
-            <StatusPill layout="message">{filmCopy.start.drop}</StatusPill>
-          </div>
-        ) : null}
       </div>
       {viewOnly ? null : (
         <FilmAira
@@ -436,12 +432,24 @@ export function FilmScreen({
           start={start}
           compact={compact}
           shown={airaOpen}
+          starting={starting}
+          deck={id}
+          wide={read.wide}
+          onNow={setTalk}
           onAdd={bringPhotos}
           onSlide={goToShot}
           onWorking={setAiraWorking}
           onFinishedAway={finishedAway}
         />
       )}
+      {film === null && dropping.over ? (
+        <div
+          data-film-drop
+          className="pointer-events-none absolute inset-2 flex items-start justify-center rounded-xl pt-16 ring-2 ring-ring ring-inset"
+        >
+          <StatusPill layout="message">{filmCopy.start.drop}</StatusPill>
+        </div>
+      ) : null}
       {viewOnly ? null : shotMenu.menu}
       <Announcer message={said} />
     </div>

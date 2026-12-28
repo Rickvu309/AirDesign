@@ -1,5 +1,13 @@
-import { useEffect, useImperativeHandle, type Dispatch, type RefObject, type SetStateAction } from "react"
+import {
+  useEffect,
+  useImperativeHandle,
+  type Dispatch,
+  type ReactNode,
+  type RefObject,
+  type SetStateAction,
+} from "react"
 import type { WelcomeStarter } from "@/aira/aira-welcome"
+import type { AiraOpening } from "@/aira/aira-opening"
 import type { AiraEnd, AiraExchange, OtherFile } from "@/aira/aira-chat"
 
 export type AiraRemote = {
@@ -7,17 +15,21 @@ export type AiraRemote = {
   readonly write: (text: string) => void
   readonly stop: () => void
   readonly attach: (files: readonly File[]) => void
-  readonly begin: (text: string) => void
   readonly wait: () => void
 }
 
-export type AiraPhotos = { readonly take: (files: readonly File[]) => void; readonly coming: boolean }
+export type AiraPhotos = {
+  readonly take: (files: readonly File[]) => void
+  readonly coming: boolean
+  readonly tray?: (onRemoved: (files: readonly File[]) => void) => ReactNode
+}
 
 export type AiraNow = {
   readonly count: number
   readonly asked?: string | undefined
   readonly end?: AiraEnd | undefined
   readonly answering: boolean
+  readonly closed?: boolean
   readonly settled: boolean
   readonly others: readonly OtherFile[]
   readonly unfinished: readonly OtherFile[]
@@ -50,6 +62,7 @@ export type AiraReach = {
   readonly onNow?: (now: AiraNow) => void
   readonly starter?: WelcomeStarter | undefined
   readonly photos?: AiraPhotos
+  readonly opening?: AiraOpening | undefined
 }
 
 export function useAiraNow(now: AiraNow, onNow: AiraReach["onNow"]) {
@@ -64,7 +77,6 @@ export function useAiraRemote(
   {
     ask,
     attach,
-    hold,
     release,
     setDraft,
     field,
@@ -72,7 +84,6 @@ export function useAiraRemote(
   }: {
     readonly ask: (text: string) => boolean
     readonly attach: (files: readonly File[]) => void
-    readonly hold: () => void
     readonly release: () => void
     readonly setDraft: Dispatch<SetStateAction<string>>
     readonly field: RefObject<HTMLTextAreaElement | null>
@@ -85,10 +96,6 @@ export function useAiraRemote(
     ask: (text) => ask(text),
     attach,
     wait: release,
-    begin: (text) => {
-      add(text)
-      hold()
-    },
     write: (text) => {
       add(text)
       requestAnimationFrame(() => field.current?.focus())

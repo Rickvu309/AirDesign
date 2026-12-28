@@ -1,5 +1,6 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react"
 import { designCopy } from "@/copy/design-copy"
+import { cn } from "@/lib/class-names"
 
 type Panel = "design" | "agent"
 type Drag = { readonly x: number; readonly width: number }
@@ -13,10 +14,12 @@ const bounded = (width: number) => Math.max(minimum, Math.min(maximum, width))
 export function ResizablePanel({
   panel,
   compact = false,
+  whole = false,
   children,
 }: {
   panel: Panel
   compact?: boolean
+  whole?: boolean
   children: ReactNode
 }) {
   const [chosen, setChosen] = useState<Partial<Record<Panel, number>>>({})
@@ -60,12 +63,16 @@ export function ResizablePanel({
 
   return (
     <aside
-      className="relative flex h-full shrink-0 flex-col border-l border-line bg-white"
-      style={{ width }}
+      className={cn(
+        "relative flex h-full flex-col",
+        whole ? "min-w-0 flex-1" : "shrink-0 border-l border-line bg-white",
+      )}
+      style={whole ? undefined : { width }}
       id="editor-panel"
       data-editor-panel
     >
       <div
+        hidden={whole}
         role="separator"
         aria-label={designCopy.resizePanel}
         aria-orientation="vertical"

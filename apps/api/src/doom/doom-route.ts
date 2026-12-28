@@ -4,6 +4,7 @@ import {
   deckRoutes,
   doomRoutes,
   formatHeader,
+  offeredProducts,
   readableProducts,
   stampFormat,
   viewMedia,
@@ -33,6 +34,14 @@ import type { CountClient } from "./older-clients.js"
 import { StreamedJson } from "./streamed-json.js"
 import { openedDoom, openedWhole } from "./streamed-open.js"
 
+const filmsClosed = {
+  ok: false,
+  refusal: "field",
+  field: "product",
+  fault: "form",
+  form: offeredProducts.join(", "),
+} as const
+
 type DoomVisit = {
   readonly options: {
     readonly deck: Sql
@@ -45,6 +54,7 @@ type DoomVisit = {
     readonly accountLimits?: AccountLimits
     readonly trimHistory?: boolean | undefined
     readonly editorHold?: number | undefined
+    readonly films?: boolean | undefined
   }
   readonly req: IncomingMessage
   readonly res: ServerResponse
@@ -225,6 +235,7 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
       bringFilmFiles(visit.options.deck, parsed, email, visit.options.originals, accountLimitsOf(visit.options).stored),
     ),
     deckRoute(doomRoutes.create, async (visit, parsed, email) => {
+      if (parsed.product === "motion" && visit.options.films !== true) return filmsClosed
       const read = readStart(parsed)
       if (!read.ok) return read
       return createDoom(

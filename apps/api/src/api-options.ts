@@ -49,6 +49,7 @@ export type ApiOptions = {
   readonly logoDevKey?: string
   readonly pictures?: PictureSearch
   readonly photoService?: PhotoService
+  readonly films?: boolean
   readonly accountLimits?: AccountLimits
   readonly screenshots?: DeckScreenshots
   readonly screenshotWait?: number

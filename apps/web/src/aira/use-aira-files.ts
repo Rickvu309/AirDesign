@@ -29,6 +29,12 @@ export function useAiraFiles(start: readonly Attachment[], focus: () => void) {
     focus()
   }
 
+  function forget(origins: readonly File[]) {
+    setFiles((before) => before.filter(({ origin }) => origin === undefined || !origins.includes(origin)))
+    setError(undefined)
+    focus()
+  }
+
   async function attach(picked: readonly File[], allowed: boolean, kept = false) {
     if (picked.length === 0 || !allowed) return
     if (pending.current !== null) {
@@ -62,5 +68,5 @@ export function useAiraFiles(start: readonly Attachment[], focus: () => void) {
     setReading(false)
   }
 
-  return { files, reading, error, setError, settled: () => pending.current === null, clear, remove, attach }
+  return { files, reading, error, setError, settled: () => pending.current === null, clear, remove, forget, attach }
 }

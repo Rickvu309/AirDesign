@@ -11,6 +11,7 @@ export type Attachment = {
   readonly details: AttachmentDetails
   readonly source: SourceBlock
   readonly picture?: File
+  readonly origin?: File
 }
 
 type FileRefusal = "type" | "size" | "budget" | "count" | "no-text" | "unreadable"
@@ -111,7 +112,7 @@ async function readFile(file: File): Promise<Attachment | FileRefusal> {
       const source = await readPicture(file, bytes)
       return typeof source === "string"
         ? source
-        : { details: { name, bytes: file.size, kind: "image" }, source, picture: new File([bytes], name) }
+        : { details: { name, bytes: file.size, kind: "image" }, source, picture: new File([bytes], name), origin: file }
     }
     const contents = pdf
       ? await (await import("./aira-pdf")).readPdf(bytes, { bytesOf, textLimit: airaSourceBytes })

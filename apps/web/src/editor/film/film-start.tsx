@@ -1,25 +1,24 @@
-import * as doom from "@airdesign/doom"
 import { X } from "lucide-react"
-import { useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { filmCopy } from "@/copy/film-copy"
 import { cn } from "@/lib/class-names"
 import { useShownPicture } from "../deck-session/index"
 import type { Material } from "./film-photos"
+import { picturesIn, shownAsset } from "./film-tray"
 import type { FilmRead } from "./read-film"
 import type { FilmPhotos } from "./use-film-photos"
 
 const words = filmCopy.start
 const picture = "h-40 w-auto max-w-72 object-contain"
 
-function Kept({ deck, material: { name, from, made } }: { readonly deck: string; readonly material: Material }) {
-  const shown = useShownPicture(deck, made?.cut ?? ("media" in from ? from.media : undefined))
+function Kept({ deck, material }: { readonly deck: string; readonly material: Material }) {
+  const shown = useShownPicture(deck, shownAsset(material))
   return (
     <li className="flex h-40 items-center">
       {shown === null ? null : (
         <img
           src={shown.url}
-          alt={name}
+          alt={material.name}
           draggable={false}
           className={cn(picture, shown.alpha ? "drop-shadow-[0_18px_24px_var(--black-20)]" : "rounded-xl")}
         />
@@ -33,24 +32,21 @@ export function FilmStart({
   wide,
   photos,
   working,
-  onAdd,
+  closed,
   onStop,
 }: {
   readonly deck: string
   readonly wide: FilmRead["wide"]
   readonly photos: FilmPhotos
   readonly working: boolean
-  readonly onAdd: (files: readonly File[]) => void
+  readonly closed: boolean
   readonly onStop: (key: number) => void
 }) {
-  const picker = useRef<HTMLInputElement>(null)
-  const adder = useRef<HTMLButtonElement>(null)
-  const kept = doom.materialsOf(wide).filter(([, { made, from }]) => made?.cut !== undefined || "media" in from)
-  const some = kept.length + photos.coming.length > 0
+  const kept = picturesIn(wide)
   return (
     <div data-film-start className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-8 py-20">
       <div className="my-auto flex w-full max-w-180 flex-col items-center gap-8 text-center">
-        {some ? (
+        {kept.length + photos.coming.length === 0 ? null : (
           <ul aria-label={words.photos} className="flex flex-wrap items-center justify-center gap-8">
             {kept.map(([id, material]) => (
               <Kept key={id} deck={deck} material={material} />
@@ -67,10 +63,7 @@ export function FilmStart({
                     variant="ghost-line"
                     size="icon-xs"
                     aria-label={filmCopy.photos.stop(name)}
-                    onClick={() => {
-                      adder.current?.focus()
-                      onStop(key)
-                    }}
+                    onClick={() => onStop(key)}
                   >
                     <X aria-hidden="true" />
                   </Button>
@@ -78,30 +71,15 @@ export function FilmStart({
               </li>
             ))}
           </ul>
-        ) : null}
+        )}
         <div className="flex flex-col gap-2">
           <h1 className="text-[length:var(--type-title)] leading-tight font-medium text-balance text-foreground">
-            {working ? words.working : some ? words.named : words.title}
+            {working ? words.working : words.none}
           </h1>
           <p className="text-[length:var(--type-body)] text-pretty text-muted-foreground">
-            {working ? words.lands : some ? words.next : words.about}
+            {working ? words.lands : closed ? words.connect : words.ask}
           </p>
         </div>
-        <Button ref={adder} type="button" variant="outline" onClick={() => picker.current?.click()}>
-          {some ? words.more : words.add}
-        </Button>
-        <input
-          ref={picker}
-          type="file"
-          hidden
-          multiple
-          accept="image/*"
-          aria-label={words.add}
-          onChange={(event) => {
-            onAdd([...(event.currentTarget.files ?? [])])
-            event.currentTarget.value = ""
-          }}
-        />
       </div>
     </div>
   )

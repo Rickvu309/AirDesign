@@ -1,5 +1,6 @@
 import { type FileFormat, offeredProducts, productDefaults } from "@airdesign/catalog"
 import type { Product } from "@airdesign/doom"
+import { buildSettings } from "@/lib/build-settings"
 
 export type NewFile = { readonly product: Product; readonly format?: FileFormat }
 
@@ -21,8 +22,10 @@ export function searchAfterNewFile(search: string): string {
   return kept === "" ? "" : `?${kept}`
 }
 
+const offered: readonly Product[] = buildSettings.films ? [...offeredProducts, "motion"] : offeredProducts
+
 export function newFileStart(search: string): NewFile {
   const params = new URLSearchParams(search)
-  const product = offeredProducts.find((offered) => offered === params.get("product")) ?? "deck"
+  const product = offered.find((each) => each === params.get("product")) ?? "deck"
   return product === "deck" ? { product } : { product, format: formatOf(product, params.get("format")) }
 }

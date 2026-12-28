@@ -1,3 +1,4 @@
+import { airaStarters } from "./aira-copy.ts"
 const timing = "Working out the time"
 const timeLeft = (seconds: number | null) => {
   if (seconds === null) return timing
@@ -28,17 +29,21 @@ export const filmCopy = {
   stage: "Film",
   empty: "This film has no shots yet.",
   start: {
-    title: "What are you launching?",
-    about: "Drop in photos of your product. Aira turns them into a film, shot by shot.",
-    add: "Add photos",
-    more: "Add more",
-    named: "Tell Aira what it is",
-    next: "One sentence is enough, such as its name and what makes it new.",
+    opening: {
+      title: "What are you launching?",
+      about: "Add screenshots of your app or paste its link. Aira makes a short film from the real thing.",
+      hint: "Say what your app does, and what is new",
+      attach: "Add screenshots",
+      ideas: airaStarters.motion.empty,
+    },
+    none: "No shots yet",
+    ask: "Tell Aira what the film should show.",
     working: "Aira is making your film",
     lands: "Each shot appears here as soon as it's made.",
-    brief: "Make a film from these photos",
     drop: "Drop to give them to Aira",
-    photos: "Photos in this film",
+    photos: "Pictures in this film",
+    remove: (name: string) => `Remove ${name}`,
+    connect: "Connect your own agent on Home, then ask it for a film.",
   },
   browser: "This browser can't play films. Open this film in the latest Chrome, Edge or Safari.",
   closed: "The film couldn't open.",

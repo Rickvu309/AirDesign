@@ -142,7 +142,7 @@ export const airaCopy = {
   attachedFiles: "Attached files",
   removeFile: (name: string) => `Remove ${name}`,
   readingFiles: "Reading files…",
-  sendsWhenReady: "This sends when your photos are ready. Change it to stop it.",
+  sendsWhenReady: "This sends when your pictures are ready. Change it to stop it.",
   photosKept: (sent: number) =>
     `Your photos are all in the film. Aira sees ${sent === 0 ? "none of them" : sent === 1 ? "one of them" : `${String(sent)} of them`} with this message.`,
   reattachFiles: "Attach the original files again to retry.",
@@ -231,7 +231,7 @@ export const airaStarters = {
     selection: ["Make this clearer", "Simplify the layout", "Improve the visual hierarchy"],
   },
   motion: {
-    empty: ["Announce a product launch", "Tease something new in ten seconds", "Show what one product can do"],
+    empty: ["Announce my new app", "Show one feature in ten seconds", "Tell people what changed in this release"],
     deck: ["Make the opening bolder", "Give it one great moment", "Cut it tighter to the music"],
     selection: ["Make this shot bolder", "Move the camera closer", "Give this shot more time"],
   },
