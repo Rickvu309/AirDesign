@@ -37,7 +37,7 @@ import { askToNotify, canAskToNotify, isLongRun, notifyFinished } from "@/aira/a
 import { useKeptDraft, useLostPictures } from "@/aira/aira-draft"
 import { useOpenProduct } from "@/lib/open-product"
 import type { AiraStart } from "@/aira/aira-start"
-import { airaNow, makingShots, useAiraNow, useAiraRemote, type AiraReach } from "@/aira/aira-remote"
+import { airaNow, useAiraNow, useAiraRemote, type AiraReach } from "@/aira/aira-remote"
 
 export function AiraPanel({
   deck,
@@ -140,15 +140,7 @@ export function AiraPanel({
       : last?.end === "malformed"
         ? airaCopy.malformedBlocked
         : limit
-  useAiraNow(
-    {
-      ...airaNow(chat.exchanges, answering, !busy && queued.length === 0),
-      closed: off || notOffered,
-      busy,
-      making: makingShots(chat),
-    },
-    onNow,
-  )
+  useAiraNow({ ...airaNow(chat, answering, !busy && queued.length === 0), closed: off || notOffered, busy }, onNow)
   const { coming, attach } = useBroughtFiles(photos, attached, blocked === undefined && !working, () => release())
   const { dropping, transfer } = useAiraFileDrop(blocked === undefined && !working && !attached.reading, attach)
   const empty = chat.exchanges.length === 0
@@ -387,7 +379,7 @@ export function AiraPanel({
     (await undone(exchange, focus))?.exchanges[exchange]?.end === "undone"
 
   async function ready() {
-    const now = () => airaNow(latest.current.exchanges, false, true)
+    const now = () => airaNow(latest.current, false, true)
     if (now().end !== "working") await Promise.all([finishing.current, taking.current])
     return now()
   }

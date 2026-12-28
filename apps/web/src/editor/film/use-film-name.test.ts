@@ -4,8 +4,8 @@ import { filmCopy } from "@/copy/film-copy"
 import { filmNameFrom } from "./use-film-name"
 
 const said = (...asked: readonly string[]) =>
-  asked.map((text) => ({ asked: text, steps: [], runs: [] })) as unknown as Parameters<typeof airaNow>[0]
-const named = (...asked: readonly string[]) => filmNameFrom(airaNow(said(...asked), false, false))
+  asked.map((text) => ({ asked: text, steps: [], runs: [] })) as unknown as Parameters<typeof airaNow>[0]["exchanges"]
+const named = (...asked: readonly string[]) => filmNameFrom(airaNow({ exchanges: said(...asked) }, false, false))
 
 it("names a video after the first message, cut at a word", () => {
   expect(named("Launch our kettle. It sings when it boils")).toBe("Launch our kettle")
@@ -31,6 +31,6 @@ it("leaves the name alone after a ready idea, a later message, and once Aira is 
   const [idea = ""] = filmCopy.start.opening.ideas
   expect(named(idea)).toBeUndefined()
   expect(named(idea, "Yes, the second one")).toBeUndefined()
-  expect(filmNameFrom(airaNow(said("A kettle that sings"), false, true))).toBeUndefined()
+  expect(filmNameFrom(airaNow({ exchanges: said("A kettle that sings") }, false, true))).toBeUndefined()
   expect(filmNameFrom(null)).toBeUndefined()
 })

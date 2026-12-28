@@ -49,6 +49,8 @@ export type AiraNow = {
   readonly unfinished: readonly OtherFile[]
 }
 
+type Asked = Pick<AiraChat, "exchanges" | "requestAt"> & Partial<Pick<AiraChat, "history">>
+
 const whole: ReadonlySet<AiraEnd> = new Set(["working", "done", "undone"])
 
 function unfinishedIn(exchanges: readonly AiraExchange[]): readonly OtherFile[] {
@@ -61,7 +63,8 @@ function unfinishedIn(exchanges: readonly AiraExchange[]): readonly OtherFile[] 
   return [...left.values()]
 }
 
-export function airaNow(exchanges: readonly AiraExchange[], answering: boolean, settled: boolean): AiraNow {
+export function airaNow(chat: Asked, answering: boolean, settled: boolean): AiraNow {
+  const { exchanges } = chat
   const last = exchanges.at(-1)
   const about = pastGreeting(last?.asked ?? "")
     .replace("https://", "")
@@ -74,6 +77,7 @@ export function airaNow(exchanges: readonly AiraExchange[], answering: boolean, 
     end: last?.end,
     answers: exchanges.flatMap(({ runs }) => (runs.length === 0 ? [] : [runs])),
     answering,
+    making: makingShots(chat),
     settled,
     others: last?.others ?? [],
     unfinished: unfinishedIn(exchanges),
@@ -82,11 +86,7 @@ export function airaNow(exchanges: readonly AiraExchange[], answering: boolean, 
 
 const shotIn = /kind:\s*["']shot["']/u
 
-export function makingShots({
-  history,
-  exchanges,
-  requestAt = 0,
-}: Pick<AiraChat, "history" | "exchanges" | "requestAt">): boolean {
+export function makingShots({ history = [], exchanges, requestAt = 0 }: Asked): boolean {
   const last = exchanges.at(-1)
   if (last?.end !== "working") return false
   const landed = new Set(last.steps.flatMap((step) => (step.kind === "tool" && step.state === "done" ? [step.id] : [])))

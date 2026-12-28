@@ -11,7 +11,7 @@ const exchange = (end: AiraEnd, ...others: OtherFile[]): AiraExchange => ({
   others,
 })
 const unfinished = (...exchanges: readonly AiraExchange[]) =>
-  airaNow(exchanges, false, true).unfinished.map(({ deck }) => deck)
+  airaNow({ exchanges }, false, true).unfinished.map(({ deck }) => deck)
 
 it("names the file a request was in when it was cut, through later requests, until one works on it again", () => {
   const cut = exchange("stopped", file("story"), file("feed"))
