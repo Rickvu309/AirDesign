@@ -63,6 +63,24 @@ function emptyIn(view: doom.Doom) {
   return first !== undefined && others.length === 0 && isBlank(view, first.id) ? first.id : undefined
 }
 
+export const leftEmpty = (began: doom.Doom, id: unknown): string | undefined =>
+  doom.deckProduct(began) === "motion" && emptyIn(began) === id
+    ? `${String(id)} was the empty shot this film began with. It left when your first shot came. Use the id that insert gave.`
+    : undefined
+
+function besideEmpty(at: OperationContext, targets: readonly unknown[]): readonly unknown[] {
+  const empty = emptyIn(at.began)
+  if (empty === undefined || !targets.includes(empty)) return targets
+  const isGone = !doom.slidesOf(at.view).some(({ id }) => id === empty)
+  if (!isGone && emptyIn(at.view) !== empty) return targets
+  at.noted(() => [
+    isGone
+      ? `${empty} was the empty shot this film began with. It left when your first shot came, so it needed no removing.`
+      : `${empty} is an empty shot. It needs no removing: it leaves when your first shot comes.`,
+  ])
+  return targets.filter((id) => id !== empty)
+}
+
 async function writeShot(at: OperationContext, target: doom.NodeId | undefined, asked: Fields) {
   const { after, name, idea, ...look } = asked
   const place = after === undefined ? {} : { after: after === null ? null : at.node(after, "after").id }
@@ -90,6 +108,15 @@ async function writeShot(at: OperationContext, target: doom.NodeId | undefined, 
   })
 }
 
+function labelsIn(view: doom.Doom, shot: doom.NodeId | undefined): Fields {
+  const node = shot && view.nodes.get(shot)
+  const [name, idea] = [doom.propOf(node, "name"), doom.propOf(node, "notes")?.chars]
+  return { ...(name ? { name } : {}), ...(idea ? { idea } : {}) }
+}
+
+const addedShot = async (at: OperationContext, asked: Fields) =>
+  (await writeShot(at, undefined, asked)).find((id) => at.view.nodes.get(id)?.type === "slide")
+
 async function readAgain(at: OperationContext, photo: string) {
   for (const shot of placesOf(at.view, photo)) {
     const { height = null } = shotIn(at.view, shot)?.set?.props ?? {}
@@ -109,23 +136,22 @@ const insert = defineOperation({
   open: {},
   example: 'insert({ kind: "shot", photo, words: "KITE", camera: "push" })',
   run: async (at, fields) => {
-    const { kind, ...asked } = fields
+    const { kind, ...given } = fields
     if (kind === "photo") {
-      const id = await insertPhoto(at, asked)
-      if (asked.cutOut !== undefined || asked.thick !== undefined) await readAgain(at, id)
-      at.named(asked.name, [id])
+      const id = await insertPhoto(at, given)
+      if (given.cutOut !== undefined || given.thick !== undefined) await readAgain(at, id)
+      at.named(given.name, [id])
       return id
     }
     if (kind !== "shot") return insertLayer(at, fields)
-    const empty = asked.after === undefined ? emptyIn(at.view) : undefined
-    if (asksFlat(asked)) {
-      const made = await insertFlat(at, empty, asked)
-      at.named(asked.name, made === undefined ? [] : [made])
+    const empty = given.after === undefined ? emptyIn(at.view) : undefined
+    const asked = { ...labelsIn(at.view, empty), ...given }
+    if (!asksFlat(asked)) only(at, asked, ["after", ...shotFields], "A shot of a photo")
+    const shot = await at.allOrNothing(async () => {
+      const made = asksFlat(asked) ? await insertFlat(at, undefined, asked) : await addedShot(at, asked)
+      if (empty !== undefined) await at.edit({ op: "remove", targets: [empty] })
       return made
-    }
-    only(at, asked, ["after", ...shotFields], "A shot of a photo")
-    const added = await writeShot(at, empty, asked)
-    const shot = empty ?? added.find((id) => at.view.nodes.get(id)?.type === "slide")
+    })
     at.named(asked.name, shot === undefined ? [] : [shot])
     return shot
   },
@@ -165,10 +191,12 @@ const remove: Operation = defineOperation({
   open: {},
   example: "remove({ target: shot })",
   run: async (at, fields) => {
-    const { targets } = targeted(fields)
-    const moves = (targets as readonly unknown[]).flatMap((each) => handleOf(each) ?? [])
+    const asked = targeted(fields).targets as readonly unknown[]
+    const targets = besideEmpty(at, asked)
+    if (targets.length === 0 && asked.length > 0) return
+    const moves = targets.flatMap((each) => handleOf(each) ?? [])
     if (moves.length > 0) {
-      const others = (targets as readonly unknown[]).filter((each) => handleOf(each) === undefined)
+      const others = targets.filter((each) => handleOf(each) === undefined)
       await at.allOrNothing(async () => {
         for (const move of moves) await forgetMove(at, move as Fields)
         if (others.length > 0) await remove.run(at, { targets: others })
@@ -176,9 +204,9 @@ const remove: Operation = defineOperation({
       return
     }
     const photos = photosIn(at.view)
-    const gone = (targets as readonly unknown[]).filter((id): id is string => typeof id === "string" && photos.has(id))
+    const gone = targets.filter((id): id is string => typeof id === "string" && photos.has(id))
     if (gone.length === 0) {
-      await at.edit({ ...targeted(fields), op: "remove" })
+      await at.edit({ targets, op: "remove" })
       return
     }
     const lost = [...photos.keys()].filter((id) => gone.includes(photoOf(photos, id).photo))
@@ -191,7 +219,7 @@ const remove: Operation = defineOperation({
         `Shots ${listed(used.map(({ id }) => id))} still show this photo. Change or remove them first.`,
       )
     await at.step({ op: "film", entries: Object.fromEntries(lost.map((id) => [`material.${id}`, null])) })
-    const shots = (targets as readonly unknown[]).filter((id) => !gone.includes(id as string))
+    const shots = targets.filter((id) => !gone.includes(id as string))
     if (shots.length > 0) await at.edit({ targets: shots, op: "remove" })
   },
 })

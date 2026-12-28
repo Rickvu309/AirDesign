@@ -2,10 +2,16 @@ import type { Move, Resolved } from "@airdesign/doom"
 import { textOf } from "../plan/plan.js"
 import { lastBeat } from "./beats.js"
 import { type Places, seen, still } from "./places.js"
+import { isWhole } from "./shown.js"
 import type { Staged } from "./staged.js"
 
 export type Jump = { readonly from: string; readonly to: string; readonly by: number }
-export type Short = { readonly layer: string; readonly seconds: number; readonly needs: number }
+export type Short = {
+  readonly layer: string
+  readonly seconds: number
+  readonly needs: number
+  readonly outside?: number
+}
 type Stays = ReadonlyMap<string, string>
 
 const near = 0.12
@@ -87,17 +93,24 @@ export function jumpsInto(staged: Staged, before: Staged, [now, was]: Pair, stay
   return jumps
 }
 
-type Read = { readonly words: number; readonly seconds: number; readonly high: number; readonly edges: number }
+type Read = {
+  readonly words: number
+  readonly seconds: number
+  readonly outside: number
+  readonly high: number
+  readonly edges: number
+}
 
 export function readIn(staged: Staged, places: Places, own: Places, bpm: number): ReadonlyMap<string, Read> {
-  const { paths, placeAt, tall, beats } = places
+  const { paths, placeAt, standAt, tall, beats } = places
   const pace = (reading.speed * reading.next * 60) / bpm
   const reads = new Map<string, Read>()
   for (const [layer, path] of paths) {
+    const said = textOf(path.at(-1)!).trim()
     const words = wordsIn(path.at(-1)!)
     if (words === 0 || !own.paths.has(layer)) continue
     const hidden = hiding(staged, path)
-    let [read, high, edges] = [0, 0, 0]
+    let [read, outside, high, edges] = [0, 0, 0, 0]
     for (let beat = reading.step / 2; beat < beats; beat += reading.step) {
       if (hidden.some(({ start, end, comes, goes }) => (comes || beat > start) && (goes || beat < end))) continue
       const { x, y, w, h, opacity, letter } = placeAt(layer, beat)
@@ -108,9 +121,12 @@ export function readIn(staged: Staged, places: Places, own: Places, bpm: number)
       const [left, right] = [x, 1 - x - w]
       if (letter >= edge.tall && [left, right].every((room) => room > -edge.over && room < edge.room))
         edges += reading.step
-      if (x > -still && y > -still && x + w < 1 + still && y + h < tall + still) read += reading.step
+      const isInside = x > -still && y > -still && x + w < 1 + still && y + h < tall + still
+      if (isInside || isWhole(standAt(layer, beat), said, tall)) read += reading.step
+      else outside += reading.step
     }
-    reads.set(layer, { words, seconds: (read * 60) / bpm, high, edges: (edges * 60) / bpm })
+    const [seconds, out, both] = [read, outside, edges].map((held) => (held * 60) / bpm) as [number, number, number]
+    reads.set(layer, { words, seconds, outside: out, high, edges: both })
   }
   return reads
 }
@@ -135,17 +151,26 @@ type Shown = {
 }
 
 export function shortsIn(film: readonly (Shown | undefined)[]): readonly (readonly Short[])[] {
-  type Line = { words: number; seconds: number; high: number; longest: number; shot: number; layer: string }
+  type Line = {
+    words: number
+    seconds: number
+    outside: number
+    high: number
+    longest: number
+    shot: number
+    layer: string
+  }
   const shorts: Short[][] = film.map(() => [])
   const lines: Line[] = []
   let before = new Map<string, Line>()
   for (const [shot, each] of film.entries()) {
     const here = new Map<string, Line>()
-    for (const [layer, { words, seconds, high }] of each?.reads ?? []) {
+    for (const [layer, { words, seconds, outside, high }] of each?.reads ?? []) {
       const from = each!.into && goesOnFrom(each!.staged, layer, each!.into.pair, each!.into.stays)
       const line = (from === undefined ? undefined : before.get(from)) ?? {
         words,
         seconds: 0,
+        outside: 0,
         high: 0,
         longest: -1,
         shot,
@@ -154,15 +179,16 @@ export function shortsIn(film: readonly (Shown | undefined)[]): readonly (readon
       if (line.longest < 0) lines.push(line)
       if (seconds > line.longest) Object.assign(line, { longest: seconds, shot, layer })
       line.seconds += seconds
+      line.outside += outside
       line.high = Math.max(line.high, high)
       here.set(layer, line)
     }
     before = here
   }
-  for (const { words, seconds, high, shot, layer } of lines) {
+  for (const { words, seconds, outside, high, shot, layer } of lines) {
     const needs = reading.start + words * reading.each
     if (words >= reading.words && high >= reading.letter && seconds < needs)
-      shorts[shot]!.push({ layer, seconds, needs })
+      shorts[shot]!.push({ layer, seconds, needs, ...(seconds + outside >= needs && { outside }) })
   }
   return shorts
 }

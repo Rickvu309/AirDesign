@@ -8,19 +8,29 @@ declare const process: {
 }
 
 const geist = new URL("../../../../apps/api/fonts/Geist[wght].ttf", import.meta.url)
+const emoji = new URL("../../../../tests/fixtures/fonts/NotoColorEmoji-sample.ttf", import.meta.url)
 
-export async function geistFace(): Promise<Typeface> {
-  const file = process.getBuiltinModule("node:fs").readFileSync(geist)
-  return openTypeface(new Map([["Geist", new Uint8Array(file)]]))
+const bytesOf = (file: URL) => new Uint8Array(process.getBuiltinModule("node:fs").readFileSync(file))
+
+export const geistFace = (): Promise<Typeface> => openTypeface(new Map([["Geist", bytesOf(geist)]]))
+
+export const emojiFace = (): Promise<Typeface> =>
+  openTypeface(
+    new Map([
+      ["Geist", bytesOf(geist)],
+      ["Emoji", bytesOf(emoji)],
+    ]),
+  )
+
+type Look = Partial<Pick<ResolvedRun, "size" | "color" | "underline" | "strike">> & {
+  readonly weight?: number
+  readonly family?: string
 }
-
-type Look = Partial<Pick<ResolvedRun, "size" | "color" | "underline" | "strike">> & { readonly weight?: number }
 type Said = string | (Look & { readonly text: string })
 type Laid = Look & {
   readonly align?: "left" | "center" | "right"
   readonly wide?: number
   readonly high?: number
-  readonly family?: string
   readonly id?: string
 }
 
@@ -40,12 +50,13 @@ export function laidText(
         weight = 600,
         size = 100,
         color = hexOf([17, 17, 17]),
+        family: own = family,
         ...more
       } = {
         ...usual,
         ...(typeof each === "string" ? { text: each } : each),
       }
-      const face = { family, weight, style: "normal", variations: `"opsz" 32, "wght" ${String(weight)}` } as const
+      const face = { family: own, weight, style: "normal", variations: `"opsz" 32, "wght" ${String(weight)}` } as const
       const { glyphs, wide: long } = typeface.shaped(face, size, text)
       const from = across
       across += long
@@ -53,7 +64,7 @@ export function laidText(
       return {
         text,
         size,
-        font: family,
+        font: own,
         bold: false,
         italic: false,
         underline: false,

@@ -248,3 +248,26 @@ it("asks where a screen is pressed, and for beats enough to follow it", async ()
     ["shot-press", "screen doesn't know that verb, so things"],
   ])
 })
+
+it("lets go of the empty first shot in any order, and never takes the new shot with it", async () => {
+  const layered = 'const shot = insert({ kind: "shot", name: "New", beats: 4 })'
+  const first = await openFilm()
+  const after = await first.landed(`const old = get().shots[0].id; ${layered}; remove({ target: old }); get().shots`)
+  expect(after.result.map(({ name }: { name: string }) => name)).toEqual(["New"])
+  expect(String(after.note)).toContain("It left when your first shot came")
+  const second = await openFilm()
+  const before = await second.landed(`remove({ target: get().shots[0].id }); ${layered}; get().shots`)
+  expect(before.result.map(({ name }: { name: string }) => name)).toEqual(["New"])
+  expect(String(before.note)).toContain("it leaves when your first shot comes")
+  const gone = await second.landed(`insert({ kind: "shot", name: "Two", beats: 4 })
+    remove({ target: get().shots[0].id }); get().shots`)
+  expect(gone.result.map(({ name }: { name: string }) => name)).toEqual(["Two"])
+  const made = await openFilm()
+  const own = await made.landed(`const one = ${layered.replace("const shot = ", "")}
+    insert({ kind: "shot", name: "Two", beats: 4 }); remove({ target: one }); get().shots`)
+  expect(own.result.map(({ name }: { name: string }) => name)).toEqual(["Two"])
+  const stale = await openFilm()
+  const { note } = await stale.run(`const old = get().shots[0].id; ${layered}
+    insert({ parent: old, kind: "text", text: "Hello" })`)
+  expect(String(note)).toContain("It left when your first shot came. Use the id that insert gave.")
+})

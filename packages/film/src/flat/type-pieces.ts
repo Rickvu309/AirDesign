@@ -1,4 +1,5 @@
 import type { Hex, ResolvedFace } from "@airdesign/doom"
+import type { GlyphPaint } from "./glyph-paint.js"
 import type { Now } from "./motion.js"
 
 export type PlacedGlyph = { readonly id: number; readonly x: number; readonly y: number }
@@ -23,4 +24,5 @@ export type Shaped = { readonly glyphs: readonly ShapedGlyph[]; readonly wide: n
 export type Typeface = {
   readonly shaped: (face: ResolvedFace, size: number, text: string, tracking?: number, figures?: "tabular") => Shaped
   readonly outline: (face: ResolvedFace, glyph: number) => string
+  readonly paint: (face: ResolvedFace, glyph: number) => GlyphPaint | undefined
 }

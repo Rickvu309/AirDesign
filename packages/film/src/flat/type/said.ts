@@ -1,4 +1,4 @@
-import type { ResolvedRun } from "@airdesign/doom"
+import type { ResolvedFace, ResolvedRun } from "@airdesign/doom"
 import type { Typeface } from "../type-pieces.js"
 import { cutsOf, type Letter, wordStarts, type Written } from "./letters.js"
 import { leftOver } from "./respaced.js"
@@ -8,6 +8,7 @@ type Word = {
   readonly text: string
   readonly start: number
   readonly like: number
+  readonly nth: number
   readonly line: number
   readonly run: ResolvedRun
 }
@@ -29,7 +30,55 @@ const cutWords = (text: string) => {
   return starts.map((start, at) => ({ start, text: text.slice(at === 0 ? 0 : start, starts[at + 1] ?? text.length) }))
 }
 
-function placedWords(written: Written, text: string): readonly Word[] {
+const pictured = /\p{Emoji_Presentation}|\p{Regional_Indicator}|\uFE0F/u
+const signs = new Intl.Segmenter(undefined, { granularity: "grapheme" })
+
+type Kind = { readonly face: ResolvedFace; readonly colored: boolean }
+type Piece = { readonly from: number; readonly text: string; readonly run: ResolvedRun }
+
+function piecesOf({ letters }: Written, { shaped, paint }: Typeface) {
+  const held = new Map<string, Kind>()
+  for (const { run, glyphs } of letters) {
+    const { face } = run
+    if (face === undefined || held.has(face.family)) continue
+    held.set(face.family, { face, colored: glyphs.some(({ id }) => paint(face, id) !== undefined) })
+  }
+  const kinds = [...held.values()]
+  const swapped = new Map<ResolvedRun, Map<ResolvedFace, ResolvedRun>>()
+  const draws = (face: ResolvedFace, sign: string) => shaped(face, 1, sign).glyphs.every(({ id }) => id !== 0)
+
+  function runFor(usual: ResolvedRun, sign: string): ResolvedRun | undefined {
+    const isPictured = pictured.test(sign)
+    const isUsual = ({ face }: Kind) => face.family === usual.face?.family
+    const able = kinds
+      .toSorted(
+        (one, other) =>
+          Number(one.colored !== isPictured) - Number(other.colored !== isPictured) ||
+          Number(isUsual(other)) - Number(isUsual(one)),
+      )
+      .find(({ face }) => draws(face, sign))
+    if (able === undefined) return undefined
+    if (isUsual(able)) return usual
+    const runs = swapped.get(usual) ?? new Map<ResolvedFace, ResolvedRun>()
+    const run = runs.get(able.face) ?? { ...usual, face: able.face }
+    swapped.set(usual, runs.set(able.face, run))
+    return run
+  }
+
+  return function pieces(usual: ResolvedRun, text: string): readonly Piece[] {
+    if (kinds.length < 2) return [{ from: 0, text, run: usual }]
+    const found: Piece[] = []
+    for (const { segment, index } of signs.segment(text)) {
+      const last = found.at(-1)
+      const run = runFor(usual, segment) ?? last?.run ?? usual
+      if (last?.run === run) found[found.length - 1] = { ...last, text: last.text + segment }
+      else found.push({ from: index, text: segment, run })
+    }
+    return found
+  }
+}
+
+function placedWords(written: Written, text: string, typeface: Typeface): readonly Word[] {
   const old = wordsIn(written.letters)
   const words = cutWords(text)
   const { same, changed } = pairedWords(
@@ -37,20 +86,30 @@ function placedWords(written: Written, text: string): readonly Word[] {
     words.map((word) => word.text.trimEnd().trimStart()),
   )
   const from = new Map([...same, ...changed].map(([before, after]) => [after, old[before]?.[0]]))
+  const pieces = piecesOf(written, typeface)
   let like = written.letters[0]!
-  return words.map((word, at) => {
-    like = from.get(at) ?? like
-    return { ...word, like: like.start, line: like.line, run: like.run }
+  return words.flatMap((word, nth) => {
+    like = from.get(nth) ?? like
+    const { start, line, run } = like
+    return pieces(run, word.text).map((piece) => ({
+      text: piece.text,
+      start: word.start + piece.from,
+      like: start,
+      line,
+      nth,
+      run: piece.run,
+    }))
   })
 }
 
-export function saidAs(written: Written, text: string, { shaped }: Typeface): Written {
+export function saidAs(written: Written, text: string, typeface: Typeface): Written {
   if (written.letters.length === 0 || text === written.text) return written
   const { rows } = written
-  const words = placedWords(written, text)
+  const { shaped } = typeface
+  const words = placedWords(written, text, typeface)
   const letters: Letter[] = []
   for (const [line, row] of rows.entries()) {
-    const own = words.flatMap((word, at) => (word.line === line ? [{ ...word, at }] : []))
+    const own = words.filter((word) => word.line === line)
     const placed: Letter[] = []
     let x = 0
     for (let at = 0; at < own.length;) {
@@ -80,7 +139,7 @@ export function saidAs(written: Written, text: string, { shaped }: Typeface): Wr
           start: taken[nth]!.like,
           at: start + cut.from,
           line,
-          word: taken[nth]!.at,
+          word: taken[nth]!.nth,
           run,
           x: x + low,
           wide: high - low,

@@ -1,6 +1,6 @@
 import type { ExportFormat } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { CallBudgetError, placementRules, refitBlocks, restyleSteps, startRules, variablesOf } from "@airdesign/taste"
+import { CallBudgetError, placementRules, refitBlocks, startRules, variablesOf } from "@airdesign/taste"
 
 import { doomRefused, refused, sizeFull, type Answer } from "./answer.js"
 import { detachedNote, noteDetached } from "./detached-note.js"
@@ -8,9 +8,9 @@ import { knowPictures } from "./balance-logos.js"
 import { planImages } from "./plan-images.js"
 import { grownResize, resizedBelowMinimum, resizedPastFit } from "./box-minimum.js"
 import { imagesPerCall, laidAheadChars, shotsPerCall } from "./budget.js"
-import { budgeted, CallRefused, charged, handBackIfDrawn, owedRest, unlessRefused } from "./call-budget.js"
+import { budgeted, CallRefused, handBackIfDrawn, owedRest, unlessRefused } from "./call-budget.js"
 import type { DeckHost, Opened, Shot, Traced } from "./deck-host.js"
-import { operationIn } from "./film-ops.js"
+import { leftEmpty, operationIn } from "./film-ops.js"
 import { askedField } from "./film-shot-fields.js"
 import { withCatalogFonts } from "./font-names.js"
 import { withKnownIcons } from "./icon-names.js"
@@ -19,10 +19,10 @@ import { charsAhead, copiesPastRoom, laidAhead } from "./lay-ahead.js"
 import { leavingMeasure } from "./leaving-measure.js"
 import { laidOnce } from "./read-nodes.js"
 import { imageNames, imageProblem, type NamedImage, type NamedImages, pictureSizes, withAsset } from "./named-image.js"
-import { handBack } from "./hand-back.js"
 import { onceIds } from "./once-ids.js"
 import { type Redrawn, redrawnBy } from "./redraw-truth.js"
 import { stepped, type OperationContext } from "./operation.js"
+import { type Ahead, restyleAhead, RestyleAhead, restyledFrom } from "./restyle-ahead.js"
 import { presentOnlyRefusal } from "./page-refusals.js"
 import { printsAway, printsOf } from "./studio-prints.js"
 import { deckOperationOf, unknownNote, verbFields, type Verb } from "./verb-fields.js"
@@ -67,57 +67,10 @@ export type Plan = {
   readonly prints: ReturnType<typeof printsOf>
 }
 
-type Look = Parameters<NonNullable<doom.PlacementRules["restyle"]>>[1]
-type Rebuild = Extract<doom.Intent, { op: "rebuild" }>
-type Ahead = { drawn?: { readonly fold: doom.Doom; readonly look: Look; readonly rebuilds: readonly Rebuild[] } }
-
-class RestyleAhead extends Error {
-  readonly fold: doom.Doom
-  readonly look: Look
-  constructor(fold: doom.Doom, look: Look) {
-    super("restyle the deck's blocks before the edit")
-    this.fold = fold
-    this.look = look
-  }
-}
-
-const restyledFrom =
-  (ahead: Ahead): NonNullable<doom.PlacementRules["restyle"]> =>
-  (fold, look) => {
-    const { drawn } = ahead
-    if (drawn !== undefined && drawn.fold === fold && doom.sameValue(drawn.look, look)) return drawn.rebuilds
-    throw new RestyleAhead(fold, look)
-  }
-
 const refitWithin: doom.Refit = (before, writes, after) => {
   const refitted = refitBlocks(before, writes, after)
   unlessRefused()
   return refitted
-}
-
-function grownAhead(theme: doom.Theme, { base, next }: Rebuild): void {
-  for (const piece of [base, next])
-    try {
-      doom.grownTree(theme, piece)
-    } catch {
-      return
-    }
-}
-
-async function restyleAhead(ahead: Ahead, { fold, look }: RestyleAhead): Promise<void> {
-  const rebuilds: Rebuild[] = []
-  const { theme } = doom.deckOf(fold)
-  for (const rebuild of restyleSteps(fold, look)) {
-    await handBackIfDrawn()
-    await handBack()
-    if (rebuild === undefined) continue
-    rebuilds.push(rebuild)
-    charged(() => grownAhead(theme, rebuild))
-    await handBackIfDrawn()
-    await handBack()
-  }
-  unlessRefused()
-  ahead.drawn = { fold, look, rebuilds }
 }
 
 export type OpAnswer = { readonly said: string; readonly fields: Readonly<Record<string, unknown>> }
@@ -422,7 +375,11 @@ function nodeOf(plan: Plan, op: number, verb: Verb, id: unknown, field: string):
       verb,
       id === undefined
         ? refused("field", { field, fault: "missing" })
-        : refused("dead", { field, node: typeof id === "string" ? id : JSON.stringify(id) }),
+        : refused("dead", {
+            field,
+            node: typeof id === "string" ? id : JSON.stringify(id),
+            note: leftEmpty(plan.opened.fold, id),
+          }),
     )
   return node
 }
@@ -437,6 +394,7 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
     get view() {
       return plan.view
     },
+    began: plan.opened.fold,
     get opened() {
       return viewed(plan)
     },

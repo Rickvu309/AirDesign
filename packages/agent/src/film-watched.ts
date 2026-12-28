@@ -24,7 +24,13 @@ type WatchedShot = {
   readonly join?: string
   readonly jumps: readonly { readonly from: string; readonly to: string; readonly by: number }[]
   readonly idle: readonly number[]
-  readonly short: readonly { readonly layer: string; readonly seconds: number; readonly needs: number }[]
+  readonly short: readonly {
+    readonly layer: string
+    readonly seconds: number
+    readonly needs: number
+    readonly outside?: number
+  }[]
+  readonly lost?: readonly { readonly layer: string; readonly signs: readonly string[]; readonly later?: true }[]
   readonly overs?: readonly {
     readonly over: string
     readonly under: string
@@ -45,6 +51,7 @@ type WatchedShot = {
     readonly size: number
     readonly needs: number
   }
+  readonly cut?: { readonly layer: string; readonly start: number; readonly end: number; readonly share: number }
   readonly empty?: readonly [number, number]
   readonly tallest: number
   readonly speaks: boolean
@@ -84,6 +91,8 @@ type WatchedCode =
   | "words-over"
   | "words-edge"
   | "words-small"
+  | "words-cut"
+  | "words-lost"
   | "layer-stray"
   | "shot-empty"
   | "shot-dead"
@@ -97,6 +106,7 @@ const film = { dead: 3, ending: 1.5, tall: 0.1 } as const
 const mostPlays = 40
 const mostSounds = 60
 const mostNames = 3
+const mostSigns = 12
 
 const nothing: ReadonlySet<string> = new Set(["gone-words", "no-number", "no-text", "two-pivots", "twice"])
 
@@ -174,12 +184,25 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
       "press-idle",
       say`The press at beat ${rounded(beat)} changes nothing for a beat. Tie its result to it with after, or end the shot there.`,
     )
-  for (const { layer, seconds, needs } of shot.short)
+  for (const { layer, seconds, needs, outside } of shot.short)
     add(
       "words-short",
-      say`${nameOf(layer)} stands still for ${rounded(seconds)} s and takes ${rounded(needs)} s to read. Hold it longer, or say less.`,
+      outside === undefined
+        ? say`${nameOf(layer)} stands still for ${rounded(seconds)} s and takes ${rounded(needs)} s to read. Hold it longer, or say less.`
+        : say`${nameOf(layer)} stands still, but for ${rounded(outside)} s a part of it lies outside the picture, so nobody can read it all. Let the camera show more, or bring the words in.`,
       layer as doom.NodeId,
     )
+  for (const { layer, signs, later } of shot.lost ?? []) {
+    const more = signs.length > mostSigns ? say` and ${signs.length - mostSigns} more` : say``
+    const lost = say`${quote(signs.slice(0, mostSigns).join(" "))}${more}`
+    add(
+      "words-lost",
+      later === true
+        ? say`${nameOf(layer)} changes to words with ${lost}, which no typeface of its design has, so a box stands there. Write those signs in a text of their own beside it, and show that one then.`
+        : say`${nameOf(layer)} holds ${lost}, which no typeface here has, so a question mark or a box stands there. Give it another font, or use an icon or a drawing.`,
+      layer as doom.NodeId,
+    )
+  }
   for (const { over, under, start, end } of shot.overs ?? [])
     add(
       "words-over",
@@ -195,7 +218,7 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
   for (const layer of shot.edges ?? [])
     add(
       "words-edge",
-      say`${nameOf(layer)} touches both sides of the picture. Leave 4% at each side, or go so close that it is clearly cut.`,
+      say`${nameOf(layer)} touches both sides of the picture. Leave 4% at each side.`,
       layer as doom.NodeId,
     )
   if (shot.small !== undefined) {
@@ -203,6 +226,14 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
     add(
       "words-small",
       say`The picture stands still from beat ${rounded(start)} to ${rounded(end)}, and its largest words, ${nameOf(layer)}, show at ${Math.round(size)} px. On a phone nobody can read less than ${Math.round(needs)}. Go closer with the camera, or make the words that matter larger.`,
+      layer as doom.NodeId,
+    )
+  }
+  if (shot.cut !== undefined) {
+    const { layer, start, end, share } = shot.cut
+    add(
+      "words-cut",
+      say`The picture stands still from beat ${rounded(start)} to ${rounded(end)} while its edge cuts off ${Math.round(share * 100)}% of ${nameOf(layer)}, its largest words. That reads as a mistake. Make them fit, or keep them moving.`,
       layer as doom.NodeId,
     )
   }
