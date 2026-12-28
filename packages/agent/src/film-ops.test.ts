@@ -160,9 +160,9 @@ it.each([
 })
 
 it("runs every script its guides show, on a film with a photo", async () => {
-  const wholeFilms = ["film-examples", "film-scripts"]
+  const runElsewhere = ["film-examples", "film-scripts", "film-recordings"]
   const scripts = guides("motion").flatMap(({ name, markdown }) =>
-    wholeFilms.includes(name)
+    runElsewhere.includes(name)
       ? []
       : [...markdown.matchAll(/^```js\n([\s\S]*?)^```/gm)].map(([, script]) => [name, script!] as const),
   )

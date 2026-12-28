@@ -8,9 +8,9 @@ type Shown = RecordedScreen & { readonly times: readonly string[] }
 const mostLines = 220
 const nearby = 0.015
 const secret = /(?:sk|pk|rk|ghp|gho|xox[abp]|AKIA|eyJ)[-_A-Za-z0-9]{12,}/
-const email = /[^\s@]+@[^\s@]+\.[^\s@]{2,}/
+const email = /[^\s@]@[^\s@.]+\.[^\s@]{2}/
 const digits = /\+?\d(?:[\s().-]*\d){8,18}/
-const hiddenCard = /[•*xX]{2,}[\s-]*\d{4}\b/
+const hiddenCard = /[•*xX]{2}[\s-]*\d{4}\b/
 const dateOrTime = /\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4}|\d:\d\d/
 const thousands = /\d{1,3}(?:[. ]\d{3}){2,}/
 
