@@ -38,6 +38,7 @@ import { forgetMove } from "./film-moves.js"
 import { filmProblems, shotIn, timingOf } from "./film-problems.js"
 import { heard } from "./film-said.js"
 import { type Photos, photoOf, shotFields, shotFrom, toldShot } from "./film-shot-fields.js"
+import { freeName } from "./film-names.js"
 import { defineOperation, type Operation, type OperationContext, roots, targeted } from "./operation.js"
 
 const first = { key: 0, music: "juice", bed: "calm", level: 0.8 } as const
@@ -376,7 +377,7 @@ const variables = defineOperation({
     if (name !== undefined || asSize !== undefined)
       await at.edit({
         op: "variables",
-        ...(name === undefined ? {} : { name }),
+        ...(name === undefined ? {} : { name: await freeName(at, name, asSize) }),
         ...(asSize === undefined ? {} : { size: asSize }),
       })
     const entries = { bpm: tempo, key, music, face, "level.music": loud, "level.moves": moves }

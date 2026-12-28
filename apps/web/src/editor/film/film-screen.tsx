@@ -64,6 +64,7 @@ import { useFilmPlayer } from "@/film-watch/use-film-player"
 import { useFilmRead } from "@/film-watch/use-film-read"
 import { TypefaceNote } from "./typeface-note"
 import { useLostTypefaces } from "./use-lost-typefaces"
+import { useShotsToCome } from "./use-shots-to-come"
 import { useShownShots } from "./use-shown-shots"
 import { useShotChanges } from "./use-shot-changes"
 import { useShotMenu } from "./use-shot-menu"
@@ -193,6 +194,7 @@ export function FilmScreen({
   const [panel, setPanel] = useKeptPanel(id)
   const blank = film === null && !opening && !failed && !viewOnly
   useFilmName(client, blank ? talk : null)
+  const toCome = useShotsToCome(blank, talk)
   const starting = blank && (talk === null || (talk.count === 0 && talk.closed !== true))
   const [begun, setBegun] = useState(blank)
   const airaOpen = begun || airaShown || starting
@@ -347,7 +349,7 @@ export function FilmScreen({
                 wide={read.wide}
                 photos={photos}
                 working={airaWorking}
-                closed={talk?.closed === true}
+                talk={talk}
                 onStop={stopPhoto}
               />
             )
@@ -426,6 +428,7 @@ export function FilmScreen({
             player={player}
             lengths={lengths}
             readOnly={viewOnly}
+            toCome={toCome}
             moving={moving}
             shotMenu={shotMenu}
             onAsk={sendAira}

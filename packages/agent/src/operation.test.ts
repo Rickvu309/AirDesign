@@ -132,6 +132,7 @@ function stoppingDeck(): OperationContext {
     traceImage: stop,
     pictures: stop,
     named: stop,
+    filmNames: stop,
     read: stop,
     retired: stop,
     swapped: stop,

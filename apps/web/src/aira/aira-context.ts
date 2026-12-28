@@ -1,3 +1,5 @@
+import { parsed } from "@/aira/aira-wire"
+import { fieldsOf } from "@/lib/fields-of"
 import {
   catalog,
   projectTools,
@@ -226,6 +228,14 @@ export function withFilm(sent: ModelMessage, film: string): ModelMessage {
 function filmIn({ content }: ModelMessage): string | undefined {
   const last = typeof content === "string" ? undefined : content.at(-1)
   return last?.type === "text" && last.text.startsWith(filmWords) ? last.text : undefined
+}
+
+export function startsEmpty(sent: ModelMessage | undefined): boolean {
+  const last = sent === undefined || typeof sent.content === "string" ? undefined : sent.content.at(-1)
+  if (last?.type !== "text" || !isNote(last)) return false
+  const film = last.text.split(filmWords.slice(airaNotePrefix.length))[1]
+  const shots = film === undefined ? undefined : fieldsOf(parsed(film))?.shots
+  return Array.isArray(shots) && shots.every((shot) => fieldsOf(shot)?.beats === 0)
 }
 
 function withNote(history: readonly ModelMessage[], sent: ModelMessage, run: Run): ModelMessage {

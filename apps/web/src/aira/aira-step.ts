@@ -185,7 +185,7 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
       return changeLast(next, (last) => ({
         ...last,
         end: event.end,
-        steps: ended(last.steps),
+        steps: ended(last.steps).filter((step) => step.kind !== "tool" || event.past?.includes(step.id) !== true),
         ...(event.pageClosed === true ? { pageClosed: true } : {}),
       }))
     }

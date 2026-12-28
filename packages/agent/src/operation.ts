@@ -63,6 +63,7 @@ export type OperationContext = {
   }
   readonly pictures: (nodes: readonly doom.Node[]) => Promise<ReadonlyMap<string, doom.Natural>>
   readonly named: (name: unknown, ids: readonly string[]) => void
+  readonly filmNames: () => Promise<readonly string[]>
   readonly read: () => void
   readonly retired: (note: string) => void
   readonly swapped: (notes: readonly string[]) => void

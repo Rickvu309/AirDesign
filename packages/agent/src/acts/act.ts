@@ -8,6 +8,7 @@ export type Laid = {
   readonly size: { readonly w: number; readonly h: number }
   readonly later: (beats: number) => Laid
   readonly since: (layer: NodeId) => number
+  readonly unmoved: (layer: NodeId) => boolean
   readonly rest: (layer: NodeId) => Place
   readonly own: (layer: NodeId) => Own
   readonly place: (layer: NodeId) => Place

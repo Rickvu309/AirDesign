@@ -193,6 +193,7 @@ export async function shotOf(at: OperationContext, shot: doom.NodeId): Promise<S
     return
   }
 
+  const carriesOn = doom.propOf(view.nodes.get(shot), "timing")?.join?.how === "match"
   return {
     ordered,
     startOf: (layer, move) => spanOf(reads, layer, move).start,
@@ -200,6 +201,7 @@ export async function shotOf(at: OperationContext, shot: doom.NodeId): Promise<S
       return {
         size: doom.deckOf(view).size,
         later: (beats) => laidAt(beat + beats),
+        unmoved: (layer) => !carriesOn && ordered(layer, beat).every(({ begun }) => !begun),
         since: (layer) => {
           const fades = ordered(layer, beat).filter(({ move, begun }) => begun && move.to?.opacity !== undefined)
           return beat - (fades.at(-1)?.start ?? 0)

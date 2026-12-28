@@ -10,7 +10,7 @@ import type { WelcomeStarter, WelcomeSuggestions } from "@/aira/aira-welcome"
 import type { AiraOpening } from "@/aira/aira-opening"
 import type { TakenBack } from "@/aira/aira-undo"
 import type { AiraPointing } from "@/aira/use-target-until-dismissed"
-import type { AiraEnd, AiraExchange, OtherFile } from "@/aira/aira-chat"
+import type { AiraChat, AiraEnd, AiraExchange, OtherFile } from "@/aira/aira-chat"
 import { chatTitle, pastGreeting } from "@/aira/aira-chat-title"
 
 export type AiraRemote = {
@@ -41,12 +41,15 @@ export type AiraNow = {
   readonly end?: AiraEnd | undefined
   readonly answers?: readonly (readonly string[])[]
   readonly answering: boolean
+  readonly making?: boolean
   readonly closed?: boolean
   readonly settled: boolean
   readonly busy?: boolean
   readonly others: readonly OtherFile[]
   readonly unfinished: readonly OtherFile[]
 }
+
+type Asked = Pick<AiraChat, "exchanges" | "requestAt"> & Partial<Pick<AiraChat, "history">>
 
 const whole: ReadonlySet<AiraEnd> = new Set(["working", "done", "undone"])
 
@@ -60,7 +63,8 @@ function unfinishedIn(exchanges: readonly AiraExchange[]): readonly OtherFile[] 
   return [...left.values()]
 }
 
-export function airaNow(exchanges: readonly AiraExchange[], answering: boolean, settled: boolean): AiraNow {
+export function airaNow(chat: Asked, answering: boolean, settled: boolean): AiraNow {
+  const { exchanges } = chat
   const last = exchanges.at(-1)
   const about = pastGreeting(last?.asked ?? "")
     .replace("https://", "")
@@ -73,10 +77,26 @@ export function airaNow(exchanges: readonly AiraExchange[], answering: boolean, 
     end: last?.end,
     answers: exchanges.flatMap(({ runs }) => (runs.length === 0 ? [] : [runs])),
     answering,
+    making: makingShots(chat),
     settled,
     others: last?.others ?? [],
     unfinished: unfinishedIn(exchanges),
   }
+}
+
+const shotIn = /kind:\s*["']shot["']/u
+
+export function makingShots({ history = [], exchanges, requestAt = 0 }: Asked): boolean {
+  const last = exchanges.at(-1)
+  if (last?.end !== "working") return false
+  const landed = new Set(last.steps.flatMap((step) => (step.kind === "tool" && step.state === "done" ? [step.id] : [])))
+  return !history.slice(requestAt).some(({ role, content }) => {
+    if (role !== "assistant" || typeof content === "string") return false
+    const shots = content.filter(
+      (block) => block.type === "tool_use" && typeof block.input.script === "string" && shotIn.test(block.input.script),
+    )
+    return shots.length > 0 && shots.every((block) => block.type === "tool_use" && landed.has(block.id))
+  })
 }
 
 export type AiraReach = {

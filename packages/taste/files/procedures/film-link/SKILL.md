@@ -27,7 +27,9 @@ Take the first of these that works:
 
 1. **The page shows them.** Place the picture and take it apart with `split`.
 2. **You can open a browser yourself.** Open the page the person gave you, wait until it stands still, and close what covers it, such as a cookie notice. Take sharp pictures at double size: a wide one, 1440 by 900, and one as a phone, 390 by 844. Take the part that shows the app also alone, and once more after it has done its thing, when you can press it on the open page. Send the files with `uploadLink()`, place them, and `split` them. Copy the words out of the page itself and give them to `split` in `words`: then every word is right.
-3. **You have no browser.** Ask once, in one line, and name the screens that would help, in the app's own words: "Can you send me two screenshots, the order list just before you press Pack, and the slip that comes out? A ten second screen recording works too." Work on your ideas while you wait.
+3. **You have no browser.** Ask once, in one line, and name the screens that would help, in the app's own words: "Can you send me two screenshots, the order list just before you press Pack, and the slip that comes out? A ten second screen recording works too." Don't wait for them: make the film from the person's words in the same reply, with no app screen in it, and put the real ones in when they come.
+
+**The link doesn't open:** say so in your first line, "I couldn't open your link, so I'm starting from your words.", ask as in 3, and go on in the same reply.
 
 Open only the pages the person asked for. Never sign in, sign up, pay or send anything there. When the app stands behind a sign-in, ask as in 3, or use a window that the person has opened for you.
 
