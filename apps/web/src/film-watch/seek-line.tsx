@@ -71,15 +71,12 @@ export function SeekLine({
       onPointerCancel={drop}
       onLostPointerCapture={drop}
     >
-      <span className="relative h-1 w-full overflow-hidden rounded-full bg-black/12">
-        <span
-          className="absolute inset-0 origin-left bg-foreground"
-          style={{ transform: `scaleX(${String(share)})` }}
-        />
+      <span className="relative h-1 w-full overflow-hidden rounded-full bg-current/15">
+        <span className="absolute inset-0 origin-left bg-current" style={{ transform: `scaleX(${String(share)})` }} />
       </span>
       <span
         aria-hidden="true"
-        className="absolute size-3 -translate-x-1/2 rounded-full bg-foreground group-focus-visible/seek:ring-3 group-focus-visible/seek:ring-ring/50 group-aria-disabled/seek:hidden"
+        className="absolute size-3 -translate-x-1/2 rounded-full bg-current group-focus-visible/seek:ring-3 group-focus-visible/seek:ring-ring/50 group-aria-disabled/seek:hidden"
         style={{ left: `${String(share * 100)}%` }}
       />
     </div>
