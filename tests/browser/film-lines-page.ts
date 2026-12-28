@@ -1,7 +1,6 @@
 import type { Resolved } from "../../packages/doom/src/index.ts"
 import type { FlatShot } from "../../packages/film/src/flat/shot.ts"
 import { hexOf } from "../../packages/film/src/flat/hex.ts"
-import { painterOf } from "../../packages/film/src/flat/painter.ts"
 import { openTypeface } from "../../packages/film/src/flat/typeface.ts"
 import { openFilm } from "../../packages/film/src/index.ts"
 import { layer } from "../../packages/film/src/testing/flat-film.ts"
@@ -224,6 +223,7 @@ async function painted(
   shot: FlatShot,
   during: { readonly open: number; readonly close: number; readonly most: number },
 ) {
+  const { painterOf } = await import("../../packages/film/src/flat/painter.ts")
   const assets = { typeface: await openTypeface(new Map()), pictures: () => undefined, icons: () => undefined }
   const pen = new OffscreenCanvas(size.w, size.h).getContext("2d")!
   painterOf(shot, tools, assets).draw(pen, { width: size.w, height: size.h }, during)
