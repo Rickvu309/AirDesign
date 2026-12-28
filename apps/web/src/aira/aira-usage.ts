@@ -13,6 +13,8 @@ export function resetsWhen(resets: string, format: ClockFormat = {}): string {
   const zone = format.timeZone === undefined ? {} : { timeZone: format.timeZone }
   return new Intl.DateTimeFormat(format.locale, {
     weekday: "short",
+    day: "numeric",
+    month: "short",
     hour: "numeric",
     minute: "2-digit",
     ...zone,

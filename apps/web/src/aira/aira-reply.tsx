@@ -538,7 +538,7 @@ export function UsagePop({ usage }: { usage: WeekUsage }) {
       align="end"
       sideOffset={8}
       aria-label={productCopy.usageTitle}
-      className="w-55 gap-2 rounded-[var(--shape-card)] bg-white p-3 text-foreground shadow-[0px_0px_0px_1px_var(--black-8),0px_8px_24px_var(--black-10)] ring-0"
+      className="w-64 gap-2 rounded-[var(--shape-card)] bg-white p-3 text-foreground shadow-[0px_0px_0px_1px_var(--black-8),0px_8px_24px_var(--black-10)] ring-0"
     >
       <span className="flex items-center justify-between text-xs font-medium text-foreground">
         {productCopy.usageTitle}
