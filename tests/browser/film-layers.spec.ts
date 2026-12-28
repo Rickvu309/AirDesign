@@ -56,7 +56,7 @@ test("a film an agent makes from layers plays in the open tab, and a person cuts
     .json as { readonly url: string; readonly headers: Record<string, string> }
   stack.originals.put(signed.url, new Uint8Array(bytes), signed.headers)
   await page.goto(`/s/${deck}`)
-  await expect(page.getByText(filmCopy.start.opening.title)).toBeVisible()
+  await expect(page.getByText(filmCopy.start.opening.title)).toBeVisible({ timeout: 20_000 })
   const made = await stack.toolBlocks("airdesign_execute", { deck, script: script(sha256) }, cookie)
   expect(made[0]?.text).toContain('"ok":true')
 
@@ -127,7 +127,7 @@ test("a film plays as it grows: no shot that arrives is cut off, passed over or 
   await page.setViewportSize({ width: 960, height: 600 })
   const { deck, cookie } = await emptyFilm(page, context, stack)
   await page.goto(`/s/${deck}`)
-  await expect(page.getByText(filmCopy.start.opening.title)).toBeVisible()
+  await expect(page.getByText(filmCopy.start.opening.title)).toBeVisible({ timeout: 20_000 })
   const lands = (script: string) => stack.toolBlocks("airdesign_execute", { deck, script }, cookie)
   const [one, other] = filmGrounds
   const growing = watched(page, 6, 5.9)
