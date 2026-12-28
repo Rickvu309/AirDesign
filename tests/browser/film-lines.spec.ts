@@ -26,13 +26,13 @@ test("thin lines keep their strength while a video drifts, and are sharp once it
 
   for (const [mover, from, count] of [
     ["camera", 20, 30],
-    ["layer", 20, 30],
+    ["itself", 20, 30],
     ["join", 60, 20],
   ] as const) {
     const pictures = await seen(mover, from, count)
     for (const name of Object.keys(resting!.lines)) {
       const strengths = pictures.map(({ lines }) => lines[name]!.strongest)
-      const said = `${mover} ${name} ${strengths.join(" ")}`
+      const said = `${mover} ${name} ${String(strengths)}`
       expect(Math.max(...strengths) - Math.min(...strengths), said).toBeLessThan(45)
       for (const { lines } of pictures) expect(Math.abs(lines[name]!.ink - 255), said).toBeLessThan(45)
     }
@@ -48,7 +48,7 @@ test("the edge of a cut picture or card glides instead of jumping from pixel to 
   )
   for (const [name, seen] of Object.entries(places)) {
     const steps = seen.slice(1).map((place, at) => Math.abs(place - seen[at]!))
-    expect(Math.max(...steps), `${name} ${seen.map((place) => place.toFixed(2)).join(" ")}`).toBeLessThan(0.3)
+    expect(Math.max(...steps), `${name} ${String(seen.map((place) => place.toFixed(2)))}`).toBeLessThan(0.3)
     expect(Math.abs(seen.at(-1)! - seen[0]!), name).toBeGreaterThan(1.5)
   }
 })

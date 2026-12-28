@@ -2,8 +2,9 @@ import { ellipsePath, type Resolved, roundedRectPath } from "@airdesign/doom"
 import { expect, it } from "vitest"
 import { layer } from "../testing/flat-film.js"
 import { borderAlong } from "./borders.js"
+import { hexOf } from "./hex.js"
 
-const ink = { kind: "solid", color: "#000000", opacity: 1 } as const
+const ink = { kind: "solid", color: hexOf([0, 0, 0]), opacity: 1 } as const
 const box = (corner: number, more: Partial<NonNullable<Resolved["stroke"]>> = {}) =>
   layer("box", [0, 0, 120, 80], {
     radius: [corner, corner, corner, corner],
