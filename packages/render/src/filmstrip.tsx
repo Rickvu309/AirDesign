@@ -6,6 +6,7 @@ type SharedObserver = {
   readonly ctor: typeof IntersectionObserver
   readonly observer: IntersectionObserver
   readonly listeners: Map<Element, (near: boolean) => void>
+  observing: Element | null
 }
 
 const sharedObservers = new WeakMap<Element | Document, SharedObserver>()
@@ -16,27 +17,38 @@ function observeCell(cell: Element, root: Element | null, onChange: (near: boole
   let shared = sharedObservers.get(key)
   if (shared === undefined || shared.ctor !== ctor) {
     const listeners = new Map<Element, (near: boolean) => void>()
-    const observer = new ctor(
-      (entries) => {
-        const latest = new Map<Element, boolean>()
-        let untargeted: boolean | undefined
-        for (const entry of entries) {
-          if (entry.target instanceof Element) latest.set(entry.target, entry.isIntersecting)
-          else untargeted = entry.isIntersecting
-        }
-        if (untargeted !== undefined) {
-          for (const listener of listeners.values()) listener(untargeted)
-        }
-        for (const [target, near] of latest) listeners.get(target)?.(near)
-      },
-      { root, rootMargin: "200px 0px" },
-    )
-    shared = { ctor, observer, listeners }
+    const created: SharedObserver = {
+      ctor,
+      observer: new ctor(
+        (entries) => {
+          const latest = new Map<Element, boolean>()
+          let untargeted: boolean | undefined
+          for (const entry of entries) {
+            if (entry.target instanceof Element) latest.set(entry.target, entry.isIntersecting)
+            else if (created.observing !== null) latest.set(created.observing, entry.isIntersecting)
+            else untargeted = entry.isIntersecting
+          }
+          if (untargeted !== undefined) {
+            for (const listener of listeners.values()) listener(untargeted)
+          }
+          for (const [target, near] of latest) listeners.get(target)?.(near)
+        },
+        { root, rootMargin: "200px 0px" },
+      ),
+      listeners,
+      observing: null,
+    }
+    shared = created
     sharedObservers.set(key, shared)
   }
   const active = shared
   active.listeners.set(cell, onChange)
-  active.observer.observe(cell)
+  active.observing = cell
+  try {
+    active.observer.observe(cell)
+  } finally {
+    active.observing = null
+  }
   return () => {
     active.listeners.delete(cell)
     if (typeof active.observer.unobserve === "function") active.observer.unobserve(cell)
