@@ -49,7 +49,7 @@ it("keeps the space around longer words, and grows a button away from the edge i
   const { wide, size } = wordsIn("Go words")
   expect(size).toBe(46)
   expect((now.w - wide) / 2).toBeGreaterThan(20)
-  expect(told).toContain("px wider now")
+  expect(told).toContain("px wider now, around its new words.")
 })
 
 it("grows both ways in the middle, and to the right at the left edge", async () => {

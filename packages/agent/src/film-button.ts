@@ -210,7 +210,8 @@ async function roomInButton(at: OperationContext, button: doom.Node, old: Words,
   at.noted(() => [
     ...(wider > 0
       ? [
-          say`${name} is ${wider} px wider now, so its new words keep the space around them. It stays so when they get shorter.`,
+          say`${name} is ${wider} px wider now, around its new words.`,
+          "A button that grew stays as wide when its words get shorter.",
         ]
       : []),
     ...(next < size ? [setSmaller(words, next, size)] : []),
