@@ -29,6 +29,7 @@ export function directedOf(
   if (timing === undefined) return undefined
   const { theme, size } = doom.deckOf(fold)
   const drawn = pathsIn(layers)
+  const band = fold.bands?.get(slide)
   const within = doom.descendantsOf(fold, slide)
   const said = <Value>(read: (node: doom.Node) => Value | undefined, seen = true): Record<string, Value> =>
     Object.fromEntries(
@@ -43,6 +44,7 @@ export function directedOf(
     ground: doom.slideBackground(fold, slide)[0] ?? null,
     layers,
     timing,
+    ...(band === undefined ? {} : { band }),
     motion: said((node) => doom.propOf(node, "motion")),
     unseen: said((node) => doom.beatsAlone(fold, node), false),
     names: said((node) => doom.propOf(node, "name")),

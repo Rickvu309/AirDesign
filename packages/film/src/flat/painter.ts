@@ -25,7 +25,7 @@ import {
 import { joiningFades } from "./fades.js"
 import { trailer, type Trails } from "./trails.js"
 import { lettering, uncover, within } from "./lettering.js"
-import { grounder } from "./grounds.js"
+import { goesAlong, grounder } from "./grounds.js"
 import { type Moment, noticed } from "./mean.js"
 import { type Icons, paintIcon } from "./icons.js"
 import { moverOf, type Now, sayingAt, type Steered } from "./motion.js"
@@ -33,7 +33,8 @@ import { sighterOf } from "./sight.js"
 import { masked, placedIn } from "./placed.js"
 import { raised } from "./raised.js"
 import { reacher, unseen } from "./reach.js"
-import { backdrops } from "./glass.js"
+import { inBandsOf } from "./in-bands.js"
+import { backdrops, glazed } from "./glass.js"
 import type { Way } from "./smear.js"
 import { type At, type Drawing, filmer, inGroup } from "./filmed.js"
 import { loosened } from "./riding.js"
@@ -46,8 +47,6 @@ import { typePieces } from "./type/pieces.js"
 import { writer } from "./writing.js"
 
 type Assets = { readonly typeface: Typeface; readonly pictures: Pictures; readonly icons: Icons }
-
-const glazed = (source: Resolved): boolean => radiusOf(source, "backgroundBlur") > 0 || source.children.some(glazed)
 
 const bare = (source: Resolved): Resolved => ({ ...source, children: [] })
 
@@ -77,6 +76,7 @@ export function painterOf(
     node.text === null ? [] : typePieces(node, words, assets.typeface, beat)
   const paintText = lettering({ tools, pool, shades, write: writer(tools, assets.typeface), piecesOf })
   const loosenedAt = loosened(shot)
+  const banded = inBandsOf(shot, tools, mover)
   const paintGround = grounder(shot, tools, pool, fills)
   const living = new Set<string>()
   const enliven = ({ id, children }: Resolved): boolean => {
@@ -448,6 +448,7 @@ export function painterOf(
     const { open, close, most } = during
     const middle = (open + close) / 2
     words = sayingAt(mover, middle)
+    const room = { ...size, outer }
     const region = seen ?? { x: 0, y: 0, w: size.width, h: size.height }
     const depthOf = ({ id }: Resolved) => shot.depth?.[id] ?? 0
     const ways = new Map<number, Way>([[0, wayFor(size, null, outer)]])
@@ -463,11 +464,9 @@ export function painterOf(
       const paint = (into: At) => {
         const { way } = into
         const when = { beat: middle, during, ...(way === undefined ? {} : { way }) }
-        paintGround(into.layer, into.matrix, when, { ...size, outer })
+        paintGround(into.layer, into.matrix, when, room)
       }
-      const { ground } = shot
-      const goesAlong = ground?.kind === "image" || (ground?.kind === "moving" && ground.look === "dots")
-      if (goesAlong && back.way !== undefined) smeared(back, back.way, film.shownIn(region, back.way), paint)
+      if (goesAlong(shot) && back.way !== undefined) smeared(back, back.way, film.shownIn(region, back.way), paint)
       else paint(back)
     }
     const runs: { depth: number; nodes: Resolved[] }[] = []
@@ -477,8 +476,15 @@ export function painterOf(
       else runs.push({ depth, nodes: [node] })
     }
     away = new Set(loosenedAt(middle))
-    for (const { depth, nodes } of runs) paintAll(from(depth), nodes)
-    for (const id of away) paintOut(id, from)
+    const inBands = banded(layer, middle, room)
+    for (const { depth, nodes } of runs)
+      inBands(nodes, (own) => {
+        paintAll(from(depth), own)
+      })
+    for (const id of away)
+      inBands(pathTo(shot.layers, id)?.slice(0, 1) ?? [], () => {
+        paintOut(id, from)
+      })
     return film.copies()
   }
 
@@ -495,7 +501,7 @@ export function painterOf(
 
   const placed = (before: string, beat: number, outer?: Matrix) => {
     const viewOf = (id: string) => wayFor({ width: 1, height: shot.size.h / shot.size.w }, id, outer)(beat)
-    return placedIn({ shot, before, mover, out: loosenedAt(beat), viewOf, bodies, lands }, beat)
+    return placedIn({ shot, before, mover, out: loosenedAt(beat), viewOf, bodies, lands, outer }, beat)
   }
 
   return { draw, cornersOf, placed }

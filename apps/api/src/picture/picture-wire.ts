@@ -1,9 +1,10 @@
 import type { ExportFormat, ScreenshotView } from "@airdesign/catalog"
 import type { FilmTold } from "@airdesign/film/flat"
+import type { SentFold } from "./sent-fold.js"
 
 export type PaintJob = {
   readonly id: number
-  readonly fold?: unknown
+  readonly fold?: SentFold
   readonly slide: string
   readonly width: number
   readonly height: number
@@ -14,7 +15,7 @@ export type PaintJob = {
 
 export type ExportJob = {
   readonly id: number
-  readonly fold?: unknown
+  readonly fold?: SentFold
   readonly format: ExportFormat
   readonly paper?: { readonly w: number; readonly h: number } | undefined
   readonly slides: readonly string[]
@@ -30,7 +31,7 @@ export type SheetJob = {
 
 export type FilmJob = {
   readonly id: number
-  readonly fold?: unknown
+  readonly fold?: SentFold
   readonly shots: readonly string[]
   readonly beats?: readonly number[] | undefined
   readonly bytes: number
@@ -38,7 +39,7 @@ export type FilmJob = {
 
 export type CardJob = {
   readonly id: number
-  readonly fold?: unknown
+  readonly fold?: SentFold
   readonly shots: readonly string[]
   readonly side: number
   readonly bytes: number

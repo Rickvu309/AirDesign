@@ -37,6 +37,16 @@ it("names the layers under a point, the topmost and deepest first", () => {
   expect(names(own, 90, 140)).toEqual([])
 })
 
+it("finds nothing outside the band that a shot of another format is cut to", () => {
+  const own = shot({ layers: [page, layer("waits", [100, 400, 100, 80])] })
+  expect(names(own, 150, 420)).toEqual(["waits"])
+  const cut = { ...own, band: { x: 0, y: 0.25, w: 1, h: 0.5 } }
+  expect(names(cut, 150, 420)).toEqual([])
+  expect(names(cut, 150, 360)).toEqual([])
+  expect(names(cut, 300, 240)).toEqual(["page"])
+  expect(names(cut, 300, 110)).toEqual([])
+})
+
 it("follows moves, turns and the camera, and leads a drag back to where the layer is stored", () => {
   const motion = { page: still({ x: 200, scale: 2 }), word: still({ rotate: 90 }) }
   const view = sightMatrix({ x: 500, y: 250, w: 500, rotate: 0 }, 1, 0.5)

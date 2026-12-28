@@ -53,6 +53,7 @@ export type Doom = {
   readonly rev: Rev
   readonly onces: ReadonlyMap<string, Rev>
   readonly runs: ReadonlyMap<string, Run>
+  readonly bands?: ReadonlyMap<NodeId, Readonly<Record<"x" | "y" | "w" | "h", number>>>
 }
 
 export const emptyDoom: Doom = {

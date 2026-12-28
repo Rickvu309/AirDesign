@@ -16,6 +16,7 @@ import { paperOf } from "@airdesign/taste"
 import type { FontSource } from "../platform/font-source.js"
 import { cardLook, FilmCards, filmCardSize, type HeldCard } from "./film-cards.js"
 import type { Asked, FilmMade, FromPainter, Halt, Made, SheetJob, ToPainter } from "./picture-wire.js"
+import { type SentFold, sentFold } from "./sent-fold.js"
 
 export { filmCardSize }
 
@@ -95,7 +96,7 @@ type Work = {
   readonly fold?: doom.Doom
   readonly sources?: PictureSources
   readonly ms: number
-  readonly job: (id: number, sent: { readonly fold?: unknown }) => ToPainter
+  readonly job: (id: number, sent: { readonly fold?: SentFold }) => ToPainter
   readonly done: (made: Made) => void
   readonly halt: (why: Halt) => void
 }
@@ -532,7 +533,7 @@ export class ServerPictures {
     this.running?.stop()
     const deadline = setTimeout(() => this.drop({ heavy: `painting took over ${counted(job.ms / 1000)} s` }), job.ms)
     this.running = { job, parts: [], stop: () => clearTimeout(deadline) }
-    const fold = job.fold === undefined || this.sent === job.fold ? {} : { fold: doom.foldToJson(job.fold) }
+    const fold = job.fold === undefined || this.sent === job.fold ? {} : { fold: sentFold(job.fold) }
     if (job.fold !== undefined) this.sent = job.fold
     child.send(job.job(job.id, fold))
   }

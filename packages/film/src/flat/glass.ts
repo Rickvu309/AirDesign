@@ -5,6 +5,9 @@ import { around, cornersIn, grown, joined, type Matrix, shared, zoomOf } from ".
 
 type Over = { readonly layer: Layer; readonly under?: readonly Layer[] }
 
+export const glazed = (source: Resolved): boolean =>
+  radiusOf(source, "backgroundBlur") > 0 || source.children.some(glazed)
+
 export function backdrops({ path }: Tools, pool: Sheets, shades: ReturnType<typeof shadower>) {
   return function paintBackdrop({ layer, under = [] }: Over, node: Resolved, matrix: Matrix, shape: string) {
     const radius = radiusOf(node, "backgroundBlur") / 2

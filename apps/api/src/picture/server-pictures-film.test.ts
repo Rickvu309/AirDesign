@@ -102,6 +102,17 @@ it("draws a shot at the beats asked for, with every layer where it is then", asy
   expect(second! - first!).toBeGreaterThan(first!)
 })
 
+it("cuts a shot of another format to its own frame, as the editor does", async () => {
+  const { slides, moved } = filmOf([{ beats: 4, children: [rect("Waits", at(600, 1300, 700, 500))] }])
+  const tall = doom.inShape(moved({}), "tall")
+  const { bands: _, ...uncut } = tall
+  const [seen, past] = await Promise.all(
+    [tall, uncut].map(async (fold) => darkIn((await film(fold, slides, [1])).sheets[0]!.data, 1)),
+  )
+  expect(seen).toEqual([0])
+  expect(past![0]).toBeGreaterThan(0)
+})
+
 it("tells what a join carries, what jumps through it, and what plain cuts leave behind", async () => {
   const card = rect("Card", at(300, 300, 500, 400))
   const { slides, moved, layers } = filmOf([

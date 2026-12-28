@@ -1,5 +1,6 @@
 import type { Doom, FilmShape, LayerIn, Node, NodeId, Point, Props, Text, Timing } from "../model/index.js"
 import { childrenOf, deckNode, deckOf, filmShapes, propOf, sameValue, slidesOf } from "../model/index.js"
+import { laidFor } from "./laid-for.js"
 import { alike, type Laying, sizedLayer, tidy, within } from "./sized-layer.js"
 import { type Line, scaleOf } from "./scale-of.js"
 import { breaksIn, lettersOf, paraLook, sameWords, wordsIn } from "./words-in.js"
@@ -99,14 +100,18 @@ export function inShape(fold: Doom, shape: FilmShape): Doom {
   if (shapeOf(was) === shape) return fold
   const over = across(was, now)
   const nodes = new Map(fold.nodes)
+  const [w, h] = [(was.w * over.by) / now.w, (was.h * over.by) / now.h]
+  const band = { x: (1 - w) / 2, y: (1 - h) / 2, w, h }
+  const bands = new Map<NodeId, typeof band>()
   nodes.set(deck.id, { ...deck, size: now })
   for (const slide of slidesOf(fold)) {
     const timing = propOf(slide, "timing")
     if (timing === undefined) continue
     nodes.set(slide.id, { ...slide, timing: timingIn(timing, shape, over) } as Node)
     layIn({ fold, shape, nodes }, slide.id, over)
+    if (!laidFor(fold, slide.id, shape)) bands.set(slide.id, band)
   }
-  return { ...fold, nodes }
+  return { ...fold, nodes, bands }
 }
 
 export type NotKept = {

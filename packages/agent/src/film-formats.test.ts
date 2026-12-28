@@ -45,6 +45,7 @@ it("starts a format as the same film in the middle, at one size", async () => {
     [540, 960, 1080],
     [450, 937.5, 540],
   ])
+  expect(tall.bands?.get(shot as doom.NodeId)).toEqual({ x: 0, y: (1 - by * by) / 2, w: 1, h: by * by })
   expect(doom.inShape(fold(), "wide")).toBe(fold())
 })
 

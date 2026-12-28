@@ -1,3 +1,4 @@
+import { bandIn } from "./band.js"
 import type { Region } from "./brush.js"
 import { around, cornersIn } from "./geometry.js"
 import { between, usual } from "./line.js"
@@ -24,7 +25,8 @@ export function sighterOf(
     layers,
     ground,
     beats,
-  }: Pick<FlatShot, "id" | "camera" | "size" | "depth" | "layers" | "ground" | "beats">,
+    band,
+  }: Pick<FlatShot, "id" | "camera" | "size" | "depth" | "layers" | "ground" | "beats" | "band">,
   { eye, ...own }: Mover,
 ): Sighter {
   const mover = eye ?? own
@@ -65,21 +67,25 @@ export function sighterOf(
     })
   }
 
-  const whole: Region = { x: 0, y: 0, w, h }
+  const whole: Region = bandIn({ size, ...(band === undefined ? {} : { band }) })
+  const [across, down] = [whole.w / w, whole.h / h]
 
   function seeing({ see, fill = usualFill, within }: Seeing, beat: number): Sight {
     const spots = spotsOf(see, beat)
     if (spots.length === 0) return { ...middle, w, rotate: 0 }
     const box = around(spots)
     const { near } = spots[0]!
-    const share = Math.max((box.w * near) / w, (box.h * near) / h) / fill
+    const share = Math.max((box.w * near) / whole.w, (box.h * near) / whole.h) / fill
     const bounds = within === undefined ? [] : spotsOf([within], beat)
     const kept = bounds.length > 0 ? around(bounds) : within === whose || ground?.kind === "image" ? whole : null
-    const most = kept === null ? Infinity : Math.max(w * closest, Math.min(kept.w, (kept.h * w) / h))
+    const most =
+      kept === null ? Infinity : Math.max(w * closest, Math.min(kept.w, (kept.h * whole.w) / whole.h) / across)
     const wide = Math.min(most, Math.max(closest, share ** (1 / near)) * w)
     const at = { x: box.x + box.w / 2, y: box.y + box.h / 2 }
     const held =
-      kept === null ? at : { x: inside(at.x, wide, kept.x, kept.w), y: inside(at.y, (wide * h) / w, kept.y, kept.h) }
+      kept === null
+        ? at
+        : { x: inside(at.x, wide * across, kept.x, kept.w), y: inside(at.y, ((wide * h) / w) * down, kept.y, kept.h) }
     return { ...held, w: wide, rotate: 0 }
   }
 

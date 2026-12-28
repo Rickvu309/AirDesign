@@ -12,7 +12,7 @@ import { charsOf } from "./text.js"
 import { easeOf, spreadOf, tracksOf } from "./tracks.js"
 import { type Fault, type Moves, type Spans, spansOf } from "./when.js"
 
-export type Directed = Pick<FlatShot, "id" | "size" | "ground"> & {
+export type Directed = Pick<FlatShot, "id" | "size" | "ground" | "band"> & {
   readonly layers: readonly Resolved[]
   readonly timing: Timing
   readonly motion: Moves
@@ -103,12 +103,16 @@ export function planOf(shot: Directed, before?: Directed, closing = false): Plan
   const paths = pathsIn(shot.layers)
   const spans = spansOf({ ...shot.unseen, ...shot.motion }, spreadOf(paths), faults)
   const { carry, motion } = carryOf(shot, before, spans, faults)
-  const { layers, id, size, ground, timing } = shot
+  const { layers, id, size, ground, timing, band } = shot
   const { beats } = timing
   const depth = Object.fromEntries(
     Object.entries(motion).flatMap(([layer, own]) => (own.depth === undefined ? [] : [[layer, own.depth]])),
   )
-  const scene = { id, size, layers, beats, ground, ...(Object.keys(depth).length === 0 ? {} : { depth }) }
+  const scene = {
+    ...{ id, size, layers, beats, ground },
+    ...(Object.keys(depth).length === 0 ? {} : { depth }),
+    ...(band === undefined ? {} : { band }),
+  }
   const looks = looksOf(timing, spans, faults)
   let [across, where]: [Across, Where] = [asSeen({ layers }, still), whereIn(paths)]
   let [tracks, camera]: [Record<string, readonly Track[]>, readonly CameraKey[]] = [{}, []]

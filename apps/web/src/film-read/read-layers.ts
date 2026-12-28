@@ -16,7 +16,15 @@ export function layersReader(plan: typeof layersShot, measure: doom.Measure, kep
     const slide = view.nodes.get(id)
     const timing = doom.propOf(slide, "timing")
     if (timing === undefined) return null
-    const parts = [measure, closing, before?.directed, doom.deckNode(view), slide, ...doom.descendantsOf(view, id)]
+    const parts = [
+      measure,
+      closing,
+      view.bands?.has(id),
+      before?.directed,
+      doom.deckNode(view),
+      slide,
+      ...doom.descendantsOf(view, id),
+    ]
     const { w, h } = doom.deckOf(view).size
     const name = `${id} ${String(w)} ${String(h)}`
     const was = kept.get(name)
