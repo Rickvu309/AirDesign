@@ -1,7 +1,7 @@
 import type * as doom from "@airdesign/doom"
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { type RefObject, useCallback, useEffect, useMemo, useState } from "react"
 import { AiraDeckPanel, type SlidePicture } from "@/aira/aira-deck-panel"
-import type { AiraNow } from "@/aira/aira-remote"
+import type { AiraNow, AiraRemote } from "@/aira/aira-remote"
 import { type Announcement, Announcer } from "@/components/ui/announcer"
 import { filmCopy } from "@/copy/film-copy"
 import type { EditingRuns } from "@/editing/use-editing-now"
@@ -49,6 +49,7 @@ export function FilmTalk({
   onWorking,
   onNow,
   onSending,
+  remote,
 }: {
   readonly client: EditorClient
   readonly Slide: SlidePicture
@@ -63,6 +64,7 @@ export function FilmTalk({
   readonly onWorking: (working: boolean) => void
   readonly onNow: (now: AiraNow) => void
   readonly onSending: (sending: boolean) => void
+  readonly remote: RefObject<AiraRemote | null>
 }) {
   const [said, setSaid] = useState<Announcement | null>(null)
   const say = (text: string) => setSaid((last) => ({ text, odd: last?.odd !== true }))
@@ -93,6 +95,7 @@ export function FilmTalk({
         slides={shots}
         onSlide={onShot}
         onWorking={onWorking}
+        remote={remote}
         onNow={told}
         welcome="docked"
         suggestions={suggestions}

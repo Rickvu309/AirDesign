@@ -154,6 +154,7 @@ export function useAiraRemote(
     attach,
     wait: release,
     write: (text) => {
+      release()
       add(text)
       focus()
     },
