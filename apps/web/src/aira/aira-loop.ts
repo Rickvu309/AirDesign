@@ -22,7 +22,7 @@ import { filmNow } from "@/aira/aira-film-note"
 import { askQuestion } from "@/aira/aira-ask-question"
 import { hasStep } from "@/aira/aira-called-steps"
 import { airaStep, withRun } from "@/aira/aira-step"
-import { callTool, closeRuns, stopTool } from "@/aira/aira-tool-call"
+import { callTool, closeRuns, stopTool, bringsRun } from "@/aira/aira-tool-call"
 import { personQuestion, personSaid, type Conversation } from "@/aira/aira-person"
 import type { AiraRequest, AiraTarget } from "@/aira/aira-target"
 import { airaCopy, airaFileCopy } from "@/copy/aira-copy"
@@ -91,7 +91,7 @@ export type AiraEvent =
       readonly bakedLayouts?: readonly string[] | undefined
       readonly fontIssue?: FontIssue | undefined
     }
-  | { readonly type: "landed"; readonly run: string; readonly id: string; readonly deck: string }
+  | { readonly type: "landed"; readonly run: string | undefined; readonly id: string; readonly deck: string }
   | { readonly type: "left"; readonly run: string; readonly rev: number }
   | { readonly type: "end"; readonly end: AiraEnd; readonly usage?: WeekUsage | undefined; readonly pageClosed?: true }
   | ({ readonly type: "undone" | "undo-stays"; readonly exchange: number } & UndoStays)
@@ -230,7 +230,7 @@ async function converse(
   let pushedAt: string | undefined
   const progress = () => `${String(checkedCount(chat.exchanges.at(-1)?.run))} ${String(landedRev)} ${String(cutOutput)}`
   let stopped: Promise<unknown> = Promise.resolve()
-  let cut: { readonly once: string; readonly id: string; readonly deck: string } | undefined
+  let cut: { readonly once: string; readonly call: ToolCall } | undefined
   const checked: CheckedMarks = new WeakMap()
   const allowed = new Set<string>()
   const said = () => personSaid(chat, options.conversation?.(), allowed)
@@ -301,7 +301,7 @@ async function converse(
     if (turned.kind === "ended") {
       if (turned.end === "stopped") stopped = stopAsk(send, ask)
       for (const { called, sent: call } of await early.settled())
-        if (called.cut !== undefined) cut = { once: called.cut, id: call.id, deck: deckOf(call, chat.deck) }
+        if (called.cut !== undefined) cut = { once: called.cut, call }
       update({ type: "end", end: turned.end, usage: turned.usage })
       break
     }
@@ -418,7 +418,7 @@ async function converse(
       }
       const runId = call.input.runId
       if (called.ok && call.name === stopTool && typeof runId === "string") closed.add(runId)
-      if (called.cut !== undefined) cut = { once: called.cut, id: call.id, deck: deckOf(call, chat.deck) }
+      if (called.cut !== undefined) cut = { once: called.cut, call }
       if (called.landed?.deck === chat.deck) landedRev = Math.max(landedRev, called.landed.rev)
       const { landed, run: landedRun } = called
       const other =
@@ -430,7 +430,7 @@ async function converse(
         type: "answered",
         answer: called.answer,
         state,
-        run: other === undefined ? landedRun : undefined,
+        run: other === undefined && bringsRun(call) ? landedRun : undefined,
         other,
         refusal: called.refusal,
         fontIssue: called.fontIssue,
@@ -456,8 +456,12 @@ async function converse(
     const instruction = more ?? (capped ? { text: airaContinueRequest } : undefined)
     sent = userMessage(chat.answers, instruction)
   }
-  const landed = cut === undefined ? undefined : await stopAsk(send, ask, { deck: cut.deck, once: cut.once })
-  if (landed !== undefined && cut !== undefined) update({ type: "landed", run: landed, id: cut.id, deck: cut.deck })
+  if (cut !== undefined) {
+    const at = deckOf(cut.call, chat.deck)
+    const landed = await stopAsk(send, ask, { deck: at, once: cut.once })
+    const run = bringsRun(cut.call) ? landed : undefined
+    if (landed !== undefined) update({ type: "landed", run, id: cut.call.id, deck: at })
+  }
   const open = (chat.exchanges.at(-1)?.runs ?? []).filter((runId) => !closed.has(runId))
   const others = (chat.exchanges.at(-1)?.others ?? []).filter(({ run }) => !closed.has(run))
   const closing = async () => {

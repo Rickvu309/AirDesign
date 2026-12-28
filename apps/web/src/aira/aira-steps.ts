@@ -189,6 +189,12 @@ export function fontRefusal(exchange: AiraExchange) {
   )
 }
 
+export function changedHere({ runs, others = [], steps }: AiraExchange): boolean {
+  const tookBack = (step: AiraStep) =>
+    step.kind === "tool" && step.state === "done" && opOf.get(step.name) === "undo_run"
+  return runs.length > 0 || (others.length === 0 && steps.some(tookBack))
+}
+
 export function refusedLast(steps: readonly AiraStep[]): boolean {
   return lastAttempt(steps).some((step) => step.kind === "tool" && step.state === "refused")
 }

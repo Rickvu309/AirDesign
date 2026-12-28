@@ -171,7 +171,7 @@ export function airaStep(chat: AiraChat, event: AiraEvent): AiraChat {
       return changeLast(chat, (last) => ({
         ...last,
         steps: settled(last.steps, event.id, "done", undefined),
-        ...(event.deck === chat.deck
+        ...(event.deck === chat.deck || event.run === undefined
           ? { runs: withRun(last.runs, event.run) }
           : { others: withOther(last.others, { deck: event.deck, run: event.run, rev: 0 }) }),
       }))

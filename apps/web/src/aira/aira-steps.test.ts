@@ -1,7 +1,15 @@
 import { catalog, projectTools } from "@airdesign/catalog"
 import { describe, expect, it } from "vitest"
 import type { AiraStep, ToolState } from "@/aira/aira-loop"
-import { pieceKeys, refusedLast, remainingSteps, replyPieces, shownSteps, stepLine } from "@/aira/aira-steps"
+import {
+  changedHere,
+  pieceKeys,
+  refusedLast,
+  remainingSteps,
+  replyPieces,
+  shownSteps,
+  stepLine,
+} from "@/aira/aira-steps"
 import { airaRefusalWords } from "@/copy/aira-copy"
 
 function tool(name: string, state: ToolState, id = name): AiraStep {
@@ -246,4 +254,12 @@ describe("recovered refusals", () => {
       failed: [{ text: "Couldn't change slides", state: "refused", reasons: [airaRefusalWords.deck.stale] }],
     })
   })
+})
+
+it("counts an earlier request she took back as a change of this file, unless it was another file's", () => {
+  const back = { kind: "tool", id: "a", name: "airdesign_undo_run", state: "done" } as const
+  const took = { asked: "Go back", steps: [back], end: "failed", runs: [] } as const
+  expect(changedHere(took)).toBe(true)
+  expect(changedHere({ ...took, steps: [{ ...back, state: "refused" }] })).toBe(false)
+  expect(changedHere({ ...took, others: [{ deck: "story", run: "r2", rev: 4 }] })).toBe(false)
 })
