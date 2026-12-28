@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 
 import { apart, fine, isUnsure, type Match, type Part, saysOf, type ScreenPart, type Spot } from "./split-match.js"
+import { isOver } from "./split-hidden.js"
 import type { Lifted } from "./split-lift.js"
 import type { Places } from "./split-place.js"
 
@@ -42,7 +43,7 @@ function namesFrom({ now, film }: Match, keptOut: ReadonlySet<ScreenPart>) {
 }
 
 export function addedTo({ view, frame, match, under, keptOut, places, lifted }: Ask) {
-  const { now, film, both, isNew, ownOf } = match
+  const { now, film, filmBy, above, both, isNew, ownOf } = match
   const { named, doubted } = namesFrom(match, keptOut)
   const inside = new Map<string, ScreenPart[]>()
   for (const each of now) inside.set(each.thing.up, [...(inside.get(each.thing.up) ?? []), each])
@@ -69,6 +70,11 @@ export function addedTo({ view, frame, match, under, keptOut, places, lifted }: 
   }
   const names: string[] = []
 
+  const hidesIn = (part: ScreenPart) =>
+    part.thing.sort === "shape"
+      ? now.slice(now.indexOf(part) + 1).filter((each) => !isNew(each) && isOver(part.thing, each.thing))
+      : []
+
   const place = (parts: readonly ScreenPart[], host?: { readonly own: Part; readonly fresh: ScreenPart }) => {
     const node = host === undefined ? frame : view.nodes.get(host.own.held.key as doom.NodeId)!
     const holds = node.type !== "shape"
@@ -83,6 +89,15 @@ export function addedTo({ view, frame, match, under, keptOut, places, lifted }: 
       else beside.pieces.push(piece)
       names.push(piece.name!)
     }
+    const beneath = (part: ScreenPart) => {
+      const places = hidesIn(part).flatMap((each) => {
+        const own = filmBy.get(ownOf(each) ?? "")
+        return own === undefined ? [] : [own, ...above(own)].map(({ held }) => row.indexOf(held.key as doom.NodeId))
+      })
+      const lowest = Math.min(...places.filter((at) => at >= 0))
+      const own = last === null ? -1 : row.indexOf(last)
+      return lowest > own ? last : (row[lowest - 1] ?? null)
+    }
     const lowestIn = (part: ScreenPart) => {
       const places = allHeld(part).map((each) => row.indexOf(ownOf(each)!))
       return Math.min(...places.filter((at) => at >= 0))
@@ -96,9 +111,9 @@ export function addedTo({ view, frame, match, under, keptOut, places, lifted }: 
           else if (mine === undefined && part.thing.sort === "group") walk(held(part))
         } else if (wraps(part)) {
           const lowest = lowestIn(part)
-          if (part.thing.sort !== "group") put(part, lowest === Infinity ? last : (row[lowest - 1] ?? null))
+          if (part.thing.sort !== "group") put(part, lowest === Infinity ? beneath(part) : (row[lowest - 1] ?? null))
           walk(held(part))
-        } else put(part, last)
+        } else put(part, beneath(part))
       }
     }
     walk(parts)
