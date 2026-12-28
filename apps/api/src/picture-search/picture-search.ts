@@ -216,6 +216,12 @@ export function agentSearch(
       ...photo,
     }))
     const from = "from" in found ? found.from : undefined
-    return { ok: true, ...(from === undefined ? {} : { from }), photos, ...(seen === undefined ? {} : { sheet: seen }) }
+    return {
+      ok: true,
+      ...(from === undefined ? {} : { from }),
+      photos,
+      ...(seen === undefined ? {} : { sheet: seen }),
+      ...("site" in found && found.site !== undefined ? { site: found.site } : {}),
+    }
   }
 }

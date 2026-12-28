@@ -184,8 +184,24 @@ export type Photo = {
   readonly page: string
 }
 
+export type SitePart = "headline" | "heading" | "text" | "button"
+
+export type SiteLook = {
+  readonly name?: string
+  readonly about?: string
+  readonly words: readonly { readonly part: SitePart; readonly text: string }[]
+  readonly fonts: readonly { readonly part: SitePart; readonly family: string; readonly weight: string }[]
+  readonly colors: readonly { readonly part: "page" | "theme" | "button words" | SitePart; readonly color: string }[]
+}
+
 export type PhotosFound =
-  | { readonly ok: true; readonly from?: PhotoSource; readonly photos: readonly Photo[]; readonly sheet?: string }
+  | {
+      readonly ok: true
+      readonly from?: PhotoSource
+      readonly photos: readonly Photo[]
+      readonly sheet?: string
+      readonly site?: SiteLook
+    }
   | { readonly ok: false; readonly refusal: "address" | "limit" | "many" | "server" | "setup" }
   | { readonly ok: false; readonly refusal: "ask"; readonly ask: PersonAsk }
 

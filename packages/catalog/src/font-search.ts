@@ -170,6 +170,17 @@ export const scriptsAsked = (query: string): readonly string[] => [
 export const writes = (name: string, scripts: readonly string[]) =>
   entries().some(({ font, scripts: written }) => font === name && scripts.every((script) => written.includes(script)))
 
+const plainFamily = (family: string) =>
+  family
+    .toLowerCase()
+    .replace(/(?:[\s_-]?(?:variable|var|vf|webfont|web|website|fallback))$/, "")
+    .replace(/[^a-z0-9]/g, "")
+
+export function fontNamed(family: string): string | undefined {
+  const wanted = plainFamily(family.replace(/^__|_[0-9a-f]{6}$/gi, ""))
+  return entries().find(({ font }) => plainFamily(font) === wanted)?.font
+}
+
 export function findFonts(query: string, count: number): readonly FoundFont[] {
   const fonts = entries()
   const needed = scriptsAsked(query)

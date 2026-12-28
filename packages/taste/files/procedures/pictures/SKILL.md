@@ -24,6 +24,8 @@ description: "Run before searching for a picture or design material with photos(
 
 `photos({ page: "https://example.com/menu" })` shows the pictures on one web page, such as the site of the person's own shop, hotel or product; add `query` to put the ones that match first. Nobody has checked their rights. Place one only when the site is the person's own, or they say they may use it. Otherwise look, then search for one like it.
 
+The same call brings `site`: the page's name, its headline, lines and button words as written, the typeface and colours of each, and `logo`. Use it to make something that looks like it came from the person's own site: their words exactly, `site.fonts[].font` when AirDesign has that typeface, and `site.colors`. Look at the pictures before you trust the colours: a site with a light and a dark look gives only one.
+
 ## What to type
 
 Search with two or three plain English words for what the camera would see, not the idea: "hands passing a parcel", not "trust". When nothing on the sheet fits, change the words or the source; a wrong photo is worse than none. Pick photos that share light and colour when they sit in one deck, and leave calm ground where words will go.
