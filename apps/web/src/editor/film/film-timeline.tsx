@@ -19,13 +19,13 @@ import { useWatchedValue } from "@/lib/watched"
 import { SoundControl } from "../film-sound/index"
 import { HistoryButtons } from "../shell/index"
 import { beatsIn, beatsOf, clockShown, framesIn, lengthOf, shotAt, startOf } from "@/film-watch/film-time"
-import { limitsOf, lineRoom, type Room, Ruler, ShorterNote, ShotLine, VideoLength } from "../film-time/index"
+import { lineRoom, ShotLine } from "../film-moments/index"
+import { limitsOf, type Room, Ruler, ShorterNote, useDragValue, VideoLength } from "../film-time/index"
 import { bounded } from "./film-writes"
-import type { useLengths } from "./use-lengths"
+import type { FilmTimes } from "./use-times"
 import type { AnyFilm, FilmCut } from "@/film-read/read-film"
 import { groundOf } from "@/film-watch/shot-ground"
 import { ShotPictures } from "./shot-pictures"
-import { useDragValue } from "./use-drag-value"
 import { startsOf, startsWhile } from "./shot-order"
 import type { FilmPlayer } from "@/film-watch/use-film-player"
 import type { ShotMenu } from "./use-shot-menu"
@@ -186,7 +186,10 @@ export function FilmTimeline({
   film,
   shown,
   player,
-  lengths: { rooms, times, draft, onDraft, onLength },
+  times: {
+    lengths: { rooms, times, present, draft, onDraft, onLength },
+    moments: { held, onHold, onMoved },
+  },
   readOnly,
   toCome,
   moving,
@@ -199,7 +202,7 @@ export function FilmTimeline({
   readonly film: AnyFilm
   readonly shown: AnyFilm
   readonly player: FilmPlayer
-  readonly lengths: ReturnType<typeof useLengths>
+  readonly times: FilmTimes
   readonly readOnly: boolean
   readonly toCome: boolean
   readonly moving: ShotMoving
@@ -237,6 +240,10 @@ export function FilmTimeline({
   const isShortest = limited >= 0 && lengths[limited]! <= rooms[limited]!.least + 0.5
   if (limit !== null && !isShortest) setLimit(null)
   const closeLimit = useCallback(() => setLimit(null), [])
+  const seeIn = (index: number, beat: number) => {
+    const to = startOf(shown, index) + Math.floor(framesIn(shown, beat))
+    player.scrub(Math.min(to, startOf(shown, index + 1) - 1))
+  }
   const nameOf = (index: number) => cuts[index]?.name || filmCopy.unnamed(index + 1)
   const carried = cuts.findIndex(({ slide }) => slide === moving.move?.slide)
   const lefts = moving.move === null || carried === -1 ? starts : startsWhile(lengths, carried, moving.move.beat)
@@ -310,7 +317,7 @@ export function FilmTimeline({
             <ol className="relative touch-pan-x" style={{ height: tileHeight }}>
               {cuts.map((cut, index) => {
                 const beats = lengths[index] ?? 0
-                const timed = times[index]
+                const timed = (draft === null ? present : times)[index]
                 const left = (starts[index] ?? 0) * beatWidth
                 const width = beats * beatWidth - 2
                 const shift = (lefts[index] ?? 0) * beatWidth - left
@@ -390,13 +397,18 @@ export function FilmTimeline({
                     </span>
                     {timed === undefined ? null : (
                       <ShotLine
+                        slide={cut.slide}
                         times={timed}
                         beats={beats}
-                        beatWidth={beatWidth}
+                        at={{ start: starts[index] ?? 0, bpm: film.bpm, beatWidth, total }}
                         selected={index === current}
+                        pulls={
+                          readOnly || draft !== null
+                            ? null
+                            : { held, onHold, onMoved, onSee: (beat) => seeIn(index, beat) }
+                        }
                         onGo={(beat, layer) => {
-                          const to = startOf(shown, index) + Math.floor(framesIn(shown, beat))
-                          player.scrub(Math.min(to, startOf(shown, index + 1) - 1))
+                          seeIn(index, beat)
                           if (layer !== undefined) onThing(cut.slide, layer)
                         }}
                       />
@@ -405,7 +417,7 @@ export function FilmTimeline({
                 )
               })}
             </ol>
-            <div style={{ height: lineRoom }} />
+            <div style={{ height: lineRoom(present, beatWidth) }} />
             {carried === -1 ? <Playhead film={shown} player={player} beatWidth={beatWidth} /> : null}
           </div>
           {toCome ? (

@@ -1,5 +1,7 @@
 import type { Doom, NodeId, Resolved, Timing } from "@airdesign/doom"
 import { type Moment, momentsIn } from "./flat/pace/moments.js"
+import { placesIn } from "./flat/see/places.js"
+import { pullsOf } from "./flat/pace/pull.js"
 import { paceOf } from "./flat/pace/pace.js"
 import type { Stretch } from "./flat/pace/clock.js"
 import { directedOf, ringsIn, type Staged, stagedOf } from "./flat/see/staged.js"
@@ -34,16 +36,20 @@ export function layersShot(
 export type ShotTimes = ReturnType<typeof paceOf> & {
   readonly paced: (beats: number, before: Directed | undefined) => Pick<LayersRead, "directed" | "shot">
   readonly stirs: readonly Stretch[]
-  readonly moments: readonly Moment[]
+  readonly moments: readonly (Moment & { readonly line: Stretch })[]
+  readonly pulled: ReturnType<typeof pullsOf>["pulled"]
 }
 
 function timesOf(staged: Staged, bpm: number, closing: boolean, stored: Timing | undefined): ShotTimes {
   const { directed } = staged
+  const places = placesIn({ shot: staged.plan.shot, kept: {} })
+  const pulls = pullsOf(staged, places, { bpm, closing }, staged.before?.directed)
   const pace = paceOf(staged, bpm, closing, stored ?? directed.timing)
   return {
     ...pace,
     stirs: staged.stirs,
-    moments: momentsIn(staged),
+    moments: momentsIn(staged).map((moment) => ({ ...moment, line: pulls.lineFor(moment.parts) })),
+    pulled: pulls.pulled,
     paced: (beats, before) => {
       const { motion, timing } = pace.retimed(beats)
       const unseen = directed.unseen && { unseen: motion(directed.unseen) }

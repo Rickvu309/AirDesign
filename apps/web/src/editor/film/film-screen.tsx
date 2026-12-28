@@ -69,7 +69,7 @@ import { useShownShots } from "./use-shown-shots"
 import { useShotChanges } from "./use-shot-changes"
 import { useShotMenu } from "./use-shot-menu"
 import { useShotMove } from "./use-shot-move"
-import { useLengths } from "./use-lengths"
+import { useTimes } from "./use-times"
 import { placeNear } from "./shot-order"
 import { shotSheet } from "./shot-sheet"
 import { SwapNotes } from "./swap-notes"
@@ -101,8 +101,8 @@ export function FilmScreen({
   const history = useFilmHistory(client, remote, setTalk)
   const { hand, format } = useHand(history.client, trial, shape)
   const film = useMemo(() => (opening || failed ? null : filmOf(read)), [read, opening, failed])
-  const lengths = useLengths(client, { cuts: read.cuts, film, seen, viewOnly })
-  const { draft, shown } = lengths
+  const times = useTimes(client, { cuts: read.cuts, film, seen, viewOnly })
+  const { draft, shown } = times
   const files = useMemo(() => filmMedia(id), [id])
   const player = useFilmPlayer(files, shown)
   useGridHistoryKeys(!viewOnly, history.client)
@@ -426,7 +426,7 @@ export function FilmScreen({
             film={film}
             shown={shown}
             player={player}
-            lengths={lengths}
+            times={times}
             readOnly={viewOnly}
             toCome={toCome}
             moving={moving}

@@ -59,7 +59,7 @@ const controlKeys: Readonly<Record<string, readonly string[]>> = {
   "apps/web/src/export/share-controls.tsx": field,
   "apps/web/src/editor/film-sound/sound-control.tsx": ["ArrowDown", "ArrowUp", "Escape"],
   "apps/web/src/editor/film-time/shorter.tsx": ["Tab"],
-  "apps/web/src/editor/film/use-drag-value.ts": ["End", "Escape", "Home", "Meta"],
+  "apps/web/src/editor/film-time/use-drag-value.ts": ["End", "Escape", "Home", "Meta"],
   "apps/web/src/editor/shell/actions-highlight.ts": arrows,
   "apps/web/src/editor/photo-edit/photo-parts.tsx": [" ", "Enter"],
   "apps/web/src/editor/photo-edit/photo-slider.tsx": list,

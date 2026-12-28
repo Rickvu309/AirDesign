@@ -14,8 +14,8 @@ door:
     ruler.tsx: [Ruler]
     shorter.tsx: [ShorterNote]
     shot-memory.ts: [lastingWrites, saidOf, ShotAsMade, shotMemory, standing]
-    shot-line.tsx: [lineRoom, ShotLine]
+    use-drag-value.ts: [useDragValue]
     use-shot-times.ts: [useShotTimes]
     video-length.tsx: [VideoLength]
-max_public_names: 17
-max_lines: 600
+max_public_names: 16
+max_lines: 540

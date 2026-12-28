@@ -1,60 +1,6 @@
-import type { ShotTimes } from "@airdesign/film/layers"
 import { describe, expect, it } from "vitest"
-import { happeningsIn } from "./happenings"
 import { sharedOut } from "./lengths"
 import { secondsApart } from "./seconds-apart"
-
-type Moment = ShotTimes["moments"][number]
-const moment = (kind: Moment["kind"], at: number, name: string, weight = 1): Moment => ({
-  ...{ at, seen: at + 1, kind, name, weight },
-})
-const at = (beat: number) => beat * 50
-
-describe("the words under a shot", () => {
-  it("shows the ones that matter most where there is room, in the order they happen", () => {
-    const all = [
-      moment("moves", 0, "Tree"),
-      moment("pressed", 0.5, "Save", 9),
-      moment("comes", 4, "List", 3),
-      moment("moves", 4.5, "Row"),
-    ]
-    expect(happeningsIn(all, 400, at).map(({ words }) => words)).toEqual([
-      "Tree moves",
-      "Save pressed",
-      "List comes in",
-    ])
-    expect(happeningsIn(all, 240, at).map(({ words }) => words)).toEqual(["Save pressed", "List comes in"])
-    expect(happeningsIn(all, 40, at)).toEqual([])
-    const more = [...all, moment("comes", 14, "Card", 2), moment("comes", 20, "Total", 0.5)]
-    expect(happeningsIn(more, 1400, at).map(({ words }) => words)).toEqual([
-      "Save pressed",
-      "List comes in",
-      "Card comes in",
-    ])
-  })
-
-  it("quotes short words, takes Aira's letter off a name, and says nothing about a thing without either", () => {
-    const quoted = { ...moment("counts", 0, "Hours"), said: "8  hours" }
-    const long = { ...moment("comes", 3, "Headline B"), said: "Know where the shade falls before you plant" }
-    const { name: _, ...nameless } = moment("moves", 7, "")
-    expect(happeningsIn([quoted, long, nameless], 900, at).map(({ words }) => words)).toEqual([
-      "“8 hours” counts",
-      "Headline comes in",
-    ])
-  })
-})
-
-it("gives letters that are twice as wide twice the room, and never lets words leave their shot", () => {
-  const [wide] = happeningsIn([moment("moves", 0, "新しいカード")], 120, at)
-  expect(wide!.left + wide!.long).toBeLessThanOrEqual(120)
-  expect(happeningsIn([moment("moves", 0, "新しいカード")], 90, at)).toEqual([])
-})
-
-it("names the camera only when nothing else happens", () => {
-  const [nearer, list] = [moment("closer", 0, "Menu", 0), moment("comes", 6, "List", 0.4)]
-  expect(happeningsIn([nearer, list], 900, at).map(({ words }) => words)).toEqual(["List comes in"])
-  expect(happeningsIn([nearer], 900, at).map(({ words }) => words)).toEqual(["Closer on Menu"])
-})
 
 describe("one length for the whole video", () => {
   const rooms = [
