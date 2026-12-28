@@ -101,5 +101,50 @@ async function seen(mover: Mover, frames: readonly number[]) {
   return pictures
 }
 
-export const lineTries = { seen }
+const white = { kind: "solid", color: "#ffffff", opacity: 1 } as const
+const shown = [{ kind: "image", asset: "white", fit: "fill", opacity: 1 } as const]
+const round = [20, 20, 20, 20] as const
+const cutOut = {
+  picture: layer("picture", [100, 100, 200, 200], { fills: shown }),
+  rounded: layer("rounded", [400, 100, 200, 200], { fills: shown, radius: round }),
+  card: layer("card", [700, 100, 200, 200], {
+    clip: true,
+    radius: round,
+    children: [layer("inside", [-50, -50, 300, 300], { fills: [white] })],
+  }),
+}
+
+async function whitePicture() {
+  const sheet = new OffscreenCanvas(500, 500)
+  const pen = sheet.getContext("2d")!
+  pen.fillStyle = "white"
+  pen.fillRect(0, 0, 500, 500)
+  return sheet.convertToBlob()
+}
+
+async function edges(frames: readonly number[]) {
+  const shot: FlatShot = {
+    ...shotOf("camera"),
+    ground: { kind: "solid", color: "#000000", opacity: 1 },
+    layers: Object.values(cutOut),
+  }
+  const player = await openFilm({
+    film: { shape: "16:9", bpm: 120, fps: 30, material: [], shots: [shot] },
+    canvas: document.querySelector("canvas")!,
+    media: whitePicture,
+  })
+  const pen = new OffscreenCanvas(size.w, size.h).getContext("2d", { willReadFrequently: true })!
+  const places: Record<string, number[]> = { picture: [], rounded: [], card: [] }
+  for (const frame of frames) {
+    pen.drawImage((await player.draw(shot, frame, { width: size.w, height: size.h }, 64))!, 0, 0)
+    for (const [name, { box }] of Object.entries(cutOut)) {
+      const { data } = pen.getImageData(box.x - 10, 200, 40, 1)
+      places[name]!.push(data.filter((_, at) => at % 4 === 0).reduce((sum, each) => sum + each / 255, 0))
+    }
+  }
+  await player.close()
+  return places
+}
+
+export const lineTries = { seen, edges }
 Object.assign(window, { filmTries: lineTries })

@@ -39,3 +39,16 @@ test("thin lines keep their strength while a video drifts, and are sharp once it
     for (const { dots } of pictures) expect(dots, mover).toBeGreaterThan(resting!.dots * 0.4)
   }
 })
+
+test("the edge of a cut picture or card glides instead of jumping from pixel to pixel", async ({ page }) => {
+  await openFilmPage(page, built)
+  const places = await page.evaluate(
+    async (frames) => (window as unknown as Tries).filmTries.edges(frames),
+    Array.from({ length: 24 }, (_, at) => 20 + at * 2),
+  )
+  for (const [name, seen] of Object.entries(places)) {
+    const steps = seen.slice(1).map((place, at) => Math.abs(place - seen[at]!))
+    expect(Math.max(...steps), `${name} ${seen.map((place) => place.toFixed(2)).join(" ")}`).toBeLessThan(0.3)
+    expect(Math.abs(seen.at(-1)! - seen[0]!), name).toBeGreaterThan(1.5)
+  }
+})

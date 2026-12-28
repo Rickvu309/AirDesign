@@ -9,6 +9,7 @@ import {
   straightStops,
 } from "@airdesign/doom"
 import type { Brush, Sheet, Tools } from "./brush.js"
+import { cornersOfBox, cutsCleanly, insideBy, outsideOf } from "./edges.js"
 
 type Image = Extract<ResolvedPaint, { kind: "image" }>
 type Gradient = Extract<ResolvedPaint, { kind: "gradient" }>
@@ -103,7 +104,48 @@ function developed(data: Uint8ClampedArray, { exposure = 0, contrast = 0, satura
   }
 }
 
+type Boxed = { readonly w: number; readonly h: number; readonly corners: ReturnType<typeof cornersOfBox> }
+type Placed = { readonly picture: Picture; readonly places: readonly Rect[] }
+
 export function filler({ sheet, path }: Tools, pictures: Pictures) {
+  function paintPicture(brush: Brush, { picture, places }: Placed, shape: Path2D, { w, h, corners }: Boxed) {
+    const { source, width, height } = picture
+    brush.imageSmoothingEnabled = true
+    brush.imageSmoothingQuality = "high"
+    const { a, b, c, d, e, f } = brush.getTransform()
+    const { width: across, height: down } = brush.canvas
+    const [place, ...others] = places
+    const zoom = Math.sqrt(Math.abs(a * d - b * c))
+    const hard = () => {
+      brush.clip(shape)
+      for (const each of places) brush.drawImage(source, each.x, each.y, each.w, each.h)
+    }
+    if (place === undefined || others.length > 0 || zoom === 0) return hard()
+    if (cutsCleanly([a, b, c, d, e, f], { w, h }, corners, { w: across, h: down })) return hard()
+    const ink = brush.createPattern(source, "no-repeat")
+    if (ink === null) return hard()
+    const spare = 0.5 * Math.max(1 / zoom, place.w / width)
+    const [wide, tall] = [(place.w + 2 * spare) / width, (place.h + 2 * spare) / height]
+    ink.setTransform({ a: wide, b: 0, c: 0, d: tall, e: place.x - spare, f: place.y - spare })
+    brush.fillStyle = ink
+    const inset = 0.5 / zoom
+    if (corners === null || Math.min(w, h) <= 4 * inset) {
+      brush.fill(shape)
+      return
+    }
+    const inner = insideBy(inset, { w, h }, corners)
+    const at = path()
+    at.addPath(path(inner), { a: 1, b: 0, c: 0, d: 1, e: inset, f: inset })
+    const around = path(outsideOf(""))
+    around.addPath(at)
+    brush.save()
+    brush.clip(around, "evenodd")
+    brush.fill(shape)
+    brush.restore()
+    brush.clip(at)
+    brush.drawImage(source, place.x, place.y, place.w, place.h)
+  }
+
   const made = new Map<string, Picture>()
 
   function ready({ asset, filters, recolor }: Image): Picture | undefined {
@@ -131,7 +173,8 @@ export function filler({ sheet, path }: Tools, pictures: Pictures) {
     return picture
   }
 
-  function fill(brush: Brush, paint: ResolvedPaint, shape: Path2D, w: number, h: number, rule?: "evenodd") {
+  function fill(brush: Brush, paint: ResolvedPaint, shape: Path2D, box: Boxed, rule?: "evenodd") {
+    const { w, h } = box
     if (paint.opacity <= 0) return
     brush.save()
     brush.globalAlpha *= paint.opacity
@@ -141,13 +184,7 @@ export function filler({ sheet, path }: Tools, pictures: Pictures) {
     } else if (paint.kind === "gradient") fillGradient(brush, paint, shape, w, h)
     else {
       const picture = ready(paint)
-      if (picture !== undefined) {
-        brush.clip(shape)
-        brush.imageSmoothingEnabled = true
-        brush.imageSmoothingQuality = "high"
-        for (const place of placesOf(paint, w, h, picture))
-          brush.drawImage(picture.source, place.x, place.y, place.w, place.h)
-      }
+      if (picture !== undefined) paintPicture(brush, { picture, places: placesOf(paint, w, h, picture) }, shape, box)
     }
     brush.restore()
   }
@@ -165,7 +202,7 @@ export function filler({ sheet, path }: Tools, pictures: Pictures) {
       brush.setLineDash([])
       brush.stroke(shape)
     }
-    for (const paint of fills) fill(brush, paint, shape, box.w, box.h, rule)
+    for (const paint of fills) fill(brush, paint, shape, { w: box.w, h: box.h, corners: cornersOfBox(node) }, rule)
   }
 
   return { fill, body }

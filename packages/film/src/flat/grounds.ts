@@ -1,5 +1,6 @@
 import { multiplyMatrix, roundedRectPath, sameValue } from "@airdesign/doom"
 import { lay, type Layer, setMatrix, type Sheets, type Tools } from "./brush.js"
+import { square } from "./edges.js"
 import type { filler } from "./fills.js"
 import { type Matrix, sightMatrix } from "./geometry.js"
 import { mover, type When } from "./ground/moving.js"
@@ -34,7 +35,7 @@ export function grounder(
       setMatrix(brush, drawn ? view : room.outer, region)
       const [wide, high] = [w, h].map(String)
       const far = `M-${wide!}-${high!}h${String(w * 3)}v${String(h * 3)}h${String(w * -3)}Z`
-      fills.fill(brush, own, tools.path(drawn ? roundedRectPath(w, h, [0, 0, 0, 0]) : far), w, h)
+      fills.fill(brush, own, tools.path(drawn ? roundedRectPath(w, h, square) : far), { w, h, corners: square })
     }
     brush.restore()
   }
