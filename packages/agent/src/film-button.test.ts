@@ -7,7 +7,7 @@ const start = `const shot = insert({ kind: "shot", name: "Bake", beats: 8 })
   const words = (parent, name, text, size, box, more) =>
     insert({ parent, kind: "text", name, text, size, box, ...more })
   const button = (name, box, text, more = { align: "center" }) => {
-    const made = insert({ parent: shot, kind: "frame", name, radius: 30, fill: "#da792b", box })
+    const made = insert({ parent: shot, kind: "frame", name, radius: 30, fill: "accent1", box })
     words(made, name + " words", text, 46, { x: 0, y: 30, w: box.w, h: 60 }, more)
   }
 `
@@ -82,7 +82,7 @@ it("moves the mark behind the words along", async () => {
   const { before, after } = await pressed(
     `button("Go", { x: 110, y: 80, w: 370, h: 118 }, "Start", { align: "left" })
      const [made] = get({ target: shot }).nodes.filter(({ name }) => name === "Go")
-     insert({ parent: made.id, kind: "shape", shape: "ellipse", name: "Mark", fill: "#ffffff", box: { x: 310, y: 40, w: 36, h: 36 } })`,
+     insert({ parent: made.id, kind: "shape", shape: "ellipse", name: "Mark", fill: "accent1", box: { x: 310, y: 40, w: 36, h: 36 } })`,
     `update({ target: "Go words", text: "${long}" })`,
   )
   expect(after("Mark").x - before("Mark").x).toBeCloseTo(after("Go").w - before("Go").w)
@@ -111,7 +111,7 @@ it("leaves a button alone that has the room, holds more than one text or opens b
   }
 })
 
-const rows = `insert({ parent: shot, kind: "frame", name: "Row", fill: "#ffffff", box: { x: 110, y: 230, w: 1700, h: 120 } })`
+const rows = `insert({ parent: shot, kind: "frame", name: "Row", fill: "accent1", box: { x: 110, y: 230, w: 1700, h: 120 } })`
 const headline = `words(shot, "Head", "Your orders today", 96, { x: 110, y: 80, w: 1100, h: 130 })`
 
 it("widens a headline before it would run under the rows below, then sets it smaller, and says when neither helps", async () => {
