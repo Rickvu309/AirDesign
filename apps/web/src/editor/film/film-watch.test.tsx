@@ -31,6 +31,7 @@ vi.mock("@airdesign/film", async (original) => ({
         engine.frame = to ?? engine.frame
       },
       seek: show,
+      loud: () => undefined,
       play: (from = engine.frame) => {
         engine.playing = true
         engine.frame = from
