@@ -23,7 +23,9 @@ export function useCanvasHover({
   function update(at: HoverPoint) {
     const a = latest.current
     const chain = chainAt(at, a.geometry, a.view)
-    a.setHover(chain === null ? null : unitOf(chain, a.selection.inside, at.metaKey || at.ctrlKey).id)
+    a.setHover(
+      chain === null ? null : unitOf(chain, a.selection.inside, a.deep === true || at.metaKey || at.ctrlKey).id,
+    )
   }
 
   function restore() {

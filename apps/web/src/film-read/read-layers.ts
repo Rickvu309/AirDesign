@@ -32,6 +32,8 @@ export function layersReader(plan: typeof layersShot, measure: doom.Measure, kep
       name: doom.propOf(slide, "name") ?? "",
       directed: made.directed,
       rings: made.rings,
+      spans: made.spans,
+      looks: made.looks,
       shot,
       timing,
       waits,

@@ -37,6 +37,11 @@ export const filmCopy = {
     names.length === 1
       ? `${names.join()} couldn't load, so its words are in another typeface.`
       : `${names.slice(0, -1).join(", ")} and ${names.slice(-1).join()} couldn't load, so their words are in another typeface.`,
+  touch: {
+    picture: "Video picture",
+    parents: "What it stands in",
+    travels: "This is on its way here from somewhere else. Move to a moment where it stands still, then drag it.",
+  },
   start: {
     opening: {
       title: "What are you launching?",

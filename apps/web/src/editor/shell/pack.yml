@@ -43,6 +43,7 @@ door:
     grid-shown.ts: [useGridShown]
     kept-panel.ts: [ShownPanel, useKeptOpen, useKeptPanel]
     opening-page.tsx: [OpeningPage]
+    panel-switch.tsx: [PanelSwitch]
     panel-toggle.tsx: [PanelToggle]
     present-menu.tsx: [PresentSplit]
     resizable-panel.tsx: [ResizablePanel]

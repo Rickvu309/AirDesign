@@ -149,6 +149,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   let settling: ReturnType<typeof setTimeout> | undefined
   let sharpening: ReturnType<typeof setTimeout> | undefined
   let tried: Trial | null = null
+  let landing: Promise<void> = Promise.resolve()
   let hushed: ReturnType<typeof setTimeout> | undefined
   let mixing = new AbortController()
   let waiting: Waiting | null = null
@@ -537,7 +538,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
       newest = next
       if (frame !== undefined) wished = frame
       const trial = tried
-      set(next, trial).catch((error: unknown) => {
+      landing = set(next, trial).catch((error: unknown) => {
         endTrial(trial)
         on({ kind: "failed", reason: String(error) })
       })
@@ -590,6 +591,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     },
     pick: async (x, y) => (await look(x, y)).hit,
     async layers() {
+      for (let seen = null; seen !== landing;) await (seen = landing)
       return layersIn((await everything()).layers)
     },
     try(shot) {

@@ -1,0 +1,326 @@
+import * as doom from "@airdesign/doom"
+import { SlidePaint, useDoomSlide } from "@airdesign/render"
+import { type PointerEvent, useEffect, useMemo, useRef, useState } from "react"
+import { toast } from "@/components/ui/toast"
+import { filmCopy } from "@/copy/film-copy"
+import {
+  apply,
+  geometryOf,
+  invert,
+  type Matrix,
+  type Placed,
+  type Point,
+  type SlideGeometry,
+} from "@/editing/slide-geometry"
+import { CanvasOverlay, type Preview, useCanvasPointer } from "../canvas-gestures/index"
+import { kept, noSelection, type Selection, useCanvasView } from "../deck-session/index"
+import { useFingerPointer, useLatestCallback } from "../slide-list/index"
+import { TextHost, useTextSession } from "../text/index"
+import { FilmParents } from "./film-parents"
+import {
+  chainUnder,
+  leftFrom,
+  lessLayer,
+  onlyLayer,
+  type PictureSpot,
+  placedGuide,
+  spotOf,
+  standingNow,
+} from "./film-spots"
+import { type AnyFilm, type LayersCut, readFilm, type ReadLayers } from "@/film-read/read-film"
+import { placeAt } from "@/film-watch/film-time"
+import type { FilmPlayer } from "@/film-watch/use-film-player"
+import type { Hand } from "./film-edit"
+import { wordsAt } from "./film-words"
+import { placedByOthers } from "./thing-placed"
+import { TouchKeys } from "./touch-keys"
+import { useStood } from "./use-stood"
+
+const nothing: SlideGeometry = { roots: [], byId: new Map() }
+const author: doom.Author = { kind: "person", id: "preview" }
+const nowhere = () => undefined
+const unmoved = { position: () => ({ x: 0, y: 0 }), moveTo: nowhere }
+
+export function FilmTouch({
+  deck,
+  client,
+  cut,
+  film,
+  player,
+  trial,
+  spot,
+  selection,
+  onSelection,
+  onHold,
+}: {
+  readonly deck: string
+  readonly client: Hand
+  readonly cut: LayersCut
+  readonly film: AnyFilm
+  readonly player: FilmPlayer
+  readonly trial: ReadLayers | null
+  readonly spot: PictureSpot
+  readonly selection: Selection
+  readonly onSelection: (next: Selection) => void
+  readonly onHold: (held: boolean) => void
+}) {
+  const { slide } = cut
+  const { view, slides } = useCanvasView(client, slide)
+  const stage = useRef<HTMLDivElement>(null)
+  const picture = useRef<HTMLDivElement>(null)
+  const [preview, setPreview] = useState<Preview | null>(null)
+  const [hover, setHover] = useState<doom.NodeId | null>(null)
+  const finger = useFingerPointer()
+  const { size, theme } = doom.deckOf(view)
+  const scale = spot.width / size.w
+  const resting = useDoomSlide(view, slide, 1)
+  const rest = useMemo(() => (resting.nodes === null ? null : geometryOf(resting.nodes)), [resting.nodes])
+  const { player: opened, playing, frame, scrub } = player
+  const [typed, setTyped] = useState<doom.NodeId | null>(null)
+  const stood = useStood({ player: opened, frame, playing }, film, rest, typed)
+  const beat = stood === null ? 0 : placeAt(film, stood.frame).beats
+  const said = useMemo(() => wordsAt(view, cut, beat), [view, cut, beat])
+  const placed = useMemo(() => placedByOthers(view, cut, beat), [view, cut, beat])
+  const text = useTextSession(client, said.view, resting.measure, slide)
+  const { session } = text
+  const typing = session?.node ?? null
+  if (typing !== typed) setTyped(typing)
+  const shown = useMemo(() => {
+    const writes = [...(preview?.writes ?? []), ...text.preview]
+    return writes.length === 0 ? view : doom.viewOf(view, [{ once: "preview", author, writes }])
+  }, [view, preview, text.preview])
+  const painted = useDoomSlide(shown, slide, 1)
+  const geometry = useMemo(() => (painted.nodes === null ? nothing : geometryOf(painted.nodes)), [painted.nodes])
+  const tried = useRef<AnyFilm["shots"][number]>(undefined)
+
+  useEffect(() => {
+    if (opened === null || trial === null) return
+    const saved = film.shots.find(({ id }) => id === slide)
+    if (shown === view && typed === null) {
+      if (tried.current === saved) opened.try(null)
+      tried.current = undefined
+      return
+    }
+    const next = readFilm(shown, trial).cuts.find((each) => each.slide === slide)
+    if (next === undefined || !("layers" in next.shot) || saved === undefined || !("layers" in saved)) return
+    const shot = { ...next.shot, camera: saved.camera }
+    tried.current = saved
+    opened.try(typed === null ? shot : lessLayer(shot, typed))
+  }, [opened, trial, film, shown, view, slide, typed])
+
+  const scene = { stood, slide, size, geometry, placed }
+  const alive = kept(selection, geometry)
+  const seen = alive.ids.filter((id) => !leftFrom(scene, id))
+  const current = seen.length === alive.ids.length ? alive : { ...alive, ids: seen }
+
+  const pictureAt = ({ x, y }: Point): Point => {
+    const box = picture.current?.getBoundingClientRect()
+    return box === undefined ? { x: 0, y: 0 } : { x: (x - box.left) / scale, y: (y - box.top) / scale }
+  }
+  const under = (client: Point): readonly Placed[] | null =>
+    chainUnder(scene, pictureAt(client), (id) => doom.lockedIn(view, id))
+  const held = useRef<Matrix>(doom.identityMatrix)
+
+  const leaveText = () => {
+    text.finish()
+    if (typed !== null) onSelection({ ids: [typed], inside: null })
+  }
+  const starts = useLatestCallback(() =>
+    client.typing(typed === null ? null : (said.said.get(typed) ?? { node: typed })),
+  )
+  const moves = useLatestCallback((from: number) => {
+    if (playing.get() || frame.get() !== from) leaveText()
+  })
+  useEffect(() => {
+    starts()
+    if (typed === null) return
+    const from = frame.get()
+    const stops = [frame.subscribe(() => moves(from)), playing.subscribe(() => moves(from))]
+    return () => {
+      for (const stop of stops) stop()
+      client.typing(null)
+    }
+  }, [typed, client, frame, playing, starts, moves])
+
+  const pointer = useCanvasPointer({
+    stage,
+    slideBox: picture,
+    pan: unmoved,
+    client,
+    view,
+    geometry,
+    measure: painted.measure,
+    selection: current,
+    onSelection,
+    scale,
+    size,
+    panning: false,
+    tool: "move",
+    texting: session !== null,
+    onTextEnd: leaveText,
+    onTextEdit: (id, at) => text.begin(id, { kind: "point", x: at.x, y: at.y }),
+    onDraw: () => null,
+    setPreview,
+    setMarquee: nowhere,
+    setHover,
+    crop: null,
+    onCrop: nowhere,
+    onCropEnd: nowhere,
+    slide,
+    setFlight: nowhere,
+    pointAt: (client) => apply(held.current, pictureAt(client)),
+    chainUnder: under,
+    deep: true,
+  })
+
+  const early = useRef<{ readonly event: PointerEvent<HTMLDivElement>; readonly held: boolean } | null>(null)
+  const letGo = () => {
+    if (early.current !== null) early.current = { ...early.current, held: false }
+  }
+
+  function press(event: PointerEvent<HTMLDivElement>) {
+    const at = { x: event.clientX, y: event.clientY }
+    if (playing.get() || stood?.frame !== frame.get()) {
+      if (playing.get()) scrub(frame.get())
+      early.current = { event, held: true }
+      return
+    }
+    const inText = event.target instanceof Element && event.target.closest("[data-text-editor]") !== null
+    const onGrip = event.target instanceof Element && event.target.closest("[data-grip]") !== null
+    const last = onGrip ? current.ids[0] : under(at)?.at(-1)?.id
+    if (inText) return
+    if (last === undefined) {
+      if (session !== null) leaveText()
+      onSelection(noSelection)
+      return
+    }
+    const where = spotOf(scene, last)
+    if (where === null) return
+    if (where.travels && current.ids.includes(last)) toast.refusal(filmCopy.touch.travels)
+    if (where.travels) {
+      if (session !== null) leaveText()
+      onSelection({ ids: [last], inside: null })
+      return
+    }
+    held.current = invert(onGrip ? where.picture : where.moves)
+    pointer.down(event)
+  }
+
+  const caught = useLatestCallback(() => {
+    if (early.current === null || stood?.frame !== frame.get()) return
+    const { event, held: down } = early.current
+    early.current = null
+    if (down) {
+      press(event)
+      return
+    }
+    const last = under({ x: event.clientX, y: event.clientY })?.at(-1)?.id
+    onSelection(last === undefined ? noSelection : { ids: [last], inside: null })
+  })
+  useEffect(caught, [stood, caught])
+
+  const standing = standingNow(scene, [
+    ...current.ids,
+    ...(hover === null ? [] : [hover]),
+    ...(typed === null ? [] : [typed]),
+  ])
+  const lead = preview === null || current.ids[0] === undefined ? null : spotOf(scene, current.ids[0])
+  const over =
+    preview === null || lead === null
+      ? preview
+      : {
+          ...preview,
+          guides: preview.guides.map((guide) =>
+            placedGuide(guide, preview.kind === "move" ? lead.moves : lead.picture),
+          ),
+        }
+  const typedSpot = typed === null ? null : spotOf(scene, typed)
+  const [a, b, c, d, e, f] = typedSpot?.picture ?? doom.identityMatrix
+  return (
+    <div
+      ref={stage}
+      data-film-touch
+      data-grid-edit={current.ids.length > 0 || session !== null ? "" : undefined}
+      role="application"
+      aria-label={filmCopy.touch.picture}
+      className="absolute inset-0 touch-none overflow-hidden outline-none select-none"
+      onPointerDown={press}
+      onPointerMove={pointer.move}
+      onPointerUp={(event) => {
+        letGo()
+        pointer.up(event)
+      }}
+      onPointerCancel={() => {
+        early.current = null
+        pointer.cancel()
+      }}
+      onDoubleClick={pointer.double}
+    >
+      <div ref={picture} className="absolute" style={spot}>
+        {session === null || painted.nodes === null ? null : (
+          <div
+            className="absolute top-0 left-0 origin-top-left"
+            style={{ transform: `matrix(${[a, b, c, d, e * scale, f * scale].join(",")})` }}
+          >
+            <SlidePaint
+              nodes={onlyLayer(painted.nodes, session.node)}
+              background={[]}
+              size={size}
+              width={spot.width}
+              iconsReady={painted.ready}
+              host={{
+                id: session.node,
+                render: (node: doom.Resolved) => (
+                  <TextHost deck={deck} slides={slides} node={node} theme={theme} api={text} onLeave={leaveText} />
+                ),
+              }}
+            />
+          </div>
+        )}
+        <CanvasOverlay
+          view={shown}
+          preview={over}
+          flight={null}
+          geometry={standing}
+          selected={current.ids}
+          hovered={hover}
+          marquee={null}
+          drawingText={false}
+          covers={false}
+          editing={session !== null}
+          crop={null}
+          cropUrl={undefined}
+          scale={scale}
+          size={size}
+          finger={finger}
+        />
+      </div>
+      {current.ids.length !== 1 || session !== null ? null : (
+        <FilmParents
+          view={view}
+          geometry={geometry}
+          id={current.ids[0]!}
+          spot={spot}
+          onHover={setHover}
+          onPick={(id) => onSelection({ ids: [id], inside: null })}
+        />
+      )}
+      {current.ids.length === 0 && session === null ? null : (
+        <TouchKeys
+          client={client}
+          view={view}
+          geometry={geometry}
+          measure={resting.measure}
+          selection={current}
+          slide={slide}
+          onSelection={onSelection}
+          cancelDrag={pointer.cancelDrag}
+          dragging={pointer.dragging}
+          onEditText={(id) => text.begin(id, { kind: "all" })}
+          travels={current.ids.some((id) => spotOf(scene, id)?.travels === true)}
+          onHold={onHold}
+        />
+      )}
+    </div>
+  )
+}

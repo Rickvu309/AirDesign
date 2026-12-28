@@ -77,3 +77,27 @@ export const showsGround = (page: Page, wanted: readonly number[]) =>
   expect.poll(async () => apart(await corner(page), wanted), { timeout: 20_000 }).toBeLessThan(45)
 export const newPhoto = async () =>
   Buffer.concat([await readFile("tests/browser/fixtures/cliff-beach.jpg"), randomBytes(8)])
+
+const drawnIn = (page: Page, [x, y, w, h]: readonly [number, number, number, number]) =>
+  page.locator("[data-film-stage]").evaluate(
+    (canvas: HTMLCanvasElement, box) => {
+      const [left, top, width, height] = box.map((part, at) =>
+        Math.round((part / (at % 2 === 0 ? 1920 : 1080)) * (at % 2 === 0 ? canvas.width : canvas.height)),
+      ) as [number, number, number, number]
+      const { data } = canvas.getContext("2d")!.getImageData(left, top, width, height)
+      const [red, green, blue] = [data[0]!, data[1]!, data[2]!]
+      let other = 0
+      for (let at = 0; at < data.length; at += 4)
+        if (Math.max(...[red, green, blue].map((part, by) => Math.abs(part - data[at + by]!))) > 60) other += 1
+      return other / (data.length / 4)
+    },
+    [x, y, w, h] as const,
+  )
+
+export const holds = (page: Page, box: Parameters<typeof drawnIn>[1], least: number, most = 1) =>
+  expect
+    .poll(async () => {
+      const share = await drawnIn(page, box)
+      return share >= least && share <= most ? least : share
+    })
+    .toBe(least)
