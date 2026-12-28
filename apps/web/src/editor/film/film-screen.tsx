@@ -52,7 +52,7 @@ import { shotAt } from "@/film-watch/film-time"
 import { type FilmDraft, FilmTimeline } from "./film-timeline"
 import { lengthWrites, shotWrites } from "./film-writes"
 import { barHeight, type FilmTool, IdeaTray, trayHeight } from "./idea-tray"
-import { type AnyFilm, type FilmCut, filmOf, isPhotoCut, type PhotoCut, readFilm } from "@/film-read/read-film"
+import { filmOf, isPhotoCut, type PhotoCut, readFilm } from "@/film-read/read-film"
 import { useFilmKeys } from "./use-film-keys"
 import { useFilesForAira } from "./use-files-for-aira"
 import { useFilmTarget } from "./use-film-target"
@@ -71,20 +71,13 @@ import { useShotMove } from "./use-shot-move"
 import { onceAsked } from "./once-asked"
 import { placeNear } from "./shot-order"
 import { shotSheet } from "./shot-sheet"
+import { drafted, stillThere } from "./shot-draft"
 import { SwapNotes } from "./swap-notes"
 
 const nothingPicked: { readonly slide: doom.NodeId | undefined; readonly selection: Selection } = {
   slide: undefined,
   selection: noSelection,
 }
-
-function drafted(film: AnyFilm, draft: FilmDraft): AnyFilm {
-  const [first, ...rest] = film.shots
-  const lasts = (shot: AnyFilm["shots"][number]) => (shot.id === draft.slide ? { ...shot, beats: draft.beats } : shot)
-  return { ...film, shots: [lasts(first), ...rest.map(lasts)] }
-}
-
-const stillThere = (draft: FilmDraft, cuts: readonly FilmCut[]) => cuts.some(({ slide }) => slide === draft.slide)
 
 export function FilmScreen({
   client,
