@@ -99,3 +99,13 @@ test.each(["sso", "Os", "lan"])("%s could be other letters, so it is never guess
   expect((await read(lines)).words).not.toContain(text)
   expect((await read(lines, { said: [text] })).words).toContain(text)
 })
+
+test.each([13, 14, 15])("a thin first letter, paler at %i pixels than the rest, stays in its word", async (size) => {
+  const places = [64, 64.25, 64.5, 64.75]
+  const lines = places.map((x, at) => ({ ...listOf(size)[3]!, text: "Invoice", x, baseline: 60 + at * 40 }))
+  const { picture, runs } = await screenOf(page, lines, width, height)
+  const { layers } = await splitIn(picture, runs, [])
+  const starts = layers.flatMap(({ kind, box }) => (kind === "shape" ? [] : [box.x]))
+  expect(starts).toHaveLength(places.length)
+  for (const x of starts) expect(x).toBeLessThan(68)
+})

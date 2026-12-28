@@ -21,6 +21,8 @@ const markHigh = 0.26
 const faintMark = 0.22
 const mostMarks = 0.05
 const mistaken = 1.6
+const thin = 0.35
+const washed = 40
 const lettered = /[\p{L}\p{N}]/u
 const latin = /^[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}\p{N}\p{P}\p{Sc}\p{Sm}\s©®™°←→↑↓]+$/u
 
@@ -192,12 +194,20 @@ function hued(picture: Bitmap, line: Ink): Ink[] {
     gapsIn(line).filter(({ from, to }) => to - from > between * box.h),
   )
   const runs: { from: number; to: number; colour: Ink["colour"] }[] = []
+  const isWashed = (own: Ink["colour"], full: Ink["colour"]) => {
+    const [paper, all] = [line.behind, apart(full, 0, line.behind, 0)]
+    const share = Math.min(1, apart(own, 0, paper, 0) / Math.max(1, all))
+    const paler = paper.map((value, at) => value + share * (full[at]! - value))
+    return apart(paler, 0, own, 0) < washed
+  }
   for (const { from, to } of words) {
     const word = inkIn(picture, around({ ...box, x: box.x + from, w: to - from }, 2))
     if (word === null) continue
     const last = runs.at(-1)
     const small = to - from < box.h * 0.6
-    if (last !== undefined && (small || apart(last.colour, 0, word.colour, 0) < otherInk)) last.to = to
+    if (last !== undefined && last.to - last.from < thin * box.h && isWashed(last.colour, word.colour))
+      Object.assign(last, { to, colour: word.colour })
+    else if (last !== undefined && (small || apart(last.colour, 0, word.colour, 0) < otherInk)) last.to = to
     else runs.push({ from, to, colour: word.colour })
   }
   if (runs.length < 2 || runs.length > 6) return [line]
