@@ -16,9 +16,11 @@ export type SwapNote = {
 }
 
 const some = (names: readonly string[]) =>
-  names.length <= wholeList
-    ? names.join(", ")
-    : words.more(names.slice(0, wholeList).join(", "), names.length - wholeList)
+  names.length > wholeList
+    ? words.more(names.slice(0, wholeList).join(", "), names.length - wholeList)
+    : names.length > 1
+      ? words.both(names.slice(0, -1).join(", "), names.at(-1)!)
+      : names.join("")
 
 export function swapNotes({ added, lost, out, check }: SwappedScreen): readonly SwapNote[] {
   const told = (

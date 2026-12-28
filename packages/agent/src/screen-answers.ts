@@ -9,6 +9,7 @@ import { outOf } from "./split-check.js"
 import { type SplitLayer, withGroups } from "./split-groups.js"
 import { hex } from "./split-layers.js"
 import type { Swap } from "./split-swap.js"
+import { hasLetters } from "./split-units.js"
 
 type Refused = Extract<Swapped, { readonly ok: false }>
 
@@ -39,6 +40,11 @@ export async function swapScreenshot(
   }
 }
 
+function shortly([first, ...rest]: readonly string[]): string {
+  const amount = rest.find((text) => !hasLetters({ text }) && /\d/u.test(text))
+  return [first, amount].filter((text) => text !== undefined).join(", ")
+}
+
 function newOf(before: doom.Doom, after: doom.Doom, { intent, added, doubted }: Swap): SwappedScreen["added"] {
   const names = new Set(added)
   const says = (node: doom.Node): string[] => {
@@ -49,7 +55,7 @@ function newOf(before: doom.Doom, after: doom.Doom, { intent, added, doubted }: 
   return doom
     .descendantsOf(after, intent.target)
     .filter((node) => !before.nodes.has(node.id) && names.has(doom.propOf(node, "name") ?? ""))
-    .map((node) => ({ node: node.id, name: says(node).join(", ") }))
+    .map((node) => ({ node: node.id, name: shortly(says(node)) }))
 }
 
 const mostParts = 400

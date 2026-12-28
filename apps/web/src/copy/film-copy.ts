@@ -186,6 +186,7 @@ export const filmCopy = {
     lost: (names: string, one: boolean) => `${names} ${one ? "is" : "are"} gone from it. Look at the moves.`,
     look: "Show it",
     read: "Got it",
+    both: (names: string, last: string) => `${names} and ${last}`,
     more: (names: string, count: number) => `${names} and ${String(count)} more`,
     other: "This looks like another screen, so it's with your message to Aira.",
     unsplit: "This part of the video can't take a new screenshot, so it's with your message to Aira.",
