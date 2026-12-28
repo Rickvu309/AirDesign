@@ -11,15 +11,14 @@ The script of the first is here, those of the other two in `film-scripts`. Each 
 
 ## 1. One ride: Umfell
 
-It drops every "um" from a podcast. **The verb: the word falls out of the sentence.** Nothing is pressed. 10.5 seconds, 16:9, on the app's own yellow page.
+It drops every "um" from a podcast. **The verb: the word falls out of the sentence.** Nothing is pressed. 9.5 seconds, 16:9, on the app's own yellow page.
 
 - 0 to 7: so close to one spoken line that you read along with the camera. Each filler falls as your eye gets there, and the words close up.
-- 7 to 10: the camera pulls back, and the other four fall together. It is the real window. The line of sound loses the same bars, and 38:12 becomes 31:05.
-- 10 to 13: the window rests.
-- 13 to 21: down to the floor of the page, where one "um" lies apart. "fell" drops beside it: **Umfell**.
+- 7 to 10: the camera pulls back, and the other four fall together. It is the real window, for less than a second. The line of sound loses the same bars, and 38:12 becomes 31:05.
+- 10.6 to 19: down to the floor of the page, where one "um" lies apart. "fell" drops beside it: **Umfell**.
 
 ```js
-const shot = insert({ kind: "shot", name: "Umfell", beats: 21, ground: "#ffd95a" })
+const shot = insert({ kind: "shot", name: "Umfell", beats: 19, ground: "#ffd95a" })
 const screen = (photo, name, words) =>
   split({
     target: insert({
@@ -191,8 +190,8 @@ const fell = insert({
   color: ink,
   box: { x: 1388, y: 656, w: 110, h: 77 },
 })
-animate({ target: fell, show: 15.2 })
-const lands = animate({ target: fell, at: 15.2, for: 0.8, feel: "heavy", from: { y: -150, rotate: 14 } })
+animate({ target: fell, show: 13 })
+const lands = animate({ target: fell, at: 13, for: 0.8, feel: "heavy", from: { y: -150, rotate: 14 } })
 const um = get({ target: fallen[0] }).nodes.find((l) => l.name === "Said").id
 animate({ target: um, after: lands, for: 0.5, feel: "snappy", to: { text: "Um" } })
 
@@ -202,10 +201,10 @@ camera({
     { at: 0, x: 410, y: 285, w: 620 },
     { at: 1.7, for: 5, feel: "even", x: 1075, y: 285, w: 620 },
     { at: 7.2, for: 1.6, feel: "guided", x: 960, y: 540, w: 1920 },
-    { at: 12.8, for: 1.8, feel: "guided", x: 1384, y: 684, w: 330 },
+    { at: 10.6, for: 1.8, feel: "guided", x: 1384, y: 684, w: 330 },
   ],
 })
-update({ target: shot, beats: 21 })
+update({ target: shot, beats: 19 })
 screenshot()
 ```
 
@@ -216,7 +215,7 @@ screenshot()
 It splits a receipt among friends. **The verb: the receipt is torn up among four people.** Nothing is pressed. 12 seconds, 16:9, in the four colors that the app gives to people.
 
 - 0 to 4: four colors fill the picture. What each one owes, huge. Why so much?
-- 4 to 8.4: the four sheets shrink onto the four faces under a long receipt. The real screen.
+- 4 to 8.4: the four sheets shrink onto the four faces under a long receipt, and the camera goes close: the gyoza, four faces beside them, and the total. The real screen, one large part of it.
 - 8.4 to 14: the faces become sheets again, left and right, and every dish goes to who had it. The gyoza go to all four.
 - 14 to 18: the sheets close over the empty receipt. The same four amounts, and now you know why.
 - 18 to 24: the cuts between the sheets cut the name too, and it closes: **Dividl**.
