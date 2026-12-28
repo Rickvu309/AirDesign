@@ -173,6 +173,10 @@ export function useFilmPlayer(files: FilmFiles, film: AnyFilm | null) {
         arrivals.add(shots)
         playOn()
       },
+      airaTurn: (end: Parameters<typeof arrivals.turn>[0]) => {
+        arrivals.turn(end, latest.current)
+        playOn()
+      },
       follow: arrivals.follow,
       stays: arrivals.stays,
       forget: arrivals.forget,

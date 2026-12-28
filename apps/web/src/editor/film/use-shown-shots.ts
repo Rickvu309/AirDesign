@@ -11,10 +11,10 @@ type Shown = {
   readonly layers: Parameters<typeof readFilm>[1]
   readonly seen: (view: doom.Doom) => doom.Doom
   readonly busy: boolean
-  readonly messages: AiraNow["said"] | undefined
+  readonly talk: AiraNow | null
 }
 
-export function useShownShots(client: EditorClient, { player, layers, seen, busy, messages }: Shown) {
+export function useShownShots(client: EditorClient, { player, layers, seen, busy, talk }: Shown) {
   const showShot = (slide: doom.NodeId) => {
     const now = readFilm(seen(client.view()), layers)
     const changed = filmOf(now)
@@ -23,13 +23,17 @@ export function useShownShots(client: EditorClient, { player, layers, seen, busy
     if (calm()) player.land(changed, index)
     else player.show(changed, index)
   }
-  const { follow, forget } = player
+  const [messages, end] = [talk?.said, talk?.end]
+  const { airaTurn, follow, forget } = player
   useAgentShots(client, busy, (shots) => {
     const [first] = shots
     if (!calm()) player.arrive(shots)
     else if (first !== undefined && !player.stays()) showShot(first)
   })
   useEffect(follow, [messages, follow])
+  useEffect(() => {
+    airaTurn(end === "working" || end === "done" ? end : "cut")
+  }, [end, airaTurn])
   useEffect(() => {
     if (busy) forget()
   }, [busy, forget])

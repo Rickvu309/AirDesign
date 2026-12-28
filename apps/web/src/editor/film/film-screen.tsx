@@ -243,7 +243,7 @@ export function FilmScreen({
   }, [client, here])
   const watching = useSyncExternalStore(player.watching.subscribe, player.watching.get)
   const busy = draft !== null || moving.move !== null || tool !== null || exporting || watching
-  const showShot = useShownShots(client, { player, layers, seen, busy, messages: talk?.said })
+  const showShot = useShownShots(client, { player, layers, seen, busy, talk })
   useNewShape(client, shape.choose, busy || viewOnly)
   const pick = (picked: PhotoCut, shot: doom.FilmShot) => {
     const writes = shotWrites(picked, shot)

@@ -3,6 +3,7 @@ import { expect } from "@playwright/test"
 import { airaCopy } from "../../apps/web/src/copy/aira-copy.ts"
 import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
 import { test } from "./api-stack"
+import { filmGrounds } from "./film-editor-art"
 import { emptyFilm, newPhoto, opened, scripted, shot } from "./film-editor-page"
 
 test("a new film is one message box: a person adds a picture and a sentence, and Aira makes the film beside it", async ({
@@ -48,6 +49,28 @@ insert({ kind: "shot", name: "Boil", beats: 1, photo: photo.id })`
   await expect(page.getByRole("button", { name: "Rename video: A kettle that sings" })).toBeVisible()
   await shot(page, "Boil").click()
   await expect(side.getByText("Shot 1", { exact: true })).toBeVisible()
+})
+
+test("a film Aira has just made plays once from its start, without a press", async ({ page, context, stack }) => {
+  await page.setViewportSize({ width: 1280, height: 720 })
+  const { deck } = await emptyFilm(page, context, stack)
+  await page.goto(`/s/${deck}`)
+  const composer = page.locator("[data-editor-panel]").getByRole("textbox")
+  const makes = (name: string, place: string, ground: string) =>
+    scripted(`toolu_${name}`, {
+      deck,
+      summary: name,
+      script: `insert({ kind: "shot", name: "${name}", beats: 2, ${place}ground: "${ground}" })`,
+    })
+  stack.aira(makes("Ending", "", filmGrounds[0]), makes("Opening", "after: null, ", filmGrounds[1]), {
+    name: "added-results-grid.sse",
+  })
+  await composer.fill("A kettle that sings")
+  await composer.press("Enter")
+
+  await expect(shot(page, "Opening")).toBeVisible()
+  await expect(page.locator("[data-film-clock]")).toHaveText("0:01.9 / 0:02.0")
+  await expect(page.getByRole("button", { name: filmCopy.play, exact: true })).toBeVisible()
 })
 
 test("one phone screenshot stands in the middle while Aira works, and a name taken back stays back", async ({
