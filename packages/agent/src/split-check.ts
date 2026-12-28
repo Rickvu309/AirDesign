@@ -28,7 +28,7 @@ type Said = {
   readonly says: string
   readonly isPicture: boolean
   readonly shows: boolean
-  readonly isUnder: boolean
+  readonly isHidden: boolean
 }
 
 const mostSecrets = 400
@@ -56,7 +56,9 @@ const within = (part: string, whole: string) =>
 
 const partsOf = (secret: string) => [secret, ...secret.split(" ").filter((word) => word !== secret && tells(word))]
 
-function saidIn(view: doom.Doom, slide: doom.NodeId, reads: Reads): Said[] {
+type Shot = { readonly said: readonly Said[]; readonly under: ReadonlySet<string> }
+
+function shotOf(view: doom.Doom, slide: doom.NodeId, reads: Reads): Shot {
   const held = heldOf(view, doom.childrenOf(view, slide))
   const known = new Map(heldAll(held).map((each) => [each.key, each]))
   const things = thingsIn(held, 1)
@@ -69,18 +71,26 @@ function saidIn(view: doom.Doom, slide: doom.NodeId, reads: Reads): Said[] {
   const covers = things.flatMap((thing, at) =>
     !unseen.has(thing.key) && hides(known.get(thing.key)!) ? [{ thing, at }] : [],
   )
-  return things.flatMap((thing, at) => {
+  const said = things.flatMap((thing, at) => {
     const isPicture = thing.sort !== "words"
     const text = isPicture ? (reads.get(thing.key) ?? reads.get(thing.name) ?? "") : thing.text
     if (sayOf(text) === "") return []
-    const isUnder = inUnseen.has(thing.key)
-    const shows = !unseen.has(thing.key) && !covers.some((over) => over.at > at && isOver(over.thing, thing))
-    return [{ id: thing.key as doom.NodeId, name: thing.name, text, says: sayOf(text), isPicture, shows, isUnder }]
+    const isHidden = unseen.has(thing.key)
+    const shows = !isHidden && !covers.some((over) => over.at > at && isOver(over.thing, thing))
+    return [{ id: thing.key as doom.NodeId, name: thing.name, text, says: sayOf(text), isPicture, shows, isHidden }]
   })
+  const under = things.flatMap(({ key, name }) => (inUnseen.has(key) ? [key, name] : []))
+  return { said, under: new Set(under) }
 }
 
+const looksLike = (part: string, says: string) => {
+  const [size, words] = [part.split(" ").length, says.split(" ")]
+  return isTelling(part) && words.some((_, at) => misread(words.slice(at, at + size).join(" "), part))
+}
 const showsPart = (part: string, { says, isPicture }: Said) =>
-  says === part || (isTelling(part) && within(part, says)) || (isPicture && misread(says, part))
+  says === part ||
+  (isTelling(part) && within(part, says)) ||
+  (isPicture && (misread(says, part) || looksLike(part, says)))
 
 type Look = {
   readonly before: readonly Said[]
@@ -128,7 +138,10 @@ export function checkedSwap(view: doom.Doom, frame: doom.Node, swap: Swap, check
   const { mint } = onceIds("check")
   const made = doom.intentWrites(view, [swap.intent], { mint, placement: placementRules, starts: startRules })
   if ("refused" in made) return swap
-  const [before, after] = [saidIn(view, slide, check.reads[0]), saidIn(made.after, slide, check.reads[1])]
+  const [{ said: before }, { said: after, under }] = [
+    shotOf(view, slide, check.reads[0]),
+    shotOf(made.after, slide, check.reads[1]),
+  ]
   const inside = new Set([view, made.after].flatMap((each) => doom.descendantsOf(each, frame.id).map(({ id }) => id)))
   const { secrets, page, original } = shownParts(view, frame.id)
   const past = secrets === undefined ? [] : linesOf(doom.propOf(secrets, "text")!.chars)
@@ -141,17 +154,16 @@ export function checkedSwap(view: doom.Doom, frame: doom.Node, swap: Swap, check
     ...each,
     pieces: each.pieces.map((piece) => inTree(piece, (name) => fresh.has(name))),
   }))
-  const next = new Set(check.now.flatMap(linesOf).map(sayOf))
   const standing = new Set([
     ...found.map(({ says }) => says),
-    ...after.flatMap(({ id, shows, text }) => (shows || id === secrets?.id ? [] : linesOf(text).map(sayOf))),
+    ...after.flatMap(({ id, isHidden, text }) => (isHidden && id !== secrets?.id ? linesOf(text).map(sayOf) : [])),
   ])
   const left = check.away.flatMap(({ says, stays, isChanged }) =>
     stays ? [] : linesOf(says).filter((line) => !isChanged || isTelling(sayOf(line))),
   )
   const lines = new Map([...past, ...left].map((line) => [sayOf(line), line]))
   const kept = [...lines].flatMap(([says, line]) =>
-    !standing.has(says) && (alone(says) ? !next.has(says) : isTelling(says)) ? [line] : [],
+    !standing.has(says) && (alone(says) || isTelling(says)) ? [line] : [],
   )
   const latest = kept.slice(-mostSecrets)
   const gone = [...swap.intent.gone]
@@ -165,7 +177,6 @@ export function checkedSwap(view: doom.Doom, frame: doom.Node, swap: Swap, check
     else added[beside] = { ...added[beside]!, pieces: [piece, ...added[beside]!.pieces] }
   }
   const told: Doubt[] = old.map(({ id, text }) => ({ id, reads: text }))
-  const under = new Set(after.flatMap(({ id, name, isUnder }) => (isUnder && inside.has(id) ? [id, name] : [])))
   return {
     ...swap,
     intent: { ...swap.intent, props, added, gone },

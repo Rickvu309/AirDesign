@@ -2,7 +2,7 @@ import { readStoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { placeMedia } from "@airdesign/live"
 import { photoColors } from "@airdesign/taste"
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { toast } from "@/components/ui/toast"
 import { filmCopy } from "@/copy/film-copy"
 import { picturePixels, rasterOf, readPicture } from "@/editing/picture-file"
@@ -26,7 +26,7 @@ import {
   withCut,
 } from "./film-photos"
 import { cutOf } from "./photo-cut"
-import { stillTrue, type SwapEnd, swapInto, type SwapNote, withNotes } from "./screen-swap"
+import { notesNow, type SwapEnd, swapInto, type SwapNote, withNotes } from "./screen-swap"
 import { isPhotoCut, type PhotoCut, readFilm } from "@/film-read/read-film"
 
 const words = filmCopy.photos
@@ -96,7 +96,9 @@ export function useFilmPhotos(
   const [cutting, setCutting] = useState<ReadonlySet<string>>(new Set())
   const [swapping, setSwapping] = useState<ReadonlySet<doom.NodeId>>(new Set())
   const [notes, setNotes] = useState<readonly SwapNote[]>([])
-  const trueNotes = useDoomSlice(client, (view) => stillTrue(view, notes), sameIds)
+  const notesIn = useCallback((view: doom.Doom) => notesNow(view, notes), [notes])
+  const trueNotes = useDoomSlice(client, notesIn, sameIds)
+  const turn = useRef<Promise<unknown>>(Promise.resolve())
   const next = useRef(0)
   const left = useRef(new AbortController())
   const files = useRef(new Map<string, readonly File[]>())
@@ -267,9 +269,15 @@ export function useFilmPhotos(
     }
   }
 
-  const swapScreen = async (node: doom.NodeId, file: File): Promise<SwapEnd> => {
+  const swapScreen = (node: doom.NodeId, file: File): Promise<SwapEnd> => {
+    const swapped = turn.current.then(() => swap(node, file))
+    turn.current = swapped.catch(() => {})
+    return swapped
+  }
+
+  const swap = async (node: doom.NodeId, file: File): Promise<SwapEnd> => {
     const { signal } = left.current
-    if (client.role() === "can-view" || swapping.has(node)) return "failed"
+    if (client.role() === "can-view" || signal.aborted) return "failed"
     setSwapping((all) => new Set(all).add(node))
     latest.current.say(filmCopy.screens.swapping)
     try {
@@ -330,11 +338,11 @@ export function useFilmPhotos(
     swapScreen,
     notes: trueNotes,
     answer: (note: SwapNote, act: boolean) => {
-      setNotes((all) => all.filter((each) => each !== note))
-      const { nodes } = note
-      if (!act || nodes.length === 0 || stillTrue(client.view(), [note]).length === 0) return
-      if (note.act === "back") push(nodes.map((node) => ({ node, prop: "hidden", value: null })))
-      latest.current.look(nodes[0]!)
+      setNotes((all) => all.filter(({ id }) => id !== note.id))
+      const [now] = notesNow(client.view(), [note])
+      if (!act || now === undefined || now.kind === "lost") return
+      if (now.kind === "out") push(now.parts.map(({ node }) => ({ node, prop: "hidden", value: null })))
+      latest.current.look(now.parts[0]!.node)
     },
     stop: (key: number) => {
       coming.find((each) => each.key === key)?.stop.abort()

@@ -1,12 +1,13 @@
 import { ActionPill } from "@/components/ui/action-pill"
 import { filmCopy } from "@/copy/film-copy"
-import type { SwapNote } from "./screen-swap"
+import { noteText, type SwapNote } from "./screen-swap"
 
 const words = filmCopy.screens
 const mostShown = 2
 const gap = 12
 
-const labelOf = ({ act, nodes }: SwapNote) => (act === "back" ? words.back(nodes.length === 1) : words[act])
+const labelOf = ({ kind, parts }: SwapNote) =>
+  kind === "out" ? words.back(parts.length === 1) : kind === "lost" ? words.read : words.look
 
 export function SwapNotes({
   notes,
@@ -25,11 +26,11 @@ export function SwapNotes({
     >
       {notes.slice(0, mostShown).map((note) => (
         <ActionPill
-          key={[note.text, ...note.nodes].join()}
-          text={note.opens ? `${words.swapped} ${note.text}` : note.text}
+          key={note.id}
+          text={noteText(note)}
           action={labelOf(note)}
           onAct={() => onAnswer(note, true)}
-          onClose={note.act === "read" ? undefined : () => onAnswer(note, false)}
+          onClose={note.kind === "lost" ? undefined : () => onAnswer(note, false)}
         />
       ))}
     </div>

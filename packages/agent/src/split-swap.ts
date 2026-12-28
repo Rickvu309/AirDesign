@@ -233,26 +233,35 @@ export function swapOf(
     away,
     stale: staleOutside(view, frame, match),
   }
-  const pictures = (each: (own: Part) => ScreenPart | undefined) =>
+  const pictures = (of: readonly Part[], each: (own: Part) => ScreenPart | undefined) =>
     new Map(
-      film.flatMap((own) => {
-        const part = own.thing.sort === "words" ? undefined : each(own)
+      of.flatMap((own) => {
+        const part = each(own)
         return part === undefined ? [] : [[own.held.key, saysOf(part)] as const]
       }),
     )
   return {
     swap,
     check: {
-      away: [...hiddenOf].map((part) => {
-        const [own, says] = [match.filmFor(part), saysOf(part)]
-        const isRewritten = own !== undefined && own.held.props.hidden !== true && !sameWords(own.thing.text, says)
-        const fresh = match.freshOf(part)
-        const stays = fresh !== undefined && sameWords(saysOf(fresh), says)
-        return { says, isRewritten, stays, isChanged: fresh !== undefined && !stays }
+      away: [...hiddenOf].flatMap((part) => {
+        const [own, read, fresh] = [match.filmFor(part), saysOf(part), match.freshOf(part)]
+        const held = own?.thing.text ?? ""
+        const isOther = held !== "" && !sameWords(held, read)
+        const isHidden = own?.held.props.hidden === true
+        const stays = fresh !== undefined && sameWords(saysOf(fresh), read)
+        const isChanged = fresh !== undefined && !stays
+        const isRewritten = isOther && !isHidden
+        return (isOther && isHidden ? [read, held] : [read]).map((says) => ({ says, isRewritten, stays, isChanged }))
       }),
       now: match.now.map(saysOf),
       own: new Set(film.filter((own) => !match.known(own)).map(({ held }) => held.key)),
-      reads: [pictures((own) => both(own)?.old), new Map([...pictures((own) => both(own)?.fresh), ...read])],
+      reads: [
+        pictures(
+          film.filter(({ thing }) => thing.sort !== "words"),
+          (own) => both(own)?.old,
+        ),
+        new Map([...pictures(film, (own) => both(own)?.fresh), ...read]),
+      ],
     },
   }
 }

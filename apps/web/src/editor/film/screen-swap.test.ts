@@ -1,7 +1,7 @@
 import type { DeckId, SwappedScreen } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { afterEach, expect, it, vi } from "vitest"
-import { stillTrue, swapInto, swapNotes, withNotes } from "./screen-swap"
+import { notesNow, noteText, type SwapNote, swapInto, swapNotes, withNotes } from "./screen-swap"
 import { edited, filmWith, layersWith, shot } from "./testing/film-file"
 
 const node = doom.nodeId("s:1")
@@ -74,73 +74,113 @@ it.each([
   expect(pushed).toEqual([])
 })
 
-const part = (name: string, at = 1) => ({ node: doom.nodeId(`s:${String(at)}`), name })
-const notes = (more: Partial<SwappedScreen>) => swapNotes({ ...swapped, writes: [], ...more })
+it("asks again when something was hidden while the answer was on its way", async () => {
+  const hidden = edited(film, [{ node: doom.nodeId("first:2"), prop: "hidden", value: true }])
+  const { steps, pushed, end } = editor({ ok: true, ...swapped }, hidden)
+  expect(await end()).toBe("swapped")
+  expect(steps).toEqual(["saved", "/decks/photo/swap s:1", "saved", "/decks/photo/swap s:1"])
+  expect(pushed).toEqual([writes])
+})
+
+const wordsOf = (chars: string) => ({
+  chars,
+  spans: [{ end: chars.length, size: 20 }],
+  paras: [{}],
+  style: "body",
+  resize: "fixed",
+  alignV: "top",
+})
+const layers = [1, 2, 3, 4, 5].map((at) => doom.nodeId(`words:${String(at)}`))
+const keys = layers.reduce<doom.OrderKey[]>((made) => [...made, doom.orderKeyBetween(made.at(-1) ?? null, null)], [])
+const page = edited(
+  film,
+  layers.flatMap((id, at) => [
+    { node: id, prop: "type", value: "shape" },
+    { node: id, prop: "parent", value: { id: "first:1", at: keys[at] } },
+    { node: id, prop: "geometry", value: { kind: "rect" } },
+    { node: id, prop: "text", value: wordsOf(`Line ${String(at)}`) },
+  ]),
+)
+const part = (name: string, at = 1) => ({ node: layers[at]!, name })
+const hiding = edited(
+  page,
+  layers.map((id) => ({ node: id, prop: "hidden", value: true })),
+)
+const notes = (more: Partial<SwappedScreen>, view = hiding) => swapNotes(view, { ...swapped, ...more })
+const nodesOf = (all: readonly SwapNote[]) => all.map(({ kind, parts }) => [kind, ...parts.map(({ node }) => node)])
 
 it("has nothing to say when parts only changed", () => {
   expect(notes({ changed: 6, kept: ["Halden"], gone: ["Bar"] })).toEqual([])
 })
 
 it("names what is new, leads to it, and names at most three", () => {
-  const [note, ...more] = notes({ added: [part("Pell Studio, €950", 4), part("", 5)] })
-  expect(note).toMatchObject({ act: "look", nodes: ["s:4", "s:5"] })
-  expect(note!.text).toContain("Pell Studio, €950")
-  expect(more).toEqual([])
+  const all = notes({ added: [part("Pell Studio, €950", 3), part("", 4)] })
+  expect(nodesOf(all)).toEqual([["added", layers[3], layers[4]]])
+  expect(noteText(all[0]!)).toContain("Pell Studio, €950")
   const names = ["Pay", "Send", "Card", "Menu"].map((name, at) => part(name, at))
-  expect(notes({ added: names })[0]!.text).not.toContain("Menu")
+  expect(noteText(notes({ added: names })[0]!)).not.toContain("Menu")
 })
 
 it("offers to bring back what stays hidden, and gives what to check a note of its own", () => {
-  const all = notes({ out: [part("€430", 2)], check: [part("Invoice 118", 3)], added: [part("Moss Tin", 4)] })
-  expect(all.map(({ act, nodes }) => [act, ...nodes])).toEqual([
-    ["look", "s:4"],
-    ["back", "s:2"],
-    ["look", "s:3"],
+  const all = notes({ out: [part("€430", 1)], check: [part("Invoice 118", 2)], added: [part("Moss Tin", 3)] })
+  expect(nodesOf(all)).toEqual([
+    ["added", layers[3]],
+    ["out", layers[1]],
+    ["check", layers[2]],
   ])
-  expect(all[1]!.text).toContain("€430")
-  expect(all[2]!.text).toContain("Invoice 118")
+  expect(noteText(all[1]!)).toContain("€430")
+  expect(noteText(all[2]!)).toContain("Invoice 118")
 })
 
 it("puts at most three names in one offer to bring back, and each offer brings back only what it names", () => {
-  const names = ["Tom Reed", "€480", "Paid", "Paid", "Late"]
-  const [first, second, ...more] = notes({ out: names.map((name, at) => part(name, at)) })
-  expect([first!.nodes, second!.nodes]).toEqual([["s:0", "s:1", "s:2", "s:3"], ["s:4"]])
-  expect(first!.text).not.toContain("Late")
-  expect(second!.text).toContain("Late")
-  expect(more).toEqual([])
+  const all = notes({ out: ["Tom Reed", "€480", "Paid", "Paid", "Late"].map((name, at) => part(name, at)) })
+  expect(nodesOf(all)).toEqual([
+    ["out", ...layers.slice(0, 4)],
+    ["out", layers[4]],
+  ])
+  expect(noteText(all[0]!)).not.toContain("Late")
+  expect(noteText(all[1]!)).toContain("Late")
 })
 
 it("offers to bring back a hidden picture that has no words", () => {
-  const [note] = notes({ out: [part("", 7)] })
-  expect(note).toMatchObject({ act: "back", nodes: ["s:7"] })
+  expect(nodesOf(notes({ out: [part("", 2)] }))).toEqual([["out", layers[2]]])
 })
 
-const layer = doom.nodeId("first:2")
-const offer = { text: "€480", act: "back", nodes: [layer] } as const
+it("keeps an offer for the names that are still hidden, and drops it with the last one", () => {
+  const all = notes({ out: [part("Tom Reed", 1), part("€480", 2)] })
+  expect(notesNow(hiding, all)).toEqual(all)
+  const [left, ...more] = notesNow(edited(hiding, [{ node: layers[1], prop: "hidden", value: null }]), all)
+  expect(noteText(left!)).toContain("€480")
+  expect(noteText(left!)).not.toContain("Tom Reed")
+  expect(more).toEqual([])
+  expect(notesNow(page, all)).toEqual([])
+})
 
-it("takes a note away once it is no longer true", () => {
-  const hidden = edited(film, [{ node: layer, prop: "hidden", value: true }])
-  expect(stillTrue(hidden, [offer])).toEqual([offer])
-  expect(stillTrue(film, [offer])).toEqual([])
-  const [look, gone] = [
-    { text: "Pell", act: "look", nodes: [layer] },
-    { text: "Bar", act: "read", nodes: [layer] },
-  ] as const
-  expect(stillTrue(film, [look, gone])).toEqual([look])
-  const without = edited(film, [{ node: layer, prop: "parent", value: null }])
-  expect(stillTrue(without, [look, gone])).toEqual([gone])
+it("says what a hidden layer reads now, when a later screenshot gave it other words", () => {
+  const all = notes({ out: [part("Oak Works called", 1)] })
+  const text = wordsOf("Tom Reed called")
+  const [now] = notesNow(
+    edited(hiding, [{ node: layers[1], prop: "text", value: text, base: hiding.nodes.get(layers[1]!)!.rev }]),
+    all,
+  )
+  expect(noteText(now!)).toContain("Tom Reed called")
+  expect(noteText(now!)).not.toContain("Oak Works")
+})
+
+it("takes the note about lost moves away when the layers come back", () => {
+  const without = edited(page, [{ node: layers[1], prop: "parent", value: null }])
+  const lost = swapNotes(without, { ...swapped, lost: ["Bar"] }, [layers[1]!])
+  expect(notesNow(without, lost)).toEqual(lost)
+  expect(notesNow(page, lost)).toEqual([])
 })
 
 it("keeps an unanswered offer when another screenshot is swapped, and tells nothing twice", () => {
-  const look = { text: "Pell", act: "look", nodes: [node] } as const
-  expect(
-    withNotes(
-      [
-        { ...offer, opens: true },
-        { ...look, text: "Moss" },
-      ],
-      [look],
-    ),
-  ).toEqual([look, offer])
-  expect(withNotes([offer], [{ ...offer, text: "€520" }])).toEqual([{ ...offer, text: "€520" }])
+  const held = notes({ out: [part("Tom Reed", 1), part("€480", 2)], check: [part("Paid", 3)] })
+  const fresh = notes({ out: [part("€520", 2)] })
+  const all = withNotes(held, fresh)
+  expect(nodesOf(all)).toEqual([
+    ["out", layers[2]],
+    ["out", layers[1]],
+  ])
+  expect(noteText(all[0]!)).toContain("€520")
 })
