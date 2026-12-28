@@ -1,5 +1,7 @@
 import { createSocket } from "node:dgram"
+import { readdirSync, readFileSync } from "node:fs"
 import { readFile } from "node:fs/promises"
+import { setImmediate } from "node:timers/promises"
 import { fileURLToPath } from "node:url"
 import { activeParts, logoCorpus } from "@airdesign/doom/testing"
 import { inkBox } from "@airdesign/doom"
@@ -290,6 +292,12 @@ describe("the logo corpus fetched by an agent", () => {
   )
 })
 
+const drawingChild = () =>
+  readdirSync("/proc/self/task")
+    .flatMap((task) => readFileSync(`/proc/self/task/${task}/children`, "utf8").trim().split(" "))
+    .filter((pid) => pid !== "" && readFileSync(`/proc/${pid}/cmdline`, "utf8").includes("svg-draw-child"))
+    .map(Number)[0]!
+
 describe("pictures are read in a child, each account in its turn", () => {
   const logo = new TextEncoder().encode(
     '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect x="50" y="50" width="100" height="100" fill="navy"/></svg>',
@@ -302,6 +310,24 @@ describe("pictures are read in a child, each account in its turn", () => {
     expect(answers.flatMap((answer) => (answer.ok ? [] : [answer.refusal]))).toEqual(["busy"])
     expect(await theirs).toMatchObject({ ok: true, width: 100, height: 100 })
   }, 30_000)
+
+  it.each([
+    ["a drawing", logo],
+    ["a see-through PNG", corpus.find((file) => file.name === "png-margin-40.png")!.bytes],
+  ])(
+    "says it stopped, never that the file is unreadable, when the child ends while it reads %s",
+    async (_name, bytes) => {
+      expect(await readImage(bytes, "stopped@example.com")).toMatchObject({ ok: true })
+      const child = drawingChild()
+      process.kill(child, "SIGSTOP")
+      const reading = readImage(bytes, "stopped@example.com")
+      await setImmediate()
+      process.kill(child, "SIGKILL")
+      expect(await reading).toEqual({ ok: false, refusal: "stopped" })
+      expect(await readImage(bytes, "stopped@example.com")).toMatchObject({ ok: true })
+    },
+    30_000,
+  )
 
   it("cuts large see-through pictures in the child, so the server's memory and files stay free", async () => {
     const width = 8_000

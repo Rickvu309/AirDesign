@@ -1,11 +1,11 @@
 import { acceptedMedia, limits, mediaTypeOf, mediaTypes, type MediaType } from "@airdesign/doom"
 import { anonymousLane } from "./fair-queue.js"
-import { Busy, cutToInk } from "./picture-ink.js"
+import { cutToInk } from "./picture-ink.js"
 import { acceptSvg, busy, spent } from "./svg-draw.js"
 import { collected, pinnedAddress, pinnedNet, type PinnedNet } from "./pinned-net.js"
 import { imageAddress, type WebAddress } from "./web-address.js"
 
-type FetchRefusal = "address" | "private" | "unreachable" | "status" | "type" | "size" | "timeout" | "busy"
+type FetchRefusal = "address" | "private" | "unreachable" | "status" | "type" | "size" | "timeout" | "busy" | "stopped"
 
 export type FetchedImage =
   | {
@@ -133,7 +133,7 @@ async function readSvg(raw: Uint8Array, lane: string): Promise<FetchedImage> {
   if (raw.byteLength > limits.svgBytes) return refused("size")
   const read = await acceptSvg(lane, raw)
   if (read === busy || read === spent) return refused("busy")
-  if (read === undefined) return refused("type")
+  if (read === undefined) return refused("stopped")
   if ("refusal" in read) return refused(read.refusal)
   return { ok: true, bytes: read.bytes, type: "image/svg+xml", width: read.width, height: read.height, alpha: true }
 }
@@ -142,7 +142,7 @@ export async function readImage(raw: Uint8Array, lane: string): Promise<FetchedI
   if (mediaTypeOf(raw) === "image/svg+xml") return readSvg(raw, lane)
   const taken = acceptedMedia(raw)
   if (typeof taken === "string") return refused(taken)
-  const cut = await cutToInk(taken, lane).catch((error: unknown) => (error instanceof Busy ? "busy" : null))
-  if (cut === null || cut === "busy") return refused(cut ?? "type")
+  const cut = await cutToInk(taken, lane)
+  if (typeof cut === "string") return refused(cut)
   return { ok: true, bytes: cut.bytes, type: cut.type, width: cut.width, height: cut.height, alpha: cut.alpha }
 }

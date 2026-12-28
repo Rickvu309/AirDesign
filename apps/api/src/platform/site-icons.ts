@@ -28,7 +28,9 @@ export type SiteIcons =
   | { readonly ok: true; readonly icon: FoundIcon }
   | { readonly ok: false; readonly miss: "none" | "small"; readonly cut?: true }
 
-const shortOf = (refusal: string) => refusal === "busy" || refusal === "timeout"
+const unread: ReadonlySet<string> = new Set(["busy", "stopped", "timeout"])
+
+export const shortOf = (refusal: string) => unread.has(refusal)
 
 const attributes = {
   rel: /\srel\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i,

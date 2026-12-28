@@ -54,9 +54,12 @@ type Done = Shrunk | Drawn | Cut | Accepted | Viewed | { readonly photo: unknown
 
 export type PictureDone = { readonly id: number } & (Done | { readonly failed: true })
 
+export type PictureReady = { readonly ready: true }
+
 export type PictureAsked = PictureAsk & { readonly id: number; readonly pixels: number }
 
 type PictureLimits = Shares & {
+  readonly startMs: number
   readonly drawMs: number
   readonly readMs: number
   readonly memoryMb: number
@@ -68,6 +71,7 @@ export const busy = "busy"
 export const spent = "spent"
 
 export const pictureLimits: PictureLimits = {
+  startMs: 15_000,
   drawMs: 3_000,
   readMs: 10_000,
   memoryMb: 512,
@@ -101,9 +105,8 @@ type WorkerOptions = {
 
 export class PictureWorker {
   private child: ChildProcess | undefined
-  private current:
-    | { readonly id: number; readonly job: Job; readonly deadline: NodeJS.Timeout; readonly started: number }
-    | undefined
+  private ready = false
+  private current: { readonly id: number; readonly job: Job; deadline: NodeJS.Timeout; started: number } | undefined
   private idle: NodeJS.Timeout | undefined
   private nextId = 0
   private readonly queue: FairQueue<Job>
@@ -124,8 +127,8 @@ export class PictureWorker {
     return this.asked(lane, { op: "draw", ...ask }, true) as Promise<Drawn | undefined | Turned>
   }
 
-  cut(lane: string, bytes: Uint8Array): Promise<Cut | undefined | Turned> {
-    return this.asked(lane, { op: "cut", bytes }, true) as Promise<Cut | undefined | Turned>
+  cut(lane: string, bytes: Uint8Array): Promise<Cut | Refused | undefined | Turned> {
+    return this.asked(lane, { op: "cut", bytes }, true) as Promise<Cut | Refused | undefined | Turned>
   }
 
   accept(lane: string, bytes: Uint8Array): Promise<Accepted | undefined | Turned> {
@@ -185,7 +188,23 @@ export class PictureWorker {
     this.pump()
   }
 
+  private stopIn(ms: number): NodeJS.Timeout {
+    return setTimeout(() => {
+      this.stop()
+      this.finish(undefined)
+    }, ms)
+  }
+
+  private loaded(): void {
+    this.ready = true
+    if (this.current === undefined) return
+    clearTimeout(this.current.deadline)
+    this.current.deadline = this.stopIn(this.killMs(this.current.job.ask))
+    this.current.started = this.now()
+  }
+
   private start(): ChildProcess {
+    this.ready = false
     const started = fork(fileURLToPath(this.file), [String(this.limits.memoryMb)], {
       execArgv: [
         ...(extname(this.file.pathname) === ".ts" ? ["--import", sourceHooks] : []),
@@ -200,8 +219,10 @@ export class PictureWorker {
     })
     started.unref()
     started.channel?.unref()
-    started.on("message", (done: PictureDone) => {
-      if (this.child === started && this.current?.id === done.id) this.finish("failed" in done ? undefined : done)
+    started.on("message", (done: PictureDone | PictureReady) => {
+      if (this.child !== started) return
+      if ("ready" in done) this.loaded()
+      else if (this.current?.id === done.id) this.finish("failed" in done ? undefined : done)
     })
     const lost = () => {
       if (this.child !== started) return
@@ -231,11 +252,7 @@ export class PictureWorker {
       return
     }
     const id = this.nextId++
-    const ms = this.killMs(job.ask)
-    const deadline = setTimeout(() => {
-      this.stop()
-      this.finish(undefined)
-    }, ms)
+    const deadline = this.stopIn(this.ready ? this.killMs(job.ask) : this.limits.startMs)
     this.current = { id, job, deadline, started: this.now() }
     const asked: PictureAsked = { ...job.ask, id, pixels: limits.pixels }
     child.send(asked)

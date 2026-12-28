@@ -3,22 +3,19 @@ import { brandColor } from "@airdesign/taste"
 
 import { busy, cutRaster, drawSvg, spent } from "./svg-draw.js"
 
-export class Busy extends Error {}
+type Uncut = "busy" | "stopped" | "type" | "size"
 
-function done<Done>(answer: Done | undefined | typeof busy | typeof spent): Done {
-  if (answer === busy || answer === spent) throw new Busy()
-  if (answer === undefined) throw new Error("picture")
-  return answer
-}
-
-async function cutPixels(taken: AcceptedMedia, lane: string): Promise<AcceptedMedia> {
-  const cut = done(await cutRaster(lane, taken.bytes))
+async function cutPixels(taken: AcceptedMedia, lane: string): Promise<AcceptedMedia | Uncut> {
+  const cut = await cutRaster(lane, taken.bytes)
+  if (cut === busy || cut === spent) return "busy"
+  if (cut === undefined) return "stopped"
+  if ("refusal" in cut) return cut.refusal
   if (cut.cut === undefined) return taken
   const again = acceptedMedia(cut.cut)
   return typeof again === "string" ? taken : again
 }
 
-export async function cutToInk(taken: AcceptedMedia, lane: string): Promise<AcceptedMedia> {
+export async function cutToInk(taken: AcceptedMedia, lane: string): Promise<AcceptedMedia | Uncut> {
   return taken.alpha && taken.type !== "image/gif" ? cutPixels(taken, lane) : taken
 }
 
