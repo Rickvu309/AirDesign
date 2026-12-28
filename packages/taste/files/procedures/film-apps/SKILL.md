@@ -24,6 +24,8 @@ For an app this guide replaces the steps of `film`. Build the shots from layers,
 
 **The person has a screen recording?** Read `film-recordings`: it gives you the sharp screens and what happened between them. Ask for two real screenshots when you have none: just before the app does its thing, and the result. Sharp, with sample data. Then say in one sentence what a person does here and gets.
 
+When the person gave you files, `uploadLink()` gives a link: post each one there and it answers a hash for `insert({ kind: "photo", image: hash, cutOut: false, name })`.
+
 **A real screen can hold private details of real people**: names beside addresses, phone numbers, messages, payments, balances, keys. Before anything else, list what a stranger must not read. Take those layers out, crop them away, or put plain bars in their place, on every screen and before the camera goes close. Say in your reply what you hid.
 
 Use only what is there and what the person told you: words, numbers, colors, typeface. You may act out what the screen's own words promise, with the names on the screen. **Never add a number, a customer, a message or a result**, not even a sum that you worked out yourself. For a step without a screen, show the thing itself, simply. A drawn code that can't be scanned or a drawn map of nowhere counts as made up. So does a comparison whose two sides are one and the same picture: show two real ones, or leave it out.

@@ -86,6 +86,7 @@ export function tracksOf(motion: Moves, tools: Tools, where: Where, faults: Faul
     const groups = groupedBy(moves, (move) => groupOf(node, move))
     for (const own of groups.values()) {
       const lines = linesFrom(restOf(node, chars))
+      const movers = new Map<string, number>()
       const [first] = own as [Move, ...Move[]]
       const piece = first.part && pieceOf(chars, first.part)
       if (first.part !== undefined && piece === undefined) {
@@ -95,7 +96,7 @@ export function tracksOf(motion: Moves, tools: Tools, where: Where, faults: Faul
       const spanAt = ({ id }: Move) => tools.spans.get(layer)!.get(id)!
       const sorted = own.toSorted((one, other) => spanAt(one).start - spanAt(other).start)
       const [bent, holds]: [Key[], Turn["holds"]] = [[], []]
-      for (const move of sorted) play({ layer, node, move, lines, bent, holds, start: spanAt(move).start })
+      for (const move of sorted) play({ layer, node, move, lines, movers, bent, holds, start: spanAt(move).start })
       const keys = [...holds, ...lines.keys()].toSorted((one, other) => one.at - other.at)
       if (keys.length === 0) continue
       const by = reads(node, first)
@@ -202,29 +203,33 @@ export function tracksOf(motion: Moves, tools: Tools, where: Where, faults: Faul
   }
 
   function play(turn: Turn) {
-    const { layer, move, lines, start } = turn
+    const { layer, move, lines, movers, start } = turn
     const { once } = lengthOf(move)
     const ease = easeOf(move.feel)
     const way = move.for ?? 1
-    let clash = false
+    const cut = new Map<string, number | undefined>()
+    const halts = (from: number) => {
+      if (letGo(turn, from)) for (const name of ["x", "y"]) cut.set(name, movers.get(name))
+    }
     const go = (from: number, to: number, pose: Plain, feel: Ease, home = false, said: Said = {}) => {
       if ((pose.x ?? pose.y) !== undefined) {
-        clash = letGo(turn, from) || clash
+        halts(from)
         curve(turn, pose, (home ? -1 : 1) * (move.bend ?? 0), from, to, feel)
       }
       const on = heldOn(turn, said, to)
       if (on !== undefined) {
-        for (const name of ["x", "y"] as const) if (to > from) clash = lines.keep(name, from) || clash
+        for (const name of ["x", "y"] as const) {
+          if (to > from && lines.keep(name, from)) cut.set(name, movers.get(name))
+          movers.set(name, move.id)
+        }
         turn.holds.push({ at: to, ease: to > from ? feel : "cut", on })
       }
       for (const [name, value] of Object.entries(pose) as [keyof Pose, number | string][]) {
         if (on !== undefined && (name === "x" || name === "y")) continue
-        if (name === "mask") {
-          const before = lines.now(name, from)
-          if (value === before) lines.set(name, from, value)
-          else if (value === 1) lines.set(name, from, 1)
-          else clash = lines.go(name, from, to, 0, "cut") || clash
-        } else clash = lines.go(name, from, to, value, feel) || clash
+        const masked = name === "mask"
+        if (masked && (value === 1 || value === lines.now(name, from))) lines.set(name, from, value)
+        else if (lines.go(name, from, to, masked ? 0 : value, masked ? "cut" : feel)) cut.set(name, movers.get(name))
+        movers.set(name, move.id)
       }
     }
     for (let round = 0; round <= (move.repeat ?? 0); round += 1) {
@@ -245,7 +250,7 @@ export function tracksOf(motion: Moves, tools: Tools, where: Where, faults: Faul
       }
       const [from, to] = [move.from && plainOf(turn, move.from, at), move.to && plainOf(turn, move.to, at + way)]
       const names = Object.keys({ ...from, ...to }) as (keyof Pose)[]
-      if (names.includes("x") || names.includes("y")) clash = letGo(turn, at) || clash
+      if (names.includes("x") || names.includes("y")) halts(at)
       const beside = at > 0 && lines.since("x") < 0 && turn.holds.length === 0 && heldOn(turn, move.from ?? {}, at)
       if (beside) turn.holds.push({ at: 0, ease: "cut", on: beside })
       const before = Object.fromEntries(names.map((name) => [name, from?.[name] ?? lines.now(name, at)])) as Plain
@@ -255,10 +260,17 @@ export function tracksOf(motion: Moves, tools: Tools, where: Where, faults: Faul
       if (move.back === true) go(at + way, at + 2 * way, before, ease, true)
     }
     handOver(turn, way)
-    if (clash) faults.push({ why: "clash", layer, move: move.id })
+    if (cut.size > 0) {
+      const [other] = cut.values()
+      const names = [...cut].flatMap(([name, by]) => (by === other ? [name] : [])).join(", ")
+      faults.push({ why: "clash", layer, move: move.id, names, ...(other === undefined ? {} : { other }) })
+    }
 
     function set(pose: Plain, at: number) {
-      for (const [name, value] of Object.entries(pose) as [keyof Pose, number | string][]) lines.set(name, at, value)
+      for (const [name, value] of Object.entries(pose) as [keyof Pose, number | string][]) {
+        lines.set(name, at, value)
+        movers.set(name, move.id)
+      }
     }
   }
 
