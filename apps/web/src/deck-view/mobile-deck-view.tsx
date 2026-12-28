@@ -34,7 +34,7 @@ import { useSlideScreenshots } from "@/editing/use-slide-screenshots"
 import { cn } from "@/lib/class-names"
 import { useDoomSlice } from "@/lib/doom-slice"
 import { composing } from "@/lib/composing"
-import { noteOpeningDeck } from "@/lib/first-request"
+import { forgetOnceEdited, noteOpeningDeck } from "@/lib/first-request"
 import { autoSized, newFileStart } from "@/lib/new-file"
 import { browserRecovery, recovered } from "@/lib/page-load"
 import { replaceDeckAddress, slideAddressOf, slideAddressRead } from "@/lib/slide-address"
@@ -151,6 +151,7 @@ const making =
       return made
     }
     if (autoSized(start)) leaveSizeOnAuto(id)
+    forgetOnceEdited(made.deck)
     replaceDeckAddress(window.history, window.location, id)
     void made.deck.sync()
     return made

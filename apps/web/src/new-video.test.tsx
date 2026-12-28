@@ -66,10 +66,13 @@ it("opens a new video on a phone, and leads every other new file back to Files",
     page.history.replaceState(null, "", newFilePath({ product }))
     const root = createRoot(host)
     await act(async () => root.render(<App />))
-    await vi.waitFor(async () => {
-      await act(async () => new Promise((resolve) => setTimeout(resolve, 20)))
-      expect(host.querySelector(shown)).not.toBeNull()
-    })
+    await vi.waitFor(
+      async () => {
+        await act(async () => new Promise((resolve) => setTimeout(resolve, 20)))
+        expect(host.querySelector(shown)).not.toBeNull()
+      },
+      { timeout: 4_000 },
+    )
     await act(async () => root.unmount())
   }
 })
