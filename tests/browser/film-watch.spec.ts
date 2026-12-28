@@ -153,6 +153,39 @@ test("a link plays the shape that fits the screen, and an upright one fills a ph
   await expect(over).toHaveCount(0)
 })
 
+test("a video that fills a short phone keeps its name and a free way to try again when it can't play", async ({
+  page,
+  context,
+  stack,
+  browser,
+  baseURL,
+}) => {
+  const { guestMediaPath } = await import("../../packages/catalog/src/index.ts")
+  const file = await emptyFilm(page, context, stack)
+  await sharedFilm(page, stack, file, tall)
+  const phone = await (
+    await browser.newContext({
+      baseURL: baseURL!,
+      viewport: { width: 390, height: 664 },
+      hasTouch: true,
+      isMobile: true,
+    })
+  ).newPage()
+  await forward(phone, stack)
+  const { pathname } = new URL(guestMediaPath(file.deck, "0"), baseURL)
+  await phone.route(
+    (url) => url.pathname === pathname,
+    (route) => route.abort(),
+  )
+  await phone.goto(`/s/${file.deck}`)
+  await phone.getByRole("button", { name: filmCopy.retry }).tap({ trial: true })
+  await expect(phone.getByRole("heading")).toBeInViewport()
+  await phone.addInitScript(() => Reflect.deleteProperty(window, "VideoEncoder"))
+  await phone.reload()
+  await expect(phone.getByText(filmCopy.browser)).toBeVisible()
+  await expect(phone.getByRole("heading")).toBeInViewport()
+})
+
 test("a phone plays a film above Aira", async ({ page, context, stack }) => {
   const file = await emptyFilm(page, context, stack)
   await sharedFilm(page, stack, file)

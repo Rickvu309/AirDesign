@@ -45,13 +45,17 @@ type SharedPage = {
   readonly action?: ReactNode
 }
 
-function PageHead({ action, over = false }: Pick<SharedPage, "action"> & { readonly over?: boolean }) {
+function PageHead({
+  action,
+  over = false,
+  hidden = false,
+}: Pick<SharedPage, "action"> & { readonly over?: boolean; readonly hidden?: boolean }) {
   return (
     <header
       className={cn(
         "flex h-14 shrink-0 items-center justify-between gap-3 px-4 sm:px-6",
-        over &&
-          "absolute inset-x-0 top-0 z-10 not-has-focus-visible:group-has-[[data-film-runs]]/film:pointer-events-none not-has-focus-visible:group-has-[[data-film-runs]]/film:opacity-0 motion-safe:transition-opacity motion-safe:duration-200",
+        over && "absolute inset-x-0 top-0 z-10 motion-safe:transition-opacity motion-safe:duration-200",
+        over && hidden && "pointer-events-none opacity-0 focus-within:opacity-100",
       )}
     >
       <a href="/" aria-label={sharedDeckCopy.home} className={cn("rounded-md", over && "bg-white p-0.5")}>
@@ -66,6 +70,7 @@ function SharedFilm({ name, view, assetUrl, line, action }: SharedPage) {
   const { shown, ratio, fills } = useFittingView(view)
   const client = useMemo<LiveView>(() => ({ view: () => shown, subscribe: () => () => undefined }), [shown])
   const [width, setHost] = useWidth()
+  const [runs, setRuns] = useState(false)
   const told = (
     <div
       className={cn(
@@ -74,15 +79,15 @@ function SharedFilm({ name, view, assetUrl, line, action }: SharedPage) {
       )}
     >
       <h1 className="font-semibold wrap-anywhere">{name}</h1>
-      {line === undefined ? null : <p className={fills ? "text-white/70" : "text-muted-foreground"}>{line}</p>}
+      {line === undefined ? null : <p className={fills ? "opacity-70" : "text-muted-foreground"}>{line}</p>}
     </div>
   )
   return (
     <main
-      className={cn("group/film relative flex min-h-dvh flex-col text-foreground", fills ? "bg-black" : "bg-canvas")}
+      className={cn("relative flex min-h-dvh flex-col text-foreground", fills ? "bg-black" : "bg-canvas")}
       data-present-page="film"
     >
-      <PageHead action={action} over={fills} />
+      <PageHead action={action} over={fills} hidden={runs} />
       <div className={cn("flex flex-1 flex-col items-center justify-center", !fills && "pb-4 sm:px-6")}>
         <div
           ref={setHost}
@@ -100,6 +105,7 @@ function SharedFilm({ name, view, assetUrl, line, action }: SharedPage) {
             ratio={ratio}
             bleed
             over={fills ? told : undefined}
+            onRuns={setRuns}
           />
           {fills ? null : told}
         </div>

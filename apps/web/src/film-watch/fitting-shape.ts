@@ -3,7 +3,7 @@ import { useMemo, useSyncExternalStore } from "react"
 
 const upright = "(orientation: portrait)"
 const phone = `(max-width: 639.98px) and ${upright}, (max-height: 479.98px) and (orientation: landscape)`
-const liked = { upright: ["tall", "square"], sideways: ["wide"] } as const
+const liked = { upright: ["tall", "square"], sideways: ["wide", "square"] } as const
 
 function useScreen(query: string): boolean {
   return useSyncExternalStore(

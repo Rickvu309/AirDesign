@@ -28,6 +28,7 @@ export type WatchProps = {
   readonly ratio: number
   readonly bleed?: boolean
   readonly over?: ReactNode
+  readonly onRuns?: (runs: boolean) => void
   readonly shot?: string | null
   readonly onShot?: (shot: doom.NodeId) => void
 }
@@ -77,12 +78,23 @@ function Stage({
   )
 }
 
-export function FilmWatch({ client, from, width, ratio, bleed = false, over, shot = null, onShot }: WatchProps) {
+export function FilmWatch({
+  client,
+  from,
+  width,
+  ratio,
+  bleed = false,
+  over,
+  onRuns,
+  shot = null,
+  onShot,
+}: WatchProps) {
   const files = useFiles(from)
   const { read, opening, failed, retry } = useFilmRead(client)
   const film = useMemo(() => (opening || failed ? null : filmOf(read)), [read, opening, failed])
   const player = useFilmPlayer(files, film)
   const [begun, setBegun] = useState(false)
+  const [keyed, setKeyed] = useState(false)
   const resumes = useRef(false)
   const sought = useRef(0)
   const section = useRef<HTMLElement>(null)
@@ -164,17 +176,26 @@ export function FilmWatch({ client, from, width, ratio, bleed = false, over, sho
     return () => window.removeEventListener("keydown", down)
   }, [])
 
+  useEffect(() => {
+    onRuns?.(playing)
+  }, [playing, onRuns])
+
+  const lost = player.trouble === "browser" || player.trouble === "closed"
+  const named =
+    over === undefined || (film !== null && !lost) ? null : (
+      <div className="absolute inset-x-0 bottom-0 p-4">{over}</div>
+    )
   if (film === null)
     return (
       <Stage width={width} height={height} bleed={bleed}>
         {opening ? <div aria-busy="true" className="size-full" /> : null}
         {failed ? <Told words={filmCopy.closed} onRetry={retry} /> : null}
         {!opening && !failed ? <Told words={filmCopy.empty} /> : null}
+        {named}
       </Stage>
     )
   const fills = over !== undefined
   const roomy = fills || width >= roomForButton
-  const lost = player.trouble === "browser" || player.trouble === "closed"
   const label = playing ? filmCopy.pause : ended ? filmCopy.watch.again : filmCopy.play
   const begin =
     lost || begun || !roomy ? null : (
@@ -236,26 +257,23 @@ export function FilmWatch({ client, from, width, ratio, bleed = false, over, sho
     </div>
   )
   return (
-    <section
-      ref={section}
-      aria-label={filmCopy.stage}
-      data-film-watch
-      data-film-runs={playing ? "" : undefined}
-      style={{ width }}
-    >
+    <section ref={section} aria-label={filmCopy.stage} data-film-watch style={{ width }}>
       <Stage width={width} height={height} bleed={bleed}>
         <div className="size-full cursor-pointer" onClick={press} data-film-press>
           <FilmSheet film={player} ground={groundOf(film.shots[0])} width={width} height={height} />
         </div>
         {fills ? null : begin}
-        <FilmTrouble film={player} />
+        <FilmTrouble film={player} under={fills} />
+        {named}
         {fills && !lost ? (
           <div
             data-film-over
             className={cn(
               "pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent px-4 pt-24 pb-3 text-white motion-safe:transition-opacity motion-safe:duration-200",
-              playing ? "opacity-0 has-focus-visible:opacity-100" : "*:pointer-events-auto",
+              playing && !keyed ? "opacity-0" : "*:pointer-events-auto",
             )}
+            onFocus={({ target }) => setKeyed(target.matches(":focus-visible"))}
+            onBlur={() => setKeyed(false)}
           >
             {begin}
             {over}
