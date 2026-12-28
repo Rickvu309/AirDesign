@@ -29,5 +29,5 @@ door:
   index.ts:
     film-screen.tsx: [FilmScreen]
     film-talk.tsx: [FilmTalk]
-max_public_names: 2
+max_public_names: 3
 max_lines: 4650
