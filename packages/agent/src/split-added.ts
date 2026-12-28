@@ -8,10 +8,12 @@ type Ask = {
   readonly frame: doom.Node
   readonly match: Match
   readonly under: doom.NodeId | null
+  readonly keptOut: ReadonlySet<ScreenPart>
   readonly boxOf: (own: Part) => doom.Props["box"]
 }
 
-function namesFrom({ now, film }: Match) {
+function namesFrom({ now, film }: Match, keptOut: ReadonlySet<ScreenPart>) {
+  const out = new Set([...keptOut].map(({ tree }) => tree))
   const taken = new Set(film.map(({ held }) => held.name))
   const doubts = new Map(now.flatMap((part) => (isUnsure(part) ? [[part.tree, saysOf(part)] as const] : [])))
   const doubted = new Map<string, string>()
@@ -25,15 +27,15 @@ function namesFrom({ now, film }: Match) {
     const name = free(tree.name ?? "Layer")
     const reads = doubts.get(source)
     if (reads !== undefined) doubted.set(name, reads)
-    const { children } = tree
+    const children = tree.children?.filter((each) => !out.has(each))
     return { ...tree, name, ...(children === undefined ? {} : { children: children.map((each) => named(each)) }) }
   }
   return { named, doubted }
 }
 
-export function addedTo({ view, frame, match, under, boxOf }: Ask) {
+export function addedTo({ view, frame, match, under, keptOut, boxOf }: Ask) {
   const { now, film, both, isNew, ownOf } = match
-  const { named, doubted } = namesFrom(match)
+  const { named, doubted } = namesFrom(match, keptOut)
   const inside = new Map<string, ScreenPart[]>()
   for (const each of now) inside.set(each.thing.up, [...(inside.get(each.thing.up) ?? []), each])
   const held = (part: ScreenPart) => inside.get(part.thing.key) ?? []
@@ -70,6 +72,7 @@ export function addedTo({ view, frame, match, under, boxOf }: Ask) {
     }
     const walk = (own: readonly ScreenPart[]) => {
       for (const part of own) {
+        if (isNew(part) && keptOut.has(part)) continue
         const mine = ownOf(part)
         if (!isNew(part)) {
           if (mine !== undefined && row.includes(mine)) last = mine

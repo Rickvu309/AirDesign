@@ -81,9 +81,9 @@ Sign-in yes: the route answers 401 without the editor's session cookie or an age
 | POST | our page | yes | `/doom/since` |
 | POST | our page | yes | `/decks/photo` |
 | POST | our page | yes | `/decks/photo/screen` |
-| POST | our page | yes | `/decks/photo/recipe` |
 | POST | our page | yes | `/decks/photo/parts` |
 | POST | our page | yes | `/decks/photo/swap` |
+| POST | our page | yes | `/decks/photo/recipe` |
 | POST | our page | yes | `/logos/find` |
 | POST | our page | yes | `/decks/share/people` |
 | POST | our page | yes | `/decks/share/set` |

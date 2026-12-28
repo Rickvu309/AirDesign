@@ -34,13 +34,36 @@ function mergedFields<T extends object>(film: T, was: T, now: T, off: number): T
   ) as T
 }
 
-export type Merged<Value> = { readonly value?: Value; readonly kept?: true }
+const closed = (text: string) => text.replaceAll(/\s+/gu, "")
+export const sameWords = (a: string, b: string) => closed(a) === closed(b)
+
+export type Merged<Value> = { readonly value?: Value; readonly kept?: true; readonly unlike?: true }
+
+function paintedAgain(film: Text, old: Text["spans"][number], says: string, look: Text["spans"][number]) {
+  let from = 0
+  let whole = true
+  const marks: { at: number; end: number; span: Text["spans"][number] }[] = []
+  for (const span of film.spans) {
+    const words = film.chars.slice(from, span.end).trim()
+    from = span.end
+    if (words === "" || alike({ ...span, end: 0 }, { ...old, end: 0 }, 0)) continue
+    const at = says.indexOf(words, marks.at(-1)?.end ?? 0)
+    if (at < 0) whole = false
+    else marks.push({ at, end: at + words.length, span })
+  }
+  const spans = marks.flatMap(({ at, end, span }, index) => [
+    ...(at > (marks[index - 1]?.end ?? 0) ? [{ ...look, end: at }] : []),
+    { ...span, end },
+  ])
+  const last = marks.at(-1)?.end ?? 0
+  return { whole, spans: last < says.length ? [...spans, { ...look, end: says.length }] : spans }
+}
 
 type Given = { readonly off: number; readonly sharp: boolean }
 
 function readsAlike(was: Text, now: Text, sharp: boolean): boolean {
   const [[old], [fresh]] = [was.spans, now.spans]
-  if (was.chars !== now.chars || old === undefined || fresh === undefined) return false
+  if (!sameWords(was.chars, now.chars) || old === undefined || fresh === undefined) return false
   const oneFace = old.font === fresh.font && old.bold === fresh.bold
   return (
     alike(old.color, fresh.color, 0) &&
@@ -56,7 +79,8 @@ export function recoloured(film: Text, was: Text | undefined, color: doom.Hex): 
 }
 
 export function mergedText(film: Text, was: Text, now: Text, { off, sharp }: Given): Merged<Text> {
-  const [filmSays, appSays] = [film.chars !== was.chars, now.chars !== was.chars]
+  const [appSays, same] = [!sameWords(now.chars, was.chars), sameWords(now.chars, film.chars)]
+  const filmSays = !same && !sameWords(film.chars, was.chars)
   if (readsAlike(was, now, sharp)) return {}
   const [[own], [old], [fresh]] = [film.spans, was.spans, now.spans]
   if (own === undefined || old === undefined || fresh === undefined) return filmSays ? { kept: true } : { value: now }
@@ -69,10 +93,17 @@ export function mergedText(film: Text, was: Text, now: Text, { off, sharp }: Giv
         : {}),
       ...(appSays ? { kept: true } : {}),
     }
-  if (!appSays && !plain) return {}
+  if (same)
+    return !plain || alike({ ...own, end: 0 }, look, 0)
+      ? {}
+      : { value: { ...film, spans: [{ ...look, end: own.end }] } }
+  const painted = plain ? undefined : paintedAgain(film, old, now.chars, { ...fresh, end: 0 })
   const { chars: _chars, spans: _spans, paras: _paras, ...frame } = mergedFields(film, was, now, off)
   const paras = now.paras.map((para) => mergedFields(film.paras[0]!, was.paras[0]!, para, off))
-  return { value: { ...frame, chars: now.chars, spans: [{ ...look, end: now.chars.length }], paras } as Text }
+  return {
+    value: { ...frame, chars: now.chars, spans: painted?.spans ?? [{ ...look, end: now.chars.length }], paras } as Text,
+    ...(painted?.whole === false ? { unlike: true } : {}),
+  }
 }
 
 export function mergedLooks(

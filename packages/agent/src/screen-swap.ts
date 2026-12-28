@@ -5,6 +5,7 @@ import type { PhotoSplit, SplitAsk, TraceCrop } from "./deck-host.js"
 import { shownImage } from "./photo-layer.js"
 import { withGroups } from "./split-groups.js"
 import { layersIn, shapeLook, type Split } from "./split-layers.js"
+import { isSamePage, scaleFor, snap } from "./split-page.js"
 import { screenshotFills, shownOf, shownParts } from "./split-piece.js"
 import { type Swap, swapOf } from "./split-swap.js"
 
@@ -23,9 +24,6 @@ export type SwapAsk = {
   readonly size: (asset: StoredPicture, layer?: doom.Node) => Promise<doom.Natural | undefined>
 }
 
-const snap = 0.03
-const leastShared = 0.2
-const leastRead = 5
 const mostLayers = 2_000
 
 const noChange = {
@@ -37,50 +35,34 @@ const noChange = {
   unsure: [],
   doubted: new Map(),
   lost: [],
+  left: [],
+  out: [],
+  stale: [],
 } as const
 
 function wholeSwap(layer: doom.Node, asset: StoredPicture, [was, now]: readonly [doom.Natural, doom.Natural]): Swapped {
   const [box, image] = [doom.propOf(layer, "box")!, shownImage(layer)!]
-  const { at, crop } = shownOf(layer, box, was)
+  const { at, crop: seen } = shownOf(layer, box, was)
   const taller = now.height / now.width / (was.height / was.width)
-  const same = Math.abs(taller - 1) < snap
   const { crop: _crop, ...paint } = image
-  const cropped = { x: crop?.x ?? 0, y: (crop?.y ?? 0) / taller, w: crop?.w ?? 1, h: (crop?.h ?? 1) / taller }
-  const fits = cropped.y + cropped.h <= 1
-  const shows = fits ? ({ fit: "crop", crop: cropped } as const) : ({ fit: "fill" } as const)
-  const next = { ...(same ? image : { ...paint, ...shows }), asset }
-  const fills = doom.propOf(layer, "fills")!.map((each) => (each === image ? next : each))
-  const props = {
-    fills,
-    ...(same || fits || crop !== undefined ? {} : { box: { ...box, h: (at.w * now.height) / now.width } }),
-  }
+  const { x, y, w, h } = seen ?? { x: 0, y: 0, w: 1, h: 1 }
+  const high = Math.min(1, h / taller)
+  const fills = (given: Partial<typeof image>) =>
+    doom.propOf(layer, "fills")!.map((each) => (each === image ? { ...paint, ...given, asset } : each))
+  const same = Math.abs(taller - 1) < snap || image.fit === "tile" || box.rotation !== 0
+  const shown = high === 1 && seen === undefined ? undefined : { x, y: Math.min(y / taller, 1 - high), w, h: high }
+  const props = same
+    ? { fills: fills(image) }
+    : {
+        fills: fills(shown === undefined ? { fit: "fill" } : { fit: "crop", crop: shown }),
+        box: { ...box, x: box.x + at.x, y: box.y + at.y, w: at.w, h: h > taller ? (at.h * taller) / h : at.h },
+      }
   const names = new Map([[layer.id, doom.propOf(layer, "name") ?? ""]])
   const intent = { op: "redraw", target: layer.id, props: new Map([[layer.id, props]]), added: [], gone: [] } as const
   return { ok: true, whole: true, ...noChange, intent, names }
 }
 
 const refuse = (refusal: "unsplit" | "other", note: string) => ({ ok: false, refusal, note }) as const
-
-const middleOf = (values: readonly number[]) => values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)]!
-
-function sizesOf({ layers }: Split): ReadonlyMap<string, number> {
-  const found = new Map<string, number | null>()
-  for (const layer of layers)
-    if (layer.kind === "words" && /\p{L}{2}/u.test(layer.text))
-      found.set(layer.text, found.has(layer.text) ? null : layer.size)
-  return new Map([...found].flatMap(([text, size]) => (size === null ? [] : [[text, size] as const])))
-}
-
-function scaleFor(before: Split, after: Split, scale: number, wide: number): number | undefined {
-  const [old, fresh] = [sizesOf(before), sizesOf(after)]
-  const ratios = [...fresh].flatMap(([text, size]) => (old.has(text) ? [old.get(text)! / size] : []))
-  const least = Math.min(old.size, fresh.size)
-  if (least >= leastRead && ratios.length < least * leastShared) return undefined
-  const byWidth = wide / after.width
-  if (ratios.length === 0) return byWidth
-  const own = scale * middleOf(ratios)
-  return [byWidth, scale].find((each) => Math.abs(own / each - 1) < snap) ?? own
-}
 
 const grouped = (split: Extract<PhotoSplit, { readonly ok: true }>): Split => {
   const layers = withGroups(split.layers)
@@ -107,6 +89,16 @@ function within(split: Split, { x, y, scale }: Spot, window: TraceCrop): Split {
     x + box.x * scale < window.x + window.w &&
     y + box.y * scale < window.y + window.h
   return { ...split, layers: split.layers.filter((layer) => layer === page || shows(layer)) }
+}
+
+function originalAfter(asset: StoredPicture, box: doom.Props["box"], spot: Spot, split: Split, window?: TraceCrop) {
+  const all = { x: spot.x, y: spot.y, w: split.width * spot.scale, h: split.height * spot.scale }
+  if (window === undefined) return { fills: screenshotFills(asset), box: { ...box, ...all } }
+  const [x, y] = [Math.max(all.x, window.x), Math.max(all.y, window.y)]
+  const w = Math.min(all.x + all.w, window.x + window.w) - x
+  const h = Math.min(all.y + all.h, window.y + window.h) - y
+  const crop = { x: (x - all.x) / all.w, y: (y - all.y) / all.h, w: w / all.w, h: h / all.h }
+  return { fills: [{ kind: "image", asset, fit: "crop", crop } as const], box: { ...box, x, y, w, h } }
 }
 
 function screenHolding(view: doom.Doom, id: doom.NodeId) {
@@ -139,21 +131,19 @@ export async function screenSwap({ view, target, asset, words, split, size }: Sw
   if (!fresh.ok) return fresh
   const [before, after] = [grouped(old), grouped(fresh)]
   const at = { x: box.x + shown.at.x, y: box.y + shown.at.y, scale: shown.at.w / before.width }
-  const scale = scaleFor(before, after, at.scale, shown.all.w)
-  if (scale === undefined)
+  if (!isSamePage(before, after))
     return refuse("other", "This looks like another page of the app: almost none of its words are on the old one.")
+  const scale = scaleFor(before, after, at.scale, shown.all.w)
   const spot = { x: box.x + shown.all.x, y: box.y + shown.all.y, scale }
-  const seen = shown.crop === undefined ? after : within(after, spot, { ...shown.at, x: at.x, y: at.y })
+  const window = { ...shown.at, x: at.x, y: at.y }
+  const seen = shown.crop === undefined ? after : within(after, spot, window)
   return {
     ok: true,
     ...swapOf(view, frame, [screenOf(before, at), screenOf(seen, spot)], {
       wide: shown.at.w,
       scale: Math.max(at.scale, scale),
       sharp: Math.abs(at.scale / scale - 1) < snap,
-      original: {
-        fills: screenshotFills(asset),
-        box: { ...box, x: spot.x, y: spot.y, w: after.width * spot.scale, h: after.height * spot.scale },
-      },
+      original: originalAfter(asset, box, spot, after, shown.crop === undefined ? undefined : window),
     }),
   }
 }

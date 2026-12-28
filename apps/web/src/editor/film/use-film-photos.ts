@@ -87,6 +87,7 @@ export function useFilmPhotos(
     readonly say: (text: string) => void
     readonly used: (slide: doom.NodeId) => void
     readonly landed: (slide: doom.NodeId) => void
+    readonly look: (node: doom.NodeId) => void
   },
 ) {
   const [coming, setComing] = useState<readonly Working[]>([])
@@ -280,7 +281,7 @@ export function useFilmPhotos(
         toast.refusal(words.refused.unsent)
         return "failed"
       }
-      return await swapInto(client, node, asset, signal)
+      return await swapInto(client, node, asset, signal, (found) => latest.current.look(found))
     } finally {
       setSwapping((all) => new Set([...all].filter((each) => each !== node)))
     }

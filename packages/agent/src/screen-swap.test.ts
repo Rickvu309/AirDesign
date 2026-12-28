@@ -196,4 +196,19 @@ describe("a new screenshot in the place of an old one", () => {
       { kind: "image", fit: "crop", crop: { x: 0, y: 0, w: 1, h: 0.5 } },
     ])
   })
+
+  it.each([
+    ["taller", "spotify.com", 600, { fit: "crop", crop: { x: 0, y: 0, w: 1, h: 0.5 } }],
+    ["shorter", "stripe.com", 499.2, { fit: "fill" }],
+  ] as const)("keeps the size of a picture with room beside it when the new one is %s", async (_, brand, h, fill) => {
+    const { run, fold } = await splitDeck()
+    const box = "{ x: 300, y: 100, w: 1600, h: 600 }"
+    const { result: id } = await run(
+      `insert({ parent: slide, kind: "picture", name: "Invoices", fill: { image: "brand:acme.example" }, box: ${box} })`,
+    )
+    expect((await run(`split({ target: "${id}", image: "brand:${brand}" })`)).ok).toBe(true)
+    const node = fold().nodes.get(id as doom.NodeId)
+    expect(doom.propOf(node, "box")).toMatchObject({ x: 500, y: 100, w: 1200, h: expect.closeTo(h, 0) })
+    expect(doom.propOf(node, "fills")).toMatchObject([{ kind: "image", ...fill }])
+  })
 })

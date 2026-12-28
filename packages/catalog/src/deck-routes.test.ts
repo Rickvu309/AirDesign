@@ -150,8 +150,22 @@ it("refuses missing and malformed success fields for every deck route", () => {
         gone: [],
         kept: [],
         lost: [],
+        out: [],
+        check: [],
       },
-      { ok: true, writes: [], whole: false, changed: "1", unsure: 0, added: [], gone: [], kept: [], lost: [] },
+      {
+        ok: true,
+        writes: [],
+        whole: false,
+        changed: "1",
+        unsure: 0,
+        added: [],
+        gone: [],
+        kept: [],
+        lost: [],
+        out: [],
+        check: [],
+      },
     ],
   } satisfies Record<keyof typeof deckRoutes, unknown[]>
   for (const [name, route] of Object.entries(deckRoutes)) {

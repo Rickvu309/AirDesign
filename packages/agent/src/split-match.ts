@@ -23,7 +23,7 @@ const same = 0.5
 export const fine = (value: number) => Math.round(value * 1_000) / 1_000
 export const apart = (a: Spot, b: Spot | undefined): Spot => ({ x: a.x - (b?.x ?? 0), y: a.y - (b?.y ?? 0) })
 
-const heldAll = (held: readonly Held[]): Held[] => held.flatMap((each) => [each, ...heldAll(each.in)])
+export const heldAll = (held: readonly Held[]): Held[] => held.flatMap((each) => [each, ...heldAll(each.in)])
 
 function partsOf<More>(held: readonly Held[], wide: number, more: (key: string) => More): (Part & More)[] {
   const known = new Map(heldAll(held).map((each) => [each.key, each]))
@@ -47,10 +47,15 @@ function screenParts({ split, tree, at }: Screen, wide: number): ScreenPart[] {
     }
   }
   walk(tree, page.id)
-  return partsOf(partHeld(tree, split.layers, page.id), wide, (key) => {
+  const parts = partsOf(partHeld(tree, split.layers, page.id), wide, (key) => {
     const layer = layers.get(key)!
     const ink = { x: at.x + layer.box.x * at.scale, y: at.y + layer.box.y * at.scale }
     return { tree: nodes.get(key)!, layer, ink }
+  })
+  return parts.map((part) => {
+    const { layer, thing } = part
+    if (layer.kind !== "picture" || layer.text === undefined) return part
+    return { ...part, thing: { ...thing, reads: layer.text } }
   })
 }
 
@@ -75,17 +80,9 @@ function untouched(film: readonly Part[], was: readonly Part[]): Map<Thing, Thin
 }
 
 function filmPairs(film: readonly Part[], was: readonly Part[]): Pair[] {
-  const known = untouched(film, was)
-  const taken = new Set(known.values())
-  const things = (parts: readonly Part[], out: (thing: Thing) => boolean) =>
-    parts.flatMap(({ thing }) => (out(thing) ? [] : [thing]))
-  return [
-    ...[...known].map(([now, then]) => ({ now, was: then })),
-    ...pairsOf(
-      things(film, (each) => known.has(each)),
-      things(was, (each) => taken.has(each)),
-    ),
-  ]
+  const things = (parts: readonly Part[]) => parts.map(({ thing }) => thing)
+  const known = [...untouched(film, was)].map(([now, then]) => ({ now, was: then }))
+  return pairsOf(things(film), things(was), known)
 }
 
 export const isUnsure = ({ layer }: ScreenPart) => layer.kind === "picture" && layer.unsure === true
@@ -103,7 +100,8 @@ export function matchOf(
   const film = partsOf(heldOf(view, parts), wide, () => ({}))
   const things = (each: readonly Part[]) => each.map(({ thing }) => thing)
   const [wasBy, nowBy, filmBy] = [byKey(was), byKey(now), byKey(film)]
-  const nowOf = new Map(pairsOf(things(now), things(was)).map((pair) => [pair.was.key, pair.now.key]))
+  const pairs = pairsOf(things(now), things(was))
+  const nowOf = new Map(pairs.map((pair) => [pair.was.key, pair.now.key]))
   const wasOf = new Map([...nowOf].map(([old, fresh]) => [fresh, old]))
   const filmed = filmPairs(film, was)
   const wasOfFilm = new Map(filmed.map((pair) => [pair.now.key, pair.was.key]))
@@ -119,7 +117,9 @@ export function matchOf(
     return found
   }
   return {
+    was,
     now,
+    pairs,
     film,
     filmBy,
     both,
@@ -132,6 +132,9 @@ export function matchOf(
       return undefined
     },
     known: (own: Part) => wasOfFilm.has(own.thing.key),
+    oldOf: (part: ScreenPart) => wasBy.get(wasOf.get(part.thing.key) ?? ""),
+    filmFor: (part: ScreenPart) => filmBy.get(filmOf.get(part.thing.key) ?? ""),
+    freshOf: (part: ScreenPart) => nowBy.get(nowOf.get(part.thing.key) ?? ""),
     isNew: (part: ScreenPart) => !wasOf.has(part.thing.key),
     ownOf: (part: ScreenPart) => filmOf.get(wasOf.get(part.thing.key) ?? "") as doom.NodeId | undefined,
   }

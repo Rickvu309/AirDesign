@@ -1,4 +1,4 @@
-import { readNodeId, type Write } from "@airdesign/doom"
+import { type NodeId, readNodeId, type Write } from "@airdesign/doom"
 import * as z from "zod/v4"
 
 import { decode, recordAnswer, wholeAnswer } from "./media-routes.js"
@@ -27,6 +27,8 @@ export type SwappedScreen = {
   readonly gone: readonly string[]
   readonly kept: readonly string[]
   readonly lost: readonly string[]
+  readonly out: readonly string[]
+  readonly check: readonly { readonly node: NodeId; readonly name: string }[]
 }
 
 const nodeInput = z.string().transform((raw, ctx) => {
@@ -53,7 +55,9 @@ const swapped = (raw: unknown): raw is SwappedScreen =>
   typeof raw.whole === "boolean" &&
   wholeAnswer(raw.changed) &&
   wholeAnswer(raw.unsure) &&
-  [raw.added, raw.gone, raw.kept, raw.lost].every(texts)
+  [raw.added, raw.gone, raw.kept, raw.lost, raw.out].every(texts) &&
+  Array.isArray(raw.check) &&
+  raw.check.every((each) => recordAnswer(each) && readNodeId(each.node) !== undefined && typeof each.name === "string")
 
 const kinds: ReadonlySet<unknown> = new Set(["words", "box", "picture", "group"])
 

@@ -106,7 +106,18 @@ describe("a new screenshot dropped on an old one", () => {
   it("answers with the writes that change what changed, and leaves the deck to the tab", async () => {
     const { swap, fresh, node } = await split()
     const { writes, ...told } = await swap(fresh)
-    expect(told).toEqual({ ok: true, whole: false, changed: 1, unsure: 0, added: [], gone: [], kept: [], lost: [] })
+    expect(told).toEqual({
+      ok: true,
+      whole: false,
+      changed: 1,
+      unsure: 0,
+      added: [],
+      gone: [],
+      kept: [],
+      lost: [],
+      out: [],
+      check: [],
+    })
     const said = writes.filter(({ prop }: Answer) => prop === "text")
     expect(said).toMatchObject([{ value: { chars: "Halden Bikes" } }])
     expect(await swap(fresh, undefined, said[0].node)).toMatchObject({ ok: true, changed: 1 })

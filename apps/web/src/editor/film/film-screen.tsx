@@ -256,6 +256,10 @@ export function FilmScreen({
     landed: (slide) => {
       if (slide === cut?.slide && !player.playing.get()) showShot(slide)
     },
+    look: (node) => {
+      const slide = doom.slideOf(client.view(), node)
+      if (slide !== undefined) showShot(slide)
+    },
   })
   const stuck = useNewerReload(
     client,

@@ -1,3 +1,5 @@
+import { hasLetters, type Lines, rowsOf } from "./split-lines.js"
+
 export type Sort = "words" | "picture" | "shape" | "group"
 type Spot = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 export type Thing = {
@@ -6,6 +8,7 @@ export type Thing = {
   readonly name: string
   readonly sort: Sort
   readonly text: string
+  readonly reads?: string
   readonly paint: string
   readonly box: Spot
 }
@@ -17,9 +20,12 @@ const beside = 0.004
 const oneSize = 0.03
 const still = 0.0035
 const mostTried = 4_096
+const closer = 0.01
+const lower = 4
+const sameHeight = 0.1
 
 const isWritten = ({ sort }: Thing) => sort === "words" || sort === "picture"
-const hasLetters = ({ text }: Thing) => /\p{L}{2}/u.test(text)
+const readsOf = ({ text, reads }: Thing) => (text === "" ? (reads ?? "") : text)
 const middle = ({ box }: Thing) => [box.x + box.w / 2, box.y + box.h / 2] as const
 
 function apart(a: Thing, b: Thing): number {
@@ -50,9 +56,10 @@ function by<Key>(things: Iterable<Thing>, keyOf: (thing: Thing) => Key): Map<Key
   return found
 }
 
-export function pairsOf(now: readonly Thing[], was: readonly Thing[]): Pair[] {
+export function pairsOf(now: readonly Thing[], was: readonly Thing[], given: readonly Pair[] = []): Pair[] {
   const pairs: Pair[] = []
   const [free, left] = [new Set(now), new Set(was)]
+  const rows = rowsOf(now, was)
   const [nowUp, wasUp] = [now, was].map((things) => new Map(things.map((each) => [each.key, each]))) as [
     Map<string, Thing>,
     Map<string, Thing>,
@@ -75,8 +82,9 @@ export function pairsOf(now: readonly Thing[], was: readonly Thing[]): Pair[] {
     const known = new Set(others)
     return ones.length > 0 && others.length > 0 && !ones.some((text) => known.has(text))
   }
+  let elsewhere = (_a: Thing, _b: Thing) => false
   const pair = (a: Thing, b: Thing) => {
-    if (!free.has(a) || !left.has(b)) return
+    if (!free.has(a) || !left.has(b) || (isWritten(a) && isWritten(b) && elsewhere(a, b))) return
     free.delete(a)
     left.delete(b)
     pairs.push({ now: a, was: b })
@@ -112,11 +120,15 @@ export function pairsOf(now: readonly Thing[], was: readonly Thing[]): Pair[] {
     )
   const sayingOnce = () => {
     const known = wordsBy(was)
-    for (const [text, own] of wordsBy(now)) {
-      const other = known.get(text) ?? []
-      if (own.length === 1 && other.length === 1 && hasLetters(own[0]!)) pair(own[0]!, other[0]!)
-    }
+    const found = [...wordsBy(now)].flatMap(([text, [a, ...more]]) => {
+      const [b, ...others] = known.get(text) ?? []
+      return a !== undefined && b !== undefined && more.length + others.length === 0 && hasLetters(a)
+        ? [{ now: a, was: b }]
+        : []
+    })
+    for (const each of rows.settled(found)) pair(each.now, each.was)
   }
+  const near = (a: Thing, b: Thing) => rows.alike(a, b) + closer / (1 + apart(a, b))
   const nearest = (
     which: (thing: Thing) => boolean,
     keyOf: (thing: Thing) => string,
@@ -125,7 +137,7 @@ export function pairsOf(now: readonly Thing[], was: readonly Thing[]): Pair[] {
     const known = by([...left].filter(which), keyOf)
     for (const [key, own] of by([...free].filter(which), keyOf)) {
       const other = known.get(key) ?? []
-      if (own.length * other.length <= mostTried) take(own, other, (a, b) => (fit(a, b) ? 1 / (1 + apart(a, b)) : 0))
+      if (own.length * other.length <= mostTried) take(own, other, (a, b) => (fit(a, b) ? near(a, b) : 0))
       else for (const [at, each] of own.entries()) if (other[at] && fit(each, other[at])) pair(each, other[at])
     }
   }
@@ -158,7 +170,7 @@ export function pairsOf(now: readonly Thing[], was: readonly Thing[]): Pair[] {
       take(
         ones,
         others,
-        alike((one, other) => (one.sort === "words" && one.text === other.text ? 1 / (1 + apart(one, other)) : 0)),
+        alike((one, other) => (one.sort === "words" && one.text === other.text ? near(one, other) : 0)),
       )
       take(ones, others, alike(place(nearPlace, across, down)))
       take(
@@ -186,7 +198,9 @@ export function pairsOf(now: readonly Thing[], was: readonly Thing[]): Pair[] {
     }
   }
 
+  for (const each of given) pair(each.now, each.was)
   sayingOnce()
+  elsewhere = rows.elsewhere([...pairs])
   holdersOf()
   heldIn()
   take(
@@ -195,6 +209,11 @@ export function pairsOf(now: readonly Thing[], was: readonly Thing[]): Pair[] {
     alike((a, b) => (a.sort === "words" && a.text === b.text && !strangers(a, b) ? place(samePlace)(a, b) : 0)),
   )
   sayingTheSame(true)
+  nearest(
+    (each) => readsOf(each) !== "",
+    readsOf,
+    (a, b) => a.sort !== b.sort || a.sort === "picture",
+  )
   holdersOf()
   heldIn()
   besideWords()
@@ -216,6 +235,16 @@ export function pairsOf(now: readonly Thing[], was: readonly Thing[]): Pair[] {
     (a, b) => ofOneSize(a.box, b.box),
   )
   take(free, left, (a, b) => (isWritten(a) && isWritten(b) ? place(nearPlace)(a, b) : 0))
+  const alone = (thing: Thing, lines: Lines) => lines.column(thing).length === 1
+  take(
+    free,
+    left,
+    alike((a, b) => {
+      const close = Math.abs(a.box.x - b.box.x) < beside && Math.abs(a.box.y - b.box.y) < lower * b.box.h
+      const both = a.sort === "words" && Math.abs(a.box.h / b.box.h - 1) < sameHeight
+      return close && both && alone(a, rows.fresh) && alone(b, rows.old) ? near(a, b) : 0
+    }),
+  )
   return pairs
 }
 
