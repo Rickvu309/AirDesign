@@ -32,7 +32,7 @@ export type Lines = {
   readonly around: (thing: Thing) => readonly (Thing | undefined)[]
 }
 
-export function inSeat(a: Thing, mine: Unit | undefined, b: Thing, its: Unit | undefined): boolean {
+function inSeat(a: Thing, mine: Unit | undefined, b: Thing, its: Unit | undefined): boolean {
   if (mine === undefined || its === undefined) return inColumn(a, b)
   const across = mine.beside || its.beside ? mine.x - its.x : 0
   const down = a.box.y - mine.y - (b.box.y - its.y)

@@ -130,7 +130,7 @@ describe("a list whose rows moved", () => {
     }
     const { x, y } = seen().find((each) => each.id === cell("Oak Works", 2))!
     const box = `{ x: ${String(x - 4)}, y: ${String(y - 4)}, w: 60, h: 30 }`
-    await edit(`insert({ parent: "${id}", kind: "shape", name: "Cover", fill: "#111111", box: ${box} })`)
+    await edit(`insert({ parent: "${id}", kind: "shape", name: "Cover", fill: "text", box: ${box} })`)
     const was = place()
     await swap(screen([newest, ...invoices]))
     expect(seen().find((each) => each.id === named("Cover").id)!.y).toBeCloseTo(y - 4 + 48, 0)
@@ -141,7 +141,7 @@ describe("a list whose rows moved", () => {
     const { seen, table, cell, edit, swap } = await filmed(screen(invoices))
     const { x, y } = seen().find((each) => each.id === cell("Oak Works", 2))!
     const box = `{ x: ${String(300 + x - 4)}, y: ${String(100 + y - 4)}, w: 60, h: 30 }`
-    await edit(`insert({ parent: slide, kind: "shape", name: "Cover", fill: "#111111", box: ${box} })`)
+    await edit(`insert({ parent: slide, kind: "shape", name: "Cover", fill: "text", box: ${box} })`)
     const { result } = await swap(screen([newest, ...invoices]))
     expect(table()).toContain("Oak Works Open")
     expect(result.out).toEqual(['"€200"', '"€400"'])
@@ -173,11 +173,11 @@ describe("a new screenshot nobody is sure about", () => {
   it("keeps the colour the film gave to one word of a line that changed", async () => {
     const { seen, edit, swap, fold } = await filmed(screen(invoices, "Invoices", [note("Paid by Ana")]))
     const { id } = seen().find(({ text }) => text === "Paid by Ana")!
-    await edit(`update({ target: "${id}", ranges: [{ find: "Paid", color: "#ff0000" }] })`)
+    await edit(`update({ target: "${id}", ranges: [{ find: "Paid", color: "accent1" }] })`)
     await swap(screen(invoices, "Invoices", [note("Paid by Bob")]))
     const text = doom.propOf(fold().nodes.get(id as doom.NodeId), "text")!
     expect(text.chars).toBe("Paid by Bob")
-    expect(text.spans.map(({ end, color }) => [end, color === "#ff0000"])).toEqual([
+    expect(text.spans.map(({ end, color }) => [end, color !== text.spans.at(-1)!.color])).toEqual([
       [4, true],
       [11, false],
     ])

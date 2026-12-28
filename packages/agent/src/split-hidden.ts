@@ -78,7 +78,7 @@ function isAway(match: Match, over: (own: Part) => readonly Thing[]) {
   }
 }
 
-export type KeptOut = { readonly out: ReadonlySet<ScreenPart>; readonly astray: ReadonlySet<ScreenPart> }
+type KeptOut = { readonly out: ReadonlySet<ScreenPart>; readonly astray: ReadonlySet<ScreenPart> }
 
 export function keptOut(match: Match, over: (own: Part) => readonly Thing[]): KeptOut {
   const { was, now, pairs, isNew, oldOf, freshOf } = match
