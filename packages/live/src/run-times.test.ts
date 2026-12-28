@@ -32,7 +32,10 @@ function turns(answer: DoomRunTimes, asked: () => void = () => undefined) {
     hold: async () => true,
     server: unused,
     readRun: unused,
-    owned: () => new Set(),
+    turned: new Map(),
+    pressedOn: () => {
+      throw new Error("no press")
+    },
     land: unused,
     undone: unused,
     redone: unused,

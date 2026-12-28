@@ -45,7 +45,10 @@ function turns(at: { view: doom.Doom[]; server: doom.Doom; sent: boolean; afterS
     hold: async () => true,
     server: () => server,
     readRun: unused,
-    owned: () => new Set(),
+    turned: new Map(),
+    pressedOn: () => {
+      throw new Error("no press")
+    },
     land: unused,
     undone: unused,
     redone: unused,

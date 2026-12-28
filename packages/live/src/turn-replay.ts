@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { variablesOf } from "@airdesign/taste"
+import { type CameFrom, cameFrom, writersOf } from "./came-from.js"
 import { type KeptPress, queueEditOn, releaseBases, releasedBases, shownAfter, type Queued } from "./doom-queue.js"
 import { relaySteps, type Step } from "./doom-steps.js"
 
@@ -16,6 +17,7 @@ export type Pressed = Omit<doom.Pressed, "writes"> & {
   readonly owned: readonly string[]
   readonly block?: Turn
   readonly turn?: Turn
+  readonly from?: CameFrom
   readonly landedOn?: doom.Doom
   readonly restored?: true
   readonly logged?: true
@@ -27,6 +29,7 @@ export const pressedOn = (
   writes: readonly doom.Write[],
   owned: readonly string[] = [],
   turn?: Turn,
+  from?: CameFrom,
 ): Pressed => ({
   since: server.rev,
   measuredIn: new Map(writes.map(({ node }) => [node, doom.parentOf(now.nodes.get(node))?.id ?? null])),
@@ -36,9 +39,22 @@ export const pressedOn = (
     ),
   ),
   owned,
+  ...(from === undefined ? {} : { from }),
   ...(turn !== undefined && writes.some((write) => write.blockUndo === "discard") ? { block: turn } : {}),
   ...(turn !== undefined && "step" in turn ? { turn } : {}),
 })
+
+export function pressesOver(turned: ReadonlyMap<string, Pressed>, author: doom.Author) {
+  const hands = new Set<string>()
+  const on = (server: doom.Doom, now: doom.Doom, writes: readonly doom.Write[], owned: readonly string[], turn: Turn) =>
+    pressedOn(server, now, writes, owned, turn, cameFrom(now, writes, turn, turned, hands))
+  const hand = (edit: doom.Edit) => {
+    if (edit.runUndo === undefined && doom.sameValue(edit.author, author)) hands.add(edit.once)
+  }
+  return { hand, on }
+}
+
+export type PressesOver = ReturnType<typeof pressesOver>
 
 export const keptPress = ({ since, owned, measuredIn, lines }: Pressed): KeptPress => ({
   since,
@@ -189,6 +205,7 @@ export async function onStanding(
     ...fenced,
     measure,
     owned: headOwned,
+    ...(turn !== undefined && "run" in turn ? { writers: writersOf(server, turn.run, turned) } : {}),
     variables: variablesOf,
     ...redrawn,
   })
@@ -265,7 +282,7 @@ export async function onStanding(
         for (const at of extra) mine.delete(at)
         const writes = landing(name, undone)
         const built = writes.length === 0 ? undefined : queueEditOn(server, view, provisional, { ...each.edit, writes })
-        const press = pressedOn(server, view, writes, over.owned, step)
+        const press = pressedOn(server, view, writes, over.owned, step, over.from)
         made = built === undefined || doom.isRefusal(built) ? undefined : { ...built, pressed: keptPress(press) }
         if (made !== undefined) again.set(name, press)
       }

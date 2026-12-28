@@ -122,11 +122,21 @@ export type Undoable =
   | { readonly run: readonly RunEdit[]; readonly started?: LayerPositions | Doom | undefined }
   | { readonly pressed: Pressed }
 
+type Writers = ReadonlyMap<NodeId, ReadonlyMap<WriteKey, Rev>>
+
+export function writtenBy(fold: Doom, writers: Writers): Doom {
+  if (writers.size === 0) return fold
+  const revs = new Map(fold.revs)
+  for (const [node, by] of writers) revs.set(node, new Map([...(fold.revs.get(node) ?? []), ...by]))
+  return { ...fold, revs }
+}
+
 export type UndoBy = {
   readonly author: Author
   readonly once: string
   readonly measure: Measure
   readonly owned: ReadonlySet<Rev>
+  readonly writers?: Writers
   readonly readBase?: Rev
   readonly runUndo?: RunUndo
   readonly variables?: VariablesOf
@@ -205,10 +215,23 @@ function linkedBefore(fold: Doom, undoable: Undoable, owned: ReadonlySet<Rev>): 
   }
 }
 
-function inverse(fold: Doom, undoable: Undoable, owned: ReadonlySet<Rev>): Undone & { readonly last: Doom } {
+function runInverse(fold: Doom, run: Extract<Undoable, { readonly run: unknown }>, by: UndoBy): Undone {
+  const writers: Writers = by.writers ?? new Map()
+  const undone = invertRun(writtenBy(fold, writers), run.run, by.owned, run.started)
+  const writes = undone.writes.map((write) => {
+    const at = writers.get(write.node)?.get(write.prop)
+    return at === undefined || write.base !== at
+      ? write
+      : { ...write, base: fold.revs.get(write.node)!.get(write.prop)! }
+  })
+  return { ...undone, writes }
+}
+
+function inverse(fold: Doom, undoable: Undoable, by: UndoBy): Undone & { readonly last: Doom } {
+  const { owned } = by
   if ("step" in undoable)
     return { writes: invert(undoable.before, fold, undoable.step, owned), ...nothingStays, last: undoable.before }
-  if ("run" in undoable) return { ...invertRun(fold, undoable.run, owned, undoable.started), last: fold }
+  if ("run" in undoable) return { ...runInverse(fold, undoable, by), last: fold }
   return { writes: onStandingOnly(fold, undoable.pressed, owned), ...nothingStays, last: fold }
 }
 
@@ -239,7 +262,7 @@ function redrawn(fold: Doom, edit: Edit, by: UndoBy, was: LinkedBefore | undefin
 }
 
 export function undo(fold: Doom, undoable: Undoable, by: UndoBy): Undoing | Refusal {
-  const { writes: restored, last, ...stays } = inverse(fold, undoable, by.owned)
+  const { writes: restored, last, ...stays } = inverse(fold, undoable, by)
   const was = linkedBefore(fold, undoable, by.owned)
   const inverted = was === undefined ? restored : [...restored, ...keepsLink(fold, restored, was)]
   const edit = redrawn(

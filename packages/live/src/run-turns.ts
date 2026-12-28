@@ -1,10 +1,12 @@
 import { runTimesLimit, runUndoStays, type DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { variablesOf } from "@airdesign/taste"
+import { writersOf } from "./came-from.js"
 import type { Redoable, RedoneRun, Refused, RunTimes, Sent, Synced, TurnedRun } from "./doom-deck-types.js"
+import { ownedAt } from "./doom-queue.js"
 import type { DoomRemote } from "./doom-remote.js"
 import { type runReader, runToUndo, undoneTurnOf } from "./run-log.js"
-import { pressedOn, type Pressed } from "./turn-replay.js"
+import type { Pressed, PressesOver } from "./turn-replay.js"
 
 type Pushed = (Sent & { readonly before: doom.Doom; readonly writes: readonly doom.Write[] }) | Refused
 
@@ -20,7 +22,8 @@ type RunTurnsHost = {
   readonly hold: (nodes: readonly string[]) => Promise<boolean>
   readonly server: () => doom.Doom
   readonly readRun: ReturnType<typeof runReader>
-  readonly owned: () => ReadonlySet<doom.Rev>
+  readonly turned: ReadonlyMap<string, Pressed>
+  readonly pressedOn: PressesOver["on"]
   readonly land: (now: doom.Doom, edit: doom.Edit, after: doom.Doom, pressed?: Pressed) => Pushed
   readonly undone: (run: string, now: doom.Doom, pushed: Exclude<Pushed, Refused>, pressed: Pressed) => void
   readonly redone: (run: string) => void
@@ -60,23 +63,25 @@ export function runTurnsOf(host: RunTurnsHost) {
       const { edits, started } = read
       const now = view()
       const undoable = { run: edits, started }
-      const owned = host.owned()
+      const owned = ownedAt(now, host.turned.keys())
+      const writers = writersOf(now, edits, host.turned)
       const undone = doom.undo(now, undoable, {
         author: host.author,
         once: host.nextOnce(),
         measure: host.measure(),
         owned,
+        writers,
         runUndo: { run, undone: true },
         variables: variablesOf,
         readBase: now.rev,
       })
       if (doom.isRefusal(undone)) return { ok: false, reason: "refused", refused: undone }
-      const stays = runUndoStays(edits, undone, now, owned)
+      const stays = runUndoStays(edits, undone, doom.writtenBy(now, writers), owned)
       if (undone.edit.writes.length === 0)
         return [...stays.kept, ...stays.left, ...stays.waiting].length === 0
           ? { ok: false, reason: "nothing" }
           : { ok: false, reason: "left", ...stays }
-      const pressed = pressedOn(host.server(), now, undone.edit.writes, [], undoable)
+      const pressed = host.pressedOn(host.server(), now, undone.edit.writes, [], undoable)
       const pushed = host.land(now, undone.edit, undone.after, pressed)
       if (!pushed.ok) return { ok: false, reason: "refused", refused: pushed.refused }
       host.undone(run, now, pushed, pressed)

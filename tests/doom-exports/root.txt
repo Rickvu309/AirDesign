@@ -441,3 +441,4 @@ withRange
 withStoredPictures
 wrapDegrees
 wrapRotation
+writtenBy
