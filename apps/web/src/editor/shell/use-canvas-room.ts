@@ -1,7 +1,7 @@
 import { flushSync } from "react-dom"
 import { useState } from "react"
 import { canvasRoom, fitWidth, notesWidth as widthOfNotes, slideTop, type SlideSize } from "@/editing/canvas-zoom"
-import { watchedValue, type Watched } from "./watched"
+import { watchedValue, type Watched } from "@/lib/watched"
 
 export type CanvasMeasured = {
   readonly room: SlideSize | null

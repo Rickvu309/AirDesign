@@ -1,8 +1,8 @@
 import type { Shot } from "@airdesign/film"
 import { useEffect, useRef, useState } from "react"
-import { useWatchedValue } from "../shell/index"
-import { framesIn } from "./film-time"
-import type { FilmPlayer } from "./use-film-player"
+import { useWatchedValue } from "@/lib/watched"
+import { framesIn } from "@/film-watch/film-time"
+import type { FilmPlayer } from "@/film-watch/use-film-player"
 import type { AnyFilm } from "@/film-read/read-film"
 
 const restsAt = 0.6

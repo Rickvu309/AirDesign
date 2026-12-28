@@ -2,8 +2,7 @@ import * as doom from "@airdesign/doom"
 import type { layersShot } from "@airdesign/film/layers"
 import { deckLocale, useDoomMeasure, waitForDoomFonts } from "@airdesign/render"
 import { useCallback, useEffect, useMemo, useState } from "react"
-import { useDoomSlice } from "@/lib/doom-slice"
-import type { EditorClient } from "../deck-session/index"
+import { type LiveView, useDoomSlice } from "@/lib/doom-slice"
 import { hasLayers, readFilm, sameFilm } from "@/film-read/read-film"
 import { type KeptCuts, layersReader } from "@/film-read/read-layers"
 
@@ -13,7 +12,7 @@ const firstSlide = (view: doom.Doom) => doom.slidesOf(view)[0]?.id
 
 type Loaded = { readonly plan: typeof layersShot } | "failed" | null
 
-function useLayers(client: EditorClient) {
+function useLayers(client: LiveView) {
   const layered = useDoomSlice(client, hasLayers)
   const slide = useDoomSlice(client, firstSlide)
   const measure = useDoomMeasure(useDoomSlice(client, wholeView, sameLocale), layered ? slide : undefined)
@@ -31,7 +30,7 @@ function useLayers(client: EditorClient) {
       left = true
     }
   }, [layered, loaded])
-  const kept = useMemo<{ readonly client: EditorClient; readonly cuts: KeptCuts }>(
+  const kept = useMemo<{ readonly client: LiveView; readonly cuts: KeptCuts }>(
     () => ({ client, cuts: new Map() }),
     [client],
   )
@@ -42,7 +41,9 @@ function useLayers(client: EditorClient) {
   return { layers, failed: loaded === "failed", retry: () => setLoaded(null) }
 }
 
-export function useFilmRead(client: EditorClient, seen: (view: doom.Doom) => doom.Doom) {
+const asMade = (view: doom.Doom) => view
+
+export function useFilmRead(client: LiveView, seen: (view: doom.Doom) => doom.Doom = asMade) {
   const { layers, failed, retry } = useLayers(client)
   const select = useCallback((view: doom.Doom) => readFilm(seen(view), layers), [layers, seen])
   const now = useDoomSlice(client, select, sameFilm)

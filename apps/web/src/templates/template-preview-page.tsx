@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { useEffect, useState, type CSSProperties } from "react"
+import { useEffect, useMemo, useState, type CSSProperties } from "react"
 import { Button } from "@/components/ui/button"
 import { BackArrowIcon } from "@/components/ui/line-icons"
 import { CopyIconSwap } from "@/components/ui/copy-icon-swap"
@@ -8,7 +8,10 @@ import { Toaster } from "@/components/ui/sonner"
 import { templateCopy, templateFileCopy } from "@/copy/template-copy"
 import { NotFoundPage } from "@/decks/not-found-page"
 import { ProductLabel } from "@/decks/product-mark"
+import { WatchedFilm } from "@/film-watch/watched-film"
 import { cn } from "@/lib/class-names"
+import type { LiveView } from "@/lib/doom-slice"
+import { useWidth } from "@/lib/use-width"
 import {
   authorName,
   avatarTone,
@@ -37,6 +40,22 @@ export type PreviewedTemplate = {
   readonly uses: number
   readonly doom: doom.Doom
   readonly assetUrl?: AssetUrl
+}
+
+function TemplateFilm({ view, assetUrl }: { readonly view: doom.Doom; readonly assetUrl: AssetUrl | undefined }) {
+  const client = useMemo<LiveView>(() => ({ view: () => view, subscribe: () => () => undefined }), [view])
+  const { size } = doom.deckOf(view)
+  const ratio = size.w / size.h
+  const [width, setHost] = useWidth()
+  return (
+    <div
+      ref={setHost}
+      className="w-[min(100%,calc((100cqh-3.25rem)*var(--page-ratio)))] max-md:w-[min(100%,calc(100%*var(--page-ratio)))]"
+      style={{ "--page-ratio": String(ratio) } as CSSProperties}
+    >
+      <WatchedFilm client={client} from={{ urlOf: (asset) => assetUrl?.(asset) }} width={width} ratio={ratio} />
+    </div>
+  )
 }
 
 export function TemplatePreview({
@@ -113,7 +132,9 @@ export function TemplatePreview({
       <div className="flex min-h-0 flex-1 max-md:flex-col">
         <main className="flex min-w-0 flex-1 flex-col items-center justify-between bg-canvas px-12 py-8 max-md:flex-none max-md:px-4 max-md:py-5">
           <div className="flex w-full max-w-224 flex-1 items-center justify-center md:[container-type:size] max-md:flex-none">
-            {currentSlide === undefined ? null : (
+            {product === "motion" ? (
+              <TemplateFilm view={template.doom} assetUrl={template.assetUrl} />
+            ) : currentSlide === undefined ? null : (
               <TemplateSlideFrame
                 view={template.doom}
                 slide={currentSlide}
@@ -124,37 +145,39 @@ export function TemplatePreview({
             )}
           </div>
 
-          <div
-            role="listbox"
-            aria-label={templateFileCopy[product].unitsLabel}
-            className={cn(
-              "mt-6 grid w-full max-w-224 auto-cols-[calc((100%-var(--spacing)*15)/7*var(--film-share))] grid-flow-col gap-2.5 overflow-x-auto overscroll-x-contain p-0.5 pb-1 max-md:mt-4 max-md:auto-cols-[calc((100%-var(--spacing)*7.5)/4*var(--film-share))]",
-              size.h >= size.w && "[justify-content:safe_center]",
-            )}
-            style={{ "--film-share": filmShare } as CSSProperties}
-          >
-            {slides.map((slideId, index) => {
-              const active = index === selected
-              return (
-                <Button
-                  key={slideId}
-                  type="button"
-                  variant="film-option"
-                  size="film"
-                  role="option"
-                  aria-selected={active}
-                  onClick={() => setSelected(index)}
-                >
-                  <TemplateSlideFrame
-                    view={template.doom}
-                    slide={slideId}
-                    rounded="rounded-[var(--shape-control)]"
-                    assetUrl={template.assetUrl}
-                  />
-                </Button>
-              )
-            })}
-          </div>
+          {product === "motion" ? null : (
+            <div
+              role="listbox"
+              aria-label={templateFileCopy[product].unitsLabel}
+              className={cn(
+                "mt-6 grid w-full max-w-224 auto-cols-[calc((100%-var(--spacing)*15)/7*var(--film-share))] grid-flow-col gap-2.5 overflow-x-auto overscroll-x-contain p-0.5 pb-1 max-md:mt-4 max-md:auto-cols-[calc((100%-var(--spacing)*7.5)/4*var(--film-share))]",
+                size.h >= size.w && "[justify-content:safe_center]",
+              )}
+              style={{ "--film-share": filmShare } as CSSProperties}
+            >
+              {slides.map((slideId, index) => {
+                const active = index === selected
+                return (
+                  <Button
+                    key={slideId}
+                    type="button"
+                    variant="film-option"
+                    size="film"
+                    role="option"
+                    aria-selected={active}
+                    onClick={() => setSelected(index)}
+                  >
+                    <TemplateSlideFrame
+                      view={template.doom}
+                      slide={slideId}
+                      rounded="rounded-[var(--shape-control)]"
+                      assetUrl={template.assetUrl}
+                    />
+                  </Button>
+                )
+              })}
+            </div>
+          )}
         </main>
 
         <aside className="flex w-84 shrink-0 flex-col gap-6 overflow-y-auto overscroll-contain border-l border-line bg-white px-6 py-7 max-md:w-full max-md:overflow-visible max-md:border-t max-md:border-l-0 max-md:px-4 max-md:py-6">

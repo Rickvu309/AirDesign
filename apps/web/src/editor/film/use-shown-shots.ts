@@ -4,7 +4,7 @@ import type { AiraNow } from "@/aira/aira-remote"
 import { filmOf, readFilm } from "@/film-read/read-film"
 import { type EditorClient, useAgentShots } from "../deck-session/index"
 import { calm } from "./moving-shot"
-import type { useFilmPlayer } from "./use-film-player"
+import type { useFilmPlayer } from "@/film-watch/use-film-player"
 
 type Shown = {
   readonly player: ReturnType<typeof useFilmPlayer>

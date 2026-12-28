@@ -56,8 +56,12 @@ const barSteps = [1, 2, 4, 8, 16, 32, 64, 128, 256]
 export const rulerStep = (beatWidth: number, room = 44): number =>
   barSteps.find((step) => step * beatWidth >= room) ?? 512
 
-export function clockShown(frames: number, fps: number): string {
-  const tenths = Math.floor((frames / fps) * 10 + 1e-6)
-  const seconds = Math.floor(tenths / 10)
-  return `${String(Math.floor(seconds / 60))}:${String(seconds % 60).padStart(2, "0")}.${String(tenths % 10)}`
+const tenthsIn = (frames: number, fps: number) => Math.floor((frames / fps) * 10 + 1e-6)
+
+export function timeShown(frames: number, fps: number): string {
+  const seconds = Math.floor(tenthsIn(frames, fps) / 10)
+  return `${String(Math.floor(seconds / 60))}:${String(seconds % 60).padStart(2, "0")}`
 }
+
+export const clockShown = (frames: number, fps: number): string =>
+  `${timeShown(frames, fps)}.${String(tenthsIn(frames, fps) % 10)}`

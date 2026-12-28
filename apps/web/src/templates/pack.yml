@@ -5,6 +5,7 @@ dependencies:
   - apps/web/src/components
   - apps/web/src/copy
   - apps/web/src/decks
+  - apps/web/src/film-watch
   - apps/web/src/lib
   - apps/web/src/samples
 public:

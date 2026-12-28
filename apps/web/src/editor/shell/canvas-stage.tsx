@@ -25,7 +25,7 @@ import type { EditorClient } from "../deck-session/index"
 import type { EditingRuns } from "@/editing/use-editing-now"
 import type { Tool } from "../canvas-gestures/index"
 import type { useTextSession } from "../text/index"
-import { useWatchedValue, type Watched } from "./watched"
+import { useWatchedValue, type Watched } from "@/lib/watched"
 import { useOpenProduct } from "@/lib/open-product"
 
 type TextApi = ReturnType<typeof useTextSession>
