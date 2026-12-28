@@ -1,7 +1,7 @@
 import type { Point } from "@/editing/slide-geometry"
 import type { ZoomAnchor } from "./canvas-anchor"
 
-export type GlideAbout = { readonly clientX: number; readonly clientY: number }
+type GlideAbout = { readonly clientX: number; readonly clientY: number }
 
 export type GlideState = {
   readonly baseScale: number
