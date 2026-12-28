@@ -228,7 +228,7 @@ export function productionStandIn(url) {
   return `<!doctype html><title>Production stand-in</title><h1>Production stand-in</h1><p data-production-url="${shown}">${shown}</p>`
 }
 
-export async function journeyKit({ run, name, page, context }) {
+export async function journeyKit({ run, name, page, context, standIn = true }) {
   const state = readState(run)
   const { expect } = await import("@playwright/test")
   const { settle } = await import("./browser.mjs")
@@ -245,9 +245,10 @@ export async function journeyKit({ run, name, page, context }) {
   } = await catalog(state)
   const out = path.join(evidenceDir(run), `${name}-${String(Date.now())}`)
   mkdirSync(out, { recursive: true })
-  await context.route(productionHosts, (route) =>
-    route.fulfill({ contentType: "text/html", body: productionStandIn(route.request().url()) }),
-  )
+  if (standIn)
+    await context.route(productionHosts, (route) =>
+      route.fulfill({ contentType: "text/html", body: productionStandIn(route.request().url()) }),
+    )
   const { releaseHeldReplies, ...replies } = replyRoutes(page, state.origin, state.siteOrigin)
   let step = 0
   const kit = {

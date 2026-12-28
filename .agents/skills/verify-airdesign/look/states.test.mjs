@@ -46,8 +46,8 @@ describe("states", () => {
     expect(picked).toEqual(states.filter((state) => state.name.startsWith("agent-")))
   })
 
-  it("sweeps three lanes on a four-core ci runner and one lane per four cores on a larger machine, at most eight", () => {
-    expect([2, 4, 8, 16, 20, 32, 48, 96].map(sweepLanes)).toEqual([3, 3, 3, 4, 5, 8, 8, 8])
+  it("sweeps five lanes on a four-core ci runner and one lane per four cores on a larger machine, at most eight", () => {
+    expect([2, 4, 8, 16, 20, 32, 48, 96].map(sweepLanes)).toEqual([3, 5, 5, 5, 5, 8, 8, 8])
   })
 
   it("puts every state in exactly one design shard and keeps each journey's states together", () => {

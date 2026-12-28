@@ -78,7 +78,7 @@ export async function visit(unit, kit, reached) {
 }
 
 export function sweepLanes(cores) {
-  return Math.min(8, Math.max(3, Math.floor(cores / 4)))
+  return Math.min(8, Math.max(cores < 4 ? 3 : 5, Math.floor(cores / 4)))
 }
 
 export async function sweep(selected, open, reached, lanes = sweepLanes(availableParallelism())) {
