@@ -4,7 +4,10 @@ import { average } from "./effects.js"
 export type Moment = { readonly open: number; readonly close: number; readonly most: number }
 
 const apart = 1.5
+const careful = 32
 export const noticed = 0.4
+
+export const inHaste = ({ most }: Moment) => most > 1 && most < careful
 
 export const stepsFor = (travel: number, most: number) =>
   travel >= noticed

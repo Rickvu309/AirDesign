@@ -1,6 +1,7 @@
 import { clamp, mix } from "../../pose/numbers.js"
 import { type Letter, type Written } from "./letters.js"
 import { moved } from "./respaced.js"
+import { rowsBetween } from "./broken.js"
 import { endsOf, pairedWords } from "./same.js"
 import { wordsIn, wordText } from "./said.js"
 
@@ -19,24 +20,33 @@ const oneByOne = (time: number, at: number, count: number) => {
 
 const eased = (time: number) => time * time * (3 - 2 * time)
 
-export function turned(before: Written, after: Written, time: number): readonly Rolled[] {
-  if (time === 0) return before.letters.map((letter) => ({ letter, up: 0, seen: 1 }))
-  if (time === 1) return after.letters.map((letter) => ({ letter, up: 0, seen: 1 }))
+type Turned = { readonly rolled: readonly Rolled[]; readonly rows: Written["rows"] }
+
+const still = ({ letters, rows }: Written): Turned => ({
+  rolled: letters.map((letter) => ({ letter, up: 0, seen: 1 })),
+  rows,
+})
+
+export function turned(before: Written, after: Written, time: number): Turned {
+  if (time === 0) return still(before)
+  if (time === 1) return still(after)
+  const rows = rowsBetween(before.rows, after.rows, time)
   const [old, fresh] = [wordsIn(before.letters), wordsIn(after.letters)]
   const { same, changed } = pairedWords(old.map(wordText), fresh.map(wordText))
   const partner = new Map([...same, ...changed].map(([from, to]) => [to, from]))
   const gone = new Set(old.keys())
   const seen: Rolled[] = []
+  const riding = (letter: Letter, of: Written) =>
+    lifted(letter, rows[letter.line]!.baseline - of.rows[letter.line]!.baseline)
   const carry = (from: Letter, to: Letter) => {
-    const [x, y] = [mix(from.x, to.x, time) - to.x, before.rows[from.line]!.baseline - after.rows[to.line]!.baseline]
-    seen.push({ letter: lifted(moved(to, x), y * (1 - time)), up: 0, seen: 1 })
+    seen.push({ letter: riding(moved(to, mix(from.x, to.x, time) - to.x), after), up: 0, seen: 1 })
   }
   const roll = (letters: readonly Letter[], along: number, way: "in" | "out") => {
     for (const [at, letter] of letters.entries()) {
       const own = eased(oneByOne(time, at, letters.length))
       const high = letter.run.size * rolls
       seen.push({
-        letter: moved(letter, along),
+        letter: riding(moved(letter, along), way === "in" ? after : before),
         up: way === "in" ? high * (1 - own) : -high * own,
         seen: way === "in" ? own : 1 - own,
       })
@@ -72,5 +82,5 @@ export function turned(before: Written, after: Written, time: number): readonly 
     )
   }
   for (const from of gone) roll(old[from]!, 0, "out")
-  return seen
+  return { rolled: seen, rows }
 }

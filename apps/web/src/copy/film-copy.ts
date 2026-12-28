@@ -224,6 +224,7 @@ export const filmCopy = {
     ready: (name: string) => `Video ready: ${name}`,
     notMade: (name: string) => `Video not made: ${name}`,
     failed: "The video couldn't be made. Check your connection or choose a smaller size, then try again.",
+    black: "The video came out black in this browser, so it wasn't saved. Make it in Chrome, or copy the link instead.",
     phone: {
       title: "Save the video",
       save: "Save the video",
@@ -236,6 +237,7 @@ export const filmCopy = {
       older: "This video has changed since the one in your downloads.",
       send: "Send it",
       unsent: "The video couldn't be sent. Save it, then send it from your downloads.",
+      black: "The video came out black in this browser, so it wasn't saved. Copy the link and send that instead.",
       cannot: "This browser can't make the video. Copy the link and send that instead.",
       failed: "The video couldn't be made. Check your connection, then try again, or send the link.",
     },

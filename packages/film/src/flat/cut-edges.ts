@@ -15,7 +15,7 @@ type Edge = {
   readonly uncovered?: (brush: Brush) => void
 }
 
-export function cutter(film: ReturnType<typeof filmer>, { path }: Tools, pool: Sheets) {
+export function cutter(film: ReturnType<typeof filmer>, { path }: Tools, pool: Sheets, hasty: () => boolean) {
   return function cut(at: At, edge: Edge, draw: Drawing) {
     const { layer, way: _, ...rest } = at
     const { own, reach, matrix, d, box, corners, uncovered } = edge
@@ -26,7 +26,7 @@ export function cutter(film: ReturnType<typeof filmer>, { path }: Tools, pool: S
     if (own === null || film.rests(own, reach)) {
       const { brush, region } = layer
       const [a, b, c, e, x, y] = matrix
-      if (cutsCleanly([a, b, c, e, x - region.x, y - region.y], box, corners, region)) {
+      if (hasty() || cutsCleanly([a, b, c, e, x - region.x, y - region.y], box, corners, region)) {
         brush.save()
         into(layer, identityMatrix)
         brush.clip(path(d))

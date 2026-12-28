@@ -19,7 +19,7 @@ type Done = { readonly saves: readonly Saved[]; readonly flashes: readonly Flash
 export type Making =
   | { readonly kind: "idle" }
   | { readonly kind: "making"; readonly share: number; readonly left: number | null; readonly row: Row | null }
-  | ({ readonly kind: "made" | "failed" | "stopped"; readonly row: Row | null } & Done)
+  | ({ readonly kind: "made" | "failed" | "stopped"; readonly row: Row | null; readonly isBlack?: boolean } & Done)
 
 type Exporter = Pick<OpenFilm, "export">
 type Estimator = Pick<OpenFilm, "estimate">
@@ -146,8 +146,9 @@ export function useFilmExport(
         }
       }
       setMaking({ kind: "made", row: null, ...mine.done })
-    } catch {
-      if (live()) setMaking({ kind: "failed", row, ...mine.done })
+    } catch (error) {
+      const isBlack = error instanceof Error && error.name === "BlackVideo"
+      if (live()) setMaking({ kind: "failed", row, ...(isBlack && { isBlack }), ...mine.done })
     } finally {
       if (live()) running.current = null
     }

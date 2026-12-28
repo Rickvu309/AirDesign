@@ -60,6 +60,8 @@ function fillGradient(brush: Brush, paint: Gradient, shape: Path2D, w: number, h
 }
 
 const mostTiles = 10_000
+const glanced = 256
+const barely = 1e-3
 
 function tiles(w: number, h: number, wide: number, tall: number): Rect[] {
   const start = (room: number, side: number) => {
@@ -118,7 +120,7 @@ const spareOf = (from: number, side: number, room: number, need: number) => {
 
 type Placed = { readonly picture: Picture; readonly places: readonly Rect[] }
 
-export function filler({ sheet, path }: Tools, pool: Sheets, pictures: Pictures) {
+export function filler({ sheet, path }: Tools, pool: Sheets, pictures: Pictures, hasty: () => boolean) {
   function paintShaped(brush: Brush, source: CanvasImageSource, place: Rect, shape: Path2D, held?: Rect) {
     const { a, b, c, d, e, f } = brush.getTransform()
     const matrix: Matrix = [a, b, c, d, e, f]
@@ -150,7 +152,7 @@ export function filler({ sheet, path }: Tools, pool: Sheets, pictures: Pictures)
       brush.clip(shape)
       for (const each of places) brush.drawImage(source, each.x, each.y, each.w, each.h)
     }
-    if (place === undefined || others.length > 0 || zoom === 0) return hard()
+    if (place === undefined || others.length > 0 || zoom === 0 || hasty()) return hard()
     if (cutsCleanly([a, b, c, d, e, f], { w, h }, corners, { w: across, h: down })) return hard()
     if (corners === null)
       return paintShaped(brush, source, place, shape, oval === true ? { x: 0, y: 0, w, h } : undefined)
@@ -181,6 +183,29 @@ export function filler({ sheet, path }: Tools, pool: Sheets, pictures: Pictures)
   }
 
   const made = new Map<string, Picture>()
+  const whole = new WeakMap<object, boolean>()
+
+  function isWhole({ source, frame }: Picture): boolean {
+    if (frame !== undefined) return true
+    const known = whole.get(source)
+    if (known !== undefined) return known
+    const brush = sheet(glanced, glanced).getContext("2d")!
+    brush.imageSmoothingQuality = "high"
+    brush.drawImage(source, 0, 0, glanced, glanced)
+    const found = brush.getImageData(0, 0, glanced, glanced).data.every((value, at) => at % 4 < 3 || value > 254)
+    whole.set(source, found)
+    return found
+  }
+
+  function hides(paint: ResolvedPaint, { w, h }: Pick<Boxed, "w" | "h">): boolean {
+    if (paint.opacity < 1 || paint.kind === "gradient") return false
+    if (paint.kind === "solid") return true
+    const picture = pictures(paint.asset)
+    if (picture === undefined || paint.fit === "tile" || !isWhole(picture)) return false
+    return placesOf(paint, w, h, picture).some(
+      ({ x, y, w: wide, h: tall }) => x <= barely && y <= barely && x + wide >= w - barely && y + tall >= h - barely,
+    )
+  }
 
   function ready({ asset, filters, recolor }: Image): Picture | undefined {
     const plain = pictures(asset)
@@ -237,8 +262,9 @@ export function filler({ sheet, path }: Tools, pool: Sheets, pictures: Pictures)
       brush.stroke(shape)
     }
     const boxed = { w: box.w, h: box.h, corners: cornersOfBox(node), oval: geometry?.kind === "ellipse" }
-    for (const paint of fills) fill(brush, paint, shape, boxed, rule)
+    const lowest = fills.findLastIndex((paint) => hides(paint, box))
+    for (const paint of fills.slice(Math.max(0, lowest))) fill(brush, paint, shape, boxed, rule)
   }
 
-  return { fill, body }
+  return { fill, body, hides }
 }

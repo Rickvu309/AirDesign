@@ -180,5 +180,38 @@ async function inCircle() {
   }
 }
 
-export const lineTries = { seen, edges, inCircle }
+async function darkPicture(hole: boolean) {
+  const sheet = new OffscreenCanvas(500, 500)
+  const pen = sheet.getContext("2d")!
+  pen.fillRect(0, 0, 500, 500)
+  if (hole) pen.clearRect(200, 200, 100, 100)
+  return sheet.convertToBlob()
+}
+
+async function brightestInCard(hole: boolean) {
+  const shot: FlatShot = {
+    ...shotOf("camera"),
+    ground: ink,
+    layers: [
+      layer("card", [100, 100, 300, 300], {
+        clip: true,
+        radius: round,
+        fills: [white],
+        children: [layer("screen", [0, 0, 300, 300], { fills: shown, radius: round })],
+      }),
+    ],
+  }
+  const { pen, show, close } = await opened([shot], async () => darkPicture(hole))
+  const found = []
+  for (const frame of [20, 33, 46]) {
+    await show(shot, frame)
+    found.push(
+      pen.getImageData(80, 80, 340, 340).data.reduce((most, each, at) => (at % 4 ? most : Math.max(most, each)), 0),
+    )
+  }
+  await close()
+  return Math.max(...found)
+}
+
+export const lineTries = { seen, edges, inCircle, brightestInCard }
 Object.assign(window, { filmTries: lineTries })
