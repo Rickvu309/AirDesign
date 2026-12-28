@@ -145,7 +145,9 @@ export async function keep(
 }
 
 export async function forget(key: string): Promise<void> {
-  await (await directory()).removeEntry(key).catch(() => undefined)
+  await directory()
+    .then(async (held) => held.removeEntry(key))
+    .catch(() => undefined)
   await asked("readwrite", (store) => store.delete(key)).catch(() => undefined)
 }
 

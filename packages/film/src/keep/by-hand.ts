@@ -2,6 +2,7 @@ import { bytesIn, gridFor } from "./glance.js"
 import { frameOf, type Picture } from "./yuv.js"
 
 const dark = 3
+const lit = 12
 
 export const brightestIn = (glance: Uint8Array): number =>
   glance.reduce((most, value, at) => (at % 2 === 1 ? most : Math.max(most, value)), 0)
@@ -71,6 +72,17 @@ function coloursIn(pixels: Pixels, width: number, height: number): Uint8Array<Ar
       data[into + whole / 4] = Math.round(128 + ((224 / 255) * (red - luma)) / 1.5748)
     }
   return data
+}
+
+const small = { width: 64, height: 36 }
+
+export function quickLook() {
+  const { width, height } = small
+  const pen = penOf(width, height)
+  return function showsLight(source: CanvasImageSource): boolean {
+    pen.drawImage(source, 0, 0, width, height)
+    return pen.getImageData(0, 0, width, height).data.some((value, at) => at % 4 < 3 && value > lit)
+  }
 }
 
 export function glancer(width: number, height: number) {
