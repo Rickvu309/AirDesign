@@ -88,6 +88,8 @@ it("decodes deleted on every deck route", () => {
     "photo",
     "photoRecipe",
     "photoScreen",
+    "photoParts",
+    "photoSwap",
   ])
 })
 
@@ -128,6 +130,42 @@ it("refuses missing and malformed success fields for every deck route", () => {
       { ok: true, screen: true, name: null },
       { ok: true, screen: "yes", lines: 1, name: null },
       { ok: true, screen: true, lines: 1, name: 1 },
+    ],
+    photoParts: [
+      { ok: true, size: [10, 10], parts: [], colors: [] },
+      { ok: true, size: [10], parts: [], colors: [], fonts: [] },
+      { ok: true, size: [10, 10], parts: [{ kind: "words", box: [1, 2, 3] }], colors: [], fonts: [] },
+      { ok: true, size: [10, 10], parts: [{ kind: "photo", box: [1, 2, 3, 4] }], colors: [], fonts: [] },
+      { ok: true, size: [10, 10], parts: [{ kind: "box", box: [1, 2, 3, 4], parts: [1] }], colors: [], fonts: [] },
+    ],
+    photoSwap: [
+      { ok: true, writes: [], whole: false, changed: 1, unsure: 0, added: [], gone: [], kept: [] },
+      {
+        ok: true,
+        writes: [{ node: "a" }],
+        whole: false,
+        changed: 1,
+        unsure: 0,
+        added: [],
+        gone: [],
+        kept: [],
+        lost: [],
+        out: [],
+        check: [],
+      },
+      {
+        ok: true,
+        writes: [],
+        whole: false,
+        changed: "1",
+        unsure: 0,
+        added: [],
+        gone: [],
+        kept: [],
+        lost: [],
+        out: [],
+        check: [],
+      },
     ],
   } satisfies Record<keyof typeof deckRoutes, unknown[]>
   for (const [name, route] of Object.entries(deckRoutes)) {

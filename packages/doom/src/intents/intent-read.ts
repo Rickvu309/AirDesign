@@ -53,7 +53,7 @@ import { cropField, paragraphAligns, pickFrom } from "../model/index.js"
 import { rangesOf, wordLooksOf } from "./word-looks.js"
 import { imageFits, paintReaders, readColor } from "./intent-paint.js"
 import { type NamedLook, namedValues } from "./intent-named.js"
-import { readDeckSize, type Props } from "../model/index.js"
+import { type PropName, readDeckSize, type Props } from "../model/index.js"
 import { type ValueChanges, readValueChanges } from "../model/index.js"
 import type { Motion, Shot, Timing, Variables } from "../model/index.js"
 
@@ -74,6 +74,19 @@ export type Direction = (typeof directions)[number]
 type Targets = { readonly targets: readonly NodeId[] }
 
 type Named = { readonly named?: NamedLook }
+
+export type Redraw = {
+  readonly op: "redraw"
+  readonly target: NodeId
+  readonly props: ReadonlyMap<NodeId, { readonly [K in PropName]?: Props[K] | null }>
+  readonly added: readonly {
+    readonly parent: NodeId
+    readonly after: NodeId | null
+    readonly lifted?: readonly NodeId[]
+    readonly pieces: readonly TreeNode[]
+  }[]
+  readonly gone: readonly NodeId[]
+}
 
 export type Intent =
   | ({ readonly op: "insert"; readonly kind: LayerKind; readonly parent: NodeId } & Omit<IntentLook, "box"> & {
@@ -101,6 +114,7 @@ export type Intent =
       readonly next: TreeNode
       readonly release?: { readonly node: NodeId; readonly fields: readonly string[] }
     }
+  | Redraw
   | {
       readonly op: "define"
       readonly entries: Readonly<Record<string, DeckDefinitions[string] | null>>

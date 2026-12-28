@@ -1,0 +1,216 @@
+import * as doom from "@airdesign/doom"
+
+import { addedTo } from "./split-added.js"
+import { covered, coversOf, isOver, keptOut, placedWith } from "./split-hidden.js"
+import { liftedIn } from "./split-lift.js"
+import { heldOf, thingsIn } from "./split-like.js"
+import { heldAll, type Match, matchOf, type Part, saysOf, type Screen } from "./split-match.js"
+import { mergedLooks } from "./split-merge.js"
+import { placesIn } from "./split-place.js"
+import { shownParts } from "./split-piece.js"
+import { sameWords } from "./split-says.js"
+import { finest, redrawn, type Values } from "./split-redraw.js"
+
+type Redraw = Extract<doom.Intent, { readonly op: "redraw" }>
+type Laid = {
+  readonly wide: number
+  readonly scale: number
+  readonly sharp: boolean
+  readonly original: { readonly box: doom.Props["box"]; readonly fills: doom.Props["fills"] }
+}
+export type Swap = {
+  readonly intent: Redraw
+  readonly changed: ReadonlyMap<doom.NodeId, string>
+  readonly moved: readonly doom.NodeId[]
+  readonly added: readonly string[]
+  readonly gone: readonly string[]
+  readonly kept: readonly doom.NodeId[]
+  readonly names: ReadonlyMap<doom.NodeId, string>
+  readonly doubted: ReadonlyMap<string, string>
+  readonly unsure: readonly Doubt[]
+  readonly lost: readonly string[]
+  readonly left: readonly Doubt[]
+  readonly out: readonly string[]
+  readonly stale: readonly Doubt[]
+}
+
+type Doubt = { readonly id: doom.NodeId; readonly reads: string }
+
+const uncovered = 0.05
+
+const unpainted = { fills: null, strokes: null, effects: null } as const
+
+const filled = (fills: doom.Props["fills"] | undefined) => (fills === undefined ? {} : { fills })
+
+function referredTo(motion: doom.Props["motion"] | undefined): readonly string[] {
+  const found: string[] = []
+  const walk = (value: unknown): void => {
+    if (typeof value === "string") found.push(value)
+    else if (typeof value === "object" && value !== null) for (const each of Object.values(value)) walk(each)
+  }
+  walk(motion?.moves)
+  return found
+}
+
+function goneFrom({ film, filmBy, both, known, above }: Match) {
+  const lost = new Set(film.filter((own) => known(own) && both(own) === undefined).map(({ thing }) => thing.key))
+  const holding = new Set(
+    film.flatMap((own) => (lost.has(own.thing.key) ? [] : above(own).map(({ thing }) => thing.key))),
+  )
+  const away = [...lost].filter((key) => !holding.has(key))
+  const whole = away.filter((key) => {
+    const { up } = filmBy.get(key)!.thing
+    return !lost.has(up) || holding.has(up)
+  })
+  return { gone: whole as doom.NodeId[], emptied: [...lost].filter((key) => holding.has(key)) as doom.NodeId[] }
+}
+
+function losing(view: doom.Doom, frame: doom.Node, gone: readonly doom.NodeId[]): string[] {
+  const away = new Set<string>(gone.flatMap((id) => [id, ...doom.descendantsOf(view, id).map((each) => each.id)]))
+  return doom.descendantsOf(view, doom.slideOf(view, frame.id) ?? frame.id).flatMap((node) => {
+    const motion = doom.propOf(node, "motion")
+    const told = away.has(node.id) ? motion !== undefined : referredTo(motion).some((id) => away.has(id))
+    return told ? [doom.propOf(node, "name") ?? node.id] : []
+  })
+}
+
+function thingsOver(view: doom.Doom, frame: doom.Node, wide: number): Pick<Part, "held" | "thing">[] {
+  const box = doom.propOf(frame, "box")!
+  if (box.rotation !== 0 || box.flipH || box.flipV) return []
+  const row = doom.childrenOf(view, doom.parentOf(frame)!.id)
+  const held = heldOf(view, row.slice(row.findIndex(({ id }) => id === frame.id) + 1))
+  const things = thingsIn(held, wide, { x: -box.x, y: -box.y })
+  const known = new Map(heldAll(held).map((each) => [each.key, each]))
+  return things.map((thing) => ({ thing, held: known.get(thing.key)! }))
+}
+
+function staleOutside(view: doom.Doom, frame: doom.Node, { was, filmFor, freshOf }: Match): Doubt[] {
+  const inside = new Set(doom.descendantsOf(view, frame.id))
+  const slide = doom.slideOf(view, frame.id) ?? frame.id
+  const others = doom.descendantsOf(view, slide).filter((node) => !inside.has(node))
+  return was.flatMap((old) => {
+    const fresh = freshOf(old)
+    if (filmFor(old) !== undefined || old.thing.sort !== "words") return []
+    if (fresh !== undefined && sameWords(saysOf(fresh), old.thing.text)) return []
+    const reads = fresh === undefined ? "" : saysOf(fresh)
+    const own = others.filter(
+      (node) => doom.propOf(node, "name") === old.held.name && doom.propOf(node, "text")?.chars === old.thing.text,
+    )
+    return own.map(({ id }) => ({ id, reads }))
+  })
+}
+
+export function swapOf(
+  view: doom.Doom,
+  frame: doom.Node,
+  screens: readonly [Screen, Screen],
+  { wide, scale, sharp, original }: Laid,
+): Swap {
+  const { parts, original: under, page } = shownParts(view, frame.id)
+  const match = matchOf(view, parts, screens, wide)
+  const { film, filmBy, both } = match
+  const props = new Map<doom.NodeId, Values>()
+  const set = (id: doom.NodeId, values: Values) => {
+    if (Object.keys(values).length > 0) props.set(id, { ...props.get(id), ...values })
+  }
+  const boxOf = ({ held }: Part) =>
+    (props.get(held.key as doom.NodeId)?.box as doom.Props["box"] | undefined) ?? held.props.box!
+  const places = placesIn(match, scale, boxOf)
+  const covers = coversOf(match, thingsOver(view, frame, wide))
+  const { out, astray } = keptOut(match, (own) =>
+    covers.flatMap(({ thing, under }) => (under.includes(own) ? [thing] : [])),
+  )
+  const changed = new Map<doom.NodeId, string>()
+  const [moved, kept]: [doom.NodeId[], doom.NodeId[]] = [[], []]
+  const [unsure, left]: [Doubt[], Doubt[]] = [[], []]
+  const veiled: string[] = []
+  for (const own of film) {
+    const pair = both(own)
+    if (pair === undefined) continue
+    const id = own.thing.key as doom.NodeId
+    if (astray.has(pair.fresh) && sameWords(own.thing.text, pair.old.thing.text)) {
+      set(id, { hidden: true })
+      veiled.push(saysOf(pair.fresh))
+      continue
+    }
+    const made = redrawn(own, pair, places, { scale, sharp, keptOut: out.has(pair.fresh) })
+    set(id, made.values)
+    if (made.says !== undefined) changed.set(id, made.says)
+    if (made.moved === true) moved.push(id)
+    if (made.kept === true) kept.push(id)
+    if (made.unsure !== undefined) unsure.push({ id, reads: made.unsure })
+    if (made.left !== undefined) left.push({ id, reads: made.left })
+  }
+  const placed = placedWith(match, wide, boxOf)
+  for (const cover of covers) {
+    const box = placed.follow(cover)
+    if (cover.own !== undefined && box !== undefined) set(cover.own.held.key as doom.NodeId, { box })
+    const over = cover.own === undefined ? cover.thing : placed.moved(cover.own)
+    for (const own of cover.under) {
+      if (both(own) === undefined || covered(over, placed.moved(own)) > covered(cover.thing, own.thing) - uncovered)
+        continue
+      set(own.held.key as doom.NodeId, { hidden: true })
+      veiled.push(saysOf(both(own)!.fresh))
+    }
+  }
+  for (const { thing, under } of covers.filter(({ own }) => own === undefined)) {
+    const known = new Set(under.map((own) => both(own)?.fresh))
+    const film = new Map(match.film.map((own) => [both(own)?.fresh, own]))
+    for (const part of match.now) {
+      if (part.thing.sort !== "words" || known.has(part) || out.has(part)) continue
+      const own = film.get(part)
+      if (own === undefined ? match.isNew(part) && isOver(thing, part.thing) : isOver(thing, placed.moved(own)))
+        veiled.push(saysOf(part))
+    }
+  }
+  const { gone, emptied } = goneFrom(match)
+  const lifted = liftedIn(match, ({ held }) => props.get(held.key as doom.NodeId)?.["hidden"] === true)
+  const stands = new Map(film.map((own) => [own, placed.moved(own)]))
+  const boxes = lifted.map(({ over, own }) => {
+    const holds = view.nodes.get(over.held.key as doom.NodeId)!.type !== "shape"
+    return places.under(own, holds ? over : match.above(over)[0])
+  })
+  for (const [at, { own }] of lifted.entries()) set(own.held.key as doom.NodeId, { box: boxes[at] })
+  for (const { own: cover, under } of covers) {
+    if (cover === undefined) continue
+    const isUnder = (over: Part) => film.indexOf(cover) < film.indexOf(over) || match.above(cover).includes(over)
+    const over = lifted.filter(
+      ({ over, own }) => (under.includes(own) || isOver(stands.get(cover)!, stands.get(own)!)) && isUnder(over),
+    )
+    for (const { own } of over) {
+      set(own.held.key as doom.NodeId, { hidden: true })
+      veiled.push(saysOf(both(own)!.fresh))
+    }
+  }
+  for (const id of emptied) set(id, unpainted)
+  const { added, names, doubted } = addedTo({
+    view,
+    frame,
+    match,
+    under: (page ?? under)?.id ?? null,
+    keptOut: out,
+    places,
+    lifted,
+  })
+  const paper = page ?? frame
+  const [was, now] = screens
+  const off = finest * scale
+  set(paper.id, mergedLooks(filled(doom.propOf(paper, "fills")), filled(was.fills), filled(now.fills), off).props)
+  if (under !== undefined) set(under.id, original)
+  const away = [...out].filter((part) => match.isNew(part) || match.filmFor(match.oldOf(part)!) === undefined)
+  return {
+    intent: { op: "redraw", target: frame.id, props: props as Redraw["props"], added, gone },
+    changed,
+    moved,
+    added: names,
+    gone: gone.map((id) => filmBy.get(id)!.held.name),
+    kept,
+    names: new Map(film.map(({ held }) => [held.key as doom.NodeId, held.name])),
+    unsure,
+    doubted,
+    lost: losing(view, frame, gone),
+    left,
+    out: [...away.map(saysOf), ...veiled],
+    stale: staleOutside(view, frame, match),
+  }
+}

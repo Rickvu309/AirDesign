@@ -11,6 +11,7 @@ import { busy, DrawingBudget, PictureWorker, pictureLimits, spent } from "../pla
 import type { Finished, FinishAsk, PhotoAsk, Place, Recorded, Shaded, ShadowAsk, Upright } from "./photo-asks.js"
 import { Ahead } from "./photo-ahead.js"
 import { KeptAnswers } from "./photo-kept.js"
+import { late } from "./photo-wait.js"
 import { isSaid, isScreen, type ReadPicture, screenName } from "./photo-screen.js"
 import type { PhotoService, PlaceAsk, Served, SplitAsk } from "./photo-service.js"
 
@@ -104,26 +105,6 @@ const partsOnly = (recipe: PhotoRecipe, held: PhotoRecipe): boolean =>
   (Object.keys(recipe) as (keyof PhotoRecipe)[]).every((part) => sameValue(recipe[part], held[part]))
 
 const refused = (refusal: PhotoRefused["refusal"]): PhotoRefused => ({ ok: false, refusal })
-
-function late(ms: number): {
-  readonly over: Promise<"waiting">
-  readonly left: () => boolean
-  readonly stop: () => void
-} {
-  let timer: NodeJS.Timeout | undefined
-  let left = false
-  const over = new Promise<"waiting">((resolve) => {
-    timer = setTimeout(
-      () => {
-        left = true
-        resolve("waiting")
-      },
-      Math.max(0, ms),
-    )
-    timer.unref()
-  })
-  return { over, left: () => left, stop: () => clearTimeout(timer) }
-}
 
 type ScreenSeen = {
   readonly ok: true
@@ -362,6 +343,27 @@ export class PhotoBench {
         },
       })
     return { ok: true, screen, lines: seen.words.length, name: screenName(seen.words) }
+  }
+
+  async found(
+    { db, email, store }: PhotoVisit,
+    { deck, asset }: { readonly deck: DeckId; readonly asset: StoredPicture },
+    ms: number,
+  ): Promise<Split | PhotoRefused> {
+    const opened = await openPhoto(db, { deck, sha256: asset, email }, store, undefined)
+    if (!opened.ok) return refused(opened.refusal)
+    const key = splitKey(asset, [])
+    const wait = late(ms)
+    const held = async () => {
+      await this.ahead.coming(key)
+      return this.answers.held(key)
+    }
+    const bytes = await Promise.race([held(), wait.over])
+    wait.stop()
+    if (bytes === "waiting") return refused("waiting")
+    if (bytes === undefined) return refused("split")
+    const { sheets: _sheets, layers, ...size } = JSON.parse(Buffer.from(bytes).toString()) as Parted & Sheets
+    return { ok: true, ...size, layers: layers.map((layer) => ("sheet" in layer ? { ...layer, sheet: asset } : layer)) }
   }
 
   private async guessed(asset: StoredPicture, read: () => Promise<Uint8Array | undefined>): Promise<boolean> {

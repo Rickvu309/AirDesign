@@ -11,9 +11,9 @@ enforce_folder_privacy: true
 public: [index.ts]
 door:
   index.ts:
-    photo-on.ts: [photoAsk, photoOn, photoScreen]
+    photo-on.ts: [photoAsk, photoOn, photoScreen, screenSwap]
     photo-shown.ts: [PhotoTurn, liveWrites, usePhotoShown]
     still-photo.ts: [useStillPhotos]
     photo-tools-seam.tsx: [PhotoBar, PhotoEditList]
-max_public_names: 11
+max_public_names: 12
 max_lines: 3400

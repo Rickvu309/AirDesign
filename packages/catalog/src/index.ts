@@ -82,6 +82,7 @@ export {
 } from "./logo-wire.js"
 
 export { storableText } from "./storable-text.js"
+export type { ScreenPart, ScreenParts, SwappedScreen } from "./screen-wire.js"
 export { photoSizeFor, photoSizes, photoViewPath, readPhotoSize, type PhotoSize } from "./photo-size.js"
 export {
   deckRoutes,

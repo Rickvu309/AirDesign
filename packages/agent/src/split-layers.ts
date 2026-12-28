@@ -16,7 +16,7 @@ const softness = 1.4
 const centred = 1.5
 const inMiddle = new Set(["button", "tag"])
 
-const hex = (rgb: Rgb): doom.Hex =>
+export const hex = (rgb: Rgb): doom.Hex =>
   `#${rgb
     .map((each) =>
       Math.min(255, Math.max(0, Math.round(each)))

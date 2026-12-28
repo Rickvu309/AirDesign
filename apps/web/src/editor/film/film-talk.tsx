@@ -46,7 +46,7 @@ export function FilmTalk({
 }) {
   const [said, setSaid] = useState<Announcement | null>(null)
   const say = (text: string) => setSaid((last) => ({ text, odd: last?.odd !== true }))
-  const photos = useFilmPhotos(client, client.deck, { say, used: silent, landed: silent })
+  const photos = useFilmPhotos(client, client.deck, { say, used: silent, landed: silent, look: silent })
   const { busy } = photos
   useEffect(() => onSending(busy), [busy, onSending])
   const told = useMemo(() => onceAsked(client.deck, onNow), [client, onNow])

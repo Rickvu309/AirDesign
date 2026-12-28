@@ -90,3 +90,6 @@ export const photoAsk = (deck: string): PhotoAsk => ({
 
 export const photoScreen = (deck: string, sha256: StoredPicture, signal: AbortSignal) =>
   posted(deckRoutes.photoScreen.path, deckRoutes.photoScreen.result, { deck, sha256 }, signal)
+
+export const screenSwap = (deck: string, sha256: StoredPicture, node: doom.NodeId, signal: AbortSignal) =>
+  posted(deckRoutes.photoSwap.path, deckRoutes.photoSwap.result, { deck, sha256, node }, signal)

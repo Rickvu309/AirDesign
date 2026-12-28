@@ -2,17 +2,18 @@ import { readStoredPicture, type StoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import { refused, told } from "../answer.js"
-import type { TraceCrop } from "../deck-host.js"
 import { defineOperation, type OperationContext, roots } from "../operation.js"
-import { painted, photoLayer, shownImage } from "../photo-layer.js"
+import { pictureAt } from "../film-photos.js"
+import { photoLayer, shownImage } from "../photo-layer.js"
 import { type SplitLayer, withGroups } from "../split-groups.js"
-import { layersIn, shapeLook, type Split } from "../split-layers.js"
+import type { Split } from "../split-layers.js"
 import { likenessOf } from "../split-like.js"
-import { splitAnswer } from "../split-words.js"
+import { screenSwap } from "../screen-swap.js"
+import { pieceOf, placedAt, shownOf } from "../split-piece.js"
+import { splitAnswer, swapAnswer } from "../split-words.js"
 
 const [mostLines, longestLine, mostLetters] = [400, 500, 8_000]
 const mostLayers = 2_000
-const nearlyAll = 0.002
 
 type Target = { readonly layer: doom.Node; readonly parent: doom.Node; readonly asset: StoredPicture }
 
@@ -59,64 +60,6 @@ function likeOf(at: OperationContext, like: unknown, layer: doom.Node): doom.Nod
   )
 }
 
-type Shown = { readonly crop?: TraceCrop; readonly at: TraceCrop }
-
-function shownOf(layer: doom.Node, box: doom.Props["box"], size: doom.Natural): Shown {
-  const all = painted(shownImage(layer)!, box, size)
-  const [x, y] = [Math.max(0, all.x), Math.max(0, all.y)]
-  const seen = { x, y, w: Math.min(box.w, all.x + all.w) - x, h: Math.min(box.h, all.y + all.h) - y }
-  const crop = { x: (x - all.x) / all.w, y: (y - all.y) / all.h, w: seen.w / all.w, h: seen.h / all.h }
-  return { at: seen, ...(crop.w > 1 - nearlyAll && crop.h > 1 - nearlyAll ? {} : { crop }) }
-}
-
-const always = [
-  "hidden",
-  "locked",
-  "mask",
-  "opacity",
-  "effects",
-  "sizing",
-  "cell",
-  "absolute",
-  "link",
-  "motion",
-] as const
-const kept = [...always, "radius", "strokes", "stroke"] as const
-
-const heldBy = (layer: doom.Node, props: readonly (typeof kept)[number][]) =>
-  Object.fromEntries(
-    props.flatMap((prop) => {
-      const value = doom.propOf(layer, prop)
-      return value === undefined ? [] : [[prop, value]]
-    }),
-  )
-
-function pieceOf(split: Split, layer: doom.Node, box: doom.Props["box"], shown: TraceCrop): doom.TreeNode {
-  const scale = shown.w / split.width
-  const page = split.layers.find((each) => each.parent < 0)!
-  const inside = layersIn(split, { x: -shown.x / scale, y: -shown.y / scale, scale }, page.id)
-  const name = doom.propOf(layer, "name") ?? "Screenshot"
-  const filled = shown.x + shown.y < 1 && shown.w > box.w - 1 && shown.h > box.h - 1
-  const look = split.clear || page.kind !== "shape" ? {} : { fills: shapeLook(page, scale).fills! }
-  const under: doom.TreeNode = {
-    type: "shape",
-    name: "Page",
-    props: { box: { ...shown, rotation: 0, flipH: false, flipV: false }, geometry: { kind: "rect" }, ...look },
-  }
-  return {
-    type: "frame",
-    name,
-    props: { ...heldBy(layer, kept), box, clip: !split.clear, ...(filled ? look : {}) },
-    children: filled || split.clear ? inside : [under, ...inside],
-  }
-}
-
-function placedAt(piece: doom.TreeNode, layer: doom.Node, { x, y }: doom.Props["box"]): doom.TreeNode {
-  const props = piece.props as Partial<doom.Props>
-  const box = props.box!
-  return { ...piece, props: { ...props, ...heldBy(layer, always), box: { ...box, x: box.x + x, y: box.y + y } } }
-}
-
 function checkFit(at: OperationContext, { layers, width }: Pick<Split, "layers" | "width">, wide: number) {
   const refuse = (note: string) => at.refuse(refused("field", { field: "target", note }))
   if (layers.length > mostLayers)
@@ -131,13 +74,42 @@ function checkFit(at: OperationContext, { layers, width }: Pick<Split, "layers" 
     )
 }
 
+const sizeOf = ({ width, height }: { readonly width?: number; readonly height?: number }) =>
+  width === undefined || height === undefined ? undefined : { width, height }
+
+async function swapped(at: OperationContext, target: unknown, image: unknown, lines: readonly string[], like: unknown) {
+  const wrong = (field: string, note: string) => at.refuse(refused("field", { field, note }))
+  const { id } = at.node(target, "target")
+  const { photo } = at
+  if (like !== undefined) return wrong("like", "Give image alone: the parts keep their names and their moves.")
+  if (photo === undefined) return wrong("target", "This server does not split screenshots.")
+  if (typeof image !== "string") return wrong("image", "Give the new screenshot, as fill.image takes it.")
+  const found = await pictureAt(at, image)
+  const swap = await screenSwap({
+    view: at.view,
+    target: id,
+    asset: found.asset,
+    words: lines,
+    split: photo.split,
+    size: async (asset, layer) => (layer === undefined ? sizeOf(found) : (await at.pictures([layer])).get(asset)),
+  })
+  if (!swap.ok) return at.refuse(told(false, { ...swap, field: swap.refusal === "unsplit" ? "target" : "image" }))
+  const added = await at.step(swap.intent)
+  const doubted = added.flatMap((each) => {
+    const reads = swap.doubted.get(doom.propOf(at.view.nodes.get(each), "name") ?? "")
+    return reads === undefined ? [] : [{ id: each, reads }]
+  })
+  return swapAnswer({ ...swap, unsure: [...swap.unsure, ...doubted] })
+}
+
 export const split = defineOperation({
   name: "split",
-  fields: ["target", "words", "like"],
+  fields: ["target", "words", "like", "image"],
   writes: true,
   guide: "photo",
   example: `split({ target: insert({ parent: slide, kind: "picture", name: "Orders", fill: { image: "brand:stripe.com" }, box: { x: 200, y: 100, w: 1200, h: 800 } }), words: ["Orders today", "New order"] })`,
-  run: async (at, { target, words, like }) => {
+  run: async (at, { target, words, like, image }) => {
+    if (image !== undefined) return swapped(at, target, image, linesOf(at, words), like)
     const { layer, parent, asset } = targetOf(at, target)
     const lines = linesOf(at, words)
     const other = like === undefined ? undefined : likeOf(at, like, layer)
@@ -165,7 +137,7 @@ export const split = defineOperation({
         }),
       )
     const group = pieceOf(made, layer, box, shown.at)
-    const [only, ...others] = group.children ?? []
+    const [, only, ...others] = group.children ?? []
     const straight = box.rotation === 0 && !box.flipH && !box.flipV
     const alone = made.clear && straight && only !== undefined && others.length === 0 ? only : undefined
     const piece = alone === undefined ? group : placedAt(alone, layer, box)

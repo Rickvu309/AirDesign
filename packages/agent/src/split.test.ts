@@ -1,57 +1,9 @@
-import type { DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
-import { callTool, type DeckHost, type Session, type SplitPart } from "./index.js"
-import { brandImages } from "./testing/brand-logos.js"
-import { memoryDecks, started } from "./testing/memory-decks.js"
-import { photoStandIn } from "./testing/photo-stand-in.js"
+import type { SplitPart } from "./index.js"
+import { type SplitAnswer, splitDeck as opened } from "./testing/split-deck.js"
 import { splitScreen } from "./testing/split-screen.js"
-
-type Answers = Awaited<ReturnType<ReturnType<typeof photoStandIn>["split"]>>
-
-async function opened() {
-  const decks = memoryDecks(started)
-  const photo = photoStandIn()
-  const later: Answers[] = []
-  const split: typeof photo.split = async (...asked) => {
-    const usual = await photo.split(...asked)
-    return later.shift() ?? usual
-  }
-  const host: DeckHost = {
-    ...decks,
-    images: brandImages,
-    measure: async () => ({ measure: doom.measureWith({}), missing: new Map() }),
-    photo: { ...photo, split },
-  }
-  let calls = 0
-  const session: Session = { agent: "split", mint: () => `minted${String(calls)}` }
-  const call = async (name: string, args: unknown) => {
-    session.once = `call${String((calls += 1))}`
-    return (await callTool(`airdesign_${name}`, args, session, host)).fields as Record<string, any>
-  }
-  const deck = (await call("execute", { script: "createDeck()" })).deck as DeckId
-  const run = (script: string) => call("execute", { deck, script: `const slide = get().slides[0]\n${script}` })
-  const insert = async () => {
-    const box = "{ x: 600, y: 300, w: 600, h: 400 }"
-    const under = `insert({ parent: slide, kind: "shape", name: "Behind", box: ${box} })`
-    const over = `insert({ parent: slide, kind: "shape", name: "Over", box: { x: 610, y: 310, w: 20, h: 20 } })`
-    const made = await run(
-      `${under}; const shot = insert({ parent: slide, kind: "picture", name: "Orders", fill: { image: "brand:stripe.com", fit: "fill" }, box: ${box} }); ${over}; shot`,
-    )
-    expect(made.ok, JSON.stringify(made)).toBe(true)
-    return made.result as string
-  }
-  const fold = () => decks.decks.get(deck)!
-  const nodes = () => doom.descendantsOf(fold(), doom.slidesOf(fold())[0]!.id)
-  const named = (name: string) => {
-    const node = nodes().find((each) => doom.propOf(each, "name") === name)
-    if (node === undefined) throw new Error(`no layer named ${name}`)
-    return node
-  }
-  const names = (of: doom.NodeId) => doom.childrenOf(fold(), of).map((node) => doom.propOf(node, "name"))
-  return { call, deck, run, insert, fold, named, names, photo, later }
-}
 
 const screen = { ok: true, width: 1200, height: 800, clear: false } as const
 
@@ -68,7 +20,7 @@ describe("the split operation", () => {
     expect(names(slide)).toEqual([...order, "Behind", "Orders", "Over"])
     expect(named("Orders").id).toBe(result.id)
     expect(doom.propOf(named("Orders"), "box")).toMatchObject({ x: 600, y: 300, w: 600, h: 400 })
-    expect(names(result.id)).toEqual(["Card Orders today", "Words"])
+    expect(names(result.id)).toEqual(["Original screenshot", "Card Orders today", "Words"])
     const card = named("Card Orders today")
     expect(doom.propOf(card, "box")).toMatchObject({ x: 50, y: 50, w: 300, h: 150 })
     expect(doom.propOf(card, "radius")).toBe(6)
@@ -103,7 +55,7 @@ describe("the split operation", () => {
     later.push({ ...screen, width: 90, height: 20, clear: true, layers: [page, line] })
     const fixed = await run(`split({ target: "${result.unsure[0].id}", words: "Lịch hẹn" })`)
     expect(fixed.result).toEqual({ id: named("Lịch hẹn").id })
-    expect(names(result.id)).toEqual(["Card Orders today", "Lịch hẹn"])
+    expect(names(result.id)).toEqual(["Original screenshot", "Card Orders today", "Lịch hẹn"])
     expect(doom.propOf(named("Lịch hẹn"), "text")?.chars).toBe("Lịch hẹn")
     expect(doom.propOf(named("Lịch hẹn"), "box")).toMatchObject({ x: 50 })
   })
@@ -171,7 +123,7 @@ describe("the split operation", () => {
     )
     later.push({ ...screen, layers: [splitScreen[0]!, ...people] })
     const { result } = await run(`split({ target: "${await insert()}" })`)
-    expect(names(result.id)).toEqual(["Row Ana", "Row Bo", "Row Cam"])
+    expect(names(result.id)).toEqual(["Original screenshot", "Row Ana", "Row Bo", "Row Cam"])
     expect(names(named("Row Bo").id)).toEqual(["Bo", "4 shifts"])
     expect(result.layers).toContainEqual(expect.stringContaining('"Row Bo"'))
     const row = doom.propOf(named("Row Bo"), "box")!
@@ -196,7 +148,7 @@ describe("the split operation", () => {
     const button = named("Button New order").id
     expect((await run(`remove({ targets: ["${button}"] })`)).ok).toBe(true)
     const { result } = await run(`split({ target: "${await insert()}", like: "${first}" })`)
-    expect(names(result.id)[0]).toBe("Card Orders today")
+    expect(names(result.id)[1]).toBe("Card Orders today")
     const { changed, added, gone } = result.compared
     expect(changed).toEqual([
       expect.stringMatching(/"Orders today" now says "Orders sent"$/u),
@@ -252,7 +204,7 @@ describe("the split operation", () => {
   ] as const)("keeps the screenshot when the service finds %s", async (_, answer, note) => {
     const { run, insert, named, later } = await opened()
     const id = await insert()
-    later.push(answer as Answers)
+    later.push(answer as SplitAnswer)
     const refused = await run(`split({ target: "${id}" })`)
     expect(refused).toMatchObject({ ok: false })
     expect(JSON.stringify(refused)).toContain(note)

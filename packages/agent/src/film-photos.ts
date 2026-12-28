@@ -193,7 +193,7 @@ async function pointedCut(at: OperationContext, photos: Photos, found: Found, as
 
 const idOf = (asset: string) => `photo-${asset.slice(0, 16)}`
 
-async function pictureAt(at: OperationContext, image: string, field = "image") {
+export async function pictureAt(at: OperationContext, image: string, field = "image") {
   const images = await at.images([image], field)
   const problem = pictureProblem(image, field, images)
   if (problem !== undefined) return at.refuse(problem)

@@ -9,5 +9,6 @@ public:
   - photo-host.ts
   - photo-recording.ts
   - photo-service.ts
-max_public_names: 18
+  - photo-swap.ts
+max_public_names: 20
 max_lines: 2660

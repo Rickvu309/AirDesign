@@ -12,6 +12,7 @@ import {
 } from "./media-routes.js"
 import { oauthRoutes } from "./oauth-routes.js"
 import { type PhotoRecipe, readPhotoAsk, readPhotoEdit, readPhotoRecipe } from "./photo-recipe.js"
+import { readScreenSwap, screenAnswers } from "./screen-wire.js"
 import { readStoredPicture, type StoredPicture } from "./stored-picture.js"
 import {
   fieldRefusal,
@@ -159,6 +160,8 @@ export const deckRoutes = {
   photo: { path: "/decks/photo", read: readPhotoEdit, result: decode(photoAnswer) },
   photoRecipe: { path: "/decks/photo/recipe", read: readPhotoAsk, result: decode(recipeAnswer) },
   photoScreen: { path: "/decks/photo/screen", read: readPhotoAsk, result: decode(screenAnswer) },
+  photoParts: { path: "/decks/photo/parts", read: readPhotoAsk, result: screenAnswers.found },
+  photoSwap: { path: "/decks/photo/swap", read: readScreenSwap, result: screenAnswers.swapped },
 } as const
 
 export const deckExportRoute = {

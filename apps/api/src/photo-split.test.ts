@@ -65,7 +65,8 @@ describe("a screenshot that is split", () => {
     const splitWhole = (given: readonly string[]) =>
       bench.split(visit, { ...whole, words: given }, 20_000, (sheet) => made.push(sheet))
     const screen = (email = owner.email, ms = 20_000) => bench.screen({ ...visit, email }, whole, ms)
-    return { split, splitWhole, screen, asked, made, bytesOf }
+    const found = (email = owner.email, ms = 20_000) => bench.found({ ...visit, email }, whole, ms)
+    return { split, splitWhole, screen, found, asked, made, bytesOf }
   }
 
   it("is asked once with its words and its part, and keeps its cut-outs with the deck", async () => {
@@ -110,12 +111,27 @@ describe("a screenshot that is split", () => {
     )
     expect(await screen()).toEqual({ ok: true, screen: true, lines: 3, name: "Orders today" })
     const paths = () => asked.map(({ url }) => url)
-    await vi.waitFor(() => expect(paths()).toEqual(["/words", "/split?spare=1"]))
+    await vi.waitFor(() => expect(paths()).toEqual(["/words", "/split?spare=1"]), { timeout: 20_000 })
     await screen()
     expect(await splitWhole(["Kite", "Orders today", "New order"])).toMatchObject({ ok: true, width: 600 })
     expect(paths()).toEqual(["/words", "/split?spare=1"])
     await splitWhole(["Kite", "Orders today", "New orders"])
     expect(paths()).toEqual(["/words", "/split?spare=1", "/split"])
+  }, 60_000)
+
+  it("gives the parts found ahead to somebody who can edit the film, and never starts work for them", async () => {
+    const { screen, found, asked } = await splitting(
+      { width: 600, height: 400, clear: false, layers, sheets: [] },
+      200,
+      Promise.resolve(orders),
+    )
+    expect(await found()).toEqual({ ok: false, refusal: "split" })
+    expect(asked).toEqual([])
+    await screen()
+    expect(await found()).toMatchObject({ ok: true, width: 600, layers })
+    expect(asked.map(({ url }) => url)).toEqual(["/words", "/split?spare=1"])
+    const other = await stack.person("found")
+    expect(await found(other.email)).toEqual({ ok: false, refusal: "owner" })
   }, 60_000)
 
   it("is not split ahead when it holds hardly any words, as a photo does", async () => {

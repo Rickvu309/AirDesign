@@ -4,6 +4,7 @@ import { quote } from "@airdesign/taste"
 import type { SplitLayer } from "./split-groups.js"
 import type { Split } from "./split-layers.js"
 import type { Likeness } from "./split-like.js"
+import type { Swap } from "./split-swap.js"
 
 const mostTold = 60
 const mostUnsure = 80
@@ -115,6 +116,55 @@ export function splitAnswer(view: doom.Doom, id: doom.NodeId, split: Split, like
     layers: told,
     ...(likeness === undefined ? {} : { compared: likeness.tell(ids) }),
     ...(unsure.length > 0 ? { unsure: unsure.slice(0, mostUnsure) } : {}),
+    ...(notes.length > 0 ? { note: notes.join(" ") } : {}),
+  }
+}
+
+const short = <Item>(items: readonly Item[]) => items.slice(0, mostTold)
+
+export function swapAnswer(swap: Swap) {
+  const { intent, changed, moved, added, gone, kept, unsure, lost, names, left, out, stale } = swap
+  const notes = [
+    ...(kept.length > 0 ? ["What the film had changed itself stays as it was, listed in kept."] : []),
+    ...(unsure.length > 0
+      ? [
+          'The words in unsure could not be read for sure, so they are sharp pictures now. Read each on the new screenshot and send it: split({ target: "<its id>", words: "<the line>" }).',
+        ]
+      : []),
+    ...(left.length > 0
+      ? [
+          "The layers in left stay as they were, because it wasn't sure what they are now: reads is what the new screenshot seems to say there. Look at each, and change it yourself if it should.",
+        ]
+      : []),
+    ...(out.length > 0
+      ? [
+          "The words in out may be what the film had taken out or written over, so they were not put in, or were hidden. Show one only if a stranger may read it.",
+        ]
+      : []),
+    ...(stale.length > 0
+      ? ["The layers in outside were taken out of this frame and still show the old screenshot's words."]
+      : []),
+    ...(lost.length > 0
+      ? [
+          `These layers move, or point at something, that is no longer on the screenshot: ${short(lost).map(quote).join(", ")}. Look at their moves.`,
+        ]
+      : []),
+    ...(added.length > 0 ? ["Look at what was added for private details before you show the film."] : []),
+  ]
+  const named = (id: doom.NodeId) => `${id} ${quote(names.get(id) ?? "")}`
+  return {
+    id: intent.target,
+    changed: short([...changed]).map(
+      ([id, says]) => `${named(id)} ${says === "" ? "looks different" : `now says ${quote(says)}`}`,
+    ),
+    moved: short(moved).map(named),
+    added: short(added).map((name) => `${quote(name)}`),
+    gone: short(gone).map((name) => `${quote(name)}`),
+    ...(kept.length > 0 ? { kept: short(kept).map(named) } : {}),
+    ...(unsure.length > 0 ? { unsure: unsure.slice(0, mostUnsure) } : {}),
+    ...(left.length > 0 ? { left: left.slice(0, mostUnsure) } : {}),
+    ...(out.length > 0 ? { out: short(out).map((text) => `${quote(text)}`) } : {}),
+    ...(stale.length > 0 ? { outside: stale.slice(0, mostUnsure) } : {}),
     ...(notes.length > 0 ? { note: notes.join(" ") } : {}),
   }
 }
