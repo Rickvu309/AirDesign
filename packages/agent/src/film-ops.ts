@@ -28,6 +28,7 @@ import {
   movesLayers,
   onLayers,
   readFlat,
+  shotBefore,
   updateFlat,
   updateLayer,
 } from "./film-flat.js"
@@ -136,6 +137,12 @@ function shotNode(at: OperationContext, target: unknown): doom.NodeId {
   return doom.slideOf(at.view, node.id) ?? node.id
 }
 
+function inOrder(at: OperationContext, { before, ...asked }: Fields): Fields {
+  if (before === undefined) return asked
+  if (asked.after !== undefined) wrongIn(at)("before", "Give before or after, not both.")
+  return { ...asked, after: shotBefore(at, before) }
+}
+
 const insert = defineOperation({
   name: "insert",
   fields: ["kind", "after", "image", "cutOut", "thick", "core", "colors", "sides", ...shotFields],
@@ -143,7 +150,8 @@ const insert = defineOperation({
   open: {},
   example: 'insert({ kind: "shot", photo, words: "KITE", camera: "push" })',
   run: async (at, fields) => {
-    const { kind, ...given } = fields
+    const { kind, ...told } = fields
+    const given = kind === "shot" ? inOrder(at, told) : told
     if (kind === "photo") {
       const id = await insertPhoto(at, given)
       if (given.cutOut !== undefined || given.thick !== undefined) await readAgain(at, id)

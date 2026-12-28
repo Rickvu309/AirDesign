@@ -33,6 +33,15 @@ function alikeIn({ point, comma, clock }: doom.NumberForm, bare: string): number
   return Number(`${bare.startsWith("-") ? "-" : ""}${groups.join("")}.${part ?? "0"}`)
 }
 
+const wordsOf = (chars: string, { at, text }: doom.NumberForm) =>
+  [chars.slice(0, at), chars.slice(at + text.length)].map((part) => part.trim().toLowerCase().replace(/s$/, ""))
+
+function wordedIn(chars: string, shown: doom.NumberForm | undefined, said: string): string | undefined {
+  const form = doom.numberFormOf(said)
+  if (shown === undefined || form === undefined || form.text === said.trim()) return undefined
+  return doom.sameValue(wordsOf(chars, shown), wordsOf(said, form)) ? form.text : undefined
+}
+
 export function numberIn(at: OperationContext, field: string, said: string, layer: doom.NodeId): number {
   const wrong = wrongIn(at)
   const chars = charsOf(at, layer)
@@ -44,6 +53,8 @@ export function numberIn(at: OperationContext, field: string, said: string, laye
     return said.split(":").reduce((all, each) => all * 60 + Number(each), 0)
   }
   if (shown !== undefined && isSaid(chars, shown, said)) return doom.numberValueOf(shown)
+  const worded = wordedIn(chars, shown, said)
+  if (worded !== undefined) return numberIn(at, field, worded, layer)
   const bare = bareOf(said)
   const alike = shown && alikeIn(shown, bare)
   if (alike !== undefined) return alike
@@ -81,6 +92,8 @@ function counted(at: OperationContext, count: unknown, layer: doom.NodeId): Fiel
   const shown = doom.numberValueOf(form)
   if (shown !== goal && laterNumber(chars, form, goal)) wrongIn(at)("count", firstCounts(form))
   if (form.clock === true) return shown === 0 ? { from: { count: goal } } : { to: { count: shown === goal ? 0 : goal } }
+  if (goal === 0 && shown > 0)
+    at.noted(() => [`It counts from ${form.text} down to 0. To count up from 0 to ${form.text}, write count: true.`])
   return shown === goal ? { from: { count: 0 } } : { to: { count: goal } }
 }
 

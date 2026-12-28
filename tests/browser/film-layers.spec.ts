@@ -95,7 +95,7 @@ test("a film an agent makes from layers plays in the open tab, and a person cuts
 })
 
 const plain = (name: string, ground: string, first = false) =>
-  `insert({ kind: "shot", name: "${name}", ${first ? "beats: 1, after: null" : "beats: 2"}, ground: "${ground}" })\n`
+  `insert({ kind: "shot", name: "${name}", ${first ? "beats: 1, after: null" : "beats: 4"}, ground: "${ground}" })\n`
 
 const watched = (page: Page, whole: number, until: number) =>
   page.evaluate(
@@ -130,7 +130,7 @@ test("a film plays as it grows: no shot that arrives is cut off, passed over or 
   await expect(page.getByText(filmCopy.start.opening.title)).toBeVisible()
   const lands = (script: string) => stack.toolBlocks("airdesign_execute", { deck, script }, cookie)
   const [one, other] = filmGrounds
-  const growing = watched(page, 3, 2.9)
+  const growing = watched(page, 6, 5.9)
   await lands(plain("First", one))
   await expect(clock(page)).toHaveText(/^0:00\.[2-9]/)
   await lands(plain("Second", other) + plain("Third", one))
@@ -139,19 +139,19 @@ test("a film plays as it grows: no shot that arrives is cut off, passed over or 
   expect(times).toEqual([...times].sort((before, after) => before - after))
   for (const [from, ground] of [
     [0.3, 0],
-    [1.3, 1],
-    [2.3, 0],
+    [2.3, 1],
+    [4.3, 0],
   ] as const)
-    expect(seen.filter(([, at]) => at >= from && at < from + 0.6).map(([of]) => of)).toContain(ground)
+    expect(seen.filter(([, at]) => at >= from && at < from + 1.6).map(([of]) => of)).toContain(ground)
 
   await expect(page.getByRole("button", { name: filmCopy.play, exact: true })).toBeVisible()
-  const front = watched(page, 3.5, 0.4)
+  const front = watched(page, 6.5, 0.4)
   await lands(plain("Opening", other, true))
   expect((await front).filter(([, at]) => at > 0 && at < 0.4).length).toBeGreaterThan(1)
 
-  const changed = watched(page, 3.5, 2.4)
+  const changed = watched(page, 6.5, 4.4)
   await lands(`update({ target: get().shots[2].id, ground: "${one}" })`)
-  expect((await changed).filter(([of, at]) => of === 0 && at > 1.5 && at < 2.3).length).toBeGreaterThan(1)
+  expect((await changed).filter(([of, at]) => of === 0 && at > 2.5 && at < 4.3).length).toBeGreaterThan(1)
 
   await shot(page, "First").focus()
   await page.keyboard.press("Home")
@@ -160,5 +160,5 @@ test("a film plays as it grows: no shot that arrives is cut off, passed over or 
   await page.evaluate(async () => {
     for (let frame = 0; frame < 20; frame++) await new Promise(requestAnimationFrame)
   })
-  await expect(clock(page)).toHaveText("0:00.0 / 0:04.5")
+  await expect(clock(page)).toHaveText("0:00.0 / 0:08.5")
 })

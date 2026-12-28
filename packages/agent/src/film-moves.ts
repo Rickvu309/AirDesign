@@ -105,8 +105,26 @@ function maskInside(asked: Fields, fresh: boolean): Fields {
   return mask === undefined || !plain(pose) ? asked : { ...rest, [name]: { mask, ...pose } }
 }
 
-export function besidePose(at: OperationContext, told: Fields, fresh = true): Fields {
-  const asked = maskInside(told, fresh)
+const partings: readonly unknown[] = ["letter", "word", "line"]
+
+function rolling(at: OperationContext, asked: Fields, rows: boolean): Fields {
+  const { from, to, steps } = asked
+  const poses: readonly unknown[] = [from, to, ...(Array.isArray(steps) ? steps : [])]
+  const rolls = poses.some((pose) => plain(pose) && pose.text !== undefined)
+  const by = [asked.by, ...poses.map((pose) => (plain(pose) ? pose.by : undefined))].find((each) => each !== undefined)
+  if (!rolls || !partings.includes(by)) return asked
+  const gone: readonly string[] = rows ? ["by"] : ["by", "every", "order"]
+  const whole = (pose: unknown) => (plain(pose) ? clears(pose, gone) : pose)
+  at.noted(() => ["Words that change to other words roll by themselves, letter by letter, so by was left out."])
+  return {
+    ...clears(asked, gone),
+    ...(from === undefined ? {} : { from: whole(from) }),
+    ...(to === undefined ? {} : { to: whole(to) }),
+  }
+}
+
+export function besidePose(at: OperationContext, told: Fields, fresh = true, rows = false): Fields {
+  const asked = rolling(at, maskInside(told, fresh), rows)
   const next: Record<string, unknown> = { ...asked }
   for (const [name, other] of [
     ["show", "hide"],
@@ -137,7 +155,19 @@ function sayable(at: OperationContext, field: string, layer: doom.NodeId, words:
     wrongIn(at)(`${field}.word`, `${layer} does not say "${words}". It says "${chars.slice(0, 80)}".`)
 }
 
-function poseOf(at: OperationContext, field: string, value: unknown, to: Moved, more: readonly string[] = []) {
+function inOwnWords(at: OperationContext, { rotation, color, ...pose }: Fields, layer: doom.NodeId): Fields {
+  const node = at.view.nodes.get(layer)
+  const isLine = (doom.propOf(node, "fills") ?? []).length === 0 && (doom.propOf(node, "strokes") ?? []).length > 0
+  const paints = doom.propOf(node, "text") !== undefined ? "ink" : isLine ? "stroke" : "fill"
+  return {
+    ...(rotation === undefined ? {} : { rotate: rotation }),
+    ...(color === undefined ? {} : { [paints]: color }),
+    ...pose,
+  }
+}
+
+function poseOf(at: OperationContext, field: string, told: unknown, to: Moved, more: readonly string[] = []) {
+  const value = plain(told) ? inOwnWords(at, told, to.layer) : told
   if (!plain(value))
     return wrongIn(at)(field, "Give an object of what differs from the design, such as { y: 40, opacity: 0 }.")
   const unknown = Object.keys(value).find((name) => ![...poseFields, ...more].includes(name))

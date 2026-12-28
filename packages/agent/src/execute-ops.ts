@@ -11,6 +11,7 @@ import { imagesPerCall, laidAheadChars, shotsPerCall } from "./budget.js"
 import { budgeted, CallRefused, handBackIfDrawn, owedRest, unlessRefused } from "./call-budget.js"
 import type { DeckHost, Opened, Shot, Traced } from "./deck-host.js"
 import { barredIn, formatEntered, formatLeft, type InFormat, unkeptIn } from "./format-call.js"
+import { hostParts } from "./host-parts.js"
 import { leftEmpty, operationIn } from "./film-ops.js"
 import { askedField } from "./film-shot-fields.js"
 import { withCatalogFonts } from "./font-names.js"
@@ -155,25 +156,6 @@ export function newPlan(
 }
 
 const tracesPerCall = { deck: 4, film: 16 } as const
-
-function modelsOf({ host: { models }, opened: { deck } }: Plan): Pick<OperationContext, "models"> {
-  if (models === undefined) return {}
-  return { models: { keep: (bytes) => models.keep(deck, bytes), read: (sha256s) => models.read(deck, sha256s) } }
-}
-
-function photoOf({ host: { photo }, opened: { deck } }: Plan): Pick<OperationContext, "photo"> {
-  if (photo === undefined) return {}
-  return {
-    photo: {
-      recipes: (assets) => photo.recipes(deck, assets),
-      bake: (asset, recipe) => photo.bake(deck, asset, recipe),
-      shadow: (asset, shade) => photo.shadow(deck, asset, shade),
-      place: (asset, ask) => photo.place(deck, asset, ask),
-      split: (asset, ask) => photo.split(deck, asset, ask),
-      recording: (ask) => photo.recording(deck, ask),
-    },
-  }
-}
 
 type Nodes = { readonly view: { readonly nodes: ReadonlyMap<doom.NodeId, doom.Node> } }
 
@@ -450,8 +432,7 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
       laidOnce(view ?? plan, plan.host, plan.opened.deck, view ?? plan.view, slides, holds),
     fetches: plan.host.images !== undefined,
     images: (names, field) => fetched(plan, op, verb, names, field),
-    ...modelsOf(plan),
-    ...photoOf(plan),
+    ...hostParts(plan),
     look: async (pictures, needed = true) => {
       if (plan.looks >= shotsPerCall) return "many"
       plan.looks += 1
