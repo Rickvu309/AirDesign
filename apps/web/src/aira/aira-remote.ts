@@ -10,7 +10,7 @@ import type { WelcomeStarter, WelcomeSuggestions } from "@/aira/aira-welcome"
 import type { AiraOpening } from "@/aira/aira-opening"
 import type { AiraPointing } from "@/aira/use-target-until-dismissed"
 import type { AiraEnd, AiraExchange, OtherFile } from "@/aira/aira-chat"
-import { chatTitle } from "@/aira/aira-history"
+import { chatTitle, pastGreeting } from "@/aira/aira-chat-title"
 
 export type AiraRemote = {
   readonly ask: (text: string) => boolean
@@ -55,11 +55,14 @@ function unfinishedIn(exchanges: readonly AiraExchange[]): readonly OtherFile[] 
 
 export function airaNow(exchanges: readonly AiraExchange[], answering: boolean, settled: boolean): AiraNow {
   const last = exchanges.at(-1)
+  const about = pastGreeting(last?.asked ?? "")
+    .replace("https://", "")
+    .replace("http://", "")
   return {
     count: exchanges.length,
     said: exchanges.reduce((sum, { steps }) => sum + 1 + steps.filter(({ kind }) => kind === "added").length, 0),
     asked: last?.asked,
-    title: last === undefined ? undefined : chatTitle(last.asked.replace("https://", "").replace("http://", "")),
+    title: about === "" ? undefined : chatTitle(about),
     end: last?.end,
     answering,
     settled,
