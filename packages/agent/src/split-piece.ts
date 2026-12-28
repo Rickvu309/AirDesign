@@ -9,16 +9,15 @@ const nearlyAll = 0.002
 const screenshotName = "Original screenshot"
 const pageName = "Page"
 const secretsName = "Kept hidden"
-const coveredName = "Screenshot under the message"
 const secretsSize = 12
 
 export function shownParts(view: doom.Doom, frame: doom.NodeId) {
   const held = doom.childrenOf(view, frame)
-  const [original, covered] = [screenshotName, coveredName].map((name) =>
-    held.find(
-      (node) =>
-        doom.propOf(node, "hidden") === true && doom.propOf(node, "name") === name && shownImage(node) !== undefined,
-    ),
+  const original = held.find(
+    (node) =>
+      doom.propOf(node, "hidden") === true &&
+      doom.propOf(node, "name") === screenshotName &&
+      shownImage(node) !== undefined,
   )
   const secrets = held.find(
     (node) =>
@@ -26,7 +25,7 @@ export function shownParts(view: doom.Doom, frame: doom.NodeId) {
       doom.propOf(node, "name") === secretsName &&
       doom.propOf(node, "text") !== undefined,
   )
-  const [first, ...rest] = held.filter((node) => node !== original && node !== secrets && node !== covered)
+  const [first, ...rest] = held.filter((node) => node !== original && node !== secrets)
   const isPage =
     first !== undefined &&
     doom.propOf(first, "name") === pageName &&
@@ -37,7 +36,6 @@ export function shownParts(view: doom.Doom, frame: doom.NodeId) {
     parts,
     ...(original === undefined ? {} : { original }),
     ...(secrets === undefined ? {} : { secrets }),
-    ...(covered === undefined ? {} : { covered }),
     ...(isPage ? { page: first } : {}),
   }
 }
@@ -73,11 +71,6 @@ const screenshotUnder = (fills: doom.Props["fills"], box: doom.Props["box"]): do
   type: "shape",
   name: screenshotName,
   props: { box, geometry: { kind: "rect" }, fills, hidden: true, locked: true },
-})
-
-export const coveredUnder = (original: doom.Node): doom.TreeNode => ({
-  ...screenshotUnder(doom.propOf(original, "fills")!, doom.propOf(original, "box")!),
-  name: coveredName,
 })
 
 export type Shown = { readonly crop?: TraceCrop; readonly at: TraceCrop; readonly all: TraceCrop }
@@ -144,12 +137,4 @@ export function placedAt(piece: doom.TreeNode, layer: doom.Node, { x, y }: doom.
   const props = piece.props as Partial<doom.Props>
   const box = props.box!
   return { ...piece, props: { ...props, ...heldBy(layer, always), box: { ...box, x: box.x + x, y: box.y + y } } }
-}
-
-type Added = Extract<doom.Intent, { readonly op: "redraw" }>["added"][number]
-
-export function laidUnder(added: Added[], { parent, after }: Omit<Added, "pieces">, piece: doom.TreeNode): void {
-  const beside = added.findIndex((each) => each.parent === parent && each.after === after)
-  if (beside < 0) added.push({ parent, after, pieces: [piece] })
-  else added[beside] = { ...added[beside]!, pieces: [piece, ...added[beside]!.pieces] }
 }

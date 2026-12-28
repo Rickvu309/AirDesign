@@ -57,10 +57,10 @@ it("saves what the person changed, asks for the new parts, and lands them as one
   expect(pushed).toEqual([writes])
 })
 
-it.each(["out", "maybe"] as const)("says that a message lay over the new screenshot: %s", async (message) => {
+it("says that a message may lie over the new screenshot", async () => {
   const said = vi.spyOn(toast, "refusal")
-  await editor({ ok: true, ...swapped, message }).end()
-  expect(said.mock.calls.join()).toContain(filmCopy.screens.message[message])
+  await editor({ ok: true, ...swapped, message: "maybe" }).end()
+  expect(said.mock.calls.join()).toContain(filmCopy.screens.message)
 })
 
 it("leaves a layer where the person put it while the answer was on its way", async () => {
@@ -85,7 +85,7 @@ it.each([
   expect(pushed).toEqual([])
 })
 
-it("asks for the screenshot without the message when that hides what the app changed", async () => {
+it("asks for the screenshot without the message when one lies over it", async () => {
   const said = vi.spyOn(toast, "refusal")
   const { pushed, end } = editor({ ok: false, refusal: "covered" })
   await end()

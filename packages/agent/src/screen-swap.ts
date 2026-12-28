@@ -11,7 +11,6 @@ import { blurryFor, coveredNote } from "./split-needs.js"
 import { screenshotFills, shownOf, shownParts } from "./split-piece.js"
 import { insideOf, messageOver } from "./split-phone.js"
 import { type Swap, swapOf } from "./split-swap.js"
-import { isStillUnder, sharesWords, withUnder } from "./split-under.js"
 
 type Refused = Extract<PhotoSplit, { readonly ok: false }>
 type Spot = { readonly x: number; readonly y: number; readonly scale: number }
@@ -87,7 +86,7 @@ const grouped = (split: Extract<PhotoSplit, { readonly ok: true }>): Split => {
 }
 
 type Screenshot = Extract<PhotoSplit, { readonly ok: true }>
-type Message = { readonly name: string; readonly box: TraceCrop; readonly parts: readonly SplitPart[] }
+type Message = { readonly name: string; readonly box: TraceCrop }
 
 function withoutMessage(shot: Screenshot): { readonly shot: Screenshot; readonly message?: Message } {
   const { layers } = grouped(shot)
@@ -96,15 +95,14 @@ function withoutMessage(shot: Screenshot): { readonly shot: Screenshot; readonly
   if (groups.length === 0 || over === undefined) return { shot }
   const away = new Set(groups.map(({ id }) => id))
   for (const { id, parent } of layers) if (away.has(parent)) away.add(id)
-  const [parts, rest] = [true, false].map((isIn) => shot.layers.filter(({ id }) => away.has(id) === isIn))
-  return { shot: { ...shot, layers: rest! }, message: { name: groups[0]!.name, box: over.box, parts: parts! } }
+  const rest = shot.layers.filter(({ id }) => !away.has(id))
+  return { shot: { ...shot, layers: rest }, message: { name: groups[0]!.name, box: over.box } }
 }
 
-function withoutSame(layers: readonly SplitPart[], over: TraceCrop, { parts }: Message): readonly SplitPart[] {
-  if (!sharesWords(layers, parts)) return layers
-  const away = new Set(insideOf(layers, { box: over }).map(({ id }) => id))
-  return layers.filter(({ id, parent }) => parent < 0 || (!away.has(id) && !away.has(parent)))
-}
+const linesIn = ({ layers }: Screenshot, over: Pick<Message, "box">) =>
+  insideOf(layers, over)
+    .flatMap((part) => (part.kind === "shape" || part.text === undefined ? [] : [part.text]))
+    .join("\n")
 
 const laidIn = (box: TraceCrop, from: Spot, to: Spot): TraceCrop => ({
   x: (from.x + box.x * from.scale - to.x) / to.scale,
@@ -114,9 +112,9 @@ const laidIn = (box: TraceCrop, from: Spot, to: Spot): TraceCrop => ({
 })
 
 const isLaid = (layers: readonly SplitPart[], over: TraceCrop) =>
-  layers.some(({ kind, box }) => {
+  layers.some(({ kind, parent, box }) => {
     const off = [box.x - over.x, box.y - over.y, box.x + box.w - over.x - over.w]
-    return kind !== "words" && off.every((each) => Math.abs(each) < nearly * over.w)
+    return kind !== "words" && parent >= 0 && off.every((each) => Math.abs(each) < nearly * over.w)
   })
 
 const pageOf = ({ layers }: { readonly layers: readonly SplitLayer[] }) => layers.find(({ parent }) => parent < 0)!
@@ -166,26 +164,10 @@ const isSeen = (box: TraceCrop, { x, y, scale }: Spot, window: TraceCrop) =>
 function screenHolding(view: doom.Doom, id: doom.NodeId) {
   for (let at = view.nodes.get(id); at !== undefined; at = view.nodes.get(doom.parentOf(at)?.id as doom.NodeId)) {
     if (at.type === "slide") return undefined
-    const { original, covered } = shownParts(view, at.id)
-    if (original !== undefined) return { frame: at, original, covered }
+    const { original } = shownParts(view, at.id)
+    if (original !== undefined) return { frame: at, original }
   }
   return undefined
-}
-
-async function uncovered(
-  was: Screenshot,
-  { box: over }: Message,
-  at: Spot,
-  covered: doom.Node,
-  { split, size }: Pick<SwapAsk, "split" | "size">,
-): Promise<Screenshot> {
-  const [box, asset] = [doom.propOf(covered, "box")!, readStoredPicture(shownImage(covered)!.asset)!]
-  const shown = shownOf(covered, box, (await size(asset, covered)) ?? { width: box.w, height: box.h })
-  const before = await split(asset, { words: [], ...(shown.crop === undefined ? {} : { crop: shown.crop }) })
-  if (!before.ok) return was
-  const { shot } = withoutMessage(before)
-  const spot = { x: box.x + shown.at.x, y: box.y + shown.at.y, scale: shown.at.w / shot.width }
-  return { ...was, layers: withUnder(was.layers, over, shot.layers, [spot, at]) }
 }
 
 export async function screenSwap({ view, target, asset, words, split, size }: SwapAsk): Promise<Swapped> {
@@ -198,7 +180,7 @@ export async function screenSwap({ view, target, asset, words, split, size }: Sw
   }
   if (held === undefined || was === undefined)
     return refuse("unsplit", "This frame doesn't hold a screenshot that split took apart, so nothing can be compared.")
-  const { frame, original, covered } = held
+  const { frame, original } = held
   const box = doom.propOf(original, "box")!
   const shown = shownOf(original, box, (await size(was, original)) ?? { width: box.w, height: box.h })
   const [old, fresh] = await Promise.all([
@@ -211,57 +193,28 @@ export async function screenSwap({ view, target, asset, words, split, size }: Sw
   if (blurry !== undefined) return refuse("blurry", blurry)
   const isHeld = (name: string) => doom.descendantsOf(view, frame.id).some((node) => doom.propOf(node, "name") === name)
   const [seen, now] = [withoutMessage(old), withoutMessage(fresh)]
-  const isKnown = seen.message !== undefined && (covered !== undefined || isHeld(seen.message.name))
-  const lying = isKnown ? seen.message : undefined
-  const bare = lying === undefined ? old : seen.shot
-  const at = { x: box.x + shown.at.x, y: box.y + shown.at.y, scale: shown.at.w / bare.width }
-  const [before, after] = [
-    lying === undefined || covered === undefined ? bare : await uncovered(bare, lying, at, covered, { split, size }),
-    now.shot,
-  ]
+  const lying = seen.message !== undefined && isHeld(seen.message.name) ? seen.message : undefined
+  const [before, after] = [lying === undefined ? old : seen.shot, now.shot]
+  const at = { x: box.x + shown.at.x, y: box.y + shown.at.y, scale: shown.at.w / before.width }
   if (!isSamePage(before, after))
     return refuse("other", "This looks like another page of the app: almost none of its words are on the old one.")
   const scale = scaleFor(before, after, at.scale, shown.all.w)
   const spot = { x: box.x + shown.all.x, y: box.y + shown.all.y, scale }
   const window = { ...shown.at, x: at.x, y: at.y }
-  const isInShot = now.message !== undefined && isSeen(now.message.box, spot, window)
-  const message = isInShot ? now.message : undefined
+  if (now.message !== undefined && isSeen(now.message.box, spot, window))
+    return refuse("covered", coveredNote(now.message.name))
   const stood = seen.message === undefined ? messageOver(old.layers, old) : undefined
-  const [then, there] = [before.layers, after.layers].map((layers) => layers.filter(({ parent }) => parent >= 0))
-  if (message !== undefined) {
-    const over = laidIn(message.box, spot, at)
-    if (shown.crop !== undefined || stood !== undefined || !isStillUnder(then!, there!, over, [spot, at]))
-      return refuse("covered", coveredNote(message.name))
-  }
-  const whole =
-    message === undefined
-      ? after
-      : {
-          ...after,
-          layers: withUnder(
-            after.layers,
-            message.box,
-            withoutSame(before.layers, laidIn(message.box, spot, at), message),
-            [at, spot],
-          ),
-        }
-  const inWindow = grouped(shown.crop === undefined ? whole : within(whole, spot, window))
+  const inWindow = grouped(shown.crop === undefined ? after : within(after, spot, window))
   const { swap, check } = swapOf(view, frame, [screenOf(grouped(before), at), screenOf(inWindow, spot)], {
     wide: shown.at.w,
     scale: Math.max(at.scale, scale),
     sharp: Math.abs(at.scale / scale - 1) < snap,
     message: lying?.name,
-    covers: message !== undefined,
-    card: stood && { box: stood.box, stays: isLaid(there!, laidIn(stood.box, at, spot)) },
+    card: stood && { box: stood.box, stays: isLaid(after.layers, laidIn(stood.box, at, spot)) },
     original: originalAfter(asset, box, spot, after, shown.crop === undefined ? undefined : window),
   })
   const checked = checkedSwap(view, frame, swap, check)
   const maybe = messageOver(fresh.layers, fresh)
-  const isNews = now.message === undefined && maybe !== undefined && maybe.from !== stood?.from
-  return {
-    ok: true,
-    ...checked,
-    ...(message === undefined ? {} : { message: message.name }),
-    ...(isNews ? { maybe: maybe.from } : {}),
-  }
+  const isNews = maybe !== undefined && linesIn(fresh, maybe) !== (stood && linesIn(old, stood))
+  return { ok: true, ...checked, ...(isNews ? { maybe: maybe.from } : {}) }
 }

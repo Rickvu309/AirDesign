@@ -67,15 +67,25 @@ async function swapping(was: readonly SplitPart[], now: readonly SplitPart[], be
 
 const app = [title, half, ...list]
 
-it("leaves a message on the new screenshot out, keeps what it covers, and says so", async () => {
-  const now = [...bar("9:41"), half, ...message, row("Water the ivy", 700), ...list.slice(1)]
-  const { answer, shown, names } = await swapping([...bar("9:07"), ...app], now)
-  expect(answer.ok).toBe(true)
-  expect(shown).toEqual(["Good morning", "Water the ivy", "Turn the basil", "Feed the cactus"])
-  expect(names).not.toContain("Mum")
-  expect(answer.result.note).toContain('"Message from Mum" lay over the new screenshot')
-  expect(answer.result).not.toHaveProperty("left")
-  expect(answer.result.added).toEqual([])
+const covering = (rows: readonly SplitPart[]) => [...bar("9:41"), half, ...message, ...rows]
+
+it("changes nothing when a message lies over the new screenshot, and asks for one without it", async () => {
+  const { answer, shown, names } = await swapping(
+    [...bar("9:07"), ...app],
+    covering([row("Water the ivy", 700), ...list.slice(1)]),
+  )
+  expect(answer).toMatchObject({ ok: false, refusal: "covered" })
+  expect(answer.note).toContain('"Message from Mum" lies over the new screenshot')
+  expect(shown).toEqual(["Good morning", "Water the fern", "Turn the basil", "Feed the cactus"])
+  expect(names).not.toContain("Message from Mum")
+})
+
+it("takes a new screenshot whose message lies outside the part that the film shows", async () => {
+  const deck = await splitDeck(undefined, { width, height })
+  const target = await phoneIn(deck, [...bar("9:07"), ...app], 508)
+  deck.later.push(screen([...bar("9:07"), ...app]), screen(covering([row("Water the ivy", 700), ...list.slice(1)])))
+  expect((await deck.run(`split({ target: "${target}", image: "brand:figma.com" })`)).ok).toBe(true)
+  expect(shownIn(deck.fold(), target)).toEqual(["Water the ivy", "Turn the basil", "Feed the cactus"])
 })
 
 it("takes the old message away with its screenshot, and shows its name where the app now does", async () => {
@@ -102,52 +112,10 @@ it("keeps a phone's bar that was asked for, with its new time", async () => {
   expect(shown).toContain("9:41")
 })
 
-it.each([
-  ["hidden", (id: string) => `update({ target: "${id}", hidden: true })`, []],
-  ["removed", (id: string) => `remove({ target: "${id}" })`, []],
-  ["rewritten", (id: string) => `update({ target: "${id}", text: "Hello" })`, ["Hello"]],
-])("keeps what was %s so after a message came over it and went again", async (_, edit, kept) => {
-  const [clean, covered] = [
-    [...bar("9:07"), ...app],
-    [...bar("9:41"), half, ...message, ...list],
-  ]
-  const deck = await splitDeck(undefined, { width, height })
-  const target = await phoneIn(deck, clean)
-  await deck.run(edit(deck.named("Good morning").id))
-  const swap = async (...screens: (readonly SplitPart[])[]) => {
-    deck.later.push(...screens.map(screen))
-    return deck.run(`split({ target: "${target}", image: "brand:figma.com" })`)
-  }
-  await swap(clean, covered)
-  await swap(covered, covered, clean)
-  const { result } = await swap(covered, clean, clean)
-  expect(result.added).toEqual([])
-  expect(shownIn(deck.fold(), target)).toEqual([...kept, "Water the fern", "Turn the basil", "Feed the cactus"])
-  expect(deck.names(target as doom.NodeId)).not.toContain("Screenshot under the message")
-})
-
 it("names a card that comes with the new screenshot and may be a message", async () => {
   const priced = [...list, says("€12", [900, 700, 80, 34]), says("€9", [900, 800, 60, 34])]
   const { answer } = await swapping([...bar("9:07"), title, ...priced], [...bar("9:41"), ...message, ...priced])
   expect(answer.result.note).toContain('from "Mum", may be a message')
-})
-
-const covering = (rows: readonly SplitPart[]) => [...bar("9:41"), half, ...message, ...rows]
-
-it("changes nothing when the app changed right under the message, and asks for the screenshot without it", async () => {
-  const [seen, other] = [row("Move the palm", 520), row("Cut the ivy", 520)]
-  const { answer, shown } = await swapping([...bar("9:07"), title, half, seen, ...list], covering([other, ...list]))
-  expect(answer).toMatchObject({ ok: false, refusal: "covered" })
-  expect(answer.note).toContain('"Message from Mum" lies over the top of the new screenshot')
-  expect(shown).toEqual(["Good morning", "Move the palm", "Water the fern", "Turn the basil", "Feed the cactus"])
-})
-
-it("changes nothing when a message lies over a screenshot that the film shows cut", async () => {
-  const deck = await splitDeck(undefined, { width, height })
-  const target = await phoneIn(deck, [...bar("9:07"), ...app], 940)
-  deck.later.push(screen([...bar("9:07"), ...app]), screen(covering(list)))
-  const answer = await deck.run(`split({ target: "${target}", image: "brand:figma.com" })`)
-  expect(answer).toMatchObject({ ok: false, refusal: "covered" })
 })
 
 const priced = [...list, says("\u20ac12", [900, 700, 80, 34]), says("\u20ac9", [900, 800, 60, 34])]
@@ -177,4 +145,10 @@ it("names a card again that may be a message when the last one from the same sen
   const sure = covering(priced)
   const { answer } = await swapping(sure, maybe)
   expect(answer.result.note).toContain('from "Mum", may be a message')
+})
+
+it("names a second card from the same sender when it says something else", async () => {
+  const other = [...bar("9:41"), ...message.slice(0, 3), says("Bring the key", [200, 235, 400, 34]), ...priced]
+  expect((await swapping(maybe, other)).answer.result.note).toContain('from "Mum", may be a message')
+  expect((await swapping(maybe, maybe)).answer.result).not.toHaveProperty("note")
 })

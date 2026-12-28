@@ -144,13 +144,8 @@ export function splitAnswer(view: doom.Doom, id: doom.NodeId, split: Split, like
 const short = <Item>(items: readonly Item[]) => items.slice(0, mostTold)
 
 export function swapAnswer(swap: Swap) {
-  const { intent, changed, moved, added, gone, kept, unsure, lost, names, left, out, stale, message, maybe } = swap
+  const { intent, changed, moved, added, gone, kept, unsure, lost, names, left, out, stale, maybe } = swap
   const notes = [
-    ...(message === undefined
-      ? []
-      : [
-          `${quote(message)} lay over the new screenshot, so it is left out. What the film shows under it stays as it was. Tell the person in one line, and that a screenshot without it shows the rest.`,
-        ]),
     ...(maybe === undefined ? [] : [maybeNote(maybe)]),
     ...(kept.length > 0 ? ["What the film had changed itself stays as it was, listed in kept."] : []),
     ...(unsure.length > 0

@@ -64,7 +64,7 @@ function cutNotes({ layers, width }: Split): string[] {
 }
 
 export const coveredNote = (name: string) =>
-  `Nothing was changed. ${quote(name)} lies over the top of the new screenshot, and the app under it may have changed. Tell the person so in one line and ask for the same screenshot without the message.`
+  `Nothing was changed. ${quote(name)} lies over the new screenshot and hides a part of the app. Tell the person so in one line and ask for the same screenshot without the message.`
 
 export const maybeNote = (from: string) =>
   `What stands at the top${from === "" ? "" : `, from ${quote(from)}`}, may be a message that lies over the app, or the app's own. It stays for now. Look at it, and hide it if it isn't the app's.`

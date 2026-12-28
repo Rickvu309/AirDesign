@@ -18,7 +18,7 @@ import {
 } from "./split-match.js"
 import { mergedLooks } from "./split-merge.js"
 import { placesIn } from "./split-place.js"
-import { coveredUnder, laidUnder, shownParts } from "./split-piece.js"
+import { shownParts } from "./split-piece.js"
 import { sameWords } from "./split-says.js"
 import { finest, redrawn, type Values } from "./split-redraw.js"
 
@@ -29,7 +29,6 @@ type Laid = {
   readonly sharp: boolean
   readonly original: { readonly box: doom.Props["box"]; readonly fills: doom.Props["fills"] }
   readonly message: string | undefined
-  readonly covers: boolean
   readonly card: Card | undefined
 }
 export type Swap = {
@@ -47,7 +46,6 @@ export type Swap = {
   readonly out: readonly Doubt[]
   readonly away: ReadonlyMap<string, string>
   readonly stale: readonly Doubt[]
-  readonly message?: string
   readonly maybe?: string
 }
 
@@ -124,9 +122,9 @@ export function swapOf(
   view: doom.Doom,
   frame: doom.Node,
   screens: readonly [Screen, Screen],
-  { wide, scale, sharp, original, message, covers: isCovering, card }: Laid,
+  { wide, scale, sharp, original, message, card }: Laid,
 ): { readonly swap: Swap; readonly check: Check } {
-  const { parts, original: under, page, covered: hadUnder } = shownParts(view, frame.id)
+  const { parts, original: under, page } = shownParts(view, frame.id)
   const named = doom.descendantsOf(view, frame.id).filter((node) => doom.propOf(node, "name") === message)
   const old = named.filter((node) => doom.propOf(node, "hidden") === true)
   const aside = new Set(named.flatMap(({ id }) => [id, ...doom.descendantsOf(view, id).map((each) => each.id)]))
@@ -225,8 +223,6 @@ export function swapOf(
     places,
     lifted,
   })
-  if (isCovering && hadUnder === undefined && under !== undefined)
-    laidUnder(added, { parent: frame.id, after: (page ?? under).id }, coveredUnder(under))
   const paper = page ?? frame
   const [was, now] = screens
   const off = finest * scale
@@ -238,7 +234,7 @@ export function swapOf(
       target: frame.id,
       props: props as Redraw["props"],
       added,
-      gone: [...gone, ...old.map(({ id }) => id), ...(hadUnder === undefined || isCovering ? [] : [hadUnder.id])],
+      gone: [...gone, ...old.map(({ id }) => id)],
     },
     changed,
     moved,
