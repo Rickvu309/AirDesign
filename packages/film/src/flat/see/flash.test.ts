@@ -43,6 +43,11 @@ it("stays quiet at three flashes a second, and on something small", () => {
   expect(flashesIn([shot("small", 0, 8)], small.glance, size, pace).found).toEqual([])
 })
 
+it("counts more than three in one part of the picture, such as large words that shake", () => {
+  const { glance } = glances((_, beat, x) => (x < 0.2 ? blinks(3.6)(beat) : 20))
+  expect(flashesIn([shot("shakes", 0, 8)], glance, size, pace).found).toHaveLength(1)
+})
+
 it("counts cuts between shots as well, and nothing across a shot it cannot see", () => {
   const { glance } = glances((at) => (at % 2 === 0 ? 20 : 240))
   const cuts = Array.from({ length: 16 }, (_, at) => shot(`s${String(at)}`, at, 0.25, []))

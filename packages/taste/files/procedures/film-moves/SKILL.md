@@ -58,7 +58,7 @@ camera({
 ## The shot
 
 - `insert({ kind: "shot", name, beats, ground, idea, sound, join, after })` without a photo makes one. `beats` goes in halves. `update` takes the same fields but `after`; `move` changes the order. There are 120 beats in a minute until `variables({ tempo })` says otherwise.
-- Everything a slide takes goes inside: `insert({ parent: shot, kind: "text" | "shape" | "frame" | "picture" | "icon" | "path" | "block", … })`, `draw`, `group`, `replace`. **A screenshot of the app becomes such layers with `split({ target, words })`: read `photo` for it.** Then its real buttons, cards and rows can press, open and move. Name each layer. Text takes `size`, `weight: "Bold"`, `lineHeight`, `letterSpacing`, `align`, `font`; shapes and paths take `stroke` and `strokeWidth`. `above: layer` or `under: layer` says where it lies.
+- Everything a slide takes goes inside: `insert({ parent: shot, kind: "text" | "shape" | "frame" | "picture" | "icon" | "path" | "block", … })`, `draw`, `group`, `replace`. **A screenshot of the app becomes such layers with `split({ target, words })`: read `photo` for it.** Then its real buttons, cards and rows can press, open and move. Name each layer. Text takes `size`, `weight: "Bold"`, `lineHeight`, `letterSpacing`, `align`, `font`; shapes and paths take `stroke` and `strokeWidth`. `above: layer` or `under: layer` says where it lies, in `move` too. A layer's name works wherever its id does, while only one has it.
 - `get({ target: shot })` gives every layer with its box, the camera, and `moves`, by layer: `moves[card].moves[0].id`. `get().shots` gives the beat of the film on which each shot starts, `first`. `problems` names moves that wait for something that is gone.
 
 ## One move
@@ -74,14 +74,14 @@ camera({
 - `from` is an entrance: it shows that from beat 0 and ends in the design.
 - `to` leaves the design. `back: true` returns.
 - `steps` for three places or more, `at` counted from the move's start: `steps: [{ at: 0.5, y: -30, scale: 1.05 }, { at: 1, y: 0, scale: 1, feel: "bouncy" }]`.
-- `show: 4` keeps a layer out of sight until beat 4, `hide: 6` takes it away then. Both take `after` too: `animate({ target: menu, show: true, after: press })`.
+- `show: 4` keeps a layer out of sight until beat 4, `hide: 6` takes it away then, alone or both at once. They take `after` too: `animate({ target: menu, show: true, after: press })`.
 
 **What changes.** Say only what differs from the design:
 
 - `x` `y`, always counted from the design. `place: [960, 540]` sends its middle to a point of the shot instead, with `x` and `y` from there.
 - `scale` `scaleX` `scaleY` `rotate` `opacity` `blur` `fill` `ink` `stroke` `lift` (height above the page, in its shadow).
 - `w` `h` `radius` change the box itself: corners stay true, what is inside keeps its size. It grows from the middle, or from `pivot`: `[0, 0.5]` keeps the left edge still. `pin: [0, 0]` holds the inside at the top left.
-- `typed` 0 to 1, with `caret: true` beside `from`, not in it; `count`, from a number to the one in the design, or `to` another (`1904`, `"1,904"` or a time such as `"6:28"`): the number in the design decides the form, so a year, a price in dots or a time is best written in the design and counted `from`; `text`, other words of which only the changed letters roll; `reveal` 0 to 1 from a `side`; `mask: true` rises out of its own line; `mark` a marker behind the words; `weight`, a number or `"Bold"`; `scroll`.
+- `typed` 0 to 1, with `caret: true` beside `from`, not in it; `count`, best beside `for`: `count: "1,904"` counts from 0 to the number that the design shows, `count: "9:45"` runs a time down to 0:00, and another number is where it goes; or put it in `from` or `to`. The design decides the form; `text`, other words of which only the changed letters roll; `reveal` 0 to 1 from a `side`; `mask: true` rises out of its own line; `mark` a marker behind the words; `weight`, a number or `"Bold"`; `scroll`.
 - `on: layer`: goes to the middle of that layer and keeps its size, with `x` and `y` from there. For a pointer or a dragged thing. `stay: true` beside it holds on when that layer moves later, until the next move that gives a place. `word: "now"` beside it goes to that word of a text.
 - `as: layer`: **becomes** that layer's box, corners and colour. `from: { as: button }` opens a card out of its button.
 
@@ -165,7 +165,7 @@ You can't judge movement from the design. After every change that moves somethin
 
 - `screenshot({ target: shot })` shows the moments that matter: middles, landings, presses, the join. The beat is written over each. `screenshot()` does it for the whole film.
 - `screenshot({ target: shot, beats: [2, 2.2, 2.4, 2.6] })` goes slowly through one second that feels wrong; `beats: { from: 2, to: 3 }` gives twelve. One beat gives one large picture.
-- `film` beside the whole sheet says how much of the time nothing, a small part or a large part moves, what each join `carried`, and in `plays` what moves when. Real app films are calm: nothing moves for about 40% of the time, and a large part for about 35%.
-- `problems` beside a picture name what was measured: a join that carries nothing, words that jump by a few pixels, go before they are read, lie on other words or touch both sides of the picture, a press that changes nothing, an empty picture, a move nobody sees, a picture that flashes more than three times a second, something parked outside whose edge still shows, no words that are ever large, an end that does not rest. Clear them, or know why not.
+- `film` beside the whole sheet says how much of the time nothing, a small part or a large part moves, what each join `carried`, and in `plays` what moves when. In real app films nothing moves for about 40% of the time, and a large part for about 35%.
+- `problems` beside a picture name what was measured: a join that carries nothing, words that jump by a few pixels, go before they are read, lie on other words or touch both sides of the picture, a press that changes nothing, an empty picture, a move nobody sees, a picture that flashes more than three times a second, something parked outside whose edge still shows, a still picture whose words are too small for a phone, no words that are ever large, an end that does not rest. Clear them, or know why not.
 
 `shift({ shot, from: 4, by: 1 })` moves everything that starts at beat 4 or later, with all that is tied to it, and makes the shot that much longer. A `by` below zero pulls it all forward.

@@ -155,6 +155,7 @@ export async function seenFilm(film: readonly (Directed | undefined)[], source: 
   function told(): FilmTold {
     const changes: { readonly change: number; readonly beats: number }[] = []
     const rests: { shot: string; beat: number; seconds: number }[] = []
+    const stills = new Map<string, { start: number; end: number }[]>()
     const measured = new Map<string, { holds?: boolean; empty?: readonly [number, number] }>()
     let [resting, last]: [boolean, { at: number; seen: Glance } | undefined] = [false, undefined]
     for (const shot of shots) {
@@ -163,6 +164,8 @@ export async function seenFilm(film: readonly (Directed | undefined)[], source: 
       const first = glance(shot, 0)
       if (last?.at !== shot - 1 || !isStill(changedIn(last.seen, first))) resting = false
       const holds = carriesNothing(each) ? holdsThrough(endOf(each.before!.plan.shot), first) : undefined
+      const calm: { start: number; end: number }[] = []
+      stills.set(id, calm)
       let [empty, bare]: [readonly [number, number] | undefined, number | undefined] = [undefined, undefined]
       for (const { start, end, stirs } of stretchesIn(each)) {
         const long = end - start
@@ -176,6 +179,8 @@ export async function seenFilm(film: readonly (Directed | undefined)[], source: 
         if (still) {
           if (!resting) rests.push({ shot: id, beat: start, seconds: 0 })
           rests.at(-1)!.seconds += (long * 60) / bpm
+          if (calm.at(-1)?.end === start) calm.at(-1)!.end = end
+          else calm.push({ start, end })
         }
         resting = still
         bare = !tells && isEmpty(now) ? (bare ?? start) : undefined
@@ -187,7 +192,7 @@ export async function seenFilm(film: readonly (Directed | undefined)[], source: 
     }
     const ends = last?.at === film.length - 1
     return {
-      shots: toldOf(staged, bpm, shots).map((each) => ({ ...each, ...measured.get(each.id) })),
+      shots: toldOf(staged, bpm, shots, stills).map((each) => ({ ...each, ...measured.get(each.id) })),
       calm: calmOf(changes),
       rests,
       flashes: flashes(),

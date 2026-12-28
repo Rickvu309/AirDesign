@@ -2,8 +2,8 @@ import { flashWatch } from "../../keep/flash-watch.js"
 import { bytesIn, type Grid, gridFor } from "../../keep/glance.js"
 import type { Glance } from "./calm.js"
 
-const limits = { over: 3, partly: 4, slow: false } as const
-const first = { over: 2.5, partly: 3, slow: false } as const
+const limits = { over: 3, partly: 3, slow: false } as const
+const first = { over: 2.5, partly: 2.5, slow: false } as const
 const sure = 6
 const shades = Float32Array.from({ length: 256 }, (_, value) => {
   const light = value / 255
