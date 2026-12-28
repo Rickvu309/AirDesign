@@ -48,15 +48,16 @@ function useWriting(): boolean {
     const enter = ({ target }: FocusEvent) => {
       if (fieldOf(target) !== null) setWrites(true)
     }
-    const heard = new AbortController()
-    const { signal } = heard
-    document.addEventListener("pointerdown", press, { signal, capture: true })
-    document.addEventListener("pointerup", lift, { signal, capture: true })
-    document.addEventListener("pointercancel", lift, { signal, capture: true })
-    document.addEventListener("focusin", enter, { signal, capture: true })
-    document.addEventListener("focusout", settle, { signal, capture: true })
+    const heard = [
+      ["pointerdown", press],
+      ["pointerup", lift],
+      ["pointercancel", lift],
+      ["focusin", enter],
+      ["focusout", settle],
+    ] as const
+    for (const [kind, hear] of heard) document.addEventListener(kind, hear as EventListener, true)
     return () => {
-      heard.abort()
+      for (const [kind, hear] of heard) document.removeEventListener(kind, hear as EventListener, true)
       window.clearTimeout(later)
     }
   }, [])
