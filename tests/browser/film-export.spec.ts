@@ -7,8 +7,9 @@ import { apart, blue, clock, emptyFilm, green, opened, shot } from "./film-edito
 
 const words = filmCopy.export
 
-async function filmOf(video: Download, page: Page) {
-  const bytes = (await readFile(await video.path())).toString("base64")
+const bytesOf = async (video: Download) => (await readFile(await video.path())).toString("base64")
+
+async function filmOf(bytes: string, page: Page) {
   return page.evaluate(async (base64) => {
     const film = document.createElement("video")
     film.muted = true
@@ -65,9 +66,13 @@ insert({ kind: "shot", name: "Steam", beats: 2, ground: "${second}" })`)
   await expect(page.getByRole("button", { name: /%/ })).toBeVisible()
   await page.evaluate(() => Object.defineProperties(document, { hidden: { get: () => true } }))
   await page.evaluate(() => (window as unknown as { go: () => void }).go())
-  const { seconds, height, grounds } = await filmOf(await video, page)
-  expect([Math.round(seconds), height]).toEqual([2, 1080])
-  expect(grounds.map((ground, at) => apart(ground, [blue, green][at]!) < 20)).toEqual([true, true])
+  const bytes = await bytesOf(await video)
+  const seen = async () => {
+    const { seconds, height, grounds } = await filmOf(bytes, page)
+    const wrong = grounds.filter((ground, at) => apart(ground, [blue, green][at]!) >= 20)
+    return { seconds: Math.round(seconds), height, wrong }
+  }
+  await expect.poll(seen).toEqual({ seconds: 2, height: 1080, wrong: [] })
   expect(await page.title()).toContain(words.ready(""))
 })
 
@@ -91,7 +96,7 @@ test("a tab that ran out of memory in 4K offers the smaller size, and makes it",
   await again.getByRole("button", { name: words.action }).click()
   const video = again.waitForEvent("download")
   await again.getByRole("button", { name: words.smaller }).click()
-  expect((await filmOf(await video, again)).height).toBe(1080)
+  expect((await filmOf(await bytesOf(await video), again)).height).toBe(1080)
   await again.reload()
   await opened(again)
   await expect(again.getByText(words.tooLarge)).toHaveCount(0)
@@ -127,6 +132,6 @@ test("4K that this computer can't draw is made in 1080p with one press", async (
   await expect(panel.getByText(words.tooLarge)).toBeVisible()
   const video = page.waitForEvent("download")
   await page.getByRole("button", { name: words.smaller }).click()
-  expect((await filmOf(await video, page)).height).toBe(1080)
+  expect((await filmOf(await bytesOf(await video), page)).height).toBe(1080)
   await expect(panel.getByText(words.made)).toBeVisible()
 })
