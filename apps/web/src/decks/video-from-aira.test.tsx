@@ -67,6 +67,7 @@ it("starts a video from words that ask for one, or from the choice under the box
   await act(async () => host.querySelector<HTMLElement>("[data-file-choice]")!.click())
   await act(async () => page.document.querySelectorAll<HTMLElement>("[role=menuitemradio]")[1]!.click())
   expect(host.querySelector("[data-file-choice]")!.getAttribute("data-file-choice")).toBe("motion")
+  expect(host.querySelector("[data-file-choice]")!.textContent).toBe(homeCopy.kinds.motion)
   await submit()
   expect(asked).toEqual([
     { text: "A video about our new app", product: "motion" },

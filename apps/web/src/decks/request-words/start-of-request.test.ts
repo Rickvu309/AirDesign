@@ -66,6 +66,17 @@ it.each([
   "a 15 second demo video of our dashboard",
   "Our app is live. Make a video for it.",
   "Làm video giới thiệu ứng dụng",
+  "Make a short video",
+  "Launch video",
+  "A launch reel for Instagram",
+  "a TikTok for our new menu",
+  "Let's make a quick TikTok about our bakery",
+  "Turn our poster into a short video",
+  "A 30 second pitch video for investors",
+  "làm video",
+  "Tôi muốn làm một video ngắn cho quán cà phê",
+  "Quay video ra mắt sản phẩm".normalize("NFD"),
+  "lam video gioi thieu app",
 ])("makes a video from %j once videos are open, and never before", (text) => {
   expect(startOfRequest(text, true)).toEqual({ product: "motion" })
   expect(startOfRequest(text, false)).toEqual({ product: "deck" })
@@ -75,6 +86,15 @@ it.each([
   ["Slides about our launch video", "deck"],
   ["Why video calls tire people", "deck"],
   ["A video marketing plan", "deck"],
+  ["Our TikTok strategy", "deck"],
+  ["TikTok vs Instagram for small shops", "deck"],
+  ["Video is eating marketing", "deck"],
+  ["A video editor for podcasters", "deck"],
+  ["Pitch our video app to investors", "deck"],
+  ["a pitch deck for our video app", "deck"],
+  ["Kế hoạch video marketing quý 3", "deck"],
+  ["How reels changed our sales", "deck"],
+  ["An Instagram story for our TikTok launch", "page"],
   ["How a video changed our launch", "deck"],
   ["A poster for our launch video", "page"],
 ])("keeps %j what it was once videos are open", (text, product) => {
