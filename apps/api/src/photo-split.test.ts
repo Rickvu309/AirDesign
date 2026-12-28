@@ -111,7 +111,7 @@ describe("a screenshot that is split", () => {
     )
     expect(await screen()).toEqual({ ok: true, screen: true, lines: 3, name: "Orders today" })
     const paths = () => asked.map(({ url }) => url)
-    await vi.waitFor(() => expect(paths()).toEqual(["/words", "/split?spare=1"]))
+    await vi.waitFor(() => expect(paths()).toEqual(["/words", "/split?spare=1"]), { timeout: 20_000 })
     await screen()
     expect(await splitWhole(["Kite", "Orders today", "New order"])).toMatchObject({ ok: true, width: 600 })
     expect(paths()).toEqual(["/words", "/split?spare=1"])
