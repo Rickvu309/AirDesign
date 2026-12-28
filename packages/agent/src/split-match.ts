@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 
-import type { SplitLayer } from "./split-groups.js"
+import { isLeftOut, type SplitLayer } from "./split-groups.js"
 import type { Split } from "./split-layers.js"
 import { type Held, heldOf, partHeld, thingsIn } from "./split-like.js"
 import { alike } from "./split-merge.js"
@@ -131,10 +131,13 @@ export function matchOf(
     for (let at = filmBy.get(own.thing.up); at !== undefined; at = filmBy.get(at.thing.up)) found.push(at)
     return found
   }
+  const leftOut = new Set<string>()
+  for (const { layer, thing } of was) if (isLeftOut(layer) || leftOut.has(thing.up)) leftOut.add(thing.key)
   return {
     was,
     now,
     pairs,
+    isLeftOut: (part: ScreenPart) => leftOut.has(part.thing.key),
     film,
     filmBy,
     both,

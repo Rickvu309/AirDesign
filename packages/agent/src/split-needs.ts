@@ -4,7 +4,7 @@ import { quote } from "@airdesign/taste"
 import { privateIn } from "./recording-told.js"
 import type { SplitLayer } from "./split-groups.js"
 import type { Split } from "./split-layers.js"
-import { bandOf } from "./split-phone.js"
+import { messageOver } from "./split-phone.js"
 
 const mostRead = 40
 const mostTold = 20
@@ -24,7 +24,7 @@ type Photo = Pick<Split, "layers" | "trouble">
 
 export function photoRefusal(split: Photo): string | undefined {
   if (split.trouble !== "angled") return undefined
-  return `This is a photo of a screen, taken at an angle, so its words and buttons can't become layers. Ask the person for the screenshot itself. ${how} If the photo is all they have, build the screen new from the parts you need and let them check every word. It seems to say: ${readOn(split)}.`
+  return `This is a photo of a screen, taken at an angle, so its words and buttons can't become sharp layers. Tell the person so in one line and ask for the screenshot itself. ${how} Don't wait for it: go on now and draw the few parts you need new and large, with the words you can read on the photo yourself, and ask them to check those words. It seems to say: ${readOn(split)}.`
 }
 
 const troubles = {
@@ -35,7 +35,9 @@ const troubles = {
 
 export function blurryFor(split: Photo, words: readonly string[]): string | undefined {
   const { trouble } = split
-  if (trouble === undefined || trouble === "angled") return photoRefusal(split)
+  if (trouble === undefined) return undefined
+  if (trouble === "angled")
+    return `Nothing was changed. This is a photo of a screen, taken at an angle. Tell the person so in one line and ask for the screenshot itself. ${how} If only a word or a number is new on it, change that one yourself with update and ask them to check it.`
   if (words.length > 0) return undefined
   return `Nothing was changed. ${troubles[trouble]} If this is all they have, give words, every line you read on it.`
 }
@@ -61,16 +63,25 @@ function cutNotes({ layers, width }: Split): string[] {
   )
 }
 
-function phoneNotes(split: Split): string[] {
-  const bar = split.layers.find((part) => part.kind === "group" && part.role === "status")
+function phoneNotes(split: Split, ids: ReadonlyMap<number, doom.NodeId>): string[] {
+  const [bar, message] = (["status", "message"] as const).map((role) =>
+    split.layers.find((part) => part.kind === "group" && part.role === role),
+  )
   if (bar === undefined) return []
-  const over = bandOf(split.layers, split)
+  const show = (id: number) => `update({ target: "${ids.get(id)!}", hidden: false })`
+  const over = message === undefined ? messageOver(split.layers, split) : undefined
+  const from = over === undefined || over.from === "" ? "" : `, from ${quote(over.from)}`
   return [
-    `${quote(bar.name)} is the phone's own, with its time and battery. Hide it unless the video shows a phone.`,
+    `The phone's own clock and battery are left out: ${quote(bar.name)} is hidden. Show it only if the person asks, with ${show(bar.id)}.`,
+    ...(message === undefined
+      ? []
+      : [
+          `${quote(message.name)} lay over the top of the app, so it is hidden too, and the app's own ground shows there. Tell the person in one line, and that a screenshot without it shows what was under it.`,
+        ]),
     ...(over === undefined
       ? []
       : [
-          `A message seems to lie over the top of the app${over === "" ? "" : `, from ${quote(over)}`}. What is under it can't be seen, so ask for the screenshot again without it.`,
+          `What stands at the top${from}, may be a message that lies over the app, or the app's own. It stays for now. Look at it, and hide it if it isn't the app's.`,
         ]),
   ]
 }
@@ -86,7 +97,7 @@ export function needsOf(split: Split, ids: ReadonlyMap<number, doom.NodeId>) {
     first: trouble === undefined || trouble === "angled" ? [] : [troubles[trouble]],
     notes: [
       ...cutNotes(split),
-      ...phoneNotes(split),
+      ...phoneNotes(split, ids),
       ...(hidden.length === 0 ? [] : ["Hide or rewrite what private lists before anybody sees the video."]),
     ],
   }

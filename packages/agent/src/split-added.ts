@@ -39,6 +39,7 @@ function namesFrom({ now, film }: Match, keptOut: ReadonlySet<ScreenPart>) {
   }
   const named = (tree: doom.TreeNode, source = tree): doom.TreeNode => {
     const name = free(tree.name ?? "Layer")
+    if (isHidden(tree)) return { ...tree, name }
     for (const [from, to] of [
       [doubts, doubted],
       [out, away],
@@ -52,6 +53,8 @@ function namesFrom({ now, film }: Match, keptOut: ReadonlySet<ScreenPart>) {
   }
   return { named, doubted, away, read }
 }
+
+const isHidden = ({ props }: doom.TreeNode) => (props as Partial<doom.Props> | undefined)?.hidden === true
 
 export function addedTo({ view, frame, match, under, keptOut, places, lifted }: Ask) {
   const { now, film, filmBy, above, both, isNew, ownOf } = match
@@ -98,7 +101,7 @@ export function addedTo({ view, frame, match, under, keptOut, places, lifted }: 
       const beside = added.find((each) => each.parent === parent && each.after === after)
       if (beside === undefined) added.push({ parent, after, pieces: [piece] })
       else beside.pieces.push(piece)
-      if (!keptOut.has(part)) names.push(piece.name!)
+      if (!keptOut.has(part) && !isHidden(piece)) names.push(piece.name!)
     }
     const beneath = (part: ScreenPart) => {
       const places = hidesIn(part).flatMap((each) => {

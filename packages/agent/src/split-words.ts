@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { quote } from "@airdesign/taste"
 
-import type { SplitLayer } from "./split-groups.js"
+import { isLeftOut, type SplitLayer } from "./split-groups.js"
 import type { Split } from "./split-layers.js"
 import { needsOf } from "./split-needs.js"
 import type { Likeness } from "./split-like.js"
@@ -17,6 +17,7 @@ const worth: Readonly<Record<string, number>> = {
   row: 4,
   group: 5,
   status: 5,
+  message: 5,
   tag: 6,
   words: 7,
   photo: 8,
@@ -92,7 +93,9 @@ function unsureNote(count: number, isPoor: boolean): string {
 
 export function splitAnswer(view: doom.Doom, id: doom.NodeId, split: Split, likeness?: Likeness) {
   const ids = idsOf(view, id, split)
-  const parts = split.layers.filter(({ parent }) => parent >= 0)
+  const [hidden, away] = [new Set(split.layers.filter(isLeftOut).map((part) => part.id)), new Set<number>()]
+  for (const { id: own, parent } of split.layers) if (hidden.has(parent) || away.has(parent)) away.add(own)
+  const parts = split.layers.filter(({ id: own, parent }) => parent >= 0 && !away.has(own))
   const unsure = parts.flatMap((part) =>
     part.kind === "picture" && part.unsure === true ? [{ id: ids.get(part.id)!, reads: part.text ?? "" }] : [],
   )
@@ -109,10 +112,12 @@ export function splitAnswer(view: doom.Doom, id: doom.NodeId, split: Split, like
   }
   const told = listed.slice(0, mostTold).map((part) => {
     const still = part.kind === "picture" && part.role === "words" ? "words, still a picture" : ""
-    const looks = [still, colourOf(part), whereOf(part, split), homeOf(part)].filter((each) => each !== "").join(", ")
+    const looks = [isLeftOut(part) ? "hidden" : "", still, colourOf(part), whereOf(part, split), homeOf(part)]
+      .filter((each) => each !== "")
+      .join(", ")
     return `${ids.get(part.id)!} ${quote(part.name)} (${looks})`
   })
-  const needs = needsOf(split, ids)
+  const needs = needsOf({ ...split, layers: split.layers.filter(({ id: own }) => !away.has(own)) }, ids)
   const notes = [
     ...needs.first,
     ...(listed.length > mostTold
@@ -135,8 +140,13 @@ export function splitAnswer(view: doom.Doom, id: doom.NodeId, split: Split, like
 const short = <Item>(items: readonly Item[]) => items.slice(0, mostTold)
 
 export function swapAnswer(swap: Swap) {
-  const { intent, changed, moved, added, gone, kept, unsure, lost, names, left, out, stale } = swap
+  const { intent, changed, moved, added, gone, kept, unsure, lost, names, left, out, stale, message } = swap
   const notes = [
+    ...(message === undefined
+      ? []
+      : [
+          `${quote(message)} lay over the new screenshot, so it is left out. What the film shows under it stays as it was. Tell the person in one line, and that a screenshot without it shows the rest.`,
+        ]),
     ...(kept.length > 0 ? ["What the film had changed itself stays as it was, listed in kept."] : []),
     ...(unsure.length > 0
       ? [

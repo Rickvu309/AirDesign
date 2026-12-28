@@ -82,6 +82,14 @@ const grouped = (split: Extract<PhotoSplit, { readonly ok: true }>): Split => {
   return { ...split, layers: layers.length > mostLayers ? split.layers : layers }
 }
 
+function withoutMessage(split: Split) {
+  const message = split.layers.find((layer) => layer.kind === "group" && layer.role === "message")
+  if (message === undefined) return { split }
+  const away = new Set([message.id])
+  for (const { id, parent } of split.layers) if (away.has(parent)) away.add(id)
+  return { split: { ...split, layers: split.layers.filter(({ id }) => !away.has(id)) }, message }
+}
+
 const pageOf = ({ layers }: Split) => layers.find(({ parent }) => parent < 0)!
 
 function screenOf(split: Split, { x, y, scale }: Spot) {
@@ -144,7 +152,10 @@ export async function screenSwap({ view, target, asset, words, split, size }: Sw
   if (!fresh.ok) return fresh
   const blurry = blurryFor(fresh, words)
   if (blurry !== undefined) return refuse("blurry", blurry)
-  const [before, after] = [grouped(old), grouped(fresh)]
+  const [{ split: before, message: lying }, { split: after, message }] = [
+    withoutMessage(grouped(old)),
+    withoutMessage(grouped(fresh)),
+  ]
   const at = { x: box.x + shown.at.x, y: box.y + shown.at.y, scale: shown.at.w / before.width }
   if (!isSamePage(before, after))
     return refuse("other", "This looks like another page of the app: almost none of its words are on the old one.")
@@ -156,7 +167,17 @@ export async function screenSwap({ view, target, asset, words, split, size }: Sw
     wide: shown.at.w,
     scale: Math.max(at.scale, scale),
     sharp: Math.abs(at.scale / scale - 1) < snap,
+    messages: {
+      old: lying?.name,
+      over: message && {
+        x: spot.x + message.box.x * scale,
+        y: spot.y + message.box.y * scale,
+        w: message.box.w * scale,
+        h: message.box.h * scale,
+      },
+    },
     original: originalAfter(asset, box, spot, after, shown.crop === undefined ? undefined : window),
   })
-  return { ok: true, ...checkedSwap(view, frame, swap, check) }
+  const checked = checkedSwap(view, frame, swap, check)
+  return { ok: true, ...checked, ...(message === undefined ? {} : { message: message.name }) }
 }

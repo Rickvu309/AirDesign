@@ -1,9 +1,9 @@
 import type { SplitPart } from "./deck-host.js"
-import { cutRows, statusBar } from "./split-phone.js"
+import { cutRows, insideOf, messageOver, statusBar } from "./split-phone.js"
 
 export type SplitGroup = Pick<SplitPart, "id" | "parent" | "name" | "box"> & {
   readonly kind: "group"
-  readonly role: "row" | "group" | "status"
+  readonly role: "row" | "group" | "status" | "message"
 }
 export type SplitLayer = SplitPart | SplitGroup
 
@@ -281,6 +281,9 @@ function rowNameFor(band: Band, role: SplitGroup["role"]): string {
   return `${role === "row" ? "Row" : "Group"} ${name}`.trim()
 }
 
+export const isLeftOut = (layer: SplitLayer) =>
+  layer.kind === "group" && (layer.role === "status" || layer.role === "message")
+
 export function withGroups(layers: readonly SplitPart[]): SplitLayer[] {
   const homes = new Map<number, SplitPart[]>()
   for (const layer of layers) homes.set(layer.parent, [...(homes.get(layer.parent) ?? []), layer])
@@ -313,7 +316,13 @@ export function withGroups(layers: readonly SplitPart[]): SplitLayer[] {
     next += 1
   }
   if (size !== undefined) {
-    taken(statusBar(onPage, size), "Status bar", "status")
+    const bar = statusBar(onPage, size)
+    taken(bar, "Status bar", "status")
+    const over = bar.length < leastItems ? undefined : messageOver(layers, size)
+    if (over?.isSure === true) {
+      const isLong = over.from === "" || over.from.length > longName
+      taken(insideOf(onPage, over), isLong ? "Message on top" : `Message from ${over.from}`, "message")
+    }
     for (const row of cutRows(
       onPage.filter(({ id }) => !moved.has(id)),
       size,

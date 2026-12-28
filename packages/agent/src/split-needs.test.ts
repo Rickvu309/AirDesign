@@ -1,3 +1,4 @@
+import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 
 import type { SplitPart } from "./index.js"
@@ -19,7 +20,8 @@ async function splitting(size: readonly [number, number], parts: readonly object
   const layers = [page, ...parts.map((part, at) => ({ ...part, id: at + 1 }) as SplitPart)]
   deck.later.push({ ok: true, width, height, clear: false, layers, ...more })
   const answer = await deck.run(`split({ target: "${id}" })`)
-  return { ...deck, id, answer }
+  const isHidden = (name: string) => doom.propOf(deck.fold().nodes.get(deck.named(name).id), "hidden") === true
+  return { ...deck, id, answer, isHidden }
 }
 
 const phone = [1170, 2532] as const
@@ -29,7 +31,7 @@ const app = [says("Good morning", [60, 500, 500, 60]), says("Water the fern", [6
 it("refuses a tilted photo of a screen, changes nothing, and tells what to ask for and what it reads", async () => {
   const { answer, names, fold, id } = await splitting(phone, app, { trouble: "angled" })
   expect(answer.ok).toBe(false)
-  expect(answer.note).toContain("Ask the person for the screenshot itself")
+  expect(answer.note).toContain("ask for the screenshot itself")
   expect(answer.note).toContain("Water the fern")
   expect(fold().nodes.has(id as never)).toBe(true)
   expect(names(id as never)).toEqual([])
@@ -45,10 +47,11 @@ it.each([
 })
 
 it("keeps a phone's clock, signal and battery together in one group", async () => {
-  const { answer, named, names } = await splitting(phone, [...bar, ...app])
+  const { answer, named, names, isHidden } = await splitting(phone, [...bar, ...app])
   expect(names(named("Status bar").id)).toEqual(["9:07", "Signal", "Battery"])
-  expect(answer.result.note).toContain("Status bar")
-  expect(answer.result.note).not.toContain("lie over")
+  expect(isHidden("Status bar")).toBe(true)
+  expect(answer.result.note).toContain(`update({ target: "${named("Status bar").id}", hidden: false })`)
+  expect(answer.result.note).not.toContain("message")
 })
 
 it("keeps what stands under the clock's own line out of the phone's bar", async () => {
@@ -62,16 +65,30 @@ it("leaves a clock on a wide page alone", async () => {
   expect(JSON.stringify(answer.result)).not.toContain("Status bar")
 })
 
-it("tells of a message over the app, and names its phone number as private", async () => {
-  const over = [
-    drawn("Banner", [20, 140, 1130, 160]),
-    says("Mum", [200, 185, 100, 34]),
-    says("now", [1050, 190, 60, 30]),
-    says("Call 0412 555 019", [200, 235, 400, 34]),
-  ]
-  const tabs = drawn("Tabs", [20, 2350, 1130, 160])
-  const { answer, named } = await splitting(phone, [...bar, ...over, ...app, tabs])
-  expect(answer.result.note).toContain('from "Mum"')
+const over = [
+  drawn("Banner", [20, 140, 1130, 160]),
+  says("Mum", [200, 185, 100, 34]),
+  says("now", [1050, 190, 60, 30]),
+  says("Call 0412 555 019", [200, 235, 400, 34]),
+]
+const tabs = drawn("Tabs", [20, 2350, 1130, 160])
+
+it("leaves out a message that lies over the app, says so, and asks for nothing in it", async () => {
+  const doubtful = { ...drawn("Words 1", [200, 270, 300, 20]), role: "words", text: "See you", unsure: true }
+  const half = drawn("Photo", [60, 290, 1050, 180])
+  const { answer, names, named, isHidden } = await splitting(phone, [...bar, half, ...over, doubtful, ...app, tabs])
+  expect(isHidden("Message from Mum")).toBe(true)
+  expect(names(named("Message from Mum").id)).toEqual(["Banner", "Mum", "now", "Call 0412 555 019", "Words 1"])
+  expect(answer.result.note).toContain('"Message from Mum" lay over the top of the app')
+  expect(answer.result).not.toHaveProperty("private")
+  expect(answer.result).not.toHaveProperty("unsure")
+  expect(isHidden("Photo")).toBe(false)
+})
+
+it("keeps a card at the top that may be the app's own, and names it and what is private in it", async () => {
+  const { answer, named, isHidden } = await splitting(phone, [...bar, ...over, ...app, tabs])
+  expect(isHidden("Mum")).toBe(false)
+  expect(answer.result.note).toContain('from "Mum", may be a message')
   expect(answer.result.private).toEqual([`${named("Call 0412 555 019").id} "Call 0412 555 019": a phone number`])
 })
 
@@ -82,7 +99,7 @@ it("doesn't take a chat list's first row for a message over the app", async () =
     says("now", [1050, 190, 60, 30]),
   ]
   const { answer } = await splitting(phone, [...bar, ...row, ...app])
-  expect(answer.result.note).not.toContain("lie over")
+  expect(answer.result.note).not.toContain("message")
 })
 
 it("says which edge cuts words off", async () => {
@@ -106,5 +123,5 @@ it("doesn't take the first of a list of cards for a message over the app", async
     says(y < 300 ? "now" : "5 min", [y < 300 ? 1050 : 1020, y + 35, y < 300 ? 60 : 90, 30]),
   ]
   const { answer } = await splitting(phone, [...bar, ...card(150), ...card(340), ...card(530), ...app])
-  expect(answer.result.note).not.toContain("lie over")
+  expect(answer.result.note).not.toContain("message")
 })

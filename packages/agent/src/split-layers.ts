@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 
 import type { PhotoSplit, SplitPart } from "./deck-host.js"
-import type { SplitLayer } from "./split-groups.js"
+import { isLeftOut, type SplitLayer } from "./split-groups.js"
 
 export type Split = Omit<Extract<PhotoSplit, { readonly ok: true }>, "layers"> & {
   readonly layers: readonly SplitLayer[]
@@ -141,7 +141,8 @@ export function layersIn({ layers }: Split, spot: Spot, parent: number): doom.Tr
       if (layer.kind === "words")
         return { type: "shape", name, props: { ...placed, ...wordsLook(layer, spot, holder) } }
       const children = layersIn({ layers } as Split, { ...spot, x: box.x, y: box.y }, layer.id)
-      if (layer.kind === "group") return { type: "frame", name, props: { box: placed.box }, children }
+      if (layer.kind === "group")
+        return { type: "frame", name, props: { box: placed.box, ...(isLeftOut(layer) && { hidden: true }) }, children }
       const look = shapeLook(layer, spot.scale)
       if (children.length === 0) return { type: "shape", name, props: { ...placed, ...look } }
       return { type: "frame", name, props: { box: placed.box, ...look }, children }

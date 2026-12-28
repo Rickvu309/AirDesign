@@ -9,6 +9,7 @@ const [bandFrom, bandTo] = [0.045, 0.12]
 const [leftmost, rightmost] = [0.45, 0.75]
 const [cardWide, cardHigh] = [0.85, 0.2]
 const sameHigh = 0.25
+const tight = 0.013
 const slim = 0.4
 const fewestSlivers = 3
 const clock = /^\d{1,2}[:.]\d\d(?: ?[AaPp]\.?[Mm]\.?)?$/u
@@ -31,7 +32,9 @@ export function statusBar<Own extends Part>(parts: readonly Own[], size: Sized):
   return own.some(({ box }) => box.x > 0.6 * size.width) ? own : []
 }
 
-export function bandOf(parts: readonly Part[], size: Sized): string | undefined {
+export type Over = { readonly from: string; readonly isSure: boolean; readonly box: Part["box"] }
+
+export function messageOver(parts: readonly Part[], size: Sized): Over | undefined {
   if (!isPhone(size)) return undefined
   const [from, to] = [bandFrom * size.height, bandTo * size.height]
   const inBand = parts.filter((part) => part.kind === "words" && middleOf(part) > from && middleOf(part) < to)
@@ -60,7 +63,25 @@ export function bandOf(parts: readonly Part[], size: Sized): string | undefined 
     beside !== undefined &&
     lines.some(({ box }) => Math.abs(box.x - beside.box.x) < near) &&
     lines.some(({ box }) => Math.abs(box.x + box.w - time.box.x - time.box.w) < near)
-  return isAnother || isRow ? undefined : (beside?.text?.split("\n")[0] ?? "")
+  if (isAnother || isRow) return undefined
+  const { box } = under.at(-1)!
+  const [bottom, right] = [box.y + box.h, box.x + box.w]
+  const isSure = parts.some((part) => {
+    const isBeside = part.box.x >= right || part.box.x + part.box.w <= box.x
+    const [from, to] = [part.box.y, part.box.y + part.box.h]
+    return (
+      !isBeside && part.kind !== "group" && from > box.y + near && from < bottom + tight * size.height && to > bottom
+    )
+  })
+  return { from: beside?.text?.split("\n")[0] ?? "", isSure, box }
+}
+
+export function insideOf<Own extends Part>(parts: readonly Own[], { box }: Over): readonly Own[] {
+  return parts.filter((part) => {
+    const [x, y] = [part.box.x + part.box.w / 2, middleOf(part)]
+    const isIn = x > box.x && x < box.x + box.w && y > box.y && y < box.y + box.h
+    return isIn && part.box.w <= box.w + 1 && part.box.h <= box.h + 1
+  })
 }
 
 export function cutRows<Own extends Part>(parts: readonly Own[], { height }: Sized): (readonly Own[])[] {
