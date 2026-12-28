@@ -6,39 +6,44 @@ const evenly = 1e-7
 const folded = 0.25
 const smoothly = 2e-3
 
-type Fold = { readonly cost: number; readonly from: number; readonly to: number; readonly stamp: number }
-
 function queue() {
-  const heap: Fold[] = []
-  const swap = (a: number, b: number) => {
-    const held = heap[a]!
-    heap[a] = heap[b]!
-    heap[b] = held
-  }
+  const costs: number[] = []
+  const slots: number[] = []
+  const folds: number[] = []
   return {
-    add(fold: Fold) {
-      let at = heap.push(fold) - 1
+    folds,
+    add(cost: number, from: number, to: number, stamp: number) {
+      const slot = folds.push(from, to, stamp) - 3
+      let at = costs.push(cost) - 1
+      slots.push(slot)
       while (at > 0) {
         const above = (at - 1) >> 1
-        if (heap[above]!.cost <= heap[at]!.cost) return
-        swap(at, above)
+        const other = costs[above]!
+        if (other <= cost) break
+        costs[at] = other
+        slots[at] = slots[above]!
         at = above
       }
+      costs[at] = cost
+      slots[at] = slot
     },
-    next(): Fold | undefined {
-      const first = heap[0]
-      const last = heap.pop()
-      if (first === undefined || last === undefined || heap.length === 0) return first
-      heap[0] = last
-      for (let at = 0; ;) {
-        const [left, right] = [at * 2 + 1, at * 2 + 2]
-        let least = at
-        if (left < heap.length && heap[left]!.cost < heap[least]!.cost) least = left
-        if (right < heap.length && heap[right]!.cost < heap[least]!.cost) least = right
-        if (least === at) return first
-        swap(at, least)
+    next(): number | undefined {
+      const first = slots[0]
+      const [cost, slot] = [costs.pop(), slots.pop()]
+      const size = costs.length
+      if (first === undefined || cost === undefined || slot === undefined || size === 0) return first
+      let at = 0
+      for (let left = 1; left < size; left = at * 2 + 1) {
+        const least = left + 1 < size && costs[left + 1]! < costs[left]! ? left + 1 : left
+        const other = costs[least]!
+        if (other >= cost) break
+        costs[at] = other
+        slots[at] = slots[least]!
         at = least
       }
+      costs[at] = cost
+      slots[at] = slot
+      return first
     },
   }
 }
@@ -100,7 +105,7 @@ export function fewer(
   const loads = new Float64Array(spots)
   const looks: number[][] = Array.from({ length: spots }, () => [])
   const normals = mesh.getAttribute("normal").array
-  const folds = queue()
+  const { folds, add, next } = queue()
   let left = faces
   const way = new Float64Array(3)
 
@@ -160,8 +165,8 @@ export function fewer(
     const apart =
       (at[a * 3]! - at[b * 3]!) ** 2 + (at[a * 3 + 1]! - at[b * 3 + 1]!) ** 2 + (at[a * 3 + 2]! - at[b * 3 + 2]!) ** 2
     const stamp = stamps[a]! + stamps[b]!
-    folds.add({ cost: Math.max(0, costAt(a, b, b)) + turned(a, b) + apart * evenly, from: a, to: b, stamp })
-    folds.add({ cost: Math.max(0, costAt(a, b, a)) + turned(b, a) + apart * evenly, from: b, to: a, stamp })
+    add(Math.max(0, costAt(a, b, b)) + turned(a, b) + apart * evenly, a, b, stamp)
+    add(Math.max(0, costAt(a, b, a)) + turned(b, a) + apart * evenly, b, a, stamp)
   }
 
   function fold(from: number, to: number): boolean {
@@ -250,9 +255,9 @@ export function fewer(
   const made: BufferGeometry[] = []
   for (const most of targets) {
     while (left > most) {
-      const next = folds.next()
-      if (next === undefined) break
-      const { from, to, stamp } = next
+      const slot = next()
+      if (slot === undefined) break
+      const [from, to, stamp] = [folds[slot]!, folds[slot + 1]!, folds[slot + 2]!]
       if (gone[from] === 1 || gone[to] === 1 || stamp !== stamps[from]! + stamps[to]!) continue
       fold(from, to)
     }

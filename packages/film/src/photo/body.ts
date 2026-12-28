@@ -132,20 +132,33 @@ export function formOf(mask: Uint8Array): Form {
 const widths = [3, 4.5, 7, 10, 15, 22, 33, 50, 75]
 const slimmer = 4
 
+function coreOf(inside: Float32Array, width: number): Uint8Array | null {
+  const core = new Uint8Array(inside.length)
+  let found = false
+  for (let at = 0; at < core.length; at++)
+    if (inside[at]! >= width) found = true
+    else core[at] = 1
+  return found ? core : null
+}
+
+function widened(breadth: Float32Array, own: Float32Array, reach: Float32Array, width: number) {
+  const [least, far] = [width / slimmer, width * 1.5]
+  for (let at = 0; at < own.length; at++)
+    if (own[at]! >= least && reach[at]! < far && breadth[at]! < width) breadth[at] = width
+}
+
 function breadthOf(mask: Uint8Array, inside: Float32Array): Float32Array {
   const own = Float32Array.from(mask, (is) => (is ? 1.5 : 0))
   const near: { readonly width: number; readonly reach: Float32Array }[] = []
   for (const width of widths) {
-    const core = Uint8Array.from(inside, (far) => (far >= width ? 0 : 1))
-    if (!core.includes(0)) break
+    const core = coreOf(inside, width)
+    if (core === null) break
     const reach = distanceInside(core)
     near.push({ width, reach })
     for (let at = 0; at < own.length; at++) if (mask[at] && reach[at]! < width) own[at] = width
   }
   const breadth = Float32Array.from(own)
-  for (const { width, reach } of near)
-    for (let at = 0; at < own.length; at++)
-      if (own[at]! * slimmer >= width && reach[at]! < width * 1.5) breadth[at] = Math.max(breadth[at]!, width)
+  for (const { width, reach } of near) widened(breadth, own, reach, width)
   return spreadOut(breadth, mask, { coarse: 4, rounds: 5 })
 }
 

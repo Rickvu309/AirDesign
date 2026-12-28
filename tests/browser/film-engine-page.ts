@@ -46,10 +46,8 @@ const ends = async (work: Promise<unknown>): Promise<string> =>
     (error: unknown) => String(error),
   )
 
-async function open(film: Film, more: Partial<Source> = {}) {
-  const canvas = document.querySelector("canvas")!
-  canvas.width = 256
-  canvas.height = 144
+async function open(film: Film, more: Partial<Source> = {}, live = { width: 256, height: 144 }) {
+  const canvas = Object.assign(document.querySelector("canvas")!, live)
   const failed: string[] = []
   const opened = await openFilm({
     film,
@@ -318,8 +316,8 @@ async function world(film: Film) {
 }
 
 async function staged(first: Film, beats: readonly number[], next?: Film) {
-  const { opened, failed } = await open(first, { media: async (id) => (id === "toy" ? toy() : scene()) })
   const size = { width: 128, height: 72 }
+  const { opened, failed } = await open(first, { media: async (id) => (id === "toy" ? toy() : scene()) }, size)
   const seen = []
   const drawn = [first, ...(next === undefined ? [] : [next])].flatMap((film) => beats.map((beat) => ({ film, beat })))
   for (const { film, beat } of drawn) {
