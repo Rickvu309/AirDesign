@@ -1,7 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { warmDoomFonts } from "@airdesign/render"
 import { useEffect, useMemo, useReducer, useRef } from "react"
-import { flushSync } from "react-dom"
 import { assetsShown } from "./use-asset-urls"
 
 const ahead = 2
@@ -137,13 +136,10 @@ export function useNextPictures(
       }
     }
     void load()
-    const print = () => flushSync(() => paintWhole(copied.map(assetUrl)))
     window.addEventListener("online", load)
-    window.addEventListener("beforeprint", print)
     return () => {
       current = false
       window.removeEventListener("online", load)
-      window.removeEventListener("beforeprint", print)
     }
   }, [view, at])
   return (asset, shown) => {

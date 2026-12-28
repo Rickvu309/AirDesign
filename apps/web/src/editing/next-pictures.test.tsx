@@ -305,9 +305,9 @@ it("keeps masks, tiles and film files on their originals, and copies nothing for
   }
 })
 
-it("prints originals, never small copies", async () => {
+it("prints the photos on screen, small copies too while their originals are still coming", async () => {
   await show(deckOf(["ab"]), 0, copy)
-  await settle("A", "B")
-  window.dispatchEvent(new window.Event("beforeprint"))
-  expect(painted("ab")).toBe("ab")
+  await settle("A", "B", "a")
+  await act(async () => void window.dispatchEvent(new window.Event("beforeprint")))
+  expect(painted("ab")).toBe("aB")
 })
