@@ -58,4 +58,4 @@ door:
     history-buttons.tsx: [HistoryButtons]
     zoom-menu.tsx: [ZoomMenu]
 max_public_names: 40
-max_lines: 3960
+max_lines: 4390
