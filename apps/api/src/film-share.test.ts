@@ -13,6 +13,7 @@ import {
 } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { filmMaterial, filmShot, movieFile, seededDraw, shotWrites, wavFile } from "@airdesign/doom/testing"
+import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client"
 import { afterAll, beforeAll, expect, it } from "vitest"
 
 import { createDoom } from "./doom/doom-deck.js"
@@ -141,6 +142,25 @@ it("copies a film's template back into a film with the same shots, values, sound
   expect(rows.map(({ kind }) => kind)).toEqual(["sound", "video"])
   const read = await stack.post(deckRoutes.media.path, { deck: used.deck, sha256: named(video) }, reader)
   expect(stack.store.get(read.url)).toEqual(video)
+})
+
+it("keeps a film's files in a template an agent makes without saying so, and leaves them out when it does", async () => {
+  const deck = await film()
+  const client = new Client({ name: "airdesign-test", version: "0.0.0" })
+  await client.connect(
+    new StreamableHTTPClientTransport(new URL(`${stack.base}/mcp`), {
+      requestInit: { headers: { cookie: owner.cookie } },
+    }),
+  )
+  const filesOf = async (script: string) => {
+    const made = (await client.callTool({ name: "airdesign_execute", arguments: { script, deck } }))
+      .structuredContent as Answer
+    const copy = await stack.post(doomRoutes.open.path, { deck: made.result.template.deck }, owner)
+    return [...doom.filmMedia(doom.readFold(copy.fold)!)].sort()
+  }
+  expect(await filesOf("makeTemplate({})")).toEqual([named(voice), named(video)].sort())
+  expect(await filesOf("makeTemplate({ keepImages: false })")).toEqual([])
+  await client.close()
 })
 
 it("stores a film's files under names that say nothing of the person", async () => {

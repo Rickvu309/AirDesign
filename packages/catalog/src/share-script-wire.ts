@@ -24,7 +24,8 @@ const forms = {
   role: deckRoles.join(", "),
   access: linkAccesses.join(", "),
   visibility: templateVisibilities.join(", "),
-  keepImages: "true keeps uploaded pictures; false, the default, swaps them for placeholder frames.",
+  keepImages:
+    "true, a film's default, keeps uploaded pictures; false, the default elsewhere, swaps them for placeholder frames.",
   name: `1 to ${String(templateLimits.name)} characters.`,
   description: `Up to ${String(templateLimits.description)} characters.`,
   tags: `Up to ${String(templateLimits.tags)} tags of 1 to ${String(templateLimits.tag)} characters.`,

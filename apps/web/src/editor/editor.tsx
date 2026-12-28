@@ -500,23 +500,18 @@ export function Editor({
 }) {
   const { request, asked } = useNewFile(id)
   const measuring = useRef<doom.Measure | null>(null)
+  const shareLive = open.remote === undefined
   const opening = useDoomDeck(id, {
     ...asked,
     arrived: (made) => replaceDeckAddress(window.history, window.location, made),
     measure: () => measuring.current,
     ...open,
   })
-  const started = useTemplateStart(open.remote === undefined ? id : null, start, request)
+  const started = useTemplateStart(shareLive ? id : null, start, request)
   if (opening.status !== "ready") return <OpeningPage opening={opening} id={id} />
   return (
-    <ProductScreen client={opening.deck} id={opening.id} start={started}>
-      <Editing
-        client={opening.deck}
-        id={opening.id}
-        start={started}
-        measuring={measuring}
-        shareLive={open.remote === undefined}
-      />
+    <ProductScreen client={opening.deck} id={opening.id} start={started} shareLive={shareLive}>
+      <Editing client={opening.deck} id={opening.id} start={started} measuring={measuring} shareLive={shareLive} />
     </ProductScreen>
   )
 }
