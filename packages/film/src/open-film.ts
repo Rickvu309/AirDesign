@@ -9,7 +9,7 @@ import { keptKeys } from "./keep/store.js"
 import type { Size } from "./light/show.js"
 import { type Later, later } from "./later.js"
 import type { Media } from "./photo/sources.js"
-import { asksOf } from "./play/asks.js"
+import { asksOf, type Looked } from "./play/asks.js"
 import { clockOf } from "./play/clock.js"
 import { crewOf } from "./play/crew.js"
 import { type Icon, namedIcon } from "./play/drawer.js"
@@ -20,14 +20,7 @@ import { type Trial, trialOf } from "./play/trial.js"
 import { samplesIn } from "./samples.js"
 import type { Box } from "./stage/seen.js"
 import type { Hit } from "./stage/set.js"
-import {
-  type FromDrawer,
-  type FromPlayer,
-  type LookAsk,
-  nothingSeen,
-  type Seen,
-  type ToPlayer,
-} from "./work/messages.js"
+import { type FromDrawer, type FromPlayer, nothingSeen, type Seen, type ToPlayer } from "./work/messages.js"
 
 type FilmNews =
   | { readonly kind: "frame"; readonly frame: number }
@@ -434,7 +427,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
 
   const everything = latest(async () => look(-1, -1))
 
-  async function lookAt(at: Omit<LookAsk, "id">): Promise<Seen> {
+  async function lookAt(at: Looked): Promise<Seen> {
     return over === null ? asks.look(at) : nothingSeen
   }
 

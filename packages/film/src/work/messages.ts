@@ -1,4 +1,4 @@
-import type { FilmShot, Scene } from "../film.js"
+import type { FilmShot, Scene, Shot } from "../film.js"
 import type { FlatShot } from "../flat/shot.js"
 import type { Placed } from "../flat/under.js"
 import type { Piece, Quality } from "../keep/pieces.js"
@@ -46,7 +46,7 @@ export type PictureAsk = {
 export type LookAsk = {
   readonly scene: Scene
   readonly id: number
-  readonly shot: FilmShot
+  readonly shot: Shot
   readonly frame: number
   readonly x: number
   readonly y: number

@@ -1,9 +1,8 @@
 import type { Resolved, ResolvedFace } from "@airdesign/doom"
 import * as hb from "harfbuzzjs/lazy"
-import { type GlyphPaint, glyphReader } from "./glyph-paint.js"
-import type { Shaped, Typeface } from "./type-pieces.js"
-
-export const emUnits = 1000
+import type { GlyphPaint } from "./glyph-paint.js"
+import { glyphReader } from "./glyph-reader.js"
+import { emUnits, type Shaped, type Typeface } from "./type-pieces.js"
 
 const axesOf = (variations: string) =>
   [...variations.matchAll(/"(.{4})"\s+(-?[\d.]+)/g)].map(([, axis, value]) => new hb.Variation(axis!, Number(value)))

@@ -1,7 +1,9 @@
+import { beatsIn, type FilmShot, isFlat } from "../film.js"
 import { type Later, later } from "../later.js"
 import { type FromDrawer, type LookAsk, nothingSeen, type Seen, type StillAsk } from "../work/messages.js"
 import type { Order } from "./drawer.js"
 
+export type Looked = Omit<LookAsk, "id" | "shot"> & { readonly shot: FilmShot }
 type Asked<Ask, Answer> = { readonly ask: Ask; readonly answer: Later<Answer> }
 type Answered = Extract<FromDrawer, { kind: "still" | "looked" }>
 
@@ -17,8 +19,12 @@ export function asksOf(send: (order: Order) => void) {
       send({ kind: "still", ask })
       return answer.promise
     },
-    async look(bare: Omit<LookAsk, "id">): Promise<Seen> {
-      const ask = { ...bare, id: ++last }
+    async look({ shot, ...at }: Looked): Promise<Seen> {
+      if (isFlat(shot)) {
+        const { foundIn } = await import("../layers.js")
+        return foundIn(shot, beatsIn(at.scene, at.frame + 0.5), at)
+      }
+      const ask = { ...at, shot, id: ++last }
       const answer = later<Seen>()
       looks.set(ask.id, { ask, answer })
       send({ kind: "look", ask })

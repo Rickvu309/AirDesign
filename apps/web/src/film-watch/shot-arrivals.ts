@@ -2,7 +2,7 @@ import type { AnyFilm } from "@/film-read/read-film"
 import { frameAt, lengthOf, placeAt } from "./film-time"
 
 type Turn = "working" | "done" | "cut"
-type Stretch = { readonly from?: number; readonly to: number }
+type Stretch = { readonly from?: number; readonly to: number; readonly whole?: true }
 
 function spanOf(film: AnyFilm, shot: string) {
   const from = frameAt(film, { shot, beats: 0 })
@@ -17,9 +17,10 @@ export function shotArrivals() {
   let old: ReadonlySet<string> | null = null
   let made = false
   let seen = { from: 0, to: 0 }
-  let run: { readonly last: string; readonly to: number } | null = null
+  let run: { readonly shots: readonly string[]; readonly last: string; readonly to: number } | null = null
 
-  function reach(film: AnyFilm, first: string) {
+  function reach(film: AnyFilm, first: string, before: readonly string[] = []) {
+    const shots = [...before, first]
     let last = first
     let to = spanOf(film, first)?.to ?? null
     while (to !== null && to + 1 < lengthOf(film)) {
@@ -27,9 +28,10 @@ export function shotArrivals() {
       if (!waiting.includes(shot)) break
       waiting = waiting.filter((each) => each !== shot)
       last = shot
+      shots.push(shot)
       to = spanOf(film, shot)?.to ?? to
     }
-    return to === null ? null : { last, to }
+    return to === null ? null : { shots, last, to }
   }
 
   function forget() {
@@ -42,7 +44,7 @@ export function shotArrivals() {
 
   function wholeOnce(film: AnyFilm): Stretch | null {
     if (!made) return null
-    const whole = { from: 0, to: lengthOf(film) - 1 }
+    const whole = { from: 0, to: lengthOf(film) - 1, whole: true } as const
     const fresh = film.shots.length > 0 && film.shots.every(({ id }) => came.has(id) && old?.has(id) !== true)
     made = false
     old = null
@@ -72,14 +74,16 @@ export function shotArrivals() {
     follow() {
       stays = false
     },
-    ended() {
+    ended(): readonly string[] {
+      const shots = run?.shots ?? []
       run = null
+      return shots
     },
     next(film: AnyFilm, playing: boolean): Stretch | null {
       if (playing) {
         if (run === null) return null
         const { to } = run
-        run = reach(film, run.last) ?? run
+        run = reach(film, run.last, run.shots) ?? run
         seen = { ...seen, to: run.to }
         return run.to === to ? null : { to: run.to }
       }
