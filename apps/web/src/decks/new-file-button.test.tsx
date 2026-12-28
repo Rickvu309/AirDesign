@@ -62,7 +62,7 @@ it("offers a video's shapes once videos are open, with Auto on top", async () =>
   await act(() => vi.waitFor(() => expect(items().length).toBeGreaterThan(kinds.length)))
   const shapes = items().slice(kinds.length)
   expect(shapes.map((item) => item.textContent)).toEqual([
-    homeCopy.autoSize,
+    homeCopy.autoSize + homeCopy.autoSizeNote,
     ...productDefaults.motion.formats.map((format) => Object.values(sizeWords.motion[format]).join("")),
   ])
   await act(async () => shapes[2]?.click())

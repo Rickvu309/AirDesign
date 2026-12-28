@@ -138,7 +138,7 @@ async function sizesOf(kind: number) {
 it("asks first for the kind of file, then for a page's size, with Auto on top", async () => {
   const sizes = await sizesOf(1)
   expect(sizes.map((item) => item.textContent)).toEqual([
-    homeCopy.autoSize,
+    homeCopy.autoSize + homeCopy.autoSizeNote,
     ...productDefaults.page.formats.map((format) => pageSizeWords[format].name + pageSizeWords[format].size),
   ])
   await press(sizes[1])
@@ -149,7 +149,7 @@ it("asks first for the kind of file, then for a page's size, with Auto on top", 
 it("makes a deck in the shape somebody picked", async () => {
   const sizes = await sizesOf(0)
   expect(sizes.map((item) => item.textContent)).toEqual([
-    homeCopy.autoSize,
+    homeCopy.autoSize + homeCopy.autoSizeNote,
     ...productDefaults.deck.formats.map((format) => sizeWords.deck[format].name + sizeWords.deck[format].size),
   ])
   await press(sizes[2])

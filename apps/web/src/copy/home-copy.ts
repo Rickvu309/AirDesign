@@ -65,6 +65,7 @@ export const homeCopy = {
   newFile: "New",
   kinds: { deck: "Deck", page: "Page", motion: "Motion" },
   autoSize: "Auto",
+  autoSizeNote: "Aira picks",
   makes: (name: string) => `What to make: ${name}`,
   pageOf: (size: string) => `${size} page`,
   chose: { deck: "Make this a deck.", page: "Make this a page." },
