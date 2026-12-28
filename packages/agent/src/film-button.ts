@@ -1,12 +1,20 @@
 import * as doom from "@airdesign/doom"
+import { say, type Said } from "@airdesign/taste"
 
 import { named } from "./layer-words.js"
 import type { OperationContext } from "./operation.js"
 
 type Edges = { readonly left: number; readonly right: number }
-type Words = { readonly text: doom.Text; readonly box: doom.Box; readonly ink: Edges; readonly wide: number }
+type Words = {
+  readonly id: doom.NodeId
+  readonly text: doom.Text
+  readonly box: doom.Box
+  readonly ink: Edges
+  readonly wide: number
+}
 
 const nearest = 24
+const margin = 0.04
 const smallest = { share: 0.7, ofPicture: 0.026 } as const
 const even = 0.06
 const slip = 1
@@ -28,7 +36,7 @@ function wordsOf(view: doom.Doom, id: doom.NodeId, measure: doom.Measure): Words
   const [text, box] = [doom.propOf(view.nodes.get(id), "text"), boxOf(view, id)]
   if (text === undefined || box === undefined || text.chars.trim() === "") return undefined
   const wide = Math.ceil(measure(text, doom.deckOf(view).theme, null).w)
-  return { text, box, wide, ink: inkOf(box, wide, text.paras[0]?.align) }
+  return { id, text, box, wide, ink: inkOf(box, Math.min(wide, box.w), text.paras[0]?.align) }
 }
 
 function widthAround(view: doom.Doom, button: doom.Node): number {
@@ -40,9 +48,10 @@ const beside = (one: doom.Box, other: doom.Box) => one.y < other.y + other.h && 
 
 function roomBeside(view: doom.Doom, button: doom.Node, measure: doom.Measure): Edges {
   const [box, parent] = [boxOf(view, button.id)!, holderOf(view, button.id)!]
-  const room = { left: box.x, right: widthAround(view, button) - box.x - box.w }
-  const kept = (gap: number) => Math.max(0, gap - Math.min(gap, nearest))
-  const free = { left: kept(room.left), right: kept(room.right) }
+  const wide = widthAround(view, button)
+  const kept = (gap: number, least = nearest) => Math.max(0, gap - least)
+  const edge = parent.type === "slide" ? wide * margin : nearest
+  const free = { left: kept(box.x, edge), right: kept(wide - box.x - box.w, edge) }
   for (const { id } of shown(view, parent.id)) {
     const other = boxOf(view, id)
     if (id === button.id || other === undefined || !beside(box, other)) continue
@@ -107,35 +116,90 @@ async function widened(at: OperationContext, button: doom.Node, old: Words, grow
   }
 }
 
-export async function roomForWords(at: OperationContext, was: doom.Doom, label: doom.NodeId): Promise<void> {
-  const button = buttonOf(at.view, label)
-  if (button === undefined || boxOf(was, button.id) === undefined) return
-  const measure = await at.measure([was, at.view])
-  if (measure === undefined) return
-  const [old, now] = [wordsOf(was, label, measure), wordsOf(at.view, label, measure)]
+const sizeOf = ({ text }: Words) => Math.max(...text.spans.map((span) => span.size ?? 0))
+
+function fitting(view: doom.Doom, size: number, room: number, wide: number): number {
+  const least = Math.max(size * smallest.share, doom.deckOf(view).size.h * smallest.ofPicture)
+  return Math.min(size, Math.max(least, Math.floor((size * room) / wide)))
+}
+
+const setSmaller = (name: Said, next: number, size: number) =>
+  say`${name} is set at ${Math.round(next)} instead of ${size}, because its new words have no more room on their line.`
+
+function coveredBy(view: doom.Doom, line: doom.Node, now: Words, measure: doom.Measure): doom.Node | undefined {
+  const { box, text } = now
+  const theme = doom.deckOf(view).theme
+  const one = measure({ ...text, chars: text.chars.slice(0, 1), spans: text.spans.slice(0, 1) }, theme, null).h
+  const until = box.y + measure(text, theme, box.w).h
+  return shown(view, holderOf(view, line.id)!.id).find(({ id }) => {
+    const other = boxOf(view, id)
+    if (id === line.id || other === undefined || other.y < box.y + one / 2 || other.y >= until) return false
+    return other.x < now.ink.right && now.ink.left < other.x + other.w
+  })
+}
+
+async function roomOnLine(at: OperationContext, line: doom.Node, now: Words, measure: doom.Measure) {
+  const under = coveredBy(at.view, line, now, measure)
+  if (under === undefined) return
+  const free = roomBeside(at.view, line, measure)
+  const align = now.text.paras[0]?.align
+  const each = Math.min(free.left, free.right, (now.wide - now.box.w) / 2)
+  const more = Math.ceil(now.wide - now.box.w)
+  const grown =
+    align === "center"
+      ? { left: each, right: each }
+      : align === "right"
+        ? { left: Math.min(more, free.left), right: 0 }
+        : { left: 0, right: Math.min(more, free.right) }
+  const [name, size] = [named(at.view, line.id), sizeOf(now)]
+  const room = now.box.w + grown.left + grown.right
+  const next = fitting(at.view, size, room, now.wide)
+  if ((now.wide * next) / size > room + slip) {
+    at.swapped([
+      say`${name} needs a second line now, and it runs over ${named(at.view, under.id)}. Say it in fewer words.`,
+    ])
+    return
+  }
+  await at.edit({ op: "update", target: line.id, box: { x: now.box.x - grown.left, w: room } })
+  if (next === size) return
+  await at.edit({ op: "update", target: line.id, size: next })
+  at.swapped([setSmaller(name, next, size)])
+}
+
+async function roomInButton(at: OperationContext, button: doom.Node, old: Words, now: Words, measure: doom.Measure) {
   const box = boxOf(at.view, button.id)!
-  if (old === undefined || now === undefined || old.wide > old.box.w + slip || now.text.chars.includes("\n")) return
-  const size = Math.max(...now.text.spans.map((span) => span.size ?? 0))
+  const label = now.id
+  const size = sizeOf(now)
   const others = shown(at.view, button.id).flatMap(({ id }) => (id === label ? [] : (boxOf(at.view, id) ?? [])))
   const { left, right } = keptSides(old, box, others, size)
   const more = Math.ceil(now.wide + left + right - box.w)
-  if (left < 0 || right < 0 || now.wide <= old.wide || (more <= 0 && now.wide <= now.box.w)) return
+  if (left < 0 || right < 0 || (more <= 0 && now.wide <= now.box.w)) return
   const grown = more <= 0 ? { left: 0, right: 0 } : grownBy(at.view, button, roomBeside(at.view, button, measure), more)
   const wider = Math.floor(grown.left + grown.right)
   if (wider > 0) await widened(at, button, old, { left: grown.left, right: wider - grown.left })
   const room = box.w + wider - left - right
   await at.edit({ op: "update", target: label, box: { x: left, w: room } })
-  const least = Math.max(size * smallest.share, doom.deckOf(at.view).size.h * smallest.ofPicture)
-  const next = Math.min(size, Math.max(least, Math.floor((size * room) / now.wide)))
+  const next = fitting(at.view, size, room, now.wide)
   if (next < size) await at.edit({ op: "update", target: label, size: next })
-  const name = named(at.view, button.id)
+  const [name, words] = [named(at.view, button.id), named(at.view, label)]
   at.swapped([
-    ...(wider > 0 ? [`${name} is ${String(wider)} px wider now, so its new words keep the space around them.`] : []),
-    ...(next < size
-      ? [
-          `The words in ${name} are set at ${String(next)} instead of ${String(size)}, because there is no more room beside it.`,
-        ]
+    ...(wider > 0 ? [say`${name} is ${wider} px wider now, so its new words keep the space around them.`] : []),
+    ...(next < size ? [setSmaller(words, next, size)] : []),
+    ...((now.wide * next) / size > room + slip
+      ? [say`${words} still needs a second line. Say it in fewer words.`]
       : []),
-    ...((now.wide * next) / size > room + slip ? [`The words in ${name} still need two lines. Say it in fewer.`] : []),
   ])
+}
+
+export async function roomForWords(at: OperationContext, was: doom.Doom, id: doom.NodeId): Promise<void> {
+  const [node, holder] = [at.view.nodes.get(id), holderOf(at.view, id)]
+  if (node === undefined || holder === undefined || doom.propOf(holder, "layout") !== undefined) return
+  const measure = await at.measure([was, at.view])
+  if (measure === undefined) return
+  const [old, now] = [wordsOf(was, id, measure), wordsOf(at.view, id, measure)]
+  if (old === undefined || now === undefined || old.wide > old.box.w + slip || now.text.chars.includes("\n")) return
+  if (now.wide <= old.wide) return
+  const button = buttonOf(at.view, id)
+  if (button !== undefined && boxOf(was, button.id) !== undefined) await roomInButton(at, button, old, now, measure)
+  else if (now.wide > now.box.w + slip) await roomOnLine(at, node, now, measure)
 }

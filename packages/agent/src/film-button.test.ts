@@ -110,3 +110,34 @@ it("leaves a button alone that has the room, holds more than one text or opens b
     expect(told).not.toContain("wider")
   }
 })
+
+const rows = `insert({ parent: shot, kind: "frame", name: "Row", fill: "#ffffff", box: { x: 110, y: 230, w: 1700, h: 120 } })`
+const headline = `words(shot, "Head", "Your orders today", 96, { x: 110, y: 80, w: 1100, h: 130 })`
+
+it("widens a headline before it would run under the rows below, then sets it smaller, and says when neither helps", async () => {
+  const free = await pressed(`${headline}\n${rows}`, `update({ target: "Head", text: "All the orders of today" })`)
+  expect(free.after("Head").w).toBeGreaterThan(1100)
+  expect(free.wordsIn("Head").size).toBe(96)
+  const beside = `button("Go", { x: 1240, y: 80, w: 570, h: 118 }, "Start")`
+  const tight = await pressed(
+    `${headline}\n${rows}\n${beside}`,
+    `update({ target: "Head", text: "All the orders of today" })`,
+  )
+  expect(tight.wordsIn("Head").size).toBeLessThan(96)
+  expect(tight.wordsIn("Head").wide).toBeLessThanOrEqual(tight.after("Head").w + 1)
+  const lost = await pressed(
+    `${headline}\n${rows}\n${beside}`,
+    `update({ target: "Head", text: "All the orders of today and for the whole of the week" })`,
+  )
+  expect(lost.wordsIn("Head").size).toBe(96)
+  expect(lost.told).toContain("Say it in fewer words")
+})
+
+it("lets a headline take a second line where nothing lies below", async () => {
+  const { after, before, wordsIn } = await pressed(
+    headline,
+    `update({ target: "Head", text: "All the orders of today" })`,
+  )
+  expect(after("Head").w).toBe(before("Head").w)
+  expect(wordsIn("Head").size).toBe(96)
+})
