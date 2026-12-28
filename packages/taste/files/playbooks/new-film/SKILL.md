@@ -5,7 +5,7 @@ description: "Read when the person asks for a film, a launch video, a teaser or 
 
 # New film
 
-**For an app, a web app or a tool, the guides `film-quick` and `film-moves` are all you need.** The first says what to make and what to say to the person, the second what a script on a film can do. Make it in five or six calls: the pictures, one shot a call, a look, one repair. Nobody watches a video for what you read before it.
+**For an app, a web app or a tool, the guides `film-quick` and `film-moves` are all you need.** The first says what to make and what to say to the person, the second what a script on a film can do. Make it in five or six calls: the pictures, one step a call, a look, one repair. Nobody watches a video for what you read before it.
 
 What is different for you, who work from outside the app:
 
