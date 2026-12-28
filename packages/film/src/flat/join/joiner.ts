@@ -1,10 +1,10 @@
-import { invertMatrix, multiplyMatrix, type Resolved, roundedRectPath } from "@airdesign/doom"
+import { identityMatrix, invertMatrix, multiplyMatrix, type Resolved, roundedRectPath } from "@airdesign/doom"
 import { clamp, smooth } from "../../pose/numbers.js"
 import { type Brush, type Layer, lay, setMatrix, sheets, type Tools } from "../brush.js"
 import { overhang } from "../covers.js"
 import { shadowReach } from "../effects.js"
 import { onceThere } from "../feel.js"
-import { around, cornersIn, grown, type Matrix, sightMatrix } from "../geometry.js"
+import { around, by, cornersIn, grown, type Matrix, sightMatrix } from "../geometry.js"
 import { meaner, type Moment, stepsFor } from "../mean.js"
 import { moverOf } from "../motion.js"
 import type { painterOf } from "../painter.js"
@@ -12,6 +12,7 @@ import type { FlatShot, Track } from "../shot.js"
 import { loosened } from "../riding.js"
 import { sighterOf } from "../sight.js"
 import { foundAt, pathTo, standOf } from "../stood.js"
+import type { Cut, Placed } from "../under.js"
 import { type Card, type Join, type Joined, joinedAt, type Laid } from "./join.js"
 
 type Painter = ReturnType<typeof painterOf>
@@ -101,6 +102,34 @@ export function joinerOf(shots: Shots, paint: Paint, tools: Tools) {
     return [a, b, c, d, (x * wide) / size.w, (y * wide) / size.w]
   }
 
+  function layers(beat: number): readonly Placed[] {
+    const { laid, carried } = at(beat)
+    const shares: Matrix = [1 / size.w, 0, 0, 1 / size.h, 0, 0]
+    const framed = (matrix: Matrix, { area, radius }: NonNullable<Laid["clip"]>): Cut => ({
+      matrix: multiplyMatrix(multiplyMatrix(shares, matrix), by(area.x, area.y)),
+      w: area.w,
+      h: area.h,
+      radius,
+      oval: false,
+    })
+    const whole = { area: { x: 0, y: 0, ...size }, radius: 0 }
+    const seen = ([a, b, c, d, x, y]: Matrix): Matrix => [a, b, c, d, x / size.w, y / size.w]
+    const framesOf = ({ matrix, clip }: Laid) => [
+      framed(matrix, whole),
+      ...(clip === undefined ? [] : [framed(identityMatrix, clip)]),
+    ]
+    const [under, over] = laid[1].opacity < 0.5 ? laid.toReversed() : laid
+    const placedOf = ({ shot, matrix, opacity, ...own }: Laid, behind: readonly Cut[]) =>
+      painters[shot].placed(shots[shot].id, beat + (shot === "before" ? lasts : 0), seen(matrix)).map((each) => ({
+        ...each,
+        opacity: each.opacity * opacity,
+        cuts: [...framesOf({ shot, matrix, opacity, ...own }), ...each.cuts],
+        behind,
+      }))
+    const near = carried === undefined ? [] : (painters.carried?.placed(before.id, beat + lasts, seen(carried)) ?? [])
+    return [...placedOf(under!, framesOf(over!)), ...placedOf(over!, []), ...near]
+  }
+
   function draw(brush: Brush, room: Room, { open, close, most }: Moment): number {
     const { width, height } = room
     const unit = width / size.w
@@ -182,5 +211,5 @@ export function joinerOf(shots: Shots, paint: Paint, tools: Tools) {
     return steps
   }
 
-  return { draw, placed }
+  return { draw, placed, layers }
 }

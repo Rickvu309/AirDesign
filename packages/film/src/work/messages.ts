@@ -1,4 +1,5 @@
 import type { FilmShot, Scene } from "../film.js"
+import type { Placed } from "../flat/under.js"
 import type { Piece, Quality } from "../keep/pieces.js"
 import type { Size } from "../light/show.js"
 import type { Cost } from "../play/pace.js"
@@ -12,9 +13,10 @@ export type Seen = {
   readonly boxes: readonly (Box | null)[]
   readonly letters: readonly Letter[]
   readonly hit: Hit | null
+  readonly layers: readonly Placed[]
 }
 
-export const nothingSeen: Seen = { boxes: [], letters: [], hit: null }
+export const nothingSeen: Seen = { boxes: [], letters: [], hit: null, layers: [] }
 
 export type LiveAsk = {
   readonly scene: Scene

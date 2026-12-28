@@ -177,3 +177,15 @@ test("an exported film stands still where its layers do, and goes on after", asy
   const wanted = [0.042, 0.5, 0.5, 0.5, 0.792, 1]
   wanted.forEach((share, at) => expect(Math.abs(kept[at]! - share), JSON.stringify(kept)).toBeLessThan(0.02))
 })
+
+test("a layer is found where it is drawn, and a changed shot is tried without saving it", async ({ page }) => {
+  await openFilmPage(page, built)
+  const { names, down, seen, failed } = await page.evaluate(async () =>
+    (window as unknown as Tries).filmTries.touched(),
+  )
+
+  expect(failed).toEqual([])
+  expect(names.slice(0, 1)).toEqual(["send"])
+  expect(down).toBeGreaterThan(0.1)
+  expect(seen).toEqual(seen.map(() => true))
+})

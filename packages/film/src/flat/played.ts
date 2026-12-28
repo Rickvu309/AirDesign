@@ -5,6 +5,7 @@ import { joinerOf } from "./join/joiner.js"
 import type { Moment } from "./mean.js"
 import { painterOf } from "./painter.js"
 import type { FlatShot } from "./shot.js"
+import type { Placed } from "./under.js"
 
 type Room = { readonly width: number; readonly height: number }
 
@@ -59,5 +60,11 @@ export function playerOf(
     return painter.draw(brush, room, when)
   }
 
-  return { painter, draw, outerAt }
+  function placed(beat: number): readonly Placed[] {
+    if (into !== null && beat < into.half) return into.layers(beat)
+    if (out !== null && beat > out.lasts - out.half) return out.layers(beat - out.lasts)
+    return painter.placed(before?.id ?? own.id, beat)
+  }
+
+  return { painter, draw, outerAt, placed }
 }

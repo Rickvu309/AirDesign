@@ -85,6 +85,14 @@ export const isOver = (id: string) => id.startsWith(leftId(overName))
 const freed = "free:"
 export const freeId = (id: string) => `${freed}${id}`
 export const isFreed = (id: string) => id.startsWith(freed)
+const copies = /:(?:body|words)$/u
+const groups = /^(?:rest|over\.)\d*$/u
+export function ownId(id: string) {
+  const held = isFreed(id) ? id.slice(freed.length) : id
+  if (!held.startsWith(left)) return { layer: held, made: false }
+  const layer = held.slice(left.length).replace(copies, "")
+  return { layer, made: groups.test(layer) }
+}
 export const isLeft = (id: string) => id.startsWith(left) || id.startsWith(freeId(left))
 
 export const resting: Now = {

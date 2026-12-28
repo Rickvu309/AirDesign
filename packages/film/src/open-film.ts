@@ -1,4 +1,6 @@
 import { asPlayed, checkFilm, checkShot, type Film, type FilmShot, lengthOf, sceneOf } from "./film.js"
+import { layersIn, type Placed } from "./flat/under.js"
+import type { FlatShot } from "./flat/shot.js"
 import type { Flashing } from "./keep/flash-watch.js"
 import { flashesAcross } from "./keep/flashes.js"
 import { join } from "./keep/join.js"
@@ -9,8 +11,10 @@ import { type Later, later } from "./later.js"
 import type { Media } from "./photo/sources.js"
 import { clockOf } from "./play/clock.js"
 import { crewOf } from "./play/crew.js"
+import { latest } from "./play/latest.js"
 import { type Cost, paceOf } from "./play/pace.js"
 import { qualityFor } from "./play/quality.js"
+import { type Trial, trialOf } from "./play/trial.js"
 import type { Box } from "./stage/seen.js"
 import type { Hit } from "./stage/set.js"
 import {
@@ -62,6 +66,11 @@ export type OpenFilm = {
   readonly boxes: () => Promise<readonly (Box | null)[]>
   readonly stands: (shot: FilmShot, frame: number) => Promise<Pick<Seen, "boxes" | "letters">>
   readonly pick: (x: number, y: number) => Promise<Hit | null>
+  readonly layers: () => Promise<{
+    readonly layers: readonly Placed[]
+    readonly under: (x: number, y: number) => readonly Placed[]
+  }>
+  readonly try: (shot: FlatShot | null) => void
   readonly flashes: (look?: Look) => Promise<Flashing>
   readonly estimate: (look?: Look) => Promise<number | null>
   readonly export: (wish?: ExportWish) => Promise<Blob>
@@ -69,6 +78,8 @@ export type OpenFilm = {
 }
 
 const settles = 400
+const sharpens = 150
+const tryBudget = 40
 const quietly = 260
 const liveShare = 0.8
 const patience = 90
@@ -121,6 +132,8 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   const pace = paceOf()
   let edit = 0
   let asked = 0
+  let oldest = 0
+  let dragged = -1
   let asks = 0
   let shownAt = -1
   let last = lengthOf(film)
@@ -130,6 +143,8 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   let mode: "live" | "kept" = "live"
   let drawing = false
   let settling: ReturnType<typeof setTimeout> | undefined
+  let sharpening: ReturnType<typeof setTimeout> | undefined
+  let tried: Trial | null = null
   let hushed: ReturnType<typeof setTimeout> | undefined
   let mixing = new AbortController()
   let waiting: Waiting | null = null
@@ -185,8 +200,10 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     switch (message.kind) {
       case "live":
         drawing = false
-        if (mode === "live" && message.shown >= asked - (clock.playing() ? patience : 0)) paint(message.image)
-        else message.image.close()
+        if (mode === "live" && message.shown >= (clock.playing() ? asked - patience : oldest)) {
+          oldest = Math.max(oldest, message.shown)
+          paint(message.image)
+        } else message.image.close()
         return
       case "still":
         stills.get(message.id)?.settle(message.image)
@@ -264,7 +281,8 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     const now = frameNow()
     const far = ({ at, frames }: Piece) => (at + frames > now ? at - now : last + at)
     const { film: from, pieces: all, quality: wanted } = extra ?? { film, pieces, quality }
-    const left = all.filter(({ key }) => !done.has(key)).sort((a, b) => far(a) - far(b))
+    const waits = tried !== null && extra === null && !clock.playing()
+    const left = waits ? [] : all.filter(({ key }) => !done.has(key)).sort((a, b) => far(a) - far(b))
     for (const key of partly.keys()) if (!left.some((each) => each.key === key)) partly.delete(key)
     drawer.ask({
       kind: "pieces",
@@ -283,6 +301,18 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     if (piece === undefined) return
     shownAt = frame
     on({ kind: "frame", frame })
+    const trial = triedFor(piece)
+    if (trial === null || dragged !== frame) oldest = asked + 1
+    dragged = trial === null ? -1 : frame
+    if (trial !== null) {
+      mode = "live"
+      askLive(piece, frame, trial, false, tryBudget)
+      clearTimeout(sharpening)
+      sharpening = setTimeout(() => {
+        if (trial === triedFor(piece) && frame === shownAt) askLive(piece, frame, trial, true, patience)
+      }, sharpens)
+      return
+    }
     if (done.has(piece.key)) {
       mode = "kept"
       askPlayer({ kind: "frame", frame })
@@ -292,18 +322,22 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     const rests = !clock.playing()
     if (!rests && drawing) return
     drawing = true
-    drawer.ask({
-      kind: "live",
-      ask: {
-        scene: sceneOf(film),
-        shot: piece.shot,
-        frame: piece.from + frame - piece.at,
-        shown: ++asked,
-        size: { width: canvas.width, height: canvas.height },
-        budget: rests ? patience : (liveShare * 1000) / film.fps,
-        rests,
-      },
-    })
+    askLive(piece, frame, piece.shot, rests, rests ? patience : (liveShare * 1000) / film.fps)
+  }
+
+  const triedFor = ({ shot }: Piece) => (clock.playing() ? null : (tried?.shownFor(shot) ?? null))
+
+  function endTrial(trial: Trial | null) {
+    if (trial === null || tried !== trial) return
+    tried = null
+    drawRest()
+    show(true)
+  }
+
+  function askLive({ from, at }: Piece, frame: number, shot: FilmShot, rests: boolean, budget: number) {
+    const size = { width: canvas.width, height: canvas.height }
+    const ask = { scene: sceneOf(film), shot, frame: from + frame - at, shown: ++asked, size, budget, rests }
+    drawer.ask({ kind: "live", ask })
   }
 
   function stop() {
@@ -311,6 +345,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     clock.stop()
     if (!was) return
     on({ kind: "stopped", frame: Math.floor(frameNow()) })
+    if (tried !== null) drawRest()
     show(true)
   }
 
@@ -342,13 +377,14 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     }, wait)
   }
 
-  async function set(next: Film<FilmShot>) {
+  async function set(next: Film<FilmShot>, trial = tried) {
     checkFilm(next)
     const mine = ++edit
     const wanted = next.shape === film.shape && next.fps === film.fps ? quality : await madeAt(next)
     const cut = await piecesOf(next, wanted)
     if (mine !== edit || over !== null) return
     const at = (wished ?? frameNow()) / next.fps
+    if (tried === trial) tried = trial?.after(film, next) ?? null
     film = next
     quality = wanted
     pieces = cut
@@ -368,8 +404,16 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     const frame = Math.floor(frameNow())
     const piece = pieceAt(pieces, frame)
     if (piece === undefined) return nothingSeen
-    return lookAt({ scene: sceneOf(film), shot: piece.shot, frame: piece.from + frame - piece.at, x, y })
+    return lookAt({
+      scene: sceneOf(film),
+      shot: triedFor(piece) ?? piece.shot,
+      frame: piece.from + frame - piece.at,
+      x,
+      y,
+    })
   }
+
+  const everything = latest(async () => look(-1, -1))
 
   async function lookAt(at: Omit<LookAsk, "id">): Promise<Seen> {
     if (over !== null) return nothingSeen
@@ -449,6 +493,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   async function close() {
     finish("the film is closed")
     clearTimeout(settling)
+    clearTimeout(sharpening)
     clearTimeout(hushed)
     drawer.close()
     player.terminate()
@@ -472,7 +517,9 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
       }
       newest = next
       if (frame !== undefined) wished = frame
-      set(next).catch((error: unknown) => {
+      const trial = tried
+      set(next, trial).catch((error: unknown) => {
+        endTrial(trial)
         on({ kind: "failed", reason: String(error) })
       })
       remix(quietly)
@@ -482,7 +529,10 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
       toEnd = to >= lengthOf(newest)
       const already = clock.playing()
       const started = await clock.start(from / film.fps, ends)
-      if (started && !already) requestAnimationFrame(tick)
+      if (started && !already) {
+        if (tried !== null) drawRest()
+        requestAnimationFrame(tick)
+      }
       return started
     },
     pause: stop,
@@ -519,6 +569,21 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
       return { boxes, letters }
     },
     pick: async (x, y) => (await look(x, y)).hit,
+    async layers() {
+      return layersIn((await everything()).layers)
+    },
+    try(shot) {
+      if (shot !== null) checkShot(shot)
+      if (over !== null) return
+      if (shot === null) {
+        endTrial(tried)
+        return
+      }
+      const begins = tried === null
+      tried = trialOf(newest, shot)
+      if (begins) drawRest()
+      show(true)
+    },
     async flashes(look) {
       const now = newest
       checkFilm(now)
