@@ -137,8 +137,8 @@ export function momentsIn(reel: Reel): Moments {
     const pointer = pointers[before.to] ?? null
     const spot = pointer === null ? null : tipOf(pointer)
     const lit = typed || by !== 0 ? null : litAt(before.to)
-    const isPress =
-      lit !== null && wasOn(lit.box, lit.step) && !found.every((patch) => isNear(lit.box, middleOf(patch), reach))
+    const isThere = (patch: Patch) => lit !== null && isNear(lit.box, middleOf(patch), reach)
+    const isPress = lit !== null && wasOn(lit.box, lit.step) && acts[lit.step]!.every(isThere) && !found.every(isThere)
     return {
       from: before.to,
       to: run.from,

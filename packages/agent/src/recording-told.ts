@@ -67,7 +67,7 @@ function eventTold(event: RecordedEvent, before: RecordedScreen, after: Recorded
     return `${at}: scrolled ${event.by > 0 ? "down" : "up"} by ${String(Math.abs(event.by))} in ${placed(event.box)}. Screen ${String(to)}.`
   if (event.did === "typed") {
     const read = said(wordsIn(after, wider(event.box, near)))
-    return `${at}: typed at ${placed(event.box)}. ${read === undefined ? "What was typed is not read" : `The line then reads ${read}`}. Screen ${String(to)}.`
+    return `${at}: text came bit by bit at ${placed(event.box)}, typed by the person or written by the app. ${read === undefined ? "It is not read" : `The line then reads ${read}`}. Screen ${String(to)}.`
   }
   const waited =
     event.waited === null

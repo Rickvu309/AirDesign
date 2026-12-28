@@ -28,7 +28,7 @@ export type Shots = { readonly seconds: number; readonly shots: readonly Uint8Ar
 const mostPictures = 16
 const atOnce = 3
 const [largePng, largeWebp] = [3_000_000, 4_000_000]
-const [fine, plain] = [92, 75]
+const qualities = [92, 75, 50] as const
 
 async function several<Item, Made>(items: readonly Item[], make: (item: Item) => Promise<Made>): Promise<Made[]> {
   const made: Made[] = []
@@ -49,9 +49,12 @@ const pixelsOf = ({ rgb, width, height }: Shot) => sharp(rgb, { raw: { width, he
 async function fileOf(shot: Shot): Promise<Uint8Array> {
   const png = await pixelsOf(shot).png({ compressionLevel: 3 }).toBuffer()
   if (png.length <= largePng) return png
-  const webp = (quality: number) => pixelsOf(shot).webp({ quality, smartSubsample: true }).toBuffer()
-  const large = await webp(fine)
-  return large.length <= largeWebp ? large : webp(plain)
+  let small: Uint8Array = png
+  for (const quality of qualities) {
+    small = await pixelsOf(shot).webp({ quality, smartSubsample: true }).toBuffer()
+    if (small.length <= largeWebp) break
+  }
+  return small
 }
 
 const picturedIn = (stills: readonly Still[]): ReadonlySet<number> =>

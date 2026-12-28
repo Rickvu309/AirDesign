@@ -65,6 +65,15 @@ test("a button that lights up as the pointer comes, with a hint beside it, is no
   expect(events).toMatchObject([{ did: "changed", pressed: null }])
 })
 
+test("figures that refresh by themselves, one of them under the pointer, are not a press", () => {
+  const { events } = filmed(6, (paint, second) => {
+    const grey = second < 3 ? 60 : 150
+    for (const x of [30, 130, 230]) paint([x, 80, 60, 20], grey)
+    paint([Math.round(40 + 110 * between(second, 0.5, 1.5)), 85, 8, 12], 0)
+  })
+  expect(events).toMatchObject([{ did: "changed", pressed: null }])
+})
+
 test("a bar that fills on a line is not typing", () => {
   const { events } = filmed(7, (paint, second) => {
     paint([40, 90, Math.round(10 + 150 * between(second, 2, 5)), 8], 40)

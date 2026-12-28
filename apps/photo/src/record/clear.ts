@@ -39,7 +39,7 @@ function usualSize(pointers: Moments["pointers"]): { readonly w: number; readonl
   return { w: middle(seen.map(({ w }) => w)), h: middle(seen.map(({ h }) => h)) }
 }
 
-function pairsIn(reel: Reel, { stills, pointers }: Moments, at: number): Pair[] {
+function pairsIn(reel: Reel, { stills, pointers, touches }: Moments, at: number): Pair[] {
   const { frames, width, height } = reel
   const own = stills[at]!
   const group = own.like ?? at
@@ -69,6 +69,7 @@ function pairsIn(reel: Reel, { stills, pointers }: Moments, at: number): Pair[] 
     return w <= Math.max(own.w, size.w) + pointerSlack && h <= Math.max(own.h, size.h) + pointerSlack
   }
   return donors
+    .filter((donor) => !touches.some(({ at: touch, box }) => donor < touch && touch <= last && meets(lastHole, box)))
     .filter((donor) => onlyPointer(last, donor) && onlyPointer(donor, last))
     .flatMap((donor): Pair[] => [
       { base: last, donor, hole: lastHole, down: 0 },

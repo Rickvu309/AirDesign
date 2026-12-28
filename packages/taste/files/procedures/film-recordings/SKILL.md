@@ -22,7 +22,7 @@ It takes an MP4 or MOV with H.264, up to 60 seconds, 200 MB and 3840 by 2160. Fo
 You get:
 
 - `screens`: every screen that stood still, once, with `seen`, the times it was there. `image` is the sharp picture, with the pointer taken out where that could be done truly. `pointer` says where it is still there. They are also shown to you as a sheet, in the same order.
-- `happened`: what went on between them, in order: a press and on what, typing and what the line then reads, a scroll and how far, a change, something small under the pointer such as a switch, and time that was only waiting.
+- `happened`: what went on between them, in order: a press and on what, text that came bit by bit and what the line then reads, a scroll and how far, a change, something small under the pointer such as a switch, and time that was only waiting.
 - `private`: details a stranger must not read, with their places.
 
 Need a second that is not a screen, such as the middle of an animation? `recording({ sha256, bytes, at: [12.4, 12.8] })` gives the pictures at those seconds.
@@ -40,6 +40,7 @@ Say in your reply what you left out, in one line.
 ## Never guess
 
 - When `happened` says that no press can be seen, or that a button only changed its look, you don't know that there was one. Look at the screens before and after. Show a press only when the change can come from nothing else, or ask.
+- Text that came bit by bit was typed by the person, or written by the app, as an AI's answer is. The screens tell you which.
 - Lines in `unsure`, and words "not read for sure", may be wrong. Look at the picture, close, before you use one.
 - **Hide what `private` lists before the camera shows that screen**, and look for more yourself: names beside amounts, messages, addresses. Say what you hid.
 - Never add a step, a number or a result that the recording does not show.

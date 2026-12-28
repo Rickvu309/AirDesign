@@ -65,6 +65,13 @@ test("a tool that a child started is ended with it", async () => {
   await vi.waitFor(() => expect(lives(tool)).toBe(false), { timeout: 4_000 })
 })
 
+test("a tool does not outlive a child that dies by itself", async () => {
+  const photo = worker({ allowed: ["--allow-child-process"] })
+  const { order, pid } = said(await photo.ask(cut("tool"), stays))
+  process.kill(pid, "SIGKILL")
+  await vi.waitFor(() => expect(lives(Number(order))).toBe(false), { timeout: 4_000 })
+})
+
 test("another model gets a new child, and the first one is gone before it starts", async () => {
   const photo = worker()
   const first = said(await photo.ask(cut("a"), stays))

@@ -29,6 +29,7 @@ it("lists the words that are new on each screen, and keeps the doubtful ones apa
 it("says what was pressed or typed only when it was seen, and that it was not when it wasn't", () => {
   const [opened, typed, saved, wrong, back, scrolled] = told.happened
   expect(opened).toContain('pressed "Add plant" at [1707, 36, 159, 63]')
+  expect(typed).toContain("typed by the person or written by the app")
   expect(typed).toContain('The line then reads "Swiss cheese plant"')
   expect(saved).toContain('no press can be seen, the pointer stood on "Save"')
   expect(saved).toContain("waiting")

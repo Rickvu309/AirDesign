@@ -27,7 +27,7 @@ export const photoRefusals = {
     "Screenshots can't be split on this server right now. Try again later, or build the screen from layers yourself.",
   large:
     "This screenshot is too large to split. It can hold 16 million pixels, such as 1,280 by 12,000. Insert a part of the page and split that.",
-  film: "This recording could not be opened. Export it again as an MP4 with H.264 and send that.",
+  film: "This recording could not be opened. Export it again as an MP4 with one H.264 picture track, without extra tracks, and send that.",
   reader: "Recordings can't be read on this server right now. Try again later, or work from screenshots.",
   reading: "The recording is still being read. Make the same call again in about 15 seconds.",
   long: "This recording is too large to read at once. Send a shorter part of it.",

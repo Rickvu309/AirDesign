@@ -137,6 +137,7 @@ export class PhotoWorker {
     firstToEnd(started.pid)
     const gone = new Promise<void>((resolve) => {
       const lost = () => {
+        endAll(started)
         resolve()
         if (this.child?.process !== started) return
         this.child = undefined
