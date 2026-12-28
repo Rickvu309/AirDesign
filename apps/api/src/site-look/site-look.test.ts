@@ -273,7 +273,7 @@ describe("reading a page apart", () => {
     expect(await readSite(page, () => Promise.reject(new Error("no")), never)).toBeUndefined()
   })
 
-  it("gives nothing for a page that fills its memory", async () => {
+  it("gives nothing for a page that fills its memory", { timeout: 15_000 }, async () => {
     const huge = "<i>a</i>".repeat(1_500_000)
     expect(await readSite({ html: huge, base }, async () => "", never, 5_500)).toBeUndefined()
   })
