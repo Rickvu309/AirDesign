@@ -62,7 +62,11 @@ export function useCanvasHover({
     const a = latest.current
     const at = point.current
     if (at === null || a.texting || active.current !== null) return
-    if (a.stage.current?.contains(document.elementFromPoint(at.clientX, at.clientY))) update(at)
+    const under =
+      typeof document.elementFromPoint === "function"
+        ? document.elementFromPoint(at.clientX, at.clientY)
+        : a.stage.current
+    if (a.stage.current?.contains(under)) update(at)
   }
 
   useEffect(() => {

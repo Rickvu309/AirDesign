@@ -50,6 +50,8 @@ describe("useCanvasHover rAF coalescing", () => {
       pointer.down(pointed(150, 150, stage, 1))
       flush()
       expect(hovered).toEqual([])
+      pointer.up(pointed(150, 150, stage, 0))
+      expect(hovered).toEqual([deck.layer("first")])
     } finally {
       await unmount()
     }

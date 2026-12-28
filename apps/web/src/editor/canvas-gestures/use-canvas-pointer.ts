@@ -524,15 +524,17 @@ export function useCanvasPointer(args: PointerArgs) {
     },
     up(event: ReactPointerEvent<HTMLElement>) {
       const a = latest.current
-      const panned = active.current?.kind === "pan"
       const stage = a.stage.current
       lost.let()
       if (stage?.hasPointerCapture(event.pointerId) === true) stage.releasePointerCapture(event.pointerId)
       finish(true, event)
-      if (panned) {
-        hover.point.current = event
-        if (!a.panning) hover.restore()
+      hover.point.current = {
+        clientX: event.clientX,
+        clientY: event.clientY,
+        metaKey: event.metaKey,
+        ctrlKey: event.ctrlKey,
       }
+      if (!a.panning) hover.restore()
     },
     cancel() {
       finish(false, null)
