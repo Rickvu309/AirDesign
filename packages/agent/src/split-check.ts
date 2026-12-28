@@ -11,7 +11,12 @@ import type { Doubt, Swap } from "./split-swap.js"
 
 type Reads = ReadonlyMap<string, string>
 export type Check = {
-  readonly away: readonly string[]
+  readonly away: readonly {
+    readonly says: string
+    readonly isRewritten: boolean
+    readonly stays: boolean
+    readonly isChanged: boolean
+  }[]
   readonly now: readonly string[]
   readonly own: ReadonlySet<string>
   readonly reads: readonly [Reads, Reads]
@@ -23,25 +28,31 @@ type Said = {
   readonly says: string
   readonly isPicture: boolean
   readonly shows: boolean
+  readonly isUnder: boolean
 }
 
 const mostSecrets = 400
-const [fewest, digits] = [3, 3]
+const [digits, signs] = [3, 3]
+const unspaced = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u
 
 const wordsOf = (text: string) =>
   text
     .normalize("NFKC")
     .toLowerCase()
-    .split(/\s+/u)
-    .map((word) => word.replaceAll(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ""))
+    .replaceAll(/(\d[\d.,]*)\s*(\p{Sc})/gu, "$2$1")
+    .replaceAll(/(\p{Sc})\s+(?=\d)/gu, "$1")
+    .replaceAll(/['’]s(?!\p{L})/gu, "")
+    .split(/[\s/]+/u)
+    .map((word) => word.replaceAll(/^[^\p{L}\p{N}\p{Sc}]+|[^\p{L}\p{N}\p{Sc}]+$/gu, "").replace(/[.,]00$/u, ""))
     .filter((word) => word !== "")
 const sayOf = (text: string) => wordsOf(text).join(" ")
 const linesOf = (text: string) => text.split("\n").filter((line) => sayOf(line) !== "")
-const within = (part: string, whole: string) => ` ${whole} `.includes(` ${part} `)
-const letters = (text: string) => text.replaceAll(/[^\p{L}\p{N}]/gu, "").length
 
 const tells = (word: string) =>
   word.includes("@") || (word.replaceAll(/\D/gu, "").length >= digits && !/^(19|20)\d\d$/u.test(word))
+const isTelling = (part: string) => part.includes(" ") || tells(part) || (unspaced.test(part) && part.length >= signs)
+const within = (part: string, whole: string) =>
+  unspaced.test(part) ? whole.includes(part) : ` ${whole} `.includes(` ${part} `)
 
 const partsOf = (secret: string) => [secret, ...secret.split(" ").filter((word) => word !== secret && tells(word))]
 
@@ -49,10 +60,11 @@ function saidIn(view: doom.Doom, slide: doom.NodeId, reads: Reads): Said[] {
   const held = heldOf(view, doom.childrenOf(view, slide))
   const known = new Map(heldAll(held).map((each) => [each.key, each]))
   const things = thingsIn(held, 1)
-  const unseen = new Set<string>()
+  const [unseen, inUnseen] = [new Set<string>(), new Set<string>()]
   for (const { key, up } of things) {
     const { hidden, opacity } = known.get(key)!.props
-    if (hidden === true || opacity === 0 || unseen.has(up)) unseen.add(key)
+    if (opacity === 0 || unseen.has(up)) inUnseen.add(key)
+    if (hidden === true || inUnseen.has(key)) unseen.add(key)
   }
   const covers = things.flatMap((thing, at) =>
     !unseen.has(thing.key) && hides(known.get(thing.key)!) ? [{ thing, at }] : [],
@@ -61,32 +73,46 @@ function saidIn(view: doom.Doom, slide: doom.NodeId, reads: Reads): Said[] {
     const isPicture = thing.sort !== "words"
     const text = isPicture ? (reads.get(thing.key) ?? reads.get(thing.name) ?? "") : thing.text
     if (sayOf(text) === "") return []
+    const isUnder = inUnseen.has(thing.key)
     const shows = !unseen.has(thing.key) && !covers.some((over) => over.at > at && isOver(over.thing, thing))
-    return [{ id: thing.key as doom.NodeId, name: thing.name, text, says: sayOf(text), isPicture, shows }]
+    return [{ id: thing.key as doom.NodeId, name: thing.name, text, says: sayOf(text), isPicture, shows, isUnder }]
   })
 }
 
 const showsPart = (part: string, { says, isPicture }: Said) =>
-  letters(part) < fewest ? says === part : within(part, says) || (isPicture && misread(says, part))
+  says === part || (isTelling(part) && within(part, says)) || (isPicture && misread(says, part))
 
-function leaksIn(before: readonly Said[], after: readonly Said[], { away, now, own }: Check, inside: Set<doom.NodeId>) {
-  const secrets = new Set([
-    ...away.flatMap(linesOf).map(sayOf),
-    ...before.flatMap(({ shows, text }) => (shows ? [] : linesOf(text).map(sayOf))),
-  ])
-  const [seen, shown] = [before.filter(({ shows }) => shows), after.filter(({ shows }) => shows)]
-  const alone = (part: string) => !seen.some((each) => showsPart(part, each))
-  const found = new Set<Said>()
-  for (const part of new Set([...secrets].flatMap(partsOf)))
-    if (alone(part)) for (const each of shown) if (inside.has(each.id) && showsPart(part, each)) found.add(each)
-  const countOf = (texts: readonly string[], text: string) => texts.filter((each) => each === text).length
-  const [gone, next] = [away.map(sayOf), now.map(sayOf)]
+type Look = {
+  readonly before: readonly Said[]
+  readonly after: readonly Said[]
+  readonly past: readonly string[]
+  readonly inside: ReadonlySet<doom.NodeId>
+}
+
+function leaksIn({ before, after, past, inside }: Look, { away, now, own }: Check) {
+  const taken = away.flatMap(({ says, isRewritten }) =>
+    linesOf(says)
+      .map(sayOf)
+      .filter((line) => !isRewritten || isTelling(line)),
+  )
+  const [seen, shown] = [before.filter(({ shows }) => shows), after.filter(({ id, shows }) => shows && inside.has(id))]
+  const hidden = before.filter(({ id, shows }) => !shows && inside.has(id))
+  const secrets = new Set([...taken, ...past, ...hidden.flatMap(({ text }) => linesOf(text).map(sayOf))])
   const saidBefore = new Map(seen.map(({ id, says }) => [id, says]))
-  for (const secret of new Set(gone)) {
-    if (alone(secret)) continue
-    const said = shown.filter(({ id, says }) => says === secret && inside.has(id) && !own.has(id))
-    if (said.length <= countOf(next, secret) - countOf(gone, secret)) continue
-    for (const each of said) if (saidBefore.get(each.id) !== secret) found.add(each)
+  const alone = (part: string) => !seen.some((each) => showsPart(part, each))
+  const countOf = (texts: readonly string[], text: string) => texts.filter((each) => each === text).length
+  const [gone, next] = [away.map(({ says }) => sayOf(says)), now.map(sayOf)]
+  const isBack = (secret: string) => {
+    if (isTelling(secret) && past.includes(secret)) return true
+    const said = shown.filter(({ id, says }) => says === secret && !own.has(id))
+    return gone.includes(secret) && said.length > countOf(next, secret) - countOf(gone, secret)
+  }
+  const found = new Set<Said>()
+  for (const secret of secrets) {
+    for (const part of partsOf(secret))
+      if (alone(part)) for (const each of shown) if (showsPart(part, each)) found.add(each)
+    if (!alone(secret) && isBack(secret))
+      for (const each of shown) if (each.says === secret && saidBefore.get(each.id) !== secret) found.add(each)
   }
   return { found: [...found], alone }
 }
@@ -103,8 +129,10 @@ export function checkedSwap(view: doom.Doom, frame: doom.Node, swap: Swap, check
   const made = doom.intentWrites(view, [swap.intent], { mint, placement: placementRules, starts: startRules })
   if ("refused" in made) return swap
   const [before, after] = [saidIn(view, slide, check.reads[0]), saidIn(made.after, slide, check.reads[1])]
-  const inside = new Set(doom.descendantsOf(made.after, frame.id).map(({ id }) => id))
-  const { found, alone } = leaksIn(before, after, check, inside)
+  const inside = new Set([view, made.after].flatMap((each) => doom.descendantsOf(each, frame.id).map(({ id }) => id)))
+  const { secrets, page, original } = shownParts(view, frame.id)
+  const past = secrets === undefined ? [] : linesOf(doom.propOf(secrets, "text")!.chars)
+  const { found, alone } = leaksIn({ before, after, past: past.map(sayOf), inside }, check)
   const old = found.filter(({ id }) => view.nodes.has(id))
   const fresh = new Map(found.flatMap(({ id, name, text }) => (view.nodes.has(id) ? [] : [[name, text] as const])))
   const props = new Map(swap.intent.props)
@@ -113,15 +141,17 @@ export function checkedSwap(view: doom.Doom, frame: doom.Node, swap: Swap, check
     ...each,
     pieces: each.pieces.map((piece) => inTree(piece, (name) => fresh.has(name))),
   }))
-  const { secrets, page, original } = shownParts(view, frame.id)
-  const [next, standing] = [
-    new Set(check.now.flatMap(linesOf).map(sayOf)),
-    new Set(after.flatMap(({ id, shows, text }) => (shows || id === secrets?.id ? [] : linesOf(text).map(sayOf)))),
-  ]
-  const past = secrets === undefined ? [] : linesOf(doom.propOf(secrets, "text")!.chars)
-  const lines = new Map([...past, ...check.away.flatMap(linesOf)].map((line) => [sayOf(line), line]))
+  const next = new Set(check.now.flatMap(linesOf).map(sayOf))
+  const standing = new Set([
+    ...found.map(({ says }) => says),
+    ...after.flatMap(({ id, shows, text }) => (shows || id === secrets?.id ? [] : linesOf(text).map(sayOf))),
+  ])
+  const left = check.away.flatMap(({ says, stays, isChanged }) =>
+    stays ? [] : linesOf(says).filter((line) => !isChanged || isTelling(sayOf(line))),
+  )
+  const lines = new Map([...past, ...left].map((line) => [sayOf(line), line]))
   const kept = [...lines].flatMap(([says, line]) =>
-    alone(says) && !next.has(says) && !standing.has(says) ? [line] : [],
+    !standing.has(says) && (alone(says) ? !next.has(says) : isTelling(says)) ? [line] : [],
   )
   const latest = kept.slice(-mostSecrets)
   const gone = [...swap.intent.gone]
@@ -135,12 +165,15 @@ export function checkedSwap(view: doom.Doom, frame: doom.Node, swap: Swap, check
     else added[beside] = { ...added[beside]!, pieces: [piece, ...added[beside]!.pieces] }
   }
   const told: Doubt[] = old.map(({ id, text }) => ({ id, reads: text }))
+  const under = new Set(after.flatMap(({ id, name, isUnder }) => (isUnder && inside.has(id) ? [id, name] : [])))
   return {
     ...swap,
     intent: { ...swap.intent, props, added, gone },
     added: swap.added.filter((name) => !fresh.has(name)),
-    out: [...new Map([...swap.out, ...told].map((each) => [each.id, each])).values()],
-    away: new Map([...swap.away, ...fresh]),
+    out: [...new Map([...swap.out, ...told].map((each) => [each.id, each])).values()].filter(
+      ({ id }) => !under.has(id),
+    ),
+    away: new Map([...swap.away, ...fresh].filter(([name]) => !under.has(name))),
   }
 }
 
