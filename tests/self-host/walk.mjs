@@ -12,7 +12,6 @@ import {
   designCopy,
   exportFileCopy,
   homeCopy,
-  productWords,
   templateCopy,
 } from "../../.agents/skills/verify-airdesign/bin/product-copy.mjs"
 import { withoutShow } from "../../.agents/skills/verify-airdesign/journeys/first-show.mjs"
@@ -205,7 +204,8 @@ async function firstVisit(page) {
 
   deck = await step("make a deck", async () => {
     await page.getByRole("button", { name: homeCopy.newFile, exact: true }).click()
-    await page.getByRole("menuitem", { name: productWords.deck.mark, exact: true }).click()
+    await page.getByRole("menuitem", { name: homeCopy.kinds.deck, exact: true }).click()
+    await page.getByRole("menuitem", { name: homeCopy.autoSize }).click()
     await page.locator("[data-editor-ready]").waitFor()
     const off = page.locator("[data-editor-panel]").getByText(airaCopy.offHere, { exact: false }).first()
     await expect(off).toBeVisible()

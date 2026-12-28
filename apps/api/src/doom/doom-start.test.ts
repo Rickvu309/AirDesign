@@ -89,8 +89,19 @@ describe("a new deck in the standard format", () => {
   })
 })
 
-it.each(doom.products)("finds a taste format for every format a %s can be made in", (product) => {
+it.each(["deck", "page"] as const)("finds a taste format for every format a %s can be made in", (product) => {
   expect(productFormats[product].map(({ name }) => name)).toEqual([...productDefaults[product].formats])
+})
+
+it.each([
+  [undefined, 1920, 1080],
+  ["wide", 1920, 1080],
+  ["tall", 1080, 1920],
+  ["square", 1080, 1080],
+] as const)("starts a film left on Auto or made %s at its exact size", (format, w, h) => {
+  const made = doom.applyEdit(doom.emptyDoom, { ...startEdit({ product: "motion", format }), rev: doom.rev(1) })
+  if (doom.isRefusal(made)) throw new Error(JSON.stringify(made))
+  expect(doom.deckOf(made).size).toEqual({ w, h, product: "motion" })
 })
 
 describe("a new page file", () => {

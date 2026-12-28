@@ -35,7 +35,7 @@ const sections: {
   glyph: "clock" | "globe" | "decks" | "trash" | "gear" | "spark"
   size: number
 }[] = [
-  { id: "recents", label: "Recents", href: deckRoutes.recentsGrid, page: "/", glyph: "clock", size: 15 },
+  { id: "recents", label: "Recents", href: deckRoutes.recentsGrid, page: "/recents", glyph: "clock", size: 15 },
   {
     id: "community",
     label: templateCopy.community,

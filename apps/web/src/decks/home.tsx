@@ -96,7 +96,7 @@ function keepAddress(address: DeckAddress) {
 
 type HomeSection = "recents" | "all-decks" | "trash"
 
-const sectionPaths: Record<HomeSection, string> = { recents: "/", "all-decks": "/all", trash: "/trash" }
+export const sectionPaths: Record<HomeSection, string> = { recents: "/recents", "all-decks": "/all", trash: "/trash" }
 
 const sectionTitles: Record<HomeSection, string> = {
   recents: "Recents",
@@ -104,12 +104,15 @@ const sectionTitles: Record<HomeSection, string> = {
   trash: "Trash",
 }
 
-export function homeSection(path: string): HomeSection {
-  return path === "/trash" ? "trash" : path === "/all" ? "all-decks" : "recents"
-}
+const sectionAt = new Map<string, HomeSection>([
+  ["/", "all-decks"],
+  ...(Object.keys(sectionPaths) as HomeSection[]).map((section) => [sectionPaths[section], section] as const),
+])
+
+export const homeSection = (path: string): HomeSection | undefined => sectionAt.get(path)
 
 export function Home({
-  section = "recents",
+  section = "all-decks",
   now = Date.now,
   mobile = false,
   navigate,
@@ -255,7 +258,7 @@ export function Home({
   const decks = shown(product)
   const noMatch = listing !== null && searching && held.length > 0 && decks.length === 0
   const allInTrash = product !== undefined && !searching && held.length > 0 && decks.length === 0
-  const firstVisit = listing !== null && section === "recents" && held.length === 0 && listing.trash.length === 0
+  const firstVisit = listing !== null && !trash && held.length === 0 && listing.trash.length === 0
   const noDecks = listing !== null && !trash && held.length === 0
   const showGrid = !listView || trash
   result.current = noDecks

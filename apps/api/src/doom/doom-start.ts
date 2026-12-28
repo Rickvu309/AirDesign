@@ -30,6 +30,7 @@ export function readStart({
 }
 
 function formatSize(product: doom.Product, format: FileFormat = productDefaults[product].formats[0]): doom.ProductSize {
+  if (product === "motion") return { ...doom.shapeSizes[format as doom.FilmShape], product }
   const own = productFormats[product].find((known) => known.name === format)
   if (own === undefined) throw new Error(`a ${product} has no format named ${format}`)
   return own.size

@@ -39,7 +39,7 @@ export function FileChoice({ file, onChoose }: { file: StartOfRequest; onChoose:
         {name}
         <DeckGlyph name="chevron" size={12} />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-60">
+      <DropdownMenuContent align="start" className="w-max">
         <DropdownMenuRadioGroup value={chosen} onValueChange={choose}>
           <DropdownMenuRadioItem value="deck" closeOnClick>
             <FileShape of="deck" />

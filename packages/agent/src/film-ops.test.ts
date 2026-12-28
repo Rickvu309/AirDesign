@@ -69,7 +69,13 @@ it("sets the tempo and the music, and keeps a photo a shot still shows", async (
   const { result } = await landed(`${photo}
     insert({ kind: "shot", photo, actors: [{ clone: { how: "ring", paint: "${paint}" } }] })
     variables({ name: "Kite", tempo: 140, music: "midnight", level: { moves: 0.4 } })`)
-  expect(result).toEqual({ name: "Kite", tempo: 140, key: 0, music: "midnight", level: { music: 0.8, moves: 0.4 } })
+  expect(result).toMatchObject({
+    name: "Kite",
+    tempo: 140,
+    key: 0,
+    music: "midnight",
+    level: { music: 0.8, moves: 0.4 },
+  })
   const refused = await run("remove({ target: get().photos[0].id })")
   expect(refused).toMatchObject({ ok: false, verb: "remove" })
   const { result: left } = await landed(`
@@ -86,7 +92,7 @@ it("refuses what a film has no word for, and says what it takes", async () => {
   for (const [script, says] of [
     ['insert({ kind: "text", text: "Hi" })', "Give the shot"],
     ["define({})", "A film takes no define"],
-    ['variables({ size: "1080x1920" })', 'upright with format({ to: "9:16" })'],
+    ['variables({ size: "1080x1920" })', "{ w: 1080, h: 1920 }"],
     ["variables({ tempo: 300 })", "field tempo. The wrong form. Accepted form: A number from 60 to 190"],
     ['insert({ kind: "shot", camera: "push" })', 'insert({ kind: "photo"'],
   ] as const)
@@ -261,6 +267,23 @@ it("asks where a screen is pressed, and for beats enough to follow it", async ()
     ["shot-press", "screen can't read set.props.press, so it"],
     ["shot-press", "screen doesn't know that verb, so things"],
   ])
+})
+
+it("takes one of the three shapes until the first shot is laid out, and a film can start in any of them", async () => {
+  const { landed, run, fold } = await openFilm()
+  const { result } = await landed("variables({ size: { w: 1080, h: 1920 } })")
+  expect(result).toMatchObject({ size: { w: 1080, h: 1920 } })
+  expect((await run("variables({ size: { w: 1080, h: 1350 } })")).note).toContain("{ w: 1080, h: 1080 }")
+  const { result: shots } = await landed(`const id = insert({ kind: "shot", name: "One", beats: 4 })
+    insert({ parent: id, kind: "text", text: "Hello", box: { x: 90, y: 1500, w: 900, h: 200 } })
+    variables({ size: { w: 1080, h: 1920 } }); get().shots`)
+  expect(shots).toHaveLength(1)
+  const late = await run("variables({ size: { w: 1920, h: 1080 } })")
+  expect({ ok: late.ok, says: String(late.note) }).toMatchObject({
+    ok: false,
+    says: expect.stringContaining('wide with "16:9"'),
+  })
+  expect(doom.deckOf(fold()).size).toMatchObject({ w: 1080, h: 1920 })
 })
 
 it("lets go of the empty first shot in any order, and never takes the new shot with it", async () => {

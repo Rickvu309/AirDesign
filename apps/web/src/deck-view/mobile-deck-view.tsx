@@ -57,7 +57,7 @@ const ChatSlide: SlidePicture = (props) => <ViewSlide {...props} picked={[]} onP
 function deckListAddress() {
   if (!URL.canParse(document.referrer)) return "/"
   const from = new URL(document.referrer)
-  return from.origin === window.location.origin && (from.pathname === "/" || from.pathname === "/all")
+  return from.origin === window.location.origin && ["/", "/all", "/recents"].includes(from.pathname)
     ? `${from.pathname}${from.search}`
     : "/"
 }

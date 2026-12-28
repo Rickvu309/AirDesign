@@ -93,7 +93,7 @@ export function MobileHome({
         </form>
         <nav aria-label={homeCopy.files} className="mt-3 flex items-center gap-1">
           {[
-            { id: "recents", label: "Recents", href: "/" },
+            { id: "recents", label: "Recents", href: "/recents" },
             { id: "all-decks", label: homeCopy.allFiles, href: "/all" },
           ].map(({ id, label, href }) => (
             <a

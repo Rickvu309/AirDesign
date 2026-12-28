@@ -258,3 +258,18 @@ it("changes a shot of photos in no format, and says that before it lands", async
   expect(await refusal(`format({ to: "9:16" }); update({ target: "${made}", beats: 9 })`)).toContain("shot of photos")
   expect(fold()).toBe(before)
 })
+
+it("lays a film that started upright out wide, and leaves the upright one as it is", async () => {
+  const { landed, fold } = await openFilm()
+  await landed("variables({ size: { w: 1080, h: 1920 } })")
+  const { result } = await landed(film)
+  const { card } = result as Record<"card", string>
+  const before = boxOf(fold(), card)
+  const by = 1080 / 1920
+  expect(boxOf(doom.inShape(fold(), "wide"), card)).toMatchObject({ w: 800 * by, h: 400 * by })
+  await landed(`format({ to: "16:9" }); update({ target: "${card}", box: { x: 100, y: 90 } })`)
+  expect(doom.deckOf(doom.inShape(fold(), "wide")).size).toMatchObject({ w: 1920, h: 1080 })
+  expect(boxOf(doom.inShape(fold(), "wide"), card)).toMatchObject({ x: 100, y: 90 })
+  expect(boxOf(fold(), card)).toEqual(before)
+  expect((await landed("get()")).result.formats).toEqual(["16:9"])
+})

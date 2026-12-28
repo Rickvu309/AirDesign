@@ -13,8 +13,9 @@ import {
 import { toolAnswer, type FontIssue } from "@/aira/aira-answers"
 import { type WeekUsage } from "@/aira/aira-wire"
 import type { UndoStays } from "@airdesign/catalog"
+import { sizeOnAuto } from "@/aira/auto-size"
 import { nextTurn } from "@/aira/aira-turn"
-import { conversationContext, userMessage, withFilm } from "@/aira/aira-context"
+import { conversationContext, userMessage, withAutoSize, withFilm } from "@/aira/aira-context"
 import { earlyCalls, inOneRun, runAfter, upTo, type Ran } from "@/aira/aira-early"
 import { stopAsk, stoppedAnswer } from "@/aira/aira-stop"
 import { filmNow } from "@/aira/aira-film-note"
@@ -155,6 +156,10 @@ function landedIn(exchange: AiraExchange, before: AiraExchange | undefined): Air
   return { ...exchange, runs, ...(others === undefined ? {} : { others }) }
 }
 
+function opened(start: AiraChat, message: ModelMessage, product: Product): ModelMessage {
+  return start.history.length === 0 && sizeOnAuto(start.deck) ? withAutoSize(message, product) : message
+}
+
 export function askAira(
   start: AiraChat,
   asked: string,
@@ -165,10 +170,14 @@ export function askAira(
   return converse(
     start,
     { type: "ask", ...request, files, pickedUp: options.pickedUp },
-    userMessage(
-      start.answers,
-      request,
-      files.map(({ source }) => source),
+    opened(
+      start,
+      userMessage(
+        start.answers,
+        request,
+        files.map(({ source }) => source),
+      ),
+      options.product,
     ),
     options,
   )
@@ -184,7 +193,8 @@ export function retryAira(start: AiraChat, options: AskOptions, request?: string
   const text = request ?? (resume ? airaContinueRequest : retry)
   const opening =
     text === undefined ? undefined : { text, target: text === airaContinueRequest ? undefined : last?.target }
-  return converse(start, { type: "retry" }, userMessage(start.answers, opening, start.openingSources), options)
+  const message = userMessage(start.answers, opening, start.openingSources)
+  return converse(start, { type: "retry" }, opened(start, message, options.product), options)
 }
 
 async function converse(
