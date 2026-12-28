@@ -87,9 +87,13 @@ describe("changing a film", () => {
     const leastOf = (own: object) => {
       const view = filmWith(own)
       const [cut] = photoCuts(view)
-      return roomIn(cut!, shotMemory().asMade(view, cut!.slide, undefined), 120)
+      return roomIn(cut!, shotMemory().asMade(view, cut!.slide), 120)
     }
-    expect(leastOf({ ...shot, beats: 8, actors: [{ ...actor, at: 3 }] })).toEqual({ beats: 8, least: 3, still: 4 })
+    expect(leastOf({ ...shot, beats: 8, actors: [{ ...actor, at: 3 }] })).toMatchObject({
+      beats: 8,
+      least: 3,
+      still: 4,
+    })
     expect(leastOf({ ...shot, beats: 8 }).least).toBe(1)
     const word = { ...shot.word, text: "Know where the shade falls first", place: "front" }
     expect(leastOf({ ...shot, beats: 8, word }).least).toBe(3)
@@ -98,9 +102,9 @@ describe("changing a film", () => {
   it("keeps half a beat, and never makes a short shot longer", () => {
     const view = filmWith({ ...shot, beats: 0.5 }, shot)
     const [half, whole] = photoCuts(view)
-    expect(
-      [half!, whole!].map((cut) => roomIn(cut, shotMemory().asMade(view, cut.slide, undefined), 120).least),
-    ).toEqual([0.5, 1])
+    expect([half!, whole!].map((cut) => roomIn(cut, shotMemory().asMade(view, cut!.slide), 120).least)).toEqual([
+      0.5, 1,
+    ])
     expect(lengthWrites(view, half!, 0.1)).toEqual([])
   })
 

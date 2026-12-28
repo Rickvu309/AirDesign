@@ -1,8 +1,9 @@
 import * as doom from "@airdesign/doom"
-import { useCallback, useMemo, useState } from "react"
+import type { ShotTimes } from "@airdesign/film/layers"
+import { useMemo, useState } from "react"
 import { type AnyFilm, type FilmCut, isPhotoCut } from "@/film-read/read-film"
 import type { EditorClient } from "../deck-session/index"
-import { type Lengths, type ShotAsMade, shotMemory, type Times, useShotTimes } from "../film-time/index"
+import { type Lengths, type ShotAsMade, shotMemory, standing, useShotTimes } from "../film-time/index"
 import { lastingAs, lengthWrites, roomIn } from "./film-writes"
 
 export type FilmDraft = { readonly lengths: Lengths; readonly span: number }
@@ -14,7 +15,7 @@ function drafted(
   { lengths }: FilmDraft,
 ): AnyFilm {
   const made = new Map<string, AnyFilm["shots"][number]>()
-  let before: Parameters<NonNullable<Times[number]>["paced"]>[1]
+  let before: Parameters<ShotTimes["paced"]>[1]
   for (const [at, cut] of cuts.entries()) {
     const beats = lengths.get(cut.slide) ?? cut.shot.beats
     if (isPhotoCut(cut)) {
@@ -31,14 +32,28 @@ function drafted(
   return { ...film, shots: [now(first), ...rest.map(now)] }
 }
 
-export function useLengths(client: EditorClient, cuts: readonly FilmCut[], film: AnyFilm | null, viewOnly: boolean) {
-  const storedOf = useCallback((slide: doom.NodeId) => doom.propOf(client.view().nodes.get(slide), "timing"), [client])
-  const read = useShotTimes(cuts, film?.bpm, storedOf)
+export function useLengths(
+  client: EditorClient,
+  {
+    cuts,
+    film,
+    seen,
+    viewOnly,
+  }: {
+    readonly cuts: readonly FilmCut[]
+    readonly film: AnyFilm | null
+    readonly seen: (view: doom.Doom) => doom.Doom
+    readonly viewOnly: boolean
+  },
+) {
   const [memory] = useState(shotMemory)
-  const shots = useMemo(
-    () => cuts.map(({ slide }, at) => memory.asMade(client.view(), slide, read[at])),
-    [client, cuts, memory, read],
-  )
+  const made = useMemo(() => {
+    const view = client.view()
+    const shots = cuts.map(({ slide }) => memory.asMade(view, slide))
+    return { shots, stood: seen(standing(view, shots)) }
+  }, [client, cuts, memory, seen])
+  const times = useShotTimes(cuts, film?.bpm, made)
+  const shots = useMemo(() => made.shots.map((shot, at) => ({ ...shot, times: times[at] })), [made, times])
   const [held, setDraft] = useState<FilmDraft | null>(null)
   const slides = new Set<doom.NodeId>(cuts.map(({ slide }) => slide))
   const draft = held !== null && !viewOnly && [...held.lengths.keys()].every((slide) => slides.has(slide)) ? held : null
@@ -51,7 +66,7 @@ export function useLengths(client: EditorClient, cuts: readonly FilmCut[], film:
     const view = client.view()
     const changed = cuts.flatMap((cut, at) => {
       const beats = lengths.get(cut.slide)
-      const asMade = memory.asMade(view, cut.slide, read[at])
+      const asMade = { ...memory.asMade(view, cut.slide), times: times[at] }
       const writes = beats === undefined ? [] : lengthWrites(view, cut, beats, asMade)
       return writes.length === 0 ? [] : [{ slide: cut.slide, asMade, writes }]
     })
@@ -60,5 +75,5 @@ export function useLengths(client: EditorClient, cuts: readonly FilmCut[], film:
     client.push(changed.flatMap(({ writes }) => writes))
   }
   const rooms = cuts.map((cut, at) => roomIn(cut, shots[at]!, film?.bpm ?? 120))
-  return { rooms, times: shots.map(({ times }) => times), draft, shown, onDraft: setDraft, onLength }
+  return { rooms, times, draft, shown, onDraft: setDraft, onLength }
 }

@@ -1,25 +1,27 @@
-import type { NodeId, Timing } from "@airdesign/doom"
-import type { ShotTimes, timesIn } from "@airdesign/film/layers"
+import type { Doom } from "@airdesign/doom"
+import type { layersShot, ShotTimes, timesIn } from "@airdesign/film/layers"
 import { useEffect, useMemo, useState } from "react"
 import { type FilmCut, isPhotoCut } from "@/film-read/read-film"
+import { saidOf, type ShotAsMade } from "./shot-memory"
 
-export type Times = readonly (ShotTimes | undefined)[]
+type Times = readonly (ShotTimes | undefined)[]
+type Read = { readonly timesIn: typeof timesIn; readonly layersShot: typeof layersShot }
 
 const none: Times = []
 
 export function useShotTimes(
   cuts: readonly FilmCut[],
   bpm: number | undefined,
-  storedOf: (slide: NodeId) => Timing | undefined,
+  { shots, stood }: { readonly shots: readonly ShotAsMade[]; readonly stood: Doom },
 ): Times {
   const layered = cuts.some((cut) => !isPhotoCut(cut))
-  const [read, setRead] = useState<{ readonly timesIn: typeof timesIn } | null>(null)
+  const [read, setRead] = useState<Read | null>(null)
   useEffect(() => {
     if (!layered || read !== null) return
     let left = false
     import("@airdesign/film/layers").then(
-      ({ timesIn }) => {
-        if (!left) setRead({ timesIn })
+      ({ timesIn, layersShot }) => {
+        if (!left) setRead({ timesIn, layersShot })
       },
       () => undefined,
     )
@@ -27,15 +29,17 @@ export function useShotTimes(
       left = true
     }
   }, [layered, read])
-  return useMemo(
-    () =>
-      read === null || !layered || bpm === undefined
-        ? none
-        : read.timesIn(
-            cuts.map((cut) => (isPhotoCut(cut) ? undefined : cut.directed)),
-            bpm,
-            cuts.map(({ slide }) => storedOf(slide)),
-          ),
-    [read, layered, cuts, bpm, storedOf],
-  )
+  return useMemo(() => {
+    if (read === null || !layered || bpm === undefined) return none
+    const directed = cuts.map((cut, at) => {
+      if (isPhotoCut(cut)) return undefined
+      if (!shots[at]!.shortened) return cut.directed
+      return read.layersShot(stood, cut.slide, cut.directed.layers)?.directed ?? cut.directed
+    })
+    return read.timesIn(
+      directed,
+      bpm,
+      cuts.map(({ slide }, at) => saidOf(shots[at]!, slide, "timing")),
+    )
+  }, [read, layered, cuts, bpm, shots, stood])
 }

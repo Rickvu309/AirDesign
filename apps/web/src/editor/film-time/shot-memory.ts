@@ -1,58 +1,73 @@
 import * as doom from "@airdesign/doom"
 import type { ShotTimes } from "@airdesign/film/layers"
 
-type Motions = Readonly<Record<string, doom.Motion>>
-type Seen = readonly doom.Node[]
-export type ShotAsMade = {
-  readonly seen: Seen
-  readonly times: ShotTimes | undefined
-  readonly timing: doom.Timing | undefined
-  readonly motions: Motions
-}
-type Kept = { readonly asMade: ShotAsMade; readonly now: Seen }
+type Said = { readonly node: doom.NodeId; readonly prop: "timing" | "motion" | "origin"; readonly value: unknown }
+type Form = readonly Said[]
+export type ShotAsMade = { readonly form: Form; readonly shortened: boolean; readonly times?: ShotTimes | undefined }
 
 const author: doom.Author = { kind: "person", id: "length" }
 
-const seenIn = (view: doom.Doom, slide: doom.NodeId): Seen => [
-  ...[view.nodes.get(slide)].filter((node) => node !== undefined),
-  ...doom.descendantsOf(view, slide),
-]
-const alike = (one: Seen, other: Seen) =>
-  one.length === other.length &&
-  one.every((node, at) => node === other[at] || doom.sameValue({ ...node, rev: 0 }, { ...other[at], rev: 0 }))
+const formOf = (view: doom.Doom, slide: doom.NodeId): Form =>
+  [view.nodes.get(slide), ...doom.descendantsOf(view, slide)].flatMap((node) =>
+    (["timing", "motion", "origin"] as const).flatMap((prop): Form => {
+      const value = doom.propOf(node, prop)
+      return node === undefined || value === undefined ? [] : [{ node: node.id, prop, value }]
+    }),
+  )
 
-function asItIs(view: doom.Doom, slide: doom.NodeId, times: ShotTimes | undefined): ShotAsMade {
-  const seen = seenIn(view, slide)
-  const motions = seen.flatMap((node) => {
-    const motion = doom.propOf(node, "motion")
-    return motion === undefined ? [] : [[node.id, motion] as const]
+const holds = (form: Form, now: Form) =>
+  now.every(({ node, prop, value }) =>
+    form.some((said) => said.node === node && said.prop === prop && doom.sameValue(said.value, value)),
+  )
+
+export const saidOf = <Prop extends Said["prop"]>({ form }: ShotAsMade, id: doom.NodeId, prop: Prop) =>
+  form.find((said) => said.node === id && said.prop === prop)?.value as doom.Props[Prop] | undefined
+
+const differing = (view: doom.Doom, all: Form): readonly doom.Write[] =>
+  all.flatMap(({ node, prop, value }) => {
+    const held = view.nodes.get(node)
+    return held === undefined || doom.sameValue(value, doom.propOf(held, prop))
+      ? []
+      : [{ node, prop, value } as doom.Write]
   })
-  return { seen, times, timing: doom.propOf(seen[0], "timing"), motions: Object.fromEntries(motions) }
-}
+
+const landed = (view: doom.Doom, writes: readonly doom.Write[]) =>
+  writes.length === 0 ? view : doom.viewOf(view, [{ once: "length", author, writes }])
+
+export const standing = (view: doom.Doom, shots: readonly ShotAsMade[]) =>
+  landed(
+    view,
+    shots.flatMap(({ form, shortened }) => (shortened ? differing(view, form) : [])),
+  )
 
 export function lastingWrites(view: doom.Doom, slide: doom.NodeId, shot: ShotAsMade, beats: number) {
-  const { times, timing, motions } = shot
-  if (timing === undefined) return []
-  const paced = beats < timing.beats ? times?.retimed(beats) : undefined
-  const all = [
-    { node: slide, prop: "timing", value: paced?.timing(timing) ?? { ...timing, beats } } as const,
-    ...Object.entries(paced?.motion(motions) ?? motions).map(
-      ([id, value]) => ({ node: id as doom.NodeId, prop: "motion", value }) as const,
-    ),
-  ]
-  return all.filter(({ node, prop, value }) => !doom.sameValue(value, doom.propOf(view.nodes.get(node), prop)))
+  const timing = saidOf(shot, slide, "timing")
+  if (timing === undefined || (shot.shortened && shot.times === undefined)) return []
+  const paced = beats < timing.beats ? shot.times?.retimed(beats) : undefined
+  const motions = Object.fromEntries(
+    shot.form.flatMap(({ node, prop, value }) => (prop === "motion" ? [[node, value as doom.Motion]] : [])),
+  )
+  return differing(view, [
+    { node: slide, prop: "timing", value: paced?.timing(timing) ?? { ...timing, beats } },
+    ...Object.entries(paced?.motion(motions) ?? motions).map(([id, value]): Said => ({
+      node: id as doom.NodeId,
+      prop: "motion",
+      value,
+    })),
+  ])
 }
 
 export function shotMemory() {
-  const kept = new Map<doom.NodeId, Kept>()
+  const kept = new Map<doom.NodeId, readonly { readonly form: Form; readonly asMade: Form }[]>()
   return {
-    asMade(view: doom.Doom, slide: doom.NodeId, times: ShotTimes | undefined): ShotAsMade {
-      const held = kept.get(slide)
-      return held !== undefined && alike(held.now, seenIn(view, slide)) ? held.asMade : asItIs(view, slide, times)
+    asMade(view: doom.Doom, slide: doom.NodeId): ShotAsMade {
+      const now = formOf(view, slide)
+      const held = kept.get(slide)?.findLast(({ form }) => holds(form, now))
+      return held === undefined ? { form: now, shortened: false } : { form: held.asMade, shortened: true }
     },
-    keep(view: doom.Doom, slide: doom.NodeId, asMade: ShotAsMade, writes: readonly doom.Write[]) {
-      const next = doom.viewOf(view, [{ once: "length", author, writes }])
-      kept.set(slide, { asMade, now: seenIn(next, slide) })
+    keep(view: doom.Doom, slide: doom.NodeId, { form: asMade }: ShotAsMade, writes: readonly doom.Write[]) {
+      const form = formOf(landed(view, writes), slide)
+      if (!holds(asMade, form)) kept.set(slide, [...(kept.get(slide) ?? []), { form, asMade }])
     },
   }
 }

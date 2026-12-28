@@ -98,7 +98,7 @@ export function FilmScreen({
   const { read, layers, trial, opening, failed, retry } = useFilmRead(client, seen)
   const hand = useMemo(() => byHand(client, trial), [client, trial])
   const film = useMemo(() => (opening || failed ? null : filmOf(read)), [read, opening, failed])
-  const lengths = useLengths(client, read.cuts, film, viewOnly)
+  const lengths = useLengths(client, { cuts: read.cuts, film, seen, viewOnly })
   const { draft, shown } = lengths
   const files = useMemo(() => filmMedia(id), [id])
   const player = useFilmPlayer(files, shown)

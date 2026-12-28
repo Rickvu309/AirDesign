@@ -206,6 +206,13 @@ describe("making a shot shorter", () => {
       expect(longIn(12)).toBeCloseTo(8, 2)
       expect(longIn(least)).toBeGreaterThanOrEqual(8 / 1.5 - 0.02)
     }
+    let again = says({ [card!]: [{ at: 1, steps }] }, { beats: 16 })
+    for (let round = 0; round < 6; round += 1) {
+      const { least, paced } = timesOf(again)
+      again = paced(least, undefined).directed
+    }
+    const [tour] = spansOf(again)
+    expect(tour!.end - tour!.start).toBeGreaterThanOrEqual(5 * 0.35 * 2 - 0.02)
   })
 
   it("keeps the last picture standing while something slow goes on behind it", () => {

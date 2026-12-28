@@ -18,8 +18,8 @@ import { useWatchedValue } from "@/lib/watched"
 import { SoundControl } from "../film-sound/index"
 import { HistoryButtons } from "../shell/index"
 import { beatsIn, beatsOf, clockShown, framesIn, lengthOf, shotAt, startOf } from "@/film-watch/film-time"
-import { lineRoom, type Room, Ruler, ShorterNote, ShotLine, VideoLength } from "../film-time/index"
-import { bounded, lengthLimits } from "./film-writes"
+import { limitsOf, lineRoom, type Room, Ruler, ShorterNote, ShotLine, VideoLength } from "../film-time/index"
+import { bounded } from "./film-writes"
 import type { useLengths } from "./use-lengths"
 import type { AnyFilm, FilmCut } from "@/film-read/read-film"
 import { groundOf } from "@/film-watch/shot-ground"
@@ -156,7 +156,7 @@ function LengthHandle({
   readonly onLength: (beats: number) => void
   readonly onPast: (handle: HTMLElement | null) => void
 }) {
-  const limits = lengthLimits(room)
+  const limits = limitsOf(room)
   const drag = useDragValue({
     label: filmCopy.length(name),
     said,

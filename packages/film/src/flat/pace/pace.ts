@@ -15,6 +15,8 @@ const followed = { least: 0.35, across: 0.6, look: 0.7, count: 0.8, letter: 0.04
 const nearly = 0.01
 const quickest = 1.5
 
+const legsIn = ({ steps, back, repeat = 0 }: Move) =>
+  Math.max(1, steps?.filter(({ at }) => at > 0).length ?? (back === true ? 2 : 1)) * (1 + repeat)
 const travels = ({ steps, back, repeat = 0 }: Move) => steps !== undefined || back === true || repeat > 0
 
 function followedIn({ plan }: Staged, { paths, placeAt }: Places, inSeconds: (beats: number) => number) {
@@ -24,7 +26,7 @@ function followedIn({ plan }: Staged, { paths, placeAt }: Places, inSeconds: (be
     const poses = [move.from, move.to, ...(move.steps ?? [])]
     if (poses.some((pose) => pose?.typed !== undefined))
       return Math.max(followed.least, textOf(path.at(-1)!).length * followed.letter)
-    if (travels(move)) return Math.max(followed.least, inSeconds(end - start) / quickest)
+    if (travels(move)) return Math.max(legsIn(move) * followed.least, inSeconds(end - start) / quickest)
     if (poses.some((pose) => (pose?.count ?? pose?.text) !== undefined)) return followed.count
     const [from, to] = [placeAt(layer, start), placeAt(layer, Math.min(end, plan.shot.beats))]
     const far = Math.hypot(to.x + to.w / 2 - from.x - from.w / 2, to.y + to.h / 2 - from.y - from.h / 2)

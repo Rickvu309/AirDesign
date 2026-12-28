@@ -1,25 +1,28 @@
 import type { NodeId } from "@airdesign/doom"
 import type { ShotTimes } from "@airdesign/film/layers"
 
-export type Room = Pick<ShotTimes, "beats" | "still" | "least">
+type Stands = Pick<ShotTimes, "beats" | "still" | "least">
+export type Room = Stands & { readonly made: number }
 export type Lengths = ReadonlyMap<NodeId, number>
 
 const half = 2
-export const roomNow = ({ beats, still, least }: Room, now: number): Room => ({
+export const roomNow = ({ beats: made, still, least }: Stands, now: number): Room => ({
+  made,
   beats: now,
-  still: Math.max(0, still + now - beats),
+  still: Math.max(0, still + now - made),
   least: Math.min(least, now),
 })
 const sum = (all: readonly number[]) => all.reduce((total, each) => total + each, 0)
 
-export const longestOf = (beats: number) => Math.max(64, beats)
+const longestOf = (beats: number) => Math.max(64, beats)
+export const limitsOf = ({ least, beats, made }: Room) => ({ min: least, max: longestOf(Math.max(beats, made)) })
 
-function grownOut(rooms: readonly Room[], total: number): readonly number[] {
-  const lengths = rooms.map(({ beats }) => beats)
-  const most = lengths.map(longestOf)
-  const wanted = lengths.map((beats) => (beats * total) / sum(lengths))
+function shared(
+  lengths: number[],
+  { total, lackOf }: { readonly total: number; readonly lackOf: (long: number, at: number) => number },
+) {
   for (let open = Math.round((total - sum(lengths)) * half); open > 0; open -= 1) {
-    const lacks = lengths.map((long, at) => (long < most[at]! ? (wanted[at]! - long) / wanted[at]! : -Infinity))
+    const lacks = lengths.map(lackOf)
     const next = lacks.indexOf(Math.max(...lacks))
     if (lacks[next] === -Infinity) break
     lengths[next]! += 1 / half
@@ -27,10 +30,21 @@ function grownOut(rooms: readonly Room[], total: number): readonly number[] {
   return lengths
 }
 
-export function sharedOut(rooms: readonly Room[], total: number): readonly number[] {
-  const beats = sum(rooms.map((room) => room.beats))
-  if (total >= beats) return grownOut(rooms, total)
-  const less = beats - total
+function wantedOut(wanted: readonly number[], least: readonly number[], total: number): readonly number[] {
+  const lengths = wanted.map((long, at) => Math.max(Math.floor(long * half + 1e-6) / half, least[at]!))
+  return shared(lengths, { total, lackOf: (long, at) => wanted[at]! - long })
+}
+
+function grownOut(rooms: readonly Room[], total: number): readonly number[] {
+  const lengths = rooms.map(({ beats }) => beats)
+  const wanted = lengths.map((beats) => (beats * total) / sum(lengths))
+  const lackOf = (long: number, at: number) =>
+    long < limitsOf(rooms[at]!).max ? (wanted[at]! - long) / wanted[at]! : -Infinity
+  return shared(lengths, { total, lackOf })
+}
+
+function shrunk(rooms: readonly Room[], total: number): readonly number[] {
+  const less = sum(rooms.map((room) => room.beats)) - total
   const quick = ({ beats: long, still, least }: Room) => Math.max(0, long - least - still)
   const slack = (room: Room) => Math.min(room.still, room.beats - room.least)
   const [stills, moves] = [sum(rooms.map(slack)), sum(rooms.map(quick))]
@@ -38,11 +52,27 @@ export function sharedOut(rooms: readonly Room[], total: number): readonly numbe
     stills === 0 ? 0 : Math.min(1, less / stills),
     moves === 0 ? 0 : Math.min(1, Math.max(0, less - stills) / moves),
   ]
-  const wanted = rooms.map((room) => room.beats - slack(room) * rests - quick(room) * faster)
-  const lengths = wanted.map((long, at) => Math.max(Math.floor(long * half + 1e-6) / half, rooms[at]!.least))
-  for (let open = Math.round((total - sum(lengths)) * half); open > 0; open -= 1) {
-    const lacks = lengths.map((long, at) => wanted[at]! - long)
-    lengths[lacks.indexOf(Math.max(...lacks))]! += 1 / half
+  return wantedOut(
+    rooms.map((room) => room.beats - slack(room) * rests - quick(room) * faster),
+    rooms.map(({ least }) => least),
+    total,
+  )
+}
+
+export function sharedOut(rooms: readonly Room[], total: number): readonly number[] {
+  const now = rooms.map(({ beats }) => beats)
+  const grows = total >= sum(now)
+  const back = rooms.map(({ beats, made }) => (grows ? Math.max(beats, made) : Math.min(beats, made)))
+  const gap = total - sum(back)
+  if (gap === 0) return back
+  if (grows === gap > 0) {
+    const there = rooms.map((room, at) => ({ ...roomNow(room, back[at]!), made: room.made }))
+    return grows ? grownOut(there, total) : shrunk(there, total)
   }
-  return lengths
+  const share = (total - sum(now)) / (sum(back) - sum(now))
+  return wantedOut(
+    now.map((long, at) => long + (back[at]! - long) * share),
+    rooms.map(({ least }) => least),
+    total,
+  )
 }

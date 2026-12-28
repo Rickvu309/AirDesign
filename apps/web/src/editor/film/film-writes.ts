@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { type FilmCut, isPhotoCut, type PhotoCut } from "@/film-read/read-film"
-import { lastingWrites, longestOf, type Room, roomNow, type ShotAsMade, shotMemory } from "../film-time/index"
+import { lastingWrites, limitsOf, type Room, roomNow, saidOf, type ShotAsMade, shotMemory } from "../film-time/index"
 
 export const bounded = ({ min, max }: { readonly min: number; readonly max: number }, value: number) =>
   Math.min(max, Math.max(min, value))
@@ -18,13 +18,10 @@ const tidy = (value: number) => Math.round(value * 1000) / 1000
 const lastIn = ({ actors, freeze = 0, thaw = 0 }: Take) => Math.max(freeze, thaw, ...actors.map(({ at }) => at))
 const standsIn = (take: Take) => Math.min(tail, Math.max(0, take.beats - lastIn(take)))
 
-const photoOf = (cut: PhotoCut, { seen }: ShotAsMade): doom.FilmShot =>
-  (doom.propOf(
-    seen.find(({ id }) => id === cut.frame),
-    "origin",
-  )?.props as doom.FilmShot | undefined) ?? cut.kept
+const photoOf = (cut: PhotoCut, asMade: ShotAsMade): doom.FilmShot =>
+  (saidOf(asMade, cut.frame, "origin")?.props as doom.FilmShot | undefined) ?? cut.kept
 
-function photoRoom(shot: doom.FilmShot, bpm: number): Room {
+function photoRoom(shot: doom.FilmShot, bpm: number): Omit<Room, "made"> {
   const { beats, word } = shot
   const [last, stands] = [lastIn(shot), standsIn(shot)]
   const words = word.text.split(/\s+/u).filter(Boolean).length
@@ -34,13 +31,12 @@ function photoRoom(shot: doom.FilmShot, bpm: number): Room {
 }
 
 const flatRoom = ({ times }: ShotAsMade, beats: number): Room =>
-  times === undefined ? { beats, least: beats, still: 0 } : roomNow(times, beats)
+  roomNow(times ?? { beats, least: beats, still: 0 }, beats)
 export function roomIn(cut: FilmCut, asMade: ShotAsMade, bpm: number): Room {
   const { beats } = cut.shot
   if (isPhotoCut(cut)) return roomNow(photoRoom(photoOf(cut, asMade), bpm), beats)
   return flatRoom(asMade, beats)
 }
-export const lengthLimits = ({ least, beats }: Room) => ({ min: least, max: longestOf(beats) })
 
 export const shotWrites = ({ frame, origin, kept }: PhotoCut, props: doom.FilmShot): readonly doom.Write[] =>
   doom.sameValue(kept, props) ? [] : [{ node: frame, prop: "origin", value: { ...origin, props } }]
@@ -73,12 +69,14 @@ export function lengthWrites(
   view: doom.Doom,
   cut: FilmCut,
   wanted: number,
-  asMade: ShotAsMade = shotMemory().asMade(view, cut.slide, undefined),
+  asMade: ShotAsMade = shotMemory().asMade(view, cut.slide),
 ): readonly doom.Write[] {
-  const limits = isPhotoCut(cut)
-    ? { min: 0.5, max: longestOf(cut.kept.beats) }
-    : lengthLimits(flatRoom(asMade, cut.shot.beats))
-  const beats = bounded(limits, Math.round(wanted * 2) / 2)
+  const { min, max } = limitsOf(
+    isPhotoCut(cut)
+      ? { beats: cut.kept.beats, still: 0, least: 0.5, made: photoOf(cut, asMade).beats }
+      : flatRoom(asMade, cut.shot.beats),
+  )
+  const beats = bounded({ min, max }, Math.round(wanted * 2) / 2)
   if (beats === cut.shot.beats) return []
   if (isPhotoCut(cut)) return shotWrites(cut, lasting(photoOf(cut, asMade), beats))
   return lastingWrites(view, cut.slide, asMade, beats)

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Slider } from "@/components/ui/slider"
 import { filmTimeCopy as words } from "@/copy/film-time-copy"
-import { longestOf, type Room, sharedOut } from "./lengths"
+import { limitsOf, type Room, sharedOut } from "./lengths"
 import { Shorter } from "./shorter"
 
 const longer = 1.5
@@ -32,7 +32,8 @@ export function VideoLength({
   const totalOf = (all: readonly number[]) => all.reduce((sum, each) => sum + each, 0)
   const beats = totalOf(rooms.map((room) => room.beats))
   const least = totalOf(rooms.map((room) => room.least))
-  const largest = totalOf(rooms.map((room) => longestOf(room.beats)))
+  const largest = totalOf(rooms.map((room) => limitsOf(room).max))
+  const made = totalOf(rooms.map((room) => room.made))
   const [most, setMost] = useState(beats)
   const seconds = (count: number) => (count * 60) / bpm
   const now = held ?? beats
@@ -46,7 +47,7 @@ export function VideoLength({
     <Popover
       open={open}
       onOpenChange={(next) => {
-        if (next) setMost(Math.ceil(beats * longer))
+        if (next) setMost(Math.max(made, Math.ceil(beats * longer)))
         else land()
         setOpen(next)
       }}
