@@ -4,6 +4,7 @@ import * as doom from "@airdesign/doom"
 import type { PhotoSplit, SplitAsk, TraceCrop } from "./deck-host.js"
 import { shownImage } from "./photo-layer.js"
 import { withGroups } from "./split-groups.js"
+import { checkedSwap } from "./split-check.js"
 import { layersIn, shapeLook, type Split } from "./split-layers.js"
 import { isSamePage, scaleFor, snap } from "./split-page.js"
 import { screenshotFills, shownOf, shownParts } from "./split-piece.js"
@@ -37,6 +38,7 @@ const noChange = {
   lost: [],
   left: [],
   out: [],
+  away: new Map(),
   stale: [],
 } as const
 
@@ -147,13 +149,11 @@ export async function screenSwap({ view, target, asset, words, split, size }: Sw
   const spot = { x: box.x + shown.all.x, y: box.y + shown.all.y, scale }
   const window = { ...shown.at, x: at.x, y: at.y }
   const seen = shown.crop === undefined ? after : within(after, spot, window)
-  return {
-    ok: true,
-    ...swapOf(view, frame, [screenOf(before, at), screenOf(seen, spot)], {
-      wide: shown.at.w,
-      scale: Math.max(at.scale, scale),
-      sharp: Math.abs(at.scale / scale - 1) < snap,
-      original: originalAfter(asset, box, spot, after, shown.crop === undefined ? undefined : window),
-    }),
-  }
+  const { swap, check } = swapOf(view, frame, [screenOf(before, at), screenOf(seen, spot)], {
+    wide: shown.at.w,
+    scale: Math.max(at.scale, scale),
+    sharp: Math.abs(at.scale / scale - 1) < snap,
+    original: originalAfter(asset, box, spot, after, shown.crop === undefined ? undefined : window),
+  })
+  return { ok: true, ...checkedSwap(view, frame, swap, check) }
 }

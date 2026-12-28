@@ -4,33 +4,42 @@ import { toast } from "@/components/ui/toast"
 import { filmCopy } from "@/copy/film-copy"
 import type { EditorClient } from "../deck-session/index"
 import { screenSwap } from "../photo-edit/index"
-import { tellSwap } from "./screen-swap-told"
 
 const words = filmCopy.screens
 const waitMs = 45_000
 const wholeList = 3
-const mostLines = 3
+
+export type SwapNote = {
+  readonly text: string
+  readonly act: "look" | "back" | "read"
+  readonly nodes: readonly doom.NodeId[]
+}
 
 const some = (names: readonly string[]) =>
   names.length <= wholeList
     ? names.join(", ")
     : words.more(names.slice(0, wholeList).join(", "), names.length - wholeList)
 
-export function swapTold({ whole, changed, added, gone, kept, lost, out, check }: SwappedScreen): readonly string[] {
-  const parts = changed + added.length + gone.length
-  const tell = (names: readonly string[], line: (names: string) => string) =>
-    names.length === 0 ? [] : [line(some(names))]
-  return [
-    whole ? words.replaced : parts === 0 ? words.same : words.swapped(parts),
-    ...tell(out, words.out),
-    ...tell(
-      check.map(({ name }) => name),
-      words.check,
-    ),
-    ...tell(added, words.added),
-    ...tell(lost, words.lost),
-    ...tell(kept, words.kept),
-  ].slice(0, mostLines)
+export function swapNotes({ added, lost, out, check }: SwappedScreen): readonly SwapNote[] {
+  const told = (
+    act: SwapNote["act"],
+    parts: SwappedScreen["added"],
+    line: (names: string, one: boolean) => string,
+  ): SwapNote[] => {
+    const named = parts.filter(({ name }) => name !== "")
+    if (named.length === 0) return []
+    const names = [...new Set(named.map(({ name }) => name))]
+    return [{ text: line(some(names), names.length === 1), act, nodes: parts.map(({ node }) => node) }]
+  }
+  const [first, ...more] = [
+    ...told("look", added, words.added),
+    ...told("back", out, words.out),
+    ...told("look", check, words.check),
+    ...(lost.length === 0
+      ? []
+      : [{ text: words.lost(some(lost), lost.length === 1), act: "read", nodes: [] } as const]),
+  ]
+  return first === undefined ? [] : [{ ...first, text: `${words.swapped} ${first.text}` }, ...more]
 }
 
 const sameBox = (asked: doom.Doom, now: doom.Doom) => {
@@ -45,7 +54,7 @@ export async function swapInto(
   node: doom.NodeId,
   asset: string,
   signal: AbortSignal,
-  look: (node: doom.NodeId) => void,
+  tell: (notes: readonly SwapNote[]) => void,
 ): Promise<SwapEnd> {
   const picture = readStoredPicture(asset)
   if (picture === undefined) return "elsewhere"
@@ -60,8 +69,10 @@ export async function swapInto(
   }
   const writes = answer.writes.filter(sameBox(asked, client.view()))
   if (writes.length > 0 && !client.push(writes).ok) return "failed"
-  const [first, ...more] = swapTold(answer)
-  if (more.length === 0) toast.refusal(first!)
-  else tellSwap([first!, ...more], answer.check[0]?.node, look)
+  const notes = swapNotes(answer)
+  tell(notes)
+  const { whole, changed, added, gone, out } = answer
+  const isSame = !whole && changed + added.length + gone.length + out.length === 0
+  if (notes.length === 0) toast.refusal(isSame ? words.same : words.swapped)
   return "swapped"
 }

@@ -3,8 +3,9 @@ import * as doom from "@airdesign/doom"
 import { addedTo } from "./split-added.js"
 import { covered, coversOf, isOver, keptOut, placedWith } from "./split-hidden.js"
 import { liftedIn } from "./split-lift.js"
+import type { Check } from "./split-check.js"
 import { heldOf, thingsIn } from "./split-like.js"
-import { heldAll, type Match, matchOf, type Part, saysOf, type Screen } from "./split-match.js"
+import { heldAll, type Match, matchOf, type Part, saysOf, type Screen, type ScreenPart } from "./split-match.js"
 import { mergedLooks } from "./split-merge.js"
 import { placesIn } from "./split-place.js"
 import { shownParts } from "./split-piece.js"
@@ -30,11 +31,12 @@ export type Swap = {
   readonly unsure: readonly Doubt[]
   readonly lost: readonly string[]
   readonly left: readonly Doubt[]
-  readonly out: readonly string[]
+  readonly out: readonly Doubt[]
+  readonly away: ReadonlyMap<string, string>
   readonly stale: readonly Doubt[]
 }
 
-type Doubt = { readonly id: doom.NodeId; readonly reads: string }
+export type Doubt = { readonly id: doom.NodeId; readonly reads: string }
 
 const uncovered = 0.05
 
@@ -105,7 +107,7 @@ export function swapOf(
   frame: doom.Node,
   screens: readonly [Screen, Screen],
   { wide, scale, sharp, original }: Laid,
-): Swap {
+): { readonly swap: Swap; readonly check: Check } {
   const { parts, original: under, page } = shownParts(view, frame.id)
   const match = matchOf(view, parts, screens, wide)
   const { film, filmBy, both } = match
@@ -117,20 +119,28 @@ export function swapOf(
     (props.get(held.key as doom.NodeId)?.box as doom.Props["box"] | undefined) ?? held.props.box!
   const places = placesIn(match, scale, boxOf)
   const covers = coversOf(match, thingsOver(view, frame, wide))
-  const { out, astray } = keptOut(match, (own) =>
-    covers.flatMap(({ thing, under }) => (under.includes(own) ? [thing] : [])),
-  )
+  const {
+    out: apart,
+    astray,
+    away: hiddenOf,
+  } = keptOut(match, (own) => covers.flatMap(({ thing, under }) => (under.includes(own) ? [thing] : [])))
+  const out = new Set(apart)
   const changed = new Map<doom.NodeId, string>()
   const [moved, kept]: [doom.NodeId[], doom.NodeId[]] = [[], []]
   const [unsure, left]: [Doubt[], Doubt[]] = [[], []]
-  const veiled: string[] = []
+  const veiled = new Map<doom.NodeId, string>()
+  const veil = (own: Part, reads: string) => {
+    const id = own.held.key as doom.NodeId
+    set(id, { hidden: true })
+    veiled.set(id, reads)
+  }
   for (const own of film) {
     const pair = both(own)
     if (pair === undefined) continue
     const id = own.thing.key as doom.NodeId
     if (astray.has(pair.fresh) && sameWords(own.thing.text, pair.old.thing.text)) {
-      set(id, { hidden: true })
-      veiled.push(saysOf(pair.fresh))
+      set(id, redrawn(own, pair, places, { scale, sharp, keptOut: true }).values)
+      veil(own, saysOf(pair.fresh))
       continue
     }
     const made = redrawn(own, pair, places, { scale, sharp, keptOut: out.has(pair.fresh) })
@@ -149,8 +159,7 @@ export function swapOf(
     for (const own of cover.under) {
       if (both(own) === undefined || covered(over, placed.moved(own)) > covered(cover.thing, own.thing) - uncovered)
         continue
-      set(own.held.key as doom.NodeId, { hidden: true })
-      veiled.push(saysOf(both(own)!.fresh))
+      veil(own, saysOf(both(own)!.fresh))
     }
   }
   for (const { thing, under } of covers.filter(({ own }) => own === undefined)) {
@@ -159,8 +168,8 @@ export function swapOf(
     for (const part of match.now) {
       if (part.thing.sort !== "words" || known.has(part) || out.has(part)) continue
       const own = film.get(part)
-      if (own === undefined ? match.isNew(part) && isOver(thing, part.thing) : isOver(thing, placed.moved(own)))
-        veiled.push(saysOf(part))
+      if (own !== undefined && isOver(thing, placed.moved(own))) veil(own, saysOf(part))
+      if (own === undefined && match.isNew(part) && isOver(thing, part.thing)) out.add(part)
     }
   }
   const { gone, emptied } = goneFrom(match)
@@ -178,12 +187,11 @@ export function swapOf(
       ({ over, own }) => (under.includes(own) || isOver(stands.get(cover)!, stands.get(own)!)) && isUnder(over),
     )
     for (const { own } of over) {
-      set(own.held.key as doom.NodeId, { hidden: true })
-      veiled.push(saysOf(both(own)!.fresh))
+      veil(own, saysOf(both(own)!.fresh))
     }
   }
   for (const id of emptied) set(id, unpainted)
-  const { added, names, doubted } = addedTo({
+  const { added, names, doubted, away, read } = addedTo({
     view,
     frame,
     match,
@@ -197,8 +205,7 @@ export function swapOf(
   const off = finest * scale
   set(paper.id, mergedLooks(filled(doom.propOf(paper, "fills")), filled(was.fills), filled(now.fills), off).props)
   if (under !== undefined) set(under.id, original)
-  const away = [...out].filter((part) => match.isNew(part) || match.filmFor(match.oldOf(part)!) === undefined)
-  return {
+  const swap: Swap = {
     intent: { op: "redraw", target: frame.id, props: props as Redraw["props"], added, gone },
     changed,
     moved,
@@ -210,7 +217,24 @@ export function swapOf(
     doubted,
     lost: losing(view, frame, gone),
     left,
-    out: [...away.map(saysOf), ...veiled],
+    out: [...veiled].map(([id, reads]) => ({ id, reads })),
+    away,
     stale: staleOutside(view, frame, match),
+  }
+  const pictures = (each: (own: Part) => ScreenPart | undefined) =>
+    new Map(
+      film.flatMap((own) => {
+        const part = own.thing.sort === "words" ? undefined : each(own)
+        return part === undefined ? [] : [[own.held.key, saysOf(part)] as const]
+      }),
+    )
+  return {
+    swap,
+    check: {
+      away: [...hiddenOf].map(saysOf),
+      now: match.now.map(saysOf),
+      own: new Set(film.filter((own) => !match.known(own)).map(({ held }) => held.key)),
+      reads: [pictures((own) => both(own)?.old), new Map([...pictures((own) => both(own)?.fresh), ...read])],
+    },
   }
 }

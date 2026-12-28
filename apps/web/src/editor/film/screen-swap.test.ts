@@ -1,7 +1,7 @@
 import type { DeckId, SwappedScreen } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { afterEach, expect, it, vi } from "vitest"
-import { swapInto, swapTold } from "./screen-swap"
+import { swapInto, swapNotes } from "./screen-swap"
 import { edited, filmWith, layersWith, shot } from "./testing/film-file"
 
 const node = doom.nodeId("s:1")
@@ -74,19 +74,29 @@ it.each([
   expect(pushed).toEqual([])
 })
 
-it("counts what changed, and names at most three moves to look at", () => {
-  const told = (more: Partial<SwappedScreen>) => swapTold({ ...swapped, writes: [], ...more }).join(" ")
-  expect(told({ added: ["Row"], gone: ["Bar"] })).toContain("3")
-  const names = told({ lost: ["Pay", "Send", "Card", "Menu", "Icon"] })
-  expect(names).toContain("Pay, Send, Card")
-  expect(names).not.toContain("Menu")
+const part = (name: string, at = 1) => ({ node: doom.nodeId(`s:${String(at)}`), name })
+const notes = (more: Partial<SwappedScreen>) => swapNotes({ ...swapped, writes: [], ...more })
+
+it("has nothing to say when parts only changed", () => {
+  expect(notes({ changed: 6, kept: ["Halden"], gone: ["Bar"] })).toEqual([])
 })
 
-it("says what it left out, what to check and what is new, in that order and never more than two of them", () => {
-  const all = { out: ["€430"], check: [{ node, name: "Invoice 118" }], added: ["Moss Tin"], kept: ["Halden"] }
-  const lines = swapTold({ ...swapped, writes: [], ...all })
-  expect(lines).toHaveLength(3)
-  expect(lines[1]).toContain("€430")
-  expect(lines[2]).toContain("Invoice 118")
-  expect(swapTold({ ...swapped, writes: [], added: ["Moss Tin"] })[1]).toContain("Moss Tin")
+it("names what is new, leads to it, and names at most three", () => {
+  const [note, ...more] = notes({ added: [part("Pell Studio, €950", 4), part("", 5)] })
+  expect(note).toMatchObject({ act: "look", nodes: ["s:4", "s:5"] })
+  expect(note!.text).toContain("Pell Studio, €950")
+  expect(more).toEqual([])
+  const names = ["Pay", "Send", "Card", "Menu"].map((name, at) => part(name, at))
+  expect(notes({ added: names })[0]!.text).not.toContain("Menu")
+})
+
+it("offers to bring back what stays hidden, and gives what to check a note of its own", () => {
+  const all = notes({ out: [part("€430", 2)], check: [part("Invoice 118", 3)], added: [part("Moss Tin", 4)] })
+  expect(all.map(({ act, nodes }) => [act, ...nodes])).toEqual([
+    ["look", "s:4"],
+    ["back", "s:2"],
+    ["look", "s:3"],
+  ])
+  expect(all[1]!.text).toContain("€430")
+  expect(all[2]!.text).toContain("Invoice 118")
 })

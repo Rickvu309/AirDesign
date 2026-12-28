@@ -71,6 +71,7 @@ import { useShotMove } from "./use-shot-move"
 import { onceAsked } from "./once-asked"
 import { placeNear } from "./shot-order"
 import { shotSheet } from "./shot-sheet"
+import { SwapNotes } from "./swap-notes"
 
 const nothingPicked: { readonly slide: doom.NodeId | undefined; readonly selection: Selection } = {
   slide: undefined,
@@ -423,6 +424,7 @@ export function FilmScreen({
                   onPick={(picked, { shot }) => pick(picked, shot)}
                 />
               )}
+              <SwapNotes notes={photos.notes} below={target === null ? 28 : tools} onAnswer={photos.answer} />
               {dropping.over ? <FilmDrop words={(target === null ? filmCopy.start : filmCopy.photos).drop} /> : null}
             </FilmStage>
           )}

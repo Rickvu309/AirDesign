@@ -22,10 +22,15 @@ type Ask = {
 }
 
 function namesFrom({ now, film }: Match, keptOut: ReadonlySet<ScreenPart>) {
-  const out = new Set([...keptOut].map(({ tree }) => tree))
+  const out = new Map([...keptOut].map((part) => [part.tree, saysOf(part)]))
+  const reads = new Map(
+    now.flatMap((part) => (part.thing.sort === "words" ? [] : [[part.tree, saysOf(part)] as const])),
+  )
   const taken = new Set(film.map(({ held }) => held.name))
-  const doubts = new Map(now.flatMap((part) => (isUnsure(part) ? [[part.tree, saysOf(part)] as const] : [])))
-  const doubted = new Map<string, string>()
+  const doubts = new Map(
+    now.flatMap((part) => (isUnsure(part) && !keptOut.has(part) ? [[part.tree, saysOf(part)] as const] : [])),
+  )
+  const [doubted, away, read] = [new Map<string, string>(), new Map<string, string>(), new Map<string, string>()]
   const free = (name: string) => {
     let [own, count] = [name, 1]
     while (taken.has(own)) own = `${name} ${String((count += 1))}`
@@ -34,17 +39,23 @@ function namesFrom({ now, film }: Match, keptOut: ReadonlySet<ScreenPart>) {
   }
   const named = (tree: doom.TreeNode, source = tree): doom.TreeNode => {
     const name = free(tree.name ?? "Layer")
-    const reads = doubts.get(source)
-    if (reads !== undefined) doubted.set(name, reads)
-    const children = tree.children?.filter((each) => !out.has(each))
-    return { ...tree, name, ...(children === undefined ? {} : { children: children.map((each) => named(each)) }) }
+    for (const [from, to] of [
+      [doubts, doubted],
+      [out, away],
+      [reads, read],
+    ] as const) {
+      const says = from.get(source)
+      if (says !== undefined) to.set(name, says)
+    }
+    const props = out.has(source) ? { props: { ...tree.props, hidden: true } } : {}
+    return { ...tree, name, ...props, ...(tree.children && { children: tree.children.map((each) => named(each)) }) }
   }
-  return { named, doubted }
+  return { named, doubted, away, read }
 }
 
 export function addedTo({ view, frame, match, under, keptOut, places, lifted }: Ask) {
   const { now, film, filmBy, above, both, isNew, ownOf } = match
-  const { named, doubted } = namesFrom(match, keptOut)
+  const { named, doubted, away, read } = namesFrom(match, keptOut)
   const inside = new Map<string, ScreenPart[]>()
   for (const each of now) inside.set(each.thing.up, [...(inside.get(each.thing.up) ?? []), each])
   const held = (part: ScreenPart) => inside.get(part.thing.key) ?? []
@@ -87,7 +98,7 @@ export function addedTo({ view, frame, match, under, keptOut, places, lifted }: 
       const beside = added.find((each) => each.parent === parent && each.after === after)
       if (beside === undefined) added.push({ parent, after, pieces: [piece] })
       else beside.pieces.push(piece)
-      names.push(piece.name!)
+      if (!keptOut.has(part)) names.push(piece.name!)
     }
     const beneath = (part: ScreenPart) => {
       const places = hidesIn(part).flatMap((each) => {
@@ -104,9 +115,8 @@ export function addedTo({ view, frame, match, under, keptOut, places, lifted }: 
     }
     const walk = (own: readonly ScreenPart[]) => {
       for (const part of own) {
-        if (isNew(part) && keptOut.has(part)) continue
         const mine = ownOf(part)
-        if (!isNew(part)) {
+        if (!isNew(part) && (mine !== undefined || !keptOut.has(part))) {
           if (mine !== undefined && row.includes(mine)) last = mine
           else if (mine === undefined && part.thing.sort === "group") walk(held(part))
         } else if (wraps(part)) {
@@ -123,5 +133,5 @@ export function addedTo({ view, frame, match, under, keptOut, places, lifted }: 
     const fresh = both(own)?.fresh
     if (fresh !== undefined) place(held(fresh), { own, fresh })
   }
-  return { added, names, doubted }
+  return { added, names, doubted, away, read }
 }

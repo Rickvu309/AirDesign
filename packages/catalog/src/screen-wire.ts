@@ -18,17 +18,18 @@ export type ScreenParts = {
   readonly colors: readonly string[]
   readonly fonts: readonly string[]
 }
+type ScreenLayer = { readonly node: NodeId; readonly name: string }
 export type SwappedScreen = {
   readonly writes: readonly Write[]
   readonly whole: boolean
   readonly changed: number
   readonly unsure: number
-  readonly added: readonly string[]
+  readonly added: readonly ScreenLayer[]
   readonly gone: readonly string[]
   readonly kept: readonly string[]
   readonly lost: readonly string[]
-  readonly out: readonly string[]
-  readonly check: readonly { readonly node: NodeId; readonly name: string }[]
+  readonly out: readonly ScreenLayer[]
+  readonly check: readonly ScreenLayer[]
 }
 
 const nodeInput = z.string().transform((raw, ctx) => {
@@ -45,6 +46,10 @@ export const readScreenSwap = readInput(
 
 const texts = (raw: unknown) => Array.isArray(raw) && raw.every((each) => typeof each === "string")
 
+const screenLayers = (raw: unknown) =>
+  Array.isArray(raw) &&
+  raw.every((each) => recordAnswer(each) && readNodeId(each.node) !== undefined && typeof each.name === "string")
+
 const isWrite = (raw: unknown) =>
   recordAnswer(raw) && readNodeId(raw.node) !== undefined && typeof raw.prop === "string" && "value" in raw
 
@@ -55,9 +60,8 @@ const swapped = (raw: unknown): raw is SwappedScreen =>
   typeof raw.whole === "boolean" &&
   wholeAnswer(raw.changed) &&
   wholeAnswer(raw.unsure) &&
-  [raw.added, raw.gone, raw.kept, raw.lost, raw.out].every(texts) &&
-  Array.isArray(raw.check) &&
-  raw.check.every((each) => recordAnswer(each) && readNodeId(each.node) !== undefined && typeof each.name === "string")
+  [raw.gone, raw.kept, raw.lost].every(texts) &&
+  [raw.added, raw.out, raw.check].every(screenLayers)
 
 const kinds: ReadonlySet<unknown> = new Set(["words", "box", "picture", "group"])
 

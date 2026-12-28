@@ -3,11 +3,13 @@ import * as doom from "@airdesign/doom"
 
 import type { TraceCrop } from "./deck-host.js"
 import { painted, shownImage } from "./photo-layer.js"
-import { layersIn, shapeLook, type Split } from "./split-layers.js"
+import { hex, layersIn, shapeLook, type Split } from "./split-layers.js"
 
 const nearlyAll = 0.002
 const screenshotName = "Original screenshot"
 const pageName = "Page"
+const secretsName = "Kept hidden"
+const secretsSize = 12
 
 export function shownParts(view: doom.Doom, frame: doom.NodeId) {
   const held = doom.childrenOf(view, frame)
@@ -17,15 +19,51 @@ export function shownParts(view: doom.Doom, frame: doom.NodeId) {
       doom.propOf(node, "name") === screenshotName &&
       shownImage(node) !== undefined,
   )
-  const [first, ...rest] = held.filter((node) => node !== original)
+  const secrets = held.find(
+    (node) =>
+      doom.propOf(node, "hidden") === true &&
+      doom.propOf(node, "name") === secretsName &&
+      doom.propOf(node, "text") !== undefined,
+  )
+  const [first, ...rest] = held.filter((node) => node !== original && node !== secrets)
   const isPage =
     first !== undefined &&
     doom.propOf(first, "name") === pageName &&
     doom.propOf(first, "text") === undefined &&
     doom.childrenOf(view, first.id).length === 0
   const parts = first === undefined || isPage ? rest : [first, ...rest]
-  return { parts, ...(original === undefined ? {} : { original }), ...(isPage ? { page: first } : {}) }
+  return {
+    parts,
+    ...(original === undefined ? {} : { original }),
+    ...(secrets === undefined ? {} : { secrets }),
+    ...(isPage ? { page: first } : {}),
+  }
 }
+
+export function secretsText(lines: readonly string[]): doom.Props["text"] {
+  const chars = lines.join("\n")
+  return {
+    chars,
+    spans: [{ end: chars.length, ...doom.storedFace("Inter", 400), size: secretsSize, color: hex([0, 0, 0]) }],
+    paras: lines.map(() => ({ lineHeight: 1 })),
+    style: "body",
+    resize: "height",
+    alignV: "top",
+    wrap: "none",
+  }
+}
+
+export const secretsUnder = (lines: readonly string[], wide: number): doom.TreeNode => ({
+  type: "shape",
+  name: secretsName,
+  props: {
+    box: { x: 0, y: 0, w: wide, h: secretsSize * lines.length, rotation: 0, flipH: false, flipV: false },
+    geometry: { kind: "rect" },
+    text: secretsText(lines),
+    hidden: true,
+    locked: true,
+  },
+})
 
 export const screenshotFills = (asset: StoredPicture): doom.Props["fills"] => [{ kind: "image", asset, fit: "fill" }]
 

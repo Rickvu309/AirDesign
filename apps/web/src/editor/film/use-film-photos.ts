@@ -25,7 +25,7 @@ import {
   withCut,
 } from "./film-photos"
 import { cutOf } from "./photo-cut"
-import { type SwapEnd, swapInto } from "./screen-swap"
+import { type SwapEnd, swapInto, type SwapNote } from "./screen-swap"
 import { isPhotoCut, type PhotoCut, readFilm } from "@/film-read/read-film"
 
 const words = filmCopy.photos
@@ -94,6 +94,7 @@ export function useFilmPhotos(
   const [opening, setOpening] = useState(0)
   const [cutting, setCutting] = useState<ReadonlySet<string>>(new Set())
   const [swapping, setSwapping] = useState<ReadonlySet<doom.NodeId>>(new Set())
+  const [notes, setNotes] = useState<readonly SwapNote[]>([])
   const next = useRef(0)
   const left = useRef(new AbortController())
   const files = useRef(new Map<string, readonly File[]>())
@@ -268,6 +269,7 @@ export function useFilmPhotos(
     const { signal } = left.current
     if (client.role() === "can-view" || swapping.has(node)) return "failed"
     setSwapping((all) => new Set(all).add(node))
+    setNotes([])
     latest.current.say(filmCopy.screens.swapping)
     try {
       const picture = await readPhoto(file)
@@ -281,7 +283,7 @@ export function useFilmPhotos(
         toast.refusal(words.refused.unsent)
         return "failed"
       }
-      return await swapInto(client, node, asset, signal, (found) => latest.current.look(found))
+      return await swapInto(client, node, asset, signal, setNotes)
     } finally {
       setSwapping((all) => new Set([...all].filter((each) => each !== node)))
     }
@@ -325,6 +327,14 @@ export function useFilmPhotos(
     record,
     swapping,
     swapScreen,
+    notes,
+    answer: (note: SwapNote, act: boolean) => {
+      setNotes((all) => all.filter((each) => each !== note))
+      const nodes = note.nodes.filter((node) => client.view().nodes.has(node))
+      if (!act || nodes.length === 0) return
+      if (note.act === "back") push(nodes.map((node) => ({ node, prop: "hidden", value: null })))
+      latest.current.look(nodes[0]!)
+    },
     stop: (key: number) => {
       coming.find((each) => each.key === key)?.stop.abort()
       setComing((held) => held.filter((each) => each.key !== key))

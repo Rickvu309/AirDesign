@@ -138,7 +138,7 @@ export function swapAnswer(swap: Swap) {
       : []),
     ...(out.length > 0
       ? [
-          "The words in out may be what the film had taken out or written over, so they were not put in, or were hidden. Show one only if a stranger may read it.",
+          'The layers in out may be what the film had taken out, hidden or written over, so they are hidden. Bring one back only if a stranger may read it: update({ target: "<its id>", hidden: false }).',
         ]
       : []),
     ...(stale.length > 0
@@ -163,7 +163,7 @@ export function swapAnswer(swap: Swap) {
     ...(kept.length > 0 ? { kept: short(kept).map(named) } : {}),
     ...(unsure.length > 0 ? { unsure: unsure.slice(0, mostUnsure) } : {}),
     ...(left.length > 0 ? { left: left.slice(0, mostUnsure) } : {}),
-    ...(out.length > 0 ? { out: short(out).map((text) => `${quote(text)}`) } : {}),
+    ...(out.length > 0 ? { out: short(out).map(({ id, reads }) => `${id} ${quote(reads)}`) } : {}),
     ...(stale.length > 0 ? { outside: stale.slice(0, mostUnsure) } : {}),
     ...(notes.length > 0 ? { note: notes.join(" ") } : {}),
   }

@@ -5,8 +5,10 @@ import { placementRules, startRules } from "@airdesign/taste"
 import type { PhotoSplit } from "./deck-host.js"
 import { onceIds } from "./once-ids.js"
 import { screenSwap, type SwapAsk, type Swapped } from "./screen-swap.js"
+import { outOf } from "./split-check.js"
 import { type SplitLayer, withGroups } from "./split-groups.js"
 import { hex } from "./split-layers.js"
+import type { Swap } from "./split-swap.js"
 
 type Refused = Extract<Swapped, { readonly ok: false }>
 
@@ -18,23 +20,36 @@ export async function swapScreenshot(
   const { mint } = onceIds(ask.once)
   const made = doom.intentWrites(ask.view, [swap.intent], { mint, placement: placementRules, starts: startRules })
   if ("refused" in made) return { ok: false, refusal: "limit" }
-  const { changed, moved, unsure, doubted, added, gone, kept, lost, names, left, stale, out } = swap
+  const { changed, moved, unsure, doubted, gone, kept, lost, names, left, stale } = swap
   return {
     ok: true,
     writes: made.writes,
     whole: swap.whole === true,
     changed: changed.size + moved.length,
     unsure: unsure.length + doubted.size,
-    added,
+    added: newOf(ask.view, made.after, swap),
     gone,
     kept: kept.map((id) => names.get(id) ?? ""),
     lost,
-    out,
+    out: outOf(ask.view, made.after, swap).map(({ id, reads }) => ({ node: id, name: reads })),
     check: [...left, ...stale].map(({ id }) => ({
       node: id,
       name: names.get(id) ?? doom.propOf(ask.view.nodes.get(id), "name") ?? "",
     })),
   }
+}
+
+function newOf(before: doom.Doom, after: doom.Doom, { intent, added, doubted }: Swap): SwappedScreen["added"] {
+  const names = new Set(added)
+  const says = (node: doom.Node): string[] => {
+    if (doom.propOf(node, "hidden") === true) return []
+    const text = doom.propOf(node, "text")?.chars ?? doubted.get(doom.propOf(node, "name") ?? "") ?? ""
+    return [...(text === "" ? [] : [text]), ...doom.childrenOf(after, node.id).flatMap(says)]
+  }
+  return doom
+    .descendantsOf(after, intent.target)
+    .filter((node) => !before.nodes.has(node.id) && names.has(doom.propOf(node, "name") ?? ""))
+    .map((node) => ({ node: node.id, name: says(node).join(", ") }))
 }
 
 const mostParts = 400
