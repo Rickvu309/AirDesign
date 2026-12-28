@@ -1,15 +1,19 @@
-import { type ReactNode, useState } from "react"
+import { type MouseEvent, type ReactNode, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
 import { templateCopy } from "@/copy/template-copy"
 import type { DeckLink, ShareActions, ShareState } from "@/export/share-state"
+import { cn } from "@/lib/class-names"
 import { useOpenProduct } from "@/lib/open-product"
 
 const shownFor = 1800
-const words = templateCopy.watchLink
+const words = templateCopy.closedLink
+const isRepeat = ({ detail }: MouseEvent) => detail > 1
 
 export function useShareLink(share: ShareState, { setLink }: Pick<ShareActions, "setLink">) {
-  const isClosed = useOpenProduct() === "motion" && share.mode === "deck" && share.access === "restricted"
+  const isVideo = useOpenProduct() === "motion"
+  const isClosed = share.mode === "deck" && share.access === "restricted"
+  const opensFirst = isVideo && isClosed && share.manage
   const [copied, setCopied] = useState(false)
   const [busy, setBusy] = useState(false)
   const [before, setBefore] = useState<DeckLink | null>(null)
@@ -25,8 +29,15 @@ export function useShareLink(share: ShareState, { setLink }: Pick<ShareActions, 
     setBusy(false)
     return changed
   }
-  const copy = async () => {
-    if (busy) return
+  const letAnyoneView = async (event: MouseEvent) => {
+    if (busy || isRepeat(event)) return false
+    const isOpen = await change({ access: "everyone", role: "can-view" })
+    setBefore(isOpen ? { access: "restricted", role: share.deckLinkRole ?? "can-view" } : null)
+    setInvited(false)
+    return isOpen
+  }
+  const copy = async (event: MouseEvent) => {
+    if (opensFirst && (busy || isRepeat(event))) return
     try {
       if (navigator.clipboard === undefined) throw new Error(templateCopy.copyFailed)
       await navigator.clipboard.writeText(share.linkUrl)
@@ -34,11 +45,8 @@ export function useShareLink(share: ShareState, { setLink }: Pick<ShareActions, 
       toast.refusal(templateCopy.copyFailed)
       return
     }
-    if (isClosed && share.manage) {
-      if (!(await change({ access: "everyone", role: "can-view" }))) return
-      setBefore({ access: "restricted", role: share.deckLinkRole ?? "can-view" })
-    }
-    setInvited(isClosed && !share.manage)
+    if (opensFirst && !(await letAnyoneView(event))) return
+    setInvited(isClosed && !opensFirst)
     show()
   }
   const undo = async () => {
@@ -49,25 +57,34 @@ export function useShareLink(share: ShareState, { setLink }: Pick<ShareActions, 
 
   const opened = before !== null && share.access === "everyone" && share.deckLinkRole === "can-view"
   if (before !== null && !busy && !opened) setBefore(null)
-  const isInvited = invited && isClosed
+  if (invited && !isClosed) setInvited(false)
+  const offered = opened
+    ? isVideo
+      ? { label: words.undo, press: undo }
+      : undefined
+    : share.manage
+      ? { label: words.offer, press: letAnyoneView }
+      : undefined
   const told: ReactNode =
-    !opened && !isInvited ? null : (
-      <p
-        role="status"
-        className="flex items-center gap-2 text-pretty text-[length:var(--type-caption)] leading-[1.45] text-muted-foreground"
+    !opened && !invited ? null : (
+      <div
+        className={cn(
+          "flex items-center gap-2 text-pretty text-[length:var(--type-caption)] leading-[1.45] text-muted-foreground",
+          !isVideo && "justify-between",
+        )}
       >
-        {opened ? words.opened : words.invited}
-        {opened ? (
-          <Button type="button" variant="outline-field" size="sm-press" onClick={() => void undo()}>
-            {words.undo}
+        {opened ? (isVideo ? words.watched : words.viewed) : words.invited}
+        {offered === undefined ? null : (
+          <Button type="button" variant="outline-field" size="sm-press" onClick={(event) => void offered.press(event)}>
+            {offered.label}
           </Button>
-        ) : null}
-      </p>
+        )}
+      </div>
     )
   return {
     copied,
-    copy: () => void copy(),
-    label: copied ? templateCopy.linkCopied : isClosed && share.manage ? words.open : templateCopy.copyLink,
+    copy: (event: MouseEvent) => void copy(event),
+    label: copied ? templateCopy.linkCopied : opensFirst ? words.open : templateCopy.copyLink,
     told,
   }
 }

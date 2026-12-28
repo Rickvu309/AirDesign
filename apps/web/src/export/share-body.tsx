@@ -105,7 +105,7 @@ export function ShareBody({
     <div>
       {first}
       {linkFirst ? (
-        <div className="flex flex-col gap-2 border-b border-line px-5 pb-4">
+        <div className="flex flex-col border-b border-line px-5 pb-4">
           <Button
             ref={primaryButton}
             type="button"
@@ -116,10 +116,17 @@ export function ShareBody({
           >
             {copyLabel}
           </Button>
-          {told}
+          <div role="status" className="not-empty:mt-2">
+            {told}
+          </div>
         </div>
       ) : null}
-      <div className="flex max-h-[var(--share-room,72dvh)] flex-col gap-5 overflow-y-auto overscroll-contain px-5 py-5">
+      <div
+        className={cn(
+          "flex flex-col gap-5 overflow-y-auto overscroll-contain px-5 py-5",
+          canMakeTemplate && told !== null ? "max-h-[calc(72dvh-3.5rem)]" : "max-h-[var(--share-room,72dvh)]",
+        )}
+      >
         {isTemplate && share.unpublished === true ? (
           <div className="flex items-center justify-between gap-3 rounded-xl bg-blue-tint px-3.5 py-2.5">
             <span className="text-[length:var(--type-dense)] font-medium text-tint-text">
@@ -329,6 +336,11 @@ export function ShareBody({
         </div>
       </div>
 
+      {canMakeTemplate ? (
+        <div role="status" className="border-line not-empty:border-t not-empty:px-5 not-empty:py-3">
+          {told}
+        </div>
+      ) : null}
       {linkFirst && !canMakeTemplate ? null : (
         <div
           className={cn(
@@ -338,7 +350,7 @@ export function ShareBody({
         >
           {!isTemplate ? (
             <>
-              {linkFirst ? null : told}
+              {linkFirst || canMakeTemplate ? null : <div role="status">{told}</div>}
               {canMakeTemplate ? (
                 <Button variant="quiet" size="entry" data-make-template-entry onClick={onMakingStep}>
                   <LayoutTemplate className="size-4 text-muted-foreground" aria-hidden="true" />
