@@ -214,8 +214,10 @@ it("opens a private video to viewers once its link is copied, and Undo puts back
   const { open, opened, undo } = templateCopy.watchLink
   const video = { ...shareSamples.deck, access: "restricted", deckLinkRole: "can-edit" } as const
   const setLink = vi.fn(async (_: DeckLink) => true)
+  let byHand = (_: ShareState): void => undefined
   function Video() {
     const [share, setShare] = useState<ShareState>(video)
+    byHand = setShare
     const change = async (link: DeckLink) => {
       setShare({ ...share, access: link.access, deckLinkRole: link.role })
       return setLink(link)
@@ -238,6 +240,16 @@ it("opens a private video to viewers once its link is copied, and Undo puts back
   expect(setLink).toHaveBeenLastCalledWith({ access: "restricted", role: "can-edit" })
   expect(button(host, open)).toBeDefined()
   expect(host.textContent).not.toContain(opened)
+  await act(async () => button(host, open)!.click())
+  expect(button(host, undo)).toBeDefined()
+  for (const [access, deckLinkRole] of [
+    ["everyone", "can-edit"],
+    ["everyone", "can-view"],
+  ] as const) {
+    await act(async () => byHand({ ...video, access, deckLinkRole }))
+    expect(button(host, undo)).toBeUndefined()
+    expect(host.textContent).not.toContain(opened)
+  }
   await act(async () => root.unmount())
 })
 

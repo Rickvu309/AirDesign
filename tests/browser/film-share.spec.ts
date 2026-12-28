@@ -38,5 +38,25 @@ test("one press copies a film's link and opens it to everyone, and Undo closes i
   await outside.close()
   await page.keyboard.press("Escape")
   await expect(dialog).toHaveCount(0)
+
+  let press = () => undefined as void
+  const pressed = new Promise<void>((resolve) => {
+    press = resolve
+  })
+  await page.route("**/templates/list", async (route) => {
+    await pressed
+    await route.fallback()
+  })
+  await share.click()
+  await dialog.getByRole("button", { name: templateCopy.watchLink.open }).click()
+  await expect(dialog.getByRole("status")).toContainText(templateCopy.watchLink.opened)
+  const late = page.waitForResponse("**/templates/list")
+  press()
+  await (await late).finished()
+  await page.evaluate(() => new Promise((shown) => requestAnimationFrame(() => requestAnimationFrame(shown))))
+  await expect(dialog.getByRole("radio", { name: templateCopy.deckAccessLabels.everyone })).toBeChecked()
+  await expect(dialog.getByRole("status")).toContainText(templateCopy.watchLink.opened)
+  await page.keyboard.press("Escape")
+  await expect(dialog).toHaveCount(0)
   await expect(share).toBeFocused()
 })

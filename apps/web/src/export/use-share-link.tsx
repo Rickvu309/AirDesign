@@ -47,9 +47,11 @@ export function useShareLink(share: ShareState, { setLink }: Pick<ShareActions, 
     setCopied(false)
   }
 
-  const opened = before !== null && share.access === "everyone"
+  const opened = before !== null && share.access === "everyone" && share.deckLinkRole === "can-view"
+  if (before !== null && !busy && !opened) setBefore(null)
+  const isInvited = invited && isClosed
   const told: ReactNode =
-    !opened && !invited ? null : (
+    !opened && !isInvited ? null : (
       <p
         role="status"
         className="flex items-center gap-2 text-pretty text-[length:var(--type-caption)] leading-[1.45] text-muted-foreground"
