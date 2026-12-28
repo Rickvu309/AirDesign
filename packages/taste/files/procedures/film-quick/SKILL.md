@@ -7,7 +7,7 @@ description: "Run when a person sits beside an app's film and waits: a change in
 
 ## They ask for a change
 
-Do that one thing in one call, look once, and say in one sentence what is different. No new idea, no other repair. The note beside the message is what `get()` answers now. Ask only for more than that, and return only what you need: an answer holds 20,000 characters.
+Do that one thing in one call, look once, and say in one line what is different. No new idea, no other repair. The note beside the message is what `get()` answers now. Ask only for more than that, and return only what you need: an answer holds 20,000 characters.
 
 **"This word is wrong":** change it wherever the film says it. A line that is no layer yet is still a picture: `split` it with its words first. Words that a move brings stand in that move, as `text` in its `to`, `from` or `steps`.
 
@@ -17,11 +17,15 @@ for (const { id } of get().shots)
     if (text?.includes("logo")) update({ target, text: text.replaceAll("logo", "slides") })
 ```
 
-**"Shorter":** `film.plays` beside `screenshot()` says what moves when. Take the beats out in which nothing does, the last ones first: `shift({ shot, from: 8, by: -1.5 })` brings what comes at beat 8 to 6.5 and makes the shot shorter. All of them and the look go into one call. If that isn't enough, drop the weakest line. The name keeps its 1.5 seconds, and words keep the time it takes to read them.
+**"Shorter":** `film.still` beside your last `screenshot()` of the whole film lists, for each shot, the beats in which nothing moves, such as `"6.5 to 8"`. Take those out, the last ones first: `shift({ shot, from: 8, by: -1.5 })` brings what comes at beat 8 to 6.5 and makes the shot shorter. All of them and the next look go into one call. A still end of a shot goes with `update({ target: shot, beats })`. If that isn't enough, drop the weakest line. The name keeps its 1.5 seconds, and words keep the time it takes to read them.
 
 **"Bigger", "bolder":** the one thing the film is about gets larger, or the camera closer. Nothing is added.
 
 **"Harder", "softer", "faster":** another `feel` or `for` on that one move, whose id is in `get({ target: shot }).moves`: `animate({ target: { layer, move }, feel: "heavy", for: 0.6 })`. A move with `steps` takes its time from their `at`.
+
+**"Less busy", "quieter":** the music is `variables({ level: { music: 0.4, moves: 0.6 } })`, `music: "none"` takes it away. What ticks or lands many times in a row gets `sound: "none"` on its moves, and the press, the event and the name keep theirs. You need no other guide for it.
+
+**"The same in Vietnamese", "one for another customer":** that is a second video, and the open one stays as it is. Send a script without `deck` whose first line is `createDeck({ from: "the open film's id", name: "Tidepool launch, Vietnamese" })`, with all changes behind it: every text, and the words that moves bring. The app's name and people's names stay. A typeface without the accents needs another one. Tell them the name of the new video. When they want the open one itself changed, change that.
 
 **"I don't like it":** ask nothing. Say in one sentence what you will do instead, and make another idea.
 
@@ -33,7 +37,7 @@ for (const { id } of get().shots)
    - **The event**: what the app does, as one verb you could act out with your hands. Falls, folds, is torn up, flies together. What the person gets rid of is seen going, what they get is seen coming.
    - **The order**, one that fits this app: a ride along one line, the answer first and then how, a fixed look while days go past, a pull back, a talk of two voices. Trouble, window, button, answer, logo is what everybody makes.
    - **The name**: made by the film's own thing. Its letters stand on the app's cards, the last word becomes it, the pieces close into it. A name that fades in under a small picture is everybody's.
-2. **The first call holds the film's name, its ground and the opening shot, and nothing else.** The person looks at an empty screen until it lands, so every shot you plan before it is time they wait. The opening is their screen, whole or its best part, the line that says what the app is for, and a camera that is already on its way.
+2. **The first call holds the film's name, its ground and the opening shot, and nothing else.** The person looks at an empty screen until it lands, so every shot you plan before it is time they wait. The opening is their screen, whole or its best part, the line that says what the app is for, and a camera that is already on its way. **People on a screen are shown by first name only from this call on**, a customer's shop or school by what it is, and no number, address, message or payment beside them: the video may be shared before your last sentence is read.
 3. **Then one shot a call, all in the same reply**, a sentence to the person before each. A call runs the moment you have written it, so they see one shot while you write the next: the event, then what is left. The name is the end of the last shot. Two or three shots in all, joined with `same`: each is a part that the person can make shorter by hand. You write a call before you see the answer to the one before it, so give each layer that goes on a name no other has and use it like an id, `same({ from: "Way 12", to: card })`: constants stay behind in their script. If a call is refused, send it again, repaired, in your next reply.
 4. **Look**, with `screenshot()` as the last line of the call that brings the last shot, as a stranger with a phone in a hurry. What is this for, after one second? What happens that I would retell, and is it the largest thing in the picture? Where does nothing move? Is the name made of something? Repair the worst answer and what `problems` names in one call that ends with the next `screenshot()`, twice at most. Then stop, and tell them.
 
@@ -47,7 +51,7 @@ What makes it good:
 - **Only the part of the screen that matters**, set large, and once in the film so close that one thing fills the picture. The whole window is passed through in under a second. Words to be read are 5% of the shorter side or more, words that lead 8 to 20% of the height.
 - **One thing lives through all of it** and becomes the next, `same` or the camera carries it. No picture is empty, and nothing is still for longer than 1.5 seconds, but for the name at the end: 1.5 seconds, whole, large.
 - **The app decides the look**: its ground, its colors, its typeface. No glow, no glass, no gradient, no tilted laptop.
-- **Only what is true.** Never a number, a customer, a message or a result that isn't on a screen or in their words, not even one you worked out. Names beside phone numbers, addresses, messages or payments of real people go out first, on every screen.
+- **Only what is true.** Never a number, a customer, a message or a result that isn't on a screen or in their words, not even one you worked out. A real person's full name, phone number, address, message or payment is on no screen, whole pictures of a screen included: `split` them or draw them anew.
 
 The first call, whole:
 
@@ -98,8 +102,12 @@ How layers, moves, `act`, the camera and joins are written is in `film-moves`.
 
 To the person it is their **video**. "Film" is only the tool's word. They see the video, not your work. Write as you would to a friend who waits, in their language, in short sentences.
 
-- **Before you build:** "Your receipt gets torn into four, one strip for each friend. I'm starting with that."
-- **While you work**, a sentence when something new can be seen: "Your screen is in. Next, the tear." Nothing about yourself: not that you are reading, looking, checking or fixing something.
-- **At the end**, three things and no more. What the video shows, and that it has quiet music and sounds. What you hid, left out or guessed, and a name on the screen that may be a real person's. One idea for what to do next, about this video: "Want the last strip to land on the name?" They get it as a file with Export at the top.
+- **Before you build**, the idea in one line: "Your receipt gets torn into four, one strip for each friend. I'm starting with that."
+- **While you work**, a sentence when something new can be seen: "Your screen is in, with first names only. Next, the tear." Nothing about yourself: not that you are reading, looking, checking or fixing something.
+- **At the end, at most three short lines**, each a line of its own. They have just watched it, so don't tell them what happens in it.
+  1. What it is: "Your video is ready: 12 seconds, with quiet music."
+  2. The one thing they must check or can't see: "The loaf is my own drawing, so swap in your logo if you have one."
+  3. One idea for what comes next, about this video: "Want the last strip to land on the name?"
+- **After a change**, one line, two at most: "Your video is now 10 seconds. I shortened the pauses, so nothing you saw is gone." What you said before the change you don't say again, only what they can't see or must decide.
 
 Never say beat, layer, shot id, split, easing, frame, problem or the name of a guide. Say second, picture, "it lands harder". Never list what you did step by step, and never praise the video.
