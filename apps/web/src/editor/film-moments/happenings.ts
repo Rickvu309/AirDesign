@@ -1,5 +1,6 @@
 import type { ShotTimes } from "@airdesign/film/layers"
 import { filmMomentsCopy as copy } from "@/copy/film-moments-copy"
+import { plainName } from "@/film-read/plain-name"
 
 export type Moment = ShotTimes["moments"][number]
 export type Row = {
@@ -23,8 +24,8 @@ const nearly = 0.1
 function thingOf({ said, name }: Moment): string | undefined {
   const own = said?.replace(/\s+/gu, " ")
   if (own !== undefined && own.length <= longest) return copy.quoted(own)
-  const called = name?.replace(/ [A-Z]$/u, "").trim()
-  return called === undefined || called === "" || called.length > longest ? undefined : called
+  const called = plainName(name)
+  return called === undefined || called.length > longest ? undefined : called
 }
 
 export const longOf = (words: string) =>
@@ -46,8 +47,10 @@ const isTight = (one: Row, other: Row, pixels: number) => {
 export function rowsOf(moments: readonly Moment[], pixels: number): readonly Row[] {
   const rows: Row[] = []
   const all = moments.flatMap((moment, index): Row[] => {
-    const words = copy.happens(moment.kind, thingOf(moment))
-    return words === undefined ? [] : [{ index, row: 0, words, long: longOf(words), moment }]
+    const { kind, said, name } = moment
+    if (said === undefined && name === undefined && kind !== "back" && kind !== "closer") return []
+    const words = copy.happens(kind, thingOf(moment))
+    return [{ index, row: 0, words, long: longOf(words), moment }]
   })
   for (const [place, each] of all.toSorted(matter).entries()) {
     const free = ([0, 1] as const).filter((at) => rows.every((is) => is.row !== at || !crosses(is.moment, each.moment)))

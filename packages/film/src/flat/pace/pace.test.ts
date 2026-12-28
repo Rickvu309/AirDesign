@@ -1,7 +1,9 @@
-import { readMotion } from "@airdesign/doom"
+import { readMotion, type Resolved } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 import { timesIn } from "../../layers.js"
+import { geistFace, laidText } from "../../testing/laid-text.js"
 import { button, card, mark, on, pointer, says } from "../../testing/told-shot.js"
+import { hexOf } from "../hex.js"
 import { type Directed, planOf } from "../plan/plan.js"
 
 const told = says(
@@ -210,4 +212,29 @@ it("names what happens in a shot by the things in it, and leaves the pointer out
 it("says nothing about a camera that simply stands close from the start", () => {
   const { moments } = timesOf(says({}, { beats: 8, camera: [{ at: 0, see: on(button) }] }))
   expect(moments).toEqual([])
+})
+
+it("names the letters of one word as that word, and a word with a picture for a letter by its layer", async () => {
+  const face = await geistFace()
+  const written = (id: string, text: string, x: number) => {
+    const laid = laidText(face, [[text]], { id, size: 200, color: hexOf([17, 17, 17]), wide: 700 })
+    return { ...laid, box: { ...laid.box, x, y: 300, rotation: 0, flipH: false, flipV: false } }
+  }
+  const long = (text: string) =>
+    face.shaped({ family: "Geist", weight: 600, style: "normal", variations: "" }, 200, text).wide
+  const tree = {
+    ...says({}, { beats: 2 }).layers[0]!,
+    id: "n:9",
+    box: { ...told.layers[0]!.box, w: 90, h: 90, y: 350 },
+  }
+  const comes = [{ at: 1, for: 1, from: { opacity: 0 } }]
+  const saidWith = (gap: number, between: readonly Resolved[]) => {
+    const layers = [written("n:7", "Plot", 200), ...between, written("n:8", "line", 200 + long("Plot") + gap)]
+    const shot = { ...says({ "n:8": comes }, { beats: 8 }), layers, names: { "n:8": "Name right" } }
+    return timesOf(shot).moments.map(({ said, name }) => said ?? name)
+  }
+  expect(saidWith(0, [])).toEqual(["Plotline"])
+  expect(saidWith(56, [])).toEqual(["line"])
+  const middle = 200 + long("Plot") + 10
+  expect(saidWith(110, [{ ...tree, box: { ...tree.box, x: middle } }])).toEqual(["Name"])
 })
