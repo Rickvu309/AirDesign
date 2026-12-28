@@ -42,9 +42,14 @@ function place<Kind extends HTMLElement>(element: Kind, x: number, y: number, wi
   return element
 }
 
-function open(quiet = false) {
+function open(quiet = false, lineHeight = "20px") {
   const canvas = document.createElement("canvas")
-  const paper = { fillStyle: "black", measureText: (text: string) => ({ width: text.length * 7 }) }
+  const moves: number[] = []
+  const paper = {
+    fillStyle: "black",
+    measureText: (text: string) => ({ width: text.length * 7 }),
+    translate: (x: number, y: number) => moves.push(x, y),
+  }
   const pen = new Proxy(paper, { get: (target, key) => Reflect.get(target, key) ?? (() => undefined) })
   Reflect.set(canvas, "getContext", () => pen)
   const panel = place(document.createElement("div"), 0, 0, 360, 600)
@@ -53,7 +58,7 @@ function open(quiet = false) {
   const slot = place(document.createElement("span"), 160, 60, 40, 40)
   box.dataset["slot"] = "prompt-input"
   slot.dataset["airaHome"] = ""
-  Object.assign(field.style, { lineHeight: "20px", paddingBottom: "6px" })
+  Object.assign(field.style, { lineHeight, fontSize: "16px", paddingBottom: "6px" })
   box.append(field)
   panel.append(slot, box)
   document.body.append(panel)
@@ -65,7 +70,7 @@ function open(quiet = false) {
     if (scene.requests > 0) slot.remove()
     stage.show(scene)
   }
-  return { stage, show, box }
+  return { stage, show, box, moves }
 }
 
 function upToTheSlide() {
@@ -116,6 +121,17 @@ afterEach(() => {
 test("a send and a build run on one frame callback at a time", () => {
   upToTheSlide()
   expect(mostAtOnce).toBe(1)
+})
+
+test("Aira stays in place after a send from a box that leaves its line height to the browser", () => {
+  const { show, moves } = open(false, "normal")
+  play(3)
+  show({ draft: words })
+  play(1)
+  show(sent)
+  play(3)
+  expect(moves.length).toBeGreaterThan(0)
+  expect(moves.filter((each) => !Number.isFinite(each))).toEqual([])
 })
 
 test("closing in the middle of an act leaves no frame and no cut in the box", () => {
