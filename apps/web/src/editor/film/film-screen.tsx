@@ -104,7 +104,7 @@ function Head({
           className="max-w-60 pr-2 pl-0.5"
           {...(viewOnly ? {} : { onRename: (name: string) => renameDeck(client, name) })}
         />
-        {viewOnly ? null : <LiveSaveStatus source={save} />}
+        {viewOnly ? null : <LiveSaveStatus source={save} className="max-w-52 shrink-0" />}
         <ViewOnlyMark shown={viewer} />
       </Island>
     </div>
