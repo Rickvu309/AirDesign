@@ -68,6 +68,23 @@ test("leaves the piece that waits with the same worker, unless nearer ones have 
   ).toEqual(["ax", "by"])
 })
 
+test("gives the nearest piece to whoever is free, also when it waits behind another", () => {
+  expect(
+    keysOf(
+      shared(
+        piecesNamed("axyz"),
+        [
+          ["a", "x"],
+          ["b", "q"],
+        ],
+        2,
+        2,
+      ),
+    ),
+  ).toEqual(["ay", "xz"])
+  expect(keysOf(shared(piecesNamed("axyz"), [["a", "x"]], 2, 2))).toEqual(["ay", "xz"])
+})
+
 test("drops a piece that nobody wants any more and starts at the new place", () => {
   expect(keysOf(shared(piecesNamed("xyz"), [["a"], ["b"]], 2, 2))).toEqual(["xz", "y"])
 })

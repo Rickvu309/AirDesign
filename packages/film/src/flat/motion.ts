@@ -80,6 +80,8 @@ const middle = [0.5, 0.5] as const
 
 const left = "before:"
 export const leftId = (id: string) => `${left}${id}`
+export const overName = "over."
+export const isOver = (id: string) => id.startsWith(leftId(overName))
 const freed = "free:"
 export const freeId = (id: string) => `${freed}${id}`
 export const isFreed = (id: string) => id.startsWith(freed)

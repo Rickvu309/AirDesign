@@ -1,13 +1,14 @@
 import type { Resolved } from "@airdesign/doom"
-import { isFreed, isLeft, type Mover } from "./motion.js"
+import { isFreed, isLeft, isOver, type Mover } from "./motion.js"
 
 export function raised(mover: Mover, nodes: readonly Resolved[], beat: number): readonly Resolved[] {
   if (!nodes.some(({ id }) => mover.moves(id))) return nodes
-  let [height, frame, above] = [0, 0, 0]
+  let [height, frame, above, freed] = [0, 0, 0, false]
   const places = nodes.map((node, at) => {
     const { id } = node
     const own = () => mover.now(id, beat).lift
-    if (isFreed(id)) {
+    freed = isFreed(id) || (freed && isLeft(id) && !isOver(id))
+    if (freed) {
       if (!isLeft(id)) above = Math.max(0, own())
     } else {
       ;[frame, above] = [at, 0]

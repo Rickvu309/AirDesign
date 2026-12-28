@@ -22,12 +22,15 @@ export function shared(
     return piece === undefined ? [] : [piece]
   }
   const own = Array.from({ length: all }, (_, at) => take(given[at]?.find((key) => left.has(key))))
+  const fill = (turn: number) => {
+    for (const one of own.slice(0, hands)) if (one.length < turn) one.push(...take(left.keys().next().value))
+  }
+  fill(1)
   const soon = new Set([...left.keys()].slice(0, hands * (ahead - 1)))
   own.slice(0, hands).forEach((one, at) => {
     const next = given[at]?.filter((key) => soon.has(key)) ?? []
-    if (one.length > 0) one.push(...next.slice(0, ahead - 1).flatMap(take))
+    one.push(...next.slice(0, ahead - 1).flatMap(take))
   })
-  for (let turn = 1; turn <= ahead; turn++)
-    for (const one of own.slice(0, hands)) if (one.length < turn) one.push(...take(left.keys().next().value))
+  for (let turn = 2; turn <= ahead; turn++) fill(turn)
   return own
 }

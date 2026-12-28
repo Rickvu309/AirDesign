@@ -129,10 +129,11 @@ it("carries a layer over its own frame only: a pointer that lies above the frame
 })
 
 it("a lifted card passes over the cards of its own frame, not over what lies above the frame", () => {
-  const nodes = ["list", "free:one", "free:two", "pointer"].map((id) => ({ ...second.layers[0]!, id, children: [] }))
+  const stack = ["list", "free:one", "before:a", "free:two", "before:b", "before:over.", "pointer"]
+  const nodes = stack.map((id) => ({ ...second.layers[0]!, id, children: [] }))
   const motion = { "free:one": [{ keys: [{ at: 0, lift: 20 }] }] }
   const painted = raised(moverOf({ ...second, layers: nodes, motion }), nodes, 0.5).map(({ id }) => id)
-  expect(painted).toEqual(["list", "free:two", "free:one", "pointer"])
+  expect(painted).toEqual(["list", "free:two", "before:b", "free:one", "before:a", "before:over.", "pointer"])
 })
 
 it("sends each pair at its own time, and keeps it where it stood until then", () => {

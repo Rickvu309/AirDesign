@@ -123,6 +123,8 @@ it("counts the letters that another move, a count or a bullet brings", () => {
   const said = (key: Partial<Key>): Partial<FlatShot> => ({ motion: { send: [{ keys: [{ at: 0, ...key }] }, fades] } })
   expect(resting(said({ text: "twelve chars" }))).toEqual([false, true])
   expect(resting(said({ count: 1234567 }))).toEqual([false, true])
+  const given = { by: "child" as const, keys: [{ at: 0, text: "twelve chars" }] }
+  expect(resting({ motion: { page: [given], send: [fades] } })).toEqual([false, true])
   expect(resting({ ...moving(fades), layers: [{ ...send, text: run }] })).toEqual([true, true])
   expect(resting({ ...moving(fades), layers: [{ ...send, text: bullets }] })).toEqual([false, true])
 })

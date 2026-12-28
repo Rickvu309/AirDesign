@@ -21,8 +21,6 @@ function lettersIn({ text }: Resolved, tracks: readonly Track[]): number {
   return own + said + (keys.some(({ count }) => count !== undefined) ? longest : 0)
 }
 
-const eachIn = (nodes: readonly Resolved[]): Resolved[] => nodes.flatMap((node) => [node, ...eachIn(node.children)])
-
 type Stop = { readonly at: number; readonly ease?: Ease }
 
 function between<Held extends Stop>(
@@ -102,12 +100,14 @@ function sightChanges(camera: readonly CameraKey[], changes: readonly Span[]): r
 export function stillOf(played: Played): (from: number, to: number) => boolean {
   const { layers, motion, camera, out = [], ground, leaving, beats } = played.shot
   const near = camera.some((key) => "see" in key && key.follow === true) ? calmed.beats + calmed.apart : 0
-  const moves = eachIn(layers).flatMap((node) => {
-    const tracks = motion[node.id] ?? []
-    const parts = Math.max(node.children.length, lettersIn(node, tracks))
-    return tracks.flatMap((track) => changesOf(track, parts, beats))
-  })
-  const seen = [...carryChanges(played), ...moves].map(([from, to]): Span => [from - near, to + near])
+  const movesIn = (nodes: readonly Resolved[], given: readonly Track[] = []): readonly Span[] =>
+    nodes.flatMap((node) => {
+      const tracks = motion[node.id] ?? []
+      const parts = Math.max(node.children.length, lettersIn(node, [...tracks, ...given]))
+      const toChildren = tracks.filter((track) => track.by === "child")
+      return [...tracks.flatMap((track) => changesOf(track, parts, beats)), ...movesIn(node.children, toChildren)]
+    })
+  const seen = [...carryChanges(played), ...movesIn(layers)].map(([from, to]): Span => [from - near, to + near])
   const changes = [
     ...seen,
     ...sightChanges(camera, seen),

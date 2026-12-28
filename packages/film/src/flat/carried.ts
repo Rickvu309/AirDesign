@@ -4,7 +4,7 @@ import { hasBody } from "./effects.js"
 import { feelAt } from "./feel.js"
 import { coversAll, seenArea } from "./covers.js"
 import { grown, type Matrix, shared, sightMatrix, zoomOf } from "./geometry.js"
-import { freeId, leftId, mixed, moverOf, type Mover, type Now } from "./motion.js"
+import { freeId, leftId, mixed, moverOf, type Mover, type Now, overName } from "./motion.js"
 import { sighterOf } from "./sight.js"
 import { repointed } from "./repointed.js"
 import { loosened } from "./riding.js"
@@ -420,7 +420,7 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
     layers: [
       ...rests([...under, ...upon.filter((layer) => !above.has(layer))], "rest", stays),
       ...layers.flatMap((layer) => [layer, ...lifted(layer.id)]),
-      ...rests(above.size === 0 ? [] : [...under.filter(({ mask }) => mask).slice(-1), ...above], "over", fades),
+      ...rests(above.size === 0 ? [] : [...under.filter(({ mask }) => mask).slice(-1), ...above], overName, fades),
     ],
     depth,
     motion,
