@@ -41,6 +41,8 @@ const wireRefusals = [
   "picture",
   "service",
   "waiting",
+  "unsplit",
+  "other",
   "subject",
   ...filmFaults,
 ] as const

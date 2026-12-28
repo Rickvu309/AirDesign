@@ -10,9 +10,11 @@ type Guess = {
   readonly tries?: number
 }
 
+type Held = { readonly by: string; readonly over: Promise<void>; readonly end: () => void }
+
 export class Ahead {
   private readonly lines = new Map<string, Promise<unknown>>()
-  private readonly held = new Map<string, string>()
+  private readonly held = new Map<string, Held>()
   private readonly later: Guess[] = []
   private waiting = 0
   private running = false
@@ -39,11 +41,19 @@ export class Ahead {
   }
 
   after(guess: Guess): void {
-    const own = [...this.held.values()].filter((by) => by === guess.by).length
+    const own = [...this.held.values()].filter(({ by }) => by === guess.by).length
     if (this.held.has(guess.key) || own >= mostEach || this.held.size >= mostLater) return
-    this.held.set(guess.key, guess.by)
+    let end = () => {}
+    const over = new Promise<void>((resolve) => {
+      end = resolve
+    })
+    this.held.set(guess.key, { by: guess.by, over, end })
     this.later.push(guess)
     this.soon()
+  }
+
+  coming(key: string): Promise<void> | undefined {
+    return this.held.get(key)?.over
   }
 
   private soon(): void {
@@ -60,8 +70,10 @@ export class Ahead {
     const made = await guess.make().catch(() => false)
     this.running = false
     const tries = (guess.tries ?? 0) + 1
-    if (made || tries >= mostTries) this.held.delete(guess.key)
-    else this.later.push({ ...guess, tries })
+    if (made || tries >= mostTries) {
+      this.held.get(guess.key)?.end()
+      this.held.delete(guess.key)
+    } else this.later.push({ ...guess, tries })
     this.soon()
   }
 }

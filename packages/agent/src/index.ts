@@ -16,6 +16,7 @@ export {
   type SlideShot,
   type UndoHost,
 } from "./deck-host.js"
+export { screenParts, swapScreenshot } from "./screen-answers.js"
 export { imageReasons, type NamedImage } from "./named-image.js"
 export { adminGuide, carriedInstructions, forAdmin, instructions } from "./instructions.js"
 export { definitionRefused } from "./deck-define.js"

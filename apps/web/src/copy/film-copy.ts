@@ -166,6 +166,18 @@ export const filmCopy = {
       unsent: "The recording couldn't be uploaded. Check your connection and your storage, then try again.",
     },
   },
+  screens: {
+    swapping: "Putting in the new screenshot",
+    swapped: (parts: number) =>
+      `The new screenshot is in. ${parts === 1 ? "One part" : `${String(parts)} parts`} changed, and every move stays.`,
+    replaced: "The new screenshot is in, and every move stays.",
+    same: "This screenshot shows the same as the one in the film.",
+    lost: (names: string) => `These are not on it any more, so look at their moves: ${names}.`,
+    more: (names: string, count: number) => `${names} and ${String(count)} more`,
+    other: "This looks like another screen, so it's with your message to Aira.",
+    unsplit: "This part of the film can't take a new screenshot, so it's with your message to Aira.",
+    failed: "The new screenshot couldn't be put in. The film is as it was. Try again.",
+  },
   export: {
     action: "Export",
     title: "Export this video",

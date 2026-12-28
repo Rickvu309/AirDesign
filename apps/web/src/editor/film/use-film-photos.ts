@@ -25,6 +25,7 @@ import {
   withCut,
 } from "./film-photos"
 import { cutOf } from "./photo-cut"
+import { type SwapEnd, swapInto } from "./screen-swap"
 import { isPhotoCut, type PhotoCut, readFilm } from "@/film-read/read-film"
 
 const words = filmCopy.photos
@@ -91,6 +92,7 @@ export function useFilmPhotos(
   const [coming, setComing] = useState<readonly Working[]>([])
   const [opening, setOpening] = useState(0)
   const [cutting, setCutting] = useState<ReadonlySet<string>>(new Set())
+  const [swapping, setSwapping] = useState<ReadonlySet<doom.NodeId>>(new Set())
   const next = useRef(0)
   const left = useRef(new AbortController())
   const files = useRef(new Map<string, readonly File[]>())
@@ -261,6 +263,29 @@ export function useFilmPhotos(
     }
   }
 
+  const swapScreen = async (node: doom.NodeId, file: File): Promise<SwapEnd> => {
+    const { signal } = left.current
+    if (client.role() === "can-view" || swapping.has(node)) return "failed"
+    setSwapping((all) => new Set(all).add(node))
+    latest.current.say(filmCopy.screens.swapping)
+    try {
+      const picture = await readPhoto(file)
+      if (typeof picture === "string") {
+        toast.refusal(words.refused[picture])
+        return "failed"
+      }
+      const asset = await placeMedia(deck, picture.bytes, signal, "own").catch(() => undefined)
+      if (signal.aborted) return "failed"
+      if (asset === undefined) {
+        toast.refusal(words.refused.unsent)
+        return "failed"
+      }
+      return await swapInto(client, node, asset, signal)
+    } finally {
+      setSwapping((all) => new Set([...all].filter((each) => each !== node)))
+    }
+  }
+
   const lift = async (id: string) => {
     const from = materialIn(film().wide, id)?.from
     if (from === undefined || !("media" in from) || cutting.has(id)) return
@@ -285,7 +310,7 @@ export function useFilmPhotos(
 
   return {
     coming: coming as readonly ComingPhoto[],
-    busy: opening > 0 || coming.length > 0,
+    busy: opening > 0 || swapping.size > 0 || coming.length > 0,
     cutting,
     add: (files: readonly File[], slide: doom.NodeId | undefined) => {
       let before = Promise.resolve()
@@ -297,6 +322,8 @@ export function useFilmPhotos(
       }
     },
     record,
+    swapping,
+    swapScreen,
     stop: (key: number) => {
       coming.find((each) => each.key === key)?.stop.abort()
       setComing((held) => held.filter((each) => each.key !== key))

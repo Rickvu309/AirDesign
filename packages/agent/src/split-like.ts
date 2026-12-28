@@ -3,9 +3,15 @@ import { quote } from "@airdesign/taste"
 
 import type { SplitLayer } from "./split-groups.js"
 import type { Split } from "./split-layers.js"
+import { shownParts } from "./split-piece.js"
 import { movesOf, pairsOf, type Sort, type Thing } from "./split-pairs.js"
 
-type Held = { readonly props: Partial<doom.Props>; readonly name: string; readonly key: string; readonly in: Held[] }
+export type Held = {
+  readonly props: Partial<doom.Props>
+  readonly name: string
+  readonly key: string
+  readonly in: Held[]
+}
 
 const mostTold = 40
 
@@ -16,7 +22,7 @@ const sortOf = ({ props, in: held }: Held): Sort => {
   return fills.length === 0 && held.length > 0 ? "group" : "shape"
 }
 
-function thingsIn(held: readonly Held[], wide: number, from = { x: 0, y: 0 }, up = ""): Thing[] {
+export function thingsIn(held: readonly Held[], wide: number, from = { x: 0, y: 0 }, up = ""): Thing[] {
   return held.flatMap((each): Thing[] => {
     const { box, text, fills } = each.props
     if (box === undefined) return []
@@ -34,19 +40,17 @@ function thingsIn(held: readonly Held[], wide: number, from = { x: 0, y: 0 }, up
   })
 }
 
-const nodeHeld = (view: doom.Doom, id: doom.NodeId): Held[] =>
-  doom.childrenOf(view, id).map((node) => ({
+export const nodeHeld = (view: doom.Doom, id: doom.NodeId): Held[] => heldOf(view, doom.childrenOf(view, id))
+
+export const heldOf = (view: doom.Doom, nodes: readonly doom.Node[]): Held[] =>
+  nodes.map((node) => ({
     key: node.id,
     name: doom.propOf(node, "name") ?? "",
-    props: {
-      box: doom.propOf(node, "box"),
-      text: doom.propOf(node, "text"),
-      fills: doom.propOf(node, "fills"),
-    } as Partial<doom.Props>,
+    props: node as Partial<doom.Props>,
     in: nodeHeld(view, node.id),
   }))
 
-function partHeld(tree: readonly doom.TreeNode[], layers: readonly SplitLayer[], parent: number): Held[] {
+export function partHeld(tree: readonly doom.TreeNode[], layers: readonly SplitLayer[], parent: number): Held[] {
   const parts = layers.filter((layer) => layer.parent === parent)
   const nodes = tree.slice(tree.length - parts.length)
   return parts.map((part, at) => ({
@@ -73,11 +77,7 @@ const some = (list: readonly string[]) =>
 
 export function likenessOf(view: doom.Doom, like: doom.Node, piece: doom.TreeNode, split: Split): Likeness {
   const page = split.layers.find(({ parent }) => parent < 0)!
-  const hasPage = (piece.children ?? []).length > split.layers.filter(({ parent }) => parent === page.id).length
-  const whole = nodeHeld(view, like.id)
-  const [first] = whole
-  const bare = hasPage && first?.name === "Page" && first.in.length === 0 ? whole.slice(1) : whole
-  const was = thingsIn(bare, doom.propOf(like, "box")!.w)
+  const was = thingsIn(heldOf(view, shownParts(view, like.id).parts), doom.propOf(like, "box")!.w)
   const wide = (piece.props as Partial<doom.Props>).box!.w
   const now = thingsIn(partHeld(piece.children ?? [], split.layers, page.id), wide)
   const pairs = pairsOf(now, was)

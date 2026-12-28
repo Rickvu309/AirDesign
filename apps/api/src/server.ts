@@ -44,6 +44,7 @@ import { resourceChallenge } from "./oauth/discovery.js"
 import { doomRouteList, doomViewHost } from "./doom/doom-route.js"
 import { shareRouteList } from "./doom/share-route.js"
 import { PhotoBench, photoBudget, spareLane } from "./photo/photo-bench.js"
+import { photoPartsRoute, photoSwapRoute } from "./photo/photo-swap.js"
 import { agentPhoto, photoRecipeRoute, photoRoute, photoScreenRoute } from "./photo/photo-host.js"
 import { accountLimitsOf } from "./platform/account-limits.js"
 import { presentRouteList } from "./doom/present-route.js"
@@ -245,7 +246,8 @@ const photoVisit = (options: ServedOptions, email: string) => ({
   stores: accountLimitsOf(options).stored,
 })
 
-const photoAt = ({ options }: Visit, email: string) => ({
+const photoAt = ({ options, mint }: Visit, email: string) => ({
+  once: mint(),
   bench: options.photoBench,
   photo: photoVisit(options, email),
 })
@@ -359,6 +361,8 @@ export const routes: readonly Route[] = [
   ...doomRouteList(http),
   photoRoute(http, photoAt),
   photoScreenRoute(http, photoAt),
+  photoPartsRoute(http, photoAt),
+  photoSwapRoute(http, photoAt),
   photoRecipeRoute(http, ({ options }: Visit) => options.deck),
   logoRoute(http, countedFinder),
   ...shareRouteList({
