@@ -137,7 +137,17 @@ function sayable(at: OperationContext, field: string, layer: doom.NodeId, words:
     wrongIn(at)(`${field}.word`, `${layer} does not say "${words}". It says "${chars.slice(0, 80)}".`)
 }
 
-function poseOf(at: OperationContext, field: string, value: unknown, to: Moved, more: readonly string[] = []) {
+function inOwnWords(at: OperationContext, { rotation, color, ...pose }: Fields, layer: doom.NodeId): Fields {
+  const paints = doom.propOf(at.view.nodes.get(layer), "text") === undefined ? "fill" : "ink"
+  return {
+    ...(rotation === undefined ? {} : { rotate: rotation }),
+    ...(color === undefined ? {} : { [paints]: color }),
+    ...pose,
+  }
+}
+
+function poseOf(at: OperationContext, field: string, told: unknown, to: Moved, more: readonly string[] = []) {
+  const value = plain(told) ? inOwnWords(at, told, to.layer) : told
   if (!plain(value))
     return wrongIn(at)(field, "Give an object of what differs from the design, such as { y: 40, opacity: 0 }.")
   const unknown = Object.keys(value).find((name) => ![...poseFields, ...more].includes(name))

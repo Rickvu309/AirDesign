@@ -124,6 +124,7 @@ function stoppingDeck(): OperationContext {
     entered: () => false,
     enter: stop,
     laid: stop,
+    measure: stop,
     fetches: true,
     images: stop,
     photo: { recipes: stop, bake: stop, shadow: stop, place: stop, split: stop, recording: stop },

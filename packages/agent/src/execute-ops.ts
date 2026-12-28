@@ -11,6 +11,7 @@ import { imagesPerCall, laidAheadChars, shotsPerCall } from "./budget.js"
 import { budgeted, CallRefused, handBackIfDrawn, owedRest, unlessRefused } from "./call-budget.js"
 import type { DeckHost, Opened, Shot, Traced } from "./deck-host.js"
 import { barredIn, formatEntered, formatLeft, type InFormat, unkeptIn } from "./format-call.js"
+import { deckMeasure } from "./deck-measure.js"
 import { leftEmpty, operationIn } from "./film-ops.js"
 import { askedField } from "./film-shot-fields.js"
 import { withCatalogFonts } from "./font-names.js"
@@ -448,6 +449,7 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
     enter: (shape) => formatEntered(plan, shape),
     laid: (slides, view, holds) =>
       laidOnce(view ?? plan, plan.host, plan.opened.deck, view ?? plan.view, slides, holds),
+    measure: async (views) => (await deckMeasure(plan.host, views))?.measure,
     fetches: plan.host.images !== undefined,
     images: (names, field) => fetched(plan, op, verb, names, field),
     ...modelsOf(plan),

@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 
 import { resizedParts } from "./drawing-size.js"
+import { roomForWords } from "./film-button.js"
 import { checkTiming } from "./film-move-check.js"
 import { differsIn, plainIn } from "./film-formats.js"
 import { plain } from "./film-marks.js"
@@ -78,6 +79,13 @@ function timingFrom(at: OperationContext, was: doom.Timing, asked: Fields, shot?
 export const insertFlat = (at: OperationContext, empty: doom.NodeId | undefined, asked: Fields) =>
   at.allOrNothing(() => madeFlat(at, empty, asked))
 
+export function shotBefore(at: OperationContext, before: unknown, moved: readonly unknown[] = []): doom.NodeId | null {
+  const next = at.node(before, "before").id
+  const shots = doom.slidesOf(at.view).map(({ id }) => id)
+  if (!shots.includes(next)) wrongIn(at)("before", `${next} is a layer. Name the shot that this one goes before.`)
+  return shots.slice(0, shots.indexOf(next)).findLast((id) => !moved.includes(id)) ?? null
+}
+
 async function madeFlat(at: OperationContext, empty: doom.NodeId | undefined, asked: Fields) {
   only(at, asked, ["after", ...flatFields], "A shot made of layers")
   const { after } = asked
@@ -106,8 +114,12 @@ export const updateFlat = (at: OperationContext, target: doom.NodeId, asked: Fie
 
 export const insertLayer = (at: OperationContext, fields: Fields) => at.allOrNothing(() => madeLayer(at, fields))
 
+function inOwnWords({ rotate, ...fields }: Fields): Fields {
+  return rotate === undefined ? fields : { rotation: rotate, ...fields }
+}
+
 async function madeLayer(at: OperationContext, fields: Fields) {
-  const { above, under, ...asked } = fields
+  const { above, under, ...asked } = inOwnWords(fields)
   for (const [field, value] of Object.entries({ above, under }))
     if (value === null) wrongIn(at)(field, `Give the layer that this one goes ${field}.`)
   if (above !== undefined && under !== undefined) wrongIn(at)("under", "Give above or under, not both.")
@@ -154,15 +166,18 @@ async function scaled(at: OperationContext, target: unknown, by: unknown) {
 
 export const updateLayer = (at: OperationContext, { scale, ...fields }: Fields) =>
   at.allOrNothing(async () => {
-    const { target, targets, text, ...looks } = fields
+    const own = inOwnWords(fields)
+    const { target, targets, text, ...looks } = own
     const words = worded({ text })
     if (scale !== undefined)
       for (const each of [target, ...(Array.isArray(targets) ? targets : [targets])])
         if (each !== undefined) await scaled(at, each, scale)
     if (scale === undefined || Object.keys({ ...looks, ...words }).length > 0) {
-      const parts = resizedParts(at, target, fields)
-      await update.run(at, { ...fields, ...words } as never)
+      const [was, asked] = [at.view, { ...own, ...words }]
+      const parts = resizedParts(at, target, asked)
+      await update.run(at, asked as never)
       for (const [part, box] of parts) await at.edit({ op: "update", target: part, box })
+      if (typeof text === "string") await roomForWords(at, was, at.node(target, "target").id)
     }
   })
 
@@ -215,7 +230,10 @@ export function movesLayers(held: Operation): Operation {
       if (parent !== undefined) inFlat(at, parent, "parent")
       const named = [target, ...(Array.isArray(targets) ? targets : [targets]), after, before, above, under]
       for (const id of named) if (id != null && !isShot(id)) inFlat(at, id, "target")
-      return held.run(at, fields)
+      const moved = [target, ...(Array.isArray(targets) ? targets : [targets])].filter((id) => id !== undefined)
+      if (!isShot(before) || after !== undefined || !moved.every(isShot)) return held.run(at, fields)
+      const { before: _before, ...others } = fields as Fields
+      return held.run(at, { ...others, after: shotBefore(at, before, moved) } as never)
     },
   }
 }

@@ -44,6 +44,7 @@ export type OperationContext = {
   readonly entered: () => boolean
   readonly enter: (shape: doom.FilmShape) => string | undefined
   readonly laid: (slides: readonly doom.NodeId[], view?: doom.Doom, holds?: Holds) => Promise<Laid>
+  readonly measure: (views: readonly doom.Doom[]) => Promise<doom.Measure | undefined>
   readonly fetches: boolean
   readonly images: (names: readonly string[], field: string) => Promise<NamedImages>
   readonly models?: {
