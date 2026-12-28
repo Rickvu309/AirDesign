@@ -18,6 +18,8 @@ const moved = (card: string) => `update({ target: "${card}", box: { x: 90, y: 70
 const upright = (card: string) => `format({ to: "9:16" })
 update({ target: "${card}", box: { x: 90, y: 1200, w: 900, h: 600 } })`
 
+const square = (card: string) => `format({ to: "1:1" })\n${moved(card)}`
+
 const pictured = (page: Page, [x, y]: readonly [number, number]) =>
   page.locator("[data-film-stage]").evaluate(
     (canvas: HTMLCanvasElement, at) => {
@@ -77,7 +79,7 @@ test("a person looks at one film in three shapes, and starts one again from the 
   await expect(page.getByText(filmShapeCopy.begun("tall", "wide"))).toBeAttached()
 
   await button(filmShapeCopy.names.wide).click()
-  await stack.toolBlocks("airdesign_execute", { deck, script: `format({ to: "1:1" })\n${moved(card)}` }, cookie)
+  await stack.toolBlocks("airdesign_execute", { deck, script: square(card) }, cookie)
   await expect(button(filmShapeCopy.names.square)).toHaveAttribute("aria-pressed", "true")
   await expect.poll(() => pictured(page, [0.5, 0.8])).toBe("square card")
 })
@@ -101,8 +103,8 @@ const card = insert({ parent: one, kind: "shape", shape: "rect", name: "Card", f
 ;({ card })`
   const made = await stack.toolBlocks("airdesign_execute", { deck, script: small }, cookie)
   const { card } = JSON.parse(made[0]!.text!).result as { readonly card: string }
-  for (const to of ["9:16", "1:1"])
-    await stack.toolBlocks("airdesign_execute", { deck, script: `format({ to: "${to}" })\n${moved(card)}` }, cookie)
+  for (const script of [upright(card), square(card)])
+    await stack.toolBlocks("airdesign_execute", { deck, script }, cookie)
   await page.goto(`/s/${deck}`)
   await opened(page)
   await page.getByRole("button", { name: words.action, exact: true }).click()
