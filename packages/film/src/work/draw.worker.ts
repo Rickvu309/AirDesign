@@ -8,10 +8,19 @@ import { type Picture, yuvOf } from "../keep/yuv.js"
 import { openShow, type Size } from "../light/show.js"
 import { type Cost, swiftPasses } from "../play/pace.js"
 import { openSet } from "../stage/set.js"
+import { momentIn } from "../flat/moment.js"
 import type { FlatShot } from "../flat/shot.js"
 import { castsOf, type Detail, type Ready } from "./casts.js"
 import { flatsOf } from "./flats.js"
-import { type FromDrawer, type LiveAsk, type LookAsk, nothingSeen, type StillAsk, type ToDrawer } from "./messages.js"
+import {
+  type FromDrawer,
+  type LiveAsk,
+  type LookAsk,
+  nothingSeen,
+  type PictureAsk,
+  type StillAsk,
+  type ToDrawer,
+} from "./messages.js"
 import { pauses } from "./pauses.js"
 import { watchOf } from "./watch.js"
 
@@ -67,6 +76,7 @@ type Rough = { readonly ask: StageAsk; readonly seen: number }
 let rough: Rough | null = null
 const stills: StillAsk[] = []
 const looks: LookAsk[] = []
+const pictures: PictureAsk[] = []
 let jobs: Piece[] = []
 let wanted = new Set<string>()
 const ended: string[] = []
@@ -83,7 +93,7 @@ type FlatAsk = Pick<LiveAsk, "scene" | "frame"> & { readonly shot: FlatShot }
 
 const exportWaits = () => awaited && (jobs.length > 0 || wanted.has(running))
 const unpolished = () => rough !== null && !exportWaits()
-const hurried = () => live !== null || stills.length > 0 || looks.length > 0 || unpolished()
+const hurried = () => live !== null || stills.length > 0 || looks.length > 0 || pictures.length > 0 || unpolished()
 
 async function stageOf(scene: Scene, shot: Shot, frame: number, size: Size, detail = roughly) {
   const { castFor: found, letters } = await readyFor(scene, shot, frame, detail)
@@ -186,7 +196,7 @@ async function polish({ ask, seen }: Rough) {
   await sharpen(ask, seen)
 }
 
-async function seenFlat(ask: FlatAsk, size: Size, most: number): Promise<ImageBitmap> {
+async function seenFlat(ask: FlatAsk & { readonly sharp?: boolean }, size: Size, most: number): Promise<ImageBitmap> {
   const again = most === flatSamples
   const { taken, missing } = await drawFlat("seen", { ...ask, size, most, again, take: lifted })
   for (const reason of missing) say({ kind: "failed", key: null, reason })
@@ -240,6 +250,19 @@ async function drawStill({ scene, id, shot, frame, size, passes }: StillAsk) {
   await pause.untilDrawn()
 }
 
+async function drawPicture({ scene, id, shots, short }: PictureAsk) {
+  const moment = momentIn(shots)
+  const shot = shots.find((each) => each.id === moment?.shot)
+  if (moment === null || shot === undefined) {
+    say({ kind: "still", id, image: null })
+    return
+  }
+  const [width, height] = sizeOf(scene.shape, short)
+  const frame = Math.floor(framesIn(scene, moment.beat) + 1e-6)
+  const image = await seenFlat({ scene, shot, frame, sharp: true }, { width, height }, flatSamples)
+  say({ kind: "still", id, image }, [image])
+}
+
 async function find({ scene, id, shot, frame, x, y }: LookAsk) {
   if (isFlat(shot)) {
     say({ kind: "looked", id, seen: await findFlat(scene, shot, frame, { x, y }) })
@@ -266,6 +289,9 @@ async function errands() {
     if (still !== undefined && !(await attempt(null, async () => drawStill(still))))
       say({ kind: "still", id: still.id, image: null })
   }
+  const picture = pictures.shift()
+  if (picture !== undefined && !(await attempt(null, async () => drawPicture(picture))))
+    say({ kind: "still", id: picture.id, image: null })
 }
 
 async function hurry() {
@@ -446,6 +472,9 @@ self.addEventListener("message", ({ data }: MessageEvent<ToDrawer>) => {
       break
     case "look":
       looks.push(data.ask)
+      break
+    case "picture":
+      pictures.push(data.ask)
       break
   }
   void work()

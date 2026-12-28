@@ -4,7 +4,7 @@ import type { FilmShot, OpenFilm } from "@airdesign/film"
 import type { SlideCapture } from "@/editing/slide-screenshot-report"
 import { encodeScreenshot } from "@/editing/slide-screenshots"
 import { framesIn } from "./film-time"
-import type { AnyFilm } from "./read-film"
+import type { AnyFilm } from "@/film-read/read-film"
 import { ratios } from "./shot-pictures"
 import { askStill } from "./still-line"
 

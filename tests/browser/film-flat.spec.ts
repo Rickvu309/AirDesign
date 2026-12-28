@@ -189,3 +189,15 @@ test("a layer is found where it is drawn, and a changed shot is tried without sa
   expect(down).toBeGreaterThan(0.1)
   expect(seen).toEqual(seen.map(() => true))
 })
+
+test("a paused picture is one sharp instant, while the film keeps its smear", async ({ page }) => {
+  await openFilmPage(page, built)
+  const { seen, smeared, failed } = await page.evaluate(
+    async (plain) => (window as unknown as Tries).filmTries.sharp(18, 70, plain),
+    [ground, white, [40, 90, 200]],
+  )
+
+  expect(failed).toEqual([])
+  expect(smeared).toBeGreaterThan(7)
+  expect(Math.max(...seen), JSON.stringify(seen)).toBeLessThan(5)
+})

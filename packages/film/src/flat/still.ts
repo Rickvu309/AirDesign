@@ -11,7 +11,7 @@ const always: Span = [-Infinity, Infinity]
 const longest = 24
 const at = (beat: number): Span => [beat, beat]
 
-function lettersIn({ text }: Resolved, tracks: readonly Track[]): number {
+export function lettersIn({ text }: Resolved, tracks: readonly Track[]): number {
   const runs = (text?.lines ?? []).flatMap((line) =>
     (line.label === undefined ? [] : [line.label.run]).concat(line.runs),
   )

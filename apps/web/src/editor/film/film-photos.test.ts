@@ -17,7 +17,7 @@ import {
   withCut,
 } from "./film-photos"
 import { cutOf } from "./photo-cut"
-import { readFilm } from "./read-film"
+import { readFilm } from "@/film-read/read-film"
 import { actor, deckOf, edited, filmWith, ink, picture, shot, photoCuts } from "./testing/film-file"
 
 const paint = (...colors: readonly (readonly [number, number, number])[]) =>

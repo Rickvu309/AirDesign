@@ -4,8 +4,8 @@ import { deckLocale, useDoomMeasure, waitForDoomFonts } from "@airdesign/render"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { useDoomSlice } from "@/lib/doom-slice"
 import type { EditorClient } from "../deck-session/index"
-import { hasLayers, readFilm, sameFilm } from "./read-film"
-import { type KeptCuts, layersReader } from "./read-layers"
+import { hasLayers, readFilm, sameFilm } from "@/film-read/read-film"
+import { type KeptCuts, layersReader } from "@/film-read/read-layers"
 
 const wholeView = (view: doom.Doom) => view
 const sameLocale = (held: doom.Doom, next: doom.Doom) => deckLocale(held) === deckLocale(next)

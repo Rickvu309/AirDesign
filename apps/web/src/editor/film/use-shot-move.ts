@@ -1,5 +1,5 @@
 import { type PointerEvent, useEffect, useRef, useState } from "react"
-import type { FilmCut } from "./read-film"
+import type { FilmCut } from "@/film-read/read-film"
 
 const slack = 4
 const edge = 40

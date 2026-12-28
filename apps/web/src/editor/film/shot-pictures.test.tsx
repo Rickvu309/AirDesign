@@ -3,8 +3,8 @@ import { type Film, type FilmShot, type Material, type OpenFilm, type Shot } fro
 import { layersShot } from "@airdesign/film/layers"
 import { act } from "react"
 import { afterAll, expect, it, vi } from "vitest"
-import { type AnyFilm, filmOf, readFilm } from "./read-film"
-import { layersReader } from "./read-layers"
+import { type AnyFilm, filmOf, readFilm } from "@/film-read/read-film"
+import { layersReader } from "@/film-read/read-layers"
 import { filmWith, layersWith, photoCuts, shot as kept } from "./testing/film-file"
 
 const jsdom = "jsdom"

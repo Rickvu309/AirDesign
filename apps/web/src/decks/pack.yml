@@ -12,6 +12,7 @@ dependencies:
   - apps/web/src/decks/files-wall
   - apps/web/src/decks/request-words
   - apps/web/src/daydream
+  - apps/web/src/film-read
   - apps/web/src/lib
 public:
   - agent-logos.ts

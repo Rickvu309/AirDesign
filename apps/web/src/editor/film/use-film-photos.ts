@@ -25,7 +25,7 @@ import {
   withCut,
 } from "./film-photos"
 import { cutOf } from "./photo-cut"
-import { isPhotoCut, type PhotoCut, readFilm } from "./read-film"
+import { isPhotoCut, type PhotoCut, readFilm } from "@/film-read/read-film"
 
 const words = filmCopy.photos
 const drawnSide = 1400

@@ -1,4 +1,4 @@
-import { asPlayed, checkFilm, checkShot, type Film, type FilmShot, lengthOf, sceneOf } from "./film.js"
+import { asPlayed, checkFilm, checkShot, type Film, type FilmShot, isFlat, lengthOf, sceneOf } from "./film.js"
 import { layersIn, type Placed } from "./flat/under.js"
 import type { FlatShot } from "./flat/shot.js"
 import type { Flashing } from "./keep/flash-watch.js"
@@ -9,8 +9,10 @@ import { keptKeys } from "./keep/store.js"
 import type { Size } from "./light/show.js"
 import { type Later, later } from "./later.js"
 import type { Media } from "./photo/sources.js"
+import { asksOf } from "./play/asks.js"
 import { clockOf } from "./play/clock.js"
 import { crewOf } from "./play/crew.js"
+import { type Icon, namedIcon } from "./play/drawer.js"
 import { latest } from "./play/latest.js"
 import { type Cost, paceOf } from "./play/pace.js"
 import { qualityFor } from "./play/quality.js"
@@ -23,7 +25,6 @@ import {
   type LookAsk,
   nothingSeen,
   type Seen,
-  type StillAsk,
   type ToPlayer,
 } from "./work/messages.js"
 
@@ -38,7 +39,7 @@ type FilmSource = {
   readonly media: Media
   readonly canvas: HTMLCanvasElement
   readonly face?: (family: string) => Promise<Blob>
-  readonly icon?: (name: string, tint: string) => Promise<Blob>
+  readonly icon?: Icon
   readonly short?: number
   readonly passes?: number
   readonly sound?: (
@@ -86,8 +87,6 @@ const patience = 90
 const fewestSamples = 4
 const mostSamples = 64
 
-type Asked<Ask, Answer> = { readonly ask: Ask; readonly settle: (answer: Answer) => void }
-
 type Waiting = {
   readonly left: Set<string>
   readonly whole: Later<undefined>
@@ -134,7 +133,6 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   let asked = 0
   let oldest = 0
   let dragged = -1
-  let asks = 0
   let shownAt = -1
   let last = lengthOf(film)
   let over: string | null = null
@@ -151,31 +149,22 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   let extra: { readonly film: Film<FilmShot>; readonly pieces: readonly Piece[]; readonly quality: Quality } | null =
     null
   const partly = new Map<string, number>()
-  const stills = new Map<number, Asked<StillAsk, ImageBitmap | null>>()
-  const looks = new Map<number, Asked<LookAsk, Seen>>()
-
-  function settleAsks() {
-    for (const { settle } of stills.values()) settle(null)
-    for (const { settle } of looks.values()) settle(nothingSeen)
-    stills.clear()
-    looks.clear()
-    drawing = false
-  }
+  const asks = asksOf((order) => drawer.ask(order))
 
   function finish(reason: string) {
     over ??= reason
     mixing.abort()
-    settleAsks()
+    asks.end()
+    drawing = false
     waiting?.whole.reject(new Error(reason))
   }
 
   const drawer = crewOf(
-    { media, face, icon: async (id) => icon(id.slice(0, id.lastIndexOf(" ")), id.slice(id.lastIndexOf(" ") + 1)) },
+    { media, face, icon: namedIcon(icon) },
     heardDrawer,
     () => {
       drawing = false
-      for (const { ask } of stills.values()) drawer.ask({ kind: "still", ask })
-      for (const { ask } of looks.values()) drawer.ask({ kind: "look", ask })
+      asks.again()
       drawRest()
       show(true)
     },
@@ -206,12 +195,8 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
         } else message.image.close()
         return
       case "still":
-        stills.get(message.id)?.settle(message.image)
-        stills.delete(message.id)
-        return
       case "looked":
-        looks.get(message.id)?.settle(message.seen)
-        looks.delete(message.id)
+        asks.hear(message)
         return
       case "drawn":
         partly.set(message.key, message.done)
@@ -304,18 +289,24 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     const trial = triedFor(piece)
     if (trial === null || dragged !== frame) oldest = asked + 1
     dragged = trial === null ? -1 : frame
+    clearTimeout(sharpening)
+    const sharpenSoon = (shot: FilmShot) => {
+      sharpening = setTimeout(() => {
+        if (trial !== triedFor(piece) || frame !== shownAt || clock.playing()) return
+        mode = "live"
+        askLive(piece, frame, shot, true, patience)
+      }, sharpens)
+    }
     if (trial !== null) {
       mode = "live"
       askLive(piece, frame, trial, false, tryBudget)
-      clearTimeout(sharpening)
-      sharpening = setTimeout(() => {
-        if (trial === triedFor(piece) && frame === shownAt) askLive(piece, frame, trial, true, patience)
-      }, sharpens)
+      sharpenSoon(trial)
       return
     }
     if (done.has(piece.key)) {
       mode = "kept"
       askPlayer({ kind: "frame", frame })
+      if (!clock.playing() && isFlat(piece.shot)) sharpenSoon(piece.shot)
       return
     }
     mode = "live"
@@ -336,7 +327,16 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
 
   function askLive({ from, at }: Piece, frame: number, shot: FilmShot, rests: boolean, budget: number) {
     const size = { width: canvas.width, height: canvas.height }
-    const ask = { scene: sceneOf(film), shot, frame: from + frame - at, shown: ++asked, size, budget, rests }
+    const ask = {
+      scene: sceneOf(film),
+      shot,
+      frame: from + frame - at,
+      shown: ++asked,
+      size,
+      budget,
+      rests,
+      sharp: !clock.playing(),
+    }
     drawer.ask({ kind: "live", ask })
   }
 
@@ -416,13 +416,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   const everything = latest(async () => look(-1, -1))
 
   async function lookAt(at: Omit<LookAsk, "id">): Promise<Seen> {
-    if (over !== null) return nothingSeen
-    const id = ++asks
-    const { promise, resolve } = later<Seen>()
-    const ask = { ...at, id }
-    looks.set(id, { ask, settle: resolve })
-    drawer.ask({ kind: "look", ask })
-    return promise
+    return over === null ? asks.look(at) : nothingSeen
   }
 
   async function drawnFor(now: Film<FilmShot>, all: readonly Piece[], wanted: Quality, wish: ExportWish) {
@@ -549,12 +543,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     async draw(shot, frame, size, passes = 4) {
       if (over !== null) return null
       checkShot(shot)
-      const id = ++asks
-      const { promise, resolve } = later<ImageBitmap | null>()
-      const ask = { scene: sceneOf(newest), id, shot: asPlayed(newest, shot), frame, size, passes }
-      stills.set(id, { ask, settle: resolve })
-      drawer.ask({ kind: "still", ask })
-      return promise
+      return asks.still({ scene: sceneOf(newest), shot: asPlayed(newest, shot), frame, size, passes })
     },
     boxes: async () => (await look(-1, -1)).boxes,
     async stands(shot, frame) {

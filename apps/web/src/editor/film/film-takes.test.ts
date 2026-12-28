@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 import { plainInks } from "./film-idea-art"
 import { nameOf, roomForNew, takesFor, withTake } from "./film-takes"
 import { lengthWrites, shotWrites } from "./film-writes"
-import { filmOf, readFilm } from "./read-film"
+import { filmOf, readFilm } from "@/film-read/read-film"
 import { actor, edited, filmWith, shot, photoCuts } from "./testing/film-file"
 import { gap, tilesIn } from "./use-room"
 

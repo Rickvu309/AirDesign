@@ -53,6 +53,14 @@ describe("paintedOnce", () => {
     expect(painted).toEqual(["a:1", "a:1"])
   })
 
+  it("paints a picture with something missing again the next time", async () => {
+    let missing = true
+    const once = paintedOnce(async () => ({ markup: "<img>", size: { width: 16, height: 9 }, partial: missing }))
+    expect((await once("a", 1))?.partial).toBe(true)
+    missing = false
+    expect((await once("a", 1))?.partial).toBe(false)
+  })
+
   it("does not stop the line when a paint throws", async () => {
     const once = paintedOnce(async (deck) => {
       if (deck === "a") throw new Error("boom")

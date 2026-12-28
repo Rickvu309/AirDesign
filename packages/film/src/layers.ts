@@ -3,6 +3,8 @@ import { directedOf, ringsIn } from "./flat/see/staged.js"
 import type { FlatShot } from "./flat/shot.js"
 import { type Directed, planOf } from "./flat/plan/plan.js"
 
+export { filmPicture } from "./film-picture.js"
+
 export type LayersRead = { readonly directed: Directed; readonly shot: FlatShot; readonly rings: boolean }
 
 export function layersShot(

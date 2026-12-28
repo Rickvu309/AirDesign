@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { readFilm } from "./read-film"
+import { readFilm } from "@/film-read/read-film"
 import { orderWrites, placeNear, startsWhile } from "./shot-order"
 import { edited, filmWith, shot, photoCuts } from "./testing/film-file"
 

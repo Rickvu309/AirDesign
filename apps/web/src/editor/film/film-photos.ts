@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { photoBehind, placeBehind } from "@airdesign/taste"
 import { shotWrites } from "./film-writes"
-import type { PhotoCut, FilmRead } from "./read-film"
+import type { PhotoCut, FilmRead } from "@/film-read/read-film"
 
 type Kept = doom.FilmShot
 type Version = Omit<Kept, "takes">

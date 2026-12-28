@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { isPhotoCut, type PhotoCut, readFilm } from "../read-film"
+import { isPhotoCut, type PhotoCut, readFilm } from "@/film-read/read-film"
 import { sampleDeck } from "@/samples/sample-slides"
 
 export const ink = `#${"0".repeat(6)}`
