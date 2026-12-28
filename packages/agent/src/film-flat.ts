@@ -7,7 +7,7 @@ import { keepMoves, layerIn, movesUnder } from "./film-moves.js"
 import { type Fields, only, wrongIn } from "./film-photos.js"
 import { filmProblems, timingOf } from "./film-problems.js"
 import { shotFields } from "./film-shot-fields.js"
-import { groundFrom, joinFrom, soundsFrom, toldTiming, writeTiming } from "./film-timing.js"
+import { groundFrom, joinFrom, soundsFrom, toldTiming, wholeLength, writeTiming } from "./film-timing.js"
 import type { Operation, OperationContext } from "./operation.js"
 import { get } from "./operations/get.js"
 import { insert } from "./operations/insert.js"
@@ -63,7 +63,7 @@ function timingFrom(at: OperationContext, was: doom.Timing, asked: Fields, shot?
   const { beats, sound, sounds, bed, join } = asked
   const next = {
     ...was,
-    ...(beats === undefined ? {} : { beats }),
+    ...(beats === undefined ? {} : { beats: typeof beats === "number" ? wholeLength(beats) : beats }),
     ...(sound === undefined ? {} : { sound }),
     ...(sounds === undefined ? {} : { sounds: soundsFrom(at, sounds, shot) }),
     ...(bed === undefined ? {} : { bed }),

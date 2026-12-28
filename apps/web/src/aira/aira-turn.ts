@@ -1,4 +1,5 @@
 import { airaRoutes, keptHeader, requestAtHeader, type ModelMessage, type ReplyBlock } from "@airdesign/catalog"
+import type { EarlyCalls } from "@/aira/aira-early"
 import type { AiraEnd, AiraEvent } from "@/aira/aira-loop"
 import { airaLine, bodyLines, weekUsage, type WeekUsage } from "@/aira/aira-wire"
 import { fieldsOf } from "@/lib/fields-of"
@@ -8,7 +9,8 @@ type Turned =
       readonly kind: "replied"
       readonly stop: string
       readonly content: readonly ReplyBlock[]
-      readonly usage: WeekUsage
+      readonly usage?: WeekUsage | undefined
+      readonly lost?: true
     }
   | { readonly kind: "wait"; readonly ms: number }
   | { readonly kind: "dropped"; readonly end: AiraEnd; readonly usage?: WeekUsage | undefined }
@@ -53,6 +55,7 @@ async function takeTurn(
   { messages, requestAt }: Context,
   signal: AbortSignal,
   update?: (event: AiraEvent) => void,
+  early?: EarlyCalls,
 ): Promise<Turned> {
   const cut: Turned = { kind: "dropped", end: "connection-lost" }
   try {
@@ -73,9 +76,15 @@ async function takeTurn(
     for await (const text of bodyLines(response.body)) {
       const line = airaLine(text)
       if (line === undefined) continue
-      if (line.type === "text") update?.({ type: "text", text: line.text })
-      else if (line.type === "tool-start" || line.type === "tool") update?.(line)
-      else if (signal.aborted) return { kind: "ended", end: "stopped", usage: line.usage }
+      if (line.type === "text") {
+        early?.text(line.text)
+        update?.({ type: "text", text: line.text })
+      } else if (line.type === "tool-start") update?.(line)
+      else if (line.type === "tool") {
+        const { input, summary, ...call } = line
+        update?.({ ...call, ...(summary === undefined ? {} : { summary }) })
+        early?.call({ type: "tool_use", id: call.id, name: call.name, input })
+      } else if (signal.aborted) return { kind: "ended", end: "stopped", usage: line.usage }
       else if (line.ok) return { kind: "replied", stop: line.stop, content: line.content, usage: line.usage }
       else if (line.refusal === "dropped") return { kind: "dropped", end: "connection-lost", usage: line.usage }
       else if (line.refusal === "unavailable") return { kind: "dropped", end: "failed", usage: line.usage }
@@ -110,14 +119,20 @@ export async function nextTurn(
   signal: AbortSignal,
   update?: (event: AiraEvent) => void,
   dropped?: () => void,
+  early?: EarlyCalls,
 ): Promise<Exclude<Turned, { kind: "wait" | "dropped" }>> {
-  let retries = 0
+  let retries = early?.again === true ? 1 : 0
   while (!signal.aborted) {
-    const taken = await takeTurn(send, ask, deck, context, signal, update)
+    const taken = await takeTurn(send, ask, deck, context, signal, update, early)
     const stillOpen = retries > 0 && taken.kind === "ended" && taken.end === "turn-open"
     const turned: Turned = stillOpen ? { kind: "dropped", end: "connection-lost", usage: taken.usage } : taken
+    const cut = turned.kind === "dropped" || (turned.kind === "ended" && !signal.aborted)
+    const written = cut ? early?.written() : undefined
+    if (cut && written !== undefined)
+      return { kind: "replied", stop: "tool_use", content: written, usage: turned.usage, lost: true }
     if (turned.kind === "replied" || turned.kind === "ended") return turned
     if (turned.kind === "dropped") {
+      early?.forget()
       const wait = droppedRetryWaits[retries]
       if (wait === undefined) return { kind: "ended", end: turned.end, usage: turned.usage }
       retries += 1

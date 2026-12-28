@@ -76,6 +76,17 @@ describe("play relays one model turn", () => {
     expect(written).toBe(4)
   })
 
+  it("tells what a call is for once, before its script is written", async () => {
+    const pieces = ['{"deck":"a","summ', 'ary":"The \\"orders\\" come', ' in","scr', 'ipt":"get()"', "}"]
+    const { seen } = await played([start, ...toolBlock(0, "airdesign_execute", pieces), stopped])
+    const call = { id: "toolu_0", name: "airdesign_execute" }
+    expect(seen).toMatchObject([
+      { type: "tool-start", ...call },
+      { type: "tool-summary", ...call, summary: 'The "orders" come in' },
+      { type: "tool", ...call, input: { script: "get()" } },
+    ])
+  })
+
   it("never names a tool Aira does not have", async () => {
     const { seen } = await played([start, ...toolBlock(0, "delete_everything", ["{}"]), stopped])
     expect(seen).toEqual([])

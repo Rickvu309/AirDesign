@@ -2,7 +2,7 @@ import { catalog, person, projectTools, type AgentOp, type ToolAnswer, type Tool
 import { readFontIssue, stringList, toolAnswer, type FontIssue } from "@/aira/aira-answers"
 import { sendTool } from "@/aira/aira-wire"
 
-type Called = {
+export type Called = {
   readonly answer: ToolAnswer
   readonly ok: boolean
   readonly run: string | undefined

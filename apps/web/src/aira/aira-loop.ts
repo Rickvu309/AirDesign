@@ -2,7 +2,6 @@ import {
   airaAskTool,
   airaContinueRequest,
   airaPlanTool,
-  airaRoutes,
   readAiraQuestion,
   type AiraQuestion,
   type Run,
@@ -14,9 +13,12 @@ import {
 import { toolAnswer, type FontIssue } from "@/aira/aira-answers"
 import { type WeekUsage } from "@/aira/aira-wire"
 import type { UndoStays } from "@airdesign/catalog"
-import { fieldsOf } from "@/lib/fields-of"
 import { nextTurn } from "@/aira/aira-turn"
-import { conversationContext, userMessage } from "@/aira/aira-context"
+import { conversationContext, userMessage, withFilm } from "@/aira/aira-context"
+import { earlyCalls, inOneRun, runAfter, upTo, type Ran } from "@/aira/aira-early"
+import { stopAsk, stoppedAnswer } from "@/aira/aira-stop"
+import { filmNow } from "@/aira/aira-film-note"
+import { askQuestion } from "@/aira/aira-ask-question"
 import { hasStep } from "@/aira/aira-called-steps"
 import { airaStep, withRun } from "@/aira/aira-step"
 import { callTool, closeRuns, stopTool } from "@/aira/aira-tool-call"
@@ -60,7 +62,13 @@ export type AiraEvent =
     }
   | { readonly type: "question-answered"; readonly id: string; readonly text: string }
   | { readonly type: "text"; readonly text: string; readonly fresh?: true }
-  | { readonly type: "tool-start"; readonly id: string; readonly name: string; readonly said?: string }
+  | {
+      readonly type: "tool-start"
+      readonly id: string
+      readonly name: string
+      readonly said?: string
+      readonly summary?: string
+    }
   | { readonly type: "tool"; readonly id: string; readonly name: string; readonly summary?: string }
   | { readonly type: "reply-dropped"; readonly steps: readonly AiraStep[] }
   | PlanEvent
@@ -70,7 +78,7 @@ export type AiraEvent =
       readonly messages: readonly ModelMessage[]
       readonly requestAt: number
       readonly content: readonly ReplyBlock[]
-      readonly usage: WeekUsage
+      readonly usage: WeekUsage | null
     }
   | {
       readonly type: "answered"
@@ -124,22 +132,8 @@ function untilStopped(work: Promise<unknown>, signal: AbortSignal): Promise<void
   })
 }
 
-function stoppedAnswer(call: ToolCall): ToolAnswer {
-  return toolAnswer(call.id, "The person stopped the run before this call. Nothing landed.", false)
-}
-
-async function stopAsk(send: typeof fetch, ask: string, call?: { deck: string; once: string }) {
-  try {
-    const response = await send(airaRoutes.stop.path, {
-      method: airaRoutes.stop.method,
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(call === undefined ? { ask } : { ask, call }),
-    })
-    const runId = fieldsOf(await response.json())?.runId
-    return typeof runId === "string" ? runId : undefined
-  } catch {
-    return undefined
-  }
+function deckOf({ input }: ToolCall, open: string): string {
+  return typeof input.deck === "string" ? input.deck : open
 }
 
 function continues(chat: AiraChat, before: AiraChat): boolean {
@@ -193,34 +187,6 @@ export function retryAira(start: AiraChat, options: AskOptions, request?: string
   return converse(start, { type: "retry" }, userMessage(start.answers, opening, start.openingSources), options)
 }
 
-async function askQuestion(
-  id: string,
-  question: AiraQuestion,
-  receive: NonNullable<AskOptions["question"]>,
-  signal: AbortSignal,
-  update: (event: AiraEvent) => void,
-  held?: { readonly detail: string | undefined },
-): Promise<string | undefined> {
-  const marks =
-    held === undefined ? {} : { held: true as const, ...(held.detail === undefined ? {} : { detail: held.detail }) }
-  update({ type: "question", id, question, ...marks })
-  if (signal.aborted) return undefined
-  const text = await new Promise<string | undefined>((resolve) => {
-    function finish(answer: string | undefined) {
-      signal.removeEventListener("abort", stop)
-      resolve(answer)
-    }
-    function stop() {
-      finish(undefined)
-    }
-    signal.addEventListener("abort", stop, { once: true })
-    receive(id, finish)
-  })
-  if (text === undefined || signal.aborted) return undefined
-  update({ type: "question-answered", id, text })
-  return text
-}
-
 async function converse(
   start: AiraChat,
   first: AiraEvent,
@@ -247,6 +213,8 @@ async function converse(
   const closed = new Set<string>(first.type === "retry" ? runsOf(chat.exchanges.at(-1)) : [])
   let rpc = 1
   let landedRev = 0
+  let openRun: string | undefined
+  let lost = false
   let cutOutput = 0
   let pushedAt: string | undefined
   const progress = () => `${String(checkedCount(chat.exchanges.at(-1)?.run))} ${String(landedRev)} ${String(cutOutput)}`
@@ -256,6 +224,28 @@ async function converse(
   const allowed = new Set<string>()
   const said = () => personSaid(chat, options.conversation?.(), allowed)
   const slideMarks = () => options.changedSlides?.(chat.exchanges.at(-1)?.runs ?? [], landedRev, signal)
+  if (product === "motion") {
+    await untilStopped(opened, signal)
+    const film = await filmNow(send, rpc, chat.deck, signal)
+    rpc += 1
+    if (film !== undefined) sent = withFilm(opening, film)
+  }
+  async function runCall(call: ToolCall): Promise<Ran> {
+    await untilStopped(opened, signal)
+    const once = `${ask}-${String(rpc)}`
+    if (signal.aborted)
+      return { called: { answer: stoppedAnswer(call), ok: false, run: undefined, stopped: true }, once, sent: call }
+    options.onToolStart?.(call)
+    const asked = product === "motion" ? inOneRun(call, chat.deck, openRun) : call
+    const called = await callTool(send, rpc, asked, signal, once, options.pendingFonts, said())
+    rpc += 1
+    openRun = runAfter(call, called, chat.deck, openRun)
+    return { called, once, sent: asked }
+  }
+  const landedEarly = ({ id }: ToolCall, { called }: Ran) => {
+    if (called.landed !== undefined && called.run !== undefined)
+      update({ type: "landed", run: called.run, id, deck: called.landed.deck })
+  }
   for (;;) {
     const run = chat.exchanges.at(-1)?.run
     const context = conversationContext(chat.history, sent, chat.requestAt ?? 0, run)
@@ -286,27 +276,38 @@ async function converse(
       pending = ""
       update({ type: "reply-dropped", steps: shownBefore })
     }
-    const turned = await nextTurn(send, ask, chat.deck, context, signal, showTurn, dropped)
+    const early = earlyCalls(product === "motion" && !planned ? runCall : undefined, landedEarly, lost)
+    const turned = await nextTurn(send, ask, chat.deck, context, signal, showTurn, dropped, early)
     if (turned.kind === "ended") {
       if (turned.end === "stopped") stopped = stopAsk(send, ask)
+      for (const { called, sent: call } of await early.settled())
+        if (called.cut !== undefined) cut = { once: called.cut, id: call.id, deck: deckOf(call, chat.deck) }
       update({ type: "end", end: turned.end, usage: turned.usage })
       break
     }
+    lost = turned.lost === true
+    if (lost) update({ type: "reply-dropped", steps: upTo(chat.exchanges.at(-1)?.steps ?? [], turned.content) })
     const capped = turned.stop === "max_tokens"
     if (capped && turned.content.length > 0) cutOutput += 1
     const declined = turned.stop === "refusal"
-    if (declined) dropped()
-    const reply = declined ? [] : turned.content
+    const written = declined ? early.written() : undefined
+    if (declined && written === undefined) dropped()
+    const reply = declined ? (written ?? []) : turned.content
     const silent = !reply.some((block) => block.type === "text" || block.type === "tool_use")
     const notice = declined ? airaCopy.declined : capped ? "My reply was cut off." : airaFileCopy[product].noReply
     const content: readonly ReplyBlock[] = silent ? [...reply, { type: "text", text: notice }] : reply
     const calls = content.filter((block) => block.type === "tool_use")
     if (silent && !capped) update({ type: "text", text: notice, fresh: true })
     if (calls.length > 0 || capped) showText()
-    update({ type: "replied", ...context, content, usage: turned.usage })
+    update({ type: "replied", ...context, content, usage: turned.usage ?? chat.usage })
     if (calls.length === 0 && !capped) {
       const exchange = chat.exchanges.at(-1)
-      if (exchange !== undefined && exchange.run === undefined && options.changedSlides !== undefined) {
+      if (
+        product !== "motion" &&
+        exchange !== undefined &&
+        exchange.run === undefined &&
+        options.changedSlides !== undefined
+      ) {
         const slides = [...(await options.changedSlides(exchange.runs, landedRev, signal)).keys()]
         const run = await changedSlidesRun({
           product,
@@ -331,7 +332,7 @@ async function converse(
     }
     if (calls.length > 0) await untilStopped(opened, signal)
     for (const call of calls) {
-      if (signal.aborted) {
+      if (signal.aborted && early.ran(call.id) === undefined) {
         update({ type: "answered", answer: stoppedAnswer(call), state: "stopped", run: undefined })
         continue
       }
@@ -374,32 +375,29 @@ async function converse(
       const unmarked = unmarkedCheckedRows(chat.exchanges.at(-1)?.run, checked)
       const baseline = unmarked.length === 0 ? undefined : await slideMarks()
       if (baseline !== undefined) markCheckedRows(unmarked, checked, baseline)
-      options.onToolStart?.(call)
-      const once = `${ask}-${String(rpc)}`
-      let called = await callTool(send, rpc, call, signal, once, options.pendingFonts, said())
-      rpc += 1
-      for (let asked = 0; called.ask !== undefined && asked < personAsks; asked += 1) {
+      const ran = (await early.ran(call.id)) ?? (await runCall(call))
+      const { once, sent: asked } = ran
+      let { called } = ran
+      for (let turn = 0; called.ask !== undefined && turn < personAsks; turn += 1) {
         const held = personQuestion(product, called.ask)
         const receive = options.question
         const text =
           receive === undefined
             ? undefined
-            : await askQuestion(`${call.id}-person-${String(asked)}`, held.question, receive, signal, update, held)
+            : await askQuestion(`${call.id}-person-${String(turn)}`, held.question, receive, signal, update, held)
         if (text !== held.yes) {
           const { ask: _ask, ...rest } = called
           called = { ...rest, answer: signal.aborted ? stoppedAnswer(call) : toolAnswer(call.id, held.refused, false) }
           break
         }
         allowed.add(held.allow)
-        called = await callTool(send, rpc, call, signal, once, options.pendingFonts, said())
+        called = await callTool(send, rpc, asked, signal, once, options.pendingFonts, said())
         rpc += 1
+        openRun = runAfter(call, called, chat.deck, openRun)
       }
       const runId = call.input.runId
       if (called.ok && call.name === stopTool && typeof runId === "string") closed.add(runId)
-      if (called.cut !== undefined) {
-        const { deck } = call.input
-        cut = { once: called.cut, id: call.id, deck: typeof deck === "string" ? deck : chat.deck }
-      }
+      if (called.cut !== undefined) cut = { once: called.cut, id: call.id, deck: deckOf(call, chat.deck) }
       if (called.landed?.deck === chat.deck) landedRev = Math.max(landedRev, called.landed.rev)
       const { landed, run: landedRun } = called
       const other =

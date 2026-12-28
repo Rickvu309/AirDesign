@@ -89,9 +89,9 @@ describe("createServer", () => {
       expect(execute.inputSchema).toMatchObject({ required: ["script"] })
       expect(Object.keys((execute.inputSchema as { properties: object }).properties)).toEqual([
         "deck",
-        "script",
         "runId",
         "summary",
+        "script",
       ])
       expect(tools.every((tool) => !Object.hasOwn(tool, "outputSchema"))).toBe(true)
     })

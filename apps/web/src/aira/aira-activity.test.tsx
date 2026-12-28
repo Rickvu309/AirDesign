@@ -80,6 +80,18 @@ describe("a call Aira is still writing", () => {
     expect(airaActivityAfter(writing, replied([]))).toEqual({ phase: "next" })
   })
 
+  it("says what the call is for as soon as Aira has said it, and moves on when the call lands early", () => {
+    const writing = airaActivityAfter({ phase: "waiting" }, { ...start, said: "First, the orders." })
+    const named = airaActivityAfter(writing, { ...start, summary: "The orders come in" })
+    expect(withStarting(exchange([], "working"), named).steps.at(-1)).toMatchObject({ summary: "The orders come in" })
+    const running = airaActivityAfter({ phase: "waiting" }, { type: "running", id: "t1", name: start.name })
+    const next = airaActivityAfter(running, { ...start, id: "t2", summary: "The name" })
+    expect(next).toMatchObject({ phase: "tool", tool: "t2" })
+    const landed = { type: "landed", run: "run-1", deck: "deck" } as const
+    expect(airaActivityAfter(next, { ...landed, id: "t1" })).toBe(next)
+    expect(airaActivityAfter(running, { ...landed, id: "t1" })).toEqual({ phase: "next" })
+  })
+
   it("says nothing of a step the reply never names", () => {
     const waiting = { phase: "waiting" } as const
     expect(airaActivityAfter(waiting, { ...start, name: "airdesign_stop_run" })).toBe(waiting)

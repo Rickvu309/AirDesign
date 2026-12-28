@@ -22,10 +22,14 @@ export type ReplyActivity =
   | {
       readonly phase: "tool"
       readonly tool: string
-      readonly starting?: Pick<Extract<AiraEvent, { type: "tool-start" }>, "name" | "said">
+      readonly starting?: Pick<Extract<AiraEvent, { type: "tool-start" }>, "name" | "said" | "summary">
     }
 
 type ActivityEvent = AiraEvent | { readonly type: "running"; readonly id: string; readonly name: string }
+
+type Starting = NonNullable<Extract<ReplyActivity, { phase: "tool" }>["starting"]>
+
+const withoutSaid = ({ said: _, ...starting }: Starting): Starting => starting
 
 export function airaActivityAfter(before: ReplyActivity | undefined, event: ActivityEvent): ReplyActivity | undefined {
   const previous: ReplyActivity | undefined = before?.phase === "reconnecting" ? { phase: "waiting" } : before
@@ -38,14 +42,17 @@ export function airaActivityAfter(before: ReplyActivity | undefined, event: Acti
       return { phase: "reconnecting" }
     case "text":
       if (event.fresh === true && previous?.phase === "tool" && previous.starting !== undefined)
-        return { ...previous, starting: { name: previous.starting.name } }
+        return { ...previous, starting: withoutSaid(previous.starting) }
       return previous?.phase === "tool" || previous?.phase === "writing" ? previous : { phase: "writing" }
     case "tool-start": {
-      const { id, name, said } = event
-      if (previous?.phase === "tool" || !tellsStep(name)) return previous
-      return { phase: "tool", tool: id, starting: { name, ...(said === undefined ? {} : { said }) } }
+      const { id, name, said, summary } = event
+      const other = previous?.phase === "tool" && previous.starting !== undefined
+      if ((other && (previous.tool !== id || summary === undefined)) || !tellsStep(name)) return previous
+      const words = { ...(said === undefined ? {} : { said }), ...(summary === undefined ? {} : { summary }) }
+      return { phase: "tool", tool: id, starting: { name, ...words } }
     }
     case "running":
+      if (previous?.phase === "tool" && previous.starting !== undefined && previous.tool !== event.id) return previous
       return tellsStep(event.name) ? { phase: "tool", tool: event.id } : previous
     case "replied": {
       const first = event.content.find((block) => block.type === "tool_use")
@@ -53,6 +60,8 @@ export function airaActivityAfter(before: ReplyActivity | undefined, event: Acti
     }
     case "answered":
       return { phase: "next" }
+    case "landed":
+      return previous?.phase === "tool" && previous.tool === event.id ? { phase: "next" } : previous
     case "end":
       return event.end === "stopped" ? { phase: "stopped" } : undefined
     default:
@@ -67,7 +76,17 @@ export function withStarting(exchange: AiraExchange, activity: ReplyActivity | u
   const said = starting.said === undefined ? [] : [{ kind: "text", text: starting.said } as const]
   return {
     ...exchange,
-    steps: [...exchange.steps, ...said, { kind: "tool", id, name: starting.name, state: "working" }],
+    steps: [
+      ...exchange.steps,
+      ...said,
+      {
+        kind: "tool",
+        id,
+        name: starting.name,
+        state: "working",
+        ...(starting.summary === undefined ? {} : { summary: starting.summary }),
+      },
+    ],
   }
 }
 

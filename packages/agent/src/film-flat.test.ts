@@ -307,7 +307,7 @@ it("refuses what can't be, in the words that were sent", async () => {
     [`update({ target: shot, ground: "beige" })`, "field ground."],
     [`update({ target: shot, ground: null })`, "field ground."],
     [`insert({ parent: shot, above: send, kind: "text", text: "Hi" })`, "field parent."],
-    [`shift({ shot, by: 0.25 })`, "field by."],
+    [`shift({ shot, by: "later" })`, "field by."],
     [`shift({ shot, by: 300 })`, "field by. A shot lasts at most 256"],
     [`same({ from: [send, hand], to: plan })`, "as many layers each"],
     [`move({ targets: [hand], parent: old })`, "is a shot of a photo"],
@@ -318,7 +318,7 @@ it("refuses what can't be, in the words that were sent", async () => {
     expect({ ok, says: String(note).includes(says) }, `${script}: ${String(note)}`).toEqual({ ok: false, says: true })
   }
   const caught = await landed(`${names}try { insert({ kind: "shot", name: "A", beats: 4, ground: "beige" }) } catch {}
-    try { shift({ shot: next, by: 0.25 }) } catch {}
+    try { shift({ shot: next, by: 300 }) } catch {}
     get().shots.length`)
   expect(caught.result).toBe(3)
 })

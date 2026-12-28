@@ -57,6 +57,15 @@ const noteOn = (names: readonly string[], rest: string) =>
 
 export const bundledNote = (product: Product) => noteOn(bundledGuides[product], others[product])
 
+const carriedClosing = {
+  deck: closing,
+  page: closing,
+  motion: [
+    "Leave airdesign_stop_run alone, also where an answer names it, and leave runId out: the app keeps all you do for one request in one run and ends it for you. airdesign_undo_run undoes or redoes your run.",
+    closing[1]!,
+  ],
+} as const satisfies Readonly<Record<Product, readonly string[]>>
+
 export const instructions = [
   openings.deck[0],
   "Start with airdesign_get_app_state. Before designing, read `air-mode`, or `new-page` for a page, with airdesign_read_skill: each brings the rest.",
@@ -92,7 +101,8 @@ export function bundledPages(product: Product): string {
 export function carriedInstructions(product: Product): string {
   const [opening, execute] = openings[product]
   const names = carriedGuides[product]
-  return [opening, noteOn(names, carriedOthers[product]), execute, ...closing, "", inFull(product, names)].join("\n")
+  const rest = [...carriedClosing[product], "", inFull(product, names)]
+  return [opening, noteOn(names, carriedOthers[product]), execute, ...rest].join("\n")
 }
 
 export const productNotes = {

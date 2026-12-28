@@ -3,33 +3,45 @@
   "covers": [
     {
       "file": "apps/web/src/aira/aira-loop.ts",
-      "names": ["askAira", "retryAira", "converse", "stopAsk", "continues", "landedIn"],
-      "digest": "0f24bc0438e3",
-      "blob": "6082f6284310403f5b230e232c91593411fc3cb8"
+      "names": ["askAira", "retryAira", "converse", "continues", "landedIn"],
+      "digest": "f72baa10cad0",
+      "blob": "74d410380a6507ade50303bbaf87c63b5a044cdb"
+    },
+    {
+      "file": "apps/web/src/aira/aira-stop.ts",
+      "names": ["stopAsk"],
+      "digest": "b645b3736522",
+      "blob": "70813a2d750f61921845fc32b571c801b3ebab35"
+    },
+    {
+      "file": "apps/web/src/aira/aira-early.ts",
+      "names": ["earlyCalls", "runAfter"],
+      "digest": "9d5b513c76c1",
+      "blob": "c5268652ec6fd7f3eafac16bfae51270df36c7fb"
     },
     {
       "file": "apps/web/src/aira/aira-tool-call.ts",
       "names": ["callTool", "closeRuns", "changes"],
-      "digest": "3b05817aecea",
-      "blob": "bc78898779064a7c1757f543e8b322284c89767e"
+      "digest": "d9ca9c10ad87",
+      "blob": "a7ef5a3f0cb0c33f09e40854f04771d6b82523f4"
     },
     {
       "file": "apps/web/src/aira/aira-panel.tsx",
       "names": ["AiraPanel"],
-      "digest": "a82649b301be",
-      "blob": "f44dc670286df1978c186cd955933bc5f9a10ebd"
+      "digest": "77a2fd9b2d4d",
+      "blob": "2e2c2bb6a61ca0079069811b82083a235fdb6d67"
     },
     {
       "file": "apps/api/src/aira/aira-route.ts",
       "names": ["airaRouteList"],
-      "digest": "91be7b7ea4c4",
-      "blob": "45592f6a121c42b83fb93a0d5c4397f5644e7664"
+      "digest": "8d73b4a4b5a1",
+      "blob": "45a78339a47c4f75b9c99b788ea79bc462e532b4"
     },
     {
       "file": "apps/api/src/doom/doom-deck.ts",
       "names": ["editDoom"],
-      "digest": "97eb64bb40ef",
-      "blob": "02aaf4c60bec3e6c925d5335362a34776d29c694"
+      "digest": "1c3af40b3fe1",
+      "blob": "2aeb133ae96975fcc44927e48c381e20e81dfdd9"
     },
     {
       "file": "apps/api/src/doom/spend-once.ts",
@@ -40,8 +52,8 @@
     {
       "file": "apps/api/src/mcp/mcp.ts",
       "names": ["serveMcp"],
-      "digest": "cde7a1b650ef",
-      "blob": "25e50741b118ec1a95b16fc044d1c5cfae3ede14"
+      "digest": "d326dd9cbcab",
+      "blob": "238d2d8535bc1d7d36cb7e73128bcb2519586715"
     },
     {
       "file": "packages/mcp/src/http.ts",
@@ -52,8 +64,8 @@
     {
       "file": "packages/mcp/src/server.ts",
       "names": ["createServer"],
-      "digest": "9c16060a9f40",
-      "blob": "05872af69ab9302197cd6a938da32e5e8c459e72"
+      "digest": "c6a30a7cff56",
+      "blob": "2c614c6df452de62c21f6d43737c134d0cfd98e7"
     },
     {
       "file": "packages/catalog/src/mcp-routes.ts",

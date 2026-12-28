@@ -1,5 +1,5 @@
 import { fileWords, productNouns, readExecute, readNamedDeck } from "@airdesign/catalog"
-import { summaryCut } from "./summary-cut.js"
+import { forgiven } from "./forgiven.js"
 import * as doom from "@airdesign/doom"
 
 import { answered, doomRefused, hostRefused, refused, told, type Answer } from "./answer.js"
@@ -280,7 +280,7 @@ export async function executeTool(
   const opened = named.ok ? await host.open(named.deck) : undefined
   if (opened?.ok === false) return hostRefused(opened)
   if (opened !== undefined && !(await noted(host, opened.deck))) return refused("store")
-  const input = readExecute(summaryCut(raw))
+  const input = readExecute(forgiven(raw))
   if (!input.ok) {
     const { ok: _ok, refusal, ...detail } = input
     return refused(refusal, detail)
