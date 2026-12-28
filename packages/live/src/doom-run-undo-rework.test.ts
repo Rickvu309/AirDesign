@@ -115,6 +115,27 @@ it.each(["its sends", "its connection"])(
   },
 )
 
+it("keeps what the person took back and brought back when an Undo of the run is worked out again", async () => {
+  const { mine, held, lands } = await opened(start)
+  await lands(agent("agent-1", [{ node: card, prop: "box", value: placed(80) }], "start"))
+  await mine.catchUp()
+  expect(mine.push([{ node: card, prop: "box", value: placed(120) }]).ok).toBe(true)
+  expect(mine.undo().ok).toBe(true)
+  expect(mine.redo().ok).toBe(true)
+  expect(await mine.sync()).toEqual({ ok: true })
+  await lands(agent("agent-3", [{ node: title, prop: "box", value: placed(40) }]))
+  await mine.catchUp()
+  held.sends = true
+  expect((await mine.undoRun("run-1")).ok).toBe(true)
+  await lands(second)
+  held.sends = false
+  expect(await mine.sync()).toEqual({ ok: true })
+  await mine.catchUp()
+  expect(cardAt(mine)).toEqual(placed(120))
+  expect(madeStands(mine)).toBe(false)
+  expect(runUndone(mine)).toBe(true)
+})
+
 it("tells the person, and changes nothing, when an agent writes before each of three reworks of an Undo of its run", async () => {
   const { mine, held, lands } = await opened(start)
   await lands(agent("agent-1", [{ node: card, prop: "box", value: placed(80) }], "start"))

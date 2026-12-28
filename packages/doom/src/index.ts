@@ -73,6 +73,7 @@ export {
   slideClone,
   textGrownPast,
   undo,
+  writtenBy,
   viewOf,
   withStoredPictures,
 } from "./history/index.js"

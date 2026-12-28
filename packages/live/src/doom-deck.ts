@@ -39,7 +39,7 @@ import {
   catchingUpResolves,
   type Laid,
   onStanding,
-  pressedOn,
+  pressesOver,
   landedOnHeld,
   relayDue,
   relayLanded,
@@ -216,7 +216,7 @@ export function connected(
 
   const reach = (rev: number) => caughtUpTo(rev, () => server.rev, catchUp)
 
-  const ownedRevs = (onces: Iterable<string>) => ownedAt(view(), onces)
+  const presses = pressesOver(turned, author)
 
   const healer = healerOf({
     server: () => server,
@@ -402,6 +402,7 @@ export function connected(
         ...pressedRow(pressed),
       },
     ]
+    if (pressed === undefined) presses.hand(edit)
     projection.append(server, queue, after, edit.once)
     if (lostBlockEdits(edit)) rebuildNotice = edit.once
     const saved = save({ queue })
@@ -427,7 +428,7 @@ export function connected(
       author,
       once: nextOnce(),
       measure: measure(),
-      owned: ownedRevs([...turned.keys(), ...step.onces]),
+      owned: ownedAt(now, [...turned.keys(), ...step.onces]),
       variables: variablesOf,
       ...(options.redraw === undefined ? {} : { redraw: options.redraw }),
       ...(step.run === undefined ? {} : { runUndo: { run: step.run, undone: to === redoSteps } }),
@@ -438,7 +439,7 @@ export function connected(
       from.pop()
       return { ok: false, reason: "changed" }
     }
-    const pressed = pressedOn(server, now, undone.edit.writes, step.onces, undoable)
+    const pressed = presses.on(server, now, undone.edit.writes, step.onces, undoable)
     const pushed = enqueue(now, undone.edit, () => undone.after, undefined, pressed)
     if (!pushed.ok) return { ok: false, reason: "refused", refused: pushed.refused }
     from.pop()
@@ -467,7 +468,8 @@ export function connected(
     sync,
     hold: resync,
     readRun,
-    owned: () => ownedRevs(turned.keys()),
+    turned,
+    pressedOn: presses.on,
     land: (now, edit, after, pressed) => {
       const pushed = enqueue(now, edit, () => after, undefined, pressed)
       if (pushed.ok) healer.owe()

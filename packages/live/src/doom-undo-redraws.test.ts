@@ -208,7 +208,7 @@ it.fails.each(["bar"])(
   },
 )
 
-it.fails("keeps a move a person undid and redid after an agent's run moved the chart, when they then undo the run", async () => {
+it("keeps a move a person undid and redid after an agent's run moved the chart, when they then undo the run", async () => {
   const { remote, mine, theirs } = await tabs()
   const root = await placed("bar", mine, theirs)
   await theirs.catchUp()
