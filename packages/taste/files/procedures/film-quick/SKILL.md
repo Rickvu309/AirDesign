@@ -27,6 +27,8 @@ for (const { id } of get().shots)
 
 **"The same in Vietnamese", "one for another customer":** that is a second video, and the open one stays as it is. Send a script without `deck` whose first line is `createDeck({ from: "the open film's id", name: "Tidepool launch, Vietnamese" })`, with all changes behind it: every text, and the words that moves bring. The app's name and people's names stay. A typeface without the accents needs another one. Tell them the name of the new video. When they want the open one itself changed, change that.
 
+**"Upright too", "for TikTok", "for Instagram", "square":** the same video laid out again, never a second one and never a crop. Read `film-formats`, then write `format({ to: "9:16" })` or `"1:1"` as the first line of the call.
+
 **"I don't like it":** ask nothing. Say in one sentence what you will do instead, and make another idea.
 
 ## They ask for a film
@@ -94,7 +96,7 @@ camera({
 - A layer that leaves its card goes to the shot first: `move({ target, parent: shot, box: { x, y } })`.
 - `text` is markdown, so a line of code that begins with a minus or a plus becomes a list. Two backslashes before the sign keep it: `text: "\\- return total"`.
 - `show` and `hide` stand alone in an `animate`: a layer that appears and moves takes two. `steps` goes without `from`. `letterSpacing` is in pixels. Give words that move a box with room to spare, and put a label into the middle of a card that changes its `w` or `h`.
-- A shot is 1920 by 1080, upright 1080 by 1920, square 1080 by 1080. In an upright film nothing that matters stands in the lowest sixth.
+- A shot is 1920 by 1080, and every film starts so. When they name TikTok, Reels, Stories or Instagram, they need it upright: make the wide one, read `film-formats`, and lay it out upright before you tell them it is done.
 
 How layers, moves, `act`, the camera and joins are written is in `film-moves`.
 
