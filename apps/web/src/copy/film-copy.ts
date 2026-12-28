@@ -202,8 +202,6 @@ export const filmCopy = {
     qualities: { quick: "Quick", best: "Best" },
     time: "Time",
     takes: timeTaken,
-    flashes: (parts: readonly (readonly [string, string])[]) =>
-      `The picture flashes fast from ${parts.map(([from, to]) => `${from} to ${to}`).join(", ")}. That can harm people who react to flashing light.`,
     about: (seconds: number, quality: "quick" | "best") =>
       `An MP4 of ${seconds.toFixed(1)} seconds with sound. ${quality === "quick" ? "Good for a first look. Fast motion is less smooth." : "Your computer draws it."}`,
     make: "Make the video",

@@ -113,6 +113,9 @@ const card = insert({ parent: one, kind: "shape", shape: "rect", name: "Card", f
   await page.getByRole("button", { name: filmShapeCopy.make }).click()
   await expect(page.getByText(filmShapeCopy.allMade(3)).first()).toBeVisible()
   await expect(page.getByRole("button", { name: filmShapeCopy.save("square") })).toBeVisible()
+  await expect(page.getByRole("button", { name: filmShapeCopy.makeAgain })).toBeVisible()
+  await page.getByRole("radio", { name: words.sizes[1080] }).click()
+  await expect(page.getByRole("button", { name: filmShapeCopy.make })).toBeVisible()
   await expect.poll(() => files.length).toBe(3)
   expect(await Promise.all(files.map(pixelsIn))).toEqual([
     "wide.mp4 1280 720",

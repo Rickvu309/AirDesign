@@ -12,7 +12,7 @@ export type VideoWish = { readonly size: VideoSize; readonly quality: VideoQuali
 type Video = { readonly name: string; readonly shape: doom.FilmShape; readonly film?: AnyFilm }
 type Saved = { readonly shape: doom.FilmShape; readonly save: () => void }
 type Row = { readonly shape: doom.FilmShape; readonly at: number; readonly count: number }
-type Flash = { readonly shape: doom.FilmShape; readonly from: number; readonly to: number }
+export type Flash = { readonly shape: doom.FilmShape; readonly from: number; readonly to: number }
 export type ExportTime = number | "soon" | "unknown" | null
 type Done = { readonly saves: readonly Saved[]; readonly flashes: readonly Flash[] }
 export type Making =

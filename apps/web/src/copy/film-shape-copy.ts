@@ -6,6 +6,18 @@ const listed = (shapes: readonly Shape[]) =>
   shapes.map((each, at) => (at === 0 ? names[each] : lower(each))).join(" and ")
 const inDownloads = (all: readonly Shape[]) => `${listed(all)} ${all.length === 1 ? "is" : "are"} in your downloads.`
 
+const counted = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"] as const
+
+const flashing = (count: number) =>
+  `${counted[count - 1] ?? String(count)} ${count === 1 ? "moment flashes" : "moments flash"} fast`
+
+type Part = {
+  readonly from: string
+  readonly to: string
+  readonly shots: readonly [number, number]
+  readonly shapes: readonly Shape[]
+}
+
 export const filmShapeCopy = {
   label: "Format",
   names,
@@ -18,12 +30,16 @@ export const filmShapeCopy = {
   failed: (shape: Shape, saved: readonly Shape[]) =>
     `The ${lower(shape)} video couldn't be made. ${saved.length === 0 ? "" : `${inDownloads(saved)} `}Check your connection or choose a smaller size, then try again.`,
   stopped: (saved: readonly Shape[]) => `Stopped. ${inDownloads(saved)}`,
-  flashes: (shape: Shape, parts: readonly (readonly [string, string])[]) =>
-    `The ${lower(shape)} picture flashes fast from ${parts.map(([from, to]) => `${from} to ${to}`).join(", ")}.`,
-  flashHarm: "That can harm people who react to flashing light.",
+  flashes: (count: number) => `${flashing(count)}, which can harm people sensitive to light.`,
+  flashNote: (count: number) => `${flashing(count)}. Open Export to see ${count === 1 ? "it" : "them"}.`,
+  showFlash: "Show me",
+  calmFlashes: (count: number) => `Ask Aira to calm ${count === 1 ? "it" : "them"}`,
+  calm: (parts: readonly Part[]) =>
+    `Calm the fast flashes in this video, so that they harm nobody: ${parts.map(({ from, to, shots: [one, other], shapes }) => `${from} to ${to} in ${one === other ? `shot ${String(one)}` : `shots ${String(one)} to ${String(other)}`}${shapes.length === 0 ? "" : ` (${shapes.map(lower).join(", ")})`}`).join("; ")}.`,
   about: (seconds: number, count: number, quality: "quick" | "best") =>
     `${count === 2 ? "Two" : "Three"} MP4s of ${seconds.toFixed(1)} seconds with sound, made one after another.${quality === "quick" ? " Fast motion is less smooth." : ""}`,
   make: "Make the videos",
+  makeAgain: "Make again",
   saveLabel: "Save",
   save: (shape: Shape) => `Save ${lower(shape)}`,
   askAira: (shape: Shape) => `Ask Aira to fit this ${lower(shape)}`,
