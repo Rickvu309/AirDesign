@@ -22,5 +22,5 @@ public:
   - testing/opened-as.ts
   - use-width.ts
   - watched.ts
-max_public_names: 70
+max_public_names: 77
 max_lines: 1190

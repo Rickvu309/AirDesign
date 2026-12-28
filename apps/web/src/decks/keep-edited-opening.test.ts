@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import { createDoomDeck, memoryDoomRemote, memoryStorage } from "@airdesign/live"
 import { afterEach, expect, it } from "vitest"
-import { forgetOnceEdited, forgetOpeningDeck, noteOpeningDeck, openingDecks } from "./first-request"
+import { forgetOnceEdited, forgetOpeningDeck, noteOpeningDeck, openingDecks } from "@/lib/first-request"
 
 afterEach(() => openingDecks().forEach(forgetOpeningDeck))
 
