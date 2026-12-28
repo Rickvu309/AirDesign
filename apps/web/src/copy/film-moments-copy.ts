@@ -17,17 +17,22 @@ const said = {
   moves: (thing: string) => does(thing, "moves", "move"),
 } as const
 type Happens = keyof typeof said
+const nameless: Readonly<Record<Happens, string>> = {
+  pressed: "Pressed",
+  closer: "Closer",
+  back: said.back(),
+  types: "Is typed",
+  counts: "Counts",
+  changes: "Changes",
+  comes: "Comes in",
+  leaves: "Leaves",
+  moves: "Moves",
+}
 const tenths = (seconds: number) => `${Math.abs(seconds).toFixed(1)} s`
 
 export const filmMomentsCopy = {
   happens: (kind: Happens, thing: string | undefined) =>
-    thing !== undefined
-      ? (said[kind] as (thing: string) => string)(thing)
-      : kind === "back"
-        ? said.back()
-        : kind === "closer"
-          ? "Closer"
-          : undefined,
+    thing === undefined ? nameless[kind] : (said[kind] as (thing: string) => string)(thing),
   quoted: (words: string) => `“${words}”`,
   moved: (seconds: number) =>
     Math.abs(seconds) < 0.05 ? undefined : `${tenths(seconds)} ${seconds < 0 ? "earlier" : "later"}`,

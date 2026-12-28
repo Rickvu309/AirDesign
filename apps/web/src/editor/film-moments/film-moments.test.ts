@@ -30,6 +30,7 @@ describe("the words under a shot", () => {
     const long = { ...moment("comes", [3, 4], "Headline B"), said: "Know where the shade falls before you plant" }
     const { name: _, ...nameless } = moment("moves", [7, 8], "")
     expect(namedIn([quoted, long, nameless], 900)).toEqual(["“8 hours” counts", "Headline comes in"])
+    expect(namedIn([moment("moves", [0, 1], "g1")], 900)).toEqual(["Moves"])
   })
 
   it("says what many things do and what one thing does", () => {

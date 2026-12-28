@@ -6,6 +6,7 @@ import { touchedBy } from "../see/brief.js"
 import type { Staged } from "../see/staged.js"
 import { dragIn } from "./drags.js"
 import { type Part, touch } from "./waits.js"
+import { wordsIn } from "./word.js"
 
 type MomentKind = "pressed" | "closer" | "back" | "types" | "counts" | "changes" | "comes" | "leaves" | "moves"
 type Found = {
@@ -27,6 +28,7 @@ const within: ReadonlySet<MomentKind> = new Set(["types", "counts", "changes"])
 const whole = 0.9
 const near = 0.5
 const answers = 1
+const piece = / (?:left|right|start|end|\d+)$/iu
 const telling: Readonly<Partial<Record<MomentKind, number>>> = { pressed: 3, types: 1, counts: 1, changes: 1 }
 const sayings = (node: Resolved): readonly string[] =>
   [textOf(node).trim(), ...node.children.flatMap(sayings)].filter((said) => said !== "")
@@ -106,9 +108,17 @@ export function momentsIn(staged: Staged): readonly Moment[] {
   const calledOf = (layer: string | undefined) => {
     const node = layer === undefined ? undefined : paths.get(layer)?.at(-1)
     if (layer === undefined || node === undefined) return {}
-    const [said, other] = sayings(node)
+    const [first, other] = sayings(node)
+    const word = wordsIn(paths.get(layer)!.at(-2)?.children ?? directed.layers).find(({ ids }) => ids.includes(layer))
+    const [spelt, ...others] = other === undefined ? [] : wordsIn(node.children)
+    const isSpelt = spelt !== undefined && others.length === 0 && spelt.ids.length === sayings(node).length
+    if (word?.broken || (isSpelt && spelt.broken)) {
+      const name = directed.names[layer]?.replace(piece, "")
+      return name === undefined ? {} : { name }
+    }
+    const said = isSpelt ? spelt.chars : other === undefined ? (word?.chars ?? first) : undefined
     const name = directed.names[layer]
-    return { ...(name === undefined ? {} : { name }), ...(said === undefined || other !== undefined ? {} : { said }) }
+    return { ...(name === undefined ? {} : { name }), ...(said === undefined ? {} : { said }) }
   }
   const areaOf = (layer: string | undefined) => {
     const box = layer === undefined ? undefined : paths.get(layer)?.at(-1)?.box

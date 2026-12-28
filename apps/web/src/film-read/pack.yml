@@ -8,6 +8,7 @@ dependencies:
 public:
   - film-media.ts
   - film-picture.ts
+  - plain-name.ts
   - read-film.ts
   - read-layers.ts
 max_public_names: 20
