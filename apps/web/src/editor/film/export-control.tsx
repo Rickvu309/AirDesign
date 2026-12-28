@@ -22,8 +22,9 @@ import {
 import { type Cover, SaveCover } from "./film-cover"
 import { type FilmFormats, useFilmFormats } from "./film-formats"
 import { useWatchedValue } from "@/lib/watched"
-import { clockShown, lengthOf } from "@/film-watch/film-time"
+import { lengthOf } from "@/film-watch/film-time"
 import type { FilmPlayer } from "@/film-watch/use-film-player"
+import { flashesNow, FlashWarning, momentsOf } from "./flash-warning"
 
 const words = filmCopy.export
 
@@ -153,17 +154,6 @@ function once(read: FilmFormats["read"], view: doom.Doom): ReadFilms {
   return () => (films ??= read(view).then((all) => all.map(({ film }) => film), again))
 }
 
-function harmIn({ saves, flashes }: Done, fps: number): string | null {
-  if (flashes.length === 0) return null
-  const partsOf = (shape: doom.FilmShape) =>
-    flashes
-      .filter((each) => each.shape === shape)
-      .map(({ from, to }) => [clockShown(from, fps), clockShown(to, fps)] as const)
-  const told = saves.map(({ shape }) => ({ shape, parts: partsOf(shape) })).filter(({ parts }) => parts.length > 0)
-  if (saves.length === 1) return words.flashes(told[0]!.parts)
-  return [...told.map(({ shape, parts }) => filmShapeCopy.flashes(shape, parts)), filmShapeCopy.flashHarm].join(" ")
-}
-
 function madeWords({ kind, saves }: Done): string | null {
   if (kind === "failed") return null
   if (kind === "stopped") return filmShapeCopy.stopped(saves.map(({ shape }) => shape))
@@ -179,56 +169,71 @@ function failedWords({ kind, row, saves }: Done): string | null {
   )
 }
 
+type Exported = Cover & { readonly lost: readonly string[]; readonly asked: string }
+
 export function ExportControl({
   client,
   film,
   name,
   shown,
-  shape,
+  choice: { shape, choose },
   deck,
   typefaces,
   onBusy,
   say,
+  ask,
 }: {
   readonly client: EditorClient
   readonly film: FilmPlayer
   readonly name: string
   readonly shown: AnyFilm
-  readonly shape: doom.FilmShape
+  readonly choice: { readonly shape: doom.FilmShape; readonly choose: (shape: doom.FilmShape) => void }
   readonly deck: string
   readonly typefaces: { readonly lost: readonly string[]; readonly trying: boolean }
   readonly onBusy: (busy: boolean) => void
   readonly say: (text: string) => void
+  readonly ask: (text: string) => void
 }) {
   const product = useOpenProduct()
   const { made: first, all, read } = useFilmFormats(client)
   const [wish, setWish] = useState<VideoWish>({ size: 1080, quality: "best" })
   const [wanted, setWanted] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [turn, setTurn] = useState(0)
   const every = wanted && all.length > 1
   const view = useViewWhile(client, every)
   const films = useMemo(() => (every ? once(read, view) : null), [every, read, view])
   const { making, make, stop } = useFilmExport(film.player)
-  const [exported, setExported] = useState<(Cover & { readonly lost: readonly string[] }) | null>(null)
+  const [exported, setExported] = useState<Exported | null>(null)
   const { kind } = making
   const seconds = lengthOf(shown) / shown.fps
   const done = making.kind === "idle" || making.kind === "making" ? null : making
   const isKept = exported !== null && (kind === "making" || (done !== null && done.saves.length > 0))
   const { lost, trying } = isKept ? { lost: exported.lost, trying: false } : typefaces
-  const harm = done === null ? null : harmIn(done, shown.fps)
+  const flashes = done?.flashes ?? []
+  const moments = momentsOf(exported === null ? [] : flashesNow(flashes, exported.film, shown))
+  const flashing = momentsOf(flashes).length
+  const asked = [every ? "every" : shape, wish.size, wish.quality].join(" ")
+  const isAgain = kind === "made" && exported?.asked === asked
   const failed = done === null ? null : failedWords(done)
   const made = done === null ? null : madeWords(done)
   const alone = done?.kind === "made" && done.saves.length === 1 ? done.saves[0]! : null
   const about = every ? filmShapeCopy.about(seconds, all.length, wish.quality) : words.about(seconds, wish.quality)
-  const latest = useRef({ onBusy, say })
+  const latest = useRef({ onBusy, say, open })
   useEffect(() => {
-    latest.current = { onBusy, say }
+    latest.current = { onBusy, say, open }
   })
   useEffect(() => {
     latest.current.onBusy(kind === "making")
+    const news = [made, failed, flashing === 0 ? null : filmShapeCopy.flashes(flashing)].filter((each) => each !== null)
+    if (latest.current.open) {
+      if (news.length > 0) latest.current.say(news.join(" "))
+      return
+    }
     if (made !== null) latest.current.say(made)
     if (failed !== null) toast.refusal(failed)
-    if (harm !== null) toast.refusal(harm)
-  }, [kind, made, failed, harm])
+    if (flashing > 0) toast.refusal(filmShapeCopy.flashNote(flashing))
+  }, [kind, made, failed, flashing])
   useEffect(() => () => latest.current.onBusy(false), [])
   const percent = making.kind === "making" ? words.percent(Math.floor(making.share * 100)) : null
   const file = exportBaseName(name, product)
@@ -240,15 +245,16 @@ export function ExportControl({
     const [one] = each
     const lost = [...new Set(each.flatMap((video) => video.lost))]
     if (one !== undefined && live())
-      setExported({ film: one.film, size: wish.size, name: `${named(one.shape)}.png`, lost })
+      setExported({ film: one.film, size: wish.size, name: `${named(one.shape)}.png`, lost, asked })
     return each.map(({ film, shape }) => ({ film, shape, name: `${named(shape)}.mp4` }))
   }
   const start = () => {
-    setExported({ film: shown, size: wish.size, name: `${cover}.png`, lost: typefaces.lost })
+    setExported({ film: shown, size: wish.size, name: `${cover}.png`, lost: typefaces.lost, asked })
+    setTurn(0)
     void make(wish, videos)
   }
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         render={<Button type="button" variant="signature" size="dialog-press" disabled={film.player === null} />}
         aria-label={percent === null ? undefined : words.done(percent)}
@@ -294,9 +300,23 @@ export function ExportControl({
           ) : (
             <p className="text-[length:var(--type-dense)] text-pretty text-danger-text">{failed}</p>
           )}
-          {harm === null ? null : (
-            <p className="text-[length:var(--type-dense)] text-pretty text-danger-text">{harm}</p>
-          )}
+          <FlashWarning
+            moments={moments}
+            turn={turn}
+            film={shown}
+            shape={shape}
+            formats={all.length}
+            onShow={(each, frame) => {
+              setOpen(false)
+              setTurn(turn + 1)
+              choose(each)
+              film.scrub(frame)
+            }}
+            onAsk={(text) => {
+              setOpen(false)
+              ask(text)
+            }}
+          />
           {lost.length === 0 ? null : (
             <p className="text-[length:var(--type-dense)] text-pretty text-danger-text">
               {trying ? filmCopy.loadingTypeface(lost) : filmCopy.lostTypeface(lost)}
@@ -315,8 +335,14 @@ export function ExportControl({
                 {words.stop}
               </Button>
             ) : (
-              <Button key="make" type="button" size="dense-dialog" onClick={start}>
-                {every ? filmShapeCopy.make : words.make}
+              <Button
+                key="make"
+                type="button"
+                variant={isAgain ? "ghost" : "default"}
+                size="dense-dialog"
+                onClick={start}
+              >
+                {isAgain ? filmShapeCopy.makeAgain : every ? filmShapeCopy.make : words.make}
               </Button>
             )}
           </div>

@@ -329,11 +329,12 @@ export function FilmScreen({
                   film={player}
                   name={name}
                   shown={film}
-                  shape={shape.shape}
+                  choice={shape}
                   deck={id}
                   typefaces={typefaces}
                   onBusy={setExporting}
                   say={say}
+                  ask={askAira}
                 />
               )}
             </div>
