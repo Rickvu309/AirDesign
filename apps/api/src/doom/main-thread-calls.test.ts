@@ -217,6 +217,7 @@ const worst: Readonly<Record<string, ((at: Swept) => string) | typeof own>> = {
   animate: own,
   camera: own,
   same: own,
+  format: own,
   shift: own,
   split: own,
   recording: own,
