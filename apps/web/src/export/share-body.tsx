@@ -109,7 +109,7 @@ export function ShareBody({
 
   return (
     <div>
-      <div className="flex max-h-[72dvh] flex-col gap-5 overflow-y-auto overscroll-contain px-5 py-5">
+      <div className="flex max-h-[var(--share-room,72dvh)] flex-col gap-5 overflow-y-auto overscroll-contain px-5 py-5">
         {isTemplate && share.unpublished === true ? (
           <div className="flex items-center justify-between gap-3 rounded-xl bg-blue-tint px-3.5 py-2.5">
             <span className="text-[length:var(--type-dense)] font-medium text-tint-text">

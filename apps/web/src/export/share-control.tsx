@@ -1,4 +1,4 @@
-import { useRef, useState } from "react"
+import { useRef, useState, type ComponentProps, type ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import { templateCopy } from "@/copy/template-copy"
 import { ShareDialog } from "@/export/share-dialog"
@@ -12,15 +12,25 @@ export function ShareControl({
   name,
   live,
   start,
+  look,
+  more,
+  onOpen,
 }: {
   readonly client: LiveView
   readonly deck: string
   readonly name: string
   readonly live: boolean
   readonly start: { readonly share?: ShareState }
+  readonly look?: ComponentProps<typeof Button>
+  readonly more?: ReactNode
+  readonly onOpen?: (open: boolean) => void
 }) {
   const button = useRef<HTMLButtonElement>(null)
   const [open, setOpen] = useState(false)
+  const turn = (next: boolean) => {
+    setOpen(next)
+    onOpen?.(next)
+  }
   const view = useViewWhile(client, open)
   const shared = useShare(deck, view.rev, live, start)
   return (
@@ -30,12 +40,13 @@ export function ShareControl({
         type="button"
         variant="outline-field"
         size="dialog-press"
+        {...look}
         onClick={() => {
           shared.reload()
-          setOpen(true)
+          turn(true)
         }}
       >
-        {templateCopy.share}
+        {look?.children ?? templateCopy.share}
       </Button>
       <ShareDialog
         deckName={name}
@@ -44,9 +55,10 @@ export function ShareControl({
         failed={shared.failed}
         onRetry={shared.reload}
         actions={shared.actions}
+        more={more}
         open={open}
         finalFocus={button}
-        onClose={() => setOpen(false)}
+        onClose={() => turn(false)}
       />
     </>
   )

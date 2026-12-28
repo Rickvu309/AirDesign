@@ -1,6 +1,6 @@
 import type * as doom from "@airdesign/doom"
 import { ArrowLeft, X } from "lucide-react"
-import { useRef, useState, type RefObject } from "react"
+import { useRef, useState, type ReactNode, type RefObject } from "react"
 import { Dialog, DialogClose, DialogOverlay, DialogPopup, DialogPortal, DialogTitle } from "@/components/ui/dialog"
 import { Skeleton } from "@/components/ui/skeleton"
 import { exportCopy } from "@/copy/export-copy"
@@ -53,6 +53,7 @@ export function ShareDialog({
   onMakeTemplate,
   onClose = () => undefined,
   finalFocus,
+  more,
 }: {
   deckName: string
   view?: doom.Doom
@@ -74,6 +75,7 @@ export function ShareDialog({
   onMakeTemplate?: (options: { keepImages: boolean }) => void
   onClose?: () => void
   finalFocus?: RefObject<HTMLElement | null>
+  more?: ReactNode
 }) {
   const primaryButton = useRef<HTMLButtonElement>(null)
 
@@ -98,6 +100,7 @@ export function ShareDialog({
           data-export-dialog={tab === "export" ? (exporting ? "exporting" : "choosing") : undefined}
           aria-busy={exporting}
           variant="sheet"
+          {...(more === undefined ? {} : { className: "[--share-room:calc(100dvh-19rem)]" })}
         >
           <div className="flex h-13 items-center justify-between gap-3 border-b border-line pr-3 pl-5">
             {making ? (
@@ -177,6 +180,7 @@ export function ShareDialog({
               onClose={onClose}
             />
           )}
+          {more}
         </DialogPopup>
       </DialogPortal>
     </Dialog>

@@ -217,6 +217,21 @@ export const filmCopy = {
     covering: "Drawing the cover",
     noCover: "The cover couldn't be drawn. Check your connection, then try again.",
     failed: "The video couldn't be made. Check your connection or choose a smaller size, then try again.",
+    phone: {
+      title: "Save the video",
+      save: "Save the video",
+      about: (seconds: number, takes: string | null) =>
+        `An MP4 of ${seconds.toFixed(1)} seconds with sound.${takes === null ? "" : ` ${takes} to make.`}`,
+      working: "Keep it open until the video is made.",
+      stop: (percent: string) => `Stop at ${percent}`,
+      made: (sends: boolean) =>
+        `The video is in your downloads.${sends ? " Send it to add it to your photos or another app." : ""}`,
+      older: "This video has changed since the one in your downloads.",
+      send: "Send it",
+      unsent: "The video couldn't be sent. Save it, then send it from your downloads.",
+      cannot: "This browser can't make the video. Copy the link and send that instead.",
+      failed: "The video couldn't be made. Check your connection, then try again, or send the link.",
+    },
   },
   tools: "What the shot does",
   choice: (group: string, name: string) => `${group}: ${name}`,

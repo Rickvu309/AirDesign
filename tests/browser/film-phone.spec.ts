@@ -1,8 +1,9 @@
-import { expect } from "@playwright/test"
+import { expect, type BrowserContext, type Page } from "@playwright/test"
 import { airaCopy, airaStarters } from "../../apps/web/src/copy/aira-copy.ts"
 import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
+import { templateCopy } from "../../apps/web/src/copy/template-copy.ts"
 import * as doom from "../../packages/doom/src/index.ts"
-import { test } from "./api-stack"
+import { type Stack, test } from "./api-stack"
 import { landProps } from "./editor-deck"
 import { filmGrounds } from "./film-editor-art"
 import { emptyFilm, newPhoto } from "./film-editor-page"
@@ -52,16 +53,22 @@ insert({ kind: "shot", name: "Boil", beats: 1, photo: photo.id })`
   await expect(composer).toBeInViewport()
 })
 
-test("an upright film is large above Aira, and makes room while somebody writes", async ({ page, context, stack }) => {
+async function uprightFilm(page: Page, context: BrowserContext, stack: Stack, beats: number) {
   await page.setViewportSize({ width: 390, height: 844 })
   const { deck, cookie } = await emptyFilm(page, context, stack)
   const { doomRoutes } = await import("../../packages/catalog/src/index.ts")
   const view = doom.readFold((await stack.post(doomRoutes.open.path, { deck }, cookie)).json.fold)!
-  await landProps(stack, { deck, cookie }, doom.deckNode(view)!.id, { size: { w: 1080, h: 1920 } })
-  const script = `const one = insert({ kind: "shot", name: "Words", beats: 4, ground: "${filmGrounds[0]}" })
+  const file = doom.deckNode(view)!.id
+  await landProps(stack, { deck, cookie }, file, { size: { w: 1080, h: 1920 } })
+  const script = `const one = insert({ kind: "shot", name: "Words", beats: ${String(beats)}, ground: "${filmGrounds[0]}" })
 insert({ parent: one, kind: "text", name: "Said", text: "Cook it first", size: 210, weight: "Bold", box: { x: 90, y: 700, w: 900, h: 500 } })`
   await stack.toolBlocks("airdesign_execute", { deck, script }, cookie)
   await page.goto(`/s/${deck}`)
+  return { deck, cookie, file }
+}
+
+test("an upright film is large above Aira, and makes room while somebody writes", async ({ page, context, stack }) => {
+  await uprightFilm(page, context, stack, 4)
   const picture = page.locator("[data-film-stage]")
   const composer = page.getByRole("textbox")
   const wide = async () => (await picture.boundingBox())!.width
@@ -83,4 +90,37 @@ insert({ parent: one, kind: "text", name: "Said", text: "Cook it first", size: 2
   await expect.poll(wide).toBeLessThan(200)
   await page.getByRole("button", { name: airaCopy.newChat }).click()
   await expect(asked).toHaveCount(0)
+})
+
+test("a phone saves the video and hands it to another app from the window that copies the link", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await page.addInitScript(() => {
+    const sent: string[] = []
+    Object.assign(window, { sent })
+    navigator.canShare = ({ files } = {}) => files?.[0]?.type === "video/mp4"
+    navigator.share = async ({ files } = {}) => void sent.push(files![0]!.name)
+  })
+  const { deck, cookie, file } = await uprightFilm(page, context, stack, 1)
+  const words = filmCopy.export
+  await page.getByRole("button", { name: templateCopy.share, exact: true }).click()
+  const dialog = page.getByRole("dialog")
+  await expect(dialog.getByRole("button", { name: templateCopy.copyLink })).toBeInViewport({ ratio: 1 })
+  const video = page.waitForEvent("download")
+  await dialog.getByRole("button", { name: words.phone.save }).click()
+  const name = (await video).suggestedFilename()
+  expect(name).toMatch(/\.mp4$/)
+  await expect(dialog.getByRole("button", { name: words.again })).toBeInViewport({ ratio: 1 })
+  await dialog.getByRole("button", { name: words.phone.send }).click()
+  await expect.poll(() => page.evaluate(() => (window as unknown as { sent: string[] }).sent)).toEqual([name])
+
+  await landProps(stack, { deck, cookie }, file, { name: "Kettle film" })
+  await expect(page.getByText("Kettle film", { exact: true })).toBeVisible()
+  await expect(dialog.getByRole("button", { name: words.phone.send })).toBeVisible()
+  const script = `update({ target: get().shots[0].id, ground: "${filmGrounds[1]}" })`
+  await stack.toolBlocks("airdesign_execute", { deck, script }, cookie)
+  await expect(dialog.getByRole("button", { name: words.phone.save })).toBeVisible()
+  await expect(dialog.getByRole("button", { name: words.phone.send })).toHaveCount(0)
 })
