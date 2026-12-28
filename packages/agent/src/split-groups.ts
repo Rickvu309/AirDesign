@@ -1,4 +1,5 @@
 import type { SplitPart } from "./deck-host.js"
+import { privateIn } from "./recording-told.js"
 import { cutRows, insideOf, messageOver, statusBar } from "./split-phone.js"
 
 export type SplitGroup = Pick<SplitPart, "id" | "parent" | "name" | "box"> & {
@@ -304,24 +305,33 @@ export function withGroups(layers: readonly SplitPart[]): SplitLayer[] {
   const size = page === undefined ? undefined : { width: page.box.w, height: page.box.h }
   const onPage = page === undefined ? [] : (homes.get(page.id) ?? [])
   const taken = (own: readonly SplitPart[], name: string, role: SplitGroup["role"]) => {
-    if (own.length < leastItems) return
-    const all = own.map(itemOf)
-    const [x, y] = [fromOf(all, "x"), fromOf(all, "y")]
-    const box = { x, y, w: toOf(all, "x") - x, h: toOf(all, "y") - y }
-    put(
-      { id: next, parent: page!.id, name: only(name), box, kind: "group", role },
-      new Set(own.map(({ id }) => id)),
-      own,
-    )
-    next += 1
+    for (const parent of new Set(own.map((part) => part.parent))) {
+      const parts = own.filter((part) => part.parent === parent)
+      const all = parts.map(itemOf)
+      const [x, y] = [fromOf(all, "x"), fromOf(all, "y")]
+      const box = { x, y, w: toOf(all, "x") - x, h: toOf(all, "y") - y }
+      put({ id: next, parent, name: only(name), box, kind: "group", role }, new Set(parts.map(({ id }) => id)), parts)
+      next += 1
+    }
   }
   if (size !== undefined) {
-    const bar = statusBar(onPage, size)
+    const inPage = layers.filter(({ parent }) => parent >= 0)
+    const bar = statusBar(inPage, size)
     taken(bar, "Status bar", "status")
-    const over = bar.length < leastItems ? undefined : messageOver(layers, size)
+    const over = messageOver(layers, size)
     if (over?.isSure === true) {
-      const isLong = over.from === "" || over.from.length > longName
-      taken(insideOf(onPage, over), isLong ? "Message on top" : `Message from ${over.from}`, "message")
+      const inside = insideOf(inPage, over).filter((part) => !bar.includes(part))
+      const held = new Set(inside.map(({ id }) => id))
+      const isPlain = over.from !== "" && over.from.length <= longName && privateIn(over.from) === undefined
+      const parts = inside.filter(({ parent }) => !held.has(parent))
+      const says = (part: SplitPart): boolean =>
+        classOf(part) === "words" || inside.some((each) => each.parent === part.id && says(each))
+      const spoken = new Set(parts.filter(says).map(({ parent }) => parent))
+      taken(
+        parts.filter(({ parent }) => spoken.has(parent)),
+        isPlain ? `Message from ${over.from}` : "Message on top",
+        "message",
+      )
     }
     for (const row of cutRows(
       onPage.filter(({ id }) => !moved.has(id)),

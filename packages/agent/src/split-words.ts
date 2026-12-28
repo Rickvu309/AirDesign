@@ -3,7 +3,7 @@ import { quote } from "@airdesign/taste"
 
 import { isLeftOut, type SplitLayer } from "./split-groups.js"
 import type { Split } from "./split-layers.js"
-import { needsOf } from "./split-needs.js"
+import { maybeNote, needsOf } from "./split-needs.js"
 import type { Likeness } from "./split-like.js"
 import type { Swap } from "./split-swap.js"
 
@@ -117,7 +117,11 @@ export function splitAnswer(view: doom.Doom, id: doom.NodeId, split: Split, like
       .join(", ")
     return `${ids.get(part.id)!} ${quote(part.name)} (${looks})`
   })
-  const needs = needsOf({ ...split, layers: split.layers.filter(({ id: own }) => !away.has(own)) }, ids)
+  const needs = needsOf(
+    split,
+    split.layers.filter(({ id: own }) => !away.has(own)),
+    ids,
+  )
   const notes = [
     ...needs.first,
     ...(listed.length > mostTold
@@ -140,13 +144,14 @@ export function splitAnswer(view: doom.Doom, id: doom.NodeId, split: Split, like
 const short = <Item>(items: readonly Item[]) => items.slice(0, mostTold)
 
 export function swapAnswer(swap: Swap) {
-  const { intent, changed, moved, added, gone, kept, unsure, lost, names, left, out, stale, message } = swap
+  const { intent, changed, moved, added, gone, kept, unsure, lost, names, left, out, stale, message, maybe } = swap
   const notes = [
     ...(message === undefined
       ? []
       : [
           `${quote(message)} lay over the new screenshot, so it is left out. What the film shows under it stays as it was. Tell the person in one line, and that a screenshot without it shows the rest.`,
         ]),
+    ...(maybe === undefined ? [] : [maybeNote(maybe)]),
     ...(kept.length > 0 ? ["What the film had changed itself stays as it was, listed in kept."] : []),
     ...(unsure.length > 0
       ? [

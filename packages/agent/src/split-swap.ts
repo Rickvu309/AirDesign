@@ -1,6 +1,5 @@
 import * as doom from "@airdesign/doom"
 
-import type { TraceCrop } from "./deck-host.js"
 import { addedTo } from "./split-added.js"
 import { covered, coversOf, isOver, keptOut, placedWith } from "./split-hidden.js"
 import { liftedIn } from "./split-lift.js"
@@ -18,7 +17,7 @@ import {
 } from "./split-match.js"
 import { mergedLooks } from "./split-merge.js"
 import { placesIn } from "./split-place.js"
-import { shownParts } from "./split-piece.js"
+import { coveredUnder, laidUnder, shownParts } from "./split-piece.js"
 import { sameWords } from "./split-says.js"
 import { finest, redrawn, type Values } from "./split-redraw.js"
 
@@ -28,9 +27,9 @@ type Laid = {
   readonly scale: number
   readonly sharp: boolean
   readonly original: { readonly box: doom.Props["box"]; readonly fills: doom.Props["fills"] }
-  readonly messages: Messages
+  readonly message: string | undefined
+  readonly covers: boolean
 }
-type Messages = { readonly old?: string | undefined; readonly over?: TraceCrop | undefined }
 export type Swap = {
   readonly intent: Redraw
   readonly changed: ReadonlyMap<doom.NodeId, string>
@@ -47,6 +46,7 @@ export type Swap = {
   readonly away: ReadonlyMap<string, string>
   readonly stale: readonly Doubt[]
   readonly message?: string
+  readonly maybe?: string
 }
 
 export type Doubt = { readonly id: doom.NodeId; readonly reads: string }
@@ -67,14 +67,8 @@ function referredTo(motion: doom.Props["motion"] | undefined): readonly string[]
   return found
 }
 
-const isUnder = ({ thing: { box } }: Part, over: TraceCrop | undefined, wide: number) => {
-  const [x, y] = [(box.x + box.w / 2) * wide, (box.y + box.h / 2) * wide]
-  return over !== undefined && x > over.x && x < over.x + over.w && y > over.y && y < over.y + over.h
-}
-
-function goneFrom({ film, filmBy, both, known, above }: Match, isCovered: (own: Part) => boolean) {
-  const missing = film.filter((own) => known(own) && both(own) === undefined)
-  const lost = new Set(missing.filter((own) => !isCovered(own)).map(({ thing }) => thing.key))
+function goneFrom({ film, filmBy, both, known, above }: Match) {
+  const lost = new Set(film.filter((own) => known(own) && both(own) === undefined).map(({ thing }) => thing.key))
   const holding = new Set(
     film.flatMap((own) => (lost.has(own.thing.key) ? [] : above(own).map(({ thing }) => thing.key))),
   )
@@ -83,9 +77,7 @@ function goneFrom({ film, filmBy, both, known, above }: Match, isCovered: (own: 
     const { up } = filmBy.get(key)!.thing
     return !lost.has(up) || holding.has(up)
   })
-  const covered = missing.filter(({ thing }) => !lost.has(thing.key) && thing.sort === "words")
   return {
-    covered,
     gone: whole as doom.NodeId[],
     emptied: [...lost].filter((key) => holding.has(key)) as doom.NodeId[],
   }
@@ -130,12 +122,13 @@ export function swapOf(
   view: doom.Doom,
   frame: doom.Node,
   screens: readonly [Screen, Screen],
-  { wide, scale, sharp, original, messages }: Laid,
+  { wide, scale, sharp, original, message, covers: isCovering }: Laid,
 ): { readonly swap: Swap; readonly check: Check } {
-  const { parts: held, original: under, page } = shownParts(view, frame.id)
-  const old = held.filter((node) => doom.propOf(node, "hidden") === true && doom.propOf(node, "name") === messages.old)
-  const parts = held.filter((node) => !old.includes(node))
-  const match = matchOf(view, parts, screens, wide)
+  const { parts, original: under, page, covered: hadUnder } = shownParts(view, frame.id)
+  const named = doom.descendantsOf(view, frame.id).filter((node) => doom.propOf(node, "name") === message)
+  const old = named.filter((node) => doom.propOf(node, "hidden") === true)
+  const aside = new Set(named.flatMap(({ id }) => [id, ...doom.descendantsOf(view, id).map((each) => each.id)]))
+  const match = matchOf(view, parts, screens, wide, aside)
   const { film, filmBy, both, above } = match
   const props = new Map<doom.NodeId, Values>()
   const set = (id: doom.NodeId, values: Values) => {
@@ -201,8 +194,7 @@ export function swapOf(
       if (own === undefined && match.isNew(part) && isOver(thing, part.thing)) out.add(part)
     }
   }
-  const { covered: unseen, gone, emptied } = goneFrom(match, (own) => isUnder(own, messages.over, wide))
-  for (const { held } of unseen) if (held.props.hidden !== true) left.push({ id: held.key as doom.NodeId, reads: "" })
+  const { gone, emptied } = goneFrom(match)
   const lifted = liftedIn(match, ({ held }) => props.get(held.key as doom.NodeId)?.["hidden"] === true)
   const stands = new Map(film.map((own) => [own, placed.moved(own)]))
   const boxes = lifted.map(({ over, own }) => {
@@ -230,6 +222,8 @@ export function swapOf(
     places,
     lifted,
   })
+  if (isCovering && hadUnder === undefined && under !== undefined)
+    laidUnder(added, { parent: frame.id, after: (page ?? under).id }, coveredUnder(under))
   const paper = page ?? frame
   const [was, now] = screens
   const off = finest * scale
@@ -241,7 +235,7 @@ export function swapOf(
       target: frame.id,
       props: props as Redraw["props"],
       added,
-      gone: [...gone, ...old.map(({ id }) => id)],
+      gone: [...gone, ...old.map(({ id }) => id), ...(hadUnder === undefined || isCovering ? [] : [hadUnder.id])],
     },
     changed,
     moved,

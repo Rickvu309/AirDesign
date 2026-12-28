@@ -171,6 +171,7 @@ export async function swapInto(
   tell(notes)
   const { whole, changed, added, gone, out } = answer
   const isSame = !whole && changed + added.length + gone.length + out.length === 0
-  if (notes.length === 0) toast.refusal(isSame ? words.same : words.swapped)
+  if (answer.message !== undefined) toast.refusal(`${words.swapped} ${words.message[answer.message]}`)
+  else if (notes.length === 0) toast.refusal(isSame ? words.same : words.swapped)
   return "swapped"
 }

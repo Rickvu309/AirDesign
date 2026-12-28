@@ -5,7 +5,7 @@ import { onceIds } from "./once-ids.js"
 import { hides, isOver } from "./split-hidden.js"
 import { heldOf, thingsIn } from "./split-like.js"
 import { heldAll } from "./split-match.js"
-import { secretsText, secretsUnder, shownParts } from "./split-piece.js"
+import { laidUnder, secretsText, secretsUnder, shownParts } from "./split-piece.js"
 import { letterApart, misread } from "./split-says.js"
 import type { Doubt, Swap } from "./split-swap.js"
 
@@ -191,9 +191,7 @@ export function checkedSwap(view: doom.Doom, frame: doom.Node, swap: Swap, check
   else if (latest.length > 0) {
     const after = (page ?? original)?.id ?? null
     const piece = secretsUnder(latest, doom.propOf(frame, "box")!.w)
-    const beside = added.findIndex((each) => each.parent === frame.id && each.after === after)
-    if (beside < 0) added.push({ parent: frame.id, after, pieces: [piece] })
-    else added[beside] = { ...added[beside]!, pieces: [piece, ...added[beside]!.pieces] }
+    laidUnder(added, { parent: frame.id, after }, piece)
   }
   const told: Doubt[] = old.map(({ id, text }) => ({ id, reads: text }))
   return {

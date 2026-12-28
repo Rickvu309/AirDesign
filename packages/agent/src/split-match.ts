@@ -110,9 +110,10 @@ export function matchOf(
   parts: readonly doom.Node[],
   [before, after]: readonly [Screen, Screen],
   wide: number,
+  aside: ReadonlySet<string>,
 ) {
   const [was, now] = [screenParts(before, wide), screenParts(after, wide)]
-  const film = partsOf(heldOf(view, parts), wide, () => ({}))
+  const film = partsOf(heldOf(view, parts), wide, () => ({})).filter(({ thing }) => !aside.has(thing.key))
   const things = (each: readonly Part[]) => each.map(({ thing }) => thing)
   const [wasBy, nowBy, filmBy] = [byKey(was), byKey(now), byKey(film)]
   const pairs = pairsOf(things(now), things(was))

@@ -182,6 +182,10 @@ export const filmCopy = {
     back: (one: boolean) => (one ? "Bring it back" : "Bring them back"),
     check: (names: string) => `Please check ${names}.`,
     lost: (names: string, one: boolean) => `${names} ${one ? "is" : "are"} gone from it. Look at the moves.`,
+    message: {
+      out: "A message lay over it, so it's left out.",
+      maybe: "A message may lie over the top. Look before you share it.",
+    },
     look: "Show it",
     read: "Got it",
     both: (names: string, last: string) => `${names} and ${last}`,

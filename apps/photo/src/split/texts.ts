@@ -23,6 +23,7 @@ const mostMarks = 0.05
 const mistaken = 1.6
 const thin = 0.35
 const washed = 40
+const [letterGap, capital, solid, level] = [0.3, 0.55, 0.4, 0.07]
 const lettered = /[\p{L}\p{N}]/u
 const latin = /^[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}\p{N}\p{P}\p{Sc}\p{Sm}\s©®™°←→↑↓]+$/u
 
@@ -50,6 +51,14 @@ function highIn({ mask, box }: Ink, { from, to }: Part): { readonly top: number;
         bottom = Math.max(bottom, y + 1)
       }
   return { top, bottom }
+}
+
+function solidIn({ mask, box }: Ink, { from, to }: Part): ReturnType<typeof highIn> {
+  const rows = Array.from({ length: box.h }, (_, y) =>
+    mask.subarray(y * box.w + from, y * box.w + to).reduce((sum, each) => sum + each, 0),
+  )
+  const least = solid * Math.max(...rows)
+  return { top: rows.findIndex((each) => each >= least), bottom: rows.findLastIndex((each) => each >= least) + 1 }
 }
 
 function doubtsIn(ink: Ink): Part[] {
@@ -200,12 +209,18 @@ function hued(picture: Bitmap, line: Ink): Ink[] {
     const paler = paper.map((value, at) => value + share * (full[at]! - value))
     return apart(paler, 0, own, 0) < washed
   }
+  const isLetterOf = (one: Part, rest: Part) => {
+    if (one.to - one.from >= thin * box.h || rest.from - one.to > letterGap * box.h) return false
+    const [letter, word] = [highIn(line, one), solidIn(line, rest)]
+    const isOnLine = Math.abs(letter.bottom - word.bottom) < level * box.h
+    return isOnLine && word.top - letter.top <= capital * (word.bottom - word.top)
+  }
   for (const { from, to } of words) {
     const word = inkIn(picture, around({ ...box, x: box.x + from, w: to - from }, 2))
     if (word === null) continue
     const last = runs.at(-1)
     const small = to - from < box.h * 0.6
-    if (last !== undefined && last.to - last.from < thin * box.h && isWashed(last.colour, word.colour))
+    if (last !== undefined && isLetterOf(last, { from, to }) && isWashed(last.colour, word.colour))
       Object.assign(last, { to, colour: word.colour })
     else if (last !== undefined && (small || apart(last.colour, 0, word.colour, 0) < otherInk)) last.to = to
     else runs.push({ from, to, colour: word.colour })

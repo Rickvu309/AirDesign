@@ -7,7 +7,7 @@ const nearly = 0.08
 const extraWords = 2
 const mostChoices = 4
 const surely = 0.9
-const guessed = /(^|[^\p{L}\p{N}])Al($|[^\p{L}\p{N}])|\p{N}[OIl]|[OIl]\p{N}|I[Il]/u
+const guessed = /(^|[^\p{L}\p{N}])Al($|[^\p{L}\p{N}])|\p{N}[OIl]|[OIl]\p{N}|I[Il]|(?:^|\s)\|\s?\p{L}/u
 
 const sameInCapitals = /^(?:[cosuvwxz\s]{2,}|[COSUVWXZ\s]{2,})$/u
 

@@ -79,7 +79,7 @@ it("leaves out a message that lies over the app, says so, and asks for nothing i
   const { answer, names, named, isHidden } = await splitting(phone, [...bar, half, ...over, doubtful, ...app, tabs])
   expect(isHidden("Message from Mum")).toBe(true)
   expect(names(named("Message from Mum").id)).toEqual(["Banner", "Mum", "now", "Call 0412 555 019", "Words 1"])
-  expect(answer.result.note).toContain('"Message from Mum" lay over the top of the app')
+  expect(answer.result.note).toContain('left out too: "Message from Mum" is hidden')
   expect(answer.result).not.toHaveProperty("private")
   expect(answer.result).not.toHaveProperty("unsure")
   expect(isHidden("Photo")).toBe(false)
@@ -116,12 +116,59 @@ it("puts the slivers of a row cut off at the bottom into one group", async () =>
   expect(names(named("Cut row").id)).toHaveLength(4)
 })
 
-it("doesn't take the first of a list of cards for a message over the app", async () => {
+it("keeps the first of a list of cards on the screen, and only says that it may be a message", async () => {
   const card = (y: number) => [
     drawn("Card", [30, y, 1110, 170]),
     says("Tove Lind", [160, y + 30, 200, 34]),
     says(y < 300 ? "now" : "5 min", [y < 300 ? 1050 : 1020, y + 35, y < 300 ? 60 : 90, 30]),
   ]
   const { answer } = await splitting(phone, [...bar, ...card(150), ...card(340), ...card(530), ...app])
-  expect(answer.result.note).not.toContain("message")
+  expect(answer.result.note).toContain('from "Tove Lind", may be a message')
+  expect(answer.result.layers.join()).not.toContain("Message from")
+})
+
+const inside = <Part extends object>(parent: number, parts: readonly Part[]) =>
+  parts.map((part) => ({ ...part, parent }))
+const header = { ...splitScreen[0]!, parent: 0, name: "Header", role: "bar", box: boxOf([0, 0, 1170, 300]) }
+
+it("finds the phone's bar and a message on a coloured header too", async () => {
+  const banner = { ...header, parent: 1, name: "Banner", box: boxOf([20, 140, 1130, 160]) }
+  const parts = [header, ...inside(1, bar), banner, ...inside(5, [drawn("Icon", [60, 180, 90, 90]), ...over.slice(1)])]
+  const { named, names, isHidden } = await splitting(phone, [...parts, drawn("Photo", [60, 301, 1050, 180]), ...app])
+  expect([isHidden("Status bar"), isHidden("Message from Mum"), isHidden("Header")]).toEqual([true, true, false])
+  expect(names(named("Status bar").id)).toEqual(["9:07", "Signal", "Battery"])
+  expect(names(named("Message from Mum").id)).toEqual(["Banner"])
+})
+
+it("takes no line of the app for the phone's bar because a time stands on it", async () => {
+  const plan = [
+    says("12:30", [50, 60, 120, 34]),
+    says("Squats", [500, 60, 150, 34]),
+    says("Finish", [990, 60, 130, 34]),
+  ]
+  const { answer } = await splitting(phone, [...plan, ...app])
+  expect(JSON.stringify(answer.result)).not.toContain("Status bar")
+})
+
+it("names the app's own words that a message covers half", async () => {
+  const half = [drawn("Photo", [60, 330, 1050, 180]), says("Tom Reed", [200, 312, 200, 34])]
+  const wide = { ...over[0]!, box: boxOf([20, 140, 1130, 210]) }
+  const { answer, isHidden } = await splitting(phone, [...bar, ...half, wide, ...over.slice(1), ...app, tabs])
+  expect(isHidden("Message from Mum")).toBe(true)
+  expect(answer.result.note).toContain('The app\'s own "Tom Reed" lay half under it')
+})
+
+it.each(["2 phút trước", "vừa xong", "1h ago", "Chat • now"])("knows a message by its time, %s", async (time) => {
+  const half = drawn("Photo", [60, 290, 1050, 180])
+  const parts = [over[0]!, over[1]!, says(time, [900, 190, 210, 30]), over[3]!]
+  const { isHidden } = await splitting(phone, [...bar, half, ...parts, ...app, tabs])
+  expect(isHidden("Message from Mum")).toBe(true)
+})
+
+it("doesn't put a sender's phone number into a layer's name", async () => {
+  const half = drawn("Photo", [60, 290, 1050, 180])
+  const parts = [over[0]!, says("+84 912 345 678", [200, 185, 300, 34]), over[2]!, says("Hello", [200, 235, 200, 34])]
+  const { answer, isHidden } = await splitting(phone, [...bar, half, ...parts, ...app, tabs])
+  expect(isHidden("Message on top")).toBe(true)
+  expect(JSON.stringify(answer.result)).not.toContain("912")
 })

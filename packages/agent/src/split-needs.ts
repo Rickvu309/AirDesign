@@ -4,7 +4,7 @@ import { quote } from "@airdesign/taste"
 import { privateIn } from "./recording-told.js"
 import type { SplitLayer } from "./split-groups.js"
 import type { Split } from "./split-layers.js"
-import { messageOver } from "./split-phone.js"
+import { appWordsIn, messageOver } from "./split-phone.js"
 
 const mostRead = 40
 const mostTold = 20
@@ -63,31 +63,42 @@ function cutNotes({ layers, width }: Split): string[] {
   )
 }
 
+export const maybeNote = (from: string) =>
+  `What stands at the top${from === "" ? "" : `, from ${quote(from)}`}, may be a message that lies over the app, or the app's own. It stays for now. Look at it, and hide it if it isn't the app's.`
+
+const listed = (texts: readonly string[]) => texts.map((text) => quote(text)).join(", ")
+
 function phoneNotes(split: Split, ids: ReadonlyMap<number, doom.NodeId>): string[] {
-  const [bar, message] = (["status", "message"] as const).map((role) =>
-    split.layers.find((part) => part.kind === "group" && part.role === role),
-  )
-  if (bar === undefined) return []
-  const show = (id: number) => `update({ target: "${ids.get(id)!}", hidden: false })`
-  const over = message === undefined ? messageOver(split.layers, split) : undefined
-  const from = over === undefined || over.from === "" ? "" : `, from ${quote(over.from)}`
+  const { layers } = split
+  const [bars, messages] = (["status", "message"] as const).map((role) =>
+    layers.filter((part) => part.kind === "group" && part.role === role),
+  ) as [SplitLayer[], SplitLayer[]]
+  const show = (own: readonly SplitLayer[]) =>
+    own.map(({ id }) => `update({ target: "${ids.get(id)!}", hidden: false })`).join(" and ")
+  const names = (own: readonly SplitLayer[]) =>
+    `${listed(own.map(({ name }) => name))} ${own.length === 1 ? "is" : "are"} hidden`
+  const away = new Set(messages.map(({ id }) => id))
+  for (const { id, parent } of layers) if (away.has(parent)) away.add(id)
+  const cut = appWordsIn(layers.filter(({ id }) => away.has(id)))
+  const over = messages.length > 0 ? undefined : messageOver(layers, split)
   return [
-    `The phone's own clock and battery are left out: ${quote(bar.name)} is hidden. Show it only if the person asks, with ${show(bar.id)}.`,
-    ...(message === undefined
+    ...(bars.length === 0
       ? []
       : [
-          `${quote(message.name)} lay over the top of the app, so it is hidden too, and the app's own ground shows there. Tell the person in one line, and that a screenshot without it shows what was under it.`,
+          `The phone's own clock and battery are left out: ${names(bars)}. Show it only if the person asks, with ${show(bars)}.`,
         ]),
-    ...(over === undefined
+    ...(messages.length === 0
       ? []
       : [
-          `What stands at the top${from}, may be a message that lies over the app, or the app's own. It stays for now. Look at it, and hide it if it isn't the app's.`,
+          `A message lay over the top of the app, so it is left out too: ${names(messages)}, and the app's own ground shows there. Tell the person in one line, and that a screenshot without it shows what was under it.`,
         ]),
+    ...(cut.length === 0 ? [] : [`The app's own ${listed(cut)} lay half under it and are hidden with it.`]),
+    ...(over === undefined ? [] : [maybeNote(over.from)]),
   ]
 }
 
-export function needsOf(split: Split, ids: ReadonlyMap<number, doom.NodeId>) {
-  const hidden = split.layers.flatMap((part) => {
+export function needsOf(split: Split, shown: Split["layers"], ids: ReadonlyMap<number, doom.NodeId>) {
+  const hidden = shown.flatMap((part) => {
     const kind = privateIn(textOf(part))
     return kind === undefined ? [] : [`${ids.get(part.id)!} ${quote(textOf(part))}: ${kind}`]
   })
@@ -96,7 +107,7 @@ export function needsOf(split: Split, ids: ReadonlyMap<number, doom.NodeId>) {
     hidden: hidden.slice(0, mostTold),
     first: trouble === undefined || trouble === "angled" ? [] : [troubles[trouble]],
     notes: [
-      ...cutNotes(split),
+      ...cutNotes({ ...split, layers: shown }),
       ...phoneNotes(split, ids),
       ...(hidden.length === 0 ? [] : ["Hide or rewrite what private lists before anybody sees the video."]),
     ],

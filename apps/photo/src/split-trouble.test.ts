@@ -109,3 +109,18 @@ test.each([13, 14, 15])("a thin first letter, paler at %i pixels than the rest, 
   expect(starts).toHaveLength(places.length)
   for (const x of starts) expect(x).toBeLessThan(68)
 })
+
+test("a pale line that stands in front of a word is no letter of it", async () => {
+  const lines = ["Orders", "Notes", "Hall"].map((text, at) => ({
+    ...listOf(14)[3]!,
+    text,
+    x: 69,
+    baseline: 60 + at * 40,
+  }))
+  const { picture, runs } = await screenOf(page, lines, width, height)
+  for (const { baseline } of lines)
+    for (let y = baseline - 12; y < baseline + 2; y += 1)
+      picture.rgb.set([201, 206, 216], (Math.round(y) * picture.width + 64) * 3)
+  const { layers } = await splitIn(picture, runs, [])
+  expect(layers.flatMap((part) => (part.kind === "words" ? [part.text] : []))).toEqual(["Orders", "Notes", "Hall"])
+})

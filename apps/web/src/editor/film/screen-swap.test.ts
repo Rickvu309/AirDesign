@@ -1,6 +1,8 @@
 import type { DeckId, SwappedScreen } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { afterEach, expect, it, vi } from "vitest"
+import { toast } from "@/components/ui/toast"
+import { filmCopy } from "@/copy/film-copy"
 import { notesNow, noteText, type SwapNote, swapInto, swapNotes, withNotes, withoutParts } from "./screen-swap"
 import { edited, filmWith, layersWith, shot } from "./testing/film-file"
 
@@ -21,7 +23,10 @@ const swapped = {
   check: [],
 }
 
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+})
 
 function editor(answer: object, moved?: doom.Doom, on = node) {
   const steps: string[] = []
@@ -50,6 +55,12 @@ it("saves what the person changed, asks for the new parts, and lands them as one
   expect(await end()).toBe("swapped")
   expect(steps).toEqual(["saved", "/decks/photo/swap s:1"])
   expect(pushed).toEqual([writes])
+})
+
+it.each(["out", "maybe"] as const)("says that a message lay over the new screenshot: %s", async (message) => {
+  const said = vi.spyOn(toast, "refusal")
+  await editor({ ok: true, ...swapped, message }).end()
+  expect(said.mock.calls.join()).toContain(filmCopy.screens.message[message])
 })
 
 it("leaves a layer where the person put it while the answer was on its way", async () => {
