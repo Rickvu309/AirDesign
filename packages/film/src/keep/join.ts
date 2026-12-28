@@ -16,6 +16,7 @@ import { type Head, settingsOf } from "./store.js"
 const rate = 48_000
 const soundBits = 256e3
 const mostLate = 0.2
+const codec: AudioCodec = "aac"
 
 const familyOf = ({ codec }: Head): VideoCodec =>
   codec.startsWith("avc") ? "avc" : codec.startsWith("av01") ? "av1" : "vp9"
@@ -23,7 +24,7 @@ const familyOf = ({ codec }: Head): VideoCodec =>
 const bufferOf = (channels: number, length: number) =>
   new AudioBuffer({ numberOfChannels: channels, length: Math.max(1, length), sampleRate: rate })
 
-async function soundFile(codec: AudioCodec, sound: AudioBuffer): Promise<ArrayBuffer> {
+async function soundFile(sound: AudioBuffer): Promise<ArrayBuffer> {
   const target = new BufferTarget()
   const output = new Output({ format: new Mp4OutputFormat(), target })
   const track = new AudioBufferSource({ codec, bitrate: soundBits })
@@ -35,11 +36,13 @@ async function soundFile(codec: AudioCodec, sound: AudioBuffer): Promise<ArrayBu
   return target.buffer
 }
 
-async function lateness(codec: AudioCodec): Promise<number> {
+async function lateness(): Promise<number> {
   const at = rate / 2
   const click = bufferOf(2, rate)
   for (const channel of [0, 1]) click.getChannelData(channel).fill(0.9, at, at + 480)
-  const heard = await new OfflineAudioContext(2, rate, rate).decodeAudioData(await soundFile(codec, click))
+  const file = await soundFile(click)
+  const heard = await new OfflineAudioContext(2, rate, rate).decodeAudioData(file).catch(() => null)
+  if (heard === null) return 0
   const data = heard.getChannelData(0)
   const first = data.findIndex((value) => Math.abs(value) > 0.4)
   return first < 0 ? 0 : (first - at) / rate
@@ -54,15 +57,17 @@ function shifted(sound: AudioBuffer, late: number): AudioBuffer {
   return early
 }
 
-type Voice = { readonly codec: AudioCodec; readonly late: number }
-let choosing: Promise<Voice> | null = null
+let choosing: Promise<number> | null = null
 
-async function chosen(): Promise<Voice> {
-  const native = await canEncodeAudio("aac", { numberOfChannels: 2, sampleRate: rate, bitrate: soundBits })
-  return native ? { codec: "aac", late: await lateness("aac") } : { codec: "opus", late: 0 }
+async function chosen(): Promise<number> {
+  if (!(await canEncodeAudio(codec, { numberOfChannels: 2, sampleRate: rate, bitrate: soundBits }))) {
+    const { registerAacEncoder } = await import("@mediabunny/aac-encoder")
+    registerAacEncoder()
+  }
+  return lateness()
 }
 
-async function voiceOf(): Promise<Voice> {
+export async function voiceLateness(): Promise<number> {
   choosing ??= chosen()
   try {
     return await choosing
@@ -82,8 +87,8 @@ export async function join(
   const target = new BufferTarget()
   const output = new Output({ format: new Mp4OutputFormat({ fastStart: "in-memory" }), target })
   let video: EncodedVideoPacketSource | null = null
-  const voice = sound === null ? null : await voiceOf()
-  const track = voice === null ? null : new AudioBufferSource({ codec: voice.codec, bitrate: soundBits })
+  const late = sound === null ? 0 : await voiceLateness()
+  const track = sound === null ? null : new AudioBufferSource({ codec, bitrate: soundBits })
   let sequence = 0
   for (const part of await partsOf(pieces, quality, fps, signal)) {
     signal?.throwIfAborted()
@@ -103,7 +108,7 @@ export async function join(
     }
   }
   signal?.throwIfAborted()
-  if (sound !== null && track !== null) await track.add(shifted(sound, voice?.late ?? 0))
+  if (sound !== null && track !== null) await track.add(shifted(sound, late))
   await output.finalize()
   if (target.buffer === null) throw new Error("no film file")
   return new Blob([target.buffer], { type: "video/mp4" })

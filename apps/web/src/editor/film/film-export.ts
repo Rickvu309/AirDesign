@@ -100,22 +100,22 @@ export function useFilmExport(player: Exporter | null, time: Pick<Performance, "
     },
     [],
   )
-  const make = async (wish: VideoWish, videos: () => Promise<readonly Video[]>) => {
+  const make = async (wish: VideoWish, videos: (live: () => boolean) => Promise<readonly Video[]>) => {
     if (player === null || running.current !== null) return
     const mine = { halt: new AbortController(), done: nothing }
     running.current = mine
     const live = () => running.current === mine
-    const began = time.now()
-    let first: number | null = null
+    let first: { readonly share: number; readonly at: number } | null = null
     let row: Row | null = null
     const tell = (share: number) => {
       if (!live()) return
-      first ??= share
-      setMaking({ kind: "making", share, left: secondsLeft(first, share, (time.now() - began) / 1000), row })
+      first ??= { share, at: time.now() }
+      const left = secondsLeft(first.share, share, (time.now() - first.at) / 1000)
+      setMaking({ kind: "making", share, left, row })
     }
     setMaking({ kind: "making", share: 0, left: null, row })
     try {
-      const all = await videos()
+      const all = await videos(live)
       for (const [at, { name, shape, film }] of all.entries()) {
         if (!live()) return
         row = all.length > 1 ? { shape, at: at + 1, count: all.length } : null

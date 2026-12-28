@@ -122,4 +122,9 @@ const card = insert({ parent: one, kind: "shape", shape: "rect", name: "Card", f
     "upright.mp4 720 1280",
     "square.mp4 720 720",
   ])
+  const cover = page.waitForEvent("download")
+  await page.getByRole("button", { name: words.cover }).click()
+  const drawn = await cover
+  expect(drawn.suggestedFilename()).toMatch(/wide\.png$/)
+  expect((await readFile(await drawn.path())).readUInt32BE(16)).toBe(1280)
 })

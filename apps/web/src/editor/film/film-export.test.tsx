@@ -151,6 +151,20 @@ it("saves nothing when the video is ready just after it was stopped", async () =
   close()
 })
 
+it("tells a run that was stopped while it read its films that it is over", async () => {
+  const { film, close } = opened()
+  const runs: (() => boolean)[] = []
+  const reads = (live: () => boolean) => {
+    runs.push(live)
+    return new Promise<never>(() => {})
+  }
+  await act(async () => void film().make({ size: 720, quality: "quick" }, reads))
+  await act(async () => film().stop())
+  await act(async () => void film().make({ size: 1080, quality: "quick" }, reads))
+  expect(runs.map((live) => live())).toEqual([false, true])
+  close()
+})
+
 it("says when the video couldn't be made, and tries again", async () => {
   const { asks, making, film, close } = opened()
   await act(async () => void film().make({ size: 1080, quality: "best" }, video("Kite")))

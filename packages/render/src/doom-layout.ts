@@ -284,6 +284,13 @@ class BrowserLayout {
     if (retried) this.publish()
   }
 
+  slow(): Promise<unknown> | null {
+    const late = [...this.entries.values()].flatMap(({ fellBack, pending }) =>
+      fellBack === true && pending !== undefined ? [pending] : [],
+    )
+    return late.length === 0 ? null : Promise.race(late)
+  }
+
   load(entry: Entry): Promise<boolean> {
     if (this.ready(entry) !== undefined) return Promise.resolve(true)
     if (entry.failed === "capacity") return Promise.resolve(false)
@@ -465,8 +472,9 @@ export async function waitForDoomFonts(
   value: doom.Doom,
   slides: readonly doom.NodeId[],
   fallBack = false,
+  limit?: number,
 ): Promise<boolean> {
-  const prepared = await prepareDoomFonts(doc, value, slides, [], fallBack)
+  const prepared = await prepareDoomFonts(doc, value, slides, [], fallBack, limit)
   if (typeof prepared === "string") return false
   prepared.release()
   return true
@@ -478,6 +486,7 @@ export async function prepareDoomFonts(
   slides: readonly doom.NodeId[],
   samples: readonly Parameters<doom.Measure>[] = [],
   fallBack = false,
+  limit?: number,
 ): Promise<{ readonly measure: doom.Measure; readonly release: () => void } | "fonts" | "capacity"> {
   const layout = layoutFor(doc)
   if (layout === undefined) return { measure: withoutFonts, release: () => {} }
@@ -502,6 +511,7 @@ export async function prepareDoomFonts(
         }
         return false
       })(),
+      limit,
     )
   }
   try {
@@ -519,6 +529,8 @@ export async function prepareDoomFonts(
 export function retryFallenFonts(doc: Document): void {
   layoutFor(doc)?.retryFallen()
 }
+
+export const slowFonts = (doc: Document): Promise<unknown> | null => layoutFor(doc)?.slow() ?? null
 
 export function fellBackFonts(doc: Document, value: doom.Doom, slides: readonly doom.NodeId[]): readonly string[] {
   const layout = layoutFor(doc)
