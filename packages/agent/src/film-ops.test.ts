@@ -254,7 +254,7 @@ it("lets go of the empty first shot in any order, and never takes the new shot w
   const first = await openFilm()
   const after = await first.landed(`const old = get().shots[0].id; ${layered}; remove({ target: old }); get().shots`)
   expect(after.result.map(({ name }: { name: string }) => name)).toEqual(["New"])
-  expect(String(after.note)).toContain("your first new shot took its place")
+  expect(String(after.note)).toContain("What you made took its place")
   const second = await openFilm()
   const before = await second.landed(`remove({ target: get().shots[0].id }); ${layered}; get().shots`)
   expect(before.result.map(({ name }: { name: string }) => name)).toEqual(["New"])

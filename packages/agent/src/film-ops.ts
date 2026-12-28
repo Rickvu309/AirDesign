@@ -66,12 +66,12 @@ function emptyIn(view: doom.Doom) {
 function besideEmpty(at: OperationContext, targets: readonly unknown[]): readonly unknown[] {
   const empty = emptyIn(at.began)
   if (empty === undefined || !targets.includes(empty) || !at.view.nodes.has(empty)) return targets
-  const waits = emptyIn(at.view) === empty
+  const waits = isBlank(at.view, empty)
   if (waits && doom.slidesOf(at.view).length > 1) return targets
   at.noted(() => [
     waits
       ? `${empty} is an empty shot. It needs no removing: the first shot you insert takes its place.`
-      : `${empty} was an empty shot, and your first new shot took its place and its id. So nothing was removed.`,
+      : `${empty} was the empty first shot. What you made took its place and its id, so it was kept. To take it out, remove it in a call of its own.`,
   ])
   return targets.filter((id) => id !== empty)
 }
