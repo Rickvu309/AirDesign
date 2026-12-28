@@ -109,6 +109,7 @@ function mount(view: "slides" | "grid", selected: boolean, acted: Acted[]) {
       onSpace: act("canvas", "space"),
       cancelDrag: () => false,
       dragging: () => false,
+      onHistory: (kind) => client[kind](),
       onEditText: act("canvas", "edit-text"),
       onActions: act("canvas", "actions"),
       cropping: false,

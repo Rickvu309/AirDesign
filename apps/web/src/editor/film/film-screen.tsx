@@ -443,7 +443,7 @@ export function FilmScreen({
               if (thing !== undefined && !viewOnly) choose(slide, { ids: [thing.id], inside: null })
             }}
             onMusic={(level) => push(musicWrites(client.view(), level))}
-            onHistory={(kind) => history.client[kind]()}
+            onHistory={hand.turn}
           />
         )}
       </div>

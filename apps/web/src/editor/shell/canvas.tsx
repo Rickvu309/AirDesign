@@ -354,6 +354,7 @@ export function DoomCanvas(props: CanvasProps) {
     onSpace: setSpace,
     cancelDrag: pointer.cancelDrag,
     dragging: pointer.dragging,
+    onHistory: text.turn,
     onEditText: (id) => text.begin(id, { kind: "all" }),
     onActions: () => setActionsOpen(!actionsOpen),
     cropping: cropNode !== null,

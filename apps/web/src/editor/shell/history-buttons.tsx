@@ -28,6 +28,7 @@ export function HistoryButtons({
       size="icon"
       aria-label={undoCopy[kind]}
       className={className}
+      data-keeps-typing
       onPointerDown={(event) => {
         event.preventDefault()
         turnedOnLift.current = false

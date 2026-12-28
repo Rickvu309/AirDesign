@@ -349,9 +349,7 @@ export function CanvasStage({
             panel={panel}
             onPanel={onPanel}
             {...(shapes === undefined ? {} : { shapes })}
-            {...(finger
-              ? { onHistory: (kind: "undo" | "redo") => (session === null ? client[kind]() : text.step(kind)) }
-              : {})}
+            {...(finger ? { onHistory: text.turn } : {})}
           />
         </Portaled>
       )}
