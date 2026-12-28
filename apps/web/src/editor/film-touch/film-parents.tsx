@@ -1,5 +1,5 @@
 import type * as doom from "@airdesign/doom"
-import { Fragment, type ReactNode } from "react"
+import type { ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import { filmCopy } from "@/copy/film-copy"
 import { ancestorsOf, type SlideGeometry } from "@/editing/slide-geometry"
@@ -30,7 +30,7 @@ export function FilmParents({
 }) {
   const wide = Math.max(least, spot.width)
   const [id, ...others] = ids
-  const parents = id === undefined || others.length > 0 ? [] : ancestorsOf(geometry, id).slice(0, -1)
+  const parents = id === undefined || others.length > 0 ? [] : ancestorsOf(geometry, id).slice(0, -1).toReversed()
   return (
     <div
       className="absolute flex h-6 max-w-full items-center text-[length:var(--type-caption)] whitespace-nowrap text-quiet"
@@ -50,22 +50,23 @@ export function FilmParents({
           className="flex min-w-0 items-center overflow-hidden"
         >
           {parents.map((each) => (
-            <Fragment key={each.id}>
-              <Button
-                type="button"
-                variant="muted"
-                size="panel-caption"
-                onPointerEnter={() => onHover(each.id)}
-                onPointerLeave={() => onHover(null)}
-                onClick={() => {
-                  onHover(null)
-                  onPick(each.id)
-                }}
-              >
-                {name(each.id)}
-              </Button>
-              <span aria-hidden="true">›</span>
-            </Fragment>
+            <Button
+              key={each.id}
+              type="button"
+              variant="muted"
+              size="panel-caption"
+              onPointerEnter={() => onHover(each.id)}
+              onPointerLeave={() => onHover(null)}
+              onClick={() => {
+                onHover(null)
+                onPick(each.id)
+              }}
+            >
+              <span aria-hidden="true" className="mr-1">
+                ‹
+              </span>
+              {name(each.id)}
+            </Button>
           ))}
         </nav>
       )}

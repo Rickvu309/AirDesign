@@ -13,12 +13,14 @@ export function PullSign({
   moment,
   now,
   at: { start, bpm, beatWidth, total },
+  top,
 }: {
   readonly held: HeldMoment
   readonly times: ShotTimes
   readonly moment: Moment
   readonly now: Stands
   readonly at: LineAt
+  readonly top: number
 }) {
   const inSeconds = (beats: number) => (beats * 60) / bpm
   const isPast = Math.abs(past) * beatWidth > pressed
@@ -32,12 +34,12 @@ export function PullSign({
     <span
       role="status"
       className={cn(
-        "pointer-events-none absolute -top-9 z-30 rounded-[var(--shape-segment)] px-2 py-1.5 text-center text-[length:var(--type-badge)] leading-none font-medium whitespace-nowrap tabular-nums",
+        "pointer-events-none absolute z-30 rounded-[var(--shape-segment)] px-2 py-1.5 text-center text-[length:var(--type-badge)] leading-none font-medium whitespace-nowrap tabular-nums",
         stop === undefined
           ? "bg-foreground text-white"
           : "bg-white text-foreground shadow-[0_0_0_1px_var(--line),0_8px_20px_var(--black-20)]",
       )}
-      style={{ left, minWidth: wide }}
+      style={{ left, top, minWidth: wide }}
     >
       {words}
     </span>

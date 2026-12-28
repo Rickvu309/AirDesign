@@ -61,6 +61,11 @@ export function rowsOf(moments: readonly Moment[], pixels: number): readonly Row
   return rows.toSorted((one, other) => one.moment.line.start - other.moment.line.start || one.index - other.index)
 }
 
+export const happeningAt = (rows: readonly Row[], clock: (beat: number) => number, beat: number) =>
+  rows
+    .filter(({ moment: { line, seen } }) => clock(line.start) <= beat && beat <= Math.max(clock(line.end), clock(seen)))
+    .toSorted(matter)[0]?.index
+
 type PlaceOf = (beat: number) => number
 
 function placed(words: readonly Row[], width: number, placeOf: PlaceOf): ReadonlyMap<number, number> | null {

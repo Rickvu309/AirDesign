@@ -1,18 +1,22 @@
 import type { NodeId } from "@airdesign/doom"
 import type { ShotTimes } from "@airdesign/film/layers"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { Button } from "@/components/ui/button"
 import { filmMomentsCopy as copy } from "@/copy/film-moments-copy"
 import { cn } from "@/lib/class-names"
-import { type Moment, namesIn, type Row, rowsOf } from "./happenings"
+import type { Watched } from "@/lib/watched"
+import { happeningAt, type Moment, namesIn, type Row, rowsOf } from "./happenings"
 import { type HeldMoment, type PullKind, seenAt, snapsOf, type Stands } from "./moment-pull"
 import { PullSign } from "./pull-sign"
 import type { Moments } from "./use-moments"
 import { usePull } from "./use-pull"
 
-const [firstRow, nextRow] = [28, 23]
-export const lineRoom = (all: readonly (ShotTimes | undefined)[], pixels: number) =>
+const [firstRow, nextRow, signTop] = [28, 23, 36]
+export const lineRoom = (all: readonly (ShotTimes | undefined)[], pixels: number, isLow: boolean) =>
   firstRow +
-  (all.some((times) => times !== undefined && rowsOf(times.moments, pixels).some(({ row }) => row === 1)) ? nextRow : 0)
+  (!isLow && all.some((times) => times !== undefined && rowsOf(times.moments, pixels).some(({ row }) => row === 1))
+    ? nextRow
+    : 0)
 
 export type LineAt = {
   readonly start: number
@@ -22,7 +26,16 @@ export type LineAt = {
 }
 type Pulls = Pick<Moments, "held" | "onHold" | "onMoved"> & { readonly onSee: (beat: number) => void }
 
+type Playhead = { readonly frame: Watched<number>; readonly beat: () => number }
+const still = () => () => undefined
+
+type Under = { readonly hand: boolean; readonly keys: boolean; readonly stays: 0 | 1 }
+
 type Drawn = {
+  readonly top: number
+  readonly isAlone: boolean
+  readonly isByKeys: boolean
+  readonly beside: number
   readonly from: number
   readonly to: number
   readonly name: number | undefined
@@ -32,9 +45,9 @@ type Drawn = {
 }
 
 function MomentLine({
-  row: { index, row, words, long, moment },
+  row: { index, words, long, moment },
   rows,
-  drawn: { from, to, name, now, isHeld, isPale },
+  drawn: { top, isAlone, isByKeys, beside, from, to, name, now, isHeld, isPale },
   selected,
   slows,
   times,
@@ -75,7 +88,7 @@ function MomentLine({
   const [moves, slower] = [usePull(pullOf("by")), usePull(pullOf("longer"))]
   const wide = Math.max(3, to - from)
   const lifted = isHeld && pulls?.held?.kind === "by"
-  const onTouch = "opacity-0 group-hover/moment:opacity-100 focus-within:opacity-100"
+  const onTouch = cn("opacity-0 group-hover/moment:opacity-100", isByKeys ? "focus-within:opacity-100" : "")
   const seen =
     name === undefined
       ? onTouch
@@ -85,8 +98,12 @@ function MomentLine({
   const takes = ((now.end - now.start) * 60) / bpm
   return (
     <div
-      className={cn("group/moment absolute inset-x-0 h-5.75", isHeld ? "z-20" : "hover:z-10 focus-within:z-10")}
-      style={{ top: row * nextRow, opacity: isPale ? 0.45 : 1, pointerEvents: "none" }}
+      className={cn(
+        "group/moment absolute inset-x-0 h-5.75",
+        isHeld ? "z-20" : cn("hover:z-10", isByKeys ? "focus-within:z-10" : ""),
+        isAlone && name !== undefined ? "z-1" : "",
+      )}
+      style={{ top, opacity: isPale ? 0.45 : 1, pointerEvents: "none" }}
       data-film-moment={words}
       {...(pulls === null ? {} : moves)}
     >
@@ -121,13 +138,13 @@ function MomentLine({
           isHeld ? "opacity-100" : seen,
           lifted
             ? "bg-white shadow-[0_0_0_1.5px_var(--primary),0_6px_14px_var(--black-20)]"
-            : name === undefined
+            : name === undefined || top < 0
               ? "bg-white shadow-[0_0_0_1px_var(--line)]"
               : "",
         )}
         style={{
-          left: lifted || name === undefined ? from : name,
-          pointerEvents: name === undefined && !isHeld ? "none" : "auto",
+          left: lifted ? from : (name ?? beside),
+          pointerEvents: name === undefined && !isHeld && !isAlone ? "none" : "auto",
         }}
       >
         <Button
@@ -168,6 +185,7 @@ export function ShotLine({
   beats,
   at,
   selected,
+  low,
   pulls,
   onGo,
 }: {
@@ -176,6 +194,7 @@ export function ShotLine({
   readonly beats: number
   readonly at: LineAt
   readonly selected: boolean
+  readonly low: Playhead | null
   readonly pulls: Pulls | null
   readonly onGo: (beat: number, layer: string | undefined) => void
 }) {
@@ -184,8 +203,32 @@ export function ShotLine({
   const placeOf = (beat: number) => clock(beat) * beatWidth
   const width = beats * beatWidth - 2
   const rows = rowsOf(times.moments, beatWidth)
-  const names = namesIn(rows, width, placeOf)
   const held = pulls?.held?.slide === slide ? pulls.held : null
+  const [under, setUnder] = useState<Under>({ hand: false, keys: false, stays: 0 })
+  const isOpen = low !== null && (under.hand || under.keys || held !== null) && rows.some(({ row }) => row === 1)
+  const happening = useSyncExternalStore(low?.frame.subscribe ?? still, () =>
+    low === null ? undefined : happeningAt(rows, clock, low.beat()),
+  )
+  const rowOf = (index: number | undefined) => rows.find((row) => row.index === index)?.row ?? 0
+  const reach = (by: Partial<Under>) =>
+    setUnder((was) => ({ ...was, ...by, ...(was.hand || was.keys ? {} : { stays: rowOf(happening) }) }))
+  const line = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const host = line.current
+    const leave = () => setUnder((was) => ({ ...was, hand: false }))
+    host?.addEventListener("pointerleave", leave)
+    return () => host?.removeEventListener("pointerleave", leave)
+  }, [])
+  const stays = under.hand || under.keys ? under.stays : rowOf(held?.index)
+  const strip = { from: -at.start * beatWidth, to: (at.total - at.start) * beatWidth }
+  const besideOf = ({ long }: Row, { start }: Pick<Stands, "start">) => {
+    const edge = Math.max(width, Math.min(long, strip.to))
+    return Math.max(strip.from, Math.min(placeOf(start), edge - long))
+  }
+  const names =
+    low === null
+      ? namesIn(rows, width, placeOf)
+      : new Map(rows.flatMap((row) => (row.index === happening ? [[row.index, besideOf(row, row.moment.line)]] : [])))
   const lineNow = ({ index, moment }: Row): Stands => held?.lines[index] ?? { ...moment.line, comes: false }
   const mine = held === null ? undefined : rows.find(({ index }) => index === held.index)
   const nameAt = ({ index, long, moment }: Row, { start }: Stands) => {
@@ -205,10 +248,25 @@ export function ShotLine({
   const fits = pulls !== null && beats === times.beats
   return (
     <div
-      className="group/line absolute inset-x-0 top-full select-none"
-      style={{ height: lineRoom([times], beatWidth) }}
+      className={cn("group/line absolute inset-x-0 top-full select-none", isOpen ? "z-20" : "")}
+      style={{ height: lineRoom([times], beatWidth, low !== null) }}
+      ref={line}
       data-film-line
+      onPointerEnter={({ pointerType }) => {
+        if (pointerType !== "touch") reach({ hand: true })
+      }}
+      onFocus={({ target }) => reach({ keys: target.matches(":focus-visible") })}
+      onBlur={({ currentTarget, relatedTarget }) => {
+        if (!currentTarget.contains(relatedTarget)) reach({ keys: false })
+      }}
     >
+      {isOpen ? (
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 rounded-b-md border-t border-line bg-white"
+          style={{ top: -nextRow, height: nextRow }}
+        />
+      ) : null}
       {rows.length > 0
         ? null
         : times.stirs.map(({ start, end }) => (
@@ -226,6 +284,10 @@ export function ShotLine({
         const next = rows.find((each) => each.row === row.row && each.moment.line.start > moment.line.start)
         const until = next === undefined ? width : placeOf(lineNow(next).start) - 2
         const drawn: Drawn = {
+          top: low === null ? row.row * nextRow : isOpen && row.row !== stays ? -nextRow : 0,
+          isAlone: low !== null,
+          isByKeys: low === null || under.keys,
+          beside: besideOf(row, now),
           from,
           to: until > from ? Math.min(placeOf(now.end), until) : placeOf(now.end),
           name: names.has(index) && !isUnder(row) ? nameAt(row, now).left : undefined,
@@ -244,7 +306,14 @@ export function ShotLine({
         )
       })}
       {held === null || mine === undefined ? null : (
-        <PullSign held={held} times={times} moment={mine.moment} now={lineNow(mine)} at={at} />
+        <PullSign
+          held={held}
+          times={times}
+          moment={mine.moment}
+          now={lineNow(mine)}
+          at={at}
+          top={isOpen ? -signTop - nextRow : -signTop}
+        />
       )}
     </div>
   )
