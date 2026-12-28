@@ -43,6 +43,7 @@ const wireRefusals = [
   "waiting",
   "unsplit",
   "blurry",
+  "covered",
   "other",
   "subject",
   ...filmFaults,

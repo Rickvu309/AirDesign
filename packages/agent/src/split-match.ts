@@ -5,6 +5,7 @@ import type { Split } from "./split-layers.js"
 import { type Held, heldOf, partHeld, thingsIn } from "./split-like.js"
 import { alike } from "./split-merge.js"
 import { type Pair, pairsOf, type Thing } from "./split-pairs.js"
+import { insideOf, type Over } from "./split-phone.js"
 
 export type Spot = { readonly x: number; readonly y: number }
 export type Screen = {
@@ -16,9 +17,12 @@ export type Screen = {
 type FromScreen = { readonly tree: doom.TreeNode; readonly layer: SplitLayer; readonly ink: Spot }
 export type Part = Spot & { readonly thing: Thing; readonly held: Held }
 export type ScreenPart = Part & FromScreen
+export type Card = { readonly box: Over["box"]; readonly stays: boolean }
 export type Both = { readonly old: ScreenPart; readonly fresh: ScreenPart }
 
 const same = 0.5
+const lines = 2
+const isBlock = (a: Thing, b: Thing) => a.sort === "picture" && b.sort === "words" && a.box.h > lines * b.box.h
 
 export const fine = (value: number) => Math.round(value * 1_000) / 1_000
 export const apart = (a: Spot, b: Spot | undefined): Spot => ({ x: a.x - (b?.x ?? 0), y: a.y - (b?.y ?? 0) })
@@ -111,12 +115,17 @@ export function matchOf(
   [before, after]: readonly [Screen, Screen],
   wide: number,
   aside: ReadonlySet<string>,
+  card: Card | undefined,
 ) {
   const [was, now] = [screenParts(before, wide), screenParts(after, wide)]
   const film = partsOf(heldOf(view, parts), wide, () => ({})).filter(({ thing }) => !aside.has(thing.key))
   const things = (each: readonly Part[]) => each.map(({ thing }) => thing)
   const [wasBy, nowBy, filmBy] = [byKey(was), byKey(now), byKey(film)]
-  const pairs = pairsOf(things(now), things(was))
+  const isCarded = ({ layer }: ScreenPart) => card !== undefined && insideOf([layer], card).length > 0
+  const isLifted = (part: ScreenPart) => card?.stays === false && isCarded(part)
+  const pairs = pairsOf(things(now), things(was)).filter(
+    (pair) => !isLifted(wasBy.get(pair.was.key)!) && !isBlock(pair.now, pair.was) && !isBlock(pair.was, pair.now),
+  )
   const nowOf = new Map(pairs.map((pair) => [pair.was.key, pair.now.key]))
   const wasOf = new Map([...nowOf].map(([old, fresh]) => [fresh, old]))
   const filmed = filmPairs(film, was)
@@ -139,6 +148,8 @@ export function matchOf(
     now,
     pairs,
     isLeftOut: (part: ScreenPart) => leftOut.has(part.thing.key),
+    isCarded,
+    isLifted,
     film,
     filmBy,
     both,

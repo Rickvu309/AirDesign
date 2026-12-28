@@ -7,6 +7,7 @@ import type { Check } from "./split-check.js"
 import { heldOf, thingsIn } from "./split-like.js"
 import {
   type Both,
+  type Card,
   heldAll,
   type Match,
   matchOf,
@@ -29,6 +30,7 @@ type Laid = {
   readonly original: { readonly box: doom.Props["box"]; readonly fills: doom.Props["fills"] }
   readonly message: string | undefined
   readonly covers: boolean
+  readonly card: Card | undefined
 }
 export type Swap = {
   readonly intent: Redraw
@@ -122,13 +124,13 @@ export function swapOf(
   view: doom.Doom,
   frame: doom.Node,
   screens: readonly [Screen, Screen],
-  { wide, scale, sharp, original, message, covers: isCovering }: Laid,
+  { wide, scale, sharp, original, message, covers: isCovering, card }: Laid,
 ): { readonly swap: Swap; readonly check: Check } {
   const { parts, original: under, page, covered: hadUnder } = shownParts(view, frame.id)
   const named = doom.descendantsOf(view, frame.id).filter((node) => doom.propOf(node, "name") === message)
   const old = named.filter((node) => doom.propOf(node, "hidden") === true)
   const aside = new Set(named.flatMap(({ id }) => [id, ...doom.descendantsOf(view, id).map((each) => each.id)]))
-  const match = matchOf(view, parts, screens, wide, aside)
+  const match = matchOf(view, parts, screens, wide, aside, card)
   const { film, filmBy, both, above } = match
   const props = new Map<doom.NodeId, Values>()
   const set = (id: doom.NodeId, values: Values) => {
@@ -160,7 +162,8 @@ export function swapOf(
     const pair = both(own)
     if (pair === undefined) continue
     const id = own.thing.key as doom.NodeId
-    if (astray.has(pair.fresh) && sameWords(own.thing.text, pair.old.thing.text)) {
+    const isInCard = match.isCarded(pair.old) && out.has(pair.fresh)
+    if (isInCard || (astray.has(pair.fresh) && sameWords(own.thing.text, pair.old.thing.text))) {
       set(id, redrawn(own, pair, places, { scale, sharp, keptOut: true }).values)
       veil(own, pair)
       continue

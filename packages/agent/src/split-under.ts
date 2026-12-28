@@ -1,7 +1,8 @@
 import type { SplitPart, TraceCrop } from "./deck-host.js"
 import type { SplitLayer } from "./split-groups.js"
 import { appWordsIn } from "./split-phone.js"
-import { sameWords } from "./split-says.js"
+import { misread, sameWords } from "./split-says.js"
+import { hasLetters } from "./split-units.js"
 
 type Spot = { readonly x: number; readonly y: number; readonly scale: number }
 type Box = SplitPart["box"]
@@ -9,6 +10,7 @@ type Box = SplitPart["box"]
 const half = 0.5
 const near = 4
 const leastSame = 2
+const [nextTo, level] = [0.3, 0.4]
 
 const [rightOf, bottomOf] = [({ x, w }: Box) => x + w, ({ y, h }: Box) => y + h]
 const says = (part: SplitPart) => (part.kind === "shape" ? "" : (part.text ?? ""))
@@ -93,6 +95,25 @@ export function sharesWords(parts: readonly SplitLayer[], message: readonly Spli
     said.filter((text) => parts.some((part) => part.kind !== "group" && sameWords(says(part), text))).length >=
     leastSame
   )
+}
+
+export function isStillUnder(
+  old: readonly SplitPart[],
+  fresh: readonly SplitPart[],
+  over: TraceCrop,
+  [from, to]: readonly [Spot, Spot],
+): boolean {
+  const lined = (parts: readonly SplitPart[]) => parts.filter((part) => hasLetters({ text: says(part) }))
+  const [was, now] = [lined(old), lined(fresh.map((part) => laidAt(part, from, to)))]
+  if (!was.some(({ box }) => inside(box, over))) return true
+  const isNext = ({ box }: SplitPart) => box.y >= bottomOf(over) && box.y < bottomOf(over) + nextTo * over.w
+  const isIn = (parts: readonly SplitPart[]) => (part: SplitPart) =>
+    parts.some((each) => {
+      const [a, b] = [each.box, part.box]
+      const isThere = Math.abs(a.x - b.x) < b.h && Math.abs(a.y - b.y) < level * b.h
+      return isThere && (sameWords(says(each), says(part)) || misread(says(each), says(part)))
+    })
+  return was.filter(isNext).every(isIn(now)) && now.filter(isNext).every(isIn(was))
 }
 
 export function withUnder(

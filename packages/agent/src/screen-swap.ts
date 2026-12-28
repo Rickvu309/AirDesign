@@ -7,17 +7,17 @@ import { type SplitLayer, withGroups } from "./split-groups.js"
 import { checkedSwap } from "./split-check.js"
 import { layersIn, shapeLook, type Split } from "./split-layers.js"
 import { isSamePage, scaleFor, snap } from "./split-page.js"
-import { blurryFor } from "./split-needs.js"
+import { blurryFor, coveredNote } from "./split-needs.js"
 import { screenshotFills, shownOf, shownParts } from "./split-piece.js"
 import { insideOf, messageOver } from "./split-phone.js"
 import { type Swap, swapOf } from "./split-swap.js"
-import { sharesWords, withUnder } from "./split-under.js"
+import { isStillUnder, sharesWords, withUnder } from "./split-under.js"
 
 type Refused = Extract<PhotoSplit, { readonly ok: false }>
 type Spot = { readonly x: number; readonly y: number; readonly scale: number }
 export type Swapped =
   | ({ readonly ok: true; readonly whole?: true } & Swap)
-  | { readonly ok: false; readonly refusal: "unsplit" | "other" | "blurry"; readonly note: string }
+  | { readonly ok: false; readonly refusal: "unsplit" | "other" | "blurry" | "covered"; readonly note: string }
   | Refused
 export type SwapAsk = {
   readonly view: doom.Doom
@@ -29,6 +29,7 @@ export type SwapAsk = {
 }
 
 const mostLayers = 2_000
+const nearly = 0.02
 
 const noChange = {
   changed: new Map(),
@@ -77,7 +78,8 @@ function wholeSwap(layer: doom.Node, asset: StoredPicture, [was, now]: readonly 
   return { ok: true, whole: true, ...noChange, intent, names }
 }
 
-const refuse = (refusal: "unsplit" | "other" | "blurry", note: string) => ({ ok: false, refusal, note }) as const
+const refuse = (refusal: "unsplit" | "other" | "blurry" | "covered", note: string) =>
+  ({ ok: false, refusal, note }) as const
 
 const grouped = (split: Extract<PhotoSplit, { readonly ok: true }>): Split => {
   const layers = withGroups(split.layers)
@@ -110,6 +112,12 @@ const laidIn = (box: TraceCrop, from: Spot, to: Spot): TraceCrop => ({
   w: (box.w * from.scale) / to.scale,
   h: (box.h * from.scale) / to.scale,
 })
+
+const isLaid = (layers: readonly SplitPart[], over: TraceCrop) =>
+  layers.some(({ kind, box }) => {
+    const off = [box.x - over.x, box.y - over.y, box.x + box.w - over.x - over.w]
+    return kind !== "words" && off.every((each) => Math.abs(each) < nearly * over.w)
+  })
 
 const pageOf = ({ layers }: { readonly layers: readonly SplitLayer[] }) => layers.find(({ parent }) => parent < 0)!
 
@@ -148,6 +156,12 @@ function originalAfter(
   const crop = { x: (x - all.x) / all.w, y: (y - all.y) / all.h, w: Math.min(1, w / all.w), h: Math.min(1, h / all.h) }
   return { fills: [{ kind: "image", asset, fit: "crop", crop } as const], box: { ...box, x, y, w, h } }
 }
+
+const isSeen = (box: TraceCrop, { x, y, scale }: Spot, window: TraceCrop) =>
+  x + box.x * scale < window.x + window.w &&
+  x + (box.x + box.w) * scale > window.x &&
+  y + box.y * scale < window.y + window.h &&
+  y + (box.y + box.h) * scale > window.y
 
 function screenHolding(view: doom.Doom, id: doom.NodeId) {
   for (let at = view.nodes.get(id); at !== undefined; at = view.nodes.get(doom.parentOf(at)?.id as doom.NodeId)) {
@@ -209,7 +223,16 @@ export async function screenSwap({ view, target, asset, words, split, size }: Sw
     return refuse("other", "This looks like another page of the app: almost none of its words are on the old one.")
   const scale = scaleFor(before, after, at.scale, shown.all.w)
   const spot = { x: box.x + shown.all.x, y: box.y + shown.all.y, scale }
-  const { message } = now
+  const window = { ...shown.at, x: at.x, y: at.y }
+  const isInShot = now.message !== undefined && isSeen(now.message.box, spot, window)
+  const message = isInShot ? now.message : undefined
+  const stood = seen.message === undefined ? messageOver(old.layers, old) : undefined
+  const [then, there] = [before.layers, after.layers].map((layers) => layers.filter(({ parent }) => parent >= 0))
+  if (message !== undefined) {
+    const over = laidIn(message.box, spot, at)
+    if (shown.crop !== undefined || stood !== undefined || !isStillUnder(then!, there!, over, [spot, at]))
+      return refuse("covered", coveredNote(message.name))
+  }
   const whole =
     message === undefined
       ? after
@@ -222,7 +245,6 @@ export async function screenSwap({ view, target, asset, words, split, size }: Sw
             [at, spot],
           ),
         }
-  const window = { ...shown.at, x: at.x, y: at.y }
   const inWindow = grouped(shown.crop === undefined ? whole : within(whole, spot, window))
   const { swap, check } = swapOf(view, frame, [screenOf(grouped(before), at), screenOf(inWindow, spot)], {
     wide: shown.at.w,
@@ -230,11 +252,12 @@ export async function screenSwap({ view, target, asset, words, split, size }: Sw
     sharp: Math.abs(at.scale / scale - 1) < snap,
     message: lying?.name,
     covers: message !== undefined,
+    card: stood && { box: stood.box, stays: isLaid(there!, laidIn(stood.box, at, spot)) },
     original: originalAfter(asset, box, spot, after, shown.crop === undefined ? undefined : window),
   })
   const checked = checkedSwap(view, frame, swap, check)
-  const [then, maybe] = [messageOver(old.layers, old), messageOver(fresh.layers, fresh)]
-  const isNews = message === undefined && maybe !== undefined && maybe.from !== then?.from
+  const maybe = messageOver(fresh.layers, fresh)
+  const isNews = now.message === undefined && maybe !== undefined && maybe.from !== stood?.from
   return {
     ok: true,
     ...checked,

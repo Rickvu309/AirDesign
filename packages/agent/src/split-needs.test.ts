@@ -172,3 +172,18 @@ it("doesn't put a sender's phone number into a layer's name", async () => {
   expect(isHidden("Message on top")).toBe(true)
   expect(JSON.stringify(answer.result)).not.toContain("912")
 })
+
+it("names a tall message that melted into the ground behind it", async () => {
+  const ground = { ...header, box: boxOf([0, 0, 1170, 560]) }
+  const tall = [drawn("Icon", [70, 240, 110, 110]), ...over.slice(1), says("Bring the key", [200, 360, 300, 40])]
+  const { answer } = await splitting(phone, [ground, ...inside(1, [...bar, ...tall]), ...app.slice(1)])
+  expect(answer.result.note).toContain('from "Mum", may be a message')
+})
+
+it("keeps a card that the app's own button lies on", async () => {
+  const button = { ...header, name: "Button", box: boxOf([450, 260, 220, 90]) }
+  const parts = [...bar, ...over, button, ...inside(8, [says("Track", [500, 280, 120, 40])]), ...app, tabs]
+  const { answer, isHidden } = await splitting(phone, parts)
+  expect(isHidden("Mum")).toBe(false)
+  expect(answer.result.note).toContain('from "Mum", may be a message')
+})

@@ -93,7 +93,7 @@ function unseen(own: Part, { above }: Match, over: readonly Thing[]): boolean {
 
 function isAway(match: Match, over: (own: Part) => readonly Thing[]) {
   return (part: ScreenPart) => {
-    if (match.isLeftOut(part)) return false
+    if (match.isLeftOut(part) || match.isLifted(part)) return false
     const own = match.filmFor(part)
     if (own === undefined || unseen(own, match, over(own))) return true
     const [mine, its] = [own.thing.text, saidBy(part.thing)]

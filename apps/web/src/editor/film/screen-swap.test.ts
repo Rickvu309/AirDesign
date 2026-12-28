@@ -85,6 +85,14 @@ it.each([
   expect(pushed).toEqual([])
 })
 
+it("asks for the screenshot without the message when that hides what the app changed", async () => {
+  const said = vi.spyOn(toast, "refusal")
+  const { pushed, end } = editor({ ok: false, refusal: "covered" })
+  await end()
+  expect(said.mock.calls.join()).toContain(filmCopy.screens.covered)
+  expect(pushed).toEqual([])
+})
+
 it("asks again when something was hidden while the answer was on its way", async () => {
   const card = doom.nodeId("first:2")
   const hidden = edited(film, [{ node: card, prop: "hidden", value: true }])

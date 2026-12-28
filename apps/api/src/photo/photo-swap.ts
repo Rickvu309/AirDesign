@@ -45,7 +45,8 @@ export function photoSwapRoute<Visit>({ jsonRoute }: JsonHttp<Visit>, at: At<Vis
     return swapped.refusal === "limit" ||
       swapped.refusal === "other" ||
       swapped.refusal === "unsplit" ||
-      swapped.refusal === "blurry"
+      swapped.refusal === "blurry" ||
+      swapped.refusal === "covered"
       ? { ok: false, refusal: swapped.refusal }
       : wired(swapped.refusal as PhotoRefused["refusal"])
   })

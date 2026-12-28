@@ -12,9 +12,9 @@ const barHigh = 0.065
 const [bandFrom, bandTo] = [0.03, 0.12]
 const [leftmost, rightmost, rightEnd] = [0.45, 0.6, 0.85]
 const [cardWide, cardHigh] = [0.85, 0.2]
-const sameHigh = 0.25
 const [touching, tight] = [0.0018, 0.013]
 const slim = 0.4
+const sameHigh = 0.25
 const [iconWide, iconRoom] = [0.25, 0.15]
 const fewestSlivers = 3
 const spread = 0.9
@@ -44,6 +44,8 @@ export function statusBar<Own extends Part>(parts: readonly Own[], size: Sized):
   return !isForeign && own.some(({ box }) => box.x > 0.6 * size.width) ? own : []
 }
 
+const senderIn = (part: Part | undefined) => (part?.kind === "words" ? saidIn(part).split("\n")[0]! : "")
+
 export type Over = { readonly from: string; readonly isSure: boolean; readonly box: Part["box"] }
 
 export function messageOver(parts: readonly Part[], size: Sized): Over | undefined {
@@ -58,17 +60,20 @@ export function messageOver(parts: readonly Part[], size: Sized): Over | undefin
     const [middle, bottom] = [middleOf(time), box.y + box.h]
     return isWide && box.h < cardHigh * size.height && box.y < middle && bottom > middle
   })
-  if (under.length === 0) return undefined
   const beside = inBand
     .filter((part) => part !== time && part.box.x < leftmost * size.width)
     .toSorted((a, b) => Math.abs(middleOf(a) - middleOf(time)) - Math.abs(middleOf(b) - middleOf(time)))[0]
   const near = 0.01 * size.width
-  const below = parts.filter(({ box }) => box.y > Math.max(...under.map((own) => own.box.y + own.box.h)) - near)
+  const icons = parts.filter((part) => {
+    const isLevel = beside !== undefined && part.box.y < middleOf(beside) && bottomOf(part) > middleOf(beside)
+    return isLevel && part.kind !== "words" && part.kind !== "group" && part.box.w < iconWide * size.width
+  })
+  const below = parts.filter(({ box }) => box.y > Math.max(...[...under, time].map(bottomOf)) - near)
   const isAnother = under.some(({ box }) =>
     below.some((part) => {
       const isSameWide = Math.abs(part.box.x - box.x) < near && Math.abs(part.box.w - box.w) < 2 * near
-      const isNext = part.box.y < box.y + 1.5 * box.h
-      return part.kind !== "words" && isNext && isSameWide && Math.abs(part.box.h - box.h) < sameHigh * box.h
+      const isNext = part.box.x > 0 && part.box.y < box.y + 1.5 * box.h
+      return isNext && isSameWide && (part.kind === "shape" || Math.abs(part.box.h - box.h) < sameHigh * box.h)
     }),
   )
   const lines = below.filter(({ kind }) => kind === "words")
@@ -77,10 +82,20 @@ export function messageOver(parts: readonly Part[], size: Sized): Over | undefin
     isAtRight(time) &&
     lines.some(({ box }) => Math.abs(box.x - beside.box.x) < near) &&
     lines.some(({ box }) => Math.abs(box.x + box.w - time.box.x - time.box.w) < near)
-  const icons = parts.filter((part) => {
-    const isLevel = beside !== undefined && part.box.y < middleOf(beside) && bottomOf(part) > middleOf(beside)
-    return isLevel && part.kind !== "words" && part.kind !== "group" && part.box.w < iconWide * size.width
-  })
+  if (under.length === 0) {
+    if (beside === undefined || isRow) return undefined
+    const isIn = parts.some(({ kind, parent, box }) => {
+      const isHolder = parent >= 0 && (kind === "picture" || kind === "shape") && box.w > cardWide * size.width
+      return isHolder && box.y < beside.box.y && box.y + box.h > bottomOf(beside)
+    })
+    const lead = parts.filter(({ kind, box }) => {
+      const isLed = (kind === "shape" || kind === "picture") && box.x + box.w < beside.box.x
+      const isBig = box.w > slim * iconRoom * size.width
+      return isLed && isBig && box.y > from && box.y < bottomOf(beside) + beside.box.h
+    })
+    if (!isIn || (lead.length === 0 && beside.box.x < iconRoom * size.width)) return undefined
+    return { from: senderIn(beside), isSure: false, box: around([...lead, beside, time]) }
+  }
   const box = around([under.at(-1)!, ...icons])
   const [bottom, right] = [box.y + box.h, box.x + box.w]
   const reach = size.height * (under.at(-1)!.kind === "shape" ? touching : tight)
@@ -91,8 +106,13 @@ export function messageOver(parts: readonly Part[], size: Sized): Over | undefin
     const [from, to] = [part.box.y, part.box.y + part.box.h]
     return !isBeside && part.kind !== "group" && from > box.y + near && from < bottom + reach && to > bottom
   })
-  const isSure = isOver && isSigned && !isAnother && !isRow && statusBar(parts, size).length > 0
-  return { from: beside?.kind === "words" ? saidIn(beside).split("\n")[0]! : "", isSure, box }
+  const isOnTop = parts.some(({ kind, parent, box: { y, h } }) => {
+    const holder = parts.find(({ id }) => id === parent)
+    const isLaid = holder?.kind === "shape" && holder.parent >= 0 && holder.box.h < box.h && holder.box.y > box.y
+    return kind === "words" && isLaid && y < bottom - near && y + h > bottom + near
+  })
+  const isSure = isOver && !isOnTop && isSigned && !isAnother && !isRow && statusBar(parts, size).length > 0
+  return { from: senderIn(beside), isSure, box }
 }
 
 function around(parts: readonly Part[]): Part["box"] {

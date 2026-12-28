@@ -38,11 +38,11 @@ const screen = (parts: readonly SplitPart[]) => {
 
 type Deck = Awaited<ReturnType<typeof splitDeck>>
 
-async function phoneIn(deck: Deck, was: readonly SplitPart[]) {
+async function phoneIn(deck: Deck, was: readonly SplitPart[], h = 1017) {
   deck.later.push(screen(was))
-  const fill = `{ image: "brand:figma.com" }`
+  const fill = `{ image: "brand:figma.com", fit: "fill" }`
   const made = await deck.run(
-    `split({ target: insert({ parent: slide, kind: "picture", name: "Phone", fill: ${fill}, box: { x: 700, y: 20, w: 470, h: 1017 } }) })`,
+    `split({ target: insert({ parent: slide, kind: "picture", name: "Phone", fill: ${fill}, box: { x: 700, y: 20, w: 470, h: ${h} } }) })`,
   )
   return made.result.id as string
 }
@@ -129,5 +129,52 @@ it.each([
 it("names a card that comes with the new screenshot and may be a message", async () => {
   const priced = [...list, says("€12", [900, 700, 80, 34]), says("€9", [900, 800, 60, 34])]
   const { answer } = await swapping([...bar("9:07"), title, ...priced], [...bar("9:41"), ...message, ...priced])
+  expect(answer.result.note).toContain('from "Mum", may be a message')
+})
+
+const covering = (rows: readonly SplitPart[]) => [...bar("9:41"), half, ...message, ...rows]
+
+it("changes nothing when the app changed right under the message, and asks for the screenshot without it", async () => {
+  const [seen, other] = [row("Move the palm", 520), row("Cut the ivy", 520)]
+  const { answer, shown } = await swapping([...bar("9:07"), title, half, seen, ...list], covering([other, ...list]))
+  expect(answer).toMatchObject({ ok: false, refusal: "covered" })
+  expect(answer.note).toContain('"Message from Mum" lies over the top of the new screenshot')
+  expect(shown).toEqual(["Good morning", "Move the palm", "Water the fern", "Turn the basil", "Feed the cactus"])
+})
+
+it("changes nothing when a message lies over a screenshot that the film shows cut", async () => {
+  const deck = await splitDeck(undefined, { width, height })
+  const target = await phoneIn(deck, [...bar("9:07"), ...app], 940)
+  deck.later.push(screen([...bar("9:07"), ...app]), screen(covering(list)))
+  const answer = await deck.run(`split({ target: "${target}", image: "brand:figma.com" })`)
+  expect(answer).toMatchObject({ ok: false, refusal: "covered" })
+})
+
+const priced = [...list, says("\u20ac12", [900, 700, 80, 34]), says("\u20ac9", [900, 800, 60, 34])]
+const maybe = [...bar("9:41"), ...message, ...priced]
+
+it.each([
+  ["hidden", (id: string) => `update({ target: "${id}", hidden: true })`],
+  ["rewritten", (id: string) => `update({ target: "${id}", text: "Hello" })`],
+])("takes a card that was perhaps a message away with its screenshot, after a line was %s", async (_, edit) => {
+  const clean = [...bar("9:07"), title, ...priced]
+  const deck = await splitDeck(undefined, { width, height })
+  const target = await phoneIn(deck, clean)
+  await deck.run(edit(deck.named("Good morning").id))
+  for (const screens of [
+    [clean, maybe],
+    [maybe, clean],
+  ]) {
+    deck.later.push(...screens.map(screen))
+    expect((await deck.run(`split({ target: "${target}", image: "brand:figma.com" })`)).ok).toBe(true)
+  }
+  const shown = shownIn(deck.fold(), target)
+  expect(shown).toEqual(expect.arrayContaining(priced.map(({ name }) => name)))
+  for (const { name } of [title, ...message]) expect(shown).not.toContain(name)
+})
+
+it("names a card again that may be a message when the last one from the same sender was left out", async () => {
+  const sure = covering(priced)
+  const { answer } = await swapping(sure, maybe)
   expect(answer.result.note).toContain('from "Mum", may be a message')
 })
