@@ -99,7 +99,7 @@ camera({
 
 `act({ do, target, …start })` plays what a person or an app does, with the times real apps have. It makes ordinary moves that you can change. The start is `at`, `after` or `with`, and `plus`. The start is when the hand sets off: it presses one to two beats later. So after typing, `plus: -0.6`.
 
-- `press` takes `pointer`, an arrow. It comes, stops beside the words, dips, and the button gives way. `tap` takes a round finger, which appears in place and is gone again. Without `pointer` only the layer gives way.
+- `press` takes `pointer`, an arrow. It comes, stops beside the words, dips, and the button gives way. `tap` takes a round finger, which appears in place and is gone again: `show` keeps it away until then. Without `pointer` only the layer gives way.
 - `drag` takes `pointer` and `to`, a layer or a point such as `[960, 540]`. `carry` goes along. The way is an arc, sideways first. In one column or line of like layers, the ones it passes make room. Name them in `over` for anything else, `over: []` for none. To go from one frame to another, the layer lies straight in the shot, above both.
 - `selects` beside `press` or `drag` is the selection you drew around the layer: it shows when the pointer goes down, and `drag` takes it along.
 - `type` types a text you wrote whole, with rests after sentences, and the caret stays a while. `rate` is letters in a beat, 16 when left out. `hint` is the grey text it replaces.
@@ -161,11 +161,11 @@ animate({ target: title, after: opens, plus: -0.3, by: "word", every: 0.12, feel
 
 ## Look at it as it moves
 
-You can't judge movement from the design. After every change that moves something, look:
+You can't judge movement from the design. Look at it moving:
 
 - `screenshot({ target: shot })` shows the moments that matter: middles, landings, presses, the join. The beat is written over each. `screenshot()` does it for the whole film.
 - `screenshot({ target: shot, beats: [2, 2.2, 2.4, 2.6] })` goes slowly through one second that feels wrong; `beats: { from: 2, to: 3 }` gives twelve. One beat gives one large picture.
-- `film` beside the whole sheet says how much of the time nothing, a small part or a large part moves, what each join `carried`, and in `plays` what moves when. In real app films nothing moves for about 40% of the time, and a large part for about 35%.
+- `film` beside the whole sheet says how much of the time nothing, a small part or a large part moves, what each join `carried`, and in `plays` what moves when. In good app films nothing moves for about a quarter of the time, most of it the name at the end, and a large part for more than half.
 - `problems` beside a picture name what was measured: a join that carries nothing, words that jump by a few pixels, go before they are read, lie on other words, touch both sides of the picture or are cut by its edge while it rests, a press that changes nothing, an empty picture, a move nobody sees, a picture that flashes more than three times a second, something parked outside whose edge still shows, a still picture whose words are too small for a phone, no words that are ever large, an end that does not rest. Clear them, or know why not.
 
 `shift({ shot, from: 4, by: 1 })` moves everything that starts at beat 4 or later, with all that is tied to it, and makes the shot that much longer. A rest between the `steps` of a move that began before gets longer too. A `by` below zero pulls it all forward and shortens that rest.

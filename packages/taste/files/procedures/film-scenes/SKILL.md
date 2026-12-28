@@ -137,7 +137,7 @@ insert({
 
 ## `screen`
 
-Two real screenshots, one just before a press and one after it, as two actors in that order. The button sinks, a wave runs out of it, the pieces of the next screen rise as solids and do what the product does, and the last frame is the real screenshot, flat and sharp. 14 to 20 beats, no words. `film-apps` has the way to make an app film from flat, sharp layers: take this set only when the idea needs depth.
+Two real screenshots, one just before a press and one after it, as two actors in that order. The button sinks, a wave runs out of it, the pieces of the next screen rise as solids and do what the product does, and the last frame is the real screenshot, flat and sharp. 14 to 20 beats, no words. `film-quick` has the way to make an app film from flat, sharp layers: take this set only when the idea needs depth.
 
 The screenshots the person gave are in the film as photos. `before` and `after` are their ids, from `get().photos`.
 

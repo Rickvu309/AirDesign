@@ -3,7 +3,15 @@ import { guide, guides, offeredStyles, quote, styleText } from "@airdesign/taste
 
 import { answered, refused, type Answer } from "./answer.js"
 import type { DeckHost } from "./deck-host.js"
-import { adminGuide, bundledGuides, bundledNote, bundledPages, openFileNotes } from "./instructions.js"
+import {
+  adminGuide,
+  bundledGuides,
+  bundledNote,
+  bundledPages,
+  filmFirst,
+  filmIndexNote,
+  openFileNotes,
+} from "./instructions.js"
 import { offeredStyle, retiredNote } from "./style-choice.js"
 
 function readOptionalName(
@@ -45,6 +53,8 @@ function skillIndex(product: Product) {
   ].join("\n")
   return { markdown, skills: entries }
 }
+
+const usedInFilms = "photo"
 
 const bundles = (product: Product, name: string) => (bundledGuides[product] as readonly string[]).includes(name)
 
@@ -88,8 +98,14 @@ export async function readSkillBeside(raw: unknown, host: DeckHost): Promise<Ans
   const answer = readSkillTool(raw, false, host.admin !== undefined)
   const parsed = readOptionalName(raw, "")
   const tab = host.openTab?.()
-  if (answer.fields.ok !== true || !parsed.ok || parsed.name === undefined || tab === undefined) return answer
+  if (answer.fields.ok !== true || !parsed.ok || tab === undefined) return answer
+  if (parsed.name === undefined) {
+    const file = await host.open(tab.deck)
+    const film = file.ok && deckProduct(file.fold) === "motion"
+    return film ? answered(filmIndexNote, answer.fields) : answer
+  }
   const name = nameIn(parsed.name)
+  if (name === usedInFilms) return answer
   const [bare, read] = productIn(name)
   const differs = () => {
     const text = guide(name, read)?.markdown
@@ -98,6 +114,8 @@ export async function readSkillBeside(raw: unknown, host: DeckHost): Promise<Ans
   const opened = bare === name && name !== adminGuide && differs() ? await host.open(tab.deck) : undefined
   const open = opened?.ok === true ? deckProduct(opened.fold) : read
   if (open === read || guide(name, open)?.markdown === guide(name, read)?.markdown) return answer
+  if (open === "motion" && name === bundledGuides.deck[0])
+    return answered(filmFirst, { ok: true, name: bundledGuides.motion[0], text: bundledPages(open) })
   return answered([answer.fields.note, ...openFileNotes[open]].join(" "), answer.fields)
 }
 
