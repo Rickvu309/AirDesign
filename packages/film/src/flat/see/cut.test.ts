@@ -82,4 +82,15 @@ it("is quiet when a frame inside the picture cuts the words, and not the edge", 
   })
   expect(cutIn([frame(1200)])).toBeUndefined()
   expect(cutIn([frame(2400)])).toMatchObject({ layer: "answer" })
+  const panel = {
+    ...frame(1020),
+    id: "panel",
+    box: { ...box, x: 900, y: 0, w: 1020, h: 1080 },
+    children: [],
+    clip: false,
+  }
+  const under = words("answer", { x: 500, said: "Covered on Thursday by" })
+  const solid = { ...panel, fills: [{ kind: "solid" as const, color: hexOf([20, 90, 60]), opacity: 1 }] }
+  expect(cutIn([under])).toMatchObject({ layer: "answer" })
+  expect(cutIn([under, solid])).toBeUndefined()
 })

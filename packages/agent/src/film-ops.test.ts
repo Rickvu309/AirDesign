@@ -266,4 +266,8 @@ it("lets go of the empty first shot in any order, and never takes the new shot w
   const own = await made.landed(`const one = ${layered.replace("const shot = ", "")}
     insert({ kind: "shot", name: "Two", beats: 4 }); remove({ target: one }); get().shots`)
   expect(own.result.map(({ name }: { name: string }) => name)).toEqual(["Two"])
+  const stale = await openFilm()
+  const { note } = await stale.run(`const old = get().shots[0].id; ${layered}
+    insert({ parent: old, kind: "text", text: "Hello" })`)
+  expect(String(note)).toContain("It left when your first shot came. Use the id that insert gave.")
 })

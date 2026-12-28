@@ -165,7 +165,7 @@ function painted({ path }: Tools, { take, give }: Sheets, { em, box, steps }: Gl
 }
 
 type Stamp = ReturnType<typeof painted>
-const sizes = { least: 5, most: 10, pixels: 2 ** 24 } as const
+const sizes = { least: 5, most: 10, pixels: 2 ** 25 } as const
 const pixelsOf = ({ layer: { sheet } }: Stamp) => sheet.width * sheet.height
 const takesInk = ({ steps }: GlyphPaint) =>
   steps.some(

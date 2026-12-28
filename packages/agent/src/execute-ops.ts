@@ -10,7 +10,7 @@ import { grownResize, resizedBelowMinimum, resizedPastFit } from "./box-minimum.
 import { imagesPerCall, laidAheadChars, shotsPerCall } from "./budget.js"
 import { budgeted, CallRefused, handBackIfDrawn, owedRest, unlessRefused } from "./call-budget.js"
 import type { DeckHost, Opened, Shot, Traced } from "./deck-host.js"
-import { operationIn } from "./film-ops.js"
+import { leftEmpty, operationIn } from "./film-ops.js"
 import { askedField } from "./film-shot-fields.js"
 import { withCatalogFonts } from "./font-names.js"
 import { withKnownIcons } from "./icon-names.js"
@@ -375,7 +375,11 @@ function nodeOf(plan: Plan, op: number, verb: Verb, id: unknown, field: string):
       verb,
       id === undefined
         ? refused("field", { field, fault: "missing" })
-        : refused("dead", { field, node: typeof id === "string" ? id : JSON.stringify(id) }),
+        : refused("dead", {
+            field,
+            node: typeof id === "string" ? id : JSON.stringify(id),
+            note: leftEmpty(plan.opened.fold, id),
+          }),
     )
   return node
 }

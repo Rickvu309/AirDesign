@@ -21,6 +21,7 @@ export type Shown = {
 
 const grid = { across: 20, down: [0.1, 0.5, 0.9] } as const
 const own = 0.5
+const brink = 0.002
 
 export const piecesOf = ({ start, end }: Still, turns: readonly number[]): readonly Still[] => {
   const cuts = [start, ...turns.filter((at) => at > start && at < end).toSorted((one, other) => one - other), end]
@@ -40,11 +41,11 @@ function bandsNow({ node, now }: Pick<Found, "node" | "now">, said: string) {
   return [{ ...band, w, x: band.x + (band.w - w) * shares[node.text?.lines[0]?.align ?? "left"] }]
 }
 
-const linesNow = ({ found, matrix }: ReturnType<Places["standAt"]>, said: string) =>
+const linesNow = ({ found, matrix }: ReturnType<Places["standAt"]>, said: string, down: readonly number[]) =>
   bandsNow(found, said).map((band) =>
-    grid.down.flatMap((down) =>
+    down.flatMap((share) =>
       Array.from({ length: grid.across }, (_, at) =>
-        applyMatrix(matrix, { x: band.x + ((at + 0.5) / grid.across) * band.w, y: band.y + down * band.h }),
+        applyMatrix(matrix, { x: band.x + ((at + 0.5) / grid.across) * band.w, y: band.y + share * band.h }),
       ),
     ),
   )
@@ -54,9 +55,17 @@ const within =
   (tall: number) =>
   ({ x, y }: Point) =>
     x > 0 && x < 1 && y > 0 && y < tall
+const inwards = ({ x, y }: Point, tall: number): Point => ({
+  x: Math.min(1 - brink, Math.max(brink, x)),
+  y: Math.min(tall - brink, Math.max(brink, y)),
+})
 
-export const isWhole = (stands: ReturnType<Places["standAt"]>, said: string, tall: number): boolean =>
-  linesNow(stands, said).flat().every(within(tall))
+const hangs = /[gjpqyQ,;()[\]{}|@\u0323\u0327\u0328]/u
+export function isWhole(stands: ReturnType<Places["standAt"]>, said: string, tall: number): boolean {
+  const { text } = stands.found.now
+  const lowest = [said, text?.from, text?.to].some((words) => hangs.test(words?.normalize("NFD") ?? "")) ? 1.3 : 1
+  return linesNow(stands, said, [0, lowest]).flat().every(within(tall))
+}
 
 export function shownIn(staged: Staged, places: Places, alone: Places): (beat: number) => readonly Shown[] {
   const { placeAt, standAt, tall } = places
@@ -73,7 +82,7 @@ export function shownIn(staged: Staged, places: Places, alone: Places): (beat: n
       const { found, matrix } = standAt(layer.id, beat)
       const clips = clipsOf(layer, beat)
       const above = plates.filter(({ at, id }) => at > layer.at && !layer.path.some((node) => node.id === id))
-      const lines = linesNow({ found, matrix }, layer.said)
+      const lines = linesNow({ found, matrix }, layer.said, grid.down)
       if (lines.length === 0) return []
       const isUncovered = (point: Point) =>
         clips.every((quad) => holds(quad, point)) &&
@@ -81,7 +90,7 @@ export function shownIn(staged: Staged, places: Places, alone: Places): (beat: n
       const points = lines.flat()
       const inPicture = within(tall)
       const bare = points.filter((point) => inPicture(point) && isUncovered(point))
-      const cut = (point: Point) => !inPicture(point) && isUncovered(point)
+      const cut = (point: Point) => !inPicture(point) && isUncovered(inwards(point, tall))
       const [one, , other] = cornersIn(matrix, { x: 0, y: 0, w: found.node.box.w, h: found.node.box.h })
       const middle = { x: (one!.x + other!.x) / 2, y: (one!.y + other!.y) / 2 }
       const isPainted = solidity(found.node) > own || (found.now.mark ?? 0) > own

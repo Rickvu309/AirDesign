@@ -63,6 +63,11 @@ function emptyIn(view: doom.Doom) {
   return first !== undefined && others.length === 0 && isBlank(view, first.id) ? first.id : undefined
 }
 
+export const leftEmpty = (began: doom.Doom, id: unknown): string | undefined =>
+  doom.deckProduct(began) === "motion" && emptyIn(began) === id
+    ? `${String(id)} was the empty shot this film began with. It left when your first shot came. Use the id that insert gave.`
+    : undefined
+
 function besideEmpty(at: OperationContext, targets: readonly unknown[]): readonly unknown[] {
   const empty = emptyIn(at.began)
   if (empty === undefined || !targets.includes(empty)) return targets

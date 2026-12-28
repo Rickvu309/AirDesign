@@ -45,6 +45,13 @@ it("goes by the letters that stand there, not by the box of the design's words",
   const high = words("line", "Find the plan that fits")
   const shortIn = (shot: Directed) => toldOf(stagedOf([shot], 120), 120, [0])[0]!.short
   expect(shortIn(shotOf({ ...high, box: { ...high.box, y: 2 - high.box.h * 0.05 } }))).toEqual([])
+  const low = (text: string) => {
+    const line = words("line", text)
+    const { y, h, baseline } = line.text!.lines[0]!
+    return shotOf({ ...line, box: { ...line.box, y: 1075 - y - (baseline ?? h) } })
+  }
+  expect(shortIn(low("Find the date that fits"))).toEqual([])
+  expect(shortIn(low("Find a happy gypsy day"))).toMatchObject([{ outside: 4 }])
   const long = words("line", "Find the plan that fits you and all of them")
   const said = { line: { moves: [{ id: 1, at: 0, for: 0.5, to: { text: "Find a plan" } }] } }
   const right = { ...long, box: { ...long.box, x: 1300 } }
