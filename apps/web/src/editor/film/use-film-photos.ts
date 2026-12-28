@@ -43,6 +43,7 @@ export type ComingPhoto = {
   readonly file: File
   readonly cutting: boolean
 }
+type Recorded = Pick<ComingPhoto, "key" | "name" | "url" | "file">
 type Working = ComingPhoto & { readonly stop: AbortController }
 type Shown = { readonly screen: boolean; readonly name: string | null }
 
@@ -94,6 +95,7 @@ export function useFilmPhotos(
   },
 ) {
   const [coming, setComing] = useState<readonly Working[]>([])
+  const [recorded, setRecorded] = useState<readonly Recorded[]>([])
   const [opening, setOpening] = useState(0)
   const [cutting, setCutting] = useState<ReadonlySet<string>>(new Set())
   const [swapping, setSwapping] = useState<ReadonlySet<doom.NodeId>>(new Set())
@@ -274,24 +276,31 @@ export function useFilmPhotos(
     const key = next.current++
     const { change, gone } = arriving({ key, name, kind: "recording", url: "", file, stop })
     latest.current.say(words.adding(name))
-    let poster = ""
-    void posterOf(file, signal).then((picture) => {
-      if (picture === null || signal.aborted) return
-      poster = URL.createObjectURL(picture)
-      change({ url: poster })
-    })
+    const { signal: away } = left.current
+    const first = posterOf(file, away).then((picture) => (picture === null ? "" : URL.createObjectURL(picture)))
+    void first.then((url) => change({ url }))
+    let keeps = false
     try {
       const kept = await recordingFor(deck, file, signal)
       if (signal.aborted) return undefined
       if ("told" in kept) {
         settled(key)
+        keeps = true
+        void first.then((url) => {
+          away.addEventListener("abort", () => URL.revokeObjectURL(url), { once: true })
+          if (url !== "")
+            setRecorded((held) => [
+              ...held.filter(({ file: { name, size } }) => name !== file.name || size !== file.size),
+              { key, name, url, file },
+            ])
+        })
         return kept.told
       }
       toast.refusal(kept.refusal)
       return undefined
     } finally {
       stop.abort()
-      URL.revokeObjectURL(poster)
+      if (!keeps) void first.then(URL.revokeObjectURL)
       gone()
     }
   }
@@ -350,6 +359,7 @@ export function useFilmPhotos(
 
   return {
     coming: coming as readonly ComingPhoto[],
+    recorded,
     busy: opening > 0 || queued > 0 || coming.length > 0,
     cutting,
     add: (files: readonly File[], slide: doom.NodeId | undefined, lost?: () => void) => {

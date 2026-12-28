@@ -4,6 +4,7 @@ import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/cli
 import { afterAll, beforeAll, expect, it } from "vitest"
 
 import { ask, postgresInfo, serve, signInByCode } from "./testing/harness.js"
+import { pictureSearch } from "./picture-search/picture-search.js"
 import type { PinnedNet, Resolved } from "./platform/pinned-net.js"
 import { DeckListen, openPool, type Mail } from "./index.js"
 import { LocalOriginalStore } from "./platform/local-original-store.js"
@@ -26,6 +27,7 @@ const net: PinnedNet = {
     }
   },
 }
+const picture = { type: "image/png", data: "cGljdHVyZQ==" } as const
 const mails: Mail[] = []
 let base = ""
 let close = async () => {}
@@ -44,6 +46,10 @@ beforeAll(async () => {
     originals: new LocalOriginalStore(),
     imageNet: net,
     logoNet: net,
+    pictures: {
+      ...pictureSearch({}),
+      lead: async (page) => (page === "https://kettle.example.com/" ? picture : undefined),
+    },
     accountLimits: { logoLookups: 2, decks: Number.POSITIVE_INFINITY, stored: Number.POSITIVE_INFINITY },
     send: async (mail) => void mails.push(mail),
   })
@@ -93,4 +99,13 @@ it("refuses a person's and an agent's new brand lookups past the hourly count, a
   )
   expect(placed.note).toContain("looked up as many new brands")
   expect(pagesOf(fresh(4))).toBe(0)
+})
+
+it("reads a site for its picture within the same hourly count, and only at an address", async () => {
+  const cookie = await signInByCode(base, mails, `sites${randomBytes(4).toString("hex")}@example.com`)
+  const site = async (body: object) => (await ask(base, "POST", "/logos/site", body, cookie)).json
+  expect(await site({ page: "" })).toEqual({ ok: false, refusal: "field" })
+  expect(await site({ page: "https://kettle.example.com/" })).toEqual({ ok: true, picture })
+  expect(await site({ page: "https://cup.example.com/" })).toEqual({ ok: false, refusal: "none" })
+  expect(await site({ page: "https://kettle.example.com/" })).toEqual({ ok: false, refusal: "limit" })
 })

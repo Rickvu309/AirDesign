@@ -11,6 +11,8 @@ import type { AiraOpening } from "@/aira/aira-opening"
 import type { TakenBack } from "@/aira/aira-undo"
 import type { AiraPointing } from "@/aira/use-target-until-dismissed"
 import type { AiraChat, AiraEnd, AiraExchange, OtherFile } from "@/aira/aira-chat"
+import type { AttachmentDetails } from "@/aira/aira-attachments"
+import { siteAsked } from "@/aira/aira-person"
 import { chatTitle, pastGreeting } from "@/aira/aira-chat-title"
 
 export type AiraRemote = {
@@ -37,6 +39,8 @@ export type AiraNow = {
   readonly count: number
   readonly said?: number
   readonly asked?: string | undefined
+  readonly site?: string | undefined
+  readonly files?: readonly Pick<AttachmentDetails, "name" | "bytes">[]
   readonly title?: string | undefined
   readonly end?: AiraEnd | undefined
   readonly answers?: readonly (readonly string[])[]
@@ -73,6 +77,8 @@ export function airaNow(chat: Asked, answering: boolean, settled: boolean): Aira
     count: exchanges.length,
     said: exchanges.reduce((sum, { steps }) => sum + 1 + steps.filter(({ kind }) => kind === "added").length, 0),
     asked: last?.asked,
+    site: siteAsked(exchanges),
+    files: exchanges.flatMap(({ files = [] }) => files.map(({ name, bytes }) => ({ name, bytes }))),
     title: about === "" ? undefined : chatTitle(about),
     end: last?.end,
     answers: exchanges.flatMap(({ runs }) => (runs.length === 0 ? [] : [runs])),

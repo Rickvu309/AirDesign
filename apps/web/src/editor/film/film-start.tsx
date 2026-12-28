@@ -1,14 +1,15 @@
 import { X } from "lucide-react"
 import { type ReactNode, useState } from "react"
+import type { AiraNow } from "@/aira/aira-remote"
 import { Button } from "@/components/ui/button"
 import { Tiles } from "@/components/ui/tiles"
 import { filmCopy } from "@/copy/film-copy"
 import { cn } from "@/lib/class-names"
-import type { AiraNow } from "@/aira/aira-remote"
 import { useShownPicture } from "../deck-session/index"
 import type { Material } from "./film-photos"
 import { picturesIn, shownAsset } from "./film-tray"
 import type { FilmRead } from "@/film-read/read-film"
+import { useSitePicture } from "./use-site-picture"
 import type { FilmPhotos } from "./use-film-photos"
 
 const words = filmCopy.start
@@ -64,21 +65,26 @@ export function FilmStart({
   deck,
   wide,
   photos,
-  working,
   talk,
+  working,
   small = false,
   onStop,
 }: {
   readonly deck: string
   readonly wide: FilmRead["wide"]
-  readonly photos: Pick<FilmPhotos, "coming">
-  readonly working: boolean
+  readonly photos: Pick<FilmPhotos, "coming" | "recorded">
   readonly talk: AiraNow | null
+  readonly working: boolean
   readonly small?: boolean
   readonly onStop: (key: number) => void
 }) {
-  const shown = [
+  const own = [
     ...picturesIn(wide).map(([id, material]) => <Kept key={id} deck={deck} material={material} />),
+    ...photos.recorded
+      .filter(({ file }) =>
+        talk?.files?.some(({ name, bytes }) => file.name.trim().startsWith(name) && bytes === file.size),
+      )
+      .map(({ key, name, url }) => <Large key={key} url={url} name={name} />),
     ...photos.coming.map(({ key, name, url, cutting }) => (
       <Large key={key} url={url} name={name} coming>
         <span className="absolute bottom-2 left-2 rounded-md bg-white px-1.5 py-1 text-[length:var(--type-badge)] leading-none text-foreground">
@@ -98,6 +104,8 @@ export function FilmStart({
       </Large>
     )),
   ]
+  const page = useSitePicture(own.length > 0 ? undefined : talk?.site)
+  const shown = own.length > 0 || page === undefined ? own : [<Large key={page.url} url={page.url} name={page.name} />]
   return (
     <div
       data-film-start

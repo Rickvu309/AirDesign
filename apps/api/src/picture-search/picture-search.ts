@@ -1,5 +1,5 @@
 import type { DeckHost, PhotoSource } from "@airdesign/agent"
-import { designImage } from "@airdesign/catalog"
+import { designImage, type SitePicture } from "@airdesign/catalog"
 import { mediaTypeOf } from "@airdesign/doom"
 
 import { designBytes } from "../design-set/design-set.js"
@@ -11,7 +11,7 @@ import { designPictures } from "./design.js"
 import { libraryHost, libraryPhotos } from "./library.js"
 import { iconHost, iconPictures } from "./icon.js"
 import { metHosts } from "./met.js"
-import { type PageFound, pagePictures } from "./page.js"
+import { leadPicture, type PageFound, pagePictures } from "./page.js"
 import {
   byTurns,
   type Found,
@@ -43,6 +43,7 @@ export type PictureSearch = {
   readonly find: (ask: PhotoAsk, over?: AbortSignal) => Promise<PictureFound>
   readonly page: (ask: PhotoAsk & { readonly page: string }, may: May, over: AbortSignal) => Promise<PageFound>
   readonly preview: (address: string) => Promise<string | undefined>
+  readonly lead: (page: string, over: AbortSignal) => Promise<SitePicture | undefined>
 }
 
 export const searchedHosts: readonly string[] = [
@@ -168,6 +169,7 @@ export function pictureSearch(sources: Sources, net: PinnedNet = pictureNet): Pi
       return found.ok ? { ...found, photos: found.photos.slice(0, ask.count) } : found
     },
     page: pagePictures,
+    lead: (page, over) => within(leadPicture(page, over), over, undefined),
     preview: (address) => previewOf(net, address),
   }
 }

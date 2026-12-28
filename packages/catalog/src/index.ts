@@ -75,6 +75,7 @@ export {
   brandImage,
   brandQuery,
   logoRoutes,
+  type SitePicture,
   type BrandQuery,
   type LogoCandidate,
   type LogoMiss,
