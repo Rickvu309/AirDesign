@@ -23,6 +23,7 @@ export const colorCopy = {
 
 export const colorFileCopy = forEachProduct(({ file }) => ({
   others: `Others in this ${file}`,
+  own: `Colors in this ${file}`,
   apply: `Apply to ${file}`,
   applyLabel: (hex: string) => `Make ${hex.toUpperCase()} the ${file}'s main color`,
 }))

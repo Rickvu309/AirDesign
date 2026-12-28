@@ -28,7 +28,7 @@ const videoOrder: PanelOrder = {
   group: ["selectionColors", "appearance", "alignment"],
   frame: ["fills", "selectionColors", "appearance", "border", "alignment"],
   many: ["textFill", "fills", "selectionColors", "text", "appearance", "border", "alignment"],
-  slide: ["background", "selectionColors", "theme"],
+  slide: ["background", "selectionColors"],
 }
 
 export function panelSections(

@@ -13,6 +13,7 @@ import {
   tintChoices,
   type Choice,
   type Palette,
+  shownHex,
 } from "@/design/color-choices"
 import { CustomColor } from "@/design/custom-color"
 import { EditorIcon } from "@/components/ui/editor-icons"
@@ -192,17 +193,22 @@ export function PickerBody({
     onPick(color)
     onSwatch?.()
   }
-  const bases = templateColorColumns(pickerSwatches(palette.templateColors)).map((column) => column.swatch)
-  const heldBase = value === undefined ? -1 : bases.findIndex((choice) => matches(choice.color, value))
-  const deck = deckChoices(palette)
-  const heldDeck = value === undefined ? -1 : deck.findIndex((choice) => matches(choice.color, value))
+  const own = product === "motion"
+  const templates = own ? [] : palette.templateColors
+  const held: doom.Color | undefined =
+    own && value !== undefined ? `#${shownHex(value, palette.templateColors).toLowerCase()}` : value
+  const bases = templateColorColumns(pickerSwatches(templates)).map((column) => column.swatch)
+  const heldBase = held === undefined ? -1 : bases.findIndex((choice) => matches(choice.color, held))
+  const deck = deckChoices({ ...palette, templateColors: templates })
+  const heldDeck = held === undefined ? -1 : deck.findIndex((choice) => matches(choice.color, held))
   const deckShown = visibleChoices(deck, heldDeck, moreOthers, otherLimit - 1)
-  const deckPressed = deckShown.findIndex((choice) => value !== undefined && matches(choice.color, value))
-  const tints = tintChoices(palette.templateColors, value)
-  const heldTint = value === undefined ? -1 : tints.findIndex((choice) => matches(choice.color, value))
+  const deckPressed = deckShown.findIndex((choice) => held !== undefined && matches(choice.color, held))
+  const tints = tintChoices(templates, held)
+  const heldTint = held === undefined ? -1 : tints.findIndex((choice) => matches(choice.color, held))
   const tintShown = visibleChoices(tints, heldTint, moreTints, tintLimit)
   const deckFocus = deckPressed < 0 ? "0,0" : atOf(deckPressed + 1)
   const templateShown = bases.length > 0
+  const others = colorFileCopy[product][own ? "own" : "others"]
   return (
     <>
       <Heading
@@ -231,7 +237,7 @@ export function PickerBody({
               <ColorGrid
                 label={colorCopy.tints}
                 choices={tintShown}
-                pressed={tintShown.findIndex((choice) => value !== undefined && matches(choice.color, value))}
+                pressed={tintShown.findIndex((choice) => held !== undefined && matches(choice.color, held))}
                 onPick={swatch}
               />
               {tints.length > tintLimit ? (
@@ -254,13 +260,8 @@ export function PickerBody({
             </div>
           ) : null}
           <div className={cn("flex flex-col gap-2", templateShown ? "border-t border-foreground/10 pt-3" : null)}>
-            <span className="text-[length:var(--type-caption)] text-quiet">{colorFileCopy[product].others}</span>
-            <div
-              role="group"
-              aria-label={colorFileCopy[product].others}
-              className="grid grid-cols-6 gap-2"
-              onKeyDown={moveFocus}
-            >
+            <span className="text-[length:var(--type-caption)] text-quiet">{others}</span>
+            <div role="group" aria-label={others} className="grid grid-cols-6 gap-2" onKeyDown={moveFocus}>
               <Button
                 type="button"
                 variant="picker-swatch"

@@ -24,35 +24,46 @@ function templateColors(theme: doom.Theme): readonly Swatch[] {
   return [...palette, ...signs]
 }
 
-function collectHexes(paints: readonly doom.Paint[] | undefined, found: Set<string>): void {
-  if (paints === undefined) return
+type HexOf = (color: doom.Color) => string | null
+
+const writtenOnly: HexOf = (color) => (typeof color === "string" ? color : null)
+
+function* colorsOf(paints: readonly doom.Paint[] = []): Generator<doom.Color> {
   for (const paint of paints) {
-    if (paint.kind === "solid") {
-      if (typeof paint.color === "string") found.add(paint.color.slice(1).toUpperCase())
-    } else if (paint.kind === "gradient") {
-      for (const stop of paint.stops) {
-        if (typeof stop.color === "string") found.add(stop.color.slice(1).toUpperCase())
-      }
-    }
+    if (paint.kind === "solid") yield paint.color
+    else if (paint.kind === "gradient") for (const { color } of paint.stops) yield color
   }
 }
 
-function deckColors(view: doom.Doom): readonly string[] {
+function movedColors(node: doom.Node): readonly doom.Color[] {
+  const poses = (propOf(node, "motion")?.moves ?? []).flatMap(({ from, to, steps = [] }) => [from, to, ...steps])
+  const ground = propOf(node, "timing")?.ground
+  return [
+    ...poses.flatMap((pose) => [pose?.fill, pose?.ink, pose?.stroke, pose?.markFill]),
+    ...[ground, ...(ground?.turns ?? [])].flatMap((look) => look?.colors),
+  ].filter((color) => color !== undefined)
+}
+
+function deckColors(view: doom.Doom, hexOf: HexOf): readonly string[] {
   const found = new Set<string>()
   for (const node of view.nodes.values()) {
-    collectHexes(propOf(node, "fills"), found)
-    collectHexes(propOf(node, "strokes"), found)
-    const spans = propOf(node, "text")?.spans
-    if (spans !== undefined) {
-      for (const span of spans) {
-        if (typeof span.color === "string") found.add(span.color.slice(1).toUpperCase())
-      }
+    const { chars = "", spans = [] } = propOf(node, "text") ?? {}
+    const inks = spans.length === 0 && chars !== "" ? [undefined] : spans.map((span) => span.color)
+    for (const color of [
+      ...colorsOf(propOf(node, "fills")),
+      ...colorsOf(propOf(node, "strokes")),
+      ...inks.map((ink) => ink ?? ({ var: "text" } as const)),
+      ...movedColors(node),
+    ]) {
+      const hex = hexOf(color)
+      if (hex !== null) found.add(hex.slice(1).toUpperCase())
     }
   }
   return [...found]
 }
 
-export function lazyPalette(theme: doom.Theme, readView: () => doom.Doom): Palette {
+export function lazyPalette(theme: doom.Theme, readView: () => doom.Doom, product: doom.Product = "deck"): Palette {
+  const hexOf: HexOf = product === "motion" ? (color) => doom.resolveColor(color, theme) : writtenOnly
   const colors = templateColors(theme)
   let cachedView: doom.Doom | undefined
   let cachedDeck: readonly string[] | undefined
@@ -62,7 +73,7 @@ export function lazyPalette(theme: doom.Theme, readView: () => doom.Doom): Palet
       const latest = readView()
       if (latest !== cachedView || cachedDeck === undefined) {
         cachedView = latest
-        cachedDeck = deckColors(latest)
+        cachedDeck = deckColors(latest, hexOf)
       }
       return cachedDeck
     },

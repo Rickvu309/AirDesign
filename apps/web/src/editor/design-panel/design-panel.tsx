@@ -95,7 +95,7 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
   const painted = useDoomSlide(view, slide, 1)
   const geometry = useMemo(() => geometryOf(painted.nodes ?? []), [painted.nodes])
   const theme = doom.deckOf(view).theme
-  const palette = useMemo(() => lazyPalette(theme, client.view), [theme, client])
+  const palette = useMemo(() => lazyPalette(theme, client.view, product), [theme, client, product])
   const context: ChangeContext = { view, ids, geometry, size: doom.deckOf(view).size, slides }
   const replaceImage = (targets: readonly doom.NodeId[], file: Blob) => {
     void storePicture(deck, file).then((asset) => {

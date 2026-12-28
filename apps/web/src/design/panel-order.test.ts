@@ -30,5 +30,5 @@ it("puts colour first in a video, and leaves out the link nobody can press there
     expect([first, ...rest, "link"]).toEqual(expect.arrayContaining([...panelSections(kind)]))
   }
   expect(panelSections("connector", [], "motion")[0]).toBe("border")
-  expect(panelSections("slide", [], "motion")).toEqual(["background", "selectionColors", "theme"])
+  expect(panelSections("slide", [], "motion")).toEqual(["background", "selectionColors"])
 })
