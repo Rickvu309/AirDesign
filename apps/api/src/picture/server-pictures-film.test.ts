@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs"
+import { fileURLToPath } from "node:url"
+
 import * as doom from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
 import sharp from "sharp"
@@ -6,7 +9,23 @@ import { afterAll, expect, it } from "vitest"
 import { FontSource } from "../platform/font-source.js"
 import { ServerPictures } from "./server-pictures.js"
 
-const fonts = new FontSource(undefined, async () => {
+const emoji = fileURLToPath(new URL("../../../../tests/fixtures/fonts/NotoColorEmoji-sample.ttf", import.meta.url))
+const fonts = new FontSource({ read: async () => undefined, write: async () => {} }, async (url) => {
+  const asked = String(url)
+  if (asked.endsWith("notocoloremoji/NotoColorEmoji-Regular.ttf"))
+    return new Response(new Uint8Array(readFileSync(emoji)))
+  if (asked.endsWith("notocoloremoji/METADATA.pb"))
+    return new Response(
+      [
+        'name: "Noto Color Emoji"',
+        'license: "OFL"',
+        "fonts {",
+        'style: "normal"',
+        "weight: 400",
+        'filename: "NotoColorEmoji-Regular.ttf"',
+        "}",
+      ].join("\n"),
+    )
   throw new Error("no network in this test")
 })
 const pictures = new ServerPictures()
@@ -243,4 +262,25 @@ it("says when pictures are missing, and draws the rest", async () => {
   const { notes, sheets } = await film(moved({}), slides)
   expect(notes).toEqual([expect.stringContaining("1 picture of the film")])
   expect(sheets).toHaveLength(1)
+})
+
+it("draws an emoji in its own colours, and fades it as one thing", async () => {
+  const { slides, layers, moved } = filmOf([{ beats: 4, children: [words("\u{2705}", at(900, 480, 200, 120))] }])
+  const fold = moved({ [layers[0]![0]!]: [{ at: 1, for: 1, to: { opacity: 0.5 } }] })
+  const { sheets, film: told } = await film(fold, slides, [0, 3])
+  expect(told!.shots[0]).toMatchObject({ lost: [] })
+  const { data, info } = await sharp(Buffer.from(sheets[0]!.data, "base64")).raw().toBuffer({ resolveWithObject: true })
+  const greens = [0, 1].map((half) => {
+    const found: number[] = []
+    for (let y = 60; y < info.height; y += 1)
+      for (let x = (half * info.width) / 2; x < ((half + 1) * info.width) / 2; x += 1) {
+        const [red, green, blue] = data.subarray((y * info.width + x) * info.channels)
+        if (green! - Math.max(red!, blue!) > 15) found.push(red!)
+      }
+    return found
+  })
+  expect(greens[0]!.length).toBeGreaterThan(100)
+  expect(greens[1]!.length).toBeGreaterThan(100)
+  const middle = (all: readonly number[]) => all.toSorted((one, other) => one - other)[all.length >> 1]!
+  expect(middle(greens[1]!)).toBeGreaterThan(middle(greens[0]!) + 60)
 })

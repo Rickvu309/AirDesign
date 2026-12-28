@@ -248,3 +248,18 @@ it("asks where a screen is pressed, and for beats enough to follow it", async ()
     ["shot-press", "screen doesn't know that verb, so things"],
   ])
 })
+
+it("lets go of the empty first shot in any order, and never takes the new shot with it", async () => {
+  const layered = 'const shot = insert({ kind: "shot", name: "New", beats: 4 })'
+  const first = await openFilm()
+  const after = await first.landed(`const old = get().shots[0].id; ${layered}; remove({ target: old }); get().shots`)
+  expect(after.result.map(({ name }: { name: string }) => name)).toEqual(["New"])
+  expect(String(after.note)).toContain("your first new shot took its place")
+  const second = await openFilm()
+  const before = await second.landed(`remove({ target: get().shots[0].id }); ${layered}; get().shots`)
+  expect(before.result.map(({ name }: { name: string }) => name)).toEqual(["New"])
+  expect(String(before.note)).toContain("the first shot you insert takes its place")
+  const gone = await second.landed(`insert({ kind: "shot", name: "Two", beats: 4 })
+    remove({ target: get().shots[0].id }); get().shots`)
+  expect(gone.result.map(({ name }: { name: string }) => name)).toEqual(["Two"])
+})

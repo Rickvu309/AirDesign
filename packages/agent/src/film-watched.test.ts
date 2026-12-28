@@ -188,3 +188,19 @@ it("says what moves when, and what the whole film lacks", async () => {
     note: expect.stringContaining("light and dark 3.5 times in one second, from beat 4.3 to 6."),
   })
 })
+
+it("says when words lie partly outside the picture, and which signs a film can't draw", async () => {
+  let layer = ""
+  const { host } = watching(() => ({
+    short: [{ layer, seconds: 0, needs: 1.4, outside: 3 }],
+    lost: [{ layer, signs: ["\u{1F600}", "\u{1F34A}"] }],
+  }))
+  const { landed } = await openFilm(host)
+  const { result } = await landed(`${two};({ next, plan })`)
+  layer = result.plan
+  const { problems } = await landed(`screenshot({ target: "${result.next}" })`)
+  const notes = (problems as { code: string; note: string }[]).map(({ code, note }) => `${code}: ${note}`)
+  expect(notes[0]).toContain("words-short: ")
+  expect(notes[0]).toContain("for 3 s a part of it lies outside the picture")
+  expect(notes[1]).toMatch(/^words-lost: "Plan card" .* comes to hold "\u{1F600} \u{1F34A}", which the typefaces/u)
+})

@@ -107,6 +107,7 @@ function stoppingDeck(): OperationContext {
   return {
     account: "anna@example.com",
     view,
+    began: view,
     product: "deck",
     opened: { ok: true, deck: "deck" as DeckId, rev: view.rev, fold: view },
     node: stop,

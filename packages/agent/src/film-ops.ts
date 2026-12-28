@@ -63,6 +63,19 @@ function emptyIn(view: doom.Doom) {
   return first !== undefined && others.length === 0 && isBlank(view, first.id) ? first.id : undefined
 }
 
+function besideEmpty(at: OperationContext, targets: readonly unknown[]): readonly unknown[] {
+  const empty = emptyIn(at.began)
+  if (empty === undefined || !targets.includes(empty) || !at.view.nodes.has(empty)) return targets
+  const waits = emptyIn(at.view) === empty
+  if (waits && doom.slidesOf(at.view).length > 1) return targets
+  at.noted(() => [
+    waits
+      ? `${empty} is an empty shot. It needs no removing: the first shot you insert takes its place.`
+      : `${empty} was an empty shot, and your first new shot took its place and its id. So nothing was removed.`,
+  ])
+  return targets.filter((id) => id !== empty)
+}
+
 async function writeShot(at: OperationContext, target: doom.NodeId | undefined, asked: Fields) {
   const { after, name, idea, ...look } = asked
   const place = after === undefined ? {} : { after: after === null ? null : at.node(after, "after").id }
@@ -165,10 +178,12 @@ const remove: Operation = defineOperation({
   open: {},
   example: "remove({ target: shot })",
   run: async (at, fields) => {
-    const { targets } = targeted(fields)
-    const moves = (targets as readonly unknown[]).flatMap((each) => handleOf(each) ?? [])
+    const asked = targeted(fields).targets as readonly unknown[]
+    const targets = besideEmpty(at, asked)
+    if (targets.length === 0 && asked.length > 0) return
+    const moves = targets.flatMap((each) => handleOf(each) ?? [])
     if (moves.length > 0) {
-      const others = (targets as readonly unknown[]).filter((each) => handleOf(each) === undefined)
+      const others = targets.filter((each) => handleOf(each) === undefined)
       await at.allOrNothing(async () => {
         for (const move of moves) await forgetMove(at, move as Fields)
         if (others.length > 0) await remove.run(at, { targets: others })
@@ -176,9 +191,9 @@ const remove: Operation = defineOperation({
       return
     }
     const photos = photosIn(at.view)
-    const gone = (targets as readonly unknown[]).filter((id): id is string => typeof id === "string" && photos.has(id))
+    const gone = targets.filter((id): id is string => typeof id === "string" && photos.has(id))
     if (gone.length === 0) {
-      await at.edit({ ...targeted(fields), op: "remove" })
+      await at.edit({ targets, op: "remove" })
       return
     }
     const lost = [...photos.keys()].filter((id) => gone.includes(photoOf(photos, id).photo))
@@ -191,7 +206,7 @@ const remove: Operation = defineOperation({
         `Shots ${listed(used.map(({ id }) => id))} still show this photo. Change or remove them first.`,
       )
     await at.step({ op: "film", entries: Object.fromEntries(lost.map((id) => [`material.${id}`, null])) })
-    const shots = (targets as readonly unknown[]).filter((id) => !gone.includes(id as string))
+    const shots = targets.filter((id) => !gone.includes(id as string))
     if (shots.length > 0) await at.edit({ targets: shots, op: "remove" })
   },
 })

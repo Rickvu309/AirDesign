@@ -710,7 +710,7 @@
       "files": ["apps/api/fonts/Tinos-LICENSE.txt"]
     },
     {
-      "name": "Noto Sans Arabic and Noto Sans Devanagari samples, used only by tests",
+      "name": "Noto Sans Arabic, Noto Sans Devanagari and Noto Color Emoji samples, used only by tests",
       "licence": "OFL-1.1",
       "files": ["tests/fixtures/fonts/Noto-OFL.txt"]
     },

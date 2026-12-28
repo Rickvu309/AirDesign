@@ -24,7 +24,13 @@ type WatchedShot = {
   readonly join?: string
   readonly jumps: readonly { readonly from: string; readonly to: string; readonly by: number }[]
   readonly idle: readonly number[]
-  readonly short: readonly { readonly layer: string; readonly seconds: number; readonly needs: number }[]
+  readonly short: readonly {
+    readonly layer: string
+    readonly seconds: number
+    readonly needs: number
+    readonly outside?: number
+  }[]
+  readonly lost?: readonly { readonly layer: string; readonly signs: readonly string[] }[]
   readonly overs?: readonly {
     readonly over: string
     readonly under: string
@@ -86,6 +92,7 @@ type WatchedCode =
   | "words-edge"
   | "words-small"
   | "words-cut"
+  | "words-lost"
   | "layer-stray"
   | "shot-empty"
   | "shot-dead"
@@ -176,10 +183,18 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
       "press-idle",
       say`The press at beat ${rounded(beat)} changes nothing for a beat. Tie its result to it with after, or end the shot there.`,
     )
-  for (const { layer, seconds, needs } of shot.short)
+  for (const { layer, seconds, needs, outside } of shot.short)
     add(
       "words-short",
-      say`${nameOf(layer)} stands still for ${rounded(seconds)} s and takes ${rounded(needs)} s to read. Hold it longer, or say less.`,
+      outside === undefined
+        ? say`${nameOf(layer)} stands still for ${rounded(seconds)} s and takes ${rounded(needs)} s to read. Hold it longer, or say less.`
+        : say`${nameOf(layer)} stands still, but for ${rounded(outside)} s a part of it lies outside the picture, so nobody can read it all. Let the camera show more, or bring the words in.`,
+      layer as doom.NodeId,
+    )
+  for (const { layer, signs } of shot.lost ?? [])
+    add(
+      "words-lost",
+      say`${nameOf(layer)} comes to hold ${quote(signs.slice(0, mostNames).join(" "))}, which the typefaces of its design do not have, so a gap stands there. Write those signs in a text of their own beside it, and show that one then.`,
       layer as doom.NodeId,
     )
   for (const { over, under, start, end } of shot.overs ?? [])

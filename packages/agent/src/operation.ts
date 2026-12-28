@@ -26,6 +26,7 @@ export type OperationContext = {
   readonly account: string
   readonly product: doom.Product
   readonly view: doom.Doom
+  readonly began: doom.Doom
   readonly opened: Opened
   readonly node: (id: unknown, field: string) => doom.Node
   readonly edit: (

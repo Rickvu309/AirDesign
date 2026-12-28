@@ -437,6 +437,7 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
     get view() {
       return plan.view
     },
+    began: plan.opened.fold,
     get opened() {
       return viewed(plan)
     },

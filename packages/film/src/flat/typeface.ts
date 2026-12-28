@@ -1,5 +1,6 @@
 import type { Resolved, ResolvedFace } from "@airdesign/doom"
 import * as hb from "harfbuzzjs/lazy"
+import { type GlyphPaint, glyphReader } from "./glyph-paint.js"
 import type { Shaped, Typeface } from "./type-pieces.js"
 
 export const emUnits = 1000
@@ -21,12 +22,18 @@ export function facesIn(layers: readonly Resolved[]): ReadonlyMap<string, Resolv
   return found
 }
 
-type Cut = { readonly font: hb.Font; readonly em: number; readonly outlines: Map<number, string> }
+type Cut = {
+  readonly font: hb.Font
+  readonly em: number
+  readonly outlines: Map<number, string>
+  readonly paints: Map<number, GlyphPaint | undefined> | undefined
+}
 
 export async function openTypeface(files: ReadonlyMap<string, Uint8Array>): Promise<Typeface> {
   await hb.initialize()
   const faces = new Map<string, hb.Face>()
   const cuts = new Map<string, Cut>()
+  let reader: ReturnType<typeof glyphReader> | undefined
 
   function faceFor(family: string): hb.Face {
     const held = faces.get(family)
@@ -45,7 +52,8 @@ export async function openTypeface(files: ReadonlyMap<string, Uint8Array>): Prom
     const source = faceFor(face.family)
     const font = new hb.Font(source)
     font.setVariations(axesOf(face.variations))
-    const cut = { font, em: source.upem, outlines: new Map() }
+    const colored = source.hasColorPaint() || source.hasColorLayers()
+    const cut = { font, em: source.upem, outlines: new Map(), paints: colored ? new Map() : undefined }
     cuts.set(key, cut)
     return cut
   }
@@ -62,6 +70,13 @@ export async function openTypeface(files: ReadonlyMap<string, Uint8Array>): Prom
       .join("")
     outlines.set(glyph, drawn)
     return drawn
+  }
+
+  function paint(face: ResolvedFace, glyph: number): GlyphPaint | undefined {
+    const { font, em, paints } = cutOf(face)
+    if (paints === undefined) return undefined
+    if (!paints.has(glyph)) paints.set(glyph, (reader ??= glyphReader())(font, glyph, em))
+    return paints.get(glyph)
   }
 
   function shaped(face: ResolvedFace, size: number, text: string, tracking = 0, figures?: "tabular"): Shaped {
@@ -88,5 +103,5 @@ export async function openTypeface(files: ReadonlyMap<string, Uint8Array>): Prom
     return { glyphs, wide }
   }
 
-  return { shaped, outline }
+  return { shaped, outline, paint }
 }

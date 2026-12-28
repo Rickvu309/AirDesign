@@ -8,7 +8,7 @@ import { pathsIn } from "../plan/stand.js"
 import { drawnIn, playerOf } from "../played.js"
 import type { FlatShot } from "../shot.js"
 import { facesIn, openTypeface } from "../typeface.js"
-import { iconId, iconsIn, imagesIn } from "../wants.js"
+import { iconId, iconsIn, imagesIn, type Lost, lostSigns } from "../wants.js"
 import { beatsWorth, lastBeat, type Seen } from "./beats.js"
 import { barely, type Calm, type Glance, calmOf, changedIn, holdsThrough, isEmpty, isStill } from "./calm.js"
 import { type Flashes, flashesIn } from "./flash.js"
@@ -25,7 +25,11 @@ type Source = {
 
 type Rest = { readonly shot: string; readonly beat: number; readonly seconds: number }
 export type FilmTold = {
-  readonly shots: readonly (ToldShot & { readonly holds?: boolean; readonly empty?: readonly [number, number] })[]
+  readonly shots: readonly (ToldShot & {
+    readonly holds?: boolean
+    readonly empty?: readonly [number, number]
+    readonly lost: readonly Lost[]
+  })[]
   readonly calm: Calm
   readonly rests: readonly Rest[]
   readonly ending?: number
@@ -156,7 +160,7 @@ export async function seenFilm(film: readonly (Directed | undefined)[], source: 
     const changes: { readonly change: number; readonly beats: number }[] = []
     const rests: { shot: string; beat: number; seconds: number }[] = []
     const stills = new Map<string, { start: number; end: number }[]>()
-    const measured = new Map<string, { holds?: boolean; empty?: readonly [number, number] }>()
+    const measured = new Map<string, { holds?: boolean; empty?: readonly [number, number]; lost: readonly Lost[] }>()
     let [resting, last]: [boolean, { at: number; seen: Glance } | undefined] = [false, undefined]
     for (const shot of shots) {
       const each = staged[shot]!
@@ -188,11 +192,12 @@ export async function seenFilm(film: readonly (Directed | undefined)[], source: 
           empty = [bare, end]
       }
       last = { at: shot, seen: glance(shot, beats) }
-      measured.set(id, { ...(holds === undefined ? {} : { holds }), ...(empty === undefined ? {} : { empty }) })
+      const lost = lostSigns(each.plan.shot, typeface)
+      measured.set(id, { lost, ...(holds === undefined ? {} : { holds }), ...(empty === undefined ? {} : { empty }) })
     }
     const ends = last?.at === film.length - 1
     return {
-      shots: toldOf(staged, bpm, shots, stills).map((each) => ({ ...each, ...measured.get(each.id) })),
+      shots: toldOf(staged, bpm, shots, stills).map((each) => ({ ...each, ...measured.get(each.id)! })),
       calm: calmOf(changes),
       rests,
       flashes: flashes(),

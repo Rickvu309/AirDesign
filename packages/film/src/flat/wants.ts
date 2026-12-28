@@ -1,4 +1,4 @@
-import type { Resolved, ResolvedPaint } from "@airdesign/doom"
+import type { Resolved, ResolvedFace, ResolvedPaint } from "@airdesign/doom"
 import type { Typeface } from "./type-pieces.js"
 import type { FlatShot } from "./shot.js"
 
@@ -19,17 +19,43 @@ export const iconsIn = ({ layers }: FlatShot): ReadonlySet<string> =>
     ),
   )
 
-export function unwritable({ layers, motion }: FlatShot, { shaped }: Typeface): readonly string[] {
-  const lost = new Set<string>()
-  for (const { id, text } of eachIn(layers)) {
-    const face = text?.lines[0]?.runs[0]?.face
-    const said = (motion[id] ?? []).flatMap(({ keys }) =>
-      keys.flatMap((key) => (key.text === undefined ? [] : [key.text])),
-    )
-    if (face === undefined) continue
-    for (const words of said)
-      for (const { id: glyph, cluster } of shaped(face, 1, words).glyphs)
-        if (glyph === 0 && words[cluster]?.trim() !== "") lost.add(String.fromCodePoint(words.codePointAt(cluster)!))
-  }
-  return lost.size === 0 ? [] : [`no letters for ${[...lost].join(" ")}`]
+type Written = { readonly faces: readonly ResolvedFace[]; readonly words: string }
+
+const runsOf = ({ text }: Resolved) =>
+  (text?.lines ?? []).flatMap(({ runs }) =>
+    runs.flatMap(({ face, text: words }) => (face === undefined ? [] : [{ faces: [face], words }])),
+  )
+
+function writtenLater({ motion }: FlatShot, layer: Resolved): readonly Written[] {
+  const faces = [...new Set(runsOf(layer).flatMap((run) => run.faces))]
+  if (faces.length === 0) return []
+  return (motion[layer.id] ?? []).flatMap(({ keys }) =>
+    keys.flatMap(({ text: words }) => (words === undefined ? [] : [{ faces, words }])),
+  )
 }
+
+const signs = new Intl.Segmenter(undefined, { granularity: "grapheme" })
+
+function lostIn({ shaped }: Typeface, written: readonly Written[]): readonly string[] {
+  const lost = new Set<string>()
+  for (const { faces, words } of written)
+    for (const { segment } of signs.segment(words))
+      if (segment.trim() !== "" && faces.every((face) => shaped(face, 1, segment).glyphs.some(({ id }) => id === 0)))
+        lost.add(segment)
+  return [...lost]
+}
+
+export function unwritable(shot: FlatShot, typeface: Typeface): readonly string[] {
+  const lost = lostIn(
+    typeface,
+    eachIn(shot.layers).flatMap((layer) => writtenLater(shot, layer)),
+  )
+  return lost.length === 0 ? [] : [`no letters for ${lost.join(" ")}`]
+}
+
+export type Lost = { readonly layer: string; readonly signs: readonly string[] }
+export const lostSigns = (shot: FlatShot, typeface: Typeface): readonly Lost[] =>
+  eachIn(shot.layers).flatMap((layer) => {
+    const lost = lostIn(typeface, [...runsOf(layer), ...writtenLater(shot, layer)])
+    return lost.length === 0 ? [] : [{ layer: layer.id, signs: lost }]
+  })

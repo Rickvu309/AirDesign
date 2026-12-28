@@ -1,4 +1,4 @@
-import type { ResolvedRun } from "@airdesign/doom"
+import type { ResolvedFace, ResolvedRun } from "@airdesign/doom"
 import type { Typeface } from "../type-pieces.js"
 import { cutsOf, type Letter, wordStarts, type Written } from "./letters.js"
 import { leftOver } from "./respaced.js"
@@ -8,6 +8,7 @@ type Word = {
   readonly text: string
   readonly start: number
   readonly like: number
+  readonly nth: number
   readonly line: number
   readonly run: ResolvedRun
 }
@@ -29,7 +30,29 @@ const cutWords = (text: string) => {
   return starts.map((start, at) => ({ start, text: text.slice(at === 0 ? 0 : start, starts[at + 1] ?? text.length) }))
 }
 
-function placedWords(written: Written, text: string): readonly Word[] {
+const pictured = /\p{Emoji_Presentation}|\p{Regional_Indicator}|\uFE0F/u
+
+function runsIn({ letters }: Written, { shaped, paint }: Typeface) {
+  const held = new Map<string, { readonly run: ResolvedRun; readonly face: ResolvedFace; readonly colored: boolean }>()
+  for (const { run, glyphs } of letters) {
+    const { face } = run
+    if (face === undefined || held.has(face.family)) continue
+    held.set(face.family, { run, face, colored: glyphs.some(({ id }) => paint(face, id) !== undefined) })
+  }
+  const kinds = [...held.values()]
+  const draws = (face: ResolvedFace, text: string) => shaped(face, 1, text).glyphs.every(({ id }) => id !== 0)
+  return function runFor(usual: ResolvedRun, text: string): ResolvedRun {
+    if (kinds.length < 2) return usual
+    const wanted = pictured.test(text)
+    const own = kinds.filter(({ face }) => face.family === usual.face?.family)
+    const able = [...own, ...kinds]
+      .toSorted((one, other) => Number(one.colored !== wanted) - Number(other.colored !== wanted))
+      .find(({ face }) => draws(face, text))
+    return able === undefined || able.face.family === usual.face?.family ? usual : { ...usual, face: able.face }
+  }
+}
+
+function placedWords(written: Written, text: string, typeface: Typeface): readonly Word[] {
   const old = wordsIn(written.letters)
   const words = cutWords(text)
   const { same, changed } = pairedWords(
@@ -37,20 +60,31 @@ function placedWords(written: Written, text: string): readonly Word[] {
     words.map((word) => word.text.trimEnd().trimStart()),
   )
   const from = new Map([...same, ...changed].map(([before, after]) => [after, old[before]?.[0]]))
+  const runFor = runsIn(written, typeface)
   let like = written.letters[0]!
-  return words.map((word, at) => {
-    like = from.get(at) ?? like
-    return { ...word, like: like.start, line: like.line, run: like.run }
+  return words.flatMap((word, nth) => {
+    like = from.get(nth) ?? like
+    const body = word.text.trimEnd()
+    const gap = word.text.slice(body.length)
+    const placed = { nth, like: like.start, line: like.line }
+    const run = runFor(like.run, body.trimStart())
+    const between = runFor(like.run, gap)
+    if (gap === "" || run.face?.family === between.face?.family) return [{ ...word, ...placed, run }]
+    return [
+      { ...placed, text: body, start: word.start, run },
+      { ...placed, text: gap, start: word.start + body.length, run: between },
+    ]
   })
 }
 
-export function saidAs(written: Written, text: string, { shaped }: Typeface): Written {
+export function saidAs(written: Written, text: string, typeface: Typeface): Written {
   if (written.letters.length === 0 || text === written.text) return written
   const { rows } = written
-  const words = placedWords(written, text)
+  const { shaped } = typeface
+  const words = placedWords(written, text, typeface)
   const letters: Letter[] = []
   for (const [line, row] of rows.entries()) {
-    const own = words.flatMap((word, at) => (word.line === line ? [{ ...word, at }] : []))
+    const own = words.filter((word) => word.line === line)
     const placed: Letter[] = []
     let x = 0
     for (let at = 0; at < own.length;) {
@@ -80,7 +114,7 @@ export function saidAs(written: Written, text: string, { shaped }: Typeface): Wr
           start: taken[nth]!.like,
           at: start + cut.from,
           line,
-          word: taken[nth]!.at,
+          word: taken[nth]!.nth,
           run,
           x: x + low,
           wide: high - low,
