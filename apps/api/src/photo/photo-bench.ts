@@ -11,6 +11,7 @@ import { busy, DrawingBudget, PictureWorker, pictureLimits, spent } from "../pla
 import type { Finished, FinishAsk, PhotoAsk, Place, Recorded, Shaded, ShadowAsk, Upright } from "./photo-asks.js"
 import { Ahead } from "./photo-ahead.js"
 import { KeptAnswers } from "./photo-kept.js"
+import { late } from "./photo-wait.js"
 import { isSaid, isScreen, type ReadPicture, screenName } from "./photo-screen.js"
 import type { PhotoService, PlaceAsk, Served, SplitAsk } from "./photo-service.js"
 
@@ -104,26 +105,6 @@ const partsOnly = (recipe: PhotoRecipe, held: PhotoRecipe): boolean =>
   (Object.keys(recipe) as (keyof PhotoRecipe)[]).every((part) => sameValue(recipe[part], held[part]))
 
 const refused = (refusal: PhotoRefused["refusal"]): PhotoRefused => ({ ok: false, refusal })
-
-function late(ms: number): {
-  readonly over: Promise<"waiting">
-  readonly left: () => boolean
-  readonly stop: () => void
-} {
-  let timer: NodeJS.Timeout | undefined
-  let left = false
-  const over = new Promise<"waiting">((resolve) => {
-    timer = setTimeout(
-      () => {
-        left = true
-        resolve("waiting")
-      },
-      Math.max(0, ms),
-    )
-    timer.unref()
-  })
-  return { over, left: () => left, stop: () => clearTimeout(timer) }
-}
 
 type ScreenSeen = {
   readonly ok: true
