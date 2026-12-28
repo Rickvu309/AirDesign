@@ -43,6 +43,7 @@ import { materialIn } from "./film-photos"
 import { FilmAira } from "./film-aira"
 import { FilmDrop } from "./film-drop"
 import { FilmHead } from "./film-head"
+import { useFilmHistory } from "./film-history"
 import { FilmStage } from "./film-stage"
 import { FilmStart } from "./film-start"
 import { groundOf } from "@/film-watch/shot-ground"
@@ -68,7 +69,6 @@ import { useShownShots } from "./use-shown-shots"
 import { useShotChanges } from "./use-shot-changes"
 import { useShotMenu } from "./use-shot-menu"
 import { useShotMove } from "./use-shot-move"
-import { onceAsked } from "./once-asked"
 import { useLengths } from "./use-lengths"
 import { placeNear } from "./shot-order"
 import { shotSheet } from "./shot-sheet"
@@ -96,13 +96,16 @@ export function FilmScreen({
   const shape = useFilmShape(client)
   const { seen, other } = shape
   const { read, layers, trial, opening, failed, retry } = useFilmRead(client, seen)
-  const { hand, format } = useHand(client, trial, shape)
+  const remote = useRef<AiraRemote | null>(null)
+  const [talk, setTalk] = useState<AiraNow | null>(null)
+  const history = useFilmHistory(client, remote, setTalk)
+  const { hand, format } = useHand(history.client, trial, shape)
   const film = useMemo(() => (opening || failed ? null : filmOf(read)), [read, opening, failed])
   const lengths = useLengths(client, { cuts: read.cuts, film, seen, viewOnly })
   const { draft, shown } = lengths
   const files = useMemo(() => filmMedia(id), [id])
   const player = useFilmPlayer(files, shown)
-  useGridHistoryKeys(!viewOnly, client)
+  useGridHistoryKeys(!viewOnly, history.client)
   useEffect(leaveWithSignOut, [])
   const saved = useSaveNotice(client, start.save)
   const name = useDoomSlice(client, deckName)
@@ -181,7 +184,6 @@ export function FilmScreen({
   const [picks, setPicks] = useState(nothingPicked)
   const selection = picks.slide === cut?.slide ? picks.selection : noSelection
   const here = cut?.slide
-  const remote = useRef<AiraRemote | null>(null)
   const aira = useFilmTarget({ client, slides, here, things: selection.ids, film: shown, player, remote })
   const choose = (slide: doom.NodeId, next: Selection) => {
     setPicks({ slide, selection: next })
@@ -191,8 +193,6 @@ export function FilmScreen({
   const compact = useCompactEditor()
   const [airaShown, setAiraShown] = useKeptOpen("slides", compact && film !== null)
   const [panel, setPanel] = useKeptPanel(id)
-  const [talk, setTalk] = useState<AiraNow | null>(null)
-  const onNow = useMemo(() => onceAsked(id, setTalk), [id])
   const blank = film === null && !opening && !failed && !viewOnly
   useFilmName(client, blank ? talk : null)
   const starting = blank && (talk === null || (talk.count === 0 && talk.closed !== true))
@@ -440,7 +440,7 @@ export function FilmScreen({
               if (thing !== undefined && !viewOnly) choose(slide, { ids: [thing.id], inside: null })
             }}
             onMusic={(level) => push(musicWrites(client.view(), level))}
-            onHistory={(kind) => client[kind]()}
+            onHistory={(kind) => history.client[kind]()}
           />
         )}
       </div>
@@ -463,7 +463,7 @@ export function FilmScreen({
           starting={starting}
           deck={id}
           wide={read.wide}
-          onNow={onNow}
+          onNow={history.onNow}
           onAdd={bringPhotos}
           onSlide={goToShot}
           onWorking={setAiraWorking}

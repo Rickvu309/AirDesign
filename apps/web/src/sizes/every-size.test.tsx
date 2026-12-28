@@ -57,6 +57,8 @@ const aira = {
   stop: vi.fn(),
   attach: vi.fn(),
   wait: vi.fn(),
+  ready: vi.fn(async () => ({})),
+  takeBack: vi.fn(async () => "undone" as const),
 } satisfies AiraRemote
 const onAgent = vi.fn()
 const go = vi.fn()

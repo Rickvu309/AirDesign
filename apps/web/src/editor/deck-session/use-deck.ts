@@ -32,6 +32,7 @@ export type EditorClient = Pick<
   | "push"
   | "undo"
   | "redo"
+  | "newest"
   | "undoRun"
   | "redoRun"
   | "redoable"

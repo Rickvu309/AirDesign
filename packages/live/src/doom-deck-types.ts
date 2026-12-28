@@ -9,6 +9,7 @@ import type {
 import type * as doom from "@airdesign/doom"
 import type { DeckStatus } from "./doom-status.js"
 import type { FileStart } from "./doom-remote.js"
+import type { Newest } from "./doom-steps.js"
 import type { DoomStorage } from "./doom-storage.js"
 import type { Slices } from "./turn-replay.js"
 
@@ -94,6 +95,7 @@ export type DoomDeck = DoomView & {
   ): Pushed
   undo(): Turned
   redo(): Turned
+  newest(kind: "undo" | "redo"): Newest | undefined
   undoRun(run: string): Promise<TurnedRun>
   redoRun(run: string): Promise<RedoneRun>
   redoable(run: string): Promise<Redoable>

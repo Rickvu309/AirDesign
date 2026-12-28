@@ -48,6 +48,18 @@ export function topStep(
   return at === undefined ? "nothing" : "changed"
 }
 
+export type Newest = { readonly at: doom.Rev; readonly run?: string }
+
+export function newestStep(kind: "undo" | "redo", done: Step[], undone: Step[], now: doom.Doom): Newest | undefined {
+  const steps = kind === "undo" ? done : undone
+  const already = ({ run }: Step) => run !== undefined && now.runs.get(run)?.undone === (kind === "undo")
+  while (steps.some((step, at) => at === steps.length - 1 && already(step))) steps.pop()
+  const step = steps.at(-1)
+  const last = step?.onces.at(-1)
+  if (step === undefined || last === undefined) return undefined
+  return { at: now.onces.get(last) ?? now.rev, ...(step.run === undefined ? {} : { run: step.run }) }
+}
+
 function keepRecentSteps(steps: Step[], since: number): void {
   const kept = steps.filter((step) => step.made >= since)
   steps.splice(0, steps.length, ...kept)
