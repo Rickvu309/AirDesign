@@ -27,7 +27,7 @@ This is the whole surface. Every field below is yours to set on any layer, with 
 
 ## Paint
 
-- `fill`: a colour, `"none"`, `{ color, opacity? }`, `{ image, fit?, opacity? }`, or `{ gradient: [colours], stops?, angle?, radial?, opacities?, center?, radius?, opacity? }`. A gradient takes 2 to 16 colours, spread evenly unless `stops` gives each a place from 0 to 1, in order; `angle` is in degrees; `radial: true` runs from the centre out and ignores `angle`. `opacities` fades each colour, 0 to 1, so a glow or scrim ends at 0. `center: [x, y]` and `radius: [x, y]` place a radial one in fractions of the box, `[0.5, 0.5]` each when left out. `opacity` is 0 to 1.
+- `fill`: a colour, `"none"`, `{ color, opacity? }`, `{ image, fit?, opacity? }`, or `{ gradient: [colours], stops?, angle?, radial?, opacities?, center?, radius?, opacity? }`. A gradient takes 2 to 16 colours, spread evenly unless `stops` gives each a place from 0 to 1, in order; `angle` is in degrees; `radial: true` runs from the centre out and ignores `angle`. `opacities` fades each colour, 0 to 1, so a glow or scrim ends at 0. `center: [x, y]` and `radius: [x, y]` place a radial one in fractions of the box: a centre from -10 to 10, a radius from 0.001 to 100, `[0.5, 0.5]` each when left out. `opacity` is 0 to 1.
 - Stack fills as a list of 1 to 8 of those, the last on top: `fill: [{ image, fit: "fill" }, { gradient: ["text", "text"], angle: 90, opacity: 0.6 }]` lays a scrim over a photo in one layer.
 - `stroke`: a colour or `"none"`. `strokeWidth`: 0 to 200. `dash`: `solid`, `dash`, `dot`.
 - `strokeSides: { t?, r?, b?, l? }`, each 0 to 200, draws only the sides named, at those widths: `{ b: 2 }` is a rule under a header. `"none"` goes back to the full outline.
