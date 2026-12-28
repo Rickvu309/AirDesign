@@ -1,9 +1,11 @@
 import { setTimeout as paused } from "node:timers/promises"
 
 import type { PinnedNet } from "../platform/pinned-net.js"
+import { type Bare, bareKinds, bareWords } from "./bare.js"
 import {
   altOf,
   askJson,
+  bareLast,
   field,
   type Found,
   listOf,
@@ -196,7 +198,7 @@ async function commons(
   return isBusy ? { ...tooMany, rest: shortRest } : { ok: false, refusal: "server", rest: 0 }
 }
 
-function datedOf(page: unknown): Found["dated"] {
+function datedOf(page: unknown): Found["held"] {
   const [info] = listOf(field(page, "imageinfo"))
   const about = (name: string) => plain(field(field(field(info, "extmetadata"), name), "value"), longestMarkup)
   const kinds = `${titled(field(page, "title"))} ${about("Categories")}`
@@ -206,13 +208,30 @@ function datedOf(page: unknown): Found["dated"] {
   return !isModern && (year !== undefined || oldYear.test(kinds)) ? "year" : undefined
 }
 
+const workOfArt = /^(?:PD-Art\b|Artworks (?:with|without|digital)\b)/
+const workOfLight =
+  /\b(?:department of photographs|photographs by|photography|photographers?|\d{4}s? photographs|nude photographs?)\b/i
+
+function bareOf(page: unknown): Bare | undefined {
+  const [info] = listOf(field(page, "imageinfo"))
+  const about = (name: string) => field(field(field(info, "extmetadata"), name), "value")
+  const kinds = plain(about("Categories"), longestMarkup).split("|")
+  const title = String(field(page, "title") ?? "")
+  const words = `${titled(title)}. ${unmarked(about("ImageDescription"))}`
+  const found = bareKinds(kinds, `${title} ${words}`) ?? bareWords(words, `${kinds.join(" ")} ${title}`)
+  const isArt = kinds.some((kind) => workOfArt.test(kind)) && !kinds.some((kind) => workOfLight.test(kind))
+  return found === "people" && isArt ? "art" : found
+}
+
 const photosOf = (pages: readonly unknown[], ask: PictureAsk) =>
   pages
     .flatMap((page) => {
       const photo = photoOf(page)
-      if (photo === undefined) return []
-      const dated = [wantsOld, scanned, colourless].some((wanted) => wanted.test(ask.query)) ? undefined : datedOf(page)
-      return dated === undefined ? photo : { ...photo, dated }
+      const bare = bareOf(page)
+      if (photo === undefined || bare === "people" || bare === "sexual") return []
+      if (bare === "art") return { ...photo, held: "bare" as const }
+      const held = [wantsOld, scanned, colourless].some((wanted) => wanted.test(ask.query)) ? undefined : datedOf(page)
+      return held === undefined ? photo : { ...photo, held }
     })
     .filter((photo) => shaped(photo, ask))
 
@@ -272,6 +291,7 @@ export function commonsPictures(
     return words.length === 0 ? "" : `(${words.join(" OR ")})`
   })
   const real = source(photographs)
+  const drawn = source(drawings)
   return {
     given: async (ask, over) => {
       const found = await anyWord(ask, over)
@@ -283,6 +303,9 @@ export function commonsPictures(
       const found = await real(ask, over)
       return found.ok ? { ...found, photos: ranked(found.photos, ask.query) } : found
     },
-    drawing: source(drawings),
+    drawing: async (ask, over) => {
+      const found = await drawn(ask, over)
+      return found.ok ? { ...found, photos: bareLast(found.photos, ask.query) } : found
+    },
   }
 }

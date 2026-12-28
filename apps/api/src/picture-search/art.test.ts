@@ -82,6 +82,27 @@ describe("art from two museums that put their pictures in the public domain", ()
     expect(await pages("hydria")).toEqual(["1", "3"])
   })
 
+  it("leaves out photographs of nude models, and shows a nude painting last unless the search asks for one", async () => {
+    const works = [
+      work(1, { title: "Reclining Nude" }),
+      work(2, { title: "Study", tags: [{ term: "Women" }, { term: "Female Nudes" }] }),
+      work(3, { title: "Male Nude", classification: "Photographs" }),
+      work(4, { title: "Academy", classification: "Photographs", tags: [{ term: "Male Nudes" }] }),
+      work(5, { title: "A couple engaged in sex, from an erotic series" }),
+      work(6, { title: "Marble Hercules", classification: "Stone Sculpture", tags: [{ term: "Male Nudes" }] }),
+      work(7),
+    ]
+    const pages = async (query: string) =>
+      photosOf(await artPictures(museums(works, undefined), measuring())({ ...ask, query })).map(({ page }) =>
+        page.replace(/.*\//, ""),
+      )
+    expect(await pages("sculpture study")).toEqual(["6", "7", "1", "2"])
+    expect(await pages("nude study")).toEqual(["1", "2", "7", "6"])
+    const [first] = (cleveland as { readonly data: readonly object[] }).data
+    const told = { data: [{ ...first, type: "Photograph", description: "One of his photographs of nude models." }] }
+    expect(photosOf(await artPictures(museums(undefined, told), measuring())(ask))).toEqual([])
+  })
+
   it("says when a part is missing, and refuses when no work could be read", async () => {
     const lost = fakeNet(({ hostname, pathname }) => {
       if (hostname !== "collectionapi.metmuseum.org") return down

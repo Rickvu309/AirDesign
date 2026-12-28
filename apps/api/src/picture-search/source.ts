@@ -3,12 +3,13 @@ import type { DeckHost, PhotoSource } from "@airdesign/agent"
 import { fetchBytes } from "../platform/image-fetch.js"
 import { pinnedNet, type PinnedNet } from "../platform/pinned-net.js"
 import { imageAddress } from "../platform/web-address.js"
+import { bareWords } from "./bare.js"
 
 type Asked = Parameters<NonNullable<DeckHost["photos"]>>[0]
 export type PictureAsk = Omit<Asked, "from">
 type Answered = Extract<Awaited<ReturnType<NonNullable<DeckHost["photos"]>>>, { readonly ok: true }>["photos"][number]
 
-export type Found = Omit<Answered, "number"> & { readonly preview: string; readonly dated?: "year" | "scan" }
+export type Found = Omit<Answered, "number"> & { readonly preview: string; readonly held?: "year" | "scan" | "bare" }
 export type PicturesFound =
   | { readonly ok: true; readonly photos: readonly Found[]; readonly missing?: boolean }
   | { readonly ok: false; readonly refusal: "limit" | "server" }
@@ -72,7 +73,7 @@ function fileOf(page: string): string {
 
 const unspaced = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Khmer}\p{Script=Lao}]/u
 const loosely = 0.3
-const later = { year: 0.9, scan: 2 } as const
+const later = { year: 0.9, scan: 2, bare: 100 } as const
 const behind = 0.5
 
 const unaccented = (text: string) =>
@@ -99,6 +100,17 @@ function fitOf({ alt, page }: Found, query: string) {
   }
 }
 
+const leastName = 3
+const lengthOf = (query: string) => wordsOf(query).length + (/\bof\b/i.test(query) ? 1 : 0)
+const isWanted = (photo: Found, query: string) =>
+  photo.held === "bare" &&
+  (bareWords(query) !== undefined || (lengthOf(query) >= leastName && fitOf(photo, query).missed === 0))
+
+export const bareLast = (photos: readonly Found[], query: string): readonly Found[] => {
+  const waits = (photo: Found) => Number(photo.held === "bare" && !isWanted(photo, query))
+  return photos.toSorted((left, right) => waits(left) - waits(right))
+}
+
 export function ranked(photos: readonly Found[], query: string, second: readonly Found[] = []): readonly Found[] {
   const waits = new Set(second)
   const before = new Set<string>()
@@ -108,7 +120,7 @@ export function ranked(photos: readonly Found[], query: string, second: readonly
       const again = before.has(same) ? 1 : 0
       before.add(same)
       const { place, missed } = fitOf(photo, query)
-      const old = photo.dated === undefined ? 0 : later[photo.dated]
+      const old = photo.held === undefined || isWanted(photo, query) ? 0 : later[photo.held]
       return { photo, place: place + again + old + (missed > 0 && waits.has(photo) ? behind : 0) }
     })
     .toSorted((left, right) => left.place - right.place)
@@ -118,10 +130,17 @@ export function ranked(photos: readonly Found[], query: string, second: readonly
 export const near = (photos: readonly Found[], query: string): readonly Found[] =>
   photos.filter((photo) => {
     const { missed, asked } = fitOf(photo, query)
-    return photo.dated === undefined ? missed <= asked / 2 : photo.dated === "year" && missed === 0
+    if (photo.held === undefined || isWanted(photo, query)) return missed <= asked / 2
+    return missed === 0 && photo.held === "year"
   })
 
-export const saysAll = (photo: Found, query: string) => photo.dated === undefined && fitOf(photo, query).missed === 0
+export const saysAll = (photo: Found, query: string) => photo.held === undefined && fitOf(photo, query).missed === 0
+
+export const namedBare = (photos: readonly Found[], query: string) =>
+  photos.filter((photo) => {
+    const { missed, asked } = fitOf(photo, query)
+    return photo.held === "bare" && missed === 0 && asked > 1
+  })
 
 export const saysAny = (photo: Found, query: string) => {
   const { missed, asked } = fitOf(photo, query)

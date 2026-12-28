@@ -1,4 +1,5 @@
 import type { PinnedNet } from "../platform/pinned-net.js"
+import { bareWords } from "./bare.js"
 import {
   altOf,
   askJson,
@@ -21,6 +22,7 @@ import { unmarked } from "./world.js"
 
 export const libraryHost = "isorepublic.com"
 const asked = "30"
+const taggedNude = "3794,3765"
 const enough = 6
 const mostShorter = 3
 const longestSide = 5_200
@@ -53,7 +55,7 @@ function photoOf(raw: unknown, text: string): Found | undefined {
     .find((size) => size !== undefined && Math.max(size.width, size.height) <= longestSide)
   const preview = sizeOf(field(sizes, "medium")) ?? sizeOf(field(sizes, "medium_large"))
   if (page === undefined || image === undefined || preview === undefined || !saysWhole(title, text)) return undefined
-  if (Math.max(image.width, image.height) < shortestSide) return undefined
+  if (Math.max(image.width, image.height) < shortestSide || bareWords(title) !== undefined) return undefined
   return {
     image: image.url.href,
     preview: preview.url.href,
@@ -74,6 +76,7 @@ export const libraryPhotos =
         search: text,
         per_page: asked,
         orderby: "relevance",
+        media_tags_exclude: taggedNude,
         _embed: "wp:featuredmedia",
         _fields: "link,title,_links,_embedded",
       })

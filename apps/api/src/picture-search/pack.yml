@@ -9,4 +9,4 @@ dependencies:
 public:
   - picture-search.ts
 max_public_names: 6
-max_lines: 1700
+max_lines: 1900

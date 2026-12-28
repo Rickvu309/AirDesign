@@ -27,7 +27,7 @@ describe("a search puts the photos that fit its words first", () => {
       photo("Hanoi", { page: "https://commons.wikimedia.org/wiki/File:Street_food_stalls_in_Vietnam.jpg" }),
       photo("Vietnam street food 1"),
       photo("Vietnam street food 2"),
-      photo("Vietnam street food market", { dated: "scan" }),
+      photo("Vietnam street food market", { held: "scan" }),
     ]
     expect(altsOf(ranked(photos, "vietnam street foods"))).toEqual([
       "Hanoi",
@@ -49,7 +49,7 @@ describe("a search puts the photos that fit its words first", () => {
   })
 
   it("mixes stock and real-world photos by fit, then fills up with what stock found, and leaves scans out", async () => {
-    const letter = photo("Minutes of a business meeting", { dated: "scan" })
+    const letter = photo("Minutes of a business meeting", { held: "scan" })
     const stock = finds(photo("Woman at work"), photo("Business Meeting"))
     const mixed = await pictureSearch({ stock, world: finds(letter, photo("Meeting table for business")) }).find({
       ...ask,
@@ -85,8 +85,8 @@ describe("a search puts the photos that fit its words first", () => {
   })
 
   it("keeps an old picture that says every word, before new ones that miss some", async () => {
-    const painting = photo("The Starry Night by Van Gogh", { dated: "year" })
-    const world = finds(painting, photo("Night", { dated: "year" }))
+    const painting = photo("The Starry Night by Van Gogh", { held: "year" })
+    const world = finds(painting, photo("Night", { held: "year" }))
     const found = await pictureSearch({
       stock: finds(photo("Starry Night Sky"), photo("Starry Night by the Van")),
       world,

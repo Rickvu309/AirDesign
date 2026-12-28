@@ -12,7 +12,18 @@ import { libraryHost, libraryPhotos } from "./library.js"
 import { iconHost, iconPictures } from "./icon.js"
 import { metHosts } from "./met.js"
 import { type PageFound, pagePictures } from "./page.js"
-import { byTurns, type Found, near, pictureNet, ranked, saysAll, saysAny, type Sources, together } from "./source.js"
+import {
+  byTurns,
+  type Found,
+  namedBare,
+  near,
+  pictureNet,
+  ranked,
+  saysAll,
+  saysAny,
+  type Sources,
+  together,
+} from "./source.js"
 import { spaceHost, spacePhotos } from "./space.js"
 import { stockHost, stockPhotos } from "./stock.js"
 import { textureHost, texturePictures } from "./texture.js"
@@ -145,10 +156,10 @@ export function pictureSearch(sources: Sources, net: PinnedNet = pictureNet): Pi
     ])
     if (!stock.ok || (stock.photos.length === 0 && !world.ok)) return world
     if (!world.ok) return stock
-    const said = world.photos.filter((photo) => photo.dated === undefined && saysAny(photo, ask.query))
+    const said = world.photos.filter((photo) => photo.held === undefined && saysAny(photo, ask.query))
     const fitting = ranked(near(byTurns(stock.photos, world.photos), ask.query), ask.query, world.photos)
     const others = ranked(byTurns(stock.photos, said), ask.query, said)
-    const photos = byTurns([...fitting, ...others])
+    const photos = byTurns([...fitting, ...others, ...namedBare(world.photos, ask.query)])
     return { ok: true, photos: photos.length > 0 ? photos : world.photos }
   }
   return {
@@ -211,7 +222,7 @@ export function agentSearch(
             soon,
             undefined,
           )
-    const photos = shown.map(({ preview: _preview, shot: _shot, dated: _dated, ...photo }, at) => ({
+    const photos = shown.map(({ preview: _preview, shot: _shot, held: _held, ...photo }, at) => ({
       number: first + at,
       ...photo,
     }))
