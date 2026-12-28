@@ -49,8 +49,8 @@ import { groundOf } from "@/film-watch/shot-ground"
 import { takesFor, withTake } from "./film-takes"
 import { TakesView } from "./takes-view"
 import { shotAt } from "@/film-watch/film-time"
-import { type FilmDraft, FilmTimeline } from "./film-timeline"
-import { lengthWrites, shotWrites } from "./film-writes"
+import { FilmTimeline } from "./film-timeline"
+import { shotWrites } from "./film-writes"
 import { barHeight, type FilmTool, IdeaTray, trayHeight } from "./idea-tray"
 import { filmOf, isPhotoCut, type PhotoCut, readFilm } from "@/film-read/read-film"
 import { useFilmKeys } from "./use-film-keys"
@@ -69,9 +69,9 @@ import { useShotChanges } from "./use-shot-changes"
 import { useShotMenu } from "./use-shot-menu"
 import { useShotMove } from "./use-shot-move"
 import { onceAsked } from "./once-asked"
+import { useLengths } from "./use-lengths"
 import { placeNear } from "./shot-order"
 import { shotSheet } from "./shot-sheet"
-import { drafted, stillThere } from "./shot-draft"
 import { SwapNotes } from "./swap-notes"
 
 const nothingPicked: { readonly slide: doom.NodeId | undefined; readonly selection: Selection } = {
@@ -98,10 +98,8 @@ export function FilmScreen({
   const { read, layers, trial, opening, failed, retry } = useFilmRead(client, seen)
   const hand = useMemo(() => byHand(client, trial), [client, trial])
   const film = useMemo(() => (opening || failed ? null : filmOf(read)), [read, opening, failed])
-  const [held, setDraft] = useState<FilmDraft | null>(null)
-  const draft = held !== null && !viewOnly && stillThere(held, read.cuts) ? held : null
-  if (held !== null && draft === null) setDraft(null)
-  const shown = useMemo(() => (film === null || draft === null ? film : drafted(film, draft)), [film, draft])
+  const lengths = useLengths(client, { cuts: read.cuts, film, seen, viewOnly })
+  const { draft, shown } = lengths
   const files = useMemo(() => filmMedia(id), [id])
   const player = useFilmPlayer(files, shown)
   useGridHistoryKeys(!viewOnly, client)
@@ -428,13 +426,16 @@ export function FilmScreen({
             film={film}
             shown={shown}
             player={player}
-            span={draft?.span ?? null}
+            lengths={lengths}
             readOnly={viewOnly}
             moving={moving}
             shotMenu={shotMenu}
-            onDraft={setDraft}
+            onAsk={sendAira}
+            onThing={(slide, layer) => {
+              const thing = doom.descendantsOf(client.view(), slide).find(({ id }) => id === layer)
+              if (thing !== undefined && !viewOnly) choose(slide, { ids: [thing.id], inside: null })
+            }}
             onMusic={(level) => push(musicWrites(client.view(), level))}
-            onLength={(cut, beats) => push(lengthWrites(client.view(), cut, beats))}
             onHistory={(kind) => client[kind]()}
           />
         )}

@@ -1,0 +1,21 @@
+layer: feature
+dependencies:
+  - packages/doom#runtime
+  - packages/film
+  - apps/web/src/components
+  - apps/web/src/copy
+  - apps/web/src/film-read
+  - apps/web/src/lib
+enforce_folder_privacy: true
+public: [index.ts]
+door:
+  index.ts:
+    lengths.ts: [Lengths, limitsOf, Room, roomNow]
+    ruler.tsx: [Ruler]
+    shorter.tsx: [ShorterNote]
+    shot-memory.ts: [lastingWrites, saidOf, ShotAsMade, shotMemory, standing]
+    shot-line.tsx: [lineRoom, ShotLine]
+    use-shot-times.ts: [useShotTimes]
+    video-length.tsx: [VideoLength]
+max_public_names: 17
+max_lines: 600

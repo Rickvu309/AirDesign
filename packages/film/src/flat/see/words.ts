@@ -23,7 +23,7 @@ type Stays = ReadonlyMap<string, string>
 
 const near = 0.12
 const gone = 0.1
-const reading = {
+export const reading = {
   step: 0.25,
   next: 0.05,
   speed: 0.08,
@@ -38,7 +38,17 @@ const edge = { tall: 0.08, over: 0.03, room: 0.015, seconds: 0.5 } as const
 export const touching = (reads: ReadonlyMap<string, Read>) =>
   [...reads].flatMap(([layer, { edges }]) => (edges >= edge.seconds ? [layer] : []))
 
-const wordsIn = (layer: Resolved) => textOf(layer).split(/\s+/).filter(Boolean).length
+const unspaced = [
+  { letters: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu, word: 2 },
+  { letters: /[\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/gu, word: 5 },
+] as const
+
+export function wordsSaid(text: string): number {
+  const spaced = unspaced.reduce((rest, { letters }) => rest.replace(letters, " "), text)
+  const others = unspaced.map(({ letters, word }) => Math.ceil((text.match(letters)?.length ?? 0) / word))
+  return others.reduce((all, each) => all + each, spaced.split(/\s+/).filter(Boolean).length)
+}
+const wordsIn = (layer: Resolved) => wordsSaid(textOf(layer))
 
 type Said = NonNullable<Move["from"]>
 const covered = (pose: Said | undefined, parts: boolean) =>
@@ -117,22 +127,37 @@ export function isSteady({ placeAt }: Pick<Places, "placeAt">, layer: string, be
   return Math.hypot(next.x - now.x, next.y - now.y, next.w - now.w) <= (reading.speed * reading.next * 60) / bpm
 }
 
+export function restingIn(staged: Staged, places: Places, bpm: number) {
+  const { paths, placeAt, tall } = places
+  return (layer: string) => {
+    const hidden = hiding(staged, paths.get(layer)!)
+    return (beat: number) => {
+      if (hidden.some(({ start, end, comes, goes }) => (comes || beat > start) && (goes || beat < end)))
+        return undefined
+      const place = placeAt(layer, beat)
+      const { x, y, w, h, opacity } = place
+      if (opacity < reading.opaque || x >= 1 || y >= tall || x + w <= 0 || y + h <= 0) return undefined
+      return isSteady(places, layer, beat, bpm) ? place : undefined
+    }
+  }
+}
+
 export function readIn(staged: Staged, places: Places, own: Places, bpm: number): ReadonlyMap<string, Read> {
-  const { paths, placeAt, standAt, tall, beats } = places
+  const { paths, standAt, tall, beats } = places
+  const resting = restingIn(staged, places, bpm)
   const reads = new Map<string, Read>()
   for (const [layer, path] of paths) {
     const said = textOf(path.at(-1)!).trim()
     const words = wordsIn(path.at(-1)!)
     if (words === 0 || !own.paths.has(layer)) continue
-    const hidden = hiding(staged, path)
+    const placeAt = resting(layer)
     let [read, outside, high, edges, wide, clear] = [0, 0, 0, 0, 0, 0]
     let under: Read["under"]
     let cutAt: number | undefined
     for (let beat = reading.step / 2; beat < beats; beat += reading.step) {
-      if (hidden.some(({ start, end, comes, goes }) => (comes || beat > start) && (goes || beat < end))) continue
-      const { x, y, w, h, opacity, letter } = placeAt(layer, beat)
-      if (opacity < reading.opaque || x >= 1 || y >= tall || x + w <= 0 || y + h <= 0) continue
-      if (!isSteady(places, layer, beat, bpm)) continue
+      const place = placeAt(beat)
+      if (place === undefined) continue
+      const { x, y, w, h, letter } = place
       high = Math.max(high, letter)
       const [left, right] = [x, 1 - x - w]
       if (letter >= edge.tall && [left, right].every((room) => room > -edge.over && room < edge.room))

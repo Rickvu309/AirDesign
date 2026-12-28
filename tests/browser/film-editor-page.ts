@@ -101,3 +101,11 @@ export const holds = (page: Page, box: Parameters<typeof drawnIn>[1], least: num
       return share >= least && share <= most ? least : share
     })
     .toBe(least)
+
+export async function drag(page: Page, from: ReturnType<Page["locator"]>, dx: number) {
+  await from.hover()
+  const box = (await from.boundingBox())!
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
+  await page.mouse.down()
+  await page.mouse.move(x + dx, y, { steps: 4 })
+}

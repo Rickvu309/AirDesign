@@ -50,7 +50,7 @@ export function directedOf(
   }
 }
 
-const tellsMore = ({ from, to, steps = [] }: doom.Move) =>
+export const tellsMore = ({ from, to, steps = [] }: doom.Move) =>
   [from, to, ...steps].some((pose) => (pose?.typed ?? pose?.count ?? pose?.text) !== undefined)
 
 export const looksIn = ({ looks }: Plan) => looks.filter(({ start, end }) => end > start)

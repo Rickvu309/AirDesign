@@ -17,8 +17,6 @@ const timeTaken = (seconds: number | "soon" | "unknown" | null) => {
   return `About ${String(Math.round(minutes / 60))} hours`
 }
 
-const beats = (count: number) => (count === 1 ? "1 beat" : `${String(count)} beats`)
-
 export const filmCopy = {
   play: "Play",
   pause: "Pause",
@@ -88,9 +86,8 @@ export const filmCopy = {
   silent: "The video's sound couldn't load.",
   retry: "Try again",
   unnamed: (number: number) => `Shot ${String(number)}`,
-  shot: (number: number, name: string, length: number) => `Shot ${String(number)}, ${name}, ${beats(length)}`,
+  shot: (number: number, name: string, lasts: string) => `Shot ${String(number)}, ${name}, ${lasts}`,
   length: (name: string) => `Length of ${name}`,
-  beats,
   ideas: {
     float: "Float",
     spin: "Spin",

@@ -1,14 +1,26 @@
-import { type PointerEvent as Pressed, useLayoutEffect, useRef, useSyncExternalStore } from "react"
+import type * as doom from "@airdesign/doom"
+import {
+  type PointerEvent as Pressed,
+  type ReactNode,
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { Button } from "@/components/ui/button"
 import { filmCopy } from "@/copy/film-copy"
+import { filmTimeCopy as time } from "@/copy/film-time-copy"
 import { cn } from "@/lib/class-names"
 import { gestureFor } from "@/lib/gestures"
 import { useWatchedValue } from "@/lib/watched"
 import { SoundControl } from "../film-sound/index"
 import { HistoryButtons } from "../shell/index"
-import { beatsIn, beatsOf, clockShown, framesIn, lengthOf, rulerStep, shotAt, startOf } from "@/film-watch/film-time"
-import { bounded, lengthLimits } from "./film-writes"
+import { beatsIn, beatsOf, clockShown, framesIn, lengthOf, shotAt, startOf } from "@/film-watch/film-time"
+import { limitsOf, lineRoom, type Room, Ruler, ShorterNote, ShotLine, VideoLength } from "../film-time/index"
+import { bounded } from "./film-writes"
+import type { useLengths } from "./use-lengths"
 import type { AnyFilm, FilmCut } from "@/film-read/read-film"
 import { groundOf } from "@/film-watch/shot-ground"
 import { ShotPictures } from "./shot-pictures"
@@ -24,22 +36,31 @@ const leastBeat = 14
 const tileHeight = 80
 const settle = { duration: 180, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
 
-export type FilmDraft = { readonly slide: FilmCut["slide"]; readonly beats: number; readonly span: number }
-
 type Edits = {
-  readonly onDraft: (draft: FilmDraft | null) => void
   readonly onMusic: (level: number) => void
-  readonly onLength: (cut: FilmCut, beats: number) => void
+  readonly onAsk: (text: string) => void
+  readonly onThing: (slide: doom.NodeId, layer: string) => void
   readonly onHistory: (kind: "undo" | "redo") => void
 }
 
-function Clock({ film, player }: { readonly film: AnyFilm; readonly player: FilmPlayer }) {
+function Clock({
+  film,
+  player,
+  children,
+}: {
+  readonly film: AnyFilm
+  readonly player: FilmPlayer
+  readonly children: (end: string) => ReactNode
+}) {
   const frame = useWatchedValue(player.frame)
-  const now = clockShown(frame, film.fps)
-  const end = clockShown(lengthOf(film), film.fps)
   return (
-    <span className="text-[length:var(--type-dense)] text-muted-foreground tabular-nums" data-film-clock>
-      <span className="font-medium text-foreground">{now}</span> / {end}
+    <span
+      className="flex items-center text-[length:var(--type-dense)] text-muted-foreground tabular-nums"
+      data-film-clock
+    >
+      <span className="font-medium text-foreground">{clockShown(frame, film.fps)}</span>
+      <span className="whitespace-pre"> / </span>
+      {children(clockShown(lengthOf(film), film.fps))}
     </span>
   )
 }
@@ -51,11 +72,13 @@ function Transport({
   onMusic,
   onHistory,
   onMenu,
+  length,
 }: Pick<Edits, "onMusic" | "onHistory"> & {
   readonly film: AnyFilm
   readonly player: FilmPlayer
   readonly readOnly: boolean
   readonly onMenu: (opener: HTMLElement) => void
+  readonly length: (end: string) => ReactNode
 }) {
   const playing = useWatchedValue(player.playing)
   return (
@@ -71,7 +94,9 @@ function Transport({
         <EditorIcon name={playing ? "pause" : "play"} size={14} />
       </Button>
       <SoundControl film={film} player={player} onMusic={readOnly ? null : onMusic} />
-      <Clock film={film} player={player} />
+      <Clock film={film} player={player}>
+        {readOnly ? (end) => end : length}
+      </Clock>
       {readOnly ? null : (
         <span className="ml-auto flex items-center">
           <HistoryButtons onHistory={onHistory} className="text-quiet" />
@@ -87,23 +112,6 @@ function Transport({
           </Button>
         </span>
       )}
-    </div>
-  )
-}
-
-function Ruler({ beats, beatWidth }: { readonly beats: number; readonly beatWidth: number }) {
-  const step = rulerStep(beatWidth)
-  return (
-    <div aria-hidden="true" className="relative h-6 touch-none">
-      {Array.from({ length: Math.ceil(beats / step) }, (_, index) => (
-        <span
-          key={index}
-          className="absolute bottom-1 border-l border-field-edge pl-1 text-[length:var(--type-badge)] leading-none text-muted-foreground tabular-nums"
-          style={{ left: index * step * beatWidth }}
-        >
-          {index * step + 1}
-        </span>
-      ))}
     </div>
   )
 }
@@ -130,28 +138,35 @@ function Playhead({
 }
 
 function LengthHandle({
-  cut,
+  name,
+  said,
   beats,
-  span,
+  room,
   beatWidth,
   onDraft,
   onLength,
-}: Pick<Edits, "onDraft" | "onLength"> & {
-  readonly cut: FilmCut
+  onPast,
+}: {
+  readonly name: string
+  readonly said: string
   readonly beats: number
-  readonly span: number
+  readonly room: Room
   readonly beatWidth: number
+  readonly onDraft: (beats: number | null) => void
+  readonly onLength: (beats: number) => void
+  readonly onPast: (handle: HTMLElement | null) => void
 }) {
-  const limits = lengthLimits(cut)
+  const limits = limitsOf(room)
   const drag = useDragValue({
-    label: filmCopy.length(cut.name),
-    said: filmCopy.beats(beats),
+    label: filmCopy.length(name),
+    said,
     value: beats,
     limits,
     pixels: beatWidth,
     bounded: (next) => bounded(limits, next),
-    onDraft: (next) => onDraft(next === null ? null : { slide: cut.slide, beats: next, span }),
-    onDone: (next) => onLength(cut, next),
+    onPast,
+    onDraft,
+    onDone: onLength,
   })
   return (
     <span
@@ -169,17 +184,19 @@ export function FilmTimeline({
   film,
   shown,
   player,
-  span,
+  lengths: { rooms, times, draft, onDraft, onLength },
   readOnly,
   moving,
   shotMenu,
+  onAsk,
+  onThing,
   ...edits
 }: Edits & {
   readonly cuts: readonly FilmCut[]
   readonly film: AnyFilm
   readonly shown: AnyFilm
   readonly player: FilmPlayer
-  readonly span: number | null
+  readonly lengths: ReturnType<typeof useLengths>
   readonly readOnly: boolean
   readonly moving: ShotMoving
   readonly shotMenu: ShotMenu
@@ -188,7 +205,7 @@ export function FilmTimeline({
   const scroller = useRef<HTMLDivElement>(null)
   const touched = useRef(false)
   const total = beatsOf(shown)
-  const fits = span ?? total
+  const fits = draft?.span ?? total
   const beatWidth = Math.max(leastBeat, room.width / fits)
   const current = useSyncExternalStore(player.frame.subscribe, () => shotAt(shown, player.frame.get()))
   useLayoutEffect(() => {
@@ -206,8 +223,16 @@ export function FilmTimeline({
     const track = event.currentTarget.getBoundingClientRect()
     player.scrub(framesIn(shown, (event.clientX - track.left) / beatWidth))
   }
+  const secondsIn = (beats: number) => (beats * 60) / film.bpm
+  const lengthsOf = (all: readonly number[]) => new Map(cuts.map(({ slide }, index) => [slide, all[index] ?? 0]))
+  const [limit, setLimit] = useState<{ readonly handle: HTMLElement; readonly slide: FilmCut["slide"] } | null>(null)
   const lengths = cuts.map((cut, index) => shown.shots[index]?.beats ?? cut.shot.beats)
   const starts = startsOf(lengths)
+  const limited = cuts.findIndex(({ slide }) => slide === limit?.slide)
+  const isShortest = limited >= 0 && lengths[limited]! <= rooms[limited]!.least + 0.5
+  if (limit !== null && !isShortest) setLimit(null)
+  const closeLimit = useCallback(() => setLimit(null), [])
+  const nameOf = (index: number) => cuts[index]?.name || filmCopy.unnamed(index + 1)
   const carried = cuts.findIndex(({ slide }) => slide === moving.move?.slide)
   const lefts = moving.move === null || carried === -1 ? starts : startsWhile(lengths, carried, moving.move.beat)
   const last = useRef<{ readonly tile: HTMLElement; readonly left: number } | null>(null)
@@ -228,6 +253,9 @@ export function FilmTimeline({
       aria-label={filmCopy.timeline}
       className="flex shrink-0 flex-col border-t border-line bg-white pb-3"
       data-film-timeline
+      onKeyDown={(event) => {
+        if (gestureFor(event, "element") === "edit-text") event.stopPropagation()
+      }}
     >
       <Transport
         film={shown}
@@ -237,6 +265,17 @@ export function FilmTimeline({
           const cut = cuts[current]
           if (cut !== undefined) shotMenu.openFrom(cut.slide, opener)
         }}
+        length={(end) => (
+          <VideoLength
+            rooms={rooms}
+            bpm={film.bpm}
+            shown={end}
+            onDraft={(all) => onDraft(all === null ? null : { lengths: lengthsOf(all), span: fits })}
+            onDone={(all) => onLength(lengthsOf(all))}
+            onAsk={(long) => onAsk(time.shorterVideo(long))}
+            onHistory={edits.onHistory}
+          />
+        )}
         {...edits}
       />
       <div ref={scroller} className="overflow-x-auto overflow-y-hidden px-3">
@@ -262,14 +301,15 @@ export function FilmTimeline({
             onPointerCancel={moving.cancel}
             onLostPointerCapture={moving.cancel}
           >
-            <Ruler beats={total} beatWidth={beatWidth} />
+            <Ruler seconds={secondsIn(total)} secondWidth={(beatWidth * film.bpm) / 60} />
             <ol className="relative touch-pan-x" style={{ height: tileHeight }}>
               {cuts.map((cut, index) => {
                 const beats = lengths[index] ?? 0
+                const timed = times[index]
                 const left = (starts[index] ?? 0) * beatWidth
                 const width = beats * beatWidth - 2
                 const shift = (lefts[index] ?? 0) * beatWidth - left
-                const name = cut.name === "" ? filmCopy.unnamed(index + 1) : cut.name
+                const name = nameOf(index)
                 return (
                   <li
                     key={cut.slide}
@@ -299,7 +339,7 @@ export function FilmTimeline({
                       type="button"
                       variant="shot-tile"
                       size="bare"
-                      aria-label={filmCopy.shot(index + 1, name, beats)}
+                      aria-label={filmCopy.shot(index + 1, name, time.lasts(secondsIn(beats)))}
                       aria-current={index === current ? "true" : undefined}
                       className="absolute inset-0"
                       style={{ backgroundColor: groundOf(cut.shot) }}
@@ -325,28 +365,51 @@ export function FilmTimeline({
                     </Button>
                     {readOnly ? null : (
                       <LengthHandle
-                        cut={{ ...cut, name }}
+                        name={name}
+                        said={time.lasts(secondsIn(beats))}
                         beats={beats}
-                        span={fits}
+                        room={rooms[index]!}
                         beatWidth={beatWidth}
-                        onDraft={edits.onDraft}
-                        onLength={edits.onLength}
+                        onDraft={(next) =>
+                          onDraft(next === null ? null : { lengths: new Map([[cut.slide, next]]), span: fits })
+                        }
+                        onLength={(next) => onLength(new Map([[cut.slide, next]]))}
+                        onPast={(handle) => setLimit(handle && { handle, slide: cut.slide })}
                       />
                     )}
                     <span
                       aria-hidden="true"
                       className="pointer-events-none absolute right-3.5 bottom-1.5 rounded-[var(--shape-segment)] bg-white px-1.5 py-1 text-[length:var(--type-badge)] leading-none text-foreground tabular-nums opacity-0 shadow-[0_1px_2px_var(--black-10)] group-hover/tile:opacity-100 peer-focus-visible:opacity-100 peer-active:opacity-100"
                     >
-                      {filmCopy.beats(beats)}
+                      {time.short(secondsIn(beats))}
                     </span>
+                    {timed === undefined ? null : (
+                      <ShotLine
+                        times={timed}
+                        beats={beats}
+                        beatWidth={beatWidth}
+                        selected={index === current}
+                        onGo={(beat, layer) => {
+                          const to = startOf(shown, index) + Math.floor(framesIn(shown, beat))
+                          player.scrub(Math.min(to, startOf(shown, index + 1) - 1))
+                          if (layer !== undefined) onThing(cut.slide, layer)
+                        }}
+                      />
+                    )}
                   </li>
                 )
               })}
             </ol>
+            <div style={{ height: lineRoom }} />
             {carried === -1 ? <Playhead film={shown} player={player} beatWidth={beatWidth} /> : null}
           </div>
         </div>
       </div>
+      <ShorterNote
+        handle={limit?.handle ?? null}
+        onAsk={() => onAsk(time.shorterShot(nameOf(limited), secondsIn(lengths[limited]!)))}
+        onClose={closeLimit}
+      />
     </section>
   )
 }

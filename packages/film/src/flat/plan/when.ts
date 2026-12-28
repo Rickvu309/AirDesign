@@ -41,6 +41,14 @@ export function startsBy({ with: beside, after }: Marks, each: readonly Span[], 
   return beside === undefined ? first - long : first
 }
 
+export function markedBy(motion: Moves, layer: string, move: Move): readonly Move[] | undefined {
+  const mark = move.with ?? move.after ?? move.before
+  if (mark === undefined) return undefined
+  const own = motion[mark.layer]?.moves ?? []
+  if (mark.move !== undefined) return own.filter(({ id }) => id === mark.move)
+  return mark.layer === layer ? own.slice(0, own.indexOf(move)) : own
+}
+
 export function spansOf(motion: Moves, spread: (layer: string, move: Move) => number, faults: Fault[]): Spans {
   const spans = new Map<string, Map<number, Span>>()
   const asked = new Set<string>()
@@ -62,11 +70,8 @@ export function spansOf(motion: Moves, spread: (layer: string, move: Move) => nu
   }
 
   function startOf(layer: string, move: Move, long: number): number {
-    const mark = move.with ?? move.after ?? move.before
-    if (mark === undefined) return move.at ?? 0
-    const own = motion[mark.layer]?.moves ?? []
-    const earlier = mark.layer === layer ? own.slice(0, own.indexOf(move)) : own
-    const named = mark.move === undefined ? earlier : own.filter(({ id }) => id === mark.move)
+    const [named, mark] = [markedBy(motion, layer, move), move.with ?? move.after ?? move.before]
+    if (named === undefined || mark === undefined) return move.at ?? 0
     if (named.length === 0) {
       faults.push({ why: "still-layer", layer, move: move.id, names: mark.layer })
       return 0

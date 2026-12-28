@@ -3,5 +3,5 @@ public:
   - src/index.ts
   - src/flat/index.ts
   - src/layers.ts
-max_public_names: 19
+max_public_names: 22
 max_lines: 34700

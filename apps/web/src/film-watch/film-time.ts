@@ -51,11 +51,6 @@ export function steppedBeat(film: AnyFilm, frame: number, step: number): number 
   return Math.min(lengthOf(film) - 1, Math.max(0, frameOf(next)))
 }
 
-const barSteps = [1, 2, 4, 8, 16, 32, 64, 128, 256]
-
-export const rulerStep = (beatWidth: number, room = 44): number =>
-  barSteps.find((step) => step * beatWidth >= room) ?? 512
-
 const tenthsIn = (frames: number, fps: number) => Math.floor((frames / fps) * 10 + 1e-6)
 
 export function timeShown(frames: number, fps: number): string {

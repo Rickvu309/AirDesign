@@ -9,13 +9,17 @@ type Dragged = {
   readonly limits: { readonly min: number; readonly max: number }
   readonly pixels: number
   readonly bounded: (value: number) => number
+  readonly onPast: (handle: HTMLElement | null) => void
   readonly onDraft: (value: number | null) => void
   readonly onDone: (value: number) => void
 }
 
 type Held = { readonly x: number; readonly from: number; readonly pixels: number; to: number }
 
-export function useDragValue({ label, said, value, limits, pixels, bounded, onDraft, onDone }: Dragged) {
+const halfBeat = 0.5
+const ends: Readonly<Record<string, number>> = { Home: -Infinity, End: Infinity }
+
+export function useDragValue({ label, said, value, limits, pixels, bounded, onPast, onDraft, onDone }: Dragged) {
   const held = useRef<Held | null>(null)
   const drop = () => {
     if (held.current === null) return
@@ -27,7 +31,9 @@ export function useDragValue({ label, said, value, limits, pixels, bounded, onDr
     drop()
     if (last !== null && last.to !== last.from) onDone(last.to)
   }
-  const move = (now: Held, to: number) => {
+  const move = (now: Held, wanted: number, handle: HTMLElement) => {
+    const to = bounded(wanted)
+    onPast(wanted < limits.min ? handle : null)
     if (to === now.to) return
     now.to = to
     onDraft(to)
@@ -50,7 +56,7 @@ export function useDragValue({ label, said, value, limits, pixels, bounded, onDr
     onPointerMove: (event: PointerEvent<HTMLElement>) => {
       const now = held.current
       if (now === null || !event.currentTarget.hasPointerCapture(event.pointerId)) return
-      move(now, bounded(now.from + Math.round((event.clientX - now.x) / now.pixels)))
+      move(now, now.from + Math.round((event.clientX - now.x) / now.pixels / halfBeat) * halfBeat, event.currentTarget)
     },
     onPointerUp: land,
     onPointerCancel: drop,
@@ -58,15 +64,17 @@ export function useDragValue({ label, said, value, limits, pixels, bounded, onDr
     onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
       if (composing(event)) return
       if (event.key === "Escape") drop()
-      const step = arrowOf(event.key)
-      if (step === null || event.altKey || event.ctrlKey || event.metaKey) return
+      const [step, end] = [arrowOf(event.key), ends[event.key]]
+      if ((step ?? end) == null || event.altKey || event.ctrlKey || event.metaKey) return
       event.preventDefault()
       event.stopPropagation()
       held.current ??= { x: 0, from: value, pixels, to: value }
-      move(held.current, bounded(held.current.to + (step.x - step.y) * (event.shiftKey ? 10 : 1)))
+      const by = step === null ? 0 : (step.x - step.y) * (event.shiftKey ? 10 : 1)
+      move(held.current, end ?? held.current.to + by, event.currentTarget)
     },
     onKeyUp: (event: KeyboardEvent<HTMLElement>) => {
-      if (!event.currentTarget.matches(":active") && (arrowOf(event.key) !== null || event.key === "Meta")) land()
+      const mine = arrowOf(event.key) !== null || event.key in ends || event.key === "Meta"
+      if (mine && !event.currentTarget.matches(":active")) land()
     },
     onBlur: land,
   } as const

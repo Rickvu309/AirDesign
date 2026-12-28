@@ -9,7 +9,10 @@ export type Brief = { readonly layer: string; readonly beat: number; readonly wh
 const given = { seconds: 0.15, shown: 0.3, faded: 0.35, left: 0.6, free: 0.2, near: 0.02 } as const
 const spots = [0.14, 0.47, 0.81].flatMap((x) => [0.18, 0.46, 0.83].map((y) => ({ x, y })))
 
-function touchedBy({ directed, plan }: Staged, { by, on, move: pressing, at }: Staged["plan"]["presses"][number]) {
+export function touchedBy(
+  { directed, plan }: Staged,
+  { by, on, move: pressing, at }: Staged["plan"]["presses"][number],
+) {
   if (by !== on) return on
   const { moves } = directed.motion[by]!
   if (moves.some((move) => move.id === pressing && move.press === "own")) return by
