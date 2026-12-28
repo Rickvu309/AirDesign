@@ -144,10 +144,10 @@ export function movesLayers(held: Operation): Operation {
   return {
     ...held,
     run: (at, fields) => {
-      const { target, targets, parent, after, before } = fields as Fields
+      const { target, targets, parent, after, before, above, under } = fields as Fields
       const isShot = (id: unknown) => typeof id === "string" && at.view.nodes.get(id as doom.NodeId)?.type === "slide"
       if (parent !== undefined) inFlat(at, parent, "parent")
-      const named = [target, ...(Array.isArray(targets) ? targets : [targets]), after, before]
+      const named = [target, ...(Array.isArray(targets) ? targets : [targets]), after, before, above, under]
       for (const id of named) if (id != null && !isShot(id)) inFlat(at, id, "target")
       return held.run(at, fields)
     },

@@ -26,7 +26,9 @@ function treeOf(layer: SvgLayer, x: number, y: number, cropped = false): Tree {
     ...(name === undefined ? {} : { name }),
     props: {
       ...props,
-      ...(children === undefined || masked ? {} : cropped ? { clip: true } : { sizing: { w: "hug", h: "hug" } }),
+      ...(children === undefined || masked
+        ? {}
+        : { ...(cropped ? { clip: true } : {}), sizing: { w: "hug", h: "hug" } }),
       ...(opacity < 1 ? { opacity } : {}),
       box: { x: box.x - x, y: box.y - y, w: box.w, h: box.h, rotation: 0, flipH: false, flipV: false },
     },

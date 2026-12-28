@@ -62,7 +62,9 @@ export const moveFields = [
   "repeat",
   "press",
   "sound",
+  "count",
 ] as const
+const besidePoses = ["side", "pivot", "pin", "by", "every", "order", "caret"] as const
 
 type Moved = Marked & { readonly spot?: Spot | undefined }
 
@@ -100,24 +102,74 @@ const written = {
   spaces: /^-?[1-9]\d{0,2}(?:['’\u00a0\u202f ]\d{3})+(?:[.,]\d+)?$/,
 }
 
+const secondsIn = (clock: string) => clock.split(":").reduce((all, each) => all * 60 + Number(each), 0)
+
+function valueIn(bare: string): number | undefined {
+  if (written.plain.test(bare)) return Number(bare)
+  if (written.commas.test(bare)) return Number(bare.replaceAll(",", ""))
+  if (written.points.test(bare)) return Number(bare.replaceAll(".", "").replace(",", "."))
+  if (written.spaces.test(bare)) return Number(bare.replace(/['’\u00a0\u202f ]/g, "").replace(",", "."))
+  return undefined
+}
+
+const bareOf = (said: string) =>
+  said
+    .replace("−", "-")
+    .replace(/[$€£¥₫đ%]/g, "")
+    .trim()
+
 function numberIn(at: OperationContext, field: string, said: string, layer: doom.NodeId): number {
   const wrong = wrongIn(at)
   if (written.clock.test(said)) {
     if (!/\d:\d\d/.test(doom.propOf(at.view.nodes.get(layer), "text")?.chars ?? ""))
       wrong(field, `The design of this layer shows no time. Put a time such as "${said}" in it, then count to another.`)
-    return said.split(":").reduce((all, each) => all * 60 + Number(each), 0)
+    return secondsIn(said)
   }
-  const bare = said
-    .replace("−", "-")
-    .replace(/[$€£¥₫đ%]/g, "")
-    .trim()
+  const bare = bareOf(said)
   if (written.either.test(bare))
     wrong(field, `"${said}" can be read two ways. Give the number itself: ${bare.replace(".", "")} or ${bare}.`)
-  if (written.plain.test(bare)) return Number(bare)
-  if (written.commas.test(bare)) return Number(bare.replaceAll(",", ""))
-  if (written.points.test(bare)) return Number(bare.replaceAll(".", "").replace(",", "."))
-  if (written.spaces.test(bare)) return Number(bare.replace(/['’\u00a0\u202f ]/g, "").replace(",", "."))
-  return wrong(field, 'Give a number such as 1904, or a time such as "6:28".')
+  return valueIn(bare) ?? wrong(field, 'Give a number such as 1904, or a time such as "6:28".')
+}
+
+const shownClock = /\d{1,2}(?::\d\d){1,2}/
+const shownNumber = /[-−]?\d(?:[\d.,'’\u00a0\u202f ]*\d)?/
+
+function counted(at: OperationContext, count: unknown, layer: doom.NodeId): Fields {
+  const { chars = "" } = doom.propOf(at.view.nodes.get(layer), "text") ?? {}
+  const goal = typeof count === "string" ? numberIn(at, "count", count, layer) : count
+  const clock = shownClock.exec(chars)?.[0]
+  const number = shownNumber.exec(chars)?.[0]
+  if (clock !== undefined) {
+    const shown = secondsIn(clock)
+    return shown === 0 ? { from: { count: goal } } : { to: { count: shown === goal ? 0 : goal } }
+  }
+  const same = number !== undefined && (chars.includes(String(count)) || valueIn(bareOf(number)) === goal)
+  return same ? { from: { count: 0 } } : { to: { count: goal } }
+}
+
+export function besidePose(at: OperationContext, asked: Fields): Fields {
+  const next: Record<string, unknown> = { ...asked }
+  for (const name of ["from", "to"] as const) {
+    const pose = asked[name]
+    if (!plain(pose)) continue
+    const own = besidePoses.filter((field) => pose[field] !== undefined)
+    const twice = own.find((field) => next[field] !== undefined && !doom.sameValue(next[field], pose[field]))
+    if (twice !== undefined) wrongIn(at)(twice, `Say ${twice} once, beside from and to.`)
+    for (const field of own) next[field] = pose[field]
+    next[name] = Object.fromEntries(Object.entries(pose).filter(([field]) => !own.some((each) => each === field)))
+  }
+  return next
+}
+
+function withCount(at: OperationContext, { count, ...asked }: Fields, layer: doom.NodeId): Fields {
+  if (count === undefined) return asked
+  if (asked.steps !== undefined) wrongIn(at)("count", "With steps, give count in each step.")
+  const { from, to } = counted(at, count, layer)
+  return {
+    ...asked,
+    ...(plain(from) && { from: { ...from, ...(asked.from as Fields | undefined) } }),
+    ...(plain(to) && { to: { ...to, ...(asked.to as Fields | undefined) } }),
+  }
 }
 
 function sayable(at: OperationContext, field: string, layer: doom.NodeId, words: string) {
@@ -189,7 +241,7 @@ function seen(at: OperationContext, { show, hide, ...asked }: Fields): Fields {
 
 export function movedFrom(at: OperationContext, told: Fields, to: Moved): Fields {
   only(at, told, [...moveFields, "show", "hide"], "A move")
-  const asked = seen(at, told)
+  const asked = withCount(at, seen(at, told), to.layer)
   const given = starts.filter((name) => asked[name] !== undefined)
   if (given.length > 1) wrongIn(at)(given[1]!, `Say once when it starts: ${given.join(" or ")}.`)
   if (asked.steps !== undefined && (asked.from ?? asked.to) !== undefined)

@@ -1,10 +1,75 @@
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 
 import { handleOf, motionOf } from "../film-marks.js"
-import { changeMove, layerIn, moveFields, writeMotion } from "../film-moves.js"
-import { wrongIn } from "../film-photos.js"
+import { besidePose, changeMove, layerIn, moveFields, writeMotion } from "../film-moves.js"
+import { type Fields, wrongIn } from "../film-photos.js"
 import { madeMoves } from "../film-rows.js"
-import { defineOperation, targeted } from "../operation.js"
+import { defineOperation, type OperationContext, targeted } from "../operation.js"
+import { readsIn, spanOf } from "../acts/when.js"
+
+const changes = ({ from, to, steps = [] }: doom.Move) =>
+  new Set([from, to, ...steps].flatMap((pose) => Object.keys(pose ?? {})).filter((name) => name !== "at"))
+
+function besideOthers(at: OperationContext, made: readonly (readonly [doom.NodeId, doom.Move])[]) {
+  const reads = readsIn(at.view)
+  return made.flatMap(([layer, move]) => {
+    const [now, own] = [spanOf(reads, layer, move), changes(move)]
+    const other = motionOf(at.view, layer).moves.find((each) => {
+      const was = spanOf(reads, layer, each)
+      return (
+        each.id !== move.id &&
+        was.start < now.end &&
+        now.start < was.end &&
+        [...changes(each)].some((name) => own.has(name))
+      )
+    })
+    if (other === undefined) return []
+    const alike = [...changes(other)].filter((name) => own.has(name)).join(", ")
+    const [mine, theirs] = [move, other].map(({ id }) => String(id))
+    return [
+      `${layer} already changes ${alike} in move ${theirs!}, and move ${mine!} now does so at the same time. To change the first one instead: animate({ target: { layer: "${layer}", move: ${theirs!} }, … }), and remove move ${mine!}.`,
+    ]
+  })
+}
+
+async function shownThenHidden(at: OperationContext, targets: readonly unknown[], { hide, ...asked }: Fields) {
+  if (typeof hide !== "number") return wrongIn(at)("hide", "Beside show, give the beat on which it goes.")
+  const { every, order, near } = asked
+  const row = Object.fromEntries(Object.entries({ every, order, near }).filter(([, value]) => value !== undefined))
+  return at.allOrNothing(async () => {
+    const came = await animated(at, { ...asked, targets })
+    const goes = await animated(at, { ...row, hide, targets })
+    return [came, goes].flat()
+  })
+}
+
+async function animated(at: OperationContext, fields: Fields): Promise<unknown> {
+  const { targets, depth, plays, ...told } = targeted(fields)
+  const asked = besidePose(at, told)
+  const listed = targets as readonly unknown[]
+  const all = asked.leave === undefined ? listed : listed.map((each) => handleOf(each)?.layer ?? each)
+  if (all.length === 0) return wrongIn(at)("target", "Name the layer to move.")
+  const beside = { ...(depth === undefined ? {} : { depth }), ...(plays === undefined ? {} : { plays }) }
+  const handle = handleOf(all[0])
+  if (handle !== undefined) {
+    if (all.length > 1) wrongIn(at)("targets", "Change one move at a time. To move them all anew, give the layers.")
+    await changeMove(at, handle, asked, beside)
+    return handle
+  }
+  if (asked.show !== undefined && asked.hide !== undefined) return shownThenHidden(at, all, { ...asked, ...beside })
+  const layers = [...new Set(all.map((target) => layerIn(at, target)))]
+  const made = Object.keys(asked).length === 0 ? [] : await madeMoves(at, layers, asked)
+  const written = layers.map((layer, index) => {
+    const motion = motionOf(at.view, layer)
+    const next = { ...motion, ...beside } as doom.Motion
+    const [, move] = made[index] ?? []
+    return [layer, move === undefined ? next : { ...next, moves: [...motion.moves, move] }] as const
+  })
+  await writeMotion(at, written)
+  at.swapped(besideOthers(at, made))
+  const handles = made.map(([layer, { id }]) => ({ layer, move: id }))
+  return handles.length === 1 ? handles[0] : handles
+}
 
 export const animate = defineOperation({
   name: "animate",
@@ -13,28 +78,5 @@ export const animate = defineOperation({
   product: "motion",
   guide: "film-moves",
   example: "animate({ target: get({ target: slide }).children[0], at: 1, from: { y: 40, opacity: 0 } })",
-  run: async (at, fields) => {
-    const { targets, depth, plays, ...asked } = targeted(fields)
-    const listed = targets as readonly unknown[]
-    const all = asked.leave === undefined ? listed : listed.map((each) => handleOf(each)?.layer ?? each)
-    if (all.length === 0) return wrongIn(at)("target", "Name the layer to move.")
-    const beside = { ...(depth === undefined ? {} : { depth }), ...(plays === undefined ? {} : { plays }) }
-    const handle = handleOf(all[0])
-    if (handle !== undefined) {
-      if (all.length > 1) wrongIn(at)("targets", "Change one move at a time. To move them all anew, give the layers.")
-      await changeMove(at, handle, asked, beside)
-      return handle
-    }
-    const layers = [...new Set(all.map((target) => layerIn(at, target)))]
-    const made = Object.keys(asked).length === 0 ? [] : await madeMoves(at, layers, asked)
-    const written = layers.map((layer, index) => {
-      const motion = motionOf(at.view, layer)
-      const next = { ...motion, ...beside } as doom.Motion
-      const [, move] = made[index] ?? []
-      return [layer, move === undefined ? next : { ...next, moves: [...motion.moves, move] }] as const
-    })
-    await writeMotion(at, written)
-    const handles = made.map(([layer, { id }]) => ({ layer, move: id }))
-    return handles.length === 1 ? handles[0] : handles
-  },
+  run: animated,
 })
