@@ -76,9 +76,9 @@ export function agentSlide(before: doom.Doom, after: doom.Doom, caught: doom.Rev
 }
 
 export function agentShots(before: doom.Doom, after: doom.Doom, caught: doom.Rev): readonly doom.NodeId[] | undefined {
-  const made = agentSlide(before, after, caught)
-  const wrote = made === undefined ? [...agentWrote(before, after, caught)] : [made]
-  return wrote.length === 0 ? undefined : wrote
+  const made = agentSlides(before, after, caught)
+  const wrote = made.size === 0 ? agentWrote(before, after, caught) : made
+  return wrote.size === 0 ? undefined : [...wrote]
 }
 
 function isLayer(view: doom.Doom, id: doom.NodeId): boolean {

@@ -518,11 +518,16 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
       })
       remix(quietly)
     },
-    async play(from = frameNow() >= last - 1 ? 0 : frameNow(), to = lengthOf(newest)) {
+    async play(from, to = lengthOf(newest)) {
       ends = to / film.fps
       toEnd = to >= lengthOf(newest)
       const already = clock.playing()
-      const started = await clock.start(from / film.fps, ends)
+      if (already && from === undefined) {
+        clock.seek(wished === null ? clock.at() : wished / film.fps, ends)
+        return true
+      }
+      if (from !== undefined) wished = null
+      const started = await clock.start((from ?? (frameNow() >= last - 1 ? 0 : frameNow())) / film.fps, ends)
       if (started && !already) {
         if (tried !== null) drawRest()
         requestAnimationFrame(tick)

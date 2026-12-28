@@ -71,7 +71,7 @@ it("takes its warning back once the shot of layers that couldn't be drawn is cha
   expect(player.trouble).toBeNull()
 })
 
-it("plays from the first changed shot to the last, and stays there when the film around them grows", async () => {
+it("plays the shot a person chose, and stays there when the film around them grows", async () => {
   const layers = layersReader(layersShot, measureWith({}), new Map())
   const read = (beats: number) => filmOf(readFilm(layersWith(filmWith(shot), "words", beats), layers))!
   let player!: ReturnType<typeof useFilmPlayer>
@@ -95,6 +95,4 @@ it("plays from the first changed shot to the last, and stays there when the film
     ["play", startOf(now, 1), lengthOf(now) - 1],
     ["set", undefined],
   ])
-  act(() => player.show(now, 0, 1))
-  expect(engine.calls.at(-1)).toEqual(["play", 0, lengthOf(now) - 1])
 })

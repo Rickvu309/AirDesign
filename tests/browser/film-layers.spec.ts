@@ -93,3 +93,72 @@ test("a film an agent makes from layers plays in the open tab, and a person cuts
   for (let undone = 0; undone < 3; undone++) await page.getByRole("button", { name: undoCopy.undo }).click()
   await expect(clock(page)).toHaveText(/ 0:03\.0$/)
 })
+
+const plain = (name: string, ground: string, first = false) =>
+  `insert({ kind: "shot", name: "${name}", ${first ? "beats: 1, after: null" : "beats: 2"}, ground: "${ground}" })\n`
+
+const watched = (page: Page, whole: number, until: number) =>
+  page.evaluate(
+    ([length, end]) =>
+      new Promise<readonly (readonly [number, number])[]>((resolve) => {
+        const all: (readonly [number, number])[] = []
+        const look = () => {
+          const canvas = document.querySelector<HTMLCanvasElement>("[data-film-stage]")
+          const [now, of] = (document.querySelector("[data-film-clock]")?.textContent ?? "")
+            .split("/")
+            .map((part) => Number(part.trim().slice(2)))
+          const pixel = canvas?.getContext("2d")?.getImageData(8, 8, 1, 1).data
+          if (now !== undefined && of !== undefined && pixel !== undefined) {
+            if (now !== all.at(-1)?.[1]) all.push([pixel[2]! > 150 ? 0 : 1, now])
+            if (of === length && now === end) return resolve(all)
+          }
+          requestAnimationFrame(look)
+        }
+        look()
+      }),
+    [whole, until] as const,
+  )
+
+test("a film plays as it grows: no shot that arrives is cut off, passed over or missed", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await page.setViewportSize({ width: 960, height: 600 })
+  const { deck, cookie } = await emptyFilm(page, context, stack)
+  await page.goto(`/s/${deck}`)
+  await expect(page.getByText(filmCopy.start.opening.title)).toBeVisible()
+  const lands = (script: string) => stack.toolBlocks("airdesign_execute", { deck, script }, cookie)
+  const [one, other] = filmGrounds
+  const growing = watched(page, 3, 2.9)
+  await lands(plain("First", one))
+  await expect(clock(page)).toHaveText(/^0:00\.[2-9]/)
+  await lands(plain("Second", other) + plain("Third", one))
+  const seen = await growing
+  const times = seen.map(([, at]) => at)
+  expect(times).toEqual([...times].sort((before, after) => before - after))
+  for (const [from, ground] of [
+    [0.3, 0],
+    [1.3, 1],
+    [2.3, 0],
+  ] as const)
+    expect(seen.filter(([, at]) => at >= from && at < from + 0.6).map(([of]) => of)).toContain(ground)
+
+  await expect(page.getByRole("button", { name: filmCopy.play, exact: true })).toBeVisible()
+  const front = watched(page, 3.5, 0.4)
+  await lands(plain("Opening", other, true))
+  expect((await front).filter(([, at]) => at > 0 && at < 0.4).length).toBeGreaterThan(1)
+
+  const changed = watched(page, 3.5, 2.4)
+  await lands(`update({ target: get().shots[2].id, ground: "${one}" })`)
+  expect((await changed).filter(([of, at]) => of === 0 && at > 1.5 && at < 2.3).length).toBeGreaterThan(1)
+
+  await shot(page, "First").focus()
+  await page.keyboard.press("Home")
+  await lands(plain("Late", one))
+  await expect(shot(page, "Late")).toBeVisible()
+  await page.evaluate(async () => {
+    for (let frame = 0; frame < 20; frame++) await new Promise(requestAnimationFrame)
+  })
+  await expect(clock(page)).toHaveText("0:00.0 / 0:04.5")
+})
