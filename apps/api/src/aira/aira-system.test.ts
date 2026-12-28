@@ -34,13 +34,13 @@ it.each(["deck", "page"] as const)(
   },
 )
 
-it("tells Aira in a film to direct it from the film guides, with no slide guide", () => {
+it("hands Aira all she needs for a film of an app, so she reads no guide while the person waits", () => {
   const system = airaSystems.motion
   const carried = [...system.matchAll(/<guide name="([a-z-]+)">/g)].map((each) => each[1]!)
-  expect(carried).toEqual(["new-film", "film", "film-camera", "film-light", "film-sound"])
+  expect(carried).toEqual(["film-quick", "film-moves"])
   for (const name of carried) expect(system).toContain(guide(name, "motion")!.markdown)
-  expect(system).toContain("Land one shot in each execute call")
-  expect(system).toContain("Read `film-ideas` with airdesign_read_skill")
+  expect(system).toContain("let every execute call land something they can see")
+  expect(system).toContain("They are all you need for a film of an app")
   expect(system).not.toMatch(/`(air-mode|new-deck|execute|look)`/)
 })
 

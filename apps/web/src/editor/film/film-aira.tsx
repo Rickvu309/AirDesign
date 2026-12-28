@@ -1,14 +1,16 @@
 import type * as doom from "@airdesign/doom"
 import type { OpenFilm } from "@airdesign/film"
-import { createContext, type RefObject, useContext, useMemo } from "react"
+import { createContext, type RefObject, useCallback, useContext, useMemo } from "react"
 import { AiraDeckPanel, type SlidePicture } from "@/aira/aira-deck-panel"
 import type { AiraNow, AiraRemote } from "@/aira/aira-remote"
 import type { AiraTarget } from "@/aira/aira-target"
 import { filmCopy } from "@/copy/film-copy"
+import { useDoomSlice } from "@/lib/doom-slice"
 import type { EditorClient } from "../deck-session/index"
 import { type EditorStart, ResizablePanel } from "../shell/index"
 import { FilmTray } from "./film-tray"
 import { type AnyFilm, filmOf, type FilmRead, type ReadLayers, readFilm } from "./read-film"
+import { filmSuggestions, sameSuggestions } from "./film-starters"
 import { ratios, ShotPicture } from "./shot-pictures"
 import type { FilmPhotos } from "./use-film-photos"
 import type { EditingRuns } from "@/editing/use-editing-now"
@@ -76,6 +78,9 @@ export function FilmAira({
   readonly onFinishedAway: () => void
 }) {
   const drawer = useMemo(() => ({ drawer: { player, redraws }, layers }), [player, redraws, layers])
+  const chosen = target?.slides
+  const read = useCallback((view: doom.Doom) => filmSuggestions(view, chosen ?? []), [chosen])
+  const suggestions = useDoomSlice(client, read, sameSuggestions)
   const coming = photos.busy
   const brought = {
     take: onAdd,
@@ -92,7 +97,7 @@ export function FilmAira({
             deck={client}
             editingRuns={editingRuns}
             Slide={ShotThumb}
-            target={target}
+            target={hasShots ? target : undefined}
             hasSlides={hasShots}
             assetUrl={noPicture}
             slides={slides}
@@ -100,6 +105,7 @@ export function FilmAira({
             onWorking={onWorking}
             onFinishedAway={onFinishedAway}
             remote={remote}
+            suggestions={suggestions}
             photos={brought}
             opening={starting ? filmCopy.start.opening : undefined}
             onNow={onNow}

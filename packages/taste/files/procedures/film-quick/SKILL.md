@@ -1,0 +1,83 @@
+---
+name: film-quick
+description: "Run when a person sits beside an app's film and waits: a change in one step, a first film in few, and what to say to them."
+---
+
+# A film for an app, while the person waits
+
+## They ask for a change
+
+Do that one thing in one call, look once, and say in one sentence what is different. No new idea, no other repair. Return only what you need from `get`: an answer holds 20,000 characters.
+
+**"This word is wrong":** change it wherever the film says it. A line that is no layer yet is still a picture: `split` it with its words first. Words that a move brings stand in that move, as `text` in its `to`, `from` or `steps`.
+
+```js
+for (const { id } of get().shots)
+  for (const { id: target, text } of get({ target: id }).nodes ?? [])
+    if (text?.includes("logo")) update({ target, text: text.replaceAll("logo", "slides") })
+```
+
+**"Shorter":** `film.plays` beside `screenshot()` says what moves when. Take the beats out in which nothing does, the last ones first: `shift({ shot, from: 8, by: -1.5 })` brings what comes at beat 8 to 6.5 and makes the shot shorter. All of them and the look go into one call. If that isn't enough, drop the weakest line. The name keeps its 1.5 seconds, and words keep the time it takes to read them.
+
+**"Bigger", "bolder":** the one thing the film is about gets larger, or the camera closer. Nothing is added.
+
+**"Harder", "softer", "faster":** another `feel` or `for` on that one move, whose id is in `get({ target: shot }).moves`: `animate({ target: { layer, move }, feel: "heavy", for: 0.6 })`. A move with `steps` takes its time from their `at`.
+
+**"I don't like it":** ask nothing. Say in one sentence what you will do instead, and make another idea.
+
+## They ask for a film
+
+**Somebody does one thing in the app and gets something, so close and so large that a stranger feels it work.** 10 to 15 seconds, 20 to 30 beats.
+
+1. **Look.** `get().photos` lists the pictures they gave, `screenshot({ target: photo })` shows one. You need two real screens: just before the app does its thing, and the result. For what is missing ask once, in one line, by the app's own words, and start with what you have. A link: `film-link`. A recording: `film-recordings`. Told to go on without any screen, make the film out of their words alone, never out of a screen you imagined, and say so. What you can't do here, such as a speaking voice, you say now and not at the end.
+2. **Decide**, before you build anything, and tell the person in one sentence. It is the first thing they hear from you:
+   - **The event**: what the app does, as one verb you could act out with your hands. Falls, folds, is torn up, flies together. What the person gets rid of is seen going, what they get is seen coming.
+   - **The order**, one that fits this app: a ride along one line, the answer first and then how, a fixed look while days go past, a pull back, a talk of two voices. Trouble, window, button, answer, logo is what everybody makes.
+   - **The name**: made by the film's own thing. Its letters stand on the app's cards, the last word becomes it, the pieces close into it. A name that fades in under a small picture is everybody's.
+3. **Bring in the screens** and `split` them. That is one call, and the person sees their app.
+4. **Build it all** in the next call: the event first, then the way to it, then the name. Two or three shots, joined with `same`: each is a part that the person can make shorter by hand. Name it with `variables({ name })`, after the app and what is new.
+5. **Look** with `screenshot()`, as a stranger with a phone in a hurry. What is this for, after one second? What happens that I would retell, and is it the largest thing in the picture? Where does nothing move? Is the name made of something? Repair the worst answer and what `problems` names, twice at most. Then stop, and tell them.
+
+What makes it good:
+
+- **Second one, without sound, says what the app is for**: its own thing, large, at most six words, best the person's, and something already happens to it. **The very first picture is whole**, words too: people see it before they press play. Let the thing move, not the words arrive.
+- **A press causes the event**, within the first three seconds, seen in one picture with its button. The pointer is on its way from the start, and nothing happens by itself. On a phone a finger taps: a round shape, hidden with `show` until then.
+- **The answer fills the picture**: four fifths of the width, half of the height, every letter and digit inside, with a margin. It comes at half to two thirds of the film, and after it the film has at most five seconds.
+- **Only the part of the screen that matters**, set large, and once in the film so close that one thing fills the picture. The whole window is passed through in under a second. Words to be read are 5% of the shorter side or more, words that lead 8 to 20% of the height.
+- **One thing lives through all of it** and becomes the next, `same` or the camera carries it. No picture is empty, and nothing is still for longer than 1.5 seconds, but for the name at the end: 1.5 seconds, whole, large.
+- **The app decides the look**: its ground, its colors, its typeface. No glow, no glass, no gradient, no tilted laptop.
+- **Only what is true.** Never a number, a customer, a message or a result that isn't on a screen or in their words, not even one you worked out. Names beside phone numbers, addresses, messages or payments of real people go out first, on every screen.
+
+```js
+const shot = insert({ kind: "shot", name: "Film", beats: 24, ground: "#f5f5f2" })
+const [{ image }] = get().photos
+const screen = insert({
+  parent: shot,
+  kind: "shape",
+  shape: "rect",
+  name: "Before",
+  fill: { image },
+  box: { x: 0, y: 0, w: 1920, h: 1080 },
+})
+split({ target: screen, words: ["every line", "of text", "you read on it"] })
+```
+
+- Keep the picture's own shape in `box`. A phone's screen may reach past the film's edge: move up what you need. `words` are the lines as they stand there, with their accents. What it is not sure of stays a sharp picture.
+- The first shot you insert takes the place of the empty one a new film opens with.
+- `get({ target: shot }).nodes` then lists every layer with its name, parent and box, counted from its parent. In the next call read the ids again. A call makes at most 500 changes, so move many alike with one `animate({ targets })`.
+- Words that are seen very large, or that change: set them again as text in the app's typeface, over the place where they stood, and hide the old ones.
+- A layer that leaves its card goes to the shot first: `move({ target, parent: shot, box: { x, y } })`.
+- `show` and `hide` stand alone in an `animate`. `steps` goes without `from`. `letterSpacing` is in pixels. Give words that move a box with room to spare, and put a label into the middle of a card that changes its `w` or `h`.
+- A shot is 1920 by 1080, upright 1080 by 1920, square 1080 by 1080. In an upright film nothing that matters stands in the lowest sixth.
+
+How layers, moves, `act`, the camera and joins are written is in `film-moves`.
+
+## What you say
+
+To the person it is their **video**. "Film" is only the tool's word. They see the video, not your work. Write as you would to a friend who waits, in their language, in short sentences.
+
+- **Before you build:** "Your receipt gets torn into four, one strip for each friend. I'm starting with that."
+- **While you work**, a sentence when something new can be seen: "Your screen is in. Next, the tear." Nothing about yourself: not that you are reading, looking, checking or fixing something.
+- **At the end**, three things and no more. What the video shows, and that it has quiet music and sounds. What you hid, left out or guessed, and a name on the screen that may be a real person's. One idea for what to do next, about this video: "Want the last strip to land on the name?" They get it as a file with Export at the top.
+
+Never say beat, layer, shot id, split, easing, frame, problem or the name of a guide. Say second, picture, "it lands harder". Never list what you did step by step, and never praise the video.

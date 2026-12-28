@@ -6,7 +6,7 @@ import {
   type RefObject,
   type SetStateAction,
 } from "react"
-import type { WelcomeStarter } from "@/aira/aira-welcome"
+import type { WelcomeStarter, WelcomeSuggestions } from "@/aira/aira-welcome"
 import type { AiraOpening } from "@/aira/aira-opening"
 import type { AiraEnd, AiraExchange, OtherFile } from "@/aira/aira-chat"
 
@@ -61,6 +61,7 @@ export type AiraReach = {
   readonly remote?: RefObject<AiraRemote | null>
   readonly onNow?: (now: AiraNow) => void
   readonly starter?: WelcomeStarter | undefined
+  readonly suggestions?: WelcomeSuggestions | undefined
   readonly photos?: AiraPhotos
   readonly opening?: AiraOpening | undefined
 }

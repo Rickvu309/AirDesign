@@ -61,6 +61,7 @@ test("a film an agent makes from layers plays in the open tab, and a person cuts
   expect(made[0]?.text).toContain('"ok":true')
 
   await opened(page)
+  await expect(page.getByRole("button", { name: filmCopy.starters.film.opening("Hello") })).toBeVisible()
   await shot(page, "Words").focus()
   await page.keyboard.press("Home")
   await showsGround(page, blue)

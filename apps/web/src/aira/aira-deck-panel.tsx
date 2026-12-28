@@ -8,7 +8,7 @@ import type { AiraNow, AiraPhotos, AiraRemote } from "@/aira/aira-remote"
 import type { AiraOpening } from "@/aira/aira-opening"
 import type { AiraStart } from "@/aira/aira-start"
 import type { RunSlides } from "@/aira/aira-run-views"
-import type { WelcomePlace, WelcomeStarter } from "@/aira/aira-welcome"
+import type { WelcomePlace, WelcomeStarter, WelcomeSuggestions } from "@/aira/aira-welcome"
 import type { EditingRuns } from "@/editing/use-editing-now"
 import { useDoomSlice, type LiveView } from "@/lib/doom-slice"
 import { undoAgentRun } from "./agent-undo"
@@ -57,6 +57,7 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
   remote,
   onNow,
   starter,
+  suggestions,
   photos,
   opening,
 }: {
@@ -78,6 +79,7 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
   readonly remote?: RefObject<AiraRemote | null>
   readonly onNow?: (now: AiraNow) => void
   readonly starter?: WelcomeStarter | undefined
+  readonly suggestions?: WelcomeSuggestions | undefined
   readonly photos?: AiraPhotos
   readonly opening?: AiraOpening | undefined
 }) {
@@ -122,6 +124,7 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
       {...(remote === undefined ? {} : { remote })}
       {...(onNow === undefined ? {} : { onNow })}
       {...(starter === undefined ? {} : { starter })}
+      {...(suggestions === undefined ? {} : { suggestions })}
       {...(photos === undefined ? {} : { photos })}
       opening={opening}
     />
