@@ -1,3 +1,4 @@
+import * as doom from "@airdesign/doom"
 import type { Move, Motion, NodeId } from "@airdesign/doom"
 
 type Reads = {
@@ -8,6 +9,18 @@ type Reads = {
 type Span = { readonly start: number; readonly end: number }
 
 const nearly = 1e-6
+
+const partsIn = (words: string, by: Move["by"]) =>
+  by === "letter" ? words.replace(/\s/gu, "").length : words.split(by === "line" ? /\n/u : /\s+/u).length
+
+export const readsIn = (view: doom.Doom): Reads => ({
+  motionOf: (layer) => doom.propOf(view.nodes.get(layer), "motion") ?? { moves: [] },
+  known: new Map(),
+  parts: (layer, move) =>
+    move.by === "child"
+      ? doom.childrenOf(view, layer).length
+      : partsIn(move.part?.words ?? doom.propOf(view.nodes.get(layer), "text")?.chars ?? "", move.by),
+})
 
 function lengthOf({ for: way = 1, steps, back = false, repeat = 0 }: Move): number {
   const once = steps === undefined ? way * (back ? 2 : 1) : Math.max(...steps.map(({ at }) => at))
@@ -53,4 +66,9 @@ export function orderedAt(reads: Reads, layer: NodeId, beat: number): readonly O
       return { move, start, end, begun: start <= beat + nearly }
     })
     .toSorted((one, other) => one.start - other.start)
+}
+
+export function lengthIn(view: doom.Doom, layer: NodeId, move: Move): number {
+  const { at: _at, with: _with, after: _after, before: _before, plus: _plus, ...alone } = move
+  return spanOf(readsIn(view), layer, alone).end
 }

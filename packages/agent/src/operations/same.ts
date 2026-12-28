@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 
-import { feelOf, layerIn, motionOf, nextMoveId, writeMotion } from "../film-moves.js"
+import { motionOf } from "../film-marks.js"
+import { feelOf, layerIn, nextMoveId, writeMotion } from "../film-moves.js"
 import { wrongIn } from "../film-photos.js"
 import { defineOperation } from "../operation.js"
 
