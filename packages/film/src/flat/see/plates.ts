@@ -19,8 +19,12 @@ export function holds(quad: Quad, { x, y }: Spot): boolean {
   return sides.every((side) => side >= 0) || sides.every((side) => side <= 0)
 }
 
-export const solidity = ({ fills }: Resolved) =>
-  Math.max(0, ...fills.map((fill) => (fill.kind === "solid" ? (fill.opacity ?? 1) : 1)))
+function covering(fill: Resolved["fills"][number]): number {
+  if (fill.kind !== "gradient") return fill.opacity
+  return (fill.opacity * fill.stops.reduce((sum, stop) => sum + (stop.opacity ?? 1), 0)) / fill.stops.length
+}
+
+export const solidity = ({ fills }: Resolved) => 1 - fills.reduce((open, fill) => open * (1 - covering(fill)), 1)
 
 export function platesIn(staged: Staged, { paths, standAt }: Places) {
   const all = [...paths].map(([id, path], at) => ({ id, at, path, hidden: hiding(staged, path) }))

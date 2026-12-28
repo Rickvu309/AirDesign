@@ -8,7 +8,8 @@ const rect = (name: string, x: number) =>
   `insert({ parent: shot, kind: "shape", shape: "rect", name: "${name}", box: ${box(x, 300, 200, 100)} })`
 const text = (name: string, words: string) =>
   `insert({ parent: shot, kind: "text", name: "${name}", text: "${words}", box: ${box(200, 700, 600, 100)} })`
-const opened = `const shot = insert({ kind: "shot", name: "Ask", beats: 12, ground: "#fff" })
+const hex = (digits: string) => `#${digits}`
+const opened = `const shot = insert({ kind: "shot", name: "Ask", beats: 12, ground: "${hex("fff")}" })
   const card = ${rect("Card", 400)}
   const send = ${rect("Send", 900)}
 `
@@ -18,17 +19,16 @@ const count = (from: number) => ({ from: { count: from } })
 it("reads colours of three and four digits, and a fill that is transparent", async () => {
   const { landed, fold } = await openFilm()
   const { result } = await landed(`${opened}
-    update({ target: card, fill: "transparent", stroke: "#1a2" })
-    animate({ target: send, at: 1, to: { fill: "#f80" } })
-    const words = ${text("Note", "#fff")}
+    update({ target: card, fill: "transparent", stroke: "${hex("1a2")}" })
+    animate({ target: send, at: 1, to: { fill: "${hex("f80")}" } })
+    const words = ${text("Note", hex("fff"))}
     ;({ shot, card, send, words })`)
   const held = (id: string) => fold().nodes.get(id as doom.NodeId)!
-  const ask = (id: string) => `#${id}`
-  expect(doom.propOf(held(result.shot), "fills")).toMatchObject([{ color: ask("ffffff") }])
+  expect(doom.propOf(held(result.shot), "fills")).toMatchObject([{ color: hex("ffffff") }])
   expect(doom.propOf(held(result.card), "fills")).toEqual([])
   expect(doom.propOf(held(result.card), "strokes") ?? doom.propOf(held(result.card), "stroke")).toBeDefined()
-  expect(movesOf(fold(), result.send)?.[0]?.to).toEqual({ fill: ask("ff8800") })
-  expect(doom.propOf(held(result.words), "text")?.chars).toBe("#fff")
+  expect(movesOf(fold(), result.send)?.[0]?.to).toEqual({ fill: hex("ff8800") })
+  expect(doom.propOf(held(result.words), "text")?.chars).toBe(hex("fff"))
 })
 
 it("counts to what the design shows, runs a time down to zero, and goes to any other number", async () => {
