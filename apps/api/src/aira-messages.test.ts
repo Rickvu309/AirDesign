@@ -46,6 +46,12 @@ it("tells Aira to call a page file's parts pages in every word the person reads"
   expect(asked?.text).toBe("Make a poster.")
 })
 
+it("tells Aira to say video, and never film, in every word the person reads", () => {
+  const [first] = airaMessages("filmone", "motion", [{ role: "user", content: "Launch my app." }])
+  const [named] = first!.content as readonly { readonly text: string }[]
+  expect(named?.text).toContain('say "video" and "shots", never "film", "deck" or "slides"')
+})
+
 it("leaves a deck's first message as the one line it was", () => {
   expect(airaMessages("deckone", "deck", messages)).toEqual([
     {

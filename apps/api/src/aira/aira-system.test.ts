@@ -39,7 +39,7 @@ it("hands Aira all she needs for a film of an app, so she reads no guide while t
   const carried = [...system.matchAll(/<guide name="([a-z-]+)">/g)].map((each) => each[1]!)
   expect(carried).toEqual(["film-quick", "film-moves"])
   for (const name of carried) expect(system).toContain(guide(name, "motion")!.markdown)
-  expect(system).toContain("let every execute call land something they can see")
+  expect(system).toContain("the opening shot only, because they look at an empty screen until it lands")
   expect(system).toContain("They are all you need for a film of an app")
   expect(system).not.toMatch(/`(air-mode|new-deck|execute|look)`/)
 })

@@ -7,7 +7,7 @@ description: "Run when a person sits beside an app's film and waits: a change in
 
 ## They ask for a change
 
-Do that one thing in one call, look once, and say in one sentence what is different. No new idea, no other repair. Return only what you need from `get`: an answer holds 20,000 characters.
+Do that one thing in one call, look once, and say in one sentence what is different. No new idea, no other repair. The note beside the message is what `get()` answers now. Ask only for more than that, and return only what you need: an answer holds 20,000 characters.
 
 **"This word is wrong":** change it wherever the film says it. A line that is no layer yet is still a picture: `split` it with its words first. Words that a move brings stand in that move, as `text` in its `to`, `from` or `steps`.
 
@@ -29,14 +29,15 @@ for (const { id } of get().shots)
 
 **Somebody does one thing in the app and gets something, so close and so large that a stranger feels it work.** 10 to 15 seconds, 20 to 30 beats.
 
-1. **Look.** `get().photos` lists the pictures they gave, `screenshot({ target: photo })` shows one. You need two real screens: just before the app does its thing, and the result. For what is missing ask once, in one line, by the app's own words, and start with what you have. A link: `photos({ page: link })` brings its words, colours and pictures, and `film-link` says more; when it shows no real screen, that one line asks for two or three screenshots or a short recording. A recording: `film-recordings`. Told to go on without any screen, make the film out of their words alone, never out of a screen you imagined, and say so. What you can't do here, such as a speaking voice, you say now and not at the end.
-2. **Decide**, before you build anything, and tell the person in one sentence. It is the first thing they hear from you:
+1. **Decide**, from their words and the pictures they gave, and tell the person in one sentence. It is the first thing they hear from you:
    - **The event**: what the app does, as one verb you could act out with your hands. Falls, folds, is torn up, flies together. What the person gets rid of is seen going, what they get is seen coming.
    - **The order**, one that fits this app: a ride along one line, the answer first and then how, a fixed look while days go past, a pull back, a talk of two voices. Trouble, window, button, answer, logo is what everybody makes.
    - **The name**: made by the film's own thing. Its letters stand on the app's cards, the last word becomes it, the pieces close into it. A name that fades in under a small picture is everybody's.
-3. **Bring in the screens** and `split` them. That is one call, and the person sees their app.
-4. **Build it all** in the next call: the event first, then the way to it, then the name. Two or three shots, joined with `same`: each is a part that the person can make shorter by hand. Name it with `variables({ name })`, after the app and what is new.
-5. **Look** with `screenshot()`, as a stranger with a phone in a hurry. What is this for, after one second? What happens that I would retell, and is it the largest thing in the picture? Where does nothing move? Is the name made of something? Repair the worst answer and what `problems` names, twice at most. Then stop, and tell them.
+2. **The first call holds the film's name, its ground and the opening shot, and nothing else.** The person looks at an empty screen until it lands, so every shot you plan before it is time they wait. The opening is their screen, whole or its best part, the line that says what the app is for, and a camera that is already on its way.
+3. **Then one shot a call, all in the same reply**, a sentence to the person before each. A call runs the moment you have written it, so they see one shot while you write the next: the event, then what is left. The name is the end of the last shot. Two or three shots in all, joined with `same`: each is a part that the person can make shorter by hand. You write a call before you see the answer to the one before it, so give each layer that goes on a name no other has and use it like an id, `same({ from: "Way 12", to: card })`: constants stay behind in their script. If a call is refused, send it again, repaired, in your next reply.
+4. **Look**, with `screenshot()` as the last line of the call that brings the last shot, as a stranger with a phone in a hurry. What is this for, after one second? What happens that I would retell, and is it the largest thing in the picture? Where does nothing move? Is the name made of something? Repair the worst answer and what `problems` names in one call that ends with the next `screenshot()`, twice at most. Then stop, and tell them.
+
+**The pictures.** They stand in the message, in the order of `photos` in the note beside it, which is what `get()` answers now: don't ask again. Without a note, `get().photos` lists them and `screenshot({ target: photo })` shows one. Two or three rows or a button that you need alone, draw anew over the picture's place, with its own words and colors. A whole screen, `split`. You need two real screens: just before the app does its thing, and the result. For what is missing ask once, in one line, by the app's own words, and start with what you have. A link: `photos({ page: link })` brings its words, colours and pictures, and `film-link` says more; when it shows no real screen, that one line asks for two or three screenshots or a short recording. A recording: `film-recordings`. Told to go on without any screen, make the film out of their words alone, never out of a screen you imagined, and say so. What you can't do here, such as a speaking voice, you say now and not at the end.
 
 What makes it good:
 
@@ -48,8 +49,11 @@ What makes it good:
 - **The app decides the look**: its ground, its colors, its typeface. No glow, no glass, no gradient, no tilted laptop.
 - **Only what is true.** Never a number, a customer, a message or a result that isn't on a screen or in their words, not even one you worked out. Names beside phone numbers, addresses, messages or payments of real people go out first, on every screen.
 
+The first call, whole:
+
 ```js
-const shot = insert({ kind: "shot", name: "Film", beats: 24, ground: "#f5f5f2" })
+variables({ name: "Tidepool sorts your day" })
+const shot = insert({ kind: "shot", name: "Opening", beats: 6, ground: "#f5f5f2" })
 const [{ image }] = get().photos
 const screen = insert({
   parent: shot,
@@ -57,9 +61,26 @@ const screen = insert({
   shape: "rect",
   name: "Before",
   fill: { image },
-  box: { x: 0, y: 0, w: 1920, h: 1080 },
+  box: { x: 0, y: 200, w: 1920, h: 1080 },
 })
 split({ target: screen, words: ["every line", "of text", "you read on it"] })
+insert({
+  parent: shot,
+  kind: "text",
+  name: "Line",
+  text: "Forty things, one day",
+  size: 130,
+  weight: "Bold",
+  color: "#1b1b1b",
+  box: { x: 110, y: 40, w: 1700, h: 160 },
+})
+camera({
+  shot,
+  moves: [
+    { at: 0, see: shot },
+    { at: 0.5, for: 5, feel: "guided", x: 700, y: 500, w: 900 },
+  ],
+})
 ```
 
 - Keep the picture's own shape in `box`. A phone's screen may reach past the film's edge: move up what you need. `words` are the lines as they stand there, with their accents. What it is not sure of stays a sharp picture.
@@ -67,7 +88,8 @@ split({ target: screen, words: ["every line", "of text", "you read on it"] })
 - `get({ target: shot }).nodes` then lists every layer with its name, parent and box, counted from its parent. In the next call read the ids again. A call makes at most 500 changes, so move many alike with one `animate({ targets })`.
 - Words that are seen very large, or that change: set them again as text in the app's typeface, over the place where they stood, and hide the old ones.
 - A layer that leaves its card goes to the shot first: `move({ target, parent: shot, box: { x, y } })`.
-- `show` and `hide` stand alone in an `animate`. `steps` goes without `from`. `letterSpacing` is in pixels. Give words that move a box with room to spare, and put a label into the middle of a card that changes its `w` or `h`.
+- `text` is markdown, so a line of code that begins with a minus or a plus becomes a list. Two backslashes before the sign keep it: `text: "\\- return total"`.
+- `show` and `hide` stand alone in an `animate`: a layer that appears and moves takes two. `steps` goes without `from`. `letterSpacing` is in pixels. Give words that move a box with room to spare, and put a label into the middle of a card that changes its `w` or `h`.
 - A shot is 1920 by 1080, upright 1080 by 1920, square 1080 by 1080. In an upright film nothing that matters stands in the lowest sixth.
 
 How layers, moves, `act`, the camera and joins are written is in `film-moves`.
