@@ -1,4 +1,3 @@
-const readers = 3
 const worthWaiting = 60
 
 type Closing = { readonly close: () => void }
@@ -7,6 +6,7 @@ type Reader<Sample> = { readonly coming: AsyncGenerator<Sample, void, unknown>; 
 export function readingOf<Sample extends Closing>(
   from: (frame: number) => AsyncGenerator<Sample, void, unknown>,
   frameOf: (sample: Sample) => number,
+  readers = 3,
 ) {
   const held: Reader<Sample>[] = []
 

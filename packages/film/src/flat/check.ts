@@ -7,7 +7,7 @@ const sides: readonly Side[] = ["left", "right", "top", "bottom"]
 const sound = (values: readonly unknown[]) =>
   values.every((value) => typeof value !== "number" || Number.isFinite(value))
 
-export function checkFlat({ id, beats, size, ground, motion, camera, same, join, out = [] }: FlatShot) {
+export function checkFlat({ id, beats, size, ground, motion, camera, same, join, out = [], plays = {} }: FlatShot) {
   const refuse = (reason: string): never => {
     throw new Error(`shot ${id} ${reason}`)
   }
@@ -36,6 +36,8 @@ export function checkFlat({ id, beats, size, ground, motion, camera, same, join,
   }
   for (const { layer, from, to = from } of out)
     if (!sound([from, to]) || to < from) refuse(`takes ${layer} out of its frame at no real time`)
+  for (const [layer, { from = 0, speed = 1 }] of Object.entries(plays))
+    if (!sound([from, speed]) || from < 0 || speed < 0) refuse(`plays ${layer} from no real time`)
   for (const [layer, tracks] of Object.entries(motion)) for (const track of tracks) checkTrack(layer, track)
   for (const key of camera) {
     const wide = "see" in key ? (key.fill ?? 1) : key.w

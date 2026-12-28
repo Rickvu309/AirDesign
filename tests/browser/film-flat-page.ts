@@ -2,11 +2,13 @@ import { type OpenFilm, openFilm } from "../../packages/film/src/index.ts"
 import { openTypeface } from "../../packages/film/src/flat/typeface.ts"
 import {
   flatFilm,
+  growingBar,
   halfSeen,
   joinedGrounds,
   joinedFilm,
   liftedPicture,
   manyCarried,
+  playingFilm,
   takenOut,
   movingGrounds,
 } from "../../packages/film/src/testing/flat-film.ts"
@@ -27,7 +29,7 @@ async function roundPicture() {
   return sheet.convertToBlob()
 }
 
-async function opened(show = flatFilm) {
+async function opened(show = flatFilm, media: () => Promise<Blob> = roundPicture) {
   const typeface = await openTypeface(new Map([["Geist", new Uint8Array(await (await letters()).arrayBuffer())]]))
   const failed: string[] = []
   const film = show(typeface)
@@ -35,7 +37,7 @@ async function opened(show = flatFilm) {
     film,
     canvas: document.querySelector("canvas")!,
     short: 180,
-    media: roundPicture,
+    media,
     face: letters,
     on(news) {
       if ("reason" in news) failed.push(news.reason)
@@ -172,9 +174,7 @@ async function grounds(near: Spot, distant: Spot) {
   }
 }
 
-async function exported(spots: readonly Spot[], seconds: number) {
-  const { player, failed } = await opened()
-  const file = await player.export()
+async function sought(file: Blob, seconds: number) {
   const video = document.createElement("video")
   video.muted = true
   video.src = URL.createObjectURL(file)
@@ -183,11 +183,45 @@ async function exported(spots: readonly Spot[], seconds: number) {
     video.onerror = reject
   })
   await frameAt(video, seconds, 0.05)
-  const data = reader(video, 640, 360)
-  await player.close()
-  return { long: video.duration, colours: spots.map((spot) => colourAt(data, spot, 640)), failed }
+  return { data: reader(video, 640, 360), long: video.duration }
 }
 
-export const flatTries = { carried, exported, grounds, groundsJoined, half, joined, lifted, manyAtOnce, taken }
+const covered = (data: Uint8ClampedArray) =>
+  Array.from({ length: 320 }, (_, at) => colourAt(data, [160 + at, 180], 640)[0]!).filter((red) => red < 128).length /
+  320
+
+async function recorded(frames: readonly number[]) {
+  const bar = await opened(growingBar)
+  const recording = await bar.player.export()
+  await bar.player.close()
+  const { film, player, failed } = await opened(playingFilm, async () => recording)
+  const seen: number[] = []
+  for (const frame of frames) seen.push(covered(await drawn(player, film.shots[0], frame)))
+  const file = await player.export()
+  const kept: number[] = []
+  for (const frame of frames) kept.push(covered((await sought(file, (frame + 0.5) / film.fps)).data))
+  await player.close()
+  return { seen, kept, failed: [...bar.failed, ...failed] }
+}
+
+async function exported(spots: readonly Spot[], seconds: number) {
+  const { player, failed } = await opened()
+  const { data, long } = await sought(await player.export(), seconds)
+  await player.close()
+  return { long, colours: spots.map((spot) => colourAt(data, spot, 640)), failed }
+}
+
+export const flatTries = {
+  carried,
+  exported,
+  grounds,
+  groundsJoined,
+  half,
+  joined,
+  lifted,
+  manyAtOnce,
+  recorded,
+  taken,
+}
 
 Object.assign(window, { filmTries: flatTries })

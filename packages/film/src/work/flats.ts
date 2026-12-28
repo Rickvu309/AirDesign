@@ -8,11 +8,14 @@ import { facesIn, openTypeface } from "../flat/typeface.js"
 import { iconId, iconsIn, imagesIn, unwritable } from "../flat/wants.js"
 import { beatsIn, type Scene } from "../film.js"
 import type { Size } from "../light/show.js"
+import { type Clip, clipOf, moves } from "../photo/clip.js"
 import type { Media } from "../photo/sources.js"
 import { faceMark, iconMark, type Seen } from "./messages.js"
+import { rollsIn, screensOf } from "./recordings.js"
 
 const heldPainters = 3
 const heldPictures = 32
+const heldReaders = 2
 const shutterOpen = 0.5
 
 const tools: Tools = {
@@ -22,10 +25,18 @@ const tools: Tools = {
 
 type Use = "film" | "seen"
 type Drawn<Taken> = { readonly taken: Taken; readonly steps: number; readonly missing: readonly string[] }
-type Held = { readonly player: ReturnType<typeof playerOf>; readonly missing: readonly string[] }
+type Held = {
+  readonly player: ReturnType<typeof playerOf>
+  readonly missing: readonly string[]
+  readonly screens: ReturnType<typeof screensOf> | null
+}
 
-function heldFor<Value>(most: number) {
+function heldFor<Value>(most: number, dropped: (value: Value) => void = () => undefined) {
   const all = new Map<string, Promise<Value>>()
+  const drop = (key: string) => {
+    void all.get(key)?.then(dropped, () => undefined)
+    all.delete(key)
+  }
   const get = async (key: string, make: () => Promise<Value>): Promise<Value> => {
     const found = all.get(key) ?? make()
     all.delete(key)
@@ -33,21 +44,24 @@ function heldFor<Value>(most: number) {
     found.catch(() => all.delete(key))
     for (const old of all.keys()) {
       if (all.size <= most) break
-      all.delete(old)
+      drop(old)
     }
     return found
   }
-  return { get, forget: (key: string) => all.delete(key) }
+  return { get, forget: drop }
 }
 
 export function flatsOf(media: Media) {
   const files = new Map<string, Uint8Array>()
   const typeface = openTypeface(files)
-  const picture = heldFor<Picture>(heldPictures)
+  const picture = heldFor<Picture | Blob>(heldPictures)
   const icon = heldFor<Icon>(heldPictures * 4)
-  const painter = heldFor<Held>(heldPainters)
+  const painter = heldFor<Held>(heldPainters, ({ screens }) => {
+    void inTurn.then(() => screens?.leave())
+  })
   const names = new WeakMap<FlatShot, string>()
   const canvases = new Map<Use, OffscreenCanvas>()
+  let inTurn: Promise<unknown> = Promise.resolve()
 
   const nameOf = (shot: FlatShot) => {
     const name = names.get(shot) ?? JSON.stringify(shot)
@@ -55,20 +69,23 @@ export function flatsOf(media: Media) {
     return name
   }
 
-  async function pictureOf(id: string): Promise<Picture> {
-    const source = await createImageBitmap(await media(id))
+  async function pictureOf(id: string): Promise<Picture | Blob> {
+    const file = await media(id)
+    if (await moves(file)) return file
+    const source = await createImageBitmap(file)
     return { source, width: source.width, height: source.height }
   }
 
   async function iconOf(id: string): Promise<Icon> {
     const file = await media(id)
-    if (file.type !== "application/json") return { picture: await pictureOf(id) }
+    if (file.type !== "application/json") {
+      const drawn = await pictureOf(id)
+      return drawn instanceof Blob ? { shapes: [] } : { picture: drawn }
+    }
     return { shapes: JSON.parse(await file.text()) }
   }
 
   async function made(asked: FlatShot): Promise<Held> {
-    const played = playedOf(asked)
-    const all = drawnIn(played)
     const missing: string[] = []
     const gather = async <Value>(ids: Iterable<string>, get: (id: string) => Promise<Value>) => {
       const found = new Map<string, Value>()
@@ -82,12 +99,20 @@ export function flatsOf(media: Media) {
       await Promise.all(each)
       return found
     }
+    const shown = [asked, asked.before, asked.next].filter((each) => each !== undefined)
+    const pictures = await gather(
+      shown.flatMap((each) => [...imagesIn(each)]),
+      async (id) => picture.get(id, async () => pictureOf(id)),
+    )
+    const films = new Map([...pictures].flatMap(([id, file]) => (file instanceof Blob ? [[id, file] as const] : [])))
+    const open = async (id: string): Promise<Clip> => clipOf(films.get(id)!, undefined, heldReaders)
+    const opened = await gather(films.keys(), open)
+    const { shot, rolls } = rollsIn(asked, opened)
+    const screens = screensOf(rolls, open, opened)
+    const played = playedOf(shot)
+    const all = drawnIn(played)
     const families = new Set(all.flatMap(({ layers }) => [...facesIn(layers).keys()]))
-    const [pictures, icons] = await Promise.all([
-      gather(
-        all.flatMap((each) => [...imagesIn(each)]),
-        async (id) => picture.get(id, async () => pictureOf(id)),
-      ),
+    const [icons] = await Promise.all([
       gather(
         all.flatMap((each) => [...iconsIn(each)]),
         async (id) => icon.get(id, async () => iconOf(`${iconMark}${id}`)),
@@ -99,13 +124,16 @@ export function flatsOf(media: Media) {
     ])
     const letters = await typeface
     missing.push(...all.flatMap((each) => unwritable(each, letters)))
-    const assets = {
+    const art = {
       typeface: letters,
-      pictures: (id: string) => pictures.get(id),
+      pictures: (id: string) => {
+        const still = pictures.get(id)
+        return still instanceof Blob ? undefined : (still ?? screens.picture(id))
+      },
       icons: (name: string, tint: string | undefined) =>
         icons.get(iconId(name, tint)) ?? [...icons].find(([id]) => id.startsWith(iconId(name)))?.[1],
     }
-    return { player: playerOf(played, tools, assets), missing }
+    return { player: playerOf(played, tools, art), missing, screens: rolls.size === 0 ? null : screens }
   }
 
   function canvasFor(use: Use, { width, height }: Size): OffscreenCanvas {
@@ -141,8 +169,18 @@ export function flatsOf(media: Media) {
     if (again && missing.length > 0) painter.forget(nameOf(shot))
     const sheet = canvasFor(use, size)
     const [open, close] = [-0.5, 0.5].map((side) => beatsIn(scene, frame + 0.5 + side * shutterOpen))
-    const steps = held.player.draw(sheet.getContext("2d")!, size, { open: open!, close: close!, most })
-    return { taken: take(sheet), steps, missing }
+    const draw = () => {
+      const steps = held.player.draw(sheet.getContext("2d")!, size, { open: open!, close: close!, most })
+      return { taken: take(sheet), steps, missing }
+    }
+    const { screens } = held
+    if (screens === null) return draw()
+    const drawn = inTurn.then(async () => {
+      const lost = await screens.turn(beatsIn(scene, frame + 0.5), 60 / scene.bpm)
+      return { ...draw(), missing: [...missing, ...lost] }
+    })
+    inTurn = drawn.catch(() => undefined)
+    return drawn
   }
 
   async function findFlat(scene: Scene, shot: FlatShot, frame: number, at: { x: number; y: number }): Promise<Seen> {
