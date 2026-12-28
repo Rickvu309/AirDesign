@@ -7,6 +7,7 @@ import { useCallback, useMemo, useRef, type KeyboardEvent } from "react"
 import { editorCopy } from "@/copy/editor-copy"
 import { slideListCopy } from "@/copy/slide-list-copy"
 import type { SlideStrip } from "@/editor/slide-list/slide-sidebar"
+import type { AssetUrls } from "@/editing/use-asset-urls"
 import { TypedThumb, type TypingPreview } from "../deck-session/index"
 import {
   addSlide,
@@ -35,10 +36,10 @@ export function useSlideStrip(props: {
   readonly current: doom.NodeId | undefined
   readonly onCurrent: (slide: doom.NodeId) => void
   readonly measure: doom.Measure | null
-  readonly assetUrl: (asset: string) => string | undefined
+  readonly thumbAt: AssetUrls["thumbAt"]
 }): EditorStrip {
   const product = useOpenProduct()
-  const { typing, client, slides, current, onCurrent, assetUrl } = props
+  const { typing, client, slides, current, onCurrent, thumbAt } = props
   const layoutPictures = useLayoutPictures(client, current)
   const say = useRef<(text: string) => void>(() => undefined)
   const size = useDeckSize(client)
@@ -47,9 +48,15 @@ export function useSlideStrip(props: {
   const layouts = useMemo(() => starts.map((part) => ({ part, name: editorCopy.slideStarts[part] })), [starts])
   const thumb = useCallback(
     (slide: doom.NodeId, shown: doom.Doom, width: number) => (
-      <TypedThumb typing={typing} view={shown} slide={slide} width={width} assetUrl={assetUrl} />
+      <TypedThumb
+        typing={typing}
+        view={shown}
+        slide={slide}
+        width={width}
+        assetUrl={thumbAt(width, doom.deckOf(shown).size)}
+      />
     ),
-    [typing, assetUrl],
+    [typing, thumbAt],
   )
   const skippedOf = useCallback(
     (view: doom.Doom) => slides.map((id) => doom.propOf(view.nodes.get(id), "skipped") === true),

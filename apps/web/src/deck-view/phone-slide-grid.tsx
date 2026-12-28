@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { slideViewCopy } from "@/copy/slide-view-copy"
 import { cn } from "@/lib/class-names"
+import type { AssetUrls } from "@/editing/use-asset-urls"
 import { slideNumber } from "@/lib/slide-numbering"
 import { fitWidth, useRoom, ViewSlide } from "./view-slide"
 import { useOpenProduct } from "@/lib/open-product"
@@ -16,13 +17,13 @@ export function PhoneSlideGrid({
   view,
   slides,
   at,
-  assetUrl,
+  thumbAt,
   onChoose,
 }: {
   readonly view: doom.Doom
   readonly slides: readonly doom.NodeId[]
   readonly at: number
-  readonly assetUrl: (name: string) => string | undefined
+  readonly thumbAt: AssetUrls["thumbAt"]
   readonly onChoose: (index: number) => void
 }) {
   const product = useOpenProduct()
@@ -36,6 +37,7 @@ export function PhoneSlideGrid({
   useLayoutEffect(() => {
     if (width > 0) current.current?.scrollIntoView({ block: "nearest" })
   }, [width])
+  const assetUrl = thumbAt(picture, doom.deckOf(view).size)
   return (
     <nav
       ref={list}

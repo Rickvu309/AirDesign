@@ -10,6 +10,7 @@ export const exportCopy = {
   action: "Export",
   exporting: "Exporting…",
   cancel: "Cancel",
+  drawingsMissing: "Unable to export. Some drawings didn’t load.",
   tryAgain: "Try again",
 } as const
 

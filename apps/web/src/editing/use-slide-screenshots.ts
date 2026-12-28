@@ -3,7 +3,7 @@ import type * as doom from "@airdesign/doom"
 import type { DoomDeck } from "@airdesign/live"
 import { nextTask, whenIdle } from "./paint-frames"
 import { captureSlide } from "./slide-capture"
-import { reportSlideScreenshots, type SlideCapture, unresolvedAssets } from "./slide-screenshot-report"
+import { picturesOn, reportSlideScreenshots, type SlideCapture, unresolvedAssets } from "./slide-screenshot-report"
 
 export const quietFor = 1_000
 const retryAfter = 5_000
@@ -12,14 +12,20 @@ const idleWithin = 2_000
 type AssetUrl = (asset: string) => string | undefined
 type Capture = (view: doom.Doom, slide: doom.NodeId) => Promise<SlideCapture>
 
+type Pictures = {
+  readonly landed: (asset: string) => boolean
+  readonly load: (assets: readonly string[]) => Promise<boolean> | undefined
+}
+
 const anyAsset: AssetUrl = (asset) => asset
 
 export function SlideScreenshots(props: {
   readonly client: Parameters<typeof useSlideScreenshots>[0]
   readonly assetUrl?: AssetUrl
   readonly capture?: Capture
+  readonly pictures?: Pictures
 }): null {
-  useSlideScreenshots(props.client, props.assetUrl, props.capture)
+  useSlideScreenshots(props.client, props.assetUrl, props.capture, props.pictures)
   return null
 }
 
@@ -28,10 +34,15 @@ export function useSlideScreenshots(
     Partial<Pick<DoomDeck, "pending">>,
   assetUrl: AssetUrl = anyAsset,
   capture?: Capture,
+  pictures?: Pictures,
 ): void {
   const urls = useRef(assetUrl)
   const own = useRef(capture)
+  const held = useRef(pictures)
   const wake = useRef<() => void>(() => undefined)
+  useEffect(() => {
+    held.current = pictures
+  }, [pictures])
   useEffect(() => {
     urls.current = assetUrl
     own.current = capture
@@ -57,10 +68,14 @@ export function useSlideScreenshots(
             return answer.ok ? answer.missing : null
           },
           capture: async (slide) => {
+            if ((await held.current?.load(picturesOn(fold, slide))) === false) return null
             await whenIdle(idleWithin)
             return own.current?.(fold, slide) ?? captureSlide(fold, slide, urls.current)
           },
-          ready: (slide) => unresolvedAssets(fold, slide, urls.current).length === 0,
+          ready: (slide) =>
+            held.current === undefined
+              ? unresolvedAssets(fold, slide, urls.current).length === 0
+              : picturesOn(fold, slide).every(held.current.landed),
           current: () => live && client.server() === fold,
         })
       } catch {
