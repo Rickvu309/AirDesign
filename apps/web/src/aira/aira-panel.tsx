@@ -7,6 +7,8 @@ import { productCopy } from "@/copy/product-copy"
 import { airaChat, askAira, retryAira, type AiraChat, type AskOptions } from "@/aira/aira-loop"
 import { settledChat } from "@/aira/aira-settled"
 import { resumeAira } from "@/aira/aira-resume"
+import { pageLeft } from "@/aira/aira-stop"
+import { lostFiles, useFilmReturn } from "@/aira/aira-returned"
 import { takeBackRuns, type UndoRun, undoExchange } from "@/aira/aira-undo"
 import { airaActivityAfter, airaActivityCopy, type ReplyActivity } from "@/aira/aira-activity"
 import { useWatched, type RunSlides } from "@/aira/aira-run-views"
@@ -160,7 +162,7 @@ export function AiraPanel({
 
   const malformed = last?.end === "malformed"
 
-  useEffect(() => () => stopper.current?.abort(), [])
+  useEffect(() => () => stopper.current?.abort(product === "motion" ? pageLeft : undefined), [product])
 
   useEffect(() => {
     function moved(event: FocusEvent) {
@@ -260,17 +262,15 @@ export function AiraPanel({
     })
     finishing.current = asking
     const done = await asking
-    if (done.exchanges.at(-1)?.end === "stopped") void refreshUsage()
+    const end = done.exchanges.at(-1)?.end
+    if (end === "stopped") void refreshUsage()
     if (stopper.current !== controller) return
     stopper.current = null
     answerer.current = undefined
     setSettling(false)
     shown(done)
-    const end = done.exchanges.at(-1)?.end
-    if (end === "signed-out") {
-      window.location.assign(signInAddress(window.location))
-      return
-    }
+    finished(done)
+    if (end === "signed-out") return window.location.assign(signInAddress(window.location))
     if (end === "done") sendQueued()
   }
 
@@ -328,14 +328,9 @@ export function AiraPanel({
 
   function retry(request?: string) {
     if (busy || blocked !== undefined) return
-    const now = latest.current
-    const last = now.exchanges.at(-1)
-    if (
-      last?.files !== undefined &&
-      now.openingSources === undefined &&
-      (now.requestAt === undefined || now.requestAt === now.history.length)
-    ) {
-      prefill(last.asked)
+    const lost = lostFiles(latest.current)
+    if (lost !== undefined) {
+      prefill(lost)
       attached.setError(airaCopy.reattachFiles)
       return
     }
@@ -348,6 +343,8 @@ export function AiraPanel({
     toLatest()
     void run(resumeAira)
   }
+
+  const { connected, finished } = useFilmReturn(product, last, resume, { field, setDraft, attached })
 
   function offerNotifications() {
     history.remember(latest.current, true)
@@ -389,12 +386,16 @@ export function AiraPanel({
     return takeBackRuns(latest.current, runs, undoRun, (exchange) => undone(exchange, false))
   }
 
-  function newChat() {
+  function leave() {
     release()
     attached.clear()
     setActivity(undefined)
     setDealtAt(undefined)
     showQueue([])
+  }
+
+  function newChat() {
+    leave()
     history.start()
     display({ ...airaChat(deck), usage: latest.current.usage })
   }
@@ -408,12 +409,8 @@ export function AiraPanel({
     if (busy) return
     const picked = history.pick(id)
     if (picked === undefined) return
-    release()
-    setActivity(undefined)
-    setDealtAt(undefined)
-    showQueue([])
+    leave()
     setDraft("")
-    attached.clear()
     shown({ ...picked, usage: latest.current.usage })
   }
 
@@ -476,7 +473,7 @@ export function AiraPanel({
                 dealtAt={dealtAt}
                 busy={busy}
                 answering={answering}
-                online={online}
+                online={online && connected}
                 blocked={blocked !== undefined}
                 undoneRun={undoneRun}
                 onExpandOutline={readHere}

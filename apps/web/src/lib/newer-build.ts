@@ -99,16 +99,16 @@ export function watchChunks(win: ChunkWindow = window, built: Stale = staleBuild
 
 const onLine = () => navigator.onLine
 
-function useOnline(): boolean {
-  return useSyncExternalStore((changed) => {
-    window.addEventListener("online", changed)
-    window.addEventListener("offline", changed)
-    return () => {
-      window.removeEventListener("online", changed)
-      window.removeEventListener("offline", changed)
-    }
-  }, onLine)
+function watchOnLine(changed: () => void) {
+  window.addEventListener("online", changed)
+  window.addEventListener("offline", changed)
+  return () => {
+    window.removeEventListener("online", changed)
+    window.removeEventListener("offline", changed)
+  }
 }
+
+export const useOnline = (): boolean => useSyncExternalStore(watchOnLine, onLine, () => true)
 
 type Newer = {
   newer(): boolean

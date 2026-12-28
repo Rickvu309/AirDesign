@@ -111,8 +111,9 @@ const englishPlural = new Intl.PluralRules("en")
 
 export const airaCopy = {
   rowsLeft: (left: number, total: number) => `${String(left)} of ${String(total)} left`,
-  buildPaused: "Build paused",
-  continueBuilding: "Continue building",
+  buildPaused: { title: "Build paused", action: "Continue building" },
+  videoPaused: { title: "Paused. Your video so far is kept.", action: "Continue" },
+  videoSafe: "Your video is safe.",
   notifyWhenDone: "Notify me when done",
   finished: "Aira finished",
   finishedTab: (title: string) => `Aira finished: ${title}`,

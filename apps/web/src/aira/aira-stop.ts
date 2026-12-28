@@ -2,6 +2,8 @@ import { airaRoutes, type ToolAnswer, type ToolCall } from "@airdesign/catalog"
 import { toolAnswer } from "@/aira/aira-answers"
 import { fieldsOf } from "@/lib/fields-of"
 
+export const pageLeft = "page-left"
+
 export function stoppedAnswer(call: ToolCall): ToolAnswer {
   return toolAnswer(call.id, "The person stopped the run before this call. Nothing landed.", false)
 }
