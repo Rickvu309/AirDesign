@@ -21,16 +21,32 @@ const bareOf = (said: string) =>
     .replace(/[$€£¥₫đ%]/g, "")
     .trim()
 
+const isSaid = (chars: string, { text }: doom.NumberForm, said: string) =>
+  said.trim() !== "" && chars.includes(said.trim()) && doom.numberFormOf(said)?.text === text
+
+function alikeIn({ point, comma, clock }: doom.NumberForm, bare: string): number | undefined {
+  if (clock === true || point === "" || !/^-?\d/.test(bare)) return undefined
+  const [whole = "", part, ...more] = bare.replace("-", "").split(point)
+  const groups = whole.split(comma)
+  const isWhole = groups.length === 1 || groups.slice(1).every((group) => group.length === 3)
+  if (more.length > 0 || !isWhole || ![...groups, part ?? "0"].every((digits) => /^\d+$/.test(digits))) return undefined
+  return Number(`${bare.startsWith("-") ? "-" : ""}${groups.join("")}.${part ?? "0"}`)
+}
+
 export function numberIn(at: OperationContext, field: string, said: string, layer: doom.NodeId): number {
   const wrong = wrongIn(at)
-  const shown = doom.numberFormOf(charsOf(at, layer))
+  const chars = charsOf(at, layer)
+  const shown = doom.numberFormOf(chars)
   if (written.clock.test(said)) {
+    if (shown !== undefined && shown.clock !== true && /\d:\d\d/.test(chars)) wrong(field, firstCounts(shown))
     if (shown?.clock !== true)
       wrong(field, `The design of this layer shows no time. Put a time such as "${said}" in it, then count to another.`)
     return said.split(":").reduce((all, each) => all * 60 + Number(each), 0)
   }
+  if (shown !== undefined && isSaid(chars, shown, said)) return doom.numberValueOf(shown)
   const bare = bareOf(said)
-  if (shown !== undefined && bare === bareOf(shown.text)) return doom.numberValueOf(shown)
+  const alike = shown && alikeIn(shown, bare)
+  if (alike !== undefined) return alike
   if (written.either.test(bare))
     wrong(field, `"${said}" can be read two ways. Give the number itself: ${bare.replace(".", "")} or ${bare}.`)
   if (written.plain.test(bare)) return Number(bare)
@@ -40,10 +56,15 @@ export function numberIn(at: OperationContext, field: string, said: string, laye
   return wrong(field, 'Give a number such as 1904, or a time such as "6:28".')
 }
 
+const firstCounts = ({ text }: doom.NumberForm) =>
+  `The first number of a text counts, and here that is ${text}. Put the other one in a text of its own.`
+
+const outOf = /^\s*(?:\/|of|out of|von|de|sur|trên)\s*$/iu
+
 function laterNumber(chars: string, first: doom.NumberForm, goal: unknown): boolean {
   let rest = chars.slice(first.at + first.text.length)
   for (let form = doom.numberFormOf(rest); form !== undefined; form = doom.numberFormOf(rest)) {
-    if (doom.numberValueOf(form) === goal) return true
+    if (doom.numberValueOf(form) === goal) return !outOf.test(rest.slice(0, form.at))
     rest = rest.slice(form.at + form.text.length)
   }
   return false
@@ -55,11 +76,7 @@ function counted(at: OperationContext, count: unknown, layer: doom.NodeId): Fiel
   const goal = typeof count === "string" ? numberIn(at, "count", count, layer) : count
   if (form === undefined) return { to: { count: goal } }
   const shown = doom.numberValueOf(form)
-  if (shown !== goal && laterNumber(chars, form, goal))
-    wrongIn(at)(
-      "count",
-      `The first number of a text counts, and here that is ${form.text}. Put the other one in a text of its own.`,
-    )
+  if (shown !== goal && laterNumber(chars, form, goal)) wrongIn(at)("count", firstCounts(form))
   if (form.clock === true) return shown === 0 ? { from: { count: goal } } : { to: { count: shown === goal ? 0 : goal } }
   return shown === goal ? { from: { count: 0 } } : { to: { count: goal } }
 }

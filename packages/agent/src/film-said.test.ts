@@ -126,6 +126,12 @@ it("counts the number of the design, however it is written", async () => {
   expect(await count("1.904 đ", 'count: "1.904"')).toEqual(upTo)
   expect(await count("2,5 km", "count: 2.5")).toEqual(upTo)
   expect(await count("1,904 letters", 'count: "1,904"')).toEqual(upTo)
+  expect(await count("$1.9M", 'count: "$1.9M"')).toEqual(upTo)
+  expect(await count("+12%", 'count: "+12%"')).toEqual(upTo)
+  expect(await count("1,904 USD", 'count: "1,904 USD"')).toEqual(upTo)
+  expect(await count("2,5 km", 'count: "3,5"')).toEqual({ from: undefined, to: { count: 3.5 } })
+  expect(await count("0 of 12", "count: 12")).toEqual({ from: undefined, to: { count: 12 } })
+  expect(await count("0/12", "count: 12")).toEqual({ from: undefined, to: { count: 12 } })
   expect(await count("6:28", 'count: "7:00"')).toEqual({ from: undefined, to: { count: 420 } })
 })
 
@@ -200,4 +206,32 @@ it("reads show: false as hide and hide: false as show", async () => {
     [{ at: 5.2, to: { opacity: 0 } }],
     [{ at: 2, from: { opacity: 0 } }],
   ])
+})
+
+it("tells of two moves at once by what the script leaves, not by moves that follow or are gone", async () => {
+  const { landed } = await openFilm()
+  const { result, note } = await landed(`const shot = insert({ kind: "shot", beats: 8 })
+    const [one, other] = [100, 400].map((y) => insert({ parent: shot, kind: "text", text: "Hi", box: { x: 100, y, w: 900, h: 200 } }))
+    animate({ target: one, at: 0.1, for: 0.2, to: { x: 10 } })
+    animate({ target: one, at: 0.3, for: 0.5, to: { x: 40 } })
+    const first = animate({ target: other, at: 1, from: { y: 40 } })
+    animate({ target: other, at: 1.5, from: { y: 40 } })
+    remove({ target: first })
+    ;[one, other]`)
+  expect(result).toHaveLength(2)
+  expect(note).not.toContain("already changes")
+})
+
+it("opens a window over a chart without stretching the chart, and says so", async () => {
+  const { landed } = await openFilm()
+  const { result, note } = await landed(`const shot = insert({ kind: "shot", beats: 8 })
+    const win = insert({ parent: shot, kind: "frame", clip: true, box: ${box(100, 100, 800, 400)} })
+    insert({ parent: win, kind: "path", d: "M0 0L10 5L20 0L30 9", stroke: "accent1", strokeWidth: 6, box: ${box(0, 50, 1600, 300)} })
+    update({ target: win, box: { w: 1600 } })
+    get({ target: win }).nodes.map(({ box }) => box)`)
+  expect(result).toMatchObject([
+    { w: 1600, h: 400 },
+    { w: 1600, h: 300 },
+  ])
+  expect(note).toContain("kept their size")
 })

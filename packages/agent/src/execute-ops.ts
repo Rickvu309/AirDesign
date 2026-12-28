@@ -60,7 +60,7 @@ export type Plan = {
   readonly exports: { readonly format: ExportFormat; readonly slides: readonly doom.NodeId[] | undefined }[]
   retired?: string
   readonly swapped: string[]
-  readonly noted: Set<string>
+  readonly noted: ((view: doom.Doom) => readonly string[])[]
   readonly cut: Map<string, readonly string[]>
   refused?: { readonly op: number; readonly said: string; readonly answer: Readonly<Record<string, unknown>> }
   readonly ahead: Ahead
@@ -177,7 +177,7 @@ export function newPlan(
     intents: [],
     intentOps: [],
     swapped: [],
-    noted: new Set(),
+    noted: [],
     cut: new Map(),
     detached: new Map(),
     changedWrites: new Set(),
@@ -515,7 +515,7 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
       plan.swapped.push(...notes.filter((note) => !plan.swapped.includes(note)))
     },
     noted: (notes) => {
-      for (const note of notes) plan.noted.add(note)
+      plan.noted.push(notes)
     },
     cut: (drawing, notes) => {
       plan.cut.set(drawing, notes)

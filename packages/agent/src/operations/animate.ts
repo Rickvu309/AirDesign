@@ -12,17 +12,22 @@ const unlike: ReadonlySet<string> = new Set(["at", "feel", "stay", "word"])
 const changes = ({ from, to, steps = [] }: doom.Move) =>
   new Set([from, to, ...steps].flatMap((pose) => Object.keys(pose ?? {})).filter((name) => !unlike.has(name)))
 
-function besideOthers(at: OperationContext, made: readonly (readonly [doom.NodeId, doom.Move])[]) {
-  const reads = readsIn(at.view)
-  return made.flatMap(([layer, move]) => {
+const nearly = 1e-6
+
+function besideOthers(view: doom.Doom, made: readonly (readonly [doom.NodeId, doom.Move])[]) {
+  const reads = readsIn(view)
+  return made.flatMap(([layer, { id }]) => {
+    const { moves } = motionOf(view, layer)
+    const move = moves.find((each) => each.id === id)
+    if (move === undefined) return []
     const [now, own] = [spanOf(reads, layer, move), changes(move)]
-    const other = motionOf(at.view, layer).moves.find((each) => {
+    const other = moves.find((each) => {
       const was = spanOf(reads, layer, each)
       return (
         each.id !== move.id &&
         doom.sameValue(each.part ?? null, move.part ?? null) &&
-        was.start < now.end &&
-        now.start < was.end &&
+        was.start < now.end - nearly &&
+        now.start < was.end - nearly &&
         [...changes(each)].some((name) => own.has(name))
       )
     })
@@ -71,7 +76,7 @@ async function animated(at: OperationContext, fields: Fields): Promise<unknown> 
     return [layer, move === undefined ? next : { ...next, moves: [...motion.moves, move] }] as const
   })
   await writeMotion(at, written)
-  at.noted(besideOthers(at, made))
+  at.noted((view) => besideOthers(view, made))
   const handles = made.map(([layer, { id }]) => ({ layer, move: id }))
   return handles.length === 1 ? handles[0] : handles
 }

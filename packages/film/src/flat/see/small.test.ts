@@ -88,3 +88,25 @@ it("does not count words that lie under a card or have the colour of the ground"
     layer: "body",
   })
 })
+
+it("counts large words that are cut by the edge, half faint or on a colour of their own", () => {
+  const body = words("body", 24)
+  const white = hexOf([255, 255, 255])
+  const title = laidText(face, [["Big title"]], { id: "big", size: 140, color: white, wide: 1500 })
+  const big: Resolved = { ...title, box: { ...title.box, x: 200, y: 100, rotation: 0, flipH: false, flipV: false } }
+  const still = [2, 5] as const
+  const marks: Motion = { moves: [{ id: 1, at: 0, for: 0, to: { mark: 1, markFill: hexOf([0, 0, 0]) } }] }
+  expect(smallIn([body, big], still)).toMatchObject({ layer: "body" })
+  expect(
+    smallIn([body, { ...big, fills: [{ kind: "solid", color: hexOf([200, 0, 0]), opacity: 1 }] }], still),
+  ).toBeUndefined()
+  expect(smallIn([body, big], still, { motion: { big: marks } })).toBeUndefined()
+  expect(smallIn([body, { ...words("faint", 140), opacity: 0.6 }], still)).toBeUndefined()
+  expect(smallIn([body, words("huge", 700)], still)).toBeUndefined()
+})
+
+it("does not count words that their window hides", () => {
+  const below = { ...words("body", 24), box: { ...words("body", 24).box, y: 700 } }
+  const window = { ...card("card", 100, 1700), clip: true, children: [below] }
+  expect(smallIn([window], [2, 5])).toBeUndefined()
+})

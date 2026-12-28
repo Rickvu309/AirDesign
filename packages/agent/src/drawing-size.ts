@@ -32,6 +32,8 @@ function cutParts(at: OperationContext, node: doom.Node, box: doom.Box): readonl
   return cut ? boxes : []
 }
 
+const alike = 0.02
+
 export function resizedParts(
   at: OperationContext,
   target: unknown,
@@ -44,8 +46,17 @@ export function resizedParts(
   const { w = box.w, h = box.h } = asked
   if (typeof w !== "number" || typeof h !== "number" || w <= 0 || h <= 0) return []
   const [across, down] = [w / box.w, h / box.h]
-  return cutParts(at, node, box).map(([id, part]) => [
-    id,
-    { x: part.x * across, y: part.y * down, w: part.w * across, h: part.h * down },
-  ])
+  const parts = across === 1 && down === 1 ? [] : cutParts(at, node, box)
+  if (parts.length === 0) return []
+  const inProportion = Math.abs(across / down - 1) <= alike
+  const said = inProportion
+    ? `The parts of ${node.id} took its new size too.`
+    : `The parts of ${node.id} kept their size, as in a window that opens. To make the whole drawing larger or smaller, change w and h by the same share.`
+  at.noted(() => [said])
+  return inProportion
+    ? parts.map(([id, { x, y, w: wide, h: high }]) => [
+        id,
+        { x: x * across, y: y * down, w: wide * across, h: high * down },
+      ])
+    : []
 }

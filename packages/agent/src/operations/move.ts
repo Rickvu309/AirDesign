@@ -20,9 +20,21 @@ export const move = defineOperation({
       ...(above === undefined ? {} : { after: above }),
       ...(under === undefined ? {} : { before: under }),
     }
-    const holder =
-      near === undefined ? undefined : doom.parentOf(at.node(near, above === undefined ? "under" : "above"))?.id
-    const parent = near === undefined || fields.parent !== undefined || holder === undefined ? {} : { parent: holder }
+    const field = above === undefined ? "under" : "above"
+    const beneath = near === undefined ? undefined : at.node(near, field)
+    if (beneath?.type === "slide")
+      at.refuse(
+        refused("field", { field, note: `${beneath.id} is not a layer. To put it in order, give after or before.` }),
+      )
+    const holder = beneath && doom.parentOf(beneath)?.id
+    if (holder !== undefined && fields.parent !== undefined && at.node(fields.parent, "parent").id !== holder)
+      at.refuse(
+        refused("field", {
+          field: "parent",
+          note: `${beneath!.id} lies in ${holder}. Leave parent out, or give that one.`,
+        }),
+      )
+    const parent = fields.parent !== undefined || holder === undefined ? {} : { parent: holder }
     await at.edit({ ...targeted(fields), ...beside, ...parent, op: "move" })
   },
 })
