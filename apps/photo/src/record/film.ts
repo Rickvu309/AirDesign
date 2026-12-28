@@ -24,7 +24,9 @@ const said = 2_000
 
 const allowed = "h264,aac,alac,mp3,opus,pcm_s16le,pcm_s16be,pcm_s24le,pcm_s24be,pcm_f32le"
 const mostAsked = 150_000_000
-const mostListed = 20_000_000
+const mostListed = 8_000_000
+const mostFrames = 16_000
+const mostMs = 100_000
 
 const opened = [
   ...["-max_alloc", String(mostAsked), "-protocol_whitelist", "file", "-codec_whitelist", allowed],
@@ -36,6 +38,10 @@ function run(command: "ffmpeg" | "ffprobe", args: readonly string[], take: (piec
   return new Promise((resolve, reject) => {
     const tool = spawn(command, ["-v", "error", ...args], { stdio: ["ignore", "pipe", "pipe"], env: {} })
     let words = ""
+    const late = setTimeout(() => {
+      tool.kill("SIGKILL")
+      reject(new NotAFilm("takes too long"))
+    }, mostMs)
     tool.stdout.on("data", (piece: Buffer) => {
       try {
         take(piece)
@@ -50,6 +56,7 @@ function run(command: "ffmpeg" | "ffprobe", args: readonly string[], take: (piec
     })
     tool.once("error", reject)
     tool.once("close", (status) => {
+      clearTimeout(late)
       if (status === 0) resolve()
       else reject(new NotAFilm(`${command} ${String(status)}: ${words.slice(0, said)}`))
     })
@@ -100,6 +107,7 @@ export async function openFilm(file: string): Promise<Film> {
     .toSorted((a, b) => a.at - b.at)
   const [first, last] = [frames[0], frames.at(-1)]
   const start = Number(format?.start_time ?? 0) || 0
+  if (packets.length > mostFrames) throw new NotAFilm("too many pictures")
   if (codec !== "h264" || width * height === 0 || width * height > mostPixels) throw new NotAFilm("not H.264")
   if (first === undefined || last === undefined || last.at - first.at > longest) throw new NotAFilm("no pictures")
   const turned = Math.abs(sides?.find(({ rotation }) => rotation !== undefined)?.rotation ?? 0) % 180 === 90
