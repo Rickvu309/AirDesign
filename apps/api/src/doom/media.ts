@@ -260,9 +260,12 @@ export async function sentMedia(
   sha256: StoredPicture,
   store: OriginalStore | undefined,
   stores: number,
+  size?: "card",
 ): Promise<Sent> {
   const row = await held(db, deck, sha256)
-  return row?.film === true ? store?.download(row.key) : pictureIn(db, deck, row, sha256, store, stores)
+  if (row?.film === true) return size === "card" ? undefined : store?.download(row.key)
+  const sent = await pictureIn(db, deck, row, sha256, store, stores, "full", size)
+  return size === "card" && sent !== busy && sent?.byteLength === row?.bytes ? undefined : sent
 }
 
 type StoredSize = PixelSize & { readonly alpha: boolean; readonly vector: boolean }

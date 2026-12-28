@@ -78,6 +78,12 @@ const finish = (type: "load" | "error", names: readonly string[]) =>
   })
 
 let close = async () => {}
+let paint: ReturnType<typeof useNextPictures> = () => undefined
+const painted = (names: string) =>
+  names
+    .split("")
+    .map((name) => paint(asset(name), { w: 100, h: 100 })?.slice(-1) ?? "-")
+    .join("")
 beforeEach(() => {
   wire = []
   decoded = []
@@ -85,11 +91,11 @@ beforeEach(() => {
 })
 afterEach(() => close())
 
-async function show(view: doom.Doom, at = 0) {
+async function show(view: doom.Doom, at = 0, copyUrl?: (asset: string) => string) {
   const root = createRoot(window.document.createElement("div"))
   const slides = doom.slidesOf(view).map(({ id }) => id)
   function Shown({ on }: { readonly on: number }) {
-    useNextPictures(view, slides, on, (each) => `/media/${each}`)
+    paint = useNextPictures(view, slides, on, (each) => `/media/${each}`, copyUrl)
     return null
   }
   const go = (on: number) => act(async () => root.render(<Shown on={on} />))
@@ -203,4 +209,105 @@ it("stops at a picture that fails and tries it once more when the connection ret
   expect(onTheWire()).toBe("b")
   await settle("b")
   expect(onTheWire()).toBe("c")
+})
+
+const copy = (each: string) => `/copy/${each.toUpperCase()}`
+
+it("paints a small copy of each photo on the slide first, then each original once it is ready to paint", async () => {
+  await show(deckOf(["ab", "c"]), 0, copy)
+  expect(painted("ab")).toBe("--")
+  expect(onTheWire()).toBe("ABa")
+  await settle("A", "B")
+  expect(painted("ab")).toBe("AB")
+  expect(onTheWire()).toBe("ab")
+  await settle("b")
+  expect(painted("ab")).toBe("Ab")
+  await settle("a")
+  expect(painted("ab")).toBe("ab")
+  expect(decoded.sort()).toEqual(["a", "b"])
+  expect(onTheWire()).toBe("c")
+  await settle("c")
+  expect(painted("c")).toBe("c")
+})
+
+it("never goes back to a small copy that lands after its original", async () => {
+  await show(deckOf(["a"]), 0, copy)
+  await settle("a")
+  expect(painted("a")).toBe("a")
+  await settle("A")
+  expect(painted("a")).toBe("a")
+})
+
+it("paints the original as it comes when there is no small copy", async () => {
+  await show(deckOf(["ab"]), 0, copy)
+  await fail("A", "B")
+  expect(painted("ab")).toBe("ab")
+  expect(onTheWire()).toBe("ab")
+})
+
+it("lets the originals go after ten seconds, and gives the small copies up if none came", async () => {
+  vi.useFakeTimers()
+  try {
+    await show(deckOf(["ab"]), 0, copy)
+    expect(onTheWire()).toBe("ABa")
+    await act(async () => void (await vi.advanceTimersByTimeAsync(10_000)))
+    expect(onTheWire()).toBe("ab")
+    expect(painted("ab")).toBe("ab")
+    await show(deckOf(["cd"]), 0, copy)
+    await settle("C")
+    await act(async () => void (await vi.advanceTimersByTimeAsync(10_000)))
+    expect(onTheWire()).toBe("Dabcd")
+    expect(painted("cd")).toBe("C-")
+  } finally {
+    vi.useRealTimers()
+  }
+})
+
+it("keeps the small copy through a dropped connection, and sharpens it once back online", async () => {
+  await show(deckOf(["a"]), 0, copy)
+  await settle("A")
+  await fail("a")
+  expect(painted("a")).toBe("A")
+  await act(async () => void window.dispatchEvent(new window.Event("online")))
+  expect(onTheWire()).toBe("a")
+  await settle("a")
+  expect(painted("a")).toBe("a")
+})
+
+it("keeps a left slide's small copy on screen while it leaves, and asks for none of its originals", async () => {
+  const go = await show(deckOf(["ab", "", "", "", "c"]), 0, copy)
+  await go(4)
+  await settle("A", "B", "C")
+  expect(onTheWire()).toBe("c")
+  expect(painted("abc")).toBe("ABC")
+})
+
+it("keeps masks, tiles and film files on their originals, and copies nothing for a viewer who saves data", async () => {
+  const masked = layer("b", { fills: [image("b", { recolor: { var: "text2" } })] })
+  const view = doom.doomFromTree({
+    theme: testTheme,
+    slides: [{ children: [layer("a"), masked, layer("e")] }],
+  }).doom
+  const film = vi.spyOn(doom, "filmMedia").mockReturnValue([asset("e")])
+  try {
+    await show(view, 0, copy)
+    await settle("A")
+    expect(painted("abe")).toBe("Abe")
+    expect(paint(asset("a"))?.slice(-1)).toBe("a")
+    await close()
+    wire = []
+    connection.saveData = true
+    await show(view, 0, copy)
+    expect(painted("abe")).toBe("abe")
+    expect(onTheWire()).toBe("")
+  } finally {
+    film.mockRestore()
+  }
+})
+
+it("prints originals, never small copies", async () => {
+  await show(deckOf(["ab"]), 0, copy)
+  await settle("A", "B")
+  window.dispatchEvent(new window.Event("beforeprint"))
+  expect(painted("ab")).toBe("ab")
 })

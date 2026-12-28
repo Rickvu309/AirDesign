@@ -87,15 +87,17 @@ async function shownAssets(db: Sql, head: ShownHead): Promise<ReadonlySet<string
   return shown === "large" ? undefined : shown?.assets
 }
 
+export type PictureAsked = { readonly sha256: StoredPicture; readonly size?: "card" | undefined }
+
 export async function paintedMedia(
   db: Sql,
   head: ShownHead | undefined,
-  sha256: StoredPicture,
+  { sha256, size }: PictureAsked,
   store: OriginalStore | undefined,
   stores: number,
 ): Promise<Sent> {
   if (head === undefined || (await shownAssets(db, head))?.has(sha256) !== true) return undefined
-  return sentMedia(db, head.id, sha256, store, stores)
+  return sentMedia(db, head.id, sha256, store, stores, size)
 }
 
 export async function presentShow(db: Sql, parsed: { readonly token: string }) {
@@ -107,9 +109,9 @@ export async function presentShow(db: Sql, parsed: { readonly token: string }) {
 
 export async function presentMedia(
   db: Sql,
-  parsed: { readonly token: string; readonly sha256: StoredPicture },
+  parsed: PictureAsked & { readonly token: string },
   store: OriginalStore | undefined,
   stores: number,
 ): Promise<Sent> {
-  return paintedMedia(db, await shownDeck(db, parsed.token), parsed.sha256, store, stores)
+  return paintedMedia(db, await shownDeck(db, parsed.token), parsed, store, stores)
 }
