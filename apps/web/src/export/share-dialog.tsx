@@ -9,6 +9,7 @@ import type { ExportChoice } from "@/export/export-choice"
 import { ExportForm } from "@/export/export-form"
 import { MakeTemplateStep } from "@/export/make-template-step"
 import { ShareBody } from "@/export/share-body"
+import type { ExportProgress } from "@/export/slide-pngs"
 import { Button } from "@/components/ui/button"
 import { quietShareActions, type ShareActions, type ShareState, type ShareTab } from "@/export/share-state"
 
@@ -46,6 +47,7 @@ export function ShareDialog({
   skipped = [],
   open = true,
   exporting = false,
+  progress,
   onChoice = () => undefined,
   onExport = () => undefined,
   onMakeTemplate,
@@ -66,6 +68,7 @@ export function ShareDialog({
   skipped?: readonly boolean[]
   open?: boolean
   exporting?: boolean
+  progress?: ExportProgress
   onChoice?: (choice: ExportChoice) => void
   onExport?: () => void
   onMakeTemplate?: (options: { keepImages: boolean }) => void
@@ -147,6 +150,7 @@ export function ShareDialog({
               count={count}
               skipped={skipped}
               exporting={exporting}
+              {...(progress === undefined ? {} : { progress })}
               primaryButton={primaryButton}
               onChoice={onChoice}
               onExport={onExport}

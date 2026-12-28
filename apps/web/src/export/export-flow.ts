@@ -5,7 +5,7 @@ import { gestureFor } from "@/lib/gestures"
 import { useEffect, useRef, useState } from "react"
 import { chosenSlides, firstChoice, offeredChoice, type ExportChoice } from "@/export/export-choice"
 import { pagesToPrint } from "@/export/printed-slides"
-import { pngDownload, slidePngs } from "@/export/slide-pngs"
+import { pngDownload, slidePngs, type ExportProgress } from "@/export/slide-pngs"
 import { saveFile } from "@/lib/save-file"
 import type { LiveView } from "@/lib/doom-slice"
 import { useOpenProduct } from "@/lib/open-product"
@@ -43,6 +43,7 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
   const [kept, setChoice] = useState<ExportChoice>(() => firstChoice(target.slides.length))
   const choice = offeredChoice(kept, useOpenProduct())
   const [printing, setPrinting] = useState<Printing | null>(null)
+  const [progress, setProgress] = useState<ExportProgress | null>(null)
   const [failed, setFailed] = useState<ExportFlow["failed"]>(start === "failed" ? "paint" : false)
   const [exported, setExported] = useState(false)
   const runs = useRef(0)
@@ -84,6 +85,7 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
     runs.current += 1
     repeating.current = false
     setFailed(false)
+    setProgress(format === "png" && slides.length > 1 ? { done: 0, total: slides.length } : null)
     retryFallenFonts(document)
     const next = { view: target.live.view(), slides, run: runs.current, format }
     started.current = next
@@ -101,13 +103,15 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
       name: pngName(target.name, product, target.slides.indexOf(id) + 1, count),
     }))
     try {
-      const made = await slidePngs(view, named, target.assetUrl, stop.signal)
+      const made = await slidePngs(view, named, target.assetUrl, stop.signal, (next) => {
+        if (!stop.signal.aborted && runs.current === run) setProgress(next)
+      })
       if (stop.signal.aborted) return
       if (typeof made === "string") {
         fail(run, made)
         return
       }
-      const saved = await pngDownload(target.name, product, made)
+      const saved = await pngDownload(target.name, product, made, stop.signal)
       if (stop.signal.aborted || !ready(run)) return
       saveFile(saved)
       printed(run, fellBackFonts(document, view, slides).length > 0)
@@ -126,6 +130,7 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
     if (runs.current !== run) return
     finished.current = started.current
     setPrinting(null)
+    setProgress(null)
     setExported(true)
     if (fellBack) setFailed("fonts")
   }
@@ -133,6 +138,7 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
   function fail(run: number, reason: "paint" | "fonts" | "capacity") {
     if (runs.current !== run) return
     setPrinting(null)
+    setProgress(null)
     setOpen(false)
     setFailed(reason)
   }
@@ -152,6 +158,7 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
     tab,
     choice,
     printing,
+    progress,
     failed,
     exported,
     setTab,
@@ -164,6 +171,7 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
     close: () => {
       saving.current?.abort()
       setPrinting(null)
+      setProgress(null)
       setOpen(false)
     },
     ready,

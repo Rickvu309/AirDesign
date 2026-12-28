@@ -16,7 +16,7 @@ async function hiddenTurn(): Promise<void> {
   await nextTask()
 }
 
-export function paintFrames(): Promise<void> {
+function afterFrames(count: number): Promise<void> {
   if (hidden()) return hiddenTurn()
   return new Promise((resolve) => {
     let done = false
@@ -29,9 +29,21 @@ export function paintFrames(): Promise<void> {
     const hide = () => {
       if (hidden()) void hiddenTurn().then(finish)
     }
+    const step = (left: number) => {
+      if (left <= 1) requestAnimationFrame(finish)
+      else requestAnimationFrame(() => step(left - 1))
+    }
     document.addEventListener("visibilitychange", hide)
-    requestAnimationFrame(() => requestAnimationFrame(finish))
+    step(count)
   })
+}
+
+export function paintFrame(): Promise<void> {
+  return afterFrames(1)
+}
+
+export function paintFrames(): Promise<void> {
+  return afterFrames(2)
 }
 
 function changeIn(host: Element, ms: number): Promise<void> {

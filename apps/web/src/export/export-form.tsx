@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { exportCopy, exportFileCopy } from "@/copy/export-copy"
 import { templateCopy } from "@/copy/template-copy"
 import { choiceProblem, problemOn, type ExportChoice, type SlideChoice } from "@/export/export-choice"
+import type { ExportProgress } from "@/export/slide-pngs"
 import { Input } from "@/components/ui/input"
 import { useOpenProduct } from "@/lib/open-product"
 
@@ -72,6 +73,7 @@ export function ExportForm({
   count,
   skipped,
   exporting,
+  progress,
   primaryButton,
   onChoice,
   onExport,
@@ -81,6 +83,7 @@ export function ExportForm({
   readonly count: number
   readonly skipped: readonly boolean[]
   readonly exporting: boolean
+  readonly progress?: ExportProgress
   readonly primaryButton: RefObject<HTMLButtonElement | null>
   readonly onChoice: (choice: ExportChoice) => void
   readonly onExport: () => void
@@ -98,6 +101,11 @@ export function ExportForm({
     event.preventDefault()
     if (problem === null && !exporting) onExport()
   }
+  const actionLabel = exporting
+    ? progress !== undefined && progress.total > 1
+      ? exportCopy.exportingProgress(progress.done, progress.total)
+      : exportCopy.exporting
+    : exportCopy.action
   return (
     <form onSubmit={submitExport}>
       <div className="flex flex-col gap-4 px-5 py-5">
@@ -208,9 +216,10 @@ export function ExportForm({
           disabled={exporting || problem !== null}
           data-invalid={problem === null ? undefined : true}
           {...(problem === null ? {} : { "aria-describedby": problemId })}
+          aria-live={exporting ? "polite" : undefined}
           className="min-w-22"
         >
-          {exporting ? exportCopy.exporting : exportCopy.action}
+          <span className="tabular-nums">{actionLabel}</span>
         </Button>
       </div>
     </form>

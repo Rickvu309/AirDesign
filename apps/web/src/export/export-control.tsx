@@ -30,7 +30,7 @@ export function ExportControl({
   readonly onMakeTemplate?: ((options: { keepImages: boolean }) => void) | undefined
 }) {
   const button = useRef<HTMLButtonElement>(null)
-  const { target, open, tab, choice, printing } = flow.control
+  const { target, open, tab, choice, printing, progress } = flow.control
   const view = useViewWhile(target.live, open)
   const shared = useShare(deck, view.rev, live, start)
   return (
@@ -57,6 +57,7 @@ export function ExportControl({
         count={target.slides.length}
         skipped={target.skipped}
         exporting={open && tab === "export" && printing !== null}
+        {...(progress === null ? {} : { progress })}
         finalFocus={button}
         onChoice={flow.control.setChoice}
         onExport={flow.control.print}

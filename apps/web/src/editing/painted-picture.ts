@@ -1,11 +1,34 @@
 import { fetchServed, installedFaces } from "@airdesign/render"
 import { type ReactElement } from "react"
 import { createRoot } from "react-dom/client"
-import { paintFrames, settle } from "./paint-frames"
+import { nextTask, paintFrames, settle } from "./paint-frames"
 
 export class PictureFontError extends Error {}
 
-type PaintedPicture = { readonly image: HTMLImageElement; readonly width: number; readonly height: number }
+type PaintedPicture = {
+  readonly image: HTMLImageElement
+  readonly width: number
+  readonly height: number
+  readonly fonts: boolean
+}
+
+type SessionCache = {
+  readonly images: Map<string, Promise<string>>
+  readonly faceRules: Map<string, Promise<string>>
+  rules: string | null
+  faces: readonly Face[] | null
+  installed: ReadonlySet<string> | null
+}
+
+function emptyCache(): SessionCache {
+  return {
+    images: new Map(),
+    faceRules: new Map(),
+    rules: null,
+    faces: null,
+    installed: null,
+  }
+}
 
 function blobDataUrl(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -49,10 +72,14 @@ async function inlined(text: string, cache: Map<string, Promise<string>>, longes
   const found = [...text.matchAll(/blob:[^"')\s&]+/g)].map((match) => match[0])
   let next = text
   for (const url of new Set(found)) {
-    let pending = cache.get(url)
+    const key = `${String(longest)}|${url}`
+    let pending = cache.get(key)
     if (pending === undefined) {
-      pending = shrunkUrl(url, longest)
-      cache.set(url, pending)
+      pending = shrunkUrl(url, longest).catch((error: unknown) => {
+        cache.delete(key)
+        throw error
+      })
+      cache.set(key, pending)
     }
     next = next.replaceAll(url, await pending)
   }
@@ -119,21 +146,35 @@ export function neededFaces(faces: readonly Face[], used: UsedFaces): readonly F
   return [...needed]
 }
 
-async function fontRules(root: Element): Promise<string> {
-  const faces = installedFaces(document)
-  const used = usedFaces(root, new Set(faces.map((face) => familyName(face.family))))
+async function fontRules(root: Element, cache: SessionCache): Promise<string> {
+  if (cache.faces === null || cache.installed === null) {
+    cache.faces = installedFaces(document)
+    cache.installed = new Set(cache.faces.map((face) => familyName(face.family)))
+  }
+  const used = usedFaces(root, cache.installed)
   const rules = await Promise.all(
-    neededFaces(faces, used).map(async (face) => {
-      let pending = faceSources.get(face.url)
-      if (pending === undefined) {
-        pending = dataUrl(face.url).catch((error: unknown) => {
-          faceSources.delete(face.url)
+    neededFaces(cache.faces, used).map((face) => {
+      const key = `${familyName(face.family)}|${face.style}|${face.weight}|${face.url}`
+      let cached = cache.faceRules.get(key)
+      if (cached === undefined) {
+        cached = (async () => {
+          let pending = faceSources.get(face.url)
+          if (pending === undefined) {
+            pending = dataUrl(face.url).catch((error: unknown) => {
+              faceSources.delete(face.url)
+              throw error
+            })
+            faceSources.set(face.url, pending)
+          }
+          const source = await pending
+          return `@font-face{font-family:${JSON.stringify(familyName(face.family))};font-style:${face.style};font-weight:${face.weight};src:url(${source})}`
+        })().catch((error: unknown) => {
+          cache.faceRules.delete(key)
           throw error
         })
-        faceSources.set(face.url, pending)
+        cache.faceRules.set(key, cached)
       }
-      const source = await pending
-      return `@font-face{font-family:${JSON.stringify(familyName(face.family))};font-style:${face.style};font-weight:${face.weight};src:url(${source})}`
+      return cached
     }),
   )
   return rules.join("")
@@ -153,13 +194,23 @@ function pageRules(): string {
   return rules.join("\n")
 }
 
-async function svgOf(root: Element, width: number, height: number, background: boolean): Promise<string> {
-  const cache = new Map<string, Promise<string>>()
+async function svgOf(
+  root: Element,
+  width: number,
+  height: number,
+  background: boolean,
+  cache: SessionCache,
+): Promise<{ readonly svg: string; readonly fonts: boolean }> {
   const copy = root.cloneNode(true)
   if (copy instanceof HTMLElement && !background) copy.style.background = "transparent"
-  const body = await inlined(new XMLSerializer().serializeToString(copy), cache, Math.max(width, height))
-  const style = `<style><![CDATA[${((await fontRules(root)) + pageRules() + editableWrap).replaceAll("]]>", "")}]]></style>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><foreignObject x="0" y="0" width="${width}" height="${height}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px">${style}${body}</div></foreignObject></svg>`
+  const body = await inlined(new XMLSerializer().serializeToString(copy), cache.images, Math.max(width, height))
+  const fontsCss = await fontRules(root, cache)
+  cache.rules ??= pageRules()
+  const style = `<style><![CDATA[${(fontsCss + cache.rules + editableWrap).replaceAll("]]>", "")}]]></style>`
+  return {
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><foreignObject x="0" y="0" width="${width}" height="${height}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px">${style}${body}</div></foreignObject></svg>`,
+    fonts: fontsCss.length > 0,
+  }
 }
 
 async function drawn(svg: string): Promise<HTMLImageElement> {
@@ -172,6 +223,46 @@ async function drawn(svg: string): Promise<HTMLImageElement> {
 const settledFrames = 120
 const settledWithin = 4_000
 
+type PictureSession = {
+  readonly paint: (
+    element: ReactElement,
+    background: boolean,
+    ready?: (host: Element) => boolean,
+  ) => Promise<PaintedPicture>
+  readonly close: () => void
+}
+
+export function pictureSession(width: number, height: number): PictureSession {
+  const host = document.createElement("div")
+  host.setAttribute("aria-hidden", "true")
+  host.style.cssText = `position:fixed;left:${-width - 100}px;top:0;width:${width}px;height:${height}px;pointer-events:none`
+  document.body.append(host)
+  const root = createRoot(host)
+  const cache = emptyCache()
+  let closed = false
+  return {
+    async paint(element, background, ready = () => true) {
+      root.render(element)
+      await nextTask()
+      if (host.firstElementChild === null) await paintFrames()
+      await settle(host, ready, settledFrames, settledWithin)
+      const images = [...host.querySelectorAll("img")]
+      if (images.length > 0) await Promise.all(images.map((image) => image.decode().catch(() => undefined)))
+      if (!ready(host)) throw new PictureFontError()
+      const painted = host.firstElementChild
+      if (painted === null) throw new Error("painted-picture")
+      const { svg, fonts } = await svgOf(painted, width, height, background, cache)
+      return { image: await drawn(svg), width, height, fonts }
+    },
+    close() {
+      if (closed) return
+      closed = true
+      root.unmount()
+      host.remove()
+    },
+  }
+}
+
 export async function paintedElement(
   element: ReactElement,
   width: number,
@@ -179,23 +270,10 @@ export async function paintedElement(
   background: boolean,
   ready: (host: Element) => boolean = () => true,
 ): Promise<PaintedPicture> {
-  const host = document.createElement("div")
-  host.setAttribute("aria-hidden", "true")
-  host.style.cssText = `position:fixed;left:${-width - 100}px;top:0;width:${width}px;height:${height}px;pointer-events:none`
-  document.body.append(host)
-  const root = createRoot(host)
+  const session = pictureSession(width, height)
   try {
-    root.render(element)
-    await paintFrames()
-    await settle(host, ready, settledFrames, settledWithin)
-    await Promise.all([...host.querySelectorAll("img")].map((image) => image.decode().catch(() => undefined)))
-    await paintFrames()
-    if (!ready(host)) throw new PictureFontError()
-    const painted = host.firstElementChild
-    if (painted === null) throw new Error("painted-picture")
-    return { image: await drawn(await svgOf(painted, width, height, background)), width, height }
+    return await session.paint(element, background, ready)
   } finally {
-    root.unmount()
-    host.remove()
+    session.close()
   }
 }

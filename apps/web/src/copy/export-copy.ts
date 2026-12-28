@@ -9,6 +9,7 @@ export const exportCopy = {
   rangeSkipped: "Every slide in this range is skipped. Choose another range or unskip a slide.",
   action: "Export",
   exporting: "Exporting…",
+  exportingProgress: (done: number, total: number) => `Exporting ${String(done)} of ${String(total)}…`,
   cancel: "Cancel",
   tryAgain: "Try again",
 } as const

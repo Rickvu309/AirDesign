@@ -206,3 +206,38 @@ it("shows Copied only once the clipboard took the link, and says so when it did 
   await act(async () => button(page, templateCopy.copyLink)!.click())
   expect(button(page, templateCopy.linkCopied)).toBeDefined()
 })
+
+it("shows live multi-slide export progress and falls back to Exporting… without progress", async () => {
+  const { exportCopy } = await import("@/copy/export-copy")
+  const host = window.document.createElement("div")
+  window.document.body.append(host)
+  const root = createRoot(host)
+  const render = (progress?: { readonly done: number; readonly total: number }) =>
+    act(async () =>
+      root.render(
+        openedAs(
+          "deck",
+          <ShareDialog
+            deckName="Plan"
+            tab="export"
+            onTab={() => undefined}
+            share={shareSamples.deck}
+            choice={{ ...firstChoice(4), format: "png" }}
+            count={4}
+            exporting
+            {...(progress === undefined ? {} : { progress })}
+          />,
+        ),
+      ),
+    )
+  unmount = async () => {
+    await act(async () => root.unmount())
+    host.remove()
+  }
+  await render({ done: 2, total: 4 })
+  expect(button(window.document.body, exportCopy.exportingProgress(2, 4))).toBeDefined()
+  await render({ done: 1, total: 1 })
+  expect(button(window.document.body, exportCopy.exporting)).toBeDefined()
+  await render(undefined)
+  expect(button(window.document.body, exportCopy.exporting)).toBeDefined()
+})
