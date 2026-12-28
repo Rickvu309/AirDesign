@@ -1,7 +1,7 @@
-import bidiFactory from "bidi-js"
 import * as hb from "harfbuzzjs/lazy"
 import { createAsciiShaper } from "./ascii-shape.js"
 import { type Breaker, loadBreaker, localDictionaries, readDictionary } from "./icu-breaks.js"
+import { type CachedFaceInterval, type CachedItemShape, createLayoutCache } from "./layout-cache.js"
 import {
   type FontLayoutEngine,
   type LayoutFace,
@@ -18,6 +18,8 @@ type Item = {
   readonly start: number
   end: number
   readonly run: Run
+  readonly runIndex: number
+  readonly faceIndex: number
   readonly level: number
   readonly face: LayoutFace
   readonly provisional?: true
@@ -28,12 +30,7 @@ type Item = {
 const faceBudget = 48 * 1024 * 1024
 const pinnedFaceCap = 128 * 1024 * 1024
 const scalePerPx = 65536
-const ignorable = 1
 const emoji = 2
-const emojiPresentation = 4
-const extendedPictographic = 8
-const printableAscii = /^[ -~]*$/u
-const bidi = bidiFactory()
 type Loading = {
   readonly engine: Promise<FontLayoutEngine>
   readonly breaker: Promise<Breaker>
@@ -167,7 +164,6 @@ async function initializeLayout(loadingBreaker: Promise<Breaker>): Promise<FontL
   const noLigatures = ["liga", "clig"].map((tag) => new hb.Feature(tag, 0, 0, 0xffffffff))
   const contextualSpacing = new hb.Feature("chws", 1, 0, 0xffffffff)
   const tabularFigures = new hb.Feature("tnum", 1, 0, 0xffffffff)
-  const spacingFeatures = new WeakMap<hb.Font, ReadonlySet<string>>()
   const paragraphs = new WeakMap<
     LayoutParagraph,
     {
@@ -177,29 +173,63 @@ async function initializeLayout(loadingBreaker: Promise<Breaker>): Promise<FontL
     }
   >()
 
-  function shape(font: hb.Font, item: Item, line: string, start: number, locale: string, spacing = false) {
+  let hasAsciiGlyph: (font: hb.Font, cp: number) => boolean = (font, cp) => Boolean(font.nominalGlyph(cp))
+  const cache = createLayoutCache((font, cp) => hasAsciiGlyph(font, cp), breaker)
+  const { clusterOf, embedding, verticalMetrics } = cache
+  const ascii = createAsciiShaper({
+    buffer,
+    noLigatures,
+    tabularFigures,
+    verticalMetrics,
+    trackingByGlyph,
+  })
+  hasAsciiGlyph = ascii.hasAsciiGlyph
+  const { shapeAsciiLine } = ascii
+
+  function shape(
+    font: hb.Font,
+    item: Item,
+    line: string,
+    start: number,
+    locale: string,
+    spacing = false,
+  ): CachedItemShape {
+    const from = item.start - start
+    const length = item.end - item.start
+    const end = from + length
+    const scale = Math.round(item.run.size * scalePerPx)
+    const applySpacing = spacing && /[\u2018-\u201f\u3000-\u303f\uff00-\uffef]/u.test(line)
+    const itemKey = cache.itemKeyFor(
+      line,
+      from,
+      length,
+      scale,
+      item.level,
+      item.run.tracking,
+      item.run.figures,
+      item.script,
+      locale,
+      applySpacing,
+    )
+    if (itemKey !== undefined) {
+      const hit = cache.getItem(font, itemKey, from)
+      if (hit !== undefined) return hit
+    }
     buffer.reset()
-    buffer.addText(line, item.start - start, item.end - item.start)
+    buffer.addText(line, from, length)
     buffer.setDirection(item.level % 2 === 0 ? hb.Direction.LTR : hb.Direction.RTL)
     buffer.setLanguage(locale)
     if (item.script !== undefined) buffer.setScript(item.script)
     buffer.guessSegmentProperties()
-    const scale = Math.round(item.run.size * scalePerPx)
     font.setScale(scale, scale)
     const features = item.run.tracking === 0 ? [] : [...noLigatures]
     if (item.run.figures === "tabular") features.push(tabularFigures)
-    if (spacing && /[\u2018-\u201f\u3000-\u303f\uff00-\uffef]/u.test(line)) {
-      let supported = spacingFeatures.get(font)
-      if (supported === undefined) {
-        supported = new Set(font.face.getTableFeatureTags("GPOS"))
-        spacingFeatures.set(font, supported)
-      }
+    if (applySpacing) {
+      const supported = cache.spacingFeaturesFor(font)
       if (supported.has("halt")) {
         if (supported.has("chws")) features.push(contextualSpacing)
         const open = /[（［｛〔〈《「『【〘〖〝]/u
         const close = /[、。，．！？：；）］｝〕〉》」』】〙〗〟]/u
-        const from = item.start - start
-        const end = item.end - start
         for (let at = from; at < end; at++) {
           const char = line[at]!
           const previous = line[at - 1] ?? ""
@@ -215,78 +245,13 @@ async function initializeLayout(loadingBreaker: Promise<Breaker>): Promise<FontL
       }
     }
     hb.shape(font, buffer, features)
-    return buffer.getGlyphInfos()
+    const glyphs = buffer.getGlyphInfos()
+    const positions = buffer.getGlyphPositions()
+    if (itemKey !== undefined) cache.setItem(font, itemKey, from, glyphs, positions)
+    return { glyphs, positions }
   }
 
-  function presentation(points: readonly number[], flags: number): "text" | "color" | undefined {
-    if ((flags & emoji) !== 0 && points.includes(0xfe0e)) return "text"
-    if ((flags & emojiPresentation) !== 0 || ((flags & emoji) !== 0 && points.includes(0xfe0f))) return "color"
-    if (points.includes(0x20e3) || ((flags & extendedPictographic) !== 0 && points.includes(0x200d))) return "color"
-    return undefined
-  }
-
-  const metrics = new WeakMap<hb.Font, { readonly ascent: number; readonly descent: number }>()
-
-  function verticalMetrics(font: hb.Font) {
-    let found = metrics.get(font)
-    if (found === undefined) {
-      const { upem } = font.face
-      font.setScale(upem, upem)
-      const { ascender, descender } = font.hExtents()
-      found = { ascent: ascender / upem, descent: -descender / upem }
-      metrics.set(font, found)
-    }
-    return found
-  }
-
-  const { hasAsciiGlyph, shapeAsciiLine } = createAsciiShaper({
-    buffer,
-    noLigatures,
-    tabularFigures,
-    verticalMetrics,
-    trackingByGlyph,
-  })
-
-  const clusters = new Map<string, ReturnType<typeof analyzeCluster>>()
-  const directions = new Map<string, ReturnType<typeof bidi.getEmbeddingLevels>>()
   const leftToRight = new Uint8Array()
-
-  function analyzeCluster(cluster: string) {
-    const points = Array.from(cluster, (char) => char.codePointAt(0)!)
-    const properties = points.map(breaker.properties)
-    const flags = properties.reduce((found, value) => found | value, 0)
-    return {
-      points,
-      visible: points.filter((_, index) => (properties[index]! & ignorable) === 0),
-      flags,
-      wanted: presentation(points, flags),
-      script: points.map(breaker.script).find((tag) => tag !== undefined),
-    }
-  }
-
-  function clusterOf(cluster: string) {
-    const cached = clusters.get(cluster)
-    if (cached !== undefined) return cached
-    const analysis = analyzeCluster(cluster)
-    if (cluster.length <= 32) {
-      if (clusters.size >= 1024) clusters.clear()
-      clusters.set(cluster, analysis)
-    }
-    return analysis
-  }
-
-  function embedding(text: string, direction: LayoutParagraph["direction"]) {
-    if (direction !== "rtl" && printableAscii.test(text)) return undefined
-    const key = direction + ":" + text
-    const cached = directions.get(key)
-    if (cached !== undefined) return cached
-    const analysis = bidi.getEmbeddingLevels(text, direction === "auto" ? undefined : direction)
-    if (text.length <= 4096) {
-      if (directions.size >= 64) directions.clear()
-      directions.set(key, analysis)
-    }
-    return analysis
-  }
 
   const shapeLine: FontLayoutEngine["shapeLine"] = ({
     paragraph,
@@ -322,7 +287,25 @@ async function initializeLayout(loadingBreaker: Promise<Breaker>): Promise<FontL
       paragraphs.set(paragraph, prepared)
     }
     const { graphemes, levels, runs } = prepared
-    let runAt = 0
+    const { overlapping, firstOverlap, contiguous } = cache.overlappingRuns(runs, range)
+    const lineKey = cache.lineKeyFor(
+      line,
+      locale,
+      lineEnding,
+      contextualSpacing,
+      levels,
+      range,
+      overlapping,
+      contiguous,
+      graphemes[firstAfter(graphemes, range.start) - 1] === range.start,
+      graphemes[firstAfter(graphemes, range.end) - 1] === range.end,
+    )
+    if (lineKey !== undefined) {
+      const hit = cache.getLine(lineKey, overlapping, range, source, fontFor, sourceRange)
+      if (hit !== undefined) return hit
+    }
+    let cacheable = lineKey !== undefined
+    let runAt = firstOverlap >= 0 ? firstOverlap : 0
     let script: string | undefined
     for (let at = firstAfter(graphemes, range.start); at < graphemes.length; at++) {
       const start = Math.max(range.start, graphemes[at - 1]!)
@@ -335,6 +318,7 @@ async function initializeLayout(loadingBreaker: Promise<Breaker>): Promise<FontL
         while (runs[runAt] !== undefined && runs[runAt]!.range.end <= from) runAt++
         const run = runs[runAt]
         if (run === undefined || run.range.start > from) return { kind: "unserved", range: sourceRange(from, end) }
+        const runIndex = firstOverlap >= 0 ? runAt - firstOverlap : -1
         const to = Math.min(end, run.range.end)
         const { points, visible } = from === start && to === end ? cluster : clusterOf(text.slice(from, to))
         const tracked = visible.length > 0 && from === start ? [from] : []
@@ -362,6 +346,8 @@ async function initializeLayout(loadingBreaker: Promise<Breaker>): Promise<FontL
                   start: from,
                   end: to,
                   run,
+                  runIndex,
+                  faceIndex: -1,
                   level,
                   script,
                   face: missingFace,
@@ -377,7 +363,8 @@ async function initializeLayout(loadingBreaker: Promise<Breaker>): Promise<FontL
               continue
             const font = fontFor(face)
             if (font === undefined) return { kind: "pending", range: sourceRange(start, end), face }
-            const item = { start: from, end: to, run, level, script, face, tracked }
+            const faceIndex = attempt === 0 ? run.faces.indexOf(face) : -1
+            const item: Item = { start: from, end: to, run, runIndex, faceIndex, level, script, face, tracked }
             const variationMissing = points.some((cp, index) => {
               const selector = (cp >= 0xfe00 && cp <= 0xfe0f) || (cp >= 0xe0100 && cp <= 0xe01ef)
               if (!selector || index === 0 || (wanted !== undefined && (cp === 0xfe0e || cp === 0xfe0f))) return false
@@ -396,9 +383,9 @@ async function initializeLayout(loadingBreaker: Promise<Breaker>): Promise<FontL
                     (cp >= 0xe0020 && cp <= 0xe007f),
                 ))
             if (explicitSequence && face.presentation !== "color") continue
-            const mapped = visible.every((cp) => (cp < 128 ? hasAsciiGlyph(font, cp) : font.nominalGlyph(cp)))
+            const mapped = visible.every((cp) => cache.hasGlyph(font, cp))
             if (!mapped || explicitSequence) {
-              const probe = shape(font, item, line, range.start, locale)
+              const probe = shape(font, item, line, range.start, locale).glyphs
               if (
                 probe.length === 0 ||
                 probe.some((glyph) => glyph.codepoint === 0) ||
@@ -419,8 +406,9 @@ async function initializeLayout(loadingBreaker: Promise<Breaker>): Promise<FontL
             "?" +
             "\u2060".repeat(to - from - 1) +
             display.slice(to - range.start)
-          selected = { start: from, end: to, run, level, script, face: missingFace, tracked }
+          selected = { start: from, end: to, run, runIndex, faceIndex: -1, level, script, face: missingFace, tracked }
         }
+        if (selected.provisional === true || selected.faceIndex < 0 || selected.runIndex < 0) cacheable = false
         const last = items.at(-1)
         if (
           last !== undefined &&
@@ -438,19 +426,21 @@ async function initializeLayout(loadingBreaker: Promise<Breaker>): Promise<FontL
       }
     }
     const last = items.at(-1)
+    const lastFont = last === undefined ? undefined : fontFor(last.face)
     const shown =
-      lineEnding === "discretionary-hyphen" && display.endsWith("\u00ad") && last !== undefined
-        ? display.slice(0, -1) + (fontFor(last.face)?.nominalGlyph(0x2010) ? "‐" : "-")
+      lineEnding === "discretionary-hyphen" && display.endsWith("\u00ad") && lastFont !== undefined
+        ? display.slice(0, -1) + (cache.hasGlyph(lastFont, 0x2010) ? "‐" : "-")
         : display
     const shapedItems: {
       readonly level: number
       readonly glyphs: { -readonly [Key in keyof LayoutGlyph]: number }[]
     }[] = []
     const intervals: { range: { start: number; end: number }; face: LayoutFace; ascent: number; descent: number }[] = []
+    const cachedFaces: CachedFaceInterval[] = []
     for (const item of items) {
       const font = fontFor(item.face)
       if (font === undefined) return { kind: "pending", range: sourceRange(item.start, item.end), face: item.face }
-      const shaped = shape(font, item, shown, range.start, locale, contextualSpacing)
+      const { glyphs: shaped, positions } = shape(font, item, shown, range.start, locale, contextualSpacing)
       const missing = shaped.find((glyph) => glyph.codepoint === 0)
       if (missing !== undefined && !item.provisional) {
         const endAt = firstAfter(graphemes, range.start + missing.cluster)
@@ -459,12 +449,11 @@ async function initializeLayout(loadingBreaker: Promise<Breaker>): Promise<FontL
           range: sourceRange(graphemes[endAt - 1] ?? item.start, graphemes[endAt] ?? item.end),
         }
       }
-      const positions = buffer.getGlyphPositions()
       const spacing = trackingByGlyph(shaped, item.tracked, range.start, item.run.tracking)
       shapedItems.push({
         level: item.level,
         glyphs: shaped.map((glyph, at) => ({
-          cluster: source[range.start + glyph.cluster] ?? range.start + glyph.cluster,
+          cluster: glyph.cluster,
           id: glyph.codepoint,
           x: 0,
           advance: positions[at]!.xAdvance / scalePerPx + (spacing[at] ?? 0),
@@ -473,18 +462,44 @@ async function initializeLayout(loadingBreaker: Promise<Breaker>): Promise<FontL
         })),
       })
       const previous = intervals.at(-1)
-      if (previous !== undefined && sameFace(previous.face, item.face))
+      if (previous !== undefined && sameFace(previous.face, item.face)) {
         previous.range.end = source[item.end] ?? item.end
-      else intervals.push({ range: sourceRange(item.start, item.end), face: item.face, ...verticalMetrics(font) })
+        if (cacheable) cachedFaces[cachedFaces.length - 1]!.end = item.end - range.start
+      } else {
+        const faceMetrics = verticalMetrics(font)
+        intervals.push({ range: sourceRange(item.start, item.end), face: item.face, ...faceMetrics })
+        if (cacheable)
+          cachedFaces.push({
+            start: item.start - range.start,
+            end: item.end - range.start,
+            runIndex: item.runIndex,
+            faceIndex: item.faceIndex,
+            ...faceMetrics,
+          })
+      }
     }
-    const glyphs: LayoutGlyph[] = []
+    const relativeGlyphs: LayoutGlyph[] = []
     let advance = 0
     for (const item of visualOrder(shapedItems))
       for (const glyph of item.glyphs) {
         glyph.x = advance
         advance += glyph.advance
-        glyphs.push(glyph)
+        relativeGlyphs.push(glyph)
       }
+    if (cacheable && lineKey !== undefined)
+      cache.setLine(lineKey, {
+        advance,
+        faces: cachedFaces,
+        glyphs: relativeGlyphs,
+        ...(shown === line ? {} : { display: shown }),
+      })
+    const glyphs =
+      range.start === 0 && source.length === 0
+        ? relativeGlyphs
+        : relativeGlyphs.map((glyph) => ({
+            ...glyph,
+            cluster: source[range.start + glyph.cluster] ?? range.start + glyph.cluster,
+          }))
     return {
       kind: "shaped",
       range: sourceRange(range.start, range.end),
