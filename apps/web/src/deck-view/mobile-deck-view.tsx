@@ -136,7 +136,9 @@ const FilmView = lazy(async (): Promise<{ default: ComponentType<ComponentProps<
 
 const openEditable: Opens<DoomDeck> = async (remote, id) => {
   const opened = await openDoomDeck(remote, id)
-  if (opened.ok) void opened.deck.sync()
+  if (!opened.ok) return opened
+  forgetOnceEdited(opened.deck)
+  void opened.deck.sync()
   return opened
 }
 

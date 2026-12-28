@@ -60,6 +60,7 @@ export function forgetOnceEdited(file: {
   readonly view: () => unknown
   readonly subscribe: (listener: () => void) => () => void
 }): void {
+  if (!openingDecks().includes(file.deck)) return
   const blank = file.view()
   const done = file.subscribe(() => {
     if (file.view() === blank) return

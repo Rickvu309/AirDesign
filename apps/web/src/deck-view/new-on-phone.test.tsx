@@ -1,6 +1,6 @@
 import { doomFromTree } from "@airdesign/doom"
 import { testTheme } from "@airdesign/doom/testing"
-import { type DoomRemote, memoryDoomRemote } from "@airdesign/live"
+import { type DoomRemote, memoryDoomRemote, memoryStorage, openDoomDeck } from "@airdesign/live"
 import { act } from "react"
 import { afterAll, afterEach, expect, it, vi } from "vitest"
 
@@ -93,6 +93,24 @@ it("makes a video at once, gives it its own address and asks what is being launc
   expect(page.location.pathname).toBe(`/s/${made.deck}`)
   expect(page.location.search).toBe("")
   expect(openingDecks()).toEqual([made.deck])
+})
+
+it("keeps a video that was left blank and opened again, once it is edited", async () => {
+  const remote = memoryDoomRemote(film)
+  const create = vi.spyOn(remote, "create")
+  await start(remote)
+  await says(filmCopy.start.opening.title)
+  const { deck } = create.mock.calls[0]![0]
+  await act(async () => root.unmount())
+  root = createRoot(host)
+  await act(async () => root.render(<MobileDeckView id={deck} remote={remote} onSignIn={() => undefined} />))
+  await says(filmCopy.start.opening.title)
+  expect(openingDecks()).toEqual([deck])
+  const other = await openDoomDeck(remote, deck, { storage: memoryStorage() })
+  if (!other.ok) throw new Error(other.refusal)
+  other.deck.push([{ node, prop: "name", value: "My launch" }])
+  await other.deck.saved()
+  await vi.waitFor(() => expect(openingDecks()).toEqual([]), { timeout: 4_000 })
 })
 
 it("says when the account can't hold another file, and offers another try only when one can help", async () => {
