@@ -92,6 +92,8 @@ function counted(at: OperationContext, count: unknown, layer: doom.NodeId): Fiel
   const shown = doom.numberValueOf(form)
   if (shown !== goal && laterNumber(chars, form, goal)) wrongIn(at)("count", firstCounts(form))
   if (form.clock === true) return shown === 0 ? { from: { count: goal } } : { to: { count: shown === goal ? 0 : goal } }
+  if (goal === 0 && shown > 0)
+    at.noted(() => [`It counts from ${form.text} down to 0. To count up from 0 to ${form.text}, write count: true.`])
   return shown === goal ? { from: { count: 0 } } : { to: { count: goal } }
 }
 

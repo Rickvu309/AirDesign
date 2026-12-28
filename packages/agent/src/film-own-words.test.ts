@@ -78,3 +78,12 @@ it("takes show beside hide without a beat as there from the start", async () => 
   ])
   expect(note).toContain("from the start of its shot")
 })
+
+it("says which way a count of 0 goes beside a larger number, and how to turn it", async () => {
+  const { landed, fold } = await openFilm()
+  const { result, note } = await landed(`${scene("Pointer")}
+    animate({ target: hours, at: 1, for: 2, count: "0" })
+    ;({ hours })`)
+  expect(movesOf(fold(), result.hours)).toMatchObject([{ to: { count: 0 } }])
+  expect(note).toContain("To count up from 0 to 8, write count: true.")
+})
