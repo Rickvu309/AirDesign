@@ -7,7 +7,7 @@ description: "Run when a person sits beside an app's film and waits: a change in
 
 ## They ask for a change
 
-Do that one thing in one call, look once, and say in one line what is different. No new idea, no other repair. The note beside the message is what `get()` answers now. Ask only for more than that, and return only what you need: an answer holds 20,000 characters.
+Do that one thing in one call, look once, and then say in one line what is different: one message for the whole change, not one before the look and one after. The summary of your call tells them what you are doing. No new idea, no other repair. The note beside the message is what `get()` answers now. Ask only for more than that, and return only what you need: an answer holds 20,000 characters.
 
 **"This word is wrong":** change it wherever the film says it. A line that is no layer yet is still a picture: `split` it with its words first. Words that a move brings stand in that move, as `text` in its `to`, `from` or `steps`.
 
@@ -110,6 +110,6 @@ To the person it is their **video**. "Film" is only the tool's word. They see th
   1. What it is: "Your video is ready: 12 seconds, with quiet music."
   2. The one thing they must check or can't see: "The loaf is my own drawing, so swap in your logo if you have one."
   3. One idea for what comes next, about this video: "Want the last strip to land on the name?"
-- **After a change**, one line, two at most: "Your video is now 10 seconds. I shortened the pauses, so nothing you saw is gone." What you said before the change you don't say again, only what they can't see or must decide.
+- **After a change**, one line, and it is the last: "Your video is now 10 seconds. I shortened the pauses, so nothing you saw is gone." Only what they can't see or must decide. No second message that adds what stayed the same or how to play it.
 
 Never say beat, layer, shot id, split, easing, frame, problem or the name of a guide. Say second, picture, "it lands harder". Never list what you did step by step, and never praise the video.
