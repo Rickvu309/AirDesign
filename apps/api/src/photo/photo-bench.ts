@@ -71,7 +71,12 @@ type Sheeted = SplitPart extends infer Part
     : Part
   : never
 type Sheets = { readonly sheets: readonly string[]; readonly layers: readonly Sheeted[] }
-type Parted = { readonly width: number; readonly height: number; readonly clear: boolean }
+type Parted = {
+  readonly width: number
+  readonly height: number
+  readonly clear: boolean
+  readonly trouble?: "angled" | "photo" | "small"
+}
 type Split = Parted & {
   readonly ok: true
   readonly layers: readonly SplitPart[]

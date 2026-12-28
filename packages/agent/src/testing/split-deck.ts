@@ -8,7 +8,7 @@ import { photoStandIn } from "./photo-stand-in.js"
 
 export type SplitAnswer = Awaited<ReturnType<ReturnType<typeof photoStandIn>["split"]>>
 
-export async function splitDeck(start: () => doom.Doom = started) {
+export async function splitDeck(start: () => doom.Doom = started, size?: doom.Natural) {
   const decks = memoryDecks(start)
   const photo = photoStandIn()
   const later: SplitAnswer[] = []
@@ -18,7 +18,10 @@ export async function splitDeck(start: () => doom.Doom = started) {
   }
   const host: DeckHost = {
     ...decks,
-    images: brandImages,
+    images: async (...asked) => {
+      const found = await brandImages(...asked)
+      return new Map([...found].map(([name, each]) => [name, each.ok ? { ...each, ...size } : each]))
+    },
     measure: async () => ({ measure: doom.measureWith({}), missing: new Map() }),
     photo: { ...photo, split },
   }

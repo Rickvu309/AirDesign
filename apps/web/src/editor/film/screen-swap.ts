@@ -155,7 +155,9 @@ export async function swapInto(
   }
   if (!answer.ok) {
     const elsewhere = answer.refusal === "other" || answer.refusal === "unsplit"
-    toast.refusal(answer.refusal === "other" ? words.other : elsewhere ? words.unsplit : words.failed)
+    const { refusal } = answer
+    const isTold = refusal === "other" || refusal === "blurry" || refusal === "covered"
+    toast.refusal(isTold ? words[refusal] : elsewhere ? words.unsplit : words.failed)
     return elsewhere ? "elsewhere" : "failed"
   }
   const before = client.view()
@@ -169,6 +171,7 @@ export async function swapInto(
   tell(notes)
   const { whole, changed, added, gone, out } = answer
   const isSame = !whole && changed + added.length + gone.length + out.length === 0
-  if (notes.length === 0) toast.refusal(isSame ? words.same : words.swapped)
+  if (answer.message !== undefined) toast.refusal(`${words.swapped} ${words.message}`)
+  else if (notes.length === 0) toast.refusal(isSame ? words.same : words.swapped)
   return "swapped"
 }

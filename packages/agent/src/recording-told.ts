@@ -34,7 +34,7 @@ function said(lines: readonly RecordedWords[]): string | undefined {
   return lines.every(({ sure }) => sure) ? text : `something that seems to say ${text}, not read for sure,`
 }
 
-function privateIn(text: string): string | undefined {
+export function privateIn(text: string): string | undefined {
   if (email.test(text)) return "an email address"
   if (secret.test(text)) return "a key or token"
   if (hiddenCard.test(text)) return "part of a card number"

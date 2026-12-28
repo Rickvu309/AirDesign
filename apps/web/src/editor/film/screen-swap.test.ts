@@ -1,6 +1,8 @@
 import type { DeckId, SwappedScreen } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { afterEach, expect, it, vi } from "vitest"
+import { toast } from "@/components/ui/toast"
+import { filmCopy } from "@/copy/film-copy"
 import { notesNow, noteText, type SwapNote, swapInto, swapNotes, withNotes, withoutParts } from "./screen-swap"
 import { edited, filmWith, layersWith, shot } from "./testing/film-file"
 
@@ -21,7 +23,10 @@ const swapped = {
   check: [],
 }
 
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+})
 
 function editor(answer: object, moved?: doom.Doom, on = node) {
   const steps: string[] = []
@@ -52,6 +57,12 @@ it("saves what the person changed, asks for the new parts, and lands them as one
   expect(pushed).toEqual([writes])
 })
 
+it("says that a message may lie over the new screenshot", async () => {
+  const said = vi.spyOn(toast, "refusal")
+  await editor({ ok: true, ...swapped, message: "maybe" }).end()
+  expect(said.mock.calls.join()).toContain(filmCopy.screens.message)
+})
+
 it("leaves a layer where the person put it while the answer was on its way", async () => {
   const [layer, box] = [doom.nodeId("first:2"), doom.propOf(film.nodes.get(doom.nodeId("first:2")), "box")!]
   const given = [
@@ -71,6 +82,14 @@ it.each([
 ])("changes nothing when the answer is %s", async (refusal, ended) => {
   const { pushed, end } = editor({ ok: false, refusal })
   expect(await end()).toBe(ended)
+  expect(pushed).toEqual([])
+})
+
+it("asks for the screenshot without the message when one lies over it", async () => {
+  const said = vi.spyOn(toast, "refusal")
+  const { pushed, end } = editor({ ok: false, refusal: "covered" })
+  await end()
+  expect(said.mock.calls.join()).toContain(filmCopy.screens.covered)
   expect(pushed).toEqual([])
 })
 

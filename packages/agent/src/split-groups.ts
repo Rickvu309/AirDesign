@@ -1,8 +1,10 @@
 import type { SplitPart } from "./deck-host.js"
+import { privateIn } from "./recording-told.js"
+import { cutRows, insideOf, messageOver, statusBar } from "./split-phone.js"
 
 export type SplitGroup = Pick<SplitPart, "id" | "parent" | "name" | "box"> & {
   readonly kind: "group"
-  readonly role: "row" | "group"
+  readonly role: "row" | "group" | "status" | "message"
 }
 export type SplitLayer = SplitPart | SplitGroup
 
@@ -22,6 +24,7 @@ const near = 3
 const nearShare = 0.2
 const sameSize = 0.15
 const sameColour = 30
+const [cornerWide, cornerNear] = [1.6, 6]
 const longName = 32
 const gutter = 12
 const deepest = 8
@@ -280,6 +283,17 @@ function rowNameFor(band: Band, role: SplitGroup["role"]): string {
   return `${role === "row" ? "Row" : "Group"} ${name}`.trim()
 }
 
+export const isLeftOut = (layer: SplitLayer) =>
+  layer.kind === "group" && (layer.role === "status" || layer.role === "message")
+
+function isInCorner({ kind, box }: SplitPart, holder: SplitPart | undefined): boolean {
+  if (kind !== "picture" || holder?.kind !== "shape") return false
+  const [round, over] = [Math.max(holder.radius[0], holder.radius[1]), holder.box]
+  const sides = [box.x - over.x, box.x + box.w - over.x - over.w]
+  const isSmall = box.w < cornerWide * round && box.h < cornerWide * round
+  return isSmall && Math.abs(box.y - over.y) < cornerNear && sides.some((off) => Math.abs(off) < cornerNear)
+}
+
 export function withGroups(layers: readonly SplitPart[]): SplitLayer[] {
   const homes = new Map<number, SplitPart[]>()
   for (const layer of layers) homes.set(layer.parent, [...(homes.get(layer.parent) ?? []), layer])
@@ -292,8 +306,52 @@ export function withGroups(layers: readonly SplitPart[]): SplitLayer[] {
   }
   let next = Math.max(...layers.map(({ id }) => id)) + 1
   const [first, moved] = [new Map<number, SplitGroup>(), new Map<number, number>()]
-  for (const [parent, parts] of homes) {
+  const page = layers.find(({ parent }) => parent < 0)
+  const put = (group: SplitGroup, held: ReadonlySet<number>, parts: readonly SplitPart[]) => {
+    first.set(parts.find(({ id }) => held.has(id))!.id, group)
+    for (const id of held) moved.set(id, group.id)
+  }
+  const size = page === undefined ? undefined : { width: page.box.w, height: page.box.h }
+  const onPage = page === undefined ? [] : (homes.get(page.id) ?? [])
+  const taken = (own: readonly SplitPart[], name: string, role: SplitGroup["role"]) => {
+    for (const parent of new Set(own.map((part) => part.parent))) {
+      const parts = own.filter((part) => part.parent === parent)
+      const all = parts.map(itemOf)
+      const [x, y] = [fromOf(all, "x"), fromOf(all, "y")]
+      const box = { x, y, w: toOf(all, "x") - x, h: toOf(all, "y") - y }
+      put({ id: next, parent, name: only(name), box, kind: "group", role }, new Set(parts.map(({ id }) => id)), parts)
+      next += 1
+    }
+  }
+  if (size !== undefined) {
+    const inPage = layers.filter(({ parent }) => parent >= 0)
+    const bar = statusBar(inPage, size)
+    taken(bar, "Status bar", "status")
+    const over = messageOver(layers, size)
+    if (over?.isSure === true) {
+      const inside = insideOf(inPage, over).filter((part) => !bar.includes(part))
+      const held = new Set(inside.map(({ id }) => id))
+      const isPlain = over.from !== "" && over.from.length <= longName && privateIn(over.from) === undefined
+      const parts = inside.filter(({ parent }) => !held.has(parent))
+      const says = (part: SplitPart): boolean =>
+        classOf(part) === "words" || inside.some((each) => each.parent === part.id && says(each))
+      const holders = new Map(layers.map((layer) => [layer.id, layer]))
+      const spoken = new Set(parts.filter(says).map(({ parent }) => parent))
+      taken(
+        parts.filter((part) => spoken.has(part.parent) || isInCorner(part, holders.get(part.parent))),
+        isPlain ? `Message from ${over.from}` : "Message on top",
+        "message",
+      )
+    }
+    for (const row of cutRows(
+      onPage.filter(({ id }) => !moved.has(id)),
+      size,
+    ))
+      taken(row, "Cut row", "group")
+  }
+  for (const [parent, own] of homes) {
     if (parent < 0) continue
+    const parts = own.filter(({ id }) => !moved.has(id))
     const [items, lines] = [false, true].map((line) => parts.map(itemOf).filter((item) => isLine(item) === line)) as [
       Item[],
       Item[],
@@ -314,8 +372,7 @@ export function withGroups(layers: readonly SplitPart[]): SplitLayer[] {
           ({ from: a, to: b }) => a.x >= box.x && a.y >= box.y && b.x <= box.x + box.w && b.y <= box.y + box.h,
         )
         const held = new Set([...band, ...within].map(({ part }) => part.id))
-        first.set(parts.find(({ id }) => held.has(id))!.id, group)
-        for (const id of held) moved.set(id, group.id)
+        put(group, held, parts)
       }
     }
   }

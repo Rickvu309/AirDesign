@@ -17,6 +17,7 @@ export type Check = {
     readonly stays: boolean
     readonly isChanged: boolean
   }[]
+  readonly leftOut: ReadonlySet<string>
   readonly now: readonly string[]
   readonly own: ReadonlySet<string>
   readonly reads: readonly [Reads, Reads]
@@ -114,14 +115,14 @@ type Look = {
   readonly inside: ReadonlySet<doom.NodeId>
 }
 
-function leaksIn({ before, after, past, inside }: Look, { away, now, own }: Check) {
+function leaksIn({ before, after, past, inside }: Look, { away, now, own, leftOut }: Check) {
   const taken = away.flatMap(({ says, isRewritten }) =>
     linesOf(says)
       .map(sayOf)
       .filter((line) => !isRewritten || isTelling(line)),
   )
   const [seen, shown] = [before.filter(({ shows }) => shows), after.filter(({ id, shows }) => shows && inside.has(id))]
-  const hidden = before.filter(({ id, shows }) => !shows && inside.has(id))
+  const hidden = before.filter(({ id, shows }) => !shows && inside.has(id) && !leftOut.has(id))
   const secrets = new Set([...taken, ...past, ...hidden.flatMap(({ text }) => linesOf(text).map(sayOf))])
   const saidBefore = new Map(seen.map(({ id, says }) => [id, says]))
   const alone = (part: string) => !seen.some((each) => saysPart(part, each))

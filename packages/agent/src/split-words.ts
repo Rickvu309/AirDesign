@@ -1,8 +1,9 @@
 import * as doom from "@airdesign/doom"
 import { quote } from "@airdesign/taste"
 
-import type { SplitLayer } from "./split-groups.js"
+import { isLeftOut, type SplitLayer } from "./split-groups.js"
 import type { Split } from "./split-layers.js"
+import { maybeNote, needsOf } from "./split-needs.js"
 import type { Likeness } from "./split-like.js"
 import type { Swap } from "./split-swap.js"
 
@@ -15,6 +16,8 @@ const worth: Readonly<Record<string, number>> = {
   card: 3,
   row: 4,
   group: 5,
+  status: 5,
+  message: 5,
   tag: 6,
   words: 7,
   photo: 8,
@@ -78,9 +81,21 @@ function nearNote(parts: readonly SplitLayer[]): string[] {
   ]
 }
 
+function unsureNote(count: number, isPoor: boolean): string {
+  const send = `split({ target: "<its id>", words: "<the line>" })`
+  const more = count > mostUnsure ? ` The first ${String(mostUnsure)} are listed.` : ""
+  if (isPoor)
+    return `Its words stay pictures, listed in unsure with what they seem to say. If this is all there is, send the words you will show, each with ${send}.${more}`
+  const [some, stay] =
+    count === 1 ? ["1 piece", "it stays a sharp picture"] : [`${String(count)} pieces`, "they stay sharp pictures"]
+  return `${some} of text could not be read for sure, so ${stay}, listed in unsure with what it seems to say. Look at the screenshot and send the right words for the ones you will change or bring close, each with ${send}.${more} Next time give words, every line you read on the screenshot, in the first call.`
+}
+
 export function splitAnswer(view: doom.Doom, id: doom.NodeId, split: Split, likeness?: Likeness) {
   const ids = idsOf(view, id, split)
-  const parts = split.layers.filter(({ parent }) => parent >= 0)
+  const [hidden, away] = [new Set(split.layers.filter(isLeftOut).map((part) => part.id)), new Set<number>()]
+  for (const { id: own, parent } of split.layers) if (hidden.has(parent) || away.has(parent)) away.add(own)
+  const parts = split.layers.filter(({ id: own, parent }) => parent >= 0 && !away.has(own))
   const unsure = parts.flatMap((part) =>
     part.kind === "picture" && part.unsure === true ? [{ id: ids.get(part.id)!, reads: part.text ?? "" }] : [],
   )
@@ -97,18 +112,23 @@ export function splitAnswer(view: doom.Doom, id: doom.NodeId, split: Split, like
   }
   const told = listed.slice(0, mostTold).map((part) => {
     const still = part.kind === "picture" && part.role === "words" ? "words, still a picture" : ""
-    const looks = [still, colourOf(part), whereOf(part, split), homeOf(part)].filter((each) => each !== "").join(", ")
+    const looks = [isLeftOut(part) ? "hidden" : "", still, colourOf(part), whereOf(part, split), homeOf(part)]
+      .filter((each) => each !== "")
+      .join(", ")
     return `${ids.get(part.id)!} ${quote(part.name)} (${looks})`
   })
+  const needs = needsOf(
+    split,
+    split.layers.filter(({ id: own }) => !away.has(own)),
+    ids,
+  )
   const notes = [
+    ...needs.first,
     ...(listed.length > mostTold
       ? [`${String(listed.length - mostTold)} smaller layers are not listed: get({ target: "${id}" }) has them all.`]
       : []),
-    ...(unsure.length > 0
-      ? [
-          `${String(unsure.length)} pieces of text could not be read for sure, so they stay sharp pictures, listed in unsure with what they seem to say. Look at the screenshot and send the right words for the ones you will change or bring close, each with split({ target: "<its id>", words: "<the line>" }).${unsure.length > mostUnsure ? ` The first ${String(mostUnsure)} are listed.` : ""} Next time give words, every line you read on the screenshot, in the first call.`,
-        ]
-      : []),
+    ...(unsure.length > 0 ? [unsureNote(unsure.length, split.trouble !== undefined)] : []),
+    ...needs.notes,
     ...nearNote(parts),
   ]
   return {
@@ -116,6 +136,7 @@ export function splitAnswer(view: doom.Doom, id: doom.NodeId, split: Split, like
     layers: told,
     ...(likeness === undefined ? {} : { compared: likeness.tell(ids) }),
     ...(unsure.length > 0 ? { unsure: unsure.slice(0, mostUnsure) } : {}),
+    ...(needs.hidden.length > 0 ? { private: needs.hidden } : {}),
     ...(notes.length > 0 ? { note: notes.join(" ") } : {}),
   }
 }
@@ -123,8 +144,9 @@ export function splitAnswer(view: doom.Doom, id: doom.NodeId, split: Split, like
 const short = <Item>(items: readonly Item[]) => items.slice(0, mostTold)
 
 export function swapAnswer(swap: Swap) {
-  const { intent, changed, moved, added, gone, kept, unsure, lost, names, left, out, stale } = swap
+  const { intent, changed, moved, added, gone, kept, unsure, lost, names, left, out, stale, maybe } = swap
   const notes = [
+    ...(maybe === undefined ? [] : [maybeNote(maybe)]),
     ...(kept.length > 0 ? ["What the film had changed itself stays as it was, listed in kept."] : []),
     ...(unsure.length > 0
       ? [

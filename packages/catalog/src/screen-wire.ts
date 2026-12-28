@@ -30,6 +30,7 @@ export type SwappedScreen = {
   readonly lost: readonly string[]
   readonly out: readonly ScreenLayer[]
   readonly check: readonly ScreenLayer[]
+  readonly message?: "maybe"
 }
 
 const nodeInput = z.string().transform((raw, ctx) => {
@@ -61,7 +62,8 @@ const swapped = (raw: unknown): raw is SwappedScreen =>
   wholeAnswer(raw.changed) &&
   wholeAnswer(raw.unsure) &&
   [raw.gone, raw.kept, raw.lost].every(texts) &&
-  [raw.added, raw.out, raw.check].every(screenLayers)
+  [raw.added, raw.out, raw.check].every(screenLayers) &&
+  (raw.message === undefined || raw.message === "maybe")
 
 const kinds: ReadonlySet<unknown> = new Set(["words", "box", "picture", "group"])
 

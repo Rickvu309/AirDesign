@@ -21,6 +21,9 @@ const markHigh = 0.26
 const faintMark = 0.22
 const mostMarks = 0.05
 const mistaken = 1.6
+const thin = 0.35
+const washed = 40
+const [letterGap, capital, solid, level] = [0.3, 0.55, 0.4, 0.07]
 const lettered = /[\p{L}\p{N}]/u
 const latin = /^[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}\p{N}\p{P}\p{Sc}\p{Sm}\s©®™°←→↑↓]+$/u
 
@@ -48,6 +51,14 @@ function highIn({ mask, box }: Ink, { from, to }: Part): { readonly top: number;
         bottom = Math.max(bottom, y + 1)
       }
   return { top, bottom }
+}
+
+function solidIn({ mask, box }: Ink, { from, to }: Part): ReturnType<typeof highIn> {
+  const rows = Array.from({ length: box.h }, (_, y) =>
+    mask.subarray(y * box.w + from, y * box.w + to).reduce((sum, each) => sum + each, 0),
+  )
+  const least = solid * Math.max(...rows)
+  return { top: rows.findIndex((each) => each >= least), bottom: rows.findLastIndex((each) => each >= least) + 1 }
 }
 
 function doubtsIn(ink: Ink): Part[] {
@@ -92,10 +103,12 @@ async function trimmed(picture: Bitmap, ink: Ink, runs: TextRuns, choices: Choic
     const next = leads ? nextInk(ink, doubt.to) - doubt.to : doubt.from - lastInk(ink, doubt.from)
     const isPart = text !== "" && (leads ? whole.text.startsWith(text) : whole.text.endsWith(text))
     if (isKnown && (isPart || next < tracked * box.h)) continue
-    if (next < tracked * box.h && whole.sure > 0.9 && (leads ? /^\p{L}{3}/u : /\p{L}{3}[.!?:]?$/u).test(whole.text)) {
-      const letter = leads ? whole.text[0]! : whole.text.at(-1)!
-      if (text === letter) continue
-    }
+    const others = gapsIn(ink).flatMap(({ from, to }) => (from === doubt.to || to === doubt.from ? [] : [to - from]))
+    const spaces = whole.text.split(" ").length - 1
+    const inWords = others.toSorted((a, b) => b - a).slice(spaces)
+    if (fits && inWords[0] !== undefined && next <= inWords[0] + 1) continue
+    const isWordy = (leads ? /^\p{L}{3}/u : /\p{L}{3}[.!?:]?$/u).test(whole.text)
+    if (isPart && isWordy && whole.sure > 0.9 && next < tracked * box.h) continue
     const without = leads ? { ...own, from: nextInk(ink, doubt.to) } : { ...own, to: lastInk(ink, doubt.from) }
     const left = await readLine(
       picture,
@@ -190,12 +203,26 @@ function hued(picture: Bitmap, line: Ink): Ink[] {
     gapsIn(line).filter(({ from, to }) => to - from > between * box.h),
   )
   const runs: { from: number; to: number; colour: Ink["colour"] }[] = []
+  const isWashed = (own: Ink["colour"], full: Ink["colour"]) => {
+    const [paper, all] = [line.behind, apart(full, 0, line.behind, 0)]
+    const share = Math.min(1, apart(own, 0, paper, 0) / Math.max(1, all))
+    const paler = paper.map((value, at) => value + share * (full[at]! - value))
+    return apart(paler, 0, own, 0) < washed
+  }
+  const isLetterOf = (one: Part, rest: Part) => {
+    if (one.to - one.from >= thin * box.h || rest.from - one.to > letterGap * box.h) return false
+    const [letter, word] = [highIn(line, one), solidIn(line, rest)]
+    const isOnLine = Math.abs(letter.bottom - word.bottom) < level * box.h
+    return isOnLine && word.top - letter.top <= capital * (word.bottom - word.top)
+  }
   for (const { from, to } of words) {
     const word = inkIn(picture, around({ ...box, x: box.x + from, w: to - from }, 2))
     if (word === null) continue
     const last = runs.at(-1)
     const small = to - from < box.h * 0.6
-    if (last !== undefined && (small || apart(last.colour, 0, word.colour, 0) < otherInk)) last.to = to
+    if (last !== undefined && isLetterOf(last, { from, to }) && isWashed(last.colour, word.colour))
+      Object.assign(last, { to, colour: word.colour })
+    else if (last !== undefined && (small || apart(last.colour, 0, word.colour, 0) < otherInk)) last.to = to
     else runs.push({ from, to, colour: word.colour })
   }
   if (runs.length < 2 || runs.length > 6) return [line]

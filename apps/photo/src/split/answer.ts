@@ -4,6 +4,7 @@ import { type Layer, layersOf } from "./layers.ts"
 import { sharper } from "./looks.ts"
 import { crisp } from "./pieces.ts"
 import { see } from "./split.ts"
+import type { Trouble } from "./trouble.ts"
 import type { TextRuns } from "./words.ts"
 
 export type SplitRuns = { readonly runs: TextRuns; readonly cuts: readonly Cut[] }
@@ -11,6 +12,7 @@ export type Split = {
   readonly width: number
   readonly height: number
   readonly clear: boolean
+  readonly trouble?: Trouble
   readonly layers: readonly Layer[]
 }
 
@@ -112,13 +114,15 @@ export async function splitIn(
 ): Promise<Split> {
   const full = opacity === undefined ? picture : onGround(picture, opacity)
   const by = isLarge(full) ? 2 : 1
-  const first = await see(by === 1 ? full : halved(full), runs, cuts, said)
+  const first = await see(by === 1 ? full : halved(full), runs, cuts, said, full)
   const seen = by === 1 ? first : { ...first, texts: sharper(full, first.texts, cuts, by) }
   const layers = layersOf(seen).map((layer) => {
     if (by === 1) return layer
     return layer.kind === "picture" ? { ...layer, ...crisp(layer.piece, by, full, seen) } : grown(layer, by)
   })
   const { width, height } = picture
-  if (opacity === undefined) return { width, height, clear: false, layers }
+  const { trouble } = seen
+  if (opacity === undefined)
+    return { width, height, clear: false, ...(trouble === undefined ? {} : { trouble }), layers }
   return { width, height, clear: true, layers: layers.map((layer) => moved(layer, edge)) }
 }

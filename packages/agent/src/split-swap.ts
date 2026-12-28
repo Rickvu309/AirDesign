@@ -7,6 +7,7 @@ import type { Check } from "./split-check.js"
 import { heldOf, thingsIn } from "./split-like.js"
 import {
   type Both,
+  type Card,
   heldAll,
   type Match,
   matchOf,
@@ -27,6 +28,8 @@ type Laid = {
   readonly scale: number
   readonly sharp: boolean
   readonly original: { readonly box: doom.Props["box"]; readonly fills: doom.Props["fills"] }
+  readonly message: string | undefined
+  readonly card: Card | undefined
 }
 export type Swap = {
   readonly intent: Redraw
@@ -43,6 +46,7 @@ export type Swap = {
   readonly out: readonly Doubt[]
   readonly away: ReadonlyMap<string, string>
   readonly stale: readonly Doubt[]
+  readonly maybe?: string
 }
 
 export type Doubt = { readonly id: doom.NodeId; readonly reads: string }
@@ -73,7 +77,10 @@ function goneFrom({ film, filmBy, both, known, above }: Match) {
     const { up } = filmBy.get(key)!.thing
     return !lost.has(up) || holding.has(up)
   })
-  return { gone: whole as doom.NodeId[], emptied: [...lost].filter((key) => holding.has(key)) as doom.NodeId[] }
+  return {
+    gone: whole as doom.NodeId[],
+    emptied: [...lost].filter((key) => holding.has(key)) as doom.NodeId[],
+  }
 }
 
 function losing(view: doom.Doom, frame: doom.Node, gone: readonly doom.NodeId[]): string[] {
@@ -115,10 +122,13 @@ export function swapOf(
   view: doom.Doom,
   frame: doom.Node,
   screens: readonly [Screen, Screen],
-  { wide, scale, sharp, original }: Laid,
+  { wide, scale, sharp, original, message, card }: Laid,
 ): { readonly swap: Swap; readonly check: Check } {
   const { parts, original: under, page } = shownParts(view, frame.id)
-  const match = matchOf(view, parts, screens, wide)
+  const named = doom.descendantsOf(view, frame.id).filter((node) => doom.propOf(node, "name") === message)
+  const old = named.filter((node) => doom.propOf(node, "hidden") === true)
+  const aside = new Set(named.flatMap(({ id }) => [id, ...doom.descendantsOf(view, id).map((each) => each.id)]))
+  const match = matchOf(view, parts, screens, wide, aside, card)
   const { film, filmBy, both, above } = match
   const props = new Map<doom.NodeId, Values>()
   const set = (id: doom.NodeId, values: Values) => {
@@ -150,7 +160,8 @@ export function swapOf(
     const pair = both(own)
     if (pair === undefined) continue
     const id = own.thing.key as doom.NodeId
-    if (astray.has(pair.fresh) && sameWords(own.thing.text, pair.old.thing.text)) {
+    const isInCard = match.isCarded(pair.old) && out.has(pair.fresh)
+    if (isInCard || (astray.has(pair.fresh) && sameWords(own.thing.text, pair.old.thing.text))) {
       set(id, redrawn(own, pair, places, { scale, sharp, keptOut: true }).values)
       veil(own, pair)
       continue
@@ -160,8 +171,9 @@ export function swapOf(
     if (made.says !== undefined) changed.set(id, made.says)
     if (made.moved === true) moved.push(id)
     if (made.kept === true) kept.push(id)
-    if (made.unsure !== undefined) unsure.push({ id, reads: made.unsure })
-    if (made.left !== undefined) left.push({ id, reads: made.left })
+    const isBarred = match.isLeftOut(pair.old) && above(own).some(({ held }) => held.props.hidden === true)
+    if (made.unsure !== undefined && !isBarred) unsure.push({ id, reads: made.unsure })
+    if (made.left !== undefined && !isBarred) left.push({ id, reads: made.left })
   }
   const placed = placedWith(match, wide, boxOf)
   for (const cover of covers) {
@@ -218,7 +230,13 @@ export function swapOf(
   set(paper.id, mergedLooks(filled(doom.propOf(paper, "fills")), filled(was.fills), filled(now.fills), off).props)
   if (under !== undefined) set(under.id, original)
   const swap: Swap = {
-    intent: { op: "redraw", target: frame.id, props: props as Redraw["props"], added, gone },
+    intent: {
+      op: "redraw",
+      target: frame.id,
+      props: props as Redraw["props"],
+      added,
+      gone: [...gone, ...old.map(({ id }) => id)],
+    },
     changed,
     moved,
     added: names,
@@ -243,6 +261,10 @@ export function swapOf(
   return {
     swap,
     check: {
+      leftOut: new Set([
+        ...old.flatMap(({ id }) => doom.descendantsOf(view, id).map((each) => each.id)),
+        ...match.was.filter(match.isLeftOut).flatMap((part) => match.filmFor(part)?.held.key ?? []),
+      ]),
       away: [...hiddenOf].flatMap((part) => {
         const [own, read, fresh] = [match.filmFor(part), saysOf(part), match.freshOf(part)]
         const held = own?.thing.text ?? ""

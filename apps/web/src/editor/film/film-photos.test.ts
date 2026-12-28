@@ -10,6 +10,7 @@ import {
   isWhole,
   materialId,
   freeName,
+  inOrder,
   nameFor,
   photosOf,
   recast,
@@ -159,4 +160,24 @@ test("the tray shows a photo once, however often it is painted or read as a plac
     value,
   }))
   expect(photosOf(readFilm(edited(view, writes)).wide).map(([id]) => id)).toEqual(["kite"])
+})
+
+test("screenshots dropped together line up as they were taken", () => {
+  const file = (name: string, lastModified: number) => ({ name, lastModified })
+  const order = (...files: ReturnType<typeof file>[]) => inOrder(files).map(({ name }) => name)
+  expect(order(file("IMG_10.png", 1), file("IMG_9.png", 2), file("IMG_11.png", 3))).toEqual([
+    "IMG_9.png",
+    "IMG_10.png",
+    "IMG_11.png",
+  ])
+  const [late, early] = ["Screenshot 2026-12-28 at 1.02.11 PM.png", "Screenshot 2026-12-28 at 12.58.40 PM.png"]
+  expect(order(file(late, 20), file(early, 10))).toEqual([early, late])
+  expect(order(file("2 pay.png", 1), file("10 done.png", 2), file("1 cart.png", 3))).toEqual([
+    "1 cart.png",
+    "2 pay.png",
+    "10 done.png",
+  ])
+  const evening = ["Screenshot 2026-12-28 at 9.05.00 PM.png", "Screenshot 2026-12-28 at 11.40.00 AM.png"] as const
+  expect(order(file(evening[0], 1), file(evening[1], 2))).toEqual([evening[1], evening[0]])
+  expect(order(file("b.png", 5), file("a.png", 5))).toEqual(["b.png", "a.png"])
 })
