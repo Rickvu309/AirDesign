@@ -122,7 +122,7 @@ it("opens a menu out of its button, flips a switch, adds a row and scrolls no fu
 
 it("says which part is missing, and what an act can do", async () => {
   const { run } = await openFilm()
-  expect((await run(`${stage}act({ do: "press", target: send })`)).note).toContain("needs pointer")
+  expect((await run(`${stage}act({ do: "open", target: send })`)).note).toContain("needs from")
   expect((await run(`${stage}act({ do: "fly", target: send })`)).note).toContain("press, tap, drag")
   expect((await run(`${stage}act({ do: "close", target: send, before: hand })`)).note).toContain("before")
   expect((await run(`${stage}act({ do: "type", target: send })`)).note).toContain("text layer")
@@ -288,4 +288,24 @@ it("refuses what no hand could do, and names the way out", async () => {
     const slot = insert({ parent: front, ${shape}, ${at(0, 0, 100, 100)} })
     act({ do: "drag", target: a, to: slot, pointer: hand })`),
   ).toContain("would lie behind")
+})
+
+it("presses, taps and drags without a pointer layer, and says that no hand is shown", async () => {
+  const { result, moves } = await acted(`
+    const tapped = act({ do: "tap", target: send, at: 1 })
+    const pressed = act({ do: "press", target: b, at: 2, selects: list })
+    const dragged = act({ do: "drag", target: a, to: c, at: 4 })
+    ;({ a, b, c, list, send, tapped, pressed, dragged })`)
+  const { a, b, c, list, send, tapped, pressed, dragged } = result
+  expect(moves(send)).toEqual([
+    { id: 1, at: 1, for: 0.1, feel: "snappy", back: true, press: "own", to: { scale: 0.965 } },
+  ])
+  expect(moves(b)[0]).toMatchObject({ at: 2, press: "own", back: true, to: { scale: 0.955 } })
+  expect(moves(list)).toMatchObject([{ with: { layer: b, move: 1 }, plus: 0.1, from: { opacity: 0 } }])
+  expect(moves(a)[0]).toMatchObject({ at: 4, press: "own", to: { scale: 1.035, lift: 15 } })
+  expect(moves(a)[1]!.to).toEqual({ x: 0, y: 240 })
+  expect(moves(c)[0]!.to).toEqual({ y: -120 })
+  for (const { note } of [tapped, pressed, dragged]) expect(note).toContain("without a hand")
+  const handed = await acted(`act({ do: "tap", target: send, pointer: hand })`)
+  expect(handed.result).not.toHaveProperty("note")
 })

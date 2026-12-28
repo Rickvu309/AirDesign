@@ -83,6 +83,10 @@ it("names what goes wrong in the shots it shows, and only there", async () => {
     carried: 0,
     holds: false,
     idle: [3],
+    briefs: [
+      { layer, beat: 3.96, why: "ends" },
+      { layer, beat: 2, why: "leaves" },
+    ],
     empty: [4, 5.5],
     faults: [
       { why: "late", layer, move: 2 },
@@ -110,6 +114,8 @@ it("names what goes wrong in the shots it shows, and only there", async () => {
     "move-clash",
     "move-nothing",
     "press-idle",
+    "press-unseen",
+    "press-unseen",
     "words-short",
     "words-over",
     "layer-stray",
@@ -120,11 +126,13 @@ it("names what goes wrong in the shots it shows, and only there", async () => {
   expect(problems[1].note).toContain("jumps 19 px")
   expect(problems[2]).toMatchObject({ node: result.plan, note: expect.stringContaining('Move 2 of "Plan card"') })
   expect(problems[3].note).toContain("changes ink, scale while move 1 is still changing it")
-  expect(problems[6].note).toContain("stands still for 0.5 s and takes 1.4 s")
-  expect(problems[7].note).toContain("lie over each other from beat 4.1 to 5.4")
-  expect(problems[8].note).toContain("shows at the right edge of the picture from beat 2.3 to 4.")
-  expect(problems[10].note).toContain("show at 36 px. On a phone nobody can read less than 50")
-  expect(problems[9].note).toContain("touches both sides")
+  expect(problems[6].note).toContain("ends right after the press on")
+  expect(problems[7].note).toContain("is on its way out as it is pressed at beat 2,")
+  expect(problems[8].note).toContain("stands still for 0.5 s and takes 1.4 s")
+  expect(problems[9].note).toContain("lie over each other from beat 4.1 to 5.4")
+  expect(problems[10].note).toContain("shows at the right edge of the picture from beat 2.3 to 4.")
+  expect(problems[11].note).toContain("touches both sides")
+  expect(problems[12].note).toContain("show at 36 px. On a phone nobody can read less than 50")
 })
 
 it("says why there is no picture, and still takes the shots of a photo the old way", async () => {

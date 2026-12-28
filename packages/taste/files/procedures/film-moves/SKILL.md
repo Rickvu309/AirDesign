@@ -99,7 +99,7 @@ camera({
 
 `act({ do, target, …start })` plays what a person or an app does, with the times real apps have. It makes ordinary moves that you can change. The start is `at`, `after` or `with`, and `plus`. A hand sets off before the typing ends, so `plus: -0.6`.
 
-- `press` takes `pointer`, an arrow. It comes, stops beside the words, dips, and the button gives way. `tap` takes a round finger, which appears in place and is gone again.
+- `press` takes `pointer`, an arrow. It comes, stops beside the words, dips, and the button gives way. `tap` takes a round finger, which appears in place and is gone again. Without `pointer` only the layer gives way.
 - `drag` takes `pointer` and `to`, a layer or a point such as `[960, 540]`. `carry` goes along. The way is an arc, sideways first. In one column or line of like layers, the ones it passes make room. Name them in `over` for anything else, `over: []` for none. To go from one frame to another, the layer lies straight in the shot, above both.
 - `selects` beside `press` or `drag` is the selection you drew around the layer: it shows when the pointer goes down, and `drag` takes it along.
 - `type` types a text you wrote whole, with rests after sentences, and the caret stays a while. `rate` is letters in a beat, 16 when left out. `hint` is the grey text it replaces.
@@ -122,7 +122,7 @@ camera({
 - `same({ from, to, at, every, for, feel })`. Give lists to carry many: `same({ from: cells, to: tiles, every: 0.08 })` sends them off one after another.
 - What is not carried leaves in the first part of the join, and the ground turns into the next one with it. So give both shots one ground, unless the ground is the event.
 - **The button becomes the whole screen:** give the next shot the button's color as its ground, put a rect of that color over all of it as its lowest layer, and carry the button into that rect.
-- The join starts as the shot before ends. End that shot right where the press lands, or the answer comes late.
+- The join starts as the shot before ends. End that shot half a beat after the press: sooner and nobody sees it, later and the answer comes late. A button that is carried itself may go right where the press lands.
 - A pointer that goes on into the next shot is carried too, or it jumps.
 
 ```js

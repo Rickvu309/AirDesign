@@ -24,6 +24,7 @@ type WatchedShot = {
   readonly join?: string
   readonly jumps: readonly { readonly from: string; readonly to: string; readonly by: number }[]
   readonly idle: readonly number[]
+  readonly briefs?: readonly { readonly layer: string; readonly beat: number; readonly why: "ends" | "leaves" }[]
   readonly short: readonly {
     readonly layer: string
     readonly seconds: number
@@ -87,6 +88,7 @@ type WatchedCode =
   | "move-clash"
   | "move-nothing"
   | "press-idle"
+  | "press-unseen"
   | "words-short"
   | "words-over"
   | "words-edge"
@@ -192,7 +194,15 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
   for (const beat of shot.idle)
     add(
       "press-idle",
-      say`The press at beat ${rounded(beat)} changes nothing for a beat. Tie its result to it with after, or end the shot there.`,
+      say`The press at beat ${rounded(beat)} changes nothing for a beat. Tie its result to it with after, or end the shot half a beat later.`,
+    )
+  for (const { layer, beat, why } of shot.briefs ?? [])
+    add(
+      "press-unseen",
+      why === "ends"
+        ? say`The shot ends right after the press on ${nameOf(layer)} at beat ${rounded(beat)}, so nobody sees the press. Let the shot go on for half a beat, or carry that layer into the next shot with same.`
+        : say`${nameOf(layer)} is on its way out as it is pressed at beat ${rounded(beat)}, so nobody sees the press. Let it stay for half a beat after the press, then leave.`,
+      layer as doom.NodeId,
     )
   for (const { layer, seconds, needs, outside } of shot.short)
     add(

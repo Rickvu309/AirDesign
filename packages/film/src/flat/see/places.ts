@@ -34,7 +34,7 @@ export function placesIn({ shot, kept }: Pick<Played, "shot" | "kept">) {
     const words = textOf(node)
     return words === "" ? JSON.stringify([node.fills, node.geometry]) : words
   }
-  return { paths, standAt, placeAt, tall, beats: shot.beats, lookOf }
+  return { paths, mover, standAt, placeAt, tall, beats: shot.beats, lookOf }
 }
 export type Places = ReturnType<typeof placesIn>
 

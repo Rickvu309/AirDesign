@@ -75,7 +75,8 @@ export function cuesOf(heard: Heard): readonly Cue[] {
 
   const runs = runsOf(motion)
   const pointers = new Set(
-    presses.flatMap(({ at, by, on }) => {
+    presses.flatMap(({ at, by, on, move }) => {
+      if (motion[by]!.moves.some((own) => own.id === move && own.press === "own")) return []
       const there = spotOf(by, at)
       if (by !== on || there === undefined) return [by]
       const earlier = motion[by]!.moves.map(({ id }) => spans.get(by)!.get(id)!.start).filter((start) => start < at)
@@ -206,7 +207,8 @@ export function cuesOf(heard: Heard): readonly Cue[] {
     const press = presses.find((each) => each.by === layer && each.move === move.id)
     if (press !== undefined) {
       const spot = spotOf(press.on, press.at)
-      return [{ at: press.at, sound: "click", loud: 1, ...(spot && placed(spot)) }]
+      const at = span.start < shot.beats ? Math.min(press.at, shot.beats - frame) : press.at
+      return [{ at, sound: "click", loud: 1, ...(spot && placed(spot)) }]
     }
     const node = paths.get(layer)?.at(-1)
     if (node === undefined || span.end <= span.start) return []
