@@ -84,8 +84,6 @@ export type CanvasProps = {
   readonly card?: CanvasCard
 }
 
-const noExtent = { w: 0, h: 0 }
-
 export function DoomCanvas(props: CanvasProps) {
   const { client, slide, selection, onSelection, tool, onTool, zoom, scale, room, edges } = props
   const { view, slides } = useCanvasView(client, slide)
@@ -297,7 +295,7 @@ export function DoomCanvas(props: CanvasProps) {
     stored(): readonly StoredLogo[] {
       return placedPictures(client.view())
         .filter((picture) => picture.name !== "")
-        .map(({ asset, name }) => ({ asset, name, url: props.assets.thumbAt(0, size)(asset, noExtent) }))
+        .map(({ asset, name }) => ({ asset, name, url: props.assets.thumbAt(0, size)(asset, { w: 0, h: 0 }) }))
     },
     reuse(asset: string, name: string) {
       pictures.reuse(asset, name)
