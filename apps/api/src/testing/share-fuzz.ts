@@ -21,6 +21,8 @@ export function shareFuzzGood(deck: string) {
     ],
     "GET /decks/guest/fold": [{ shape: "query" as const, answers: 404, says: '"refusal":"deck"', fields: { deck } }],
     "GET /decks/guest/media": [{ shape: "query" as const, answers: 404, fields: { deck, sha256: "0".repeat(64) } }],
+    "GET /decks/guest/card": [{ shape: "query" as const, answers: 404, says: '"refusal":"deck"', fields: { deck } }],
+    "GET /decks/guest/card/picture": [{ shape: "query" as const, answers: 404, fields: { deck, rev: "1" } }],
     "POST /templates/get": answered({ template }, missing),
     "POST /templates/of-deck": answered({ deck }, missing),
     "POST /templates/make": answered({ deck, keepImages: false }),

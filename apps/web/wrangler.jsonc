@@ -29,6 +29,7 @@
       "/account/agents/revoke",
       "/decks/*",
       "/doom/*",
+      "/s/*",
       "/templates/*",
       "/logos/*",
       "/creators/profile",

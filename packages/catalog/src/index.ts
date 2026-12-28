@@ -173,6 +173,8 @@ export { readStoredPicture, storedPicture, type StoredPicture } from "./stored-p
 
 export {
   creatorRoutes,
+  guestCardPath,
+  guestCardPicturePath,
   guestFoldPath,
   guestMediaPath,
   guestRoutes,
