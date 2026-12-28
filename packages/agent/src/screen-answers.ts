@@ -18,13 +18,13 @@ export async function swapScreenshot(
   const { mint } = onceIds(ask.once)
   const made = doom.intentWrites(ask.view, [swap.intent], { mint, placement: placementRules, starts: startRules })
   if ("refused" in made) return { ok: false, refusal: "limit" }
-  const { changed, moved, unsure, added, gone, kept, lost, names } = swap
+  const { changed, moved, unsure, doubted, added, gone, kept, lost, names } = swap
   return {
     ok: true,
     writes: made.writes,
     whole: swap.whole === true,
     changed: changed.size + moved.length,
-    unsure: unsure.length,
+    unsure: unsure.length + doubted.size,
     added,
     gone,
     kept: kept.map((id) => names.get(id) ?? ""),

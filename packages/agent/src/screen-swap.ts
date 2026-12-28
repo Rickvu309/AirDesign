@@ -28,7 +28,16 @@ const leastShared = 0.2
 const leastRead = 5
 const mostLayers = 2_000
 
-const noChange = { changed: new Map(), moved: [], added: [], gone: [], kept: [], unsure: [], lost: [] } as const
+const noChange = {
+  changed: new Map(),
+  moved: [],
+  added: [],
+  gone: [],
+  kept: [],
+  unsure: [],
+  doubted: new Map(),
+  lost: [],
+} as const
 
 function wholeSwap(layer: doom.Node, asset: StoredPicture, [was, now]: readonly [doom.Natural, doom.Natural]): Swapped {
   const [box, image] = [doom.propOf(layer, "box")!, shownImage(layer)!]
@@ -38,7 +47,8 @@ function wholeSwap(layer: doom.Node, asset: StoredPicture, [was, now]: readonly 
   const { crop: _crop, ...paint } = image
   const cropped = { x: crop?.x ?? 0, y: (crop?.y ?? 0) / taller, w: crop?.w ?? 1, h: (crop?.h ?? 1) / taller }
   const fits = cropped.y + cropped.h <= 1
-  const next = same ? { ...image, asset } : fits ? { ...paint, asset, fit: "crop" as const, crop: cropped } : { ...paint, asset, fit: "fill" as const } // prettier-ignore
+  const shows = fits ? ({ fit: "crop", crop: cropped } as const) : ({ fit: "fill" } as const)
+  const next = { ...(same ? image : { ...paint, ...shows }), asset }
   const fills = doom.propOf(layer, "fills")!.map((each) => (each === image ? next : each))
   const props = {
     fills,

@@ -94,8 +94,12 @@ async function swapped(at: OperationContext, target: unknown, image: unknown, li
     size: async (asset, layer) => (layer === undefined ? sizeOf(found) : (await at.pictures([layer])).get(asset)),
   })
   if (!swap.ok) return at.refuse(told(false, { ...swap, field: swap.refusal === "unsplit" ? "target" : "image" }))
-  await at.step(swap.intent)
-  return swapAnswer(swap)
+  const added = await at.step(swap.intent)
+  const doubted = added.flatMap((each) => {
+    const reads = swap.doubted.get(doom.propOf(at.view.nodes.get(each), "name") ?? "")
+    return reads === undefined ? [] : [{ id: each, reads }]
+  })
+  return swapAnswer({ ...swap, unsure: [...swap.unsure, ...doubted] })
 }
 
 export const split = defineOperation({

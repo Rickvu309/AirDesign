@@ -40,7 +40,7 @@ export function thingsIn(held: readonly Held[], wide: number, from = { x: 0, y: 
   })
 }
 
-export const nodeHeld = (view: doom.Doom, id: doom.NodeId): Held[] => heldOf(view, doom.childrenOf(view, id))
+const nodeHeld = (view: doom.Doom, id: doom.NodeId): Held[] => heldOf(view, doom.childrenOf(view, id))
 
 export const heldOf = (view: doom.Doom, nodes: readonly doom.Node[]): Held[] =>
   nodes.map((node) => ({

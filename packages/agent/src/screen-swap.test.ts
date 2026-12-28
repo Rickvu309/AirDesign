@@ -134,7 +134,10 @@ describe("a new screenshot in the place of an old one", () => {
       parts.map((part): SplitPart => {
         const { x, y, w, h } = part.box
         const box = { x: x * 2, y: y * 2, w: w * 2, h: h * 2 }
-        if (part.kind === "words") return { ...part, box, size: part.size * 2, pitch: part.pitch * 2, baseline: part.baseline * 2 } // prettier-ignore
+        if (part.kind === "words") {
+          const { size, pitch, baseline } = part
+          return { ...part, box, size: size * 2, pitch: pitch * 2, baseline: baseline * 2 }
+        }
         if (part.kind !== "shape") return { ...part, box }
         const [a, b, c, d] = part.radius
         return { ...part, box, radius: [a * 2, b * 2, c * 2, d * 2] }
@@ -156,10 +159,14 @@ describe("a new screenshot in the place of an old one", () => {
     const now = before.map((part) =>
       part === customers[0] ? ({ ...unsure, id: 10, text: "Hlden", box: part.box } as SplitPart) : part,
     )
-    const { swap, idOf, fold } = await filmed(now)
+    const fresh = { ...unsure, id: 30, name: "Words", text: "Pel Studio", box: { x: 760, y: 420, w: 90, h: 20 } }
+    const { swap, idOf, fold, named } = await filmed([...now, fresh as SplitPart])
     const name = idOf("Halden Bikes")
     const { result } = await swap()
-    expect(result.unsure).toEqual([{ id: name, reads: "Hlden" }])
+    expect(result.unsure).toEqual([
+      { id: name, reads: "Hlden" },
+      { id: named("Words").id, reads: "Pel Studio" },
+    ])
     expect(doom.propOf(fold().nodes.get(name), "text")).toBeUndefined()
     expect(doom.propOf(fold().nodes.get(name), "fills")).toMatchObject([{ kind: "image", fit: "crop" }])
   })
