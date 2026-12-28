@@ -49,6 +49,7 @@ export function AiraPanel({
   opened,
   pendingFonts,
   changedSlides,
+  byHand,
   undo: undoRun,
   online = true,
   now = Date.now,
@@ -76,6 +77,7 @@ export function AiraPanel({
   opened?: () => Promise<unknown>
   pendingFonts?: () => readonly string[]
   changedSlides?: AskOptions["changedSlides"]
+  byHand?: AskOptions["byHand"]
   undo: UndoRun
   online?: boolean
   now?: () => number
@@ -265,8 +267,9 @@ export function AiraPanel({
       },
       after: finishing.current,
       ...(opened === undefined ? {} : { opened: opened() }),
-      ...(pendingFonts === undefined ? {} : { pendingFonts }),
-      ...(changedSlides === undefined ? {} : { changedSlides }),
+      pendingFonts,
+      changedSlides,
+      byHand,
       conversation: history.conversation,
     })
     finishing.current = asking

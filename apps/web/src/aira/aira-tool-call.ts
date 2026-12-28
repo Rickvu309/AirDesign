@@ -93,7 +93,7 @@ export async function callTool(
   }
 }
 
-export async function closeRuns(
+async function closeRuns(
   send: typeof fetch,
   deck: string,
   runs: readonly string[],
@@ -109,4 +109,21 @@ export async function closeRuns(
     }
   }
   return rev
+}
+
+type Left = { readonly run: string; readonly deck: string }
+
+export async function closeAll(
+  send: typeof fetch,
+  deck: string,
+  open: readonly string[],
+  others: readonly Left[],
+  rpc: number,
+  left: (told: { readonly run: string; readonly rev: number }) => void,
+): Promise<void> {
+  await closeRuns(send, deck, open, rpc)
+  for (const [at, other] of others.entries()) {
+    const rev = await closeRuns(send, other.deck, [other.run], rpc + open.length + at)
+    if (rev !== undefined) left({ run: other.run, rev })
+  }
 }
