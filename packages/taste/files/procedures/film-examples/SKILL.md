@@ -11,7 +11,7 @@ The script of the first is here, those of the other two in `film-scripts`. Each 
 
 ## 1. One ride: Umfell
 
-It drops every "um" from a podcast. **The verb: the word falls out of the sentence.** Nothing is pressed. 9.5 seconds, 16:9, on the app's own yellow page.
+It drops every "um" from a podcast. **The verb: the word falls out of the sentence.** 9.5 seconds, 16:9, on the app's own yellow page.
 
 - 0 to 7: so close to one spoken line that you read along with the camera. Each filler falls as your eye gets there, and the words close up.
 - 7 to 10: the camera pulls back, and the other four fall together. It is the real window, for less than a second. The line of sound loses the same bars, and 38:12 becomes 31:05.
@@ -212,13 +212,14 @@ screenshot()
 
 ## 2. The answer first: Dividl
 
-It splits a receipt among friends. **The verb: the receipt is torn up among four people.** Nothing is pressed. 12 seconds, 16:9, in the four colors that the app gives to people.
+It splits a receipt among friends. **The verb: the receipt is torn up among four people.** 12.5 seconds, 16:9, in the four colors that the app gives to people.
 
 - 0 to 4: four colors fill the picture. What each one owes, huge. Why so much?
-- 4 to 8.4: the four sheets shrink onto the four faces under a long receipt, and the camera goes close: the gyoza, four faces beside them, and the total. The real screen, one large part of it.
-- 8.4 to 14: the faces become sheets again, left and right, and every dish goes to who had it. The gyoza go to all four.
-- 14 to 18: the sheets close over the empty receipt. The same four amounts, and now you know why.
-- 18 to 24: the cuts between the sheets cut the name too, and it closes: **Dividl**.
+- 4 to 8: the four sheets shrink onto the four faces under a long receipt, and the camera goes close: the gyoza, four faces beside them, and the total. One large part of the real screen.
+- 8 to 9.4: down to the four faces, and a finger presses "Split it".
+- 9.4 to 15: that press makes the faces sheets again, left and right, and every dish goes to who had it. The gyoza go to all four.
+- 15 to 19: the sheets close over the empty receipt. The same four amounts, and now you know why.
+- 19 to 25: the cuts between the sheets cut the name too, and it closes: **Dividl**.
 
 **Why it works.** The same picture comes twice and means more the second time. No amount is counted up on the way, because a number that is on no screen would be made up. Every sheet holds the whole name and shows its quarter of it.
 

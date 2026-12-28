@@ -10,7 +10,7 @@ description: "Run after film-examples to see how its second and third film were 
 ## Dividl: sheets that shrink, grow and close
 
 ```js
-const shot = insert({ kind: "shot", name: "Dividl", beats: 24, ground: "#f6ede3" })
+const shot = insert({ kind: "shot", name: "Dividl", beats: 25, ground: "#f6ede3" })
 split({
   target: insert({
     parent: shot,
@@ -37,7 +37,6 @@ split({
 const shot = get().shots[0].id
 const all = get({ target: shot }).nodes
 const find = (name) => all.find((l) => l.name === name || l.text === name || l.text === "**" + name + "**")
-// where a layer stands in the shot, not in its parent
 const at = (l) => {
   let [x, y] = [l.box.x, l.box.y]
   for (let p = all.find((q) => q.id === l.parent); p; p = all.find((q) => q.id === p.parent))
@@ -47,15 +46,9 @@ const at = (l) => {
 const sans = { font: "Bricolage Grotesque", weight: "Bold", color: "#fffdf8", lineHeight: 1.1 }
 const mono = { font: "JetBrains Mono", weight: "Medium", size: 32, color: "#fffdf8", lineHeight: 1.3 }
 
-// three places for each sheet: full, on its face, and at the side while the dishes land
+// each sheet: full, on its face, at the side while the dishes land, full
 const [W, H, gap, side] = [957, 537, 6, 690]
 const faces = [762 + 33.5, 872 + 33, 982 + 32.5, 1091 + 32.5]
-const people = [
-  ["Mia", "#f2613f", 0, 0, "$28.20", ["Tonkotsu ramen", "Gyoza x 2", "Karaage", "Tax and tip"]],
-  ["Jonas", "#2f6f62", 1, 0, "$36.60", ["Spicy miso ramen", "Gyoza x 2", "Karaage", "Kirin x 2", "Tax and tip"]],
-  ["Ada", "#e9a820", 0, 1, "$21.60", ["Veggie ramen", "Gyoza x 2", "Tax and tip"]],
-  ["Tom", "#3b5fc0", 1, 1, "$30.00", ["Curry udon", "Gyoza x 2", "Kirin x 2", "Tax and tip"]],
-]
 const dishes = [
   "Tonkotsu ramen",
   "Spicy miso ramen",
@@ -66,7 +59,14 @@ const dishes = [
   "Kirin x 2",
   "Tax and tip",
 ]
-const goes = (dish) => 9.8 + dishes.indexOf(dish) * 0.42
+// column, row, what they owe, which dishes
+const people = [
+  ["Mia", "#f2613f", 0, 0, "$28.20", "0457"],
+  ["Jonas", "#2f6f62", 1, 0, "$36.60", "14567"],
+  ["Ada", "#e9a820", 0, 1, "$21.60", "247"],
+  ["Tom", "#3b5fc0", 1, 1, "$30.00", "3467"],
+]
+const goes = (dish) => 10.8 + dishes.indexOf(dish) * 0.42
 const sheets = people.map(([name, fill, col, row, owes, had], i) => {
   const [x, y] = [col * (W + gap), row * (H + gap)]
   const sheet = insert({ parent: shot, kind: "frame", name: "Sheet " + name, fill, box: { x, y, w: W, h: H } })
@@ -75,23 +75,22 @@ const sheets = people.map(([name, fill, col, row, owes, had], i) => {
   animate({
     target: sheet,
     at: 4,
-    for: 10.9,
+    for: 11.9,
     steps: [
       { at: 0 },
       { at: 1.3, ...small, feel: "guided" },
-      { at: 4.4 + i * 0.12, ...small },
-      { at: 5.4 + i * 0.12, ...aside, feel: "guided" },
-      { at: 9.9, ...aside },
-      { at: 10.9, x: 0, y: 0, w: W, h: H, radius: 0, feel: "heavy" },
+      { at: 5.4 + i * 0.12, ...small },
+      { at: 6.4 + i * 0.12, ...aside, feel: "guided" },
+      { at: 10.9, ...aside },
+      { at: 11.9, x: 0, y: 0, w: W, h: H, radius: 0, feel: "heavy" },
     ],
   })
-  // the words lie in the shot, so that a sheet can shrink without squeezing them
   const shiftX = col ? 1920 - side - x : 0
   const words = [
     insert({
       parent: shot,
       kind: "text",
-      name: name + " name",
+      name,
       text: name,
       ...sans,
       size: 72,
@@ -113,17 +112,18 @@ const sheets = people.map(([name, fill, col, row, owes, had], i) => {
     animate({
       target: id,
       at: 4,
-      for: 11,
+      for: 12,
       steps: [
         { at: 0.25, opacity: 0, feel: "soft" },
-        { at: (k ? 9.1 : 5.2) - 0.02, opacity: 0, x: shiftX },
-        { at: k ? 9.4 : 5.6, opacity: 1, x: shiftX, feel: "snappy" },
-        { at: 9.9, x: shiftX, opacity: 1 },
-        { at: 10.9, x: 0, opacity: 1, feel: "heavy" },
+        { at: (k ? 10.1 : 6.2) - 0.02, opacity: 0, x: shiftX },
+        { at: k ? 10.4 : 6.6, opacity: 1, x: shiftX, feel: "snappy" },
+        { at: 10.9, x: shiftX, opacity: 1 },
+        { at: 11.9, x: 0, opacity: 1, feel: "heavy" },
       ],
     }),
   )
-  had.forEach((dish, k) => {
+  ;[...had].forEach((n, k) => {
+    const dish = dishes[n]
     const line = insert({
       parent: shot,
       kind: "text",
@@ -137,13 +137,13 @@ const sheets = people.map(([name, fill, col, row, owes, had], i) => {
     animate({
       target: line,
       at: goes(dish),
-      for: 15 - goes(dish),
+      for: 16 - goes(dish),
       pivot: [0, 0],
       steps: [
         { at: 0, x: from.x - (x + 58), y: from.y - (y + 122 + k * 40), scale: 0.6, ink: "#2a211b" },
         { at: 0.8, x: shiftX, y: 0, scale: 1, ink: "#fffdf8", feel: "guided" },
-        { at: 13.9 - goes(dish), x: shiftX },
-        { at: 14.9 - goes(dish), x: 0, feel: "heavy" },
+        { at: 14.9 - goes(dish), x: shiftX },
+        { at: 15.9 - goes(dish), x: 0, feel: "heavy" },
       ],
     })
     words.push(line)
@@ -163,11 +163,11 @@ dishes.forEach((dish, i) => {
   )
   animate({ targets: [line.id, find(prices[i]).id, ...faces.map((l) => l.id)], hide: goes(dish) })
 })
-animate({ target: find("receipt").id, hide: 14.9 })
+animate({ target: find("receipt").id, hide: 15.9 })
 
 // each sheet holds the whole name, and shows its quarter of it
 sheets.forEach(({ sheet, words, col, row, x, y }) => {
-  animate({ targets: words, at: 18, for: 0.5, feel: "snappy", to: { opacity: 0, y: row ? 60 : -60 } })
+  animate({ targets: words, at: 19, for: 0.5, feel: "snappy", to: { opacity: 0, y: row ? 60 : -60 } })
   const name = insert({
     parent: sheet,
     kind: "text",
@@ -179,17 +179,30 @@ sheets.forEach(({ sheet, words, col, row, x, y }) => {
     align: "center",
     box: { x: 0 - x, y: 200 - y, w: 1920, h: 680 },
   })
-  animate({ target: name, show: 18.2 })
-  animate({ target: name, at: 18.2, for: 1.6, feel: "heavy", from: { y: row ? 640 : -640 } })
+  animate({ target: name, show: 19.2 })
+  animate({ target: name, at: 19.2, for: 1.6, feel: "heavy", from: { y: row ? 640 : -640 } })
 })
 camera({
   shot,
   moves: [
     { at: 0, x: 960, y: 540, w: 1920 },
     { at: 4.8, for: 1.1, feel: "guided", x: 960, y: 640, w: 580 },
-    { at: 8.7, for: 1, feel: "guided", x: 960, y: 540, w: 1920 },
+    { at: 8, for: 0.8, feel: "guided", x: 960, y: 910, w: 580 },
+    { at: 9.4, for: 1, feel: "guided", x: 960, y: 540, w: 1920 },
   ],
 })
+// somebody presses "Split it", and that is what tears the receipt up
+const finger = insert({
+  parent: shot,
+  kind: "shape",
+  shape: "ellipse",
+  name: "Finger",
+  fill: "#fffdf8",
+  opacity: 0.8,
+  box: { x: 1010, y: 990, w: 46, h: 46 },
+})
+animate({ target: finger, show: 8.4 })
+act({ do: "tap", target: all.find((l) => l.name === "Button Split it").id, pointer: finger, at: 8.7 })
 screenshot()
 ```
 
@@ -262,42 +275,27 @@ for (let i = 0; i < small.length; i += 40) {
   const least = (side) => Math.min(...some.map((l) => l.box[side]))
   move({ targets: some.map((l) => l.id), parent: sky, box: inSky(least("x"), least("y") - 360) })
 }
-// more stars where the screen has none, for when that part comes round
+// more stars where the screen has none
+const dot = (name, fill, x, y, w, opacity) =>
+  insert({ parent: sky, kind: "shape", shape: "ellipse", name, fill, opacity, box: { ...inSky(x, y), w, h: w } })
 let seed = 7
 const any = () => (seed = (seed * 16807) % 2147483647) / 2147483647
 for (let n = 0; n < 330; n += 1) {
   const [far, turn, w] = [Math.sqrt(any()) * 2050, any() * 2 * Math.PI, 5 + any() * any() * 11]
   const [x, y] = [X + far * Math.cos(turn), Y + far * Math.sin(turn)]
   if (x > -20 && x < 1100 && y > -380 && y < 1420) continue
-  insert({
-    parent: sky,
-    kind: "shape",
-    shape: "ellipse",
-    name: "Star",
-    fill: cream,
-    opacity: 0.35 + any() * 0.65,
-    box: { ...inSky(x, y), w, h: w },
-  })
+  dot("Star", cream, x, y, w, 0.35 + any() * 0.65)
 }
 
 // the lines draw themselves, and each star swells as they reach it
-;[
-  [0, 1],
-  [0, 2],
-  [1, 4],
-  [2, 3],
-  [3, 4],
-  [2, 5],
-  [4, 6],
-  [5, 6],
-].forEach(([a, b], i) => {
-  const [[ax, ay], [bx, by]] = [stars[a], stars[b]]
+;["01", "02", "14", "23", "34", "25", "46", "56"].forEach((pair, i) => {
+  const [[ax, ay], [bx, by]] = [...pair].map((n) => stars[n])
   const long = Math.hypot(bx - ax, by - ay)
   const id = insert({
     parent: sky,
     kind: "shape",
     shape: "rect",
-    name: "Line " + (i + 1),
+    name: "Line",
     fill: gold,
     rotation: (Math.atan2(by - ay, bx - ax) * 180) / Math.PI,
     box: { ...inSky((ax + bx) / 2 - long / 2, (ay + by) / 2 - 2.5), w: long, h: 5 },
@@ -307,14 +305,7 @@ for (let n = 0; n < 330; n += 1) {
   animate({ target: id, at: 20.6, for: 0.5, feel: "soft", to: { opacity: 0 } })
 })
 const orion = stars.map(([x, y, w], i) => {
-  const id = insert({
-    parent: sky,
-    kind: "shape",
-    shape: "ellipse",
-    name: "Orion " + (i + 1),
-    fill: i ? "#fffaf0" : "#ff9d6b",
-    box: { ...inSky(x - w / 2, y - w / 2), w, h: w },
-  })
+  const id = dot("Orion " + (i + 1), i ? "#fffaf0" : "#ff9d6b", x - w / 2, y - w / 2, w, 1)
   animate({ target: id, at: 3.8 + i * 0.3, for: 0.6, feel: "snappy", to: { scale: 1.9 }, back: true })
   return id
 })
@@ -379,7 +370,7 @@ for (const [text, size, color, comes, goes] of [
 }
 remove({ targets: [point, name] })
 
-// a star for each letter: the seven of Orion and the brightest one near it
+// a star for each letter: the seven of Orion and one near it
 const size = 206
 const wide = [60.7, 40.2, 53.3, 37.9, 83.5, 57, 55.4, 56.8].map((w) => (w - 3.4) * (size / 100))
 const from = [...stars, [998, -186, 13]]
