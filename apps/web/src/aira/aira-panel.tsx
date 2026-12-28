@@ -344,9 +344,9 @@ export function AiraPanel({
     requestNotification?.()
   }
 
-  function submit(about = pinned()) {
-    if (attached.settled() && ask(draft, about, attached.files)) {
-      if (!answering) sent()
+  function submit(about = [pinned()] as const) {
+    if (attached.settled() && ask(draft, about[0], attached.files)) {
+      if (!answering) sent(about[0])
       setDraft("")
       attached.clear()
     }
@@ -531,7 +531,7 @@ export function AiraPanel({
           release()
           setDraft(text)
         }}
-        onSend={() => (coming && !working ? hold(pinned()) : submit())}
+        onSend={() => (coming && !working ? hold([pinned()]) : submit())}
         onStop={() => stopper.current?.abort()}
       />
       {open === undefined ? null : <AiraIdeas ideas={open.ideas} shown={draft === ""} onPick={prefill} />}

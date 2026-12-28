@@ -185,4 +185,20 @@ test("a message about a thing in the picture carries its name, its shot and the 
   await expect(attached(page)).toHaveCount(0)
   stack.release()
   await expect(attached(page)).toHaveCount(1)
+
+  stack.photos.hold()
+  await drag(stagePicture, ["drop"], await newPhoto())
+  await composer.fill("Calmer music")
+  await composer.press("Enter")
+  await expect(side(page).getByText(airaCopy.sendsWhenReady)).toBeVisible()
+  await page.getByRole("button", { name: filmCopy.touch.ask }).click()
+  await expect(chip).toHaveText("Due today")
+  const [whole] = await Promise.all([
+    page.waitForRequest(`**${airaRoutes.turn.path}`),
+    Promise.resolve(stack.photos.release()),
+  ])
+  expect(whole.postDataJSON().messages.at(-1).content).toEqual(
+    expect.not.arrayContaining([expect.objectContaining({ text: expect.stringContaining("playhead") })]),
+  )
+  await expect(chip).toHaveText("Due today")
 })

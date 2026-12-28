@@ -16,6 +16,8 @@ export function useTargetUntilDismissed(selection: AiraTarget | undefined, point
     dismiss: pointing?.drop ?? (() => setDismissal({ key, dismissed: true })),
     pinned: () =>
       target === undefined || pointing === undefined ? target : { ...target, moment: pointing.moment(target) },
-    sent: () => pointing?.drop(),
+    sent: (about: AiraTarget | undefined) => {
+      if (about !== undefined && targetKey(about) === key) pointing?.drop()
+    },
   }
 }
