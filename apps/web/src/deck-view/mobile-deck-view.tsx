@@ -11,6 +11,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react"
+import { WatchedFilm } from "@/film-watch/watched-film"
 import { AiraDeckPanel, type SlidePicture } from "@/aira/aira-deck-panel"
 import type { AiraTarget } from "@/aira/aira-target"
 import { ActionPill } from "@/components/ui/action-pill"
@@ -42,6 +43,7 @@ import { fitWidth, stepOf, useRoom, ViewSlide } from "./view-slide"
 import { OpenProduct } from "@/lib/open-product"
 
 const sharedRemote = httpDoomRemote()
+const watchBar = 52
 const space = "pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]"
 
 const openEditable: OpenDeck<DoomDeck> = async (remote, id) => {
@@ -128,15 +130,16 @@ function AiraLayout({
   const swipe = useRef<{ readonly pointer: number; readonly x: number; readonly y: number } | null>(null)
   const photo = usePhonePhoto(client, view, shown, assetUrl)
   const { size } = doom.deckOf(view)
-  const width = room === null ? 0 : fitWidth(room, size, 0, 16)
+  const film = product === "motion"
+  const width = room === null ? 0 : fitWidth(room, size, 0, film ? 16 + watchBar : 16)
   const name = doom.deckName(view)
   const sideways = canEditSideways()
   const target = useMemo<AiraTarget | undefined>(
     () =>
-      shown === undefined
+      shown === undefined || film
         ? undefined
         : { label: airaFileCopy[product].targetSlide(slideNumber(at)), slides: [shown], layers: [] },
-    [shown, at, product],
+    [shown, at, product, film],
   )
 
   function choose(index: number) {
@@ -172,7 +175,7 @@ function AiraLayout({
       <Header
         back={deckViewCopy.back}
         end={
-          slides.length > 1 ? (
+          slides.length > 1 && !film ? (
             <Button
               variant="ghost"
               size="icon"
@@ -198,19 +201,28 @@ function AiraLayout({
             ref={stage}
             className="flex min-w-0 items-end justify-center outline-hidden [touch-action:pan-y_pinch-zoom]"
             style={{
-              height: `max(6rem, min(calc((100vw - 2rem) * ${String(size.h / size.w)} + 1rem), ${sideways ? "calc(45dvh - 2rem)" : "45dvh"}, calc(100dvh - 24rem)))`,
+              height: `max(${film ? "9rem" : "6rem"}, min(calc((100vw - 2rem) * ${String(size.h / size.w)} + ${film ? "4.25rem" : "1rem"}), ${sideways ? "calc(45dvh - 2rem)" : "45dvh"}, calc(100dvh - 24rem)))`,
             }}
             tabIndex={0}
             aria-label={slideViewCopy[product].slide}
             aria-keyshortcuts={slides.length > 1 ? deckViewCopy.keys.slide : undefined}
             onKeyDown={step}
-            onPointerDown={startSwipe}
+            onPointerDown={film ? undefined : startSwipe}
             onPointerUp={endSwipe}
             onPointerCancel={() => {
               swipe.current = null
             }}
           >
-            {shown === undefined ? (
+            {film ? (
+              <WatchedFilm
+                client={client}
+                from={{ deck: client.deck }}
+                width={width}
+                ratio={size.w / size.h}
+                shot={chosen}
+                onShot={onChoose}
+              />
+            ) : shown === undefined ? (
               <p className="self-center text-sm text-muted-foreground">{emptyDeckViewCopy[product]}</p>
             ) : width > 0 ? (
               <div ref={photo.slideBox} className="relative">
@@ -228,7 +240,7 @@ function AiraLayout({
               </div>
             ) : null}
           </main>
-          {slides.length > 1 ? (
+          {slides.length > 1 && !film ? (
             <SlidePager look="phone" at={at} count={slides.length} onChoose={choose} onKeyDown={step} />
           ) : (
             <span className="h-3" />

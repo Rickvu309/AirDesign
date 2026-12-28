@@ -28,6 +28,11 @@ export const filmCopy = {
   actions: "Shot actions",
   stage: "Film",
   empty: "This film has no shots yet.",
+  watch: {
+    seek: "Place in the film",
+    at: (now: string, end: string) => `${now} of ${end}`,
+    again: "Play again",
+  },
   start: {
     opening: {
       title: "What are you launching?",

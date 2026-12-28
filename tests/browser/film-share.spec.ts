@@ -32,6 +32,6 @@ test("a film's link is opened to everyone from its editor, and no PDF is offered
   const guest = await outside.newPage()
   await forward(guest, stack)
   await guest.goto(link)
-  await expect(guest.locator('[data-present-page="stage"]')).toBeVisible()
+  await expect(guest.locator("[data-film-begin]")).toBeEnabled({ timeout: 20_000 })
   await outside.close()
 })

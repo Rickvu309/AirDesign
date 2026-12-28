@@ -13,7 +13,7 @@ import { PhotoRow, PhotoTools } from "./photo-tray"
 import { type AnyFilm, type FilmRead, isPhotoCut, type PhotoCut, shotFrom } from "@/film-read/read-film"
 import { ratios } from "./shot-pictures"
 import type { FilmPhotos } from "./use-film-photos"
-import type { FilmPlayer } from "./use-film-player"
+import type { FilmPlayer } from "@/film-watch/use-film-player"
 
 export type FilmTool = IdeaGroup | "takes" | "photos"
 

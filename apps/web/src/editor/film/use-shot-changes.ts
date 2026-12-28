@@ -8,7 +8,7 @@ import { deleteSlides, duplicateSlides, type EditorClient } from "../deck-sessio
 import type { SlideKey } from "../slide-list/index"
 import { type FilmCut, filmOf, type ReadLayers, readFilm } from "@/film-read/read-film"
 import { orderWrites } from "./shot-order"
-import type { FilmPlayer } from "./use-film-player"
+import type { FilmPlayer } from "@/film-watch/use-film-player"
 
 export const focusShot = (keyboard: boolean) =>
   requestAnimationFrame(() =>
