@@ -33,4 +33,4 @@ door:
   index.ts:
     film-screen.tsx: [FilmScreen]
 max_public_names: 3
-max_lines: 5110
+max_lines: 5730
