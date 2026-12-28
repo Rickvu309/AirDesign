@@ -163,10 +163,10 @@ describe("a dropped reply", () => {
 describe("the status line", () => {
   const running = { kind: "tool", id: "t1", name: "airdesign_execute", state: "working" } satisfies AiraStep
 
-  it("shows the moving tiles before its words while Aira works", () => {
+  it("shows the moving dots before its words while Aira works", () => {
     for (const phase of ["waiting", "next", "reconnecting"] as const)
       expect(view(exchange([], "working"), phase)).toMatch(
-        /data-aira-activity="[a-z]+"><span[^>]*data-tiles=""[^>]*><i><\/i><i><\/i><i><\/i><\/span><span class="aira-phase-roll/u,
+        /data-aira-activity="[a-z]+"><span[^>]*data-dots=""[^>]*>(?:<i [^>]*><\/i>){16}<\/span><span class="aira-phase-roll/u,
       )
   })
 

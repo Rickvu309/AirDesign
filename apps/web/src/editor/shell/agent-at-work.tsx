@@ -5,7 +5,7 @@ import { sameIds, useDoomSlice, type LiveView } from "@/lib/doom-slice"
 import type { EditingRuns } from "@/editing/use-editing-now"
 import { useOpenProduct } from "@/lib/open-product"
 import type { AiraTarget } from "@/aira/aira-target"
-import { Tiles } from "@/components/ui/tiles"
+import { Dots } from "@/components/ui/dots"
 import { aroundPlaced, type SlideGeometry } from "@/editing/slide-geometry"
 
 function slideNumberOf(view: doom.Doom, slide: doom.NodeId | undefined): number | undefined {
@@ -38,7 +38,7 @@ export function AgentAtWork({
       onPointerDown={(event) => event.stopPropagation()}
       onClick={onOpen}
     >
-      <Tiles size={15} />
+      <Dots size={15} />
       <span className="truncate">{agentRunWords[product].editing(names, at)}</span>
     </button>
   )
@@ -104,7 +104,7 @@ export function AiraOnLayers({
           height: chip.size,
         }}
       >
-        <Tiles size={19} />
+        <Dots size={19} />
       </span>
     </>
   )

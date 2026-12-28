@@ -33,7 +33,7 @@ public:
   - ui/status-pill.tsx
   - ui/slider.tsx
   - ui/switch.tsx
-  - ui/tiles.tsx
+  - ui/dots.tsx
   - ui/toast.tsx
   - ui/editor-menu.tsx
 max_public_names: 97

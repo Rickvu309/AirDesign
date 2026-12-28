@@ -10,7 +10,7 @@ import {
 } from "react"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { Button } from "@/components/ui/button"
-import { Tiles } from "@/components/ui/tiles"
+import { Dots } from "@/components/ui/dots"
 import { filmCopy } from "@/copy/film-copy"
 import { filmTimeCopy as time } from "@/copy/film-time-copy"
 import { cn } from "@/lib/class-names"
@@ -426,7 +426,7 @@ export function FilmTimeline({
               className="flex shrink-0 items-center justify-center rounded-md bg-muted"
               style={{ width: nextWidth, height: tileHeight }}
             >
-              <Tiles size={23} />
+              <Dots size={23} />
             </span>
           ) : null}
         </div>

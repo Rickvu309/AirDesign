@@ -29,7 +29,17 @@
   --navy: #0f2433;
   --claude: #d97757;
   --aira-hands: #ff58ae;
-  --tile-violet: #8b7bff;
+  --dots-violet: #8b7bff;
+  --dots-orange: #ff9a3d;
+  --dots-0: var(--primary);
+  --dots-1: color-mix(in srgb, var(--primary), var(--dots-violet) 37.5%);
+  --dots-2: color-mix(in srgb, var(--primary), var(--dots-violet) 75%);
+  --dots-3: color-mix(in srgb, var(--dots-violet), var(--aira-hands) 12.5%);
+  --dots-4: color-mix(in srgb, var(--dots-violet), var(--aira-hands) 50%);
+  --dots-5: color-mix(in srgb, var(--dots-violet), var(--aira-hands) 87.5%);
+  --dots-6: color-mix(in srgb, var(--aira-hands), var(--dots-orange) 25%);
+  --dots-7: color-mix(in srgb, var(--aira-hands), var(--dots-orange) 62.5%);
+  --dots-8: var(--dots-orange);
   --ink: #181818;
   --blue-tint: #eef4fe;
   --panel-track: #f5f5f5;

@@ -1,0 +1,50 @@
+.dots {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+}
+
+.dots > i {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.dots > i::before,
+.dots > i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.dots > i::before {
+  background: var(--black-12);
+  scale: 0.66;
+}
+
+.dots > i::after {
+  background: var(--ink);
+  opacity: var(--rest);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dots:not(.dots-still) > i::after {
+    animation: dots-walk 1200ms linear var(--start) infinite;
+  }
+}
+
+@keyframes dots-walk {
+  0%,
+  40.6%,
+  100% {
+    opacity: 0;
+    scale: 0.66;
+  }
+
+  6.25%,
+  18.75% {
+    opacity: 1;
+    scale: 1;
+  }
+}
