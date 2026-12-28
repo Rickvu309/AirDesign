@@ -93,7 +93,7 @@ export const webDesignChecks: Check[] = [
     "04-grid-skeleton",
     "decks-loading",
     async (page) => {
-      await expect(page.locator("[data-loading] article")).toHaveCount(4)
+      await expect(page.locator("[data-loading] article")).toHaveCount(3)
     },
   ],
   [

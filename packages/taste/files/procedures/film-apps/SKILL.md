@@ -113,6 +113,6 @@ Clear each problem that `screenshot()` names, or say why it is none. Then look a
 - `show` and `hide` stand alone in an `animate`, and `steps` goes without `from`. A tap needs a `pointer`, and the pointer its own `show`.
 - `letterSpacing` is in pixels. A design's -0.025 em at size 60 is -1.5.
 - A shot is 1920 by 1080, upright 1080 by 1920, square 1080 by 1080. The camera on the whole of it: `x: 960, y: 540, w: 1920`, upright `x: 540, y: 960, w: 1080`.
-- A film starts wide. A named place is enough to know the format: TikTok, Reels, Stories or "Instagram" is upright. Read `film-formats`: it is one film, laid out again with `format({ to: "9:16" })`, never squeezed or cropped.
+- A named place tells the format: TikTok, Reels, Stories or "Instagram" is upright. Before the first shot: `variables({ size: { w: 1080, h: 1920 } })`. A film with shots is laid out again with `format`, never squeezed or cropped: read `film-formats`.
 - In `to`, `from` and `steps`, `x` and `y` count from the design, and `w`, `h`, `radius` and `scale` are what they become. `scale` takes along what is inside a frame, `w` and `h` do not.
 - A box a little too narrow wraps its line without a word of warning. Give words that move room to spare.

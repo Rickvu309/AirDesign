@@ -16,6 +16,7 @@ import {
   fitsScreenshots,
   sentWithoutScreenshots,
 } from "@airdesign/catalog"
+import type { Product } from "@airdesign/doom"
 import type { AiraRequest } from "@/aira/aira-target"
 import { cappedScreenshots } from "@/aira/aira-answers"
 import { unfinished } from "@/aira/aira-run"
@@ -54,6 +55,16 @@ export function userMessage(
   const instruction = text === "" ? [] : [{ type: "text" as const, text }]
   return { role: "user", content: [...answers, ...sources, ...context, ...instruction] }
 }
+
+const autoSizes = {
+  deck: "It opened in the size the person's slides usually have. Leave it so unless what they ask for calls for the other one: 1440 by 1080 when they name an iPad, an older projector or print, 1920 by 1080 when they name a wide screen or a video call.",
+  page: "Set it to the size in your new-page guide that fits what the person asks for. Keep Portrait when nothing they say calls for another.",
+  motion:
+    "It opened wide, 1920 by 1080. Set 1080 by 1920 for a phone, such as a story, a reel or a short, and 1080 by 1080 for a square post. Keep it wide when nothing they say calls for another.",
+} as const satisfies Readonly<Record<Product, string>>
+
+const autoSizeNote = (product: Product) =>
+  `The size of this file is on Auto, so you choose it, even where a guide says that a size never changes. ${autoSizes[product]} Before you design, while the file holds nothing but the title it opened with, change it with variables({ size: { w, h } }). Later, change the size only when they ask for another format.`
 
 function isNote(block: { readonly type: string; readonly text?: string }): boolean {
   return block.type === "text" && block.text?.startsWith(airaNotePrefix) === true
@@ -203,7 +214,14 @@ function withLast(sent: ModelMessage, text: string, over = 0): ModelMessage {
   return { ...sent, content: [...content.slice(0, content.length - over), { type: "text", text }] }
 }
 
-export const withFilm = (sent: ModelMessage, film: string) => withLast(sent, `${filmWords}${film}`)
+export const withAutoSize = (sent: ModelMessage, product: Product) =>
+  withLast(sent, `${airaNotePrefix}${autoSizeNote(product)}`)
+
+export function withFilm(sent: ModelMessage, film: string): ModelMessage {
+  const last = typeof sent.content === "string" ? undefined : sent.content.at(-1)
+  if (last?.type !== "text" || !isNote(last)) return withLast(sent, `${filmWords}${film}`)
+  return withLast(sent, `${last.text}\n${filmWords.slice(airaNotePrefix.length)}${film}`, 1)
+}
 
 function filmIn({ content }: ModelMessage): string | undefined {
   const last = typeof content === "string" ? undefined : content.at(-1)
@@ -211,7 +229,7 @@ function filmIn({ content }: ModelMessage): string | undefined {
 }
 
 function withNote(history: readonly ModelMessage[], sent: ModelMessage, run: Run): ModelMessage {
-  if (sent.role !== "user") return sent
+  if (sent.role !== "user" || (typeof sent.content !== "string" && sent.content.some(isNote))) return sent
   const current = run.rows.find(unfinished)
   const outline = run.rows.map(({ key, title, job, evidence, block }) =>
     block !== undefined

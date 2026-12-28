@@ -63,12 +63,14 @@ export const homeCopy = {
   renameFailed: "Couldn’t rename file",
   headlineShow: { opening: "What do you", styled: "want", closing: "to", answer: "launch?", hand: "You" },
   newFile: "New",
+  kinds: { deck: "Deck", page: "Page", motion: "Motion" },
+  autoSize: "Auto",
   makes: (name: string) => `What to make: ${name}`,
   pageOf: (size: string) => `${size} page`,
   chose: { deck: "Make this a deck.", page: "Make this a page." },
 } as const
 
-type PageSizeWords = { readonly name: string; readonly size: string }
+export type SizeWords = { readonly name: string; readonly size: string }
 
 export const pageSizeWords = {
   portrait: { name: "Portrait", size: "1080 × 1350 px" },
@@ -76,4 +78,14 @@ export const pageSizeWords = {
   story: { name: "Story", size: "1080 × 1920 px" },
   a4: { name: "A4", size: "210 × 297 mm" },
   poster: { name: "Poster", size: "297 × 420 mm" },
-} as const satisfies Readonly<Record<FormatOf<"page">, PageSizeWords>>
+} as const satisfies Readonly<Record<FormatOf<"page">, SizeWords>>
+
+export const sizeWords = {
+  deck: { wide: { name: "Wide", size: "16:9" }, standard: { name: "Standard", size: "4:3" } },
+  page: pageSizeWords,
+  motion: {
+    wide: { name: "Wide", size: "16:9" },
+    tall: { name: "Upright", size: "9:16" },
+    square: { name: "Square", size: "1:1" },
+  },
+} as const satisfies { readonly [P in Product]: Readonly<Record<FormatOf<P>, SizeWords>> }

@@ -34,7 +34,7 @@ async function paste(composer, clipboardData) {
 export default async function drive(kit) {
   const { page, post, capture, note, doomRoutes, aira, signIn, repo } = kit
   const { cookie } = await signIn()
-  await page.goto("/s")
+  await page.goto("/s?product=deck&format=wide")
   await page.locator("[data-editor-ready]").waitFor()
   const deck = new URL(page.url()).pathname.split("/").at(-1)
   const opened = (await post(doomRoutes.open, { deck }, cookie)).json

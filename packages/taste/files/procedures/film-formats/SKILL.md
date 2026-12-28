@@ -7,7 +7,7 @@ description: "Run when a film of layers is needed upright, square or wide as wel
 
 The story, the words, the moves, the beats and the sound are the same film. **Where things stand, how large they are, how lines break and where the camera looks is drawn again for each format.** An upright film that shows the wide one smaller, or its middle cut out, is not finished.
 
-**The place names the format, so don't ask.** TikTok, Reels, Shorts, Stories, or "Instagram" alone: 9:16. A post in a feed or an ad in one: 1:1. A website, YouTube, X, LinkedIn, Product Hunt, or no place at all: 16:9. A film starts wide and has no size to set: finish it wide first, then lay out the format they need. That one gets the care, because it is the one they post.
+**The place names the format, so don't ask.** TikTok, Reels, Shorts, Stories, or "Instagram" alone: 9:16. A post in a feed or an ad in one: 1:1. A website, YouTube, X, LinkedIn, Product Hunt, or no place at all: 16:9. Before the first shot, `variables({ size: { w: 1080, h: 1920 } })` makes the film itself upright, and 1080 by 1080 square. A film with shots keeps its size: finish it, then lay out the format they need. The one they post gets the care.
 
 End your answer with where it is: on a computer, the three small frames beside Export show each format, and Export makes the one on the screen. Never tell anybody to crop.
 

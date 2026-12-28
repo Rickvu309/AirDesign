@@ -38,7 +38,7 @@ type File = {
   copiedFrom?: string
 }
 
-const paths: Record<Section, string> = { recents: "/", "all-decks": "/all", trash: "/trash" }
+const paths: Record<Section, string> = { recents: "/recents", "all-decks": "/all", trash: "/trash" }
 const listed = ({ deck, name, product, starred, size, copiedFrom }: File, at: number) => ({
   deck,
   name,

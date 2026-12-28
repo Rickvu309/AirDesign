@@ -1,7 +1,6 @@
 import { productDefaults } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react"
-import { replaceDeckAddress } from "@/lib/slide-address"
 import { TemplateOverlays, templatePills, useTemplateMode, useTemplateStart } from "./shell/index"
 import { HeadRow, HeadRule, PanelHead } from "./slide-list/index"
 import { ExportControl } from "@/export/export-control"
@@ -503,7 +502,6 @@ export function Editor({
   const shareLive = open.remote === undefined
   const opening = useDoomDeck(id, {
     ...asked,
-    arrived: (made) => replaceDeckAddress(window.history, window.location, made),
     measure: () => measuring.current,
     ...open,
   })

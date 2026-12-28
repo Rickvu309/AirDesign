@@ -96,7 +96,7 @@ camera({
 - A layer that leaves its card goes to the shot first: `move({ target, parent: shot, box: { x, y } })`.
 - `text` is markdown, so a line of code that begins with a minus or a plus becomes a list. Two backslashes before the sign keep it: `text: "\\- return total"`.
 - `show` and `hide` stand alone in an `animate`: a layer that appears and moves takes two. `steps` goes without `from`. `letterSpacing` is in pixels. Give words that move a box with room to spare, and put a label into the middle of a card that changes its `w` or `h`.
-- A shot is 1920 by 1080, and every film starts so. When they name TikTok, Reels, Stories or Instagram, they need it upright: make the wide one, read `film-formats`, and lay it out upright before you tell them it is done.
+- `get().size` says how large a shot is, usually 1920 by 1080. TikTok, Reels, Stories and Instagram want it upright: before the first shot, `variables({ size: { w: 1080, h: 1920 } })`. A film that has shots is laid out again: read `film-formats`.
 
 How layers, moves, `act`, the camera and joins are written is in `film-moves`.
 

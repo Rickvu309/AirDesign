@@ -87,7 +87,8 @@ function AppRoutes({ path, layout, fromAira, navigate, open, onFirstFile }: Rout
   const aira = layout === "aira"
   useMessenger(path, messengerRoute(path) && !isOAuthConsentPath(window.location.pathname))
   const openDeck = useEffectEvent(navigate)
-  const home = !aira && (path === "/" || path === "/all")
+  const section = homeSection(path)
+  const home = !aira && section !== undefined && section !== "trash"
   const [listed, setListed] = useState(false)
   useEffect(() => {
     if (home && listed) return afterPaint(() => void editorModule().catch(() => undefined))
@@ -114,13 +115,13 @@ function AppRoutes({ path, layout, fromAira, navigate, open, onFirstFile }: Rout
         <PresentPage key={presented} token={presented} />
       </Suspense>
     )
-  if (path === "/" || path === "/all" || path === "/trash")
+  if (section !== undefined)
     return (
       <>
         <Home
           key={layout}
           mobile={aira}
-          section={homeSection(path)}
+          section={section}
           navigate={navigate}
           onListed={() => setListed(true)}
           {...(onFirstFile === undefined ? {} : { onFirstFile })}

@@ -8,7 +8,7 @@ type OpenOptions = NonNullable<ComponentProps<typeof Editor>["open"]>
 type Made = NonNullable<OpenOptions["made"]>
 export type FirstFile = { readonly open?: OpenOptions; readonly onFirstFile?: () => void }
 
-const showPaths: ReadonlySet<string> = new Set(["/", "/all", "/aira"])
+const showPaths: ReadonlySet<string> = new Set(["/", "/all", "/recents", "/aira"])
 const longestLoad = 8_000
 const theatre = () => import("./showtime/showtime").then((module) => module.Showtime)
 

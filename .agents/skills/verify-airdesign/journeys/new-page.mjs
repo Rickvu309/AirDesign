@@ -38,7 +38,8 @@ async function pickPage(page, format, opened = () => {}) {
   }
   const { name, size } = pageSizeWords[format]
   await press(page.getByRole("button", { name: homeCopy.newFile, exact: true }))
-  await expect(page.getByRole("menuitem").first()).toHaveText(productWords.deck.mark)
+  await expect(page.getByRole("menuitem").first()).toHaveText(homeCopy.kinds.deck)
+  await press(page.getByRole("menuitem", { name: homeCopy.kinds.page, exact: true }))
   await opened()
   await press(page.getByRole("menuitem", { name: `${name} ${size}`, exact: true }))
   return presses
@@ -87,7 +88,7 @@ export default async function drive(kit) {
 
   await page.goto("/")
   const presses = await pickPage(page, "portrait", () => capture("page-sizes"))
-  expect(presses, "a person makes a Portrait page from Home in two presses").toBe(2)
+  expect(presses, "a person makes a Portrait page from Home in three presses").toBe(3)
   await page.locator("[data-editor-ready]").waitFor()
   const made = deckAt(page)
   const start = await fileOf(made, person.cookie)
@@ -99,7 +100,7 @@ export default async function drive(kit) {
   await saysPage(page, "the editor")
   await capture("page-editor")
   note(
-    `Two presses on Home made page ${made}: product page, ${start.size.w} x ${start.size.h} on the server, and no slide or deck word in the editor.`,
+    `Three presses on Home made page ${made}: product page, ${start.size.w} x ${start.size.h} on the server, and no slide or deck word in the editor.`,
   )
 
   const words = slideListCopy.page
@@ -156,7 +157,7 @@ export default async function drive(kit) {
   await expect(card.locator("[data-deck-thumbnail]")).toBeVisible(settled)
   await boxShape(card.locator("[data-deck-thumbnail]"), portrait, "Home's thumbnail")
   await expect(
-    page.locator(`[data-deck="${deck}"]`).getByRole("img", { name: productWords.deck.mark, exact: true }),
+    page.locator(`[data-deck="${deck}"]`).getByRole("img", { name: homeCopy.kinds.deck, exact: true }),
   ).toBeVisible()
   await page
     .getByRole("group", { name: homeCopy.filter, exact: true })

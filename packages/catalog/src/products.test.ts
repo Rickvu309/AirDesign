@@ -22,7 +22,12 @@ it("lets a caller make a page, and refuses a word that names no product", () => 
 
 it("reads a film but offers it to nobody yet, neither a person nor an agent", () => {
   expect(offeredProducts).toEqual(["deck", "page"])
-  expect(productDefaults.motion).toEqual({ formats: ["wide"], outputs: [], present: false, templateImages: true })
+  expect(productDefaults.motion).toEqual({
+    formats: ["wide", "tall", "square"],
+    outputs: [],
+    present: false,
+    templateImages: true,
+  })
   expect(readCreateDeck({ product: "motion" })).toMatchObject({ ok: false, field: "product", form: "deck, page" })
 })
 

@@ -1,9 +1,14 @@
 import { useState } from "react"
 import { peekFirstRequest } from "@/lib/first-request"
-import { newFileStart } from "@/lib/new-file"
+import { autoSized, newFileStart } from "@/lib/new-file"
+import { leaveSizeOnAuto } from "@/aira/auto-size"
+import { replaceDeckAddress } from "@/lib/slide-address"
 import type { OpenOptions } from "./use-deck"
 
-type Asked = { readonly request?: string | undefined; readonly asked: Pick<OpenOptions, "source" | "start"> }
+type Asked = {
+  readonly request?: string | undefined
+  readonly asked: Pick<OpenOptions, "source" | "start" | "arrived">
+}
 
 function read(search: string): Asked {
   const request = peekFirstRequest()
@@ -12,7 +17,11 @@ function read(search: string): Asked {
     request,
     asked: {
       ...(request === undefined ? {} : { source: "aira" }),
-      ...(start.product === "deck" ? {} : { start }),
+      ...(start.product === "deck" && autoSized(start) ? {} : { start }),
+      arrived: (deck) => {
+        if (autoSized(start)) leaveSizeOnAuto(deck)
+        replaceDeckAddress(window.history, window.location, deck)
+      },
     },
   }
 }

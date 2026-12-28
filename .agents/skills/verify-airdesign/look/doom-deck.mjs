@@ -68,7 +68,7 @@ export async function landNodes(kit, opened, nodes) {
 export async function openDoomDeck(kit, nodes = []) {
   const { page } = kit
   const { cookie } = await kit.signIn()
-  await page.goto("/s")
+  await page.goto("/s?product=deck&format=wide")
   await page.locator("[data-editor-ready]").waitFor()
   const deck = new URL(page.url()).pathname.slice("/s/".length)
   const fold = (await kit.post(kit.doomRoutes.open, { deck }, cookie)).json.fold

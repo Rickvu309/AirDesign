@@ -196,7 +196,7 @@ test("Recents keeps wide previews close to a slide's shape, and All files shows 
   const deck = new URL(page.url()).pathname.split("/").at(-1)
   const preview = page.locator(`[data-deck="${deck}"] [data-deck-preview]`)
   const aspect = () => preview.evaluate(({ clientWidth, clientHeight }) => clientWidth / clientHeight)
-  await page.getByRole("link", { name: productCopy.goToDecks }).click()
+  await page.goto("/recents")
   await expect(preview).toBeVisible()
   expect(Math.abs((await aspect()) - 16 / 9)).toBeLessThan(0.05)
   await page.getByRole("link", { name: homeCopy.allFiles, exact: true }).click()
