@@ -87,6 +87,8 @@ it.each([
   "Tell our story in a 30 second video",
   "I run a yoga studio and I need a video for our new classes",
   "A video series about our farm",
+  "I have a deck. Turn it into a video",
+  "I want to have a video about our shop",
   "Cho mình một video về lớp yoga",
 ])("makes a video from %j once videos are open, and never before", (text) => {
   expect(startOfRequest(text, true)).toEqual({ product: "motion" })
@@ -99,6 +101,9 @@ it.each([
   ["A video marketing plan", "deck"],
   ["Our TikTok strategy", "deck"],
   ["TikTok launch plan", "deck"],
+  ["I need to present our TikTok to investors", "deck"],
+  ["Pitch deck for Umfell. Make videos in minutes.", "deck"],
+  ["Tôi cần phân tích một bộ phim", "deck"],
   ["Pitch deck for Umfell. We help small shops create videos.", "deck"],
   ["Slides about our app. It can make a video in one minute.", "deck"],
   ["Workshop where kids make a TikTok", "deck"],

@@ -13,7 +13,7 @@ const sameAs = [
   ["looking for", "want"],
 ] as const
 
-const greetings = list("hi hello hey aira please ok okay so chào chao em nhé nhe")
+const greetings = list("hi hello hey aira please pls ok okay so chào chao em nhé nhe")
 
 const ones = list("a an one me us một mot 1")
 const opening = list(
@@ -24,7 +24,9 @@ const offering = list("can could would will")
 const wishing = list("need want get")
 const saying = list("i we")
 const asking = list("make create design generate build produce give need want get shoot animate")
-const askingOfOne = list("cut edit record film do")
+const askingOfOne = list("cut edit record film do have")
+const wishingInVietnamese = list("cần can muốn muon")
+const wishedInVietnamese = list("một mot 1 có co cái cai đoạn doan ngay ngắn ngan short tiktok video clip")
 const askingInVietnamese = list("làm lam tạo tao cần can muốn muon dựng dung quay cho")
 const themselves = list("mình minh tôi toi em tớ to chúng chung")
 
@@ -33,7 +35,7 @@ const telling = list("tell introduce summarize summarise present explain show an
 const changedInto = list("into to as thành thanh sang")
 
 const parting = list(
-  "about for of on in into as with from that than how why what when where who which whose and or vs with versus plan plans " +
+  "about for of on in into to as with from that than how why what when where who which whose and or vs with versus plan plans " +
     "report reports deck decks slide slides presentation poster posters flyer flyers page pages brochure card invitation strategy " +
     "script scripts workshop quiz website app kịch kich kế ke chiến chien báo bao về ve chèn chen thiệp thiep áp phích phich " +
     "rơi roi trên tren cách cach quy trinh trình",
@@ -57,7 +59,8 @@ const fields = list("business marketing sales education beginners brands creator
 const topicsInVietnamese = list("là chiến kế kịch hosting marketing call game tháng")
 const doing = /ing$/u
 const notDoing = list("marketing editing training conferencing streaming hosting pricing meeting hiring onboarding")
-const files = list("deck slides presentation poster flyer post story brochure card")
+const files = list("deck slide slides presentation poster flyer post story brochure card pager proposal trình trinh áp")
+const ownTelling = list("i we our my this here")
 const spokenInVietnamese = /[^\p{ASCII}]/u
 
 const mostBetween = 5
@@ -104,10 +107,14 @@ function isAsked(words: readonly string[], opened: number, noun: number): boolea
     const isTheirWish = wishing.has(word) && saying.has(words[verb - 1] ?? "") && words[verb - 2] === "and"
     if (verb > opened && !isTheirWish) continue
     const next = words[verb + 1]!
-    const isVietnamese = askingInVietnamese.has(word) && (word !== "cho" || themselves.has(next))
+    const between = words.slice(verb + 1, noun)
+    const isVietnamese =
+      askingInVietnamese.has(word) &&
+      (word !== "cho" || themselves.has(next)) &&
+      (!wishingInVietnamese.has(word) || between.every((each) => wishedInVietnamese.has(each)))
     const isEnglish = asking.has(word) || (askingOfOne.has(word) && ones.has(next))
     if (!isVietnamese && !(isEnglish && saysItThemselves(words, verb))) continue
-    if (isFree(words.slice(verb + 1, noun)) && namesOne(words, noun, isVietnamese)) return true
+    if (isFree(between) && namesOne(words, noun, isVietnamese)) return true
   }
   return false
 }
@@ -119,7 +126,10 @@ function isChangedInto(words: readonly string[], opened: number, noun: number): 
   return words
     .slice(0, Math.min(opened + 1, into))
     .some(
-      (word, at) => (telling.has(word) || (changing.has(word) && words[into] !== "in")) && saysItThemselves(words, at),
+      (word, at) =>
+        (telling.has(word) ||
+          (changing.has(word) && words[into] !== "in" && (word !== "make" || words[into] === "into"))) &&
+        saysItThemselves(words, at),
     )
 }
 
@@ -129,7 +139,9 @@ function isNamedAlone(words: readonly string[], ended: boolean, noun: number): b
   const next = words[noun + 1]
   const isDescribed = before.every(
     (word) =>
-      ones.has(word) || word === "đoạn" || (/^[a-z0-9]+$/u.test(word) && !parting.has(word) && !asking.has(word)),
+      ones.has(word) ||
+      word === "đoạn" ||
+      (/^[a-z0-9]+$/u.test(word) && !parting.has(word) && !asking.has(word) && !askingInVietnamese.has(word)),
   )
   if (!isDescribed) return false
   if (next === undefined) return ended || before.length > 0
@@ -155,7 +167,7 @@ export function asksForVideo(text: string): boolean {
         (isAsked(words, opened, at) || isChangedInto(words, opened, at) || (isFirst && isNamedAlone(words, ended, at)))
       )
         return true
-    if (labels && isFirst && words.some((word) => files.has(word))) return false
+    if (isFirst && (labels || !ownTelling.has(words[0]!)) && words.some((word) => files.has(word))) return false
     begun = !ended && ones.has(words[0]!) && words.length <= mostDescribing ? words : []
     isFirst = begun.length > 0
   }
