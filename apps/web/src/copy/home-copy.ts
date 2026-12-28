@@ -38,12 +38,12 @@ export const productWords = {
     allInTrashBody: "Your pages are in Trash.",
   },
   motion: {
-    mark: "Film",
-    filter: "Films",
-    foundOf: (count) => (count === 1 ? "1 film found" : `${counted.format(count)} films found`),
-    noMatchTitleOf: (query) => `No films match “${query}”`,
-    allInTrashTitle: "No films here",
-    allInTrashBody: "Your films are in Trash.",
+    mark: "Video",
+    filter: "Videos",
+    foundOf: (count) => (count === 1 ? "1 video found" : `${counted.format(count)} videos found`),
+    noMatchTitleOf: (query) => `No videos match “${query}”`,
+    allInTrashTitle: "No videos here",
+    allInTrashBody: "Your videos are in Trash.",
   },
 } as const satisfies Readonly<Record<Product, ProductWords>>
 

@@ -37,7 +37,7 @@ it("makes a film from one photo, shot by shot, as one edit each", async () => {
 it("asks for a name until the film has one", async () => {
   const { landed, fold } = await openFilm()
   const asks = "variables({ name })"
-  await landed(`variables({ name: "Blank film" })`)
+  await landed(`variables({ name: "Blank video" })`)
   expect((await landed(`insert({ kind: "shot", name: "One" })`)).note).toContain(asks)
   expect((await landed("get()")).note).not.toContain(asks)
   expect(

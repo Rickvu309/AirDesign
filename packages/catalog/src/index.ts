@@ -55,7 +55,7 @@ export {
   type AgentTemplateScope,
 } from "./template-script-wire.js"
 export { readShareAsk, shareAskFields, type ShareAsk, type ShareVerb } from "./share-script-wire.js"
-export { fileWords, productNouns } from "./product-nouns.js"
+export { fileWords, productNouns, spokenNouns } from "./product-nouns.js"
 export {
   type FileFormat,
   type FormatOf,

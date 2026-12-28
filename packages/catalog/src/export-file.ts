@@ -1,6 +1,6 @@
 import type { Product, ProductSize } from "@airdesign/doom"
 
-import { productNouns } from "./product-nouns.js"
+import { spokenNouns } from "./product-nouns.js"
 
 export const exportFormats = ["pdf", "pptx", "png"] as const
 
@@ -22,7 +22,7 @@ const screenSharpness = { deck: 2, page: 1, motion: 1 } as const satisfies Reado
 export function exportBaseName(name: string, product: Product): string {
   const spaced = name.replace(unsafe, " ").replace(/\s+/g, " ").trim()
   const kept = [...spaced].slice(0, nameLimit).join("").replace(trailing, "")
-  return kept === "" ? `Blank ${productNouns[product].file.one}` : kept
+  return kept === "" ? `Blank ${spokenNouns[product].file.one}` : kept
 }
 
 export function pngSize(size: ProductSize, paper: SlideSize | undefined): SlideSize {

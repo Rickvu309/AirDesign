@@ -144,7 +144,7 @@ export const airaCopy = {
   readingFiles: "Reading files…",
   sendsWhenReady: "This sends when your pictures are ready. Change it to stop it.",
   photosKept: (sent: number) =>
-    `Your photos are all in the film. Aira sees ${sent === 0 ? "none of them" : sent === 1 ? "one of them" : `${String(sent)} of them`} with this message.`,
+    `Your pictures are all in the video. Aira sees ${sent === 0 ? "none of them" : sent === 1 ? "one of them" : `${String(sent)} of them`} with this message.`,
   reattachFiles: "Attach the original files again to retry.",
   fileRefusal: {
     type: "Choose a PDF, text, Markdown, CSV, PNG, JPEG, or WebP file.",

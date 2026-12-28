@@ -3,7 +3,7 @@ import type { StartLayout } from "./title-placeholders.js"
 import { gridPiece } from "./grid-piece.js"
 
 export const starts: StartLayout = {
-  deckName: { deck: "Blank deck", page: "Blank page", motion: "Blank film" },
+  deckName: { deck: "Blank deck", page: "Blank page", motion: "Blank video" },
   title: { name: "Title", chars: "Untitled" },
   subtitle: { name: "Subtitle", chars: "Subtitle" },
   slideName: { deck: "Slide", page: "Page", motion: "Shot" },

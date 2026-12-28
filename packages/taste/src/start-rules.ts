@@ -1,7 +1,7 @@
 import type { StartLayout } from "./templates/slide-placeholders.js"
 
 export const startRules: StartLayout = {
-  deckName: { deck: "Blank deck", page: "Blank page", motion: "Blank film" },
+  deckName: { deck: "Blank deck", page: "Blank page", motion: "Blank video" },
   title: { name: "Title", chars: "Untitled" },
   subtitle: { name: "Subtitle", chars: "Subtitle" },
   slideName: { deck: "Slide", page: "Page", motion: "Shot" },
