@@ -1,8 +1,10 @@
 import { X } from "lucide-react"
 import { type ReactNode, useState } from "react"
 import { Button } from "@/components/ui/button"
+import { Tiles } from "@/components/ui/tiles"
 import { filmCopy } from "@/copy/film-copy"
 import { cn } from "@/lib/class-names"
+import type { AiraNow } from "@/aira/aira-remote"
 import { useShownPicture } from "../deck-session/index"
 import type { Material } from "./film-photos"
 import { picturesIn, shownAsset } from "./film-tray"
@@ -63,14 +65,14 @@ export function FilmStart({
   wide,
   photos,
   working,
-  closed,
+  talk,
   onStop,
 }: {
   readonly deck: string
   readonly wide: FilmRead["wide"]
   readonly photos: FilmPhotos
   readonly working: boolean
-  readonly closed: boolean
+  readonly talk: AiraNow | null
   readonly onStop: (key: number) => void
 }) {
   const shown = [
@@ -105,12 +107,17 @@ export function FilmStart({
           ))}
         </div>
       )}
-      <div className="flex shrink-0 flex-col gap-2 text-center">
+      <div className="flex shrink-0 flex-col items-center gap-2 text-center">
+        {working && talk?.answering !== true ? (
+          <span className="mb-3">
+            <Tiles size={31} />
+          </span>
+        ) : null}
         <h1 className="text-[length:var(--type-title)] leading-tight font-medium text-balance text-foreground">
           {working ? words.working : words.none}
         </h1>
         <p className="text-[length:var(--type-body)] text-pretty text-muted-foreground">
-          {working ? words.lands : closed ? words.connect : words.ask}
+          {working ? words.lands : talk?.closed === true ? words.connect : words.ask}
         </p>
       </div>
     </div>

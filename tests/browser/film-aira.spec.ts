@@ -122,12 +122,14 @@ test("one phone screenshot stands in the middle while Aira works, and a name tak
   }
   await expect.poll(async () => Math.abs((await middle(picture)) - (await middle(start)))).toBeLessThan(2)
   expect((await picture.boundingBox())?.height).toBeGreaterThan(300)
+  await expect(start.locator("[data-tiles]")).toBeVisible()
   stack.release()
 
   const renamed = (name: string) => page.getByRole("button", { name: `Rename video: ${name}` })
   await expect(renamed("A kettle that sings")).toBeVisible()
   await expect(composer).toHaveValue("")
   await expect(side.locator('[aria-busy="true"]')).toHaveCount(0)
+  await expect(start.locator("[data-tiles]")).toHaveCount(0)
   await start.click({ position: { x: 5, y: 5 } })
   await page.keyboard.press("ControlOrMeta+z")
   await expect(renamed("Blank video")).toBeVisible()

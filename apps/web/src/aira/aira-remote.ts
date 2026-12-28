@@ -10,7 +10,7 @@ import type { WelcomeStarter, WelcomeSuggestions } from "@/aira/aira-welcome"
 import type { AiraOpening } from "@/aira/aira-opening"
 import type { TakenBack } from "@/aira/aira-undo"
 import type { AiraPointing } from "@/aira/use-target-until-dismissed"
-import type { AiraEnd, AiraExchange, OtherFile } from "@/aira/aira-chat"
+import type { AiraChat, AiraEnd, AiraExchange, OtherFile } from "@/aira/aira-chat"
 import { chatTitle, pastGreeting } from "@/aira/aira-chat-title"
 
 export type AiraRemote = {
@@ -41,6 +41,7 @@ export type AiraNow = {
   readonly end?: AiraEnd | undefined
   readonly answers?: readonly (readonly string[])[]
   readonly answering: boolean
+  readonly making?: boolean
   readonly closed?: boolean
   readonly settled: boolean
   readonly busy?: boolean
@@ -77,6 +78,21 @@ export function airaNow(exchanges: readonly AiraExchange[], answering: boolean, 
     others: last?.others ?? [],
     unfinished: unfinishedIn(exchanges),
   }
+}
+
+export function makingShots({ history, exchanges }: Pick<AiraChat, "history" | "exchanges">): boolean {
+  if (exchanges.at(-1)?.end !== "working") return false
+  return !history.some(
+    ({ role, content }) =>
+      role === "assistant" &&
+      typeof content !== "string" &&
+      content.some(
+        (block) =>
+          block.type === "tool_use" &&
+          typeof block.input.script === "string" &&
+          /kind:\s*["']shot["']/u.test(block.input.script),
+      ),
+  )
 }
 
 export type AiraReach = {

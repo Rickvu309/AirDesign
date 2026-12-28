@@ -10,6 +10,7 @@ import {
 } from "react"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import { Button } from "@/components/ui/button"
+import { Tiles } from "@/components/ui/tiles"
 import { filmCopy } from "@/copy/film-copy"
 import { filmTimeCopy as time } from "@/copy/film-time-copy"
 import { cn } from "@/lib/class-names"
@@ -34,6 +35,7 @@ import { useRoom } from "./use-room"
 
 const leastBeat = 14
 const tileHeight = 80
+const nextWidth = 80
 const settle = { duration: 180, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
 
 type Edits = {
@@ -186,6 +188,7 @@ export function FilmTimeline({
   player,
   lengths: { rooms, times, draft, onDraft, onLength },
   readOnly,
+  toCome,
   moving,
   shotMenu,
   onAsk,
@@ -198,6 +201,7 @@ export function FilmTimeline({
   readonly player: FilmPlayer
   readonly lengths: ReturnType<typeof useLengths>
   readonly readOnly: boolean
+  readonly toCome: boolean
   readonly moving: ShotMoving
   readonly shotMenu: ShotMenu
 }) {
@@ -206,7 +210,8 @@ export function FilmTimeline({
   const touched = useRef(false)
   const total = beatsOf(shown)
   const fits = draft?.span ?? total
-  const beatWidth = Math.max(leastBeat, room.width / fits)
+  const next = toCome ? nextWidth : 0
+  const beatWidth = Math.max(leastBeat, (room.width - next) / fits)
   const current = useSyncExternalStore(player.frame.subscribe, () => shotAt(shown, player.frame.get()))
   useLayoutEffect(() => {
     const follow = () => {
@@ -279,9 +284,9 @@ export function FilmTimeline({
         {...edits}
       />
       <div ref={scroller} className="overflow-x-auto overflow-y-hidden px-3">
-        <div ref={setHost}>
+        <div ref={setHost} className="flex items-end">
           <div
-            className="relative"
+            className="relative shrink-0"
             style={{ width: total * beatWidth }}
             onPointerDown={(event) => {
               touched.current = event.pointerType === "touch"
@@ -403,6 +408,15 @@ export function FilmTimeline({
             <div style={{ height: lineRoom }} />
             {carried === -1 ? <Playhead film={shown} player={player} beatWidth={beatWidth} /> : null}
           </div>
+          {toCome ? (
+            <span
+              data-film-to-come
+              className="flex shrink-0 items-center justify-center rounded-md bg-muted"
+              style={{ width: nextWidth, height: tileHeight }}
+            >
+              <Tiles size={23} />
+            </span>
+          ) : null}
         </div>
       </div>
       <ShorterNote

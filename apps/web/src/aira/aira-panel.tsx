@@ -37,7 +37,7 @@ import { askToNotify, canAskToNotify, isLongRun, notifyFinished } from "@/aira/a
 import { useKeptDraft, useLostPictures } from "@/aira/aira-draft"
 import { useOpenProduct } from "@/lib/open-product"
 import type { AiraStart } from "@/aira/aira-start"
-import { airaNow, useAiraNow, useAiraRemote, type AiraReach } from "@/aira/aira-remote"
+import { airaNow, makingShots, useAiraNow, useAiraRemote, type AiraReach } from "@/aira/aira-remote"
 
 export function AiraPanel({
   deck,
@@ -141,7 +141,12 @@ export function AiraPanel({
         ? airaCopy.malformedBlocked
         : limit
   useAiraNow(
-    { ...airaNow(chat.exchanges, answering, !busy && queued.length === 0), closed: off || notOffered, busy },
+    {
+      ...airaNow(chat.exchanges, answering, !busy && queued.length === 0),
+      closed: off || notOffered,
+      busy,
+      making: makingShots(chat),
+    },
     onNow,
   )
   const { coming, attach } = useBroughtFiles(photos, attached, blocked === undefined && !working, () => release())
