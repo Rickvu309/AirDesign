@@ -404,3 +404,24 @@ it("keeps a join silent beside the shot's own sound without hiding a layer that 
   expect(beside("none")).toEqual(beside())
   expect(heard({}, { timing: { beats: 8, join: { how: "push", sound: "hit" } } })).toEqual([])
 })
+
+it("hears rows tied to the first as one run, which the first one's sound changes as a whole", () => {
+  const from = { x: 200, opacity: 0 }
+  const row = (plus: number, more: object = {}) => [
+    { with: { layer: on("r:0"), move: 1 }, plus, for: 0.5, from, ...more },
+  ]
+  const all = (lead: object = {}, last: object = {}): Said => ({
+    "r:0": [{ at: 1, for: 0.5, from, ...lead }],
+    "r:1": row(0.3),
+    "r:2": row(0.6, last),
+  })
+  const [run, ...more] = heard(all())
+  expect(more).toEqual([])
+  expect(run).toMatchObject({ sound: "land", layer: "r:0", move: 1 })
+  expect(run!.each).toHaveLength(3)
+  expect(heard(all({ sound: "none" }))).toEqual([])
+  expect(heard(all({ sound: { loud: 0.5 } }))[0]!.loud).toBeCloseTo(run!.loud / 2)
+  const [two, own] = [heard(all({}, { sound: "ding" })), heard(all({}, { from: { x: 300 } }))]
+  expect(said(two)).toContain("ding")
+  expect(own.map(({ layer }) => layer)).toEqual(["r:0", "r:1", "r:2"])
+})

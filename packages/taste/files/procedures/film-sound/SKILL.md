@@ -11,7 +11,7 @@ You can't hear the film. You can place its sounds so that they are right.
 
 What moves makes its own quiet sound, on the beat you see it, on its side of the picture. You write nothing for it.
 
-- A press clicks. Typing has a key for each letter. A number ticks and rings on its last digit. A dragged card is set down. A layer that travels lands with a note at each place it stops: the higher in the picture, the higher the note, so rows moved `by: "child"` play a tune. What opens or grows quickly pops, a large one passes with air. What leaves, a scroll, a fast camera and a join pass with air.
+- A press clicks. Typing has a key for each letter. A number ticks and rings on its last digit. A dragged card is set down. A layer that travels lands with a note at each place it stops: the higher in the picture, the higher the note, so rows moved `by: "child"`, or by `targets` with `every`, play a tune. The sound of the first row's move changes the whole run. What opens or grows quickly pops, a large one passes with air. What leaves, a scroll, a fast camera and a join pass with air.
 - Fades, small nudges, slow drifts, closings, small words that come in pieces and the pointer on its way are silent.
 - The name rings: the largest words of the last shot, when they have arrived, if no press, typing or count follows and it is no more than 10 beats from the end.
 - `music: "calm"` is the bed under it, unless you choose another. It swells while things happen, falls while the picture rests, holds its breath before a press that stands apart and opens on the name. So **pictures that rest make the sound good**: nothing before the great moment is what makes it great.

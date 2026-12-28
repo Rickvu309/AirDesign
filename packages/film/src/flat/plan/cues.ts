@@ -6,6 +6,7 @@ import { shownBy, typedShares } from "../type/typed.js"
 import type { Look } from "./camera.js"
 import { addedOf, arriving, flownOf, givenOf, isSilent, joinedOf, strongOf, tuned } from "./given.js"
 import { nameIn } from "./name.js"
+import { rowKey, runsOf } from "./runs.js"
 import {
   between,
   comes,
@@ -72,6 +73,7 @@ export function cuesOf(heard: Heard): readonly Cue[] {
   const spots = spotsOf(heard)
   const { sighted, spotOf, stirsOf, travelsOf, rolledOf, lineOf } = spots
 
+  const runs = runsOf(motion)
   const pointers = new Set(
     presses.flatMap(({ at, by, on }) => {
       const there = spotOf(by, at)
@@ -130,8 +132,7 @@ export function cuesOf(heard: Heard): readonly Cue[] {
     return [...(each.length === 0 ? [] : [ticks]), { at: ends, sound: "ding", loud: 0.7, ...place }]
   }
 
-  function rows(node: Resolved, span: Span): readonly Cue[] {
-    const found = node.children.slice(0, most).flatMap(({ id }) => stirsOf(id, span))
+  function rows(found: readonly Travel[]): readonly Cue[] {
     const landed = found
       .filter(({ to, way, grows, slow }) => to.seen && !slow && (way >= far.child || grows >= grown.layer))
       .toSorted((one, other) => one.at - other.at)
@@ -213,11 +214,14 @@ export function cuesOf(heard: Heard): readonly Cue[] {
     if (says(move, ["count"])) return counted(layer, node, span)
     if (pointers.has(layer)) return []
     if (rides(layer, move)) return carried(layer, move)
-    if (move.by === "child") return rows(node, span)
+    if (move.by === "child") return rows(node.children.slice(0, most).flatMap(({ id }) => stirsOf(id, span)))
     if (move.by !== undefined || move.part !== undefined || says(move, ["mask", "reveal"]))
       return pieces(layer, move, span)
     if (says(move, ["scroll"])) return rolled(layer, span)
-    if (!says(move, shifts)) return []
+    if (!says(move, shifts) || runs.tied.has(rowKey(layer, move.id))) return []
+    const run = runs.rows.get(rowKey(layer, move.id))
+    if (run !== undefined)
+      return rows(run.slice(0, most).flatMap((row) => stirsOf(row.layer, spans.get(row.layer)!.get(row.move)!)))
     return travelsOf(layer, move, span).flatMap((travel) => went(layer, move, travel))
   }
 
