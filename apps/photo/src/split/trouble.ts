@@ -8,7 +8,7 @@ type Said = { readonly ink: Ink; readonly unsure?: boolean | undefined }
 const fewest = 8
 const longLine = 7
 const steep = 0.02
-const [grainy, busy] = [0.4, 4]
+const [grainy, squeezed, busy] = [0.25, 0.4, 8]
 const mostEven = 0.62
 const tiny = 8
 const mostUnsure = 1 / 3
@@ -56,11 +56,12 @@ function evenIn({ rgb, width, height }: Bitmap): number {
 export function troubleIn(picture: Bitmap, texts: readonly Said[], by = 1): Trouble | undefined {
   if (texts.length < fewest) return undefined
   const grains = texts.map(({ ink }) => grainBy(picture, ink.box)).toSorted((a, b) => a - b)
-  const grain = grains[grains.length >> 2]!
+  const grainAt = (share: number) => grains[Math.floor(share * (grains.length - 1))]!
+  const isBusy = grainAt(0.5) > busy
   const slopes = texts.flatMap(({ ink }) => (ink.box.w > longLine * ink.box.h ? [slopeOf(ink)] : []))
   if (slopes.length > 1 && Math.abs(middleOf(slopes)) > steep) return "angled"
-  if (grain > grainy && grain < busy && evenIn(picture) < mostEven) return "photo"
+  if (grainAt(0.1) > grainy && !isBusy && evenIn(picture) < mostEven) return "photo"
   if (middleOf(texts.map(({ ink }) => ink.box.h)) * by < tiny) return "small"
   const doubts = texts.filter(({ unsure }) => unsure === true).length
-  return grain > grainy && doubts > mostUnsure * texts.length ? "small" : undefined
+  return grainAt(0.25) > squeezed && !isBusy && doubts > mostUnsure * texts.length ? "small" : undefined
 }
