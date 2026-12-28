@@ -2,7 +2,7 @@ import { photoViewPath } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { prepareDoomFonts } from "@airdesign/render"
 import { filmMedia } from "./film-media"
-import { filmOf, readFilm } from "./read-film"
+import { type AnyFilm, filmOf, readFilm } from "./read-film"
 import { layersReader } from "./read-layers"
 
 const smallWait = 4000
@@ -27,6 +27,12 @@ function smallMedia(deck: string) {
   }
 }
 
+function asFile(image: ImageBitmap, as: ImageEncodeOptions): Promise<Blob> {
+  const sheet = new OffscreenCanvas(image.width, image.height)
+  sheet.getContext("bitmaprenderer")?.transferFromImageBitmap(image)
+  return sheet.convertToBlob(as)
+}
+
 async function drawn(deck: string, view: doom.Doom): Promise<Picture | null> {
   const { filmPicture, layersShot } = await import("@airdesign/film/layers")
   const slides = doom.slidesOf(view).map(({ id }) => id)
@@ -38,13 +44,18 @@ async function drawn(deck: string, view: doom.Doom): Promise<Picture | null> {
     if (picture === null) return null
     const { image, whole } = picture
     const { width, height } = image
-    const sheet = new OffscreenCanvas(width, height)
-    sheet.getContext("bitmaprenderer")?.transferFromImageBitmap(image)
-    const file = await sheet.convertToBlob({ type: "image/webp", quality: 0.9 })
+    const file = await asFile(image, { type: "image/webp", quality: 0.9 })
     return { address: URL.createObjectURL(file), width, height, whole }
   } finally {
     fonts.release()
   }
+}
+
+export async function filmCover(deck: string, film: AnyFilm, short: number): Promise<Blob | null> {
+  const { filmPicture } = await import("@airdesign/film/layers")
+  const picture = await filmPicture({ film, ...filmMedia(deck), short })
+  if (picture === null || !picture.whole) return null
+  return asFile(picture.image, { type: "image/png" })
 }
 
 type Held = { readonly rev: number; readonly picture: Promise<Picture | null> }

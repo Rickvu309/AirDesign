@@ -142,7 +142,10 @@ test("a film plays as it grows: no shot that arrives is cut off, passed over or 
     [2.3, 1],
     [4.3, 0],
   ] as const)
-    expect(seen.filter(([, at]) => at >= from && at < from + 1.6).map(([of]) => of)).toContain(ground)
+    expect(
+      seen.filter(([, at]) => at >= from && at < from + 1.6).map(([of]) => of),
+      JSON.stringify(seen),
+    ).toContain(ground)
 
   await expect(page.getByRole("button", { name: filmCopy.play, exact: true })).toBeVisible()
   const front = watched(page, 6.5, 0.4)
@@ -161,4 +164,79 @@ test("a film plays as it grows: no shot that arrives is cut off, passed over or 
     for (let frame = 0; frame < 20; frame++) await new Promise(requestAnimationFrame)
   })
   await expect(clock(page)).toHaveText("0:00.0 / 0:08.5")
+})
+
+test("a film whose kept pictures come late still shows each shot in its own time", async ({ page, context, stack }) => {
+  await page.setViewportSize({ width: 960, height: 600 })
+  await page.addInitScript(() => {
+    const Real = window.Worker
+    window.Worker = class extends Real {
+      constructor(url: string | URL, options?: WorkerOptions) {
+        super(url, options)
+        if (!String(url).includes("play.worker")) return
+        this.addEventListener("message", (event) => {
+          if (event.data.kind !== "frame") return
+          event.data.image.close()
+          event.stopImmediatePropagation()
+        })
+      }
+    }
+  })
+  const { deck, cookie } = await emptyFilm(page, context, stack)
+  const [one, other] = filmGrounds
+  await stack.toolBlocks("airdesign_execute", { deck, script: plain("First", one) + plain("Second", other) }, cookie)
+  await page.goto(`/s/${deck}`)
+  await opened(page)
+  const all = watched(page, 4, 3.9)
+  await page.getByRole("button", { name: filmCopy.play, exact: true }).click()
+  const grounds = (await all).filter(([, at]) => at >= 2.3).map(([of]) => of)
+  expect(grounds.length).toBeGreaterThan(1)
+  expect(new Set(grounds)).toEqual(new Set([1]))
+})
+
+test("a film says which typeface is missing until it loads, and its video comes with sound and a cover", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const [family] = ["Lora"]
+  const isLost = (url: URL) => url.pathname.startsWith("/fonts/") && url.searchParams.get("family") === family
+  let fail = () => {}
+  const failing = new Promise<void>((resolve) => (fail = resolve))
+  await page.route(isLost, async (route) => {
+    await failing
+    await route.abort()
+  })
+  await page.setViewportSize({ width: 960, height: 600 })
+  const { deck, cookie } = await emptyFilm(page, context, stack)
+  const words = `const one = insert({ kind: "shot", name: "Only", beats: 1, ground: "${filmGrounds[0]}" })
+insert({ parent: one, kind: "text", name: "Said", text: "Hello", font: "${family}", size: 300, box: { x: 160, y: 120, w: 1200, h: 360 } })`
+  await stack.toolBlocks("airdesign_execute", { deck, script: words }, cookie)
+  await page.goto(`/s/${deck}`)
+  await opened(page)
+  const loading = page.getByText(filmCopy.loadingTypeface([family!]))
+  await expect(loading).toBeVisible()
+  fail()
+  const notice = page.getByText(filmCopy.lostTypeface([family!]))
+  await expect(notice).toBeVisible()
+  const picture = () => page.locator("[data-film-stage]").evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL())
+  const before = await picture()
+  await page.unroute(isLost)
+  await page.getByRole("button", { name: filmCopy.retry }).click()
+  await expect(loading).toBeVisible()
+  await expect(loading).toBeHidden()
+  await expect(notice).toBeHidden()
+  await expect.poll(async () => (await picture()) === before).toBe(false)
+
+  await page.getByRole("button", { name: filmCopy.export.action }).click()
+  await page.getByRole("radio", { name: filmCopy.export.sizes[720] }).click()
+  await page.getByRole("radio", { name: filmCopy.export.qualities.quick }).click()
+  const video = page.waitForEvent("download")
+  await page.getByRole("button", { name: filmCopy.export.make }).click()
+  expect((await readFile(await (await video).path())).includes("mp4a")).toBe(true)
+  await page.getByRole("radio", { name: filmCopy.export.sizes[1080] }).click()
+  const cover = page.waitForEvent("download")
+  await page.getByRole("button", { name: filmCopy.export.cover }).click()
+  const drawn = await readFile(await (await cover).path())
+  expect([drawn.readUInt32BE(16), drawn.readUInt32BE(20)]).toEqual([1280, 720])
 })

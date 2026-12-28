@@ -33,6 +33,11 @@ export const filmCopy = {
     at: (now: string, end: string) => `${now} of ${end}`,
     again: "Play again",
   },
+  loadingTypeface: (names: readonly string[]) => `Loading ${names.join(", ")}…`,
+  lostTypeface: (names: readonly string[]) =>
+    names.length === 1
+      ? `${names.join()} couldn't load, so its words are in another typeface.`
+      : `${names.slice(0, -1).join(", ")} and ${names.slice(-1).join()} couldn't load, so their words are in another typeface.`,
   start: {
     opening: {
       title: "What are you launching?",
@@ -184,6 +189,9 @@ export const filmCopy = {
     stop: "Stop",
     made: "The video is in your downloads.",
     again: "Save it again",
+    cover: "Save a cover",
+    covering: "Drawing the cover",
+    noCover: "The cover couldn't be drawn. Check your connection, then try again.",
     failed: "The video couldn't be made. Check your connection or choose a smaller size, then try again.",
   },
   tools: "What the shot does",

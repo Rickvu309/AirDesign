@@ -19,6 +19,7 @@ import {
   videoQualities,
   videoSizes,
 } from "./film-export"
+import { type Cover, SaveCover } from "./film-cover"
 import { type FilmFormats, useFilmFormats } from "./film-formats"
 import { useWatchedValue } from "@/lib/watched"
 import { clockShown, lengthOf } from "@/film-watch/film-time"
@@ -184,6 +185,8 @@ export function ExportControl({
   name,
   shown,
   shape,
+  deck,
+  typefaces,
   onBusy,
   say,
 }: {
@@ -192,6 +195,8 @@ export function ExportControl({
   readonly name: string
   readonly shown: AnyFilm
   readonly shape: doom.FilmShape
+  readonly deck: string
+  readonly typefaces: { readonly lost: readonly string[]; readonly trying: boolean }
   readonly onBusy: (busy: boolean) => void
   readonly say: (text: string) => void
 }) {
@@ -203,9 +208,12 @@ export function ExportControl({
   const view = useViewWhile(client, every)
   const films = useMemo(() => (every ? once(read, view) : null), [every, read, view])
   const { making, make, stop } = useFilmExport(film.player)
+  const [exported, setExported] = useState<(Cover & { readonly lost: readonly string[] }) | null>(null)
   const { kind } = making
   const seconds = lengthOf(shown) / shown.fps
   const done = making.kind === "idle" || making.kind === "making" ? null : making
+  const isKept = exported !== null && (kind === "making" || (done !== null && done.saves.length > 0))
+  const { lost, trying } = isKept ? { lost: exported.lost, trying: false } : typefaces
   const harm = done === null ? null : harmIn(done, shown.fps)
   const failed = done === null ? null : failedWords(done)
   const made = done === null ? null : madeWords(done)
@@ -224,11 +232,21 @@ export function ExportControl({
   useEffect(() => () => latest.current.onBusy(false), [])
   const percent = making.kind === "making" ? words.percent(Math.floor(making.share * 100)) : null
   const file = exportBaseName(name, product)
-  const named = (each: doom.FilmShape) => `${file} ${filmShapeCopy.suffix(each)}.mp4`
-  const videos = async () =>
-    every
-      ? (await read(client.view())).map((each) => ({ ...each, name: named(each.shape) }))
-      : [{ shape, name: shape === first ? `${file}.mp4` : named(shape) }]
+  const named = (each: doom.FilmShape) => `${file} ${filmShapeCopy.suffix(each)}`
+  const cover = shape === first ? file : named(shape)
+  const videos = async (live: () => boolean) => {
+    if (!every) return [{ shape, name: `${cover}.mp4` }]
+    const each = await read(client.view())
+    const [one] = each
+    const lost = [...new Set(each.flatMap((video) => video.lost))]
+    if (one !== undefined && live())
+      setExported({ film: one.film, size: wish.size, name: `${named(one.shape)}.png`, lost })
+    return each.map(({ film, shape }) => ({ film, shape, name: `${named(shape)}.mp4` }))
+  }
+  const start = () => {
+    setExported({ film: shown, size: wish.size, name: `${cover}.png`, lost: typefaces.lost })
+    void make(wish, videos)
+  }
   return (
     <Popover>
       <PopoverTrigger
@@ -279,19 +297,25 @@ export function ExportControl({
           {harm === null ? null : (
             <p className="text-[length:var(--type-dense)] text-pretty text-danger-text">{harm}</p>
           )}
+          {lost.length === 0 ? null : (
+            <p className="text-[length:var(--type-dense)] text-pretty text-danger-text">
+              {trying ? filmCopy.loadingTypeface(lost) : filmCopy.lostTypeface(lost)}
+            </p>
+          )}
           {done === null || alone !== null || done.saves.length === 0 ? null : <Saves saves={done.saves} />}
-          <div className="flex justify-end gap-2">
+          <div className="flex flex-wrap justify-end gap-2">
             {alone === null ? null : (
               <Button type="button" variant="outline" size="dense-dialog" onClick={alone.save}>
                 {words.again}
               </Button>
             )}
+            {isKept && done !== null ? <SaveCover deck={deck} cover={exported} /> : null}
             {making.kind === "making" ? (
               <Button key="stop" type="button" variant="outline" size="dense-dialog" onClick={stop}>
                 {words.stop}
               </Button>
             ) : (
-              <Button key="make" type="button" size="dense-dialog" onClick={() => void make(wish, videos)}>
+              <Button key="make" type="button" size="dense-dialog" onClick={start}>
                 {every ? filmShapeCopy.make : words.make}
               </Button>
             )}

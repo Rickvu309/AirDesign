@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import { leaveWithSignOut } from "@/account/sign-out"
+import { ActionPill } from "@/components/ui/action-pill"
 import { Announcer } from "@/components/ui/announcer"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { StatusPill } from "@/components/ui/status-pill"
@@ -53,6 +54,7 @@ import { filmMedia } from "@/film-read/film-media"
 import { FilmTrouble, Told } from "@/film-watch/film-told"
 import { useFilmPlayer } from "@/film-watch/use-film-player"
 import { useFilmRead } from "@/film-watch/use-film-read"
+import { useLostTypefaces } from "./use-lost-typefaces"
 import { usePhotoDrop } from "./use-photo-drop"
 import { useShownShots } from "./use-shown-shots"
 import { useShotChanges } from "./use-shot-changes"
@@ -170,6 +172,8 @@ export function FilmScreen({
         : (view: doom.Doom, slide: doom.NodeId) => shotSheet(drawer, filmOf(readFilm(view, layers)), slide),
     [drawer, asSaved, layers, shape.other],
   )
+  const typefaces = useLostTypefaces(client, { read, opening, seen })
+  const lostTypeface = typefaces.lost.length === 0 ? null : filmCopy.lostTypeface(typefaces.lost)
   const lost = player.trouble === "browser" || player.trouble === "closed"
   const target = viewOnly || lost || photoCut === undefined ? null : { cut: photoCut, thing }
   const [tool, setTool] = useState<FilmTool | null>(null)
@@ -325,6 +329,8 @@ export function FilmScreen({
                   name={name}
                   shown={film}
                   shape={shape.shape}
+                  deck={id}
+                  typefaces={typefaces}
                   onBusy={setExporting}
                   say={say}
                 />
@@ -368,6 +374,15 @@ export function FilmScreen({
                 />
               )}
               <FilmTrouble film={player} />
+              {player.trouble === null && lostTypeface !== null ? (
+                <div role="status" className="absolute inset-x-0 top-20 flex justify-center px-6">
+                  {typefaces.trying ? (
+                    <ActionPill text={filmCopy.loadingTypeface(typefaces.lost)} />
+                  ) : (
+                    <ActionPill text={lostTypeface} action={filmCopy.retry} onAct={typefaces.again} />
+                  )}
+                </div>
+              ) : null}
               {target === null || film === null ? null : (
                 <IdeaTray
                   {...target}

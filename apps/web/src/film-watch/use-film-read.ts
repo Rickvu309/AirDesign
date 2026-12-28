@@ -6,6 +6,8 @@ import { type LiveView, useDoomSlice } from "@/lib/doom-slice"
 import { hasLayers, readFilm, sameFilm } from "@/film-read/read-film"
 import { type KeptCuts, layersReader } from "@/film-read/read-layers"
 
+export const typefaceWait = 3000
+
 const wholeView = (view: doom.Doom) => view
 const sameLocale = (held: doom.Doom, next: doom.Doom) => deckLocale(held) === deckLocale(next)
 const firstSlide = (view: doom.Doom) => doom.slidesOf(view)[0]?.id
@@ -54,7 +56,7 @@ export function useFilmRead(client: LiveView, seen: (view: doom.Doom) => doom.Do
     let left = false
     const view = seen(client.view())
     const slides = doom.slidesOf(view).map(({ id }) => id)
-    void waitForDoomFonts(document, view, slides, true)
+    void waitForDoomFonts(document, view, slides, true, typefaceWait)
       .catch(() => false)
       .then(() => {
         if (!left) setOpened(true)

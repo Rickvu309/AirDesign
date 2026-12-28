@@ -152,6 +152,19 @@ export default defineConfig(({ command }) => ({
           })
       },
     },
+    {
+      name: "film-sound-notices",
+      generateBundle(_options, bundle) {
+        if (!Object.keys(bundle).some((file) => /^assets\/mediabunny-aac-encoder-.*\.js$/.test(file))) return
+        const encoder = new URL("../../packages/film/node_modules/@mediabunny/aac-encoder/", import.meta.url)
+        for (const notice of ["LICENSE", "licenses/ffmpeg/COPYING.LGPLv2.1", "licenses/ffmpeg/LICENSE.md"])
+          this.emitFile({
+            type: "asset",
+            fileName: `assets/film-sound-licenses/${notice.replace(/^licenses\//, "").replace("/", "-")}`,
+            source: readFileSync(new URL(notice, encoder)),
+          })
+      },
+    },
   ],
   worker: {
     format: "es",

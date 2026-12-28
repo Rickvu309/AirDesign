@@ -3,7 +3,7 @@ import { layersIn, type Placed } from "./flat/under.js"
 import type { FlatShot } from "./flat/shot.js"
 import type { Flashing } from "./keep/flash-watch.js"
 import { flashesAcross } from "./keep/flashes.js"
-import { join } from "./keep/join.js"
+import { join, voiceLateness } from "./keep/join.js"
 import { type Piece, pieceAt, piecesOf, type Quality } from "./keep/pieces.js"
 import { keptKeys } from "./keep/store.js"
 import type { Size } from "./light/show.js"
@@ -86,6 +86,7 @@ const tryBudget = 40
 const quietly = 260
 const liveShare = 0.8
 const patience = 90
+const lateness = 0.1
 const fewestSamples = 4
 const mostSamples = 64
 
@@ -136,6 +137,8 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   let oldest = 0
   let dragged = -1
   let shownAt = -1
+  let fed = -1
+  let fedAfter = 0
   let last = lengthOf(film)
   let over: string | null = null
   let exporting: readonly Piece[] | null = null
@@ -182,6 +185,8 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
 
   const frameNow = () => Math.min(last - 1, Math.max(0, clock.at() * film.fps + 1e-6))
 
+  const isLate = () => clock.playing() && (fed > shownAt || shownAt - fed > lateness * film.fps)
+
   function paint(image: ImageBitmap | VideoFrame) {
     pen!.drawImage(image, 0, 0, canvas.width, canvas.height)
     image.close()
@@ -191,7 +196,11 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     switch (message.kind) {
       case "live":
         drawing = false
-        if (mode === "live" && message.shown >= (clock.playing() ? asked - patience : oldest)) {
+        if (
+          (mode === "live" || isLate()) &&
+          message.shown > fedAfter &&
+          message.shown >= (clock.playing() ? asked - patience : oldest)
+        ) {
           oldest = Math.max(oldest, message.shown)
           paint(message.image)
         } else message.image.close()
@@ -226,8 +235,11 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
   player.addEventListener("message", ({ data }: MessageEvent<FromPlayer>) => {
     switch (data.kind) {
       case "frame":
-        if (mode === "kept" && (clock.playing() || data.frame === Math.floor(frameNow()))) paint(data.image)
-        else data.image.close()
+        if (mode === "kept" && (clock.playing() || data.frame === Math.floor(frameNow()))) {
+          fed = data.frame
+          fedAfter = asked
+          paint(data.image)
+        } else data.image.close()
         return
       case "missing":
         done.delete(data.key)
@@ -308,14 +320,23 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     if (done.has(piece.key)) {
       mode = "kept"
       askPlayer({ kind: "frame", frame })
-      if (!clock.playing() && isFlat(piece.shot)) sharpenSoon(piece.shot)
+      if (!isFlat(piece.shot)) return
+      if (!clock.playing()) sharpenSoon(piece.shot)
+      else if (isLate()) drawNow(piece, frame)
       return
     }
     mode = "live"
-    const rests = !clock.playing()
-    if (!rests && drawing) return
+    if (clock.playing()) drawNow(piece, frame)
+    else {
+      drawing = true
+      askLive(piece, frame, piece.shot, true, patience)
+    }
+  }
+
+  function drawNow(piece: Piece, frame: number) {
+    if (drawing) return
     drawing = true
-    askLive(piece, frame, piece.shot, rests, rests ? patience : (liveShare * 1000) / film.fps)
+    askLive(piece, frame, piece.shot, false, (liveShare * 1000) / film.fps)
   }
 
   const triedFor = ({ shot }: Piece) => (clock.playing() ? null : (tried?.shownFor(shot) ?? null))
@@ -472,6 +493,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     exporting = []
     try {
       checkFilm(now)
+      if (sound !== undefined) await voiceLateness()
       const wanted = await madeAt(now, wish)
       const all = await piecesOf(now, wanted)
       exporting = all

@@ -11,6 +11,7 @@ export {
   fellBackFonts,
   hasPendingText,
   retryFallenFonts,
+  slowFonts,
   useDoomMeasure,
   waitForDoomFonts,
   warmDoomFonts,

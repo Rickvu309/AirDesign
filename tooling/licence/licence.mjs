@@ -8,6 +8,7 @@ import YAML from "yaml"
 import { worktreeFiles } from "../shared/git-files.mjs"
 import { artworkFaults, companyPictures, pictureFaults } from "./artwork.mjs"
 import { agreementFaults, agreementFile, agreementText, termsHeading, termsParagraph } from "./contributor-terms.mjs"
+import { npmPackages } from "./npm-packages.mjs"
 import { guideFolder, pluginFiles, pluginOwns, pluginRoot } from "./skills-plugin.mjs"
 
 export const configFile = "tooling/licence/licence.json"
@@ -138,11 +139,7 @@ export const noticeText = (root, config) =>
     "",
     "Fonts that the API fetches by name at run time keep the licence of their source.",
     "",
-    "Packages installed from npm keep their own licences. Two of them ask more than the MIT License of anyone who hands out a built copy of the API:",
-    "",
-    "- libvips (@img/sharp-libvips-*), which sharp loads in the API as a shared library. Licence: LGPL-3.0-or-later. Pass on its licence and notice, offer its source, and leave it replaceable.",
-    "- The Sentry command-line tool (sentry), installed with @sentry/node and never run by AirDesign. Licence: FSL-1.1-Apache-2.0, which allows any use except one that competes with Sentry.",
-    "",
+    ...npmPackages,
     ...config.thirdParty.flatMap(({ notice }) => (notice ? [read(root, notice).trim(), ""] : [])),
     `This file is written by ${write} from ${configFile} and the source lists it names.`,
     "",
