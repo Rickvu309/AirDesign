@@ -41,6 +41,7 @@ const MobileDeckView = lazy(() => import("./mobile-deck-view"))
 let host: HTMLDivElement
 let root: Root
 let browser: Window & typeof globalThis
+let inSight = Infinity
 
 beforeAll(async () => {
   const name = "jsdom"
@@ -72,6 +73,22 @@ beforeAll(async () => {
       observe() {}
       disconnect() {}
     },
+    IntersectionObserver: class {
+      private readonly tell: (entries: { isIntersecting: boolean }[]) => void
+      constructor(tell: (entries: { isIntersecting: boolean }[]) => void) {
+        this.tell = tell
+      }
+      observe(cell: Element) {
+        const slides = [...host.querySelectorAll("[data-phone-slide-grid] li")]
+        this.tell([{ isIntersecting: slides.findIndex((each) => each.contains(cell)) < inSight }])
+      }
+      disconnect() {}
+    },
+    requestAnimationFrame: (run: FrameRequestCallback) => {
+      run(0)
+      return 1
+    },
+    cancelAnimationFrame: () => undefined,
     IS_REACT_ACT_ENVIRONMENT: true,
     fetch: vi.fn<typeof fetch>(async () => new Response("{}", { status: 500 })),
   }))
@@ -215,6 +232,16 @@ it("opens every slide in a grid and returns to the slide the person taps", async
   expect(host.querySelector("[data-phone-slide-grid]")).toBeNull()
   expect(shownSlide()).toBe(grown.slides[2])
   expect(chip()).toBe(airaFileCopy.deck.targetSlide(3))
+})
+
+it("paints only the grid's slides in sight, so a slow line is not spent on the rest", async () => {
+  inSight = 2
+  onTestFinished(() => void (inSight = Infinity))
+  await open()
+  await click(button(slideViewCopy.deck.gridView))
+  const painted = [...host.querySelectorAll("[data-phone-slide-grid] [data-view-slide]")]
+  expect(painted.map((each) => each.getAttribute("data-view-slide"))).toEqual(grown.slides.slice(0, 2))
+  expect(button(slideViewCopy.deck.slideName(3, 3))).not.toBeNull()
 })
 
 it.each([
