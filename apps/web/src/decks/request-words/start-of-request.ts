@@ -1,4 +1,5 @@
 import { type PageFormat, pageFormats } from "@airdesign/catalog/page-format"
+import { asksForVideo } from "./video-request"
 
 export type StartOfRequest =
   | { readonly product: "deck" }
@@ -118,8 +119,6 @@ const pageWords: Readonly<Record<PageFormat, readonly string[]>> = {
   story: ["instagram story", "instagram stories", "ig story", "ig stories", "story instagram"],
 }
 
-const videoWords = ["video", "videos", "reel", "reels", "tiktok", "tiktoks"]
-
 const lengthWords: Readonly<Record<string, PageFormat>> = {
   "one page": "a4",
   "1 page": "a4",
@@ -139,16 +138,6 @@ const topicWords = [
   "per",
 ]
 
-const videoTopicWords = [
-  ...topicWords,
-  ..."call calls conference game games marketing plan editor editing app platform streaming player tool tools software team".split(
-    " ",
-  ),
-  ..."budget report analytics production agency shop interview interviews trends users vs is are was has will".split(
-    " ",
-  ),
-]
-
 const spaced = (words: string) => ` ${words} `
 
 const pageOf = (format: PageFormat): StartOfRequest => ({ product: "page", format })
@@ -163,17 +152,11 @@ const wordsOf = (text: string) =>
       .join(" "),
   )
 
-type Named = { readonly file: StartOfRequest; readonly words: string; readonly topics?: readonly string[] }
+type Named = { readonly file: StartOfRequest; readonly words: string }
 
 const pages: readonly Named[] = pageFormats
   .flatMap((format) => pageWords[format].map((words) => ({ file: pageOf(format), words: spaced(words) })))
   .sort((one, other) => other.words.length - one.words.length)
-
-const videos: readonly Named[] = videoWords.map((words) => ({
-  file: { product: "motion" },
-  words: spaced(words),
-  topics: videoTopicWords,
-}))
 
 const lengths: readonly Named[] = Object.entries(lengthWords).map(([words, format]) => ({
   file: pageOf(format),
@@ -185,13 +168,7 @@ const asking =
   "me|my|a|an|some|one|two|three|chào|chào bạn|cần|muốn|can|muon|làm|lam|tạo|tao|thiết kế|thiet ke|vẽ|ve|viết|viet|" +
   "giúp|giup|cho|mình|minh|em|một|mot|1|cái|cai|tấm|tam|mẫu|mau"
 
-const askingForVideo =
-  "let s|i would like|we would like|i m making|we re making|we are making|record|film|cut|edit|tôi|toi|chúng tôi|" +
-  "chung toi|hãy|hay|dựng|dung|quay|đoạn|doan|clip"
-
-const phrases = (words: string) => words.split("|").map((phrase) => phrase.split(" "))
-const askingPhrases = phrases(asking)
-const askingVideoPhrases = [...askingPhrases, ...phrases(askingForVideo)]
+const askingPhrases = asking.split("|").map((phrase) => phrase.split(" "))
 
 const topical = new Set(
   "a an the our we this these of in on for to and or vs with about how why what when is are review explain vi ve ke bao".split(
@@ -203,11 +180,11 @@ const mostDescribing = 3
 
 const describes = (word: string) => /^[a-z][a-z0-9]*$/u.test(word) && !topical.has(word)
 
-function opensRequest(before: string, asked: boolean, films: boolean) {
-  const words = before.split(" ").filter((word) => word !== "" && !(films && Number.isFinite(Number(word))))
+function opensRequest(before: string, asked: boolean) {
+  const words = before.split(" ").filter((word) => word !== "")
   const ends = new Set([0])
   for (const at of ends)
-    for (const phrase of films ? askingVideoPhrases : askingPhrases)
+    for (const phrase of askingPhrases)
       if (phrase.every((word, step) => words[at + step] === word)) ends.add(at + phrase.length)
   return [...ends].some(
     (at) =>
@@ -215,44 +192,27 @@ function opensRequest(before: string, asked: boolean, films: boolean) {
   )
 }
 
-const turnsInto = new Set(["into", "as", "thành", "thanh"])
-
-const isTurnedInto = (before: string) =>
-  before
-    .trim()
-    .split(" ")
-    .slice(-2 - mostDescribing)
-    .some((word) => turnsInto.has(word))
-
-const firstNamed = (
-  said: string,
-  named: readonly Named[],
-  opens: (before: string, file: StartOfRequest) => boolean,
-) => {
+const firstNamed = (said: string, named: readonly Named[], opens: (before: string) => boolean) => {
   let first: { readonly at: number; readonly file: StartOfRequest } | undefined
-  for (const { file, words, topics = topicWords } of named) {
+  for (const { file, words } of named) {
     const at = said.indexOf(words)
-    if (at === -1 || (first !== undefined && at >= first.at) || !opens(said.slice(0, at), file)) continue
+    if (at === -1 || (first !== undefined && at >= first.at) || !opens(said.slice(0, at))) continue
     const after = said.slice(at + words.length - 1)
-    if (!topics.some((topic) => after.startsWith(spaced(topic)))) first = { at, file }
+    if (!topicWords.some((topic) => after.startsWith(spaced(topic)))) first = { at, file }
   }
   return first?.file
 }
 
 export function startOfRequest(text: string, films: boolean): StartOfRequest {
+  if (films && asksForVideo(text)) return { product: "motion" }
   const said = wordsOf(text)
-  const isVideoOf = (words: string) => films && videoWords.some((video) => said.includes(spaced(`${words} ${video}`)))
-  if (deckWords.some((words) => said.includes(spaced(words)) && !isVideoOf(words))) return { product: "deck" }
+  if (deckWords.some((words) => said.includes(spaced(words)))) return { product: "deck" }
   const sentences = text
     .split(/[.!?\n]+/u)
     .map(wordsOf)
     .filter((sentence) => sentence.trim() !== "")
   for (const [index, sentence] of sentences.entries()) {
-    const file = firstNamed(
-      sentence,
-      films ? [...videos, ...pages] : pages,
-      (before, { product }) => opensRequest(before, index > 0, films) || (product === "motion" && isTurnedInto(before)),
-    )
+    const file = firstNamed(sentence, pages, (before) => opensRequest(before, index > 0))
     if (file !== undefined) return file
   }
   return firstNamed(said, lengths, () => true) ?? { product: "deck" }

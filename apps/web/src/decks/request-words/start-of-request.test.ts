@@ -77,6 +77,12 @@ it.each([
   "Tôi muốn làm một video ngắn cho quán cà phê",
   "Quay video ra mắt sản phẩm".normalize("NFD"),
   "lam video gioi thieu app",
+  "Hey Aira, make a video about cats",
+  "Generate a video about space",
+  "A fun, upbeat video for our summer camp",
+  "Our cafe opens Friday, make a TikTok for it",
+  "Turn this deck into a video",
+  "Biến bài thuyết trình thành video",
 ])("makes a video from %j once videos are open, and never before", (text) => {
   expect(startOfRequest(text, true)).toEqual({ product: "motion" })
   expect(startOfRequest(text, false)).toEqual({ product: "deck" })
@@ -87,6 +93,15 @@ it.each([
   ["Why video calls tire people", "deck"],
   ["A video marketing plan", "deck"],
   ["Our TikTok strategy", "deck"],
+  ["TikTok launch plan", "deck"],
+  ["TikTok ads performance review", "deck"],
+  ["TikTok in Vietnam", "deck"],
+  ["How to turn blog posts into video", "deck"],
+  ["Turning customers into fans on TikTok", "deck"],
+  ["Cut video costs in half", "deck"],
+  ["Q3 results: video, search and email", "deck"],
+  ["Kế hoạch làm video cho quý 3", "deck"],
+  ["A TikTok-style poster", "page"],
   ["TikTok vs Instagram for small shops", "deck"],
   ["Video is eating marketing", "deck"],
   ["A video editor for podcasters", "deck"],
