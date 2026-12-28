@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react"
-import { UsagePop } from "@/aira/usage-pop"
+import { UsagePop } from "@/aira/aira-reply"
 import { usagePercent } from "@/aira/aira-usage"
 import { UsageRing } from "@/aira/usage-ring"
 import { Button } from "@/components/ui/button"

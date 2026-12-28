@@ -1,13 +1,15 @@
-import { undoStaysNote } from "@airdesign/catalog"
-import { limits, sameValue } from "@airdesign/doom"
-import { agentRunsCopy } from "@/copy/agent-runs-copy"
+import { sameValue } from "@airdesign/doom"
 import { cn } from "@/lib/class-names"
 import { Fragment, memo, type ReactNode } from "react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { StepReason, StepsRow } from "@/aira/aira-steps-row"
 import { Message, MessageResponse } from "@/components/ai-elements/message"
 import { airaCopy, airaFileCopy, airaFontRequest } from "@/copy/aira-copy"
-import { productCopy, usageLimitBodyOn } from "@/copy/product-copy"
+import { productCopy, usageLimitBodyOn, usageResetsOn } from "@/copy/product-copy"
+import { usageCopy } from "@/copy/usage-copy"
+import { PopoverContent } from "@/components/ui/popover"
+import type { WeekUsage } from "@/aira/aira-wire"
+import { staysOf, Undone, undoneNote, UndoFailed, UndoRefused, UndoStays } from "@/aira/aira-undone"
 import { surfaceShadow } from "@/components/ui/shadows"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import type { AiraEnd, AiraExchange, AiraStep } from "@/aira/aira-loop"
@@ -24,7 +26,7 @@ import {
   shownSteps,
   type ReplyPiece,
 } from "@/aira/aira-steps"
-import { resetsWhen } from "@/aira/aira-usage"
+import { resetsWhen, usagePercent } from "@/aira/aira-usage"
 import { settingsPaths } from "@/account/settings-paths"
 import { Asked } from "@/aira/aira-asked"
 import { filmPaused, resumableRun } from "@/aira/aira-resume"
@@ -64,63 +66,6 @@ function UndoLink({ onUndo }: { onUndo: (() => void) | undefined }) {
       <EditorIcon name="undo" size={13} />
       {productCopy.undo}
     </button>
-  )
-}
-
-const staysOf = (exchange: AiraExchange) =>
-  undoStaysNote("Aira", {
-    kept: exchange.kept ?? [],
-    later: exchange.later ?? [],
-    left: exchange.left ?? [],
-    waiting: exchange.waiting ?? [],
-  })
-
-function undoneNote(exchange: AiraExchange): string {
-  const files = new Set(exchange.others?.map(({ deck }) => deck)).size
-  return [staysOf(exchange), files === 0 ? "" : airaCopy.othersNotUndone(files)].filter(Boolean).join(" ")
-}
-
-function Undone({ stays }: { readonly stays: string }) {
-  const plain = stays === ""
-  return (
-    <p
-      className={cn("flex min-h-6 gap-1.5 text-xs text-muted-foreground", plain ? "items-center" : "items-start py-1")}
-      data-aira-undone
-    >
-      <EditorIcon name="undo" size={13} className={plain ? "shrink-0" : "mt-px shrink-0"} />
-      <span>
-        {airaCopy.undone}
-        {plain ? null : ` ${stays}`}
-      </span>
-    </p>
-  )
-}
-
-function UndoFailed({ reason }: { readonly reason: NonNullable<AiraExchange["undoFailed"]> }) {
-  return (
-    <p className="flex min-h-6 items-center text-xs text-muted-foreground" data-undo-failed>
-      {reason === "size"
-        ? agentRunsCopy.undoTooLarge
-        : reason === "expired"
-          ? agentRunsCopy.undoTooOld(limits.undoDays)
-          : airaCopy.undoFailed}
-    </p>
-  )
-}
-
-function UndoStays({ stays }: { readonly stays: string }) {
-  return (
-    <p className="flex min-h-6 items-center py-1 text-xs text-pretty text-muted-foreground" data-undo-stays>
-      {stays}
-    </p>
-  )
-}
-
-function UndoRefused() {
-  return (
-    <p className="flex min-h-6 items-center text-xs text-muted-foreground" data-undo-refused>
-      {airaCopy.undoRefused}
-    </p>
   )
 }
 
@@ -554,3 +499,40 @@ export const ExchangeView = memo(function ExchangeView({
     </>
   )
 })
+
+export function UsagePop({ usage }: { usage: WeekUsage }) {
+  const percent = usagePercent(usage)
+  return (
+    <PopoverContent
+      align="end"
+      sideOffset={8}
+      aria-label={productCopy.usageTitle}
+      className="w-72 gap-2 rounded-[var(--shape-card)] bg-white p-3 text-foreground shadow-[0px_0px_0px_1px_var(--black-8),0px_8px_24px_var(--black-10)] ring-0"
+    >
+      <span className="flex items-center justify-between text-xs font-medium text-foreground">
+        {productCopy.usageTitle}
+        <span>{`${String(percent)}%`}</span>
+      </span>
+      <span className="flex h-1 rounded-full bg-line">
+        <span
+          data-usage-fill
+          className={cn("block h-1 rounded-full", percent >= 100 ? "bg-destructive" : "bg-primary")}
+          style={{ width: `${String(percent)}%` }}
+        />
+      </span>
+      <span className="flex items-center justify-between gap-2">
+        <span className="text-[length:var(--type-caption)] text-muted-foreground">
+          {usageResetsOn(resetsWhen(usage.resets))}
+        </span>
+        <a
+          href={settingsPaths.usage}
+          aria-label={usageCopy.seeAllName}
+          className="-mr-1 flex shrink-0 items-center gap-0.5 rounded-[var(--shape-control)] px-1 text-[length:var(--type-caption)] font-medium text-foreground outline-hidden"
+        >
+          {usageCopy.seeAll}
+          <EditorIcon name="arrowr" size={11} />
+        </a>
+      </span>
+    </PopoverContent>
+  )
+}

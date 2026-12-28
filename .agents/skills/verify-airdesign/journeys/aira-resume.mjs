@@ -121,7 +121,7 @@ async function driveCheckpoint(kit, point) {
   await page.reload()
   await pause.release(false)
   await page.locator("[data-editor-ready]").waitFor()
-  const resume = log.getByRole("button", { name: airaCopy.continueBuilding })
+  const resume = log.getByRole("button", { name: airaCopy.buildPaused.action })
   await expect(resume).toBeVisible()
   const left = point === "mid-slide" ? 4 : 5
   await expect(log.getByText(airaCopy.rowsLeft(left, rows.length), { exact: true })).toBeVisible()
@@ -198,7 +198,7 @@ export default async function drive(kit) {
   await observeNotices(kit.page)
   for (const point of ["planning", "mid-slide", "checks"]) await driveCheckpoint(kit, point)
   await kit.page.goto("/screens/s42-05-editor-agent-continue-building")
-  await expect(kit.page.getByRole("button", { name: airaCopy.continueBuilding })).toBeVisible()
+  await expect(kit.page.getByRole("button", { name: airaCopy.buildPaused.action })).toBeVisible()
   await kit.page.goto("/screens/s42-06-editor-agent-notify-when-done")
   await expect(kit.page.getByRole("button", { name: airaCopy.notifyWhenDone })).toBeVisible()
 }
