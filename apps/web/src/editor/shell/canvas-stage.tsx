@@ -12,7 +12,7 @@ import type { ActionRun } from "../canvas-gestures/index"
 import { CanvasOverlay, type Preview } from "../canvas-gestures/index"
 import type { Size } from "../canvas-gestures/index"
 import { EditorToolbar, type RightPanel } from "./editor-toolbar"
-import { LayerMenu } from "../deck-session/index"
+import { LayerMenu, type LayerMenuItem } from "../deck-session/index"
 import type { Rect, Selection } from "../deck-session/index"
 import type { ShapesShown } from "./shape-tool"
 import { useFingerPointer } from "../slide-list/index"
@@ -93,6 +93,8 @@ export function CanvasStage({
   run,
   panel,
   shapes,
+  canPaste,
+  onLayerAction,
 }: {
   readonly placed: boolean
   readonly stage: RefObject<HTMLDivElement | null>
@@ -159,6 +161,8 @@ export function CanvasStage({
   readonly run: ActionRun
   readonly panel: RightPanel
   readonly shapes: ShapesShown | undefined
+  readonly canPaste: () => boolean
+  readonly onLayerAction: (item: LayerMenuItem, selection: Selection) => void
 }) {
   const product = useOpenProduct()
   const finger = useFingerPointer()
@@ -238,6 +242,8 @@ export function CanvasStage({
                 scale={scale}
                 client={client}
                 slideBox={slideBox}
+                canPaste={canPaste}
+                onAction={onLayerAction}
               >
                 <SlidePaint
                   nodes={staying}

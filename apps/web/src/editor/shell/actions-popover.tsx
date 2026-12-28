@@ -2,7 +2,7 @@ import { productDefaults } from "@airdesign/catalog"
 import { IconPreview } from "@airdesign/render"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { FileDown, Image, MessageSquare, Presentation, Search } from "lucide-react"
+import { FileDown, Image, Layers, MessageSquare, Presentation, Search } from "lucide-react"
 import { useEffect, useId, useRef, useState, type ComponentType, type KeyboardEvent } from "react"
 import { editorCopy, editorFileCopy } from "@/copy/editor-copy"
 import { feedbackCopy } from "@/copy/feedback-copy"
@@ -27,6 +27,7 @@ export const idleRun: ActionRun = {
 type Action = {
   readonly key: string
   readonly label: string
+  readonly shortcut?: string | undefined
   readonly glyph: ComponentType<{ className?: string }>
   readonly run: (run: ActionRun, finish: () => void) => void
 }
@@ -34,7 +35,7 @@ type Action = {
 type Group = {
   readonly id: string
   readonly title: (product: Product) => string
-  readonly find: (words: string, product: Product) => readonly Action[]
+  readonly find: (words: string, product: Product, run: ActionRun) => readonly Action[]
 }
 
 const imageGroup: Group = {
@@ -89,7 +90,27 @@ const deckGroup: Group = {
       })),
 }
 
-const actionGroups: readonly Group[] = [imageGroup, deckGroup]
+const layerGroup: Group = {
+  id: "layer",
+  title: () => editorCopy.layerGroup,
+  find: (words, _product, run) =>
+    (run.layers?.() ?? [])
+      .filter(
+        (each) => words === "" || `${editorCopy.layerGroup} ${each.label} ${each.words}`.toLowerCase().includes(words),
+      )
+      .map((each) => ({
+        key: each.key,
+        label: each.label,
+        shortcut: each.shortcut,
+        glyph: Layers,
+        run(_run, finish) {
+          finish()
+          each.run()
+        },
+      })),
+}
+
+const actionGroups: readonly Group[] = [imageGroup, deckGroup, layerGroup]
 const iconColumns = 8
 const highlightKeys = new Set<string>(["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight"])
 
@@ -147,7 +168,7 @@ export function ActionsPanel(props: {
   const sections = all
     ? []
     : actionGroups
-        .map((group) => ({ group, actions: group.find(words.toLowerCase(), product) }))
+        .map((group) => ({ group, actions: group.find(words.toLowerCase(), product, props.run) }))
         .filter((each) => each.actions.length > 0)
   const feedback = !all && feedbackCopy.title.toLowerCase().includes(words.toLowerCase())
   const logoSearch = useLogoSearch(all ? "" : words)
@@ -303,8 +324,13 @@ export function ActionsPanel(props: {
             </p>
             {actions.map((action) => (
               <div key={action.key} className={rowClass} {...option(rows.indexOf(action))}>
-                <action.glyph className="size-4" />
-                {action.label}
+                <action.glyph className="size-4 shrink-0" />
+                <span className="min-w-0 flex-1 truncate">{action.label}</span>
+                {action.shortcut === undefined ? null : (
+                  <span aria-hidden="true" className="shrink-0 text-xs text-quiet">
+                    {action.shortcut}
+                  </span>
+                )}
               </div>
             ))}
           </div>

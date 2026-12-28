@@ -3,12 +3,21 @@ import type { GridCarry } from "./canvas-carry"
 
 export type StoredLogo = { readonly asset: string; readonly name: string; readonly url: string | undefined }
 
+export type LayerActionOption = {
+  readonly key: string
+  readonly label: string
+  readonly shortcut?: string | undefined
+  readonly words: string
+  readonly run: () => void
+}
+
 export type ActionRun = {
   readonly icon: (name: string) => void
   readonly picture: (file: File, name?: string) => void
   readonly exportAs: (format: "pdf" | "pptx") => void
   readonly stored: () => readonly StoredLogo[]
   readonly reuse: (asset: string, name: string) => void
+  readonly layers?: () => readonly LayerActionOption[]
 }
 
 export type CanvasHandoff = {

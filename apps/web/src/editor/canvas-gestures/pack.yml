@@ -13,8 +13,8 @@ public: [index.ts]
 door:
   index.ts:
     arrange-intents.ts: [flipIntents, ungrouped, wrapped]
-    arrange-keys.ts: [arranged, markCopy, pastedLayers]
-    canvas-card.ts: [ActionRun, CanvasCard, CanvasHandoff, StoredLogo]
+    arrange-keys.ts: [arranged, hasHeldClip, markCopy, pasteHeldClip, pastedLayers]
+    canvas-card.ts: [ActionRun, CanvasCard, CanvasHandoff, LayerActionOption, StoredLogo]
     canvas-carry.ts: [CarryOver, Flight, GridCarry, carriedTo, dropWrites, liftOf, slideTargets]
     canvas-gesture.ts: [rebased, recopied]
     canvas-overlay.tsx: [CanvasOverlay, Preview]

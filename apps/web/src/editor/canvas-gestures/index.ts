@@ -1,6 +1,12 @@
 export { flipIntents, ungrouped, wrapped } from "./arrange-intents"
-export { arranged, markCopy, pastedLayers } from "./arrange-keys"
-export { type ActionRun, type CanvasCard, type CanvasHandoff, type StoredLogo } from "./canvas-card"
+export { arranged, hasHeldClip, markCopy, pasteHeldClip, pastedLayers } from "./arrange-keys"
+export {
+  type ActionRun,
+  type CanvasCard,
+  type CanvasHandoff,
+  type LayerActionOption,
+  type StoredLogo,
+} from "./canvas-card"
 export {
   type CarryOver,
   type Flight,
