@@ -30,11 +30,7 @@ export function Slider({
       value={value}
       aria-valuetext={words}
       onChange={(event) => onChange(Number(event.target.value))}
-      className={cn(
-        "h-1 min-w-0 cursor-pointer appearance-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4",
-        thumb,
-        className,
-      )}
+      className={cn("h-1 min-w-0 cursor-pointer appearance-none rounded-full", thumb, className)}
       style={{ backgroundImage: `linear-gradient(to right, var(--primary) ${share}, var(--line) ${share})` }}
     />
   )
