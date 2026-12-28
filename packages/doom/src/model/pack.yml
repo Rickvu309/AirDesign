@@ -47,7 +47,7 @@ door:
         valueWriteKey,
         withDeckValue,
       ]
-    film.ts: [Film, filmWriteKey, fitsFilm, materialsOf, mediaInFilm, tracksOf, withFilmEntry]
+    film.ts: [Film, filmWriteKey, fitsFilm, materialsOf, mediaInFilm, songsOf, tracksOf, withFilmEntry]
     film-shot.ts: [Shot, castsOf, recast, shotBlock]
     motion.ts:
       [

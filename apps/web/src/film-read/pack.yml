@@ -12,4 +12,4 @@ public:
   - read-film.ts
   - read-layers.ts
 max_public_names: 20
-max_lines: 420
+max_lines: 470

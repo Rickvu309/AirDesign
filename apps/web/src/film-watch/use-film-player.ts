@@ -82,7 +82,7 @@ export function useFilmPlayer(files: FilmFiles, film: AnyFilm | null) {
         film: first,
         ...files,
         canvas,
-        sound: filmSound(),
+        sound: filmSound(files.media),
         on: (news) => {
           if (left) return
           if (news.kind === "frame" && ready) frame.set(news.frame)

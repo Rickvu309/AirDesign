@@ -6,13 +6,17 @@ const holdsFiles = (event: DragEvent) =>
 
 export function usePhotoDrop(onFiles: ((files: readonly File[]) => void) | null) {
   const [over, setOver] = useState(false)
+  const [sound, setSound] = useState(false)
   const depth = useRef(0)
   return {
     over: over && onFiles !== null,
+    sound,
     drop: {
       onDragEnter: (event: DragEvent) => {
         if (!holdsFiles(event)) return
         depth.current += 1
+        const items = [...event.dataTransfer.items]
+        setSound(items.length === 1 && items[0]!.type.startsWith("audio/"))
         setOver(true)
       },
       onDragLeave: (event: DragEvent) => {

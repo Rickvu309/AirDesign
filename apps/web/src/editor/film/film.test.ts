@@ -4,7 +4,8 @@ import { beatsOf, clockShown, frameAt, lengthOf, placeAt, shotAt, startOf, stepp
 import { shotMemory } from "../film-time/index"
 import { lengthWrites, roomIn } from "./film-writes"
 import { filmOf, readFilm, sameFilm } from "@/film-read/read-film"
-import { musicLevel, musicWrites } from "../film-sound/index"
+import { filmCopy } from "@/copy/film-copy"
+import { isSong, musicLevel, musicWrites, songName, songWrites } from "../film-sound/index"
 import { actor, deckOf, edited, filmWith, ink, kite, picture, shot, photoCuts } from "./testing/film-file"
 
 describe("reading a film from its file", () => {
@@ -18,6 +19,51 @@ describe("reading a film from its file", () => {
     expect(film.material).toEqual([
       { id: "kite", from: { media: picture("a") }, made: { cut: picture("b") }, thick: 0.3, colors: [ink] },
     ])
+  })
+
+  it("hands over a person's own song, and leaves a sound that belongs to one shot out of it", () => {
+    const view = filmWith(shot)
+    const own = { media: picture("c"), at: 0, gain: 1, name: "Launch", from: 12.5 }
+    const sung = (tracks: Readonly<Record<string, object>>) =>
+      filmOf(
+        readFilm(
+          edited(
+            view,
+            Object.entries(tracks).map(([id, value]) => ({ node: deckOf(view), prop: `film.track.${id}`, value })),
+          ),
+        ),
+      )!.score!.song
+    expect(sung({ song: own })).toMatchObject({ media: picture("c"), gain: 1, from: 12.5 })
+    expect(sung({ said: { ...own, shot: "s:1" } })).toBeUndefined()
+  })
+
+  it("puts one song in the place of another, and taking it out leaves the sounds of the shots", () => {
+    const view = filmWith(shot)
+    const one = { media: picture("c"), at: 0, gain: 1, name: "One" }
+    const held = edited(view, [
+      { node: deckOf(view), prop: "film.track.old", value: one },
+      { node: deckOf(view), prop: "film.track.said", value: { ...one, shot: "s:1" } },
+    ])
+    const tracks = (now: doom.Doom) =>
+      Object.entries(doom.propOf(doom.deckNode(now), "film") ?? {})
+        .filter(([key]) => key.startsWith("track."))
+        .map(([key, track]) => [key, Object(track).name])
+        .toSorted()
+    const next = edited(held, songWrites(held, { ...one, name: "Two" }))
+    expect(tracks(next)).toEqual([
+      ["track.said", "One"],
+      ["track.song", "Two"],
+    ])
+    expect(tracks(edited(next, songWrites(next, null)))).toEqual([["track.said", "One"]])
+  })
+
+  it("names a song after its file, and knows one by its type or its ending", () => {
+    expect(songName("Acid_Jazz (final).mp3")).toBe("Acid Jazz (final)")
+    expect(songName(".mp3")).toBe(filmCopy.sound.unnamed)
+    expect(songName(`${"la ".repeat(60)}.wav`).length).toBeLessThanOrEqual(80)
+    expect(isSong({ name: "launch", type: "audio/mpeg" })).toBe(true)
+    expect(isSong({ name: "Launch.M4A", type: "" })).toBe(true)
+    expect(isSong({ name: "launch.png", type: "image/png" })).toBe(false)
   })
 
   it("has no film while the file has no shot", () => {

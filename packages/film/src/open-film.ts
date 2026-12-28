@@ -485,13 +485,13 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     try {
       checkFilm(now)
       if (sound !== undefined) await voiceLateness()
+      const mixed = sound === undefined ? null : await sound(now, wish.signal, clock.context)
       const wanted = await madeAt(now, wish)
       const all = await piecesOf(now, wanted)
       exporting = all
       await drawnFor(now, all, wanted, wish)
       const looked = await flashesAcross(all, wanted, now.fps).catch(() => null)
       if (looked !== null) wish.onFlashes?.(looked.found)
-      const mixed = sound === undefined ? null : await sound(now, wish.signal, clock.context)
       return await join(all, now.fps, wanted, mixed, wish.signal)
     } finally {
       exporting = null

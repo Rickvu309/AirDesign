@@ -32,7 +32,7 @@ import {
   useKeptOpen,
   useKeptPanel,
 } from "../shell/index"
-import { musicWrites } from "../film-sound/index"
+import { useMusic } from "../film-sound/index"
 import { useCompactEditor, useLatestCallback } from "../slide-list/index"
 import { useViewOnly } from "../viewer/index"
 import { FilmTouch, useHand } from "../film-touch/index"
@@ -123,9 +123,6 @@ export function FilmScreen({
         ),
       )
   })
-  const push = (writes: readonly doom.Write[]) => {
-    if (writes.length > 0) client.push(writes)
-  }
   const current = useSyncExternalStore(player.frame.subscribe, () =>
     shown === null ? 0 : shotAt(shown, player.frame.get()),
   )
@@ -224,9 +221,10 @@ export function FilmScreen({
       choose(at, { ids: [node], inside: null })
     },
   })
+  const music = useMusic({ client, deck: id, film, say })
   const stuck = useNewerReload(
     client,
-    draft !== null || moving.move !== null || photos.busy || exporting || airaWorking,
+    draft !== null || moving.move !== null || photos.busy || music.adding !== null || exporting || airaWorking,
   )
   const notice: ThinNotice | null = stuck ? "newer" : saved
   const bringPhotos = useLatestCallback((files: readonly File[], lost?: () => void) =>
@@ -261,6 +259,7 @@ export function FilmScreen({
     photos.add(files, target.cut.slide)
   }
   const dropping = useFilmDrop(photos, {
+    music: viewOnly ? null : music,
     take: viewOnly ? null : target === null ? givePhotos : addPhotos,
     give: givePhotos,
     words: (target === null ? filmCopy.start : filmCopy.photos).drop,
@@ -437,7 +436,7 @@ export function FilmScreen({
               const thing = doom.descendantsOf(client.view(), slide).find(({ id }) => id === layer)
               if (thing !== undefined && !viewOnly) choose(slide, { ids: [thing.id], inside: null })
             }}
-            onMusic={(level) => push(musicWrites(client.view(), level))}
+            music={music}
             onHistory={hand.turn}
           />
         )}

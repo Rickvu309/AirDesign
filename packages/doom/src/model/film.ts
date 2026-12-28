@@ -152,6 +152,8 @@ const held = <T>(film: Film | undefined, kind: "material" | "track"): readonly (
 export const materialsOf = (film: Film | undefined) => held<Material>(film, "material")
 export const tracksOf = (film: Film | undefined) => held<Track>(film, "track")
 
+export const songsOf = (film: Film | undefined) => tracksOf(film).filter(([, { shot }]) => shot === undefined)
+
 export const fitsFilm = (film: Film): boolean =>
   materialsOf(film).length <= filmLimits.materials &&
   tracksOf(film).length <= filmLimits.tracks &&

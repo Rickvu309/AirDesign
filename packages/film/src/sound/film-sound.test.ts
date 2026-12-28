@@ -59,6 +59,20 @@ test.each(["calm", "juice", "midnight", "parade"])(
   },
 )
 
+test("a person's own song takes the place of the music, and the presses stay", async () => {
+  const film = filmFor("juice")
+  const length = Math.round((lengthOf(film) / film.fps) * rate)
+  const tone = Float32Array.from({ length }, (_, index) => 0.2 * Math.sin(index / 20))
+  const cut = { pair: [tone, tone], key: 5 } as const
+  const own = { ...film, score: { ...film.score!, song: { media: "a", gain: 1 } } }
+  const stems = await performed(clickKit(), own, rest, cut)
+  expect(loudest(stems.music[0], 0.2, 1.5)).toBeCloseTo(0.2, 2)
+  expect(loudest(stems.music[0], 0, 60)).toBeLessThan(0.201)
+  expect(loudest(stems.moves[0], 0, 60)).toBeGreaterThan(0.01)
+  expect(heardOf(own).song).toEqual({ media: "a", gain: 1 })
+  expect(heardOf({ ...own, score: { ...own.score, music: "none" } }).song).toBeUndefined()
+})
+
 test("a film of a sixth of a second is level too, not crushed", async () => {
   const [left, right] = await heard(filmFor("juice", { bpm: 190, shots: [sampleShot({ id: "one", beats: 0.5 })] }))
   expect(loudness(left, right).all).toBeLessThan(-14)

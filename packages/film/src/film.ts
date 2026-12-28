@@ -127,7 +127,10 @@ export type Score = {
   readonly music: string
   readonly level?: { readonly music: number; readonly moves: number }
   readonly sounds: Readonly<Record<string, string>>
+  readonly song?: Song
 }
+
+export type Song = { readonly media: string; readonly from?: number; readonly gain: number }
 
 export type Film<Each extends FilmShot = Shot> = {
   readonly shape: "16:9" | "1:1" | "9:16"

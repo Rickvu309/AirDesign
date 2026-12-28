@@ -2,16 +2,19 @@ layer: feature
 dependencies:
   - packages/doom#runtime
   - packages/film
+  - packages/live
   - apps/web/src/components
   - apps/web/src/copy
   - apps/web/src/film-read
   - apps/web/src/film-watch
+  - apps/web/src/editor/deck-session
   - apps/web/src/lib
 enforce_folder_privacy: true
 public: [index.ts]
 door:
   index.ts:
-    music.ts: [musicLevel, musicWrites]
+    music.ts: [musicLevel, musicWrites, songWrites]
+    own-song.ts: [isSong, Music, songName, useMusic]
     sound-control.tsx: [SoundControl]
-max_public_names: 4
-max_lines: 215
+max_public_names: 9
+max_lines: 400
