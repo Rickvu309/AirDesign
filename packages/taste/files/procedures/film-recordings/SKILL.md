@@ -5,7 +5,7 @@ description: "Run when the person gives a screen recording of their app: reading
 
 # From a screen recording to a film
 
-**A recording is where you find the story. It is not the film.** People wait in it, press the wrong thing, correct their typing and wander about. Take the few real screens and the one thing that happens, and build the film from them as `film-apps` says.
+**A recording is where you find the story. It is not the film.** People wait in it, press the wrong thing, correct their typing and wander about. Take the few real screens and the one thing that happens, and build the film from them as `film-quick` says.
 
 ## Read it
 
@@ -57,4 +57,4 @@ const after = split({ target: second, words: [...], like: before.id });
 
 `words` of `split` are the lines you read on the picture. `screens` gives you most of them: a line that an earlier screen already has is not listed again. `like` gives the same thing the same name on both screens, so it can carry over. A scroll in the recording is a list that moves: move the list, don't cut between the two screens.
 
-Then go on with `film-apps`: the idea, the stills, the moves, the end. The film may show another order, another size and only a part of a screen. The words, the numbers and what a press does stay as recorded.
+Then go on with `film-quick`. The film may show another order, another size and only a part of a screen. The words, the numbers and what a press does stay as recorded.

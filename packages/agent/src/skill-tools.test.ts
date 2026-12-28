@@ -3,7 +3,15 @@ import { guide, guides, offeredStyles, productFormats, style, styleText } from "
 import { describe, expect, it } from "vitest"
 
 import { callTool, type DeckHost, type Session } from "./index.js"
-import { adminGuide, bundledGuides, bundledNote, bundledPages, openFileNotes } from "./instructions.js"
+import {
+  adminGuide,
+  bundledGuides,
+  bundledNote,
+  bundledPages,
+  filmFirst,
+  filmIndexNote,
+  openFileNotes,
+} from "./instructions.js"
 import { getStyleTool, readSkillTool } from "./skill-tools.js"
 import { agent } from "./testing/kit-copy.js"
 import { memoryDecks, started } from "./testing/memory-decks.js"
@@ -276,7 +284,9 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
       const noteOf = async (name: string, guided: boolean, host: DeckHost) =>
         (await callTool("airdesign_read_skill", { name }, { ...sessionFor(), guided }, host)).fields.note
       const sent = { deck: "", page: ` ${openFileNotes.page[0]}`, motion: ` ${openFileNotes.motion[0]}` }[on]
-      for (const name of ["air-mode", " air-mode.md ", "new-deck", "compose"])
+      const start = ["air-mode", " air-mode.md "]
+      if (on === "motion") for (const name of start) expect(await noteOf(name, false, open)).toBe(filmFirst)
+      for (const name of [...(on === "motion" ? [] : start), "new-deck", "compose"])
         expect(await noteOf(name, false, open), name).toBe(`${String(await noteOf(name, false, decks))}${sent}`)
       const pagesOwn = on === "motion" ? sent : ""
       expect(await noteOf("new-page", false, open)).toBe(`${String(await noteOf("new-page", false, decks))}${pagesOwn}`)
@@ -293,6 +303,18 @@ describe("airdesign_read_skill and airdesign_get_style", () => {
       expect(await noteOf("air-mode", false, missing)).toBe(await noteOf("air-mode", false, decks))
     },
   )
+
+  it("hands an outside agent beside an open film the film's guides when it starts with air-mode", async () => {
+    const { decks, made } = agent(productFormats.motion[0]!.size)
+    const { deck } = await made()
+    const open: DeckHost = { ...decks, openTab: () => ({ deck: deck as never }) as never }
+    const read = async (name?: string) =>
+      (await callTool("airdesign_read_skill", name === undefined ? {} : { name }, sessionFor(), open)).fields
+    expect(await read("air-mode")).toMatchObject({ name: "new-film", text: bundledPages("motion") })
+    expect(await read("deck/air-mode")).toMatchObject({ name: "air-mode", text: bundledPages("deck") })
+    expect(await read("photo")).toMatchObject({ note: "Skill photo." })
+    expect(await read()).toMatchObject({ ok: true, note: filmIndexNote })
+  })
 
   it("sends an outside agent beside an open page to new-ad for an ad, and an outside bundle keeps to four guides", () => {
     expect(openFileNotes.page[0]).toContain("read `new-page` instead, and `new-ad` as well for an ad")

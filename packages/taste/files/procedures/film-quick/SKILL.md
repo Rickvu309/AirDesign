@@ -38,9 +38,9 @@ for (const { id } of get().shots)
 1. **Decide**, from their words and the pictures they gave, and tell the person in one sentence:
    - **The event**, played by the app's own rows, cards and buttons: a receipt is torn into four, every "um" falls out of the sentence. One verb you could act out with your hands. What their sentence complains of is there, large and too many, until a press makes it go, and what they get comes out of it. A card that says it is done is no event.
    - **The pictures.** A title over a list is a slide. The opening is full of many things. The answer starts so close that one number, row or button is all there is, and the camera goes back while the others land. Your own words stand in the opening and as one short line under the name that says what the app is for; a screen's title and bars stay out.
-   - **The name**: the largest thing in the film, from edge to edge, and made by what we just watched: a part that moved is one of its letters, the torn pieces close into it. Upright, a long one breaks into two lines.
+   - **The name**: the largest thing in the film, from edge to edge, and made by what we just watched: a part that moved is one of its letters, the torn pieces close into it. It stays on one line, upright too, where a part of the film stands large above it.
 2. **The first call holds the film's name and shape and the opening shot, and nothing else.** The name is the app's and the place, three words at most: "Tidepool for Instagram". For Instagram, TikTok, Reels or Stories the shape is upright, 1080 by 1920, for all else wide, 1920 by 1080. The opening is the app's own thing, all over the picture, and the press that sets it off. **People on a screen are shown by first name only from this call on**, a customer's shop or school by what it is, and no number, address, message or payment beside them.
-3. **Then one shot a call, all in the same reply**, a sentence to the person before each: they see one while you write the next. Three are enough, joined with `same`: the opening with its event, the answer, the name. What else they told you, or a screen they didn't give, is no fourth shot: it is the idea you offer at the end. Give each layer that goes on a name no other has and use it like an id, `same({ from: "Way 12", to: card })`: constants stay behind in their script. If a call is refused, send it again, repaired, in your next reply.
+3. **Then one shot a call, all in the same reply**, a sentence to the person before each: they see one while you write the next. Three are enough: the opening with its event, the answer, the name. **What was pressed grows into the next picture**, with `same`, so none between them is empty. What else they told you, or a screen they didn't give, is no fourth shot: it is the idea you offer at the end. Give each layer that goes on a name no other has and use it like an id, `same({ from: "Way 12", to: card })`: constants stay behind in their script. If a call is refused, send it again, repaired, in your next reply.
 4. **Look**, with `screenshot()` as the last line of the call that brings the last shot, as a stranger in a hurry. What is this for? What would I retell? Which picture is a title over a list? If `nothingMoves` is over a quarter, take out what `still` lists before the name. Repair the worst and what `problems` names in one call that ends with the next `screenshot()`, twice at most. Then tell them.
 
 **The pictures they gave** stand in the message, in the order of `photos` in the note. The few parts you need, draw anew and large, with their words and colors. A whole screen: a rect with `fill: { image: photo.image }`, in the picture's own shape, then `split({ target: rect, words: ["every line", "you read on it"] })`. For a screen that is missing ask once, in one line, and start with what you have. **What they only tell of, such as the old mess, you draw without words**: blank bubbles, empty notes. A link: `photos({ page: link })` brings its words, colours and pictures, and `film-link` says more. A recording: `film-recordings`. Without any screen, make the film out of their words, never out of a screen you imagined, and say so. What you can't do here, such as a speaking voice, you say now.
@@ -48,9 +48,9 @@ for (const { id } of get().shots)
 What makes it good:
 
 - **Second one, without sound, says what the app is for**: its own thing and at most six words, best the person's. **The very first picture is whole**: people see it before they press play.
-- **One thing causes the next.** A press within the first three seconds, seen with its button, which covers no words, sets off the event and every move waits for its cause, with `after`. On a phone a finger taps, a round shape. **The camera has a long way to go in every shot**, close to far or far to close, and arrives as the shot ends. So nothing stands still while words are read: rows arrive, numbers count. Only the name rests, 1.5 seconds.
+- **One thing causes the next.** A press within the first three seconds, seen with its button, which covers no words, sets off the event and every move waits for its cause, with `after`. On a phone a finger taps, a round shape. **The camera has a long way to go in every shot**, close to far or far to close, and arrives as the shot ends. So nothing stands still while words are read: rows arrive, numbers count, each with its word beside it. Only the name rests, 1.5 seconds.
 - **The picture is full**, to its last third too. What matters takes nine tenths of the width and two thirds of the height, and rows go on over the edge. Words to be read are 5% of the shorter side or more, words that lead 8 to 20%.
-- **Upright is its own picture.** Four rows fill it at 400 each, a card alone is 1000 by 1300. Words stand from 220 to 1536 of its 1920, all else goes on to the edges.
+- **Upright is its own picture.** Four rows fill it at 400 each, a card alone is 1000 by 1300. Words stand from 220 to 1536 of its 1920, below 1150 left of 920, all else goes on to the edges.
 - **The app decides the look**: its typeface, its colors. Each shot stands on another of them, once on the strongest. No glow, no glass, no gradient.
 - **Only what is true.** Never a number, a customer, a message, a button or a result that isn't on a screen or in their words, not even one you worked out. Step 2's rule on people holds for whole pictures too.
 
@@ -90,15 +90,18 @@ const shot = insert({ kind: "shot", name: "Answer", beats: 6, ground: "#1668a8" 
 const tiles = ["#1668a8", "#f2c230", "#e4572e", "#2b8a6b"].map((fill, i) => {
   const box = { x: (i % 2) * 540, y: i > 1 ? 960 : 0, w: 540, h: 960 }
   const tile = insert({ parent: shot, kind: "frame", name: "Tile " + i, fill, box })
-  const count = { text: ["31", "18", "9", "24"][i], size: 320, weight: "Bold", color: "#fff" }
-  const said = insert({ parent: tile, kind: "text", ...count, box: { x: 40, y: 200, w: 480, h: 360 } })
+  const [count, what] = ["31 crabs", "18 urchins", "9 starfish", "24 limpets"][i].split(" ")
+  const type = { parent: tile, kind: "text", weight: "Bold", color: "#fff" }
+  const said = insert({ ...type, text: count, size: 320, box: { x: 40, y: 200, w: 480, h: 360 } })
+  insert({ ...type, text: what, size: 100, box: { x: 40, y: 560, w: 480, h: 140 } })
   animate({ target: said, at: 0.4 + i * 0.8, for: 2, from: { count: "0" } })
   return tile
 })
+same({ from: "Limpet", to: tiles[0] })
 camera({
   shot,
   moves: [
-    { at: 0, see: tiles[0], fill: 1.2 },
+    { at: 0, see: tiles[0], fill: 1.05 },
     { at: 0.6, for: 5, feel: "guided", see: shot },
   ],
 })

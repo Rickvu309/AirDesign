@@ -6,7 +6,7 @@ const bundleFor = (playbook: string) => ["air-mode", playbook, "execute", "look"
 export const bundledGuides = {
   deck: bundleFor("new-deck"),
   page: bundleFor("new-page"),
-  motion: ["new-film", "film", "film-camera", "film-light", "film-sound"],
+  motion: ["new-film", "film-quick", "film-moves"],
 } as const satisfies Readonly<Record<Product, readonly string[]>>
 
 export const carriedGuides = {
@@ -43,13 +43,13 @@ const others = {
   deck: "Read any other guide with airdesign_read_skill when its case comes up.",
   page: "Read any other guide with airdesign_read_skill when its case comes up, with `page/` before its name, such as `page/compose`, for its wording on a page.",
   motion:
-    "Read `film-ideas` with airdesign_read_skill once you have chosen your idea. For an app, a web app or a tool, read `film-apps` first and work through it instead of `film`.",
+    "They are all you need for a film of an app, a web app or a tool. For a thing that was photographed, such as a cup or a shoe, read `film` with airdesign_read_skill and work through it instead of `film-quick`.",
 } as const satisfies Readonly<Record<Product, string>>
 
 const carriedOthers = {
   ...others,
   motion:
-    "They are all you need for a film of an app, a web app or a tool, also where they or another guide name `photo` or `film-apps`. For a thing that was photographed, such as a cup or a shoe, read `film` with airdesign_read_skill and work through it instead of `film-quick`.",
+    "They are all you need for a film of an app, a web app or a tool, also where they or another guide name `photo`. For a thing that was photographed, such as a cup or a shoe, read `film` with airdesign_read_skill and work through it instead of `film-quick`.",
 } as const satisfies Readonly<Record<Product, string>>
 
 const noteOn = (names: readonly string[], rest: string) =>
@@ -114,6 +114,11 @@ export const productNotes = {
     "It is a film, and its slides are its shots. Unless your instructions already hold it or `film-quick`, read `new-film` with airdesign_read_skill before you direct: it brings every guide a film needs.",
   ],
 } as const satisfies Readonly<Record<Product, readonly string[]>>
+
+export const filmFirst = `A film is open in AirDesign, so this is \`new-film\` in place of \`air-mode\`, which is for decks. ${bundledNote("motion")} If the person means a new deck or page, read \`deck/air-mode\` or \`page/new-page\`.`
+
+export const filmIndexNote =
+  "These guides are for decks. A film is open in AirDesign: read `new-film`, which brings every guide a film of an app needs."
 
 export const openFileNotes = {
   deck: [],

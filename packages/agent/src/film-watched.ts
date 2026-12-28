@@ -106,7 +106,7 @@ type WatchedCode =
   | "film-timid"
 type WatchedProblem = { readonly code: WatchedCode; readonly node: doom.NodeId; readonly note: Said }
 
-const busiest = 0.6
+const busiest = 0.75
 const film = { dead: 2, ending: 1.5, tall: 0.1 } as const
 const mostPlays = 40
 const mostSounds = 60
@@ -423,7 +423,7 @@ export async function watched(
       )
       if (whole.calm.big > busiest)
         notes.push(
-          `A large part of the picture moves in ${percent(whole.calm.big)} of the film. Good app films stay near 35%: let each result rest before the next thing starts.`,
+          `A large part of the picture moves in ${percent(whole.calm.big)} of the film. Good app films stay near 60%: let the answer rest until it is read.`,
         )
     }
   }

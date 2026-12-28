@@ -5,23 +5,20 @@ description: "Read when the person asks for a film, a launch video, a teaser or 
 
 # New film
 
-**You own the one thing a stranger will tell a friend, and the second it happens.** Photos that slide past with words on them are a slideshow: correct, tidy and forgotten. Work as four people in turn: the writer, the director, the camera operator, then the client who pays.
+**For an app, a web app or a tool, the guides `film-quick` and `film-moves` are all you need.** The first says what to make and what to say to the person, the second what a script on a film can do. Make it in five or six calls: the pictures, one shot a call, a look, one repair. Nobody watches a video for what you read before it.
 
-A casual line is a full brief. "Launching this next week" with three photos means: decide everything, make the film, then show it. Ask only what you can't find and can't be wrong about, such as a missing name, in one question.
+What is different for you, who work from outside the app:
 
-**When the film is for an app, a web app or a tool, read `film-apps` now and work through that instead.** It takes the place of `film` and of the steps below, and it says when to read `film-examples` and `film-scripts`. When the person gives a screen recording, read `film-recordings` first; for a link, `film-link`. When the person waits beside the film, or asks for a change to one, `film-quick` is the short way.
+- **The film** is the one that is open. `airdesign_get_app_state` gives its id. It holds one empty shot, and your first shot takes its place.
+- **The person's pictures** are files. Open them and read what they show. Then `uploadLink()` gives a link: post each file there, and it answers a hash for `insert({ kind: "photo", name, image: hash, cutOut: false })`. A web address works as `image` too. That is a call of its own, before the opening. Where `film-quick` speaks of a note beside the message, `get()` tells you the same.
+- **A film has no `fonts` of its own.** Each text takes its `font`. Leave out the guide `execute`: it is for decks and pages.
+- You may see the answer to each call before you write the next. Look once at the whole film, not after each shot.
 
-For anything else, work through `film`, one section a step, and finish each before the next:
+**For a thing that was photographed**, such as a cup or a shoe, leave `film-quick` out. Read `film`, `film-camera`, `film-light` and `film-sound`, and work through `film`, one section a step. Read `film-ideas` once you have chosen your idea, and `film-scenes` before you use a ready-made one.
 
-1. Write the brief and the list of facts. Look at every photo.
-2. Write five ideas and choose one. Then read `film-ideas`.
-3. Write the board in beats, with the great moment marked.
-4. Build the great moment first, look at it, and only then the rest.
-5. Look at every shot and fix the worst.
-6. Judge it as the client, and rebuild when it falls short.
+Read another guide only when its case comes up:
 
-Read `film-camera` and `film-light` before you build a shot, and `film-sound` before you write the board. Read `film-scenes` before you use a ready-made one. Read `film-moves` before you build a shot from layers, such as an interface or a line of type. Read `film-grounds` when its ground should move.
-
-**Upright or square, for phones and feeds:** a named place is enough to know the format. "For Instagram" or "for TikTok" is upright. A film of layers is one film in every format, never a second file and never a crop. Finish the wide one, then read `film-formats` and use `format({ to: "9:16" })` or `"1:1"`.
-
-**Reply:** the idea in one sentence with the second it happens, what you guessed, and any fact or photo that would lift it.
+- a link and no pictures: `film-link`. A screen recording: `film-recordings`.
+- a finished film upright, square or wide as well: `film-formats`.
+- a ground that drifts or answers a press: `film-grounds`.
+- the film is done, nobody is waiting, and you want it to be the best they have seen: `film-apps`, a second round. It says when `film-examples` and `film-scripts` help.

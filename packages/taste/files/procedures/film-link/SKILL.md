@@ -33,4 +33,4 @@ Open only the pages the person asked for. Never sign in, sign up, pay or send an
 
 **No real screen, no film of one.** Never draw a screen that you have not seen.
 
-A real page can show real people. Hide their details first, as `film-apps` says, and read it now.
+A real page can show real people. Hide their details first, as step 2 of `film-quick` says.

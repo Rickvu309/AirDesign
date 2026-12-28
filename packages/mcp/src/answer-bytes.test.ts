@@ -163,7 +163,7 @@ const carriedCap = 74_000
 const carriedAtOnce = {
   deck: ["air-mode", "new-deck", "execute", "look"],
   page: ["air-mode", "new-page", "execute", "look"],
-  motion: ["new-film", "film", "film-camera", "film-light", "film-sound"],
+  motion: ["new-film", "film-quick", "film-moves"],
 } as const satisfies Readonly<Record<Product, readonly string[]>>
 
 it.each(products)(

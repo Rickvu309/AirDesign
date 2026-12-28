@@ -54,7 +54,7 @@ function watching(
 }
 
 it("shows a whole film of layers as it moves, with how calm it is and what its joins carry", async () => {
-  const { asks, host } = watching((_, at) => (at === 0 ? {} : { carried: 2, holds: true }), 0.7)
+  const { asks, host } = watching((_, at) => (at === 0 ? {} : { carried: 2, holds: true }), 0.8)
   const { landed, pictures } = await openFilm(host)
   const { result, film, sheets, note } = await landed(`${two}screenshot(); ({ one, next })`)
   expect(asks).toEqual([{ shots: [result.one, result.next], beats: undefined }])
@@ -62,14 +62,14 @@ it("shows a whole film of layers as it moves, with how calm it is and what its j
   expect(sheets).toEqual([[result.one, result.next]])
   expect(film).toEqual({
     still: {},
-    nothingMoves: "20%",
+    nothingMoves: "10%",
     aSmallPartMoves: "10%",
-    aLargePartMoves: "70%",
+    aLargePartMoves: "80%",
     joins: [{ into: result.next, carried: 2, holds: true }],
     plays: { [result.one]: [], [result.next]: [] },
     sounds: { [result.one]: [], [result.next]: [] },
   })
-  expect(String(note)).toContain("moves in 70% of the film")
+  expect(String(note)).toContain("moves in 80% of the film")
 })
 
 it("shows one shot at the beats asked for, and refuses beats it does not have", async () => {
