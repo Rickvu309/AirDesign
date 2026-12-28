@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs"
 
 import type { DeckId, StoredPicture } from "@airdesign/catalog"
 import sharp from "sharp"
-import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest"
 
 import { PhotoBench } from "./photo/photo-bench.js"
 import { photoService } from "./photo/photo-service.js"
@@ -27,7 +27,7 @@ afterAll(async () => {
 })
 
 describe("a screenshot that is split", () => {
-  async function splitting(answer: object, status = 200) {
+  async function splitting(answer: object, status = 200, words?: Promise<object>) {
     const owner = await stack.person("split")
     const deck = await stack.deckOf(owner)
     const asset = await stack.upload(owner, deck, photo)
@@ -37,9 +37,12 @@ describe("a screenshot that is split", () => {
       req.on("data", (piece: Buffer) => pieces.push(piece))
       req.on("end", () => {
         if (req.url !== "/health") asked.push({ url: req.url!, body: Buffer.concat(pieces).toString() })
-        res
-          .writeHead(req.url === "/health" ? 200 : status, { "content-type": "application/json" })
-          .end(JSON.stringify(answer))
+        const told = (value: object) =>
+          res
+            .writeHead(req.url === "/health" ? 200 : status, { "content-type": "application/json" })
+            .end(JSON.stringify(value))
+        if (req.url === "/words" && words !== undefined) void words.then(told)
+        else told(answer)
       })
     })
     await new Promise<void>((resolve) => site.listen(0, "127.0.0.1", resolve))
@@ -53,12 +56,16 @@ describe("a screenshot that is split", () => {
     }
     const made: StoredPicture[] = []
     const url = `http://127.0.0.1:${String((site.address() as AddressInfo).port)}`
-    const bench = new PhotoBench(photoService({ url, secret: "stand-in" }))
+    const bench = new PhotoBench(photoService({ url, secret: "stand-in" }), undefined, 0)
     const visit = { db: stack.deck, email: owner.email, store: stack.store, stores: Number.POSITIVE_INFINITY }
     const ask = { deck: deck as DeckId, asset: asset as StoredPicture, crop: { x: 0, y: 0.5, w: 1, h: 0.5 } }
     const split = (words: readonly string[]) =>
       bench.split(visit, { ...ask, words }, 20_000, (sheet) => made.push(sheet))
-    return { split, asked, made, bytesOf }
+    const whole = { deck: ask.deck, asset: ask.asset }
+    const splitWhole = (given: readonly string[]) =>
+      bench.split(visit, { ...whole, words: given }, 20_000, (sheet) => made.push(sheet))
+    const screen = (email = owner.email, ms = 20_000) => bench.screen({ ...visit, email }, whole, ms)
+    return { split, splitWhole, screen, asked, made, bytesOf }
   }
 
   it("is asked once with its words and its part, and keeps its cut-outs with the deck", async () => {
@@ -84,6 +91,50 @@ describe("a screenshot that is split", () => {
     expect(asked[0]!.body).toContain("Đơn hàng")
     await split(["Đơn hàng"])
     expect(asked).toHaveLength(2)
+  }, 60_000)
+
+  const line = (text: string, y: number, h = 20) => ({ text, sure: true, box: { x: 0, y, w: 90, h } })
+  const orders = {
+    width: 120,
+    height: 120,
+    words: [line("Kite", 4), line("Orders today", 40, 48), line("New order", 90)],
+  }
+  const written = (text: string) => ({ id: 1, parent: 0, kind: "words", name: text, text })
+  const layers = orders.words.map(({ text }) => written(text))
+
+  it("is named after its headline and split ahead, so the first real split asks for nothing more", async () => {
+    const { screen, splitWhole, asked } = await splitting(
+      { width: 600, height: 400, clear: false, layers, sheets: [] },
+      200,
+      Promise.resolve(orders),
+    )
+    expect(await screen()).toEqual({ ok: true, screen: true, lines: 3, name: "Orders today" })
+    const paths = () => asked.map(({ url }) => url)
+    await vi.waitFor(() => expect(paths()).toEqual(["/words", "/split?spare=1"]))
+    await screen()
+    expect(await splitWhole(["Kite", "Orders today", "New order"])).toMatchObject({ ok: true, width: 600 })
+    expect(paths()).toEqual(["/words", "/split?spare=1"])
+    await splitWhole(["Kite", "Orders today", "New orders"])
+    expect(paths()).toEqual(["/words", "/split?spare=1", "/split"])
+  }, 60_000)
+
+  it("is not split ahead when it holds hardly any words, as a photo does", async () => {
+    const { screen, splitWhole, asked } = await splitting(
+      { width: 600, height: 400, clear: false, layers, sheets: [] },
+      200,
+      Promise.resolve({ ...orders, words: [line("Kite", 4)] }),
+    )
+    expect(await screen()).toEqual({ ok: true, screen: false, lines: 1, name: "Kite" })
+    await splitWhole([])
+    expect(asked.map(({ url }) => url)).toEqual(["/words", "/split"])
+  }, 60_000)
+
+  it("tells its name only to somebody who can edit the film, and stops waiting in time", async () => {
+    const { screen, asked } = await splitting({}, 200, new Promise(() => {}))
+    const other = await stack.person("screen")
+    expect(await screen(other.email)).toEqual({ ok: false, refusal: "owner" })
+    expect(asked).toEqual([])
+    expect(await screen(undefined, 50)).toEqual({ ok: false, refusal: "waiting" })
   }, 60_000)
 
   it("tells which cut-outs were kept when a later one is refused, so they are let go", async () => {

@@ -124,7 +124,10 @@ export async function photoWork(ask: PhotoAsk, { matte, fill, read: runs, words 
     const mask = await readMask(ask.mask, picture)
     return mask === undefined ? { refusal: "mask" } : png(await erase(picture, mask, fill), picture, 3)
   }
-  if (ask.op === "words") return { words: await linesOn(picture, (await words()).runs) }
+  if (ask.op === "words") {
+    const { width, height } = picture
+    return { width, height, words: await linesOn(picture, (await words()).runs) }
+  }
   if (ask.op === "split") {
     const { layers, ...size } = await splitIn(shownOf(picture, ask.crop), await words(), ask.words)
     const { sheets, of } = sheetsOf(layers)

@@ -119,6 +119,19 @@ test.for([
   expect(asked).toEqual([])
 })
 
+test("a screen's words are read from the bare picture", async () => {
+  const words = [{ text: "Orders today", box: { x: 4, y: 8, w: 90, h: 20 }, sure: true }]
+  const asked: (PhotoAsk | FilmAsk)[] = []
+  const { post } = await serve({
+    work: async (ask) => {
+      asked.push(ask)
+      return { words, width: 300, height: 200 }
+    },
+  })
+  expect(await (await post("/words", "the screen")).json()).toEqual({ words, width: 300, height: 200 })
+  expect(asked).toEqual([{ op: "words", image: Buffer.from("the screen") }])
+})
+
 const screen = { from: 0, to: 2, like: null, pointer: null }
 const happenings = { seconds: 4, width: 8, height: 6, events: [], touches: [], pointed: true }
 
@@ -127,7 +140,7 @@ test("a recording is kept as a file only while it is read, and answers with its 
   const said = [{ text: "Plants", box: { x: 0, y: 0, w: 4, h: 2 }, sure: true }]
   const { post } = await serve({
     work: async (ask) => {
-      if (ask.op === "words") return { words: said }
+      if (ask.op === "words") return { words: said, width: 8, height: 6 }
       if (ask.op !== "recording") return { failed: "not asked" }
       seen.push({ file: ask.file, bytes: readFileSync(ask.file, "utf8") })
       return {

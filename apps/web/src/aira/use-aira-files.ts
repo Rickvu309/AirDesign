@@ -7,7 +7,7 @@ export function useAiraFiles(start: readonly Attachment[], focus: () => void) {
   const [reading, setReading] = useState(false)
   const [error, setError] = useState<string>()
   const pending = useRef<object | null>(null)
-  const later = useRef<File[]>([])
+  const later = useRef<(File | Attachment)[]>([])
 
   useEffect(
     () => () => {
@@ -35,7 +35,7 @@ export function useAiraFiles(start: readonly Attachment[], focus: () => void) {
     focus()
   }
 
-  async function attach(picked: readonly File[], allowed: boolean, kept = false) {
+  async function attach(picked: readonly (File | Attachment)[], allowed: boolean, kept = false) {
     if (picked.length === 0 || !allowed) return
     if (pending.current !== null) {
       if (kept) later.current.push(...picked)
@@ -49,7 +49,7 @@ export function useAiraFiles(start: readonly Attachment[], focus: () => void) {
     focus()
     let next = files
     let refusal: Awaited<ReturnType<typeof readAttachments>>["refusal"]
-    for (let more = picked; more.length > 0; more = later.current.splice(0)) {
+    for (let more: typeof picked = picked; more.length > 0; more = later.current.splice(0)) {
       const read = await readAttachments(next, more)
       if (pending.current !== turn) return
       next = read.files

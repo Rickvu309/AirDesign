@@ -1,4 +1,5 @@
 import type { Bitmap, Box, Plate } from "./kinds.ts"
+import { isPartOfDrawing } from "./clean.ts"
 import { draw } from "./drawn.ts"
 import { type Mark, marksIn, owners } from "./marks.ts"
 import { around, joined, lay, type Piece, pieceOf } from "./pieces.ts"
@@ -52,13 +53,15 @@ function without(picture: Bitmap, texts: readonly Text[]): Bitmap {
 const holds = (a: Box, b: Box, by: number) =>
   b.x >= a.x - by && b.y >= a.y - by && b.x + b.w <= a.x + a.w + by && b.y + b.h <= a.y + a.h + by
 
-const partOf = ({ box }: Plate, marks: readonly Mark[], texts: readonly Text[]) =>
+const hasWords = ({ box }: Plate, texts: readonly Text[]) =>
+  texts.some((text) => text.ink.even && holds(box, text.box, 1))
+
+const partOf = ({ box }: Plate, marks: readonly Mark[]) =>
   marks.some(
     (mark) =>
       mark.line === null &&
       holds(mark.box, box, 1) &&
-      mark.cells.length > solid * (mark.box.w * mark.box.h - box.w * box.h) &&
-      !texts.some((text) => text.ink.even && holds(box, text.box, 1)),
+      mark.cells.length > solid * (mark.box.w * mark.box.h - box.w * box.h),
   )
 
 const wordsAsPicture = (picture: Bitmap, bare: Bitmap, { ink, text, unsure }: Laid): Piece => {
@@ -123,7 +126,8 @@ export async function see(
   let own = owners(bare, plates)
   let marks = joined(marksIn(bare, drawn, plates, own))
   for (let round = 0; round < rounds; round += 1) {
-    const kept = plates.filter((plate, at) => at === 0 || !partOf(plate, marks, texts))
+    const isPart = (plate: Plate) => partOf(plate, marks) || isPartOfDrawing(bare, drawn, plate)
+    const kept = plates.filter((plate, at) => at === 0 || hasWords(plate, texts) || !isPart(plate))
     if (kept.length === plates.length) break
     plates = kept
     drawn = { ...bare, rgb: new Uint8Array(bare.rgb.length) }

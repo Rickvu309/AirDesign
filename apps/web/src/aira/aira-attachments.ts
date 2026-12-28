@@ -152,7 +152,7 @@ async function sharingRoom(files: readonly Attachment[]): Promise<readonly Attac
 
 export async function readAttachments(
   kept: readonly Attachment[],
-  added: readonly File[],
+  added: readonly (File | Attachment)[],
 ): Promise<{ readonly files: readonly Attachment[]; readonly refusal: FileRefusal | undefined }> {
   const read = [...kept]
   let refusal: FileRefusal | undefined
@@ -161,7 +161,7 @@ export async function readAttachments(
       refusal ??= "count"
       break
     }
-    const attachment = await readFile(file)
+    const attachment = "details" in file ? file : await readFile(file)
     if (typeof attachment === "string") {
       refusal ??= attachment
       continue

@@ -86,7 +86,7 @@ export function FilmTray({
       {photos.coming.map(({ key, name, url, file, cutting }) => (
         <Thumb
           key={key}
-          url={url}
+          url={url === "" ? undefined : url}
           name={name}
           coming
           onRemove={() => {

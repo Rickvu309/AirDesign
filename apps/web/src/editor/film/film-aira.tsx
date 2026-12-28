@@ -79,6 +79,7 @@ export function FilmAira({
   const coming = photos.busy
   const brought = {
     take: onAdd,
+    record: photos.record,
     coming,
     tray: (onRemoved: (files: readonly File[]) => void) => (
       <FilmTray deck={deck} wide={wide} photos={photos} onRemoved={onRemoved} />

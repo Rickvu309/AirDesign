@@ -91,6 +91,17 @@ test("an ask that takes too long is ended", async () => {
   expect(await worker({ jobMs: 300 }).ask(cut("hang"), stays)).toEqual({ failed: "took too long" })
 })
 
+test("spare work runs only while nobody asks, and makes way for a real ask", async () => {
+  const photo = worker()
+  const spare = (order: string): PhotoAsk => ({ op: "split", image: Buffer.from(order), words: [], spare: true })
+  const made = photo.ask(spare("hang"), stays)
+  const real = photo.ask(cut("real"), stays)
+  expect(await made).toEqual({ failed: "no spare time" })
+  expect(await photo.ask(spare("late"), stays)).toEqual({ failed: "no spare time" })
+  expect(said(await real).order).toBe("real")
+  expect(said(await photo.ask(spare("quiet"), stays)).order).toBe("quiet")
+})
+
 test("an asker who leaves frees the place for the next one, waiting or running", async () => {
   const photo = worker()
   const running = new AbortController()

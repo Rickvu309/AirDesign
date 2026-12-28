@@ -13,6 +13,7 @@ export type Piece = {
 
 const closest = 4
 const small = 72
+const mostly = 0.5
 const strayed = 26
 const full = 0.85
 const photoSide = 40
@@ -27,26 +28,43 @@ export const around = (a: Box, b: Box): Box => {
   return { x, y, w: Math.max(a.x + a.w, b.x + b.w) - x, h: Math.max(a.y + a.h, b.y + b.h) - y }
 }
 
+const lapping = (a: Box, b: Box) => {
+  const wide = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)
+  const high = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)
+  return Math.min(wide, high) > 0 && wide * high >= mostly * Math.min(a.w * a.h, b.w * b.h)
+}
+
+type Group = { readonly mark: Mark; readonly parts: readonly Box[] }
+
+function belong(a: Group, b: Group): boolean {
+  const away = apartBy(a.mark.box, b.mark.box)
+  if (away > closest) return false
+  const both = around(a.mark.box, b.mark.box)
+  if (Math.max(both.w, both.h) <= small) return true
+  return away < 0 && a.parts.some((part) => b.parts.some((other) => lapping(part, other)))
+}
+
 export function joined(marks: readonly Mark[]): Mark[] {
-  const open = [...marks]
+  const open = marks.map((mark): Group => ({ mark, parts: [mark.box] }))
   const done: Mark[] = []
   while (open.length > 0) {
     let own = open.pop()!
-    if (own.line !== null) {
-      done.push(own)
+    if (own.mark.line !== null) {
+      done.push(own.mark)
       continue
     }
     for (let at = open.length - 1; at >= 0; at -= 1) {
       const other = open[at]!
-      const both = around(own.box, other.box)
-      if (other.line !== null || other.owner !== own.owner || apartBy(own.box, other.box) > closest) continue
-      const inside = apartBy(own.box, other.box) < 0
-      if (!inside && Math.max(both.w, both.h) > small) continue
-      own = { ...own, box: both, cells: [...own.cells, ...other.cells] }
+      if (other.mark.line !== null || other.mark.owner !== own.mark.owner || !belong(own, other)) continue
+      const box = around(own.mark.box, other.mark.box)
+      own = {
+        mark: { ...own.mark, box, cells: [...own.mark.cells, ...other.mark.cells] },
+        parts: [...own.parts, ...other.parts],
+      }
       open.splice(at, 1)
       at = open.length
     }
-    done.push(own)
+    done.push(own.mark)
   }
   return done
 }

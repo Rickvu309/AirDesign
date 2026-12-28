@@ -30,6 +30,15 @@ export class KeptAnswers {
     return this.start(key, ask)
   }
 
+  has(key: string): boolean {
+    return this.kept.has(key) || this.asked.has(key)
+  }
+
+  async held(key: string): Promise<Uint8Array | undefined> {
+    const served = await this.asked.get(key)
+    return served?.ok === true ? served.bytes : this.kept.get(key)
+  }
+
   miss(key: string, refused: Refused): void {
     this.missed.set(key, refused)
     if (this.missed.size > mostMissed) this.missed.delete(this.missed.keys().next().value!)

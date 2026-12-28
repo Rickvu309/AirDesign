@@ -43,8 +43,8 @@ import { requireDomain, requireOrigin } from "./platform/start-origins.js"
 import { resourceChallenge } from "./oauth/discovery.js"
 import { doomRouteList, doomViewHost } from "./doom/doom-route.js"
 import { shareRouteList } from "./doom/share-route.js"
-import { PhotoBench, photoBudget } from "./photo/photo-bench.js"
-import { agentPhoto, photoRecipeRoute, photoRoute } from "./photo/photo-host.js"
+import { PhotoBench, photoBudget, spareLane } from "./photo/photo-bench.js"
+import { agentPhoto, photoRecipeRoute, photoRoute, photoScreenRoute } from "./photo/photo-host.js"
 import { accountLimitsOf } from "./platform/account-limits.js"
 import { presentRouteList } from "./doom/present-route.js"
 import { clientCounter, type CountClient } from "./doom/older-clients.js"
@@ -245,6 +245,11 @@ const photoVisit = (options: ServedOptions, email: string) => ({
   stores: accountLimitsOf(options).stored,
 })
 
+const photoAt = ({ options }: Visit, email: string) => ({
+  bench: options.photoBench,
+  photo: photoVisit(options, email),
+})
+
 async function mcpRoute(visit: Visit): Promise<void> {
   const { options, now, mint, req, res, name } = visit
   if (await answeredAtMcpDoor(visit)) return
@@ -352,7 +357,8 @@ export const routes: readonly Route[] = [
   crashReportRoute(http),
   intercomTokenHttp(http),
   ...doomRouteList(http),
-  photoRoute(http, ({ options }: Visit, email) => ({ bench: options.photoBench, photo: photoVisit(options, email) })),
+  photoRoute(http, photoAt),
+  photoScreenRoute(http, photoAt),
   photoRecipeRoute(http, ({ options }: Visit) => options.deck),
   logoRoute(http, countedFinder),
   ...shareRouteList({
@@ -445,7 +451,7 @@ export function createApi(given: ApiOptions): Server {
   const now = options.now ?? Date.now
   const mint = options.mint ?? randomUUID
   for (const budget of [drawingBudget, photoBudget])
-    budget.judge(async (lane) => newcomer(await accountMade(options.session, lane), now()), now)
+    budget.judge(async (lane) => lane !== spareLane && newcomer(await accountMade(options.session, lane), now()), now)
   void options.listen.open().catch(() => undefined)
   const server = createServer((req, res) => {
     handle({ options, now, mint, req, res })

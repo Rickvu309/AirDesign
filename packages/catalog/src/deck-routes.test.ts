@@ -87,6 +87,7 @@ it("decodes deleted on every deck route", () => {
     "filmBring",
     "photo",
     "photoRecipe",
+    "photoScreen",
   ])
 })
 
@@ -121,6 +122,12 @@ it("refuses missing and malformed success fields for every deck route", () => {
     photoRecipe: [
       { ok: true, original: "a", recipe: {} },
       { ok: true, original: "ab".repeat(32), recipe: { blur: 1 } },
+    ],
+    photoScreen: [
+      { ok: true, screen: true, lines: 1 },
+      { ok: true, screen: true, name: null },
+      { ok: true, screen: "yes", lines: 1, name: null },
+      { ok: true, screen: true, lines: 1, name: 1 },
     ],
   } satisfies Record<keyof typeof deckRoutes, unknown[]>
   for (const [name, route] of Object.entries(deckRoutes)) {

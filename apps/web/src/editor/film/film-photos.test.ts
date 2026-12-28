@@ -1,7 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { photoColors } from "@airdesign/taste"
 import { expect, test, vi } from "vitest"
-import { filmCopy } from "@/copy/film-copy"
 import { hsvOf } from "@/design/color-choices"
 import type { photoAsk } from "../photo-edit/index"
 import {
@@ -10,6 +9,7 @@ import {
   isLifted,
   isWhole,
   materialId,
+  freeName,
   nameFor,
   photosOf,
   recast,
@@ -36,7 +36,15 @@ test("a film's colors come from the photo, and a photo without color still gets 
 test("a photo is named after its file, unless a camera named it", () => {
   expect(nameFor("red-kettle.JPG")).toBe("Red kettle")
   for (const file of ["IMG_2041.jpeg", "", ".png", "a very long name for a photo.png", "shoe 20251226.png"])
-    expect(nameFor(file), file).toBe(filmCopy.photos.yours)
+    expect(nameFor(file), file).toBeUndefined()
+})
+
+test("a screenshot keeps a longer name of its own, and a second one with that name is counted", () => {
+  expect(nameFor("kite-orders-dashboard.png", true)).toBe("Kite orders dashboard")
+  for (const file of ["Screenshot 2026-12-28 at 10.02.14.png", "CleanShot.png", "image (3).png"])
+    expect(nameFor(file, true), file).toBeUndefined()
+  expect(freeName("Orders", ["Kite"])).toBe("Orders")
+  expect(freeName("Orders", ["Orders", "Orders 2"])).toBe("Orders 3")
 })
 
 const kettle = withCut(wholePhoto("Kettle", picture("c"), photoColors(paint([220, 40, 30])), false), picture("d"), [

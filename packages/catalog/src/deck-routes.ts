@@ -139,6 +139,13 @@ function recipeAnswer(raw: unknown): raw is { readonly original: StoredPicture; 
   return recordAnswer(raw) && readStoredPicture(raw.original) !== undefined && readPhotoRecipe(raw.recipe).ok
 }
 
+type ScreenAnswer = { readonly screen: boolean; readonly lines: number; readonly name: string | null }
+
+function screenAnswer(raw: unknown): raw is ScreenAnswer {
+  if (!recordAnswer(raw) || typeof raw.screen !== "boolean" || typeof raw.lines !== "number") return false
+  return raw.name === null || typeof raw.name === "string"
+}
+
 export const deckRoutes = {
   list: { path: "/decks/list", read: readNoFields, result: decode(listAnswer) },
   star: { path: "/decks/star", read: readStar, result: decode(starAnswer) },
@@ -151,6 +158,7 @@ export const deckRoutes = {
   filmBring: { path: "/decks/film/bring", read: readFilmBring, result: decode(filmBringAnswer) },
   photo: { path: "/decks/photo", read: readPhotoEdit, result: decode(photoAnswer) },
   photoRecipe: { path: "/decks/photo/recipe", read: readPhotoAsk, result: decode(recipeAnswer) },
+  photoScreen: { path: "/decks/photo/screen", read: readPhotoAsk, result: decode(screenAnswer) },
 } as const
 
 export const deckExportRoute = {

@@ -9,6 +9,7 @@ import { recordedIn } from "./photo-recording.js"
 
 const agentWait = 14_000
 const tabWait = 60_000
+const nameWait = 10_000
 
 const said = ({ refusal }: PhotoRefused) => ({ ok: false, refusal, note: photoRefusals[refusal] }) as const
 
@@ -60,6 +61,18 @@ export function photoRoute<Visit>(
     if (!baked.ok) return wire[baked.refusal] ?? { ok: false, refusal: baked.refusal }
     const { asset, recipe: kept, width, height, alpha } = baked
     return { ok: true, asset, recipe: kept, width, height, alpha }
+  })
+}
+
+export function photoScreenRoute<Visit>(
+  { jsonRoute }: JsonHttp<Visit>,
+  at: (visit: Visit, email: string) => { readonly bench: PhotoBench; readonly photo: PhotoVisit },
+): PostRoute<Visit> {
+  return jsonRoute(deckRoutes.photoScreen, async (visit, { deck, sha256 }, email) => {
+    const { bench, photo } = at(visit, email)
+    const shown = await bench.screen(photo, { deck, asset: sha256 }, nameWait)
+    if (!shown.ok) return wire[shown.refusal] ?? { ok: false, refusal: shown.refusal }
+    return { ok: true, screen: shown.screen, lines: shown.lines, name: shown.name }
   })
 }
 

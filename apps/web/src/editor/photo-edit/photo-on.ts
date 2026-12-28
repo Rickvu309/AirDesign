@@ -87,3 +87,6 @@ export const photoAsk = (deck: string): PhotoAsk => ({
     posted(deckRoutes.photo.path, deckRoutes.photo.result, { deck, sha256, recipe }, signal),
   recipe: (sha256) => posted(deckRoutes.photoRecipe.path, deckRoutes.photoRecipe.result, { deck, sha256 }),
 })
+
+export const photoScreen = (deck: string, sha256: StoredPicture, signal: AbortSignal) =>
+  posted(deckRoutes.photoScreen.path, deckRoutes.photoScreen.result, { deck, sha256 }, signal)

@@ -31,9 +31,10 @@ export const filmCopy = {
   start: {
     opening: {
       title: "What are you launching?",
-      about: "Add screenshots of your app or paste its link. Aira makes a short film from the real thing.",
+      about:
+        "Add screenshots of your app, a screen recording, or paste its link. Aira makes a short film from the real thing.",
       hint: "Say what your app does, and what is new",
-      attach: "Add screenshots",
+      attach: "Add screenshots or a recording",
       ideas: airaStarters.motion.empty,
     },
     none: "No shots yet",
@@ -106,6 +107,8 @@ export const filmCopy = {
   photos: {
     title: "Photos",
     yours: "Yours",
+    screen: "Screen",
+    recording: "Recording",
     add: "Add photo",
     use: (name: string) => `Use ${name} in this shot`,
     everywhere: "Use in every shot",
@@ -127,6 +130,13 @@ export const filmCopy = {
       size: "That photo is too large.",
       unread: "This browser couldn't open that photo. Try a JPG or PNG.",
       unsent: "The photo couldn't be uploaded. Check your connection and your storage, then try again.",
+    },
+    recordingRefused: {
+      type: "That file isn't a recording. Add an MP4 or MOV.",
+      codec: "This recording can't play in every browser. Export it as an MP4 with H.264, then add it again.",
+      size: "That recording is over 200 MB. Add a shorter part.",
+      length: "That recording is longer than a minute. Add the part that matters.",
+      unsent: "The recording couldn't be uploaded. Check your connection and your storage, then try again.",
     },
   },
   export: {

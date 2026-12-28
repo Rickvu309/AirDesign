@@ -17,6 +17,7 @@ public:
   - painted-picture.ts
   - save-shown.ts
   - picture-file.ts
+  - picture-kind.ts
   - picture-width.ts
   - slide-capture.ts
   - slide-geometry.ts
@@ -29,5 +30,5 @@ public:
   - use-editing-now.ts
   - use-held-figures.ts
   - use-slide-screenshots.ts
-max_public_names: 138
+max_public_names: 153
 max_lines: 2960
