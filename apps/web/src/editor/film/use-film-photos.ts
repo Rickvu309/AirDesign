@@ -2,12 +2,13 @@ import { readStoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { placeMedia } from "@airdesign/live"
 import { photoColors } from "@airdesign/taste"
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { toast } from "@/components/ui/toast"
 import { filmCopy } from "@/copy/film-copy"
 import { picturePixels, rasterOf, readPicture } from "@/editing/picture-file"
 import { type PictureKind, pictureKind } from "@/editing/picture-kind"
 import { mediaUrl, readViews } from "@/editing/use-asset-urls"
+import { sameIds, useDoomSlice } from "@/lib/doom-slice"
 import type { EditorClient } from "../deck-session/index"
 import { photoAsk, photoScreen } from "../photo-edit/index"
 import { posterOf, recordingFor } from "./film-recording"
@@ -25,7 +26,7 @@ import {
   withCut,
 } from "./film-photos"
 import { cutOf } from "./photo-cut"
-import { type SwapEnd, swapInto } from "./screen-swap"
+import { notesNow, type SwapEnd, swapInto, type SwapNote, withNotes, withoutParts } from "./screen-swap"
 import { isPhotoCut, type PhotoCut, readFilm } from "@/film-read/read-film"
 
 const words = filmCopy.photos
@@ -94,6 +95,11 @@ export function useFilmPhotos(
   const [opening, setOpening] = useState(0)
   const [cutting, setCutting] = useState<ReadonlySet<string>>(new Set())
   const [swapping, setSwapping] = useState<ReadonlySet<doom.NodeId>>(new Set())
+  const [queued, setQueued] = useState(0)
+  const [notes, setNotes] = useState<readonly SwapNote[]>([])
+  const notesIn = useCallback((view: doom.Doom) => notesNow(view, notes), [notes])
+  const trueNotes = useDoomSlice(client, notesIn, sameIds)
+  const turn = useRef<Promise<unknown>>(Promise.resolve())
   const next = useRef(0)
   const left = useRef(new AbortController())
   const files = useRef(new Map<string, readonly File[]>())
@@ -264,9 +270,16 @@ export function useFilmPhotos(
     }
   }
 
-  const swapScreen = async (node: doom.NodeId, file: File): Promise<SwapEnd> => {
+  const swapScreen = (node: doom.NodeId, file: File): Promise<SwapEnd> => {
     const { signal } = left.current
-    if (client.role() === "can-view" || swapping.has(node)) return "failed"
+    setQueued((all) => all + 1)
+    const swapped = turn.current.then(() => swap(node, file, signal)).finally(() => setQueued((all) => all - 1))
+    turn.current = swapped.catch(() => {})
+    return swapped
+  }
+
+  const swap = async (node: doom.NodeId, file: File, signal: AbortSignal): Promise<SwapEnd> => {
+    if (client.role() === "can-view" || signal.aborted) return "failed"
     setSwapping((all) => new Set(all).add(node))
     latest.current.say(filmCopy.screens.swapping)
     try {
@@ -281,7 +294,7 @@ export function useFilmPhotos(
         toast.refusal(words.refused.unsent)
         return "failed"
       }
-      return await swapInto(client, node, asset, signal, (found) => latest.current.look(found))
+      return await swapInto(client, node, asset, signal, (fresh) => setNotes((all) => withNotes(all, fresh)))
     } finally {
       setSwapping((all) => new Set([...all].filter((each) => each !== node)))
     }
@@ -311,7 +324,7 @@ export function useFilmPhotos(
 
   return {
     coming: coming as readonly ComingPhoto[],
-    busy: opening > 0 || swapping.size > 0 || coming.length > 0,
+    busy: opening > 0 || queued > 0 || coming.length > 0,
     cutting,
     add: (files: readonly File[], slide: doom.NodeId | undefined) => {
       let before = Promise.resolve()
@@ -325,6 +338,14 @@ export function useFilmPhotos(
     record,
     swapping,
     swapScreen,
+    notes: trueNotes,
+    answer: (note: SwapNote, act: boolean) => {
+      setNotes((all) => withoutParts(all, note.parts))
+      const [now] = notesNow(client.view(), [note])
+      if (!act || now === undefined || now.kind === "lost") return
+      if (now.kind === "out") push(now.parts.map(({ node }) => ({ node, prop: "hidden", value: null })))
+      latest.current.look(now.parts[0]!.node)
+    },
     stop: (key: number) => {
       coming.find((each) => each.key === key)?.stop.abort()
       setComing((held) => held.filter((each) => each.key !== key))

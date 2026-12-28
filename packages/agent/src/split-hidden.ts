@@ -49,18 +49,21 @@ function placesOf(rows: Rows, pairs: readonly Pair[], once: ReadonlySet<string>)
         Math.abs(now.box.x - was.box.x - across) < stillThere && Math.abs(now.box.y - was.box.y - down) < stillThere
       )
     },
-    beside: (b: Thing): Thing[] => {
+    beside: (b: Thing): { readonly near: Thing[]; readonly after: Thing[] } => {
       const away = ({ was }: Pair, across: number) =>
         Math.abs(was.box.x - b.box.x) * across + Math.abs(was.box.y - b.box.y)
-      return [named, twins].flatMap((anchors) => {
+      const besideOf = (anchors: readonly Pair[], across: number): Thing[] => {
         const near = anchors.filter(({ was }) => was !== b && Math.abs(was.box.y - b.box.y) < asides * was.box.h)
-        return [1 / lineFirst, 1].flatMap((across) => {
-          const [pair] = near.toSorted((one, other) => away(one, across) - away(other, across))
-          if (pair === undefined) return []
-          const { now, was } = pair
-          return [{ ...b, box: { ...b.box, x: b.box.x + now.box.x - was.box.x, y: b.box.y + now.box.y - was.box.y } }]
-        })
-      })
+        const [pair] = near.toSorted((one, other) => away(one, across) - away(other, across))
+        if (pair === undefined) return []
+        const { now, was } = pair
+        return [{ ...b, box: { ...b.box, x: b.box.x + now.box.x - was.box.x, y: b.box.y + now.box.y - was.box.y } }]
+      }
+      const before = ({ was }: Pair) => was.box.x < b.box.x
+      return {
+        near: [named, twins].flatMap((each) => [...besideOf(each, 1 / lineFirst), ...besideOf(each, 1)]),
+        after: [named, twins].flatMap((each) => besideOf(each.filter(before), 1 / lineFirst)),
+      }
     },
     isTaken: (a: Thing) => nameOf(rows.fresh.mates(a), byNow).length > 0,
   }
@@ -98,7 +101,11 @@ function isAway(match: Match, over: (own: Part) => readonly Thing[]) {
   }
 }
 
-type KeptOut = { readonly out: ReadonlySet<ScreenPart>; readonly astray: ReadonlySet<ScreenPart> }
+type KeptOut = {
+  readonly out: ReadonlySet<ScreenPart>
+  readonly astray: ReadonlySet<ScreenPart>
+  readonly away: ReadonlySet<ScreenPart>
+}
 
 export function keptOut(match: Match, over: (own: Part) => readonly Thing[]): KeptOut {
   const { was, now, pairs, isNew, oldOf, freshOf } = match
@@ -106,7 +113,7 @@ export function keptOut(match: Match, over: (own: Part) => readonly Thing[]): Ke
   const [fresh, old] = [now.filter(isWrittenPart), was.filter(isWrittenPart)]
   const away = new Set(old.filter(isAway(match, over)))
   const [out, follow] = [new Set<ScreenPart>(), new Set<ScreenPart>()]
-  if (away.size === 0) return { out, astray: out }
+  if (away.size === 0) return { out, astray: out, away }
   const rows = rowsOf(things(now), things(was))
   const { rowOf, isKnown, isTaken, beside } = placesOf(rows, pairs, saidOnce([things(now), things(was)]))
   const reworded = rewordedIn(things(old).map(saidBy))
@@ -125,14 +132,14 @@ export function keptOut(match: Match, over: (own: Part) => readonly Thing[]): Ke
     const known = isKnown(thing)
     const inRow = row === undefined ? [] : rows.fresh.mates(row.now)
     const listed = rows.old.mates(thing).length > 0
-    const spots = beside(thing)
+    const { near: spots, after } = beside(thing)
     const looksLike = (own: Thing) => says !== "" && own.sort !== thing.sort && misread(saidBy(own), says)
     const swapped = fresh.filter(
       (part) =>
         part !== next &&
         !isNew(part) &&
         saidBy(part.thing) === says &&
-        spots.some((spot) => standsOn(part.thing, spot)),
+        [...spots, ...after].some((spot) => standsOn(part.thing, spot)),
     )
     for (const part of says === "" ? [] : swapped) {
       out.add(part)
@@ -162,7 +169,7 @@ export function keptOut(match: Match, over: (own: Part) => readonly Thing[]): Ke
     const from = oldOf(part)
     return from !== undefined && rows.old.mates(from.thing).length > 0 && !isKnown(from.thing)
   }
-  return { out, astray: new Set([...follow, ...[...out].filter(strays)]) }
+  return { out, astray: new Set([...follow, ...[...out].filter(strays)]), away }
 }
 
 type Boxes = (own: Part) => doom.Props["box"]

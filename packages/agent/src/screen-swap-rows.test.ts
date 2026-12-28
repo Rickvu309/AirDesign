@@ -65,6 +65,9 @@ async function filmed(old: Screen) {
   return { ...film, table, cell }
 }
 
+const saysOut = ({ out }: { readonly out?: unknown }) =>
+  ((out ?? []) as string[]).map((each) => each.slice(each.indexOf('"') + 1, -1))
+
 describe("a list whose rows moved", () => {
   it("keeps an amount the film wrote itself on its own row, though another row holds the same one", async () => {
     const { table, cell, edit, swap } = await filmed(screen(invoices))
@@ -102,8 +105,7 @@ describe("a list whose rows moved", () => {
     const { result } = await swap(screen([newest, renamed, invoices[1]!, invoices[3]!]))
     expect(table().join(" ").match(/€400/g)?.length ?? 0).toBeLessThanOrEqual(1)
     expect(table().find((row) => row.startsWith("Thomas Read"))).not.toContain("€400")
-    expect(result.out).toContain('"€400"')
-    expect(result.note).toContain("taken out or written over")
+    expect(saysOut(result)).toContain("€400")
   })
 
   it("puts no amount on a new row, when the film took them all out", async () => {
@@ -118,7 +120,7 @@ describe("a list whose rows moved", () => {
       "Tom Reed Late",
       "Lune Bakery Paid",
     ])
-    expect(result.out).toEqual(['"€760"'])
+    expect(saysOut(result)).toEqual(["€760"])
   })
 
   it("moves a cover along with the amount it covers", async () => {
@@ -144,7 +146,7 @@ describe("a list whose rows moved", () => {
     await edit(`insert({ parent: slide, kind: "shape", name: "Cover", fill: "text", box: ${box} })`)
     const { result } = await swap(screen([newest, ...invoices]))
     expect(table()).toContain("Oak Works Open")
-    expect(result.out).toEqual(['"€200"', '"€400"'])
+    expect(saysOut(result)).toEqual(["€200", "€400"])
   })
 })
 

@@ -6,6 +6,7 @@ import { defineOperation, type OperationContext, roots } from "../operation.js"
 import { pictureAt } from "../film-photos.js"
 import { photoLayer, shownImage } from "../photo-layer.js"
 import { type SplitLayer, withGroups } from "../split-groups.js"
+import { outOf } from "../split-check.js"
 import type { Split } from "../split-layers.js"
 import { likenessOf } from "../split-like.js"
 import { screenSwap } from "../screen-swap.js"
@@ -94,12 +95,13 @@ async function swapped(at: OperationContext, target: unknown, image: unknown, li
     size: async (asset, layer) => (layer === undefined ? sizeOf(found) : (await at.pictures([layer])).get(asset)),
   })
   if (!swap.ok) return at.refuse(told(false, { ...swap, field: swap.refusal === "unsplit" ? "target" : "image" }))
+  const before = at.view
   const added = await at.step(swap.intent)
   const doubted = added.flatMap((each) => {
     const reads = swap.doubted.get(doom.propOf(at.view.nodes.get(each), "name") ?? "")
     return reads === undefined ? [] : [{ id: each, reads }]
   })
-  return swapAnswer({ ...swap, unsure: [...swap.unsure, ...doubted] })
+  return swapAnswer({ ...swap, unsure: [...swap.unsure, ...doubted], out: outOf(before, at.view, swap) })
 }
 
 export const split = defineOperation({
