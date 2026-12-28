@@ -2,11 +2,12 @@ import * as doom from "@airdesign/doom"
 
 import { resizedParts } from "./drawing-size.js"
 import { checkTiming } from "./film-move-check.js"
+import { plain } from "./film-marks.js"
 import { keepMoves, layerIn, movesUnder } from "./film-moves.js"
 import { type Fields, only, wrongIn } from "./film-photos.js"
 import { filmProblems, timingOf } from "./film-problems.js"
 import { shotFields } from "./film-shot-fields.js"
-import { joinFrom, soundsFrom, toldTiming, writeTiming } from "./film-timing.js"
+import { groundFrom, joinFrom, soundsFrom, toldTiming, writeTiming } from "./film-timing.js"
 import type { Operation, OperationContext } from "./operation.js"
 import { get } from "./operations/get.js"
 import { insert } from "./operations/insert.js"
@@ -14,6 +15,12 @@ import { update } from "./operations/update.js"
 
 const usualBeats = 8
 const flatFields = ["name", "idea", "beats", "ground", "sound", "sounds", "bed", "join"] as const
+const movingFields = ["look", "colors", "side", "turns"] as const
+function nameOf(color: doom.Color): string {
+  if (typeof color === "string") return color
+  const tint = Math.round((color.tint ?? 0) * 100)
+  return `${color.var}${tint === 0 ? "" : `${tint < 0 ? "" : "+"}${String(tint)}`}`
+}
 const ofPhotos = shotFields.filter((field) => !flatFields.some((own) => own === field))
 
 export const asksFlat = (asked: Fields) => !ofPhotos.some((field) => asked[field] !== undefined)
@@ -43,7 +50,13 @@ function labelsOf(at: OperationContext, { name, idea, ground }: Fields) {
 }
 
 async function painted(at: OperationContext, target: doom.NodeId, { ground }: Fields) {
-  if (ground !== undefined) await at.edit({ op: "update", target, fill: ground })
+  if (ground === undefined) return
+  const { ground: was, ...timing } = timingOf(at.view, target)!
+  const moving =
+    plain(ground) && movingFields.some((field) => field in ground) ? groundFrom(at, target, ground) : undefined
+  if (moving !== undefined) await writeTiming(at, target, { ...timing, ground: moving })
+  else if (was !== undefined) await writeTiming(at, target, timing)
+  await at.edit({ op: "update", target, fill: moving === undefined ? ground : nameOf(moving.colors[0]!) })
 }
 
 function timingFrom(at: OperationContext, was: doom.Timing, asked: Fields, shot?: doom.NodeId): doom.Timing {

@@ -62,6 +62,11 @@ function weightOf({ layers, motion }: FlatShot): number {
   return weight
 }
 
+const onPlain = (shot: Directed | undefined) =>
+  shot?.timing.ground === undefined
+    ? shot
+    : { ...shot, timing: { ...shot.timing, ground: { ...shot.timing.ground, look: "plain" as const } } }
+
 export async function seenFilm(film: readonly (Directed | undefined)[], source: Source, { bpm, shots: asked }: Wanted) {
   const staged = stagedOf(film, bpm)
   const shots = [...new Set(asked)].filter((at) => staged[at] !== undefined).toSorted((one, other) => one - other)
@@ -100,12 +105,23 @@ export async function seenFilm(film: readonly (Directed | undefined)[], source: 
     players.get(shot)?.draw(brush, size, { open: at, close: at + (most === 1 ? 0 : look.open), most })
   }
 
+  const lively = film.some((each) => (each?.timing.ground?.look ?? "plain") !== "plain")
+  const calmed = lively ? stagedOf(film.map(onPlain), bpm) : staged
+  const plainly = lively
+    ? new Map(shots.map((at) => [at, playerOf(calmed[at]!.played, source.tools, assets)]))
+    : players
+
   const { w, h } = staged.find((each) => each !== undefined)?.plan.shot.size ?? { w: 16, h: 9 }
   const size = { width: small.width, height: Math.round((small.width * h) / w) }
   const brush = source.tools.sheet(size.width, size.height).getContext("2d")!
   const taken = () => brush.getImageData(0, 0, size.width, size.height).data
   const glance = (shot: number, beat: number) => {
     draw({ shot, beat }, brush, size, 1)
+    return taken()
+  }
+  const layersAt = (shot: number, beat: number, whole: Glance) => {
+    if (!lively) return whole
+    plainly.get(shot)?.draw(brush, size, { open: beat, close: beat, most: 1 })
     return taken()
   }
   const endOf = (shot: FlatShot) => {
@@ -167,7 +183,9 @@ export async function seenFilm(film: readonly (Directed | undefined)[], source: 
       const { id, beats } = each.plan.shot
       const first = glance(shot, 0)
       if (last?.at !== shot - 1 || !isStill(changedIn(last.seen, first))) resting = false
-      const holds = carriesNothing(each) ? holdsThrough(endOf(each.before!.plan.shot), first) : undefined
+      const holds = carriesNothing(each)
+        ? holdsThrough(endOf(calmed[shot]!.before!.plan.shot), layersAt(shot, 0, first))
+        : undefined
       const calm: { start: number; end: number }[] = []
       stills.set(id, calm)
       let [empty, bare]: [readonly [number, number] | undefined, number | undefined] = [undefined, undefined]
@@ -187,7 +205,7 @@ export async function seenFilm(film: readonly (Directed | undefined)[], source: 
           else calm.push({ start, end })
         }
         resting = still
-        bare = !tells && isEmpty(now) ? (bare ?? start) : undefined
+        bare = !tells && isEmpty(layersAt(shot, middle, now)) ? (bare ?? start) : undefined
         if (bare !== undefined && end - bare >= (empty === undefined ? small.empty : empty[1] - empty[0]))
           empty = [bare, end]
       }

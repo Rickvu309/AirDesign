@@ -27,6 +27,9 @@ const forms: Readonly<Record<string, string>> = {
   by: `Give ${listed(doom.partings)}.`,
   order: `Give ${listed(doom.partOrders)}.`,
   side: `Give ${listed(doom.moveSides)}.`,
+  look: `Give ${listed(doom.grounds)}.`,
+  colors: "Give 1 to 5 colors, each a hex of six digits or one of the film's colors.",
+  turns: "Give at most 16 turns.",
   how: `Give ${listed(doom.joins)}, or "cut".`,
   part: 'Give the words, or { words: "faster", nth: 2 }.',
   word: 'Give the words, or { words: "faster", nth: 2 }.',
@@ -122,17 +125,32 @@ export function checkMotion(at: OperationContext, motion: doom.Motion) {
   wrongIn(at)(...(found ?? (["moves", forms.moves!] as const)))
 }
 
+const plainColors = [{ var: "background" }]
+
+function groundParts({ turns = [], ...ground }: NonNullable<doom.Timing["ground"]>, alone: (made: Fields) => boolean) {
+  const among = (more: Fields) => alone({ ground: { look: "plain", colors: plainColors, ...more } })
+  return [
+    ["ground.", ground, (name: string, value: unknown) => among({ [name]: value })],
+    ...turns.map((turn, index) => {
+      const holds = (name: string, value: unknown) => among({ turns: [{ colors: plainColors, [name]: value }] })
+      return [`ground.turns.${String(index)}.`, turn, holds] as const
+    }),
+    ["ground.", { turns }, (name: string, value: unknown) => among({ [name]: value })],
+  ] as const
+}
+
 export function checkTiming(at: OperationContext, timing: doom.Timing) {
   const lists = [timing, timing.join ?? {}, ...(timing.camera ?? [])]
   if (!lists.every(sounds)) wrongIn(at)("sound", forms.sound!)
   const strange = (timing.sounds ?? []).findIndex(({ play }) => play === "none" || !layerSounds.includes(play))
   if (strange >= 0) wrongIn(at)(`sounds.${String(strange)}.play`, forms.sound!)
   if (reads(doom.readTiming, timing)) return
-  const { camera = [], join = {}, sounds: extra = [], ...rest } = timing
+  const { camera = [], join = {}, sounds: extra = [], ground, ...rest } = timing
   const alone = (made: Fields) => reads(doom.readTiming, { beats: 1, ...made })
   const inside: readonly (readonly [string, Fields, (name: string, value: unknown) => boolean])[] = [
     ["", rest, (name, value) => alone({ [name]: value })],
     ["join.", join, (name, value) => alone({ join: { how: "fade", [name]: value } })],
+    ...(ground === undefined ? [] : groundParts(ground, alone)),
     ...camera.map((look, index) => {
       const holds = (name: string, value: unknown) => alone({ camera: [{ at: 0, [name]: value }] })
       return [`moves.${String(index)}.`, look, holds] as const

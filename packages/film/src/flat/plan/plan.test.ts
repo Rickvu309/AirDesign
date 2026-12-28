@@ -1,5 +1,6 @@
-import type { Hex, Motion, Move, Resolved } from "@airdesign/doom"
+import type { Hex, Motion, Move, Resolved, Timing } from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
+import { checkShot } from "../../film.js"
 import { hexOf } from "../hex.js"
 import { moverOf } from "../motion.js"
 import { type Directed, planOf } from "./plan.js"
@@ -250,4 +251,64 @@ it("presses where the pointer lands, with a click", () => {
   const { presses, shot } = planOf(says({ "n:4": [{ at: 1, for: 1, to: { on: on("n:1") }, press: true }] }))
   expect(presses).toEqual([{ at: 2, x: 200, y: 830, on: "n:1", by: "n:4", move: 1 }])
   expect(shot.sounds).toMatchObject([{ at: 2, sound: "click", layer: "n:4", move: 1 }])
+})
+
+it("turns the ground when a move ends, out of the layer it names, and sends a ring from every press", () => {
+  const said = says(
+    {
+      "n:1": [{ at: 1, for: 0.5, to: { scale: 0.9 } }],
+      "n:4": [{ after: mark("n:1"), for: 0.5, to: { on: on("n:2") }, press: true }],
+    },
+    {
+      timing: {
+        beats: 8,
+        ground: {
+          look: "dots",
+          colors: [white, blue],
+          turns: [
+            { after: mark("n:1", 1), plus: 0.25, for: 0, colors: [blue, white], layer: on("n:1") },
+            { at: 6, colors: [`${blue}80` as Hex, white], side: "left", feel: "even" },
+            { after: mark("n:9"), colors: [white, blue], layer: on("n:9") },
+          ],
+        },
+      },
+    },
+  )
+  const { shot, presses, faults } = planOf(said)
+  const [press] = presses
+  expect(shot.ground).toEqual({
+    kind: "moving",
+    look: "dots",
+    colors: [white, blue],
+    waves: [{ at: 2, x: press!.x, y: press!.y }],
+    turns: [
+      {
+        at: 1.75,
+        beats: 0.01,
+        ease: "soft",
+        colors: [blue, white],
+        from: { x: expect.closeTo(110), y: expect.closeTo(803), w: expect.closeTo(180), h: expect.closeTo(54) },
+      },
+      { at: 6, beats: 1, ease: "even", colors: [blue, white], side: "left" },
+      { at: 0, beats: 1, ease: "soft", colors: [white, blue] },
+    ],
+  })
+  expect(faults).toEqual(["still-layer", "gone-layer"].map((why) => ({ why, layer: "", names: "n:9" })))
+  expect(() => {
+    checkShot(shot)
+  }).not.toThrow()
+})
+
+it("turns the ground at once with a cut, and tells of turns that nobody sees or that meet", () => {
+  const turned = (...turns: readonly object[]) => {
+    const ground = { look: "plain", colors: [white], turns: turns.map((turn) => ({ colors: [blue], ...turn })) }
+    const { shot, faults } = planOf(says({}, { timing: { beats: 8, ground } as Timing }))
+    return { ground: shot.ground, faults: faults.map(({ why }) => why) }
+  }
+  expect(turned({ at: 2, feel: "cut" }, { at: 3 })).toMatchObject({
+    ground: { turns: [{ beats: 0.01 }, { beats: 1 }] },
+    faults: [],
+  })
+  expect(turned({ at: 8 }).faults).toEqual(["turn-late"])
+  expect(turned({ at: 2, for: 0.5 }, { at: 1, for: 2 }).faults).toEqual(["turn-clash"])
 })

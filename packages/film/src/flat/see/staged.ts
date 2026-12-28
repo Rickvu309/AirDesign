@@ -54,6 +54,16 @@ const tellsMore = ({ from, to, steps = [] }: doom.Move) =>
 
 export const looksIn = ({ looks }: Plan) => looks.filter(({ start, end }) => end > start)
 
+const ringLasts = 2
+
+const movingIn = ({ shot: { ground } }: Plan) => (ground?.kind === "moving" ? ground : undefined)
+
+export const turnsIn = (plan: Plan): readonly Stretch[] =>
+  (movingIn(plan)?.turns ?? []).map(({ at, beats }) => ({ start: at, end: at + beats }))
+
+const wavesIn = (plan: Plan): readonly Stretch[] =>
+  (movingIn(plan)?.waves ?? []).map(({ at }) => ({ start: at, end: at + ringLasts }))
+
 function united(all: readonly Stretch[], beats: number): readonly Stretch[] {
   const joined: { start: number; end: number }[] = []
   for (const { start, end: last } of all.toSorted((one, other) => one.start - other.start)) {
@@ -76,10 +86,13 @@ function stirsIn(directed: Directed, plan: Plan, { own, next }: Played): Pick<St
     ...(next?.join === undefined ? [] : [{ start: (next.join.lasts ?? beats) - next.join.beats / 2, end: beats }]),
   ]
   const films = Object.keys(plays).length === 0 ? [] : [{ start: 0, end: beats }]
-  const cuts = [...moves, ...plan.looks].flatMap(({ start, end }) => (end > start ? [] : [start]))
+  const cuts = [...moves, ...plan.looks, ...turnsIn(plan)].flatMap(({ start, end }) => (end > start ? [] : [start]))
   return {
     turns: [...new Set(cuts)].filter((at) => at > 0 && at < beats),
-    stirs: united([...moves, ...looksIn(plan), ...pairs, ...joins, ...films], beats),
+    stirs: united(
+      [...moves, ...looksIn(plan), ...turnsIn(plan), ...wavesIn(plan), ...pairs, ...joins, ...films],
+      beats,
+    ),
     tells: united(
       moves.filter(({ words }) => words),
       beats,

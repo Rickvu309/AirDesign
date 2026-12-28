@@ -4,6 +4,7 @@ import { type Across, asSeen } from "../riding.js"
 import type { CameraKey, Carry, FlatShot, Track } from "../shot.js"
 import { cameraOf, type Look, looksOf } from "./camera.js"
 import { cuesOf } from "./cues.js"
+import { groundOf } from "./ground.js"
 import { groupedBy } from "./groups.js"
 import { outsOf } from "./out.js"
 import { pathsIn, placeOf, type Where, whereIn } from "./stand.js"
@@ -146,6 +147,10 @@ export function planOf(shot: Directed, before?: Directed, closing = false): Plan
     }
   }
   const out = outsOf({ paths, motion, spans, where, beats })
+  const moving =
+    timing.ground === undefined
+      ? ground
+      : groundOf(timing.ground, { spans, where, presses, color: shot.color, beats }, faults)
   const joins = carry === undefined ? joinOf(timing) : { same: carry }
   const sounds = cuesOf({
     ...{ shot: scene, motion: shot.motion, paths, spans, mover, where, presses, camera, looks, out },
@@ -155,6 +160,7 @@ export function planOf(shot: Directed, before?: Directed, closing = false): Plan
   return {
     shot: {
       ...scene,
+      ground: moving,
       motion: tracks,
       ...(Object.keys(plays).length === 0 ? {} : { plays }),
       ...(out.length === 0 ? {} : { out }),

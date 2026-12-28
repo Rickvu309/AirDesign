@@ -37,13 +37,11 @@ export function lostIn(view: doom.Doom, slide: doom.NodeId, before: doom.NodeId 
     }
     return false
   }
-  const misses = (one: Pick<doom.Move, (typeof marks)[number]>) =>
-    marks
-      .flatMap((name) => one[name] ?? [])
-      .some((mark) => {
-        const theirs = here.has(mark.layer) ? movesOf(mark.layer) : []
-        return mark.move === undefined ? theirs.length === 0 : !theirs.some(({ id }) => id === mark.move)
-      })
+  const absent = (mark: { readonly layer: doom.NodeId; readonly move?: number | undefined }) => {
+    const theirs = here.has(mark.layer) ? movesOf(mark.layer) : []
+    return mark.move === undefined ? theirs.length === 0 : !theirs.some(({ id }) => id === mark.move)
+  }
+  const misses = (one: Pick<doom.Move, (typeof marks)[number]>) => marks.flatMap((name) => one[name] ?? []).some(absent)
   const found: Said[] = []
   for (const layer of here)
     for (const move of movesOf(layer)) {
@@ -61,7 +59,7 @@ export function lostIn(view: doom.Doom, slide: doom.NodeId, before: doom.NodeId 
       )
         lost(say`goes to or comes from a layer that is gone or hidden. Name one that is there.`)
     }
-  const { camera = [], sounds = [], join } = doom.propOf(view.nodes.get(slide), "timing") ?? {}
+  const { camera = [], sounds = [], join, ground } = doom.propOf(view.nodes.get(slide), "timing") ?? {}
   if (camera.some(({ see = [], also = [] }) => [see, ...also].flat().some((id) => !here.has(id))))
     found.push(say`The camera looks at a layer that is gone or hidden. Send camera again.`)
   if (camera.some(misses))
@@ -69,6 +67,14 @@ export function lostIn(view: doom.Doom, slide: doom.NodeId, before: doom.NodeId 
   for (const [index, one] of sounds.entries())
     if (misses(one))
       found.push(say`sounds.${index} follows a move that this shot does not show, so it is silent. Send sounds again.`)
+  for (const { layer, after } of ground?.turns ?? []) {
+    if (after !== undefined && absent(after))
+      found.push(
+        say`A turn of the ground waits for a move that this shot does not show, so it starts at beat 0. Send ground again.`,
+      )
+    if (layer !== undefined && !here.has(layer))
+      found.push(say`The ground turns out of a layer that is gone or hidden. Send ground again.`)
+  }
   if (join?.layer !== undefined && !here.has(join.layer) && !earlier.has(join.layer))
     found.push(say`The join uses a layer that is gone or hidden.`)
   return found

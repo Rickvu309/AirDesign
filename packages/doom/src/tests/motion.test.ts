@@ -86,6 +86,15 @@ const timing = {
     { at: 4, see: ids.card, fill: 0.8, feel: "heavy", sound: "none" },
     { at: 0, after: { layer: ids.card, move: 1 }, plus: 0.5, see: ids.side, also: [ids.card, ids.title], follow: true },
   ],
+  ground: {
+    look: "dots",
+    colors: [{ var: "background" }, hex(5)],
+    side: "right",
+    turns: [
+      { after: { layer: ids.card, move: 1 }, plus: 0.5, for: 1, feel: "soft", colors: [hex(5)], layer: ids.side },
+      { at: 4, colors: [{ var: "accent1" }], side: "left" },
+    ],
+  },
 }
 
 const moving = (node: NodeId, value: unknown): Write => ({ node, prop: "motion", value })

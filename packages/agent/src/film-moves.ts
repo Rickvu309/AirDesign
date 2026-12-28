@@ -72,6 +72,9 @@ type Moved = Marked & { readonly spot?: Spot | undefined }
 
 const tidy = (value: number) => Math.round(value * 1_000) / 1_000
 
+export const colorOf = (value: unknown): unknown =>
+  typeof value === "string" && !value.startsWith("#") ? (doom.namedColor(value) ?? value) : value
+
 export function feelOf(at: OperationContext, field: string, value: unknown): unknown {
   if (!Array.isArray(value)) return value
   const [x1, y1, x2, y2] = value as readonly unknown[]
@@ -145,10 +148,7 @@ function poseOf(at: OperationContext, field: string, value: unknown, to: Moved, 
   if (typeof value.word === "string") pose.word = { words: plainWords(value.word) }
   if (plain(pose.word) && typeof pose.word.words === "string")
     sayable(at, field, pose.on as doom.NodeId, pose.word.words)
-  for (const name of colours) {
-    const given = value[name]
-    if (typeof given === "string" && !given.startsWith("#")) pose[name] = doom.namedColor(given) ?? given
-  }
+  for (const name of colours) if (value[name] !== undefined) pose[name] = colorOf(value[name])
   if (value.feel !== undefined) pose.feel = feelOf(at, `${field}.feel`, value.feel)
   return pose
 }
@@ -278,13 +278,11 @@ const marks = ["with", "after", "before"] as const
 
 export function nextMoveId(at: OperationContext, layer: doom.NodeId): number {
   const slide = doom.slideOf(at.view, layer)
-  const waiting = [
-    ...(slide === undefined ? [] : movesUnder(at.view, slide)).flatMap(([, { moves }]) => moves),
-    ...((slide === undefined ? undefined : timingOf(at.view, slide))?.sounds ?? []),
-  ]
-  const named = waiting.flatMap((one) =>
-    marks.flatMap((name) => (one[name]?.layer === layer ? (one[name].move ?? 0) : [])),
-  )
+  const { sounds = [], ground } = (slide === undefined ? undefined : timingOf(at.view, slide)) ?? {}
+  const moves = (slide === undefined ? [] : movesUnder(at.view, slide)).flatMap(([, motion]) => motion.moves)
+  const waited = [...moves, ...sounds].flatMap((one) => marks.map((name) => one[name]))
+  const turns = (ground?.turns ?? []).map(({ after }) => after)
+  const named = [...waited, ...turns].flatMap((mark) => (mark?.layer === layer ? (mark.move ?? 0) : []))
   return Math.max(0, ...named, ...motionOf(at.view, layer).moves.map(({ id }) => id)) + 1
 }
 
