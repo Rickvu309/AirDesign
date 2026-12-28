@@ -18,6 +18,8 @@ const margin = 0.04
 const smallest = { share: 0.7, ofPicture: 0.026 } as const
 const even = 0.06
 const slip = 1
+const tallest = 3.5
+const middled = 0.15
 
 const boxOf = (view: doom.Doom, id: doom.NodeId) => doom.propOf(view.nodes.get(id), "box")
 const shown = (view: doom.Doom, id: doom.NodeId) =>
@@ -88,18 +90,27 @@ function buttonOf(view: doom.Doom, label: doom.NodeId): doom.Node | undefined {
   return texts.length === 1 ? holder : undefined
 }
 
+const isLow = (box: doom.Box, size: number) => box.h <= size * tallest
+
+const formatsOf = (view: doom.Doom, ids: readonly doom.NodeId[]) => [
+  ...new Set(ids.flatMap((id) => Object.keys(doom.propOf(view.nodes.get(id), "motion")?.shapes ?? {}))),
+]
+
 type Side = { readonly gap: number; readonly held: boolean }
 
-function keptSides(old: Words, box: doom.Box, others: readonly doom.Box[], size: number): Edges {
+function keptSides(old: Words, box: doom.Box, others: readonly doom.Box[], size: number): Edges | undefined {
   const align = old.text.paras[0]?.align ?? "left"
   const level = others.filter((other) => beside(old.box, other))
   const ends = level.map(({ x, w }) => x + w).filter((end) => end <= old.ink.left + slip)
   const begins = level.map(({ x }) => x).filter((begin) => begin >= old.ink.right - slip)
   const [from, until] = [Math.max(0, ...ends), Math.min(box.w, ...begins)]
   const kept = ({ gap, held }: Side) => (held ? gap : Math.min(gap, size))
+  const [before, behind] = [old.ink.left - from, until - old.ink.right]
+  const isAside = align === "center" && Math.abs(before - behind) > middled * (until - from)
+  if (before < 0 || behind < 0 || isAside) return undefined
   return {
-    left: from + kept({ gap: old.ink.left - from, held: align === "left" }),
-    right: box.w - until + kept({ gap: until - old.ink.right, held: align === "right" }),
+    left: from + kept({ gap: before, held: align === "left" }),
+    right: box.w - until + kept({ gap: behind, held: align === "right" }),
   }
 }
 
@@ -120,7 +131,7 @@ const sizeOf = ({ text }: Words) => Math.max(...text.spans.map((span) => span.si
 
 function fitting(view: doom.Doom, size: number, room: number, wide: number): number {
   const least = Math.max(size * smallest.share, doom.deckOf(view).size.h * smallest.ofPicture)
-  return Math.min(size, Math.max(least, Math.floor((size * room) / wide)))
+  return Math.min(size, Math.ceil(Math.max(least, Math.floor((size * room) / wide))))
 }
 
 const setSmaller = (name: Said, next: number, size: number) =>
@@ -171,23 +182,38 @@ async function roomInButton(at: OperationContext, button: doom.Node, old: Words,
   const label = now.id
   const size = sizeOf(now)
   const others = shown(at.view, button.id).flatMap(({ id }) => (id === label ? [] : (boxOf(at.view, id) ?? [])))
-  const { left, right } = keptSides(old, box, others, size)
+  const sides = keptSides(old, box, others, size)
+  if (sides === undefined) return
+  const { left, right } = sides
   const more = Math.ceil(now.wide + left + right - box.w)
-  if (left < 0 || right < 0 || (more <= 0 && now.wide <= now.box.w)) return
+  if (more <= 0 && now.wide <= now.box.w) return
+  const [name, words] = [named(at.view, button.id), named(at.view, label)]
+  if (formatsOf(at.view, [button.id, label]).length > 0) {
+    at.noted(() => [
+      say`${words} has longer words now, and ${name} has a place of its own in another format, so nothing was moved. Make room for the words in each format.`,
+    ])
+    return
+  }
   const grown = more <= 0 ? { left: 0, right: 0 } : grownBy(at.view, button, roomBeside(at.view, button, measure), more)
   const wider = Math.floor(grown.left + grown.right)
-  if (wider > 0) await widened(at, button, old, { left: grown.left, right: wider - grown.left })
   const room = box.w + wider - left - right
-  await at.edit({ op: "update", target: label, box: { x: left, w: room } })
   const next = fitting(at.view, size, room, now.wide)
+  if ((now.wide * next) / size > room + slip) {
+    at.noted(() => [
+      say`${words} no longer fits on one line of ${name}, and there is no room beside it. Say it in fewer words.`,
+    ])
+    return
+  }
+  if (wider > 0) await widened(at, button, old, { left: grown.left, right: wider - grown.left })
+  await at.edit({ op: "update", target: label, box: { x: left, w: room } })
   if (next < size) await at.edit({ op: "update", target: label, size: next })
-  const [name, words] = [named(at.view, button.id), named(at.view, label)]
   at.noted(() => [
-    ...(wider > 0 ? [say`${name} is ${wider} px wider now, so its new words keep the space around them.`] : []),
-    ...(next < size ? [setSmaller(words, next, size)] : []),
-    ...((now.wide * next) / size > room + slip
-      ? [say`${words} still needs a second line. Say it in fewer words.`]
+    ...(wider > 0
+      ? [
+          say`${name} is ${wider} px wider now, so its new words keep the space around them. It stays so when they get shorter.`,
+        ]
       : []),
+    ...(next < size ? [setSmaller(words, next, size)] : []),
   ])
 }
 
@@ -200,6 +226,8 @@ export async function roomForWords(at: OperationContext, was: doom.Doom, id: doo
   if (old === undefined || now === undefined || old.wide > old.box.w + slip || now.text.chars.includes("\n")) return
   if (now.wide <= old.wide) return
   const button = buttonOf(at.view, id)
-  if (button !== undefined && boxOf(was, button.id) !== undefined) await roomInButton(at, button, old, now, measure)
+  const before = button && boxOf(was, button.id)
+  if (button !== undefined && before !== undefined && isLow(before, sizeOf(now)))
+    await roomInButton(at, button, old, now, measure)
   else if (now.wide > now.box.w + slip) await roomOnLine(at, node, now, measure)
 }

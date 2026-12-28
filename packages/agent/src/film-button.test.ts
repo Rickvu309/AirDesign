@@ -70,7 +70,7 @@ it("sets the words smaller where another layer leaves no room, and never too sma
   const { after, wordsIn, told } = await pressed(
     `button("Go", { x: 110, y: 80, w: 370, h: 118 }, "Start baking")
      button("Stop", { x: 500, y: 80, w: 370, h: 118 }, "Stop")`,
-    `update({ target: "Go words", text: "${long}" })`,
+    `update({ target: "Go words", text: "Start the baking" })`,
   )
   expect(after("Go").w).toBeLessThanOrEqual(370)
   expect(wordsIn("Go words").size).toBeLessThan(46)
@@ -140,4 +140,50 @@ it("lets a headline take a second line where nothing lies below", async () => {
   )
   expect(after("Head").w).toBe(before("Head").w)
   expect(wordsIn("Head").size).toBe(96)
+})
+
+it("leaves cards, words that stand aside and a place given in the same change as they are", async () => {
+  const low = `insert({ parent: shot, kind: "frame", name: "Go", box: { x: 110, y: 80, w: 1200, h: 118 } })`
+  for (const [script, change] of [
+    [
+      `button("Go", { x: 110, y: 200, w: 500, h: 600 }, "Fresh bread")`,
+      `update({ target: "Go words", text: "Fresh bread every morning" })`,
+    ],
+    [
+      `const go = ${low}
+       words(go, "Go words", "Fresh bread", 46, { x: 60, y: 30, w: 300, h: 60 }, { align: "center" })`,
+      `update({ target: "Go words", text: "Fresh bread today" })`,
+    ],
+    [
+      `button("Go", { x: 775, y: 80, w: 370, h: 118 }, "Start baking")`,
+      `update({ target: "Go words", text: "${long}", size: 40, box: { x: 10, w: 350 } })`,
+    ],
+  ] as const) {
+    const { before, after, wordsIn } = await pressed(script, change)
+    expect(doom.sameValue(after("Go"), before("Go")), script).toBe(true)
+    expect(wordsIn("Go words").size, script).toBe(change.includes("size") ? 40 : 46)
+    if (change.includes("box")) expect(after("Go words")).toMatchObject({ x: 10, w: 350 })
+    else expect(after("Go words").x).toBe(before("Go words").x)
+  }
+})
+
+it("changes nothing when the words can't fit, and when another format has its own button", async () => {
+  const full = await pressed(
+    `button("Go", { x: 775, y: 80, w: 370, h: 118 }, "Start baking")
+     button("One", { x: 390, y: 80, w: 370, h: 118 }, "One")
+     button("Two", { x: 1160, y: 80, w: 370, h: 118 }, "Two")`,
+    `update({ target: "Go words", text: "${long} und danach alles andere" })`,
+  )
+  expect(full.after("Go words")).toEqual(full.before("Go words"))
+  expect(full.wordsIn("Go words").size).toBe(46)
+  expect(full.told).toContain("Say it in fewer words")
+
+  const film = await openFilm()
+  await film.landed(`${start}button("Go", { x: 775, y: 80, w: 370, h: 118 }, "Start baking")`)
+  await film.landed(`format({ to: "9:16" })
+    update({ target: "Go", box: { x: 400, y: 900, w: 300, h: 90 } })`)
+  const { note } = await film.landed(`update({ target: "Go words", text: "${long}" })`)
+  const go = [...film.fold().nodes.values()].find((node) => doom.propOf(node, "name") === "Go")
+  expect(doom.propOf(go, "box")).toMatchObject({ x: 775, w: 370 })
+  expect(note).toContain("Make room for the words in each format")
 })

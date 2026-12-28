@@ -156,7 +156,9 @@ function sayable(at: OperationContext, field: string, layer: doom.NodeId, words:
 }
 
 function inOwnWords(at: OperationContext, { rotation, color, ...pose }: Fields, layer: doom.NodeId): Fields {
-  const paints = doom.propOf(at.view.nodes.get(layer), "text") === undefined ? "fill" : "ink"
+  const node = at.view.nodes.get(layer)
+  const isLine = (doom.propOf(node, "fills") ?? []).length === 0 && (doom.propOf(node, "strokes") ?? []).length > 0
+  const paints = doom.propOf(node, "text") !== undefined ? "ink" : isLine ? "stroke" : "fill"
   return {
     ...(rotation === undefined ? {} : { rotate: rotation }),
     ...(color === undefined ? {} : { [paints]: color }),

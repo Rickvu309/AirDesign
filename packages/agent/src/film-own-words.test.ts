@@ -25,13 +25,16 @@ it("puts a shot before another, and turns a layer by either word", async () => {
     update({ target: hand, rotate: 8 })
     insert({ parent: next, ${box(0, 0, 50, 50)}, name: "Turned", rotate: 5 })
     animate({ target: hand, to: { rotation: 20, color: "accent2" } })
-    ;({ names: get().shots.map(({ name }) => name), hand })`)
+    const line = insert({ parent: next, kind: "line", stroke: "accent1", strokeWidth: 4, box: { x: 100, y: 100, w: 300, h: 0 } })
+    animate({ target: line, to: { color: "accent2" } })
+    ;({ names: get().shots.map(({ name }) => name), hand, line })`)
   expect(result.names).toEqual(["First", "Ask", "Last", "Plan"])
   expect(doom.propOf(fold().nodes.get(result.hand), "box")?.rotation).toBe(8)
   expect([...fold().nodes.values()].find((node) => doom.propOf(node, "name") === "Turned")).toMatchObject({
     box: { rotation: 5 },
   })
   expect(movesOf(fold(), result.hand)).toMatchObject([{ to: { rotate: 20, fill: { var: "accent2" } } }])
+  expect(movesOf(fold(), result.line)).toMatchObject([{ to: { stroke: { var: "accent2" } } }])
   const { run } = await openFilm()
   const { note } = await run(`${shot}insert({ kind: "shot", before: card })`)
   expect(String(note)).toContain("Name the shot that this one goes before")

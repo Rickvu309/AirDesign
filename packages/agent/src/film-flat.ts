@@ -177,7 +177,8 @@ export const updateLayer = (at: OperationContext, { scale, ...fields }: Fields) 
       const parts = resizedParts(at, target, asked)
       await update.run(at, asked as never)
       for (const [part, box] of parts) await at.edit({ op: "update", target: part, box })
-      if (typeof text === "string") await roomForWords(at, was, at.node(target, "target").id)
+      const isPlaced = [scale, looks.box, looks.size].some((each) => each !== undefined)
+      if (typeof text === "string" && !isPlaced) await roomForWords(at, was, at.node(target, "target").id)
     }
   })
 

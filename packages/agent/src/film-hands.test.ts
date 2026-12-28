@@ -41,10 +41,22 @@ it("raises a pointer that presses with the card it presses, and keeps its other 
   ])
 })
 
-it("leaves a layer that is no pointer under the one that rises", async () => {
+it("leaves a layer that is no pointer under the one that rises, whatever its name holds", async () => {
+  for (const name of ["Badge", "Hand-made label", "Second hand", "Cursor AI card"]) {
+    const { landed, fold } = await openFilm()
+    const { result } = await landed(`${scene(name)}
+      animate({ target: tree, at: 2, to: { lift: 12 } })
+      ;({ tree, top })`)
+    expect(doom.propOf(fold().nodes.get(result.top), "motion"), name).toBeUndefined()
+  }
+})
+
+it("lets a pointer set down where its own move says so, and never lifts past the most", async () => {
   const { landed, fold } = await openFilm()
-  const { result } = await landed(`${scene("Badge")}
-    animate({ target: tree, at: 2, to: { lift: 12 } })
-    ;({ tree, top })`)
-  expect(doom.propOf(fold().nodes.get(result.top), "motion")).toBeUndefined()
+  const { result } = await landed(`${scene("Pointer")}
+    animate({ target: top, at: 2, to: { x: 40, lift: 30 } })
+    animate({ target: top, at: 4, to: { x: 90, lift: 0 } })
+    animate({ target: tree, at: 1, to: { lift: 1000 } })
+    ;({ top })`)
+  expect(doom.propOf(fold().nodes.get(result.top), "motion")?.moves.map(({ to }) => to?.lift)).toEqual([1000, 0])
 })
