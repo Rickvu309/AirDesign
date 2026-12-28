@@ -15,9 +15,11 @@ RUN pnpm --filter @airdesign/photo deploy --prod --legacy --ignore-scripts --con
 RUN find /app/apps/photo -path "*/onnxruntime-node/bin/napi-v6/*" -prune ! -path "*/napi-v6/linux" -exec rm -r {} +
 
 FROM node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
-ENV NODE_ENV=production PHOTO_MODELS=/models
+ENV NODE_ENV=production PHOTO_MODELS=/models PHOTO_FILMS=/tmp
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
 COPY --from=models /models/files /models
 COPY --from=build /app/apps/photo /app/apps/photo
+RUN ffmpeg -v error -f lavfi -i color=gray:size=1280x800:rate=30:duration=1 -c:v libx264 -pix_fmt yuv420p /tmp/sample.mov && node -e 'import("/app/apps/photo/dist/record/record.js").then(({ recordingOf }) => recordingOf("/tmp/sample.mov")).then(({ screens }) => process.exit(screens[0]?.picture ? 0 : 1))' && rm /tmp/sample.mov
 USER node
 WORKDIR /app/apps/photo
 EXPOSE 3100

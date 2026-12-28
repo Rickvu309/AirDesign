@@ -2,7 +2,7 @@ import { type ChildProcess, fork } from "node:child_process"
 import { writeFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 
-import { modelOf, type ChildSetup, type ModelName, type PhotoAsk, type PhotoDone } from "./photo-wire.ts"
+import { modelOf, type ChildSetup, type FilmAsk, type ModelName, type PhotoAsk, type PhotoDone } from "./photo-wire.ts"
 
 type WorkerOptions = {
   readonly models: string
@@ -10,12 +10,23 @@ type WorkerOptions = {
   readonly idleMs: number
   readonly jobMs: number
   readonly file?: URL
+  readonly allowed?: readonly string[]
 }
 
-type Job = { readonly ask: PhotoAsk; readonly settle: (done: PhotoDone) => void }
+type Job = { readonly ask: PhotoAsk | FilmAsk; readonly settle: (done: PhotoDone) => void }
 
 const childFile = new URL(import.meta.url.endsWith(".ts") ? "./photo-child.ts" : "./photo-child.js", import.meta.url)
 const appFolder = fileURLToPath(new URL("../../../", import.meta.url))
+
+const endAll = (child: ChildProcess): void => {
+  try {
+    if (child.pid !== undefined) process.kill(-child.pid, "SIGKILL")
+  } catch {
+    return
+  } finally {
+    child.kill("SIGKILL")
+  }
+}
 
 const firstToEnd = (pid: number | undefined): void => {
   try {
@@ -37,7 +48,7 @@ export class PhotoWorker {
     this.options = options
   }
 
-  ask(ask: PhotoAsk, signal: AbortSignal): Promise<PhotoDone> {
+  ask(ask: PhotoAsk | FilmAsk, signal: AbortSignal): Promise<PhotoDone> {
     return new Promise((resolve) => {
       if (signal.aborted) {
         resolve({ failed: "asker left" })
@@ -67,12 +78,12 @@ export class PhotoWorker {
     clearTimeout(this.idle)
     const child = this.child
     this.child = undefined
-    child?.process.kill("SIGKILL")
+    if (child !== undefined) endAll(child.process)
     await child?.gone
   }
 
   private abandon(reason: string): void {
-    this.child?.process.kill("SIGKILL")
+    if (this.child !== undefined) endAll(this.child.process)
     this.finish({ failed: reason })
   }
 
@@ -105,24 +116,28 @@ export class PhotoWorker {
   }
 
   private start(model: ModelName): NonNullable<typeof this.child> {
-    const { models, threads, file = childFile } = this.options
+    const { models, threads, file = childFile, allowed = [] } = this.options
     const setup: ChildSetup = { model, models, threads }
     const started = fork(fileURLToPath(file), [JSON.stringify(setup)], {
       execArgv: [
         "--permission",
         `--allow-fs-read=${appFolder}`,
         `--allow-fs-read=${models}`,
+        ...allowed,
         "--allow-addons",
         "--expose-gc",
         "--disable-warning=PERM0001",
+        "--disable-warning=PERM0002",
       ],
       env: { ORT_DISABLE_TELEMETRY: "1" },
+      detached: true,
       serialization: "advanced",
       stdio: ["ignore", "ignore", "inherit", "ipc"],
     })
     firstToEnd(started.pid)
     const gone = new Promise<void>((resolve) => {
       const lost = () => {
+        endAll(started)
         resolve()
         if (this.child?.process !== started) return
         this.child = undefined

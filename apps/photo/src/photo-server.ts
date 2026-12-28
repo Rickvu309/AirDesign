@@ -3,33 +3,43 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 
 import { type Move, moves } from "./place/moves.ts"
 import type { Sun } from "./place/place.ts"
-import type { Box, PhotoAsk, PhotoDone, Refusal } from "./photo-wire.ts"
+import { type Asked, filmAnswer, TooLarge, type Work } from "./photo-film.ts"
+import type { Box, PhotoAsk, Refusal } from "./photo-wire.ts"
 
 export type PhotoServerOptions = {
   readonly secret: string
-  readonly work: (ask: PhotoAsk, signal: AbortSignal) => Promise<PhotoDone>
+  readonly work: Work
   readonly write: (line: string) => void
+  readonly folder: string
   readonly now?: () => number
   readonly places?: number
   readonly bodyBytes?: number
+  readonly filmBytes?: number
+  readonly filmPlaces?: number
 }
 
-const paths = ["/cut-out", "/erase", "/place", "/split"]
+const filmPaths = ["/recording", "/shots"]
+const paths = ["/cut-out", "/erase", "/place", "/split", ...filmPaths]
 const defaultPlaces = 4
+const defaultFilmPlaces = 2
 const defaultBodyBytes = 60_000_000
-const uploadMs = 30_000
+const defaultFilmBytes = 201_000_000
+const uploadMs = 60_000
 const [leastMetres, mostMetres] = [0.005, 100]
 const onTable = 0.45
 const mostWords = 400
 const mostLetters = 8_000
+const mostShots = 20
+const longestFilm = 62
 
-const statusOf: Record<Refusal, number> = { picture: 400, mask: 400, size: 413, subject: 422 }
+const statusOf: Record<Refusal, number> = { picture: 400, mask: 400, size: 413, subject: 422, film: 415 }
 
 const wordsOf: Record<Refusal, string> = {
   picture: "The body is not a JPEG or PNG picture that can be read.",
   mask: "The mask is not a PNG of the same size as the image.",
   size: "The picture is too large: its longest side may be 4096 pixels.",
   subject: "No subject was found in the picture.",
+  film: "The body is not an H.264 recording in an MP4 or MOV file that can be read.",
 }
 
 class Refused extends Error {
@@ -141,10 +151,25 @@ async function splitAsk(req: IncomingMessage, query: URLSearchParams, most: numb
   return { op: "split", crop, image: await image.bytes(), words }
 }
 
+function filmAsked(url: URL): Asked | undefined {
+  if (url.pathname === "/recording") return { op: "recording" }
+  if (url.pathname !== "/shots") return undefined
+  const seconds = (url.searchParams.get("at") ?? "")
+    .split(",")
+    .map((each) => (each.trim() === "" ? Number.NaN : Number(each)))
+  if (seconds.length > mostShots || !seconds.every((each) => each >= 0 && each <= longestFilm))
+    throw new Refused(
+      400,
+      `at is up to ${String(mostShots)} seconds with commas between, from 0 to ${String(longestFilm)}.`,
+    )
+  return { op: "shots", seconds, widest: inside(url.searchParams, "wide", 16, 3840) }
+}
+
 export function photoServer(options: PhotoServerOptions): Server {
   const { work, write, now = Date.now, places = defaultPlaces, bodyBytes = defaultBodyBytes } = options
+  const { filmBytes = defaultFilmBytes, filmPlaces = defaultFilmPlaces } = options
   const expected = digest(options.secret)
-  let taken = 0
+  const taken = { photos: 0, films: 0 }
 
   const say = (res: ServerResponse, status: number, value: object): void => {
     res.writeHead(status, { "content-type": "application/json" })
@@ -165,7 +190,12 @@ export function photoServer(options: PhotoServerOptions): Server {
     const left = new AbortController()
     res.once("close", () => left.abort())
     try {
-      const done = await work(await askOf(req, url), left.signal)
+      const film = filmAsked(url)
+      const done =
+        film === undefined
+          ? await work(await askOf(req, url), left.signal)
+          : await filmAnswer(req, film, { work, signal: left.signal, most: filmBytes, folder: options.folder })
+      if ("film" in done) return say(res, 200, done.film)
       if ("refusal" in done) throw new Refused(statusOf[done.refusal], wordsOf[done.refusal])
       if ("failed" in done) {
         if (!left.signal.aborted) write(`${url.pathname} failed: ${done.failed}`)
@@ -179,11 +209,14 @@ export function photoServer(options: PhotoServerOptions): Server {
         const { sheets, ...split } = done.split
         return say(res, 200, { ...split, sheets: sheets.map((sheet) => Buffer.from(sheet).toString("base64")) })
       }
+      if (!("png" in done)) throw new Refused(500, "The picture could not be edited.")
       res.writeHead(200, { "content-type": "image/png", "content-length": done.png.byteLength })
       res.end(done.png)
     } catch (error) {
       if (left.signal.aborted) return
       if (error instanceof Refused) say(res, error.status, { error: error.message })
+      else if (error instanceof TooLarge)
+        say(res, 413, { error: `The film is larger than ${String(filmBytes)} bytes.` })
       else say(res, 400, { error: "The body could not be read." })
     }
   }
@@ -196,16 +229,19 @@ export function photoServer(options: PhotoServerOptions): Server {
     if (!timingSafeEqual(digest(typeof given === "string" ? given : ""), expected))
       return say(res, 401, { error: "Wrong secret." })
     if (req.method !== "POST") return say(res, 405, { error: "Use POST." })
-    if (taken >= places) {
+    const [kind, most] = filmPaths.includes(url.pathname)
+      ? (["films", filmPlaces] as const)
+      : (["photos", places] as const)
+    if (taken[kind] >= most) {
       res.setHeader("retry-after", "10")
       return say(res, 429, { error: "Busy. Try again shortly." })
     }
-    taken += 1
+    taken[kind] += 1
     const started = now()
     try {
       await served(req, res, url)
     } finally {
-      taken -= 1
+      taken[kind] -= 1
       const status = res.writableEnded ? String(res.statusCode) : "left"
       write(`${url.pathname} ${status} ${String(now() - started)} ms`)
     }

@@ -7,6 +7,7 @@ import { placedIn } from "./place/place.ts"
 import { readingOf } from "./place/read.ts"
 import { type Box, longestSide, type PhotoAsk, type PhotoDone, type Refusal, type SplitLayer } from "./photo-wire.ts"
 import { type SplitRuns, splitIn } from "./split/answer.ts"
+import { linesOn } from "./split/reading.ts"
 import { sheetsOf } from "./split/sheets.ts"
 
 type Engines = {
@@ -117,12 +118,13 @@ function shownOf(picture: Read, crop: Box | undefined): Read {
 }
 
 export async function photoWork(ask: PhotoAsk, { matte, fill, read: runs, words }: Engines): Promise<PhotoDone> {
-  const picture = await read(ask.image, ask.op === "split")
+  const picture = await read(ask.image, ask.op === "split" || ask.op === "words")
   if (typeof picture === "string") return { refusal: picture }
   if (ask.op === "erase") {
     const mask = await readMask(ask.mask, picture)
     return mask === undefined ? { refusal: "mask" } : png(await erase(picture, mask, fill), picture, 3)
   }
+  if (ask.op === "words") return { words: await linesOn(picture, (await words()).runs) }
   if (ask.op === "split") {
     const { layers, ...size } = await splitIn(shownOf(picture, ask.crop), await words(), ask.words)
     const { sheets, of } = sheetsOf(layers)

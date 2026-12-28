@@ -1,15 +1,20 @@
 import { once } from "node:events"
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs"
 import { connect, type AddressInfo } from "node:net"
 import type { Server } from "node:http"
-import { afterEach, expect, onTestFinished, test } from "vitest"
+import { tmpdir } from "node:os"
+import path from "node:path"
+import { afterAll, afterEach, expect, onTestFinished, test } from "vitest"
 
 import { photoServer, type PhotoServerOptions } from "./photo-server.ts"
-import type { PhotoAsk, PhotoDone } from "./photo-wire.ts"
+import type { FilmAsk, PhotoAsk, PhotoDone } from "./photo-wire.ts"
 
 const servers: Server[] = []
+const folder = mkdtempSync(path.join(tmpdir(), "films-"))
+afterAll(() => rmSync(folder, { recursive: true }))
 
 async function serve(options: Partial<PhotoServerOptions> = {}) {
-  const asked: PhotoAsk[] = []
+  const asked: (PhotoAsk | FilmAsk)[] = []
   const lines: string[] = []
   const server = photoServer({
     secret: "right",
@@ -18,6 +23,7 @@ async function serve(options: Partial<PhotoServerOptions> = {}) {
       return { png: Buffer.from("a png") }
     },
     write: (line) => lines.push(line),
+    folder,
     now: () => 0,
     ...options,
   })
@@ -45,7 +51,7 @@ const held = () => {
   const waiting: ((done: PhotoDone) => void)[] = []
   const begun: (() => void)[] = []
   const signals: AbortSignal[] = []
-  const work = (_: PhotoAsk, signal: AbortSignal) =>
+  const work = (_: PhotoAsk | FilmAsk, signal: AbortSignal) =>
     new Promise<PhotoDone>((resolve) => {
       waiting.push(resolve)
       signals.push(signal)
@@ -85,7 +91,7 @@ const formWith = (words: readonly string[], image = true) => {
 }
 
 test("a split carries its picture, its words and its part, and answers with layers and sheets", async () => {
-  const asked: PhotoAsk[] = []
+  const asked: (PhotoAsk | FilmAsk)[] = []
   const { post } = await serve({
     work: async (ask) => {
       asked.push(ask)
@@ -113,10 +119,100 @@ test.for([
   expect(asked).toEqual([])
 })
 
+const screen = { from: 0, to: 2, like: null, pointer: null }
+const happenings = { seconds: 4, width: 8, height: 6, events: [], touches: [], pointed: true }
+
+test("a recording is kept as a file only while it is read, and answers with its screens and their words", async () => {
+  const seen: { readonly file: string; readonly bytes: string }[] = []
+  const said = [{ text: "Plants", box: { x: 0, y: 0, w: 4, h: 2 }, sure: true }]
+  const { post } = await serve({
+    work: async (ask) => {
+      if (ask.op === "words") return { words: said }
+      if (ask.op !== "recording") return { failed: "not asked" }
+      seen.push({ file: ask.file, bytes: readFileSync(ask.file, "utf8") })
+      return {
+        recording: {
+          ...happenings,
+          screens: [
+            { ...screen, picture: Buffer.from("a screen") },
+            { ...screen, picture: null },
+          ],
+        },
+      }
+    },
+  })
+  const answer = await post("/recording", "the film")
+  expect(await answer.json()).toEqual({
+    ...happenings,
+    screens: [
+      {
+        ...screen,
+        picture: Buffer.from("a screen").toString("base64"),
+        words: said,
+      },
+      { ...screen, picture: null, words: [] },
+    ],
+  })
+  expect(seen.map(({ bytes }) => bytes)).toEqual(["the film"])
+  expect(existsSync(seen[0]!.file)).toBe(false)
+})
+
+test("words that cannot be read leave the screens of a recording standing", async () => {
+  const { post } = await serve({
+    work: async (ask) =>
+      ask.op === "recording"
+        ? {
+            recording: {
+              ...happenings,
+              screens: [{ ...screen, picture: Buffer.from("a screen") }],
+            },
+          }
+        : { failed: "child ended" },
+  })
+  expect(await (await post("/recording")).json()).toMatchObject({
+    screens: [{ words: null }],
+  })
+})
+
+test("the pictures at some seconds of a film come in the order they were asked, at that width", async () => {
+  const asked: (PhotoAsk | FilmAsk)[] = []
+  const { post } = await serve({
+    work: async (ask) => {
+      asked.push(ask)
+      return { seconds: 14, shots: [Buffer.from("late"), Buffer.from("early")] }
+    },
+  })
+  const answer = await post("/shots?at=12.5,3&wide=1000")
+  expect(await answer.json()).toEqual({
+    seconds: 14,
+    shots: ["late", "early"].map((each) => Buffer.from(each).toString("base64")),
+  })
+  expect(asked).toMatchObject([{ op: "shots", seconds: [12.5, 3], widest: 1000 }])
+})
+
+test.for(["at=&wide=1000", "at=3,&wide=1000", "at=63&wide=1000", "at=3&wide=9", `at=${"1,".repeat(20)}1&wide=1000`])(
+  "pictures asked with %s are refused",
+  async (query) => {
+    const { asked, post } = await serve()
+    expect((await post(`/shots?${query}`)).status).toBe(400)
+    expect(asked).toEqual([])
+  },
+)
+
+test("a film that is too large is refused as 413, and one that is not a recording as 415", async () => {
+  const { asked, post } = await serve({ filmBytes: 10 })
+  expect((await post("/recording", "x".repeat(11))).status).toBe(413)
+  expect(asked).toEqual([])
+  const { post: send } = await serve({
+    work: async () => ({ refusal: "film" }),
+  })
+  expect((await send("/recording")).status).toBe(415)
+})
+
 const inPlace = "/place?wide=0.2&tall=0.3&deep=0.1&size=true&move=closer&ratio=1.778"
 
 test("a place is asked with the product's size, and answered as numbers and a depth picture", async () => {
-  const asked: PhotoAsk[] = []
+  const asked: (PhotoAsk | FilmAsk)[] = []
   const { post } = await serve({
     work: async (ask) => {
       asked.push(ask)
@@ -255,6 +351,22 @@ test("when every place is taken the next ask gets 429, health still answers, and
   await again
   waiting.at(-1)?.({ png: Buffer.from("done") })
   expect((await next).status).toBe(200)
+})
+
+test("recordings have places of their own, so photos are still edited while they are read", async () => {
+  const { waiting, work, started } = held()
+  const { post } = await serve({ work, places: 1, filmPlaces: 1 })
+  const film = started()
+  const reading = post("/recording")
+  await film
+  expect((await post("/shots?at=1&wide=1000")).status).toBe(429)
+  const photo = started()
+  const cutting = post("/cut-out")
+  await photo
+  waiting[1]!({ png: Buffer.from("done") })
+  expect((await cutting).status).toBe(200)
+  waiting[0]!({ refusal: "film" })
+  expect((await reading).status).toBe(415)
 })
 
 test("an asker who hangs up stops the work", async () => {

@@ -13,6 +13,8 @@ import type {
   PhotoShadow,
   PhotoSplit,
   PlaceAsk,
+  Recorded,
+  RecordingAsk,
   SplitAsk,
   TraceCrop,
   TraceResult,
@@ -44,7 +46,7 @@ export type OperationContext = {
     readonly keep: (bytes: Uint8Array) => Promise<string | undefined>
     readonly read: (sha256s: readonly string[]) => Promise<ReadonlyMap<string, Uint8Array>>
   }
-  readonly look: (pictures: readonly StoredPicture[]) => Promise<"seen" | "many">
+  readonly look: (pictures: readonly StoredPicture[], needed?: boolean) => Promise<"seen" | "unseen" | "many">
   readonly traceImage: (asset: StoredPicture, size: number, crop?: TraceCrop) => Promise<TraceResult | "many">
   readonly photo?: {
     readonly recipes: (assets: readonly string[]) => Promise<ReadonlyMap<string, PhotoRecipe>>
@@ -52,6 +54,7 @@ export type OperationContext = {
     readonly shadow: (asset: StoredPicture, shade: PhotoShade) => Promise<PhotoShadow>
     readonly place: (asset: StoredPicture, ask: PlaceAsk) => Promise<PhotoPlaced>
     readonly split: (asset: StoredPicture, ask: SplitAsk) => Promise<PhotoSplit>
+    readonly recording: (ask: RecordingAsk) => Promise<Recorded>
   }
   readonly pictures: (nodes: readonly doom.Node[]) => Promise<ReadonlyMap<string, doom.Natural>>
   readonly named: (name: unknown, ids: readonly string[]) => void

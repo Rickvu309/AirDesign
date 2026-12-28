@@ -112,9 +112,23 @@ export async function uploadFilmFile(
 
 const partBytes = 8_000_000
 
+async function* partsOf(store: OriginalStore, key: string, size: number): AsyncGenerator<Uint8Array> {
+  for (let at = 0; at < size; at += partBytes) yield await store.part(key, at, Math.min(partBytes, size - at))
+}
+
+export async function filmBytes(
+  db: Sql,
+  { deck, sha256 }: Asked,
+  store: OriginalStore,
+): Promise<(() => AsyncGenerator<Uint8Array>) | undefined> {
+  const row = (await db.query<Row>(heldSql, [deck, sha256])).rows[0]
+  const size = row?.film?.kind === "video" ? await store.size(row.key) : undefined
+  return row === undefined || size === undefined ? undefined : () => partsOf(store, row.key, size)
+}
+
 async function namedAs(store: OriginalStore, key: string, size: number, sha256: StoredPicture): Promise<boolean> {
   const digest = createHash("sha256")
-  for (let at = 0; at < size; at += partBytes) digest.update(await store.part(key, at, Math.min(partBytes, size - at)))
+  for await (const part of partsOf(store, key, size)) digest.update(part)
   return digest.digest("hex") === sha256
 }
 

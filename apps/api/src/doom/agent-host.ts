@@ -328,6 +328,12 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
             shadow: (deck, asset, shade) => holding(photo.shadow(deck, asset, shade)),
             place: (deck, asset, ask) => holding(photo.place(deck, asset, ask)),
             split: (deck, asset, ask) => holding(photo.split(deck, asset, ask)),
+            recording: async (deck, ask) => {
+              const recorded = await photo.recording(deck, ask)
+              if (!recorded.ok || !("send" in recorded)) return recorded
+              const { url, headers } = recorded.send
+              return { ok: true, send: { url: new URL(url, deps.origin).href, headers } }
+            },
           },
         }),
     ...(deps.pictures === undefined

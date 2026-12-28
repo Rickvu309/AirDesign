@@ -122,7 +122,7 @@ function stoppingDeck(): OperationContext {
     laid: stop,
     fetches: true,
     images: stop,
-    photo: { recipes: stop, bake: stop, shadow: stop, place: stop, split: stop },
+    photo: { recipes: stop, bake: stop, shadow: stop, place: stop, split: stop, recording: stop },
     look: stop,
     traceImage: stop,
     pictures: stop,
