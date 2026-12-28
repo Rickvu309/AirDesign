@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { EditorIcon } from "@/components/ui/editor-icons"
-import { Tiles } from "@/components/ui/tiles"
+import { Dots } from "@/components/ui/dots"
 import { airaCopy } from "@/copy/aira-copy"
 import { cn } from "@/lib/class-names"
 import type { AiraEvent, AiraExchange } from "@/aira/aira-loop"
@@ -123,7 +123,7 @@ export function AiraActivity({ phase }: { readonly phase: Activity }) {
           <EditorIcon name="x" size={12} />
         </span>
       ) : (
-        <Tiles size={15} />
+        <Dots size={15} />
       )}
       <PhaseRoll text={airaActivityCopy[phase]} />
     </div>

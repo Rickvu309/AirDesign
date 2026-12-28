@@ -1,7 +1,7 @@
 import { X } from "lucide-react"
 import { type ReactNode, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Tiles } from "@/components/ui/tiles"
+import { Dots } from "@/components/ui/dots"
 import { filmCopy } from "@/copy/film-copy"
 import { cn } from "@/lib/class-names"
 import type { AiraNow } from "@/aira/aira-remote"
@@ -110,7 +110,7 @@ export function FilmStart({
       <div className="flex shrink-0 flex-col items-center gap-2 text-center">
         {working && talk?.answering !== true ? (
           <span className="mb-3">
-            <Tiles size={31} />
+            <Dots size={31} />
           </span>
         ) : null}
         <h1 className="text-[length:var(--type-title)] leading-tight font-medium text-balance text-foreground">

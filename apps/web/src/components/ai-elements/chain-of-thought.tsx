@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { EditorIcon } from "@/components/ui/editor-icons"
-import { Tiles } from "@/components/ui/tiles"
+import { Dots } from "@/components/ui/dots"
 import { cn } from "@/lib/class-names"
 import "./aira-motion.css"
 
@@ -29,7 +29,7 @@ function StepMark({ status }: { status: StepStatus | undefined }) {
       aria-hidden="true"
     >
       <span className={cn(fade, running || "opacity-0")}>
-        <Tiles size={15} still={!running} />
+        <Dots size={15} still={!running} />
       </span>
       <span className={cn(fade, "flex", running && "opacity-0")}>
         <EditorIcon name={settled} size={12} />
