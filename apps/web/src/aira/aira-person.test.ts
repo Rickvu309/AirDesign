@@ -27,7 +27,7 @@ const context = {
   conversation: "chat-1",
   started: 1_700_000_000_000,
   words: typed,
-  hosts: ["pictures.example.org"],
+  hosts: ["pictures.example.org", "www.pictures.example.org"],
 }
 const landed = { structuredContent: { ok: true, deck, rev: 4, runId: "run-1" } }
 const copyCall = call("call_1", edit, { deck: "team", script: 'insert({ kind: "text", text: "Board pay" })' })
@@ -145,15 +145,52 @@ describe("the hosts a person named", () => {
           asked: "Use https://Pictures.Example.org/a.png and www.nohost",
           steps: [
             { kind: "text", text: "I could use https://aira.example.com/x.png" },
-            { kind: "added", text: "also http://cdn.example.net/b.jpg" },
+            { kind: "added", text: "also http://cdn.example.net/b.jpg, and all of it is on https://shop.example.org." },
           ],
           end: "done",
           runs: [],
         },
       ],
     }
-    expect(personHosts(chat)).toEqual(["pictures.example.org", "cdn.example.net"])
+    expect(personHosts(chat).slice(0, 3)).toEqual(["pictures.example.org", "cdn.example.net", "shop.example.org"])
   })
+})
+
+const hostsOf = (asked: string) =>
+  personHosts({ ...airaChat(deck), exchanges: [{ asked, steps: [], end: "done", runs: [] }] })
+
+it.each([
+  ["everything is on pinthread.example, thanks", "pinthread.example"],
+  ["Look at Pinthread.example.", "pinthread.example"],
+  ["it's on www.pinthread.example/tour", "www.pinthread.example"],
+  ["our site (app.pinthread.example) has it", "app.pinthread.example"],
+  ["Use https://pinthread.example, thanks", "pinthread.example"],
+  ["**https://pinthread.example**", "pinthread.example"],
+  ["see “https://pinthread.example”!", "pinthread.example"],
+  ["https://pinthread.example… you know", "pinthread.example"],
+  ["it's pinthread.example.Then add music", "pinthread.example"],
+  ["web:pinthread.example?from=other.example", "pinthread.example"],
+  ["a.b.c.d.e.pinthread.example", "a.b.c.d.e.pinthread.example"],
+  ["trang của mình là pinthread.example nhé", "pinthread.example"],
+])("takes the address in %j as one the person gave", (asked, host) => {
+  expect(hostsOf(asked)).toEqual([host, host.startsWith("www.") ? host.slice(4) : `www.${host}`])
+})
+
+it.each([
+  "write to ann@pinthread.example",
+  "orders.png and notes.final.pdf",
+  "e.g. 3.5 of 4.0",
+  "built with node.js",
+  "Nice.So go on",
+  "đẹp.In ra, cửahàng.vn",
+  "Finish “other.example” first.",
+])("takes no address from %j", (asked) => {
+  expect(hostsOf(asked)).toEqual([])
+})
+
+it("keeps a full address when many short names were typed before it", () => {
+  const names = Array.from({ length: 40 }, (_, at) => `item${String(at)}.example`).join(" ")
+  expect(hostsOf(`${names} https://pinthread.example/a.png`)[0]).toBe("pinthread.example")
 })
 
 describe("the card's sentence", () => {
