@@ -3,6 +3,7 @@ import { useCallback, useMemo, useState } from "react"
 import type { AiraTarget } from "@/aira/aira-target"
 import { sameIds, useDoomSlice, type LiveView } from "@/lib/doom-slice"
 import { hasSlideContent, resolveAiraTarget } from "./aira-target"
+import { useChangedState } from "./use-changed-state"
 
 const sameSlides = sameIds<NodeId>
 
@@ -40,6 +41,15 @@ export function useAiraTarget({
   const reportGridPicks = useCallback((ids: readonly NodeId[]) => {
     setGridPicks((held) => (sameSlides(held, ids) ? held : ids))
   }, [])
+  const [working, setWorking] = useChangedState(false)
+  const [on, setOn] = useChangedState<AiraTarget | undefined>(undefined)
+  const onWorking = useCallback(
+    (now: boolean, asked?: AiraTarget) => {
+      setWorking(now)
+      setOn(asked)
+    },
+    [setWorking, setOn],
+  )
   const targetSlides = useMemo(
     () =>
       layers.length > 0
@@ -62,5 +72,14 @@ export function useAiraTarget({
   const target = useDoomSlice(client, targetOf, sameTarget)
   const contentOf = useCallback((view: Doom) => hasSlideContent(view, slides), [slides])
   const hasSlides = useDoomSlice(client, contentOf)
-  return { target, hasSlides, pickSlide, onGridPicks: reportGridPicks, onStripPicks: reportStripPicks }
+  return {
+    target,
+    hasSlides,
+    working,
+    on,
+    onWorking,
+    pickSlide,
+    onGridPicks: reportGridPicks,
+    onStripPicks: reportStripPicks,
+  }
 }

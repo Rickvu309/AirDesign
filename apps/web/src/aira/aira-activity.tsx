@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { EditorIcon } from "@/components/ui/editor-icons"
+import { Tiles } from "@/components/ui/tiles"
 import { airaCopy } from "@/copy/aira-copy"
 import { cn } from "@/lib/class-names"
 import type { AiraEvent, AiraExchange } from "@/aira/aira-loop"
@@ -116,12 +117,14 @@ function PhaseRoll({ text }: { readonly text: string }) {
 
 export function AiraActivity({ phase }: { readonly phase: Activity }) {
   return (
-    <div className="flex min-h-6 flex-wrap items-center gap-x-2 text-xs text-quiet" data-aira-activity={phase}>
+    <div className="flex min-h-6 flex-wrap items-center gap-x-1.5 text-xs text-quiet" data-aira-activity={phase}>
       {phase === "stopped" ? (
         <span className="flex size-6 shrink-0 items-center justify-center text-primary">
           <EditorIcon name="x" size={12} />
         </span>
-      ) : null}
+      ) : (
+        <Tiles size={15} />
+      )}
       <PhaseRoll text={airaActivityCopy[phase]} />
     </div>
   )

@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactNode } from "react"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { EditorIcon } from "@/components/ui/editor-icons"
+import { Tiles } from "@/components/ui/tiles"
 import { cn } from "@/lib/class-names"
 import "./aira-motion.css"
 
@@ -12,7 +13,7 @@ const lineClass =
 function StepMark({ status }: { status: StepStatus | undefined }) {
   if (status === "queued") {
     return (
-      <span data-step-mark="queued" className="grid size-3 shrink-0 place-items-center" aria-hidden="true">
+      <span data-step-mark="queued" className="grid size-3.75 shrink-0 place-items-center" aria-hidden="true">
         <span className="size-1 rounded-full bg-current" />
       </span>
     )
@@ -22,12 +23,13 @@ function StepMark({ status }: { status: StepStatus | undefined }) {
   const fade = "col-start-1 row-start-1 motion-safe:[transition:opacity_var(--aira-exit)_var(--aira-ease-out)]"
 
   return (
-    <span data-step-mark={running ? "progress" : settled} className="grid size-3 shrink-0" aria-hidden="true">
-      <span className={cn(fade, "text-primary", running ? "motion-safe:animate-spin" : "opacity-0")}>
-        <svg viewBox="0 0 12 12" width={12} height={12} fill="none">
-          <circle cx="6" cy="6" r="4.5" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" />
-          <path d="M10.5 6A4.5 4.5 0 0 0 6 1.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
+    <span
+      data-step-mark={running ? "progress" : settled}
+      className="grid size-3.75 shrink-0 place-items-center"
+      aria-hidden="true"
+    >
+      <span className={cn(fade, running || "opacity-0")}>
+        <Tiles size={15} still={!running} />
       </span>
       <span className={cn(fade, "flex", running && "opacity-0")}>
         <EditorIcon name={settled} size={12} />

@@ -6,7 +6,7 @@ import { slideTop, type CanvasEdges, type Zoom } from "@/editing/canvas-zoom"
 import { editorFileCopy } from "@/copy/editor-copy"
 import { pictureCopy } from "@/copy/picture-copy"
 import { AgentArrival } from "../slide-list/index"
-import { LiveAgentAtWork } from "./agent-at-work"
+import { AiraOnLayers, LiveAgentAtWork } from "./agent-at-work"
 import type { Flight } from "../canvas-gestures/index"
 import type { ActionRun } from "../canvas-gestures/index"
 import { CanvasOverlay, type Preview } from "../canvas-gestures/index"
@@ -22,6 +22,7 @@ import type { SlideGeometry } from "@/editing/slide-geometry"
 import { TextHost } from "../text/index"
 import { ThinNoticeView, type ThinNotice } from "../deck-session/index"
 import type { EditorClient } from "../deck-session/index"
+import type { AiraTarget } from "@/aira/aira-target"
 import type { EditingRuns } from "@/editing/use-editing-now"
 import type { Tool } from "../canvas-gestures/index"
 import type { useTextSession } from "../text/index"
@@ -48,6 +49,7 @@ export function CanvasStage({
   view,
   shown,
   editingRuns,
+  airaOn,
   slide,
   onPanel,
   geometry,
@@ -109,6 +111,7 @@ export function CanvasStage({
   readonly view: doom.Doom
   readonly shown: doom.Doom
   readonly editingRuns: EditingRuns
+  readonly airaOn?: AiraTarget | undefined
   readonly slide: doom.NodeId
   readonly onPanel: (next: RightPanel) => void
   readonly geometry: SlideGeometry
@@ -307,6 +310,7 @@ export function CanvasStage({
                   size={size}
                   finger={finger && !placed}
                 />
+                <AiraOnLayers on={airaOn} geometry={geometry} selected={selected.ids} scale={scale} />
               </LayerMenu>
             </div>
           </div>

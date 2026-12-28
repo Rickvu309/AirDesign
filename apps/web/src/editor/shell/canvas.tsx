@@ -1,4 +1,4 @@
-import { orderKeyBetween } from "@airdesign/doom"
+import { orderKeyBetween, propOf } from "@airdesign/doom"
 import * as doom from "@airdesign/doom"
 import { deckLocale, useDoomSlide } from "@airdesign/render"
 import { newTextSize, placedPictures } from "@airdesign/taste"
@@ -21,10 +21,8 @@ import { useTextAboveKeyboard } from "./keyboard-lift"
 import { scaleOf, scaleToFill, steppedScale, type Size, type Zoom } from "../canvas-gestures/index"
 import { kept, type Rect, type Selection } from "../deck-session/index"
 import { aroundPlaced, apply, geometryOf, invert, type Point, type SlideGeometry } from "@/editing/slide-geometry"
-import { linkedWords, type CaretWords } from "../text/index"
-import { useTextSession } from "../text/index"
+import { linkedWords, useTextSession, type CaretWords } from "../text/index"
 import type { Watched } from "@/lib/watched"
-import { propOf } from "@airdesign/doom"
 import { useCanvasKeys } from "../grid/index"
 import { unpanned, useCanvasPan } from "../canvas-gestures/index"
 import { useCanvasPointer, type DrawRequest, type Tool } from "../canvas-gestures/index"
@@ -36,6 +34,7 @@ import type { RightPanel } from "./editor-toolbar"
 import type { ShapesShown } from "./shape-tool"
 import type { EditorClient } from "../deck-session/index"
 import { useCanvasView } from "../deck-session/index"
+import type { AiraTarget } from "@/aira/aira-target"
 import type { EditingRuns } from "@/editing/use-editing-now"
 import { canvasInset, type CanvasEdges, type ZoomKey } from "@/editing/canvas-zoom"
 
@@ -55,6 +54,7 @@ export type CanvasProps = {
   readonly measure: doom.Measure | null
   readonly slide: doom.NodeId
   readonly editingRuns: EditingRuns
+  readonly airaOn?: AiraTarget | undefined
   readonly selection: Selection
   readonly onSelection: (next: Selection) => void
   readonly tool: Tool
@@ -479,6 +479,7 @@ export function DoomCanvas(props: CanvasProps) {
       view={view}
       shown={shown}
       editingRuns={props.editingRuns}
+      airaOn={props.airaOn}
       slide={slide}
       onPanel={props.onPanel}
       geometry={geometry}

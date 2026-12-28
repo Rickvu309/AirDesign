@@ -75,7 +75,7 @@ describe("a step Aira takes", () => {
 
   it("moves nothing for a person who asked for reduced motion", () => {
     const markup = view(exchange([{ kind: "tool", id: "t1", name: "airdesign_execute", state: "working" }], "working"))
-    expect(markup).toMatch(/data-step-mark="progress"[^>]*>[^<]*<span class="[^"]*motion-safe:animate-spin/u)
+    expect(markup).toMatch(/data-step-mark="progress"[^>]*>[^<]*<span[^>]*><span[^>]*data-tiles/u)
     expect(markup).not.toMatch(/(?<!motion-safe:)animate-spin/u)
   })
 })
