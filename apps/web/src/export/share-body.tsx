@@ -329,6 +329,7 @@ export function ShareBody({
         </div>
       </div>
 
+      {canMakeTemplate && told !== null ? <div className="border-t border-line px-5 py-3">{told}</div> : null}
       {linkFirst && !canMakeTemplate ? null : (
         <div
           className={cn(
@@ -338,7 +339,7 @@ export function ShareBody({
         >
           {!isTemplate ? (
             <>
-              {linkFirst ? null : told}
+              {linkFirst || canMakeTemplate ? null : told}
               {canMakeTemplate ? (
                 <Button variant="quiet" size="entry" data-make-template-entry onClick={onMakingStep}>
                   <LayoutTemplate className="size-4 text-muted-foreground" aria-hidden="true" />

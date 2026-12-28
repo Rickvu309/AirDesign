@@ -6,10 +6,12 @@ import type { DeckLink, ShareActions, ShareState } from "@/export/share-state"
 import { useOpenProduct } from "@/lib/open-product"
 
 const shownFor = 1800
-const words = templateCopy.watchLink
+const words = templateCopy.closedLink
 
 export function useShareLink(share: ShareState, { setLink }: Pick<ShareActions, "setLink">) {
-  const isClosed = useOpenProduct() === "motion" && share.mode === "deck" && share.access === "restricted"
+  const isVideo = useOpenProduct() === "motion"
+  const isClosed = share.mode === "deck" && share.access === "restricted"
+  const opensFirst = isVideo && isClosed && share.manage
   const [copied, setCopied] = useState(false)
   const [busy, setBusy] = useState(false)
   const [before, setBefore] = useState<DeckLink | null>(null)
@@ -25,6 +27,11 @@ export function useShareLink(share: ShareState, { setLink }: Pick<ShareActions, 
     setBusy(false)
     return changed
   }
+  const letAnyoneView = async () => {
+    if (busy || !(await change({ access: "everyone", role: "can-view" }))) return false
+    setBefore({ access: "restricted", role: share.deckLinkRole ?? "can-view" })
+    return true
+  }
   const copy = async () => {
     if (busy) return
     try {
@@ -34,11 +41,8 @@ export function useShareLink(share: ShareState, { setLink }: Pick<ShareActions, 
       toast.refusal(templateCopy.copyFailed)
       return
     }
-    if (isClosed && share.manage) {
-      if (!(await change({ access: "everyone", role: "can-view" }))) return
-      setBefore({ access: "restricted", role: share.deckLinkRole ?? "can-view" })
-    }
-    setInvited(isClosed && !share.manage)
+    if (opensFirst && !(await letAnyoneView())) return
+    setInvited(isClosed && !opensFirst)
     show()
   }
   const undo = async () => {
@@ -54,12 +58,16 @@ export function useShareLink(share: ShareState, { setLink }: Pick<ShareActions, 
     !opened && !isInvited ? null : (
       <p
         role="status"
-        className="flex items-center gap-2 text-pretty text-[length:var(--type-caption)] leading-[1.45] text-muted-foreground"
+        className="flex items-center justify-between gap-2 text-pretty text-[length:var(--type-caption)] leading-[1.45] text-muted-foreground"
       >
-        {opened ? words.opened : words.invited}
+        {!opened ? words.invited : isVideo ? words.watched : words.viewed}
         {opened ? (
           <Button type="button" variant="outline-field" size="sm-press" onClick={() => void undo()}>
             {words.undo}
+          </Button>
+        ) : share.manage ? (
+          <Button type="button" variant="outline-field" size="sm-press" onClick={() => void letAnyoneView()}>
+            {words.offer}
           </Button>
         ) : null}
       </p>
@@ -67,7 +75,7 @@ export function useShareLink(share: ShareState, { setLink }: Pick<ShareActions, 
   return {
     copied,
     copy: () => void copy(),
-    label: copied ? templateCopy.linkCopied : isClosed && share.manage ? words.open : templateCopy.copyLink,
+    label: copied ? templateCopy.linkCopied : opensFirst ? words.open : templateCopy.copyLink,
     told,
   }
 }

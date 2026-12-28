@@ -211,7 +211,7 @@ it("shows Copied only once the clipboard took the link, and says so when it did 
 it("opens a private video to viewers once its link is copied, and Undo puts back what was", async () => {
   const writeText = vi.fn(async () => undefined)
   Object.defineProperty(window.navigator, "clipboard", { value: { writeText }, configurable: true })
-  const { open, opened, undo } = templateCopy.watchLink
+  const { open, watched: opened, undo } = templateCopy.closedLink
   const video = { ...shareSamples.deck, access: "restricted", deckLinkRole: "can-edit" } as const
   const setLink = vi.fn(async (_: DeckLink) => true)
   let byHand = (_: ShareState): void => undefined
@@ -253,22 +253,39 @@ it("opens a private video to viewers once its link is copied, and Undo puts back
   await act(async () => root.unmount())
 })
 
-it("keeps Copy link on a private deck, and tells an invited person that a video's link is private", async () => {
+it("says a copied link to a private file is private, and opens it to viewers only when its owner asks", async () => {
+  Object.defineProperty(window.navigator, "clipboard", { value: { writeText: async () => {} }, configurable: true })
+  const { invited, offer } = templateCopy.closedLink
+  for (const product of ["deck", "page"] as const) {
+    const setLink = vi.fn(async (_: DeckLink) => true)
+    const actions = { ...quietShareActions, setLink }
+    const closed = { ...shareSamples.deck, access: "restricted", deckLinkRole: "can-edit" } as const
+    const own = await shown(closed, actions, "share", undefined, undefined, product)
+    expect(own.textContent).not.toContain(invited)
+    await act(async () => button(own, templateCopy.copyLink)!.click())
+    expect(own.textContent).toContain(invited)
+    expect(setLink).not.toHaveBeenCalled()
+    await act(async () => button(own, offer)!.click())
+    expect(setLink).toHaveBeenCalledExactlyOnceWith({ access: "everyone", role: "can-view" })
+    await unmount()
+    const open = await shown({ ...closed, access: "everyone" }, actions, "share", undefined, undefined, product)
+    await act(async () => button(open, templateCopy.copyLink)!.click())
+    expect(open.textContent).not.toContain(invited)
+    await unmount()
+  }
+})
+
+it("tells an invited person that a link is private, without an offer to open it", async () => {
   const setLink = vi.fn(async () => true)
   const actions = { ...quietShareActions, setLink }
-  const page = await shown({ ...shareSamples.deck, access: "restricted" }, actions)
-  expect(button(page, templateCopy.copyLink)).toBeDefined()
-  await unmount()
-  const video = await shown(
-    { ...shareSamples.viewer, access: "restricted" },
-    actions,
-    "share",
-    undefined,
-    undefined,
-    "motion",
-  )
-  await act(async () => button(video, templateCopy.copyLink)!.click())
-  expect(video.textContent).toContain(templateCopy.watchLink.invited)
+  const seen = { ...shareSamples.viewer, access: "restricted" } as const
+  for (const product of ["deck", "page", "motion"] as const) {
+    const page = await shown(seen, actions, "share", undefined, undefined, product)
+    await act(async () => button(page, templateCopy.copyLink)!.click())
+    expect(page.textContent).toContain(templateCopy.closedLink.invited)
+    expect(button(page, templateCopy.closedLink.offer)).toBeUndefined()
+    await unmount()
+  }
   expect(setLink).not.toHaveBeenCalled()
 })
 

@@ -27,9 +27,11 @@ export const templateCopy = {
   copyLink: "Copy link",
   linkCopied: "Copied",
   copyProfileLink: "Copy profile link",
-  watchLink: {
+  closedLink: {
     open: "Copy a link anyone can open",
-    opened: "Copied. Anyone with the link can watch.",
+    watched: "Copied. Anyone with the link can watch.",
+    viewed: "Copied. Anyone with the link can view it.",
+    offer: "Let anyone with the link view it",
     invited: "Copied. Only invited people can open it.",
     undo: "Undo",
   },
