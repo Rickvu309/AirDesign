@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react"
 import { useWatchedValue } from "../shell/index"
 import { framesIn } from "./film-time"
 import type { FilmPlayer } from "./use-film-player"
-import type { AnyFilm } from "./read-film"
+import type { AnyFilm } from "@/film-read/read-film"
 
 const restsAt = 0.6
 const mostPixels = 960

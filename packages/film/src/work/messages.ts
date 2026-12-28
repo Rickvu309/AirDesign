@@ -1,4 +1,5 @@
 import type { FilmShot, Scene } from "../film.js"
+import type { FlatShot } from "../flat/shot.js"
 import type { Placed } from "../flat/under.js"
 import type { Piece, Quality } from "../keep/pieces.js"
 import type { Size } from "../light/show.js"
@@ -26,6 +27,7 @@ export type LiveAsk = {
   readonly size: Size
   readonly budget: number
   readonly rests: boolean
+  readonly sharp: boolean
 }
 export type StillAsk = {
   readonly scene: Scene
@@ -34,6 +36,12 @@ export type StillAsk = {
   readonly frame: number
   readonly size: Size
   readonly passes: number
+}
+export type PictureAsk = {
+  readonly scene: Scene
+  readonly id: number
+  readonly shots: readonly FlatShot[]
+  readonly short: number
 }
 export type LookAsk = {
   readonly scene: Scene
@@ -56,6 +64,7 @@ export type ToDrawer =
     }
   | { readonly kind: "live"; readonly ask: LiveAsk }
   | { readonly kind: "still"; readonly ask: StillAsk }
+  | { readonly kind: "picture"; readonly ask: PictureAsk }
   | { readonly kind: "look"; readonly ask: LookAsk }
   | { readonly kind: "media"; readonly id: string; readonly blob: Blob | null }
 

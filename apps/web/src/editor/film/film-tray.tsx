@@ -6,7 +6,7 @@ import { filmCopy } from "@/copy/film-copy"
 import { cn } from "@/lib/class-names"
 import { useShownPicture } from "../deck-session/index"
 import type { Material } from "./film-photos"
-import type { FilmRead } from "./read-film"
+import type { FilmRead } from "@/film-read/read-film"
 import type { FilmPhotos } from "./use-film-photos"
 
 const words = filmCopy.start

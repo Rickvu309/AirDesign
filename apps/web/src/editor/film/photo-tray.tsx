@@ -8,7 +8,7 @@ import { filmCopy } from "@/copy/film-copy"
 import { cn } from "@/lib/class-names"
 import { useShownPicture } from "../deck-session/index"
 import { isWhole, type Material, photosOf } from "./film-photos"
-import type { PhotoCut } from "./read-film"
+import type { PhotoCut } from "@/film-read/read-film"
 import type { ComingPhoto, FilmPhotos } from "./use-film-photos"
 
 const words = filmCopy.photos

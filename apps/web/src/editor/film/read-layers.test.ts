@@ -2,8 +2,8 @@ import * as doom from "@airdesign/doom"
 import { layersShot } from "@airdesign/film/layers"
 import { expect, it } from "vitest"
 import { lengthWrites } from "./film-writes"
-import { filmOf, type FilmRead, readFilm, sameFilm } from "./read-film"
-import { type KeptCuts, layersReader } from "./read-layers"
+import { filmOf, type FilmRead, readFilm, sameFilm } from "@/film-read/read-film"
+import { type KeptCuts, layersReader } from "@/film-read/read-layers"
 import { edited, filmWith, layersWith, shot } from "./testing/film-file"
 
 const reader = (kept: KeptCuts = new Map()) => layersReader(layersShot, doom.measureWith({}), kept)

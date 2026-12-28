@@ -6,7 +6,7 @@ import { slideListCopy } from "@/copy/slide-list-copy"
 import { useOpenProduct } from "@/lib/open-product"
 import { deleteSlides, duplicateSlides, type EditorClient } from "../deck-session/index"
 import type { SlideKey } from "../slide-list/index"
-import { type FilmCut, filmOf, type ReadLayers, readFilm } from "./read-film"
+import { type FilmCut, filmOf, type ReadLayers, readFilm } from "@/film-read/read-film"
 import { orderWrites } from "./shot-order"
 import type { FilmPlayer } from "./use-film-player"
 

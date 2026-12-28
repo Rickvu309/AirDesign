@@ -7,6 +7,15 @@ const mostRestarts = 3
 type Pieces = Extract<ToDrawer, { kind: "pieces" }>
 export type Order = Exclude<ToDrawer, Pieces> | Omit<Pieces, "heard">
 
+export type Icon = (name: string, tint: string) => Promise<Blob>
+
+export const namedIcon =
+  (icon: Icon): Media =>
+  async (id) => {
+    const cut = id.lastIndexOf(" ")
+    return icon(id.slice(0, cut), id.slice(cut + 1))
+  }
+
 export type Drawer = {
   readonly ask: (message: Order) => void
   readonly close: () => void

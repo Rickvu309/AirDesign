@@ -1,6 +1,6 @@
 import { type PointerEvent, type MouseEvent, type ReactNode, useLayoutEffect, useRef, useState } from "react"
 import { type SlideKey, SlideMenu, type SlideMenuAnchor } from "../slide-list/index"
-import type { FilmCut } from "./read-film"
+import type { FilmCut } from "@/film-read/read-film"
 import { focusShot } from "./use-shot-changes"
 
 type Opened = {

@@ -1,6 +1,6 @@
 import * as doom from "@airdesign/doom"
 import { moveSlides } from "../deck-session/index"
-import type { FilmCut } from "./read-film"
+import type { FilmCut } from "@/film-read/read-film"
 
 function reordered<Item>(items: readonly Item[], from: number, place: number): readonly Item[] {
   const others = items.filter((_, index) => index !== from)

@@ -3,6 +3,8 @@ import * as doom from "@airdesign/doom"
 import { DoomSlide } from "@airdesign/render"
 import { createElement } from "react"
 import { createRoot } from "react-dom/client"
+import { filmPictureOf } from "@/film-read/film-picture"
+import { hasLayers } from "@/film-read/read-film"
 import { photoAddresses, type AssetUrl } from "@/decks/thumbnail-photos"
 
 export const thumbnailWidth = 640
@@ -26,6 +28,7 @@ export type Thumbnail = {
   readonly size: { readonly width: number; readonly height: number }
   readonly words?: Words
   readonly photos?: ReadonlyMap<string, string>
+  readonly partial?: boolean
 }
 
 function wordsOn(shown: doom.Doom): Words {
@@ -52,11 +55,20 @@ function paintMarkup(shown: doom.Doom, slide: doom.NodeId, assetUrl: AssetUrl): 
   })
 }
 
+async function paintFilm(deck: string, shown: doom.Doom): Promise<Thumbnail | null> {
+  const picture = await filmPictureOf(deck, shown)
+  if (picture === null) return null
+  const { address, width, height, whole } = picture
+  const markup = `<img src="${address}" alt="" draggable="false" style="display:block;width:100%">`
+  return { markup, size: { width, height }, words: wordsOn(shown), partial: !whole }
+}
+
 async function paintOnce(deck: string, rev: number, room?: number): Promise<Thumbnail | null> {
   const shown = await doomAt(deck, rev)
   const slide = shown === null ? undefined : doom.slidesOf(shown)[0]?.id
   if (shown === null || slide === undefined) return null
   const { size } = doom.deckOf(shown)
+  if (hasLayers(shown)) return paintFilm(deck, shown)
   const { photos, assetUrl } = photoAddresses(deck, size, room)
   const markup = await paintMarkup(shown, slide, assetUrl)
   return { markup, size: { width: size.w, height: size.h }, words: wordsOn(shown), photos }
@@ -74,7 +86,7 @@ export function paintedOnce(paint: Paint): Paint {
       .then(() => paint(deck, rev, room))
       .catch(() => null)
       .then((painted) => {
-        if (painted === null) held.delete(key)
+        if (painted === null || painted.partial === true) held.delete(key)
         return painted
       })
     held.set(key, answer)

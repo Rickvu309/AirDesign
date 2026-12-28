@@ -2,8 +2,8 @@ import { measureWith } from "@airdesign/doom"
 import type * as film from "@airdesign/film"
 import { act } from "react"
 import { afterAll, expect, it, vi } from "vitest"
-import { filmOf, readFilm } from "./read-film"
-import { layersReader } from "./read-layers"
+import { filmOf, readFilm } from "@/film-read/read-film"
+import { layersReader } from "@/film-read/read-layers"
 import { edited, filmWith, layersWith, shot } from "./testing/film-file"
 
 type Hears = NonNullable<Parameters<typeof film.openFilm>[0]["on"]>

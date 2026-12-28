@@ -2,7 +2,7 @@ import type { FilmShot, OpenFilm, Shot } from "@airdesign/film"
 import { useEffect, useMemo, useRef } from "react"
 import { framesIn } from "./film-time"
 import { askStill } from "./still-line"
-import type { AnyFilm } from "./read-film"
+import type { AnyFilm } from "@/film-read/read-film"
 
 const mostPictures = { photos: 6, layers: 24 } as const
 export const ratios: Readonly<Record<AnyFilm["shape"], number>> = { "16:9": 16 / 9, "1:1": 1, "9:16": 9 / 16 }

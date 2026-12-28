@@ -3,7 +3,7 @@ import { filmCopy } from "@/copy/film-copy"
 import type { FilmPlayer } from "./use-film-player"
 import { ratios } from "./shot-pictures"
 import { useRoom } from "./use-room"
-import type { AnyFilm } from "./read-film"
+import type { AnyFilm } from "@/film-read/read-film"
 
 export const edge = { side: 28, top: 68 } as const
 const mostPixels = 1920

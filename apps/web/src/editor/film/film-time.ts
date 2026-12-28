@@ -1,4 +1,4 @@
-import type { AnyFilm } from "./read-film"
+import type { AnyFilm } from "@/film-read/read-film"
 
 type Tempo = Pick<AnyFilm, "bpm" | "fps">
 

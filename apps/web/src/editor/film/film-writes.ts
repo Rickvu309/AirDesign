@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { type FilmCut, isPhotoCut, type PhotoCut } from "./read-film"
+import { type FilmCut, isPhotoCut, type PhotoCut } from "@/film-read/read-film"
 
 export const tempoLimits = { min: 60, max: 190 } as const
 const beatLimits = { min: 0.5, max: 64 } as const

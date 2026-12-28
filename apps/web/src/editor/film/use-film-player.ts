@@ -1,24 +1,13 @@
-import * as doom from "@airdesign/doom"
 import type { OpenFilm } from "@airdesign/film"
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
-import { readViews } from "@/editing/use-asset-urls"
+import { filmMedia } from "@/film-read/film-media"
 import { watchedValue } from "../shell/index"
-import { faceOf } from "./film-face"
-import { iconOf } from "./film-icon"
 import { type FilmPlace, frameAt, lengthOf, placeAt, startOf } from "./film-time"
-import type { AnyFilm } from "./read-film"
+import type { AnyFilm } from "@/film-read/read-film"
 
 type FilmTrouble = "browser" | "closed" | "drawing" | "silent"
 
 const canPlay = () => typeof VideoEncoder !== "undefined" && typeof OffscreenCanvas !== "undefined"
-
-const pictureOf =
-  (deck: string) =>
-  async (asset: string): Promise<Blob> => {
-    const bytes = (await readViews(deck, [asset])).get(asset)
-    if (bytes === undefined) throw new Error("a picture did not load")
-    return new Blob([new Uint8Array(bytes)], { type: doom.mediaTypeOf(bytes) ?? "" })
-  }
 
 const flatsIn = ({ shots }: AnyFilm) => shots.filter((shot) => "layers" in shot)
 
@@ -74,9 +63,7 @@ export function useFilmPlayer(deck: string, film: AnyFilm | null) {
     const opening = import("@airdesign/film").then(({ filmSound, openFilm }) =>
       openFilm({
         film: first,
-        media: pictureOf(deck),
-        face: faceOf,
-        icon: iconOf,
+        ...filmMedia(deck),
         canvas,
         sound: filmSound(),
         on: (news) => {

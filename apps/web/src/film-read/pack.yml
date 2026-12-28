@@ -1,0 +1,14 @@
+layer: shared
+dependencies:
+  - packages/catalog
+  - packages/doom#runtime
+  - packages/film
+  - apps/web/src/editing
+  - apps/web/src/lib
+public:
+  - film-media.ts
+  - film-picture.ts
+  - read-film.ts
+  - read-layers.ts
+max_public_names: 20
+max_lines: 370

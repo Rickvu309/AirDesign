@@ -5,7 +5,7 @@ import { editorOwnsKey } from "../grid/index"
 import { type SlideKey, slideChangeOf, useLatestCallback } from "../slide-list/index"
 import { lengthOf, steppedBeat } from "./film-time"
 import type { FilmPlayer } from "./use-film-player"
-import type { AnyFilm } from "./read-film"
+import type { AnyFilm } from "@/film-read/read-film"
 
 const keepsDelete = "[role=slider], [data-film-ideas], [data-film-tools]"
 

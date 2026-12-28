@@ -18,6 +18,7 @@ const heldPainters = 3
 const heldPictures = 32
 const heldReaders = 2
 const shutterOpen = 0.5
+const glance = 1e-4
 
 const tools: Tools = {
   sheet: (width, height) => new OffscreenCanvas(width, height),
@@ -53,9 +54,9 @@ function heldFor<Value>(most: number, dropped: (value: Value) => void = () => un
   return { get, forget: drop }
 }
 
-const shutter = (scene: Scene, frame: number) => ({
-  open: beatsIn(scene, frame + 0.5 - shutterOpen / 2),
-  close: beatsIn(scene, frame + 0.5 + shutterOpen / 2),
+const shutter = (scene: Scene, frame: number, lasts = shutterOpen) => ({
+  open: beatsIn(scene, frame + 0.5 - lasts / 2),
+  close: beatsIn(scene, frame + 0.5 + lasts / 2),
 })
 
 export function flatsOf(media: Media) {
@@ -172,6 +173,7 @@ export function flatsOf(media: Media) {
       size,
       most,
       again,
+      sharp = false,
       take,
     }: {
       readonly scene: Scene
@@ -180,6 +182,7 @@ export function flatsOf(media: Media) {
       readonly size: Size
       readonly most: number
       readonly again: boolean
+      readonly sharp?: boolean
       readonly take: (sheet: OffscreenCanvas) => Taken
     },
   ): Promise<Drawn<Taken>> {
@@ -187,7 +190,7 @@ export function flatsOf(media: Media) {
     const { missing } = held
     if (again && missing.length > 0) painter.forget(nameOf(shot))
     const sheet = canvasFor(use, size)
-    const { open, close } = shutter(scene, frame)
+    const { open, close } = shutter(scene, frame, sharp ? glance : shutterOpen)
     const draw = () => {
       const steps = held.player.draw(sheet.getContext("2d")!, size, { open, close, most })
       return { taken: take(sheet), steps, missing }

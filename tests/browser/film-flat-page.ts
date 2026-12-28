@@ -267,6 +267,35 @@ async function touched() {
   return { names, down: is[1] - was[1], seen, failed }
 }
 
+async function sharp(frame: number, row: number, plain: readonly (readonly number[])[]) {
+  const canvas = document.querySelector("canvas")!
+  canvas.width = 640
+  canvas.height = 360
+  const { film, player, failed } = await opened(takenOut)
+  const softIn = (data: Uint8ClampedArray) =>
+    Array.from({ length: 640 }, (_, x) => colourAt(data, [x, row], 640)).filter((colour) =>
+      plain.every((each) => Math.max(...each.map((value, part) => Math.abs(value - colour[part]!))) > 25),
+    ).length
+  const soft = () => softIn(canvas.getContext("2d")!.getImageData(0, 0, 640, 360).data)
+  const settles = async () => {
+    const until = performance.now() + 3000
+    for (let calm = 0, was = ""; calm < 40 && performance.now() < until; calm++) {
+      await new Promise(requestAnimationFrame)
+      const now = canvas.toDataURL()
+      if (now !== was) calm = 0
+      was = now
+    }
+    return soft()
+  }
+  const { data } = await sought(await player.export(), (frame + 0.5) / film.fps)
+  player.seek(frame)
+  const seen = [await settles()]
+  player.seek(frame + 1)
+  seen.push(await settles())
+  await player.close()
+  return { seen, smeared: softIn(data), failed }
+}
+
 async function paused(frames: readonly number[]) {
   const { film, player, failed } = await opened(pausingBar)
   const kept = await coveredIn(await player.export(), frames, film.fps)
@@ -292,6 +321,7 @@ export const flatTries = {
   manyAtOnce,
   paused,
   recorded,
+  sharp,
   taken,
   touched,
 }
