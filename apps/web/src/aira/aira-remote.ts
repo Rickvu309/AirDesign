@@ -124,7 +124,7 @@ export function useAiraRemote(
     release,
     setDraft,
     field,
-    stopper,
+    stop,
     ready,
     takeBack,
   }: {
@@ -133,7 +133,7 @@ export function useAiraRemote(
     readonly release: () => void
     readonly setDraft: Dispatch<SetStateAction<string>>
     readonly field: RefObject<HTMLTextAreaElement | null>
-    readonly stopper: RefObject<AbortController | null>
+    readonly stop: () => void
     readonly ready: AiraRemote["ready"]
     readonly takeBack: AiraRemote["takeBack"]
   },
@@ -154,6 +154,6 @@ export function useAiraRemote(
     focus,
     ready,
     takeBack,
-    stop: () => stopper.current?.abort(),
+    stop,
   }))
 }

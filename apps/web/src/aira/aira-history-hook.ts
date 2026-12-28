@@ -1,8 +1,11 @@
 import { dropChats, readChats, shelveChats, takeShelvedChats, writeChat } from "@airdesign/live"
 import { useEffect, useRef, useState } from "react"
 import type { AiraChat, AiraEvent } from "@/aira/aira-loop"
+import { airaTabs, atWork, type AiraTabs } from "@/aira/aira-tabs"
 import {
+  chatIn,
   droppedChats,
+  leftOff,
   newestOfEach,
   readSavedChat,
   restoredChat,
@@ -29,6 +32,7 @@ export const deviceChats: ChatStore = {
 }
 
 const saveEvery = 1000
+const ownQueueFirst = 300
 
 type Pending = { readonly chat: AiraChat; readonly timer: ReturnType<typeof setTimeout> }
 
@@ -44,13 +48,17 @@ export function useChatHistory({
   mint,
   store,
   onRestore,
+  onStop = () => undefined,
+  onAnswer = () => undefined,
   empty,
 }: {
   deck: string
   now: () => number
   mint: () => string
   store: ChatStore
-  onRestore: (chat: AiraChat) => void
+  onRestore: (chat: AiraChat, left?: "elsewhere") => void
+  onStop?: () => void
+  onAnswer?: (question: string, text: string) => void
   empty: () => boolean
 }) {
   const [chats, setChats] = useState<readonly SavedChat[]>([])
@@ -60,7 +68,10 @@ export function useChatHistory({
   const queue = useRef<SaveQueue>({ writing: false, next: [] })
   const kept = useRef<readonly SavedChat[]>([])
   const unwritten = useRef(new Map<string, SavedChat>())
+  const [elsewhere, setElsewhere] = useState(false)
+  const tabs = useRef<AiraTabs | undefined>(undefined)
   const restore = useRef(onRestore)
+  const reach = useRef({ stop: onStop, answer: onAnswer })
   const isEmpty = useRef(empty)
   const keep = useRef<(chat: SavedChat) => void>(() => undefined)
   const pending = useRef<Pending | undefined>(undefined)
@@ -68,6 +79,7 @@ export function useChatHistory({
 
   useEffect(() => {
     restore.current = onRestore
+    reach.current = { stop: onStop, answer: onAnswer }
     isEmpty.current = empty
   })
 
@@ -124,6 +136,36 @@ export function useChatHistory({
     }
   }, [deck, store])
 
+  const follows = useRef<(chat: SavedChat, state: "followed" | "heard" | "left") => void>(() => undefined)
+  useEffect(() => {
+    follows.current = (chat, state) => {
+      const shown = open.current === null ? isEmpty.current() : open.current.id === chat.id
+      listed([chat, ...kept.current.filter((each) => each.id !== chat.id)])
+      if (!shown) return
+      const busy = atWork(chat)
+      if (!busy && state === "heard") return
+      opened({ id: chat.id, started: chat.started })
+      if (busy) tabs.current?.watch(chat)
+      setElsewhere(busy)
+      if (busy) restore.current(chatIn(chat))
+      else restore.current(restoredChat(chat), "elsewhere")
+    }
+  })
+
+  useEffect(() => {
+    const line = airaTabs(deck, {
+      chat: (chat, followed) => follows.current(chat, followed ? "followed" : "heard"),
+      gone: (chat) => follows.current(leftOff(chat), "left"),
+      stop: () => reach.current.stop(),
+      answer: (question, text) => reach.current.answer(question, text),
+    })
+    tabs.current = line
+    return () => {
+      line?.close()
+      if (tabs.current === line) tabs.current = undefined
+    }
+  }, [deck])
+
   useEffect(() => {
     let live = true
     const readAll = (raw: readonly unknown[]) =>
@@ -134,16 +176,23 @@ export function useChatHistory({
     void store
       .list(deck)
       .catch(() => [])
-      .then((raw) => {
+      .then(async (raw) => {
         if (!live) return
         const shelved = readAll(store.take(deck))
-        const read = newestOfEach([...readAll(raw), ...shelved])
-        for (const chat of read) if (shelved.includes(chat)) keep.current(chat)
+        const saves = newestOfEach([...readAll(raw), ...shelved])
+        for (const chat of saves) if (shelved.includes(chat)) keep.current(chat)
+        const read = await Promise.all(
+          saves.map(async (chat) =>
+            atWork(chat) && (await tabs.current?.watched(chat.id)) !== true ? leftOff(chat) : chat,
+          ),
+        )
+        if (!live) return
         const newest = newestFirst(read)[0]
         setRead(true)
         kept.current = newestFirst([...read.filter((chat) => chat.id !== open.current?.id), ...kept.current])
         setChats(kept.current)
         if (newest !== undefined && open.current === null && isEmpty.current()) {
+          if (atWork(newest)) return follows.current(newest, "followed")
           opened({ id: newest.id, started: newest.started })
           restore.current(restoredChat(newest))
         }
@@ -181,6 +230,7 @@ export function useChatHistory({
     listed([saved, ...kept.current.filter((each) => each.id !== saved.id && !dropped.includes(each.id))])
     for (const id of dropped) unwritten.current.delete(id)
     if (dropped.length > 0) void store.drop(deck, dropped).catch(() => undefined)
+    tabs.current?.tell(saved)
     queued(saved)
   }
 
@@ -190,6 +240,7 @@ export function useChatHistory({
 
   function start() {
     savePending()
+    setElsewhere(false)
     opened({ id: mint(), started: now() })
   }
 
@@ -197,11 +248,38 @@ export function useChatHistory({
     savePending()
     const found = kept.current.find((chat) => chat.id === id)
     if (found === undefined) return undefined
+    setElsewhere(false)
     opened({ id: found.id, started: found.started })
-    return restoredChat(found)
+    if (!atWork(found) || tabs.current === undefined) return restoredChat(found)
+    tabs.current.watch(found)
+    setElsewhere(true)
+    return chatIn(found)
   }
 
   const current = chats.find((chat) => chat.id === openId)
   const conversation = () => open.current ?? undefined
-  return { read, chats, current, openId, conversation, follow, remember, start, pick }
+  async function claimed(): Promise<boolean> {
+    const chat = kept.current.find((each) => each.id === open.current?.id)
+    if (tabs.current === undefined || chat === undefined) return true
+    await new Promise((resolve) => setTimeout(resolve, ownQueueFirst))
+    return tabs.current?.claim(chat) ?? false
+  }
+
+  const inOtherTab = !elsewhere
+    ? undefined
+    : { stop: () => tabs.current?.stop(), answer: (id: string, text: string) => tabs.current?.answer(id, text) }
+  return {
+    read,
+    chats,
+    current,
+    openId,
+    conversation,
+    follow,
+    remember,
+    start,
+    pick,
+    over: () => tabs.current?.over(),
+    claimed,
+    inOtherTab,
+  }
 }
