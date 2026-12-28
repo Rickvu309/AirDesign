@@ -22,7 +22,7 @@ type Look = {
 type Finding = { detector: string; selector: string; message: string }
 type Scanner = { scan: (page: Page, options: object) => Promise<{ findings: Finding[]; used: number[] }> }
 type Helper = {
-  journeyKit: (given: { run: string; name: string; page: Page; context: BrowserContext }) => Promise<{
+  journeyKit: (given: { run: string; name: string; page: Page; context: BrowserContext; standIn: boolean }) => Promise<{
     kit: Omit<Kit, "out">
     out: string
   }>
@@ -59,6 +59,10 @@ function seen(names: readonly string[], detector: string): string[] {
     })
 }
 
+const onlyThisMachine = ["--proxy-server=http://127.0.0.1:9", "--proxy-bypass-list=127.0.0.1;localhost"]
+
+test.use({ launchOptions: { args: onlyThisMachine } })
+
 test.describe.configure({ mode: "serial" })
 
 test("loads product copy through workspace exports under Playwright", async () => {
@@ -74,7 +78,7 @@ test("loads product copy through workspace exports under Playwright", async () =
 test("every named state of this design shard is reached and scanned in one stack", async ({ browser }) => {
   test.setTimeout(
     keptWait(240_000, {
-      why: "sweeps every named design state of its shard in one test, about 110 seconds on ci",
+      why: "sweeps every named design state of its shard in one test, about 150 seconds on ci",
       until: "2027-02-18",
       approval: keptWaitApproval,
     }),
@@ -116,7 +120,7 @@ test("every named state of this design shard is reached and scanned in one stack
         const page = await context.newPage()
         page.setDefaultTimeout(20_000)
         const name = `scan-${unit.states.map((state) => state.name).join("+")}`
-        const { kit, out } = await journeyKit({ run, name, page, context })
+        const { kit, out } = await journeyKit({ run, name, page, context, standIn: false })
         return { kit: { ...kit, out }, close: () => contexts.give(context) }
       },
       async (state, kit) => {

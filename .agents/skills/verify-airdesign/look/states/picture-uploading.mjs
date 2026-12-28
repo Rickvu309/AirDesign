@@ -1,12 +1,13 @@
 import { expect } from "@playwright/test"
 import { editor } from "../editor-screen.mjs"
 import { packageBuild } from "../../../../../tooling/shared/package-build.mjs"
+import { editorReady } from "../page-ready.mjs"
 
 async function drive(kit) {
   const { page, post, doomRoutes } = kit
   const { cookie } = await kit.signIn()
   await page.goto("/s")
-  await page.locator("[data-editor-ready]").waitFor()
+  await editorReady(page)
   const deck = new URL(page.url()).pathname.slice("/s/".length)
   const { orderKeyBetween } = await packageBuild(kit.repo, "@airdesign/doom")
   const opened = await post(doomRoutes.open, { deck }, cookie)

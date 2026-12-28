@@ -1,5 +1,6 @@
 import { expect } from "@playwright/test"
 import { packageBuild } from "../../../../tooling/shared/package-build.mjs"
+import { editorReady } from "./page-ready.mjs"
 
 export const spot = (x, y, w, h, rotation = 0) => ({ x, y, w, h, rotation, flipH: false, flipV: false })
 
@@ -69,7 +70,7 @@ export async function openDoomDeck(kit, nodes = []) {
   const { page } = kit
   const { cookie } = await kit.signIn()
   await page.goto("/s?product=deck&format=wide")
-  await page.locator("[data-editor-ready]").waitFor()
+  await editorReady(page)
   const deck = new URL(page.url()).pathname.slice("/s/".length)
   const fold = (await kit.post(kit.doomRoutes.open, { deck }, cookie)).json.fold
   const slide = Object.values(fold.nodes).find((each) => each.type === "slide").id
