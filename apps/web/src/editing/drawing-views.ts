@@ -69,15 +69,15 @@ export function drawingViews(
     asking.stop.abort()
   }
   const follow = async (now: DrawingLead) => {
-    let failures = 0
+    const missed = new Set<string>()
     for (const [at, slide] of now.slides.entries()) {
       if (at >= now.soon && held.size === found.size) return
       for (const asset of now.on(slide)) {
-        if (!held.has(asset) && found.has(asset)) {
+        if (!held.has(asset) && found.has(asset) && !missed.has(asset)) {
           await idle()
           if (lead !== now || (at >= now.soon && !quiet) || (at > 1 && heldBytes >= now.bytesMost)) return
           await ask(asset)?.done
-          if (failed.has(asset) && (failures += 1) === failuresMost) return
+          if (failed.has(asset) && missed.add(asset).size === failuresMost) return
         }
         if (lead !== now) return
         if (at < now.soon) near(asset)

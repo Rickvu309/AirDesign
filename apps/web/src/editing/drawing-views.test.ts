@@ -118,3 +118,14 @@ it("stops after three drawings that do not come, and starts again when it is tol
   await settle()
   expect(asked).toEqual(["1", "2", "3", "1"])
 })
+
+it("loads the other drawings when one that does not come is on every slide", async () => {
+  const { views, asked, land } = deckOf(4)
+  const slides = ["2", "3", "4"].map((asset) => `s:${asset}` as NodeId)
+  views.rest()
+  views.lead({ slides, on: (slide) => ["1", slide.slice(2)], soon: 1, bytesMost: Infinity })
+  await settle()
+  await land("1", null)
+  for (const asset of ["2", "3", "4"]) await land(asset)
+  expect(asked).toEqual(["1", "2", "3", "4"])
+})
