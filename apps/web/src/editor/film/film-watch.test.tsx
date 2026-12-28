@@ -3,6 +3,7 @@ import type * as film from "@airdesign/film"
 import type * as layers from "@airdesign/film/layers"
 import { act, useState } from "react"
 import { afterAll, afterEach, beforeEach, expect, it, vi } from "vitest"
+import type { WatchPlayer } from "@/film-watch/use-film-player"
 import { edited, filmWith, shot } from "./testing/film-file"
 
 type Hears = NonNullable<Parameters<typeof film.openFilm>[0]["on"]>
@@ -31,6 +32,7 @@ vi.mock("@airdesign/film", async (original) => ({
         engine.frame = to ?? engine.frame
       },
       seek: show,
+      loud: () => undefined,
       play: (from = engine.frame) => {
         engine.playing = true
         engine.frame = from
@@ -80,6 +82,7 @@ afterAll(() => {
 async function watching(start: string | null) {
   let view = whole
   let pick = (_: string | null): void => undefined
+  let player: WatchPlayer | null = null
   const heard = new Set<() => void>()
   const picked: string[] = []
   const client = {
@@ -96,7 +99,8 @@ async function watching(start: string | null) {
       picked.push(next)
       setChosen(next)
     }
-    return <WatchedFilm client={client} from={{ deck: "d" }} width={358} ratio={16 / 9} shot={chosen} onShot={onShot} />
+    const own = { client, shot: chosen, onShot, onPlayer: (next: WatchPlayer | null) => (player = next) }
+    return <WatchedFilm {...own} from={{ deck: "d" }} width={358} ratio={16 / 9} />
   }
   const host = window.document.createElement("div")
   window.document.body.append(host)
@@ -110,7 +114,20 @@ async function watching(start: string | null) {
   return {
     picked,
     press: () => act(async () => host.querySelector("button")!.click()),
-    line: host.querySelector("[data-film-seek]")!,
+    arrive: (slide: string) => act(async () => player!.hands.arrive([slide])),
+    drag: (from: number, to: number) =>
+      act(async () => {
+        const line = host.querySelector("[data-film-seek]")!
+        for (const [kind, clientX] of [
+          ["pointerdown", from],
+          ["pointermove", to],
+          ["pointerup", to],
+        ] as const)
+          line.dispatchEvent(
+            Object.assign(new window.MouseEvent(kind, { bubbles: true, button: 0, clientX }), { pointerId: 1 }),
+          )
+      }),
+    last: () => Number(host.querySelector("[data-film-seek]")!.getAttribute("aria-valuemax")),
     reach: (frame: number) =>
       act(async () => {
         engine.frame = frame
@@ -155,18 +172,17 @@ it("plays on in the same shot when an earlier one gets longer, and goes to a sho
 it("stays at the end when the line is pulled there while the film plays, and plays on from anywhere else", async () => {
   const page = await watching(null)
   await page.press()
-  const fire = (kind: string, clientX: number) =>
-    act(async () => {
-      page.line.dispatchEvent(
-        Object.assign(new window.MouseEvent(kind, { bubbles: true, button: 0, clientX }), { pointerId: 1 }),
-      )
-    })
-  await fire("pointerdown", 50)
-  await fire("pointerup", 50)
+  await page.drag(50, 50)
   expect(engine.playing).toBe(true)
-  await fire("pointerdown", 50)
-  await fire("pointermove", 100)
-  await fire("pointerup", 100)
+  await page.drag(50, 100)
   expect(engine.playing).toBe(false)
-  expect(engine.frame).toBe(Number(page.line.getAttribute("aria-valuemax")))
+  expect(engine.frame).toBe(page.last())
+})
+
+it("rests where the line is left when a video was playing by itself", async () => {
+  const page = await watching(null)
+  await page.arrive(second)
+  expect(engine.playing).toBe(true)
+  await page.drag(50, 40)
+  expect(engine.playing).toBe(false)
 })

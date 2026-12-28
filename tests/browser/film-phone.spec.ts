@@ -7,7 +7,7 @@ import * as doom from "../../packages/doom/src/index.ts"
 import { type Stack, test } from "./api-stack"
 import { landProps } from "./editor-deck"
 import { filmGrounds } from "./film-editor-art"
-import { emptyFilm, newPhoto } from "./film-editor-page"
+import { emptyFilm, newPhoto, scripted } from "./film-editor-page"
 
 const { opening } = filmCopy.start
 
@@ -49,9 +49,60 @@ insert({ kind: "shot", name: "Boil", beats: 1, photo: photo.id })`
   await expect(page.getByText(airaCopy.sendsWhenReady)).toBeVisible()
   stack.photos.release()
   await expect(title).toHaveCount(0)
-  await expect(page.locator("[data-film-begin]")).toBeEnabled({ timeout: 20_000 })
+  await expect(page.getByRole("button", { name: filmCopy.watch.again })).toBeVisible({ timeout: 20_000 })
   await expect(page.locator("[data-film-watch]")).toBeInViewport()
   await expect(composer).toBeInViewport()
+})
+
+test("a phone shows the person's picture while Aira works, then plays the finished video once without a sound", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await page.addInitScript(() => {
+    const heard: number[] = []
+    Object.assign(window, { heard })
+    const set = AudioParam.prototype.setTargetAtTime
+    AudioParam.prototype.setTargetAtTime = function (...given) {
+      heard.push(given[0])
+      return set.apply(this, given)
+    }
+  })
+  await page.setViewportSize({ width: 390, height: 844 })
+  const { deck } = await emptyFilm(page, context, stack)
+  await page.goto(`/s/${deck}`)
+  const composer = page.getByRole("textbox")
+  await page
+    .locator("input[type=file]")
+    .setInputFiles({ name: "kettle.jpg", mimeType: "image/jpeg", buffer: await newPhoto() })
+  await expect(page.getByRole("img", { name: "Kettle" })).toBeVisible()
+  const makes = (name: string, place: string, ground: string) =>
+    scripted(`toolu_${name}`, {
+      deck,
+      summary: name,
+      script: `insert({ kind: "shot", name: "${name}", beats: 2, ${place}ground: "${ground}" })`,
+    })
+  const held = stack.hold()
+  stack.aira(
+    { ...makes("Ending", "", filmGrounds[0]), holdAfter: 1 },
+    makes("Opening", "after: null, ", filmGrounds[1]),
+    {
+      name: "added-results-grid.sse",
+    },
+  )
+  await composer.fill("A kettle that sings")
+  await composer.press("Enter")
+  await held
+  const waiting = page.locator("[data-film-start]")
+  await expect(waiting.getByRole("img", { name: "Kettle" })).toBeInViewport({ ratio: 1 })
+  await expect(waiting.getByText(filmCopy.start.working)).toBeInViewport({ ratio: 1 })
+  await expect(composer).toBeInViewport({ ratio: 1 })
+  stack.release()
+  await expect(page.getByRole("button", { name: filmCopy.watch.again })).toBeVisible({ timeout: 20_000 })
+  await expect(page.locator("[data-film-clock]")).toHaveText("0:01 / 0:02")
+  expect(
+    await page.evaluate(() => (window as unknown as { heard: number[] }).heard.filter((share) => share > 0)),
+  ).toEqual([])
 })
 
 test("a message waiting for its picture is still there when a person goes back and opens the video again", async ({

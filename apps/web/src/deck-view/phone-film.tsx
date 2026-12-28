@@ -4,11 +4,10 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react"
 import { createPortal } from "react-dom"
 import type { SlidePicture } from "@/aira/aira-deck-panel"
 import type { AiraNow } from "@/aira/aira-remote"
-import { filmCopy } from "@/copy/film-copy"
 import { useSmallFirstUrls } from "@/editing/use-asset-urls"
 import { useEditingNow } from "@/editing/use-editing-now"
 import { FilmShare } from "@/editor/film-share"
-import { FilmTalk } from "@/editor/film-talk"
+import { FilmStart, FilmTalk } from "@/editor/film-talk"
 import { filmOf } from "@/film-read/read-film"
 import type { WatchPlayer } from "@/film-watch/use-film-player"
 import { useFilmRead } from "@/film-watch/use-film-read"
@@ -17,6 +16,9 @@ import { cn } from "@/lib/class-names"
 import { fitWidth, phoneSpace, useRoom } from "./view-slide"
 
 const playBar = 52
+
+const sent = { coming: [] }
+const noStop = () => undefined
 
 const watching = "calc(100dvh - 18.5rem)"
 const typing = "min(45dvh, calc(100dvh - 24rem))"
@@ -85,7 +87,7 @@ export function PhoneFilm({
   readonly now?: () => number
 }) {
   const view = useSyncExternalStore(client.subscribe, client.view)
-  const { read, opening, failed } = useFilmRead(client)
+  const { read, layers, opening, failed } = useFilmRead(client)
   const [working, setWorking] = useState(false)
   const [talk, setTalk] = useState<AiraNow | null>(null)
   const [sending, setSending] = useState(false)
@@ -106,7 +108,11 @@ export function PhoneFilm({
   const edits = client.role() !== "can-view"
   const starting = blank && edits && (talk === null || (talk.count === 0 && talk.closed !== true))
   const width = room === null ? 0 : fitWidth(room, size, 0, 16 + playBar)
-  const words = filmCopy.start
+  const hands = player?.hands
+  const shown = useMemo(
+    () => (hands === undefined ? null : { player: hands, layers, busy: saving }),
+    [hands, layers, saving],
+  )
   return (
     <>
       {head === null || film === null || !edits
@@ -123,22 +129,28 @@ export function PhoneFilm({
             height: `max(9rem, min(calc((100vw - 2rem) * ${String(size.h / size.w)} + 4.25rem), ${writes ? typing : watching}))`,
           }}
         >
-          {blank ? (
-            <div role="status" className="flex flex-col gap-1 self-center text-center text-balance">
-              <p className="font-medium">{working ? words.working : words.none}</p>
-              <p className="text-sm text-muted-foreground">{working ? words.lands : words.ask}</p>
-            </div>
-          ) : (
-            <WatchedFilm
-              client={client}
-              from={{ deck: client.deck }}
-              width={width}
-              ratio={size.w / size.h}
-              shot={chosen}
-              onShot={onChoose}
-              onPlayer={setPlayer}
-            />
-          )}
+          <WatchedFilm
+            client={client}
+            from={{ deck: client.deck }}
+            width={starting ? 1 : width}
+            ratio={size.w / size.h}
+            shot={chosen}
+            onShot={onChoose}
+            onPlayer={setPlayer}
+            empty={
+              starting ? null : (
+                <FilmStart
+                  deck={client.deck}
+                  wide={read.wide}
+                  photos={sent}
+                  working={working}
+                  talk={talk}
+                  small
+                  onStop={noStop}
+                />
+              )
+            }
+          />
         </main>
       </div>
       <div className="flex min-h-0 flex-1 flex-col pb-[env(safe-area-inset-bottom)]" data-phone-aira>
@@ -152,6 +164,7 @@ export function PhoneFilm({
             shots={shots}
             starting={starting}
             blank={blank}
+            shown={shown}
             onShot={onChoose}
             onWorking={setWorking}
             onNow={setTalk}

@@ -66,13 +66,15 @@ export function FilmStart({
   photos,
   working,
   talk,
+  small = false,
   onStop,
 }: {
   readonly deck: string
   readonly wide: FilmRead["wide"]
-  readonly photos: FilmPhotos
+  readonly photos: Pick<FilmPhotos, "coming">
   readonly working: boolean
   readonly talk: AiraNow | null
+  readonly small?: boolean
   readonly onStop: (key: number) => void
 }) {
   const shown = [
@@ -97,26 +99,41 @@ export function FilmStart({
     )),
   ]
   return (
-    <div data-film-start className="flex min-h-0 flex-1 flex-col items-center justify-center gap-8 px-10 pt-20 pb-10">
+    <div
+      data-film-start
+      className={cn(
+        "flex min-h-0 flex-1 flex-col items-center justify-center",
+        small ? "h-full gap-4 pt-1 pb-2" : "gap-8 px-10 pt-20 pb-10",
+      )}
+    >
       {shown.length === 0 ? null : (
-        <div role="group" aria-label={words.photos} className="flex min-h-0 w-full flex-1 flex-col gap-6">
+        <div
+          role="group"
+          aria-label={words.photos}
+          className={cn("flex min-h-0 w-full flex-1 flex-col", small ? "gap-3" : "gap-6")}
+        >
           {rowsOf(shown).map((row, at) => (
-            <ul key={at} className="flex min-h-0 flex-1 justify-center gap-6">
+            <ul key={at} className={cn("flex min-h-0 flex-1 justify-center", small ? "gap-3" : "gap-6")}>
               {row}
             </ul>
           ))}
         </div>
       )}
-      <div className="flex shrink-0 flex-col items-center gap-2 text-center">
-        {working && talk?.answering !== true ? (
+      <div role="status" className={cn("flex shrink-0 flex-col items-center text-center", small ? "gap-1" : "gap-2")}>
+        {working && !small && talk?.answering !== true ? (
           <span className="mb-3">
             <Tiles size={31} />
           </span>
         ) : null}
-        <h1 className="text-[length:var(--type-title)] leading-tight font-medium text-balance text-foreground">
+        <h1
+          className={cn(
+            "leading-tight font-medium text-balance text-foreground",
+            !small && "text-[length:var(--type-title)]",
+          )}
+        >
           {working ? words.working : words.none}
         </h1>
-        <p className="text-[length:var(--type-body)] text-pretty text-muted-foreground">
+        <p className={cn("text-pretty text-muted-foreground", small ? "text-sm" : "text-[length:var(--type-body)]")}>
           {working ? words.lands : talk?.closed === true ? words.connect : words.ask}
         </p>
       </div>

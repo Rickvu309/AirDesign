@@ -33,5 +33,5 @@ public: [index.ts, film-share.tsx, film-talk.tsx]
 door:
   index.ts:
     film-screen.tsx: [FilmScreen]
-max_public_names: 4
+max_public_names: 5
 max_lines: 6350
