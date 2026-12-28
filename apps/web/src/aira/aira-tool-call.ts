@@ -33,6 +33,11 @@ function changes(call: ToolCall): boolean {
   return catalog[opOf.get(call.name) ?? "get_app_state"].kind === "command"
 }
 
+export function bringsRun(call: ToolCall): boolean {
+  const op = opOf.get(call.name)
+  return op !== "stop_run" && (op !== "undo_run" || call.input.redo === true)
+}
+
 export async function callTool(
   send: typeof fetch,
   rpc: number,

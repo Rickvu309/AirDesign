@@ -36,7 +36,7 @@ describe("Aira's loop when Stop comes while a tool call is still waiting for the
       show: (next) => shown.push(next),
     })
     await vi.waitFor(() => {
-      expect(link.toolsSent()).toEqual([edit])
+      expect(link.toolsSent()).toEqual([sent.name])
     })
     stopping.abort()
     await vi.waitFor(() => {
@@ -72,6 +72,12 @@ describe("Aira's loop when Stop comes while a tool call is still waiting for the
     expect(done.exchanges[0]).toMatchObject({ runs: [], others: [{ deck: "story", run: "run-1", rev: 9 }] })
     const closing = link.sent.at(-1)?.body.params as { arguments: Record<string, unknown> }
     expect(closing.arguments).toEqual({ deck: "story", runId: "run-1" })
+  })
+
+  it("offers no Undo under a stopped answer whose only act was taking an earlier request back", async () => {
+    const back = call("call_1", "airdesign_undo_run", { deck, runId: "run-0" })
+    const { first } = await stoppedBeforeAnswer(true, back)
+    expect((await first).exchanges[0]).toMatchObject({ end: "stopped", runs: [], steps: [{ state: "done" }] })
   })
 
   it("offers no Undo and stops no run when the stop finds the cut edit had not landed", async () => {

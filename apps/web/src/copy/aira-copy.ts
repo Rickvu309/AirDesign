@@ -166,7 +166,7 @@ export const airaCopy = {
   declined: "I can't help with that request. Try wording it another way, or ask for something else.",
   failedTitle: "Unable to finish your request",
   stepsFailedTitle: "Unable to finish every step",
-  failedKept: "Aira's reply didn't come through. Its changes so far are kept. Try again, or undo them.",
+  failedKept: "Aira's reply didn't come through. Its changes so far are kept. Try again.",
   interrupted: {
     overloaded: { title: "Aira is busy right now", hint: "Try again in a moment." },
     "connection-lost": { title: "Connection lost", hint: "Check your connection before trying again." },

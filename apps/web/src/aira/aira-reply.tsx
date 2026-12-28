@@ -18,6 +18,7 @@ import { AiraQuestionCard } from "@/aira/aira-question"
 import { AiraPlan, AiraRunSummary, type RunSlides } from "@/aira/aira-run-views"
 import { AiraActivity, type Activity } from "@/aira/aira-activity"
 import {
+  changedHere,
   fontRefusal,
   pieceKeys,
   refusedLast,
@@ -265,7 +266,7 @@ function cardOf(
   onRetry: Retry | undefined,
   onNewChat: (() => void) | undefined,
 ): ReactNode | null {
-  const undoable = exchange.runs.length > 0
+  const undoable = changedHere(exchange)
   const elsewhere = (exchange.others?.length ?? 0) > 0
   const interruption = interrupted[exchange.end]
   const limited = exchange.end === "out-of-usage" || exchange.end === "newcomers"

@@ -29,3 +29,24 @@ it("keeps edits to other files apart from this file's, newest last, and closes e
     { deck: "story", runId: "run-2" },
   ])
 })
+
+it("counts an earlier request she takes back as no change of this one, and her own as undone", async () => {
+  const landed = (runId: string, rev: number) => ({ structuredContent: { ok: true, deck, rev, runId } })
+  const said = { lines: [ended([{ type: "text", text: "It is back" }])] }
+  const back = (id: string, runId: string, redo?: true) =>
+    call(id, "airdesign_undo_run", { deck, runId, ...(redo === undefined ? {} : { redo }) })
+  const earlier = scripted(
+    [{ lines: [ended([back("call_1", "run-0"), call("call_2", stop, { deck, runId: "run-0" })])] }, said],
+    [landed("run-0", 4), landed("run-0", 4)],
+  )
+  const { done } = await asking(airaChat(deck), "Go back to how it was", earlier)
+  expect(done.exchanges[0]).toMatchObject({ end: "done", runs: [], steps: [{ state: "done" }, { state: "done" }] })
+
+  const again = scripted([{ lines: [ended([back("call_1", "run-0", true)])] }, said], [landed("run-0", 5)])
+  const { done: redone } = await asking(airaChat(deck), "Bring it back", again)
+  expect(redone.exchanges[0]?.runs).toEqual(["run-0"])
+
+  const own = scripted([{ lines: [ended([editCall, back("call_2", "run-1")])] }, said], [edited, landed("run-1", 5)])
+  const { done: both } = await asking(airaChat(deck), "Try it and take it back", own)
+  expect(both.exchanges[0]?.runs).toEqual(["run-1"])
+})
