@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { pagePictures, picturesOn } from "./page.js"
+import { leadPicture, pagePictures, picturesOn } from "./page.js"
 import { agentSearch, pictureSearch } from "./picture-search.js"
 import { type Asked, fakeNet } from "./testing/fake-net.js"
 import { png } from "./testing/found.js"
@@ -45,6 +45,21 @@ describe("a web page's own pictures", () => {
     expect(found('<base href="/shop/"><img src="c.jpg?a=1&#38;b=2"><source src="film.mp4">')).toEqual([
       "/shop/c.jpg?a=1&b=2",
     ])
+  })
+
+  it("lead with the share picture, or the first one large enough", async () => {
+    const lead = (body: string, asked: Asked[] = []) =>
+      leadPicture(base.href, open(), {
+        page: fakeNet(() => ({ body: new TextEncoder().encode(body) })),
+        picture: fakeNet(({ pathname }) => ({ body: pathname === "/tiny.jpg" ? png(120, 90) : png(1600, 900) }), asked),
+      })
+    const asked: Asked[] = []
+    const whole = Buffer.from(png(1600, 900)).toString("base64")
+    expect(await lead(html, asked)).toEqual({ type: "image/png", data: whole })
+    expect(asked.map(({ url }) => url.hostname)).toEqual(["cdn.example.com"])
+    expect(await lead('<img src="/tiny.jpg"><img src="/large.jpg">')).toEqual({ type: "image/png", data: whole })
+    expect(await lead("<h1>Coffee at noon</h1>")).toBeUndefined()
+    expect(await leadPicture("http://cafe.example.com/", open())).toBeUndefined()
   })
 
   it("answer the ones large enough to use, and say that nobody checked their rights", async () => {

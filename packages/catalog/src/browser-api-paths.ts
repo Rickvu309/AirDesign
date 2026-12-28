@@ -34,6 +34,7 @@ export const browserApiPaths: readonly string[] = [
   crashRoute.path,
   intercomTokenRoute.path,
   logoRoutes.find.path,
+  logoRoutes.site.path,
   imageUploadPath,
   ...Object.values(adminDataPaths),
 ]

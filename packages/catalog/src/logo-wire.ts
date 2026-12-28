@@ -3,6 +3,7 @@ import { fieldRefusal, readInput } from "./wire.js"
 
 const brandPrefix = "brand:"
 const brandLength = 100
+const addressLength = 2_000
 
 export type BrandQuery = {
   readonly key: string
@@ -114,6 +115,13 @@ const found = z.union([
   z.object({ ok: z.literal(false), refusal: z.enum(["field", "session", "limit", "none", "small"]) }),
 ])
 
+const sitePicture = z.object({
+  ok: z.literal(true),
+  picture: z.object({ type: z.enum(["image/jpeg", "image/png", "image/webp"]), data: z.string() }),
+})
+
+export type SitePicture = z.infer<typeof sitePicture>["picture"]
+
 export const logoRoutes = {
   find: {
     path: "/logos/find",
@@ -122,5 +130,10 @@ export const logoRoutes = {
       const parsed = found.safeParse(raw)
       return parsed.success ? parsed.data : { ok: false, refusal: "payload" }
     },
+  },
+  site: {
+    path: "/logos/site",
+    read: readInput(z.strictObject({ page: z.string().min(1).max(addressLength) }), () => fieldRefusal),
+    result: (raw: unknown): SitePicture | undefined => sitePicture.safeParse(raw).data?.picture,
   },
 } as const

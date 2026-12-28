@@ -17,7 +17,7 @@ import { fitWidth, phoneSpace, useRoom } from "./view-slide"
 
 const playBar = 52
 
-const sent = { coming: [] }
+const sent = { coming: [], recorded: [] }
 const noStop = () => undefined
 
 const watching = "calc(100dvh - 18.5rem)"

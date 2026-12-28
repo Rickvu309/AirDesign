@@ -2,7 +2,8 @@ import { mcpRoutes, person } from "@airdesign/catalog"
 import { describe, expect, it } from "vitest"
 import { airaChat, askAira, type AiraChat } from "./aira-loop"
 import { personAskCopy, personAskFileCopy } from "@/copy/aira-copy"
-import { personHosts, personQuestion } from "./aira-person"
+import type { AiraStep } from "./aira-chat"
+import { personHosts, personQuestion, siteAsked } from "./aira-person"
 import { call, deck, edit, ended, said, scripted } from "./testing/aira-loop-script"
 
 const allow = "copy:board:team"
@@ -263,4 +264,35 @@ describe("the card's sentence", () => {
       'Copy words this chat read from other files into "Team update", which 3 other people can see?',
     )
   })
+})
+
+const siteOf = (...asked: readonly string[]) =>
+  siteAsked(asked.map((each) => ({ asked: each, steps: [], end: "done", runs: [] })))
+
+it.each([
+  ["A launch video for https://kettle.example.com/tour?a=1.", "https://kettle.example.com/tour?a=1"],
+  ["See http://kettle.example.com, please", "https://kettle.example.com/"],
+  ["Make one for kettle.example.com/tour, please", "https://kettle.example.com/tour"],
+  ["“https://kettle.example.com”", "https://kettle.example.com/"],
+  ["https://kettle.example.com—the best", "https://kettle.example.com/"],
+  ["https://kettle.example.com/tour，谢谢", "https://kettle.example.com/tour"],
+  ["**https://kettle.example.com/tour**", "https://kettle.example.com/tour"],
+  ["Our site is “kettle.example.com”", "https://kettle.example.com/"],
+  ["https://kettle.example.com…", "https://kettle.example.com/"],
+  ["Use front.png, tour.mp4 and end.mkv", undefined],
+  ["A kettle that sings", undefined],
+  ["Write to maker@kettle.example.com", undefined],
+])("finds the site a person names: %s", (asked, site) => {
+  expect(siteOf(asked)).toBe(site)
+})
+
+it("takes the site a person named last, also in words added while Aira works or in an answer to her", () => {
+  expect(siteOf("For cup.example.com", "Now for kettle.example.com", "Slower")).toBe("https://kettle.example.com/")
+  const asked = (step: AiraStep) => siteAsked([{ asked: "Make one", steps: [step], end: "done", runs: [] }])
+  expect(asked({ kind: "added", text: "It is kettle.example.com" })).toBe("https://kettle.example.com/")
+  const question = { question: "Which site?", options: ["Mine", "Yours"] }
+  expect(asked({ kind: "question", id: "q", question, answer: "kettle.example.com" })).toBe(
+    "https://kettle.example.com/",
+  )
+  expect(asked({ kind: "text", text: "I read cup.example.com" })).toBeUndefined()
 })

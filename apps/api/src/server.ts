@@ -53,7 +53,7 @@ import { imageUploadRoute } from "./doom/image-upload.js"
 import { healthRoutes } from "./health-route.js"
 import { templateRedactor } from "./aira/template-redaction.js"
 import { mailTeller } from "./doom/share-mail.js"
-import { logoRoute } from "./doom/logo-route.js"
+import { logoRoute, siteRoute } from "./doom/logo-route.js"
 import { countedFinder } from "./logo-lookups.js"
 import { sendJson, sendAnswer, answerSize, notFound, answerNoRoute } from "./http-response.js"
 import { metadataRoutes } from "./metadata-routes.js"
@@ -365,6 +365,7 @@ export const routes: readonly Route[] = [
   photoSwapRoute(http, photoAt),
   photoRecipeRoute(http, ({ options }: Visit) => options.deck),
   logoRoute(http, countedFinder),
+  siteRoute(http, countedFinder),
   ...shareRouteList({
     ...http,
     deckLimit,

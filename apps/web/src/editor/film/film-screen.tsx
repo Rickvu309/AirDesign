@@ -348,8 +348,8 @@ export function FilmScreen({
                 deck={id}
                 wide={read.wide}
                 photos={photos}
-                working={airaWorking}
                 talk={talk}
+                working={airaWorking}
                 onStop={stopPhoto}
               />
             )

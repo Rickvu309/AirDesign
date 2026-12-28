@@ -18,5 +18,8 @@ export function doomFuzzGood(deck: string) {
     "POST /doom/runs": landed({ deck, runs: ["fuzz-run"] }),
     "POST /doom/screenshots": landed({ deck, rev: 0, screenshots: { keys: [], images: [] } }),
     "POST /logos/find": landed({ query: "stripe" }),
+    "POST /logos/site": [
+      { shape: "json" as const, answers: 200, fields: { page: "https://kettle.example.com/" }, says: "none" },
+    ],
   }
 }

@@ -1,4 +1,5 @@
 import type { DeckHost, SiteLook } from "@airdesign/agent"
+import type { SitePicture } from "@airdesign/catalog"
 import { limits, mediaSize, mediaTypeOf } from "@airdesign/doom"
 
 import { fetchBytes, type FetchWatch } from "../platform/image-fetch.js"
@@ -116,6 +117,26 @@ async function shownOf({ url, alt }: Named, page: URL, net: PinnedNet, over: Abo
     page: page.href,
     ...(got.bytes.byteLength < pictureCap ? { shot: Buffer.from(got.bytes).toString("base64") } : {}),
   }
+}
+
+const mostLeads = 8
+
+export async function leadPicture(
+  page: string,
+  over: AbortSignal,
+  nets: { readonly page: PinnedNet; readonly picture: PinnedNet } = { page: pageNet, picture: pictureNet },
+): Promise<SitePicture | undefined> {
+  const address = imageAddress(page)
+  if (address === null) return undefined
+  const got = await fetchBytes(address, nets.page, { wait: pageWait, cap: pageCap, partial: true })
+  if (!got.ok) return undefined
+  for (const named of picturesOn(pageText(got.bytes), got.url).slice(0, mostLeads)) {
+    const shot = (await shownOf(named, got.url, nets.picture, over))?.shot
+    const type = shot === undefined ? undefined : mediaTypeOf(Buffer.from(shot, "base64"))
+    if (shot !== undefined && (type === "image/jpeg" || type === "image/png" || type === "image/webp"))
+      return { type, data: shot }
+  }
+  return undefined
 }
 
 function pageText(bytes: Uint8Array): string {

@@ -3,7 +3,7 @@ import { filmCopy } from "@/copy/film-copy"
 
 const words = filmCopy.photos.recordingRefused
 const posterMs = 3_000
-const posterWide = 640
+const posterWide = 1_600
 
 export function posterOf(file: Blob, signal: AbortSignal): Promise<Blob | null> {
   const video = document.createElement("video")

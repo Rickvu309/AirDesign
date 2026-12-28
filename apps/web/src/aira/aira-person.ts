@@ -1,13 +1,14 @@
 import type { AiraQuestion, person } from "@airdesign/catalog"
-import type { AiraChat } from "@/aira/aira-chat"
+import type { AiraChat, AiraExchange } from "@/aira/aira-chat"
 import { personAskCopy, personAskFileCopy } from "@/copy/aira-copy"
 import type { Product } from "@airdesign/doom"
 
 const webAddresses = /https?:\/\/([\p{L}\p{N}.-]+)[^\s<>"'`()[\]{}]*/giu
 const namesInQuotes = /“[^”]*”/gu
-const bareHosts = /(?<![^\s"'`()[\]{}<>*:;,|])((?:[A-Za-z0-9-]+\.)+([a-z]{2,24}))(?![\p{L}\p{N}@_-]|\.[\p{Ll}\p{N}])/gu
+const bareHosts =
+  /(?<![^\s"'`“‘«()[\]{}<>*:;,|])((?:[A-Za-z0-9-]+\.)+([a-z]{2,24}))(?![\p{L}\p{N}@_-]|\.[\p{Ll}\p{N}])/gu
 const fileEndings: ReadonlySet<string> = new Set(
-  "png jpg jpeg webp gif svg avif heic pdf mov mp4 webm mp3 wav md txt csv json html css js jsx ts tsx xml py rb go zip psd fig sketch key doc docx ppt pptx xls xlsx".split(
+  "png jpg jpeg webp gif svg avif heic pdf mov mp4 mkv webm mp3 wav aep ttf otf pages md txt csv json html css js jsx ts tsx xml py rb go zip psd fig sketch key doc docx ppt pptx xls xlsx".split(
     " ",
   ),
 )
@@ -27,6 +28,39 @@ const bareHostsIn = (text: string) =>
   [...text.replace(webAddresses, " ").replace(namesInQuotes, " ").matchAll(bareHosts)].flatMap(
     ([, host = "", ending = ""]) => (fileEndings.has(ending) || /^www\.[^.]+$/iu.test(host) ? [] : hostOf(host)),
   )
+
+const siteCap = 2_000
+const linkStart = /^[/?][^\s<>"'`()[\]{}*“”‘’«»…\u2014，。、！？]*/u
+
+function siteAt(host: string, after: string): readonly string[] {
+  const [path = ""] = linkStart.exec(after) ?? []
+  return hostOf(host).flatMap((named) => {
+    const address = `https://${named}${path.replace(/[.,;:!?]+$/u, "")}`
+    return named.includes(".") && URL.canParse(address) ? [new URL(address).href] : []
+  })
+}
+
+function siteIn(said: string): string | undefined {
+  const text = said.slice(0, siteCap)
+  if (!text.includes(".")) return undefined
+  const [linked] = [...text.matchAll(webAddresses)].flatMap(([whole, host = ""]) =>
+    siteAt(host, whole.replace(/^https?:\/\//iu, "").slice(host.length)),
+  )
+  if (linked !== undefined) return linked
+  const [bare] = [...text.matchAll(bareHosts)].flatMap(({ index, 1: host = "", 2: ending = "" }) =>
+    fileEndings.has(ending) ? [] : siteAt(host, text.slice(index + host.length)),
+  )
+  return bare
+}
+
+export const siteAsked = (exchanges: readonly AiraExchange[]): string | undefined =>
+  exchanges
+    .flatMap(({ asked, steps }) => [
+      asked,
+      ...steps.map((step) => (step.kind === "added" ? step.text : step.kind === "question" ? (step.answer ?? "") : "")),
+    ])
+    .map(siteIn)
+    .findLast((site) => site !== undefined)
 
 const personWords = (chat: AiraChat) =>
   chat.exchanges.flatMap((exchange) => [
