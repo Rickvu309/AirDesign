@@ -5,9 +5,10 @@ import { filmCopy } from "@/copy/film-copy"
 import { cn } from "@/lib/class-names"
 import { gestureFor } from "@/lib/gestures"
 import { useWatchedValue } from "@/lib/watched"
+import { SoundControl } from "../film-sound/index"
 import { HistoryButtons } from "../shell/index"
 import { beatsIn, beatsOf, clockShown, framesIn, lengthOf, rulerStep, shotAt, startOf } from "@/film-watch/film-time"
-import { bounded, lengthLimits, tempoLimits } from "./film-writes"
+import { bounded, lengthLimits } from "./film-writes"
 import type { AnyFilm, FilmCut } from "@/film-read/read-film"
 import { groundOf } from "@/film-watch/shot-ground"
 import { ShotPictures } from "./shot-pictures"
@@ -21,16 +22,13 @@ import { useRoom } from "./use-room"
 
 const leastBeat = 14
 const tileHeight = 80
-const tempoPixels = 3
 const settle = { duration: 180, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
 
-export type FilmDraft =
-  | { readonly kind: "tempo"; readonly bpm: number }
-  | { readonly kind: "length"; readonly slide: FilmCut["slide"]; readonly beats: number; readonly span: number }
+export type FilmDraft = { readonly slide: FilmCut["slide"]; readonly beats: number; readonly span: number }
 
 type Edits = {
   readonly onDraft: (draft: FilmDraft | null) => void
-  readonly onTempo: (bpm: number) => void
+  readonly onMusic: (level: number) => void
   readonly onLength: (cut: FilmCut, beats: number) => void
   readonly onHistory: (kind: "undo" | "redo") => void
 }
@@ -46,46 +44,14 @@ function Clock({ film, player }: { readonly film: AnyFilm; readonly player: Film
   )
 }
 
-function Tempo({
-  bpm,
-  onDraft,
-  onTempo,
-  readOnly,
-}: Pick<Edits, "onDraft" | "onTempo"> & { readonly bpm: number; readonly readOnly: boolean }) {
-  const drag = useDragValue({
-    label: filmCopy.tempo,
-    said: `${String(bpm)} ${filmCopy.bpm}`,
-    value: bpm,
-    limits: tempoLimits,
-    pixels: tempoPixels,
-    bounded: (next) => bounded(tempoLimits, next),
-    onDraft: (next) => onDraft(next === null ? null : { kind: "tempo", bpm: next }),
-    onDone: onTempo,
-  })
-  return (
-    <span
-      {...(readOnly ? {} : drag)}
-      data-film-tempo
-      className={cn(
-        "flex h-7 items-center gap-1 rounded-md px-2 text-[length:var(--type-dense)] tabular-nums select-none",
-        readOnly ? null : "cursor-ew-resize touch-none hover:bg-black/4",
-      )}
-    >
-      <span className="font-medium text-foreground">{bpm}</span>
-      <span className="text-muted-foreground">{filmCopy.bpm}</span>
-    </span>
-  )
-}
-
 function Transport({
   film,
   player,
   readOnly,
-  onDraft,
-  onTempo,
+  onMusic,
   onHistory,
   onMenu,
-}: Omit<Edits, "onLength"> & {
+}: Pick<Edits, "onMusic" | "onHistory"> & {
   readonly film: AnyFilm
   readonly player: FilmPlayer
   readonly readOnly: boolean
@@ -104,8 +70,8 @@ function Transport({
       >
         <EditorIcon name={playing ? "pause" : "play"} size={14} />
       </Button>
+      <SoundControl film={film} player={player} onMusic={readOnly ? null : onMusic} />
       <Clock film={film} player={player} />
-      <Tempo bpm={film.bpm} readOnly={readOnly} onDraft={onDraft} onTempo={onTempo} />
       {readOnly ? null : (
         <span className="ml-auto flex items-center">
           <HistoryButtons onHistory={onHistory} className="text-quiet" />
@@ -184,7 +150,7 @@ function LengthHandle({
     limits,
     pixels: beatWidth,
     bounded: (next) => bounded(limits, next),
-    onDraft: (next) => onDraft(next === null ? null : { kind: "length", slide: cut.slide, beats: next, span }),
+    onDraft: (next) => onDraft(next === null ? null : { slide: cut.slide, beats: next, span }),
     onDone: (next) => onLength(cut, next),
   })
   return (
