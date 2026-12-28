@@ -432,7 +432,7 @@ export function retryable(exchange: AiraExchange): boolean {
   )
 }
 
-export function ExchangeView({
+export const ExchangeView = memo(function ExchangeView({
   exchange,
   resets,
   phase = "waiting",
@@ -543,7 +543,7 @@ export function ExchangeView({
       })}
     </>
   )
-}
+})
 
 export function UsagePop({ usage }: { usage: WeekUsage }) {
   const percent = usagePercent(usage)

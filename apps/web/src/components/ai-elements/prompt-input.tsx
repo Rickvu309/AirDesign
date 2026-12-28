@@ -18,6 +18,7 @@ export function PromptInputTextarea({ className, ...props }: ComponentProps<"tex
   return (
     <textarea
       rows={1}
+      enterKeyHint="send"
       className={cn(
         "max-h-40 min-w-0 flex-1 resize-none bg-transparent field-sizing-content text-[length:var(--type-dense)] leading-[1.5] text-foreground outline-none placeholder:text-quiet disabled:cursor-not-allowed",
         className,

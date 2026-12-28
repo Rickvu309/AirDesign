@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { AiraExchanges } from "@/aira/aira-exchanges"
 import { Conversation, ConversationContent, ConversationScrollButton } from "@/components/ai-elements/conversation"
 import { useConversationFollow } from "@/components/ai-elements/conversation-follow"
 import { airaBackOn, airaCopy, airaFileCopy } from "@/copy/aira-copy"
@@ -7,14 +8,13 @@ import { airaChat, askAira, retryAira, type AiraChat, type AskOptions } from "@/
 import { settledByRuns } from "@/aira/aira-settled"
 import { resumeAira } from "@/aira/aira-resume"
 import { type UndoRun, undoExchange } from "@/aira/aira-undo"
-import { airaActivityAfter, airaActivityCopy, withStarting, type ReplyActivity } from "@/aira/aira-activity"
+import { airaActivityAfter, airaActivityCopy, type ReplyActivity } from "@/aira/aira-activity"
 import { useWatched, type RunSlides } from "@/aira/aira-run-views"
 import { AiraPlanDock } from "@/aira/aira-plan-dock"
 import { AiraComposer } from "@/aira/aira-composer"
 import { AiraQueue, type QueuedRequest } from "@/aira/aira-queue"
 import type { AiraRequest, AiraTarget } from "@/aira/aira-target"
 import { useTargetUntilDismissed } from "@/aira/use-target-until-dismissed"
-import { ExchangeView, retryable } from "@/aira/aira-reply"
 import { resetsWhen } from "@/aira/aira-usage"
 import { AiraWelcome, type WelcomePlace } from "@/aira/aira-welcome"
 import { AiraIdeas, AiraOpeningHead, useOpening } from "@/aira/aira-opening"
@@ -441,32 +441,24 @@ export function AiraPanel({
             className="overflow-y-auto outline-hidden"
           >
             <ConversationContent ref={content} className="pb-14">
-              {chat.exchanges.map((exchange, index) => (
-                <ExchangeView
-                  key={index}
-                  exchange={withStarting(
-                    settledByRuns(exchange, undoneRun),
-                    index === chat.exchanges.length - 1 ? activity : undefined,
-                  )}
-                  resets={usage?.resets}
-                  runSlides={runSlides}
-                  onExpandOutline={readHere}
-                  dealt={index === dealtAt}
-                  phase={index === chat.exchanges.length - 1 ? activity?.phase : undefined}
-                  activeTool={index === chat.exchanges.length - 1 ? activity?.tool : undefined}
-                  onNewChat={busy ? undefined : newChatFromCard}
-                  onUndo={busy ? undefined : () => void undo(index)}
-                  onAnswer={answering && index === chat.exchanges.length - 1 ? answer : undefined}
-                  onResume={
-                    index === chat.exchanges.length - 1 && !busy && online && blocked === undefined ? resume : undefined
-                  }
-                  onRetry={
-                    index === chat.exchanges.length - 1 && retryable(exchange) && !busy && blocked === undefined
-                      ? retry
-                      : undefined
-                  }
-                />
-              ))}
+              <AiraExchanges
+                exchanges={chat.exchanges}
+                activity={activity}
+                resets={usage?.resets}
+                runSlides={runSlides}
+                dealtAt={dealtAt}
+                busy={busy}
+                answering={answering}
+                online={online}
+                blocked={blocked !== undefined}
+                undoneRun={undoneRun}
+                onExpandOutline={readHere}
+                onNewChat={newChatFromCard}
+                onUndo={undo}
+                onAnswer={answer}
+                onResume={resume}
+                onRetry={retry}
+              />
             </ConversationContent>
           </Conversation>
           <div aria-hidden="true" data-aira-wings />

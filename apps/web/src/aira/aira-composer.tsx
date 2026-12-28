@@ -191,7 +191,7 @@ export function AiraComposer({
                 event.currentTarget.value = ""
               }}
             />
-            {working && answering ? null : (
+            {working && (answering || draft.trim() !== "") ? null : (
               <PromptInputButton
                 className={cn(
                   "h-8 min-w-8 gap-1.5 rounded-full text-quiet hover:bg-line hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40",
@@ -209,11 +209,12 @@ export function AiraComposer({
                 {opening?.attach}
               </PromptInputButton>
             )}
-            {working && answering ? (
+            {working && (answering || draft.trim() !== "") ? (
               <PromptInputButton
                 type="submit"
                 className={cn(sendLook, "disabled:cursor-not-allowed disabled:opacity-40")}
-                aria-label={airaCopy.answer}
+                aria-label={answering ? airaCopy.answer : airaCopy.addToRequest}
+                title={answering ? airaCopy.answer : airaCopy.addToRequest}
                 disabled={waiting || reading || draft.trim() === ""}
               >
                 <EditorIcon name="up" size={16} />
