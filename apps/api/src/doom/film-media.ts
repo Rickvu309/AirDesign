@@ -2,7 +2,7 @@ import { createHash, randomBytes } from "node:crypto"
 import type { DeckId, StoredPicture, WireRefusal } from "@airdesign/catalog"
 import { type FilmFault, type FilmFile, filmFileLimits, readFilmFile } from "@airdesign/doom"
 
-import { filmsFolder, type OriginalStore, originalLifetime } from "../platform/original-store.js"
+import { filmsFolder, type OriginalStore } from "../platform/original-store.js"
 import { type Sql, withLock } from "../platform/pool.js"
 import { accountStoredSql } from "./account-room.js"
 import { canEditDeck, editorSql } from "./deck-access.js"
@@ -12,7 +12,7 @@ import { pictureReader } from "./picture-reader.js"
 
 const refused = (refusal: WireRefusal) => ({ ok: false as const, refusal })
 
-export const filmRoom = { deck: 1_000_000_000, waiting: 20, waits: "90 minutes" } as const
+export const filmRoom = { deck: 1_000_000_000, waiting: 20, tries: 5, waits: "90 minutes" } as const
 
 type Asked = { readonly deck: DeckId; readonly sha256: StoredPicture }
 type Row = { readonly key: string; readonly film: FilmFile | null }
@@ -22,24 +22,27 @@ const heldSql = "select key, film from deck.media where deck = $1 and sha256 = $
 const roomSql = `select coalesce(sum(bytes), 0) + $3::bigint <= $4::bigint
     and ${accountStoredSql("$2")} + $3::bigint <= $5::float8 as fits
   from deck.media where deck = $1 and film is not null`
-const arrivingKeySql = `
+const ownKeys = `
 select key from deck.original_delete
 where owner = $1 and arriving and starts_with(key, $2) and right(key, 64) = $3
-order by expires desc limit 1`
+order by expires desc, key`
 const waitSql = `
+with waiting as (
+  select split_part(key, '/', 2) || right(key, 64) as file from deck.original_delete
+  where owner = $2 and arriving and expires > now()
+), asked as (select split_part($1, '/', 2) || right($1, 64) as file)
 insert into deck.original_delete (key, owner, expires, arriving)
-select $1, $2, now() + $3::interval, true
-where (
-  select count(*) from deck.original_delete
-  where owner = $2 and key <> $1 and arriving and expires > now()
-) < $4
-on conflict (key) do update
-set expires = greatest(deck.original_delete.expires, excluded.expires), arriving = true
+select $1, $2, now() + $3::interval, true from asked
+where (select count(distinct file) from waiting where file <> asked.file) < $4
+  and (select count(*) from waiting where file = asked.file) < $5
 returning key`
+const letGoSql = `
+with own as (${ownKeys}), locked as (
+  select key from deck.original_delete where key in (select key from own) order by key for update
+)
+update deck.original_delete queued set arriving = false from locked where queued.key = locked.key`
 const arrivingSql = "select 1 from deck.original_delete where key = $1 and arriving for update"
-const failedSql = `
-update deck.original_delete
-set arriving = false, expires = least(expires, now() + $2 * interval '1 millisecond') where key = $1`
+const failedSql = "update deck.original_delete set arriving = false where key = $1"
 const keepSql = `
 with live as (
   select id from deck.doom where id = $2 and ${editorSql("id", "$5")} for share
@@ -78,16 +81,19 @@ async function fits(db: Sql, deck: DeckId, email: string, bytes: number, stores:
   return rows[0]?.fits === true
 }
 
-async function arrivingKey(db: Sql, { deck, sha256 }: Asked, email: string): Promise<string | undefined> {
-  return (await db.query<{ key: string }>(arrivingKeySql, [email, `${filmsFolder}${deck}/`, sha256])).rows[0]?.key
+const ownKeysOf = ({ deck, sha256 }: Asked, email: string) => [email, `${filmsFolder}${deck}/`, sha256]
+
+async function arrivingKeys(db: Sql, asked: Asked, email: string): Promise<readonly string[]> {
+  return (await db.query<{ key: string }>(ownKeys, ownKeysOf(asked, email))).rows.map(({ key }) => key)
 }
+
+const letGo = (db: Sql, asked: Asked, email: string) => db.query(letGoSql, ownKeysOf(asked, email))
 
 async function expected(db: Sql, asked: Asked, email: string): Promise<string | undefined> {
   return withLock(db, `films:${email}`, async (client) => {
-    const key =
-      (await arrivingKey(client, asked, email)) ?? filmKey(asked.deck, asked.sha256, randomBytes(16).toString("hex"))
-    const waits = await client.query(waitSql, [key, email, filmRoom.waits, filmRoom.waiting])
-    return waits.rows.length > 0 ? key : undefined
+    const key = filmKey(asked.deck, asked.sha256, randomBytes(16).toString("hex"))
+    const waits = await client.query(waitSql, [key, email, filmRoom.waits, filmRoom.waiting, filmRoom.tries])
+    return waits.rows.length === 0 ? undefined : key
   })
 }
 
@@ -102,7 +108,10 @@ export async function uploadFilmFile(
   if (shut !== undefined) return shut
   if (store === undefined) return refused("storage")
   const held = await storedFile(db, asked, store)
-  if (held !== undefined) return held
+  if (held !== undefined) {
+    await letGo(db, asked, email)
+    return held
+  }
   if (asked.bytes < 1 || asked.bytes > filmFileLimits.video) return refused("size")
   if (!(await fits(db, asked.deck, email, asked.bytes, stores))) return refused("limit")
   const key = await expected(db, asked, email)
@@ -133,9 +142,31 @@ async function namedAs(store: OriginalStore, key: string, size: number, sha256: 
 }
 
 async function checked(store: OriginalStore, key: string, size: number, sha256: StoredPicture) {
-  const file = await readFilmFile(size, (at, bytes) => store.part(key, at, bytes))
-  if (typeof file === "string") return file
-  return (await namedAs(store, key, size, sha256)) ? file : "type"
+  try {
+    const file = await readFilmFile(size, (at, bytes) => store.part(key, at, bytes))
+    if (typeof file === "string") return file
+    return (await namedAs(store, key, size, sha256)) ? file : "type"
+  } catch (error) {
+    if ((await store.size(key)) === undefined) return "missing"
+    throw error
+  }
+}
+
+type Keeping = { readonly db: Sql; readonly asked: Asked; readonly email: string; readonly stores: number }
+
+async function arrivedFile({ db, asked, email, stores }: Keeping, store: OriginalStore) {
+  let answer: Awaited<ReturnType<typeof landed>> = refused("missing")
+  const keys = await arrivingKeys(db, asked, email)
+  const held = await heldFile(db, asked)
+  if (held !== undefined) return held
+  for (const key of keys) {
+    const size = await store.size(key)
+    const file = size === undefined ? "missing" : await checked(store, key, size, asked.sha256)
+    if (size === undefined || file === "missing") continue
+    answer = await landed(db, asked, key, email, store, stores, size, file)
+    if (answer.ok || (typeof file !== "string" && answer.refusal !== "missing")) return answer
+  }
+  return (await heldFile(db, asked)) ?? answer
 }
 
 export async function keepFilmFile(
@@ -148,13 +179,9 @@ export async function keepFilmFile(
   const shut = await closed(db, asked.deck, email)
   if (shut !== undefined) return shut
   if (store === undefined) return refused("storage")
-  const key = await arrivingKey(db, asked, email)
-  const held = await heldFile(db, asked)
-  if (held !== undefined) return held
-  const size = key === undefined ? undefined : await store.size(key)
-  if (key === undefined || size === undefined) return refused("missing")
-  const file = await checked(store, key, size, asked.sha256)
-  return landed(db, asked, key, email, store, stores, size, file)
+  const answer = await arrivedFile({ db, asked, email, stores }, store)
+  if (answer.ok) await letGo(db, asked, email)
+  return answer
 }
 
 function landed(
@@ -171,7 +198,7 @@ function landed(
     const already = await heldFile(client, asked)
     if (already !== undefined) return already
     if (typeof file === "string") {
-      await client.query(failedSql, [key, originalLifetime])
+      await client.query(failedSql, [key])
       await store.delete(key)
       return refused(file)
     }
@@ -206,9 +233,15 @@ export async function bringFilmFiles(
     const asked = { deck, sha256: file.sha256 }
     const key = await expected(db, asked, email)
     if (key === undefined) return refused("waiting")
-    if (!(await store.copy(file.key, key))) return refused("missing")
-    const kept = await landed(db, asked, key, email, store, stores, file.bytes, file.film as FilmFile)
-    if (!kept.ok) return kept
+    const copied = await store.copy(file.key, key)
+    const kept = copied
+      ? await landed(db, asked, key, email, store, stores, file.bytes, file.film as FilmFile)
+      : refused("missing")
+    if (!kept.ok) {
+      await db.query(failedSql, [key])
+      return kept
+    }
+    await letGo(db, asked, email)
   }
   return { ok: true as const, files: files.map(({ sha256 }) => sha256) }
 }

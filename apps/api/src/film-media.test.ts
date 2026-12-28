@@ -1,14 +1,14 @@
-import { createHash, randomBytes } from "node:crypto"
+import { randomBytes } from "node:crypto"
 import { type DeckId, deckRoutes, shareRoutes, storedPicture } from "@airdesign/catalog"
 import { filmFileLimits, limits } from "@airdesign/doom"
-import { movieFile, mp3File, wavFile } from "@airdesign/doom/testing"
+import { movieFile, mp3File } from "@airdesign/doom/testing"
 import { afterAll, beforeAll, expect, it, vi } from "vitest"
 
 import { agentHost } from "./doom/agent-host.js"
-import { createDoom } from "./doom/doom-deck.js"
 import { filmRoom, keepFilmFile } from "./doom/film-media.js"
 import { drainOriginals } from "./doom/original.js"
-import { type Answer, type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
+import { filmFiles, named, voice } from "./testing/film-files.js"
+import { type Person, type SharingStack, sharingStack } from "./testing/sharing-stack.js"
 
 let stack: SharingStack
 let owner: Person
@@ -22,38 +22,13 @@ afterAll(async () => {
   await stack.close()
 })
 
-const named = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex")
-let made = 0
-const voice = () => {
-  const bytes = wavFile({ seconds: 1 })
-  bytes.set(Buffer.from(String((made += 1))), 60)
-  return bytes
-}
+const { film, ask, keep, rows, send, lastKey, arrived, bring } = filmFiles(
+  () => stack,
+  () => owner,
+)
 
-async function film(who = owner): Promise<string> {
-  const deck = `film${randomBytes(6).toString("hex")}`
-  expect(await createDoom(stack.deck, { deck: deck as DeckId }, who.email, { product: "motion" })).toMatchObject({
-    ok: true,
-  })
-  return deck
-}
-
-const ask = (deck: string, bytes: number, sha256: string, who = owner) =>
-  stack.post(deckRoutes.filmUpload.path, { deck, bytes, sha256 }, who)
-const keep = (deck: string, sha256: string, who = owner) => stack.post(deckRoutes.filmKeep.path, { deck, sha256 }, who)
-const rows = async (deck: string) =>
-  (await stack.admin.query("select key, sha256, account, film from deck.media where deck = $1", [deck])).rows
 const waits = async (key: string) =>
   (await stack.admin.query("select 1 from deck.original_delete where key = $1", [key])).rows.length > 0
-
-async function send(deck: string, bytes: Uint8Array, sha256 = named(bytes), who = owner): Promise<Answer> {
-  const signed = await ask(deck, bytes.length, sha256, who)
-  if (signed.ok !== true) return signed
-  stack.store.put(signed.url, bytes, signed.headers)
-  return keep(deck, sha256, who)
-}
-
-const lastKey = () => [...stack.store.objects.keys()].at(-1) ?? ""
 
 it("keeps a sound and a video once the server has read them, and hands the bytes back", async () => {
   const deck = await film()
@@ -249,27 +224,23 @@ it("answers a tab with the file another tab kept while it was looking for it", a
   expect(await rows(deck)).toHaveLength(1)
 })
 
-async function arrived(deck: string, who = owner) {
-  const bytes = voice()
-  const signed = await ask(deck, bytes.length, named(bytes), who)
-  stack.store.put(signed.url, bytes, signed.headers)
-  return { bytes, key: lastKey(), sha256: named(bytes) }
-}
-
-it("does not sweep a file that is asked for again while the sweep is on its way", async () => {
+it("takes a file that is asked for again while a sweep takes its first upload away", async () => {
   const deck = await film()
   const { bytes, key, sha256 } = await arrived(deck)
   await stack.admin.query("update deck.original_delete set expires = now() - interval '1 second' where key = $1", [key])
   const late = {
     query: async (...asked: Parameters<typeof stack.deck.query>) => {
       const found = await stack.deck.query(...asked)
-      if (String(asked[0]).startsWith("select key from deck.original_delete")) await ask(deck, bytes.length, sha256)
+      if (String(asked[0]).startsWith("select key from deck.original_delete")) {
+        const signed = await ask(deck, bytes.length, sha256)
+        stack.store.put(signed.url, bytes, signed.headers)
+      }
       return found
     },
     connect: () => stack.deck.connect(),
   }
   await drainOriginals(late as unknown as typeof stack.deck, stack.store, { batch: 1_000 })
-  expect(stack.store.objects.has(key)).toBe(true)
+  expect(stack.store.objects.has(key)).toBe(false)
   expect(await keep(deck, sha256)).toMatchObject({ ok: true })
 })
 
@@ -351,12 +322,9 @@ it("keeps nothing when the sweep took the bytes and another tab asked for them a
   expect(again.rows).toEqual([{ arriving: true }])
 })
 
-const bring = (deck: string, from: string, sha256s: readonly string[], who = owner) =>
-  stack.post(deckRoutes.filmBring.path, { deck, from, sha256s }, who)
-
 it("brings sounds and videos from one film into another, once, and leaves pictures to their own way", async () => {
   const [from, deck] = [await film(), await film()]
-  const [sound, video] = [voice(), movieFile([{ role: "vide", codec: "avc1", seconds: made + 3 }])]
+  const [sound, video] = [voice(), movieFile([{ role: "vide", codec: "avc1", seconds: 7 }])]
   await send(from, sound)
   await send(from, video)
   const wanted = [named(sound), named(video)]
