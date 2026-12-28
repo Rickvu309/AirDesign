@@ -1,6 +1,16 @@
 import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
-import { beatsOf, clockShown, frameAt, lengthOf, placeAt, rulerStep, shotAt, startOf, steppedBeat } from "./film-time"
+import {
+  beatsOf,
+  clockShown,
+  frameAt,
+  lengthOf,
+  placeAt,
+  rulerStep,
+  shotAt,
+  startOf,
+  steppedBeat,
+} from "@/film-watch/film-time"
 import { lengthLimits, lengthWrites, tempoWrites } from "./film-writes"
 import { filmOf, readFilm, sameFilm } from "@/film-read/read-film"
 import { actor, deckOf, edited, filmWith, ink, kite, picture, shot, photoCuts } from "./testing/film-file"

@@ -19,6 +19,7 @@ dependencies:
   - apps/web/src/editor/viewer
   - apps/web/src/export
   - apps/web/src/film-read
+  - apps/web/src/film-watch
   - apps/web/src/lib
   - apps/web/src/samples
 enforce_folder_privacy: true

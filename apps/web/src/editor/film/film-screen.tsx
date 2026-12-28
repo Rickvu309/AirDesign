@@ -3,8 +3,6 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { leaveWithSignOut } from "@/account/sign-out"
 import { Announcer } from "@/components/ui/announcer"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
-import { ActionPill } from "@/components/ui/action-pill"
-import { Button } from "@/components/ui/button"
 import { StatusPill } from "@/components/ui/status-pill"
 import { cn } from "@/lib/class-names"
 import { filmCopy } from "@/copy/film-copy"
@@ -41,10 +39,10 @@ import { materialIn } from "./film-photos"
 import { FilmAira } from "./film-aira"
 import { FilmStage } from "./film-stage"
 import { FilmStart } from "./film-start"
-import { groundOf } from "./shot-ground"
+import { groundOf } from "@/film-watch/shot-ground"
 import { takesFor, withTake } from "./film-takes"
 import { TakesView } from "./takes-view"
-import { lengthOf, shotAt } from "./film-time"
+import { lengthOf, shotAt } from "@/film-watch/film-time"
 import { type FilmDraft, FilmTimeline } from "./film-timeline"
 import { lengthWrites, shotWrites, tempoWrites } from "./film-writes"
 import { barHeight, type FilmTool, IdeaTray, trayHeight } from "./idea-tray"
@@ -52,8 +50,10 @@ import { calm } from "./moving-shot"
 import { type AnyFilm, type FilmCut, filmOf, isPhotoCut, type PhotoCut, readFilm } from "@/film-read/read-film"
 import { useFilmKeys } from "./use-film-keys"
 import { useFilmPhotos } from "./use-film-photos"
-import { useFilmPlayer } from "./use-film-player"
-import { useFilmRead } from "./use-film-read"
+import { filmMedia } from "@/film-read/film-media"
+import { FilmTrouble, Told } from "@/film-watch/film-told"
+import { useFilmPlayer } from "@/film-watch/use-film-player"
+import { useFilmRead } from "@/film-watch/use-film-read"
 import { usePhotoDrop } from "./use-photo-drop"
 import { useShotChanges } from "./use-shot-changes"
 import { useShotMenu } from "./use-shot-menu"
@@ -108,21 +108,6 @@ function Head({
   )
 }
 
-function Told({ words, onRetry }: { readonly words: string; readonly onRetry?: () => void }) {
-  return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-canvas px-6 text-center">
-      <p role="alert" className="max-w-100 text-balance text-[length:var(--type-body)] text-foreground">
-        {words}
-      </p>
-      {onRetry === undefined ? null : (
-        <Button type="button" variant="outline" onClick={onRetry}>
-          {filmCopy.retry}
-        </Button>
-      )}
-    </div>
-  )
-}
-
 export function FilmScreen({
   client,
   id,
@@ -143,7 +128,8 @@ export function FilmScreen({
   const draft = held !== null && !viewOnly && stillThere(held, read.cuts) ? held : null
   if (held !== null && draft === null) setDraft(null)
   const shown = useMemo(() => (film === null || draft === null ? film : drafted(film, draft)), [film, draft])
-  const player = useFilmPlayer(id, shown)
+  const files = useMemo(() => filmMedia(id), [id])
+  const player = useFilmPlayer(files, shown)
   useGridHistoryKeys(!viewOnly, client)
   useEffect(leaveWithSignOut, [])
   const saved = useSaveNotice(client, start.save)
@@ -384,13 +370,7 @@ export function FilmScreen({
                   onLeave={() => openTool(null)}
                 />
               )}
-              {player.trouble === "browser" ? <Told words={filmCopy.browser} /> : null}
-              {player.trouble === "closed" ? <Told words={filmCopy.closed} onRetry={player.retry} /> : null}
-              {player.trouble === "drawing" || player.trouble === "silent" ? (
-                <div role="alert" className="absolute inset-x-0 top-20 flex justify-center px-6">
-                  <ActionPill text={filmCopy[player.trouble]} action={filmCopy.retry} onAct={player.retry} />
-                </div>
-              ) : null}
+              <FilmTrouble film={player} />
               {target === null || film === null ? null : (
                 <IdeaTray
                   {...target}

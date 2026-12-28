@@ -1,6 +1,6 @@
 import type { FilmShot, OpenFilm, Shot } from "@airdesign/film"
 import { useEffect, useMemo, useRef } from "react"
-import { framesIn } from "./film-time"
+import { framesIn } from "@/film-watch/film-time"
 import { askStill } from "./still-line"
 import type { AnyFilm } from "@/film-read/read-film"
 

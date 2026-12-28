@@ -7,7 +7,7 @@ import type { Take } from "./film-takes"
 import { calm, MovingShot } from "./moving-shot"
 import { type AnyFilm, shotFrom } from "@/film-read/read-film"
 import { ratios } from "./shot-pictures"
-import type { FilmPlayer } from "./use-film-player"
+import type { FilmPlayer } from "@/film-watch/use-film-player"
 import { gap, type Room, tilesIn, useRoom } from "./use-room"
 
 const enters = { duration: 240, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }

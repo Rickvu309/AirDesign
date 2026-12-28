@@ -6,6 +6,7 @@ dependencies:
     apps/web/src/editing,
     apps/web/src/editor/deck-session,
     apps/web/src/editor/slide-list,
+    apps/web/src/film-watch,
     apps/web/src/lib,
     apps/web/src/present,
     packages/doom#runtime,
@@ -20,4 +21,4 @@ door:
     slide-frame.ts: [slideFrame]
     view-only.tsx: [ViewOnlyMark, ViewedSidebar, ViewedSlide, useViewOnly]
 max_public_names: 9
-max_lines: 450
+max_lines: 500
