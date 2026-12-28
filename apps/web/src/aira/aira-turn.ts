@@ -169,8 +169,10 @@ export async function nextTurn(
   early?: EarlyCalls,
 ): Promise<Exclude<Turned, { kind: "wait" | "dropped" }>> {
   let retries = early?.again === true ? 1 : 0
+  let neverSent = true
   while (!signal.aborted) {
     const taken = await takeTurn(send, ask, deck, context, signal, update, early)
+    if (taken.kind === "dropped") neverSent = false
     const stillOpen = retries > 0 && taken.kind === "ended" && taken.end === "turn-open"
     const turned: Turned = stillOpen ? { kind: "dropped", end: "connection-lost", usage: taken.usage } : taken
     const cut = turned.kind === "dropped" || (turned.kind === "ended" && !signal.aborted)
@@ -181,7 +183,7 @@ export async function nextTurn(
     if (turned.kind === "dropped") {
       early?.forget()
       const wait = droppedRetryWaits[retries]
-      if (wait === undefined) return { kind: "ended", end: turned.end, usage: turned.usage }
+      if (wait === undefined) return { kind: "ended", end: neverSent ? "turn-open" : turned.end, usage: turned.usage }
       retries += 1
       dropped?.()
       await waitForTurn(wait, signal)

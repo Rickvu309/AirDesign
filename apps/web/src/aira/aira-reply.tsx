@@ -7,10 +7,7 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { StepReason, StepsRow } from "@/aira/aira-steps-row"
 import { Message, MessageResponse } from "@/components/ai-elements/message"
 import { airaCopy, airaFileCopy, airaFontRequest } from "@/copy/aira-copy"
-import { productCopy, usageLimitBodyOn, usageResetsOn } from "@/copy/product-copy"
-import { usageCopy } from "@/copy/usage-copy"
-import { PopoverContent } from "@/components/ui/popover"
-import type { WeekUsage } from "@/aira/aira-wire"
+import { productCopy, usageLimitBodyOn } from "@/copy/product-copy"
 import { surfaceShadow } from "@/components/ui/shadows"
 import { EditorIcon } from "@/components/ui/editor-icons"
 import type { AiraEnd, AiraExchange, AiraStep } from "@/aira/aira-loop"
@@ -27,10 +24,10 @@ import {
   shownSteps,
   type ReplyPiece,
 } from "@/aira/aira-steps"
-import { resetsWhen, usagePercent } from "@/aira/aira-usage"
+import { resetsWhen } from "@/aira/aira-usage"
 import { settingsPaths } from "@/account/settings-paths"
 import { Asked } from "@/aira/aira-asked"
-import { resumableRun } from "@/aira/aira-resume"
+import { filmPaused, resumableRun } from "@/aira/aira-resume"
 import { cardClass, cardTitle, ContinueCard, FailedMark, LimitMark } from "@/aira/aira-cards"
 import { useOpenProduct } from "@/lib/open-product"
 import type { Product } from "@airdesign/doom"
@@ -269,6 +266,15 @@ function cardOf(
   const undoable = changedHere(exchange)
   const elsewhere = (exchange.others?.length ?? 0) > 0
   const interruption = interrupted[exchange.end]
+  if (product === "motion" && exchange.end === "connection-lost")
+    return (
+      <FailedCard
+        title={airaCopy.interrupted["connection-lost"].title}
+        body={airaCopy.videoSafe}
+        onUndo={undefined}
+        onRetry={undefined}
+      />
+    )
   const limited = exchange.end === "out-of-usage" || exchange.end === "newcomers"
   if (interruption !== undefined || limited) {
     const uncertain = exchange.steps.some((step) => step.kind === "tool" && step.refusal === "unreached")
@@ -462,8 +468,11 @@ export const ExchangeView = memo(function ExchangeView({
 }) {
   const product = useOpenProduct()
   const resume = onResume === undefined ? undefined : resumableRun(exchange)
+  const paused = onResume !== undefined && (resume !== undefined || filmPaused(product, exchange))
   const separate = resume === undefined ? fontRefusal(exchange) : undefined
-  const shown = shownSteps(exchange).filter((step) => step !== separate)
+  const shown = shownSteps(exchange).filter(
+    (step) => step !== separate && !(product === "motion" && step.kind === "tool" && step.refusal === "unreached"),
+  )
   const receipt = exchange.run !== undefined && exchange.end !== "working" && exchange.end !== "undone"
   const closing = receipt ? closingText(shown) : 0
   const steps = shown.slice(0, shown.length - closing)
@@ -482,9 +491,10 @@ export const ExchangeView = memo(function ExchangeView({
     onUndo,
     onRetry,
     onNewChat,
-    resume === undefined || onResume === undefined ? null : (
+    !paused ? null : (
       <ContinueCard
-        progress={airaCopy.rowsLeft(resume.left, resume.run.rows.length)}
+        words={product === "motion" ? airaCopy.videoPaused : airaCopy.buildPaused}
+        progress={resume === undefined ? undefined : airaCopy.rowsLeft(resume.left, resume.run.rows.length)}
         onResume={onResume}
         undo={!undoOffered(exchange) || onUndo === undefined ? null : <UndoLink onUndo={onUndo} />}
       />
@@ -497,8 +507,7 @@ export const ExchangeView = memo(function ExchangeView({
   const waiting = last?.kind === "question" && last.answer === undefined
   const shownByItself = exchange.end === "working" && (phase === "writing" || phase === "tool")
   const activity =
-    (exchange.end === "working" && !waiting && !shownByItself) ||
-    (exchange.end === "stopped" && resume === undefined) ? (
+    (exchange.end === "working" && !waiting && !shownByItself) || (exchange.end === "stopped" && !paused) ? (
       <AiraActivity phase={exchange.end === "stopped" ? "stopped" : phase} />
     ) : null
   if (parts.at(-1)?.from !== "assistant" && (activity !== null || ending !== null || exchange.run !== undefined)) {
@@ -545,40 +554,3 @@ export const ExchangeView = memo(function ExchangeView({
     </>
   )
 })
-
-export function UsagePop({ usage }: { usage: WeekUsage }) {
-  const percent = usagePercent(usage)
-  return (
-    <PopoverContent
-      align="end"
-      sideOffset={8}
-      aria-label={productCopy.usageTitle}
-      className="w-72 gap-2 rounded-[var(--shape-card)] bg-white p-3 text-foreground shadow-[0px_0px_0px_1px_var(--black-8),0px_8px_24px_var(--black-10)] ring-0"
-    >
-      <span className="flex items-center justify-between text-xs font-medium text-foreground">
-        {productCopy.usageTitle}
-        <span>{`${String(percent)}%`}</span>
-      </span>
-      <span className="flex h-1 rounded-full bg-line">
-        <span
-          data-usage-fill
-          className={cn("block h-1 rounded-full", percent >= 100 ? "bg-destructive" : "bg-primary")}
-          style={{ width: `${String(percent)}%` }}
-        />
-      </span>
-      <span className="flex items-center justify-between gap-2">
-        <span className="text-[length:var(--type-caption)] text-muted-foreground">
-          {usageResetsOn(resetsWhen(usage.resets))}
-        </span>
-        <a
-          href={settingsPaths.usage}
-          aria-label={usageCopy.seeAllName}
-          className="-mr-1 flex shrink-0 items-center gap-0.5 rounded-[var(--shape-control)] px-1 text-[length:var(--type-caption)] font-medium text-foreground outline-hidden"
-        >
-          {usageCopy.seeAll}
-          <EditorIcon name="arrowr" size={11} />
-        </a>
-      </span>
-    </PopoverContent>
-  )
-}

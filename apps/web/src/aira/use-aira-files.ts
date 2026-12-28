@@ -69,5 +69,16 @@ export function useAiraFiles(start: readonly Attachment[], focus: () => void) {
     setReading(false)
   }
 
-  return { files, reading, error, setError, settled: () => pending.current === null, clear, remove, forget, attach }
+  return {
+    files,
+    reading,
+    error,
+    setError,
+    settled: () => pending.current === null,
+    giveBack: (back: readonly Attachment[]) => setFiles((now) => (now.length > 0 ? now : back)),
+    clear,
+    remove,
+    forget,
+    attach,
+  }
 }

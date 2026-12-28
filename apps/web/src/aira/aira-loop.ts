@@ -17,7 +17,7 @@ import { sizeOnAuto } from "@/aira/auto-size"
 import { nextTurn } from "@/aira/aira-turn"
 import { conversationContext, userMessage, withAutoSize, withFilm } from "@/aira/aira-context"
 import { earlyCalls, inOneRun, runAfter, upTo, type Ran } from "@/aira/aira-early"
-import { stopAsk, stoppedAnswer } from "@/aira/aira-stop"
+import { pageLeft, stopAsk, stoppedAnswer } from "@/aira/aira-stop"
 import { filmNow } from "@/aira/aira-film-note"
 import { askQuestion } from "@/aira/aira-ask-question"
 import { hasStep } from "@/aira/aira-called-steps"
@@ -163,7 +163,7 @@ function landedIn(exchange: AiraExchange, before: AiraExchange | undefined): Air
   return { ...exchange, runs, ...(others === undefined ? {} : { others }) }
 }
 
-function opened(start: AiraChat, message: ModelMessage, product: Product): ModelMessage {
+export function opened(start: AiraChat, message: ModelMessage, product: Product): ModelMessage {
   return start.history.length === 0 && sizeOnAuto(start.deck) ? withAutoSize(message, product) : message
 }
 
@@ -216,7 +216,9 @@ async function converse(
   const { signal, product } = options
   const opened = Promise.resolve(options.opened).catch(() => undefined)
   let chat = start
-  function update(event: AiraEvent) {
+  function update(told: AiraEvent) {
+    const left = told.type === "end" && told.end === "stopped" && signal.reason === pageLeft
+    const event = left ? { ...told, pageClosed: true as const } : told
     chat = airaStep(chat, event)
     options.show(chat, event)
   }
@@ -231,7 +233,7 @@ async function converse(
   let rpc = 1
   let landedRev = 0
   let openRun: string | undefined
-  let lost = false
+  let lost = product === "motion" && first.type === "retry"
   let cutOutput = 0
   let midSentence = false
   let pushedAt: string | undefined
@@ -367,7 +369,9 @@ async function converse(
       if (call.name === airaAskTool.name) {
         const question = readAiraQuestion(call.input)
         const alreadyAsked =
-          chat.exchanges.at(-1)?.steps.some((step) => step.kind === "question" && step.held !== true) === true
+          chat.exchanges
+            .at(-1)
+            ?.steps.some((step) => step.kind === "question" && step.held !== true && step.answer !== undefined) === true
         const receive = options.question
         const valid = question !== undefined && calls.length === 1 && !alreadyAsked && receive !== undefined
         const text = valid ? await askQuestion(call.id, question, receive, signal, update) : undefined
