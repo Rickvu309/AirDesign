@@ -8,6 +8,7 @@ const { JSDOM } = await import(jsdom)
 const window: Window & typeof globalThis = new JSDOM("<!doctype html><body></body>").window
 vi.stubGlobal("window", window)
 vi.stubGlobal("document", window.document)
+vi.stubGlobal("HTMLElement", window.HTMLElement)
 vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true)
 const { createRoot } = await import("react-dom/client")
 

@@ -104,18 +104,17 @@ export function standingNow(scene: Scene, ids: readonly doom.NodeId[]): SlideGeo
 const paints = ({ node: { fills, strokes, text, geometry } }: Placed) =>
   fills.length > 0 || strokes.length > 0 || text !== null || geometry?.kind === "icon"
 
-export function chainUnder(
+export function chainsUnder(
   { stood, slide, size, geometry }: Scene,
   at: Point,
   locked: (id: doom.NodeId) => boolean,
-): readonly Placed[] | null {
-  if (at.x < 0 || at.y < 0 || at.x > size.w || at.y > size.h) return null
-  for (const { shot, id } of stood?.under(at.x / size.w, at.y / size.h) ?? []) {
+): readonly (readonly Placed[])[] {
+  if (at.x < 0 || at.y < 0 || at.x > size.w || at.y > size.h) return []
+  return (stood?.under(at.x / size.w, at.y / size.h) ?? []).flatMap(({ shot, id }) => {
     const chain = shot === slide ? ancestorsOf(geometry, id as doom.NodeId) : []
     const last = chain.at(-1)
-    if (last !== undefined && paints(last) && !locked(last.id)) return chain
-  }
-  return null
+    return last !== undefined && paints(last) && !locked(last.id) ? [chain] : []
+  })
 }
 
 const without = (layers: readonly doom.Resolved[], id: string): readonly doom.Resolved[] =>

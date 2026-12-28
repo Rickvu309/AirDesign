@@ -31,6 +31,7 @@ export {
 export { type Drawing, drawIntent, iconIntent, iconSwapIntents, insertionTarget } from "./create-intents"
 export { type CropGrip, cropDrag, cropModeWrites, cropShown, croppedPaint, fitWrites } from "./crop-drag"
 export { lineEndDrag } from "./line-end-drag"
+export { holdsPicture } from "./pressed-target"
 export { movable, moveWrites, movedBy } from "./move-writes"
 export { framed } from "./selection-frame"
 export { type TransformInput, transformedBy } from "./transform-drag"

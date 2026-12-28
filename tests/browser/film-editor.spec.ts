@@ -83,6 +83,12 @@ test("play answers every press, and plays a film to the end it has after a chang
   await page.keyboard.press(" ")
   await expect(length).toHaveAttribute("aria-valuetext", filmTimeCopy.lasts(4 / 2))
   await expect(play!).toBeVisible()
+
+  await page.getByRole("button", { name: undoCopy.redo }).click()
+  await expect(clock(page)).toContainText("/ 0:03.5")
+  await page.keyboard.press(" ")
+  await expect(pause!).toBeVisible()
+  await expect(length).toHaveAttribute("aria-valuetext", filmTimeCopy.lasts(3 / 2))
 })
 
 test("a click on the speaker mutes, resting on it opens volume and music, and it closes when the hand leaves", async ({

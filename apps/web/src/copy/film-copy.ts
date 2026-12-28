@@ -173,6 +173,7 @@ export const filmCopy = {
     },
   },
   screens: {
+    drop: "Drop to put it here instead. Every move stays.",
     swapping: "Putting in the new screenshot",
     swapped: "New screenshot in.",
     same: "This screenshot shows the same as the one in the video.",

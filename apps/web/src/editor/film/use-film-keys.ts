@@ -24,14 +24,16 @@ export function useFilmKeys(
   { held, shut, change, take }: Answers,
 ) {
   const inPicture = useRef(false)
+  const byPointer = useRef(false)
   const down = useLatestCallback((event: KeyboardEvent) => {
+    if (event.key === "Tab") byPointer.current = false
     if (film === null || composing(event) || typing(event.target)) return
     if (event.target instanceof Element && event.target.closest("[data-aira-panel]") !== null) return
     const gesture = gestureFor(event, "film")
     if (gesture === null || (held.current && !always.has(gesture)) || !editorOwnsKey(event)) return
     if (gesture === "film-play" && event.target instanceof HTMLElement) {
       const pressed = event.target.closest<HTMLElement>("button:not([data-film-shot] *), a")
-      if (pressed?.matches(":focus-visible") === true) return
+      if (!byPointer.current && pressed?.matches(":focus-visible") === true) return
       pressed?.blur()
     }
     const changed = slideChangeOf(gesture)
@@ -49,7 +51,8 @@ export function useFilmKeys(
     if (gesture === "film-end") scrub(lengthOf(film) - 1)
   })
   useEffect(() => {
-    const pressed = ({ target }: Event) => {
+    const pressed = ({ target, type }: Event) => {
+      if (type === "pointerdown") byPointer.current = true
       if (!(target instanceof Element)) return
       if (target.closest("[data-film-touch]") !== null) inPicture.current = true
       else if (target.closest("[data-film-shot]") !== null) inPicture.current = false
