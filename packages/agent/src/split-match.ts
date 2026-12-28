@@ -69,12 +69,21 @@ function untouched(film: readonly Part[], was: readonly Part[]): Map<Thing, Thin
     a.thing.sort === b.thing.sort &&
     a.thing.text === b.thing.text &&
     alike(a.held.props.fills, b.held.props.fills, 0)
-  for (const one of film)
-    for (const other of free) {
-      if (!near(one, other)) continue
+  const nameOf = ({ held: { name } }: Part) => name.replace(/ \d+$/u, "")
+  const standing = (a: Part, b: Part) => {
+    const [mine, its] = [a.held.props.box, b.held.props.box]
+    if (mine === undefined || its === undefined || a.thing.sort !== b.thing.sort || nameOf(a) !== nameOf(b))
+      return false
+    const off = [a.x - b.x, a.x + mine.w - b.x - its.w, a.x + mine.w / 2 - b.x - its.w / 2]
+    return off.some((each) => Math.abs(each) < same) && Math.abs(a.y + mine.h / 2 - b.y - its.h / 2) < its.h / 2
+  }
+  for (const fits of [near, standing])
+    for (const one of film) {
+      if (found.has(one.thing)) continue
+      const other = [...free].find((each) => fits(one, each))
+      if (other === undefined) continue
       found.set(one.thing, other.thing)
       free.delete(other)
-      break
     }
   return found
 }

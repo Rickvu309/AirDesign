@@ -2,7 +2,8 @@ import type * as doom from "@airdesign/doom"
 
 import { hex } from "./split-layers.js"
 import { apart, type Both, fine, isUnsure, type Match, type Part, saysOf, type ScreenPart } from "./split-match.js"
-import { alike, mergedLooks, mergedText, recoloured, sameWords } from "./split-merge.js"
+import { alike, mergedLooks, mergedText, recoloured } from "./split-merge.js"
+import { misread, sameWords } from "./split-says.js"
 
 type Box = doom.Props["box"]
 export type Values = Record<string, unknown>
@@ -74,6 +75,7 @@ function wordsAfter(own: Part, { old, fresh }: Both, { scale, sharp }: Fit): Red
       ...(isUnsure(fresh) && reads !== says ? { unsure: says } : {}),
     }
   }
+  if (then.text === undefined && reads !== "" && !misread(written.chars, reads)) return { values: {}, kept: true }
   if (next.text !== undefined) {
     const merged = mergedText(written, then.text ?? { ...next.text, chars: written.chars }, next.text, { off, sharp })
     const kept = merged.kept === true ? ({ kept: true } as const) : {}

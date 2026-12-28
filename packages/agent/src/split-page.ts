@@ -1,5 +1,5 @@
-import { reworded } from "./split-hidden.js"
-import { hasLetters } from "./split-lines.js"
+import { rewordedIn } from "./split-says.js"
+import { hasLetters } from "./split-units.js"
 import type { Split } from "./split-layers.js"
 
 export const snap = 0.03
@@ -7,6 +7,9 @@ const leastShared = 0.2
 const plenty = 0.5
 const leastRead = 5
 const samePlace = 0.02
+const sameColumn = 0.004
+const leastMenu = 3
+const larger = 1.3
 const edges = {
   wide: { left: 0.2, top: 0.07, bottom: 0.07 },
   tall: { left: 0, top: 0.12, bottom: 0.22 },
@@ -34,7 +37,30 @@ function onMenu({ box }: Line, { width, height }: Split): boolean {
   return box.x + box.w <= left * width || box.y + box.h <= top * width || box.y >= height - bottom * width
 }
 
-const largestOf = (lines: readonly Line[]) => lines.toSorted((a, b) => b.size - a.size || a.box.y - b.box.y)[0]
+function headingsOf(lines: readonly Line[], { width, height }: Split): string {
+  const usual = middleOf(lines.map(({ size }) => size))
+  const left = (height > width ? edges.tall : edges.wide).left * width
+  const found = lines.filter(({ size, box }) => size > larger * usual && box.x + box.w > left)
+  return found
+    .map(({ text }) => text)
+    .toSorted()
+    .join("\n")
+}
+
+function sideMenu(still: readonly Line[], { width, layers }: Split): ReadonlySet<string> {
+  const words = layers.filter(({ kind }) => kind === "words")
+  const columnOf = ({ box, size }: Line) =>
+    still.filter((each) => Math.abs(each.box.x - box.x) < sameColumn * width && Math.abs(each.size - size) < 1)
+  const isAlone = ({ box }: Line) =>
+    !words.some((each) => each.box !== box && Math.abs(each.box.y + each.box.h / 2 - box.y - box.h / 2) < box.h / 2)
+  const isEdge = ({ box }: Line) =>
+    [-1, 1].some((side) => words.every((each) => (each.box.x - box.x) * side <= sameColumn * width))
+  const found = still.flatMap((each) => {
+    const own = columnOf(each)
+    return own.length >= leastMenu && isEdge(each) && own.filter(isAlone).length > own.length / 2 ? own : []
+  })
+  return new Set(found.map(({ text }) => text))
+}
 
 export function isSamePage(before: Split, after: Split): boolean {
   const [was, now] = [saidOnce(before, true), saidOnce(after, true)]
@@ -42,10 +68,9 @@ export function isSamePage(before: Split, after: Split): boolean {
     const [[x, y], [left, top]] = [placeIn(one, before), placeIn(other, after)]
     return Math.abs(x - left) < samePlace && Math.abs(y - top) < samePlace
   }
-  const isMenu = (text: string) => {
-    const [old, fresh] = [was.get(text), now.get(text)]
-    return old !== undefined && fresh !== undefined && onMenu(old, before) && inPlace(old, fresh)
-  }
+  const still = [...was.values()].filter((each) => now.has(each.text) && inPlace(each, now.get(each.text)!))
+  const aside = sideMenu(still, before)
+  const isMenu = (text: string) => aside.has(text) || still.some((each) => each.text === text && onMenu(each, before))
   const [old, fresh] = [was, now].map((lines) => [...lines.values()].filter(({ text }) => !isMenu(text))) as [
     Line[],
     Line[],
@@ -53,8 +78,9 @@ export function isSamePage(before: Split, after: Split): boolean {
   const least = Math.min(old.length, fresh.length)
   if (least === 0) return true
   const shared = fresh.filter(({ text }) => was.has(text)).length
-  const title = largestOf(old)!.text === largestOf(fresh)!.text
-  if (title || shared >= leastShared * least) return shared > 0
+  const [heading, title] = [headingsOf([...was.values()], before), headingsOf([...now.values()], after)]
+  if ((heading !== "" && heading === title) || shared >= leastShared * least) return true
+  const reworded = rewordedIn(old.map(({ text }) => text))
   const placed = fresh.filter((line) =>
     old.some((each) => inPlace(each, line) || reworded(each.text, line.text)),
   ).length

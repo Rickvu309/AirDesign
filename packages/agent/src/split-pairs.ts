@@ -1,4 +1,6 @@
-import { hasLetters, type Lines, rowsOf } from "./split-lines.js"
+import { type Lines, rowsOf } from "./split-lines.js"
+import { hasLetters, isWritten } from "./split-units.js"
+import { saidBy } from "./split-says.js"
 
 export type Sort = "words" | "picture" | "shape" | "group"
 type Spot = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
@@ -24,8 +26,6 @@ const closer = 0.01
 const lower = 4
 const sameHeight = 0.1
 
-const isWritten = ({ sort }: Thing) => sort === "words" || sort === "picture"
-const readsOf = ({ text, reads }: Thing) => (text === "" ? (reads ?? "") : text)
 const middle = ({ box }: Thing) => [box.x + box.w / 2, box.y + box.h / 2] as const
 
 function apart(a: Thing, b: Thing): number {
@@ -118,13 +118,12 @@ export function pairsOf(now: readonly Thing[], was: readonly Thing[], given: rea
       [...things].filter(({ sort }) => sort === "words"),
       ({ text }) => text,
     )
+  const [saidNow, saidWas] = [wordsBy(now), wordsBy(was)]
+  const isOnly = ({ text }: Thing) => saidNow.get(text)?.length === 1 && saidWas.get(text)?.length === 1
   const sayingOnce = () => {
-    const known = wordsBy(was)
-    const found = [...wordsBy(now)].flatMap(([text, [a, ...more]]) => {
-      const [b, ...others] = known.get(text) ?? []
-      return a !== undefined && b !== undefined && more.length + others.length === 0 && hasLetters(a)
-        ? [{ now: a, was: b }]
-        : []
+    const found = [...saidNow].flatMap(([text, [a]]) => {
+      const [b] = saidWas.get(text) ?? []
+      return a !== undefined && b !== undefined && isOnly(a) && hasLetters(a) ? [{ now: a, was: b }] : []
     })
     for (const each of rows.settled(found)) pair(each.now, each.was)
   }
@@ -199,8 +198,13 @@ export function pairsOf(now: readonly Thing[], was: readonly Thing[], given: rea
   }
 
   for (const each of given) pair(each.now, each.was)
+  for (const each of rows.joined) if (each.now.sort === each.was.sort) pair(each.now, each.was)
   sayingOnce()
   elsewhere = rows.elsewhere([...pairs])
+  for (const each of rows.seatsOf(
+    pairs.filter(({ now: a, was: b }) => hasLetters(a) && a.text === b.text && isOnly(a)),
+  ))
+    pair(each.now, each.was)
   holdersOf()
   heldIn()
   take(
@@ -210,8 +214,8 @@ export function pairsOf(now: readonly Thing[], was: readonly Thing[], given: rea
   )
   sayingTheSame(true)
   nearest(
-    (each) => readsOf(each) !== "",
-    readsOf,
+    (each) => saidBy(each) !== "",
+    saidBy,
     (a, b) => a.sort !== b.sort || a.sort === "picture",
   )
   holdersOf()

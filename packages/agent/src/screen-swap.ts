@@ -40,6 +40,15 @@ const noChange = {
   stale: [],
 } as const
 
+function turnedWith(box: doom.Props["box"], { x, y, w, h }: TraceCrop): doom.Props["box"] {
+  const across = (x + w / 2 - box.w / 2) * (box.flipH ? -1 : 1)
+  const down = (y + h / 2 - box.h / 2) * (box.flipV ? -1 : 1)
+  const turn = (box.rotation * Math.PI) / 180
+  const middleX = box.x + box.w / 2 + across * Math.cos(turn) - down * Math.sin(turn)
+  const middleY = box.y + box.h / 2 + across * Math.sin(turn) + down * Math.cos(turn)
+  return { ...box, x: middleX - w / 2, y: middleY - h / 2, w, h }
+}
+
 function wholeSwap(layer: doom.Node, asset: StoredPicture, [was, now]: readonly [doom.Natural, doom.Natural]): Swapped {
   const [box, image] = [doom.propOf(layer, "box")!, shownImage(layer)!]
   const { at, crop: seen } = shownOf(layer, box, was)
@@ -49,13 +58,14 @@ function wholeSwap(layer: doom.Node, asset: StoredPicture, [was, now]: readonly 
   const high = Math.min(1, h / taller)
   const fills = (given: Partial<typeof image>) =>
     doom.propOf(layer, "fills")!.map((each) => (each === image ? { ...paint, ...given, asset } : each))
-  const same = Math.abs(taller - 1) < snap || image.fit === "tile" || box.rotation !== 0
+  const same = Math.abs(taller - 1) < snap || image.fit === "tile"
   const shown = high === 1 && seen === undefined ? undefined : { x, y: Math.min(y / taller, 1 - high), w, h: high }
+  const tall = h > taller ? (at.h * taller) / h : at.h
   const props = same
     ? { fills: fills(image) }
     : {
         fills: fills(shown === undefined ? { fit: "fill" } : { fit: "crop", crop: shown }),
-        box: { ...box, x: box.x + at.x, y: box.y + at.y, w: at.w, h: h > taller ? (at.h * taller) / h : at.h },
+        box: turnedWith(box, { ...at, h: tall }),
       }
   const names = new Map([[layer.id, doom.propOf(layer, "name") ?? ""]])
   const intent = { op: "redraw", target: layer.id, props: new Map([[layer.id, props]]), added: [], gone: [] } as const

@@ -1,5 +1,7 @@
 import * as doom from "@airdesign/doom"
 
+import { sameWords } from "./split-says.js"
+
 type Fields = Readonly<Record<string, unknown>>
 type Text = doom.Props["text"]
 
@@ -33,9 +35,6 @@ function mergedFields<T extends object>(film: T, was: T, now: T, off: number): T
     }),
   ) as T
 }
-
-const closed = (text: string) => text.replaceAll(/\s+/gu, "")
-export const sameWords = (a: string, b: string) => closed(a) === closed(b)
 
 export type Merged<Value> = { readonly value?: Value; readonly kept?: true; readonly unlike?: true }
 

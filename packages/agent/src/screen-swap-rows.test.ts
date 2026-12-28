@@ -2,8 +2,8 @@ import * as doom from "@airdesign/doom"
 import { describe, expect, it } from "vitest"
 
 import type { SplitPart } from "./index.js"
-import { splitDeck } from "./testing/split-deck.js"
 import { splitScreen } from "./testing/split-screen.js"
+import { swappedFilm } from "./testing/swapped-film.js"
 
 type Words = Extract<SplitPart, { readonly kind: "words" }>
 type Row = readonly [name: string, status: string, amount: string]
@@ -48,45 +48,21 @@ const invoices: readonly Row[] = [
   ["Lune Bakery", "Paid", "€100"],
 ]
 const newest: Row = ["Moss Tin", "Open", "€400"]
-const image = "brand:spotify.com"
 
 async function filmed(old: Screen) {
-  const deck = await splitDeck()
-  const { run, later, fold } = deck
-  later.push(old)
-  const box = "{ x: 300, y: 100, w: 1200, h: 800 }"
-  const made = await run(
-    `split({ target: insert({ parent: slide, kind: "picture", name: "Invoices", fill: { image: "brand:acme.example" }, box: ${box} }) })`,
-  )
-  const id = made.result.id as doom.NodeId
-  const seen = (
-    parent: doom.NodeId = id,
-    from = { x: 0, y: 0 },
-  ): { id: string; text?: string; x: number; y: number }[] =>
-    doom.childrenOf(fold(), parent).flatMap((node) => {
-      if (doom.propOf(node, "hidden") === true) return []
-      const box = doom.propOf(node, "box")!
-      const at = { x: from.x + box.x, y: from.y + box.y }
-      const text = doom.propOf(node, "text")?.chars
-      return [{ id: node.id, ...(text === undefined ? {} : { text }), ...at }, ...seen(node.id, at)]
-    })
+  const film = await swappedFilm(old)
   const table = () => {
     const rows = new Map<number, string[]>()
-    for (const { text, x, y } of seen().toSorted((a, b) => a.y - b.y || a.x - b.x))
+    for (const { text, x, y } of film.seen().toSorted((a, b) => a.y - b.y || a.x - b.x))
       if (text !== undefined && text !== "Invoices" && x > 250)
         rows.set(Math.round(y), [...(rows.get(Math.round(y)) ?? []), text])
     return [...rows.values()].map((row) => row.join(" "))
   }
   const cell = (name: string, column: number) => {
-    const row = seen().find(({ text }) => text === name)!
-    return seen().find(({ x, y }) => Math.abs(x - columns[column]!) < 1 && Math.abs(y - row.y) < 1)!.id
+    const row = film.seen().find(({ text }) => text === name)!
+    return film.seen().find(({ x, y }) => Math.abs(x - columns[column]!) < 1 && Math.abs(y - row.y) < 1)!.id
   }
-  const edit = async (script: string) => expect((await run(script)).ok).toBe(true)
-  const swap = (now: Screen, was = old) => {
-    later.push(was, now)
-    return run(`split({ target: "${id}", image: "${image}" })`)
-  }
-  return { ...deck, id, seen, table, cell, edit, swap }
+  return { ...film, table, cell }
 }
 
 describe("a list whose rows moved", () => {
@@ -168,7 +144,7 @@ describe("a list whose rows moved", () => {
     await edit(`insert({ parent: slide, kind: "shape", name: "Cover", fill: "#111111", box: ${box} })`)
     const { result } = await swap(screen([newest, ...invoices]))
     expect(table()).toContain("Oak Works Open")
-    expect(result.out).toEqual(['"€200"'])
+    expect(result.out).toEqual(['"€200"', '"€400"'])
   })
 })
 

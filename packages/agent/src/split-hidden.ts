@@ -1,21 +1,14 @@
 import type * as doom from "@airdesign/doom"
 
-import { hasLetters, inColumn, type Rows, rowsOf } from "./split-lines.js"
+import { type Rows, rowsOf } from "./split-lines.js"
 import { fine, type Match, type Part, type ScreenPart } from "./split-match.js"
-import { sameWords } from "./split-merge.js"
 import type { Pair, Thing } from "./split-pairs.js"
+import { hasLetters, isWritten } from "./split-units.js"
+import { misread, rewordedIn, sameWords, saidBy } from "./split-says.js"
 
 const mostly = 0.5
 const stillThere = 0.004
 const covering = 0.6
-
-const wordsIn = (text: string) => new Set(text.toLowerCase().match(/[\p{L}\p{N}]{2,}/gu) ?? [])
-
-export function reworded(a: string, b: string): boolean {
-  const [one, other] = [wordsIn(a), wordsIn(b)]
-  const both = [...one].filter((word) => other.has(word) && hasLetters({ text: word })).length
-  return both > 0 && both >= mostly * Math.min(one.size, other.size)
-}
 
 export function covered({ box: over }: Thing, { box: under }: Thing): number {
   const wide = Math.min(over.x + over.w, under.x + under.w) - Math.max(over.x, under.x)
@@ -23,14 +16,14 @@ export function covered({ box: over }: Thing, { box: under }: Thing): number {
   return wide <= 0 || high <= 0 ? 0 : (wide * high) / (under.w * under.h)
 }
 
-const covers = (over: Thing, under: Thing) => covered(over, under) >= covering
+export const isOver = (over: Thing, under: Thing) => covered(over, under) >= covering
 
 function placesOf(rows: Rows, pairs: readonly Pair[], once: ReadonlySet<string>) {
   const [byWas, byNow] = [
     new Map(pairs.map((each) => [each.was, each])),
     new Map(pairs.map((each) => [each.now, each])),
   ]
-  const named = pairs.filter(({ now, was }) => now.text === was.text && once.has(now.text))
+  const named = pairs.filter(({ now, was }) => saidBy(now) === saidBy(was) && once.has(saidBy(now)))
   const isNamed = new Set(named)
   const nameOf = (mates: readonly Thing[], known: ReadonlyMap<Thing, Pair>) =>
     mates.flatMap((at) => known.get(at) ?? []).filter((pair) => isNamed.has(pair))
@@ -55,75 +48,89 @@ function placesOf(rows: Rows, pairs: readonly Pair[], once: ReadonlySet<string>)
   }
 }
 
+const isName = (text: string) => hasLetters({ text }) || /\d\D?\d\D?\d/u.test(text)
+
 function saidOnce(sides: readonly (readonly Thing[])[]): ReadonlySet<string> {
   const counts = sides.map((things) => {
     const found = new Map<string, number>()
-    for (const { sort, text } of things) if (sort === "words") found.set(text, (found.get(text) ?? 0) + 1)
+    for (const text of things.map(saidBy)) found.set(text, (found.get(text) ?? 0) + 1)
     return found
   })
   return new Set(
-    [...counts[0]!.keys()].filter((text) => hasLetters({ text }) && counts.every((found) => found.get(text) === 1)),
+    [...counts[0]!.keys()].filter((text) => isName(text) && counts.every((found) => found.get(text) === 1)),
   )
 }
 
-const isWritten = ({ thing }: Part) => thing.sort === "words" || thing.sort === "picture"
+const isWrittenPart = ({ thing }: Part) => isWritten(thing)
 
 function unseen(own: Part, { above }: Match, over: readonly Thing[]): boolean {
   const out = ({ held: { props } }: Part) => props.hidden === true || props.opacity === 0
-  return out(own) || above(own).some(out) || over.some((each) => covers(each, own.thing))
+  return out(own) || above(own).some(out) || over.some((each) => isOver(each, own.thing))
 }
 
-export function keptOut(match: Match, over: (own: Part) => readonly Thing[]): ReadonlySet<ScreenPart> {
-  const { was, now, pairs, isNew, oldOf, freshOf, filmFor } = match
-  const things = (parts: readonly Part[]) => parts.map(({ thing }) => thing)
-  const [fresh, old] = [now.filter(isWritten), was.filter(isWritten)]
-  const isAway = (part: ScreenPart) => {
-    const own = filmFor(part)
-    return (
-      own === undefined ||
-      (part.thing.sort === "words" && !sameWords(own.thing.text, part.thing.text)) ||
-      unseen(own, match, over(own))
-    )
+function isAway(match: Match, over: (own: Part) => readonly Thing[]) {
+  return (part: ScreenPart) => {
+    const own = match.filmFor(part)
+    if (own === undefined || unseen(own, match, over(own))) return true
+    const [mine, its] = [own.thing.text, saidBy(part.thing)]
+    if (mine === "" || its === "" || sameWords(mine, its)) return false
+    return part.thing.sort === "words" || !misread(mine, its)
   }
-  const away = new Set(old.filter(isAway))
+}
+
+export type KeptOut = { readonly out: ReadonlySet<ScreenPart>; readonly astray: ReadonlySet<ScreenPart> }
+
+export function keptOut(match: Match, over: (own: Part) => readonly Thing[]): KeptOut {
+  const { was, now, pairs, isNew, oldOf, freshOf } = match
+  const things = (parts: readonly Part[]) => parts.map(({ thing }) => thing)
+  const [fresh, old] = [now.filter(isWrittenPart), was.filter(isWrittenPart)]
+  const away = new Set(old.filter(isAway(match, over)))
   const out = new Set<ScreenPart>()
-  if (away.size === 0) return out
-  const rows = rowsOf(things(fresh), things(old))
+  if (away.size === 0) return { out, astray: out }
+  const rows = rowsOf(things(now), things(was))
   const { rowOf, isKnown, isTaken } = placesOf(rows, pairs, saidOnce([things(now), things(was)]))
+  const reworded = rewordedIn(things(old).map(saidBy))
   const shown = (part: ScreenPart) => {
     const from = oldOf(part)
-    return from !== undefined && !away.has(from) && sameWords(from.thing.text, part.thing.text)
+    return from !== undefined && !away.has(from) && sameWords(saidBy(from.thing), saidBy(part.thing))
   }
   const risky = fresh.filter((part) => !shown(part))
   for (const from of away) {
     const { thing } = from
-    const row = rowOf(thing)
-    const next = freshOf(from)
+    const [says, next, row] = [saidBy(thing), freshOf(from), rowOf(thing)]
     const wanders =
-      thing.text !== "" &&
-      (next === undefined || !sameWords(next.thing.text, thing.text)) &&
-      !old.some((each) => !away.has(each) && each.thing.text === thing.text)
+      says !== "" &&
+      (next === undefined || !sameWords(saidBy(next.thing), says)) &&
+      !old.some((each) => !away.has(each) && saidBy(each.thing) === says)
     const known = isKnown(thing)
     const inRow = row === undefined ? [] : rows.fresh.mates(row.now)
     const listed = rows.old.mates(thing).length > 0
+    const looksLike = (own: Thing) => says !== "" && own.sort !== thing.sort && misread(saidBy(own), says)
     for (const part of risky) {
+      if (known && part === next) continue
       const own = part.thing
-      const seat = own.box.w > 0 && inColumn(own, thing)
+      const seat = (saidBy(own) !== "" || says === "") && rows.seated(own, thing)
       const could = known
-        ? (isNew(part) && seat && inRow.includes(own)) || (wanders && own.text === thing.text)
-        : (own.text !== "" && own.text === thing.text) ||
-          reworded(own.text, thing.text) ||
+        ? (seat && inRow.includes(own)) ||
+          (wanders && (saidBy(own) === says || looksLike(own) || (isNew(part) && reworded(says, saidBy(own)))))
+        : (says !== "" && saidBy(own) === says) ||
+          looksLike(own) ||
+          reworded(says, saidBy(own)) ||
           (listed && seat && !isTaken(own))
       if (could) out.add(part)
     }
   }
   for (const part of risky) {
     if (!isNew(part) || rows.fresh.mates(part.thing).length === 0) continue
-    const peers = old.filter(({ thing }) => inColumn(thing, part.thing) && rows.old.mates(thing).length > 0)
+    const peers = old.filter(({ thing }) => rows.old.mates(thing).length > 0 && rows.seated(part.thing, thing))
     const gone = peers.filter((each) => away.has(each)).length
     if (gone > 1 && gone >= mostly * peers.length) out.add(part)
   }
-  return out
+  const strays = (part: ScreenPart) => {
+    const from = oldOf(part)
+    return from !== undefined && rows.old.mates(from.thing).length > 0 && !isKnown(from.thing)
+  }
+  return { out, astray: new Set([...out].filter(strays)) }
 }
 
 type Boxes = (own: Part) => doom.Props["box"]
@@ -142,14 +149,14 @@ export function coversOf({ film, known, above }: Match, beside: readonly Pick<Pa
       {
         own: each,
         thing: each.thing,
-        under: lower.filter((other) => isWritten(other) && covers(each.thing, other.thing)),
+        under: lower.filter((other) => isWrittenPart(other) && isOver(each.thing, other.thing)),
       },
     ]
   })
   const over = beside.filter(({ held }) => hides(held))
   const outside = over.map(({ thing }) => ({
     thing,
-    under: film.filter((each) => isWritten(each) && covers(thing, each.thing)),
+    under: film.filter((each) => isWrittenPart(each) && isOver(thing, each.thing)),
   }))
   return [...own, ...outside].filter(({ under }) => under.length > 0)
 }

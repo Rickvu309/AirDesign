@@ -1,23 +1,19 @@
 import type { Pair, Thing } from "./split-pairs.js"
+import { hasLetters, isWritten, onLine, type Unit, unitsIn } from "./split-units.js"
 
-const oneLine = 0.3
 const besideThem = 0.004
 const inStep = 0.6
 const rowsAround = 0.1
 const level = 0.2
-
-const isWritten = ({ sort }: Thing) => sort === "words" || sort === "picture"
-export const hasLetters = ({ text }: Pick<Thing, "text">) => /\p{L}{2}/u.test(text)
+const sameHeight = 0.6
+const numbered = 0.6
+const known = 0.5
 
 const middleOf = ({ box }: Thing) => box.y + box.h / 2
 
-function onLine({ box: a }: Thing, { box: b }: Thing): boolean {
-  return Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > oneLine * Math.min(a.h, b.h)
-}
-
-export function inColumn({ box: a, sort }: Thing, { box: b, sort: other }: Thing): boolean {
+function inColumn({ box: a }: Thing, { box: b }: Thing, across = 0): boolean {
   const off = [a.x - b.x, a.x + a.w - b.x - b.w, a.x + a.w / 2 - b.x - b.w / 2]
-  return sort === other && off.some((each) => Math.abs(each) < besideThem)
+  return off.some((each) => Math.abs(each - across) < besideThem)
 }
 
 function once<Value>(make: (thing: Thing) => Value): (thing: Thing) => Value {
@@ -29,14 +25,34 @@ function once<Value>(make: (thing: Thing) => Value): (thing: Thing) => Value {
 }
 
 export type Lines = {
+  readonly unitOf: (thing: Thing) => Unit | undefined
+  readonly together: (one: Thing, other: Thing) => boolean
   readonly column: (thing: Thing) => readonly Thing[]
   readonly mates: (thing: Thing) => readonly Thing[]
   readonly around: (thing: Thing) => readonly (Thing | undefined)[]
 }
 
+export function inSeat(a: Thing, mine: Unit | undefined, b: Thing, its: Unit | undefined): boolean {
+  if (mine === undefined || its === undefined) return inColumn(a, b)
+  const across = mine.beside || its.beside ? mine.x - its.x : 0
+  const down = a.box.y - mine.y - (b.box.y - its.y)
+  return inColumn(a, b, across) && Math.abs(down) < sameHeight * Math.max(a.box.h, b.box.h)
+}
+
 function linesIn(things: readonly Thing[]): Lines {
   const written = things.filter(isWritten)
-  const column = once((thing) => written.filter((each) => inColumn(thing, each)))
+  const units = unitsIn(things)
+  const unitOf = (thing: Thing) => units.get(thing)
+  const free = written.filter((each) => !units.has(each))
+  const column = once((thing) => {
+    const own = unitOf(thing)
+    return written.filter(
+      (each) =>
+        each.sort === thing.sort &&
+        (unitOf(each) === undefined) === (own === undefined) &&
+        inSeat(thing, own, each, unitOf(each)),
+    )
+  })
   const pace = new Map<Thing, Map<Thing, boolean>>()
   const walks = (one: Thing, other: Thing) => {
     const [own, its] = [column(one), column(other)]
@@ -53,11 +69,21 @@ function linesIn(things: readonly Thing[]): Lines {
     pace.set(first, (pace.get(first) ?? new Map<Thing, boolean>()).set(second, found))
     return found
   }
+  const mates = once(
+    (thing) =>
+      unitOf(thing)?.members.filter((each) => each !== thing) ??
+      free.filter((each) => each !== thing && onLine(thing, each) && walks(thing, each)),
+  )
   return {
+    unitOf,
+    together: (one, other) => {
+      const [own, its] = [unitOf(one), unitOf(other)]
+      return own === undefined && its === undefined ? onLine(one, other) : own?.members === its?.members
+    },
     column,
-    mates: once((thing) => written.filter((each) => each !== thing && onLine(thing, each) && walks(thing, each))),
+    mates,
     around: once((thing) => {
-      const row = column(thing).toSorted((a, b) => a.box.y - b.box.y)
+      const row = column(thing).toSorted((a, b) => a.box.y - b.box.y || a.box.x - b.box.x)
       const at = row.indexOf(thing)
       return [row[at - 1], row[at + 1]]
     }),
@@ -91,13 +117,55 @@ export function rowsOf(now: readonly Thing[], was: readonly Thing[]) {
     })
   const [variedNow, variedWas] = [varied(fresh), varied(old)]
   const names = (pair: Pair) => Math.min(variedNow(pair.now), variedWas(pair.was)) ** 2
+  const seated = (a: Thing, b: Thing) => inSeat(a, fresh.unitOf(a), b, old.unitOf(b))
+  const heldBy = (lines: Lines, things: readonly Thing[]) => [
+    ...new Set(things.flatMap((each) => (lines.unitOf(each) === undefined ? [] : [lines.unitOf(each)!.members]))),
+  ]
+  const joinedUnits = () => {
+    const theirs = heldBy(old, was)
+    const found = heldBy(fresh, now).flatMap((mine) =>
+      theirs.flatMap((its) => {
+        const seats = mine.flatMap((a) => {
+          const b = its.find((each) => seated(a, each))
+          return b === undefined ? [] : [{ now: a, was: b }]
+        })
+        const same = seats.filter((pair) => pair.now.text !== "" && pair.now.text === pair.was.text)
+        const worth = same.reduce(
+          (sum, { now: { text } }) => sum + rare(text) * (hasLetters({ text }) ? 1 : numbered),
+          0,
+        )
+        return worth < known ? [] : [{ mine, its, seats, worth }]
+      }),
+    )
+    const taken = new Set<readonly Thing[]>()
+    return found
+      .toSorted((a, b) => b.worth - a.worth)
+      .filter(({ mine, its }) => {
+        const free = !taken.has(mine) && !taken.has(its)
+        if (free) taken.add(mine).add(its)
+        return free
+      })
+  }
+  const joins = joinedUnits()
+  const joinOf = new Map(joins.flatMap(({ mine, its }) => [[mine, its] as const, [its, mine] as const]))
   return {
     fresh,
     old,
+    seated,
+    joined: joins.flatMap(({ seats }) => seats),
     alike: (a: Thing, b: Thing) => {
       const [[above, below], [over, under]] = [fresh.around(a), old.around(b)]
       return inCommon(a, b, false) + rowsAround * (inCommon(above, over, true) + inCommon(below, under, true))
     },
+    seatsOf: (pairs: readonly Pair[]): Pair[] =>
+      pairs
+        .toSorted((a, b) => names(b) - names(a))
+        .flatMap(({ now: name, was: named }) =>
+          fresh.mates(name).flatMap((a) => {
+            const b = old.mates(named).find((each) => each.sort === a.sort && seated(a, each))
+            return b === undefined ? [] : [{ now: a, was: b }]
+          }),
+        ),
     settled: (pairs: readonly Pair[]) => {
       const [byNow, byWas] = [
         new Map(pairs.map((each) => [each.now, each])),
@@ -110,8 +178,8 @@ export function rowsOf(now: readonly Thing[], was: readonly Thing[]) {
           if (each === undefined) continue
           const together = mine.includes(each.now) && its.includes(each.was)
           const seat = its.includes(each.was)
-            ? fresh.mates(each.now).some((at) => inColumn(at, pair.was))
-            : old.mates(each.was).some((at) => inColumn(at, pair.now))
+            ? fresh.mates(each.now).some((at) => seated(at, pair.was))
+            : old.mates(each.was).some((at) => seated(pair.now, at))
           votes += together ? names(each) : seat ? -names(each) : 0
         }
         return votes > 0
@@ -130,8 +198,11 @@ export function rowsOf(now: readonly Thing[], was: readonly Thing[]) {
           )[0]
       const [ofNow, ofWas] = [once((a) => best(a, fresh.mates(a), byNow)), once((b) => best(b, old.mates(b), byWas))]
       return (a: Thing, b: Thing) => {
+        const [here, there] = [fresh.unitOf(a)?.members, old.unitOf(b)?.members]
+        const [held, holds] = [here && joinOf.get(here), there && joinOf.get(there)]
+        if (held !== undefined || holds !== undefined) return held !== there || holds !== here
         const [mine, its] = [ofNow(a), ofWas(b)]
-        return (mine !== undefined && !onLine(b, mine.was)) || (its !== undefined && !onLine(a, its.now))
+        return (mine !== undefined && !old.together(b, mine.was)) || (its !== undefined && !fresh.together(a, its.now))
       }
     },
   }

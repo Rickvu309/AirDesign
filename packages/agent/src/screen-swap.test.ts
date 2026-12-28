@@ -211,4 +211,15 @@ describe("a new screenshot in the place of an old one", () => {
     expect(doom.propOf(node, "box")).toMatchObject({ x: 500, y: 100, w: 1200, h: expect.closeTo(h, 0) })
     expect(doom.propOf(node, "fills")).toMatchObject([{ kind: "image", ...fill }])
   })
+  it("keeps the shape and the top edge of a turned picture when the new one is shorter", async () => {
+    const { run, fold } = await splitDeck()
+    const box = "{ x: 300, y: 100, w: 1600, h: 600, rotation: 90 }"
+    const { result: id } = await run(
+      `insert({ parent: slide, kind: "picture", name: "Invoices", fill: { image: "brand:acme.example" }, box: ${box} })`,
+    )
+    await run(`split({ target: "${id}", image: "brand:stripe.com" })`)
+    const { x, y, w, h, rotation } = doom.propOf(fold().nodes.get(id as doom.NodeId), "box")!
+    expect([w, h, rotation]).toEqual([1200, expect.closeTo(499.2, 0), 90])
+    expect([x + w / 2 + h / 2, y + h / 2]).toEqual([expect.closeTo(1100 + 300, 0), expect.closeTo(400, 0)])
+  })
 })
