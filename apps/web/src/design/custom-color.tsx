@@ -21,8 +21,11 @@ function Slider({
   value,
   track,
   size,
+  onPointerDown,
   onChange,
   onCommit,
+  onKeyCommit,
+  onCancel,
 }: {
   label: string
   min: number
@@ -30,8 +33,11 @@ function Slider({
   value: number
   track: string
   size?: string
+  onPointerDown?: () => void
   onChange: (value: number) => void
   onCommit: () => void
+  onKeyCommit?: () => void
+  onCancel?: () => void
 }) {
   return (
     <div className="relative h-3">
@@ -46,10 +52,12 @@ function Slider({
         step={1}
         aria-label={label}
         value={value}
+        onPointerDown={onPointerDown}
         onChange={(event) => onChange(Number(event.target.value))}
         onPointerUp={onCommit}
+        onPointerCancel={onCancel}
         onKeyUp={(event) => {
-          if (event.key.startsWith("Arrow") || event.key === "Home" || event.key === "End") onCommit()
+          if (event.key.startsWith("Arrow") || event.key === "Home" || event.key === "End") (onKeyCommit ?? onCommit)()
         }}
         className={thumb}
       />
@@ -72,22 +80,45 @@ const areaSteps: Readonly<Record<string, readonly [number, number]>> = {
   ArrowUp: [0, 1],
 }
 
+let colorStepSessions = 0
+
 export function CustomColor({
   value,
   palette,
   onPick,
+  onDraft,
+  onCancelDraft,
 }: {
   value: doom.Color | undefined
   palette: Palette
-  onPick: (color: doom.Color) => void
+  onPick: (color: doom.Color, options?: { readonly step?: string }) => void
+  onDraft?: ((color: doom.Color) => void) | undefined
+  onCancelDraft?: (() => void) | undefined
 }) {
   const start = value === undefined ? "FFFFFF" : shownHex(value, palette.templateColors)
   const [hsv, setHsv] = useState<Hsv>(() => hsvOf(start))
   const [typed, setTyped] = useState<string | null>(null)
   const latest = useRef(hsv)
   const dragging = useRef(false)
+  const hueDragging = useRef(false)
+  const dragStart = useRef<Hsv | null>(null)
+  const draftActive = useRef(false)
   const areaRef = useRef<HTMLDivElement>(null)
+  const areaCapture = useRef<number | null>(null)
+  const arrowStep = useRef<string | null>(null)
+  const cancelRef = useRef<() => void>(() => undefined)
+  const cancelDraftRef = useRef(onCancelDraft)
   const Eyedropper = dropperOf()
+
+  function clearArrowStep() {
+    arrowStep.current = null
+  }
+
+  function nextArrowStep(repeat: boolean): string {
+    if (repeat && arrowStep.current !== null) return arrowStep.current
+    arrowStep.current = `color:${String((colorStepSessions += 1))}`
+    return arrowStep.current
+  }
 
   useEffect(() => {
     areaRef.current?.focus()
@@ -95,7 +126,7 @@ export function CustomColor({
 
   const seen = useRef(start)
   useEffect(() => {
-    if (dragging.current || seen.current === start) return
+    if (dragging.current || hueDragging.current || seen.current === start) return
     seen.current = start
     latest.current = hsvOf(start)
     setHsv(latest.current)
@@ -106,11 +137,65 @@ export function CustomColor({
     setHsv(next)
   }
 
-  function commit() {
-    const color: doom.Hex = `#${hexOf(latest.current).toLowerCase()}`
-    if (value !== undefined && doom.sameColor(color, value)) return
-    onPick(color)
+  function draft(next: Hsv) {
+    if (onDraft === undefined) return
+    draftActive.current = true
+    const color: doom.Hex = `#${hexOf(next).toLowerCase()}`
+    onDraft(color)
   }
+
+  function commit(stepKey?: string) {
+    const color: doom.Hex = `#${hexOf(latest.current).toLowerCase()}`
+    draftActive.current = false
+    if (value !== undefined && doom.sameColor(color, value)) {
+      onCancelDraft?.()
+      return
+    }
+    onPick(color, stepKey === undefined ? undefined : { step: stepKey })
+  }
+
+  function cancelDrag() {
+    const wasDragging = dragging.current || hueDragging.current || draftActive.current
+    if (!wasDragging) return
+    dragging.current = false
+    hueDragging.current = false
+    draftActive.current = false
+    const capture = areaCapture.current
+    areaCapture.current = null
+    if (capture !== null && areaRef.current?.hasPointerCapture?.(capture))
+      areaRef.current.releasePointerCapture(capture)
+    if (dragStart.current !== null) {
+      show(dragStart.current)
+      dragStart.current = null
+    }
+    onCancelDraft?.()
+  }
+
+  useEffect(() => {
+    cancelRef.current = cancelDrag
+    cancelDraftRef.current = onCancelDraft
+  })
+
+  useEffect(() => {
+    function onWindowKeyDown(event: globalThis.KeyboardEvent) {
+      if (composing(event) || event.key !== "Escape") return
+      if (!dragging.current && !hueDragging.current && !draftActive.current) return
+      event.preventDefault()
+      event.stopPropagation()
+      cancelRef.current()
+    }
+    window.addEventListener("keydown", onWindowKeyDown, true)
+    return () => {
+      window.removeEventListener("keydown", onWindowKeyDown, true)
+      clearArrowStep()
+      if (dragging.current || hueDragging.current || draftActive.current) {
+        dragging.current = false
+        hueDragging.current = false
+        draftActive.current = false
+        cancelDraftRef.current?.()
+      }
+    }
+  }, [])
 
   function placed(event: PointerEvent<HTMLDivElement>): Hsv {
     const box = event.currentTarget.getBoundingClientRect()
@@ -132,11 +217,12 @@ export function CustomColor({
       value: clamp(latest.current.value + step[1] * size),
     }
     show(next)
-    commit()
+    commit(nextArrowStep(event.repeat))
   }
 
   function commitTyped(text: string) {
     setTyped(null)
+    clearArrowStep()
     const color = typedColor(text)
     if (color === null) return
     show(hsvOf(color.slice(1)))
@@ -144,6 +230,7 @@ export function CustomColor({
   }
 
   function dropped() {
+    clearArrowStep()
     void pickScreenColor().then((color) => {
       if (color === null) return
       show(hsvOf(color.slice(1)))
@@ -166,20 +253,36 @@ export function CustomColor({
         className="relative aspect-square cursor-crosshair touch-none rounded-md shadow-[0px_0px_0px_1px_var(--field-edge)]"
         style={{ background: `${areaShade}, #${hexOf({ hue: hsv.hue, saturation: 1, value: 1 })}` }}
         onPointerDown={(event) => {
+          clearArrowStep()
           event.currentTarget.setPointerCapture(event.pointerId)
+          areaCapture.current = event.pointerId
           dragging.current = true
-          show(placed(event))
+          dragStart.current = latest.current
+          const next = placed(event)
+          show(next)
+          draft(next)
         }}
         onPointerMove={(event) => {
-          if (dragging.current) show(placed(event))
+          if (!dragging.current) return
+          const next = placed(event)
+          show(next)
+          draft(next)
         }}
         onPointerUp={(event) => {
           if (!dragging.current) return
           dragging.current = false
-          show(placed(event))
+          areaCapture.current = null
+          dragStart.current = null
+          const next = placed(event)
+          show(next)
           commit()
         }}
+        onPointerCancel={cancelDrag}
         onKeyDown={areaKey}
+        onKeyUp={(event) => {
+          if (areaSteps[event.key] !== undefined) clearArrowStep()
+        }}
+        onBlur={clearArrowStep}
       >
         <span
           className="pointer-events-none absolute size-3 rounded-full border-2 border-white shadow-[0_0_0_1px_var(--black-10)]"
@@ -211,10 +314,29 @@ export function CustomColor({
             max={359}
             value={hsv.hue % 360}
             track={hueTrack}
-            onChange={(hue) => {
-              show({ ...latest.current, hue })
+            onPointerDown={() => {
+              clearArrowStep()
+              hueDragging.current = true
+              dragStart.current = latest.current
             }}
-            onCommit={() => commit()}
+            onChange={(hue) => {
+              if (!hueDragging.current && dragStart.current === null) dragStart.current = latest.current
+              const next = { ...latest.current, hue }
+              show(next)
+              draft(next)
+            }}
+            onCommit={() => {
+              if (!hueDragging.current && !draftActive.current) return
+              hueDragging.current = false
+              dragStart.current = null
+              commit()
+            }}
+            onKeyCommit={() => {
+              hueDragging.current = false
+              dragStart.current = null
+              commit()
+            }}
+            onCancel={cancelDrag}
           />
         </div>
       </div>

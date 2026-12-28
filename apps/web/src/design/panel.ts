@@ -66,10 +66,16 @@ export type PanelPaint =
   | { readonly gradient: PanelGradient }
   | { readonly image: string | true | null }
 
+export type ChangeOptions = {
+  readonly step?: string
+}
+
 export type ControlProps = {
   readonly control: PanelControl
   readonly palette: Palette
-  readonly onChange: (value: unknown) => void
+  readonly onChange: (value: unknown, options?: ChangeOptions) => void
+  readonly onDraft?: ((value: unknown) => void) | undefined
+  readonly onCancelDraft?: (() => void) | undefined
   readonly inner?: (props: ControlProps) => ReactNode
 }
 

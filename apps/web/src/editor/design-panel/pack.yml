@@ -24,10 +24,11 @@ door:
     design-panel.tsx: [DesignPanel]
     design-selection-colors.ts: [colorRows, idsWithColor, replaceColorWrites]
     design-selection-names.ts: [namedColorRows]
+    design-shown.ts: [useDesignShown]
     design-text-values.ts: [shownText, sizeFromHundredths, textWithWeight]
     design-values.ts: [fillWrite]
     hidden-locked.tsx: [heldBack, showWrites]
     panel-title.ts: [panelTitle]
     picture-picker.ts: [pickPicture]
 max_public_names: 21
-max_lines: 2860
+max_lines: 3170

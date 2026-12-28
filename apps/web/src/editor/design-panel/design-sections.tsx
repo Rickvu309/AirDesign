@@ -5,7 +5,7 @@ import { designCopy } from "@/copy/design-copy"
 import { UnionControl } from "@/design/controls/union"
 import { controlViews } from "@/design/control-views"
 import type { Palette } from "@/design/color-choices"
-import type { ControlProps, PanelModel, PanelControl, PanelSection } from "@/design/panel"
+import type { ChangeOptions, ControlProps, PanelModel, PanelControl, PanelSection } from "@/design/panel"
 import { panelSections } from "@/design/panel-order"
 import { foldOpen, setFold, useFolds } from "@/design/panel-folds"
 import { EditorIcon } from "@/components/ui/editor-icons"
@@ -153,12 +153,19 @@ function SectionReset({
   )
 }
 
-export function ControlView({ control, palette, onChange }: ControlProps): ReactNode {
+export function ControlView({ control, palette, onChange, onDraft, onCancelDraft }: ControlProps): ReactNode {
   if (control.field.startsWith("kept."))
     return <p className="text-[length:var(--type-caption)] text-quiet">{control.label}</p>
   const View = controlViews[control.kind]
   return View === undefined ? null : (
-    <View control={control} palette={palette} onChange={onChange} inner={ControlView} />
+    <View
+      control={control}
+      palette={palette}
+      onChange={onChange}
+      onDraft={onDraft}
+      onCancelDraft={onCancelDraft}
+      inner={ControlView}
+    />
   )
 }
 
@@ -195,10 +202,14 @@ function SectionStrips({
   strips,
   palette,
   onChange,
+  onDraft,
+  onCancelDraft,
 }: {
   strips: readonly (readonly PanelControl[])[]
   palette: Palette
-  onChange: (control: PanelControl, value: unknown) => void
+  onChange: (control: PanelControl, value: unknown, options?: ChangeOptions) => void
+  onDraft?: ((control: PanelControl, value: unknown) => void) | undefined
+  onCancelDraft?: (() => void) | undefined
 }) {
   return (
     <div className="flex flex-col gap-2">
@@ -210,7 +221,13 @@ function SectionStrips({
         >
           {strip.map((control) => (
             <div key={control.field} className="min-w-0">
-              <ControlView control={control} palette={palette} onChange={(value) => onChange(control, value)} />
+              <ControlView
+                control={control}
+                palette={palette}
+                onChange={(value, options) => onChange(control, value, options)}
+                onDraft={onDraft === undefined ? undefined : (value) => onDraft(control, value)}
+                onCancelDraft={onCancelDraft}
+              />
             </div>
           ))}
         </div>
@@ -223,6 +240,8 @@ export function ElementDesign({
   model,
   palette,
   onChange,
+  onDraft,
+  onCancelDraft,
   picture = null,
   afterPicture = null,
   titleActions,
@@ -241,7 +260,9 @@ export function ElementDesign({
   afterAlignment?: ReactNode
   selectionColors?: ReactNode
   palette: Palette
-  onChange: (control: PanelControl, value: unknown) => void
+  onChange: (control: PanelControl, value: unknown, options?: ChangeOptions) => void
+  onDraft?: ((control: PanelControl, value: unknown) => void) | undefined
+  onCancelDraft?: (() => void) | undefined
   layerName?: string | undefined
   onLayerName?: ((name: string) => void) | undefined
   block?: string | undefined
@@ -301,10 +322,22 @@ export function ElementDesign({
           return (
             <DesignSection key={section.trait} title={section.label} last={at === last}>
               {fill === undefined ? null : (
-                <UnionControl control={fill} palette={palette} onChange={(value) => onChange(fill, value)} />
+                <UnionControl
+                  control={fill}
+                  palette={palette}
+                  onChange={(value, options) => onChange(fill, value, options)}
+                  onDraft={onDraft === undefined ? undefined : (value) => onDraft(fill, value)}
+                  onCancelDraft={onCancelDraft}
+                />
               )}
               {picture}
-              <SectionStrips strips={section.strips} palette={palette} onChange={onChange} />
+              <SectionStrips
+                strips={section.strips}
+                palette={palette}
+                onChange={onChange}
+                onDraft={onDraft}
+                onCancelDraft={onCancelDraft}
+              />
               {afterPicture}
             </DesignSection>
           )
@@ -312,7 +345,13 @@ export function ElementDesign({
           return (
             <div key={section.trait} data-design-alignment>
               <DesignSection title={null}>
-                <SectionStrips strips={section.strips} palette={palette} onChange={onChange} />
+                <SectionStrips
+                  strips={section.strips}
+                  palette={palette}
+                  onChange={onChange}
+                  onDraft={onDraft}
+                  onCancelDraft={onCancelDraft}
+                />
               </DesignSection>
               <DesignHead actions={titleActions} ruled={afterTitle === null}>
                 {title}
@@ -356,16 +395,26 @@ export function ElementDesign({
                   strips={section.strips.slice(0, imageRow(section) + 1)}
                   palette={palette}
                   onChange={onChange}
+                  onDraft={onDraft}
+                  onCancelDraft={onCancelDraft}
                 />
                 {picture}
                 <SectionStrips
                   strips={section.strips.slice(imageRow(section) + 1)}
                   palette={palette}
                   onChange={onChange}
+                  onDraft={onDraft}
+                  onCancelDraft={onCancelDraft}
                 />
               </>
             ) : (
-              <SectionStrips strips={section.strips} palette={palette} onChange={onChange} />
+              <SectionStrips
+                strips={section.strips}
+                palette={palette}
+                onChange={onChange}
+                onDraft={onDraft}
+                onCancelDraft={onCancelDraft}
+              />
             )}
             {reset === undefined || section.trait === "fills" ? null : (
               <SectionReset control={reset} onChange={onChange} />

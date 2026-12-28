@@ -47,6 +47,7 @@ const toolOf = {
 
 const nudge = 1
 const nudgeFar = 10
+let nudgeSessions = 0
 
 function live(args: KeyArgs): KeyArgs {
   const now = args.client.view()
@@ -61,6 +62,17 @@ export function useCanvasKeys(args: KeyArgs) {
   })
   useEffect(() => {
     let turning: Turning | null = null
+    let nudgeStep: { readonly key: string; readonly ids: string } | null = null
+    function clearNudgeStep() {
+      nudgeStep = null
+    }
+    function nextNudgeStep(ids: readonly doom.NodeId[], repeat: boolean): string {
+      const target = ids.join(",")
+      if (repeat && nudgeStep !== null && nudgeStep.ids === target) return nudgeStep.key
+      const key = `nudge:${String((nudgeSessions += 1))}`
+      nudgeStep = { key, ids: target }
+      return key
+    }
     function settle() {
       if (turning === null) return
       endTurn(turning, latest.current.client, true)
@@ -98,6 +110,7 @@ export function useCanvasKeys(args: KeyArgs) {
         gestureFor(event, "slide")
       if (gesture === null) return
       const handled = () => event.preventDefault()
+      if (gesture !== "nudge" && gesture !== "nudge-far") clearNudgeStep()
       if (arranged(gesture, a)) {
         if (gesture !== "copy" && gesture !== "cut") handled()
         return
@@ -162,10 +175,11 @@ export function useCanvasKeys(args: KeyArgs) {
         handled()
         const by = gesture === "nudge" ? nudge : nudgeFar
         const writes = moveWrites(a.view, a.geometry, a.selection.ids, { x: step.x * by, y: step.y * by })
-        a.client.push(writes)
+        a.client.push(writes, { step: nextNudgeStep(a.selection.ids, event.repeat) })
       }
     }
     function up(event: KeyboardEvent) {
+      if (arrowOf(event.key) !== null) clearNudgeStep()
       if (releases(event, "pan")) latest.current.onSpace(false)
       if (releases(event, "turn-step")) settle()
     }
@@ -184,6 +198,7 @@ export function useCanvasKeys(args: KeyArgs) {
     return () => {
       window.removeEventListener("keydown", down)
       window.removeEventListener("keyup", up)
+      clearNudgeStep()
       settle()
       document.removeEventListener("copy", copied)
       document.removeEventListener("cut", copied)

@@ -51,7 +51,7 @@ export function ColorField({
 export const fieldLook =
   "h-[var(--control-dense)] w-full min-w-0 justify-start gap-2 rounded-[var(--shape-control)] border-0 bg-white px-2 font-normal shadow-[inset_0px_0px_0px_1px_var(--field-edge)] hover:bg-white active:translate-y-0"
 
-export function ColorControl({ control, palette, onChange }: ControlProps) {
+export function ColorControl({ control, palette, onChange, onDraft, onCancelDraft }: ControlProps) {
   const label = useId()
   const named = useId()
   const held = control.mixed ? undefined : doom.readColor(control.value)
@@ -93,6 +93,8 @@ export function ColorControl({ control, palette, onChange }: ControlProps) {
         value={held}
         palette={palette}
         onPick={onChange}
+        onDraft={onDraft}
+        onCancelDraft={onCancelDraft}
         trigger={<Button type="button" variant="ghost" aria-labelledby={`${label} ${named}`} className={fieldLook} />}
       >
         <ColorField id={named} css={css} name={name} inherited={control.inherited} />

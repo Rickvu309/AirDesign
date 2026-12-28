@@ -11,7 +11,7 @@ function presetOf(parent: unknown): string | null {
   return typeof parent.preset === "string" ? parent.preset : null
 }
 
-export function AdjustControl({ control, palette, onChange }: ControlProps) {
+export function AdjustControl({ control, palette, onChange, onDraft, onCancelDraft }: ControlProps) {
   const preset = presetOf(control.parent)
   const defaults = preset === null ? {} : adjustOf(preset)
   const names = Object.keys(defaults).filter(
@@ -36,7 +36,9 @@ export function AdjustControl({ control, palette, onChange }: ControlProps) {
             value: held[name] ?? defaults[name],
           })}
           palette={palette}
-          onChange={(next) => onChange({ ...held, [name]: next })}
+          onChange={(next, options) => onChange({ ...held, [name]: next }, options)}
+          onDraft={onDraft === undefined ? undefined : (next) => onDraft({ ...held, [name]: next })}
+          onCancelDraft={onCancelDraft}
           unit="%"
           kind="count"
           scale={percent}

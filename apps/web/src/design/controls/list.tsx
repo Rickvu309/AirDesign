@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { designCopy } from "@/copy/design-copy"
 import { partControl, type ControlProps } from "@/design/panel"
 
-export function ListControl({ control, palette, onChange, inner }: ControlProps) {
+export function ListControl({ control, palette, onChange, onDraft, onCancelDraft, inner }: ControlProps) {
   const label = useId()
   const desc = control.desc.kind === "list" ? control.desc : null
   const items: readonly unknown[] = Array.isArray(control.value) ? control.value : []
@@ -39,7 +39,16 @@ export function ListControl({ control, palette, onChange, inner }: ControlProps)
             {inner?.({
               control: { ...partControl(control, String(at), desc.item, item), label: designCopy.stop(at + 1) },
               palette,
-              onChange: (next) => onChange(items.map((each, place) => (place === at ? next : each))),
+              onChange: (next, options) =>
+                onChange(
+                  items.map((each, place) => (place === at ? next : each)),
+                  options,
+                ),
+              onDraft:
+                onDraft === undefined
+                  ? undefined
+                  : (next) => onDraft(items.map((each, place) => (place === at ? next : each))),
+              onCancelDraft,
               inner,
             })}
           </li>

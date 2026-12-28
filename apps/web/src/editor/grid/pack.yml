@@ -8,6 +8,8 @@ dependencies:
     apps/web/src/editor/deck-session,
     apps/web/src/editor/slide-list,
     apps/web/src/lib,
+    packages/doom#runtime,
+    packages/doom#testing,
   ]
 enforce_folder_privacy: true
 public: [index.ts]
