@@ -4,7 +4,7 @@ import { hasBody } from "./effects.js"
 import { feelAt } from "./feel.js"
 import { coversAll, seenArea } from "./covers.js"
 import { grown, type Matrix, shared, sightMatrix, zoomOf } from "./geometry.js"
-import { leftId, mixed, moverOf, type Mover, type Now } from "./motion.js"
+import { freeId, leftId, mixed, moverOf, type Mover, type Now } from "./motion.js"
 import { sighterOf } from "./sight.js"
 import { repointed } from "./repointed.js"
 import { loosened } from "./riding.js"
@@ -99,7 +99,6 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
   const moving: Mover = { ...arriving, now: (id, beat) => steered.get(id)?.(beat) ?? arriving.now(id, beat) }
   const beside = new Map<string, readonly Resolved[]>()
   const freed = new Set<string>()
-  const freeId = (id: string) => `free:${id}`
   const wasOut = new Set(loosened(before)(before.beats - 1e-6))
 
   const places = new Map(eachIn(after.layers).map(({ id }, at) => [id, at]))
@@ -351,10 +350,13 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
     if (body !== undefined) bodies.set(id, body)
     return { ...node, id, children: node.children.map(freedFrom) }
   }
-  const lifted = loose.flatMap(({ id, top, copies }) => {
-    const root = { ...freedFrom(pathTo(layers, id)!.at(-1)!), mask: false }
-    return [root, ...copies].map((copy) => asDeepAs(top, copy))
-  })
+  const lifted = (frame: string): Resolved[] =>
+    loose
+      .filter(({ top }) => top === frame)
+      .flatMap(({ id, copies }) => {
+        const root = { ...freedFrom(pathTo(layers, id)!.at(-1)!), mask: false }
+        return [root, ...copies].map((copy) => asDeepAs(frame, copy))
+      })
 
   function rests(nodes: readonly Resolved[], name: string, goes: Track): Resolved[] {
     const runs: { deep: number; layers: Resolved[] }[] = []
@@ -417,8 +419,7 @@ export function carriedOver(before: FlatShot, after: FlatShot, { pairs, beats, e
     },
     layers: [
       ...rests([...under, ...upon.filter((layer) => !above.has(layer))], "rest", stays),
-      ...layers,
-      ...lifted,
+      ...layers.flatMap((layer) => [layer, ...lifted(layer.id)]),
       ...rests(above.size === 0 ? [] : [...under.filter(({ mask }) => mask).slice(-1), ...above], "over", fades),
     ],
     depth,

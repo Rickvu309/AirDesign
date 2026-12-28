@@ -31,7 +31,7 @@ const shader = (width: number, height: number) => `uniform sampler2D picture; ou
 export type Picture = { readonly frame: VideoFrame; readonly glance: Uint8Array<ArrayBuffer> }
 export type Taken = {
   readonly done: () => boolean
-  readonly picture: (timestamp: number, duration: number) => Picture
+  readonly picture: () => Picture
 }
 
 export function yuvOf({ renderer, draw }: Pick<Show, "renderer" | "draw">, width: number, height: number) {
@@ -57,7 +57,7 @@ export function yuvOf({ renderer, draw }: Pick<Show, "renderer" | "draw">, width
     gl.flush()
     return {
       done: () => fence === null || gl.clientWaitSync(fence, 0, 0) !== gl.TIMEOUT_EXPIRED,
-      picture(timestamp, duration) {
+      picture() {
         gl.deleteSync(fence)
         const data = new Uint8Array(bytes)
         const glance = new Uint8Array(glanced)
@@ -70,8 +70,7 @@ export function yuvOf({ renderer, draw }: Pick<Show, "renderer" | "draw">, width
           format: "I420",
           codedWidth: width,
           codedHeight: height,
-          timestamp,
-          duration,
+          timestamp: 0,
           colorSpace: { primaries: "bt709", transfer: "iec61966-2-1", matrix: "bt709", fullRange: false },
         })
         return { frame, glance }

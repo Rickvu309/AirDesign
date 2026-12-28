@@ -6,7 +6,7 @@ import type { CameraKey, FlatShot, Seeing, Sight } from "./shot.js"
 import { foundAt, pathTo } from "./stood.js"
 
 const usualFill = 0.6
-const calmed = { beats: 0.3, apart: 0.025 }
+export const calmed = { beats: 0.3, apart: 0.025 }
 const closest = 1 / 40
 const shown = 0.1
 const remembered = 256

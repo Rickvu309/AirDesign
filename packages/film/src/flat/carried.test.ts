@@ -7,6 +7,7 @@ import { type Carried, carriedOver } from "./carried.js"
 import { around, cornersIn, sightMatrix } from "./geometry.js"
 import { identityMatrix, multiplyMatrix } from "@airdesign/doom"
 import { moverOf } from "./motion.js"
+import { raised } from "./raised.js"
 import { sighterOf } from "./sight.js"
 import { posed } from "./posed.js"
 import type { FlatShot } from "./shot.js"
@@ -114,6 +115,17 @@ it("carries a layer above the frame that would cut it off, and sets it down insi
     [1, 0],
     [0, 1],
   ])
+})
+
+it("carries a layer over its own frame only: a pointer that lies above the frame stays above", () => {
+  const [card] = second.layers
+  const list = { ...card!, id: "list", clip: true, children: [{ ...card!, children: [] }] }
+  const pointer = { ...card!, id: "pointer", children: [] }
+  const motion = { list: [{ keys: [{ at: 0, lift: 9 }] }], pointer: [{ keys: [{ at: 0, lift: 9 }] }] }
+  const { shot, steered } = carriedOver(first, { ...second, motion, layers: [list, pointer] }, second.same!)
+  const painted = raised(moverOf(shot, steered), shot.layers, 0.5).map(({ id }) => id)
+  const order = ["list", "free:card", "pointer"]
+  expect(painted.filter((id) => order.includes(id))).toEqual(order)
 })
 
 it("sends each pair at its own time, and keeps it where it stood until then", () => {

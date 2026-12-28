@@ -37,6 +37,7 @@ export function marksBehind(letters: readonly Letter[], rows: readonly Row[], sh
   })
 }
 
+export const toggles = caret.blink / 2
 export const caretShows = (rested: number): boolean => fract(rested / caret.blink) < 0.5
 
 export function caretAfter({ x, wide, line, run: { size } }: Letter, rows: readonly Row[], before: boolean): Area {

@@ -8,6 +8,7 @@ import {
   joinedFilm,
   liftedPicture,
   manyCarried,
+  pausingBar,
   playingFilm,
   takenOut,
   movingGrounds,
@@ -190,6 +191,12 @@ const covered = (data: Uint8ClampedArray) =>
   Array.from({ length: 320 }, (_, at) => colourAt(data, [160 + at, 180], 640)[0]!).filter((red) => red < 128).length /
   320
 
+async function coveredIn(file: Blob, frames: readonly number[], fps: number) {
+  const shares: number[] = []
+  for (const frame of frames) shares.push(covered((await sought(file, (frame + 0.5) / fps)).data))
+  return shares
+}
+
 async function recorded(frames: readonly number[]) {
   const bar = await opened(growingBar)
   const recording = await bar.player.export()
@@ -198,10 +205,16 @@ async function recorded(frames: readonly number[]) {
   const seen: number[] = []
   for (const frame of frames) seen.push(covered(await drawn(player, film.shots[0], frame)))
   const file = await player.export()
-  const kept: number[] = []
-  for (const frame of frames) kept.push(covered((await sought(file, (frame + 0.5) / film.fps)).data))
+  const kept = await coveredIn(file, frames, film.fps)
   await player.close()
   return { seen, kept, failed: [...bar.failed, ...failed] }
+}
+
+async function paused(frames: readonly number[]) {
+  const { film, player, failed } = await opened(pausingBar)
+  const kept = await coveredIn(await player.export(), frames, film.fps)
+  await player.close()
+  return { kept, failed }
 }
 
 async function exported(spots: readonly Spot[], seconds: number) {
@@ -220,6 +233,7 @@ export const flatTries = {
   joined,
   lifted,
   manyAtOnce,
+  paused,
   recorded,
   taken,
 }
