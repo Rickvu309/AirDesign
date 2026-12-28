@@ -97,7 +97,7 @@ camera({
 
 ## What interfaces do
 
-`act({ do, target, …start })` plays what a person or an app does, with the times real apps have. It makes ordinary moves that you can change. The start is `at`, `after` or `with`, and `plus`. A hand sets off before the typing ends, so `plus: -0.6`.
+`act({ do, target, …start })` plays what a person or an app does, with the times real apps have. It makes ordinary moves that you can change. The start is `at`, `after` or `with`, and `plus`. The start is when the hand sets off: it presses one to two beats later. So after typing, `plus: -0.6`.
 
 - `press` takes `pointer`, an arrow. It comes, stops beside the words, dips, and the button gives way. `tap` takes a round finger, which appears in place and is gone again. Without `pointer` only the layer gives way.
 - `drag` takes `pointer` and `to`, a layer or a point such as `[960, 540]`. `carry` goes along. The way is an arc, sideways first. In one column or line of like layers, the ones it passes make room. Name them in `over` for anything else, `over: []` for none. To go from one frame to another, the layer lies straight in the shot, above both.
