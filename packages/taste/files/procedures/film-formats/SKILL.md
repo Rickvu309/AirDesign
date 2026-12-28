@@ -9,7 +9,7 @@ The story, the words, the moves, the beats and the sound are the same film. **Wh
 
 **The place names the format, so don't ask.** TikTok, Reels, Shorts, Stories, or "Instagram" alone: 9:16. A post in a feed or an ad in one: 1:1. A website, YouTube, X, LinkedIn, Product Hunt, or no place at all: 16:9. Before the first shot, `variables({ size: { w: 1080, h: 1920 } })` makes the film itself upright, and 1080 by 1080 square. A film with shots keeps its size: finish it, then lay out the format they need. The one they post gets the care.
 
-End your answer with where it is: on a computer, the three small frames beside Export show each format, and Export makes the one on the screen. Never tell anybody to crop.
+Say nothing about the app's own buttons, and never tell anybody to crop.
 
 ```js
 format({ to: "9:16" })

@@ -187,12 +187,17 @@ it("runs every script its guides show, on a film with a photo", async () => {
       : [...markdown.matchAll(/^```js\n([\s\S]*?)^```/gm)].map(([, script]) => [name, script!] as const),
   )
   expect(scripts.length).toBeGreaterThan(5)
-  const { landed } = await openFilm()
-  await landed(photo)
+  const filmOfPhoto = async () => {
+    const opened = await openFilm()
+    await opened.landed(photo)
+    return opened
+  }
+  const film = await filmOfPhoto()
   const street = "brand:figma.com"
   const things = "const [{ id: chair }] = get().photos\nconst [orange, before, after] = [chair, chair, chair]\n"
   const faults: string[] = []
   for (const [name, script] of scripts) {
+    const { landed } = script.includes("size: { w:") ? await filmOfPhoto() : film
     const cups = script.includes("const cups") ? "" : "const cups = chair\n"
     const { result } = await landed(`${things}${cups}${script.replaceAll("https://…", street)}\nget()`)
     expect(result.shots.length, name).toBeGreaterThan(0)
