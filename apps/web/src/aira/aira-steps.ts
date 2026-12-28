@@ -97,6 +97,15 @@ function rowsOf(lines: readonly StepLine[]): readonly ReplyPiece[] {
   ]
 }
 
+export function pieceKeys(pieces: readonly ReplyPiece[]): readonly string[] {
+  const seen = new Map<string, number>()
+  return pieces.map(({ kind }) => {
+    const count = seen.get(kind) ?? 0
+    seen.set(kind, count + 1)
+    return `${kind}-${String(count)}`
+  })
+}
+
 export function replyPieces(product: Product, steps: readonly AiraStep[]): readonly ReplyPiece[] {
   const pieces: ReplyPiece[] = []
   let group: StepLine[] = []
@@ -157,6 +166,15 @@ export function remainingSteps(steps: readonly AiraStep[]): readonly AiraStep[] 
       return true
     })
     .reverse()
+}
+
+export function shownSteps({ steps, end }: Pick<AiraExchange, "steps" | "end">): readonly AiraStep[] {
+  const remaining = remainingSteps(steps)
+  const last = steps.at(-1)
+  if (end !== "working" || (last?.kind === "question" && last.answer === undefined)) return remaining
+  return remaining.filter(
+    (step) => step.kind !== "tool" || step.state !== "refused" || step.refusal === "person-protected",
+  )
 }
 
 function lastAttempt(steps: readonly AiraStep[]): readonly AiraStep[] {
