@@ -244,4 +244,39 @@ describe("Filmstrip", () => {
     await report(cell, false)
     expect(host.querySelector("[data-painted]")).toBeNull()
   })
+
+  it("attributes synchronous untargeted observe entries only to the observed cell", async () => {
+    const { frames, flush } = framesOf()
+    let seen = 0
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        private readonly tell: (entries: { isIntersecting: boolean }[]) => void
+        constructor(tell: (entries: { isIntersecting: boolean }[]) => void) {
+          this.tell = tell
+        }
+        observe() {
+          seen += 1
+          this.tell([{ isIntersecting: seen <= 2 }])
+        }
+        disconnect() {}
+      },
+    )
+    const thumbs = Array.from({ length: 3 }, (_, index) =>
+      createElement(Filmstrip, {
+        key: index,
+        width: 32,
+        height: 18,
+        paint: () => createElement("span", { "data-painted": String(index) }, `Slide ${index}`),
+      }),
+    )
+    const host = await render(createElement("div", { "data-slide-list": true }, thumbs))
+    expect(frames).toHaveLength(2)
+    await flush(0)
+    await flush(1)
+    expect([...host.querySelectorAll("[data-painted]")].map((each) => each.getAttribute("data-painted"))).toEqual([
+      "0",
+      "1",
+    ])
+  })
 })
