@@ -14,8 +14,14 @@ export type WeekUsage = { readonly used: number; readonly allowed: number | null
 
 export type AiraLine =
   | { readonly type: "text"; readonly text: string }
-  | { readonly type: "tool-start"; readonly id: string; readonly name: string }
-  | { readonly type: "tool"; readonly id: string; readonly name: string; readonly summary?: string }
+  | { readonly type: "tool-start"; readonly id: string; readonly name: string; readonly summary?: string }
+  | {
+      readonly type: "tool"
+      readonly id: string
+      readonly name: string
+      readonly input: Readonly<Record<string, unknown>>
+      readonly summary?: string
+    }
   | {
       readonly type: "end"
       readonly ok: true
@@ -63,10 +69,12 @@ function replyBlocks(raw: unknown): readonly ReplyBlock[] | undefined {
 export function airaLine(text: string): AiraLine | undefined {
   const line = fieldsOf(parsed(text))
   if (line?.type === "text") return typeof line.text === "string" ? { type: "text", text: line.text } : undefined
-  if (line?.type === "tool-start" || line?.type === "tool") {
+  if (line?.type === "tool-start" || line?.type === "tool-summary" || line?.type === "tool") {
     if (typeof line.id !== "string" || typeof line.name !== "string") return undefined
-    const summary = line.type === "tool" ? stepSummary(fieldsOf(line.input)?.summary) : undefined
-    return { type: line.type, id: line.id, name: line.name, ...(summary === undefined ? {} : { summary }) }
+    const input = fieldsOf(line.input) ?? {}
+    const summary = stepSummary(line.type === "tool" ? input.summary : line.summary)
+    const named = { id: line.id, name: line.name, ...(summary === undefined ? {} : { summary }) }
+    return line.type === "tool" ? { type: "tool", ...named, input } : { type: "tool-start", ...named }
   }
   if (line?.type !== "end") return undefined
   const usage = weekUsage(line.usage)

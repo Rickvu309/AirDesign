@@ -95,6 +95,37 @@ it("moves everything from a beat on, with the camera, and leaves what is tied to
   expect(read.camera.map(({ at }: { at: number }) => at)).toEqual([0, 5.5])
 })
 
+it("shifts by any part of a beat, and lets the shot end on the next half", async () => {
+  const { landed } = await openFilm()
+  const { result } = await landed(`${shot}
+    animate({ target: send, at: 5.3, for: 1, to: { x: 5 } })
+    const { beats } = shift({ shot, from: 4, by: -1.8 })
+    update({ target: shot, beats: beats + 0.2 })
+    const { moves, beats: whole } = get({ target: shot })
+    ;[beats, whole, moves[send].moves[0].at]`)
+  const [short, longer, at] = result
+  expect(longer).toBe(short + 0.5)
+  expect(at).toBe(3.5)
+})
+
+it.each(["count: true", "from: { count: true }", "to: { count: true, y: 4 }"])(
+  "counts from nothing up to the number the design shows: %s",
+  async (asked) => {
+    const { landed, run } = await openFilm()
+    const text = (words: string) =>
+      `insert({ parent: shot, kind: "text", text: "${words}", box: { x: 0, y: 0, w: 400, h: 90 } })`
+    const { result } = await landed(`${shot}
+      const total = ${text("31 loaves")}
+      animate({ target: total, at: 1, for: 2, ${asked} })
+      get({ target: shot }).moves[total].moves[0]`)
+    expect(result.from).toEqual({ count: 0 })
+    expect(result.to?.count).toBeUndefined()
+    const { ok, note } = await run(`${shot}animate({ target: ${text("Loaves")}, at: 1, for: 2, ${asked} })`)
+    expect(ok).toBe(false)
+    expect(note).toContain('This layer shows no number. It says "Loaves".')
+  },
+)
+
 const waiting = "[{ at: 0, y: 0 }, { at: 1, y: -30 }, { at: 4, y: -30 }, { at: 5, y: 0 }]"
 
 it.each([
@@ -186,7 +217,7 @@ it("keeps layers out of a shot of a photo, and refuses a move it can't read in w
     [`camera({ shot: "${result.shot}", moves: [{ at: 0 }, { at: 1, fill: 0 }] })`, "field moves.1.fill."],
     [`camera({ shot: "${result.shot}", moves: [{ see: "${result.send}" }] })`, "field moves.0.at. Give beats"],
     [`update({ target: "${result.shot}", join: "melt" })`, "field join.how. Give match"],
-    [`update({ target: "${result.shot}", beats: 4.2 })`, "field beats."],
+    [`update({ target: "${result.shot}", beats: 300 })`, "field beats."],
     [`update({ target: "${result.shot}", camera: "push" })`, "takes no camera"],
   ] as const) {
     const { ok, note } = await run(script)

@@ -73,6 +73,9 @@ function laterNumber(chars: string, first: doom.NumberForm, goal: unknown): bool
 function counted(at: OperationContext, count: unknown, layer: doom.NodeId): Fields {
   const chars = charsOf(at, layer)
   const form = doom.numberFormOf(chars)
+  if (count === true && form === undefined)
+    wrongIn(at)("count", `This layer shows no number. It says "${chars.slice(0, 80)}".`)
+  if (count === true) return { from: { count: 0 } }
   const goal = typeof count === "string" ? numberIn(at, "count", count, layer) : count
   if (form === undefined) return { to: { count: goal } }
   const shown = doom.numberValueOf(form)
@@ -81,7 +84,20 @@ function counted(at: OperationContext, count: unknown, layer: doom.NodeId): Fiel
   return shown === goal ? { from: { count: 0 } } : { to: { count: goal } }
 }
 
-export function withCount(at: OperationContext, { count, ...asked }: Fields, layer: doom.NodeId): Fields {
+function countsUp({ from, to, ...asked }: Fields): Fields {
+  const says = (pose: unknown) => plain(pose) && pose.count === true
+  if (!says(from) && !says(to))
+    return { ...asked, ...(from !== undefined && { from }), ...(to !== undefined && { to }) }
+  const kept = (pose: unknown) => {
+    const { count: _count, ...rest } = (pose ?? {}) as Fields
+    return Object.keys(rest).length === 0 ? undefined : rest
+  }
+  const [starts, ends] = [kept(from), kept(to)]
+  return { ...asked, ...(starts && { from: starts }), ...(ends && { to: ends }), count: true }
+}
+
+export function withCount(at: OperationContext, told: Fields, layer: doom.NodeId): Fields {
+  const { count, ...asked } = countsUp(told)
   if (count === undefined) return asked
   if (asked.steps !== undefined) wrongIn(at)("count", "With steps, give count in each step.")
   const { from, to } = counted(at, count, layer)

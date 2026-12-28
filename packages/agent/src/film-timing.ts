@@ -28,6 +28,8 @@ const soundFields = ["play", ...starts, "plus", "loud"] as const
 const groundFields = ["look", "colors", "side", "turns"] as const
 const turnFields = ["colors", "at", "after", "plus", "for", "feel", "side", "layer"] as const
 
+export const wholeLength = (beats: number) => Math.ceil(Number((beats * 2).toFixed(3))) / 2
+
 export function flatShot(at: OperationContext, shot: unknown): readonly [doom.NodeId, doom.Timing] {
   const node = at.node(shot, "shot")
   const slide = doom.slideOf(at.view, node.id) ?? node.id

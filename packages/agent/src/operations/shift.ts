@@ -3,7 +3,7 @@ import * as doom from "@airdesign/doom"
 import { readsIn, spanOf } from "../acts/when.js"
 import { movesUnder, writeMotion } from "../film-moves.js"
 import { wrongIn } from "../film-photos.js"
-import { flatShot, writeTiming } from "../film-timing.js"
+import { flatShot, wholeLength, writeTiming } from "../film-timing.js"
 import { defineOperation } from "../operation.js"
 
 type Step = NonNullable<doom.Move["steps"]>[number]
@@ -59,11 +59,11 @@ export const shift = defineOperation({
   run: (at, { shot, from = 0, by }) =>
     at.allOrNothing(async () => {
       const [target, { camera, sounds, ...timing }] = flatShot(at, shot)
-      if (typeof from !== "number" || typeof by !== "number" || !Number.isInteger(by * 2))
-        return wrongIn(at)("by", "Give from, a beat, and by, how many beats later (or earlier, below 0), in halves.")
-      const beats = Math.max(0.5, timing.beats + by)
+      if (typeof from !== "number" || typeof by !== "number")
+        return wrongIn(at)("by", "Give from, a beat, and by, how many beats later (or earlier, below 0).")
+      const beats = Math.max(0.5, wholeLength(timing.beats + by))
       if (beats > 256) wrongIn(at)("by", "A shot lasts at most 256 beats.")
-      const later = (beat: number) => (beat < from ? beat : Math.max(0, beat + by))
+      const later = (beat: number) => (beat < from ? beat : Math.max(0, Number((beat + by).toFixed(3))))
       const comesIn = ({ at: start = 0, from: pose }: doom.Move) =>
         start === 0 && pose?.as !== undefined && doom.slideOf(at.view, pose.as) !== target
       const started = <Timed extends { readonly at?: number; readonly plus?: number }>(timed: Timed): Timed => {

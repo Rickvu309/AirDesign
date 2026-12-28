@@ -39,11 +39,6 @@ Input:
       "type": "string",
       "pattern": "^[A-Za-z0-9_-]{1,64}$"
     },
-    "script": {
-      "type": "string",
-      "minLength": 1,
-      "description": "JavaScript. Its last value is the result."
-    },
     "runId": {
       "type": "string",
       "pattern": "^[A-Za-z0-9_-]{1,64}$",
@@ -53,6 +48,11 @@ Input:
       "type": "string",
       "minLength": 1,
       "description": "Short label for what this call does."
+    },
+    "script": {
+      "type": "string",
+      "minLength": 1,
+      "description": "JavaScript. Its last value is the result."
     }
   }
 }

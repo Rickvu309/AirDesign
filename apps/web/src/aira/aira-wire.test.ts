@@ -24,6 +24,13 @@ it("reads only the lines the server sends and skips the rest", () => {
     type: "tool",
     id: "call_1",
     name: "airdesign_execute",
+    input: {},
+  })
+  expect(airaLine('{"type":"tool-summary","id":"call_1","name":"airdesign_execute","summary":"Add a chart"}')).toEqual({
+    type: "tool-start",
+    id: "call_1",
+    name: "airdesign_execute",
+    summary: "Add a chart",
   })
   expect(
     airaLine('{"type":"tool","id":"call_1","name":"airdesign_execute","input":{"summary":" Add a chart "}}'),

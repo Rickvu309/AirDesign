@@ -61,7 +61,7 @@ const forms: Readonly<Record<string, string>> = {
   bend: "Give a number from -4 to 4: 0.3 is a gentle arc, and a minus goes round the other side.",
   depth: "Give a number from -10 to 10: 0 is the plane of the design, above it is nearer.",
   plays: "Give { from, speed, hold }: seconds, a factor, and true to hold the last frame.",
-  beats: "Give 0.5 to 256 beats, in halves.",
+  beats: "Give 0.5 to 256 beats.",
   camera: "Give at most 64 moves.",
   moves: "Give a layer at most 32 moves.",
   sound: `Give one of ${listed(layerSounds)}. On a move also { play, loud, plus }.`,

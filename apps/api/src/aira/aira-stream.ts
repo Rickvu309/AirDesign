@@ -13,6 +13,7 @@ export type Reported = { readonly input: number; readonly write5m: number; reado
 export type AiraEvent =
   | { readonly type: "text"; readonly text: string }
   | { readonly type: "tool-start"; readonly id: string; readonly name: string }
+  | { readonly type: "tool-summary"; readonly id: string; readonly name: string; readonly summary: string }
   | ({ readonly type: "tool" } & Omit<ToolCall, "type">)
 
 export type Played =
@@ -29,7 +30,7 @@ type Building =
   | { readonly type: "text"; text: string }
   | { readonly type: "thinking"; thinking: string; signature: string }
   | { readonly type: "redacted_thinking"; readonly data: string }
-  | { readonly type: "tool_use"; readonly id: string; readonly name: string; json: string }
+  | { readonly type: "tool_use"; readonly id: string; readonly name: string; json: string; told?: true }
 
 const toolNames: ReadonlySet<string> = new Set(airaTools.map((tool) => tool.name))
 
@@ -92,6 +93,17 @@ function inputOf(json: string): Readonly<Record<string, unknown>> | undefined {
   return undefined
 }
 
+const summaryWithin = 1_000
+const wholeSummary = /"summary"\s*:\s*("(?:[^"\\]|\\.)*")/
+
+function newSummary(block: Extract<Building, { type: "tool_use" }>): string | undefined {
+  if (block.told === true || block.json.length > summaryWithin) return undefined
+  const found = wholeSummary.exec(block.json)?.[1]
+  if (found === undefined) return undefined
+  block.told = true
+  return textOf(inputOf(`{"summary":${found}}`), "summary")
+}
+
 function finished(block: Building, closed: boolean, cut: boolean): ReplyBlock | undefined {
   if (block.type === "tool_use") {
     if (!closed) return undefined
@@ -129,6 +141,10 @@ export async function* play(events: AsyncIterable<unknown>): AsyncGenerator<Aira
       } else if (type === "content_block_delta") {
         const piece = grow(blocks.get(index), fieldOf(event, "delta"))
         if (piece !== undefined && piece.length > 0) yield { type: "text", text: piece }
+        const block = blocks.get(index)
+        const summary = block?.type === "tool_use" ? newSummary(block) : undefined
+        if (block?.type === "tool_use" && summary !== undefined)
+          yield { type: "tool-summary", id: block.id, name: block.name, summary }
       } else if (type === "content_block_stop") {
         closed.add(index)
         const block = blocks.get(index)

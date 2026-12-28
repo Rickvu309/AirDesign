@@ -40,10 +40,12 @@ function streamed(turn: Extract<Turn, { lines: unknown }>, signal: AbortSignal |
   return new ReadableStream({
     start(controller) {
       for (const line of turn.lines) controller.enqueue(encoder.encode(`${JSON.stringify(line)}\n`))
-      if (turn.then === "drop") controller.error(new TypeError("network"))
-      else if (turn.then === "hold") {
+      if (turn.then === "hold")
         signal?.addEventListener("abort", () => controller.error(new DOMException("stopped", "AbortError")))
-      } else controller.close()
+      else if (turn.then === undefined) controller.close()
+    },
+    pull(controller) {
+      if (turn.then === "drop") controller.error(new TypeError("network"))
     },
   })
 }
