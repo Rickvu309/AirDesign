@@ -36,14 +36,13 @@ type FramedProblem = { readonly code: FramedCode; readonly node: doom.NodeId; re
 const rounded = (value: number) => Math.round(value * 10) / 10
 const codeOf = (why: Framed) => (why === "tiny" || why === "cut" ? (`words-${why}` as const) : "words-under")
 
-function namesOf(fold: doom.Doom, layers: readonly string[]): Said {
-  const more = layers.length > mostNames ? say` and ${layers.length - mostNames} more` : ""
-  const names = layers
-    .slice(0, mostNames)
-    .map((id) => named(fold, id as doom.NodeId))
-    .reduce((said, name) => say`${said}, ${name}`)
-  return say`${names}${more}`
+export function listed(all: readonly Said[]): Said {
+  const more = all.length > mostNames ? say` and ${all.length - mostNames} more` : ""
+  return say`${all.slice(0, mostNames).reduce((said, one) => say`${said}, ${one}`)}${more}`
 }
+
+export const namesOf = (fold: doom.Doom, layers: readonly string[]): Said =>
+  listed(layers.map((id) => named(fold, id as doom.NodeId)))
 
 export function framedIn(
   fold: doom.Doom,

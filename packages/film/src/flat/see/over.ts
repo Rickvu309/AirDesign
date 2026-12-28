@@ -5,8 +5,7 @@ import { textOf } from "../plan/plan.js"
 import type { Spot } from "../stood.js"
 import { bandsOf, inkOf, sizeOf } from "../worded.js"
 import type { Places } from "./places.js"
-import { holds, type Plate, platesIn } from "./plates.js"
-import type { Staged } from "./staged.js"
+import { holds, type Plate, type Plates } from "./plates.js"
 
 export type Over = { readonly over: string; readonly under: string; readonly start: number; readonly end: number }
 
@@ -28,9 +27,9 @@ const pointsIn = (matrix: Matrix, { x, y, w, h }: Region): readonly Spot[] =>
     }),
   )
 
-export function oversIn(staged: Staged, places: Places, own: Places, bpm: number): readonly Over[] {
+export function oversIn(plates: Plates, places: Places, own: Places, bpm: number): readonly Over[] {
   const { standAt, beats, tall } = places
-  const { all, isHidden, clipsOf, layered, platesAt, isGhost } = platesIn(staged, places)
+  const { all, isHidden, clipsOf, layered, platesAt, isGhost } = plates
   const texts = all.flatMap((layer) => {
     const words = own.paths.has(layer.id) ? textOf(layer.path.at(-1)!).trim() : ""
     return words === "" ? [] : [{ ...layer, words }]
@@ -49,10 +48,10 @@ export function oversIn(staged: Staged, places: Places, own: Places, bpm: number
   }
   type Shown = ReturnType<typeof shownAt>[number]
 
-  function lies(under: Shown, over: Shown, beat: number, plates: () => readonly Plate[]): boolean {
+  function lies(under: Shown, over: Shown, beat: number, platesNow: () => readonly Plate[]): boolean {
     if (under.text.words === over.text.words || overlap(under.area, over.area).w === 0) return false
     if (Math.max(under.letter, over.letter) > lying.sizes * Math.min(under.letter, over.letter)) return false
-    const covering = plates()
+    const covering = platesNow()
     const middle = ({ area }: Shown) => ({ x: area.x + area.w / 2, y: area.y + area.h / 2 })
     if ([under, over].some((each) => isGhost(each.text.at, each.ink, middle(each), covering))) return false
     const above = covering.filter(({ at, id }) => at > under.text.at && !under.text.path.some((node) => node.id === id))
@@ -81,11 +80,11 @@ export function oversIn(staged: Staged, places: Places, own: Places, bpm: number
   const long = ({ start, end }: Over) => ((end - start) * 60) / bpm
   for (let beat = lying.step / 2; beat < beats; beat += lying.step) {
     const shown = layered(texts, beat).flatMap((text) => shownAt(text, beat))
-    const plates = () => platesAt(beat)
+    const platesNow = () => platesAt(beat)
     const now = new Set<string>()
     for (const [at, under] of shown.entries())
       for (const over of shown.slice(at + 1)) {
-        if (!lies(under, over, beat, plates)) continue
+        if (!lies(under, over, beat, platesNow)) continue
         const key = `${under.text.id} ${over.text.id}`
         const start = open.get(key)?.start ?? beat - lying.step / 2
         open.set(key, { over: over.text.id, under: under.text.id, start, end: beat + lying.step / 2 })

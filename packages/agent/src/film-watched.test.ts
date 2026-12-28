@@ -149,6 +149,23 @@ it("names what goes wrong in the shots it shows, and only there", async () => {
   expect(problems[12].note).toContain("show at 36 px. On a phone nobody can read less than 50")
 })
 
+it("names the words that something lies on, and what lies there", async () => {
+  let [layer, card] = ["", ""]
+  const said = ["Night", "Fri 15", "9 pm to 7 am", "Give away"]
+  const { host } = watching(() => ({
+    covered: { words: said.map((each) => ({ layer, said: each })), by: [card], start: 1.26, end: 3.75 },
+  }))
+  const { landed } = await openFilm(host)
+  const { result } = await landed(`${two};({ next, plan, card })`)
+  ;[layer, card] = [result.plan, result.card]
+  const { problems } = await landed(`screenshot({ target: "${result.next}" })`)
+  const [found, ...more] = problems as { readonly code: string; readonly node: string; readonly note: string }[]
+  expect(more).toEqual([])
+  expect(found).toMatchObject({ code: "words-covered", node: result.plan })
+  expect(found!.note).toContain('From beat 1.3 to 3.8 "Card"')
+  expect(found!.note).toContain('covers a part of these words: "Night", "Fri 15", "9 pm to 7 am" and 1 more.')
+})
+
 it("says why there is no picture, and still takes the shots of a photo the old way", async () => {
   const note = "No pictures of the film's moments: the server is painting other slides."
   const taken: (readonly string[])[] = []

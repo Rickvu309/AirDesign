@@ -84,4 +84,5 @@ export function platesIn(staged: Staged, { paths, standAt }: Places) {
 
   return { all, isHidden, clipsOf, layered, platesAt, isGhost }
 }
-export type Plate = ReturnType<ReturnType<typeof platesIn>["platesAt"]>[number]
+export type Plates = ReturnType<typeof platesIn>
+export type Plate = ReturnType<Plates["platesAt"]>[number]

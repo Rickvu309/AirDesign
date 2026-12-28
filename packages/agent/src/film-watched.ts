@@ -4,7 +4,7 @@ import { bare, joined, quote, say, type Said } from "@airdesign/taste"
 
 import type { DeckHost, Shot } from "./deck-host.js"
 import { isFlat } from "./film-flat.js"
-import { type FramedCode, framedIn, type FramedShot } from "./film-framed.js"
+import { type FramedCode, framedIn, type FramedShot, listed, namesOf } from "./film-framed.js"
 import { stillOf } from "./film-still.js"
 import { named } from "./layer-words.js"
 
@@ -40,6 +40,12 @@ type WatchedShot = FramedShot & {
     readonly start: number
     readonly end: number
   }[]
+  readonly covered?: {
+    readonly words: readonly { readonly layer: string; readonly said: string }[]
+    readonly by: readonly string[]
+    readonly start: number
+    readonly end: number
+  }
   readonly strays?: readonly {
     readonly layer: string
     readonly side: Side
@@ -95,6 +101,7 @@ type WatchedCode =
   | "press-unseen"
   | "words-short"
   | "words-over"
+  | "words-covered"
   | "words-edge"
   | "words-small"
   | "words-lost"
@@ -112,6 +119,7 @@ const mostPlays = 40
 const mostSounds = 60
 const mostNames = 3
 const mostSigns = 12
+const mostSaid = 40
 
 const nothing: ReadonlySet<string> = new Set(["gone-words", "no-number", "no-text", "two-pivots", "twice"])
 
@@ -232,6 +240,14 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
       say`${nameOf(over)} and ${nameOf(under)} lie over each other from beat ${rounded(start)} to ${rounded(end)}, so neither can be read. Let one leave before the other comes, or move them apart.`,
       over as doom.NodeId,
     )
+  if (shot.covered !== undefined) {
+    const { words, by, start, end } = shot.covered
+    add(
+      "words-covered",
+      say`From beat ${rounded(start)} to ${rounded(end)} ${namesOf(fold, by)} cover${by.length > 1 ? "" : "s"} a part of these words: ${listed(words.map(({ said }) => say`${quote(said.slice(0, mostSaid))}`))}. Move them apart, or let what passes go under the words, without out: true.`,
+      words[0]!.layer as doom.NodeId,
+    )
+  }
   for (const { layer, side, start, end } of shot.strays ?? [])
     add(
       "layer-stray",
