@@ -1,0 +1,18 @@
+layer: shared
+dependencies:
+  - packages/doom#runtime
+  - packages/film
+  - apps/web/src/components
+  - apps/web/src/copy
+  - apps/web/src/film-read
+  - apps/web/src/lib
+public:
+  - film-sheet.tsx
+  - film-time.ts
+  - film-told.tsx
+  - shot-ground.ts
+  - use-film-player.ts
+  - use-film-read.ts
+  - watched-film.tsx
+max_public_names: 26
+max_lines: 850

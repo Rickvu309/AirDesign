@@ -4,7 +4,7 @@ import { act } from "react"
 import { afterAll, expect, it, vi } from "vitest"
 import { filmOf, readFilm } from "@/film-read/read-film"
 import { layersReader } from "@/film-read/read-layers"
-import { lengthOf, startOf } from "./film-time"
+import { lengthOf, startOf } from "@/film-watch/film-time"
 import { edited, filmWith, layersWith, shot } from "./testing/film-file"
 
 type Hears = NonNullable<Parameters<typeof film.openFilm>[0]["on"]>
@@ -39,10 +39,15 @@ const window: Window & typeof globalThis = new JSDOM("<!doctype html><body></bod
 vi.stubGlobal("window", window)
 vi.stubGlobal("document", window.document)
 vi.stubGlobal("VideoEncoder", class {})
-vi.stubGlobal("OffscreenCanvas", class {})
+vi.stubGlobal(
+  "OffscreenCanvas",
+  class {
+    getContext = () => ({ getExtension: () => null })
+  },
+)
 vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true)
 const { createRoot } = await import("react-dom/client")
-const { useFilmPlayer } = await import("./use-film-player")
+const { useFilmPlayer } = await import("@/film-watch/use-film-player")
 const { layersShot } = await import("@airdesign/film/layers")
 
 afterAll(() => {
@@ -50,12 +55,14 @@ afterAll(() => {
   window.close()
 })
 
+const files = { media: vi.fn(), face: vi.fn(), icon: vi.fn() }
+
 it("takes its warning back once the shot of layers that couldn't be drawn is changed", async () => {
   const layers = layersReader(layersShot, measureWith({}), new Map())
   const view = layersWith(filmWith(shot), "words", 6)
   let player!: ReturnType<typeof useFilmPlayer>
   function Playing({ of }: { readonly of: typeof view }) {
-    player = useFilmPlayer("film", filmOf(readFilm(of, layers)))
+    player = useFilmPlayer(files, filmOf(readFilm(of, layers)))
     return null
   }
   const root = createRoot(window.document.createElement("div"))
@@ -76,7 +83,7 @@ it("plays from the first changed shot to the last, and stays there when the film
   const read = (beats: number) => filmOf(readFilm(layersWith(filmWith(shot), "words", beats), layers))!
   let player!: ReturnType<typeof useFilmPlayer>
   function Playing({ of }: { readonly of: ReturnType<typeof read> }) {
-    player = useFilmPlayer("film", of)
+    player = useFilmPlayer(files, of)
     return null
   }
   const [was, now] = [read(6), read(8)]

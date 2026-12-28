@@ -1,6 +1,6 @@
 import { productDefaults } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { type MouseEvent, type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import { type MouseEvent, type ReactNode, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { AirdesignMark } from "@/components/ui/airdesign-mark"
 import { Button } from "@/components/ui/button"
 import { EditorIcon } from "@/components/ui/editor-icons"
@@ -10,6 +10,8 @@ import { composing } from "@/lib/composing"
 import { cn } from "@/lib/class-names"
 import { useNextPictures } from "@/editing/next-pictures"
 import type { LiveView } from "@/lib/doom-slice"
+import { useWidth } from "@/lib/use-width"
+import { WatchedFilm } from "@/film-watch/watched-film"
 import { DeckPresentLayer, useDeckPresent } from "./deck-present"
 import { followLink, linkAt } from "./present-links"
 import { Thumb } from "../deck-session/index"
@@ -26,38 +28,63 @@ function FittedSlide({
   readonly slide: doom.NodeId
   readonly assetUrl: (asset: string) => string | undefined
 }) {
-  const host = useRef<HTMLDivElement>(null)
-  const [width, setWidth] = useState(0)
-  useEffect(() => {
-    const node = host.current
-    if (node === null) return
-    const measure = () => setWidth(Math.floor(node.clientWidth))
-    measure()
-    if (typeof ResizeObserver !== "function") return
-    const observer = new ResizeObserver(measure)
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
+  const [width, setHost] = useWidth()
   return (
-    <div ref={host} className="size-full">
+    <div ref={setHost} className="size-full">
       {width > 0 ? <Thumb view={view} slide={slide} width={width} assetUrl={assetUrl} /> : null}
     </div>
   )
 }
 
-export function SharedDeckPage({
-  name,
-  view,
-  assetUrl,
-  line,
-  action,
-}: {
+type SharedPage = {
   readonly name: string
   readonly view: doom.Doom
   readonly assetUrl: (asset: string) => string | undefined
   readonly line?: string | undefined
   readonly action?: ReactNode
-}) {
+}
+
+function PageHead({ action }: Pick<SharedPage, "action">) {
+  return (
+    <header className="flex h-14 shrink-0 items-center justify-between gap-3 px-4 sm:px-6">
+      <a href="/" aria-label={sharedDeckCopy.home} className="rounded-md">
+        <AirdesignMark size={28} />
+      </a>
+      {action}
+    </header>
+  )
+}
+
+function SharedFilm({ name, view, assetUrl, line, action }: SharedPage) {
+  const client = useMemo<LiveView>(() => ({ view: () => view, subscribe: () => () => undefined }), [view])
+  const { size } = doom.deckOf(view)
+  const ratio = size.w / size.h
+  const [width, setHost] = useWidth()
+  return (
+    <main className="flex min-h-dvh flex-col bg-canvas text-foreground" data-present-page="film">
+      <PageHead action={action} />
+      <div className="flex flex-1 flex-col items-center justify-center pb-4 sm:px-6">
+        <div
+          ref={setHost}
+          className="w-full"
+          style={{ maxWidth: `max(17.5rem, calc((100svh - 12rem) * ${String(ratio)}))` }}
+        >
+          <WatchedFilm client={client} from={{ urlOf: assetUrl }} width={width} ratio={ratio} bleed />
+          <div className="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 px-4 text-[length:var(--type-body)] leading-5 sm:px-0">
+            <h1 className="font-semibold wrap-anywhere">{name}</h1>
+            {line === undefined ? null : <p className="text-muted-foreground">{line}</p>}
+          </div>
+        </div>
+      </div>
+    </main>
+  )
+}
+
+export function SharedDeckPage(page: SharedPage) {
+  return doom.deckProduct(page.view) === "motion" ? <SharedFilm {...page} /> : <SharedSlides {...page} />
+}
+
+function SharedSlides({ name, view, assetUrl, line, action }: SharedPage) {
   const product = doom.deckProduct(view)
   const slides = doom.slidesOf(view).flatMap((slide) => (doom.propOf(slide, "skipped") === true ? [] : slide.id))
   const [at, setAt] = useState(0)
@@ -92,12 +119,7 @@ export function SharedDeckPage({
   const shown = slides[Math.min(at, last)]
   return (
     <main className="flex min-h-dvh flex-col bg-canvas text-foreground" data-present-page="stage" inert={!idle}>
-      <header className="flex h-14 shrink-0 items-center justify-between gap-3 px-4 sm:px-6">
-        <a href="/" aria-label={sharedDeckCopy.home} className="rounded-md">
-          <AirdesignMark size={28} />
-        </a>
-        {action}
-      </header>
+      <PageHead action={action} />
       <div className="flex flex-1 flex-col items-center justify-center px-4 pt-2 pb-[calc(3.5rem+8px)] sm:px-8">
         <h1 className="max-w-full text-center text-2xl font-semibold tracking-page-title text-balance wrap-anywhere">
           {name}

@@ -76,6 +76,7 @@ const controlKeys: Readonly<Record<string, readonly string[]>> = {
   "apps/web/src/editor/viewer/shared-deck-page.tsx": [" ", "ArrowLeft", "ArrowRight", "Enter"],
   "apps/web/src/editor/shell/resizable-panel.tsx": ["ArrowLeft", "ArrowRight", "End", "Home"],
   "apps/web/src/design/shape-grid.tsx": list,
+  "apps/web/src/film-watch/seek-line.tsx": ["End", "Home"],
   "apps/web/src/editor/slide-list/slide-sidebar.tsx": upDown,
   "apps/web/src/editor/slide-list/use-slide-list-drag.ts": ["Escape"],
   "apps/web/src/editor/shell/zoom-menu.tsx": ["ArrowDown", "ArrowUp", ...field, "Tab"],

@@ -37,7 +37,7 @@ vi.stubGlobal("window", window)
 vi.stubGlobal("document", window.document)
 vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true)
 const { createRoot } = await import("react-dom/client")
-const { useFilmRead } = await import("./use-film-read")
+const { useFilmRead } = await import("@/film-watch/use-film-read")
 
 afterAll(() => {
   vi.unstubAllGlobals()

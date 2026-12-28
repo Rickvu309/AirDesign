@@ -6,9 +6,9 @@ import { toast } from "@/components/ui/toast"
 import { filmCopy } from "@/copy/film-copy"
 import { useOpenProduct } from "@/lib/open-product"
 import { type Making, useExportTime, useFilmExport, type VideoWish, videoQualities, videoSizes } from "./film-export"
-import { useWatchedValue } from "../shell/index"
-import { clockShown } from "./film-time"
-import type { FilmPlayer } from "./use-film-player"
+import { useWatchedValue } from "@/lib/watched"
+import { clockShown } from "@/film-watch/film-time"
+import type { FilmPlayer } from "@/film-watch/use-film-player"
 
 const words = filmCopy.export
 
