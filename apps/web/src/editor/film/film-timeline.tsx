@@ -16,7 +16,7 @@ import { filmTimeCopy as time } from "@/copy/film-time-copy"
 import { cn } from "@/lib/class-names"
 import { gestureFor } from "@/lib/gestures"
 import { useWatchedValue } from "@/lib/watched"
-import { SoundControl } from "../film-sound/index"
+import { type Music, SoundControl } from "../film-sound/index"
 import { HistoryButtons } from "../shell/index"
 import { beatsIn, beatsOf, clockShown, framesIn, lengthOf, shotAt, startOf } from "@/film-watch/film-time"
 import { lineRoom, ShotLine } from "../film-moments/index"
@@ -39,7 +39,7 @@ const nextWidth = 80
 const settle = { duration: 180, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
 
 type Edits = {
-  readonly onMusic: (level: number) => void
+  readonly music: Music
   readonly onAsk: (text: string) => void
   readonly onThing: (slide: doom.NodeId, layer: string) => void
   readonly onHistory: (kind: "undo" | "redo") => void
@@ -71,11 +71,11 @@ function Transport({
   film,
   player,
   readOnly,
-  onMusic,
+  music,
   onHistory,
   onMenu,
   length,
-}: Pick<Edits, "onMusic" | "onHistory"> & {
+}: Pick<Edits, "music" | "onHistory"> & {
   readonly film: AnyFilm
   readonly player: FilmPlayer
   readonly readOnly: boolean
@@ -95,7 +95,7 @@ function Transport({
       >
         <EditorIcon name={playing ? "pause" : "play"} size={14} />
       </Button>
-      <SoundControl film={film} player={player} onMusic={readOnly ? null : onMusic} />
+      <SoundControl film={film} player={player} music={readOnly ? null : music} />
       <Clock film={film} player={player}>
         {readOnly ? (end) => end : length}
       </Clock>

@@ -143,6 +143,7 @@ export const sameFilm = (held: FilmRead, next: FilmRead): boolean =>
   sameIds(held.inner, next.inner)
 
 export function filmOf({ wide, shape, cuts, inner }: FilmRead): AnyFilm | null {
+  const song = doom.songsOf(wide)[0]?.[1]
   const [first, ...rest] = cuts.map(({ shot }) => shot)
   if (first === undefined) return null
   return {
@@ -155,6 +156,7 @@ export function filmOf({ wide, shape, cuts, inner }: FilmRead): AnyFilm | null {
     score: {
       key: wide?.key ?? 0,
       music: wide?.music ?? (cuts.some(isPhotoCut) ? firstMusic : layersMusic),
+      ...(song === undefined ? {} : { song }),
       level: { music: wide?.["level.music"] ?? firstLevel, moves: wide?.["level.moves"] ?? firstLevel },
       sounds: Object.fromEntries(
         cuts.flatMap((cut) => {

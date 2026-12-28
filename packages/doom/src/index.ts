@@ -403,6 +403,7 @@ export {
   slideKeyText,
   slideOf,
   slidesOf,
+  songsOf,
   staleBindings,
   storedFace,
   storedShape,

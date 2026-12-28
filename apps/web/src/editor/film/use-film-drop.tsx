@@ -1,6 +1,7 @@
 import type * as doom from "@airdesign/doom"
 import { useRef, useState } from "react"
 import { filmCopy } from "@/copy/film-copy"
+import { isSong, type Music } from "../film-sound/index"
 import { useLatestCallback } from "../slide-list/index"
 import { FilmDrop } from "./film-drop"
 import type { FilmPhotos } from "./use-film-photos"
@@ -11,7 +12,12 @@ type Give = (files: readonly File[], late: boolean) => void
 
 export function useFilmDrop(
   photos: Pick<FilmPhotos, "swapping" | "swapScreen">,
-  { take, give, words }: { readonly take: Take | null; readonly give: Give; readonly words: string },
+  {
+    music,
+    take,
+    give,
+    words,
+  }: { readonly music: Music | null; readonly take: Take | null; readonly give: Give; readonly words: string },
 ) {
   const [aimed, setAimed] = useState<doom.NodeId | null>(null)
   const screen = useRef<doom.NodeId | null>(null)
@@ -23,21 +29,27 @@ export function useFilmDrop(
     const node = screen.current
     onAim(null)
     const [file, ...more] = files
+    if (music !== null && file !== undefined && more.length === 0 && isSong(file)) return music.take(file)
     if (node === null || file === undefined || more.length > 0 || !file.type.startsWith("image/")) return take?.(files)
     void photos.swapScreen(node, file).then((end) => {
       if (end === "elsewhere") give(files, true)
     })
   }
-  const { drop, over } = usePhotoDrop(take === null ? null : dropped)
-  const { screens } = filmCopy
+  const { drop, over, sound } = usePhotoDrop(take === null ? null : dropped)
+  const { screens, sound: sounds } = filmCopy
   return {
     drop,
     aimed,
     onAim,
-    mark: over ? (
-      <FilmDrop words={aimed === null ? words : screens.drop} aimed={aimed !== null} />
-    ) : photos.swapping.size > 0 ? (
-      <FilmDrop words={screens.swapping} aimed />
-    ) : null,
+    mark:
+      over && sound ? (
+        <FilmDrop words={sounds.drop} aimed={false} />
+      ) : over ? (
+        <FilmDrop words={aimed === null ? words : screens.drop} aimed={aimed !== null} />
+      ) : photos.swapping.size > 0 ? (
+        <FilmDrop words={screens.swapping} aimed />
+      ) : (music?.adding ?? null) !== null ? (
+        <FilmDrop words={sounds.adding(music!.adding!)} aimed />
+      ) : null,
   }
 }

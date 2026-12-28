@@ -402,6 +402,7 @@ slideOf
 slideShape
 slidesOf
 solveLayout
+songsOf
 splinePath
 spotAlong
 staleBindings

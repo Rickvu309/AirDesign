@@ -12,6 +12,7 @@ import type { Hit, Part, Track } from "./pen.js"
 import { type Plan, planOf } from "./plan.js"
 import type { Rest } from "./rest.js"
 import { reverb, tidy } from "./room.js"
+import type { Cut } from "./song.js"
 
 type Samples = Float32Array<ArrayBuffer>
 type Pair = readonly [left: Samples, right: Samples]
@@ -106,13 +107,23 @@ async function strike(kit: Kit, { hits }: Part, beat: number, drums: Bus, tones:
   }
 }
 
+function roomFor(felt: readonly Felt[], length: number): Float32Array {
+  const gains = new Float32Array(length).fill(1)
+  for (const { at, power } of felt) duck(gains, at, 0.24 * power, 0.1)
+  return gains
+}
+
+function behind([left, right]: Pair, felt: readonly Felt[]): Pair {
+  const gains = roomFor(felt, left.length)
+  return [left.map((value, index) => value * gains[index]!), right.map((value, index) => value * gains[index]!)]
+}
+
 function makeRoom(drums: Bus, tones: Bus, { dips }: Part, felt: readonly Felt[], beat: number): Pair {
   const length = drums.left.length
-  const [under, behind] = [new Float32Array(length).fill(1), new Float32Array(length).fill(1)]
+  const [under, gains] = [new Float32Array(length).fill(1), roomFor(felt, length)]
   for (const { beat: at, depth } of dips) duck(under, at * beat, depth, 0.13)
-  for (const { at, power } of felt) duck(behind, at, 0.24 * power, 0.1)
   for (let index = 0; index < length; index++) {
-    const all = behind[index]!
+    const all = gains[index]!
     const pitched = all * under[index]!
     tones.left[index] = tones.left[index]! * pitched + drums.left[index]! * all
     tones.right[index] = tones.right[index]! * pitched + drums.right[index]! * all
@@ -123,10 +134,11 @@ function makeRoom(drums: Bus, tones: Bus, { dips }: Part, felt: readonly Felt[],
 
 export type Stems = { readonly music: Pair; readonly moves: Pair; readonly gain: number }
 
-async function perform(kit: Kit, film: Heard, plan: Plan, rest: Rest): Promise<Stems> {
+async function perform(kit: Kit, heard: Heard, plan: Plan, rest: Rest, cut: Cut | undefined): Promise<Stems> {
+  const film = cut === undefined ? heard : { ...heard, key: cut.key, music: "own" }
   const length = Math.round(film.seconds * rate)
   const beat = secondsOf(film, 1)
-  const part = tracks.get(film.music)?.(film, plan) ?? still
+  const part = (cut === undefined ? tracks.get(film.music)?.(film, plan) : undefined) ?? still
   const send = new Float32Array(length)
   const [drums, tones] = [busOf(length, send), busOf(length, send)]
   await strike(kit, part, beat, drums, tones, rest)
@@ -135,13 +147,13 @@ async function perform(kit: Kit, film: Heard, plan: Plan, rest: Rest): Promise<S
   const front = busOf(length, new Float32Array(length))
   const felt = await playMoves(kit, film, plan, front, rest)
   await rest()
-  const music = makeRoom(drums, tones, part, felt, beat)
+  const music = cut === undefined ? makeRoom(drums, tones, part, felt, beat) : behind(cut.pair, felt)
   const moves: Pair = [front.left, front.right]
   await rest()
-  await reverb(send, ...music, part.room, rest)
+  if (cut === undefined) await reverb(send, ...music, part.room, rest)
   weigh(music, film, beat)
   await reverb(front.send, ...moves, { ...part.room, seconds: Math.min(1.5, part.room.seconds) }, rest)
-  for (const stem of [music, moves])
+  for (const stem of cut === undefined ? [music, moves] : [moves])
     for (const samples of stem) {
       tidy(samples, stem === music ? 1.6 : 1, 1.8)
       for (const { from, to } of plan.hushes) hush(samples, from * beat, to * beat)
@@ -182,7 +194,7 @@ export async function mixOf({ music, moves, gain }: Stems, film: Film<FilmShot>,
   return later([left, right], Math.round((0.5 / film.fps) * rate))
 }
 
-export const performed = (kit: Kit, film: Film<FilmShot>, rest: Rest): Promise<Stems> => {
+export const performed = (kit: Kit, film: Film<FilmShot>, rest: Rest, cut?: Cut): Promise<Stems> => {
   const heard = heardOf(film)
-  return perform(kit, heard, planOf(heard), rest)
+  return perform(kit, heard, planOf(heard), rest, cut)
 }

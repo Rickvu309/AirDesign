@@ -9,6 +9,7 @@ import {
   type Move,
   seenAt,
   type Shot,
+  type Song,
 } from "../film.js"
 import type { Cue, FlatShot } from "../flat/shot.js"
 import { radians } from "../pose/numbers.js"
@@ -68,6 +69,7 @@ export type Heard = {
   readonly seconds: number
   readonly late: number
   readonly end: number
+  readonly song?: Song
   readonly shots: readonly [Moment, ...Moment[]]
 }
 
@@ -181,6 +183,7 @@ export function heardOf(film: Film<FilmShot>): Heard {
     seconds: lengthOf(film) / fps,
     late: 0.5 / fps,
     end: beat,
+    ...(score?.song === undefined || score.music === "none" ? {} : { song: score.song }),
     shots: [first, ...rest],
   }
 }

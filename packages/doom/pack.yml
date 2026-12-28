@@ -16,6 +16,7 @@ door:
         filmWriteKey,
         materialsOf,
         shotBlock,
+        songsOf,
         Rgb,
         channels,
         contrastRatio,
