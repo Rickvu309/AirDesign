@@ -1,11 +1,15 @@
-import * as doom from "@airdesign/doom"
+import type { NodeId } from "@airdesign/doom"
 import type { ShotTimes } from "@airdesign/film/layers"
-import type { LayersCut } from "@/film-read/read-film"
 
 export type Room = Pick<ShotTimes, "beats" | "still" | "least">
-export type Lengths = ReadonlyMap<doom.NodeId, number>
+export type Lengths = ReadonlyMap<NodeId, number>
 
 const half = 2
+export const roomNow = ({ beats, still, least }: Room, now: number): Room => ({
+  beats: now,
+  still: Math.max(0, still + now - beats),
+  least: Math.min(least, now),
+})
 const sum = (all: readonly number[]) => all.reduce((total, each) => total + each, 0)
 
 export const longestOf = (beats: number) => Math.max(64, beats)
@@ -41,29 +45,4 @@ export function sharedOut(rooms: readonly Room[], total: number): readonly numbe
     lengths[lacks.indexOf(Math.max(...lacks))]! += 1 / half
   }
   return lengths
-}
-
-export function lastingWrites(
-  view: doom.Doom,
-  { slide }: LayersCut,
-  times: ShotTimes | undefined,
-  beats: number,
-): readonly doom.Write[] {
-  const node = view.nodes.get(slide)
-  const timing = doom.propOf(node, "timing")
-  if (timing === undefined || timing.beats === beats) return []
-  if (times === undefined || beats > timing.beats) return [{ node: slide, prop: "timing", value: { ...timing, beats } }]
-  const paced = times.retimed(beats)
-  const motions = Object.fromEntries(
-    doom.descendantsOf(view, slide).flatMap((each) => {
-      const motion = doom.propOf(each, "motion")
-      return motion === undefined ? [] : [[each.id, motion]]
-    }),
-  )
-  return [
-    { node: slide, prop: "timing", value: paced.timing(timing) },
-    ...Object.entries(paced.motion(motions)).flatMap(([id, motion]): doom.Write[] =>
-      doom.sameValue(motion, motions[id]) ? [] : [{ node: id as doom.NodeId, prop: "motion", value: motion }],
-    ),
-  ]
 }

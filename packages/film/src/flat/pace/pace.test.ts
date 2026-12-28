@@ -183,6 +183,39 @@ describe("making a shot shorter", () => {
     expect(dings(paced(least, undefined).shot)).toHaveLength(1)
   })
 
+  it("never crushes a tour of several places, or a thing that swings to and fro", () => {
+    const steps = [
+      { at: 0, x: 0 },
+      { at: 1, x: -800 },
+      { at: 3, x: -800 },
+      { at: 4, x: 400 },
+      { at: 6, x: 400, y: -500 },
+      { at: 8, x: 0, y: 0 },
+    ]
+    for (const move of [
+      { at: 1, steps },
+      { at: 1, for: 1, to: { scale: 1.1 }, back: true, repeat: 3 },
+    ]) {
+      const own = says({ [card!]: [move] }, { beats: 16 })
+      const { least, paced } = timesOf(own)
+      const longIn = (beats: number) => {
+        const [span] = spansOf(paced(beats, undefined).directed)
+        return span!.end - span!.start
+      }
+      expect(longIn(16)).toBeCloseTo(8, 2)
+      expect(longIn(12)).toBeCloseTo(8, 2)
+      expect(longIn(least)).toBeGreaterThanOrEqual(8 / 1.5 - 0.02)
+    }
+  })
+
+  it("keeps the last picture standing while something slow goes on behind it", () => {
+    const arrives = [{ at: 4, for: 1, from: { opacity: 0 } }]
+    const camera = [{ at: 0.01, for: 13.9, w: 1700 }]
+    const [closing] = timesIn([says({ [card!]: arrives }, { beats: 14, camera })], 120)
+    const { directed } = closing!.paced(closing!.least, undefined)
+    expect(closing!.least - spansOf(directed)[0]!.end).toBeGreaterThanOrEqual(2.9)
+  })
+
   it("keeps the last picture of a video standing", () => {
     const last = says({ [card!]: [{ at: 0, for: 1, from: { opacity: 0 } }] }, { beats: 8 })
     const [closing] = timesIn([last], 120)

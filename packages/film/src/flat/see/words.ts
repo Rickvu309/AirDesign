@@ -23,7 +23,7 @@ type Stays = ReadonlyMap<string, string>
 
 const near = 0.12
 const gone = 0.1
-const reading = {
+export const reading = {
   step: 0.25,
   next: 0.05,
   speed: 0.08,
@@ -38,7 +38,17 @@ const edge = { tall: 0.08, over: 0.03, room: 0.015, seconds: 0.5 } as const
 export const touching = (reads: ReadonlyMap<string, Read>) =>
   [...reads].flatMap(([layer, { edges }]) => (edges >= edge.seconds ? [layer] : []))
 
-const wordsIn = (layer: Resolved) => textOf(layer).split(/\s+/).filter(Boolean).length
+const unspaced = [
+  { letters: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu, word: 2 },
+  { letters: /[\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/gu, word: 5 },
+] as const
+
+export function wordsSaid(text: string): number {
+  const spaced = unspaced.reduce((rest, { letters }) => rest.replace(letters, " "), text)
+  const others = unspaced.map(({ letters, word }) => Math.ceil((text.match(letters)?.length ?? 0) / word))
+  return others.reduce((all, each) => all + each, spaced.split(/\s+/).filter(Boolean).length)
+}
+const wordsIn = (layer: Resolved) => wordsSaid(textOf(layer))
 
 type Said = NonNullable<Move["from"]>
 const covered = (pose: Said | undefined, parts: boolean) =>
@@ -100,32 +110,6 @@ export function jumpsInto(staged: Staged, before: Staged, [now, was]: Pair, stay
   return jumps
 }
 
-export type Reading = { readonly start: number; readonly end: number }
-
-export function readingsIn(staged: Staged, places: Places, bpm: number) {
-  const { paths, tall, beats } = places
-  const resting = restingIn(staged, places, bpm)
-  return [...paths].flatMap(([layer, path]) => {
-    const words = wordsIn(path.at(-1)!)
-    if (words < reading.words) return []
-    const placeAt = resting(layer)
-    const over: Reading[] = []
-    let high = 0
-    for (let start = 0; start < beats; start += reading.step) {
-      const place = placeAt(start + reading.step / 2)
-      if (place === undefined) continue
-      const { x, y, w, h, letter } = place
-      if (x <= -still || y <= -still || x + w >= 1 + still || y + h >= tall + still) continue
-      high = Math.max(high, letter)
-      const end = Math.min(beats, start + reading.step)
-      const last = over.at(-1)
-      if (last?.end === start) over.splice(-1, 1, { start: last.start, end })
-      else over.push({ start, end })
-    }
-    return high < reading.letter ? [] : [{ over, seconds: reading.start + words * reading.each }]
-  })
-}
-
 type Read = {
   readonly words: number
   readonly seconds: number
@@ -143,7 +127,7 @@ export function isSteady({ placeAt }: Pick<Places, "placeAt">, layer: string, be
   return Math.hypot(next.x - now.x, next.y - now.y, next.w - now.w) <= (reading.speed * reading.next * 60) / bpm
 }
 
-function restingIn(staged: Staged, places: Places, bpm: number) {
+export function restingIn(staged: Staged, places: Places, bpm: number) {
   const { paths, placeAt, tall } = places
   return (layer: string) => {
     const hidden = hiding(staged, paths.get(layer)!)

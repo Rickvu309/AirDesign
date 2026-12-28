@@ -10,11 +10,12 @@ enforce_folder_privacy: true
 public: [index.ts]
 door:
   index.ts:
-    lengths.ts: [lastingWrites, Lengths, longestOf, Room]
+    lengths.ts: [Lengths, longestOf, Room, roomNow]
     ruler.tsx: [Ruler]
     shorter.tsx: [ShorterNote]
+    shot-memory.ts: [lastingWrites, ShotAsMade, shotMemory]
     shot-line.tsx: [lineRoom, ShotLine]
     use-shot-times.ts: [Times, useShotTimes]
     video-length.tsx: [VideoLength]
-max_public_names: 13
-max_lines: 460
+max_public_names: 16
+max_lines: 540

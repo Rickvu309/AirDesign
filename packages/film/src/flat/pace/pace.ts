@@ -6,8 +6,8 @@ import { spreadOf } from "../plan/tracks.js"
 import { type Moves, type Spans, spansOf } from "../plan/when.js"
 import { type Places, placesIn } from "../see/places.js"
 import { type Staged, tellsMore, turnsIn } from "../see/staged.js"
-import { readingsIn } from "../see/words.js"
 import { clockOf, type Need, type Stretch } from "./clock.js"
+import { readingsIn } from "./readings.js"
 import { retimedOf } from "./retimed.js"
 
 const seconds = { rest: 0.25, stays: 0.4, ending: 1.5, drift: 2, press: 0.15 } as const
@@ -15,13 +15,16 @@ const followed = { least: 0.35, across: 0.6, look: 0.7, count: 0.8, letter: 0.04
 const nearly = 0.01
 const quickest = 1.5
 
-function followedIn({ plan }: Staged, { paths, placeAt }: Places) {
+const travels = ({ steps, back, repeat = 0 }: Move) => steps !== undefined || back === true || repeat > 0
+
+function followedIn({ plan }: Staged, { paths, placeAt }: Places, inSeconds: (beats: number) => number) {
   return (layer: string, move: Move, { start, end }: Stretch): number => {
     const path = paths.get(layer)
     if (path === undefined) return followed.least
     const poses = [move.from, move.to, ...(move.steps ?? [])]
     if (poses.some((pose) => pose?.typed !== undefined))
       return Math.max(followed.least, textOf(path.at(-1)!).length * followed.letter)
+    if (travels(move)) return Math.max(followed.least, inSeconds(end - start) / quickest)
     if (poses.some((pose) => (pose?.count ?? pose?.text) !== undefined)) return followed.count
     const [from, to] = [placeAt(layer, start), placeAt(layer, Math.min(end, plan.shot.beats))]
     const far = Math.hypot(to.x + to.w / 2 - from.x - from.w / 2, to.y + to.h / 2 - from.y - from.h / 2)
@@ -36,22 +39,22 @@ type Standing = {
   readonly stored: Timing
 }
 
-function busyIn({ staged, places, spans, stored }: Standing, drifts: number) {
+function busyIn({ staged, places, spans, stored }: Standing, inSeconds: (beats: number) => number) {
   const { directed, plan, played } = staged
   const { own, next } = played
-  const needs = followedIn(staged, places)
+  const needs = followedIn(staged, places, inSeconds)
   const { beats, same, join, plays = {} } = own
   const moves = Object.entries({ ...directed.unseen, ...directed.motion }).flatMap(([layer, { moves: all }]) =>
     all.map((move) => {
       const span = spans.get(layer)!.get(move.id)!
-      return { ...span, words: tellsMore(move), needs: needs(layer, move, span) }
+      return { ...span, told: tellsMore(move) || travels(move), needs: needs(layer, move, span) }
     }),
   )
   const cameras = [directed.timing, stored, ...Object.values(stored.shapes ?? {})].map(({ camera }) => camera)
   const looks = [...new Set(cameras)]
     .flatMap((camera) => (camera === undefined ? [] : looksOf({ beats, camera }, spans, [])))
-    .flatMap(({ start, end }) => (end > start ? [{ start, end, words: false, needs: followed.look }] : []))
-  const isDrift = ({ start, end, words }: (typeof moves)[number]) => !words && end - start >= drifts
+    .flatMap(({ start, end }) => (end > start ? [{ start, end, told: false, needs: followed.look }] : []))
+  const isDrift = ({ start, end, told }: (typeof moves)[number]) => !told && inSeconds(end - start) >= seconds.drift
   const pairs = (same?.pairs ?? []).map(({ at = 0, beats: long = same!.beats }) => ({ start: at, end: at + long }))
   const all = [...moves, ...looks]
   const plain = [...turnsIn(plan), ...pairs, ...(join === undefined ? [] : [{ start: 0, end: join.beats / 2 }])]
@@ -67,9 +70,10 @@ export function paceOf(staged: Staged, bpm: number, closing: boolean, stored: Ti
   const { directed, plan } = staged
   const { beats } = plan.shot
   const inBeats = (long: number) => (long * bpm) / 60
+  const inSeconds = (long: number) => (long * 60) / bpm
   const places = placesIn({ shot: plan.shot, kept: {} })
   const spans = spansOf({ ...directed.unseen, ...directed.motion }, spreadOf(pathsIn(directed.layers)), [])
-  const { drifts, moves, films, leaving } = busyIn({ staged, places, spans, stored }, inBeats(seconds.drift))
+  const { drifts, moves, films, leaving } = busyIn({ staged, places, spans, stored }, inSeconds)
   const within = ({ start, end }: Stretch): Stretch => ({ start: Math.max(0, start), end: Math.min(beats, end) })
   const least = <Each extends Stretch>(all: readonly Each[], long: (each: Each) => number): readonly Need[] =>
     all.map((each) => ({ over: [within(each)], beats: long(each) }))

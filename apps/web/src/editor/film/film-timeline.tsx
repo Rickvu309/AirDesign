@@ -19,7 +19,7 @@ import { SoundControl } from "../film-sound/index"
 import { HistoryButtons } from "../shell/index"
 import { beatsIn, beatsOf, clockShown, framesIn, lengthOf, shotAt, startOf } from "@/film-watch/film-time"
 import { lineRoom, type Room, Ruler, ShorterNote, ShotLine, VideoLength } from "../film-time/index"
-import { bounded, lengthLimits, roomIn } from "./film-writes"
+import { bounded, lengthLimits } from "./film-writes"
 import type { useLengths } from "./use-lengths"
 import type { AnyFilm, FilmCut } from "@/film-read/read-film"
 import { groundOf } from "@/film-watch/shot-ground"
@@ -184,7 +184,7 @@ export function FilmTimeline({
   film,
   shown,
   player,
-  lengths: { times, draft, onDraft, onLength },
+  lengths: { rooms, times, draft, onDraft, onLength },
   readOnly,
   moving,
   shotMenu,
@@ -224,7 +224,6 @@ export function FilmTimeline({
     player.scrub(framesIn(shown, (event.clientX - track.left) / beatWidth))
   }
   const secondsIn = (beats: number) => (beats * 60) / film.bpm
-  const rooms = cuts.map((cut, index) => roomIn(cut, times[index]))
   const lengthsOf = (all: readonly number[]) => new Map(cuts.map(({ slide }, index) => [slide, all[index] ?? 0]))
   const [limit, setLimit] = useState<{ readonly handle: HTMLElement; readonly slide: FilmCut["slide"] } | null>(null)
   const lengths = cuts.map((cut, index) => shown.shots[index]?.beats ?? cut.shot.beats)

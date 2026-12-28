@@ -25,6 +25,12 @@ describe("the words under a shot", () => {
     ])
     expect(happeningsIn(all, 240, at).map(({ words }) => words)).toEqual(["Save pressed", "List comes in"])
     expect(happeningsIn(all, 40, at)).toEqual([])
+    const more = [...all, moment("comes", 14, "Card", 2), moment("comes", 20, "Total", 0.5)]
+    expect(happeningsIn(more, 1400, at).map(({ words }) => words)).toEqual([
+      "Save pressed",
+      "List comes in",
+      "Card comes in",
+    ])
   })
 
   it("quotes short words, takes Aira's letter off a name, and says nothing about a thing without either", () => {

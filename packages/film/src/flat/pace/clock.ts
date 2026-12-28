@@ -34,13 +34,12 @@ function piecesOf({ beats, busy, slow, fixed, needs, rest, ending }: Shot): read
     return { ...piece, busy: covers([...busy, ...fixed], piece), least }
   })
   for (let first = 0; first < pieces.length; first += 1) {
-    const stirs = (piece: Piece) => piece.busy || covers(slow, piece)
-    if (stirs(pieces[first]!)) continue
-    const next = pieces.findIndex((piece, at) => at > first && stirs(piece))
+    if (pieces[first]!.busy) continue
+    const next = pieces.findIndex((piece, at) => at > first && piece.busy)
     const still = pieces.slice(first, next < 0 ? pieces.length : next)
     const long = sum(still.map((piece) => piece.long))
     const share = Math.min(1, (next < 0 ? ending : rest) / long)
-    for (const piece of still) piece.least = piece.long * share
+    for (const piece of still) piece.least = Math.max(piece.least, piece.long * share)
     first += still.length - 1
   }
   const lows = new Map(pieces.map((piece) => [piece, piece.least]))

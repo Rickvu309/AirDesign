@@ -17,6 +17,7 @@ const isBroad = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=
 const gap = 12
 const longest = 26
 const strays = 60
+const most = 3
 
 function thingOf({ said, name }: Moment): string | undefined {
   const own = said?.replace(/\s+/gu, " ")
@@ -48,6 +49,7 @@ export function happeningsIn(
   let words: readonly Word[] = []
   let shown: readonly Happening[] = []
   for (const moment of moments.toSorted((one, other) => other.weight - one.weight || one.at - other.at)) {
+    if (words.length === most) break
     const said = copy.happens(moment.kind, thingOf(moment))
     if (said === undefined || (moment.weight === 0 && words.length > 0)) continue
     if (moment.kind !== "pressed" && words.some((each) => each.words === said)) continue

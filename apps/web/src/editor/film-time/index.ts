@@ -1,6 +1,7 @@
-export { type Lengths, lastingWrites, longestOf, type Room } from "./lengths"
+export { type Lengths, longestOf, type Room, roomNow } from "./lengths"
 export { Ruler } from "./ruler"
 export { ShorterNote } from "./shorter"
+export { lastingWrites, shotMemory, type ShotAsMade } from "./shot-memory"
 export { lineRoom, ShotLine } from "./shot-line"
 export { type Times, useShotTimes } from "./use-shot-times"
 export { VideoLength } from "./video-length"
