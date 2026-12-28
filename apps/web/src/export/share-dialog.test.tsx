@@ -267,6 +267,7 @@ it("says a copied link to a private file is private, and opens it to viewers onl
     expect(setLink).not.toHaveBeenCalled()
     await act(async () => button(own, offer)!.click())
     expect(setLink).toHaveBeenCalledExactlyOnceWith({ access: "everyone", role: "can-view" })
+    expect(own.textContent).not.toContain(invited)
     await unmount()
     const open = await shown({ ...closed, access: "everyone" }, actions, "share", undefined, undefined, product)
     await act(async () => button(open, templateCopy.copyLink)!.click())

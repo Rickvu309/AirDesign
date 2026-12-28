@@ -28,12 +28,14 @@ export function useShareLink(share: ShareState, { setLink }: Pick<ShareActions, 
     return changed
   }
   const letAnyoneView = async () => {
-    if (busy || !(await change({ access: "everyone", role: "can-view" }))) return false
-    setBefore({ access: "restricted", role: share.deckLinkRole ?? "can-view" })
-    return true
+    if (busy) return false
+    const isOpen = await change({ access: "everyone", role: "can-view" })
+    setBefore(isOpen ? { access: "restricted", role: share.deckLinkRole ?? "can-view" } : null)
+    setInvited(false)
+    return isOpen
   }
   const copy = async () => {
-    if (busy) return
+    if (busy && opensFirst) return
     try {
       if (navigator.clipboard === undefined) throw new Error(templateCopy.copyFailed)
       await navigator.clipboard.writeText(share.linkUrl)
@@ -53,24 +55,24 @@ export function useShareLink(share: ShareState, { setLink }: Pick<ShareActions, 
 
   const opened = before !== null && share.access === "everyone" && share.deckLinkRole === "can-view"
   if (before !== null && !busy && !opened) setBefore(null)
-  const isInvited = invited && isClosed
+  if (invited && !isClosed) setInvited(false)
+  const offered = opened
+    ? isVideo
+      ? { label: words.undo, press: undo }
+      : undefined
+    : share.manage
+      ? { label: words.offer, press: letAnyoneView }
+      : undefined
   const told: ReactNode =
-    !opened && !isInvited ? null : (
-      <p
-        role="status"
-        className="flex items-center justify-between gap-2 text-pretty text-[length:var(--type-caption)] leading-[1.45] text-muted-foreground"
-      >
-        {!opened ? words.invited : isVideo ? words.watched : words.viewed}
-        {opened ? (
-          <Button type="button" variant="outline-field" size="sm-press" onClick={() => void undo()}>
-            {words.undo}
+    !opened && !invited ? null : (
+      <div className="flex items-center justify-between gap-2 text-pretty text-[length:var(--type-caption)] leading-[1.45] text-muted-foreground">
+        {opened ? (isVideo ? words.watched : words.viewed) : words.invited}
+        {offered === undefined ? null : (
+          <Button type="button" variant="outline-field" size="sm-press" onClick={() => void offered.press()}>
+            {offered.label}
           </Button>
-        ) : share.manage ? (
-          <Button type="button" variant="outline-field" size="sm-press" onClick={() => void letAnyoneView()}>
-            {words.offer}
-          </Button>
-        ) : null}
-      </p>
+        )}
+      </div>
     )
   return {
     copied,
