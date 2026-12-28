@@ -25,8 +25,8 @@ export function SwapNotes({
     >
       {notes.slice(0, mostShown).map((note) => (
         <ActionPill
-          key={note.text}
-          text={note.text}
+          key={[note.text, ...note.nodes].join()}
+          text={note.opens ? `${words.swapped} ${note.text}` : note.text}
           action={labelOf(note)}
           onAct={() => onAnswer(note, true)}
           onClose={note.act === "read" ? undefined : () => onAnswer(note, false)}

@@ -181,6 +181,7 @@ export const filmCopy = {
     same: "This screenshot shows the same as the one in the video.",
     added: (names: string, one: boolean) => `${names} ${one ? "is" : "are"} new.`,
     out: (names: string, one: boolean) => `${names} ${one ? "stays" : "stay"} hidden.`,
+    wordless: (count: number) => (count === 1 ? "A picture stays hidden." : `${String(count)} pictures stay hidden.`),
     back: (one: boolean) => (one ? "Bring it back" : "Bring them back"),
     check: (names: string) => `Please check ${names}.`,
     lost: (names: string, one: boolean) => `${names} ${one ? "is" : "are"} gone from it. Look at the moves.`,

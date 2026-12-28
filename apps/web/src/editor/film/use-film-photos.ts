@@ -8,6 +8,7 @@ import { filmCopy } from "@/copy/film-copy"
 import { picturePixels, rasterOf, readPicture } from "@/editing/picture-file"
 import { type PictureKind, pictureKind } from "@/editing/picture-kind"
 import { mediaUrl, readViews } from "@/editing/use-asset-urls"
+import { sameIds, useDoomSlice } from "@/lib/doom-slice"
 import type { EditorClient } from "../deck-session/index"
 import { photoAsk, photoScreen } from "../photo-edit/index"
 import { posterOf, recordingFor } from "./film-recording"
@@ -25,7 +26,7 @@ import {
   withCut,
 } from "./film-photos"
 import { cutOf } from "./photo-cut"
-import { type SwapEnd, swapInto, type SwapNote } from "./screen-swap"
+import { stillTrue, type SwapEnd, swapInto, type SwapNote, withNotes } from "./screen-swap"
 import { isPhotoCut, type PhotoCut, readFilm } from "@/film-read/read-film"
 
 const words = filmCopy.photos
@@ -95,6 +96,7 @@ export function useFilmPhotos(
   const [cutting, setCutting] = useState<ReadonlySet<string>>(new Set())
   const [swapping, setSwapping] = useState<ReadonlySet<doom.NodeId>>(new Set())
   const [notes, setNotes] = useState<readonly SwapNote[]>([])
+  const trueNotes = useDoomSlice(client, (view) => stillTrue(view, notes), sameIds)
   const next = useRef(0)
   const left = useRef(new AbortController())
   const files = useRef(new Map<string, readonly File[]>())
@@ -269,7 +271,6 @@ export function useFilmPhotos(
     const { signal } = left.current
     if (client.role() === "can-view" || swapping.has(node)) return "failed"
     setSwapping((all) => new Set(all).add(node))
-    setNotes([])
     latest.current.say(filmCopy.screens.swapping)
     try {
       const picture = await readPhoto(file)
@@ -283,7 +284,7 @@ export function useFilmPhotos(
         toast.refusal(words.refused.unsent)
         return "failed"
       }
-      return await swapInto(client, node, asset, signal, setNotes)
+      return await swapInto(client, node, asset, signal, (fresh) => setNotes((all) => withNotes(all, fresh)))
     } finally {
       setSwapping((all) => new Set([...all].filter((each) => each !== node)))
     }
@@ -327,11 +328,11 @@ export function useFilmPhotos(
     record,
     swapping,
     swapScreen,
-    notes,
+    notes: trueNotes,
     answer: (note: SwapNote, act: boolean) => {
       setNotes((all) => all.filter((each) => each !== note))
-      const nodes = note.nodes.filter((node) => client.view().nodes.has(node))
-      if (!act || nodes.length === 0) return
+      const { nodes } = note
+      if (!act || nodes.length === 0 || stillTrue(client.view(), [note]).length === 0) return
       if (note.act === "back") push(nodes.map((node) => ({ node, prop: "hidden", value: null })))
       latest.current.look(nodes[0]!)
     },

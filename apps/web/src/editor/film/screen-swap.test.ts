@@ -1,7 +1,7 @@
 import type { DeckId, SwappedScreen } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { afterEach, expect, it, vi } from "vitest"
-import { swapInto, swapNotes } from "./screen-swap"
+import { stillTrue, swapInto, swapNotes, withNotes } from "./screen-swap"
 import { edited, filmWith, layersWith, shot } from "./testing/film-file"
 
 const node = doom.nodeId("s:1")
@@ -99,4 +99,48 @@ it("offers to bring back what stays hidden, and gives what to check a note of it
   ])
   expect(all[1]!.text).toContain("€430")
   expect(all[2]!.text).toContain("Invoice 118")
+})
+
+it("puts at most three names in one offer to bring back, and each offer brings back only what it names", () => {
+  const names = ["Tom Reed", "€480", "Paid", "Paid", "Late"]
+  const [first, second, ...more] = notes({ out: names.map((name, at) => part(name, at)) })
+  expect([first!.nodes, second!.nodes]).toEqual([["s:0", "s:1", "s:2", "s:3"], ["s:4"]])
+  expect(first!.text).not.toContain("Late")
+  expect(second!.text).toContain("Late")
+  expect(more).toEqual([])
+})
+
+it("offers to bring back a hidden picture that has no words", () => {
+  const [note] = notes({ out: [part("", 7)] })
+  expect(note).toMatchObject({ act: "back", nodes: ["s:7"] })
+})
+
+const layer = doom.nodeId("first:2")
+const offer = { text: "€480", act: "back", nodes: [layer] } as const
+
+it("takes a note away once it is no longer true", () => {
+  const hidden = edited(film, [{ node: layer, prop: "hidden", value: true }])
+  expect(stillTrue(hidden, [offer])).toEqual([offer])
+  expect(stillTrue(film, [offer])).toEqual([])
+  const [look, gone] = [
+    { text: "Pell", act: "look", nodes: [layer] },
+    { text: "Bar", act: "read", nodes: [layer] },
+  ] as const
+  expect(stillTrue(film, [look, gone])).toEqual([look])
+  const without = edited(film, [{ node: layer, prop: "parent", value: null }])
+  expect(stillTrue(without, [look, gone])).toEqual([gone])
+})
+
+it("keeps an unanswered offer when another screenshot is swapped, and tells nothing twice", () => {
+  const look = { text: "Pell", act: "look", nodes: [node] } as const
+  expect(
+    withNotes(
+      [
+        { ...offer, opens: true },
+        { ...look, text: "Moss" },
+      ],
+      [look],
+    ),
+  ).toEqual([look, offer])
+  expect(withNotes([offer], [{ ...offer, text: "€520" }])).toEqual([{ ...offer, text: "€520" }])
 })
