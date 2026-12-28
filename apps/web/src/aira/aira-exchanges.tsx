@@ -1,5 +1,6 @@
 import { useCallback, useLayoutEffect, useMemo, useRef } from "react"
-import { settledByRuns, type AiraExchange } from "@/aira/aira-loop"
+import type { AiraExchange } from "@/aira/aira-loop"
+import { settledByRuns } from "@/aira/aira-settled"
 import { withStarting, type ReplyActivity } from "@/aira/aira-activity"
 import type { RunSlides } from "@/aira/aira-run-views"
 import { ExchangeView, retryable } from "@/aira/aira-reply"
