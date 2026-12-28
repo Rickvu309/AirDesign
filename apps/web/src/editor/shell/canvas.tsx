@@ -401,7 +401,7 @@ export function DoomCanvas(props: CanvasProps) {
       selected={current}
       onSelection={onSelection}
       client={client}
-      nodes={painted.nodes ?? []}
+      nodes={painted.nodes}
       background={painted.background}
       assetUrl={paintUrl}
       session={text.session}

@@ -31,6 +31,9 @@ import { useOpenProduct } from "@/lib/open-product"
 
 type TextApi = ReturnType<typeof useTextSession>
 
+const emptyBackground: readonly doom.ResolvedPaint[] = []
+const emptyNodes: readonly doom.Resolved[] = []
+
 export function CanvasStage({
   placed,
   stage,
@@ -56,7 +59,7 @@ export function CanvasStage({
   selected,
   onSelection,
   client,
-  nodes,
+  nodes: rawNodes,
   background,
   assetUrl,
   session,
@@ -120,7 +123,7 @@ export function CanvasStage({
   readonly selected: Selection
   readonly onSelection: (next: Selection) => void
   readonly client: EditorClient
-  readonly nodes: readonly doom.Resolved[]
+  readonly nodes?: readonly doom.Resolved[] | null | undefined
   readonly background: readonly doom.ResolvedPaint[]
   readonly assetUrl: (asset: string) => string | undefined
   readonly session: TextApi["session"]
@@ -164,6 +167,7 @@ export function CanvasStage({
   readonly canPaste: () => boolean
   readonly onLayerAction: (item: LayerMenuItem, selection: Selection) => void
 }) {
+  const nodes = rawNodes ?? emptyNodes
   const product = useOpenProduct()
   const finger = useFingerPointer()
   const carried = flight?.carried
@@ -283,7 +287,7 @@ export function CanvasStage({
                   >
                     <SlidePaint
                       nodes={flying}
-                      background={[]}
+                      background={emptyBackground}
                       size={size}
                       width={size.w * scale}
                       assetUrl={assetUrl}

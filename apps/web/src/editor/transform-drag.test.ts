@@ -339,4 +339,31 @@ describe("resizing", () => {
     const moved = transformedBy(input(built, [ids.a!], "bottom-right", { x: 300, y: 200 }, { x: 340, y: 230 }))
     expect(landed(built.view, moved.writes).nodes.get(ids.a!)).toMatchObject({ box: spot(100, 100, 240, 130) })
   })
+
+  it("reuses cached snap targets across resize frames on the same SlideGeometry and updates on new geometry", () => {
+    const near = grow([
+      { type: "shape", name: "target", props: { box: spot(100, 100, 100, 100), fills: paint } as never },
+      { type: "shape", name: "neighbor", props: { box: spot(300, 100, 100, 100), fills: paint } as never },
+    ])
+    const first = transformedBy(
+      input(near, [near.ids.target!], "right", { x: 200, y: 150 }, { x: 298, y: 150 }, { snap: true }),
+    )
+    const second = transformedBy(
+      input(near, [near.ids.target!], "right", { x: 200, y: 150 }, { x: 298, y: 150 }, { snap: true }),
+    )
+    expect(first.writes).toEqual(second.writes)
+    expect(first.guides).toEqual(second.guides)
+    expect(first.guides.length).toBeGreaterThan(0)
+    expect(boxOf(first.writes, near.ids.target!)).toEqual(spot(100, 100, 200, 100))
+
+    const far = grow([
+      { type: "shape", name: "target", props: { box: spot(100, 100, 100, 100), fills: paint } as never },
+      { type: "shape", name: "neighbor", props: { box: spot(500, 100, 100, 100), fills: paint } as never },
+    ])
+    const updated = transformedBy(
+      input(far, [far.ids.target!], "right", { x: 200, y: 150 }, { x: 298, y: 150 }, { snap: true }),
+    )
+    expect(updated.guides).toEqual([])
+    expect(boxOf(updated.writes, far.ids.target!)).toEqual(spot(100, 100, 198, 100))
+  })
 })

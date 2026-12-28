@@ -1,5 +1,5 @@
 import * as doom from "@airdesign/doom"
-import { useMemo, useRef } from "react"
+import { memo, useMemo, useRef } from "react"
 import { useIcons } from "./icon-nodes.js"
 import { kindIcons } from "./kind-paint.js"
 import { type AssetUrl, PaintLayers } from "./node-fills.js"
@@ -19,7 +19,7 @@ function iconNames(nodes: readonly Resolved[]): readonly string[] {
   ])
 }
 
-export function SlidePaint(props: {
+export const SlidePaint = memo(function SlidePaint(props: {
   readonly nodes: readonly Resolved[]
   readonly background: readonly doom.ResolvedPaint[]
   readonly size: { readonly w: number; readonly h: number }
@@ -70,7 +70,7 @@ export function SlidePaint(props: {
       </div>
     </div>
   )
-}
+})
 
 function gather(value: doom.Doom, id: doom.NodeId, into: unknown[]): void {
   into.push(value.nodes.get(id))
@@ -88,6 +88,7 @@ function slideSignature(value: doom.Doom, slide: doom.NodeId): readonly unknown[
 type HeldView = { readonly view: doom.Doom; readonly slide: doom.NodeId; readonly signature: readonly unknown[] }
 
 function keptView(held: HeldView | null | undefined, value: doom.Doom, slide: doom.NodeId): HeldView {
+  if (held !== null && held !== undefined && held.view === value && held.slide === slide) return held
   const signature = slideSignature(value, slide)
   if (
     held === null ||
@@ -136,9 +137,10 @@ export function useDoomSlide(
   const value = useSlideView(live, slide)
   const measure = useDoomMeasure(value, slide, priority)
   const nodes = useMemo(() => doom.resolveSlide(value, slide, measure), [value, slide, measure])
-  const iconsReady = useIcons(nodes === null ? [] : iconNames(nodes))
+  const icons = useMemo(() => (nodes === null ? [] : iconNames(nodes)), [nodes])
+  const iconsReady = useIcons(icons)
   const background = useMemo(() => doom.slideBackground(value, slide), [value, slide])
-  const fontsReady = nodes !== null && !nodes.some(hasPendingText)
+  const fontsReady = useMemo(() => nodes !== null && !nodes.some(hasPendingText), [nodes])
   return { nodes, background, ready: nodes !== null && iconsReady, fontsReady, measure }
 }
 

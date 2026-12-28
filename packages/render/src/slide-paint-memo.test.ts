@@ -127,3 +127,44 @@ it("draws an icon once its art has loaded, though the node itself did not change
   await paint(nodes, undefined, true)
   expect(host.querySelector("svg")).not.toBeNull()
 })
+
+it("skips re-rendering SlidePaint when the parent updates unrelated state such as hover", async () => {
+  const grown = board()
+  const slide = grown.slides[0]!
+  const nodes = doom.resolveSlide(grown.doom, slide, doom.measureWith({}))
+  const background = doom.slideBackground(grown.doom, slide)
+  const size = doom.deckOf(grown.doom).size
+  const mounted = {
+    host: document.body.appendChild(document.createElement("div")),
+    root: undefined as never as Root,
+  }
+  mounted.root = createRoot(mounted.host)
+  hosts.push(mounted)
+  const render = async (hovered: string | null) => {
+    await act(async () => {
+      mounted.root.render(
+        createElement(
+          "div",
+          { "data-hovered": hovered ?? "" },
+          createElement(SlidePaint, {
+            nodes,
+            background,
+            size,
+            width: 960,
+            waiting: "Uploading",
+            assetUrl: lookup,
+            iconsReady: true,
+          }),
+        ),
+      )
+    })
+  }
+  looked.length = 0
+  await render(null)
+  expect(new Set(looked)).toEqual(new Set(["one", "two", "three"]))
+  looked.length = 0
+  await render("n:1")
+  await render("n:2")
+  await render(null)
+  expect(looked).toEqual([])
+})

@@ -8,7 +8,7 @@ import {
   type RefObject,
 } from "react"
 import type { Preview } from "./canvas-overlay"
-import { hitChain } from "@/editing/hit-test"
+import { screenScaleOf, slideChainAt, slidePointOf } from "./slide-point"
 import { cropDrag, isCropGrip } from "./crop-drag"
 import type { CropTarget } from "./crop-handles"
 import { isEndGrip, lineEndDrag } from "./line-end-drag"
@@ -99,8 +99,7 @@ export function useCanvasPointer(args: PointerArgs) {
         window.removeEventListener("keyup", fnKey)
       }
     const leave = () => {
-      hover.point.current = null
-      latest.current.setHover(null)
+      hover.clear()
     }
     const menu = (event: Event) => {
       if (event instanceof MouseEvent && event.ctrlKey) event.preventDefault()
@@ -118,23 +117,10 @@ export function useCanvasPointer(args: PointerArgs) {
   const frame = useRef(0)
   const pressedAt = useRef<Point>({ x: 0, y: 0 })
 
-  function screenScale(): number {
-    const current = latest.current
-    if (current.pointAt === undefined) return current.scale
-    const box = current.slideBox.current?.getBoundingClientRect()
-    if (box === undefined || current.size.w <= 0 || box.width <= 0) return current.scale
-    return box.width / current.size.w
-  }
+  const screenScale = () => screenScaleOf(latest.current)
 
-  const toSlide = (event: { readonly clientX: number; readonly clientY: number }): Point => {
-    const pointAt = latest.current.pointAt
-    if (pointAt !== undefined) return pointAt({ x: event.clientX, y: event.clientY })
-    const box = latest.current.slideBox.current?.getBoundingClientRect()
-    const { scale } = latest.current
-    return box === undefined
-      ? { x: 0, y: 0 }
-      : { x: (event.clientX - box.left) / scale, y: (event.clientY - box.top) / scale }
-  }
+  const toSlide = (event: { readonly clientX: number; readonly clientY: number }): Point =>
+    slidePointOf(latest.current, event)
 
   const chainAt = (
     event: { readonly clientX: number; readonly clientY: number },
@@ -143,7 +129,7 @@ export function useCanvasPointer(args: PointerArgs) {
   ) => {
     const { chainUnder } = latest.current
     if (chainUnder !== undefined) return chainUnder({ x: event.clientX, y: event.clientY })
-    return hitChain(geometry.roots, toSlide(event), 4.5 / screenScale(), (id) => doom.lockedIn(view, id))
+    return slideChainAt(latest.current, event, geometry, view)
   }
 
   const carry = useLayerCarry({ latest, active, toSlide, screenScale, advance, copied })
@@ -410,6 +396,7 @@ export function useCanvasPointer(args: PointerArgs) {
       if (a.texting) a.onTextEnd()
       stage.setPointerCapture(event.pointerId)
       lost.hold(event.pointerId)
+      hover.cancel()
       if (a.panning || event.button === 1) {
         a.setHover(null)
         active.current = {
@@ -525,26 +512,29 @@ export function useCanvasPointer(args: PointerArgs) {
       }
     },
     move(event: ReactPointerEvent<HTMLElement>) {
-      hover.point.current = event
+      const spot = { clientX: event.clientX, clientY: event.clientY, metaKey: event.metaKey, ctrlKey: event.ctrlKey }
+      hover.point.current = spot
       const a = latest.current
       if (active.current !== null) {
         schedule(event)
         return
       }
       if (a.panning || a.texting) return
-      hover.update(event)
+      hover.schedule(spot)
     },
     up(event: ReactPointerEvent<HTMLElement>) {
       const a = latest.current
-      const panned = active.current?.kind === "pan"
       const stage = a.stage.current
       lost.let()
       if (stage?.hasPointerCapture(event.pointerId) === true) stage.releasePointerCapture(event.pointerId)
       finish(true, event)
-      if (panned) {
-        hover.point.current = event
-        if (!a.panning) hover.restore()
+      hover.point.current = {
+        clientX: event.clientX,
+        clientY: event.clientY,
+        metaKey: event.metaKey,
+        ctrlKey: event.ctrlKey,
       }
+      if (!a.panning) hover.restore()
     },
     cancel() {
       finish(false, null)
