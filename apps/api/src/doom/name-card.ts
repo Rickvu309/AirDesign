@@ -8,20 +8,25 @@ const edge = 64
 const room = { x: edge, y: 130, w: size.w - 2 * edge, h: size.h - 130 - edge } as const
 const letters = [144, 120, 96, 80, 64, 52, 44] as const
 const line = 1.08
-const fancy = /[\u{1D400}-\u{1D7FF}]/gu
+const fancy = /[\u{1D400}-\u{1D7FF}\u{FF01}-\u{FF5E}\u{FFE0}-\u{FFE6}]/gu
 const seen = /[\p{L}\p{N}\p{P}\p{S}]/u
+const drawn =
+  /^[\p{Script=Common}\p{Script=Inherited}\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Thai}\p{Script=Devanagari}]+$/u
+const tall = /[\p{Script=Arabic}\p{Script=Thai}\p{Script=Devanagari}]/u
+const eastern = /[\p{Script=Greek}\p{Script=Cyrillic}]/u
 const wide = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Extended_Pictographic}]/u
-const theme: doom.Theme = {
+const themeOf = (name: string): doom.Theme => ({
   ...newDeckTheme,
   colors: { ...newDeckTheme.colors, text: markColor },
-  fonts: { heading: "Newsreader", body: "Geist" },
-}
+  fonts: { heading: eastern.test(name) ? "Source Serif 4" : "Newsreader", body: "Geist" },
+})
 const flat = { rotation: 0, flipH: false, flipV: false } as const
 
 function widthOf(letter: string): number {
   if (wide.test(letter)) return 1
   if (/[MWmw]/.test(letter)) return 0.98
-  return /\p{Lu}/u.test(letter) ? 0.74 : 0.52
+  if (/\p{Lu}/u.test(letter)) return 0.76
+  return /\p{L}/u.test(letter) && !/\p{Script=Latin}/u.test(letter) ? 0.66 : 0.52
 }
 
 function emsOf(words: string): number {
@@ -41,7 +46,8 @@ function linesOf(name: string, most: number): number {
 
 function letterSize(name: string): number {
   const longest = Math.max(...name.split(" ").map((word) => (wide.test(word) ? 1 : emsOf(word))))
-  const fits = (px: number) => longest * px <= room.w && linesOf(name, room.w / px) * px * line <= room.h
+  const high = tall.test(name) ? 1.5 : line
+  const fits = (px: number) => longest * px <= room.w && (linesOf(name, room.w / px) * high + 0.3) * px <= room.h
   return letters.find(fits) ?? letters.at(-1)!
 }
 
@@ -70,9 +76,9 @@ export function nameCard(given: string) {
     .replace(fancy, (letter) => letter.normalize("NFKC"))
     .replace(/\s+/g, " ")
     .trim()
-  if (!seen.test(name) || name === startRules.deckName.motion) return undefined
+  if (!seen.test(name) || !drawn.test(name) || name === startRules.deckName.motion) return undefined
   const { doom: fold, slides } = doom.doomFromTree({
-    theme,
+    theme: themeOf(name),
     size: { ...size, product: "motion" },
     slides: [
       {
