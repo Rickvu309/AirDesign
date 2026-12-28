@@ -186,8 +186,8 @@ camera({
   shot,
   moves: [
     { at: 0, x: 960, y: 540, w: 1920 },
-    { at: 5.6, for: 1.2, feel: "guided", x: 960, y: 470, w: 1100 },
-    { at: 8.2, for: 1.1, feel: "guided", x: 960, y: 540, w: 1920 },
+    { at: 4.8, for: 1.1, feel: "guided", x: 960, y: 640, w: 580 },
+    { at: 8.7, for: 1, feel: "guided", x: 960, y: 540, w: 1920 },
   ],
 })
 screenshot()
