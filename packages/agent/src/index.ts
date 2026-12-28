@@ -10,6 +10,8 @@ export {
   type DeckStart,
   type OpenTab,
   type PhotoSource,
+  type SiteLook,
+  type SitePart,
   type Shared,
   type SlideShot,
   type UndoHost,

@@ -1,0 +1,7 @@
+layer: platform
+dependencies:
+  - packages/agent#runtime
+public:
+  - site-read.ts
+max_public_names: 3
+max_lines: 1300

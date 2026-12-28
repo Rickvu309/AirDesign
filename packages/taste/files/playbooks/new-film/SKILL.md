@@ -9,7 +9,7 @@ description: "Read when the person asks for a film, a launch video, a teaser or 
 
 A casual line is a full brief. "Launching this next week" with three photos means: decide everything, make the film, then show it. Ask only what you can't find and can't be wrong about, such as a missing name, in one question.
 
-**When the film is for an app, a web app or a tool, read `film-apps` now and work through that instead.** It takes the place of `film` and of the steps below, and it says when to read `film-examples` and `film-scripts`. When the person gives a screen recording, read `film-recordings` first.
+**When the film is for an app, a web app or a tool, read `film-apps` now and work through that instead.** It takes the place of `film` and of the steps below, and it says when to read `film-examples` and `film-scripts`. When the person gives a screen recording, read `film-recordings` first; for a link, `film-link`.
 
 For anything else, work through `film`, one section a step, and finish each before the next:
 

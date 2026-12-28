@@ -5,7 +5,8 @@ dependencies:
   - packages/catalog
   - apps/api/src/design-set
   - apps/api/src/platform
+  - apps/api/src/site-look
 public:
   - picture-search.ts
 max_public_names: 6
-max_lines: 1630
+max_lines: 1700

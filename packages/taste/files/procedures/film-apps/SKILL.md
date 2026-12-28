@@ -22,7 +22,7 @@ For an app this guide replaces the steps of `film`. Build the shots from layers,
 
 ## 1. Look at the screens
 
-**The person has a screen recording?** Read `film-recordings`: it gives you the sharp screens and what happened between them. Ask for two real screenshots when you have none: just before the app does its thing, and the result. Sharp, with sample data. Then say in one sentence what a person does here and gets.
+**The person has a screen recording?** Read `film-recordings`: it gives you the sharp screens and what happened between them. **Only a link, or no screens?** Read `film-link`. Ask for two real screenshots when you have none: just before the app does its thing, and the result. Sharp, with sample data. Then say in one sentence what a person does here and gets.
 
 When the person gave you files, `uploadLink()` gives a link: post each one there and it answers a hash for `insert({ kind: "photo", image: hash, cutOut: false, name })`.
 

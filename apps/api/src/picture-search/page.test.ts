@@ -7,7 +7,7 @@ import { png } from "./testing/found.js"
 
 const base = new URL("https://cafe.example.com/menu/")
 const ask = { query: "", orientation: undefined, count: 9, page: base.href }
-const html = `<!doctype html>
+const html = `<!doctype html><link rel="stylesheet" href="/look.css"><h1>Coffee at noon</h1>
 <meta property="og:image" content="https://cdn.example.com/front.jpg?w=1200&amp;q=80">
 <img src="/logo.png" alt="Logo"><img src="/brand.svg">
 <img class="hero" src="small.jpg" srcset="small.jpg 400w, large.jpg 1600w" alt="Barista&#x2019;s hands">
@@ -19,7 +19,8 @@ const pages = (asked: Asked[] = []) => fakeNet(() => ({ body: new TextEncoder().
 const pictures = fakeNet(({ pathname }) => ({
   body: pathname === "/tiny.jpg" ? png(120, 90) : pathname === "/lazy.jpg" ? png(900, 1200) : png(1600, 900),
 }))
-const nets = { page: pages(), picture: pictures }
+const sheet = fakeNet(() => ({ body: new TextEncoder().encode("h1 { font-family: Oak Sans; color: tan }") }))
+const nets = { page: pages(), picture: pictures, sheet }
 const open = () => new AbortController().signal
 
 describe("a web page's own pictures", () => {
@@ -70,7 +71,7 @@ describe("a web page's own pictures", () => {
 
   it("are not asked for until the person allows an address they did not give", async () => {
     const asked: Asked[] = []
-    const found = await pagePictures(ask, () => false, open(), { page: pages(asked), picture: pictures })
+    const found = await pagePictures(ask, () => false, open(), { page: pages(asked), picture: pictures, sheet })
     expect(found).toEqual({
       ok: false,
       refusal: "ask",
@@ -82,7 +83,7 @@ describe("a web page's own pictures", () => {
   it("refuse an address that is not a public web page, and a page that does not answer", async () => {
     for (const page of ["http://cafe.example.com/", "not a page", "https://me@cafe.example.com/"])
       expect(await pagePictures({ ...ask, page }, undefined, open(), nets)).toEqual({ ok: false, refusal: "address" })
-    const gone = { page: fakeNet(() => ({ status: 404, body: {} })), picture: pictures }
+    const gone = { page: fakeNet(() => ({ status: 404, body: {} })), picture: pictures, sheet }
     expect(await pagePictures(ask, undefined, open(), gone)).toEqual({ ok: false, refusal: "server" })
   })
 
@@ -98,7 +99,20 @@ describe("a web page's own pictures", () => {
     })({ ...ask, count: 2 })
     expect(tiles).toHaveLength(2)
     expect(found).toMatchObject({ ok: true, sheet: "sheet", photos: [{ number: 1 }, { number: 2 }] })
+    expect(found).toMatchObject({ site: { words: [{ text: "Coffee at noon" }], fonts: [{ family: "Oak Sans" }] } })
     expect(found).not.toHaveProperty("from")
     expect(JSON.stringify(found)).not.toContain("shot")
+  })
+
+  it.each([
+    ["utf-8", "", [0xc3, 0xa9]],
+    ["utf-8 with one broken letter", "", [0xc3, 0xa9, 0xc3, 0xa8, 0xff]],
+    ["an older kind it names", "<meta charset=windows-1252>", [0xe9]],
+    ["an older kind it does not name", "", [0xe9]],
+    ["utf-8 that calls itself utf-16", "<meta charset=utf-16>", [0xc3, 0xa9]],
+  ])("are read beside words written in %s", async (_, head, letters) => {
+    const body = Buffer.concat([Buffer.from(`${head}<img src="/a.jpg"><h1>Caf`), Buffer.from(letters)])
+    const found = await pagePictures(ask, undefined, open(), { ...nets, page: fakeNet(() => ({ body })) })
+    expect(found.ok && found.site?.words[0]?.text).toMatch(/^Café/)
   })
 })
