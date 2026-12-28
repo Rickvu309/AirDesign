@@ -29,7 +29,6 @@ function stepOf(event: KeyboardEvent<HTMLInputElement>, unit: number): number {
 export type Scrub = { readonly value: number; readonly x: number }
 
 const scrubPixels = 2
-const arrowStepIdle = 600
 let numberStepSessions = 0
 
 export function scrubbed(
@@ -75,25 +74,19 @@ export function NumberField({
   const field = useRef<HTMLInputElement>(null)
   const row = useRef<HTMLLabelElement>(null)
   const scrub = useRef<Scrub | null>(null)
+  const scrubStart = useRef<unknown>(undefined)
   const scrubHost = useRef<{ readonly target: HTMLSpanElement; readonly pointerId: number } | null>(null)
   const drafted = useRef<number | null>(null)
   const arrowStep = useRef<string | null>(null)
-  const arrowTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const cancelRef = useRef<() => void>(() => undefined)
 
   function clearArrowStep() {
-    if (arrowTimer.current !== null) clearTimeout(arrowTimer.current)
-    arrowTimer.current = null
     arrowStep.current = null
   }
 
-  function nextArrowStep(): string {
-    arrowStep.current ??= `number:${control.trait}.${control.field}:${String((numberStepSessions += 1))}`
-    if (arrowTimer.current !== null) clearTimeout(arrowTimer.current)
-    arrowTimer.current = setTimeout(() => {
-      arrowTimer.current = null
-      arrowStep.current = null
-    }, arrowStepIdle)
+  function nextArrowStep(repeat: boolean): string {
+    if (repeat && arrowStep.current !== null) return arrowStep.current
+    arrowStep.current = `number:${control.trait}.${control.field}:${String((numberStepSessions += 1))}`
     return arrowStep.current
   }
 
@@ -123,6 +116,7 @@ export function NumberField({
   function cancelScrub() {
     if (scrub.current === null) return
     scrub.current = null
+    scrubStart.current = undefined
     releaseScrubCapture()
     const hadDraft = drafted.current !== null
     drafted.current = null
@@ -168,7 +162,7 @@ export function NumberField({
     const moved = stepOf(event, step)
     if (moved === 0) return
     event.preventDefault()
-    commit(String(steppedFrom(event.currentTarget.value, held, typedNumber) + moved), nextArrowStep())
+    commit(String(steppedFrom(event.currentTarget.value, held, typedNumber) + moved), nextArrowStep(event.repeat))
   }
 
   function startScrub(event: PointerEvent<HTMLSpanElement>) {
@@ -179,6 +173,7 @@ export function NumberField({
     field.current?.focus()
     event.currentTarget.setPointerCapture(event.pointerId)
     scrub.current = { value: held.exact ?? Number(shown), x: event.clientX }
+    scrubStart.current = control.value
     scrubHost.current = { target: event.currentTarget, pointerId: event.pointerId }
   }
 
@@ -204,11 +199,13 @@ export function NumberField({
     if (scrub.current === null) return
     scrub.current = null
     scrubHost.current = null
+    const startValue = scrubStart.current
+    scrubStart.current = undefined
     const last = drafted.current
     drafted.current = null
     setDraft(null)
     if (last === null) return
-    if (last !== control.value || control.inherited) onChange(last)
+    if (last !== startValue || control.inherited) onChange(last)
     else onCancelDraft?.()
   }
 
@@ -287,6 +284,9 @@ export function NumberField({
             if (scrub.current === null && draft !== null) commit(event.currentTarget.value)
           }}
           onKeyDown={onKeyDown}
+          onKeyUp={(event) => {
+            if (event.key === "ArrowUp" || event.key === "ArrowDown") clearArrowStep()
+          }}
         />
       </span>
       {suffix === "" ? null : (

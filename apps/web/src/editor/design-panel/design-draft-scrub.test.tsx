@@ -234,7 +234,7 @@ describe("design panel live-draft scrubbing", () => {
     expect(doom.propOf(deck.client.view().nodes.get(id), "opacity")).toBe(1)
   })
 
-  it("coalesces NumberField arrow-key repeats into a single undo step", async () => {
+  it("coalesces held NumberField arrow repeats into one undo step while keeping discrete taps separate", async () => {
     const deck = await openDeck(1)
     const id = deck.shapeIds[0]!
     await act(async () => {
@@ -261,14 +261,88 @@ describe("design panel live-draft scrubbing", () => {
     })
     for (let i = 0; i < 10; i++) {
       await act(async () => {
-        input.dispatchEvent(new browser.KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }))
+        input.dispatchEvent(
+          new browser.KeyboardEvent("keydown", { key: "ArrowDown", repeat: i > 0, bubbles: true, cancelable: true }),
+        )
       })
     }
+    await act(async () => {
+      input.dispatchEvent(new browser.KeyboardEvent("keyup", { key: "ArrowDown", bubbles: true, cancelable: true }))
+    })
     expect(doom.propOf(deck.client.view().nodes.get(id), "opacity")).toBe(0.9)
     await act(async () => {
       deck.client.undo()
     })
     expect(doom.propOf(deck.client.view().nodes.get(id), "opacity")).toBe(1)
+
+    await act(async () => {
+      input.dispatchEvent(
+        new browser.KeyboardEvent("keydown", { key: "ArrowDown", repeat: false, bubbles: true, cancelable: true }),
+      )
+      input.dispatchEvent(new browser.KeyboardEvent("keyup", { key: "ArrowDown", bubbles: true, cancelable: true }))
+    })
+    await act(async () => {
+      input.dispatchEvent(
+        new browser.KeyboardEvent("keydown", { key: "ArrowDown", repeat: false, bubbles: true, cancelable: true }),
+      )
+      input.dispatchEvent(new browser.KeyboardEvent("keyup", { key: "ArrowDown", bubbles: true, cancelable: true }))
+    })
+    expect(doom.propOf(deck.client.view().nodes.get(id), "opacity")).toBe(0.98)
+    await act(async () => {
+      deck.client.undo()
+    })
+    expect(doom.propOf(deck.client.view().nodes.get(id), "opacity")).toBe(0.99)
+  })
+
+  it("commits on pointerup when the host mirrors onDraft back into control.value", async () => {
+    const { useState } = await import("react")
+    const { NumberField } = await import("@/design/controls/number")
+    const committed: number[] = []
+    let cancels = 0
+    function ControlledField() {
+      const [shown, setShown] = useState(10)
+      return (
+        <NumberField
+          control={{
+            trait: "box",
+            field: "azimuth",
+            label: "Angle",
+            kind: "angle",
+            look: { name: { show: "inside" }, options: {}, form: "list" },
+            desc: { kind: "number", unit: "count", min: -1000, max: 1000 },
+            value: shown,
+            mixed: false,
+            inherited: false,
+            reset: null,
+          }}
+          palette={{ templateColors: [], deck: [] }}
+          unit="°"
+          kind="angle"
+          onDraft={(next) => setShown(next)}
+          onChange={(next) => {
+            committed.push(next as number)
+            setShown(next as number)
+          }}
+          onCancelDraft={() => {
+            cancels += 1
+          }}
+        />
+      )
+    }
+    await act(async () => {
+      root.render(<ControlledField />)
+    })
+    const scrub = host.querySelector('[data-control="angle"] span') as HTMLElement
+    await act(async () => {
+      firePointer(scrub, "pointerdown", 100)
+      firePointer(scrub, "pointermove", 120)
+    })
+    expect(committed).toEqual([])
+    await act(async () => {
+      firePointer(scrub, "pointerup", 120)
+    })
+    expect(committed).toEqual([20])
+    expect(cancels).toBe(0)
   })
 })
 
@@ -326,7 +400,7 @@ describe("CustomColor live-draft preview, cancel, and arrow coalescing", () => {
     expect(picks.length).toBe(0)
   })
 
-  it("coalesces SV area arrow-key repeats with one step key", async () => {
+  it("coalesces held SV area arrow repeats with one step key while keeping discrete taps distinct", async () => {
     const steps: (string | undefined)[] = []
     await act(async () => {
       root.render(
@@ -345,11 +419,24 @@ describe("CustomColor live-draft preview, cancel, and arrow coalescing", () => {
     const sv = host.querySelector(`[aria-label="${colorCopy.area}"]`) as HTMLElement
     for (let i = 0; i < 5; i++) {
       await act(async () => {
-        sv.dispatchEvent(new browser.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }))
+        sv.dispatchEvent(
+          new browser.KeyboardEvent("keydown", { key: "ArrowRight", repeat: i > 0, bubbles: true, cancelable: true }),
+        )
       })
     }
+    await act(async () => {
+      sv.dispatchEvent(new browser.KeyboardEvent("keyup", { key: "ArrowRight", bubbles: true, cancelable: true }))
+    })
     expect(steps).toHaveLength(5)
     expect(steps[0]).toBeDefined()
     expect(new Set(steps).size).toBe(1)
+
+    await act(async () => {
+      sv.dispatchEvent(
+        new browser.KeyboardEvent("keydown", { key: "ArrowRight", repeat: false, bubbles: true, cancelable: true }),
+      )
+    })
+    expect(steps).toHaveLength(6)
+    expect(steps[5]).not.toBe(steps[0])
   })
 })

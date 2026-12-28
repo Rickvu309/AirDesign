@@ -47,7 +47,6 @@ const toolOf = {
 
 const nudge = 1
 const nudgeFar = 10
-const nudgeStepIdle = 600
 let nudgeSessions = 0
 
 function live(args: KeyArgs): KeyArgs {
@@ -63,27 +62,15 @@ export function useCanvasKeys(args: KeyArgs) {
   })
   useEffect(() => {
     let turning: Turning | null = null
-    let nudgeStep: {
-      readonly key: string
-      readonly ids: string
-      readonly timer: ReturnType<typeof setTimeout>
-    } | null = null
+    let nudgeStep: { readonly key: string; readonly ids: string } | null = null
     function clearNudgeStep() {
-      if (nudgeStep !== null) clearTimeout(nudgeStep.timer)
       nudgeStep = null
     }
-    function nextNudgeStep(ids: readonly doom.NodeId[]): string {
+    function nextNudgeStep(ids: readonly doom.NodeId[], repeat: boolean): string {
       const target = ids.join(",")
-      const key =
-        nudgeStep !== null && nudgeStep.ids === target ? nudgeStep.key : `nudge:${String((nudgeSessions += 1))}`
-      if (nudgeStep !== null) clearTimeout(nudgeStep.timer)
-      nudgeStep = {
-        key,
-        ids: target,
-        timer: setTimeout(() => {
-          nudgeStep = null
-        }, nudgeStepIdle),
-      }
+      if (repeat && nudgeStep !== null && nudgeStep.ids === target) return nudgeStep.key
+      const key = `nudge:${String((nudgeSessions += 1))}`
+      nudgeStep = { key, ids: target }
       return key
     }
     function settle() {
@@ -188,10 +175,11 @@ export function useCanvasKeys(args: KeyArgs) {
         handled()
         const by = gesture === "nudge" ? nudge : nudgeFar
         const writes = moveWrites(a.view, a.geometry, a.selection.ids, { x: step.x * by, y: step.y * by })
-        a.client.push(writes, { step: nextNudgeStep(a.selection.ids) })
+        a.client.push(writes, { step: nextNudgeStep(a.selection.ids, event.repeat) })
       }
     }
     function up(event: KeyboardEvent) {
+      if (arrowOf(event.key) !== null) clearNudgeStep()
       if (releases(event, "pan")) latest.current.onSpace(false)
       if (releases(event, "turn-step")) settle()
     }

@@ -80,7 +80,7 @@ function Harness({
 }
 
 describe("canvas arrow-key nudge coalescing", () => {
-  it("coalesces 20 consecutive ArrowRight nudges into a single undo and redo step", async () => {
+  it("coalesces held ArrowRight repeats into one undo step while keeping discrete taps separate", async () => {
     const grown = doom.doomFromTree({
       theme: testTheme,
       slides: [
@@ -110,10 +110,13 @@ describe("canvas arrow-key nudge coalescing", () => {
     for (let i = 0; i < 20; i++) {
       await act(async () => {
         window.dispatchEvent(
-          new browser.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }),
+          new browser.KeyboardEvent("keydown", { key: "ArrowRight", repeat: i > 0, bubbles: true, cancelable: true }),
         )
       })
     }
+    await act(async () => {
+      window.dispatchEvent(new browser.KeyboardEvent("keyup", { key: "ArrowRight", bubbles: true, cancelable: true }))
+    })
     expect(doom.propOf(client.view().nodes.get(target), "box")!.x).toBe(60)
 
     await act(async () => {
@@ -125,5 +128,24 @@ describe("canvas arrow-key nudge coalescing", () => {
       client.redo()
     })
     expect(doom.propOf(client.view().nodes.get(target), "box")!.x).toBe(60)
+
+    await act(async () => {
+      window.dispatchEvent(
+        new browser.KeyboardEvent("keydown", { key: "ArrowRight", repeat: false, bubbles: true, cancelable: true }),
+      )
+      window.dispatchEvent(new browser.KeyboardEvent("keyup", { key: "ArrowRight", bubbles: true, cancelable: true }))
+    })
+    await act(async () => {
+      window.dispatchEvent(
+        new browser.KeyboardEvent("keydown", { key: "ArrowRight", repeat: false, bubbles: true, cancelable: true }),
+      )
+      window.dispatchEvent(new browser.KeyboardEvent("keyup", { key: "ArrowRight", bubbles: true, cancelable: true }))
+    })
+    expect(doom.propOf(client.view().nodes.get(target), "box")!.x).toBe(62)
+
+    await act(async () => {
+      client.undo()
+    })
+    expect(doom.propOf(client.view().nodes.get(target), "box")!.x).toBe(61)
   })
 })

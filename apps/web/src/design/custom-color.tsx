@@ -80,7 +80,6 @@ const areaSteps: Readonly<Record<string, readonly [number, number]>> = {
   ArrowUp: [0, 1],
 }
 
-const colorStepIdle = 600
 let colorStepSessions = 0
 
 export function CustomColor({
@@ -107,24 +106,17 @@ export function CustomColor({
   const areaRef = useRef<HTMLDivElement>(null)
   const areaCapture = useRef<number | null>(null)
   const arrowStep = useRef<string | null>(null)
-  const arrowTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const cancelRef = useRef<() => void>(() => undefined)
   const cancelDraftRef = useRef(onCancelDraft)
   const Eyedropper = dropperOf()
 
   function clearArrowStep() {
-    if (arrowTimer.current !== null) clearTimeout(arrowTimer.current)
-    arrowTimer.current = null
     arrowStep.current = null
   }
 
-  function nextArrowStep(): string {
-    arrowStep.current ??= `color:${String((colorStepSessions += 1))}`
-    if (arrowTimer.current !== null) clearTimeout(arrowTimer.current)
-    arrowTimer.current = setTimeout(() => {
-      arrowTimer.current = null
-      arrowStep.current = null
-    }, colorStepIdle)
+  function nextArrowStep(repeat: boolean): string {
+    if (repeat && arrowStep.current !== null) return arrowStep.current
+    arrowStep.current = `color:${String((colorStepSessions += 1))}`
     return arrowStep.current
   }
 
@@ -225,7 +217,7 @@ export function CustomColor({
       value: clamp(latest.current.value + step[1] * size),
     }
     show(next)
-    commit(nextArrowStep())
+    commit(nextArrowStep(event.repeat))
   }
 
   function commitTyped(text: string) {
@@ -287,6 +279,9 @@ export function CustomColor({
         }}
         onPointerCancel={cancelDrag}
         onKeyDown={areaKey}
+        onKeyUp={(event) => {
+          if (areaSteps[event.key] !== undefined) clearArrowStep()
+        }}
         onBlur={clearArrowStep}
       >
         <span
@@ -339,7 +334,7 @@ export function CustomColor({
             onKeyCommit={() => {
               hueDragging.current = false
               dragStart.current = null
-              commit(nextArrowStep())
+              commit()
             }}
             onCancel={cancelDrag}
           />
