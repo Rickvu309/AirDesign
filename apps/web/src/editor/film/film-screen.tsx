@@ -474,9 +474,10 @@ export function FilmScreen({
             slideNumber={current + 1}
             selection={selection}
             onSelection={(next) => choose(touched.slide, next)}
-            words={null}
+            caret={null}
             onCrop={() => undefined}
             onLinkWords={() => undefined}
+            onFormatText={() => undefined}
           />
         </ResizablePanel>
       )}
