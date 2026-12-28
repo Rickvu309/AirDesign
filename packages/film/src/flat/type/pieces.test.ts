@@ -213,6 +213,81 @@ describe("other words in the same place", () => {
     expect(last(middle)).toBeLessThan(last(end))
   })
 
+  const lined = (from: string, to: string, at: number, layer = laidText(face, [["The washer"]])) =>
+    drawn(
+      layer,
+      [
+        {
+          keys: [
+            { at: 0, text: from },
+            { at: 1, text: to, ease: "even" },
+          ],
+        },
+      ],
+      at,
+    )
+  const rowsOf = (pieces: readonly TypePiece[]) => [...new Set(glyphsOf(pieces).map(({ y }) => Math.round(y)))]
+
+  it("starts a new line where the new words have one, and draws no sign for it", () => {
+    const end = lined("The washer", "Yours\nat 19:00", 1)
+    const laid = drawn(laidText(face, [["Yours"], ["at 19:00"]]), [], 0)
+    const placed = (pieces: readonly TypePiece[]) =>
+      glyphsOf(pieces).map(({ id, x, y }) => [id, Math.round(x), Math.round(y)])
+    expect(placed(end)).toEqual(placed(laid))
+    expect(placed(lined("Yours\nat 19:00", "The washer", 0))).toEqual(placed(laid))
+    const midway = lined("Yours\nat 19:00", "Yours\nat 20:00", 0.5)
+    expect(rowsOf(midway.filter(({ clip }) => clip === undefined))).toEqual(rowsOf(laid))
+  })
+
+  it("keeps the words in the middle of their box when a line comes or goes", () => {
+    const [first, second] = laidText(face, [["The washer,"], ["tonight"]]).text!.lines
+    const middle = (lines: readonly (typeof first)[], y: number) => ({
+      ...laidText(face, [["The washer,"], ["tonight"]]),
+      box: { x: 0, y: 0, w: 1200, h: 440 } as Layer["box"],
+      text: { lines: lines.map((line, at) => ({ ...line!, y: y + at * 110 })) },
+    })
+    const one = rowsOf(drawn(middle([first], 165), [], 0))
+    const two = rowsOf(drawn(middle([first, second], 110), [], 0))
+    expect(rowsOf(lined("The washer,", "Yours\nat 19:00", 1, middle([first], 165)))).toEqual(two)
+    expect(rowsOf(lined("The washer,", "a\n\nb", 1, middle([first], 165)))).toEqual([one[0]! - 110, one[0]! + 110])
+  })
+
+  it("takes an underline and a line's own move along while a line comes", () => {
+    const laid = laidText(face, [["The washer"]], { underline: true })
+    const layer = {
+      ...laid,
+      box: { x: 0, y: 0, w: 1200, h: 440 } as Layer["box"],
+      text: { lines: laid.text!.lines.map((line) => ({ ...line, y: 165 })) },
+    }
+    const changing = (at: number) => lined("The washer", "The washer\nis yours", at, layer)
+    const under = ({ bars, glyphs }: TypePiece) => Math.round(bars![0]!.y - glyphs[0]!.y)
+    const [before, ...during] = [0, 0.02, 0.5, 0.98, 1].map((at) => under(changing(at)[0]!))
+    expect(during).toEqual([before, before, before, before])
+    const rising: Track = {
+      by: "line",
+      each: 0.5,
+      keys: [
+        { at: 0, y: 120 },
+        { at: 1, y: 0, ease: "even" },
+      ],
+    }
+    const places = (from: string, to: string, at: number) => {
+      const keys = [
+        { at: 0, text: from },
+        { at: 1, text: to, ease: "even" as const },
+      ]
+      const shown = drawn(layer, [{ keys }, rising], at).filter(({ now }) => now === undefined || now.opacity > 0.9)
+      return new Set(shown.map(({ now, glyphs }) => Math.round(((now?.y ?? 0) + glyphs[0]!.y) / 10)))
+    }
+    for (const [from, to] of [
+      ["The washer", "Yours\nat 19:00"],
+      ["Monday\nTuesday", "Tuesday\nWednesday"],
+    ] as const)
+      expect(places(from, to, 0.9999)).toEqual(places(from, to, 1))
+    const first = (text: string) => glyphsOf(lined("The washer", text, 1, layer))[0]!.x
+    expect(first("\n19:00")).toBe(first("19:00"))
+  })
+
   it("pairs the words that stay and the words that take each other's place", () => {
     const { same, changed } = pairedWords(["Plan", "your", "week"], ["Plan", "all", "of", "your", "year"])
     expect(same).toEqual([

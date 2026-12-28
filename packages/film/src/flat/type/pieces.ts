@@ -41,10 +41,11 @@ function wordsAt(
   design: Written,
   { count, text }: Now,
   typeface: Typeface,
+  high: number,
 ): { rolled: readonly Rolled[]; rows: Written["rows"] } {
   if (text !== undefined) {
-    const [from, to] = [saidAs(design, text.from, typeface), saidAs(design, text.to, typeface)]
-    return { rolled: turned(from, to, text.from === text.to ? 1 : text.time), rows: design.rows }
+    const [from, to] = [saidAs(design, text.from, typeface, high), saidAs(design, text.to, typeface, high)]
+    return turned(from, to, text.from === text.to ? 1 : text.time)
   }
   const { letters, rows } = count === undefined ? design : counted(design, count, typeface)
   return { rolled: letters.map((letter) => ({ letter, up: 0, seen: 1 })), rows }
@@ -112,14 +113,14 @@ function gapsIn(units: readonly Unit[], letters: readonly Letter[], rows: readon
 type Typing = { readonly share: number; readonly rested?: number | undefined; readonly letters: readonly number[] }
 
 export function typePieces(
-  { id, text }: Resolved,
+  { id, text, box }: Resolved,
   mover: Mover,
   typeface: Typeface,
   beat: number,
 ): readonly TypePiece[] {
   if (text === null) return []
   const whole = mover.now(id, beat)
-  const { rolled, rows } = wordsAt(writtenIn(text), whole, typeface)
+  const { rolled, rows } = wordsAt(writtenIn(text), whole, typeface, box.h)
   const first = rolled.map(({ letter }) => letter)
   const units = mover.type(id).flatMap((track) => unitsOf(track, first, beat))
   const own: Unit[][] = first.map(() => [])

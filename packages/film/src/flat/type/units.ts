@@ -30,7 +30,8 @@ export function unitsOf(track: TypeTrack, letters: readonly Letter[], beat: numb
     last.push(at)
     groups.set(key, last)
   }
-  const all = [...groups.values()]
+  const found = [...groups]
+  const all = (track.by === "line" ? found.toSorted(([one], [other]) => one - other) : found).map(([, own]) => own)
   return all.map((own, at) => ({ track, letters: own, now: track.now(at, all.length, beat) }))
 }
 

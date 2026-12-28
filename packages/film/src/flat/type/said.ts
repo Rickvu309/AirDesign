@@ -1,5 +1,6 @@
 import type { ResolvedFace, ResolvedRun } from "@airdesign/doom"
 import type { Typeface } from "../type-pieces.js"
+import { lineAt, linesIn, rowsFor, unbroken } from "./broken.js"
 import { cutsOf, type Letter, wordStarts, type Written } from "./letters.js"
 import { leftOver } from "./respaced.js"
 import { pairedWords } from "./same.js"
@@ -25,9 +26,12 @@ export const wordText = (letters: readonly Letter[]) =>
     .join("")
     .trimEnd()
 
-const cutWords = (text: string) => {
+const cutWords = (text: string, isBroken: boolean) => {
   const starts = wordStarts(text)
-  return starts.map((start, at) => ({ start, text: text.slice(at === 0 ? 0 : start, starts[at + 1] ?? text.length) }))
+  return starts.map((start, at) => ({
+    start,
+    text: text.slice(at === 0 && !isBroken ? 0 : start, starts[at + 1] ?? text.length),
+  }))
 }
 
 const pictured = /\p{Emoji_Presentation}|\p{Regional_Indicator}|\uFE0F/u
@@ -80,7 +84,8 @@ function piecesOf({ letters }: Written, { shaped, paint }: Typeface) {
 
 function placedWords(written: Written, text: string, typeface: Typeface): readonly Word[] {
   const old = wordsIn(written.letters)
-  const words = cutWords(text)
+  const isBroken = linesIn(text).length > 1
+  const words = cutWords(unbroken(text), isBroken)
   const { same, changed } = pairedWords(
     old.map(wordText),
     words.map((word) => word.text.trimEnd().trimStart()),
@@ -90,7 +95,8 @@ function placedWords(written: Written, text: string, typeface: Typeface): readon
   let like = written.letters[0]!
   return words.flatMap((word, nth) => {
     like = from.get(nth) ?? like
-    const { start, line, run } = like
+    const { start, run } = like
+    const line = isBroken ? lineAt(text, word.start) : like.line
     return pieces(run, word.text).map((piece) => ({
       text: piece.text,
       start: word.start + piece.from,
@@ -102,9 +108,10 @@ function placedWords(written: Written, text: string, typeface: Typeface): readon
   })
 }
 
-export function saidAs(written: Written, text: string, typeface: Typeface): Written {
+export function saidAs(written: Written, text: string, typeface: Typeface, high = 0): Written {
   if (written.letters.length === 0 || text === written.text) return written
-  const { rows } = written
+  const lines = linesIn(text)
+  const rows = lines.length > 1 ? rowsFor(written.rows, lines.length, high) : written.rows
   const { shaped } = typeface
   const words = placedWords(written, text, typeface)
   const letters: Letter[] = []

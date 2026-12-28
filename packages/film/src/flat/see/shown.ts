@@ -2,7 +2,9 @@ import { applyMatrix, numberFormOf } from "@airdesign/doom"
 import { cornersIn } from "../geometry.js"
 import { textOf } from "../plan/plan.js"
 import type { Found } from "../stood.js"
+import { linesIn, rowsFor } from "../type/broken.js"
 import { written } from "../type/count.js"
+import { writtenIn } from "../type/letters.js"
 import { bandsOf, inkOf } from "../worded.js"
 import type { Places } from "./places.js"
 import { holds, type Plates, solidity } from "./plates.js"
@@ -31,13 +33,21 @@ const shares = { left: 0, center: 0.5, right: 1, justify: 0 }
 
 export function bandsNow({ node, now }: Pick<Found, "node" | "now">, said: string) {
   const [band, ...others] = bandsOf(node)
-  if (band === undefined) return []
+  if (band === undefined || node.text === null) return []
   const form = now.count === undefined ? undefined : numberFormOf(said)
   const counts = form && said.replace(form.text, written(now.count!, form))
   const chars = now.text === undefined ? counts : now.text.time < own ? now.text.from : now.text.to
-  if (chars === undefined || others.length > 0) return [band, ...others]
-  const w = (band.w * chars.length) / said.length
-  return [{ ...band, w, x: band.x + (band.w - w) * shares[node.text?.lines[0]?.align ?? "left"] }]
+  const lines = linesIn(chars ?? "")
+  if (chars === undefined || (others.length > 0 && lines.length === 1)) return [band, ...others]
+  const wide = [band, ...others].reduce((sum, { w }) => sum + w, 0)
+  const { x: left, w: room, y: high, align } = node.text.lines[0]!
+  const rows = rowsFor(writtenIn(node.text).rows, lines.length, node.box.h)
+  return lines.flatMap((line, at) => {
+    const w = (wide * line.length) / said.length
+    return line.trim() === ""
+      ? []
+      : [{ ...band, w, x: left + (room - w) * shares[align], y: band.y - high + rows[at]!.y }]
+  })
 }
 
 const linesNow = ({ found, matrix }: ReturnType<Places["standAt"]>, said: string, down: readonly number[]) =>
