@@ -11,8 +11,8 @@ const holdsLayers = (view: doom.Doom) => doom.slidesOf(view).some((slide) => doo
 export function useFilmShape(client: EditorClient) {
   const made = useDoomSlice(client, madeIn)
   const offered = useDoomSlice(client, holdsLayers)
-  const [chosen, choose] = useState<doom.FilmShape>(made)
-  const shape = offered ? chosen : made
+  const [chosen, choose] = useState<doom.FilmShape | null>(null)
+  const shape = offered ? (chosen ?? made) : made
   const other = shape === made ? null : shape
   const seen = useMemo(() => shapeView(other), [other])
   const named = (name: string) => (other === null ? name : filmShapeCopy.named(name, other))

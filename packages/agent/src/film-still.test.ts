@@ -6,7 +6,20 @@ import { openFilm } from "./testing/open-film.js"
 
 const filmed: NonNullable<DeckHost["filmed"]> = async (_deck, fold, shots) => {
   const [one, two] = doom.slidesOf(fold).map(({ id }) => id)
-  const quiet = { faults: [], jumps: [], idle: [], short: [], tallest: 0.2, speaks: true, plays: [], sounds: [] }
+  const quiet = {
+    faults: [],
+    jumps: [],
+    idle: [],
+    short: [],
+    tallest: 0.2,
+    speaks: true,
+    framed: [],
+    used: 1,
+    smallest: 0.1,
+    nearer: 1,
+    plays: [],
+    sounds: [],
+  }
   return {
     sheets: [{ data: "moments", shots }],
     notes: [],

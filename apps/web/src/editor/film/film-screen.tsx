@@ -22,7 +22,6 @@ import {
   EditorToaster,
   renameDeck,
   type ThinNotice,
-  useAgentShots,
   ThinNoticeView,
 } from "../deck-session/index"
 import { useGridHistoryKeys } from "../grid/index"
@@ -49,13 +48,13 @@ import { lengthOf, shotAt } from "./film-time"
 import { type FilmDraft, FilmTimeline } from "./film-timeline"
 import { lengthWrites, shotWrites, tempoWrites } from "./film-writes"
 import { barHeight, type FilmTool, IdeaTray, trayHeight } from "./idea-tray"
-import { calm } from "./moving-shot"
 import { type AnyFilm, type FilmCut, filmOf, isPhotoCut, type PhotoCut, readFilm } from "@/film-read/read-film"
 import { useFilmKeys } from "./use-film-keys"
 import { useFilmPhotos } from "./use-film-photos"
 import { useFilmPlayer } from "./use-film-player"
 import { useFilmRead } from "./use-film-read"
 import { usePhotoDrop } from "./use-photo-drop"
+import { useShownShots } from "./use-shown-shots"
 import { useShotChanges } from "./use-shot-changes"
 import { useShotMenu } from "./use-shot-menu"
 import { useShotMove } from "./use-shot-move"
@@ -250,27 +249,9 @@ export function FilmScreen({
   useEffect(() => {
     client.reportSelection(here === undefined ? undefined : { slide: here, ids: [] })
   }, [client, here])
-  const showShot = (slide: doom.NodeId) => {
-    const now = readFilm(seen(client.view()), layers)
-    const changed = filmOf(now)
-    const index = now.cuts.findIndex((each) => each.slide === slide)
-    if (changed === null || index === -1) return
-    if (calm()) player.land(changed, index)
-    else player.show(changed, index)
-  }
   const watching = useSyncExternalStore(player.watching.subscribe, player.watching.get)
   const busy = draft !== null || moving.move !== null || tool !== null || exporting || watching
-  const { follow, forget } = player
-  useAgentShots(client, busy, (shots) => {
-    const [first] = shots
-    if (!calm()) player.arrive(shots)
-    else if (first !== undefined && !player.stays()) showShot(first)
-  })
-  const messages = talk?.said
-  useEffect(follow, [messages, follow])
-  useEffect(() => {
-    if (busy) forget()
-  }, [busy, forget])
+  const showShot = useShownShots(client, { player, layers, seen, busy, messages: talk?.said })
   useNewShape(client, shape.choose, busy || viewOnly)
   const pick = (picked: PhotoCut, shot: doom.FilmShot) => {
     const writes = shotWrites(picked, shot)

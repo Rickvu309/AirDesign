@@ -66,7 +66,7 @@ export function framedIn(
   if (h > w && shot.used < (small ? leastUsed.small : leastUsed.alone))
     add(
       "shot-small",
-      say`The things in this shot use ${Math.round(shot.used * 100)}% of the picture's height, so it looks like a wide film made smaller.${small ? say` Its smallest words are ${Math.round(shot.smallest * 1080)} px, and there is room to make them larger.` : say``} Lay it out for this format: stack what stood side by side, make it larger, break the lines.`,
+      say`The things in this shot use ${Math.round(shot.used * 100)}% of the picture's height, so most of the tall picture stays empty.${small ? say` Its smallest words are ${Math.round(shot.smallest * 1080)} px, and there is room to make them larger.` : say``} Lay it out for a tall picture: stack what stood side by side, make it larger, break the lines.`,
     )
   return found
 }
