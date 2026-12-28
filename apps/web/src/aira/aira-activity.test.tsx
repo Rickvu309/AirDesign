@@ -163,9 +163,11 @@ describe("a dropped reply", () => {
 describe("the status line", () => {
   const running = { kind: "tool", id: "t1", name: "airdesign_execute", state: "working" } satisfies AiraStep
 
-  it("is words alone while Aira works, since Aira itself stands on the message box", () => {
+  it("shows the moving tiles before its words while Aira works", () => {
     for (const phase of ["waiting", "next", "reconnecting"] as const)
-      expect(view(exchange([], "working"), phase)).toMatch(/data-aira-activity="[a-z]+"><span class="aira-phase-roll/u)
+      expect(view(exchange([], "working"), phase)).toMatch(
+        /data-aira-activity="[a-z]+"><span[^>]*data-tiles=""[^>]*><i><\/i><i><\/i><i><\/i><\/span><span class="aira-phase-roll/u,
+      )
   })
 
   it("keeps one busy signal: a running step's spinner takes the line's place", () => {

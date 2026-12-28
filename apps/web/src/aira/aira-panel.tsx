@@ -78,7 +78,7 @@ export function AiraPanel({
   start?: AiraStart
   undoneRun?: (run: string) => boolean | undefined
   runSlides?: RunSlides
-  onWorking?: (working: boolean) => void
+  onWorking?: (working: boolean, on?: AiraTarget) => void
   target?: AiraTarget | undefined
   hasSlides?: boolean
   welcome?: WelcomePlace
@@ -115,9 +115,10 @@ export function AiraPanel({
   const busy = working || settling || undoing
   const lastStep = last?.steps.at(-1)
   const answering = working && lastStep?.kind === "question" && lastStep.answer === undefined
+  const workingOn = working && !answering ? last.target : undefined
   useEffect(() => {
-    onWorking?.(working)
-  }, [working, onWorking])
+    onWorking?.(working, workingOn)
+  }, [working, workingOn, onWorking])
   const {
     usage,
     available,

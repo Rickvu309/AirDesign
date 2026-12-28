@@ -1,9 +1,11 @@
 import * as doom from "@airdesign/doom"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
-import { AgentAtWork } from "./agent-at-work"
+import { AgentAtWork, AiraOnLayers } from "./agent-at-work"
 import { testTheme } from "@airdesign/doom/testing"
 import { openedAs } from "@/lib/testing/opened-as"
+import type { AiraTarget } from "@/aira/aira-target"
+import type { SlideGeometry } from "@/editing/slide-geometry"
 
 const grown = doom.doomFromTree({
   theme: testTheme,
@@ -76,5 +78,31 @@ describe("the mark on the canvas while an agent edits", () => {
         openedAs("deck", <AgentAtWork view={fold} editing={new Set(["c1"])} slide={first} onOpen={() => undefined} />),
       ),
     ).toBe("")
+  })
+})
+
+describe("the mark at the layers Aira was asked about", () => {
+  const title = layerOn(first)
+  const placed = (top: number): SlideGeometry =>
+    ({
+      byId: new Map([[title, { id: title, bounds: { left: 100, top, right: 300, bottom: top + 80 } }]]),
+    }) as unknown as SlideGeometry
+  const mark = (geometry: SlideGeometry, on: AiraTarget | undefined, selected: readonly doom.NodeId[] = []) =>
+    renderToStaticMarkup(<AiraOnLayers on={on} geometry={geometry} selected={selected} scale={0.5} />)
+  const asked: AiraTarget = { label: "Title", slides: [first], layers: [title] }
+
+  it("stands above the layers and moves below them where the slide has no room", () => {
+    expect(mark(placed(200), asked)).toMatch(/data-aira-on-layers=""[^>]*style="left:50px;top:57px/u)
+    expect(mark(placed(0), asked)).toMatch(/data-aira-on-layers=""[^>]*style="left:50px;top:48px/u)
+  })
+
+  it("outlines the layers unless the selection already does", () => {
+    expect(mark(placed(200), asked)).toContain("ring-primary")
+    expect(mark(placed(200), asked, [title])).not.toContain("ring-primary")
+  })
+
+  it("is absent when Aira is not working or was asked about another slide", () => {
+    expect(mark(placed(200), undefined)).toBe("")
+    expect(mark(placed(200), { label: "Chart", slides: [second], layers: [layerOn(second)] })).toBe("")
   })
 })

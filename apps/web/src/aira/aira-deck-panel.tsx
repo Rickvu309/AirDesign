@@ -72,7 +72,7 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
   readonly target?: AiraTarget | undefined
   readonly hasSlides?: boolean | undefined
   readonly welcome?: WelcomePlace
-  readonly onWorking?: (working: boolean) => void
+  readonly onWorking?: (working: boolean, on?: AiraTarget) => void
   readonly onFinishedAway?: () => void
   readonly slides?: readonly doom.NodeId[]
   readonly onSlide?: (slide: doom.NodeId) => void

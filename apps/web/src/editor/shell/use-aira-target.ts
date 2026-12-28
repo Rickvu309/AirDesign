@@ -40,6 +40,12 @@ export function useAiraTarget({
   const reportGridPicks = useCallback((ids: readonly NodeId[]) => {
     setGridPicks((held) => (sameSlides(held, ids) ? held : ids))
   }, [])
+  const [working, setWorking] = useState(false)
+  const [on, setOn] = useState<AiraTarget>()
+  const onWorking = useCallback((now: boolean, asked?: AiraTarget) => {
+    setWorking(now)
+    setOn(asked)
+  }, [])
   const targetSlides = useMemo(
     () =>
       layers.length > 0
@@ -62,5 +68,14 @@ export function useAiraTarget({
   const target = useDoomSlice(client, targetOf, sameTarget)
   const contentOf = useCallback((view: Doom) => hasSlideContent(view, slides), [slides])
   const hasSlides = useDoomSlice(client, contentOf)
-  return { target, hasSlides, pickSlide, onGridPicks: reportGridPicks, onStripPicks: reportStripPicks }
+  return {
+    target,
+    hasSlides,
+    working,
+    on,
+    onWorking,
+    pickSlide,
+    onGridPicks: reportGridPicks,
+    onStripPicks: reportStripPicks,
+  }
 }

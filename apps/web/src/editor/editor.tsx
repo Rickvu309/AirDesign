@@ -9,8 +9,7 @@ import { ResizablePanel } from "./shell/index"
 import { useKeptOpen, useKeptPanel, type ShownPanel } from "./shell/index"
 import { PanelToggle } from "./shell/index"
 import { SlideSidebar } from "./slide-list/index"
-import { useCanvasRoom } from "./shell/index"
-import { useChangedState } from "./shell/index"
+import { useCanvasRoom, useChangedState } from "./shell/index"
 import { watchedValue } from "@/lib/watched"
 import { useCompactEditor, useFingerPointer } from "./slide-list/index"
 import { idleRun } from "./shell/index"
@@ -123,7 +122,6 @@ function Editing({
     grid ? "grid" : "slides",
     compact && start.aira?.request === undefined && start.fromAira !== true,
   )
-  const [airaWorking, setAiraWorking] = useChangedState(false)
   const openPanel = usePanelToggleFocus(open, setOpen)
   const [actionsOpen, setActionsOpen] = useState(false)
   const [toolbarHost] = useState(() => watchedValue<HTMLElement | null>(null))
@@ -223,7 +221,7 @@ function Editing({
     client,
     saveNotice,
     exporting,
-    airaWorking ||
+    aira.working ||
       textingOn !== undefined ||
       cropping !== null ||
       present.show !== null ||
@@ -242,7 +240,7 @@ function Editing({
       {viewOnly ? (
         <ViewOnlyMark shown={viewer} />
       ) : (
-        <PanelToggle open={open} working={airaWorking} onOpen={openPanel} />
+        <PanelToggle open={open} working={aira.working} onOpen={openPanel} />
       )}
       {every.button}
       {presentable ? <PresentSplit ref={presentButton} deck={id} start={startPresent} at={strip.current} /> : null}
@@ -256,6 +254,7 @@ function Editing({
     client,
     measure,
     editingRuns,
+    airaOn: aira.on,
     selection,
     onSelection: setSelection,
     tool,
@@ -453,7 +452,7 @@ function Editing({
                 assetUrl={assets.assetUrl}
                 slides={slides}
                 onSlide={onAiraSlide}
-                onWorking={setAiraWorking}
+                onWorking={aira.onWorking}
                 onFinishedAway={finishAiraAway}
                 {...every.aira}
                 {...(start.aira === undefined ? {} : { start: start.aira })}
