@@ -245,6 +245,49 @@ describe("selecting", () => {
     expect(marqueeSelection(geometry, rect, { deep: false, locked: (id) => id === layer("plain") })).toEqual([])
   })
 
+  it("marquee scopes to children of the stepped-in group instead of roots", () => {
+    const rect = rectBetween({ x: 0, y: 0 }, { x: 1100, y: 600 })
+    expect(marqueeSelection(geometry, rect, { deep: false, locked: () => false, inside: layer("group") })).toEqual([
+      layer("left"),
+      layer("right"),
+    ])
+    const leftOnly = rectBetween({ x: 410, y: 210 }, { x: 550, y: 400 })
+    expect(marqueeSelection(geometry, leftOnly, { deep: false, locked: () => false, inside: layer("group") })).toEqual([
+      layer("left"),
+    ])
+  })
+
+  it("marquee scopes cleanly inside nested groups", () => {
+    const nested = grow([
+      {
+        type: "frame",
+        name: "outer",
+        props: { box: spot(100, 100, 600, 400) },
+        children: [
+          {
+            type: "frame",
+            name: "inner",
+            props: { box: spot(50, 50, 400, 300) },
+            children: [
+              { type: "shape", name: "first", props: { box: spot(0, 0, 150, 150), fills: paint } },
+              { type: "shape", name: "second", props: { box: spot(200, 0, 150, 150), fills: paint } },
+            ],
+          },
+        ],
+      },
+    ])
+    const rect = rectBetween({ x: 0, y: 0 }, { x: 900, y: 600 })
+    expect(
+      marqueeSelection(nested.geometry, rect, { deep: false, locked: () => false, inside: nested.layer("outer") }),
+    ).toEqual([nested.layer("inner")])
+    expect(
+      marqueeSelection(nested.geometry, rect, { deep: false, locked: () => false, inside: nested.layer("inner") }),
+    ).toEqual([nested.layer("first"), nested.layer("second")])
+    expect(
+      marqueeSelection(nested.geometry, rect, { deep: true, locked: () => false, inside: nested.layer("outer") }),
+    ).toEqual([nested.layer("first"), nested.layer("second")])
+  })
+
   it("selects a connector when the click or marquee reaches only its crow's foot", () => {
     const connector = grow([
       {

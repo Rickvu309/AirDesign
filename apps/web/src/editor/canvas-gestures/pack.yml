@@ -23,6 +23,7 @@ door:
     crop-drag.ts: [CropGrip, cropDrag, cropModeWrites, cropShown, croppedPaint, fitWrites]
     line-end-drag.ts: [lineEndDrag]
     move-writes.ts: [movable, moveWrites, movedBy]
+    selection-frame.ts: [framed]
     transform-drag.ts: [TransformInput, transformedBy]
     transform-math.ts: [Corner, TransformGrip, resizeBox]
     turn-drag.ts: [Turning, endTurn, startTurn, turnBy]

@@ -24,14 +24,14 @@ export function memberOf(placed: Placed): Member {
 
 export function framed(geometry: SlideGeometry, ids: readonly doom.NodeId[], view: doom.Doom): Frame | null {
   const placed = ids.flatMap((id) => geometry.byId.get(id) ?? [])
-  const boxed = placed.filter((each) => doom.propOf(view.nodes.get(each.id), "geometry")?.kind !== "line")
-  if (boxed.length === 0 || boxed.length !== placed.length) return null
-  const [only] = boxed
-  if (boxed.length === 1 && only !== undefined) {
+  if (placed.length === 0) return null
+  const [only] = placed
+  if (placed.length === 1 && only !== undefined) {
+    if (doom.propOf(view.nodes.get(only.id), "geometry")?.kind === "line") return null
     const { w, h } = only.node.box
     return { center: apply(only.matrix, { x: w / 2, y: h / 2 }), w, h, rotation: only.rotation, corners: only.corners }
   }
-  const all = aroundPlaced(boxed)
+  const all = aroundPlaced(placed)
   if (all === null) return null
   const w = all.right - all.left
   const h = all.bottom - all.top

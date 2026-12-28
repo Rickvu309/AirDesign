@@ -64,6 +64,7 @@ export function pointed(x: number, y: number, target: EventTarget, buttons: numb
 type Mount = {
   readonly built: Pick<ReturnType<typeof grow>, "view" | "geometry" | "measure" | "slides">
   readonly selection?: Selection
+  readonly onSelection?: (next: Selection) => void
   readonly onPreview?: (preview: Preview | null) => void
   readonly onPush?: (writes: readonly doom.Write[]) => void
   readonly scale?: number
@@ -74,6 +75,7 @@ type Mount = {
 export async function mounted({
   built,
   selection = noSelection,
+  onSelection = () => {},
   onPreview = () => {},
   onPush = () => {},
   scale = 1,
@@ -114,7 +116,7 @@ export async function mounted({
       geometry: built.geometry,
       measure: built.measure,
       selection,
-      onSelection: () => {},
+      onSelection,
       scale,
       size: { w: 1920, h: 1080 },
       ...(painted === undefined
