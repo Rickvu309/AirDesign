@@ -251,6 +251,20 @@ it("keeps a pointer true to its goal inside a frame that is scrolled, moved and 
   expect(tos(moves(result.a), "y")).toEqual([470])
 })
 
+it("keeps a finger out of sight until its first tap, and one that was there in sight", async () => {
+  const first = async (before: string) => {
+    const { result, moves } = await acted(`
+      ${before}
+      act({ do: "tap", target: send, pointer: hand, at: 3.8 })
+      act({ do: "tap", target: a, pointer: hand, at: 6 })
+      ;({ hand })`)
+    return moves(result.hand).flatMap(({ from, for: long }) => (long === 0 ? [from?.opacity] : []))
+  }
+  expect(await first("")).toEqual([0, undefined])
+  expect(await first("animate({ target: hand, show: 5 })")).toEqual([0, 0, undefined])
+  expect(await first("animate({ target: hand, at: 1, to: { x: 20 } })")).toEqual([undefined, undefined])
+})
+
 it("shows a pointer again after a tap hid it", async () => {
   const { result, moves } = await acted(`
     const tapped = act({ do: "tap", target: send, pointer: hand })

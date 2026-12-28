@@ -83,10 +83,15 @@ export function tap(laid: Laid, aim: Aim): Played {
   if (pointer === undefined) return alone(laid, aim, tapped)
   const { w, h } = laid.place(target)
   const on = { on: target, x: tidy(w * 0.06), y: tidy(h * 0.08) }
+  const unseen = laid.unmoved(pointer) ? { from: { opacity: 0 } } : {}
   return {
     lands: { layer: target, at: 0.2, move: { ...down, to: gives(laid, target, tapped) } },
     beside: [
-      { layer: pointer, at: 0, move: { for: 0, feel: "cut", to: { ...on, opacity: 0, scale: 1.5, lift: handOnTop } } },
+      {
+        layer: pointer,
+        at: 0,
+        move: { for: 0, feel: "cut", ...unseen, to: { ...on, opacity: 0, scale: 1.5, lift: handOnTop } },
+      },
       { layer: pointer, at: 0, move: { for: 0.2, feel: "snappy", press: true, to: { opacity: 1, scale: 1 } } },
       { layer: pointer, at: 0.4, move: { for: 0.3, feel: "soft", to: { opacity: 0, scale: 1.35 } } },
     ],
