@@ -195,10 +195,6 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
     "index",
     "rolldown-runtime",
     "first-screen",
-    "composing",
-    "client",
-    "slide-screenshots-wire",
-    "use-asset-urls",
     "lettering-widths",
     "core",
     "wide",
@@ -207,14 +203,14 @@ test("the shipped Node and Chromium engines agree on styled glyphs and line offs
     "deck-routes",
     "skeleton",
     "screen-layout",
+    "product-words",
     "editor-copy",
     "usage-load",
     "save-account-name",
     "switch",
     "season",
-    "read-film",
+    "composing",
     "copy-icon-swap",
-    "use-width",
   ])
   const chunk = assets.find((name) => /^layout-[\w-]{8}\.js$/.test(name))
   expect(chunk).toBeDefined()

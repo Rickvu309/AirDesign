@@ -211,7 +211,7 @@ export default defineConfig(({ command }) => ({
                   },
                   {
                     name: "first-screen",
-                    test: /\/apps\/web\/src\/(?:components\/ui\/(?:input|action-pill)|lib\/doom-slice|film-read\/read-layers|film-watch\/watched-film)\.tsx?$/,
+                    test: /\/apps\/web\/src\/(?:components\/ui\/(?:input|action-pill)|lib\/(?:doom-slice|use-width)|film-read\/[\w-]+|film-watch\/watched-film)\.tsx?$/,
                     priority: -1,
                     includeDependenciesRecursively: true,
                   },
