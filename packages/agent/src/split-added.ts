@@ -85,7 +85,7 @@ export function addedTo({ view, frame, match, under, keptOut, places, lifted }: 
   const names: string[] = []
 
   const hidesIn = (part: ScreenPart) =>
-    part.thing.sort === "shape"
+    part.thing.sort !== "words"
       ? now.slice(now.indexOf(part) + 1).filter((each) => !isNew(each) && isOver(part.thing, each.thing))
       : []
 
