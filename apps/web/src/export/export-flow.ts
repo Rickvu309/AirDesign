@@ -5,6 +5,7 @@ import { gestureFor } from "@/lib/gestures"
 import { useEffect, useRef, useState } from "react"
 import { chosenSlides, firstChoice, offeredChoice, type ExportChoice } from "@/export/export-choice"
 import { pagesToPrint } from "@/export/printed-slides"
+import { picturesOn } from "@/editing/slide-screenshot-report"
 import { pngDownload, slidePngs } from "@/export/slide-pngs"
 import { saveFile } from "@/lib/save-file"
 import type { LiveView } from "@/lib/doom-slice"
@@ -17,6 +18,7 @@ export type ExportTarget = {
   readonly current: number
   readonly skipped: readonly boolean[]
   readonly assetUrl: (asset: string) => string | undefined
+  readonly load?: (assets: readonly string[], stop: AbortSignal) => Promise<boolean> | undefined
 }
 
 export type ExportStart = "choosing" | "failed" | "share"
@@ -26,10 +28,13 @@ type Printing = {
   readonly slides: readonly doom.NodeId[]
   readonly run: number
   readonly format: ExportFormat
+  readonly loading?: boolean
 }
 
+type ExportFailure = "paint" | "fonts" | "capacity" | "drawings"
+
 export type ExportFlow = {
-  readonly failed: false | "paint" | "fonts" | "capacity"
+  readonly failed: false | ExportFailure
   readonly exported: boolean
   readonly dismissExported: () => void
   readonly tryAgain: () => void
@@ -87,8 +92,22 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
     retryFallenFonts(document)
     const next = { view: target.live.view(), slides, run: runs.current, format }
     started.current = next
+    const stop = new AbortController()
+    const drawings = slides.flatMap((slide) => picturesOn(next.view, slide))
+    const loading = target.load?.(drawings, stop.signal)
+    if (loading !== undefined) return void loadFirst(next, loading, stop)
     setPrinting(next)
     if (format === "png") void savePng(next)
+  }
+
+  async function loadFirst(next: Printing, loading: Promise<boolean>, stop: AbortController) {
+    saving.current = stop
+    setPrinting({ ...next, loading: true })
+    const loaded = await loading
+    if (stop.signal.aborted || runs.current !== next.run) return
+    if (!loaded) return fail(next.run, "drawings")
+    setPrinting(next)
+    if (next.format === "png") await savePng(next)
   }
 
   async function savePng({ view, slides, run }: Printing) {
@@ -130,7 +149,7 @@ function useFlowState(target: ExportTarget, start: ExportStart | undefined) {
     if (fellBack) setFailed("fonts")
   }
 
-  function fail(run: number, reason: "paint" | "fonts" | "capacity") {
+  function fail(run: number, reason: ExportFailure) {
     if (runs.current !== run) return
     setPrinting(null)
     setOpen(false)

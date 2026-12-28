@@ -20,7 +20,7 @@ export function useEditorNotice(
     if (failed === "newer") void client.saved().then(() => window.location.reload())
     if (failed === "block-edits-dropped") rebuild.dismiss()
     if (failed === "export-capacity") exporting.control.openDialog("export")
-    if (failed === "export-failed" || failed === "export-fonts") exporting.tryAgain()
+    if (failed === "export-failed" || failed === "export-fonts" || failed === "export-drawings") exporting.tryAgain()
   }
   return { notice, tryAgain }
 }

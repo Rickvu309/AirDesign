@@ -27,7 +27,7 @@ function stripOf(client: EditorClient): SlideStrip {
       current: slides[0],
       onCurrent: () => undefined,
       measure: null,
-      assetUrl: () => undefined,
+      thumbAt: () => () => undefined,
     })
     return null
   }

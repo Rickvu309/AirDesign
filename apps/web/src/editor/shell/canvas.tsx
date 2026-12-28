@@ -295,7 +295,7 @@ export function DoomCanvas(props: CanvasProps) {
     stored(): readonly StoredLogo[] {
       return placedPictures(client.view())
         .filter((picture) => picture.name !== "")
-        .map(({ asset, name }) => ({ asset, name, url: pictures.assetUrl(asset) }))
+        .map(({ asset, name }) => ({ asset, name, url: props.assets.thumbAt(0, size)(asset, { w: 0, h: 0 }) }))
     },
     reuse(asset: string, name: string) {
       pictures.reuse(asset, name)

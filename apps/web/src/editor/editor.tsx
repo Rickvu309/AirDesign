@@ -18,7 +18,6 @@ import { EditorToaster } from "./deck-session/index"
 import { ThinNoticeView } from "./deck-session/index"
 import { useEditorNotice } from "./shell/index"
 import { SlideScreenshots } from "@/editing/use-slide-screenshots"
-import { usePresentKeys } from "@/present/present-keys"
 import { cn } from "@/lib/class-names"
 import type { Zoom } from "./canvas-gestures/index"
 import { Roomed } from "./shell/index"
@@ -33,7 +32,7 @@ import { EditorGrid } from "./grid/index"
 import { GridLiveCanvas } from "./shell/index"
 import { SlideNotes } from "./deck-session/index"
 import { useViewOnly, ViewedSidebar, ViewedSlide, ViewOnlyMark } from "./viewer/index"
-import { DeckPresentLayer, useDeckPresent } from "./viewer/index"
+import { DeckPresentLayer } from "./viewer/index"
 import { PresentSplit } from "./shell/index"
 import { Thumb } from "./deck-session/index"
 import { typingPreview } from "./deck-session/index"
@@ -41,6 +40,7 @@ import { noSelection, type Selection } from "./deck-session/index"
 import { useCurrentSlide } from "./shell/index"
 import { useDoomSlice } from "@/lib/doom-slice"
 import { useGridZoom } from "./use-grid-zoom"
+import { useEditorPresent } from "./shell/index"
 import { useEditorSizes } from "./use-editor-sizes"
 import { usePanelToggleFocus } from "./use-panel-toggle-focus"
 import { useDeckAssetUrls, useDeckMeasure, useDeckStoredMeshes } from "./shell/index"
@@ -128,7 +128,6 @@ function Editing({
   const idle: CanvasCommands = { zoomTo: setZoom, zoomSelection: null, linkWords: () => undefined }
   const commands = useRef<CanvasCommands>(idle)
   const [words, setWords] = useChangedState<CaretWords | null>(null)
-  const presentButton = useRef<HTMLButtonElement>(null)
   const canvas = useCanvasRoom()
   const size = useDeckSize(client)
   const product = useOpenProduct()
@@ -177,14 +176,16 @@ function Editing({
     slides,
     current: slide,
     onCurrent: choose,
-    assetUrl: assets.paintUrl,
+    thumbAt: assets.thumbAt,
   })
-  const present = useDeckPresent(client, slides, strip.current, (at) => {
-    const landed = slides[at]
-    if (landed !== undefined) choose(landed)
-    setTimeout(() => presentButton.current?.focus({ preventScroll: true }))
-  })
-  usePresentKeys(presentable && present.show === null, (from) => present.start(from === "first" ? 0 : strip.current))
+  const { present, presentButton, startPresent } = useEditorPresent(
+    client,
+    slides,
+    strip.current,
+    presentable,
+    choose,
+    assets.lead,
+  )
   useGridHistoryKeys(grid, client)
   const chooseTarget = (id: doom.NodeId) => {
     choose(id)
@@ -196,7 +197,6 @@ function Editing({
     paused: grid || sizing || selection.ids.length > 0,
     onCurrent: chooseTarget,
   })
-  const startPresent = useLatestCallback(present.start)
   const onAiraSlide = useLatestCallback((next: doom.NodeId) => {
     choose(next)
     if (grid) closeGrid()
@@ -211,6 +211,7 @@ function Editing({
       current: strip.current,
       skipped: strip.skipped,
       assetUrl: assets.assetUrl,
+      load: assets.load,
     },
     start.export,
   )
@@ -275,7 +276,7 @@ function Editing({
   return (
     <div className="window-frame flex" data-editor-frame={id} inert={present.show !== null}>
       <EditorToaster />
-      <SlideScreenshots client={client} assetUrl={assets.assetUrl} />
+      <SlideScreenshots client={client} assetUrl={assets.assetUrl} pictures={assets} />
       {grid ? (
         <>
           <EditorGrid
@@ -327,7 +328,7 @@ function Editing({
                 {...(finger ? { onHistory: (kind: "undo" | "redo") => client[kind]() } : {})}
               />
             }
-            assetUrl={assets.paintUrl}
+            thumbAt={assets.thumbAt}
             onShown={gridZoom.onShown}
             onCommands={gridZoom.onCommands}
             selection={selection.ids}
@@ -449,7 +450,7 @@ function Editing({
                 Slide={Thumb}
                 target={aira.target}
                 hasSlides={aira.hasSlides}
-                assetUrl={assets.assetUrl}
+                assetUrl={assets.thumbAt(0, size)}
                 slides={slides}
                 onSlide={onAiraSlide}
                 onWorking={aira.onWorking}
