@@ -4,6 +4,7 @@ import { filmFaces, filmMusic } from "@airdesign/taste"
 import { isBlank, isFlat } from "./film-flat.js"
 import { freeName } from "./film-names.js"
 import { shotIn } from "./film-problems.js"
+import { songAsked, songIn } from "./film-song.js"
 import { type Fields, listed, only, tempoOf, wideOf, wrongIn } from "./film-photos.js"
 import { defineOperation, type OperationContext } from "./operation.js"
 
@@ -18,10 +19,13 @@ export function soundOf(view: doom.Doom) {
   const wide = wideOf(view)
   const shots = doom.slidesOf(view).filter((slide) => doom.propOf(slide, "skipped") !== true)
   const layered = shots.length > 0 && shots.every(({ id }) => isFlat(view, id))
+  const song = songIn(view)
+  const music = wide?.music ?? (layered ? first.bed : first.music)
   return {
     tempo: tempoOf(view),
     key: wide?.key ?? first.key,
-    music: wide?.music ?? (layered ? first.bed : first.music),
+    ...(song === undefined || music === "none" ? { music } : {}),
+    ...(song === undefined ? {} : { song }),
     ...(wide?.face === undefined ? {} : { face: wide.face }),
     level: { music: wide?.["level.music"] ?? first.level, moves: wide?.["level.moves"] ?? first.level },
   }
@@ -57,13 +61,13 @@ function sizeAsked(at: OperationContext, size: unknown) {
 
 export const variables = defineOperation({
   name: "variables",
-  fields: ["name", "size", "tempo", "key", "music", "level", "face"],
+  fields: ["name", "size", "tempo", "key", "music", "song", "level", "face"],
   writes: true,
   open: {},
   example: 'variables({ tempo: 124, music: "midnight" })',
   run: async (at, fields) => {
-    only(at, fields, ["name", "size", "tempo", "key", "music", "level", "face"], "A film")
-    const { name, size, tempo, key, music, level, face } = fields
+    only(at, fields, ["name", "size", "tempo", "key", "music", "song", "level", "face"], "A film")
+    const { name, size, tempo, key, music, song, level, face } = fields
     const wrong = wrongIn(at)
     if (music !== undefined && !filmMusic.some((track) => track === music))
       wrong("music", `Give one of ${listed(filmMusic)}.`)
@@ -72,6 +76,7 @@ export const variables = defineOperation({
       wrong("level", "Give { music, moves }, each from 0 to 1.")
     const { music: loud, moves, ...other } = (level ?? {}) as Fields
     only(at, other, [], "level")
+    const sung = await songAsked(at, song, music)
     const asSize = size === undefined ? undefined : sizeAsked(at, size)
     const fresh = asSize?.into === undefined ? asSize?.size : undefined
     if (name !== undefined || fresh !== undefined)
@@ -85,10 +90,16 @@ export const variables = defineOperation({
       await at.step({ op: "film", into: asSize.into })
       at.noted(() => [alongNote(count)])
     }
-    const entries = { bpm: tempo, key, music, face, "level.music": loud, "level.moves": moves }
-    const asked = Object.entries(entries).filter(([, value]) => value !== undefined)
+    const given = { bpm: tempo, key, music, face, "level.music": loud, "level.moves": moves }
+    const wanted = Object.entries(given).filter(([, value]) => value !== undefined)
+    const asked = [...Object.entries(sung.entries), ...wanted]
     if (asked.length > 0) await at.step({ op: "film", entries: Object.fromEntries(asked) })
     const { w, h } = doom.deckOf(at.view).size
-    return { name: doom.deckName(at.view), size: { w, h }, ...soundOf(at.view) }
+    return {
+      name: doom.deckName(at.view),
+      size: { w, h },
+      ...soundOf(at.view),
+      ...(sung.send === undefined ? {} : { send: sung.send }),
+    }
   },
 })

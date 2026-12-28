@@ -2,15 +2,16 @@ import { deckMeasure } from "./deck-measure.js"
 import type { Plan } from "./execute-ops.js"
 import type { OperationContext } from "./operation.js"
 
-type Parts = Pick<OperationContext, "measure" | "models" | "photo">
+type Parts = Pick<OperationContext, "measure" | "models" | "photo" | "songs">
 
 export function hostParts({ host, opened: { deck } }: Pick<Plan, "host" | "opened">): Parts {
-  const { models, photo } = host
+  const { models, photo, songs } = host
   return {
     measure: async (views) => (await deckMeasure(host, views))?.measure,
     ...(models && {
       models: { keep: (bytes) => models.keep(deck, bytes), read: (sha256s) => models.read(deck, sha256s) },
     }),
+    ...(songs && { songs: (ask) => songs(deck, ask) }),
     ...(photo && {
       photo: {
         recipes: (assets) => photo.recipes(deck, assets),

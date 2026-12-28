@@ -10,8 +10,10 @@ import { type PictureKind, pictureKind } from "@/editing/picture-kind"
 import { mediaUrl, readViews } from "@/editing/use-asset-urls"
 import { sameIds, useDoomSlice } from "@/lib/doom-slice"
 import { notePicturesComing } from "@/lib/first-request"
+import { isSong } from "@/lib/song-file"
 import type { EditorClient } from "../deck-session/index"
 import { photoAsk, photoScreen } from "../photo-edit/index"
+import { songForAira, songName } from "../film-sound/index"
 import { posterOf, recordingFor } from "./film-recording"
 import {
   castOf,
@@ -272,19 +274,22 @@ export function useFilmPhotos(
   const record = async (file: File): Promise<string | undefined> => {
     const stop = new AbortController()
     const signal = AbortSignal.any([stop.signal, left.current.signal])
-    const name = nameFor(file.name, true) ?? words.recording
+    const song = isSong(file)
+    const name = song ? songName(file.name) : (nameFor(file.name, true) ?? words.recording)
     const key = next.current++
     const { change, gone } = arriving({ key, name, kind: "recording", url: "", file, stop })
     latest.current.say(words.adding(name))
     const { signal: away } = left.current
-    const first = posterOf(file, away).then((picture) => (picture === null ? "" : URL.createObjectURL(picture)))
+    const poster = song ? Promise.resolve(null) : posterOf(file, away)
+    const first = poster.then((picture) => (picture === null ? "" : URL.createObjectURL(picture)))
     void first.then((url) => change({ url }))
     let keeps = false
     try {
-      const kept = await recordingFor(deck, file, signal)
+      const kept = await (song ? songForAira : recordingFor)(deck, file, signal)
       if (signal.aborted) return undefined
       if ("told" in kept) {
         settled(key)
+        if (song) toast.refusal(filmCopy.sound.rights)
         keeps = true
         void first.then((url) => {
           away.addEventListener("abort", () => URL.revokeObjectURL(url), { once: true })

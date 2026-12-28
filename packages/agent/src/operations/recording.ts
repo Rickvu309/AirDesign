@@ -4,6 +4,7 @@ import { refused, told } from "../answer.js"
 import type { RecordingAsk } from "../deck-host.js"
 import { defineOperation, type OperationContext } from "../operation.js"
 import { recordingTold } from "../recording-told.js"
+import { sending } from "../sending.js"
 
 const mostMoments = 20
 const longest = 62
@@ -29,15 +30,6 @@ function askOf(at: OperationContext, sha256: unknown, bytes: unknown, seconds: u
   return { sha256: file, bytes, ...(moments === undefined ? {} : { at: moments }) }
 }
 
-const sending = (url: string, headers: Readonly<Record<string, string>>) =>
-  [
-    "curl -sS -f -X PUT",
-    ...Object.entries(headers)
-      .filter(([name]) => name !== "content-length")
-      .map(([name, value]) => `-H '${name}: ${value}'`),
-    `--data-binary @recording.mp4 '${url}'`,
-  ].join(" ")
-
 export const recording = defineOperation({
   name: "recording",
   fields: ["sha256", "bytes", "at"],
@@ -52,7 +44,7 @@ export const recording = defineOperation({
     if (!found.ok) return at.refuse(told(false, { ...found, field: "sha256" }))
     if ("send" in found)
       return {
-        send: sending(found.send.url, found.send.headers),
+        send: sending(found.send, "recording.mp4"),
         note: "The file is not here yet. Run send on the machine that has it, with its real name in place of recording.mp4. Then make this same call again.",
       }
     if ("pictures" in found) {

@@ -44,6 +44,7 @@ import { dropMedia, heldBytes, digestOf, keepMedia, mediaView } from "./media.js
 import { copyDeck } from "./deck-copy.js"
 import { decoded, opened, refusal } from "./opened-deck.js"
 import { deckMedia } from "./deck-media.js"
+import { songKept } from "./film-song.js"
 import { pictureReader } from "./picture-reader.js"
 import { busy, type Crop, drawSvg } from "../platform/svg-draw.js"
 import type { RedactTemplate } from "./redact-template.js"
@@ -318,6 +319,13 @@ export function agentHost(deps: AgentHostDeps): Omit<DeckHost, "admit" | "sendFe
       } catch {
         return undefined
       }
+    },
+    songs: async (deck, ask) => {
+      const visit = { db, email, store: deps.originals, stores: limits.stored }
+      const kept = await songKept(visit, deck, ask)
+      if (!kept.ok || !("send" in kept)) return kept
+      const { url, headers } = kept.send
+      return { ok: true, send: { url: new URL(url, deps.origin).href, headers } }
     },
     ...(photo === undefined
       ? {}
