@@ -1,19 +1,23 @@
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 import { Button } from "@/components/ui/button"
 import { filmShapeCopy as words } from "@/copy/film-shape-copy"
 import type { AnyFilm } from "@/film-read/read-film"
 import type { Flash } from "./film-export"
-import { clockShown, frameAt, lengthOf, placeAt, shotAt } from "@/film-watch/film-time"
+import { clockShown, shotAt } from "@/film-watch/film-time"
 
 type FlashMoment = Pick<Flash, "from" | "to"> & { readonly each: readonly Flash[] }
 
-export function flashesNow(flashes: readonly Flash[], made: AnyFilm, now: AnyFilm): readonly Flash[] {
-  return flashes.flatMap(({ shape, from, to }) => {
-    const start = frameAt(now, placeAt(made, from))
-    if (start === null) return []
-    const last = frameAt(now, placeAt(made, to - 1)) ?? start + to - from - 1
-    return [{ shape, from: start, to: Math.min(lengthOf(now), Math.max(start, last) + 1) }]
-  })
+const paints = (view: doom.Doom) =>
+  new Map([...view.nodes].flatMap(([id, node]) => (doom.isLive(node) ? [[id, node] as const] : [])))
+const drawn = (node: doom.Node | undefined) => node && { ...node, rev: 0, name: "", hand: null }
+
+export function sameVideo(made: doom.Doom, now: doom.Doom): boolean {
+  if (made.nodes === now.nodes) return true
+  const [was, is] = [paints(made), paints(now)]
+  return (
+    was.size === is.size &&
+    [...is].every(([id, node]) => was.get(id) === node || doom.sameValue(drawn(was.get(id)), drawn(node)))
+  )
 }
 
 export const momentsOf = (flashes: readonly Flash[]): readonly FlashMoment[] =>
