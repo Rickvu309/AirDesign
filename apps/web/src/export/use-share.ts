@@ -99,8 +99,12 @@ export function useShare(deck: string, rev: number, live: boolean, start: { read
       const answer = await ask(route, { deck, ...body })
       const now = held.current
       if (answer?.ok === true && answer.invite === "held") toast.refusal(templateCopy.inviteHeld)
-      if (answer?.ok === true && now?.kind === "deck") setLoaded({ kind: "deck", people: answer })
-      else refused(product, answer)
+      if (answer?.ok !== true || now?.kind !== "deck") {
+        refused(product, answer)
+        return false
+      }
+      setLoaded({ kind: "deck", people: answer })
+      return true
     }
     const templatePeople = async (route: Route<ReturnType<typeof templateRoutes.people.result>>, email: string) => {
       const now = held.current
@@ -165,6 +169,7 @@ export function useShare(deck: string, rev: number, live: boolean, start: { read
         const now = held.current
         if (now?.kind === "deck") void deckPeople(shareRoutes.link, { access: now.people.link.access, role })
       },
+      setLink: (link) => deckPeople(shareRoutes.link, link),
       publish: (listing) => publish({ ...listing, visibility: "community" }),
       update: () => publish(),
     }

@@ -163,7 +163,7 @@ test("a phone saves the video and hands it to another app from the window that c
   const dialog = page.getByRole("dialog")
   const inOrder = [
     dialog.getByRole("button", { name: words.phone.save }),
-    dialog.getByRole("button", { name: templateCopy.copyLink }),
+    dialog.getByRole("button", { name: templateCopy.watchLink.open }),
     dialog.getByRole("textbox", { name: templateCopy.invitePlaceholder }),
   ]
   for (const each of inOrder) await expect(each).toBeInViewport({ ratio: 1 })

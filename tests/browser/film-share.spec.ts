@@ -1,9 +1,10 @@
 import { expect } from "@playwright/test"
+import { sharedDeckCopy } from "../../apps/web/src/copy/shared-deck-copy.ts"
 import { templateCopy } from "../../apps/web/src/copy/template-copy.ts"
 import { forward, test } from "./api-stack"
 import { openFilm, opened } from "./film-editor-page"
 
-test("a film's link is opened to everyone from its editor, and no PDF is offered", async ({
+test("one press copies a film's link and opens it to everyone, and Undo closes it again", async ({
   page,
   context,
   stack,
@@ -18,20 +19,24 @@ test("a film's link is opened to everyone from its editor, and no PDF is offered
   const dialog = page.getByRole("dialog")
   await expect(dialog.getByRole("tab")).toHaveCount(0)
   await expect(dialog.locator("[data-make-template-entry]")).toHaveCount(0)
-  await dialog.getByRole("radio", { name: templateCopy.deckAccessLabels.everyone }).click()
+  await dialog.getByRole("button", { name: templateCopy.watchLink.open }).click()
+  await expect(dialog.getByRole("status")).toContainText(templateCopy.watchLink.opened)
   await expect(dialog.getByRole("radio", { name: templateCopy.deckAccessLabels.everyone })).toBeChecked()
   await expect(dialog.getByRole("combobox", { name: templateCopy.linkPermission })).toBeVisible()
-  await dialog.getByRole("button", { name: templateCopy.copyLink }).click()
-  await expect(dialog.getByRole("button", { name: templateCopy.linkCopied })).toBeVisible()
+  await expect(dialog.getByRole("button", { name: templateCopy.copyLink })).toBeVisible()
   const link = await page.evaluate(() => navigator.clipboard.readText())
-  await page.keyboard.press("Escape")
-  await expect(dialog).toHaveCount(0)
-  await expect(share).toBeFocused()
-
   const outside = await browser.newContext()
   const guest = await outside.newPage()
   await forward(guest, stack)
   await guest.goto(link)
   await expect(guest.locator("[data-film-begin]")).toBeEnabled({ timeout: 20_000 })
+
+  await dialog.getByRole("button", { name: templateCopy.watchLink.undo }).click()
+  await expect(dialog.getByRole("button", { name: templateCopy.watchLink.open })).toBeVisible()
+  await guest.reload()
+  await expect(guest.getByRole("heading", { name: sharedDeckCopy.closedTitle })).toBeVisible()
   await outside.close()
+  await page.keyboard.press("Escape")
+  await expect(dialog).toHaveCount(0)
+  await expect(share).toBeFocused()
 })
