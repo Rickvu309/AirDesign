@@ -31,7 +31,7 @@ function opened() {
   const clock = { at: 0, now: () => clock.at }
   let now: ReturnType<typeof useFilmExport> | undefined
   function Probe() {
-    now = useFilmExport(player, clock)
+    now = useFilmExport(player, undefined, clock)
     return null
   }
   const root = createRoot(window.document.createElement("div"))
