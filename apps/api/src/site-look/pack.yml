@@ -3,5 +3,5 @@ dependencies:
   - packages/agent#runtime
 public:
   - site-read.ts
-max_public_names: 1
-max_lines: 1000
+max_public_names: 3
+max_lines: 1300

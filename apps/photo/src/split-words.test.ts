@@ -1,6 +1,7 @@
 import { expect, test } from "vitest"
 
 import { splitIn } from "./split/answer.ts"
+import { stepIn, withoutStep } from "./split/step.ts"
 import type { Rgb } from "./split/kinds.ts"
 import { lineBoxes } from "./split/words.ts"
 import { screenOf, type Written } from "./testing/screen.ts"
@@ -59,11 +60,29 @@ test("words on a smooth change of colour become text", async () => {
 test("a line that starts on a pale bar and runs past its end becomes text, and the bar stays whole", async () => {
   const bar = `${plain}<rect x="40" y="52" width="70" height="48" rx="6" fill="rgb(236,244,255)"/>`
   const { picture, runs } = await screenOf(bar, [line("Search engines")], width, height)
-  const { layers } = await splitIn(picture, runs)
+  const { layers } = await splitIn(picture, runs, [])
   expect(layers.filter(({ kind }) => kind === "words")).toMatchObject([{ text: "Search engines" }])
   const shapes = layers.filter(({ kind, box }) => kind === "shape" && box.w < 100)
   expect(shapes).toMatchObject([{ box: { x: 40, y: 52, w: 70, h: 48 } }])
   expect(layers.filter(({ kind }) => kind === "picture")).toEqual([])
+})
+
+test("a coloured word on the bar keeps its colour", async () => {
+  const bar = `${plain}<rect x="40" y="52" width="72" height="48" fill="rgb(220,252,231)"/>`
+  const paid = line("Paid", { x: 60, size: 24, baseline: 84, colour: [22, 163, 74] })
+  const rest = line("invoice today", { x: 118, size: 24, baseline: 84, colour: [17, 24, 39] })
+  const { picture } = await screenOf(bar, [paid, rest], width, height)
+  const box = { x: 60, y: 62, w: 220, h: 28 }
+  const step = stepIn(picture, box)!
+  const level = { ...picture, rgb: Uint8Array.from(picture.rgb) }
+  withoutStep(picture, level, box, step)
+  const inks = new Set<string>()
+  for (let y = 62; y < 90; y += 1)
+    for (let x = 60; x < 112; x += 1)
+      inks.add([...level.rgb.subarray((y * width + x) * 3, (y * width + x) * 3 + 3)].join())
+  expect(inks).toContain("22,163,74")
+  expect(inks).toContain("255,255,255")
+  expect(inks).not.toContain("220,252,231")
 })
 
 test("a line that crosses two grounds is told as a picture of words, not lost as loose shapes", async () => {

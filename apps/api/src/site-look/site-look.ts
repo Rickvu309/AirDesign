@@ -1,18 +1,16 @@
 import type { SiteLook, SitePart } from "@airdesign/agent"
 import { parse } from "parse5"
 
-import { attributeOf, cascadeOf, type Element, elementsIn, parentOf, type Values } from "./cascade.js"
+import { attributeOf, cascadeOf, type Element, parentOf, type Values } from "./cascade.js"
+import { mediaFits } from "./media.js"
+import { isLeftOut, isShown, type Read, saidBy, speaking, walked } from "./page-words.js"
 import { shadeOf } from "./shade.js"
-import { commaList, sheetOf } from "./sheet.js"
+import { commaList, type Sheet, sheetOf } from "./sheet.js"
 
-const deepest = 200
-const mostElements = 30_000
 const longestText = 240
 const longestButton = 32
+const longestFamily = 60
 const most = { headline: 3, heading: 14, text: 10, button: 6 } as const
-const unseen = new Set(["script", "style", "template", "noscript", "svg", "footer", "dialog", "iframe", "head"])
-const inline = new Set(["span", "a", "b", "i", "em", "strong", "mark", "u", "small", "sup", "sub", "font", "code"])
-const boxed = /^(?:block|flex|grid|table|list-item)/
 const parts: Readonly<Record<string, SitePart>> = {
   h1: "headline",
   h2: "heading",
@@ -22,152 +20,153 @@ const parts: Readonly<Record<string, SitePart>> = {
   button: "button",
 }
 const generic = /^(?:sans-serif|serif|monospace|cursive|fantasy|inherit|initial|unset|emoji|math)$|fallback|emoji/i
-
 const otherLook = [
   /\.(?:dark|light)(?:-theme|-mode)?(?=[\s.,:>{)])/,
   /\[data-[\w-]{1,30}=["']?(?:dark|light)\b/,
   /prefers-color-scheme\s?:\s?dark/,
 ]
 
-const isHidden = (element: Element) =>
-  unseen.has(element.tagName) ||
-  attributeOf(element, "aria-hidden") === "true" ||
-  attributeOf(element, "hidden") !== undefined
+type Styles = ReadonlyMap<string, string>
+export type SitePage = {
+  readonly sheets: readonly string[]
+  readonly imports: (styles: Styles) => readonly string[]
+  readonly look: (styles: Styles) => SiteLook
+}
+
+type Piece = { readonly css: string; readonly base: URL } | { readonly address: string }
 
 const tidy = (text: string) => text.replace(/\s+/g, " ").trim()
-
-type Read = (element: Element) => Values
-
-function saidIn(element: Element, valuesOf: Read, depth = 0): string {
-  const label = attributeOf(element, "aria-label")
-  if (depth === 0 && label !== undefined && element.tagName.startsWith("h")) return label
-  if (depth > 30) return ""
-  return element.childNodes
-    .map((child) => {
-      if ("value" in child) return child.value
-      if (!("tagName" in child) || isHidden(child)) return ""
-      const said = saidIn(child, valuesOf, depth + 1)
-      const isInline = inline.has(child.tagName) && !boxed.test(valuesOf(child).get("display") ?? "")
-      return isInline ? said : ` ${said} `
-    })
-    .join("")
-}
-
-const plainIn = (element: Element): string => saidIn(element, () => new Map())
-
-function elementsOf(html: Element, isLeft: (element: Element) => boolean): readonly Element[] {
-  const found: Element[] = []
-  const left: { readonly element: Element; readonly depth: number }[] = [{ element: html, depth: 0 }]
-  for (let count = 0; count < mostElements; count += 1) {
-    const next = left.pop()
-    if (next === undefined) break
-    const { element, depth } = next
-    if (isLeft(element)) continue
-    found.push(element)
-    if (depth < deepest)
-      for (const child of elementsIn(element).toReversed()) left.push({ element: child, depth: depth + 1 })
-  }
-  return found
-}
-
-function isShown(element: Element, valuesOf: Read): boolean {
-  for (let up: Element | undefined = element; up !== undefined; up = parentOf(up))
-    if (valuesOf(up).get("display") === "none") return false
-  return valuesOf(element).get("visibility") !== "hidden"
-}
-
-function speaking(element: Element): Element {
-  const inner = element.childNodes.find((child) => ("value" in child ? child.value.trim() !== "" : "tagName" in child))
-  const holds = inner !== undefined && "tagName" in inner && !isHidden(inner) && tidy(plainIn(inner)) !== ""
-  return holds ? speaking(inner) : element
-}
+const textOf = (element: Element) => element.childNodes.map((node) => ("value" in node ? node.value : "")).join("")
+const addressOf = (href: string, base: URL) =>
+  URL.canParse(href, base.href) ? new URL(href, base.href).href : undefined
 
 const solid = (text: string | undefined) => {
   const shade = text === undefined ? undefined : shadeOf(text)
   return shade === undefined || shade.alpha < 0.9 ? undefined : shade.color
 }
 
+const isClear = (values: Values) => {
+  const color = values.get("background-color") ?? "transparent"
+  const isNone = color === "transparent" || color === "initial" || shadeOf(color)?.alpha === 0
+  return isNone && (values.get("background-image") ?? "none") === "none"
+}
+
 const familyOf = (values: Values) =>
   commaList(values.get("font-family") ?? "")
     .map((name) => name.replace(/^["']|["']$/g, ""))
-    .find((name) => !generic.test(name))
+    .find((name) => !generic.test(name) && name.length <= longestFamily)
 
-export type SitePage = {
-  readonly sheets: readonly string[]
-  readonly look: (styles: readonly string[]) => SiteLook
+function piecesOf(all: readonly Element[], page: URL): readonly Piece[] {
+  const href = all.find(({ tagName }) => tagName === "base")
+  const base = new URL(addressOf((href && attributeOf(href, "href")) ?? "", page) ?? page.href)
+  const linked = (element: Element, isStyle: boolean) =>
+    isStyle ? addressOf(attributeOf(element, "href") ?? "", base) : undefined
+  const pieces = all.flatMap((element): Piece[] => {
+    const loaded = attributeOf(element, "onload") ?? ""
+    const media = /\bmedia\b/.test(loaded) ? "" : (attributeOf(element, "media") ?? "")
+    if (!mediaFits(media)) return []
+    if (element.tagName === "style") return [{ css: textOf(element), base }]
+    const kinds = (attributeOf(element, "rel") ?? "").toLowerCase().split(/\s+/)
+    const isStyle = kinds.includes("stylesheet") && !kinds.includes("alternate")
+    const address = linked(element, element.tagName === "link" && (isStyle || /stylesheet/.test(loaded)))
+    return address === undefined ? [] : [{ address }]
+  })
+  return pieces
 }
 
-export function sitePage(html: string, base: URL): SitePage {
+export function sitePage(html: string, page: URL): SitePage {
   const root = parse(html).childNodes.find((node): node is Element => "tagName" in node)
-  const all = root === undefined ? [] : elementsOf(root, () => false)
-  const links = all.flatMap((element) => {
-    const href = element.tagName === "link" ? attributeOf(element, "href") : undefined
-    const isStyle = /stylesheet/i.test(attributeOf(element, "rel") ?? "") || attributeOf(element, "as") === "style"
-    if (href === undefined || !isStyle || attributeOf(element, "media") === "print") return []
-    return URL.canParse(href, base.href) ? [new URL(href, base.href).href] : []
-  })
+  const all = root === undefined ? [] : walked(root, () => false)
+  const pieces = piecesOf(all, page)
+  const sheets = [...new Set(pieces.flatMap((piece) => ("address" in piece ? [piece.address] : [])))]
+  const read = new Map<string, Sheet>()
+  const sheet = (css: string) => {
+    const found = read.get(css) ?? sheetOf(css)
+    read.set(css, found)
+    return found
+  }
+  const importsOf = (css: string, base: URL) => sheet(css).imports.flatMap((href) => addressOf(href, base) ?? [])
+  const cssOf = (piece: Piece, styles: Styles) =>
+    "css" in piece ? piece : { css: styles.get(piece.address) ?? "", base: new URL(piece.address) }
+  const imports = (styles: Styles) =>
+    pieces
+      .map((piece) => cssOf(piece, styles))
+      .flatMap(({ css, base }) => importsOf(css, base))
+      .filter((address) => !styles.has(address))
   return {
-    sheets: [...new Set(links)],
-    look: (styles) =>
-      root === undefined ? { words: [], fonts: [], colors: [], twoLooks: false } : lookOf(root, all, styles),
+    sheets,
+    imports: (styles) => [...new Set(imports(styles))],
+    look: (styles) => {
+      if (root === undefined) return { words: [], fonts: [], colors: [], twoLooks: false }
+      const css = pieces
+        .map((piece) => cssOf(piece, styles))
+        .flatMap(({ css, base }) => [...importsOf(css, base).map((address) => styles.get(address) ?? ""), css])
+      const isWhole = sheets.every((address) => styles.has(address)) && imports(styles).length === 0
+      const media = all.map((element) => attributeOf(element, "media") ?? "").join(" ")
+      const twoLooks = [media, ...css].some((text) => otherLook.some((look) => look.test(text)))
+      return { ...lookOf(root, all, cascadeOf(css.map(sheet)), isWhole), twoLooks }
+    },
   }
 }
 
-function lookOf(root: Element, all: readonly Element[], styles: readonly string[]): SiteLook {
-  const seen = elementsOf(root, isHidden)
-  const own = all
-    .filter(({ tagName }) => tagName === "style")
-    .map((element) => element.childNodes.map((node) => ("value" in node ? node.value : "")).join(""))
-  const css = [...styles, ...own]
-  const valuesOf = cascadeOf(css.map(sheetOf))
+function groundOf(from: Element, valuesOf: Read, isWhole: boolean): string | undefined {
+  for (let up: Element | undefined = from; up !== undefined; up = parentOf(up)) {
+    const values = valuesOf(up)
+    if (isClear(values)) continue
+    return (values.get("background-image") ?? "none") === "none" ? solid(values.get("background-color")) : undefined
+  }
+  return isWhole && !/dark/.test(valuesOf(from).get("color-scheme") ?? "") ? solid("white") : undefined
+}
+
+function lookOf(root: Element, all: readonly Element[], valuesOf: Read, isWhole: boolean): Omit<SiteLook, "twoLooks"> {
+  const seen = walked(root, isLeftOut)
   const facts = all.filter(({ tagName }) => tagName === "meta" || tagName === "title")
   const metaOf = (...names: readonly string[]) =>
     names
       .map((name) => facts.find((each) => [attributeOf(each, "name"), attributeOf(each, "property")].includes(name)))
       .map((each) => tidy(each === undefined ? "" : (attributeOf(each, "content") ?? "")))
       .find((text) => text !== "")
-  const title = facts.find(({ tagName }) => tagName === "title")
   const words: { part: SitePart; text: string }[] = []
   const fonts = new Map<SitePart, SiteLook["fonts"][number]>()
   const colors: SiteLook["colors"][number][] = []
-  const colored = (part: SiteLook["colors"][number]["part"], text: string | undefined) => {
-    const color = solid(text)
+  const colored = (part: SiteLook["colors"][number]["part"], color: string | undefined) => {
     if (color !== undefined && !colors.some((each) => each.part === part && each.color === color))
       colors.push({ part, color })
   }
-  const body = seen.find(({ tagName }) => tagName === "body")
-  const page = [body, root].map((each) => each && solid(valuesOf(each).get("background-color"))).find(Boolean)
-  colored("page", page ?? "white")
-  colored("theme", metaOf("theme-color"))
+  const inkOf = (values: Values) => solid(values.get("color") ?? (isWhole ? "black" : undefined))
+  const shown = (part: SitePart) => seen.find((each) => parts[each.tagName] === part && isShown(each, valuesOf))
+  const first = shown("headline") ?? shown("heading") ?? seen.find(({ tagName }) => tagName === "body") ?? root
+  const page = groundOf(first, valuesOf, isWhole)
+  if (page !== inkOf(valuesOf(speaking(first, valuesOf)))) colored("page", page)
+  colored("theme", solid(metaOf("theme-color")))
   for (const element of seen) {
     const part = parts[element.tagName]
     if (part === undefined || words.filter((each) => each.part === part).length >= most[part]) continue
-    const text = tidy(saidIn(element, valuesOf))
-    if (text === "" || text.length > longestText || words.some((each) => each.text === text)) continue
-    if (part === "button" && text.length > longestButton) continue
-    if (/^skip to\b/i.test(text)) continue
     if (!isShown(element, valuesOf)) continue
-    const values = valuesOf(speaking(element))
-    const ground = solid(valuesOf(element).get("background-color"))
-    if (part === "button" && (ground === undefined || ground === page)) continue
+    const text = saidBy(element, valuesOf)
+    if (text === "" || text.length > longestText || words.some((each) => each.text === text)) continue
+    if (/^skip to\b/i.test(text)) continue
+    const values = valuesOf(speaking(element, valuesOf))
+    if (part === "button") {
+      const ground = solid(valuesOf(element).get("background-color"))
+      if (ground === undefined || ground === page || text.length > longestButton) continue
+      colored("button", ground)
+      colored("button words", inkOf(values))
+    } else if (!colors.some((each) => each.part === part)) colored(part, inkOf(values))
     words.push({ part, text })
     const family = familyOf(values)
     if (family !== undefined && !fonts.has(part))
       fonts.set(part, { part, family, weight: values.get("font-weight") ?? "400" })
-    if (part === "button") colored("button words", values.get("color"))
-    if (part === "button") colored("button", ground)
-    else if (!colors.some((each) => each.part === part)) colored(part, values.get("color") ?? "black")
   }
-  const name = metaOf("og:site_name", "application-name", "apple-mobile-web-app-title")
+  const title = facts.find(({ tagName }) => tagName === "title")
+  const name =
+    metaOf("og:site_name", "application-name", "apple-mobile-web-app-title") ?? (title && tidy(textOf(title)))
   const about = metaOf("description", "og:description")
   return {
-    ...(name === undefined && title === undefined
-      ? {}
-      : { name: name ?? tidy(title === undefined ? "" : plainIn(title)).slice(0, longestText) }),
+    ...(name === undefined || name === "" ? {} : { name: name.slice(0, longestText) }),
     ...(about === undefined ? {} : { about: about.slice(0, 2 * longestText) }),
     words,
     fonts: [...fonts.values()],
-    colors,
-    twoLooks: css.some((text) => otherLook.some((look) => look.test(text))),
+    colors: words.length === 0 ? colors.filter(({ part }) => part === "theme") : colors,
   }
 }

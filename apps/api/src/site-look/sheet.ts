@@ -1,21 +1,26 @@
+import { mediaFits } from "./media.js"
+
 export type Declared = { readonly name: string; readonly value: string; readonly important: boolean }
 export type Rule = {
   readonly selector: string
   readonly layer: string | undefined
   readonly declared: readonly Declared[]
 }
-export type Sheet = { readonly rules: readonly Rule[]; readonly layers: readonly string[] }
+export type Sheet = {
+  readonly rules: readonly Rule[]
+  readonly layers: readonly string[]
+  readonly imports: readonly string[]
+}
 
 type Within = { readonly selectors: readonly string[]; readonly layer: string | undefined; readonly depth: number }
 
-const screen = { width: 1440, height: 900 }
 const mostRules = 60_000
 const deepest = 12
 const longestSelector = 400
 const mostSelectors = 60
 const longestValue = 2_000
 const looks =
-  /^(?:--[\w-]+|color|background(?:-color|-image)?|font(?:-family|-weight|-size)?|border-radius|letter-spacing|text-transform|display|visibility)$/
+  /^(?:--[\w-]+|color|color-scheme|background(?:-color|-image)?|font(?:-family|-weight)?|text-transform|display|visibility|position|clip|clip-path)$/
 const special = /["'(){};]|\/\*|\\/g
 const carries = /^@(?:media|supports|layer|container|scope|starting-style)\b/i
 
@@ -58,31 +63,9 @@ function pastBlock(css: string, from: number): number {
   return css.length
 }
 
-const pixels = (value: string, unit: string) => Number(value) * (unit === "px" ? 1 : 16)
-
-function onScreen(query: string): boolean {
-  const asked = query.toLowerCase()
-  if (/\bprint\b/.test(asked) && !/\bscreen\b/.test(asked)) return false
-  if (/prefers-color-scheme\s*:\s*dark|prefers-contrast\s*:|forced-colors\s*:\s*active|hover\s*:\s*none/.test(asked))
-    return false
-  if (/prefers-reduced-motion\s*:\s*reduce|orientation\s*:\s*portrait|pointer\s*:\s*coarse/.test(asked)) return false
-  const sides = [...asked.matchAll(/(min|max)-(width|height)\s*:\s*([\d.]+)(px|r?em)/g)]
-  const compared = [...asked.matchAll(/(width|height)\s*([<>])=?\s*([\d.]+)(px|r?em)/g)]
-  return (
-    sides.every(([, side, axis, value = "0", unit = "px"]) => {
-      const now = axis === "width" ? screen.width : screen.height
-      return side === "min" ? now >= pixels(value, unit) : now <= pixels(value, unit)
-    }) &&
-    compared.every(([, axis, way, value = "0", unit = "px"]) => {
-      const now = axis === "width" ? screen.width : screen.height
-      return way === ">" ? now >= pixels(value, unit) : now <= pixels(value, unit)
-    })
-  )
-}
-
 const applies = (name: string, asked: string) =>
   name === "@media"
-    ? asked.split(",").some(onScreen)
+    ? mediaFits(asked)
     : name === "@supports"
       ? !/^\s*not\b/i.test(asked)
       : name !== "@starting-style" && name !== "@container"
@@ -140,17 +123,32 @@ function uncommented(css: string): string {
   return [...kept, css.slice(at)].join(" ")
 }
 
+function importIn(said: string): readonly string[] {
+  const text = said.slice("@import".length).trim()
+  const isUrl = /^url\(/i.test(text)
+  const inside = isUrl ? text.slice(4).trimStart() : text
+  const quote = inside[0] === '"' || inside[0] === "'" ? inside[0] : undefined
+  const start = quote === undefined ? 0 : 1
+  const end = inside.indexOf(quote ?? ")", start)
+  if (end === -1 || (quote === undefined && !isUrl)) return []
+  const rest = inside.slice(quote === undefined ? end : end + 1).trimStart()
+  const media = (rest.startsWith(")") ? rest.slice(1) : rest).trimStart().replace(/^layer(?:\([^()]*\))?/i, "")
+  return mediaFits(media) ? [inside.slice(start, end).trim()] : []
+}
+
 export function sheetOf(raw: string): Sheet {
   const css = uncommented(raw)
   const rules: Rule[] = []
   const layers = new Set<string>()
+  const imports: string[] = []
   const read = (from: number, within: Within): number => {
-    const declared: Declared[] = []
+    let declared: Declared[] = []
     const { selectors, layer, depth } = within
     let at = from
-    const land = () => {
-      if (declared.length === 0) return
-      for (const selector of selectors) if (rules.length < mostRules) rules.push({ selector, layer, declared })
+    const add = (about: Declared) => {
+      if (declared.length === 0)
+        for (const selector of selectors) if (rules.length < mostRules) rules.push({ selector, layer, declared })
+      declared.push(about)
     }
     while (at < css.length) {
       const end = nextEnd(css, at)
@@ -159,13 +157,15 @@ export function sheetOf(raw: string): Sheet {
       at = end + 1
       if (mark !== "{") {
         const about = said === "" || said.startsWith("@") ? undefined : declaredIn(said)
-        if (about !== undefined) declared.push(about)
+        if (about !== undefined) add(about)
+        if (/^@import\b/i.test(said) && depth === 0) imports.push(...importIn(said))
         if (/^@layer\b/i.test(said)) for (const name of commaList(said.slice(6))) layers.add(name)
         if (mark === "}" && depth > 0) break
         continue
       }
       const [name = ""] = /^@[\w-]+/.exec(said) ?? []
       const rest = said.slice(name.length).trim()
+      declared = []
       if (depth >= deepest || (name !== "" && (!carries.test(said) || !applies(name.toLowerCase(), rest)))) {
         at = pastBlock(css, at)
       } else if (name.toLowerCase() === "@layer") {
@@ -182,9 +182,8 @@ export function sheetOf(raw: string): Sheet {
         at = read(at, { selectors: all, layer, depth: depth + 1 })
       }
     }
-    land()
     return at
   }
   read(0, { selectors: [], layer: undefined, depth: 0 })
-  return { rules, layers: [...layers] }
+  return { rules, layers: [...layers], imports }
 }

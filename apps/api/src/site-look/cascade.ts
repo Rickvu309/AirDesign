@@ -11,15 +11,7 @@ type Kept = { readonly rule: Rule; readonly order: number; readonly rank: number
 type Won = { readonly value: string; readonly standing: readonly number[] }
 export type Values = ReadonlyMap<string, string>
 
-const inherited = new Set([
-  "color",
-  "font-family",
-  "font-weight",
-  "font-size",
-  "letter-spacing",
-  "text-transform",
-  "visibility",
-])
+const inherited = new Set(["color", "color-scheme", "font-family", "font-weight", "text-transform", "visibility"])
 const deepestVariable = 16
 const longestValue = 2_000
 const mostSteps = 400
@@ -89,6 +81,11 @@ const heaviest = (weights: readonly Weight[]): Weight =>
   weights.toSorted((one, two) => two[0] - one[0] || two[1] - one[1] || two[2] - one[2])[0] ?? [0, 0, 0]
 const added = (one: Weight, two: Weight): Weight => [one[0] + two[0], one[1] + two[1], one[2] + two[2]]
 
+function sameTag(element: Element): readonly Element[] {
+  const parent = parentOf(element)
+  return parent === undefined ? [] : elementsIn(parent).filter(({ tagName }) => tagName === element.tagName)
+}
+
 const placed: Readonly<Record<string, Test>> = {
   ":root": (element) => element.tagName === "html",
   ":first-child": (element) => {
@@ -99,6 +96,8 @@ const placed: Readonly<Record<string, Test>> = {
     const parent = parentOf(element)
     return parent !== undefined && elementsIn(parent).at(-1) === element
   },
+  ":first-of-type": (element) => sameTag(element)[0] === element,
+  ":last-of-type": (element) => sameTag(element).at(-1) === element,
   ":link": (element) => element.tagName === "a",
   ":any-link": (element) => element.tagName === "a",
   ":enabled": () => true,
@@ -228,44 +227,54 @@ const over = (one: readonly number[], two: readonly number[]) => {
   return at === -1 || (one[at] ?? 0) > (two[at] ?? 0)
 }
 
-function endOfLast(value: string): number {
-  if (!value.endsWith(")")) return value.length
-  let depth = 0
-  for (let at = value.length - 1; at >= 0; at -= 1) {
-    if (value[at] === ")") depth += 1
-    if (value[at] === "(") depth -= 1
-    if (depth === 0) return at
+const later = "\0"
+const longhands: Readonly<Record<string, readonly string[]>> = {
+  background: ["background-color", "background-image"],
+  font: ["font-family", "font-weight"],
+}
+
+function wordsOf(value: string): readonly string[] {
+  const words: string[] = []
+  let [depth, word] = [0, ""]
+  for (const mark of value) {
+    if (mark === "(") depth += 1
+    if (mark === ")") depth -= 1
+    if (depth === 0 && /\s/.test(mark)) {
+      if (word !== "") words.push(word)
+      word = ""
+    } else word += mark
   }
-  return 0
+  return word === "" ? words : [...words, word]
+}
+
+const picture = /gradient\(|url\(|image-set\(/i
+const placing = new Set(
+  "/ scroll fixed local center top bottom left right cover contain auto repeat no-repeat repeat-x repeat-y space round border-box padding-box content-box text none".split(
+    " ",
+  ),
+)
+const isColour = (word: string) =>
+  !picture.test(word) && !/^[-+.\d]|^calc\(/.test(word) && !placing.has(word.toLowerCase()) && !word.startsWith("/")
+
+function shorthand(said: string, value: string): readonly string[] {
+  if (/^(?:inherit|initial|unset|revert|revert-layer)$/i.test(value)) return [value, value]
+  if (said === "background") {
+    const color = wordsOf(commaList(value).at(-1) ?? "").find(isColour)
+    return [color ?? "transparent", picture.test(value) ? value : "none"]
+  }
+  const words = wordsOf(value)
+  const size = words.findIndex((word) => /^(?:[\d.]+(?:[a-z]+|%)|calc\(|clamp\(|min\(|max\()/i.test(word))
+  const family = words.slice(words[size + 1] === "/" ? size + 3 : size + 1).join(" ")
+  const weight = words.slice(0, Math.max(0, size)).find((word) => /^(?:\d{3}|bold)$/i.test(word)) ?? "400"
+  return size === -1 || family === "" ? [] : [family, weight]
 }
 
 function longhand({ name: said, value, important }: Declared): readonly Declared[] {
-  if (said === "background") {
-    const last = value.slice(
-      Math.max(value.lastIndexOf(" ", endOfLast(value)), value.lastIndexOf(",", endOfLast(value))) + 1,
-    )
-    const found = /^(?:#|rgb|hsl|ok|la|lch|var\(|white$|black$)/i.test(last) ? last : undefined
-    const isPicture = /gradient\(|url\(/i.test(value)
-    return [
-      {
-        name: "background-color",
-        value: isPicture && found === undefined ? "transparent" : (found ?? value),
-        important,
-      },
-      { name: "background-image", value: isPicture ? value : "none", important },
-    ]
-  }
-  if (said !== "font") return [{ name: said, value, important }]
-  const words = value.split(/\s/).filter((word) => word !== "")
-  const size = words.findIndex((word) => /^[\d.]+(?:px|r?em|pt|vw|%)/i.test(word))
-  const family = words.slice(words[size + 1] === "/" ? size + 3 : size + 1).join(" ")
-  const weight = words.slice(0, size).find((word) => /^(?:\d{3}|bold)$/i.test(word)) ?? "400"
-  return size === -1 || family === ""
-    ? []
-    : [
-        { name: "font-family", value: family, important },
-        { name: "font-weight", value: weight, important },
-      ]
+  const names = longhands[said]
+  if (names === undefined) return [{ name: said, value, important }]
+  if (/\bvar\(/i.test(value)) return names.map((each) => ({ name: each, value: `${later}${said}:${value}`, important }))
+  const values = shorthand(said, value)
+  return names.flatMap((each, at) => (values[at] === undefined ? [] : [{ name: each, value: values[at], important }]))
 }
 
 function filled(value: string, variables: ReadonlyMap<string, string>, depth = 0): string | undefined {
@@ -280,6 +289,14 @@ function filled(value: string, variables: ReadonlyMap<string, string>, depth = 0
   return found === undefined
     ? undefined
     : filled(value.slice(0, start) + found + value.slice(end + 1), variables, depth + 1)
+}
+
+function settled(said: string, value: string, variables: ReadonlyMap<string, string>): string | undefined {
+  if (!value.startsWith(later)) return filled(value, variables)?.trim()
+  const colon = value.indexOf(":")
+  const short = value.slice(later.length, colon)
+  const full = filled(value.slice(colon + 1), variables)?.trim()
+  return full === undefined ? undefined : shorthand(short, full)[longhands[short]?.indexOf(said) ?? -1]
 }
 
 const bareTag: Readonly<Record<string, string>> = { h1: "700", h2: "700", h3: "700", b: "700", strong: "700" }
@@ -335,10 +352,14 @@ export function cascadeOf(sheets: readonly Sheet[]): (element: Element) => Value
     for (const [said, { value }] of won) if (said.startsWith("--")) values.set(said, value)
     const bare = bareTag[element.tagName]
     if (bare !== undefined) values.set("font-weight", bare)
-    if (element.tagName === "button") values.set("color", "black")
+    if (element.tagName === "button") {
+      values.set("color", "black")
+      values.delete("font-family")
+    }
+    if (element.tagName === "a") values.set("color", "-webkit-link")
     for (const [said, { value }] of won) {
       if (said.startsWith("--")) continue
-      const full = filled(value, values)?.trim()
+      const full = settled(said, value, values)
       if (full === undefined || full === "inherit" || full === "unset" || full === "revert-layer") {
         if (inherited.has(said) && above.has(said)) values.set(said, above.get(said) ?? "")
         else values.delete(said)

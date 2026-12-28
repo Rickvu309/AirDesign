@@ -4,6 +4,7 @@ const named: Readonly<Record<string, Rgb>> = {
   white: [255, 255, 255],
   black: [0, 0, 0],
   red: [255, 0, 0],
+  navy: [0, 0, 128],
   gray: [128, 128, 128],
   grey: [128, 128, 128],
 }
@@ -52,6 +53,16 @@ const partOf = (text: string | undefined, whole: number) =>
       ? (Number.parseFloat(text) / 100) * whole
       : Number.parseFloat(text)
 
+function angleOf(text = "0"): number {
+  const units = [
+    ["turn", 360],
+    ["grad", 0.9],
+    ["rad", 180 / Math.PI],
+  ] as const
+  const [, whole] = units.find(([unit]) => text.endsWith(unit)) ?? ["deg", 1]
+  return ((((Number.parseFloat(text) || 0) * whole) % 360) + 360) % 360
+}
+
 const turned = (chroma: number, hue: number): readonly [number, number] => [
   chroma * Math.cos((hue * Math.PI) / 180),
   chroma * Math.sin((hue * Math.PI) / 180),
@@ -59,13 +70,12 @@ const turned = (chroma: number, hue: number): readonly [number, number] => [
 
 function drawn(kind: string, parts: readonly string[]): Rgb | undefined {
   const [first, second, third] = parts
-  const hue = ((partOf(first, 360) % 360) + 360) % 360
   if (kind.startsWith("rgb")) return [partOf(first, 255), partOf(second, 255), partOf(third, 255)]
-  if (kind.startsWith("hsl")) return fromHsl(hue, partOf(second, 100) / 100, partOf(third, 100) / 100)
+  if (kind.startsWith("hsl")) return fromHsl(angleOf(first), partOf(second, 100) / 100, partOf(third, 100) / 100)
   if (kind === "oklab") return fromOklab(partOf(first, 1), partOf(second, 0.4), partOf(third, 0.4))
-  if (kind === "oklch") return fromOklab(partOf(first, 1), ...turned(partOf(second, 0.4), partOf(third, 360)))
+  if (kind === "oklch") return fromOklab(partOf(first, 1), ...turned(partOf(second, 0.4), angleOf(third)))
   if (kind === "lab") return fromLab(partOf(first, 100), partOf(second, 125), partOf(third, 125))
-  if (kind === "lch") return fromLab(partOf(first, 100), ...turned(partOf(second, 150), partOf(third, 360)))
+  if (kind === "lch") return fromLab(partOf(first, 100), ...turned(partOf(second, 150), angleOf(third)))
   return undefined
 }
 

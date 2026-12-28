@@ -117,11 +117,21 @@ async function shownOf({ url, alt }: Named, page: URL, net: PinnedNet, over: Abo
   }
 }
 
-async function sheetText(url: string, net: PinnedNet): Promise<string> {
+function pageText(bytes: Uint8Array): string {
+  const start = new TextDecoder("latin1").decode(bytes.subarray(0, 2_048))
+  const [, named = ""] = /<meta\b[^<>]{0,200}?\bcharset\s?=\s?["']?([\w-]{1,40})/i.exec(start) ?? []
+  try {
+    return new TextDecoder(named === "" ? "utf-8" : named, { fatal: named === "" }).decode(bytes, { stream: true })
+  } catch {
+    return new TextDecoder("latin1").decode(bytes)
+  }
+}
+
+async function sheetText(url: string, net: PinnedNet): Promise<string | undefined> {
   const address = imageAddress(url)
-  if (address === null) return ""
+  if (address === null) return undefined
   const got = await fetchBytes(address, net, { wait: sheetWait, cap: sheetCap, partial: true })
-  return got.ok ? new TextDecoder().decode(got.bytes) : ""
+  return got.ok ? new TextDecoder().decode(got.bytes) : undefined
 }
 
 export async function pagePictures(
@@ -151,7 +161,7 @@ export async function pagePictures(
     const said = `${alt} ${url}`.normalize("NFC").toLowerCase()
     return words.filter((word) => said.includes(word)).length
   }
-  const html = new TextDecoder().decode(got.bytes)
+  const html = pageText(got.bytes)
   const site = readSite({ html, base: got.url.href }, (sheet) => sheetText(sheet, nets.sheet), over)
   const named = picturesOn(html, got.url)
     .map((each) => ({ ...each, says: says(each) }))

@@ -36,18 +36,18 @@ export function withoutStep(picture: Bitmap, level: Bitmap, box: Box, { at, left
   const [from, to] = [Math.max(0, Math.floor(box.x) - outside), Math.min(width, Math.ceil(box.x + box.w) + outside)]
   const isLeftWide = at - from > to - at
   const [kept, other] = isLeftWide ? [left, right] : [right, left]
-  const isLight = kept[0] + kept[1] + kept[2] > 384
   const [start, end] = isLeftWide ? [at, to] : [from, at]
-  for (
-    let y = Math.max(0, Math.floor(box.y) - outside);
-    y < Math.min(height, Math.ceil(box.y + box.h) + outside);
-    y += 1
-  )
-    for (let x = start; x < end; x += 1)
-      for (let part = 0; part < 3; part += 1) {
-        const cell = (y * width + x) * 3 + part
-        const [own, is, was] = [rgb[cell]!, kept[part]!, other[part]!]
-        const flat = isLight ? (own * is) / Math.max(1, was) : 255 - ((255 - own) * (255 - is)) / Math.max(1, 255 - was)
-        level.rgb[cell] = Math.min(255, Math.max(0, Math.round(flat)))
-      }
+  const lines = [Math.max(0, Math.floor(box.y) - outside), Math.min(height, Math.ceil(box.y + box.h) + outside)]
+  const cells: number[] = []
+  for (let y = lines[0]!; y < lines[1]!; y += 1) for (let x = start; x < end; x += 1) cells.push((y * width + x) * 3)
+  const away = cells.map((cell) => apart(rgb, cell, other, 0))
+  const ink = away.reduce((most, each) => Math.max(most, each), 1)
+  cells.forEach((cell, index) => {
+    const ground = 1 - away[index]! / ink
+    for (let part = 0; part < 3; part += 1)
+      level.rgb[cell + part] = Math.min(
+        255,
+        Math.max(0, Math.round(rgb[cell + part]! + (kept[part]! - other[part]!) * ground)),
+      )
+  })
 }
