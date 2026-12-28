@@ -76,6 +76,9 @@ function handIn(view: doom.Doom) {
     view: () => now,
     refused: () => refusal.mock.calls.length,
     inAll: () => act(() => held.format!.inAll()),
+    asMade: () => act(() => held.format!.asMade()),
+    bringBack: () => act(() => held.format!.bringBack()),
+    lost: () => held.format!.lost,
     moveOn: () => act(() => held.format!.moveOn()),
     stands: () => held.format!.standing(now),
   }
@@ -99,18 +102,18 @@ it("changes a colour in every format, and takes a thing out of the upright video
   expect(doom.propOf(view().nodes.get(card), "hidden")).toBeUndefined()
 })
 
-it("does the last move, size or deletion in every format when asked", () => {
+it("does the last move, size or deletion in every format when asked", async () => {
   const { seen, push, view, inAll, stands } = handIn(film)
   const start = boxOf(seen())
   push({ node: card, prop: "box", value: { ...start, x: start.x + 9 } })
   push({ node: card, prop: "box", value: { ...start, x: start.x + 90, w: start.w * 2 } })
   expect(stands()).toBe(true)
-  inAll()
+  await inAll()
   const wide = boxOf(film)
   expect(boxOf(seen())).toMatchObject({ x: start.x + 90, w: start.w * 2 })
   expect(boxOf(view())).toMatchObject({ x: wide.x + 160, y: wide.y, w: wide.w * 2, h: wide.h })
   push({ node: card, prop: "parent", value: null })
-  inAll()
+  await inAll()
   expect(doom.descendantsOf(view(), "a:1" as doom.NodeId)).toEqual([])
 })
 
@@ -129,7 +132,7 @@ it("offers only the very last change, never one made before it", () => {
   expect(stands()).toBe(false)
 })
 
-it("says nothing more once a person moves on, and carries a move that goes on", () => {
+it("says nothing more once a person moves on, and carries a move that goes on", async () => {
   const { seen, push, stands, moveOn, inAll, view } = handIn(worded)
   const [start, wide] = [boxOf(seen()), boxOf(view())]
   push({ node: card, prop: "box", value: { ...start, x: start.x + 9 } })
@@ -138,7 +141,7 @@ it("says nothing more once a person moves on, and carries a move that goes on", 
   expect(stands()).toBe(false)
   push({ node: card, prop: "box", value: { ...start, x: start.x + 90 } })
   expect(stands()).toBe(true)
-  inAll()
+  await inAll()
   expect(boxOf(view())).toMatchObject({ x: wide.x + 160 })
   push({ node: card, prop: "parent", value: null })
   moveOn()
@@ -229,11 +232,11 @@ it("carries a new look with the words that are typed", () => {
   expect(refused()).toBe(0)
 })
 
-it("offers the last change in every format once, and keeps the edge that stood still", () => {
+it("offers the last change in every format once, and keeps the edge that stood still", async () => {
   const { seen, push, view, inAll, stands } = handIn(film)
   const start = boxOf(seen())
   push({ node: card, prop: "box", value: { ...start, x: start.x + start.w / 2, w: start.w / 2 } })
-  inAll()
+  await inAll()
   expect(stands()).toBe(false)
   const [wide, now] = [boxOf(film), boxOf(view())]
   expect(now).toMatchObject({ x: wide.x + wide.w / 2, y: wide.y, w: wide.w / 2, h: wide.h })
@@ -260,4 +263,46 @@ it("says no to a change that only one format can't hold", () => {
   push({ node: card, prop: "parent", value: parent }, { node: card, prop: "box", value: { ...boxOf(seen()), x: 0 } })
   expect(refused()).toBe(1)
   expect(view()).toBe(film)
+})
+
+const boxIn = (x: number, y: number, w: number, h: number) => ({
+  ...{ x, y, w, h },
+  ...{ rotation: 0, flipH: false, flipV: false },
+})
+const sheet = "a:5" as doom.NodeId
+const crossed = edited(film, [
+  { node: card, prop: "fills", value: [{ kind: "solid", color: ink }] },
+  { node: card, prop: "motion", value: { moves: [], shapes: { tall: { box: { x: 90, y: 1200 } } } } },
+  { node: card, prop: "box", value: boxIn(100, 100, 200, 100) },
+  { node: sheet, prop: "type", value: "shape" },
+  {
+    node: sheet,
+    prop: "parent",
+    value: { id: "a:1", at: doom.orderKeyBetween(doom.orderKeyBetween(null, null), null) },
+  },
+  { node: sheet, prop: "box", value: boxIn(100, 400, 900, 500) },
+  { node: sheet, prop: "fills", value: [{ kind: "solid", color: ink }] },
+  { node: sheet, prop: "motion", value: { moves: [], shapes: { tall: { box: { x: 90, y: 100, w: 300, h: 100 } } } } },
+])
+
+it("puts nothing where another format would hide it, and says which one", async () => {
+  const { seen, push, view, inAll, stands, lost, moveOn } = handIn(crossed)
+  const start = boxOf(seen())
+  push({ node: card, prop: "box", value: { ...start, x: start.x + 90, y: start.y + 240 } })
+  await inAll()
+  expect(lost()).toEqual({ shape: "wide", into: ["wide"], from: "tall", why: "hidden" })
+  expect(boxOf(view())).toEqual(boxOf(crossed))
+  moveOn()
+  expect(lost()).toBeNull()
+  expect(stands()).toBe(false)
+})
+
+it("brings a thing back to the place it had in that format", () => {
+  const { seen, push, bringBack, stands } = handIn(film)
+  const start = boxOf(seen())
+  push({ node: card, prop: "parent", value: null })
+  bringBack()
+  expect(doom.propOf(seen().nodes.get(card), "hidden")).not.toBe(true)
+  expect(boxOf(seen())).toEqual(start)
+  expect(stands()).toBe(false)
 })
