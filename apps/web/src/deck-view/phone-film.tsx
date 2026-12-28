@@ -1,13 +1,16 @@
 import * as doom from "@airdesign/doom"
 import type { DoomDeck } from "@airdesign/live"
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react"
+import { createPortal } from "react-dom"
 import type { SlidePicture } from "@/aira/aira-deck-panel"
 import type { AiraNow } from "@/aira/aira-remote"
 import { filmCopy } from "@/copy/film-copy"
 import { useSmallFirstUrls } from "@/editing/use-asset-urls"
 import { useEditingNow } from "@/editing/use-editing-now"
+import { FilmShare } from "@/editor/film-share"
 import { FilmTalk } from "@/editor/film-talk"
 import { filmOf } from "@/film-read/read-film"
+import type { WatchPlayer } from "@/film-watch/use-film-player"
 import { useFilmRead } from "@/film-watch/use-film-read"
 import { WatchedFilm } from "@/film-watch/watched-film"
 import { cn } from "@/lib/class-names"
@@ -69,6 +72,7 @@ export function PhoneFilm({
   chosen,
   onChoose,
   Slide,
+  head,
   onBusy,
   now = Date.now,
 }: {
@@ -76,6 +80,7 @@ export function PhoneFilm({
   readonly chosen: string | null
   readonly onChoose: (shot: doom.NodeId) => void
   readonly Slide: SlidePicture
+  readonly head: HTMLElement | null
   readonly onBusy: (busy: boolean) => void
   readonly now?: () => number
 }) {
@@ -84,8 +89,10 @@ export function PhoneFilm({
   const [working, setWorking] = useState(false)
   const [talk, setTalk] = useState<AiraNow | null>(null)
   const [sending, setSending] = useState(false)
+  const [player, setPlayer] = useState<WatchPlayer | null>(null)
+  const [saving, setSaving] = useState(false)
   const writes = useWriting()
-  useEffect(() => onBusy(working || sending), [working, sending, onBusy])
+  useEffect(() => onBusy(working || sending || saving), [working, sending, saving, onBusy])
   useEffect(() => {
     if (working) leaveSentField()
   }, [working])
@@ -94,13 +101,20 @@ export function PhoneFilm({
   const { size } = doom.deckOf(view)
   const { assetUrl } = useSmallFirstUrls(client.deck, view, undefined)
   const shots = useMemo(() => read.cuts.map(({ slide }) => slide), [read.cuts])
-  const blank = !opening && !failed && filmOf(read) === null
-  const starting =
-    blank && client.role() !== "can-view" && (talk === null || (talk.count === 0 && talk.closed !== true))
+  const film = useMemo(() => (opening || failed ? null : filmOf(read)), [read, opening, failed])
+  const blank = !opening && !failed && film === null
+  const edits = client.role() !== "can-view"
+  const starting = blank && edits && (talk === null || (talk.count === 0 && talk.closed !== true))
   const width = room === null ? 0 : fitWidth(room, size, 0, 16 + playBar)
   const words = filmCopy.start
   return (
     <>
+      {head === null || film === null || !edits
+        ? null
+        : createPortal(
+            <FilmShare client={client} film={player} shown={film} shape={doom.shapeOf(size)} onBusy={setSaving} />,
+            head,
+          )}
       <div className={cn("shrink-0 bg-canvas pb-3", phoneSpace, starting && "hidden")} data-phone-film>
         <main
           ref={stage}
@@ -122,6 +136,7 @@ export function PhoneFilm({
               ratio={size.w / size.h}
               shot={chosen}
               onShot={onChoose}
+              onPlayer={setPlayer}
             />
           )}
         </main>

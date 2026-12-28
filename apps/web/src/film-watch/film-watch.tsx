@@ -16,7 +16,7 @@ import { FilmTrouble, Told } from "./film-told"
 import { SeekLine } from "./seek-line"
 import { servedFiles } from "./served-files"
 import { groundOf } from "./shot-ground"
-import { type FilmFiles, useFilmPlayer } from "./use-film-player"
+import { type FilmFiles, useFilmPlayer, type WatchPlayer } from "./use-film-player"
 import { useFilmRead } from "./use-film-read"
 
 const roomForButton = 560
@@ -31,6 +31,7 @@ export type WatchProps = {
   readonly onRuns?: (runs: boolean) => void
   readonly shot?: string | null
   readonly onShot?: (shot: doom.NodeId) => void
+  readonly onPlayer?: (player: WatchPlayer | null) => void
 }
 
 function useFiles(from: WatchProps["from"]): FilmFiles {
@@ -88,6 +89,7 @@ export function FilmWatch({
   onRuns,
   shot = null,
   onShot,
+  onPlayer,
 }: WatchProps) {
   const files = useFiles(from)
   const { read, opening, failed, retry } = useFilmRead(client)
@@ -102,7 +104,11 @@ export function FilmWatch({
   const follows = useRef(false)
   const at = useWatchedValue(player.frame)
   const playing = useWatchedValue(player.playing)
-  const { player: opened, scrub, toggle } = player
+  const { player: opened, scrub, toggle, trouble, drawn } = player
+  useEffect(() => {
+    onPlayer?.({ player: opened, trouble, drawn })
+    return () => onPlayer?.(null)
+  }, [opened, trouble, drawn, onPlayer])
   const height = Math.round(width / ratio)
   const frame = begun ? at : 0
   const last = film === null ? 0 : lengthOf(film) - 1
