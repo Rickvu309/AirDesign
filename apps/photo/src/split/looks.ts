@@ -33,7 +33,7 @@ const worstLarge = 0.42
 const ownCut = 0.09
 const mostStray = 0.012
 
-export type Laid = Text & { readonly look: Look | null; readonly unsure?: boolean }
+export type Laid = Text & { readonly look: Look | null; readonly unsure?: boolean; readonly given?: boolean }
 
 function partsOf(picture: Bitmap, { ink, text }: Text): Text[] {
   const { box } = ink
@@ -92,7 +92,7 @@ export function looksOf(
         agreed: agreed.has(own.text),
         marked: inVietnamese || hasMarks(own.text),
       })
-    return held ? own : { ...own, look: null, unsure: true }
+    return held ? { ...own, given: agreedOn || agreed.has(own.text) } : { ...own, look: null, unsure: true }
   })
   return [...laid, ...unsure.map((text) => ({ ...text, look: null, unsure: true }))]
 }

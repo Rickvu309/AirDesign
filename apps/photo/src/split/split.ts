@@ -8,6 +8,7 @@ import { groundAt } from "./step.ts"
 import { type Text, textsIn } from "./texts.ts"
 import { looksOf, type Laid, write } from "./looks.ts"
 import type { Cut } from "./faces.ts"
+import { type Trouble, troubleIn } from "./trouble.ts"
 import type { TextRuns } from "./words.ts"
 
 const rounds = 3
@@ -24,6 +25,7 @@ export type Seen = {
   readonly ground: Bitmap
   readonly drawn: Bitmap
   readonly own: Uint16Array
+  readonly trouble: Trouble | undefined
 }
 
 function without(picture: Bitmap, texts: readonly Text[]): Bitmap {
@@ -117,9 +119,13 @@ export async function see(
   runs: TextRuns,
   cuts: readonly Cut[],
   said: readonly string[],
+  by = 1,
 ): Promise<Seen> {
   const { level, texts: read } = await textsIn(picture, runs, said)
-  const found = looksOf(level, read, cuts, said)
+  const laid = looksOf(level, read, cuts, said)
+  const trouble = troubleIn(picture, laid, by)
+  const found =
+    trouble === undefined ? laid : laid.map((own) => (own.given === true ? own : { ...own, look: null, unsure: true }))
   const texts = found.filter(({ look, text, unsure }) => look !== null || unsure === true || [...text].length > 2)
   const bare = without(picture, texts)
   let { plates, drawn } = platesIn(bare)
@@ -143,5 +149,5 @@ export async function see(
   const ground = { ...drawn, rgb: Uint8Array.from(drawn.rgb) }
   for (const piece of pieces) lay(drawn, piece)
   for (const { text, look } of texts) if (look !== null) write(drawn, text, look)
-  return { texts, plates, pieces, picture, bare, ground, drawn, own }
+  return { texts, plates, pieces, picture, bare, ground, drawn, own, trouble }
 }

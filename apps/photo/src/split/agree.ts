@@ -9,11 +9,14 @@ const mostChoices = 4
 const surely = 0.9
 const guessed = /(^|[^\p{L}\p{N}])Al($|[^\p{L}\p{N}])|\p{N}[OIl]|[OIl]\p{N}/u
 
+const sameInCapitals = /^(?:[cosuvwxz\s]{2,}|[COSUVWXZ\s]{2,})$/u
+
 export const isVietnamese = (texts: readonly string[]) => texts.some((text) => vietnamese.test(text.normalize("NFC")))
 
 export const hasMarks = (text: string) => marked.test(text.normalize("NFC"))
 
-export const isWeak = ({ text, weakest }: Line) => weakest < surely || [...text].length < 2 || guessed.test(text)
+export const isWeak = ({ text, weakest }: Line) =>
+  weakest < surely || [...text].length < 2 || guessed.test(text) || sameInCapitals.test(text)
 
 export const doubted = (line: Line, inVietnamese: boolean): boolean => {
   const text = line.text.normalize("NFC")

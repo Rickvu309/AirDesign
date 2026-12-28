@@ -92,6 +92,8 @@ async function trimmed(picture: Bitmap, ink: Ink, runs: TextRuns, choices: Choic
     const next = leads ? nextInk(ink, doubt.to) - doubt.to : doubt.from - lastInk(ink, doubt.from)
     const isPart = text !== "" && (leads ? whole.text.startsWith(text) : whole.text.endsWith(text))
     if (isKnown && (isPart || next < tracked * box.h)) continue
+    const others = gapsIn(ink).flatMap(({ from, to }) => (from === doubt.to || to === doubt.from ? [] : [to - from]))
+    if (fits && !whole.text.includes(" ") && next <= Math.max(0, ...others)) continue
     if (next < tracked * box.h && whole.sure > 0.9 && (leads ? /^\p{L}{3}/u : /\p{L}{3}[.!?:]?$/u).test(whole.text)) {
       const letter = leads ? whole.text[0]! : whole.text.at(-1)!
       if (text === letter) continue
