@@ -3,12 +3,7 @@ import { expect } from "@playwright/test"
 import { airaCopy } from "../../apps/web/src/copy/aira-copy.ts"
 import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
 import { test } from "./api-stack"
-import { emptyFilm, newPhoto, opened, shot } from "./film-editor-page"
-
-const scripted = (id: string, input: object) => ({
-  name: "scripted-tool.sse",
-  fill: { id, name: "airdesign_execute", input: JSON.stringify(JSON.stringify(input)) },
-})
+import { emptyFilm, newPhoto, opened, scripted, shot } from "./film-editor-page"
 
 test("a new film is one message box: a person adds a picture and a sentence, and Aira makes the film beside it", async ({
   page,

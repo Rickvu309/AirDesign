@@ -4,7 +4,7 @@ import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
 import { filmShapeCopy } from "../../apps/web/src/copy/film-shape-copy.ts"
 import { test } from "./api-stack"
 import { filmGrounds } from "./film-editor-art"
-import { clock, emptyFilm, opened, shot } from "./film-editor-page"
+import { clock, emptyFilm, opened, scripted, shot } from "./film-editor-page"
 
 const film = `const one = insert({ kind: "shot", name: "Words", beats: 4, ground: "${filmGrounds[0]}" })
 const card = insert({ parent: one, kind: "shape", shape: "rect", name: "Card", fill: "${filmGrounds[1]}", box: { x: 160, y: 340, w: 400, h: 400 } })
@@ -48,16 +48,13 @@ test("a person looks at one film in three shapes, and starts one again from the 
 
   await upper.click()
   await expect.poll(() => pictured(page, [0.5, 0.8])).toBe("upright ground")
-  await button(filmShapeCopy.notLaid).click()
-  await expect(page.getByText(filmShapeCopy.shrunk("tall", "wide"))).toBeVisible()
-  await button(filmShapeCopy.askAira).click()
-  await expect(page.getByRole("textbox").filter({ hasText: filmShapeCopy.ask("tall") })).toBeVisible()
-
-  const laid = await stack.toolBlocks("airdesign_execute", { deck, script: upright(card) }, cookie)
-  expect(laid[0]?.text).toContain('"ok":true')
+  const wish = scripted("toolu_upright", { deck, summary: "For phones", script: upright(card) })
+  stack.aira(wish, { name: "added-results-grid.sse" })
+  await button(filmShapeCopy.askAira("tall")).click()
+  await expect(page.locator("[data-editor-panel]").getByText(filmShapeCopy.ask("tall"))).toBeVisible()
   await expect.poll(() => pictured(page, [0.5, 0.8])).toBe("upright card")
   await shot(page, "Last").click()
-  await expect(button(filmShapeCopy.notLaid)).toBeVisible()
+  await expect(button(filmShapeCopy.askAira("tall"))).toBeVisible()
   await shot(page, "Words").click()
   await page.keyboard.press("Home")
   await button(filmCopy.play).click()
@@ -75,7 +72,7 @@ test("a person looks at one film in three shapes, and starts one again from the 
   await button(filmShapeCopy.more("tall")).click()
   await page.getByRole("menuitem", { name: filmShapeCopy.again("wide") }).click()
   await expect.poll(() => pictured(page, [0.5, 0.8])).toBe("upright ground")
-  await expect(button(filmShapeCopy.notLaid)).toBeVisible()
+  await expect(button(filmShapeCopy.askAira("tall"))).toBeVisible()
   await expect(page.getByText(filmShapeCopy.begun("tall", "wide"))).toBeAttached()
 
   await button(filmShapeCopy.names.wide).click()

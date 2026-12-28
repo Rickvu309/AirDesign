@@ -26,12 +26,9 @@ export const filmShapeCopy = {
   make: "Make the videos",
   saveLabel: "Save",
   save: (shape: Shape) => `Save ${lower(shape)}`,
-  notLaid: "Not laid out",
-  askAira: "Ask Aira",
+  askAira: (shape: Shape) => `Ask Aira to fit this ${lower(shape)}`,
   more: (shape: Shape) => `More for ${lower(shape)}`,
   again: (made: Shape) => `Start again from ${lower(made)}`,
   begun: (shape: Shape, made: Shape) => `${names[shape]} starts again from ${lower(made)}`,
-  shrunk: (shape: Shape, made: Shape) =>
-    `This shot is the ${lower(made)} one made smaller. Aira can lay the video out for ${lower(shape)}, with larger words and new line breaks.`,
   ask: (shape: Shape) => `Lay this video out in ${lower(shape)} too, shot by shot.`,
 } as const
