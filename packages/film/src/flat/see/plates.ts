@@ -1,5 +1,6 @@
 import type { Resolved } from "@airdesign/doom"
 import { cornersIn } from "../geometry.js"
+import { framesAt } from "../plan/out.js"
 import type { Spot } from "../stood.js"
 import { onlyColor } from "../worded.js"
 import type { Places } from "./places.js"
@@ -28,18 +29,21 @@ export function platesIn(staged: Staged, { paths, standAt }: Places) {
   const isHidden = ({ hidden }: Layer, beat: number) =>
     hidden.some(({ start, end, comes, goes }) => (comes || beat > start) && (goes || beat < end))
 
-  function clipsOf({ path }: Layer, beat: number): readonly Quad[] {
-    return path
-      .slice(0, -1)
-      .filter(({ clip }) => clip)
-      .map(({ id }) => {
-        const { found, matrix } = standAt(id, beat)
-        return cornersIn(matrix, { x: 0, y: 0, w: found.node.box.w, h: found.node.box.h })
-      })
+  const { out = [] } = staged.plan.shot
+  const clipsOf = ({ path }: Pick<Layer, "path">, beat: number): readonly Quad[] =>
+    framesAt(out, path, beat).frames.map(({ id }) => {
+      const { found, matrix } = standAt(id, beat)
+      return cornersIn(matrix, { x: 0, y: 0, w: found.node.box.w, h: found.node.box.h })
+    })
+  function layered<Each extends Pick<Layer, "at" | "path">>(layers: readonly Each[], beat: number): readonly Each[] {
+    const lifted = layers.map((layer) =>
+      framesAt(out, layer.path, beat).isOut ? { ...layer, at: layer.at + all.length } : layer,
+    )
+    return lifted.toSorted((one, other) => one.at - other.at)
   }
 
   const platesOf = (beat: number) =>
-    all.flatMap((layer) => {
+    layered(all, beat).flatMap((layer) => {
       if (solidity(layer.path.at(-1)!) < covers || isHidden(layer, beat)) return []
       const { found, matrix } = standAt(layer.id, beat)
       const { box, fills } = found.node
@@ -55,6 +59,6 @@ export function platesIn(staged: Staged, { paths, standAt }: Places) {
     return plates
   }
 
-  return { all, isHidden, clipsOf, platesAt }
+  return { all, isHidden, clipsOf, layered, platesAt }
 }
 export type Plate = ReturnType<ReturnType<typeof platesIn>["platesAt"]>[number]

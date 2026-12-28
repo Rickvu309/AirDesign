@@ -7,9 +7,14 @@ type Waiting = { readonly layer: doom.NodeId; readonly move: number }
 
 const marks = ["with", "after", "before"] as const
 
+function shownIn(view: doom.Doom, parent: doom.NodeId): readonly doom.NodeId[] {
+  const shown = doom.childrenOf(view, parent).filter((node) => doom.propOf(node, "hidden") !== true)
+  return shown.flatMap(({ id }) => [id, ...shownIn(view, id)])
+}
+
 export function lostIn(view: doom.Doom, slide: doom.NodeId, before: doom.NodeId | undefined): readonly Said[] {
   const layersOf = (shot: doom.NodeId | undefined): ReadonlySet<doom.NodeId> =>
-    new Set(shot === undefined ? [] : doom.descendantsOf(view, shot).map(({ id }) => id))
+    new Set(shot === undefined ? [] : shownIn(view, shot))
   const [here, earlier] = [layersOf(slide), layersOf(before)]
   const movesOf = (id: doom.NodeId) => doom.propOf(view.nodes.get(id), "motion")?.moves ?? []
   const waits = ({ layer, move }: Waiting): readonly Waiting[] =>
@@ -43,7 +48,7 @@ export function lostIn(view: doom.Doom, slide: doom.NodeId, before: doom.NodeId 
           return mark.move === undefined ? theirs.length === 0 : !theirs.some(({ id }) => id === mark.move)
         })
       if (wrong !== undefined)
-        lost(say`waits for a move that is not in this shot, so it plays at beat 0. Say again when it starts.`)
+        lost(say`waits for a move that this shot does not show, so it plays at beat 0. Say again when it starts.`)
       else if (circles({ layer, move: move.id }))
         lost(say`waits for itself through other moves, so it plays at beat 0. Give one of them a beat.`)
       const poses = [move.from, move.to, ...(move.steps ?? [])]
@@ -53,12 +58,22 @@ export function lostIn(view: doom.Doom, slide: doom.NodeId, before: doom.NodeId 
         goes.some((id) => id !== undefined && !here.has(id)) ||
         (from !== undefined && !here.has(from) && !earlier.has(from))
       )
-        lost(say`goes to or comes from a layer that is gone. Name one that is there.`)
+        lost(say`goes to or comes from a layer that is gone or hidden. Name one that is there.`)
     }
   const { camera = [], join } = doom.propOf(view.nodes.get(slide), "timing") ?? {}
-  if (camera.some(({ see }) => see !== undefined && !here.has(see)))
-    found.push(say`The camera looks at a layer that is gone. Send camera again.`)
+  if (camera.some(({ see = [], also = [] }) => [see, ...also].flat().some((id) => !here.has(id))))
+    found.push(say`The camera looks at a layer that is gone or hidden. Send camera again.`)
+  if (
+    camera.some((look) => {
+      const mark = look.with ?? look.after ?? look.before
+      return (
+        mark &&
+        !(here.has(mark.layer) ? movesOf(mark.layer) : []).some(({ id }) => mark.move === undefined || id === mark.move)
+      )
+    })
+  )
+    found.push(say`The camera waits for a move that this shot does not show, so it plays at beat 0. Send camera again.`)
   if (join?.layer !== undefined && !here.has(join.layer) && !earlier.has(join.layer))
-    found.push(say`The join uses a layer that is gone.`)
+    found.push(say`The join uses a layer that is gone or hidden.`)
   return found
 }

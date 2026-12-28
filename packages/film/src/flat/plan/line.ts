@@ -40,6 +40,7 @@ const visible: Partial<Record<Name, number>> = {
   lift: 8,
 }
 const share = 0.15
+const marks = 12
 
 const cutShort = (name: Name, now: Value | undefined, goal: Value) =>
   typeof now === "number" && typeof goal === "number"
@@ -52,8 +53,11 @@ const colours: ReadonlySet<string> = new Set(["fill", "ink", "stroke", "markFill
 export type Lines = {
   readonly now: (name: Name, beat: number) => Value | undefined
   readonly set: (name: Name, at: number, value: Value) => void
+  readonly put: (name: Name, at: number, value: Value, ease: Ease) => void
+  readonly keep: (name: Name, at: number, or?: Value) => boolean
   readonly go: (name: Name, from: number, to: number, value: Value, ease: Ease) => boolean
   readonly rest: (name: Name) => Value | undefined
+  readonly since: (name: Name) => number
   readonly keys: () => readonly Key[]
 }
 
@@ -74,30 +78,47 @@ export function linesFrom(resting: Rest): Lines {
     return colours.has(name) ? mixed({ from: from.value as Hex, to: to.value as Hex, time }) : from.value
   }
 
-  function lineAt(
-    name: Name,
-    at: number,
-  ): { readonly line: Mark[]; readonly broken: boolean; readonly clash: boolean } {
+  function lineAt(name: Name, at: number) {
     const line = lines.get(name) ?? []
     const left = line.filter((mark) => mark.at > at + 1e-6)
-    const here = now(name, at)
-    const clash = left.some((mark) => cutShort(name, here, mark.value))
     const kept = line.filter((mark) => mark.at <= at + 1e-6)
-    lines.set(name, kept)
-    return { line: kept, broken: left.length > 0, clash }
+    return { kept, left }
   }
 
-  function set(name: Name, at: number, value: Value) {
-    const { line } = lineAt(name, at)
-    line.push({ at, value, ease: "cut" })
+  function put(name: Name, at: number, value: Value, ease: Ease) {
+    const { kept } = lineAt(name, at)
+    lines.set(name, [...kept, { at, value, ease }])
+  }
+
+  const set = (name: Name, at: number, value: Value) => put(name, at, value, "cut")
+
+  function wayTo(name: Name, at: number, { kept, left }: ReturnType<typeof lineAt>): readonly Mark[] {
+    const [last, next] = [kept.at(-1), left[0]]
+    if (last === undefined || next === undefined || typeof next.value !== "number" || next.ease === "even") return []
+    return Array.from({ length: marks - 1 }, (_, index) => {
+      const beat = last.at + ((at - last.at) * (index + 1)) / marks
+      return { at: beat, value: now(name, beat)!, ease: "even" }
+    })
+  }
+
+  function keep(name: Name, at: number, or?: Value): boolean {
+    const found = lineAt(name, at)
+    const { kept, left } = found
+    const here = now(name, at)
+    const last = kept.at(-1)
+    const stands = last?.at === at && last.value === here
+    const way = stands ? [] : wayTo(name, at, found)
+    lines.set(name, [
+      ...kept,
+      ...way,
+      ...(stands ? [] : [{ at, value: here ?? or!, ease: left.length > 0 ? ("even" as const) : ("cut" as const) }]),
+    ])
+    return left.some((mark) => cutShort(name, here, mark.value))
   }
 
   function go(name: Name, from: number, to: number, value: Value, ease: Ease): boolean {
-    const current = now(name, from)
-    const { line, broken, clash } = lineAt(name, from)
-    if (line.at(-1)?.at !== from || line.at(-1)?.value !== current)
-      line.push({ at: from, value: current ?? value, ease: broken ? "even" : "cut" })
-    line.push({ at: to, value, ease })
+    const clash = keep(name, from, value)
+    lines.get(name)!.push({ at: to, value, ease })
     return clash
   }
 
@@ -119,5 +140,7 @@ export function linesFrom(resting: Rest): Lines {
       .map(({ at, ease, pose }) => ({ at, ...(ease === undefined ? {} : { ease }), ...pose }))
   }
 
-  return { now, set, go, rest, keys }
+  const since = (name: Name) => lines.get(name)?.at(-1)?.at ?? -1
+
+  return { now, set, put, keep, go, rest, since, keys }
 }

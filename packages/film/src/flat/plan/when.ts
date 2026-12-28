@@ -30,6 +30,14 @@ export function lengthOf({ steps, back = false, repeat = 0, ...move }: Move): { 
   return { once, all: once * (1 + repeat) }
 }
 
+type Marks = Pick<Move, "with" | "after" | "before">
+
+export function startsBy({ with: beside, after }: Marks, each: readonly Span[], long: number): number {
+  if (after !== undefined) return Math.max(...each.map(({ end }) => end))
+  const first = Math.min(...each.map(({ start }) => start))
+  return beside === undefined ? first - long : first
+}
+
 export function spansOf(motion: Moves, spread: (layer: string, move: Move) => number, faults: Fault[]): Spans {
   const spans = new Map<string, Map<number, Span>>()
   const asked = new Set<string>()
@@ -60,10 +68,11 @@ export function spansOf(motion: Moves, spread: (layer: string, move: Move) => nu
       faults.push({ why: "still-layer", layer, move: move.id, names: mark.layer })
       return 0
     }
-    const each = named.map((other) => spanOf(mark.layer, other))
-    if (move.after !== undefined) return Math.max(...each.map(({ end }) => end))
-    const first = Math.min(...each.map(({ start }) => start))
-    return move.with === undefined ? first - long : first
+    return startsBy(
+      move,
+      named.map((other) => spanOf(mark.layer, other)),
+      long,
+    )
   }
 
   for (const [layer, { moves }] of Object.entries(motion)) for (const move of moves) spanOf(layer, move)

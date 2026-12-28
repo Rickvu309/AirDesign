@@ -1,5 +1,5 @@
-import { readFilmName } from "./film.js"
-import { type NodeId, readNodeId } from "./ids.js"
+import { readFilmName, readNodeRef } from "./film.js"
+import type { NodeId } from "./ids.js"
 import { readColor } from "./paint.js"
 import {
   type Reader,
@@ -15,7 +15,6 @@ import {
   reject,
   shapeOf,
   words,
-  wrongForm,
 } from "./read-kit.js"
 
 const longest = 256
@@ -26,12 +25,9 @@ const units = finite(-100_000, 100_000)
 const length = finite(0, 100_000)
 const degrees = finite(-3_600, 3_600)
 const slight = finite(-25, 25)
+const times = finite(0, 100)
+const size = finite(0, 1_000)
 const beats = finite(0, longest)
-
-const readLayer: Reader<NodeId> = describe(
-  (raw) => readNodeId(raw) ?? wrongForm({ code: "node-id" }),
-  () => "layer-id",
-)
 
 export const feels = ["soft", "guided", "snappy", "heavy", "bouncy", "whip", "even", "cut"] as const
 const over = finite(-4, 4)
@@ -41,17 +37,19 @@ const readFeel = oneOf<
   | { readonly x1: number; readonly y1: number; readonly x2: number; readonly y2: number }
 >(literal(feels), object({ spring: share }), object({ x1: share, y1: over, x2: share, y2: over }))
 
+const readPart = object({ words: words(wordy, 1) }, { nth: integer(1, 1_000) })
+
 const poseFields = {
   x: units,
   y: units,
-  scale: finite(0, 100),
-  scaleX: finite(0, 100),
-  scaleY: finite(0, 100),
+  scale: times,
+  scaleX: times,
+  scaleY: times,
   rotate: degrees,
   turnX: slight,
   turnY: slight,
   opacity: share,
-  blur: finite(0, 1_000),
+  blur: size,
   w: length,
   h: length,
   radius: length,
@@ -63,14 +61,16 @@ const poseFields = {
   count: finite(-1e12, 1e12),
   text: words(wordy),
   scroll: units,
-  lift: finite(0, 1_000),
+  lift: size,
   mark: share,
   markFill: readColor,
   weight: finite(100, 900),
-  speed: finite(0, 100),
+  speed: times,
   mask: boolean,
-  on: readLayer,
-  as: readLayer,
+  on: readNodeRef,
+  as: readNodeRef,
+  word: readPart,
+  stay: boolean,
 } as const
 
 const readPose = object({}, poseFields)
@@ -81,23 +81,18 @@ export const partings = ["letter", "word", "line", "child"] as const
 export const partOrders = ["first", "last", "middle", "edges", "mixed"] as const
 export const moveSides = ["left", "right", "top", "bottom"] as const
 
-const readMoveId = integer(1, 10_000)
-
 const readMark: Reader<{ readonly layer: NodeId; readonly move?: number }> = object(
-  { layer: readLayer },
-  { move: readMoveId },
+  { layer: readNodeRef },
+  { move: integer(1, 10_000) },
 )
 
-const readPart = object({ words: words(wordy, 1) }, { nth: integer(1, 1_000) })
+const starts = { with: readMark, after: readMark, before: readMark, plus: finite(-longest, longest) }
 
 const moveShape = object(
-  { id: readMoveId },
+  { id: integer(1, 10_000) },
   {
     at: beats,
-    with: readMark,
-    after: readMark,
-    before: readMark,
-    plus: finite(-longest, longest),
+    ...starts,
     for: beats,
     feel: readFeel,
     from: readPose,
@@ -108,7 +103,7 @@ const moveShape = object(
     every: beats,
     order: literal(partOrders),
     part: readPart,
-    near: readLayer,
+    near: readNodeRef,
     side: literal(moveSides),
     pivot: pair(share),
     pin: pair(share),
@@ -116,6 +111,8 @@ const moveShape = object(
     repeat: integer(0, 1_000),
     press: boolean,
     sound: readFilmName,
+    out: boolean,
+    bend: over,
   },
 )
 export type Move = ReturnType<typeof moveShape>
@@ -124,17 +121,17 @@ const readMove: Reader<Move> = describe(
   (raw) => {
     const move = moveShape(raw)
     const { at, with: beside, after, before, from, to, steps } = move
-    const starts = [at, beside, after, before].filter((start) => start !== undefined)
-    return starts.length > 1 || (steps && (from ?? to)) ? reject() : move
+    const said = [at, beside, after, before].filter((start) => start !== undefined)
+    return said.length > 1 || (steps && (from ?? to)) ? reject() : move
   },
-  () => ({ move: shapeOf(moveShape), one: ["start", "steps"] }),
+  () => ({ one: shapeOf(moveShape) }),
 )
 
 const motionShape = object(
   { moves: list(readMove, 32) },
   {
     depth: finite(-10, 10),
-    plays: object({}, { from: finite(0, 36_000), speed: finite(0, 100), hold: boolean }),
+    plays: object({}, { from: finite(0, 36_000), speed: times, hold: boolean }),
   },
 )
 export type Motion = ReturnType<typeof motionShape>
@@ -153,14 +150,15 @@ export const joins = ["match", "fade", "push", "wipe", "through", "grow", "back"
 const readLook = object(
   { at: beats },
   {
-    see: readLayer,
+    ...starts,
+    see: readNodeRef,
+    also: list(readNodeRef, 63),
+    follow: boolean,
     fill: finite(0.01, 10),
     x: units,
     y: units,
     w: finite(1, 100_000),
     rotate: degrees,
-    turnX: slight,
-    turnY: slight,
     for: beats,
     feel: readFeel,
   },
@@ -171,7 +169,7 @@ const timingShape = object(
   {
     camera: list(readLook, 64),
     sound: readFilmName,
-    join: object({ how: literal(joins) }, { layer: readLayer, side: literal(moveSides), for: beats, feel: readFeel }),
+    join: object({ how: literal(joins) }, { layer: readNodeRef, side: literal(moveSides), for: beats, feel: readFeel }),
   },
 )
 export type Timing = ReturnType<typeof timingShape>
@@ -189,10 +187,9 @@ const layerKeys: ReadonlySet<string> = new Set(["layer", "near", "on", "as", "se
 export const amongLayers = <T>(value: T, named: (id: NodeId) => NodeId): T => {
   if (typeof value !== "object" || value === null) return value
   if (Array.isArray(value)) return value.map((each) => amongLayers(each, named)) as T
-  return Object.fromEntries(
-    Object.entries(value).map(([key, each]) => [
-      key,
-      layerKeys.has(key) ? named(each as NodeId) : amongLayers(each, named),
-    ]),
-  ) as T
+  const next = (key: string, each: unknown) => {
+    if (layerKeys.has(key)) return named(each as NodeId)
+    return key === "also" ? (each as NodeId[]).map(named) : amongLayers(each, named)
+  }
+  return Object.fromEntries(Object.entries(value).map(([key, each]) => [key, next(key, each)])) as T
 }

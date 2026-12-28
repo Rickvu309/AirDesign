@@ -32,7 +32,7 @@ const pointsIn = (matrix: Matrix, { x, y, w, h }: Region): readonly Spot[] =>
 export function oversIn(staged: Staged, places: Places, own: Places, bpm: number): readonly Over[] {
   const { standAt, beats, tall } = places
   const { ground } = staged.plan.shot
-  const { all, isHidden, clipsOf, platesAt } = platesIn(staged, places)
+  const { all, isHidden, clipsOf, layered, platesAt } = platesIn(staged, places)
   const texts = all.flatMap((layer) => {
     const words = own.paths.has(layer.id) ? textOf(layer.path.at(-1)!).trim() : ""
     return words === "" ? [] : [{ ...layer, words }]
@@ -88,7 +88,7 @@ export function oversIn(staged: Staged, places: Places, own: Places, bpm: number
   const found: Over[] = []
   const long = ({ start, end }: Over) => ((end - start) * 60) / bpm
   for (let beat = lying.step / 2; beat < beats; beat += lying.step) {
-    const shown = texts.flatMap((text) => shownAt(text, beat))
+    const shown = layered(texts, beat).flatMap((text) => shownAt(text, beat))
     const plates = () => platesAt(beat)
     const now = new Set<string>()
     for (const [at, under] of shown.entries())

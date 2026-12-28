@@ -1,6 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { asPlayed } from "../../film.js"
 import { type Directed, type Plan, planOf } from "../plan/plan.js"
+import { pathsIn } from "../plan/stand.js"
 import { type Played, playedOf } from "../played.js"
 import type { FlatShot } from "../shot.js"
 
@@ -26,7 +27,8 @@ export function directedOf(
   const timing = doom.propOf(fold.nodes.get(slide), "timing")
   if (timing === undefined) return undefined
   const { theme, size } = doom.deckOf(fold)
-  const within = doom.descendantsOf(fold, slide)
+  const drawn = pathsIn(layers)
+  const within = doom.descendantsOf(fold, slide).filter(({ id }) => drawn.has(id))
   const said = <Key extends "motion" | "name">(key: Key) =>
     Object.fromEntries(
       within.flatMap((node) => {
@@ -49,14 +51,7 @@ export function directedOf(
 const tellsMore = ({ from, to, steps = [] }: doom.Move) =>
   [from, to, ...steps].some((pose) => (pose?.typed ?? pose?.count ?? pose?.text) !== undefined)
 
-export const cutsIn = ({ timing: { camera = [] } }: Directed) =>
-  camera.map(({ at, for: long = 1, feel }) => ({ start: at, end: at + (feel === "cut" ? 0 : long) }))
-
-export function looksIn({ timing: { camera = [] } }: Directed) {
-  return camera.flatMap(({ at, for: long = 1, feel }) =>
-    at === 0 || feel === "cut" ? [] : [{ start: at, end: at + long }],
-  )
-}
+export const looksIn = ({ looks }: Plan) => looks.filter(({ start, end }) => end > start)
 
 function united(all: readonly Stretch[], beats: number): readonly Stretch[] {
   const joined: { start: number; end: number }[] = []
@@ -69,14 +64,10 @@ function united(all: readonly Stretch[], beats: number): readonly Stretch[] {
   return joined
 }
 
-function stirsIn(
-  directed: Directed,
-  { spans }: Plan,
-  { own, next }: Played,
-): Pick<Staged, "stirs" | "tells" | "turns"> {
+function stirsIn(directed: Directed, plan: Plan, { own, next }: Played): Pick<Staged, "stirs" | "tells" | "turns"> {
   const { beats, same, join, plays = {} } = own
   const moves = Object.entries(directed.motion).flatMap(([layer, motion]) =>
-    motion.moves.map((move) => ({ ...spans.get(layer)!.get(move.id)!, words: tellsMore(move) })),
+    motion.moves.map((move) => ({ ...plan.spans.get(layer)!.get(move.id)!, words: tellsMore(move) })),
   )
   const pairs = (same?.pairs ?? []).map(({ at = 0, beats: long = same!.beats }) => ({ start: at, end: at + long }))
   const joins = [
@@ -84,10 +75,10 @@ function stirsIn(
     ...(next?.join === undefined ? [] : [{ start: (next.join.lasts ?? beats) - next.join.beats / 2, end: beats }]),
   ]
   const films = Object.keys(plays).length === 0 ? [] : [{ start: 0, end: beats }]
-  const cuts = [...moves, ...cutsIn(directed)].flatMap(({ start, end }) => (end > start ? [] : [start]))
+  const cuts = [...moves, ...plan.looks].flatMap(({ start, end }) => (end > start ? [] : [start]))
   return {
     turns: [...new Set(cuts)].filter((at) => at > 0 && at < beats),
-    stirs: united([...moves, ...looksIn(directed), ...pairs, ...joins, ...films], beats),
+    stirs: united([...moves, ...looksIn(plan), ...pairs, ...joins, ...films], beats),
     tells: united(
       moves.filter(({ words }) => words),
       beats,

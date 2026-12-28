@@ -70,6 +70,15 @@ it("is quiet when words take turns, lie apart, are covered or are the same", () 
   expect(told([ask, words("again", "Any time works")], { ask: [goes], again: [comes] }).overs).toEqual([])
 })
 
+it("sees a layer that left its frame above everything, at the place where it stands", () => {
+  const note = words("note", "One hour left", { x: 0, y: 100 })
+  const frame = { ...plate("frame"), clip: true, children: [note] }
+  const ask = words("ask", "Any time works", { x: 100, y: 800 })
+  const leaves = { id: 1, at: 1, for: 1, to: { y: 400 } } as const
+  expect(told([frame, ask], { note: [leaves] }).overs).toEqual([])
+  expect(told([frame, ask], { note: [{ ...leaves, out: true }] }).overs).toMatchObject([{ over: "note", under: "ask" }])
+})
+
 it("is quiet on slanted and tight titles, a list that scrolls in a frame, a ghost word and a veil", () => {
   const over = (layers: readonly Resolved[], motion: Moves = {}) => told(layers, motion).overs
   const line = (id: string, text: string, y: number, more: At = {}) => words(id, text, { y, size: 180, ...more })
