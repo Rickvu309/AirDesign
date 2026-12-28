@@ -54,8 +54,10 @@ function PageHead({
   return (
     <header
       className={cn(
-        "flex h-14 shrink-0 items-center justify-between gap-3 px-4 sm:px-6",
-        over && "absolute inset-x-0 top-0 z-10 motion-safe:transition-opacity motion-safe:duration-200",
+        "flex h-14 shrink-0 items-center justify-between gap-3",
+        !over && "px-4 sm:px-6",
+        over &&
+          "absolute inset-x-0 top-[env(safe-area-inset-top)] z-10 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] motion-safe:transition-opacity motion-safe:duration-200",
         over && hidden && "pointer-events-none opacity-0 focus-within:pointer-events-auto focus-within:opacity-100",
       )}
     >
@@ -72,6 +74,7 @@ function SharedFilm({ name, view, assetUrl, line, action }: SharedPage) {
   const client = useMemo<LiveView>(() => ({ view: () => shown, subscribe: () => () => undefined }), [shown])
   const [width, setHost] = useWidth()
   const [runs, setRuns] = useState(false)
+  const room = fills ? `calc(100svh * ${String(ratio)})` : `max(17.5rem, calc((100svh - 12rem) * ${String(ratio)}))`
   const told = (
     <div
       className={cn(
@@ -91,14 +94,10 @@ function SharedFilm({ name, view, assetUrl, line, action }: SharedPage) {
       <PageHead action={action} over={fills} hidden={runs} />
       <div className={cn("flex flex-1 flex-col items-center justify-center", !fills && "pb-4 sm:px-6")}>
         <div
-          ref={setHost}
-          className="w-full"
-          style={{
-            maxWidth: fills
-              ? `calc(100svh * ${String(ratio)})`
-              : `max(17.5rem, calc((100svh - 12rem) * ${String(ratio)}))`,
-          }}
+          className={cn("w-full", fills && "flex flex-col items-center")}
+          style={{ maxWidth: fills ? undefined : room }}
         >
+          <div ref={setHost} className="mx-auto w-full" style={{ maxWidth: room }} />
           <WatchedFilm
             client={client}
             from={{ urlOf: assetUrl }}

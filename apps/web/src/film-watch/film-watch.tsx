@@ -10,6 +10,7 @@ import { composing, typing } from "@/lib/composing"
 import type { LiveView } from "@/lib/doom-slice"
 import { gestureFor } from "@/lib/gestures"
 import { useWatchedValue } from "@/lib/watched"
+import { EdgeBands } from "./edge-bands"
 import { FilmSheet } from "./film-sheet"
 import { frameAt, lengthOf, shotAt, startOf, timeShown } from "./film-time"
 import { FilmTrouble, Told } from "./film-told"
@@ -70,7 +71,8 @@ function Stage({
     <div
       className={cn(
         "relative overflow-hidden rounded-[var(--shape-card)] bg-white shadow-[0_0_0_1px_var(--black-7),0_1px_2px_var(--black-3),0_12px_32px_var(--black-4)]",
-        bleed && "max-sm:rounded-none [@media(max-height:479.98px)]:rounded-none",
+        bleed &&
+          "max-sm:rounded-none max-sm:shadow-none [@media(max-height:479.98px)]:rounded-none [@media(max-height:479.98px)]:shadow-none",
       )}
       style={{ width, height }}
     >
@@ -263,7 +265,14 @@ export function FilmWatch({
     </div>
   )
   return (
-    <section ref={section} aria-label={filmCopy.stage} data-film-watch className="relative" style={{ width }}>
+    <section
+      ref={section}
+      aria-label={filmCopy.stage}
+      data-film-watch
+      className={cn("relative", fills && "flex h-dvh w-full items-center justify-center")}
+      style={fills ? undefined : { width }}
+    >
+      {fills ? <EdgeBands film={player} sides={width < document.documentElement.clientWidth - 1} /> : null}
       <Stage width={width} height={height} bleed={bleed}>
         <div className="size-full cursor-pointer" onClick={press} data-film-press>
           <FilmSheet film={player} ground={groundOf(film.shots[0])} width={width} height={height} />
@@ -277,7 +286,7 @@ export function FilmWatch({
           data-film-over={fills ? "" : undefined}
           className={cn(
             fills &&
-              "pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent px-4 pt-24 pb-3 text-white motion-safe:transition-opacity motion-safe:duration-200",
+              "pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent pt-24 pr-[max(1rem,env(safe-area-inset-right))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] text-white motion-safe:transition-opacity motion-safe:duration-200",
             fills && (playing && !keyed ? "opacity-0" : "*:pointer-events-auto"),
           )}
           onFocus={({ target }) => setKeyed(target.matches(":focus-visible"))}

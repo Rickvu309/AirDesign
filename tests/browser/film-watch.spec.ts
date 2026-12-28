@@ -56,13 +56,19 @@ async function sharedFilm(page: Page, stack: Stack, file: File, laid?: string) {
   expect((await stack.post(shareRoutes.link.path, link, file.cookie)).json).toMatchObject({ ok: true })
 }
 
-const middle = (stage: Locator) =>
-  stage.evaluate((canvas: HTMLCanvasElement) => [
-    ...canvas
-      .getContext("2d")!
-      .getImageData(canvas.width / 2, canvas.height / 2, 1, 1)
-      .data.slice(0, 3),
-  ])
+const seenAt = (stage: Locator, share: number) =>
+  stage.evaluate(
+    (canvas: HTMLCanvasElement, share) => [
+      ...canvas
+        .getContext("2d")!
+        .getImageData(Math.floor(canvas.width * share), Math.floor(canvas.height * share), 1, 1)
+        .data.slice(0, 3),
+    ],
+    share,
+  )
+const middle = (stage: Locator) => seenAt(stage, 0.5)
+const isFlat = async (band: Locator) =>
+  expect([await seenAt(band, 0), await seenAt(band, 0.99)]).toEqual([await middle(band), await middle(band)])
 
 async function plays(page: Page) {
   const film = page.locator("[data-film-watch]")
@@ -85,6 +91,7 @@ async function plays(page: Page) {
 }
 const redSeen = [255, 0, 0].map((part) => expect.closeTo(part, -0.7))
 const blueSeen = [128, 192, 240].map((part) => expect.closeTo(part, -0.7))
+const greenSeen = [0, 112, 48].map((part) => expect.closeTo(part, -0.7))
 
 test("a guest opens a film's link, plays it to its end and goes back to its start", async ({
   page,
@@ -107,7 +114,7 @@ test("a guest opens a film's link, plays it to its end and goes back to its star
 const shownOf = (layer: Locator) => layer.evaluate((element) => Number(getComputedStyle(element).opacity))
 
 const tall = `format({ to: "9:16" })
-update({ target: "p:1", box: { x: 90, y: 700, w: 900, h: 520 } })`
+update({ target: "p:1", box: { x: 0, y: 0, w: 900, h: 520 } })`
 
 test("a link plays the shape that fits the screen, and an upright one fills a phone", async ({
   page,
@@ -134,6 +141,21 @@ test("a link plays the shape that fits the screen, and an upright one fills a ph
   const [begin, clock] = [film.locator("[data-film-begin]"), film.locator("[data-film-clock]")]
   await expect(begin).toBeEnabled({ timeout: 20_000 })
   expect(await stage.boundingBox()).toMatchObject({ x: 0, width: 390, height: 693 })
+  const [near, far] = await film.locator("[data-film-bands] canvas").all()
+  await expect.poll(() => middle(near!)).toEqual(redSeen)
+  await expect.poll(() => middle(far!)).toEqual(greenSeen)
+  await isFlat(near!)
+  await isFlat(far!)
+  for (const [width, height, seen] of [
+    [844, 390, greenSeen],
+    [390, 844, redSeen],
+    [844, 390, greenSeen],
+    [390, 844, redSeen],
+  ] as const) {
+    await phone.setViewportSize({ width, height })
+    await expect.poll(() => middle(near!)).toEqual(seen)
+    await isFlat(near!)
+  }
   await expect(over.getByRole("heading")).toBeVisible()
   await expect.poll(() => shownOf(over)).toBe(1)
   await begin.tap()

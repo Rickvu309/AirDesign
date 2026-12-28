@@ -35,6 +35,7 @@ export function useFilmPlayer(files: FilmFiles, film: AnyFilm | null) {
   const [playing] = useState(() => watchedValue(false))
   const [watching] = useState(() => watchedValue(false))
   const [drawn] = useState(() => watchedValue(0))
+  const [paints] = useState(() => watchedValue(0))
   const latest = useRef(film)
   const [arrivals] = useState(shotArrivals)
   const [changes] = useState(shotChanges)
@@ -85,6 +86,7 @@ export function useFilmPlayer(files: FilmFiles, film: AnyFilm | null) {
         on: (news) => {
           if (left) return
           if (news.kind === "frame" && ready) frame.set(news.frame)
+          if (news.kind === "painted") paints.set(paints.get() + 1)
           if (news.kind === "ready") drawn.set(news.share)
           if (news.kind === "stopped") {
             playing.set(false)
@@ -120,7 +122,7 @@ export function useFilmPlayer(files: FilmFiles, film: AnyFilm | null) {
         () => undefined,
       )
     }
-  }, [canvas, files, holds, tries, frame, playing, watching, drawn, arrivals])
+  }, [canvas, files, holds, tries, frame, playing, watching, drawn, paints, arrivals])
   const turns = useMemo(() => {
     let presses = 0
     let looks = 0
@@ -239,6 +241,8 @@ export function useFilmPlayer(files: FilmFiles, film: AnyFilm | null) {
     playing,
     watching,
     drawn,
+    paints,
+    canvas,
     setCanvas,
     retry: () => {
       failed.current = false
