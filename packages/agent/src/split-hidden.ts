@@ -3,12 +3,15 @@ import type * as doom from "@airdesign/doom"
 import { type Rows, rowsOf } from "./split-lines.js"
 import { fine, type Match, type Part, type ScreenPart } from "./split-match.js"
 import type { Pair, Thing } from "./split-pairs.js"
-import { hasLetters, isWritten } from "./split-units.js"
+import { isName, isWritten } from "./split-units.js"
 import { misread, rewordedIn, sameWords, saidBy } from "./split-says.js"
 
 const mostly = 0.5
 const stillThere = 0.004
 const covering = 0.6
+const asides = 6
+const nearly = 0.8
+const lineFirst = 16
 
 export function covered({ box: over }: Thing, { box: under }: Thing): number {
   const wide = Math.min(over.x + over.w, under.x + under.w) - Math.max(over.x, under.x)
@@ -25,6 +28,8 @@ function placesOf(rows: Rows, pairs: readonly Pair[], once: ReadonlySet<string>)
   ]
   const named = pairs.filter(({ now, was }) => saidBy(now) === saidBy(was) && once.has(saidBy(now)))
   const isNamed = new Set(named)
+  const twins = [...rows.twins].map(([now, was]) => ({ now, was }))
+  const still = new Set(rows.still.map(({ was }) => was))
   const nameOf = (mates: readonly Thing[], known: ReadonlyMap<Thing, Pair>) =>
     mates.flatMap((at) => known.get(at) ?? []).filter((pair) => isNamed.has(pair))
   const far = (a: Thing, b: Thing) => Math.hypot(a.box.x - b.box.x, a.box.y - b.box.y)
@@ -32,7 +37,7 @@ function placesOf(rows: Rows, pairs: readonly Pair[], once: ReadonlySet<string>)
     rowOf: (b: Thing) => nameOf(rows.old.mates(b), byWas)[0],
     isKnown: (b: Thing): boolean => {
       const own = byWas.get(b)
-      if (own !== undefined && isNamed.has(own)) return true
+      if (own !== undefined && (isNamed.has(own) || still.has(b))) return true
       const row = nameOf(rows.old.mates(b), byWas)
       if (rows.old.mates(b).length > 0)
         return row.some(({ now }) => own === undefined || rows.fresh.mates(now).includes(own.now))
@@ -44,11 +49,22 @@ function placesOf(rows: Rows, pairs: readonly Pair[], once: ReadonlySet<string>)
         Math.abs(now.box.x - was.box.x - across) < stillThere && Math.abs(now.box.y - was.box.y - down) < stillThere
       )
     },
+    beside: (b: Thing): Thing[] => {
+      const away = ({ was }: Pair, across: number) =>
+        Math.abs(was.box.x - b.box.x) * across + Math.abs(was.box.y - b.box.y)
+      return [named, twins].flatMap((anchors) => {
+        const near = anchors.filter(({ was }) => was !== b && Math.abs(was.box.y - b.box.y) < asides * was.box.h)
+        return [1 / lineFirst, 1].flatMap((across) => {
+          const [pair] = near.toSorted((one, other) => away(one, across) - away(other, across))
+          if (pair === undefined) return []
+          const { now, was } = pair
+          return [{ ...b, box: { ...b.box, x: b.box.x + now.box.x - was.box.x, y: b.box.y + now.box.y - was.box.y } }]
+        })
+      })
+    },
     isTaken: (a: Thing) => nameOf(rows.fresh.mates(a), byNow).length > 0,
   }
 }
-
-const isName = (text: string) => hasLetters({ text }) || /\d\D?\d\D?\d/u.test(text)
 
 function saidOnce(sides: readonly (readonly Thing[])[]): ReadonlySet<string> {
   const counts = sides.map((things) => {
@@ -60,6 +76,10 @@ function saidOnce(sides: readonly (readonly Thing[])[]): ReadonlySet<string> {
     [...counts[0]!.keys()].filter((text) => isName(text) && counts.every((found) => found.get(text) === 1)),
   )
 }
+
+const standsOn = ({ box: a }: Thing, { box: b }: Thing) =>
+  Math.abs(a.y + a.h / 2 - b.y - b.h / 2) < b.h * nearly &&
+  [a.x - b.x, a.x + a.w - b.x - b.w].some((off) => Math.abs(off) < b.h * nearly)
 
 const isWrittenPart = ({ thing }: Part) => isWritten(thing)
 
@@ -85,10 +105,10 @@ export function keptOut(match: Match, over: (own: Part) => readonly Thing[]): Ke
   const things = (parts: readonly Part[]) => parts.map(({ thing }) => thing)
   const [fresh, old] = [now.filter(isWrittenPart), was.filter(isWrittenPart)]
   const away = new Set(old.filter(isAway(match, over)))
-  const out = new Set<ScreenPart>()
+  const [out, follow] = [new Set<ScreenPart>(), new Set<ScreenPart>()]
   if (away.size === 0) return { out, astray: out }
   const rows = rowsOf(things(now), things(was))
-  const { rowOf, isKnown, isTaken } = placesOf(rows, pairs, saidOnce([things(now), things(was)]))
+  const { rowOf, isKnown, isTaken, beside } = placesOf(rows, pairs, saidOnce([things(now), things(was)]))
   const reworded = rewordedIn(things(old).map(saidBy))
   const shown = (part: ScreenPart) => {
     const from = oldOf(part)
@@ -105,7 +125,19 @@ export function keptOut(match: Match, over: (own: Part) => readonly Thing[]): Ke
     const known = isKnown(thing)
     const inRow = row === undefined ? [] : rows.fresh.mates(row.now)
     const listed = rows.old.mates(thing).length > 0
+    const spots = beside(thing)
     const looksLike = (own: Thing) => says !== "" && own.sort !== thing.sort && misread(saidBy(own), says)
+    const swapped = fresh.filter(
+      (part) =>
+        part !== next &&
+        !isNew(part) &&
+        saidBy(part.thing) === says &&
+        spots.some((spot) => standsOn(part.thing, spot)),
+    )
+    for (const part of says === "" ? [] : swapped) {
+      out.add(part)
+      follow.add(part)
+    }
     for (const part of risky) {
       if (known && part === next) continue
       const own = part.thing
@@ -117,7 +149,7 @@ export function keptOut(match: Match, over: (own: Part) => readonly Thing[]): Ke
           looksLike(own) ||
           reworded(says, saidBy(own)) ||
           (listed && seat && !isTaken(own))
-      if (could) out.add(part)
+      if (could || (isNew(part) && spots.some((spot) => standsOn(own, spot)))) out.add(part)
     }
   }
   for (const part of risky) {
@@ -130,13 +162,13 @@ export function keptOut(match: Match, over: (own: Part) => readonly Thing[]): Ke
     const from = oldOf(part)
     return from !== undefined && rows.old.mates(from.thing).length > 0 && !isKnown(from.thing)
   }
-  return { out, astray: new Set([...out].filter(strays)) }
+  return { out, astray: new Set([...follow, ...[...out].filter(strays)]) }
 }
 
 type Boxes = (own: Part) => doom.Props["box"]
 export type Cover = { readonly own?: Part; readonly under: readonly Part[]; readonly thing: Thing }
 
-const hides = ({ props }: Pick<Part["held"], "props">) =>
+export const hides = ({ props }: Pick<Part["held"], "props">) =>
   props.hidden !== true && props.text === undefined && (props.opacity ?? 1) > mostly && (props.fills ?? []).length > 0
 
 export function coversOf({ film, known, above }: Match, beside: readonly Pick<Part, "held" | "thing">[]): Cover[] {

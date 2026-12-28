@@ -23,6 +23,8 @@ const half = 0.5
 export const isWritten = ({ sort }: Thing) => sort === "words" || sort === "picture"
 export const hasLetters = ({ text }: Pick<Thing, "text">) => /\p{L}{2}/u.test(text)
 
+export const isName = (text: string) => hasLetters({ text }) || /\d\D?\d\D?\d/u.test(text)
+
 export function onLine({ box: a }: Thing, { box: b }: Thing): boolean {
   return Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > oneLine * Math.min(a.h, b.h)
 }
@@ -52,7 +54,7 @@ function ofOneSize(holders: readonly Holder[]): Holder[][] {
   return sizes
 }
 
-function framed(things: readonly Thing[], found: Map<Thing, Unit>) {
+function framed(things: readonly Thing[], keep: (cells: Unit[]) => void) {
   const byKey = new Map(things.map((each) => [each.key, each]))
   const held = new Map<Thing, Thing[]>()
   for (const thing of things.filter(isWritten))
@@ -68,7 +70,7 @@ function framed(things: readonly Thing[], found: Map<Thing, Unit>) {
     if (like.length < 2) continue
     const beside = like.some(([one]) => like.some(([other]) => one !== other && onLine(one, other)))
     const cells = like.map(([{ box }, members]) => ({ members, x: box.x, y: box.y, beside }))
-    for (const cell of rooted(cells)) for (const each of cell.members) if (!found.has(each)) found.set(each, cell)
+    keep(rooted(cells))
   }
 }
 
@@ -186,8 +188,8 @@ function cellsOf(rest: readonly Thing[], beats: readonly Beat[]): { readonly cel
   return { cells: rooted(cells), inside }
 }
 
-function gridded(things: readonly Thing[], found: Map<Thing, Unit>) {
-  let rest = things.filter((each) => isWritten(each) && !found.has(each))
+function gridded(things: readonly Thing[], keep: (cells: Unit[]) => void) {
+  let rest = [...things]
   const count = new Map<string, number>()
   for (const { text } of rest) count.set(text, (count.get(text) ?? 0) + 1)
   const sortOf = (thing: Thing) => (thing.sort === "picture" ? "picture" : hasLetters(thing) ? "words" : "number")
@@ -214,15 +216,50 @@ function gridded(things: readonly Thing[], found: Map<Thing, Unit>) {
     const isGrid = shared > (axis === "x" ? 0 : half * main.own.size)
     const both = other !== undefined && isGrid ? cellsOf(rest, [main, other]) : undefined
     const { cells, inside } = both !== undefined && both.cells.length > 0 ? both : cellsOf(rest, [main])
-    for (const cell of cells) for (const each of cell.members) found.set(each, cell)
+    if (cells.length > 0) keep(cells)
     const gone = new Set([...inside, ...main.own])
     rest = rest.filter((each) => !gone.has(each))
   }
 }
 
-export function unitsIn(things: readonly Thing[]): ReadonlyMap<Thing, Unit> {
-  const found = new Map<Thing, Unit>()
-  framed(things, found)
-  gridded(things, found)
-  return found
+export type Grid = readonly Unit[]
+
+const unitBy = (grids: readonly Grid[]): ReadonlyMap<Thing, Unit> =>
+  new Map(
+    grids.toReversed().flatMap((cells) => cells.flatMap((unit) => unit.members.map((each) => [each, unit] as const))),
+  )
+
+function gridsIn(things: readonly Thing[]): Grid[] {
+  const grids: Grid[] = []
+  const keep = (cells: Grid) => void grids.push(cells)
+  framed(things, keep)
+  const held = unitBy(grids)
+  gridded(
+    things.filter((each) => isWritten(each) && !held.has(each)),
+    keep,
+  )
+  return grids
+}
+
+export function sharedGrids(sides: readonly [readonly Thing[], readonly Thing[]], twins: ReadonlyMap<Thing, Thing>) {
+  let [now, was] = sides.map(gridsIn) as [Grid[], Grid[]]
+  const holds = (others: readonly Grid[]) => {
+    const unitOf = unitBy(others)
+    return (cells: Grid) => {
+      const found = cells.flatMap(({ members }) => {
+        const [first, ...own] = members.filter((each) => twins.has(each))
+        return own.map((each) => {
+          const [one, other] = [twins.get(first!)!, twins.get(each)!]
+          const stepped = each.box.y - first!.box.y - other.box.y + one.box.y
+          return unitOf.has(one) && unitOf.get(one) === unitOf.get(other) && Math.abs(stepped) < each.box.h * half
+        })
+      })
+      return found.length > 0 && found.filter(Boolean).length >= nearlyAll * found.length
+    }
+  }
+  for (let count = Infinity; count > now.length + was.length;) {
+    count = now.length + was.length
+    ;[now, was] = [now.filter(holds(was)), was.filter(holds(now))]
+  }
+  return [unitBy(now), unitBy(was)] as const
 }

@@ -198,6 +198,7 @@ export function pairsOf(now: readonly Thing[], was: readonly Thing[], given: rea
   }
 
   for (const each of given) pair(each.now, each.was)
+  for (const each of rows.still) pair(each.now, each.was)
   for (const each of rows.joined) if (each.now.sort === each.was.sort) pair(each.now, each.was)
   sayingOnce()
   elsewhere = rows.elsewhere([...pairs])

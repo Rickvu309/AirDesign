@@ -10,7 +10,14 @@ type Screen = {
   readonly clear: boolean
   readonly layers: readonly SplitPart[]
 }
-type Seen = { readonly id: doom.NodeId; readonly text?: string; readonly x: number; readonly y: number }
+type Seen = {
+  readonly id: doom.NodeId
+  readonly text?: string
+  readonly x: number
+  readonly y: number
+  readonly w: number
+  readonly h: number
+}
 
 export async function swappedFilm(old: Screen) {
   const deck = await splitDeck()
@@ -24,10 +31,10 @@ export async function swappedFilm(old: Screen) {
   const seen = (parent: doom.NodeId = id, from = { x: 0, y: 0 }): Seen[] =>
     doom.childrenOf(fold(), parent).flatMap((node) => {
       if (doom.propOf(node, "hidden") === true) return []
-      const { x, y } = doom.propOf(node, "box")!
+      const { x, y, w, h } = doom.propOf(node, "box")!
       const at = { x: from.x + x, y: from.y + y }
       const text = doom.propOf(node, "text")?.chars
-      return [{ id: node.id, ...(text === undefined ? {} : { text }), ...at }, ...seen(node.id, at)]
+      return [{ id: node.id, ...(text === undefined ? {} : { text }), ...at, w, h }, ...seen(node.id, at)]
     })
   const edit = async (script: string) => {
     const { ok, error } = await run(script)

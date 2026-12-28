@@ -1,15 +1,23 @@
 import * as doom from "@airdesign/doom"
 
 import { apart, fine, isUnsure, type Match, type Part, saysOf, type ScreenPart, type Spot } from "./split-match.js"
+import type { Lifted } from "./split-lift.js"
+import type { Places } from "./split-place.js"
 
-type Added = { readonly parent: doom.NodeId; readonly after: doom.NodeId | null; readonly pieces: doom.TreeNode[] }
+type Added = {
+  readonly parent: doom.NodeId
+  readonly after: doom.NodeId | null
+  readonly lifted?: doom.NodeId[]
+  readonly pieces: doom.TreeNode[]
+}
 type Ask = {
   readonly view: doom.Doom
   readonly frame: doom.Node
   readonly match: Match
   readonly under: doom.NodeId | null
   readonly keptOut: ReadonlySet<ScreenPart>
-  readonly boxOf: (own: Part) => doom.Props["box"]
+  readonly places: Places
+  readonly lifted: readonly Lifted[]
 }
 
 function namesFrom({ now, film }: Match, keptOut: ReadonlySet<ScreenPart>) {
@@ -33,7 +41,7 @@ function namesFrom({ now, film }: Match, keptOut: ReadonlySet<ScreenPart>) {
   return { named, doubted }
 }
 
-export function addedTo({ view, frame, match, under, keptOut, boxOf }: Ask) {
+export function addedTo({ view, frame, match, under, keptOut, places, lifted }: Ask) {
   const { now, film, both, isNew, ownOf } = match
   const { named, doubted } = namesFrom(match, keptOut)
   const inside = new Map<string, ScreenPart[]>()
@@ -49,6 +57,13 @@ export function addedTo({ view, frame, match, under, keptOut, boxOf }: Ask) {
     return { type: "shape", name: part.thing.name, props: { ...look, geometry: { kind: "rect" } } }
   }
   const added: Added[] = []
+  for (const { after, own } of lifted) {
+    const [base, id] = [after.held.key as doom.NodeId, own.held.key as doom.NodeId]
+    const beside = added.find((each) => each.after === base)
+    if (beside === undefined)
+      added.push({ parent: doom.parentOf(view.nodes.get(base)!)!.id, after: base, lifted: [id], pieces: [] })
+    else beside.lifted!.push(id)
+  }
   const names: string[] = []
 
   const place = (parts: readonly ScreenPart[], host?: { readonly own: Part; readonly fresh: ScreenPart }) => {
@@ -56,11 +71,10 @@ export function addedTo({ view, frame, match, under, keptOut, boxOf }: Ask) {
     const holds = node.type !== "shape"
     const parent = holds ? node.id : doom.parentOf(node)!.id
     const row = doom.childrenOf(view, parent).map(({ id }) => id)
-    const lift = host === undefined || holds ? { x: 0, y: 0 } : boxOf(host.own)
+    const lift = host === undefined ? { x: 0, y: 0 } : places.liftOf(host.own, holds)
     let last: doom.NodeId | null = !holds ? node.id : host === undefined ? under : null
     const put = (part: ScreenPart, after: doom.NodeId | null) => {
-      const at = apart(part, host?.fresh)
-      const piece = named(treeOf(part, { x: at.x + lift.x, y: at.y + lift.y }), part.tree)
+      const piece = named(treeOf(part, apart(part, lift)), part.tree)
       const beside = added.find((each) => each.parent === parent && each.after === after)
       if (beside === undefined) added.push({ parent, after, pieces: [piece] })
       else beside.pieces.push(piece)
@@ -76,6 +90,7 @@ export function addedTo({ view, frame, match, under, keptOut, boxOf }: Ask) {
         const mine = ownOf(part)
         if (!isNew(part)) {
           if (mine !== undefined && row.includes(mine)) last = mine
+          else if (mine === undefined && part.thing.sort === "group") walk(held(part))
         } else if (wraps(part)) {
           const lowest = lowestIn(part)
           if (part.thing.sort !== "group") put(part, lowest === Infinity ? last : (row[lowest - 1] ?? null))

@@ -44,6 +44,13 @@ describe("drawing a frame again", () => {
     expect(after.nodes.get(two)).toEqual(deck.nodes.get(two))
   })
 
+  it("lifts a part over another one, below the parts that are added there", () => {
+    const { deck, screen, one, three, names } = drawn()
+    const added = [{ parent: screen, after: three, lifted: [one], pieces: [shape("Four", 300)] }]
+    const after = build(deck, { op: "redraw", target: screen, props: new Map(), added, gone: [] })
+    expect(names(after)).toEqual(["Two", "Three", "One", "Four"])
+  })
+
   it("writes nothing for a value that is already there", () => {
     const { deck, screen, one } = drawn()
     const same: Intent = {

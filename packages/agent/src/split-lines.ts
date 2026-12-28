@@ -1,5 +1,6 @@
 import type { Pair, Thing } from "./split-pairs.js"
-import { hasLetters, isWritten, onLine, type Unit, unitsIn } from "./split-units.js"
+import { stillIn } from "./split-still.js"
+import { hasLetters, isName, isWritten, onLine, type Unit, sharedGrids } from "./split-units.js"
 
 const besideThem = 0.004
 const inStep = 0.6
@@ -39,9 +40,8 @@ function inSeat(a: Thing, mine: Unit | undefined, b: Thing, its: Unit | undefine
   return inColumn(a, b, across) && Math.abs(down) < sameHeight * Math.max(a.box.h, b.box.h)
 }
 
-function linesIn(things: readonly Thing[]): Lines {
+function linesIn(things: readonly Thing[], units: ReadonlyMap<Thing, Unit>): Lines {
   const written = things.filter(isWritten)
-  const units = unitsIn(things)
   const unitOf = (thing: Thing) => units.get(thing)
   const free = written.filter((each) => !units.has(each))
   const column = once((thing) => {
@@ -90,10 +90,28 @@ function linesIn(things: readonly Thing[]): Lines {
   }
 }
 
+function twinsOf(now: readonly Thing[], was: readonly Thing[]): ReadonlyMap<Thing, Thing> {
+  const only = (things: readonly Thing[]) => {
+    const found = new Map<string, Thing | undefined>()
+    for (const each of things)
+      if (each.sort === "words" && isName(each.text)) found.set(each.text, found.has(each.text) ? undefined : each)
+    return found
+  }
+  const [fresh, old] = [only(now), only(was)]
+  return new Map(
+    [...fresh].flatMap(([text, a]) => {
+      const b = old.get(text)
+      return a === undefined || b === undefined ? [] : [[a, b] as const, [b, a] as const]
+    }),
+  )
+}
+
 export type Rows = ReturnType<typeof rowsOf>
 
 export function rowsOf(now: readonly Thing[], was: readonly Thing[]) {
-  const [fresh, old] = [linesIn(now), linesIn(was)]
+  const twins = twinsOf(now, was)
+  const [unitNow, unitWas] = sharedGrids([now, was], twins)
+  const [fresh, old] = [linesIn(now, unitNow), linesIn(was, unitWas)]
   const count = (things: readonly Thing[]) => {
     const found = new Map<string, number>()
     for (const { sort, text } of things) if (sort === "words") found.set(text, (found.get(text) ?? 0) + 1)
@@ -134,7 +152,8 @@ export function rowsOf(now: readonly Thing[], was: readonly Thing[]) {
           (sum, { now: { text } }) => sum + rare(text) * (hasLetters({ text }) ? 1 : numbered),
           0,
         )
-        return worth < known ? [] : [{ mine, its, seats, worth }]
+        const strange = seats.filter((pair) => (twins.get(pair.now) ?? pair.was) !== pair.was)
+        return worth < known || strange.length >= same.length ? [] : [{ mine, its, seats, worth }]
       }),
     )
     const taken = new Set<readonly Thing[]>()
@@ -152,6 +171,8 @@ export function rowsOf(now: readonly Thing[], was: readonly Thing[]) {
     fresh,
     old,
     seated,
+    twins: new Map(now.flatMap((a) => (twins.has(a) ? [[a, twins.get(a)!] as const] : []))),
+    still: stillIn(now, was),
     joined: joins.flatMap(({ seats }) => seats),
     alike: (a: Thing, b: Thing) => {
       const [[above, below], [over, under]] = [fresh.around(a), old.around(b)]

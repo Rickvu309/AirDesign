@@ -82,6 +82,7 @@ export type Redraw = {
   readonly added: readonly {
     readonly parent: NodeId
     readonly after: NodeId | null
+    readonly lifted?: readonly NodeId[]
     readonly pieces: readonly TreeNode[]
   }[]
   readonly gone: readonly NodeId[]
