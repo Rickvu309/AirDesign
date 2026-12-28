@@ -50,6 +50,7 @@ const unsetOnProduction = [
   "FILES_FOLDER",
   "FONT_LIBRARY",
   "HISTORY_TRIM",
+  "EARLY_ACCOUNTS",
   "AIRA_MODEL",
   "AIRA_DRAWING_MODEL",
   "ANTHROPIC_BASE_URL",

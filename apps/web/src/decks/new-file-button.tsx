@@ -14,12 +14,9 @@ import {
 import { homeCopy } from "@/copy/home-copy"
 import { FileSize, sizeNote } from "@/decks/page-size"
 import { ProductGlyph } from "@/decks/product-mark"
-import { buildSettings } from "@/lib/build-settings"
-import type { NewFile } from "@/lib/new-file"
+import { type NewFile, useVideosOpen } from "@/lib/new-file"
 
 export type NewFileActions = { onNew?: ((file: NewFile) => void) | undefined }
-
-const kinds: readonly Product[] = buildSettings.films ? ["deck", "page", "motion"] : ["deck", "page"]
 
 const tappable = "pointer-coarse:min-h-11"
 
@@ -48,6 +45,7 @@ function Sizes({ product, onNew }: NewFileActions & { readonly product: Product 
 }
 
 export function NewFileButton({ onNew }: NewFileActions) {
+  const kinds: readonly Product[] = useVideosOpen() ? ["deck", "page", "motion"] : ["deck", "page"]
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger render={<Button variant="signature" data-snow="button" size="new-file" type="button" />}>

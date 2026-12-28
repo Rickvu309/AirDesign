@@ -39,7 +39,7 @@ import {
 import { ProductFilter } from "@/decks/product-filter"
 import { useMakeTemplate } from "@/decks/deck-template"
 import { signOut } from "@/account/sign-out"
-import { buildSettings } from "@/lib/build-settings"
+import { tellVideosOpen, useVideosOpen } from "@/lib/new-file"
 import { cn } from "@/lib/class-names"
 
 function DeckGridSkeleton({ section, mobile }: { section: HomeSection; mobile: boolean }) {
@@ -129,6 +129,7 @@ export function Home({
   const trash = section === "trash"
   const template = useMakeTemplate((deck) => navigate(`/s/${deck}`))
   const [listing, setListing] = useState<Listing | null>(null)
+  const withVideos = useVideosOpen()
   const [unavailable, setUnavailable] = useState(false)
   const [deleting, setDeleting] = useState<Deck[] | null>(null)
   const [busy, setBusy] = useState(false)
@@ -163,6 +164,7 @@ export function Home({
       const result = await post(deckRoutes.list.path, {})
       if (ask !== asks.current) return
       if (result.ok) {
+        tellVideosOpen(result.account)
         const hidden = await discardOpenings()
         const visible = {
           ...result,
@@ -462,7 +464,7 @@ export function Home({
         query={query}
         onSearch={search}
         onSignOut={() => void signOut()}
-        onNew={buildSettings.films ? newVideo : undefined}
+        onNew={withVideos ? newVideo : undefined}
       >
         {content}
       </MobileHome>

@@ -40,6 +40,7 @@ export type Stack = {
   readonly seedTemplate: (deck: string, cookie: string, name: string) => Promise<string>
   readonly photos: Omit<PhotoSite, "service">
   readonly serverPaints: (paints: boolean) => void
+  readonly videosFor: (...emails: string[]) => void
   readonly originals: {
     put(url: string, bytes: Uint8Array, headers: Readonly<Record<string, string>>): void
     get(url: string): Uint8Array
@@ -144,6 +145,7 @@ async function deployedStack(production: Production): Promise<Stack> {
       shows: localOnly("photos"),
       asked: localOnly("photos"),
     },
+    videosFor: localOnly("videosFor"),
     serverPaints: localOnly("serverPaints"),
     originals: { put: localOnly("originals"), get: localOnly("originals") },
   }
@@ -210,6 +212,7 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
       const listen = new DeckListen(environment.LISTEN_DATABASE_URL)
       const mails: Mail[] = []
       const replay = new Replay()
+      const early: string[] = []
       const pictures = new PausedPictures()
       const { service: photoService, ...photos } = photoSite()
       const server = createApi({
@@ -229,6 +232,7 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
         originals,
         screenshots: new DeckScreenshots(undefined, undefined, pictures),
         photoService,
+        films: early,
         logoNet: (await import("./logo-site")).logoSiteNet(),
         fonts: new FontSource(fontShelf(shelfFolder), offShelf),
         send: async (mail) => {
@@ -277,6 +281,9 @@ export const test = base.extend<{ requests: void }, { stack: Stack; production: 
         release: () => replay.release(),
         originals,
         photos,
+        videosFor: (...emails) => {
+          early.splice(0, early.length, ...emails)
+        },
         serverPaints: (paints) => {
           pictures.paused = !paints
         },

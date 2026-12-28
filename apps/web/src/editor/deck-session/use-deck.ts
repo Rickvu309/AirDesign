@@ -14,7 +14,7 @@ import { useDoomSlice, type LiveView } from "@/lib/doom-slice"
 import { discardOpening } from "@/decks/discard-opening"
 import { forgetOnceEdited, forgetOpeningDeck, noteOpeningDeck } from "@/lib/first-request"
 import { reloadOnce } from "@/lib/newer-build"
-import type { NewFile } from "@/lib/new-file"
+import { leaveClosedVideo, type NewFile } from "@/lib/new-file"
 import { loadDeckBlocks } from "./deck-blocks"
 import { finishFigures } from "./figure-writes"
 import { storedWrites } from "./stored-pictures"
@@ -146,6 +146,7 @@ export function useDoomDeck(id: string | null, options: OpenOptions = {}): Openi
       }
       if (!opened.ok) {
         if (opened.refusal === "newer" && (latest.current.reload ?? reloadOnce)()) return
+        if (fresh && leaveClosedVideo(start, opened.refusal)) return
         const status = refusedAs[opened.refusal]
         if (status !== undefined || !fresh) {
           setOpening({ status: status ?? "missing" })

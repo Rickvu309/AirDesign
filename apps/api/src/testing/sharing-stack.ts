@@ -8,7 +8,7 @@ import { ask, postgresInfo, serve, signInByCode } from "./harness.js"
 import { DeckListen, openPool, type Mail, type OriginalUpload } from "../index.js"
 import type { AiraSettings } from "../aira/aira.js"
 import type { PhotoService } from "../photo/photo-service.js"
-import type { AccountLimits } from "../platform/account-limits.js"
+import type { AccountLimits, FilmMakers } from "../platform/account-limits.js"
 import { LocalOriginalStore } from "../platform/local-original-store.js"
 import { startIds } from "../doom/doom-start.js"
 import type { Track } from "../signals/signals.js"
@@ -40,7 +40,7 @@ export async function sharingStack(
     readonly imageNet?: PinnedNet
     readonly logoNet?: PinnedNet
     readonly photoService?: PhotoService
-    readonly films?: boolean
+    readonly films?: FilmMakers
   } = {},
 ) {
   const info = await postgresInfo()

@@ -13,10 +13,11 @@ import { homeCopy, pageSizeWords } from "@/copy/home-copy"
 import { DeckGlyph } from "@/decks/deck-glyph"
 import { FileShape, PageSize } from "@/decks/page-size"
 import { ProductGlyph } from "@/decks/product-mark"
-import { buildSettings } from "@/lib/build-settings"
+import { useVideosOpen } from "@/lib/new-file"
 import type { StartOfRequest } from "@/decks/request-words/start-of-request"
 
 export function FileChoice({ file, onChoose }: { file: StartOfRequest; onChoose: (file: StartOfRequest) => void }) {
+  const withVideos = useVideosOpen()
   const chosen = file.product === "page" ? file.format : file.product
   const name = file.product === "page" ? homeCopy.pageOf(pageSizeWords[file.format].name) : homeCopy.kinds[file.product]
   function choose(value: string) {
@@ -47,7 +48,7 @@ export function FileChoice({ file, onChoose }: { file: StartOfRequest; onChoose:
             <FileShape of="deck" />
             {homeCopy.kinds.deck}
           </DropdownMenuRadioItem>
-          {buildSettings.films && (
+          {withVideos && (
             <DropdownMenuRadioItem value="motion" closeOnClick>
               <ProductGlyph product="motion" size={16} />
               {homeCopy.kinds.motion}

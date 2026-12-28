@@ -18,7 +18,7 @@ import type { JsonHttp, PostRoute } from "../platform/json-route.js"
 import type { Leaving } from "../platform/leaving.js"
 import type { DeckListen } from "../platform/listen.js"
 import type { OriginalStore } from "../platform/original-store.js"
-import { accountLimitsOf, type AccountLimits } from "../platform/account-limits.js"
+import { accountLimitsOf, type AccountLimits, type FilmMakers, makesFilms } from "../platform/account-limits.js"
 import type { Sql } from "../platform/pool.js"
 import { roomForDeck } from "./account-room.js"
 import { createDoom, editDoom, runDoom, runTimesDoom, doomRev, sinceDoom } from "./doom-deck.js"
@@ -54,7 +54,7 @@ type DoomVisit = {
     readonly accountLimits?: AccountLimits
     readonly trimHistory?: boolean | undefined
     readonly editorHold?: number | undefined
-    readonly films?: boolean | undefined
+    readonly films?: FilmMakers | undefined
   }
   readonly req: IncomingMessage
   readonly res: ServerResponse
@@ -213,7 +213,12 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
     })
   return [
     route(deckRoutes.list, (visit, _parsed, email) =>
-      listDecks(visit.options.deck, email, readableProducts(visit.req.headers[formatHeader])),
+      listDecks(
+        visit.options.deck,
+        email,
+        readableProducts(visit.req.headers[formatHeader]),
+        makesFilms(visit.options.films, email),
+      ),
     ),
     route(deckRoutes.star, (visit, parsed, email) => starDeck(visit.options.deck, parsed, email)),
     route(deckRoutes.trash, (visit, parsed, email) => trashDeck(visit.options.deck, parsed, email)),
@@ -235,7 +240,7 @@ export function doomRouteList<Visit extends DoomVisit>(http: DoomHttp<Visit>): r
       bringFilmFiles(visit.options.deck, parsed, email, visit.options.originals, accountLimitsOf(visit.options).stored),
     ),
     deckRoute(doomRoutes.create, async (visit, parsed, email) => {
-      if (parsed.product === "motion" && visit.options.films !== true) return filmsClosed
+      if (parsed.product === "motion" && !makesFilms(visit.options.films, email)) return filmsClosed
       const read = readStart(parsed)
       if (!read.ok) return read
       return createDoom(

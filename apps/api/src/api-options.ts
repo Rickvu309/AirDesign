@@ -14,7 +14,7 @@ import type { Sender } from "./platform/mail.js"
 import type { InviteMails } from "./platform/mail-limit.js"
 import type { OriginalStore } from "./platform/original-store.js"
 import type { PinnedNet } from "./platform/pinned-net.js"
-import type { AccountLimits } from "./platform/account-limits.js"
+import type { AccountLimits, FilmMakers } from "./platform/account-limits.js"
 import type { Sql } from "./platform/pool.js"
 import type { InstrumentMcp, ReportCrash, Track } from "./signals/signals.js"
 import type { ThreadWatch } from "./signals/thread-watch.js"
@@ -49,7 +49,7 @@ export type ApiOptions = {
   readonly logoDevKey?: string
   readonly pictures?: PictureSearch
   readonly photoService?: PhotoService
-  readonly films?: boolean
+  readonly films?: FilmMakers
   readonly accountLimits?: AccountLimits
   readonly screenshots?: DeckScreenshots
   readonly screenshotWait?: number

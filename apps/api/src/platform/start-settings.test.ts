@@ -131,6 +131,7 @@ describe("readStartSettings", () => {
       compareFontLayout: false,
       signals: { key: undefined, host: undefined, internalEmails: undefined },
       intercom: undefined,
+      earlyAccounts: [],
     })
   })
 
@@ -177,6 +178,14 @@ describe("readStartSettings", () => {
     ).toMatchObject({
       signals: { key: "phc_example", host: "https://capture.example", internalEmails: "owner@example.com" },
     })
+  })
+
+  it("reads the early accounts, and has none when the setting is missing or holds no address", () => {
+    const early = (EARLY_ACCOUNTS: string | undefined) => readStartSettings({ ...good, EARLY_ACCOUNTS })
+    expect(early(" Ada@Example.com, ,linh@example.com")).toMatchObject({
+      earlyAccounts: ["ada@example.com", "linh@example.com"],
+    })
+    for (const none of [undefined, "", " , ,"]) expect(early(none)).toMatchObject({ earlyAccounts: [] })
   })
 
   it("compares font layout only in development with the flag set", () => {

@@ -37,16 +37,16 @@ const page = await vi.hoisted(async () => {
     fetch: async () => Response.json({ ok: false }, { status: 500 }),
   }))
     vi.stubGlobal(key, value)
-  vi.stubEnv("VITE_AIR_MOTION", "on")
   return window
 })
 
 const { createRoot } = await import("react-dom/client")
+const { newFilePath, tellVideosOpen } = await import("@/lib/new-file")
+tellVideosOpen({ videos: true })
 const { default: MobileDeckView } = await import("./mobile-deck-view")
 const { filmCopy } = await import("@/copy/film-copy")
 const { productCopy } = await import("@/copy/product-copy")
 const { forgetOpeningDeck, openingDecks } = await import("@/lib/first-request")
-const { newFilePath } = await import("@/lib/new-file")
 
 const host = document.createElement("div")
 document.body.append(host)

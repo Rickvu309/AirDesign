@@ -6,7 +6,7 @@ order: 6
 
 # Self-host settings
 
-AirDesign reads these 65 settings. With `docker compose`, put them in a file named `.env` beside `compose.yaml`. Compose sets `ADMIN_DATABASE_URL` and `FILES_FOLDER` itself, so `.env` cannot change them.
+AirDesign reads these 66 settings. With `docker compose`, put them in a file named `.env` beside `compose.yaml`. Compose sets `ADMIN_DATABASE_URL` and `FILES_FOLDER` itself, so `.env` cannot change them.
 
 On your own server no allowance or plan limit of the hosted service applies until you set it: `AIRA_DRAWING_MODEL` is `off`, `AIRA_WEEKLY_ALLOWANCE` is `off`, `AIRA_WEEKLY_CEILING` is `off`, `AIRA_COUNTRY_CHECK` is `off`, `ACCOUNT_DECKS` is `off` and `ACCOUNT_STORAGE_GB` is `off`. The hosted service uses `AIRA_DRAWING_MODEL=claude-opus-5-6`, `AIRA_WEEKLY_ALLOWANCE=4`, `AIRA_WEEKLY_CEILING=200`, `AIRA_COUNTRY_CHECK=on`, `ACCOUNT_DECKS=5000` and `ACCOUNT_STORAGE_GB=20`. The limits that keep one account from overloading your machine or your mail stay on.
 
@@ -283,6 +283,13 @@ The PostHog address events go to.
 ### INTERNAL_EMAILS
 
 Accounts whose events PostHog marks as your team's, separated by commas.
+
+- Value: mail addresses separated by commas, such as `you@example.com`.
+- Default: `none`.
+
+### EARLY_ACCOUNTS
+
+Accounts that get what is not open to everyone yet, separated by commas.
 
 - Value: mail addresses separated by commas, such as `you@example.com`.
 - Default: `none`.
