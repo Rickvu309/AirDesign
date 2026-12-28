@@ -15,6 +15,13 @@ it("names a video after the first message, cut at a word", () => {
   expect(long.length).toBeLessThanOrEqual(48)
 })
 
+it("names a video after what follows a greeting, and not after a greeting alone", () => {
+  expect(named("hi! i made lendbook, it remembers who has your drill")).toBe(
+    "i made lendbook, it remembers who has your drill",
+  )
+  expect(named("Chào bạn 👋")).toBeUndefined()
+})
+
 it("never cuts a sign in two", () => {
   expect(encodeURIComponent(named(`x${"🎬".repeat(60)}`) ?? "")).toMatch(/^x/)
   expect(encodeURIComponent(named(`x${"🎬".repeat(200)}`) ?? "")).toMatch(/^x/)

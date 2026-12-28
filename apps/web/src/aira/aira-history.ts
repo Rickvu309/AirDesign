@@ -15,6 +15,7 @@ import {
   type ModelMessage,
   type ToolAnswer,
 } from "@airdesign/catalog"
+import { chatTitle } from "@/aira/aira-chat-title"
 import { turnContext } from "@/aira/aira-context"
 import { readAiraTarget } from "@/aira/aira-target"
 import { fieldsOf } from "@/lib/fields-of"
@@ -54,7 +55,6 @@ export const chatBytes = 262_144
 export const leftOut = "Left out to save space on this device."
 const closedAnswer = "The page closed before this call finished. Read the deck before you rely on it."
 
-const titleLength = 120
 const ends: ReadonlySet<string> = new Set<AiraEnd>([
   "working",
   "done",
@@ -76,21 +76,6 @@ const toolStates: ReadonlySet<string> = new Set(["working", "done", "refused", "
 
 function sizeOf(value: unknown): number {
   return bytesOf(JSON.stringify(value))
-}
-
-export function chatTitle(asked: string): string {
-  const line = asked.trim().split("\n")[0] ?? ""
-  const end = /[.!?](?=\s|$)/u.exec(line)
-  const sentence = (end === null ? line : line.slice(0, end.index + 1)).replace(/\s+/gu, " ").trim()
-  const space = sentence.lastIndexOf(" ", titleLength)
-  const cut =
-    sentence.length <= titleLength
-      ? sentence
-      : space > 0
-        ? sentence.slice(0, space)
-        : [...sentence].slice(0, titleLength).join("")
-  const title = cut.replace(/(?<![\s.,;:!?…\-\u2013\u2014])[\s.,;:!?…\-\u2013\u2014]+$/u, "")
-  return title === "" ? [...line].slice(0, titleLength).join("") : title
 }
 
 function withoutResults(message: ModelMessage): ModelMessage {
