@@ -9,16 +9,17 @@ import type { Desc } from "@/design/control-desc"
 import { ColorField, fieldLook } from "@/design/controls/color"
 import { type DesignShown } from "@/design/design-shown"
 import type { PanelPaint } from "@/design/panel"
+import type { Palette } from "@/design/color-choices"
 import { ControlView, DesignSection } from "./design-sections"
 
 export function SlideBackground({
   shown,
-  deck,
+  palette,
   onFill,
   paint,
 }: {
   shown: Pick<DesignShown, "background" | "fill" | "templateColors">
-  deck: readonly string[]
+  palette: Palette
   onFill: (paint: PanelPaint) => void
   paint: Desc
 }) {
@@ -52,14 +53,14 @@ export function SlideBackground({
     <DesignSection title={designCopy.background}>
       <UnionControl
         control={control}
-        palette={{ templateColors: shown.templateColors, deck }}
+        palette={palette}
         onChange={(value) => onFill(value as PanelPaint)}
         inner={(props) =>
           props.control.field === "paint.solid" ? (
             <ColorPicker
               title={designCopy.background}
               value={background.value}
-              palette={{ templateColors: shown.templateColors, deck }}
+              palette={palette}
               onPick={(solid) => onFill({ solid })}
               trigger={
                 <Button

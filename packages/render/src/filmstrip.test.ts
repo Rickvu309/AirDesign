@@ -27,20 +27,33 @@ async function render(node: ReactNode): Promise<HTMLDivElement> {
   return host
 }
 
-function observerOf(): { readonly observed: Element[]; report(cell: Element, isIntersecting: boolean): Promise<void> } {
+function observerOf(): {
+  readonly observed: Element[]
+  readonly unobserved: Element[]
+  readonly stats: { instances: number; disconnects: number }
+  report(cell: Element, isIntersecting: boolean): Promise<void>
+} {
   const observed: Element[] = []
+  const unobserved: Element[] = []
+  const stats = { instances: 0, disconnects: 0 }
   const callbacks = new Map<Element, IntersectionObserverCallback>()
   class FakeObserver {
     private readonly callback: IntersectionObserverCallback
     constructor(callback: IntersectionObserverCallback) {
       this.callback = callback
+      stats.instances += 1
     }
     observe(cell: Element): void {
       observed.push(cell)
       callbacks.set(cell, this.callback)
     }
-    disconnect(): void {}
-    unobserve(): void {}
+    disconnect(): void {
+      stats.disconnects += 1
+    }
+    unobserve(cell: Element): void {
+      unobserved.push(cell)
+      callbacks.delete(cell)
+    }
     takeRecords(): IntersectionObserverEntry[] {
       return []
     }
@@ -48,11 +61,13 @@ function observerOf(): { readonly observed: Element[]; report(cell: Element, isI
   vi.stubGlobal("IntersectionObserver", FakeObserver)
   return {
     observed,
+    unobserved,
+    stats,
     async report(cell, isIntersecting) {
       const callback = callbacks.get(cell)
       if (callback === undefined) throw new Error("missing observer")
       await act(async () => {
-        callback([{ isIntersecting } as IntersectionObserverEntry], {} as IntersectionObserver)
+        callback([{ target: cell, isIntersecting } as IntersectionObserverEntry], {} as IntersectionObserver)
       })
     },
   }
@@ -83,7 +98,7 @@ function framesOf(): { readonly frames: FrameRequestCallback[]; flush(index: num
 describe("Filmstrip", () => {
   it("fifty thumbs stay mounted and unpainted until one is near", async () => {
     const { frames, flush } = framesOf()
-    const { report } = observerOf()
+    const { report, stats } = observerOf()
     const thumbs = Array.from({ length: 50 }, (_, index) =>
       createElement(Filmstrip, {
         key: index,
@@ -93,6 +108,7 @@ describe("Filmstrip", () => {
       }),
     )
     const host = await render(createElement("div", { "data-slide-list": true }, thumbs))
+    expect(stats.instances).toBe(1)
     expect(host.querySelectorAll("[data-slide-thumb]")).toHaveLength(50)
     expect(host.querySelector("[data-painted]")).toBeNull()
     expect(frames).toHaveLength(0)
@@ -110,6 +126,76 @@ describe("Filmstrip", () => {
     await flush(0)
     expect(host.querySelector("[data-painted]")?.textContent).toBe("Mark 0")
     expect(host.querySelectorAll("[data-painted]")).toHaveLength(1)
+  })
+
+  it("shares one IntersectionObserver across 100 rows per root and cleans up on unmount", async () => {
+    const { frames, flush } = framesOf()
+    const { observed, unobserved, stats, report } = observerOf()
+    const host = document.createElement("div")
+    document.body.append(host)
+    const root = createRoot(host)
+    hosts.push({ host, root })
+    const makeRows = (count: number) =>
+      createElement(
+        "div",
+        { "data-slide-list": true },
+        Array.from({ length: count }, (_, index) =>
+          createElement(Filmstrip, {
+            key: index,
+            width: 32,
+            height: 18,
+            paint: () => createElement("span", { "data-painted": String(index) }, `Slide ${index}`),
+          }),
+        ),
+      )
+
+    await act(async () => {
+      root.render(makeRows(100))
+    })
+    expect(stats.instances).toBe(1)
+    expect(observed).toHaveLength(100)
+
+    const cells = host.querySelectorAll("[data-slide-thumb]")
+    await report(cells[42]!, true)
+    expect(frames).toHaveLength(1)
+    await flush(0)
+    expect(host.querySelectorAll("[data-painted]")).toHaveLength(1)
+    expect(host.querySelector('[data-painted="42"]')?.textContent).toBe("Slide 42")
+
+    await act(async () => {
+      root.render(makeRows(99))
+    })
+    expect(unobserved).toHaveLength(1)
+    expect(stats.disconnects).toBe(0)
+
+    await act(async () => {
+      root.render(makeRows(0))
+    })
+    expect(unobserved).toHaveLength(100)
+    expect(stats.disconnects).toBe(1)
+  })
+
+  it("uses separate shared observers for distinct slide lists", async () => {
+    framesOf()
+    const { stats } = observerOf()
+    await render(
+      createElement(
+        "div",
+        null,
+        createElement(
+          "div",
+          { "data-slide-list": true },
+          createElement(Filmstrip, { width: 32, height: 18, paint: () => null }),
+          createElement(Filmstrip, { width: 32, height: 18, paint: () => null }),
+        ),
+        createElement(
+          "div",
+          { "data-slide-list": true },
+          createElement(Filmstrip, { width: 32, height: 18, paint: () => null }),
+        ),
+      ),
+    )
+    expect(stats.instances).toBe(2)
   })
 
   it("a thumb that leaves view before the frame does not paint", async () => {

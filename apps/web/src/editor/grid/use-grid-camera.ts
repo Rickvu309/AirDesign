@@ -69,19 +69,13 @@ function union(boxes: readonly GridRect[]): GridRect | null {
 }
 
 function paintWorld(sheet: HTMLElement, view: GridView, refresh: boolean) {
-  sheet.style.transform = `translate(${String(view.x)}px, ${String(view.y)}px) scale(${String(view.scale)})`
-  sheet.style.transformOrigin = "0 0"
+  const transform = `translate(${String(view.x)}px, ${String(view.y)}px) scale(${String(view.scale)})`
+  if (sheet.style.transform !== transform) sheet.style.transform = transform
+  if (sheet.style.transformOrigin !== "0 0") sheet.style.transformOrigin = "0 0"
   if (!refresh) return
   const value = String(view.scale)
-  for (const node of sheet.querySelectorAll<HTMLElement>(
-    "[data-grid-overlay], [data-slide-entry], [data-slide-skip-mark], [data-grid-group-frame]",
-  )) {
-    node.style.transform = ""
-    node.style.setProperty("--grid-scale", value)
-  }
-  for (const number of sheet.querySelectorAll<HTMLElement>("[data-slide-number]")) number.style.transform = ""
-  for (const overlay of sheet.querySelectorAll<SVGElement>("svg[data-canvas-overlay]"))
-    overlay.style.setProperty("--shown-scale", value)
+  if (sheet.style.getPropertyValue("--grid-scale") !== value) sheet.style.setProperty("--grid-scale", value)
+  if (sheet.style.getPropertyValue("--shown-scale") !== value) sheet.style.setProperty("--shown-scale", value)
 }
 
 function writePercent(percent: number) {
@@ -133,6 +127,7 @@ export function useGridCamera({
   const gliding = useRef(false)
   const rendered = useRef<GridCamera>(camera)
   const paintedScale = useRef<number | null>(null)
+  const paintedSheet = useRef<HTMLElement | null>(null)
   const paintedKey = useRef("")
   const restTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const [, setFrame] = useState(0)
@@ -148,7 +143,10 @@ export function useGridCamera({
   function paint(shown: GridView, refresh: boolean) {
     const node = sheet.current
     if (node !== null) paintWorld(node, shown, refresh)
-    if (refresh) paintedScale.current = shown.scale
+    if (refresh) {
+      paintedScale.current = shown.scale
+      paintedSheet.current = node
+    }
     writePercent(Math.round(shown.scale * 100))
   }
 
@@ -184,7 +182,7 @@ export function useGridCamera({
 
   function glide(next: GridView) {
     latest.current = { ...latest.current, camera: next, view: next }
-    paint(next, paintedScale.current !== next.scale)
+    paint(next, paintedScale.current !== next.scale || paintedSheet.current !== sheet.current)
     gliding.current = true
     const key = frameKey(next)
     if (key !== paintedKey.current) {
@@ -200,7 +198,9 @@ export function useGridCamera({
       ? { ...latest.current, layout, ringed, elements, room, hand, onHand }
       : { camera, view, layout, ringed, elements, room, hand, onHand }
     rendered.current = camera
-    paint(shown, !gliding.current)
+    const needsScale =
+      !gliding.current && (paintedScale.current !== shown.scale || paintedSheet.current !== sheet.current)
+    paint(shown, needsScale)
     paintedKey.current = frameKey(shown)
   })
 
