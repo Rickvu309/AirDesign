@@ -19,7 +19,7 @@ export function usePhonePhoto(
   client: DoomDeck,
   view: doom.Doom,
   slide: doom.NodeId | undefined,
-  assetUrl: AssetUrls["assetUrl"],
+  landed: AssetUrls["landed"],
 ) {
   const [picked, setPicked] = useState(nobody)
   const preview = usePhotoShown(client)
@@ -29,7 +29,7 @@ export function usePhonePhoto(
   }, [view, preview])
   const viewing = client.role() === "can-view"
   const photos = useMemo(() => (slide === undefined || viewing ? none : photosOn(view, slide)), [view, slide, viewing])
-  const still = useStillPhotos(client.deck, photos, (asset) => assetUrl(asset) !== undefined)
+  const still = useStillPhotos(client.deck, photos, landed)
   const slideBox = useRef<HTMLDivElement>(null)
   const [node] = picked
   const here = node !== undefined && doom.isLive(view.nodes.get(node)) && doom.slideOf(view, node) === slide

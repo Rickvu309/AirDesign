@@ -26,6 +26,9 @@ export function unresolvedAssets(
   return [...found]
 }
 
+export const picturesOn = (view: doom.Doom, slide: doom.NodeId): readonly string[] =>
+  unresolvedAssets(view, slide, () => undefined)
+
 export type SlideCapture =
   | string
   | { readonly data: string; readonly moments: readonly ShotMoment[] }

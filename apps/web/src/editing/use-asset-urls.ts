@@ -2,7 +2,8 @@ import * as doom from "@airdesign/doom"
 import { mediaViewPath } from "@airdesign/catalog"
 import { heldMedia, ownMedia, readMedia } from "@airdesign/live"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { readNearFirst, smallCopies, smallCopy } from "./small-copies"
+import { type DrawingLead, drawingViews } from "./drawing-views"
+import { readNearFirst, sharpSide, smallCopies, smallCopy } from "./small-copies"
 
 const sha = /^[0-9a-f]{64}$/
 
@@ -28,22 +29,27 @@ export function assetsShown(
 }
 
 export type AssetSource = {
-  readonly read: typeof readMedia
+  readonly read: typeof readViews
   readonly url: (bytes: Uint8Array, type: string) => string
 }
 
 const svg = "image/svg+xml"
 
-async function serverView(deck: string, sha256: string): Promise<Uint8Array | undefined> {
+async function serverView(deck: string, sha256: string, signal?: AbortSignal): Promise<Uint8Array | undefined> {
   try {
-    const answer = await fetch(mediaViewPath(deck, sha256), { credentials: "same-origin" })
+    const answer = await fetch(mediaViewPath(deck, sha256), { credentials: "same-origin", signal: signal ?? null })
     return answer.ok ? new Uint8Array(await answer.arrayBuffer()) : undefined
   } catch {
     return undefined
   }
 }
 
-export const readViews: typeof readMedia = async (deck, hashes, arrived = () => {}) => {
+export const readViews = async (
+  deck: string,
+  hashes: readonly string[],
+  arrived: (sha256: string, bytes: Uint8Array) => void = () => {},
+  drawing?: (sha256: string) => void,
+): Promise<ReadonlyMap<string, Uint8Array>> => {
   const own = await ownMedia(deck)
   const views: Promise<void>[] = []
   const shown = new Map<string, Uint8Array>()
@@ -53,6 +59,7 @@ export const readViews: typeof readMedia = async (deck, hashes, arrived = () => 
   }
   await readMedia(deck, hashes, (sha256, bytes) => {
     if (doom.mediaTypeOf(bytes) !== svg || own.has(sha256)) show(sha256, bytes)
+    else if (drawing !== undefined) drawing(sha256)
     else
       views.push(
         serverView(deck, sha256).then((view) => {
@@ -78,6 +85,7 @@ function shownUrl(source: AssetSource, bytes: Uint8Array): string | null {
 export const mediaUrl = (bytes: Uint8Array): string | null => shownUrl(deviceAssets, bytes)
 
 const missingRetry = 30_000
+const zoomSteps = 4
 
 const drawn = new Map<string, Uint8Array>()
 const drawnKept = 8
@@ -87,13 +95,21 @@ export function shareDrawn(asset: string, bytes: Uint8Array): void {
   drawn.set(asset, bytes)
 }
 
+type Extent = { readonly w: number; readonly h: number }
+
+type AssetUrl = (asset: string, shown?: Extent) => string | undefined
+
+type ThumbAt = (width: number, slide: Extent) => AssetUrl
+
 export type AssetUrls = {
   readonly assetUrl: (asset: string) => string | undefined
   readonly keepUrl: (asset: string, bytes: Uint8Array) => void
-  readonly paintUrl: (asset: string, shown?: Extent) => string | undefined
+  readonly paintUrl: AssetUrl
+  readonly thumbAt: ThumbAt
+  readonly landed: (asset: string) => boolean
+  readonly load: (assets: readonly string[], stop?: AbortSignal) => Promise<boolean> | undefined
+  readonly lead: (lead: DrawingLead) => void
 }
-
-type Extent = { readonly w: number; readonly h: number }
 
 type Read = (assets: readonly string[]) => Promise<void>
 
@@ -104,6 +120,7 @@ type ReadFirst = {
     known: (asset: string) => boolean,
     read: Read,
   ) => Promise<void>
+  readonly drawing: (asset: string) => void
   readonly whole: (asset: string, url: string) => void
   readonly again: (assets: Iterable<string>) => void
 }
@@ -113,7 +130,7 @@ export function useAssetUrls(
   view: doom.Doom,
   source = deviceAssets,
   first?: ReadFirst,
-): Omit<AssetUrls, "paintUrl"> {
+): Pick<AssetUrls, "assetUrl" | "keepUrl"> & { readonly loseUrl: (asset: string) => void } {
   const urls = useRef(new Map<string, string>())
   const asked = useRef(new Set<string>())
   const missing = useRef(new Set<string>())
@@ -132,6 +149,7 @@ export function useAssetUrls(
     },
     [source, first],
   )
+  const loseUrl = useCallback((asset: string) => void missing.current.add(asset), [])
 
   useEffect(() => {
     const kept = urls.current
@@ -169,8 +187,15 @@ export function useAssetUrls(
     if (wanted.length === 0) return
     for (const asset of wanted) asked.current.add(asset)
     const found = new Set<string>()
+    const drawing =
+      first === undefined
+        ? undefined
+        : (asset: string) => {
+            found.add(asset)
+            first.drawing(asset)
+          }
     const read: Read = async (assets) => {
-      for (const [asset, bytes] of await source.read(deck, assets, keepUrl)) {
+      for (const [asset, bytes] of await source.read(deck, assets, keepUrl, drawing)) {
         keepUrl(asset, bytes)
         found.add(asset)
       }
@@ -193,7 +218,7 @@ export function useAssetUrls(
     },
     [version, source, first],
   )
-  return { assetUrl, keepUrl }
+  return { assetUrl, keepUrl, loseUrl }
 }
 
 function assetsOn(view: doom.Doom, slide: doom.NodeId | undefined): ReadonlySet<string> {
@@ -201,9 +226,18 @@ function assetsOn(view: doom.Doom, slide: doom.NodeId | undefined): ReadonlySet<
   return node === undefined ? new Set() : assetsShown(view, node)
 }
 
-export type SmallFirstSource = AssetSource & { readonly held: typeof heldMedia; readonly small: typeof smallCopy }
+export type SmallFirstSource = AssetSource & {
+  readonly held: typeof heldMedia
+  readonly small: typeof smallCopy
+  readonly view: typeof serverView
+}
 
-const smallFirstAssets: SmallFirstSource = { ...deviceAssets, held: (deck) => heldMedia(deck), small: smallCopy }
+const smallFirstAssets: SmallFirstSource = {
+  ...deviceAssets,
+  held: (deck) => heldMedia(deck),
+  small: smallCopy,
+  view: serverView,
+}
 
 export function useSmallFirstUrls(
   deck: string,
@@ -220,37 +254,118 @@ export function useSmallFirstUrls(
       () => setCopied((was) => was + 1),
     ),
   )
+  const base = useRef<ReturnType<typeof useAssetUrls>>(undefined)
+  const [drawings] = useState(() =>
+    drawingViews(
+      async (asset, stop) => {
+        await copies.first([asset])
+        return stop.aborted ? undefined : now.current.source.view(now.current.deck, asset, stop)
+      },
+      (asset, bytes) => base.current?.keepUrl(asset, bytes),
+      (asset) => base.current?.loseUrl(asset),
+      (asset) => {
+        const url = base.current?.assetUrl(asset)
+        if (url !== undefined) copies.sharpen(asset, url)
+      },
+    ),
+  )
   useEffect(() => {
     now.current = { deck, source, onScreen }
   })
   useEffect(() => copies.swapped(), [copies, copied])
-  useEffect(() => () => copies.close(), [copies])
-  const first = useMemo<ReadFirst>(
-    () => ({
+  const shut = useRef(false)
+  useEffect(() => {
+    shut.current = false
+    return () => {
+      shut.current = true
+      drawings.close()
+      copies.close()
+    }
+  }, [copies, drawings])
+  const first = useMemo<ReadFirst>(() => {
+    let copied = Promise.resolve()
+    const restOf = async (assets: readonly string[], known: (asset: string) => boolean) => {
+      for (const asset of assets) {
+        await drawings.idle()
+        if (shut.current) return
+        if (drawings.has(asset) && !known(asset)) await copies.first([asset])
+      }
+      drawings.rest()
+    }
+    return {
       async read(view, wanted, known, read) {
         const { deck, source, onScreen } = now.current
         const held = onScreen === undefined ? undefined : await source.held(deck)
         const away = held === undefined ? [] : wanted.filter((asset) => !held.has(asset))
-        if (away.length === 0) return read(wanted)
+        if (away.length === 0) {
+          await read(wanted)
+          return void restOf(wanted, known)
+        }
         const near = () => assetsOn(view, now.current.onScreen)
         const here = read(wanted.filter((asset) => !away.includes(asset)))
         const shown = near()
         const waiting = () => away.filter((asset) => !known(asset))
-        const copied = copies.first(waiting().filter((asset) => shown.has(asset))).then(() => copies.rest(waiting()))
+        copied = copies.first(waiting().filter((asset) => shown.has(asset))).then(() => copies.rest(waiting()))
         await Promise.all([here, readNearFirst(away, near, (asset) => read([asset]), copied)])
+        void restOf(wanted, known)
+      },
+      drawing(asset) {
+        drawings.found(asset)
+        void copied.then(() => copies.drawing(asset))
       },
       whole: copies.whole,
       again: copies.again,
-    }),
-    [copies],
-  )
-  const { assetUrl, keepUrl } = useAssetUrls(deck, view, source, first)
-  const paintUrl = useMemo(
-    () => (asset: string, shown?: Extent) => {
+    }
+  }, [copies, drawings])
+  const kept = useAssetUrls(deck, view, source, first)
+  const { assetUrl: keptUrl, keepUrl } = kept
+  useEffect(() => {
+    base.current = kept
+  })
+  const urls = useMemo(() => {
+    const assetUrl = (asset: string) => {
+      const whole = keptUrl(asset)
+      if (whole === undefined) drawings.want(asset)
+      return whole
+    }
+    const paintUrl: AssetUrl = (asset, shown) => {
       const whole = assetUrl(asset)
       return shown === undefined ? whole : copies.urlOf(asset, whole)
+    }
+    const outgrown: AssetUrl = (asset, shown) => {
+      if (keptUrl(asset) === undefined) drawings.want(asset, true)
+      return paintUrl(asset, shown)
+    }
+    const thumbs = new Map<number, AssetUrl>()
+    const thumbAt: ThumbAt = (width, slide) => {
+      if (!drawings.any()) return paintUrl
+      const longest = Math.max(slide.w, slide.h)
+      const pixels = (width * longest * Math.min(window.devicePixelRatio, 2)) / slide.w
+      const reach = sharpSide * 2 ** (Math.max(0, Math.ceil(Math.log2(pixels / sharpSide) * zoomSteps)) / zoomSteps)
+      const scale = reach / longest
+      const known = thumbs.get(scale)
+      if (known !== undefined) return known
+      const thumbUrl: AssetUrl = (asset, shown) => {
+        if (shown === undefined || !copies.fills(asset, { w: shown.w * scale, h: shown.h * scale }))
+          return outgrown(asset, shown)
+        return copies.thumbOf(asset, keptUrl(asset))
+      }
+      thumbs.set(scale, thumbUrl)
+      return thumbUrl
+    }
+    return {
+      assetUrl,
+      paintUrl,
+      thumbAt,
+      landed: (asset: string) => keptUrl(asset) !== undefined || drawings.has(asset),
+    }
+  }, [keptUrl, copies, copied, drawings])
+  const load = useCallback(
+    (assets: readonly string[], stop?: AbortSignal) => {
+      const waiting = assets.filter((asset) => drawings.has(asset) && keptUrl(asset) === undefined)
+      return waiting.length === 0 ? undefined : drawings.all(waiting, stop)
     },
-    [assetUrl, copies, copied],
+    [drawings, keptUrl],
   )
-  return { assetUrl, keepUrl, paintUrl }
+  return { ...urls, keepUrl, load, lead: drawings.lead }
 }
