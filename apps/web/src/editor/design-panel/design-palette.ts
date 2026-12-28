@@ -4,7 +4,7 @@ import { namedByColor } from "@/design/color-names"
 import { propOf } from "@airdesign/doom"
 import { colorNameCopy } from "@/copy/color-name-copy"
 
-export function templateColors(theme: doom.Theme): readonly Swatch[] {
+function templateColors(theme: doom.Theme): readonly Swatch[] {
   const swatch = (role: doom.ColorVar) => ({ var: role, css: theme.colors[role].toUpperCase() })
   const palette = namedByColor(doom.paletteColorVars.map(swatch))
   const names = new Set(palette.map(({ name }) => name))
@@ -24,25 +24,51 @@ export function templateColors(theme: doom.Theme): readonly Swatch[] {
   return [...palette, ...signs]
 }
 
-function literalHexes(paints: readonly doom.Paint[] | undefined): readonly string[] {
-  return (paints ?? []).flatMap((paint) => {
-    const colors =
-      paint.kind === "solid" ? [paint.color] : paint.kind === "gradient" ? paint.stops.map((stop) => stop.color) : []
-    return colors.flatMap((color) => (typeof color === "string" ? [color.slice(1).toUpperCase()] : []))
-  })
+function collectHexes(paints: readonly doom.Paint[] | undefined, found: Set<string>): void {
+  if (paints === undefined) return
+  for (const paint of paints) {
+    if (paint.kind === "solid") {
+      if (typeof paint.color === "string") found.add(paint.color.slice(1).toUpperCase())
+    } else if (paint.kind === "gradient") {
+      for (const stop of paint.stops) {
+        if (typeof stop.color === "string") found.add(stop.color.slice(1).toUpperCase())
+      }
+    }
+  }
+}
+
+function deckColors(view: doom.Doom): readonly string[] {
+  const found = new Set<string>()
+  for (const node of view.nodes.values()) {
+    collectHexes(propOf(node, "fills"), found)
+    collectHexes(propOf(node, "strokes"), found)
+    const spans = propOf(node, "text")?.spans
+    if (spans !== undefined) {
+      for (const span of spans) {
+        if (typeof span.color === "string") found.add(span.color.slice(1).toUpperCase())
+      }
+    }
+  }
+  return [...found]
+}
+
+export function lazyPalette(theme: doom.Theme, readView: () => doom.Doom): Palette {
+  const colors = templateColors(theme)
+  let cachedView: doom.Doom | undefined
+  let cachedDeck: readonly string[] | undefined
+  return {
+    templateColors: colors,
+    get deck(): readonly string[] {
+      const latest = readView()
+      if (latest !== cachedView || cachedDeck === undefined) {
+        cachedView = latest
+        cachedDeck = deckColors(latest)
+      }
+      return cachedDeck
+    },
+  }
 }
 
 export function paletteOf(view: doom.Doom, theme: doom.Theme): Palette {
-  return { templateColors: templateColors(theme), deck: deckColors(view) }
-}
-
-export function deckColors(view: doom.Doom): readonly string[] {
-  const found = new Set<string>()
-  for (const node of view.nodes.values()) {
-    for (const hex of literalHexes(propOf(node, "fills"))) found.add(hex)
-    for (const hex of literalHexes(propOf(node, "strokes"))) found.add(hex)
-    for (const span of propOf(node, "text")?.spans ?? [])
-      if (typeof span.color === "string") found.add(span.color.slice(1).toUpperCase())
-  }
-  return [...found]
+  return lazyPalette(theme, () => view)
 }

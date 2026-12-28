@@ -211,7 +211,7 @@
 }
 @property --grid-scale {
   syntax: "<number>";
-  inherits: false;
+  inherits: true;
   initial-value: 1;
 }
 [data-grid-overlay] {

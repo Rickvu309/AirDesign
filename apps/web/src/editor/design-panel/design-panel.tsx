@@ -23,7 +23,7 @@ import { storePicture, useShownPicture } from "../deck-session/index"
 import { nodeModel } from "./design-model"
 import { paintDesc } from "./design-model-fills"
 import { pushLook, useDeckBlocks } from "../deck-session/index"
-import { deckColors, templateColors } from "./design-palette"
+import { lazyPalette } from "./design-palette"
 import { fillWrite, shownFill } from "./design-values"
 import { SelectionColors } from "./selection-colors-section"
 import { panelTitle } from "./panel-title"
@@ -65,22 +65,18 @@ function isImagePick(value: unknown): boolean {
 
 type PanelView = {
   readonly view: doom.Doom
-  readonly colors: readonly string[]
   readonly slides: readonly doom.NodeId[]
 }
 
 const panelView = (view: doom.Doom): PanelView => ({
   view,
-  colors: deckColors(view),
   slides: doom.slidesOf(view).map((each) => each.id),
 })
 
 function usePanelView(client: EditorClient, slide: doom.NodeId): PanelView {
   const same = useCallback(
     (held: PanelView, next: PanelView) =>
-      sameSlideView(held.view, next.view, slide) &&
-      sameIds(held.colors, next.colors) &&
-      sameIds(held.slides, next.slides),
+      sameSlideView(held.view, next.view, slide) && sameIds(held.slides, next.slides),
     [slide],
   )
   return useDoomSlice(client, panelView, same)
@@ -90,13 +86,13 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
   const product = useOpenProduct()
   useServedFaces()
   const { deck, client, slide, selection, onSelection } = props
-  const { view, colors, slides } = usePanelView(client, slide)
+  const { view, slides } = usePanelView(client, slide)
   const blocks = useDeckBlocks(client)
   const ids = selection.ids.filter((id) => view.nodes.has(id))
   const painted = useDoomSlide(view, slide, 1)
   const geometry = useMemo(() => geometryOf(painted.nodes ?? []), [painted.nodes])
   const theme = doom.deckOf(view).theme
-  const palette = useMemo(() => ({ templateColors: templateColors(theme), deck: colors }), [theme, colors])
+  const palette = useMemo(() => lazyPalette(theme, client.view), [theme, client])
   const context: ChangeContext = { view, ids, geometry, size: doom.deckOf(view).size, slides }
   const replaceImage = (targets: readonly doom.NodeId[], file: Blob) => {
     void storePicture(deck, file).then((asset) => {
@@ -167,7 +163,7 @@ export const DesignPanel = memo(function DesignPanel(props: Props) {
                   fill: backgroundFill(solid),
                   templateColors: palette.templateColors,
                 }}
-                deck={palette.deck}
+                palette={palette}
                 onFill={(paint) => {
                   if (isImagePick(paint)) return pickPicture((file) => replaceImage([slide], file))
                   const next = fillWrite(background, paint)
