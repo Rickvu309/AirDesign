@@ -30,8 +30,12 @@ export function misread(a: string, b: string): boolean {
 }
 
 export function letterApart(a: string, b: string): boolean {
-  const isNear = Math.abs(a.length - b.length) <= 1 && Math.min(a.length, b.length) >= named
-  return isNear && !/\d/u.test(a + b) && lettersApart(a, b) <= 1
+  const [one, other] = [a.split(" "), b.split(" ")]
+  if (one.length !== other.length || /\d/u.test(a + b) || Math.min(a.length, b.length) < named) return false
+  const apart = one.flatMap((word, at) => (word === other[at] ? [] : [[word, other[at]!] as const]))
+  return (
+    apart.length === 1 && apart.every(([x, y]) => Math.min(x.length, y.length) >= shortest && lettersApart(x, y) <= 1)
+  )
 }
 
 const wordsIn = (text: string) => [...new Set(text.toLowerCase().match(/[\p{L}\p{N}]{2,}/gu) ?? [])]

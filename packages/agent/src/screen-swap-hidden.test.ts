@@ -55,8 +55,8 @@ const [halden, oak, tom, lune]: readonly Row[] = [
 const all = [halden!, oak!, tom!, lune!]
 const without = [halden!, oak!, lune!]
 
-async function filmed() {
-  const film = await swappedFilm(screen(all))
+async function filmed(rows: readonly Row[] = all) {
+  const film = await swappedFilm(screen(rows))
   const shows = (says: string) => film.seen().filter(({ text }) => text?.includes(says) === true).length
   const idOf = (says: string) => film.seen().find(({ text }) => text === says)!.id
   return { ...film, shows, idOf }
@@ -104,6 +104,15 @@ it("hides that line also when the reader is not sure of it and it comes in as a 
   await edit(`remove({ targets: ["${idOf("Tom Reed")}"] })`)
   const { result } = await swap(screen(all, "Reminder sent to Tom Reed", unsure))
   expect(seen().filter(({ x, y }) => x === place.x && y === place.y)).toEqual([])
+  expect(outOf(result)).toHaveLength(1)
+})
+
+it("hides a line about a hidden name, though a name one letter away stays on the screen", async () => {
+  const { edit, idOf, shows, swap } = await filmed([...all, ["Tim Reed", "Paid", "€90"]])
+  await edit(`remove({ targets: ["${idOf("Tom Reed")}"] })`)
+  const both = [...all, ["Tim Reed", "Paid", "€90"]] as const
+  const { result } = await swap(screen(both, "Tom Reed called"), screen(both))
+  expect([shows("Tom Reed"), shows("Tim Reed")]).toEqual([0, 1])
   expect(outOf(result)).toHaveLength(1)
 })
 

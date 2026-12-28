@@ -78,25 +78,35 @@ const latest =
     if (doom.propOf(view.nodes.get(part.node), "hidden") !== true) return []
     const look = lookOf(view, part.node)
     if (doom.sameValue(look, part.look)) return [part]
-    return typeof look === "string" ? [{ node: part.node, name: look, look }] : []
+    return [{ node: part.node, name: typeof look === "string" ? look : "", look }]
   }
 
 export function notesNow(view: doom.Doom, notes: readonly SwapNote[]): readonly SwapNote[] {
   return notes.flatMap((note) => {
     const parts = note.parts.flatMap(latest(view, note.kind))
     if (parts.length === 0 || (note.kind === "lost" && parts.length < note.parts.length)) return []
-    const isSame = parts.length === note.parts.length && parts.every((part, at) => part === note.parts[at])
-    return [isSame ? note : { ...note, parts }]
+    if (parts.length === note.parts.length && parts.every((part, at) => part === note.parts[at])) return [note]
+    if (note.kind !== "out") return [{ ...note, parts }]
+    const [first, ...more] = outNotes(parts).filter((group) => group.length > 0)
+    return [
+      { ...note, parts: first! },
+      ...more.map((group) => ({ id: `${note.id} ${group[0]!.node}`, kind: note.kind, parts: group })),
+    ]
+  })
+}
+
+export function withoutParts(notes: readonly SwapNote[], done: readonly Told[]): readonly SwapNote[] {
+  const nodes = new Set(done.map(({ node }) => node))
+  return notes.flatMap((note) => {
+    const parts = note.parts.filter(({ node }) => !nodes.has(node))
+    return parts.length === 0 ? [] : [parts.length === note.parts.length ? note : { ...note, parts }]
   })
 }
 
 export function withNotes(held: readonly SwapNote[], fresh: readonly SwapNote[]): readonly SwapNote[] {
-  const told = new Set(fresh.flatMap(({ parts }) => parts.map(({ node }) => node)))
-  const left = held.flatMap(({ id, kind, parts }) => {
-    const others = parts.filter(({ node }) => !told.has(node))
-    return kind === "out" && others.length > 0 ? [{ id, kind, parts: others }] : []
-  })
-  return [...fresh, ...left]
+  const told = fresh.flatMap(({ parts }) => parts)
+  const left = withoutParts(held, told).filter(({ kind }) => kind === "out")
+  return [...fresh, ...left.map(({ id, kind, parts }) => ({ id, kind, parts }))]
 }
 
 const sameBox = (asked: doom.Doom, now: doom.Doom) => {
@@ -106,10 +116,13 @@ const sameBox = (asked: doom.Doom, now: doom.Doom) => {
 
 type Editor = Pick<EditorClient, "deck" | "push" | "saved" | "view">
 
-const outIn = (view: doom.Doom) =>
-  [...view.nodes.values()].flatMap((layer) =>
-    doom.propOf(layer, "hidden") === true || !stands(view, layer.id) ? [layer.id] : [],
-  )
+const touchedIn = (view: doom.Doom, slide: doom.NodeId | undefined) =>
+  slide === undefined
+    ? []
+    : doom.descendantsOf(view, slide).flatMap((layer) => {
+        const [text, opacity] = [doom.propOf(layer, "text")?.chars ?? "", doom.propOf(layer, "opacity") ?? 1]
+        return doom.propOf(layer, "hidden") === true ? [layer.id] : [layer.id, text, opacity]
+      })
 
 async function askedOver(client: Editor, picture: StoredPicture, node: doom.NodeId, signal: AbortSignal) {
   const waits = AbortSignal.any([signal, AbortSignal.timeout(waitMs)])
@@ -117,7 +130,8 @@ async function askedOver(client: Editor, picture: StoredPicture, node: doom.Node
     await Promise.race([client.saved(), new Promise((resolve) => signal.addEventListener("abort", resolve))])
     const asked = client.view()
     const answer = await screenSwap(client.deck, picture, node, waits)
-    if (sameIds(outIn(asked), outIn(client.view()))) return [asked, answer] as const
+    const slide = doom.slideOf(asked, node)
+    if (sameIds(touchedIn(asked, slide), touchedIn(client.view(), slide))) return [asked, answer] as const
   }
   return [client.view(), undefined] as const
 }

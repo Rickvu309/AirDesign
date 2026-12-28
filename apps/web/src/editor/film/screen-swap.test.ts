@@ -1,7 +1,7 @@
 import type { DeckId, SwappedScreen } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { afterEach, expect, it, vi } from "vitest"
-import { notesNow, noteText, type SwapNote, swapInto, swapNotes, withNotes } from "./screen-swap"
+import { notesNow, noteText, type SwapNote, swapInto, swapNotes, withNotes, withoutParts } from "./screen-swap"
 import { edited, filmWith, layersWith, shot } from "./testing/film-file"
 
 const node = doom.nodeId("s:1")
@@ -23,7 +23,7 @@ const swapped = {
 
 afterEach(() => vi.unstubAllGlobals())
 
-function editor(answer: object, moved?: doom.Doom) {
+function editor(answer: object, moved?: doom.Doom, on = node) {
   const steps: string[] = []
   const pushed: unknown[] = []
   vi.stubGlobal("fetch", async (path: string, { body }: { body: string }) => {
@@ -42,7 +42,7 @@ function editor(answer: object, moved?: doom.Doom) {
       return { ok: true, once: "a", saved: Promise.resolve() } as const
     },
   }
-  return { steps, pushed, end: () => swapInto(client, node, asset, new AbortController().signal, () => {}) }
+  return { steps, pushed, end: () => swapInto(client, on, asset, new AbortController().signal, () => {}) }
 }
 
 it("saves what the person changed, asks for the new parts, and lands them as one edit", async () => {
@@ -75,10 +75,11 @@ it.each([
 })
 
 it("asks again when something was hidden while the answer was on its way", async () => {
-  const hidden = edited(film, [{ node: doom.nodeId("first:2"), prop: "hidden", value: true }])
-  const { steps, pushed, end } = editor({ ok: true, ...swapped }, hidden)
+  const card = doom.nodeId("first:2")
+  const hidden = edited(film, [{ node: card, prop: "hidden", value: true }])
+  const { steps, pushed, end } = editor({ ok: true, ...swapped }, hidden, card)
   expect(await end()).toBe("swapped")
-  expect(steps).toEqual(["saved", "/decks/photo/swap s:1", "saved", "/decks/photo/swap s:1"])
+  expect(steps).toEqual(["saved", "/decks/photo/swap first:2", "saved", "/decks/photo/swap first:2"])
   expect(pushed).toEqual([writes])
 })
 
@@ -165,6 +166,15 @@ it("says what a hidden layer reads now, when a later screenshot gave it other wo
   )
   expect(noteText(now!)).toContain("Tom Reed called")
   expect(noteText(now!)).not.toContain("Oak Works")
+})
+
+it("names each of the hidden layers once their words are no longer the same", () => {
+  const held = notes({ out: [0, 1, 2, 3].map((at) => part("Paid", at)) }, film)
+  expect(nodesOf(held)).toHaveLength(1)
+  const now = notesNow(hiding, held)
+  expect(now.map(({ parts }) => parts.length)).toEqual([3, 1])
+  expect(noteText(now[1]!)).toContain("Line 3")
+  expect(withoutParts(held, now[1]!.parts)[0]!.parts).toHaveLength(3)
 })
 
 it("takes the note about lost moves away when the layers come back", () => {

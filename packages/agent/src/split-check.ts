@@ -26,6 +26,7 @@ type Said = {
   readonly name: string
   readonly text: string
   readonly says: string
+  readonly words: readonly string[]
   readonly isPicture: boolean
   readonly shows: boolean
   readonly isHidden: boolean
@@ -77,20 +78,32 @@ function shotOf(view: doom.Doom, slide: doom.NodeId, reads: Reads): Shot {
     if (sayOf(text) === "") return []
     const isHidden = unseen.has(thing.key)
     const shows = !isHidden && !covers.some((over) => over.at > at && isOver(over.thing, thing))
-    return [{ id: thing.key as doom.NodeId, name: thing.name, text, says: sayOf(text), isPicture, shows, isHidden }]
+    return [
+      {
+        id: thing.key as doom.NodeId,
+        name: thing.name,
+        text,
+        says: sayOf(text),
+        words: wordsOf(text),
+        isPicture,
+        shows,
+        isHidden,
+      },
+    ]
   })
   const under = things.flatMap(({ key, name }) => (inUnseen.has(key) ? [key, name] : []))
   return { said, under: new Set(under) }
 }
 
-const looksLike = (part: string, says: string) => {
-  const [size, words] = [part.split(" ").length, says.split(" ")]
-  return isTelling(part) && words.some((_, at) => misread(words.slice(at, at + size).join(" "), part))
+type Alike = (some: string, part: string) => boolean
+const holds = (part: string, words: readonly string[], isAlike: Alike) => {
+  const size = part.split(" ").length
+  if (words.length < size || !isTelling(part)) return false
+  return words.some((_, at) => at + size <= words.length && isAlike(words.slice(at, at + size).join(" "), part))
 }
-const showsPart = (part: string, { says, isPicture }: Said) =>
-  says === part ||
-  (isTelling(part) && (within(part, says) || letterApart(says, part))) ||
-  (isPicture && (misread(says, part) || looksLike(part, says)))
+const saysPart = (part: string, { says }: Said) => says === part || (isTelling(part) && within(part, says))
+const nearPart = (part: string, { says, words, isPicture }: Said) =>
+  holds(part, words, letterApart) || (isPicture && (misread(says, part) || holds(part, words, misread)))
 
 type Look = {
   readonly before: readonly Said[]
@@ -109,7 +122,8 @@ function leaksIn({ before, after, past, inside }: Look, { away, now, own }: Chec
   const hidden = before.filter(({ id, shows }) => !shows && inside.has(id))
   const secrets = new Set([...taken, ...past, ...hidden.flatMap(({ text }) => linesOf(text).map(sayOf))])
   const saidBefore = new Map(seen.map(({ id, says }) => [id, says]))
-  const alone = (part: string) => !seen.some((each) => showsPart(part, each))
+  const alone = (part: string) => !seen.some((each) => saysPart(part, each))
+  const isOnlyOne = (part: string) => alone(part) && !seen.some((each) => nearPart(part, each))
   const countOf = (texts: readonly string[], text: string) => texts.filter((each) => each === text).length
   const [gone, next] = [away.map(({ says }) => sayOf(says)), now.map(sayOf)]
   const isBack = (secret: string) => {
@@ -119,8 +133,10 @@ function leaksIn({ before, after, past, inside }: Look, { away, now, own }: Chec
   }
   const found = new Set<Said>()
   for (const secret of secrets) {
-    for (const part of partsOf(secret))
-      if (alone(part)) for (const each of shown) if (showsPart(part, each)) found.add(each)
+    for (const part of partsOf(secret).filter(alone)) {
+      const isNear = isOnlyOne(part) ? nearPart : () => false
+      for (const each of shown) if (saysPart(part, each) || isNear(part, each)) found.add(each)
+    }
     if (!alone(secret) && isBack(secret))
       for (const each of shown) if (each.says === secret && saidBefore.get(each.id) !== secret) found.add(each)
   }

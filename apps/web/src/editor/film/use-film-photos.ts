@@ -26,7 +26,7 @@ import {
   withCut,
 } from "./film-photos"
 import { cutOf } from "./photo-cut"
-import { notesNow, type SwapEnd, swapInto, type SwapNote, withNotes } from "./screen-swap"
+import { notesNow, type SwapEnd, swapInto, type SwapNote, withNotes, withoutParts } from "./screen-swap"
 import { isPhotoCut, type PhotoCut, readFilm } from "@/film-read/read-film"
 
 const words = filmCopy.photos
@@ -95,6 +95,7 @@ export function useFilmPhotos(
   const [opening, setOpening] = useState(0)
   const [cutting, setCutting] = useState<ReadonlySet<string>>(new Set())
   const [swapping, setSwapping] = useState<ReadonlySet<doom.NodeId>>(new Set())
+  const [queued, setQueued] = useState(0)
   const [notes, setNotes] = useState<readonly SwapNote[]>([])
   const notesIn = useCallback((view: doom.Doom) => notesNow(view, notes), [notes])
   const trueNotes = useDoomSlice(client, notesIn, sameIds)
@@ -270,13 +271,14 @@ export function useFilmPhotos(
   }
 
   const swapScreen = (node: doom.NodeId, file: File): Promise<SwapEnd> => {
-    const swapped = turn.current.then(() => swap(node, file))
+    const { signal } = left.current
+    setQueued((all) => all + 1)
+    const swapped = turn.current.then(() => swap(node, file, signal)).finally(() => setQueued((all) => all - 1))
     turn.current = swapped.catch(() => {})
     return swapped
   }
 
-  const swap = async (node: doom.NodeId, file: File): Promise<SwapEnd> => {
-    const { signal } = left.current
+  const swap = async (node: doom.NodeId, file: File, signal: AbortSignal): Promise<SwapEnd> => {
     if (client.role() === "can-view" || signal.aborted) return "failed"
     setSwapping((all) => new Set(all).add(node))
     latest.current.say(filmCopy.screens.swapping)
@@ -322,7 +324,7 @@ export function useFilmPhotos(
 
   return {
     coming: coming as readonly ComingPhoto[],
-    busy: opening > 0 || swapping.size > 0 || coming.length > 0,
+    busy: opening > 0 || queued > 0 || coming.length > 0,
     cutting,
     add: (files: readonly File[], slide: doom.NodeId | undefined) => {
       let before = Promise.resolve()
@@ -338,7 +340,7 @@ export function useFilmPhotos(
     swapScreen,
     notes: trueNotes,
     answer: (note: SwapNote, act: boolean) => {
-      setNotes((all) => all.filter(({ id }) => id !== note.id))
+      setNotes((all) => withoutParts(all, note.parts))
       const [now] = notesNow(client.view(), [note])
       if (!act || now === undefined || now.kind === "lost") return
       if (now.kind === "out") push(now.parts.map(({ node }) => ({ node, prop: "hidden", value: null })))
