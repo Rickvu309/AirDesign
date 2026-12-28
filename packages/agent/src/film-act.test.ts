@@ -263,6 +263,7 @@ it("keeps a finger out of sight until its first tap, and one that was there in s
   expect(await first("")).toEqual([0, undefined])
   expect(await first("animate({ target: hand, show: 5 })")).toEqual([0, 0, undefined])
   expect(await first("animate({ target: hand, at: 1, to: { x: 20 } })")).toEqual([undefined, undefined])
+  expect(await first('update({ target: shot, join: "match" })')).toEqual([undefined, undefined])
 })
 
 it("shows a pointer again after a tap hid it", async () => {

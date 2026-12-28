@@ -45,7 +45,9 @@ export async function freeName(
   if (typeof name !== "string" || same(name) === "" || same(name) === same(now)) return name
   const taken = new Set((await at.filmNames()).map(same))
   const others = apartFrom(taken, name, size)
-  if (!taken.has(same(name)) || others.includes(now)) return name
+  if (!taken.has(same(name))) return name
+  if (others.includes(now))
+    return doom.slidesOf(at.view).every(({ id }) => doom.childrenOf(at.view, id).length === 0) ? now : name
   const free = others.find((each) => !taken.has(same(each))) ?? name
   at.noted((view) =>
     doom.deckName(view) === free

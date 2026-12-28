@@ -29,10 +29,19 @@ it("has shots to come until a whole reply with shots in it is there", () => {
     role: "assistant" as const,
     content: [{ type: "tool_use" as const, id: "t", name: "airdesign_execute", input: { script } }],
   })
-  const making = (end: AiraEnd, ...scripts: readonly string[]) =>
-    makingShots({ history: scripts.map(wrote), exchanges: [exchange(end)] })
+  const step = { kind: "tool" as const, id: "t", name: "airdesign_execute", state: "done" as const }
+  const chat = (end: AiraEnd, ...scripts: readonly string[]) => ({
+    history: scripts.map(wrote),
+    exchanges: [{ ...exchange(end), steps: [step] }],
+  })
+  const making = (...asked: Parameters<typeof chat>) => makingShots(chat(...asked))
   expect(making("working")).toBe(true)
   expect(making("working", 'photos({ page: "https://example.com" })')).toBe(true)
   expect(making("working", 'const shot = insert({ kind: "shot", beats: 6 })')).toBe(false)
   expect(making("stopped")).toBe(false)
+  const made = chat("working", 'const shot = insert({ kind: "shot", beats: 6 })')
+  expect(
+    makingShots({ ...made, exchanges: [{ ...exchange("working"), steps: [{ ...step, state: "refused" }] }] }),
+  ).toBe(true)
+  expect(makingShots({ ...made, requestAt: 1 })).toBe(true)
 })

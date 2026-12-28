@@ -5,6 +5,6 @@ export function useShotsToCome(blank: boolean, talk: Pick<AiraNow, "count" | "ma
   const asked = talk?.count ?? 0
   const [first, setFirst] = useState(0)
   if (blank && asked !== first) setFirst(asked)
-  if (!blank && first !== 0 && talk !== null && talk.making !== true) setFirst(0)
+  if (!blank && first !== 0 && talk !== null && asked !== first) setFirst(0)
   return !blank && asked === first && talk?.making === true
 }

@@ -59,10 +59,13 @@ it("names a film apart from the start, and leaves a deck's name as it was given"
   expect(await firstName({ start: {}, from: "other0" as DeckId }, host)).toBeUndefined()
 })
 
-it("takes the name after all when it is asked for once more, and cuts one too long to be told apart", async () => {
+it("takes the name after all when it is asked for once more on a film with shots, and cuts one too long to be told apart", async () => {
   const { landed } = await openFilm(others("Latebird launch", "L".repeat(200)))
-  expect((await landed('variables({ name: "Latebird launch" })')).result.name).toBe("Latebird launch (2)")
-  expect((await landed('variables({ name: "Latebird launch" })')).result.name).toBe("Latebird launch")
+  const named = async () => (await landed('variables({ name: "Latebird launch" })')).result.name
+  expect(await named()).toBe("Latebird launch (2)")
+  expect(await named()).toBe("Latebird launch (2)")
+  await landed('insert({ parent: insert({ kind: "shot", beats: 4 }), kind: "text", text: "Hello" })')
+  expect(await named()).toBe("Latebird launch")
   expect((await landed('variables({ name: "Latebird launch", tempo: 100 })')).result.name).toBe("Latebird launch")
   expect((await landed(`variables({ name: "${"L".repeat(200)}" })`)).result.name).toBe(`${"L".repeat(180)} (2)`)
 })

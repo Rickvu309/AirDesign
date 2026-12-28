@@ -80,19 +80,23 @@ export function airaNow(exchanges: readonly AiraExchange[], answering: boolean, 
   }
 }
 
-export function makingShots({ history, exchanges }: Pick<AiraChat, "history" | "exchanges">): boolean {
-  if (exchanges.at(-1)?.end !== "working") return false
-  return !history.some(
-    ({ role, content }) =>
-      role === "assistant" &&
-      typeof content !== "string" &&
-      content.some(
-        (block) =>
-          block.type === "tool_use" &&
-          typeof block.input.script === "string" &&
-          /kind:\s*["']shot["']/u.test(block.input.script),
-      ),
-  )
+const shotIn = /kind:\s*["']shot["']/u
+
+export function makingShots({
+  history,
+  exchanges,
+  requestAt = 0,
+}: Pick<AiraChat, "history" | "exchanges" | "requestAt">): boolean {
+  const last = exchanges.at(-1)
+  if (last?.end !== "working") return false
+  const landed = new Set(last.steps.flatMap((step) => (step.kind === "tool" && step.state === "done" ? [step.id] : [])))
+  return !history.slice(requestAt).some(({ role, content }) => {
+    if (role !== "assistant" || typeof content === "string") return false
+    const shots = content.filter(
+      (block) => block.type === "tool_use" && typeof block.input.script === "string" && shotIn.test(block.input.script),
+    )
+    return shots.length > 0 && shots.every((block) => block.type === "tool_use" && landed.has(block.id))
+  })
 }
 
 export type AiraReach = {

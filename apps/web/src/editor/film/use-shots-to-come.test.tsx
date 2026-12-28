@@ -49,6 +49,16 @@ it.each<[string, boolean, readonly Seen[]]>([
     ],
   ],
   [
+    "waits again when the first request is tried again",
+    true,
+    [
+      [true, asked(1)],
+      [false, asked(1)],
+      [false, asked(1, false)],
+      [false, asked(1)],
+    ],
+  ],
+  [
     "says nothing of the first request of a new chat",
     false,
     [

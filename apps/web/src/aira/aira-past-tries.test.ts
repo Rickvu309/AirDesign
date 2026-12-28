@@ -32,6 +32,7 @@ const states = async (...asked: Parameters<typeof turn>) =>
 it("says nothing of a last touch that was refused on a video she just made", async () => {
   expect(await states([making, touch], [landed, refusal("field")])).toEqual(["done"])
   expect(await states([making, 'animate("n:1", [])'], [landed, refusal("dead")])).toEqual(["done"])
+  expect(await states([making, `${touch}\nscreenshot()`], [landed, refusal("field")])).toEqual(["done"])
 })
 
 it.each([
@@ -40,6 +41,9 @@ it.each([
   ["another shape was asked", 'format({ to: "9:16" })', "field"],
   ["the music was asked", 'variables({ music: "calm" })', "field"],
   ["the person changed that layer", touch, "person-protected"],
+  ["a change of words was lost", 'update("n:1", { text: "Free until June" })', "field"],
+  ["the connection was lost", touch, "unreached"],
+  ["the account is full", touch, "full"],
 ])("still says it when %s", async (_why, last, reason) => {
   expect(await states([making, last], [landed, refusal(reason)])).toEqual(["done", "refused"])
 })
