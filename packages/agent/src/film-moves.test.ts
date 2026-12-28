@@ -95,6 +95,41 @@ it("moves everything from a beat on, with the camera, and leaves what is tied to
   expect(read.camera.map(({ at }: { at: number }) => at)).toEqual([0, 5.5])
 })
 
+const waiting = "[{ at: 0, y: 0 }, { at: 1, y: -30 }, { at: 4, y: -30 }, { at: 5, y: 0 }]"
+
+it.each([
+  ["a rest gets shorter, and what follows it comes sooner", "after: opens", "from: 6, by: -2", [0, 1, 2, 3]],
+  ["a rest gets longer", "after: opens", "from: 6, by: 1", [0, 1, 5, 6]],
+  ["a rest is gone, and never less than gone", "after: opens", "from: 6, by: -4", [0, 1, 1, 2]],
+  ["a movement under way keeps its length", "after: opens", "from: 2.5, by: 2", [0, 1, 4, 5]],
+  ["a move that goes along with its cause keeps its steps", "with: late, plus: -1", "from: 6, by: 2", [0, 1, 4, 5]],
+  ["a move that ends as another starts keeps its steps", "before: late, plus: 1", "from: 4, by: 1", [0, 1, 4, 5]],
+  ["a move after the shift is left whole", "at: 6", "from: 6, by: -2", [0, 1, 4, 5]],
+])("shifts inside a move that waits: %s", async (_, start, asked, steps) => {
+  const { landed } = await openFilm()
+  const { result } = await landed(`${shot}
+    const opens = animate({ target: card, at: 1, for: 1, from: { opacity: 0 } })
+    const late = animate({ target: hand, at: 6, for: 1, to: { x: 5 } })
+    animate({ target: send, ${start}, steps: ${waiting} })
+    shift({ shot, ${asked} })
+    get({ target: shot }).moves[send].moves[0].steps.map(({ at }) => at)`)
+  expect(result).toEqual(steps)
+})
+
+it("shortens the rest of one move, and leaves the one that waits for its end as it was", async () => {
+  const { landed } = await openFilm()
+  const { result } = await landed(`${shot}
+    const first = animate({ target: card, at: 0, steps: ${waiting} })
+    animate({ target: send, after: first, plus: -1.5, steps: ${waiting} })
+    shift({ shot, from: 4, by: -2 })
+    const { moves } = get({ target: shot })
+    ;[card, send].map((layer) => moves[layer].moves[0].steps.map(({ at }) => at))`)
+  expect(result).toEqual([
+    [0, 1, 2, 3],
+    [0, 1, 4, 5],
+  ])
+})
+
 it("carries a layer of one shot into the next, once, and says what joins them", async () => {
   const { landed, run } = await openFilm()
   const { result } = await landed(`${shot}

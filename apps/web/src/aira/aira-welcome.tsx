@@ -7,6 +7,8 @@ import { useOpenProduct } from "@/lib/open-product"
 import type { Product } from "@airdesign/doom"
 
 export type WelcomePlace = "centered" | "docked"
+type WelcomeContext = keyof (typeof airaStarters)[Product]
+export type WelcomeSuggestions = Readonly<Partial<Record<WelcomeContext, readonly string[]>>>
 export type WelcomeStarter = { readonly label: string; readonly onPick: () => void }
 
 export function AiraWelcome({
@@ -15,13 +17,15 @@ export function AiraWelcome({
   context = "empty",
   place = "centered",
   starter,
+  suggestions,
   onStarter,
 }: {
   off?: boolean
   notOffered?: boolean
-  context?: keyof (typeof airaStarters)[Product]
+  context?: WelcomeContext
   place?: WelcomePlace
   starter?: WelcomeStarter | undefined
+  suggestions?: WelcomeSuggestions | undefined
   onStarter: (text: string) => void
 }) {
   const product = useOpenProduct()
@@ -35,7 +39,10 @@ export function AiraWelcome({
       ? null
       : [
           ...(starter === undefined ? [] : [starter]),
-          ...airaStarters[product][context].map((label) => ({ label, onPick: () => onStarter(label) })),
+          ...(suggestions?.[context] ?? airaStarters[product][context]).map((label) => ({
+            label,
+            onPick: () => onStarter(label),
+          })),
         ].map(({ label, onPick }) => (
           <Button
             key={label}

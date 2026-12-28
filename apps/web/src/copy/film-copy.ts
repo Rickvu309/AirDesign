@@ -45,6 +45,24 @@ export const filmCopy = {
     remove: (name: string) => `Remove ${name}`,
     connect: "Connect your own agent on Home, then ask it for a film.",
   },
+  starters: {
+    film: {
+      opening: (words: string) => `Make “${words}” hit harder`,
+      pressed: (button: string) => `Go closer when “${button}” is pressed`,
+      shorter: (seconds: number) => `Cut it to ${String(seconds)} seconds`,
+    },
+    anyFilm: {
+      opening: "Make the opening bolder",
+      moment: "Give it one great moment",
+      time: "Let the ending stand longer",
+    },
+    shot: {
+      opening: (words: string) => `Make “${words}” larger`,
+      pressed: (button: string) => `Go closer on “${button}”`,
+      shorter: (seconds: number) => `Cut this part to ${String(seconds)} seconds`,
+    },
+    anyShot: { opening: "Make this part bolder", moment: "Move the camera closer", time: "Give this part more time" },
+  },
   browser: "This browser can't play films. Open this film in the latest Chrome, Edge or Safari.",
   closed: "The film couldn't open.",
   drawing: "Part of this film couldn't be drawn.",

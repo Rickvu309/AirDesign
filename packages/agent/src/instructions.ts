@@ -12,7 +12,7 @@ export const bundledGuides = {
 export const carriedGuides = {
   deck: bundledGuides.deck,
   page: ["air-mode", "new-ad", "ad", "new-page", "execute", "look"],
-  motion: bundledGuides.motion,
+  motion: ["film-quick", "film-moves"],
 } as const satisfies Readonly<Record<Product, readonly string[]>>
 
 const listed = (names: readonly string[]) => {
@@ -30,7 +30,7 @@ const openings = {
     "Use airdesign_execute to read and edit it.",
   ],
   motion: [
-    "AirDesign makes slide decks, pages and films. The file open now is a film, made of shots from the person's own photos. The tools call the film a deck and a shot a slide. Leave out the guide named execute that a tool may send you to: `film` holds all that a script on a film can do.",
+    "AirDesign makes slide decks, pages and films. The file open now is a film, made from the screens of the person's own app or from photos of their product. The tools call the film a deck and a shot a slide. Leave out the guide named execute that a tool may send you to: `film-moves` holds what a script on a film can do.",
     "Use airdesign_execute to read and edit it.",
   ],
 } as const satisfies Readonly<Record<Product, readonly [string, string]>>
@@ -46,10 +46,16 @@ const others = {
     "Read `film-ideas` with airdesign_read_skill once you have chosen your idea. For an app, a web app or a tool, read `film-apps` first and work through it instead of `film`.",
 } as const satisfies Readonly<Record<Product, string>>
 
-const noteOn = (product: Product, names: readonly string[]) =>
-  `The guides ${listed(names)} follow in full, so design from them without reading them again. ${others[product]}`
+const carriedOthers = {
+  ...others,
+  motion:
+    "They are all you need for a film of an app, a web app or a tool, also where they or another guide name `photo` or `film-apps`. For a thing that was photographed, such as a cup or a shoe, read `film` with airdesign_read_skill and work through it instead of `film-quick`.",
+} as const satisfies Readonly<Record<Product, string>>
 
-export const bundledNote = (product: Product) => noteOn(product, bundledGuides[product])
+const noteOn = (names: readonly string[], rest: string) =>
+  `The guides ${listed(names)} follow in full, so design from them without reading them again. ${rest}`
+
+export const bundledNote = (product: Product) => noteOn(bundledGuides[product], others[product])
 
 export const instructions = [
   openings.deck[0],
@@ -86,7 +92,7 @@ export function bundledPages(product: Product): string {
 export function carriedInstructions(product: Product): string {
   const [opening, execute] = openings[product]
   const names = carriedGuides[product]
-  return [opening, noteOn(product, names), execute, ...closing, "", inFull(product, names)].join("\n")
+  return [opening, noteOn(names, carriedOthers[product]), execute, ...closing, "", inFull(product, names)].join("\n")
 }
 
 export const productNotes = {
@@ -95,7 +101,7 @@ export const productNotes = {
     "Unless your instructions already hold it, read `new-page` with airdesign_read_skill before you design: it brings every guide a page needs. For an ad, read `new-ad` as well.",
   ],
   motion: [
-    "It is a film, and its slides are its shots. Unless your instructions already hold it, read `new-film` with airdesign_read_skill before you direct: it brings every guide a film needs.",
+    "It is a film, and its slides are its shots. Unless your instructions already hold it or `film-quick`, read `new-film` with airdesign_read_skill before you direct: it brings every guide a film needs.",
   ],
 } as const satisfies Readonly<Record<Product, readonly string[]>>
 

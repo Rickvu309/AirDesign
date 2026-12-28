@@ -11,7 +11,8 @@ import { useWatched, type RunSlides } from "@/aira/aira-run-views"
 import { AiraPlanDock } from "@/aira/aira-plan-dock"
 import { AiraComposer } from "@/aira/aira-composer"
 import { AiraQueue, type QueuedRequest } from "@/aira/aira-queue"
-import { targetKey, type AiraRequest, type AiraTarget } from "@/aira/aira-target"
+import type { AiraRequest, AiraTarget } from "@/aira/aira-target"
+import { useTargetUntilDismissed } from "@/aira/use-target-until-dismissed"
 import { ExchangeView, retryable } from "@/aira/aira-reply"
 import { resetsWhen } from "@/aira/aira-usage"
 import { AiraWelcome, type WelcomePlace } from "@/aira/aira-welcome"
@@ -59,6 +60,7 @@ export function AiraPanel({
   remote,
   onNow,
   starter,
+  suggestions,
   photos,
   opening,
 }: {
@@ -87,11 +89,7 @@ export function AiraPanel({
   const [draft, setDraft] = useKeptDraft(deck, start.draft)
   const attached = useAiraFiles(start.files ?? [], () => field.current?.focus())
   const [queued, setQueued] = useState<readonly QueuedRequest[]>(start.queued ?? [])
-  const selection = selected ?? start.target
-  const selectedKey = selection === undefined ? undefined : targetKey(selection)
-  const [dismissal, setDismissal] = useState({ key: selectedKey, dismissed: false })
-  if (dismissal.key !== selectedKey) setDismissal({ key: selectedKey, dismissed: false })
-  const target = dismissal.key === selectedKey && dismissal.dismissed ? undefined : selection
+  const { target, dismiss } = useTargetUntilDismissed(selected ?? start.target)
   const [undoing, setUndoing] = useState(false)
   const [settling, setSettling] = useState(false)
   const [activity, setActivity] = useState<ReplyActivity | undefined>(start.activity)
@@ -432,6 +430,7 @@ export function AiraPanel({
           context={target !== undefined ? "selection" : hasSlides ? "deck" : "empty"}
           place={welcome}
           starter={starter}
+          suggestions={suggestions}
           onStarter={prefill}
         />
       ) : (
@@ -490,7 +489,7 @@ export function AiraPanel({
         opening={open}
         target={target}
         onRemoveTarget={() => {
-          setDismissal({ key: selectedKey, dismissed: true })
+          dismiss()
           field.current?.focus()
         }}
         answering={answering}
