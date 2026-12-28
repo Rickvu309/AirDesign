@@ -249,3 +249,4 @@ export function useFilmPlayer(files: FilmFiles, film: AnyFilm | null) {
 }
 
 export type FilmPlayer = ReturnType<typeof useFilmPlayer>
+export type WatchPlayer = Pick<FilmPlayer, "player" | "trouble" | "drawn">

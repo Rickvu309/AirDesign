@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import { DoomSlide } from "@airdesign/render"
 import { LayoutTemplate, X } from "lucide-react"
-import { useState, type FormEvent, type RefObject } from "react"
+import { useState, type FormEvent, type ReactNode, type RefObject } from "react"
 import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
 import { Input } from "@/components/ui/input"
@@ -32,6 +32,7 @@ export function ShareBody({
   canMakeTemplate,
   onMakingStep,
   onClose,
+  first,
 }: {
   readonly share: ShareState
   readonly actions: ShareActions
@@ -41,6 +42,7 @@ export function ShareBody({
   readonly canMakeTemplate: boolean
   readonly onMakingStep: () => void
   readonly onClose: () => void
+  readonly first?: ReactNode
 }) {
   const product = useOpenProduct()
   const [staged, setStaged] = useState<GeneralAccess | null>(null)
@@ -57,6 +59,13 @@ export function ShareBody({
   const access = staged ?? share.access
   const deckAccess: "restricted" | "everyone" = access === "restricted" ? "restricted" : "everyone"
   const manage = share.manage
+  const linkFirst = first !== undefined && !isTemplate
+  const copyLabel = (
+    <>
+      <CopyIconSwap copied={copied} />
+      <span>{copied ? templateCopy.linkCopied : templateCopy.copyLink}</span>
+    </>
+  )
 
   const submitInvite = (event: FormEvent) => {
     event.preventDefault()
@@ -109,7 +118,15 @@ export function ShareBody({
 
   return (
     <div>
-      <div className="flex max-h-[72dvh] flex-col gap-5 overflow-y-auto overscroll-contain px-5 py-5">
+      {first}
+      {linkFirst ? (
+        <div className="flex border-b border-line px-5 pb-4 *:h-12 *:flex-1">
+          <Button ref={primaryButton} type="button" variant="outline-field" size="dialog-press" onClick={copyLink}>
+            {copyLabel}
+          </Button>
+        </div>
+      ) : null}
+      <div className="flex max-h-[var(--share-room,72dvh)] flex-col gap-5 overflow-y-auto overscroll-contain px-5 py-5">
         {isTemplate && share.unpublished === true ? (
           <div className="flex items-center justify-between gap-3 rounded-xl bg-blue-tint px-3.5 py-2.5">
             <span className="text-[length:var(--type-dense)] font-medium text-tint-text">
@@ -319,61 +336,57 @@ export function ShareBody({
         </div>
       </div>
 
-      <div
-        className={cn(
-          "flex h-15 items-center gap-3 border-t border-line px-5",
-          isTemplate || !canMakeTemplate ? "justify-end" : "justify-between",
-        )}
-      >
-        {!isTemplate ? (
-          <>
-            {canMakeTemplate ? (
-              <Button variant="quiet" size="entry" data-make-template-entry onClick={onMakingStep}>
-                <LayoutTemplate className="size-4 text-muted-foreground" aria-hidden="true" />
-                <span>{templateCopy.makeTemplate}</span>
-              </Button>
-            ) : null}
-            <Button ref={primaryButton} type="button" variant="signature" size="dialog-link" onClick={copyLink}>
-              <CopyIconSwap copied={copied} />
-              <span>{copied ? templateCopy.linkCopied : templateCopy.copyLink}</span>
-            </Button>
-          </>
-        ) : (
-          <div className="flex items-center gap-2">
-            {access === "community" ? (
-              <Button type="button" variant="outline-field" size="dialog-link" onClick={copyLink}>
-                <CopyIconSwap copied={copied} positiveCheck />
-                <span>{copied ? templateCopy.linkCopied : templateCopy.copyLink}</span>
-              </Button>
-            ) : null}
-            <Button
-              ref={primaryButton}
-              type="button"
-              variant="signature"
-              size={access === "community" ? "dialog-press" : "dialog-link"}
-              disabled={publishing}
-              onClick={
-                access === "community"
-                  ? () => publish(() => actions.publish({ name: listingTitle, description, tags }), true)
-                  : copyLink
-              }
-            >
-              {access === "community" ? (
-                publishing ? (
-                  templateCopy.publishing
-                ) : (
-                  templateCopy.publishTemplate
-                )
-              ) : (
-                <>
-                  <CopyIconSwap copied={copied} />
-                  <span>{copied ? templateCopy.linkCopied : templateCopy.copyLink}</span>
-                </>
+      {linkFirst && !canMakeTemplate ? null : (
+        <div
+          className={cn(
+            "flex h-15 items-center gap-3 border-t border-line px-5",
+            isTemplate || !canMakeTemplate ? "justify-end" : "justify-between",
+          )}
+        >
+          {!isTemplate ? (
+            <>
+              {canMakeTemplate ? (
+                <Button variant="quiet" size="entry" data-make-template-entry onClick={onMakingStep}>
+                  <LayoutTemplate className="size-4 text-muted-foreground" aria-hidden="true" />
+                  <span>{templateCopy.makeTemplate}</span>
+                </Button>
+              ) : null}
+              {linkFirst ? null : (
+                <Button ref={primaryButton} type="button" variant="signature" size="dialog-link" onClick={copyLink}>
+                  {copyLabel}
+                </Button>
               )}
-            </Button>
-          </div>
-        )}
-      </div>
+            </>
+          ) : (
+            <div className="flex items-center gap-2">
+              {access === "community" ? (
+                <Button type="button" variant="outline-field" size="dialog-link" onClick={copyLink}>
+                  <CopyIconSwap copied={copied} positiveCheck />
+                  <span>{copied ? templateCopy.linkCopied : templateCopy.copyLink}</span>
+                </Button>
+              ) : null}
+              <Button
+                ref={primaryButton}
+                type="button"
+                variant="signature"
+                size={access === "community" ? "dialog-press" : "dialog-link"}
+                disabled={publishing}
+                onClick={
+                  access === "community"
+                    ? () => publish(() => actions.publish({ name: listingTitle, description, tags }), true)
+                    : copyLink
+                }
+              >
+                {access === "community"
+                  ? publishing
+                    ? templateCopy.publishing
+                    : templateCopy.publishTemplate
+                  : copyLabel}
+              </Button>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   )
 }

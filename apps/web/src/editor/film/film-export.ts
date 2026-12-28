@@ -3,6 +3,7 @@ import type { OpenFilm } from "@airdesign/film"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { saveFile } from "@/lib/save-file"
 import type { AnyFilm } from "@/film-read/read-film"
+import type { VideoFile } from "./send-video"
 
 export const videoSizes = [720, 1080, 2160] as const
 type VideoSize = (typeof videoSizes)[number]
@@ -10,7 +11,7 @@ export const videoQualities = ["quick", "best"] as const
 type VideoQuality = (typeof videoQualities)[number]
 export type VideoWish = { readonly size: VideoSize; readonly quality: VideoQuality }
 type Video = { readonly name: string; readonly shape: doom.FilmShape; readonly film?: AnyFilm }
-type Saved = { readonly shape: doom.FilmShape; readonly save: () => void }
+type Saved = { readonly shape: doom.FilmShape; readonly file: VideoFile; readonly save: () => void }
 type Row = { readonly shape: doom.FilmShape; readonly at: number; readonly count: number }
 export type Flash = { readonly shape: doom.FilmShape; readonly from: number; readonly to: number }
 export type ExportTime = number | "soon" | "unknown" | null
@@ -130,10 +131,11 @@ export function useFilmExport(player: Exporter | null, time: Pick<Performance, "
           },
         })
         if (!live()) return
-        const save = () => saveFile({ blob, name })
+        const file = { blob, name }
+        const save = () => saveFile(file)
         save()
         mine.done = {
-          saves: [...mine.done.saves, { shape, save }],
+          saves: [...mine.done.saves, { shape, file, save }],
           flashes: [...mine.done.flashes, ...flashes],
         }
       }

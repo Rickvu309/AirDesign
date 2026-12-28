@@ -31,6 +31,7 @@ public:
   - editor.tsx
   - editor-sample.tsx
   - editor-screens.tsx
+  - film-share.tsx
   - film-talk.tsx
   - guest-page.tsx
   - phone-photo.tsx
@@ -38,9 +39,11 @@ public:
   - shared-deck-screens.tsx
   - template-mode-screens.tsx
 door:
+  film-share.tsx:
+    film/film-share.tsx: [FilmShare]
   film-talk.tsx:
     film/film-talk.tsx: [FilmTalk]
   guest-page.tsx:
     guest/index.ts: [GuestPage, GuestView]
-max_public_names: 19
+max_public_names: 20
 max_lines: 1390

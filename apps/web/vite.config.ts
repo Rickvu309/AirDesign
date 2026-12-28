@@ -224,7 +224,7 @@ export default defineConfig(({ command }) => ({
                   },
                   {
                     name: "first-screen",
-                    test: /\/apps\/web\/src\/(?:components\/ui\/(?:input|action-pill)|copy\/shortcut-copy|lib\/(?:doom-slice|screen-layout|use-width)|film-read\/[\w-]+|film-watch\/watched-film)\.tsx?$/,
+                    test: /\/apps\/web\/src\/(?:components\/ui\/(?:input|action-pill|copy-icon-swap)|copy\/shortcut-copy|lib\/(?:doom-slice|screen-layout|use-width)|film-read\/[\w-]+|film-watch\/watched-film)\.tsx?$/,
                     priority: -1,
                     includeDependenciesRecursively: true,
                   },

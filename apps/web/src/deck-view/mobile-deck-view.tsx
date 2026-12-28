@@ -169,13 +169,14 @@ type Shown = {
 
 function FilmLayout(shown: Shown) {
   const [busy, setBusy] = useState(false)
+  const [head, setHead] = useState<HTMLElement | null>(null)
   const stuck = useNewerReload(shown.client, busy)
   return (
     <OpenProduct value="motion">
-      <DeckHead client={shown.client} />
+      <DeckHead client={shown.client} end={<span ref={setHead} />} />
       <div className="relative flex min-h-0 flex-1 flex-col">
         <Suspense fallback={<div aria-busy="true" className="flex-1" />}>
-          <FilmView {...shown} Slide={ChatSlide} onBusy={setBusy} />
+          <FilmView {...shown} Slide={ChatSlide} head={head} onBusy={setBusy} />
         </Suspense>
         {stuck ? <PhoneNewer client={shown.client} /> : null}
       </div>
