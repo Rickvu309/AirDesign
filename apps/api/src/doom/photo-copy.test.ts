@@ -142,6 +142,20 @@ it("reads a stored copy once, however many people ask for it together and howeve
   expect(await ask(0)).toBeInstanceOf(Uint8Array)
 }, 60_000)
 
+it("copies a still photo whose own data happens to spell the mark of a moving picture", async () => {
+  const store = new LocalOriginalStore()
+  const mark = Buffer.from("acTL")
+  const [jpeg, png] = await Promise.all([grain(1600, 1200).jpeg().toBuffer(), grain(1600, 1200).png().toBuffer()])
+  const spelled = [
+    Buffer.concat([jpeg.subarray(0, 2), Buffer.from([0xff, 0xfe, 0, 6]), mark, jpeg.subarray(2)]),
+    Buffer.concat([png, mark]),
+  ]
+  for (const [at, photo] of spelled.entries())
+    expect(
+      smaller(await photoOf(originalOf(photo), shrinking(store, `media/spelled/${String(at)}`), patient), photo),
+    ).toBe(true)
+}, 60_000)
+
 it("keeps a photo whole when it moves, or when it is already small", async () => {
   const store = new LocalOriginalStore()
   const still = await grain(900, 700).png().toBuffer()
