@@ -109,13 +109,22 @@ export function sitePage(html: string, page: URL): SitePage {
   }
 }
 
-function groundOf(from: Element, valuesOf: Read, isWhole: boolean): string | undefined {
-  for (let up: Element | undefined = from; up !== undefined; up = parentOf(up)) {
+function groundOf(
+  from: Element | undefined,
+  valuesOf: Read,
+  isPlain: boolean,
+  ink: string | undefined,
+): string | undefined {
+  for (let up = from; up !== undefined; up = parentOf(up)) {
     const values = valuesOf(up)
     if (isClear(values)) continue
-    return (values.get("background-image") ?? "none") === "none" ? solid(values.get("background-color")) : undefined
+    const isBar = up.tagName === "header" || up.tagName === "nav"
+    const page = isBar ? groundOf(parentOf(up), valuesOf, isPlain, ink) : undefined
+    const own =
+      (values.get("background-image") ?? "none") === "none" ? solid(values.get("background-color")) : undefined
+    return [page, own].find((color) => color !== undefined && color !== ink)
   }
-  return isWhole && !/dark/.test(valuesOf(from).get("color-scheme") ?? "") ? solid("white") : undefined
+  return isPlain ? [solid("white")].find((color) => color !== ink) : undefined
 }
 
 function lookOf(root: Element, all: readonly Element[], valuesOf: Read, isWhole: boolean): Omit<SiteLook, "twoLooks"> {
@@ -133,11 +142,12 @@ function lookOf(root: Element, all: readonly Element[], valuesOf: Read, isWhole:
     if (color !== undefined && !colors.some((each) => each.part === part && each.color === color))
       colors.push({ part, color })
   }
-  const inkOf = (values: Values) => solid(values.get("color") ?? (isWhole ? "black" : undefined))
+  const isPlain = isWhole && !/dark/.test(valuesOf(root).get("color-scheme") ?? "")
+  const inkOf = (values: Values) => solid(values.get("color") ?? (isPlain ? "black" : undefined))
   const shown = (part: SitePart) => seen.find((each) => parts[each.tagName] === part && isShown(each, valuesOf))
   const first = shown("headline") ?? shown("heading") ?? seen.find(({ tagName }) => tagName === "body") ?? root
-  const page = groundOf(first, valuesOf, isWhole)
-  if (page !== inkOf(valuesOf(speaking(first, valuesOf)))) colored("page", page)
+  const page = groundOf(first, valuesOf, isPlain, inkOf(valuesOf(speaking(first, valuesOf))))
+  colored("page", page)
   colored("theme", solid(metaOf("theme-color")))
   for (const element of seen) {
     const part = parts[element.tagName]

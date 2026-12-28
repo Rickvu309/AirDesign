@@ -256,6 +256,9 @@ const placing = new Set(
 const isColour = (word: string) =>
   !picture.test(word) && !/^[-+.\d]|^calc\(/.test(word) && !placing.has(word.toLowerCase()) && !word.startsWith("/")
 
+const fontSize =
+  /^(?:[\d.]+(?:[a-z]+|%)|(?:calc|clamp|min|max)\(|(?:xx?-|xxx-)?(?:small|large)$|medium$|smaller$|larger$)/i
+
 function shorthand(said: string, value: string): readonly string[] {
   if (/^(?:inherit|initial|unset|revert|revert-layer)$/i.test(value)) return [value, value]
   if (said === "background") {
@@ -263,7 +266,7 @@ function shorthand(said: string, value: string): readonly string[] {
     return [color ?? "transparent", picture.test(value) ? value : "none"]
   }
   const words = wordsOf(value)
-  const size = words.findIndex((word) => /^(?:[\d.]+(?:[a-z]+|%)|calc\(|clamp\(|min\(|max\()/i.test(word))
+  const size = words.findIndex((word) => fontSize.test(word))
   const family = words.slice(words[size + 1] === "/" ? size + 3 : size + 1).join(" ")
   const weight = words.slice(0, Math.max(0, size)).find((word) => /^(?:\d{3}|bold)$/i.test(word)) ?? "400"
   return size === -1 || family === "" ? [] : [family, weight]
@@ -354,16 +357,17 @@ export function cascadeOf(sheets: readonly Sheet[]): (element: Element) => Value
     if (bare !== undefined) values.set("font-weight", bare)
     if (element.tagName === "button") {
       values.set("color", "black")
+      values.set("font-weight", "400")
       values.delete("font-family")
     }
     if (element.tagName === "a") values.set("color", "-webkit-link")
     for (const [said, { value }] of won) {
       if (said.startsWith("--")) continue
       const full = settled(said, value, values)
-      if (full === undefined || full === "inherit" || full === "unset" || full === "revert-layer") {
+      if (full === undefined || full === "inherit" || full === "unset") {
         if (inherited.has(said) && above.has(said)) values.set(said, above.get(said) ?? "")
         else values.delete(said)
-      } else if (full !== "currentcolor" || said !== "color") values.set(said, full)
+      } else if (!full.startsWith("revert") && (full !== "currentcolor" || said !== "color")) values.set(said, full)
     }
     known.set(element, values)
     return values

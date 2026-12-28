@@ -20,7 +20,7 @@ const longestSelector = 400
 const mostSelectors = 60
 const longestValue = 2_000
 const looks =
-  /^(?:--[\w-]+|color|color-scheme|background(?:-color|-image)?|font(?:-family|-weight)?|text-transform|display|visibility|position|clip|clip-path)$/
+  /^(?:--[\w-]+|color|color-scheme|background(?:-color|-image)?|font(?:-family|-weight)?|text-transform|display|visibility|position|left|clip|clip-path)$/
 const special = /["'(){};]|\/\*|\\/g
 const carries = /^@(?:media|supports|layer|container|scope|starting-style)\b/i
 
@@ -67,7 +67,7 @@ const applies = (name: string, asked: string) =>
   name === "@media"
     ? mediaFits(asked)
     : name === "@supports"
-      ? !/^\s*not\b/i.test(asked)
+      ? !/^[\s(]*not\b/i.test(asked)
       : name !== "@starting-style" && name !== "@container"
 
 export function commaList(text: string): readonly string[] {

@@ -17,6 +17,7 @@ export type PageFound =
 const siteAgent = "AirDesign-image-fetch/1"
 const pageWait = 7_000
 const pageCap = 1_500_000
+const charsetWithin = 100_000
 const pictureWait = 4_000
 const pictureCap = 1_500_000
 const sheetWait = 4_000
@@ -118,12 +119,15 @@ async function shownOf({ url, alt }: Named, page: URL, net: PinnedNet, over: Abo
 }
 
 function pageText(bytes: Uint8Array): string {
-  const start = new TextDecoder("latin1").decode(bytes.subarray(0, 2_048))
-  const [, named = ""] = /<meta\b[^<>]{0,200}?\bcharset\s?=\s?["']?([\w-]{1,40})/i.exec(start) ?? []
+  const start = new TextDecoder("latin1").decode(bytes.subarray(0, charsetWithin))
+  const [, named = "utf-8"] = /<meta\b[^<>]{0,200}?\bcharset\s?=\s?["']?([\w-]{1,40})/i.exec(start) ?? []
   try {
-    return new TextDecoder(named === "" ? "utf-8" : named, { fatal: named === "" }).decode(bytes, { stream: true })
+    const text = new TextDecoder(/^utf-?16/i.test(named) ? "utf-8" : named).decode(bytes)
+    const broken = text.match(/\uFFFD/g)?.length ?? 0
+    const sound = text.match(/[^\0-\x7F\uFFFD]/g)?.length ?? 0
+    return broken > sound ? new TextDecoder("latin1").decode(bytes) : text
   } catch {
-    return new TextDecoder("latin1").decode(bytes)
+    return new TextDecoder().decode(bytes)
   }
 }
 

@@ -103,4 +103,16 @@ describe("a web page's own pictures", () => {
     expect(found).not.toHaveProperty("from")
     expect(JSON.stringify(found)).not.toContain("shot")
   })
+
+  it.each([
+    ["utf-8", "", [0xc3, 0xa9]],
+    ["utf-8 with one broken letter", "", [0xc3, 0xa9, 0xc3, 0xa8, 0xff]],
+    ["an older kind it names", "<meta charset=windows-1252>", [0xe9]],
+    ["an older kind it does not name", "", [0xe9]],
+    ["utf-8 that calls itself utf-16", "<meta charset=utf-16>", [0xc3, 0xa9]],
+  ])("are read beside words written in %s", async (_, head, letters) => {
+    const body = Buffer.concat([Buffer.from(`${head}<img src="/a.jpg"><h1>Caf`), Buffer.from(letters)])
+    const found = await pagePictures(ask, undefined, open(), { ...nets, page: fakeNet(() => ({ body })) })
+    expect(found.ok && found.site?.words[0]?.text).toMatch(/^Café/)
+  })
 })

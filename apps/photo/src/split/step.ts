@@ -38,16 +38,21 @@ export function withoutStep(picture: Bitmap, level: Bitmap, box: Box, { at, left
   const [kept, other] = isLeftWide ? [left, right] : [right, left]
   const [start, end] = isLeftWide ? [at, to] : [from, at]
   const lines = [Math.max(0, Math.floor(box.y) - outside), Math.min(height, Math.ceil(box.y + box.h) + outside)]
-  const cells: number[] = []
-  for (let y = lines[0]!; y < lines[1]!; y += 1) for (let x = start; x < end; x += 1) cells.push((y * width + x) * 3)
-  const away = cells.map((cell) => apart(rgb, cell, other, 0))
-  const ink = away.reduce((most, each) => Math.max(most, each), 1)
-  cells.forEach((cell, index) => {
-    const ground = 1 - away[index]! / ink
-    for (let part = 0; part < 3; part += 1)
-      level.rgb[cell + part] = Math.min(
-        255,
-        Math.max(0, Math.round(rgb[cell + part]! + (kept[part]! - other[part]!) * ground)),
-      )
+  const columns = Array.from({ length: end - start }, (_, at) => start + at)
+  const awayAt = (x: number, y: number) => apart(rgb, (y * width + x) * 3, other, 0)
+  const rows = Array.from({ length: Math.max(0, lines[1]! - lines[0]!) }, (_, at) => lines[0]! + at)
+  const inks = columns.map((x) => rows.reduce((most, y) => Math.max(most, awayAt(x, y)), 1))
+  const near = Math.max(2, Math.round(box.h / 6))
+  columns.forEach((x, at) => {
+    const ink = Math.max(...inks.slice(Math.max(0, at - near), at + near + 1))
+    for (const y of rows) {
+      const cell = (y * width + x) * 3
+      const ground = 1 - awayAt(x, y) / ink
+      for (let part = 0; part < 3; part += 1)
+        level.rgb[cell + part] = Math.min(
+          255,
+          Math.max(0, Math.round(rgb[cell + part]! + (kept[part]! - other[part]!) * ground)),
+        )
+    }
   })
 }

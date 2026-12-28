@@ -17,7 +17,10 @@ export const isLeftOut = (element: Element) =>
 
 const isGone = (values: Values) => values.get("display") === "none" || values.get("visibility") === "hidden"
 const isForReaders = (values: Values) =>
-  values.get("position") === "absolute" && (values.has("clip") || (values.get("clip-path") ?? "none") !== "none")
+  /^(?:absolute|fixed)$/.test(values.get("position") ?? "") &&
+  (/^rect\(\s*[01](?:px)?\b/.test(values.get("clip") ?? "") ||
+    /^inset\(\s*(?:50|100)%/.test(values.get("clip-path") ?? "") ||
+    /^-\d{3,}/.test(values.get("left") ?? ""))
 
 function isFolded(element: Element): boolean {
   const parent = parentOf(element)
@@ -32,6 +35,7 @@ export function isShown(element: Element, valuesOf: Read): boolean {
 
 const cased = (text: string, values: Values) => {
   const how = values.get("text-transform")
+  if (how === "capitalize") return text.replace(/(?<![\p{L}\p{N}'’])\p{L}/gu, (letter) => letter.toUpperCase())
   return how === "uppercase" ? text.toUpperCase() : how === "lowercase" ? text.toLowerCase() : text
 }
 
