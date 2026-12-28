@@ -21,11 +21,11 @@ import { pageLeft, stopAsk, stoppedAnswer } from "@/aira/aira-stop"
 import { filmNow } from "@/aira/aira-film-note"
 import { askQuestion } from "@/aira/aira-ask-question"
 import { hasStep } from "@/aira/aira-called-steps"
-import { filmShapeTurn, type FilmShapeTurn } from "@/aira/aira-film-shape"
+import { type ByHand, filmShapeTurn, type FilmShapeTurn, withHands } from "@/aira/aira-film-shape"
 import { continues, landedIn, runsOf } from "@/aira/aira-landed"
 import { airaStep } from "@/aira/aira-step"
 import { pastTries } from "@/aira/aira-past-tries"
-import { callTool, closeRuns, stopTool, bringsRun, stateOf } from "@/aira/aira-tool-call"
+import { callTool, closeAll, stopTool, bringsRun, stateOf } from "@/aira/aira-tool-call"
 import { personQuestion, personSaid, type Conversation } from "@/aira/aira-person"
 import type { AiraRequest, AiraTarget } from "@/aira/aira-target"
 import { airaCopy, airaFileCopy } from "@/copy/aira-copy"
@@ -125,9 +125,12 @@ export type AskOptions = {
   readonly mint?: () => string
   readonly after?: Promise<AiraChat | undefined>
   readonly opened?: Promise<unknown>
-  readonly pendingFonts?: () => readonly string[]
-  readonly changedSlides?: (runs: readonly string[], rev: number, signal: AbortSignal) => Promise<SlideMarks>
+  readonly pendingFonts?: (() => readonly string[]) | undefined
+  readonly changedSlides?:
+    | ((runs: readonly string[], rev: number, signal: AbortSignal) => Promise<SlideMarks>)
+    | undefined
   readonly conversation?: () => Conversation | undefined
+  readonly byHand?: ByHand | undefined
 }
 
 export function airaChat(deck: string): AiraChat {
@@ -250,7 +253,7 @@ async function converse(
     rpc += 1
     const words = chat.exchanges.map(({ asked }) => asked)
     shaped = filmShapeTurn(film, { deck: chat.deck, asked: words, run: runCall, landed: landedEarly })
-    sent = shaped.opening(opening, chat)
+    sent = shaped.opening(opening, chat, options.byHand)
   }
   const runShaped = shaped?.run ?? runCall
   for (;;) {
@@ -318,6 +321,7 @@ async function converse(
     if (silent && !capped) update({ type: "text", text: notice, fresh: true })
     if (calls.length > 0 || capped) showText()
     update({ type: "replied", ...context, content, usage: turned.usage ?? chat.usage })
+    options.byHand?.heard()
     if (calls.length === 0 && !capped) {
       const rest = signal.aborted ? undefined : await shaped?.rest(chat.history)
       if (rest !== undefined) {
@@ -467,22 +471,16 @@ async function converse(
     if (more !== undefined) update({ type: "add", ...more })
     const instruction = more ?? (capped ? { text: airaContinueRequest } : undefined)
     sent = userMessage(chat.answers, instruction)
+    if (more !== undefined) sent = withHands(sent, options.byHand)
   }
   if (cut !== undefined) {
-    const at = deckOf(cut.call, chat.deck)
-    const landed = await stopAsk(send, ask, { deck: at, once: cut.once })
-    const run = bringsRun(cut.call) ? landed : undefined
-    if (landed !== undefined) update({ type: "landed", run, id: cut.call.id, deck: at })
+    const deck = deckOf(cut.call, chat.deck)
+    const run = await stopAsk(send, ask, { deck, once: cut.once })
+    if (run !== undefined) update({ type: "landed", run: bringsRun(cut.call) ? run : undefined, id: cut.call.id, deck })
   }
   const open = (chat.exchanges.at(-1)?.runs ?? []).filter((runId) => !closed.has(runId))
   const others = (chat.exchanges.at(-1)?.others ?? []).filter(({ run }) => !closed.has(run))
-  const closing = async () => {
-    await closeRuns(send, chat.deck, open, rpc)
-    for (const [at, { deck, run }] of others.entries()) {
-      const rev = await closeRuns(send, deck, [run], rpc + open.length + at)
-      if (rev !== undefined) update({ type: "left", run, rev })
-    }
-  }
-  await Promise.all([stopped, closing()])
+  const left = (told: { readonly run: string; readonly rev: number }) => update({ type: "left", ...told })
+  await Promise.all([stopped, closeAll(send, chat.deck, open, others, rpc, left)])
   return chat
 }

@@ -1,7 +1,7 @@
 import * as doom from "@airdesign/doom"
 import type { DoomDeck } from "@airdesign/live"
 import { pendingDoomFonts, sameSlideView } from "@airdesign/render"
-import { memo, useCallback, useMemo, type ComponentType, type RefObject } from "react"
+import { memo, useCallback, useMemo, type ComponentProps, type ComponentType, type RefObject } from "react"
 import type { AiraTarget } from "@/aira/aira-target"
 import type { AiraPointing } from "@/aira/use-target-until-dismissed"
 import { AiraPanel } from "@/aira/aira-panel"
@@ -62,6 +62,7 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
   photos,
   opening,
   pointing,
+  byHand,
 }: {
   readonly deck: Pick<
     DoomDeck,
@@ -85,6 +86,7 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
   readonly photos?: AiraPhotos
   readonly opening?: AiraOpening | undefined
   readonly pointing?: AiraPointing | undefined
+  readonly byHand?: ComponentProps<typeof AiraPanel>["byHand"]
 }) {
   const undo = useMemo(() => undoAgentRun(deck), [deck])
   const runSlides = useMemo((): RunSlides => {
@@ -120,6 +122,7 @@ export const AiraDeckPanel = memo(function AiraDeckPanel({
       runSlides={runSlides}
       runs={runs}
       changedSlides={async (runs, rev, signal) => slidesChangedByRuns(await viewAtRev(deck, rev, signal), runs)}
+      {...(byHand === undefined ? {} : { byHand })}
       {...(welcome === undefined ? {} : { welcome })}
       {...(start === undefined ? {} : { start })}
       {...(onWorking === undefined ? {} : { onWorking })}

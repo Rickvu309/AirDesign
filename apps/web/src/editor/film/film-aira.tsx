@@ -1,6 +1,6 @@
 import type * as doom from "@airdesign/doom"
 import type { OpenFilm } from "@airdesign/film"
-import { createContext, type RefObject, useCallback, useContext, useMemo } from "react"
+import { createContext, type RefObject, useCallback, useContext, useEffect, useMemo, useRef } from "react"
 import { AiraDeckPanel, type SlidePicture } from "@/aira/aira-deck-panel"
 import type { AiraNow, AiraReach, AiraRemote } from "@/aira/aira-remote"
 import type { AiraTarget } from "@/aira/aira-target"
@@ -10,6 +10,7 @@ import type { EditorClient } from "../deck-session/index"
 import { type EditorStart, ResizablePanel } from "../shell/index"
 import { broughtTo } from "./film-tray"
 import { type AnyFilm, filmOf, type FilmRead, type ReadLayers, readFilm } from "@/film-read/read-film"
+import { handLog } from "./hand-log"
 import { filmSuggestions, sameSuggestions } from "./film-starters"
 import { ratios, ShotPicture } from "./shot-pictures"
 import type { FilmPhotos } from "./use-film-photos"
@@ -84,6 +85,12 @@ export function FilmAira({
   const things = target?.layers.length
   const read = useCallback((view: doom.Doom) => filmSuggestions(view, chosen ?? [], things), [chosen, things])
   const suggestions = useDoomSlice(client, read, sameSuggestions)
+  const hands = useRef<ReturnType<typeof handLog>>(undefined)
+  useEffect(() => {
+    hands.current = handLog(client)
+    return hands.current.close
+  }, [client])
+  const byHand = useMemo(() => ({ say: () => hands.current?.say(), heard: () => hands.current?.heard() }), [])
   return (
     <Drawer value={drawer}>
       <div className={shown ? "contents" : "hidden"}>
@@ -94,6 +101,7 @@ export function FilmAira({
             Slide={ShotThumb}
             target={hasShots ? target : undefined}
             pointing={pointing}
+            byHand={byHand}
             hasSlides={hasShots}
             assetUrl={noPicture}
             slides={slides}

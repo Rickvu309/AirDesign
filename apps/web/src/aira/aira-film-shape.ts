@@ -82,6 +82,13 @@ function withAnswers(called: Called, ran: readonly Ended[], more: readonly Resul
 
 export type FilmShapeTurn = ReturnType<typeof filmShapeTurn>
 
+export type ByHand = { readonly say: () => string | undefined; readonly heard: () => void }
+
+export const withHands = (sent: ModelMessage, byHand: ByHand | undefined): ModelMessage => {
+  const told = byHand?.say()
+  return told === undefined ? sent : withAppNote(sent, told)
+}
+
 export function filmShapeTurn(film: FilmFields | undefined, { deck, asked, run, landed }: Turn) {
   const isNew = film !== undefined && holdsNoShot(film)
   const now = film?.size as Size | undefined
@@ -117,9 +124,13 @@ export function filmShapeTurn(film: FilmFields | undefined, { deck, asked, run, 
     return { ran, told: [...told, ...left] }
   }
   return {
-    opening(sent: ModelMessage, { history, answers }: Pick<AiraChat, "history" | "answers">): ModelMessage {
-      const left = neverRan(history, answers)
-      const told = left === undefined ? sent : withAppNote(sent, left)
+    opening(
+      sent: ModelMessage,
+      { history, answers }: Pick<AiraChat, "history" | "answers">,
+      byHand?: ByHand,
+    ): ModelMessage {
+      const notes = [neverRan(history, answers), byHand?.say()].flatMap((note) => note ?? [])
+      const told = notes.length === 0 ? sent : withAppNote(sent, notes.join("\n"))
       return film === undefined ? told : withFilm(told, JSON.stringify(due ? { ...film, size: wanted } : film))
     },
     async run(call: ToolCall): Promise<Ran> {

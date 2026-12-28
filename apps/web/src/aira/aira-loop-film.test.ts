@@ -138,3 +138,30 @@ it("waits for the whole reply on a deck", async () => {
   await asking(airaChat(deck), "Make it", link, { stopOn: (chat) => chat.exchanges[0]?.steps.length === 1 })
   expect(link.toolsSent()).toEqual([])
 })
+
+it("tells what the person changed by hand until she has answered, also beside a message sent while she works", async () => {
+  let fresh: string | undefined = "HAND x 60 to 150"
+  const byHand = { say: () => fresh, heard: () => (fresh = undefined) }
+  const options = { product: "motion" as const, byHand, show: () => undefined }
+  const gone = new AbortController()
+  gone.abort()
+  const link = scripted([{ lines: [line(opening), ended([opening])] }, done], [film, film, landed(2)])
+  const chat = await askAira(airaChat(deck), "Make it red", { ...options, signal: gone.signal, fetch: link.send })
+  let isAdded = false
+  await askAira(chat, "Put it back", {
+    ...options,
+    signal: new AbortController().signal,
+    fetch: link.send,
+    added: () => {
+      if (isAdded) return undefined
+      isAdded = true
+      fresh = "HAND y 36 to 90"
+      return { text: "And this one", target: undefined }
+    },
+  })
+  const [first, second] = link.turnsSent().map((sent) => JSON.stringify(sent.at(-1)))
+  expect(first).toContain("HAND x 60 to 150")
+  expect(second).toContain("HAND y 36 to 90")
+  expect(second).not.toContain("HAND x 60 to 150")
+  expect(fresh).toBeUndefined()
+})
