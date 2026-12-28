@@ -4,6 +4,7 @@ import { hasLetters } from "./split-units.js"
 const misreadShare = 0.25
 const shortest = 4
 const mostly = 0.5
+const named = 6
 
 const closed = (text: string) => text.replaceAll(/\s+/gu, "")
 export const sameWords = (a: string, b: string) => closed(a) === closed(b)
@@ -26,6 +27,11 @@ export function misread(a: string, b: string): boolean {
   if (one === other) return true
   const long = Math.max(one.length, other.length)
   return long >= shortest && long < 200 && lettersApart(one, other) <= Math.max(1, misreadShare * long)
+}
+
+export function letterApart(a: string, b: string): boolean {
+  const isNear = Math.abs(a.length - b.length) <= 1 && Math.min(a.length, b.length) >= named
+  return isNear && !/\d/u.test(a + b) && lettersApart(a, b) <= 1
 }
 
 const wordsIn = (text: string) => [...new Set(text.toLowerCase().match(/[\p{L}\p{N}]{2,}/gu) ?? [])]

@@ -6,7 +6,7 @@ import { hides, isOver } from "./split-hidden.js"
 import { heldOf, thingsIn } from "./split-like.js"
 import { heldAll } from "./split-match.js"
 import { secretsText, secretsUnder, shownParts } from "./split-piece.js"
-import { misread } from "./split-says.js"
+import { letterApart, misread } from "./split-says.js"
 import type { Doubt, Swap } from "./split-swap.js"
 
 type Reads = ReadonlyMap<string, string>
@@ -89,7 +89,7 @@ const looksLike = (part: string, says: string) => {
 }
 const showsPart = (part: string, { says, isPicture }: Said) =>
   says === part ||
-  (isTelling(part) && within(part, says)) ||
+  (isTelling(part) && (within(part, says) || letterApart(says, part))) ||
   (isPicture && (misread(says, part) || looksLike(part, says)))
 
 type Look = {

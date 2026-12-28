@@ -9,6 +9,10 @@ type Row = readonly [name: string, status: string, amount: string]
 
 const page = splitScreen[0]!
 const plain = splitScreen.find((part) => part.kind === "words") as Words
+const blurred = splitScreen.find((part) => part.kind === "picture" && part.unsure === true) as Extract<
+  SplitPart,
+  { readonly kind: "picture" }
+>
 const columns = [300, 620, 900]
 const menu = ["Overview", "Customers", "Reports", "Settings"]
 
@@ -22,7 +26,11 @@ const words = (id: number, text: string, x: number, y: number): Words => ({
   baseline: y + 14,
   box: { x, y, w: text.length * 9, h: 14 },
 })
-const screen = (rows: readonly Row[], line = "Sent this month") =>
+const unsure = (id: number, text: string, x: number, y: number): SplitPart => {
+  const { parent, name, box } = words(id, text, x, y)
+  return { ...blurred, id, parent, name, text, box }
+}
+const screen = (rows: readonly Row[], line = "Sent this month", read: typeof unsure = words) =>
   ({
     ok: true,
     width: 1200,
@@ -30,7 +38,7 @@ const screen = (rows: readonly Row[], line = "Sent this month") =>
     clear: false,
     layers: [
       { ...page, box: { x: 0, y: 0, w: 1200, h: 1200 } },
-      words(90, line, 300, 40),
+      read(90, line, 300, 40),
       ...menu.map((text, at) => words(91 + at, text, 30, 120 + at * 36)),
       ...rows.flatMap((row, at) =>
         row.map((text, column) => words(at * 3 + column + 1, text, columns[column]!, 120 + at * 48)),
@@ -47,8 +55,8 @@ const [halden, oak, tom, lune]: readonly Row[] = [
 const all = [halden!, oak!, tom!, lune!]
 const without = [halden!, oak!, lune!]
 
-async function filmed(rows: readonly Row[] = all) {
-  const film = await swappedFilm(screen(rows))
+async function filmed() {
+  const film = await swappedFilm(screen(all))
   const shows = (says: string) => film.seen().filter(({ text }) => text?.includes(says) === true).length
   const idOf = (says: string) => film.seen().find(({ text }) => text === says)!.id
   return { ...film, shows, idOf }
@@ -88,6 +96,24 @@ it("hides a line that says a hidden name somewhere else on the screen", async ()
   const { result } = await swap(screen(all, "Reminder sent to Tom Reed, €480"))
   expect(shows("Tom Reed")).toBe(0)
   expect(outOf(result)).toHaveLength(1)
+})
+
+it("hides that line also when the reader is not sure of it and it comes in as a picture", async () => {
+  const { edit, idOf, seen, swap } = await filmed()
+  const place = seen().find(({ text }) => text === "Sent this month")!
+  await edit(`remove({ targets: ["${idOf("Tom Reed")}"] })`)
+  const { result } = await swap(screen(all, "Reminder sent to Tom Reed", unsure))
+  expect(seen().filter(({ x, y }) => x === place.x && y === place.y)).toEqual([])
+  expect(outOf(result)).toHaveLength(1)
+})
+
+it("remembers the old value of a hidden amount that changed", async () => {
+  const { edit, idOf, shows, swap } = await filmed()
+  await edit(`update({ target: "${idOf("€480")}", hidden: true })`)
+  const [changed, line] = [[halden!, oak!, ["Tom Reed", "Late", "€520"], lune!] as const, "€480 is still open"]
+  await swap(screen(changed))
+  await swap(screen(changed, line), screen(changed))
+  expect(shows("€480")).toBe(0)
 })
 
 it("still brings in a new row that only shares a status with a hidden one", async () => {
