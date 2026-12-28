@@ -81,6 +81,16 @@ it("gives the line to the slide a person jumps to, and lets a download that an e
   expect(asked.at(-1)).toBe("1")
 })
 
+it("lets an export go on once a drawing used on two slides has come", async () => {
+  const { views, asked, land } = deckOf(2)
+  const loaded = views.all(["1", "2", "1"])
+  await settle()
+  expect(asked).toEqual(["1", "2"])
+  await land("1")
+  await land("2")
+  expect(await Promise.race([loaded, settle().then(() => "waiting")])).toBe(true)
+})
+
 it("asks for no further drawings once an export is closed", async () => {
   const { views, asked, reading, land } = deckOf(8)
   const stop = new AbortController()

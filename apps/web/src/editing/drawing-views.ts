@@ -114,9 +114,9 @@ export function drawingViews(
     },
     all: (assets: readonly string[], stop?: AbortSignal) =>
       new Promise<boolean>((done) => {
-        let left = assets.length
         let late = setTimeout(done, stalledAfter, false)
         const asking = new Map(assets.map((asset) => [asset, ask(asset)] as const))
+        let left = asking.size
         const settled = () => {
           clearTimeout(late)
           left -= 1
