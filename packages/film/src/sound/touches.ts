@@ -5,7 +5,7 @@ import { decibels, type Felt, type Hand } from "./moves.js"
 
 type Desk = Hand & {
   readonly bus: Bus
-  readonly start: number
+  readonly timeOf: (beat: number) => number
   readonly stop: number
   readonly beat: number
   readonly key: number
@@ -28,20 +28,20 @@ function pressed({ say, any, near }: Desk, at: number, db: number, pan: number) 
   say("up", { at: at + 0.085, db: db - 11, pan, turn: any(), rate: near(0.6), wet: 0.05 })
 }
 
-function written({ say, any, near, roll, start, beat }: Desk, { each = [] }: Cue, db: number, pan: number) {
+function written({ say, any, near, roll, timeOf }: Desk, { each = [] }: Cue, db: number, pan: number) {
   for (const { at, low } of each) {
-    const voice = { at: start + at * beat, pan: pan * 0.5 + roll() * 0.16 - 0.08, turn: any(), wet: 0.04 }
+    const voice = { at: timeOf(at), pan: pan * 0.5 + roll() * 0.16 - 0.08, turn: any(), wet: 0.04 }
     const loud = db + roll() * 5 - 2.5
     if (low === true) say("space", { ...voice, db: loud - 14, rate: near(1) })
     else say("tap", { ...voice, db: loud - 15, rate: near(2) })
   }
 }
 
-function ticked({ say, any, start, beat }: Desk, { each = [], at: only }: Cue, db: number, pan: number) {
+function ticked({ say, any, timeOf }: Desk, { each = [], at: only }: Cue, db: number, pan: number) {
   const all = each.length === 0 ? [{ at: only }] : each
   for (const [index, { at }] of all.entries())
     say("up", {
-      at: start + at * beat,
+      at: timeOf(at),
       db: db - 7 + (4 * index) / all.length,
       pan,
       turn: any(),
@@ -67,7 +67,7 @@ function named({ say, any, tuned, bus, key }: Desk, at: number, db: number) {
 }
 
 export function playCues(cues: readonly Cue[], desk: Desk, speak: Spoken): readonly Felt[] {
-  const { say, any, near, tuned, bus, start, beat } = desk
+  const { say, any, near, tuned, bus, timeOf, beat } = desk
   const felt: Felt[] = []
   let last: { readonly at: number; readonly step: number } | undefined
 
@@ -82,7 +82,7 @@ export function playCues(cues: readonly Cue[], desk: Desk, speak: Spoken): reado
     const all = cue.each ?? [{ at: cue.at }]
     const up = cue.up ?? 0.5
     for (const [index, { at: inside }] of all.entries()) {
-      const at = start + inside * beat
+      const at = timeOf(inside)
       const note = noteAt(at, all.length === 1 ? up : Math.min(1, up * 0.5 + index / Math.max(8, all.length)))
       const ding = cue.sound === "ding"
       say("kalimba", { at, db: db - 2, note: ding ? note + 12 : note, pan, wet: 0.35 })
@@ -100,7 +100,7 @@ export function playCues(cues: readonly Cue[], desk: Desk, speak: Spoken): reado
   for (const cue of each) {
     const { sound, at: inside, loud, pan = 0, long = 0 } = cue
     if (loud <= 0) continue
-    const at = start + inside * beat
+    const at = timeOf(inside)
     const beside = ringing.has(sound)
       ? cues.filter((other) => ringing.has(other.sound) && Math.abs(other.at - inside) < crowd).length
       : 1
