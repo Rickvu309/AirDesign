@@ -29,13 +29,21 @@ export function smallCopies(
   const spent: { readonly url: string; readonly sharp: HTMLImageElement }[] = []
   const queue: (() => void)[] = []
   let reading = 0
+  let place = 0
+  const turn = () =>
+    new Promise<void>((go) => {
+      if (place === 0) queueMicrotask(() => (place = 0))
+      queue.splice(place, 0, go)
+      place += 1
+    })
   const inTurn = async (asset: string) => {
-    if (reading === copiesAtOnce) await new Promise<void>((go) => queue.push(go))
+    if (reading === copiesAtOnce) await turn()
     else reading += 1
     try {
       return away.has(asset) ? await read(asset) : undefined
     } finally {
-      const next = queue.pop()
+      const next = queue.shift()
+      place = Math.max(0, place - 1)
       if (next === undefined) reading -= 1
       else next()
     }

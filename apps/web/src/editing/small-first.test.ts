@@ -202,12 +202,17 @@ it("stays sharp when a copy arrives long after its original", async () => {
   }
 })
 
-it("asks for four copies at a time, the newest wish first", async () => {
+it("asks for four copies at a time, a page of slides from its top, and a later wish before the rest", async () => {
   const { source, copies, asked } = lab()
-  await open(deckOf([one, two, three, four, five, six]), source, [one, two, three, four, five, six])
-  expect(asked).toEqual([one, two, three, four])
-  await copies.get(two)!()
-  expect(asked).toEqual([one, two, three, four, six])
+  const seven = "7".repeat(64)
+  const later = "8".repeat(64)
+  const page = [two, three, four, five, six, seven]
+  const { urls } = await open(deckOf([one], page, [later]), source, [one, ...page])
+  await copies.get(one)!()
+  expect(asked).toEqual([one, two, three, four, five])
+  await act(async () => void urls.paintUrl(later, box))
+  for (const asset of [two, three, four]) await copies.get(asset)!()
+  expect(asked).toEqual([one, two, three, four, five, later, six, seven])
 })
 
 it("keeps the copy when the connection drops before the original, and swaps it once back online", async () => {
