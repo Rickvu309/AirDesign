@@ -72,7 +72,6 @@ import { onceAsked } from "./once-asked"
 import { useLengths } from "./use-lengths"
 import { placeNear } from "./shot-order"
 import { shotSheet } from "./shot-sheet"
-import { drafted, stillThere } from "./shot-draft"
 import { SwapNotes } from "./swap-notes"
 
 const nothingPicked: { readonly slide: doom.NodeId | undefined; readonly selection: Selection } = {
