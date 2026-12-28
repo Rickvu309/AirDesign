@@ -130,7 +130,18 @@ async function layeredFilm(): Promise<string> {
 }
 
 const cardOf = async (deck: string) => (await ask(stack.base, "GET", guestCardPath(deck))).json as Answer
+const nameSize = { width: 1280, height: 672 }
 const pictureOf = (deck: string) => fetch(`${stack.base}${guestCardPicturePath(deck, 1)}`)
+
+async function inkOf(deck: string) {
+  const sent = await pictureOf(deck)
+  const picture = sharp(Buffer.from(await sent.arrayBuffer()))
+  const { width, height } = await picture.metadata()
+  const words = await picture.extract({ left: 60, top: 280, width: 900, height: 140 }).greyscale().stats()
+  expect(words.channels[0]!.min).toBeLessThan(60)
+  expect(words.channels[0]!.max).toBeGreaterThan(240)
+  return { width, height }
+}
 
 it("gives a chat the name and a picture of a film anyone with the link can open, and of nothing else", async () => {
   const deck = await layeredFilm()
@@ -163,8 +174,8 @@ it("gives a chat the name and a picture of a film anyone with the link can open,
   ).toMatchObject({
     ok: true,
   })
-  expect(await cardOf(deck)).toMatchObject({ ok: true, name: "Umfell launch", picture: null })
-  expect((await pictureOf(deck)).status).toBe(404)
+  expect(await cardOf(deck)).toMatchObject({ ok: true, name: "Umfell launch", picture: nameSize })
+  expect(await inkOf(deck)).toEqual(nameSize)
   const after = [
     { node: second, prop: "type", value: "slide" },
     { node: second, prop: "parent", value: { id: startIds.row, at: "b00" } },
@@ -178,6 +189,10 @@ it("gives a chat the name and a picture of a film anyone with the link can open,
   await createDoom(stack.deck, { deck: empty as DeckId }, owner.email, { product: "motion" })
   await linked(empty, "everyone")
   expect(await cardOf(empty)).toMatchObject({ ok: true, picture: null })
+  const typed = [{ node: startIds.deck, prop: "name", value: "Zonelap\nlaunch" }]
+  expect(await stack.edit(owner, empty, typed as never)).toMatchObject({ ok: true })
+  expect(await cardOf(empty)).toMatchObject({ ok: true, picture: nameSize })
+  expect(await inkOf(empty)).toEqual(nameSize)
   const photos = await film()
   await linked(photos, "everyone")
   expect(await cardOf(photos)).toMatchObject({ ok: true, picture: null })
@@ -281,7 +296,7 @@ it("shows a film's template only to a tab that can read it", async () => {
     expect((await asked(path, { template }, "12")).format).toBe(17)
 })
 
-it("promises a chat no picture for a while after one could not be drawn", async () => {
+it("shows a chat the film's name for a while after its picture could not be drawn", async () => {
   const deck = await layeredFilm()
   await linked(deck, "everyone")
   const lost = await stack.upload(owner, deck)
@@ -289,6 +304,7 @@ it("promises a chat no picture for a while after one could not be drawn", async 
     await stack.edit(owner, deck, [{ node: card, prop: "fills", value: painted(lost), base: 2 }] as never),
   ).toMatchObject({ ok: true })
   stack.store.objects.clear()
-  expect((await pictureOf(deck)).status).toBe(404)
-  expect(await cardOf(deck)).toMatchObject({ ok: true, name: "Umfell launch", picture: null })
+  expect(await cardOf(deck)).toMatchObject({ ok: true, picture: { width: 1280, height: 720 } })
+  expect(await inkOf(deck)).toEqual(nameSize)
+  expect(await cardOf(deck)).toMatchObject({ ok: true, name: "Umfell launch", picture: nameSize })
 })

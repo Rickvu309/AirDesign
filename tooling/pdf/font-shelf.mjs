@@ -23,8 +23,10 @@ export const shelvedFamilies = [
 
 export const paintedFamilies = [
   "Barlow Condensed",
+  "Geist",
   "IBM Plex Sans",
   "Inter",
+  "Newsreader",
   "Source Sans 3",
   "Source Serif 4",
   "Source Code Pro",
