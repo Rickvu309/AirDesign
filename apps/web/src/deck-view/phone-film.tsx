@@ -1,9 +1,9 @@
 import * as doom from "@airdesign/doom"
 import type { DoomDeck } from "@airdesign/live"
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react"
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import { createPortal } from "react-dom"
 import type { SlidePicture } from "@/aira/aira-deck-panel"
-import type { AiraNow } from "@/aira/aira-remote"
+import type { AiraNow, AiraRemote } from "@/aira/aira-remote"
 import { useSmallFirstUrls } from "@/editing/use-asset-urls"
 import { useEditingNow } from "@/editing/use-editing-now"
 import { FilmShare } from "@/editor/film-share"
@@ -93,6 +93,7 @@ export function PhoneFilm({
   const [sending, setSending] = useState(false)
   const [player, setPlayer] = useState<WatchPlayer | null>(null)
   const [saving, setSaving] = useState(false)
+  const remote = useRef<AiraRemote | null>(null)
   const writes = useWriting()
   useEffect(() => onBusy(working || sending || saving), [working, sending, saving, onBusy])
   useEffect(() => {
@@ -118,7 +119,14 @@ export function PhoneFilm({
       {head === null || film === null || !edits
         ? null
         : createPortal(
-            <FilmShare client={client} film={player} shown={film} shape={doom.shapeOf(size)} onBusy={setSaving} />,
+            <FilmShare
+              client={client}
+              film={player}
+              shown={film}
+              shape={doom.shapeOf(size)}
+              onBusy={setSaving}
+              onAsk={(text) => remote.current?.write(text)}
+            />,
             head,
           )}
       <div className={cn("shrink-0 bg-canvas pb-3", phoneSpace, starting && "hidden")} data-phone-film>
@@ -169,6 +177,7 @@ export function PhoneFilm({
             onWorking={setWorking}
             onNow={setTalk}
             onSending={setSending}
+            remote={remote}
           />
         </div>
       </div>
