@@ -112,9 +112,13 @@ type Read = {
   readonly cutAt: number | undefined
 }
 
+export function isSteady({ placeAt }: Pick<Places, "placeAt">, layer: string, beat: number, bpm: number): boolean {
+  const [now, next] = [placeAt(layer, beat), placeAt(layer, beat + reading.next)]
+  return Math.hypot(next.x - now.x, next.y - now.y, next.w - now.w) <= (reading.speed * reading.next * 60) / bpm
+}
+
 export function readIn(staged: Staged, places: Places, own: Places, bpm: number): ReadonlyMap<string, Read> {
   const { paths, placeAt, standAt, tall, beats } = places
-  const pace = (reading.speed * reading.next * 60) / bpm
   const reads = new Map<string, Read>()
   for (const [layer, path] of paths) {
     const said = textOf(path.at(-1)!).trim()
@@ -128,8 +132,7 @@ export function readIn(staged: Staged, places: Places, own: Places, bpm: number)
       if (hidden.some(({ start, end, comes, goes }) => (comes || beat > start) && (goes || beat < end))) continue
       const { x, y, w, h, opacity, letter } = placeAt(layer, beat)
       if (opacity < reading.opaque || x >= 1 || y >= tall || x + w <= 0 || y + h <= 0) continue
-      const next = placeAt(layer, beat + reading.next)
-      if (Math.hypot(next.x - x, next.y - y, next.w - w) > pace) continue
+      if (!isSteady(places, layer, beat, bpm)) continue
       high = Math.max(high, letter)
       const [left, right] = [x, 1 - x - w]
       if (letter >= edge.tall && [left, right].every((room) => room > -edge.over && room < edge.room))

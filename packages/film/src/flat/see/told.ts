@@ -3,10 +3,12 @@ import type { Fault } from "../plan/when.js"
 import type { Cue, FlatShot } from "../shot.js"
 import { lastBeat } from "./beats.js"
 import { type Brief, briefsIn } from "./brief.js"
+import { type Covered, coveredIn } from "./covered.js"
 import { type Places, placesIn, staysIn } from "./places.js"
 import { turnsIn, type Staged } from "./staged.js"
 import { nearerIn, usedIn } from "./framing.js"
 import { type Over, oversIn } from "./over.js"
+import { platesIn } from "./plates.js"
 import { type Cut, cutsIn } from "./cut.js"
 import { shownIn } from "./shown.js"
 import { type Small, smallIn } from "./small.js"
@@ -26,6 +28,7 @@ export type ToldShot = {
   readonly briefs: readonly Brief[]
   readonly short: readonly Short[]
   readonly overs: readonly Over[]
+  readonly covered?: Covered
   readonly strays: readonly Stray[]
   readonly edges: readonly string[]
   readonly small?: Small
@@ -91,6 +94,7 @@ type Told = {
   readonly staged: Staged
   readonly reads: ReturnType<typeof readIn>
   readonly overs: readonly Over[]
+  readonly covered?: Covered
   readonly strays: readonly Stray[]
   readonly small?: Small
   readonly cut?: Cut
@@ -114,13 +118,23 @@ export function toldOf(
     const { before } = each
     const places = placesIn(each.played)
     const reads = readIn(each, places, aloneIn(each), bpm)
-    const overs = oversIn(each, places, aloneIn(each), bpm)
+    const plates = platesIn(each, places)
+    const overs = oversIn(plates, places, aloneIn(each), bpm)
+    const covered = coveredIn(plates, each.plan, { places, own: aloneIn(each), bpm })
     const strays = straysIn(each, places, aloneIn(each), bpm)
     const { id, size } = each.plan.shot
-    const [shown, still] = [shownIn(each, places, aloneIn(each)), stills.get(id) ?? []]
+    const [shown, still] = [shownIn(plates, places, aloneIn(each)), stills.get(id) ?? []]
     const said = { turns: each.turns, wide: size.w, bpm }
     const [small, cut] = [smallIn(shown, still, said), cutsIn(shown, still, said)]
-    const seen = { staged: each, reads, overs, strays, ...(small && { small }), ...(cut && { cut }) }
+    const seen = {
+      staged: each,
+      reads,
+      overs,
+      strays,
+      ...(covered && { covered }),
+      ...(small && { small }),
+      ...(cut && { cut }),
+    }
     if (before === undefined) return seen
     const pair = [aloneIn(each), aloneIn(before)] as const
     return { ...seen, into: { pair, stays: staysIn(...pair) } }
@@ -135,7 +149,7 @@ export function toldOf(
   return shots.flatMap((at) => {
     const each = film[at]
     if (each === undefined) return []
-    const { reads, overs, strays, small, cut, into } = each
+    const { reads, overs, covered, strays, small, cut, into } = each
     const { plan, played, before } = each.staged
     const { own } = played
     return [
@@ -149,6 +163,7 @@ export function toldOf(
         briefs: briefsIn(each.staged, aloneIn(each.staged), bpm, cutsTo(at)),
         short: shorts[at]!,
         overs,
+        ...(covered && { covered }),
         strays,
         edges: touching(reads),
         ...(small && { small }),

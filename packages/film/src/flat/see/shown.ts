@@ -5,8 +5,7 @@ import type { Found } from "../stood.js"
 import { written } from "../type/count.js"
 import { bandsOf, inkOf } from "../worded.js"
 import type { Places } from "./places.js"
-import { holds, platesIn, solidity } from "./plates.js"
-import type { Staged } from "./staged.js"
+import { holds, type Plates, solidity } from "./plates.js"
 
 export type Still = { readonly start: number; readonly end: number }
 export type Shown = {
@@ -30,7 +29,7 @@ export const piecesOf = ({ start, end }: Still, turns: readonly number[]): reado
 
 const shares = { left: 0, center: 0.5, right: 1, justify: 0 }
 
-function bandsNow({ node, now }: Pick<Found, "node" | "now">, said: string) {
+export function bandsNow({ node, now }: Pick<Found, "node" | "now">, said: string) {
   const [band, ...others] = bandsOf(node)
   if (band === undefined) return []
   const form = now.count === undefined ? undefined : numberFormOf(said)
@@ -67,9 +66,9 @@ export function isWhole(stands: ReturnType<Places["standAt"]>, said: string, tal
   return linesNow(stands, said, [0, lowest]).flat().every(within(tall))
 }
 
-export function shownIn(staged: Staged, places: Places, alone: Places): (beat: number) => readonly Shown[] {
+export function shownIn(lids: Plates, places: Places, alone: Places): (beat: number) => readonly Shown[] {
   const { placeAt, standAt, tall } = places
-  const { all, isHidden, clipsOf, layered, platesAt, isGhost } = platesIn(staged, places)
+  const { all, isHidden, clipsOf, layered, platesAt, isGhost } = lids
   const words = all.flatMap((layer) => {
     const said = alone.paths.has(layer.id) ? textOf(layer.path.at(-1)!).trim() : ""
     return said === "" ? [] : [{ ...layer, said }]
