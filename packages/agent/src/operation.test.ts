@@ -117,6 +117,7 @@ function stoppingDeck(): OperationContext {
     refuse: stop,
     detached: stop,
     guarded: stop,
+    madeHere: stop,
     screenshot: stop,
     exportDeck: stop,
     sheet: stop,

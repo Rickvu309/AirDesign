@@ -45,9 +45,9 @@ export async function openFilm(extra: Partial<DeckHost> = {}, [w, h] = [1920, 10
     return answer.fields as Record<string, any>
   }
   const deck = (await call({ script: "createDeck()" })).deck as DeckId
-  const run = (script: string) => call({ deck, script })
-  const landed = async (script: string) => {
-    const answer = await run(script)
+  const run = (script: string, runId?: string) => call({ deck, script, ...(runId === undefined ? {} : { runId }) })
+  const landed = async (script: string, runId?: string) => {
+    const answer = await run(script, runId)
     expect(answer.ok, JSON.stringify(answer)).toBe(true)
     return answer
   }

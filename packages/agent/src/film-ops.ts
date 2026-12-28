@@ -1,7 +1,7 @@
 import { removeLayers } from "./film-gone.js"
 import { screenshotWidths } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
-import { filmFaces, filmMusic, startRules } from "@airdesign/taste"
+import { startRules } from "@airdesign/taste"
 
 import {
   type Fields,
@@ -13,7 +13,6 @@ import {
   thickness,
   updatePhoto,
   tempoOf,
-  wideOf,
   wrongIn,
 } from "./film-photos.js"
 import { formatOf } from "./film-formats.js"
@@ -38,10 +37,8 @@ import { forgetMove } from "./film-moves.js"
 import { filmProblems, shotIn, timingOf } from "./film-problems.js"
 import { heard } from "./film-said.js"
 import { type Photos, photoOf, shotFields, shotFrom, toldShot } from "./film-shot-fields.js"
-import { freeName } from "./film-names.js"
+import { emptyIn, soundOf, variables } from "./film-variables.js"
 import { defineOperation, type Operation, type OperationContext, roots, targeted } from "./operation.js"
-
-const first = { key: 0, music: "juice", bed: "calm", level: 0.8 } as const
 
 const entriesOf = (photos: Photos): Fields =>
   Object.fromEntries([...photos].map(([id, photo]) => [`material.${id}`, photo]))
@@ -61,11 +58,6 @@ function paintsLeft(view: doom.Doom, target: doom.NodeId | undefined, next: doom
   ])
   const gone = castsOf(shotIn(view, target)).filter((cast) => photoOf(photos, cast).photo !== cast && !used.has(cast))
   return Object.fromEntries(gone.map((id) => [`material.${id}`, null]))
-}
-
-function emptyIn(view: doom.Doom) {
-  const [first, ...others] = doom.slidesOf(view)
-  return first !== undefined && others.length === 0 && isBlank(view, first.id) ? first.id : undefined
 }
 
 export const leftEmpty = (began: doom.Doom, id: unknown): string | undefined =>
@@ -244,19 +236,6 @@ const remove: Operation = defineOperation({
   },
 })
 
-function soundOf(view: doom.Doom) {
-  const wide = wideOf(view)
-  const shots = doom.slidesOf(view).filter((slide) => doom.propOf(slide, "skipped") !== true)
-  const layered = shots.length > 0 && shots.every(({ id }) => isFlat(view, id))
-  return {
-    tempo: tempoOf(view),
-    key: wide?.key ?? first.key,
-    music: wide?.music ?? (layered ? first.bed : first.music),
-    ...(wide?.face === undefined ? {} : { face: wide.face }),
-    level: { music: wide?.["level.music"] ?? first.level, moves: wide?.["level.moves"] ?? first.level },
-  }
-}
-
 const rounded = (value: number) => Math.round(value * 100) / 100
 
 function shotsOf(view: doom.Doom) {
@@ -338,53 +317,6 @@ const get = defineOperation({
       ...(shot === undefined ? {} : toldShot(shot, photos)),
       problems: filmProblems(view, [slide]),
     }
-  },
-})
-
-const keepsSize =
-  'Only a film without a shot changes its size. Lay the shots out again beside the ones it has: upright with format({ to: "9:16" }), square with "1:1", wide with "16:9". Read film-formats.'
-
-function sizeAsked(at: OperationContext, size: unknown) {
-  const { w, h } = ((typeof size === "object" ? size : undefined) ?? {}) as Fields
-  const sizes = Object.values(doom.shapeSizes)
-  const asked = sizes.find((each) => each.w === w && each.h === h)
-  if (asked === undefined)
-    return wrongIn(at)("size", `Give one of ${sizes.map((each) => `{ w: ${each.w}, h: ${each.h} }`).join(", ")}.`)
-  const now = doom.deckOf(at.view).size
-  if (now.w === asked.w && now.h === asked.h) return undefined
-  if (emptyIn(at.view) === undefined) return wrongIn(at)("size", keepsSize)
-  return asked
-}
-
-const variables = defineOperation({
-  name: "variables",
-  fields: ["name", "size", "tempo", "key", "music", "level", "face"],
-  writes: true,
-  open: {},
-  example: 'variables({ tempo: 124, music: "midnight" })',
-  run: async (at, fields) => {
-    only(at, fields, ["name", "size", "tempo", "key", "music", "level", "face"], "A film")
-    const { name, size, tempo, key, music, level, face } = fields
-    const wrong = wrongIn(at)
-    if (music !== undefined && !filmMusic.some((track) => track === music))
-      wrong("music", `Give one of ${listed(filmMusic)}.`)
-    if (face != null && !filmFaces.some((each) => each === face)) wrong("face", `Give one of ${listed(filmFaces)}.`)
-    if (level !== undefined && (typeof level !== "object" || level === null))
-      wrong("level", "Give { music, moves }, each from 0 to 1.")
-    const { music: loud, moves, ...other } = (level ?? {}) as Fields
-    only(at, other, [], "level")
-    const asSize = size === undefined ? undefined : sizeAsked(at, size)
-    if (name !== undefined || asSize !== undefined)
-      await at.edit({
-        op: "variables",
-        ...(name === undefined ? {} : { name: await freeName(at, name, asSize) }),
-        ...(asSize === undefined ? {} : { size: asSize }),
-      })
-    const entries = { bpm: tempo, key, music, face, "level.music": loud, "level.moves": moves }
-    const asked = Object.entries(entries).filter(([, value]) => value !== undefined)
-    if (asked.length > 0) await at.step({ op: "film", entries: Object.fromEntries(asked) })
-    const { w, h } = doom.deckOf(at.view).size
-    return { name: doom.deckName(at.view), size: { w, h }, ...soundOf(at.view) }
   },
 })
 

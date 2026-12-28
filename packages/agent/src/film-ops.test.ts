@@ -276,7 +276,7 @@ it("asks where a screen is pressed, and for beats enough to follow it", async ()
   ])
 })
 
-it("takes one of the three shapes until the first shot is laid out, and a film can start in any of them", async () => {
+it("takes one of the three shapes until the run that made the film is over, and a film can start in any of them", async () => {
   const { landed, run, fold } = await openFilm()
   const { result } = await landed("variables({ size: { w: 1080, h: 1920 } })")
   expect(result).toMatchObject({ size: { w: 1080, h: 1920 } })

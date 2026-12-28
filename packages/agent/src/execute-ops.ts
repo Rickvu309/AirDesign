@@ -411,6 +411,11 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
         [node, ...doom.descendantsOf(plan.view, node).map(({ id }) => id)].some((id) => held.has(id))
       )
     },
+    madeHere: (node, prop) => {
+      const made = plan.opened.fold.revs.get(node)?.get(prop)
+      const began = plan.view.runs.get(plan.run)?.started
+      return made === undefined || (began !== undefined && made >= began)
+    },
     screenshot: (slide, width, limit, view) => {
       const shot: Shot = view === undefined ? { slide } : { slide, view: { ...view, width } }
       if (!plan.shots.some((each) => doom.sameValue(each, shot))) plan.shots.push(shot)

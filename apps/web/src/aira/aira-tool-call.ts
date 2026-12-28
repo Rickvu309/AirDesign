@@ -1,5 +1,6 @@
 import { catalog, person, projectTools, type AgentOp, type ToolAnswer, type ToolCall } from "@airdesign/catalog"
 import { readFontIssue, stringList, toolAnswer, type FontIssue } from "@/aira/aira-answers"
+import type { ToolState } from "@/aira/aira-chat"
 import { sendTool } from "@/aira/aira-wire"
 
 export type Called = {
@@ -7,6 +8,7 @@ export type Called = {
   readonly ok: boolean
   readonly run: string | undefined
   readonly stopped?: true
+  readonly waits?: true
   readonly cut?: string
   readonly refusal?: string
   readonly bakedLayouts?: readonly string[] | undefined
@@ -14,6 +16,9 @@ export type Called = {
   readonly landed?: { readonly deck: string; readonly rev: number }
   readonly ask?: NonNullable<ReturnType<typeof person.ask>>
 }
+
+export const stateOf = ({ stopped, waits, ok }: Called): ToolState =>
+  stopped === true ? "stopped" : waits === true ? "working" : ok ? "done" : "refused"
 
 const tools = projectTools(catalog)
 const opOf: ReadonlyMap<string, AgentOp> = new Map(tools.map((tool) => [tool.name, tool.op]))

@@ -9,21 +9,23 @@ import {
   type ReplyBlock,
   type ToolAnswer,
   type ToolCall,
+  type UndoStays,
 } from "@airdesign/catalog"
 import { toolAnswer, type FontIssue } from "@/aira/aira-answers"
 import { type WeekUsage } from "@/aira/aira-wire"
-import type { UndoStays } from "@airdesign/catalog"
 import { sizeOnAuto } from "@/aira/auto-size"
 import { nextTurn } from "@/aira/aira-turn"
-import { conversationContext, userMessage, withAutoSize, withFilm } from "@/aira/aira-context"
+import { conversationContext, userMessage, withAutoSize } from "@/aira/aira-context"
 import { earlyCalls, inOneRun, runAfter, upTo, type Ran } from "@/aira/aira-early"
 import { pageLeft, stopAsk, stoppedAnswer } from "@/aira/aira-stop"
 import { filmNow } from "@/aira/aira-film-note"
 import { askQuestion } from "@/aira/aira-ask-question"
 import { hasStep } from "@/aira/aira-called-steps"
-import { airaStep, withRun } from "@/aira/aira-step"
+import { filmShapeTurn, type FilmShapeTurn } from "@/aira/aira-film-shape"
+import { continues, landedIn, runsOf } from "@/aira/aira-landed"
+import { airaStep } from "@/aira/aira-step"
 import { pastTries } from "@/aira/aira-past-tries"
-import { callTool, closeRuns, stopTool, bringsRun } from "@/aira/aira-tool-call"
+import { callTool, closeRuns, stopTool, bringsRun, stateOf } from "@/aira/aira-tool-call"
 import { personQuestion, personSaid, type Conversation } from "@/aira/aira-person"
 import type { AiraRequest, AiraTarget } from "@/aira/aira-target"
 import { airaCopy, airaFileCopy } from "@/copy/aira-copy"
@@ -42,7 +44,7 @@ import {
   type SlideMarks,
 } from "@/aira/aira-run"
 import type { Attachment } from "@/aira/aira-attachments"
-import type { AiraChat, AiraEnd, AiraExchange, AiraStep, OtherFile, ToolState } from "@/aira/aira-chat"
+import type { AiraChat, AiraEnd, AiraStep, OtherFile, ToolState } from "@/aira/aira-chat"
 import type { Product } from "@airdesign/doom"
 
 export type { AiraChat, AiraEnd, AiraExchange, AiraStep, OtherFile, ToolState } from "@/aira/aira-chat"
@@ -144,25 +146,6 @@ function deckOf({ input }: ToolCall, open: string): string {
   return typeof input.deck === "string" ? input.deck : open
 }
 
-function continues(chat: AiraChat, before: AiraChat): boolean {
-  return (
-    chat.deck === before.deck &&
-    before.exchanges.length <= chat.exchanges.length &&
-    before.exchanges.every((exchange, index) => chat.exchanges[index]?.asked === exchange.asked)
-  )
-}
-
-function runsOf(exchange: AiraExchange | undefined): readonly string[] {
-  return [...(exchange?.runs ?? []), ...(exchange?.others ?? []).map(({ run }) => run)]
-}
-
-function landedIn(exchange: AiraExchange, before: AiraExchange | undefined): AiraExchange {
-  const runs = (before?.runs ?? []).reduce(withRun, exchange.runs)
-  const others = before?.others ?? exchange.others
-  if (runs === exchange.runs && others === exchange.others) return exchange
-  return { ...exchange, runs, ...(others === undefined ? {} : { others }) }
-}
-
 export function opened(start: AiraChat, message: ModelMessage, product: Product): ModelMessage {
   return start.history.length === 0 && sizeOnAuto(start.deck) ? withAutoSize(message, product) : message
 }
@@ -244,12 +227,6 @@ async function converse(
   const allowed = new Set<string>()
   const said = () => personSaid(chat, options.conversation?.(), allowed)
   const slideMarks = () => options.changedSlides?.(chat.exchanges.at(-1)?.runs ?? [], landedRev, signal)
-  if (product === "motion") {
-    await untilStopped(opened, signal)
-    const film = await filmNow(send, rpc, chat.deck, signal)
-    rpc += 1
-    if (film !== undefined) sent = withFilm(opening, film)
-  }
   async function runCall(call: ToolCall): Promise<Ran> {
     await untilStopped(opened, signal)
     const once = `${ask}-${String(rpc)}`
@@ -266,7 +243,18 @@ async function converse(
     if (called.landed !== undefined && called.run !== undefined)
       update({ type: "landed", run: called.run, id, deck: called.landed.deck })
   }
+  let shaped: FilmShapeTurn | undefined
+  if (product === "motion") {
+    await untilStopped(opened, signal)
+    const film = await filmNow(send, rpc, chat.deck, signal)
+    rpc += 1
+    const words = chat.exchanges.map(({ asked }) => asked)
+    shaped = filmShapeTurn(film, { deck: chat.deck, asked: words, run: runCall, landed: landedEarly })
+    sent = shaped.opening(opening, chat)
+  }
+  const runShaped = shaped?.run ?? runCall
   for (;;) {
+    shaped?.nextReply()
     const run = chat.exchanges.at(-1)?.run
     const context = conversationContext(chat.history, sent, chat.requestAt ?? 0, run)
     if (context === undefined) {
@@ -305,7 +293,7 @@ async function converse(
       apart = !midSentence
       update({ type: "reply-dropped", steps: shownBefore })
     }
-    const early = earlyCalls(product === "motion" && !planned ? runCall : undefined, landedEarly, lost)
+    const early = earlyCalls(product === "motion" && !planned ? runShaped : undefined, landedEarly, lost)
     const turned = await nextTurn(send, ask, chat.deck, context, signal, showTurn, dropped, early)
     if (turned.kind === "ended") {
       if (turned.end === "stopped") stopped = stopAsk(send, ask)
@@ -331,6 +319,14 @@ async function converse(
     if (calls.length > 0 || capped) showText()
     update({ type: "replied", ...context, content, usage: turned.usage ?? chat.usage })
     if (calls.length === 0 && !capped) {
+      const rest = signal.aborted ? undefined : await shaped?.rest(chat.history)
+      if (rest !== undefined) {
+        showText()
+        chat = { ...chat, history: rest.history }
+        cut = rest.cut ?? cut
+        sent = rest.sent
+        continue
+      }
       const exchange = chat.exchanges.at(-1)
       if (
         product !== "motion" &&
@@ -357,7 +353,11 @@ async function converse(
         if (run !== undefined) update({ type: "run-unplanned", run })
       }
       showText()
-      update({ type: "end", end: "done", past: product === "motion" ? pastTries(chat) : [] })
+      update({
+        type: "end",
+        end: "done",
+        past: product === "motion" ? [...pastTries(chat), ...(shaped?.replaced() ?? [])] : [],
+      })
       break
     }
     if (calls.length > 0) await untilStopped(opened, signal)
@@ -407,7 +407,7 @@ async function converse(
       const unmarked = unmarkedCheckedRows(chat.exchanges.at(-1)?.run, checked)
       const baseline = unmarked.length === 0 ? undefined : await slideMarks()
       if (baseline !== undefined) markCheckedRows(unmarked, checked, baseline)
-      const ran = (await early.ran(call.id)) ?? (await runCall(call))
+      const ran = (await early.ran(call.id)) ?? (await runShaped(call))
       const { once, sent: asked } = ran
       let { called } = ran
       for (let turn = 0; called.ask !== undefined && turn < personAsks; turn += 1) {
@@ -427,6 +427,7 @@ async function converse(
         rpc += 1
         openRun = runAfter(call, called, chat.deck, openRun)
       }
+      if (shaped !== undefined) called = await shaped.answered(calls, call, called)
       const runId = call.input.runId
       if (called.ok && call.name === stopTool && typeof runId === "string") closed.add(runId)
       if (called.cut !== undefined) cut = { once: called.cut, call }
@@ -436,7 +437,7 @@ async function converse(
         landed !== undefined && landedRun !== undefined && landed.deck !== chat.deck
           ? { ...landed, run: landedRun, ...(call.name === stopTool ? { closed: true as const } : {}) }
           : undefined
-      const state = called.stopped === true ? "stopped" : called.ok ? "done" : "refused"
+      const state = stateOf(called)
       update({
         type: "answered",
         answer: called.answer,
