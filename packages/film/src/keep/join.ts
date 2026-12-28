@@ -29,8 +29,9 @@ const familyOf = ({ codec }: Head): VideoCodec =>
 const bufferOf = (channels: number, length: number) =>
   new AudioBuffer({ numberOfChannels: channels, length: Math.max(1, length), sampleRate: rate })
 
-async function pour(track: AudioBufferSource, sound: AudioBuffer) {
+async function pour(track: AudioBufferSource, sound: AudioBuffer, signal?: AbortSignal) {
   for (let at = 0; at < sound.length; at += packetLong) {
+    signal?.throwIfAborted()
     const part = bufferOf(sound.numberOfChannels, Math.min(packetLong, sound.length - at))
     for (let channel = 0; channel < sound.numberOfChannels; channel++)
       part.copyToChannel(sound.getChannelData(channel).subarray(at, at + part.length), channel)
@@ -131,7 +132,7 @@ export async function join(
     }
   }
   signal?.throwIfAborted()
-  if (sound !== null && track !== null) await pour(track, shifted(sound, late))
+  if (sound !== null && track !== null) await pour(track, shifted(sound, late), signal)
   await output.finalize()
   if (target.buffer === null) throw new Error("no film file")
   return new Blob([target.buffer], { type: "video/mp4" })

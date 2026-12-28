@@ -250,6 +250,7 @@ function stairs({ say, roll, tuned }: Hand, from: number, to: number, beat: numb
 const after = 0.004
 
 function seenFrom({ late }: Heard, seconds: number): number {
+  if (seconds < 0) return seconds
   const shown = (Math.ceil(seconds / (2 * late) - 0.5 - 1e-6) * 2 - 1) * late
   return Math.max(0, Math.max(seconds - late, shown) + after)
 }
