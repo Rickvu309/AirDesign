@@ -50,6 +50,7 @@ export type ToDrawer =
       readonly quality: Quality
       readonly spare: readonly string[]
       readonly now: boolean
+      readonly heard: number
     }
   | { readonly kind: "live"; readonly ask: LiveAsk }
   | { readonly kind: "still"; readonly ask: StillAsk }

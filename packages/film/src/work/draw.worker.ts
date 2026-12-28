@@ -4,7 +4,7 @@ import { cleanCheck } from "../keep/clean.js"
 import type { Piece, Quality } from "../keep/pieces.js"
 import { pressOf } from "../keep/press.js"
 import { keep } from "../keep/store.js"
-import { yuvOf } from "../keep/yuv.js"
+import { type Picture, yuvOf } from "../keep/yuv.js"
 import { openShow, type Size } from "../light/show.js"
 import { type Cost, swiftPasses } from "../play/pace.js"
 import { openSet } from "../stage/set.js"
@@ -59,7 +59,7 @@ async function media(id: string): Promise<Blob> {
 
 const set = openSet()
 const ready = castsOf(media, shownStill, set.forget)
-const { drawFlat, findFlat } = flatsOf(media)
+const { drawFlat, findFlat, standsStill } = flatsOf(media)
 
 let live: LiveAsk | null = null
 type StageAsk = LiveAsk & { readonly shot: Shot }
@@ -69,6 +69,7 @@ const stills: StillAsk[] = []
 const looks: LookAsk[] = []
 let jobs: Piece[] = []
 let wanted = new Set<string>()
+const ended: string[] = []
 let spare: ReadonlySet<string> = new Set()
 type Work = { readonly scene: Scene; readonly quality: Quality }
 let film: { quality: Quality; yuv: ReturnType<typeof yuvOf>; check: ReturnType<typeof cleanCheck> } | null = null
@@ -285,6 +286,7 @@ async function attempt(key: string | null, work: () => Promise<void>): Promise<b
     await work()
     return true
   } catch (error) {
+    if (key !== null) ended.push(key)
     say({ kind: "failed", key, reason: String(error) })
     return false
   }
@@ -301,10 +303,12 @@ function filmFor(quality: Quality) {
   return film
 }
 
-async function flatFrame(ask: FlatAsk, key: string, { quality, yuv }: NonNullable<typeof film>) {
+async function flatFrame(ask: FlatAsk, key: string, { quality, yuv }: NonNullable<typeof film>, first: boolean) {
   if (hurried()) await watch.away(hurry)
   if (!wanted.has(key)) return null
   const began = watch.at()
+  if (!first && (await standsStill(ask.scene, ask.shot, ask.frame)))
+    return { drawing: watch.at() - began, passes: 1, swift: false, still: true }
   const most = quality.passes < swiftPasses ? swiftPasses : flatSamples
   const { steps, missing } = await drawFlat("film", {
     ...ask,
@@ -316,17 +320,17 @@ async function flatFrame(ask: FlatAsk, key: string, { quality, yuv }: NonNullabl
     },
   })
   if (missing.length > 0) throw new Error(missing.join(", "))
-  return { drawing: watch.at() - began, passes: steps, swift: false }
+  return { drawing: watch.at() - began, passes: steps, swift: false, still: false }
 }
 
 async function drawFrame(
-  { key, shot }: Piece,
+  { key, shot, from }: Piece,
   scene: Scene,
   frame: number,
   made: NonNullable<typeof film>,
-): Promise<Omit<Cost, "around"> | null> {
+): Promise<(Omit<Cost, "around"> & { readonly still: boolean }) | null> {
   const { quality, check, yuv } = made
-  if (isFlat(shot)) return flatFrame({ scene, shot, frame }, key, made)
+  if (isFlat(shot)) return flatFrame({ scene, shot, frame }, key, made, frame === from)
   const stage = await stageOf(scene, shot, frame, quality, fullOf(quality))
   const least = Math.min(quality.passes, stage.samples ?? 0)
   let limit = quality.passes
@@ -357,7 +361,7 @@ async function drawFrame(
     if (seen.clean && done >= Math.max(least, swift ? swiftPasses : 0)) break
   }
   show.end(yuv.picture)
-  return { drawing: watch.at() - began, passes: show.passesDone(), swift }
+  return { drawing: watch.at() - began, passes: show.passesDone(), swift, still: false }
 }
 
 async function drawPiece(piece: Piece, { scene, quality }: Work) {
@@ -365,13 +369,20 @@ async function drawPiece(piece: Piece, { scene, quality }: Work) {
   const press = pressOf(quality, fps)
   const made = filmFor(quality)
   let mark = watch.at()
+  let last: Picture | null = null
   try {
     for (let index = 0; index < piece.drawn; index++) {
-      const drew = await drawFrame(piece, scene, piece.from + index, made)
-      if (drew === null) return
-      const taken = made.yuv.take()
-      await pause.until(taken.done)
-      press.add(taken.picture(Math.round((index * 1e6) / fps), Math.round(1e6 / fps)), index)
+      const drawn = await drawFrame(piece, scene, piece.from + index, made)
+      if (drawn === null) return
+      const { still, ...drew } = drawn
+      if (!still || last === null) {
+        const taken = made.yuv.take()
+        await pause.until(taken.done)
+        last?.frame.close()
+        last = taken.picture()
+      }
+      const shown = { timestamp: Math.round((index * 1e6) / fps), duration: Math.round(1e6 / fps) }
+      press.add({ ...last, frame: new VideoFrame(last.frame, shown) }, index)
       while (press.waiting() > queuedFrames) {
         await watch.away(hurry)
         await pause.turn()
@@ -384,8 +395,10 @@ async function drawPiece(piece: Piece, { scene, quality }: Work) {
     }
     if (gl.isContextLost()) return
     await keep(piece.key, await press.finish(), spare)
+    ended.push(piece.key)
     say({ kind: "ready", key: piece.key })
   } finally {
+    last?.frame.close()
     press.drop()
   }
 }
@@ -417,7 +430,7 @@ self.addEventListener("message", ({ data }: MessageEvent<ToDrawer>) => {
       return
     case "pieces":
       wanted = new Set(data.pieces.map(({ key }) => key))
-      jobs = data.pieces.filter(({ key }) => key !== running)
+      jobs = data.pieces.filter(({ key }) => key !== running && !ended.includes(key, data.heard))
       spare = new Set(data.spare)
       task = { scene: data.scene, quality: data.quality }
       roughly = roughFor(data.quality)

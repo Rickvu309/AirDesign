@@ -165,3 +165,15 @@ test("a recording in a layer starts where it is told, stops, runs on faster and 
     expect(Math.abs(kept[at]! - share), JSON.stringify(kept)).toBeLessThan(0.04)
   })
 })
+
+test("an exported film stands still where its layers do, and goes on after", async ({ page }) => {
+  await openFilmPage(page, built)
+  const { kept, failed } = await page.evaluate(
+    async (at) => (window as unknown as Tries).filmTries.paused(at),
+    [6, 13, 24, 34, 39, 47],
+  )
+
+  expect(failed).toEqual([])
+  const wanted = [0.042, 0.5, 0.5, 0.5, 0.792, 1]
+  wanted.forEach((share, at) => expect(Math.abs(kept[at]! - share), JSON.stringify(kept)).toBeLessThan(0.02))
+})

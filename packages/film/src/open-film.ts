@@ -8,7 +8,7 @@ import type { Size } from "./light/show.js"
 import { type Later, later } from "./later.js"
 import type { Media } from "./photo/sources.js"
 import { clockOf } from "./play/clock.js"
-import { drawerOf } from "./play/drawer.js"
+import { crewOf } from "./play/crew.js"
 import { type Cost, paceOf } from "./play/pace.js"
 import { qualityFor } from "./play/quality.js"
 import type { Box } from "./stage/seen.js"
@@ -154,7 +154,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
     waiting?.whole.reject(new Error(reason))
   }
 
-  const drawer = drawerOf(
+  const drawer = crewOf(
     { media, face, icon: async (id) => icon(id.slice(0, id.lastIndexOf(" ")), id.slice(id.lastIndexOf(" ") + 1)) },
     heardDrawer,
     () => {
@@ -197,7 +197,6 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
         looks.delete(message.id)
         return
       case "drawn":
-        if (!partly.has(message.key)) partly.clear()
         partly.set(message.key, message.done)
         if (message.cost !== null) measure(message.key, message.cost)
         break
@@ -210,6 +209,7 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
         break
       case "failed":
         drawing = false
+        if (message.key !== null) partly.delete(message.key)
         if (message.key !== null && waiting?.left.has(message.key) === true)
           waiting.whole.reject(new Error(message.reason))
         on({ kind: "failed", reason: message.reason })
@@ -531,10 +531,9 @@ export async function openFilm(source: FilmSource): Promise<OpenFilm> {
       const wanted = await madeAt(now, look)
       const all = new Map((await piecesOf(now, wanted)).map((piece) => [piece.key, piece]))
       const left = [...all.values()].filter(({ key }) => !done.has(key))
-      return pace.secondsFor(
-        left.map(({ key, shot, drawn }) => ({ shot, drawn, share: 1 - (partly.get(key) ?? 0) })),
-        wanted,
-      )
+      const parts = left.map(({ key, shot, drawn }) => ({ shot, drawn, share: 1 - (partly.get(key) ?? 0) }))
+      const seconds = pace.secondsFor(parts, wanted)
+      return seconds === null ? null : seconds / drawer.hands(left)
     },
     export: exported,
     close,

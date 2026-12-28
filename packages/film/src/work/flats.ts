@@ -4,6 +4,7 @@ import type { Picture } from "../flat/fills.js"
 import { around } from "../flat/geometry.js"
 import type { Icon } from "../flat/icons.js"
 import { drawnIn, playedOf, playerOf } from "../flat/played.js"
+import { stillOf } from "../flat/still.js"
 import { facesIn, openTypeface } from "../flat/typeface.js"
 import { iconId, iconsIn, imagesIn, unwritable } from "../flat/wants.js"
 import { beatsIn, type Scene } from "../film.js"
@@ -29,6 +30,7 @@ type Held = {
   readonly player: ReturnType<typeof playerOf>
   readonly missing: readonly string[]
   readonly screens: ReturnType<typeof screensOf> | null
+  readonly still: ReturnType<typeof stillOf>
 }
 
 function heldFor<Value>(most: number, dropped: (value: Value) => void = () => undefined) {
@@ -50,6 +52,11 @@ function heldFor<Value>(most: number, dropped: (value: Value) => void = () => un
   }
   return { get, forget: drop }
 }
+
+const shutter = (scene: Scene, frame: number) => ({
+  open: beatsIn(scene, frame + 0.5 - shutterOpen / 2),
+  close: beatsIn(scene, frame + 0.5 + shutterOpen / 2),
+})
 
 export function flatsOf(media: Media) {
   const files = new Map<string, Uint8Array>()
@@ -133,7 +140,12 @@ export function flatsOf(media: Media) {
       icons: (name: string, tint: string | undefined) =>
         icons.get(iconId(name, tint)) ?? [...icons].find(([id]) => id.startsWith(iconId(name)))?.[1],
     }
-    return { player: playerOf(played, tools, art), missing, screens: rolls.size === 0 ? null : screens }
+    return {
+      player: playerOf(played, tools, art),
+      missing,
+      screens: rolls.size === 0 ? null : screens,
+      still: stillOf(played),
+    }
   }
 
   function canvasFor(use: Use, { width, height }: Size): OffscreenCanvas {
@@ -142,6 +154,13 @@ export function flatsOf(media: Media) {
     const canvas = new OffscreenCanvas(width, height)
     canvases.set(use, canvas)
     return canvas
+  }
+
+  async function standsStill(scene: Scene, shot: FlatShot, frame: number): Promise<boolean> {
+    const { still, screens, missing } = await painter.get(nameOf(shot), async () => made(shot))
+    return (
+      screens === null && missing.length === 0 && still(shutter(scene, frame - 1).open, shutter(scene, frame).close)
+    )
   }
 
   async function drawFlat<Taken>(
@@ -168,9 +187,9 @@ export function flatsOf(media: Media) {
     const { missing } = held
     if (again && missing.length > 0) painter.forget(nameOf(shot))
     const sheet = canvasFor(use, size)
-    const [open, close] = [-0.5, 0.5].map((side) => beatsIn(scene, frame + 0.5 + side * shutterOpen))
+    const { open, close } = shutter(scene, frame)
     const draw = () => {
-      const steps = held.player.draw(sheet.getContext("2d")!, size, { open: open!, close: close!, most })
+      const steps = held.player.draw(sheet.getContext("2d")!, size, { open, close, most })
       return { taken: take(sheet), steps, missing }
     }
     const { screens } = held
@@ -201,5 +220,5 @@ export function flatsOf(media: Media) {
     return { boxes, letters: [], hit: slot < 0 ? null : { slot } }
   }
 
-  return { drawFlat, findFlat }
+  return { drawFlat, findFlat, standsStill }
 }

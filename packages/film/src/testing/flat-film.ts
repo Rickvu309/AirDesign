@@ -1,6 +1,6 @@
 import type { Resolved, ResolvedPaint } from "@airdesign/doom"
 import type { Film, FilmShot } from "../film.js"
-import type { FlatShot } from "../flat/shot.js"
+import type { FlatShot, Key } from "../flat/shot.js"
 import type { Typeface } from "../flat/type-pieces.js"
 import { laidText } from "./laid-text.js"
 import { sampleFilm } from "./sample-film.js"
@@ -367,7 +367,7 @@ export const joinedGrounds = (): Film<FilmShot> => {
 
 const dark = solid(hexOf([28, 27, 25]))
 
-export const growingBar = (): Film<FilmShot> => ({
+const barFilm = (keys: readonly Key[]): Film<FilmShot> => ({
   ...sampleFilm({ bpm: 120 }),
   shots: [
     {
@@ -380,10 +380,7 @@ export const growingBar = (): Film<FilmShot> => ({
       motion: {
         bar: [
           {
-            keys: [
-              { at: 0, x: -1920 },
-              { at: 4, x: 0, ease: "even" },
-            ],
+            keys,
           },
         ],
       },
@@ -391,6 +388,20 @@ export const growingBar = (): Film<FilmShot> => ({
   ],
   material: [],
 })
+
+export const growingBar = () =>
+  barFilm([
+    { at: 0, x: -1920 },
+    { at: 4, x: 0, ease: "even" },
+  ])
+
+export const pausingBar = () =>
+  barFilm([
+    { at: 0, x: -1920 },
+    { at: 1, x: -960, ease: "even" },
+    { at: 3, x: -960 },
+    { at: 4, x: 0, ease: "even" },
+  ])
 
 export const playingFilm = (): Film<FilmShot> => ({
   ...sampleFilm({ bpm: 120 }),
