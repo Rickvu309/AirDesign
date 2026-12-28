@@ -1,7 +1,6 @@
 import { productDefaults } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react"
-import { replaceDeckAddress } from "@/lib/slide-address"
 import { watchedValue } from "@/lib/watched"
 import {
   DoomCanvas,
