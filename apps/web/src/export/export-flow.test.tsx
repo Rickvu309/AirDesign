@@ -8,6 +8,7 @@ import type { PngFile } from "./slide-pngs"
 
 const pngs = vi.hoisted(() => ({
   made: [] as ((files: readonly PngFile[] | "fonts") => void)[],
+  progress: [] as (((progress: { readonly done: number; readonly total: number }) => void) | undefined)[],
   packed: [] as (() => void)[],
   signals: [] as AbortSignal[],
   saved: [] as { readonly name: string; readonly files: readonly string[] }[],
@@ -15,9 +16,16 @@ const pngs = vi.hoisted(() => ({
 
 vi.mock("./slide-pngs", async (original) => ({
   ...(await original<typeof import("./slide-pngs")>()),
-  slidePngs: (_view: unknown, slides: readonly { readonly name: string }[], _assetUrl: unknown, signal: AbortSignal) =>
+  slidePngs: (
+    _view: unknown,
+    slides: readonly { readonly name: string }[],
+    _assetUrl: unknown,
+    signal: AbortSignal,
+    onProgress?: (progress: { readonly done: number; readonly total: number }) => void,
+  ) =>
     new Promise((done) => {
       pngs.signals.push(signal)
+      pngs.progress.push(onProgress)
       pngs.made.push((files) =>
         done(files === "fonts" ? files : slides.map(({ name }, at) => ({ ...files[at], name }))),
       )
@@ -102,11 +110,15 @@ it("saves PNGs of the chosen slides in one ZIP, closes the dialog and says it ex
   await act(async () => flow.control.setChoice({ ...flow.control.choice, format: "png" }))
   await act(async () => flow.control.print())
   expect(flow.control.printing?.format).toBe("png")
+  expect(flow.control.progress).toEqual({ done: 0, total: 3 })
+  await act(async () => pngs.progress.at(-1)?.({ done: 2, total: 3 }))
+  expect(flow.control.progress).toEqual({ done: 2, total: 3 })
   await act(async () => pngs.made.at(-1)?.([png, png, png]))
   await act(async () => pngs.packed.at(-1)?.())
   expect(pngs.saved.at(-1)).toEqual({ name: "Plan.zip", files: ["Plan 1.png", "Plan 2.png", "Plan 3.png"] })
   expect(flow.control.open).toBe(false)
   expect(flow.control.printing).toBeNull()
+  expect(flow.control.progress).toBeNull()
   expect(flow.exported).toBe(true)
 })
 
