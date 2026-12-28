@@ -7,6 +7,7 @@ const [narrow, tall] = [1.6, 2.5]
 const barHigh = 0.065
 const [bandFrom, bandTo] = [0.045, 0.12]
 const [leftmost, rightmost] = [0.45, 0.75]
+const [cardWide, cardHigh] = [0.85, 0.2]
 const slim = 0.4
 const fewestSlivers = 3
 const clock = /^\d{1,2}[:.]\d\d(?: ?[AaPp]\.?[Mm]\.?)?$/u
@@ -15,13 +16,18 @@ const lately = /^(?:now|just now|\d{1,2} ?m(?:in)?(?: ago)?)$/iu
 const isPhone = ({ width, height }: Sized) => height > narrow * width && height < tall * width
 const middleOf = ({ box }: Part) => box.y + box.h / 2
 
+const isBeside = (part: Part, clock: Part) =>
+  middleOf(part) > clock.box.y - clock.box.h / 2 && middleOf(part) < clock.box.y + 1.5 * clock.box.h
+
 export function statusBar<Own extends Part>(parts: readonly Own[], size: Sized): readonly Own[] {
   if (!isPhone(size)) return []
   const top = parts.filter(({ box }) => box.y + box.h <= barHigh * size.height)
-  const isClock = ({ kind, text, box }: Part) =>
-    kind === "words" && clock.test(text ?? "") && box.x + box.w / 2 < 0.6 * size.width
-  const isRight = ({ box }: Part) => box.x > 0.6 * size.width
-  return top.some(isClock) && top.some(isRight) ? top : []
+  const time = top.find(({ kind, text, box }) => {
+    return kind === "words" && clock.test(text ?? "") && box.x + box.w / 2 < 0.6 * size.width
+  })
+  if (time === undefined) return []
+  const own = top.filter((part) => isBeside(part, time))
+  return own.some(({ box }) => box.x > 0.6 * size.width) ? own : []
 }
 
 export function bandOf(parts: readonly Part[], size: Sized): string | undefined {
@@ -29,7 +35,14 @@ export function bandOf(parts: readonly Part[], size: Sized): string | undefined 
   const [from, to] = [bandFrom * size.height, bandTo * size.height]
   const inBand = parts.filter((part) => part.kind === "words" && middleOf(part) > from && middleOf(part) < to)
   const time = inBand.find(({ text, box }) => lately.test(text ?? "") && box.x > rightmost * size.width)
-  if (time === undefined) return undefined
+  const isUnder = ({ kind, box }: Part) =>
+    kind !== "words" &&
+    kind !== "group" &&
+    box.w > cardWide * size.width &&
+    box.h < cardHigh * size.height &&
+    box.y < middleOf(time!) &&
+    box.y + box.h > middleOf(time!)
+  if (time === undefined || !parts.some(isUnder)) return undefined
   const beside = inBand
     .filter(({ box }) => box.x < leftmost * size.width)
     .toSorted((a, b) => Math.abs(middleOf(a) - middleOf(time)) - Math.abs(middleOf(b) - middleOf(time)))[0]

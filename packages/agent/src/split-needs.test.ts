@@ -51,6 +51,12 @@ it("keeps a phone's clock, signal and battery together in one group", async () =
   expect(answer.result.note).not.toContain("lie over")
 })
 
+it("keeps what stands under the clock's own line out of the phone's bar", async () => {
+  const head = [drawn("Menu", [40, 125, 40, 36]), drawn("Search", [1080, 125, 40, 36])]
+  const { named, names } = await splitting(phone, [...bar, ...head, ...app])
+  expect(names(named("Status bar").id)).toEqual(["9:07", "Signal", "Battery"])
+})
+
 it("leaves a clock on a wide page alone", async () => {
   const { answer } = await splitting([1440, 900], [says("9:07", [60, 20, 60, 20]), drawn("Bell", [1300, 20, 20, 20])])
   expect(JSON.stringify(answer.result)).not.toContain("Status bar")
@@ -58,6 +64,7 @@ it("leaves a clock on a wide page alone", async () => {
 
 it("tells of a message over the app, and names its phone number as private", async () => {
   const over = [
+    drawn("Banner", [20, 140, 1130, 160]),
     says("Mum", [200, 185, 100, 34]),
     says("now", [1050, 190, 60, 30]),
     says("Call 0412 555 019", [200, 235, 400, 34]),
@@ -65,6 +72,16 @@ it("tells of a message over the app, and names its phone number as private", asy
   const { answer, named } = await splitting(phone, [...bar, ...over, ...app])
   expect(answer.result.note).toContain('from "Mum"')
   expect(answer.result.private).toEqual([`${named("Call 0412 555 019").id} "Call 0412 555 019": a phone number`])
+})
+
+it("doesn't take a chat list's first row for a message over the app", async () => {
+  const row = [
+    drawn("Face", [40, 180, 90, 90]),
+    says("Tove Lind", [160, 185, 200, 34]),
+    says("now", [1050, 190, 60, 30]),
+  ]
+  const { answer } = await splitting(phone, [...bar, ...row, ...app])
+  expect(answer.result.note).not.toContain("lie over")
 })
 
 it("says which edge cuts words off", async () => {

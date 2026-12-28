@@ -24,14 +24,23 @@ export function nameFor(file: string, screen = false): string | undefined {
 }
 
 type Taken = { readonly name: string; readonly lastModified: number }
-const dated = /\d{4}[-_. ]?\d\d[-_. ]?\d\d/
+const dated = /(20\d\d)\D?([01]\d)\D?([0-3]\d)\D{1,6}(\d{1,2})\D?([0-5]\d)\D?([0-5]\d)?\s*([AP]M)?/iu
+
+function takenAt(name: string): number | undefined {
+  const [, year, month, day, hour, minute, second = "0", half] = dated.exec(name) ?? []
+  if (hour === undefined) return undefined
+  const hours = half === undefined ? Number(hour) : (Number(hour) % 12) + (half.toUpperCase() === "PM" ? 12 : 0)
+  return Date.UTC(Number(year), Number(month) - 1, Number(day), hours, Number(minute), Number(second))
+}
 
 export function inOrder<Own extends Taken>(files: readonly Own[]): readonly Own[] {
-  const stems = new Set(files.map(({ name }) => name.replace(/\d+/g, "#")))
-  const isNumbered = stems.size === 1 && !files.some(({ name }) => dated.test(name))
-  if (isNumbered) return files.toSorted((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }))
+  const by = (value: (file: Own) => number) => files.toSorted((a, b) => value(a) - value(b))
+  if (files.every(({ name }) => takenAt(name) !== undefined)) return by(({ name }) => takenAt(name)!)
+  const isCounted = files.every(({ name }) => /^\d{1,3}(?!\d)/u.test(name))
+  const isOneSeries = new Set(files.map(({ name }) => name.replace(/\d+/g, "#"))).size === 1
+  if (isCounted || isOneSeries) return files.toSorted((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }))
   const times = new Set(files.map(({ lastModified }) => lastModified))
-  return times.size === files.length ? files.toSorted((a, b) => a.lastModified - b.lastModified) : files
+  return times.size === files.length ? by(({ lastModified }) => lastModified) : files
 }
 
 export function freeName(name: string, taken: readonly string[]): string {

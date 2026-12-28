@@ -114,7 +114,7 @@ export async function splitIn(
 ): Promise<Split> {
   const full = opacity === undefined ? picture : onGround(picture, opacity)
   const by = isLarge(full) ? 2 : 1
-  const first = await see(by === 1 ? full : halved(full), runs, cuts, said, by)
+  const first = await see(by === 1 ? full : halved(full), runs, cuts, said, full)
   const seen = by === 1 ? first : { ...first, texts: sharper(full, first.texts, cuts, by) }
   const layers = layersOf(seen).map((layer) => {
     if (by === 1) return layer

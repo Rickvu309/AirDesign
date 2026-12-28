@@ -28,9 +28,27 @@ const grainy = ({ rgb, ...size }: Bitmap, by: number): Bitmap => ({
   }),
 })
 
-const read = async (lines: readonly Written[], grain = 0, said: readonly string[] = []) => {
-  const { picture, runs } = await screenOf(page, lines, width, height)
-  const shown = grain === 0 ? picture : { ...grainy(picture, grain), opacity: undefined }
+const softer = ({ rgb, width: across, height: down }: Bitmap): Bitmap => ({
+  width: across,
+  height: down,
+  rgb: rgb.map((_, at) => {
+    let [sum, count] = [0, 0]
+    for (let step = -1; step <= 1; step += 1)
+      for (let row = -1; row <= 1; row += 1) {
+        const value = rgb[at + step * 3 + row * across * 3]
+        if (value === undefined) continue
+        sum += value
+        count += 1
+      }
+    return Math.round(sum / count)
+  }),
+})
+
+type Shown = { readonly as?: (picture: Bitmap) => Bitmap; readonly said?: readonly string[]; readonly back?: string }
+
+const read = async (lines: readonly Written[], { as, said = [], back = page }: Shown = {}) => {
+  const { picture, runs } = await screenOf(back, lines, width, height)
+  const shown = as === undefined ? picture : { ...as(picture), opacity: undefined }
   const { trouble, layers } = await splitIn(shown, runs, said)
   return { trouble, words: layers.flatMap((layer) => (layer.kind === "words" ? [layer.text] : [])) }
 }
@@ -41,17 +59,25 @@ test("a clear screenshot has nothing to say about itself", async () => {
   expect(words).toContain("Harbor Bakery")
 })
 
-test("a picture with grain behind every word is a photo of a screen, and only given words become text", async () => {
-  expect(await read(listOf(16), 2)).toEqual({ trouble: "photo", words: [] })
-  expect(await read(listOf(16), 2, ["Harbor Bakery"])).toEqual({ trouble: "photo", words: ["Harbor Bakery"] })
+test("a picture with soft letters is a photo of a screen, and only given words become text", async () => {
+  expect(await read(listOf(16), { as: softer })).toEqual({ trouble: "photo", words: [] })
+  const said = ["Harbor Bakery"]
+  expect(await read(listOf(16), { as: softer, said })).toEqual({ trouble: "photo", words: said })
 })
 
-test("words a few pixels high are too small to trust", async () => {
-  expect(await read(listOf(8))).toMatchObject({ trouble: "small", words: [] })
+test("sharp letters on grain or on a colour that runs into another are no photo", async () => {
+  const run = `<defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="rgb(255,240,220)"/><stop offset="1" stop-color="rgb(190,215,255)"/></linearGradient></defs><rect width="640" height="400" fill="url(#g)"/>`
+  expect((await read(listOf(16), { back: run })).trouble).toBeUndefined()
+  expect((await read(listOf(16), { as: (picture) => grainy(picture, 2) })).trouble).toBeUndefined()
 })
 
-test("a word that looks the same in capitals is never guessed", async () => {
-  const lines = [...listOf(16), { text: "sso", x: 400, baseline: 60, size: 16, weight: 400, colour: ink } as const]
-  expect((await read(lines)).words).not.toContain("sso")
-  expect((await read(lines, 0, ["sso"])).words).toContain("sso")
+test("small words that can't be read for sure make a picture too small, small words that can don't", async () => {
+  expect(await read(listOf(8, 0.6))).toMatchObject({ trouble: "small", words: [] })
+  expect((await read(listOf(8))).trouble).toBeUndefined()
+})
+
+test.each(["sso", "Os"])("%s looks the same in capitals, so it is never guessed", async (text) => {
+  const lines = [...listOf(16), { text, x: 400, baseline: 60, size: 16, weight: 400, colour: ink } as const]
+  expect((await read(lines)).words).not.toContain(text)
+  expect((await read(lines, { said: [text] })).words).toContain(text)
 })

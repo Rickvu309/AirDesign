@@ -28,7 +28,7 @@ export function photoRefusal(split: Photo): string | undefined {
 }
 
 const troubles = {
-  photo: `This looks like a photo of a screen, not a screenshot, so it stays soft up close. Ask the person for the screenshot itself. ${how}`,
+  photo: `This looks like a photo of a screen, or a screenshot made larger, so it stays soft up close. Ask the person for the screenshot itself. ${how}`,
   small:
     "This picture is too small to read for sure, and it turns soft up close. A chat often makes pictures smaller, so ask the person for the original file.",
 } as const
@@ -41,7 +41,10 @@ export function blurryFor(split: Photo, words: readonly string[]): string | unde
 }
 
 function cutNotes({ layers, width }: Split): string[] {
-  const words = layers.filter((part) => /[\p{L}\p{N}]/u.test(textOf(part)))
+  const words = layers.filter((part) => {
+    const isLine = part.kind === "words" || (part.kind === "picture" && part.role === "words")
+    return isLine && /[\p{L}\p{N}]/u.test(textOf(part))
+  })
   const sides = [
     { side: "left", own: words.filter(({ box }) => box.x <= atEdge) },
     { side: "right", own: words.filter(({ box }) => box.x + box.w >= width - atEdge) },
