@@ -1,12 +1,14 @@
 import type { Piece } from "../keep/pieces.js"
 
 const ahead = 2
+const small = 4
+const middling = 6
 
 type Machine = { readonly hardwareConcurrency?: number; readonly deviceMemory?: number }
 
-export function handsFor({ hardwareConcurrency: cores = 1, deviceMemory: memory }: Machine): number {
-  if (cores < 4 || (memory ?? 4) < 4) return 1
-  return cores >= 8 && (memory ?? 0) >= 8 ? 3 : 2
+export function handsFor({ hardwareConcurrency: cores = 1, deviceMemory: memory = middling }: Machine): number {
+  if (cores < 4 || memory <= small) return 1
+  return cores >= 8 && memory >= 8 ? 3 : 2
 }
 
 export function shared(

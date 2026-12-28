@@ -6,7 +6,7 @@ import type { AnyFilm } from "@/film-read/read-film"
 import type { VideoFile } from "./send-video"
 
 export const videoSizes = [720, 1080, 2160] as const
-type VideoSize = (typeof videoSizes)[number]
+export type VideoSize = (typeof videoSizes)[number]
 export const videoQualities = ["quick", "best"] as const
 type VideoQuality = (typeof videoQualities)[number]
 export type VideoWish = { readonly size: VideoSize; readonly quality: VideoQuality }
@@ -35,7 +35,9 @@ const joined = (shape: doom.FilmShape, flashes: readonly Omit<Flash, "shape">[])
 
 const told = 0.03
 const nothing: Done = { saves: [], flashes: [] }
-const idle: Making = { kind: "idle" }
+export const idle: Making = { kind: "idle" }
+export const begun: Making = { kind: "making", share: 0, left: null, row: null }
+export const cutShort: Making = { kind: "failed", row: null, ...nothing }
 const samples = { quick: { passes: 8 }, best: {} } as const
 const drawnAs = ({ size, quality }: VideoWish) => ({ short: size, ...samples[quality] })
 
@@ -85,8 +87,12 @@ export function useExportTime(
   return time === "soon" && drawn === 1 ? "unknown" : time
 }
 
-export function useFilmExport(player: Exporter | null, time: Pick<Performance, "now"> = performance) {
-  const [making, setMaking] = useState<Making>(idle)
+export function useFilmExport(
+  player: Exporter | null,
+  begins: Making = idle,
+  time: Pick<Performance, "now"> = performance,
+) {
+  const [making, setMaking] = useState(begins)
   const running = useRef<{ readonly halt: AbortController; done: Done } | null>(null)
   const stop = useCallback(() => {
     const done = running.current?.done ?? nothing
@@ -114,7 +120,7 @@ export function useFilmExport(player: Exporter | null, time: Pick<Performance, "
       const left = secondsLeft(first.share, share, (time.now() - first.at) / 1000)
       setMaking({ kind: "making", share, left, row })
     }
-    setMaking({ kind: "making", share: 0, left: null, row })
+    setMaking(begun)
     try {
       const all = await videos(live)
       for (const [at, { name, shape, film }] of all.entries()) {

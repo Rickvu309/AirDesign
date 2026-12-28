@@ -207,7 +207,8 @@ export const filmCopy = {
       `An MP4 of ${seconds.toFixed(1)} seconds with sound. ${quality === "quick" ? "Good for a first look. Fast motion is less smooth." : "Your computer draws it."}`,
     make: "Make the video",
     making: "Making the video",
-    working: "Keep this tab open. You can go on editing, and the MP4 shows the video as it was when you started.",
+    working:
+      "Keep this tab open. You can go on editing or use other tabs, and the MP4 shows the video as it was when you started.",
     percent: (share: number) => `${String(share)}%`,
     done: (percent: string) => `Making the video, ${percent} done`,
     left: timeLeft,
@@ -217,6 +218,11 @@ export const filmCopy = {
     cover: "Save a cover",
     covering: "Drawing the cover",
     noCover: "The cover couldn't be drawn. Check your connection, then try again.",
+    tooLarge: "The video couldn't be made in 4K. That size takes a lot of memory, so 1080p may work.",
+    cutShort: "This tab closed before your video was ready. Everything you made is safe.",
+    smaller: "Make it in 1080p",
+    ready: (name: string) => `Video ready: ${name}`,
+    notMade: (name: string) => `Video not made: ${name}`,
     failed: "The video couldn't be made. Check your connection or choose a smaller size, then try again.",
     phone: {
       title: "Save the video",

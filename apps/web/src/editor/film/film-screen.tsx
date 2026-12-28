@@ -327,6 +327,7 @@ export function FilmScreen({
                   deck={id}
                   typefaces={typefaces}
                   onBusy={setExporting}
+                  away={finishedAway}
                   say={say}
                   ask={askAira}
                 />

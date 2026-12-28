@@ -11,15 +11,20 @@ import { useViewWhile } from "@/lib/doom-slice"
 import { useOpenProduct } from "@/lib/open-product"
 import type { EditorClient } from "../deck-session/index"
 import {
+  begun,
+  cutShort,
   type Making,
   type ReadFilms,
   useExportTime,
   useFilmExport,
+  type VideoSize,
   type VideoWish,
   videoQualities,
   videoSizes,
 } from "./film-export"
 import { type Cover, SaveCover } from "./film-cover"
+import { type Unfinished, unfinishedExport, useExportMark } from "./unfinished-export"
+import { useWhenOpen } from "./use-when-open"
 import { type FilmFormats, useFilmFormats } from "./film-formats"
 import { useWatchedValue } from "@/lib/watched"
 import { lengthOf } from "@/film-watch/film-time"
@@ -27,6 +32,8 @@ import type { FilmPlayer } from "@/film-watch/use-film-player"
 import { FlashWarning, momentsOf, sameVideo } from "./flash-warning"
 
 const words = filmCopy.export
+const largest = 2160
+const usual = 1080
 
 function Choice<Each extends string | number>({
   label,
@@ -160,8 +167,13 @@ function madeWords({ kind, saves }: Done): string | null {
   return saves.length > 1 ? filmShapeCopy.allMade(saves.length) : words.made
 }
 
-function failedWords({ kind, row, saves }: Done): string | null {
+type Tried = { readonly making: Unfinished | null; readonly isCut: boolean }
+type Order = Unfinished & { readonly film: AnyFilm; readonly view: doom.Doom; readonly quality: VideoWish["quality"] }
+
+function failedWords({ kind, row, saves }: Done, { making, isCut }: Tried): string | null {
   if (kind !== "failed") return null
+  if (row === null && making?.size === largest) return words.tooLarge
+  if (isCut) return words.cutShort
   if (row === null) return words.failed
   return filmShapeCopy.failed(
     row.shape,
@@ -184,6 +196,7 @@ export function ExportControl({
   deck,
   typefaces,
   onBusy,
+  away,
   say,
   ask,
 }: {
@@ -195,21 +208,30 @@ export function ExportControl({
   readonly deck: string
   readonly typefaces: { readonly lost: readonly string[]; readonly trying: boolean }
   readonly onBusy: (busy: boolean) => void
+  readonly away: (news: (name: string) => string) => void
   readonly say: (text: string) => void
   readonly ask: (text: string) => void
 }) {
   const product = useOpenProduct()
   const { made: first, all, read } = useFilmFormats(client)
-  const [wish, setWish] = useState<VideoWish>({ size: 1080, quality: "best" })
-  const [wanted, setWanted] = useState(false)
+  const [left] = useState(() => unfinishedExport(deck))
+  const [wish, setWish] = useState<VideoWish>({
+    size: left?.size === 720 ? left.size : usual,
+    quality: "best",
+  })
+  const [wanted, setWanted] = useState(left?.of === "every")
   const [open, setOpen] = useState(false)
   const [turn, setTurn] = useState(0)
   const every = wanted && all.length > 1
   const view = useViewWhile(client, every)
   const films = useMemo(() => (every ? once(read, view) : null), [every, read, view])
-  const { making, make, stop } = useFilmExport(film.player)
+  const [tried, setTried] = useState<Tried>({ making: left, isCut: left !== null })
+  const { making: told, make, stop } = useFilmExport(film.player, left === null ? undefined : cutShort)
+  const { isOpening, ask: askFor, drop } = useWhenOpen(film, (order: Order) => start(order))
+  const making = isOpening ? begun : told
   const [exported, setExported] = useState<Exported | null>(null)
   const { kind } = making
+  useExportMark(deck, kind === "making" ? tried.making : null)
   const seconds = lengthOf(shown) / shown.fps
   const done = making.kind === "idle" || making.kind === "making" ? null : making
   const isKept = exported !== null && (kind === "making" || (done !== null && done.saves.length > 0))
@@ -219,19 +241,35 @@ export function ExportControl({
   const flashing = moments.length
   const now = useViewWhile(client, flashing > 0)
   const stands = useMemo(() => exported !== null && sameVideo(exported.view, now), [exported, now])
-  const asked = [every ? "every" : shape, wish.size, wish.quality].join(" ")
-  const isAgain = kind === "made" && exported?.asked === asked
-  const failed = done === null ? null : failedWords(done)
+  const orderOf = (size: VideoSize): Order => ({
+    size,
+    of: every ? "every" : shape,
+    film: shown,
+    view: client.view(),
+    quality: wish.quality,
+  })
+  const askedFor = ({ of, size, quality }: Pick<Order, "of" | "size" | "quality">) => [of, size, quality].join(" ")
+  const isAgain = kind === "made" && exported?.asked === askedFor({ ...wish, of: every ? "every" : shape })
+  const failed = done === null ? null : failedWords(done, tried)
   const made = done === null ? null : madeWords(done)
   const alone = done?.kind === "made" && done.saves.length === 1 ? done.saves[0]! : null
   const about = every ? filmShapeCopy.about(seconds, all.length, wish.quality) : words.about(seconds, wish.quality)
-  const latest = useRef({ onBusy, say, open })
+  const isTooLarge = failed !== null && tried.making?.size === largest
+  const back = useRef(left?.of)
   useEffect(() => {
-    latest.current = { onBusy, say, open }
+    const of = back.current
+    back.current = undefined
+    if (of !== undefined && of !== "every" && of !== shape) choose(of)
+  }, [shape, choose])
+  const latest = useRef({ onBusy, away, say, open })
+  useEffect(() => {
+    latest.current = { onBusy, away, say, open }
   })
   useEffect(() => {
     latest.current.onBusy(kind === "making")
     const news = [made, failed, flashing === 0 ? null : filmShapeCopy.flashes(flashing)].filter((each) => each !== null)
+    if (document.hidden && (made !== null || failed !== null))
+      latest.current.away(made === null ? words.notMade : words.ready)
     if (latest.current.open) {
       if (news.length > 0) latest.current.say(news.join(" "))
       return
@@ -244,28 +282,27 @@ export function ExportControl({
   const percent = making.kind === "making" ? words.percent(Math.floor(making.share * 100)) : null
   const file = exportBaseName(name, product)
   const named = (each: doom.FilmShape) => `${file} ${filmShapeCopy.suffix(each)}`
-  const cover = shape === first ? file : named(shape)
-  const videos = async (live: () => boolean) => {
-    if (!every) return [{ shape, name: `${cover}.mp4` }]
-    const view = client.view()
+  const videos = async (live: () => boolean, order: Order) => {
+    const { of, size, film, view } = order
+    if (of !== "every") return [{ shape: of, film, name: `${of === first ? file : named(of)}.mp4` }]
     const each = await read(view)
     const [one] = each
     const lost = [...new Set(each.flatMap((video) => video.lost))]
     if (one !== undefined && live())
-      setExported({ film: one.film, size: wish.size, name: `${named(one.shape)}.png`, lost, asked, view })
+      setExported({ film: one.film, size, name: `${named(one.shape)}.png`, lost, asked: askedFor(order), view })
     return each.map(({ film, shape }) => ({ film, shape, name: `${named(shape)}.mp4` }))
   }
-  const start = () => {
-    setExported({
-      film: shown,
-      size: wish.size,
-      name: `${cover}.png`,
-      lost: typefaces.lost,
-      asked,
-      view: client.view(),
-    })
+  const start = (order: Order) => {
+    const { size, of, film, view, quality } = order
+    const cover = of === "every" || of === first ? file : named(of)
+    setTried({ making: { size, of }, isCut: false })
+    setExported({ film, size, name: `${cover}.png`, lost: typefaces.lost, asked: askedFor(order), view })
     setTurn(0)
-    void make(wish, videos)
+    void make({ size, quality }, (live) => videos(live, order))
+  }
+  const makeSmaller = () => {
+    setWish({ ...wish, size: usual })
+    askFor(orderOf(usual))
   }
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -345,20 +382,25 @@ export function ExportControl({
             )}
             {isKept && done !== null ? <SaveCover deck={deck} cover={exported} /> : null}
             {making.kind === "making" ? (
-              <Button key="stop" type="button" variant="outline" size="dense-dialog" onClick={stop}>
+              <Button key="stop" type="button" variant="outline" size="dense-dialog" onClick={isOpening ? drop : stop}>
                 {words.stop}
               </Button>
             ) : (
               <Button
                 key="make"
                 type="button"
-                variant={isAgain ? "ghost" : "default"}
+                variant={isAgain || isTooLarge ? "ghost" : "default"}
                 size="dense-dialog"
-                onClick={start}
+                onClick={() => askFor(orderOf(wish.size))}
               >
                 {isAgain ? filmShapeCopy.makeAgain : every ? filmShapeCopy.make : words.make}
               </Button>
             )}
+            {isTooLarge ? (
+              <Button key="smaller" type="button" size="dense-dialog" onClick={makeSmaller}>
+                {words.smaller}
+              </Button>
+            ) : null}
           </div>
         </div>
       </PopoverContent>

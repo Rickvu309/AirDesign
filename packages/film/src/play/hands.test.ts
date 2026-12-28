@@ -10,6 +10,7 @@ test.each([
   [{}, 1],
   [{ hardwareConcurrency: 2, deviceMemory: 8 }, 1],
   [{ hardwareConcurrency: 8, deviceMemory: 2 }, 1],
+  [{ hardwareConcurrency: 8, deviceMemory: 4 }, 1],
   [{ hardwareConcurrency: 4 }, 2],
   [{ hardwareConcurrency: 8 }, 2],
   [{ hardwareConcurrency: 4, deviceMemory: 8 }, 2],
