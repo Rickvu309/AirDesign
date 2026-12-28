@@ -381,6 +381,7 @@ async function executeOn(
     ...(plan.swapped.length === 0
       ? []
       : [`${plan.swapped.join(" ")} Change one with update({ target, props }) or update({ target, box }).`]),
+    ...plan.noted,
     ...(cut.length === 0 ? [] : [`A drawing is cut off. ${cut.join(" ")}`]),
     ...(landed === undefined ? [] : problemsNote(landed.problems)),
     ...(runId === undefined ? [] : ["Send runId with your next call, and to airdesign_stop_run when you are done."]),

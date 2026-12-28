@@ -1,9 +1,10 @@
+import { numberFormOf, numberValueOf } from "@airdesign/doom"
 import { beforeAll, describe, expect, it } from "vitest"
 import { geistFace, laidText } from "../../testing/laid-text.js"
 import { moverOf } from "../motion.js"
 import type { Track } from "../shot.js"
 import type { TypePiece, Typeface } from "../type-pieces.js"
-import { formOf, valueOf, written } from "./count.js"
+import { written } from "./count.js"
 import { cutsOf, wordStarts } from "./letters.js"
 import { typePieces } from "./pieces.js"
 import { pairedWords } from "./same.js"
@@ -169,9 +170,9 @@ describe("counting", () => {
       ["06:28 left", 5, "00:05"],
       ["1:06:28", 3725, "1:02:05"],
     ] as const) {
-      const form = formOf(text)!
+      const form = numberFormOf(text)!
       expect(written(value, form)).toBe(shown)
-      expect(text).toContain(written(valueOf(form), form))
+      expect(text).toContain(written(numberValueOf(form), form))
     }
   })
 

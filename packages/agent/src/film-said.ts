@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 
 import { plain } from "./film-marks.js"
 import { type Fields, photosIn, wrongIn } from "./film-photos.js"
+import { weightName } from "./film-weights.js"
 import type { Operation, OperationContext } from "./operation.js"
 
 const painted: ReadonlySet<string> = new Set([
@@ -11,16 +12,19 @@ const bare: ReadonlySet<string> = new Set(["fill", "stroke"])
 const short = /^#(?:[\da-f]{3}|[\da-f]{4})$/i
 const mostTold = 6
 
-function fullColours(value: unknown, field = "", inside = false): unknown {
+function asMeant(value: unknown, field = "", inside = false): unknown {
+  if (field === "weight" && !inside) return weightName(value)
   if (typeof value === "string") {
     if (!painted.has(field)) return value
     if (value === "transparent" && bare.has(field) && !inside) return "none"
-    return short.test(value) ? `#${[...value.slice(1)].map((digit) => digit + digit).join("")}` : value
+    if (!short.test(value)) return value
+    const digits = [...value.slice(1)].map((digit) => digit + digit).join("")
+    return `#${digits.length === 8 && /ff$/i.test(digits) ? digits.slice(0, 6) : digits}`
   }
-  if (Array.isArray(value)) return value.map((each: unknown) => fullColours(each, field, inside))
+  if (Array.isArray(value)) return value.map((each: unknown) => asMeant(each, field, inside))
   if (!plain(value) || field === "props") return value
   const poses = inside || field === "from" || field === "to" || field === "steps"
-  return Object.fromEntries(Object.entries(value).map(([name, each]) => [name, fullColours(each, name, poses)]))
+  return Object.fromEntries(Object.entries(value).map(([name, each]) => [name, asMeant(each, name, poses)]))
 }
 
 function byName(at: OperationContext, value: unknown, field: string): unknown {
@@ -48,7 +52,7 @@ export function heard(held: Operation): Operation {
     run: (at, fields) => {
       const named = { node: (id: unknown, field: string) => at.node(byName(at, id, field), field) }
       const listening = Object.create(at, Object.getOwnPropertyDescriptors(named)) as OperationContext
-      const said = fullColours(fields) as Fields
+      const said = asMeant(fields) as Fields
       const ids = idFields.flatMap((field) => {
         const value = said[field]
         if (value === undefined) return []

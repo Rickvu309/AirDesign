@@ -91,7 +91,8 @@ it("shows and hides in one call, and tells of a second move that does what the f
     { at: 6, to: { opacity: 0 } },
   ])
   const again = await landed(`animate({ target: "Send", at: 2, for: 2, to: { opacity: 1 } })`)
-  expect(JSON.stringify(again)).toContain("already changes opacity in move 1")
+  expect(again.note).toContain("already changes opacity in move 1")
+  expect(again.note).not.toContain("Change one with update")
 })
 
 it("resizes a drawing with all its parts, also one that was cut at its edge", async () => {
@@ -102,8 +103,101 @@ it("resizes a drawing with all its parts, also one that was cut at its edge", as
     const { w, h } = before[0]
     update({ target: id, box: { w: w / 2, h: h / 2 } })
     ;({ before, after: get({ target: id }).nodes.map(({ box }) => box) })`)
+  expect([result.before[0].w, result.before[0].h]).toEqual([1000, 1000])
   for (const [at, { w, h }] of result.before.entries()) {
     expect(Math.abs(result.after[at].w - w / 2), String(at)).toBeLessThanOrEqual(1)
     expect(Math.abs(result.after[at].h - h / 2), String(at)).toBeLessThanOrEqual(1)
   }
+})
+
+it("counts the number of the design, however it is written", async () => {
+  const { fold, landed } = await openFilm()
+  const count = async (words: string, more: string) => {
+    const { result } = await landed(`const shot = insert({ kind: "shot", beats: 8 })
+      const line = insert({ parent: shot, kind: "text", text: ${JSON.stringify(words)}, box: ${box(100, 100, 900, 200)} })
+      animate({ target: line, at: 1, for: 2, ${more} })
+      line`)
+    const [move] = movesOf(fold(), result) ?? []
+    return { from: move?.from, to: move?.to }
+  }
+  const upTo = { from: { count: 0 }, to: undefined }
+  expect(await count("100", "count: 0")).toEqual({ from: undefined, to: { count: 0 } })
+  expect(await count("1.904 đ", "count: 1904")).toEqual(upTo)
+  expect(await count("1.904 đ", 'count: "1.904"')).toEqual(upTo)
+  expect(await count("2,5 km", "count: 2.5")).toEqual(upTo)
+  expect(await count("1,904 letters", 'count: "1,904"')).toEqual(upTo)
+  expect(await count("6:28", 'count: "7:00"')).toEqual({ from: undefined, to: { count: 420 } })
+})
+
+it("says which number counts when a text holds two", async () => {
+  const { landed, run } = await openFilm()
+  const { result } = await landed(`const shot = insert({ kind: "shot", beats: 8 })
+    insert({ parent: shot, kind: "text", text: "Q3 1,904", box: ${box(100, 100, 900, 200)} })`)
+  expect(JSON.stringify(await run(`animate({ target: "${result}", at: 1, count: 1904 })`))).toContain(
+    "The first number of a text counts, and here that is 3.",
+  )
+})
+
+it("changes and takes out the count of a move, and leaves the rest of it", async () => {
+  const { fold, landed } = await openFilm()
+  const { result } = await landed(`const shot = insert({ kind: "shot", beats: 8 })
+    const line = insert({ parent: shot, kind: "text", text: "100", box: ${box(100, 100, 900, 200)} })
+    animate({ target: line, at: 1, for: 2, from: { opacity: 0 }, count: 100 })`)
+  const target = JSON.stringify(result)
+  await landed(`animate({ target: ${target}, count: 40 })`)
+  expect(movesOf(fold(), result.layer)).toMatchObject([{ from: { opacity: 0 }, to: { count: 40 } }])
+  expect(movesOf(fold(), result.layer)?.[0]?.from).not.toHaveProperty("count")
+  await landed(`animate({ target: ${target}, count: null })`)
+  const [move] = movesOf(fold(), result.layer) ?? []
+  expect([move?.from, move?.to]).toEqual([{ opacity: 0 }, undefined])
+})
+
+it("keeps after and before of a move as they were, and refuses a place that is no layer", async () => {
+  const { landed, run } = await openFilm()
+  const { result } = await landed(`const shot = insert({ kind: "shot", beats: 8 })
+    const card = insert({ parent: shot, kind: "frame", box: ${box(0, 0, 900, 900)} })
+    const [low, high, loose] = [insert({ parent: card, kind: "text", text: "Low", box: ${box(0, 0, 300, 90)} }), insert({ parent: card, kind: "text", text: "High", box: ${box(0, 100, 300, 90)} }), insert({ parent: shot, kind: "text", text: "Loose", box: ${box(0, 200, 300, 90)} })]
+    move({ target: high, after: null, before: low })
+    move({ target: loose, above: low })
+    ;({ named: [high, low, loose], order: get({ target: card }).children })`)
+  expect(result.order).toEqual(result.named)
+  for (const name of ["above", "under"])
+    expect(JSON.stringify(await run(`move({ target: "${result.named[2]}", ${name}: null })`))).toContain(
+      `Give the layer that this one goes ${name}.`,
+    )
+})
+
+it("shows and hides in one call only when it goes later than it comes", async () => {
+  const { landed, run } = await openFilm()
+  const { result } = await landed(`const shot = insert({ kind: "shot", beats: 8 })
+    insert({ parent: shot, kind: "text", text: "Hi", box: ${box(100, 100, 900, 200)} })`)
+  expect(JSON.stringify(await run(`animate({ target: "${result}", show: 3, hide: 3 })`))).toContain(
+    "It shows on beat 3, so it goes on a later one.",
+  )
+})
+
+it("takes every common spelling of a weight, in a layer and in a move", async () => {
+  const { fold, landed } = await openFilm()
+  const said = ["Semi Bold", "semibold", "semi-bold", "Demi Bold", 600, "600"]
+  const { result } = await landed(`const shot = insert({ kind: "shot", beats: 8 })
+    const lines = ${JSON.stringify(said)}.map((weight, at) => insert({ parent: shot, kind: "text", text: "Hi", weight, box: { x: 100, y: 100 + at * 120, w: 900, h: 100 } }))
+    animate({ target: lines[0], at: 1, to: { weight: "Extra Bold" } })
+    ;({ lines, held: lines.map((line) => get({ target: line })) })`)
+  expect(result.held.map((each: unknown) => /SemiBold|Semi Bold/.test(JSON.stringify(each)))).toEqual(
+    said.map(() => true),
+  )
+  expect(movesOf(fold(), result.lines[0])).toMatchObject([{ to: { weight: 800 } }])
+})
+
+it("reads show: false as hide and hide: false as show", async () => {
+  const { fold, landed } = await openFilm()
+  const { result } = await landed(`const shot = insert({ kind: "shot", beats: 8 })
+    const [one, other] = [100, 400].map((y) => insert({ parent: shot, kind: "text", text: "Hi", box: { x: 100, y, w: 900, h: 200 } }))
+    animate({ target: one, show: false, at: 5.2 })
+    animate({ target: other, hide: false, at: 2 })
+    ;[one, other]`)
+  expect(result.map((id: string) => movesOf(fold(), id))).toMatchObject([
+    [{ at: 5.2, to: { opacity: 0 } }],
+    [{ at: 2, from: { opacity: 0 } }],
+  ])
 })

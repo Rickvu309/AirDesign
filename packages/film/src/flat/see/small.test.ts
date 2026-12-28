@@ -60,3 +60,31 @@ it("does not count large words that are out of the picture or not there yet", ()
   const layers = [words("body", 24), words("big", 90), words("outside", 90, 2400)]
   expect(smallIn(layers, [2, 5], { motion: { big: { moves: later } } })).toMatchObject({ layer: "body" })
 })
+
+const card = (id: string, x: number, wide: number, opacity = 1): Resolved => ({
+  ...words(id, 24),
+  text: null,
+  fills: [{ kind: "solid", color: hexOf([255, 240, 220]), opacity }],
+  box: { x, y: 300, w: wide, h: 300, rotation: 0, flipH: false, flipV: false },
+})
+
+it("judges each picture between two cuts alone", () => {
+  const shows = (at: number): Motion => ({ moves: [{ id: 1, at, for: 0, feel: "cut", from: { opacity: 0 } }] })
+  const hides = (at: number): Motion => ({ moves: [{ id: 1, at, for: 0, feel: "cut", to: { opacity: 0 } }] })
+  const layers = [words("body", 24), words("big", 90)]
+  expect(smallIn(layers, [0, 8], { motion: { big: shows(3) } })).toMatchObject({ layer: "body", start: 0, end: 3 })
+  expect(smallIn(layers, [0, 8], { motion: { big: hides(3) } })).toMatchObject({ layer: "body", start: 3, end: 8 })
+  expect(smallIn(layers, [0, 8], { motion: { big: hides(7) } })).toBeUndefined()
+  const blinks = { start: 2, end: 5, layer: "body" }
+  expect(smallIn([words("body", 24), card("dot", 1700, 40)], [2, 5], { motion: { dot: shows(3.5) } })).toMatchObject(
+    blinks,
+  )
+})
+
+it("does not count words that lie under a card or have the colour of the ground", () => {
+  expect(smallIn([words("body", 24), card("card", 100, 1700)], [2, 5])).toBeUndefined()
+  expect(smallIn([words("body", 24), card("card", 100, 1700, 0.2)], [2, 5])).toMatchObject({ layer: "body" })
+  expect(smallIn([words("big", 90), card("card", 100, 1700), words("body", 24)], [2, 5])).toMatchObject({
+    layer: "body",
+  })
+})

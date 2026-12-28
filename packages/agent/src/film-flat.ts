@@ -1,5 +1,6 @@
 import * as doom from "@airdesign/doom"
 
+import { resizedParts } from "./drawing-size.js"
 import { checkTiming } from "./film-move-check.js"
 import { keepMoves, layerIn, movesUnder } from "./film-moves.js"
 import { type Fields, only, wrongIn } from "./film-photos.js"
@@ -84,6 +85,8 @@ export const insertLayer = (at: OperationContext, fields: Fields) => at.allOrNot
 
 async function madeLayer(at: OperationContext, fields: Fields) {
   const { above, under, ...asked } = fields
+  for (const [field, value] of Object.entries({ above, under }))
+    if (value === null) wrongIn(at)(field, `Give the layer that this one goes ${field}.`)
   if (above !== undefined && under !== undefined) wrongIn(at)("under", "Give above or under, not both.")
   const beside = above ?? under
   const near = beside === undefined ? undefined : layerIn(at, beside, above === undefined ? "under" : "above")
@@ -106,7 +109,13 @@ function inFlat(at: OperationContext, id: unknown, field: string) {
     wrongIn(at)(field, `${slide} is a shot of a photo. Layers go in a shot made without one: insert({ kind: "shot" }).`)
 }
 
-export const updateLayer = (at: OperationContext, fields: Fields) => update.run(at, fields as never)
+export const updateLayer = (at: OperationContext, fields: Fields) =>
+  at.allOrNothing(async () => {
+    const parts = resizedParts(at, fields.target, fields)
+    const answer = await update.run(at, fields as never)
+    for (const [target, box] of parts) await at.edit({ op: "update", target, box })
+    return answer
+  })
 
 export async function readFlat(at: OperationContext, target: unknown) {
   const node = at.node(target, "target")

@@ -7,8 +7,10 @@ import { madeMoves } from "../film-rows.js"
 import { defineOperation, type OperationContext, targeted } from "../operation.js"
 import { readsIn, spanOf } from "../acts/when.js"
 
+const unlike: ReadonlySet<string> = new Set(["at", "feel", "stay", "word"])
+
 const changes = ({ from, to, steps = [] }: doom.Move) =>
-  new Set([from, to, ...steps].flatMap((pose) => Object.keys(pose ?? {})).filter((name) => name !== "at"))
+  new Set([from, to, ...steps].flatMap((pose) => Object.keys(pose ?? {})).filter((name) => !unlike.has(name)))
 
 function besideOthers(at: OperationContext, made: readonly (readonly [doom.NodeId, doom.Move])[]) {
   const reads = readsIn(at.view)
@@ -18,6 +20,7 @@ function besideOthers(at: OperationContext, made: readonly (readonly [doom.NodeI
       const was = spanOf(reads, layer, each)
       return (
         each.id !== move.id &&
+        doom.sameValue(each.part ?? null, move.part ?? null) &&
         was.start < now.end &&
         now.start < was.end &&
         [...changes(each)].some((name) => own.has(name))
@@ -34,6 +37,8 @@ function besideOthers(at: OperationContext, made: readonly (readonly [doom.NodeI
 
 async function shownThenHidden(at: OperationContext, targets: readonly unknown[], { hide, ...asked }: Fields) {
   if (typeof hide !== "number") return wrongIn(at)("hide", "Beside show, give the beat on which it goes.")
+  if (typeof asked.show === "number" && hide <= asked.show)
+    return wrongIn(at)("hide", `It shows on beat ${String(asked.show)}, so it goes on a later one.`)
   const { every, order, near } = asked
   const row = Object.fromEntries(Object.entries({ every, order, near }).filter(([, value]) => value !== undefined))
   return at.allOrNothing(async () => {
@@ -54,7 +59,7 @@ async function animated(at: OperationContext, fields: Fields): Promise<unknown> 
   if (handle !== undefined) {
     if (all.length > 1) wrongIn(at)("targets", "Change one move at a time. To move them all anew, give the layers.")
     await changeMove(at, handle, asked, beside)
-    return handle
+    return { ...handle, layer: at.node(handle.layer, "target").id }
   }
   if (asked.show !== undefined && asked.hide !== undefined) return shownThenHidden(at, all, { ...asked, ...beside })
   const layers = [...new Set(all.map((target) => layerIn(at, target)))]
@@ -66,7 +71,7 @@ async function animated(at: OperationContext, fields: Fields): Promise<unknown> 
     return [layer, move === undefined ? next : { ...next, moves: [...motion.moves, move] }] as const
   })
   await writeMotion(at, written)
-  at.swapped(besideOthers(at, made))
+  at.noted(besideOthers(at, made))
   const handles = made.map(([layer, { id }]) => ({ layer, move: id }))
   return handles.length === 1 ? handles[0] : handles
 }

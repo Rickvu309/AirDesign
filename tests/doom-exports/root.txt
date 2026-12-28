@@ -66,6 +66,7 @@ Node
 NodeId
 NodeKind
 NodeType
+NumberForm
 OrderKey
 Outline
 Paint
@@ -277,6 +278,8 @@ namedColor
 noPlaceholders
 nodeId
 nodeKinds
+numberFormOf
+numberValueOf
 numberVariable
 offsetPath
 oldVariableNames

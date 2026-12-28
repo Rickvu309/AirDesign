@@ -1,7 +1,6 @@
-import type { Move, Resolved } from "@airdesign/doom"
+import { type Move, numberFormOf, type Resolved } from "@airdesign/doom"
 import type { Mover } from "../motion.js"
 import type { Carry, Cue, FlatShot } from "../shot.js"
-import { formOf } from "../type/count.js"
 import { writtenIn } from "../type/letters.js"
 import { shownBy, typedShares } from "../type/typed.js"
 import { nameIn } from "./name.js"
@@ -108,7 +107,7 @@ export function cuesOf(heard: Heard): readonly Cue[] {
   function counted(layer: string, node: Resolved, { start, end }: Span): readonly Cue[] {
     const [from, to] = [mover.now(layer, start).count, mover.now(layer, end).count]
     if (from === undefined || to === undefined || from === to) return []
-    const last = 0.5 / 10 ** (formOf(charsOf(node))?.places ?? 0)
+    const last = 0.5 / 10 ** (numberFormOf(charsOf(node))?.places ?? 0)
     const count = Math.min(24, Math.max(4, Math.round((end - start) * 6)))
     const each: { at: number }[] = []
     let [ends, next] = [end, 1]

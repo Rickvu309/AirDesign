@@ -1,11 +1,13 @@
 import * as doom from "@airdesign/doom"
 
 import { lengthIn } from "./acts/when.js"
+import { countGone, numberIn, withCount } from "./film-count.js"
 import { checkMotion } from "./film-move-check.js"
 import { layerBeside, type Marked, markOf, motionOf, plain } from "./film-marks.js"
 import { type Fields, listed, only, wrongIn } from "./film-photos.js"
 import { timingOf } from "./film-problems.js"
 import { type Spot, spotsOf, turned } from "./film-spots.js"
+import { weightNumber } from "./film-weights.js"
 import type { OperationContext } from "./operation.js"
 
 export const starts = ["at", "with", "after", "before"] as const
@@ -93,62 +95,16 @@ function plainWords(said: string): string {
   return parts.length % 2 === 1 ? parts.join("") : said
 }
 
-const written = {
-  clock: /^\d{1,2}(?::[0-5]\d){1,2}$/,
-  plain: /^-?\d+(?:\.\d+)?$/,
-  either: /^-?[1-9]\d{0,2}\.\d{3}$/,
-  commas: /^-?[1-9]\d{0,2}(?:,\d{3})+(?:\.\d+)?$/,
-  points: /^-?[1-9]\d{0,2}(?:\.\d{3})+(?:,\d+)?$/,
-  spaces: /^-?[1-9]\d{0,2}(?:['’\u00a0\u202f ]\d{3})+(?:[.,]\d+)?$/,
-}
-
-const secondsIn = (clock: string) => clock.split(":").reduce((all, each) => all * 60 + Number(each), 0)
-
-function valueIn(bare: string): number | undefined {
-  if (written.plain.test(bare)) return Number(bare)
-  if (written.commas.test(bare)) return Number(bare.replaceAll(",", ""))
-  if (written.points.test(bare)) return Number(bare.replaceAll(".", "").replace(",", "."))
-  if (written.spaces.test(bare)) return Number(bare.replace(/['’\u00a0\u202f ]/g, "").replace(",", "."))
-  return undefined
-}
-
-const bareOf = (said: string) =>
-  said
-    .replace("−", "-")
-    .replace(/[$€£¥₫đ%]/g, "")
-    .trim()
-
-function numberIn(at: OperationContext, field: string, said: string, layer: doom.NodeId): number {
-  const wrong = wrongIn(at)
-  if (written.clock.test(said)) {
-    if (!/\d:\d\d/.test(doom.propOf(at.view.nodes.get(layer), "text")?.chars ?? ""))
-      wrong(field, `The design of this layer shows no time. Put a time such as "${said}" in it, then count to another.`)
-    return secondsIn(said)
-  }
-  const bare = bareOf(said)
-  if (written.either.test(bare))
-    wrong(field, `"${said}" can be read two ways. Give the number itself: ${bare.replace(".", "")} or ${bare}.`)
-  return valueIn(bare) ?? wrong(field, 'Give a number such as 1904, or a time such as "6:28".')
-}
-
-const shownClock = /\d{1,2}(?::\d\d){1,2}/
-const shownNumber = /[-−]?\d(?:[\d.,'’\u00a0\u202f ]*\d)?/
-
-function counted(at: OperationContext, count: unknown, layer: doom.NodeId): Fields {
-  const { chars = "" } = doom.propOf(at.view.nodes.get(layer), "text") ?? {}
-  const goal = typeof count === "string" ? numberIn(at, "count", count, layer) : count
-  const clock = shownClock.exec(chars)?.[0]
-  const number = shownNumber.exec(chars)?.[0]
-  if (clock !== undefined) {
-    const shown = secondsIn(clock)
-    return shown === 0 ? { from: { count: goal } } : { to: { count: shown === goal ? 0 : goal } }
-  }
-  const same = number !== undefined && (chars.includes(String(count)) || valueIn(bareOf(number)) === goal)
-  return same ? { from: { count: 0 } } : { to: { count: goal } }
-}
-
 export function besidePose(at: OperationContext, asked: Fields): Fields {
   const next: Record<string, unknown> = { ...asked }
+  for (const [name, other] of [
+    ["show", "hide"],
+    ["hide", "show"],
+  ] as const) {
+    if (asked[name] !== false) continue
+    delete next[name]
+    next[other] ??= true
+  }
   for (const name of ["from", "to"] as const) {
     const pose = asked[name]
     if (!plain(pose)) continue
@@ -161,17 +117,6 @@ export function besidePose(at: OperationContext, asked: Fields): Fields {
   return next
 }
 
-function withCount(at: OperationContext, { count, ...asked }: Fields, layer: doom.NodeId): Fields {
-  if (count === undefined) return asked
-  if (asked.steps !== undefined) wrongIn(at)("count", "With steps, give count in each step.")
-  const { from, to } = counted(at, count, layer)
-  return {
-    ...asked,
-    ...(plain(from) && { from: { ...from, ...(asked.from as Fields | undefined) } }),
-    ...(plain(to) && { to: { ...to, ...(asked.to as Fields | undefined) } }),
-  }
-}
-
 function sayable(at: OperationContext, field: string, layer: doom.NodeId, words: string) {
   const { chars = "" } = doom.propOf(at.view.nodes.get(layer), "text") ?? {}
   const later = motionOf(at.view, layer).moves.flatMap(({ from, to, steps = [] }) =>
@@ -179,11 +124,6 @@ function sayable(at: OperationContext, field: string, layer: doom.NodeId, words:
   )
   if (![chars, ...later].some((text) => text.includes(words)))
     wrongIn(at)(`${field}.word`, `${layer} does not say "${words}". It says "${chars.slice(0, 80)}".`)
-}
-
-const weights: Readonly<Record<string, number>> = {
-  ...{ thin: 100, extralight: 200, light: 300, regular: 400, normal: 400, medium: 500 },
-  ...{ semibold: 600, bold: 700, extrabold: 800, black: 900 },
 }
 
 function poseOf(at: OperationContext, field: string, value: unknown, to: Moved, more: readonly string[] = []) {
@@ -197,10 +137,7 @@ function poseOf(at: OperationContext, field: string, value: unknown, to: Moved, 
   for (const name of ["on", "as"] as const)
     if (value[name] !== undefined)
       pose[name] = layerBeside(at, `${field}.${name}`, value[name], to.layer, name === "as" && field === "from")
-  if (typeof value.weight === "string") {
-    const named = value.weight.toLowerCase().replace(/[ -]/g, "")
-    pose.weight = weights[named] ?? (Number(named) || value.weight)
-  }
+  if (typeof value.weight === "string") pose.weight = weightNumber(value.weight)
   if (typeof value.text === "string") pose.text = plainWords(value.text)
   if (typeof value.count === "string") pose.count = numberIn(at, `${field}.count`, value.count, to.layer)
   if (value.on === undefined && (value.word ?? value.stay) !== undefined)
@@ -290,11 +227,18 @@ function heldMove(at: OperationContext, handle: Fields): readonly [doom.NodeId, 
 }
 
 export async function changeMove(at: OperationContext, handle: Fields, asked: Fields, beside: Fields) {
-  const [id, motion, was] = heldMove(at, handle)
+  const [id, motion, held] = heldMove(at, handle)
+  const was = asked.count === undefined ? held : countGone(held)
+  if (asked.count != null && was.steps !== undefined) wrongIn(at)("count", "This move has steps. Give count in them.")
   const gone = Object.keys(asked).filter((name) => asked[name] === null)
   only(at, clears(asked, gone), [...moveFields, "show", "hide"], "A move")
   const [spot] = namesPlace(asked) ? await spotsOf(at, [id]) : []
-  const next = movedFrom(at, clears(asked, gone), { layer: id, move: was.id, spot })
+  const told = movedFrom(at, clears(asked, gone), { layer: id, move: was.id, spot })
+  const besideCount = (name: "from" | "to") =>
+    asked.count != null && asked[name] === undefined && told[name] !== undefined && was[name] !== undefined
+      ? { [name]: { ...was[name], ...(told[name] as Fields) } }
+      : {}
+  const next: Fields = { ...told, ...besideCount("from"), ...besideCount("to") }
   const masked = [was.from, was.to, next.from, next.to].some((pose) => plain(pose) && pose.mask === true)
   if (next.every !== undefined && (next.by ?? was.by) === undefined && !masked)
     wrongIn(at)("every", "This one move has no parts. In a list of rows, each one's own plus is its delay.")
@@ -304,7 +248,9 @@ export async function changeMove(at: OperationContext, handle: Fields, asked: Fi
     ...(next.steps === undefined ? [] : ["from", "to", "back"]),
     ...((next.from ?? next.to) === undefined ? [] : ["steps"]),
   ]
-  const moves = motion.moves.map((move) => (move === was ? ({ ...clears(was, replaced), ...next } as doom.Move) : move))
+  const moves = motion.moves.map((move) =>
+    move === held ? ({ ...clears(was, replaced), ...next } as doom.Move) : move,
+  )
   return writeMotion(at, [[id, { ...motion, ...beside, moves }]])
 }
 

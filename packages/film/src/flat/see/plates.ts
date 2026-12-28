@@ -1,4 +1,4 @@
-import type { Resolved } from "@airdesign/doom"
+import { channels, contrastRatio, type Hex, type Resolved } from "@airdesign/doom"
 import { cornersIn } from "../geometry.js"
 import { framesAt } from "../plan/out.js"
 import type { Spot } from "../stood.js"
@@ -8,6 +8,7 @@ import type { Staged } from "./staged.js"
 import { hiding } from "./words.js"
 
 const covers = 0.7
+const ghost = 1.5
 
 type Quad = readonly Spot[]
 
@@ -21,7 +22,13 @@ export function holds(quad: Quad, { x, y }: Spot): boolean {
 
 function covering(fill: Resolved["fills"][number]): number {
   if (fill.kind !== "gradient") return fill.opacity
-  return (fill.opacity * fill.stops.reduce((sum, stop) => sum + (stop.opacity ?? 1), 0)) / fill.stops.length
+  const stops = fill.stops.map(({ at, opacity = 1 }) => ({ at, opacity }))
+  const ends = [{ ...stops[0]!, at: 0 }, ...stops, { ...stops.at(-1)!, at: 1 }]
+  const whole = ends.slice(1).reduce((sum, { at, opacity }, before) => {
+    const from = ends[before]!
+    return sum + ((at - from.at) * (opacity + from.opacity)) / 2
+  }, 0)
+  return fill.opacity * whole
 }
 
 export const solidity = ({ fills }: Resolved) => 1 - fills.reduce((open, fill) => open * (1 - covering(fill)), 1)
@@ -63,6 +70,18 @@ export function platesIn(staged: Staged, { paths, standAt }: Places) {
     return plates
   }
 
-  return { all, isHidden, clipsOf, layered, platesAt }
+  const { ground } = staged.plan.shot
+  function isGhost(
+    at: number,
+    ink: Hex | undefined,
+    middle: Spot,
+    plates: Readonly<ReturnType<typeof platesOf>>,
+  ): boolean {
+    const beneath = plates.findLast((plate) => plate.at < at && plate.quads.every((quad) => holds(quad, middle)))
+    const color = beneath === undefined ? ground?.kind === "solid" && ground.color : beneath.color
+    return !!ink && !!color && contrastRatio(channels(ink), channels(color)) < ghost
+  }
+
+  return { all, isHidden, clipsOf, layered, platesAt, isGhost }
 }
 export type Plate = ReturnType<ReturnType<typeof platesIn>["platesAt"]>[number]
