@@ -37,14 +37,24 @@ const onCanvas = (parent: number) => [
   says(12, parent, "Quarterly plan", 400, 200),
   says(13, parent, "Notes for the talk", 400, 600),
 ]
-const canvas = shape(20, 0, "Canvas", [240, 0, 960, 800])
+const canvas = shape(20, 0, "Card 2", [240, 0, 960, 800])
 
 it("shows what is new on a canvas that the film was made without", async () => {
   const { seen, swap } = await swappedFilm(screen(...onCanvas(0)))
-  const next = screen(canvas, ...onCanvas(20), says(14, 20, "Send the page", 700, 400))
-  const { ok } = await swap(next, screen(canvas, ...onCanvas(20)))
+  const next = [canvas, ...onCanvas(20)]
+  const { ok } = await swap(screen(...next, says(14, 20, "Send the page", 700, 400)), screen(...next))
   expect(ok).toBe(true)
   expect(seen().map(({ text }) => text)).toContain("Send the page")
+})
+
+it("puts what is new on a card in its own place, though the card now stands on a canvas", async () => {
+  const slide = (parent: number) => shape(21, parent, "Card", [370, 100, 700, 600])
+  const { seen, swap } = await swappedFilm(screen(slide(0), ...onCanvas(21)))
+  const next = [canvas, slide(20), ...onCanvas(21)]
+  await swap(screen(...next, says(14, 21, "Send the page", 700, 400)), screen(...next))
+  const [added, known] = ["Send the page", "Quarterly plan"].map((text) => seen().find((each) => each.text === text)!)
+  expect(added!.x - known!.x).toBeCloseTo(300, 0)
+  expect(added!.y - known!.y).toBeCloseTo(200, 0)
 })
 
 it("swaps a row that now lies on the panel it used to hold", async () => {

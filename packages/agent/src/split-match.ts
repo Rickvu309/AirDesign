@@ -66,10 +66,11 @@ function screenParts({ split, tree, at }: Screen, wide: number): ScreenPart[] {
 function untouched(film: readonly Part[], was: readonly Part[]): Map<Thing, Thing> {
   const found = new Map<Thing, Thing>()
   const free = new Set(was)
+  const sizeOf = ({ held: { props } }: Part) => props.box && { ...props.box, x: 0, y: 0 }
   const near = (a: Part, b: Part) =>
     Math.abs(a.x - b.x) < same &&
     Math.abs(a.y - b.y) < same &&
-    alike(a.held.props.box, b.held.props.box, same) &&
+    alike(sizeOf(a), sizeOf(b), same) &&
     a.thing.sort === b.thing.sort &&
     a.thing.text === b.thing.text &&
     alike(a.held.props.fills, b.held.props.fills, 0)
