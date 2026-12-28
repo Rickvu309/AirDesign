@@ -65,13 +65,13 @@ function emptyIn(view: doom.Doom) {
 
 function besideEmpty(at: OperationContext, targets: readonly unknown[]): readonly unknown[] {
   const empty = emptyIn(at.began)
-  if (empty === undefined || !targets.includes(empty) || !at.view.nodes.has(empty)) return targets
-  const waits = isBlank(at.view, empty)
-  if (waits && doom.slidesOf(at.view).length > 1) return targets
+  if (empty === undefined || !targets.includes(empty)) return targets
+  const isGone = !doom.slidesOf(at.view).some(({ id }) => id === empty)
+  if (!isGone && emptyIn(at.view) !== empty) return targets
   at.noted(() => [
-    waits
-      ? `${empty} is an empty shot. It needs no removing: the first shot you insert takes its place.`
-      : `${empty} was the empty first shot. What you made took its place and its id, so it was kept. To take it out, remove it in a call of its own.`,
+    isGone
+      ? `${empty} was the empty shot this film began with. It left when your first shot came, so it needed no removing.`
+      : `${empty} is an empty shot. It needs no removing: it leaves when your first shot comes.`,
   ])
   return targets.filter((id) => id !== empty)
 }
@@ -103,6 +103,15 @@ async function writeShot(at: OperationContext, target: doom.NodeId | undefined, 
   })
 }
 
+function labelsIn(view: doom.Doom, shot: doom.NodeId | undefined): Fields {
+  const node = shot && view.nodes.get(shot)
+  const [name, idea] = [doom.propOf(node, "name"), doom.propOf(node, "notes")?.chars]
+  return { ...(name ? { name } : {}), ...(idea ? { idea } : {}) }
+}
+
+const addedShot = async (at: OperationContext, asked: Fields) =>
+  (await writeShot(at, undefined, asked)).find((id) => at.view.nodes.get(id)?.type === "slide")
+
 async function readAgain(at: OperationContext, photo: string) {
   for (const shot of placesOf(at.view, photo)) {
     const { height = null } = shotIn(at.view, shot)?.set?.props ?? {}
@@ -122,23 +131,22 @@ const insert = defineOperation({
   open: {},
   example: 'insert({ kind: "shot", photo, words: "KITE", camera: "push" })',
   run: async (at, fields) => {
-    const { kind, ...asked } = fields
+    const { kind, ...given } = fields
     if (kind === "photo") {
-      const id = await insertPhoto(at, asked)
-      if (asked.cutOut !== undefined || asked.thick !== undefined) await readAgain(at, id)
-      at.named(asked.name, [id])
+      const id = await insertPhoto(at, given)
+      if (given.cutOut !== undefined || given.thick !== undefined) await readAgain(at, id)
+      at.named(given.name, [id])
       return id
     }
     if (kind !== "shot") return insertLayer(at, fields)
-    const empty = asked.after === undefined ? emptyIn(at.view) : undefined
-    if (asksFlat(asked)) {
-      const made = await insertFlat(at, empty, asked)
-      at.named(asked.name, made === undefined ? [] : [made])
+    const empty = given.after === undefined ? emptyIn(at.view) : undefined
+    const asked = { ...labelsIn(at.view, empty), ...given }
+    if (!asksFlat(asked)) only(at, asked, ["after", ...shotFields], "A shot of a photo")
+    const shot = await at.allOrNothing(async () => {
+      const made = asksFlat(asked) ? await insertFlat(at, undefined, asked) : await addedShot(at, asked)
+      if (empty !== undefined) await at.edit({ op: "remove", targets: [empty] })
       return made
-    }
-    only(at, asked, ["after", ...shotFields], "A shot of a photo")
-    const added = await writeShot(at, empty, asked)
-    const shot = empty ?? added.find((id) => at.view.nodes.get(id)?.type === "slide")
+    })
     at.named(asked.name, shot === undefined ? [] : [shot])
     return shot
   },

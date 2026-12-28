@@ -41,6 +41,17 @@ it("tells words that the camera cuts from words that go too soon", () => {
   expect(soon).not.toHaveProperty("outside")
 })
 
+it("goes by the letters that stand there, not by the box of the design's words", () => {
+  const high = words("line", "Find the plan that fits")
+  const shortIn = (shot: Directed) => toldOf(stagedOf([shot], 120), 120, [0])[0]!.short
+  expect(shortIn(shotOf({ ...high, box: { ...high.box, y: 2 - high.box.h * 0.05 } }))).toEqual([])
+  const long = words("line", "Find the plan that fits you and all of them")
+  const said = { line: { moves: [{ id: 1, at: 0, for: 0.5, to: { text: "Find a plan" } }] } }
+  const right = { ...long, box: { ...long.box, x: 1300 } }
+  expect(shortIn(shotOf(right))).toMatchObject([{ outside: 4 }])
+  expect(shortIn(shotOf(right, { motion: said }))).toEqual([])
+})
+
 const check = "\u{2705}"
 const glasses = "\u{1F453}"
 
@@ -54,9 +65,10 @@ it("names each sign that no typeface of the words can draw, whole and once, in t
     lostSigns(stagedOf([shotOf(layer, more)], 120)[0]!.plan.shot, both)
   expect(signs(words("line", "Hi and bye"))).toEqual([])
   expect(signs(words("line", `Hi ${family} and ${check} ${check}`), said(`Bye ${glasses}`))).toEqual([
-    { layer: "line", signs: [family, check, glasses] },
+    { layer: "line", signs: [family, check] },
+    { layer: "line", signs: [glasses], later: true },
   ])
   const mixed = laidText(both, [["Done ", { text: check, family: "Emoji" }]], { id: "line" })
   expect(signs(mixed, said(`Seen ${glasses}`))).toEqual([])
-  expect(signs(mixed, said("Seen \u{1F34A}"))).toEqual([{ layer: "line", signs: ["\u{1F34A}"] }])
+  expect(signs(mixed, said("Seen \u{1F34A}"))).toEqual([{ layer: "line", signs: ["\u{1F34A}"], later: true }])
 })

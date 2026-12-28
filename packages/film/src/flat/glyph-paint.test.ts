@@ -35,24 +35,38 @@ it("reads how a coloured sign is painted, and leaves plain letters to their outl
   expect(paintOf(glasses).steps).toContainEqual({ do: "lay", mode: "source-in" })
 })
 
-it("writes later words with the typeface of the design that holds their signs", () => {
+function drawnAs(text: string) {
   const layer = laidText(type, [["Done ", { text: check, family: "Emoji" }]])
   const motion = {
     title: [
       {
         keys: [
           { at: 0, text: `Done ${check}` },
-          { at: 1, text: `${glasses} Seen` },
+          { at: 1, text },
         ],
       },
     ],
   }
   const pieces = typePieces(layer, moverOf({ layers: [layer], motion }), type, 4)
-  const drawn = pieces.flatMap(({ face, glyphs }) => glyphs.map((glyph) => ({ ...glyph, family: face.family })))
-  const [sign, ...letters] = drawn.filter(({ id }) => id !== type.shaped(plain, 100, " ").glyphs[0]!.id)
-  expect([sign, ...letters].map((one) => one!.family)).toEqual(["Emoji", ...Array.from("Seen", () => "Geist")])
+  return pieces.flatMap(({ face, glyphs }) => glyphs.map((glyph) => ({ ...glyph, family: face.family })))
+}
+
+it.each([
+  [`${glasses} Seen`, "* ----"],
+  [`Seen${glasses}!`, "----*-"],
+  [`100${check}`, "---*"],
+  [`(${check}) ${glasses}, ${glasses}.`, "-*- *- *-"],
+])("writes %s with the typeface of the design that holds each sign", (text, kinds) => {
+  const gap = type.shaped(plain, 100, " ").glyphs[0]!.id
+  const drawn = drawnAs(text)
   expect(drawn.every(({ id }) => id > 0)).toBe(true)
-  const long = type.shaped(colored, 100, glasses).wide
-  expect(letters[0]!.x - sign!.x - long).toBeGreaterThan(10)
-  expect(letters[0]!.x - sign!.x - long).toBeLessThan(50)
+  const signs = drawn.filter(({ id, family }) => family === "Emoji" || id !== gap)
+  expect(signs.map(({ family }) => (family === "Emoji" ? "*" : "-")).join("")).toBe(kinds.replaceAll(" ", ""))
+})
+
+it("leaves the room of a sign between the words around it", () => {
+  const [sign, ...letters] = drawnAs(`${glasses} Seen`)
+  const after = letters.at(-4)!.x - sign!.x - type.shaped(colored, 100, glasses).wide
+  expect(after).toBeGreaterThan(10)
+  expect(after).toBeLessThan(50)
 })

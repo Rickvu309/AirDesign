@@ -2,7 +2,7 @@ import { piecesOf, type Shown, type Still } from "./shown.js"
 
 export type Cut = Still & { readonly layer: string; readonly share: number }
 
-const cutting = { rests: 0.5, large: 0.05, least: 0.04, most: 0.95, opaque: 0.9, alike: 0.85 } as const
+const cutting = { rests: 1, large: 0.05, least: 0.04, most: 0.95, opaque: 0.9, alike: 0.85 } as const
 
 export function cutsIn(
   shownAt: (beat: number) => readonly Shown[],

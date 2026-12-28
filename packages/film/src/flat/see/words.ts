@@ -2,6 +2,7 @@ import type { Move, Resolved } from "@airdesign/doom"
 import { textOf } from "../plan/plan.js"
 import { lastBeat } from "./beats.js"
 import { type Places, seen, still } from "./places.js"
+import { isWhole } from "./shown.js"
 import type { Staged } from "./staged.js"
 
 export type Jump = { readonly from: string; readonly to: string; readonly by: number }
@@ -101,10 +102,11 @@ type Read = {
 }
 
 export function readIn(staged: Staged, places: Places, own: Places, bpm: number): ReadonlyMap<string, Read> {
-  const { paths, placeAt, tall, beats } = places
+  const { paths, placeAt, standAt, tall, beats } = places
   const pace = (reading.speed * reading.next * 60) / bpm
   const reads = new Map<string, Read>()
   for (const [layer, path] of paths) {
+    const said = textOf(path.at(-1)!).trim()
     const words = wordsIn(path.at(-1)!)
     if (words === 0 || !own.paths.has(layer)) continue
     const hidden = hiding(staged, path)
@@ -119,7 +121,8 @@ export function readIn(staged: Staged, places: Places, own: Places, bpm: number)
       const [left, right] = [x, 1 - x - w]
       if (letter >= edge.tall && [left, right].every((room) => room > -edge.over && room < edge.room))
         edges += reading.step
-      if (x > -still && y > -still && x + w < 1 + still && y + h < tall + still) read += reading.step
+      const isInside = x > -still && y > -still && x + w < 1 + still && y + h < tall + still
+      if (isInside || isWhole(standAt(layer, beat), said, tall)) read += reading.step
       else outside += reading.step
     }
     const [seconds, out, both] = [read, outside, edges].map((held) => (held * 60) / bpm) as [number, number, number]

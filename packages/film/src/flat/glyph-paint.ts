@@ -161,24 +161,44 @@ function painted({ path }: Tools, { take, give }: Sheets, { em, box, steps }: Gl
     }
   }
   layers[0]!.brush.restore()
-  return { sheet: layers[0]!.sheet, box, em, scale }
+  return { layer: layers[0]!, box, em, scale }
 }
 
 type Stamp = ReturnType<typeof painted>
-const sizes = { least: 5, most: 10, kept: 96 } as const
+const sizes = { least: 5, most: 10, pixels: 2 ** 24 } as const
+const pixelsOf = ({ layer: { sheet } }: Stamp) => sheet.width * sheet.height
+const takesInk = ({ steps }: GlyphPaint) =>
+  steps.some(
+    (step) =>
+      step.do === "fill" &&
+      (step.fill.kind === "plain" ? [step.fill] : step.fill.stops).some(({ color }) => color === undefined),
+  )
 
 export function stamps(tools: Tools) {
   const pool = sheets(tools)
   const kept = new Map<string, Stamp>()
+  let pixels = 0
 
-  return function stamp({ brush }: Layer, key: string, paint: GlyphPaint, own: string, pixels: number) {
-    const level = Math.min(sizes.most, Math.max(sizes.least, Math.ceil(Math.log2(pixels))))
-    const name = `${key}\n${own}\n${String(level)}`
-    const held = kept.get(name) ?? painted(tools, pool, paint, own, 2 ** level)
+  return function stamp({ brush }: Layer, key: string, paint: GlyphPaint, own: string, tall: number) {
+    const level = Math.min(sizes.most, Math.max(sizes.least, Math.ceil(Math.log2(tall))))
+    const name = `${key}\n${takesInk(paint) ? own : ""}\n${String(level)}`
+    const found = kept.get(name)
+    const held = found ?? painted(tools, pool, paint, own, 2 ** level)
+    if (found === undefined) pixels += pixelsOf(held)
     kept.delete(name)
     kept.set(name, held)
-    if (kept.size > sizes.kept) kept.delete(kept.keys().next().value!)
-    const { box, em, scale, sheet } = held
+    for (const [old, stale] of kept) {
+      if (pixels <= sizes.pixels || stale === held) break
+      kept.delete(old)
+      pool.give(stale.layer)
+      pixels -= pixelsOf(stale)
+    }
+    const {
+      box,
+      em,
+      scale,
+      layer: { sheet },
+    } = held
     const size = em / scale
     brush.drawImage(sheet, box.x, box.y, sheet.width * size, sheet.height * size)
   }

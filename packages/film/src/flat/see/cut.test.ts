@@ -67,3 +67,19 @@ it("measures the words that stand there now, not the longer ones of the design",
     layer: "one",
   })
 })
+
+it("is quiet when a frame inside the picture cuts the words, and not the edge", () => {
+  const long = words("answer", { x: 900, said: "Thursday or Friday" })
+  const { box } = words("frame")
+  const frame = (w: number): Resolved => ({
+    ...long,
+    id: "frame",
+    type: "frame",
+    text: null,
+    clip: true,
+    box: { ...box, x: 300, y: 0, w, h: 1080 },
+    children: [long],
+  })
+  expect(cutIn([frame(1200)])).toBeUndefined()
+  expect(cutIn([frame(2400)])).toMatchObject({ layer: "answer" })
+})

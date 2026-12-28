@@ -31,24 +31,50 @@ const cutWords = (text: string) => {
 }
 
 const pictured = /\p{Emoji_Presentation}|\p{Regional_Indicator}|\uFE0F/u
+const signs = new Intl.Segmenter(undefined, { granularity: "grapheme" })
 
-function runsIn({ letters }: Written, { shaped, paint }: Typeface) {
-  const held = new Map<string, { readonly run: ResolvedRun; readonly face: ResolvedFace; readonly colored: boolean }>()
+type Kind = { readonly face: ResolvedFace; readonly colored: boolean }
+type Piece = { readonly from: number; readonly text: string; readonly run: ResolvedRun }
+
+function piecesOf({ letters }: Written, { shaped, paint }: Typeface) {
+  const held = new Map<string, Kind>()
   for (const { run, glyphs } of letters) {
     const { face } = run
     if (face === undefined || held.has(face.family)) continue
-    held.set(face.family, { run, face, colored: glyphs.some(({ id }) => paint(face, id) !== undefined) })
+    held.set(face.family, { face, colored: glyphs.some(({ id }) => paint(face, id) !== undefined) })
   }
   const kinds = [...held.values()]
-  const draws = (face: ResolvedFace, text: string) => shaped(face, 1, text).glyphs.every(({ id }) => id !== 0)
-  return function runFor(usual: ResolvedRun, text: string): ResolvedRun {
-    if (kinds.length < 2) return usual
-    const wanted = pictured.test(text)
-    const own = kinds.filter(({ face }) => face.family === usual.face?.family)
-    const able = [...own, ...kinds]
-      .toSorted((one, other) => Number(one.colored !== wanted) - Number(other.colored !== wanted))
-      .find(({ face }) => draws(face, text))
-    return able === undefined || able.face.family === usual.face?.family ? usual : { ...usual, face: able.face }
+  const swapped = new Map<ResolvedRun, Map<ResolvedFace, ResolvedRun>>()
+  const draws = (face: ResolvedFace, sign: string) => shaped(face, 1, sign).glyphs.every(({ id }) => id !== 0)
+
+  function runFor(usual: ResolvedRun, sign: string): ResolvedRun | undefined {
+    const isPictured = pictured.test(sign)
+    const isUsual = ({ face }: Kind) => face.family === usual.face?.family
+    const able = kinds
+      .toSorted(
+        (one, other) =>
+          Number(one.colored !== isPictured) - Number(other.colored !== isPictured) ||
+          Number(isUsual(other)) - Number(isUsual(one)),
+      )
+      .find(({ face }) => draws(face, sign))
+    if (able === undefined) return undefined
+    if (isUsual(able)) return usual
+    const runs = swapped.get(usual) ?? new Map<ResolvedFace, ResolvedRun>()
+    const run = runs.get(able.face) ?? { ...usual, face: able.face }
+    swapped.set(usual, runs.set(able.face, run))
+    return run
+  }
+
+  return function pieces(usual: ResolvedRun, text: string): readonly Piece[] {
+    if (kinds.length < 2) return [{ from: 0, text, run: usual }]
+    const found: Piece[] = []
+    for (const { segment, index } of signs.segment(text)) {
+      const last = found.at(-1)
+      const run = runFor(usual, segment) ?? last?.run ?? usual
+      if (last?.run === run) found[found.length - 1] = { ...last, text: last.text + segment }
+      else found.push({ from: index, text: segment, run })
+    }
+    return found
   }
 }
 
@@ -60,20 +86,19 @@ function placedWords(written: Written, text: string, typeface: Typeface): readon
     words.map((word) => word.text.trimEnd().trimStart()),
   )
   const from = new Map([...same, ...changed].map(([before, after]) => [after, old[before]?.[0]]))
-  const runFor = runsIn(written, typeface)
+  const pieces = piecesOf(written, typeface)
   let like = written.letters[0]!
   return words.flatMap((word, nth) => {
     like = from.get(nth) ?? like
-    const body = word.text.trimEnd()
-    const gap = word.text.slice(body.length)
-    const placed = { nth, like: like.start, line: like.line }
-    const run = runFor(like.run, body.trimStart())
-    const between = runFor(like.run, gap)
-    if (gap === "" || run.face?.family === between.face?.family) return [{ ...word, ...placed, run }]
-    return [
-      { ...placed, text: body, start: word.start, run },
-      { ...placed, text: gap, start: word.start + body.length, run: between },
-    ]
+    const { start, line, run } = like
+    return pieces(run, word.text).map((piece) => ({
+      text: piece.text,
+      start: word.start + piece.from,
+      like: start,
+      line,
+      nth,
+      run: piece.run,
+    }))
   })
 }
 

@@ -30,7 +30,7 @@ type WatchedShot = {
     readonly needs: number
     readonly outside?: number
   }[]
-  readonly lost?: readonly { readonly layer: string; readonly signs: readonly string[] }[]
+  readonly lost?: readonly { readonly layer: string; readonly signs: readonly string[]; readonly later?: true }[]
   readonly overs?: readonly {
     readonly over: string
     readonly under: string
@@ -106,6 +106,7 @@ const film = { dead: 3, ending: 1.5, tall: 0.1 } as const
 const mostPlays = 40
 const mostSounds = 60
 const mostNames = 3
+const mostSigns = 12
 
 const nothing: ReadonlySet<string> = new Set(["gone-words", "no-number", "no-text", "two-pivots", "twice"])
 
@@ -191,12 +192,17 @@ function problemsIn(fold: doom.Doom, shot: WatchedShot): readonly WatchedProblem
         : say`${nameOf(layer)} stands still, but for ${rounded(outside)} s a part of it lies outside the picture, so nobody can read it all. Let the camera show more, or bring the words in.`,
       layer as doom.NodeId,
     )
-  for (const { layer, signs } of shot.lost ?? [])
+  for (const { layer, signs, later } of shot.lost ?? []) {
+    const more = signs.length > mostSigns ? say` and ${signs.length - mostSigns} more` : say``
+    const lost = say`${quote(signs.slice(0, mostSigns).join(" "))}${more}`
     add(
       "words-lost",
-      say`${nameOf(layer)} comes to hold ${quote(signs.slice(0, mostNames).join(" "))}, which the typefaces of its design do not have, so a gap stands there. Write those signs in a text of their own beside it, and show that one then.`,
+      later === true
+        ? say`${nameOf(layer)} changes to words with ${lost}, which no typeface of its design has, so a box stands there. Write those signs in a text of their own beside it, and show that one then.`
+        : say`${nameOf(layer)} holds ${lost}, which no typeface here has, so a question mark or a box stands there. Give it another font, or use an icon or a drawing.`,
       layer as doom.NodeId,
     )
+  }
   for (const { over, under, start, end } of shot.overs ?? [])
     add(
       "words-over",

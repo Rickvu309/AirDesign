@@ -40,6 +40,24 @@ function bandsNow({ node, now }: Pick<Found, "node" | "now">, said: string) {
   return [{ ...band, w, x: band.x + (band.w - w) * shares[node.text?.lines[0]?.align ?? "left"] }]
 }
 
+const linesNow = ({ found, matrix }: ReturnType<Places["standAt"]>, said: string) =>
+  bandsNow(found, said).map((band) =>
+    grid.down.flatMap((down) =>
+      Array.from({ length: grid.across }, (_, at) =>
+        applyMatrix(matrix, { x: band.x + ((at + 0.5) / grid.across) * band.w, y: band.y + down * band.h }),
+      ),
+    ),
+  )
+
+type Point = { readonly x: number; readonly y: number }
+const within =
+  (tall: number) =>
+  ({ x, y }: Point) =>
+    x > 0 && x < 1 && y > 0 && y < tall
+
+export const isWhole = (stands: ReturnType<Places["standAt"]>, said: string, tall: number): boolean =>
+  linesNow(stands, said).flat().every(within(tall))
+
 export function shownIn(staged: Staged, places: Places, alone: Places): (beat: number) => readonly Shown[] {
   const { placeAt, standAt, tall } = places
   const { all, isHidden, clipsOf, layered, platesAt, isGhost } = platesIn(staged, places)
@@ -55,22 +73,15 @@ export function shownIn(staged: Staged, places: Places, alone: Places): (beat: n
       const { found, matrix } = standAt(layer.id, beat)
       const clips = clipsOf(layer, beat)
       const above = plates.filter(({ at, id }) => at > layer.at && !layer.path.some((node) => node.id === id))
-      const lines = bandsNow(found, layer.said).map((band) =>
-        grid.down.flatMap((down) =>
-          Array.from({ length: grid.across }, (_, at) =>
-            applyMatrix(matrix, { x: band.x + ((at + 0.5) / grid.across) * band.w, y: band.y + down * band.h }),
-          ),
-        ),
-      )
+      const lines = linesNow({ found, matrix }, layer.said)
       if (lines.length === 0) return []
-      const inPicture = ({ x, y }: { readonly x: number; readonly y: number }) => x > 0 && x < 1 && y > 0 && y < tall
+      const isUncovered = (point: Point) =>
+        clips.every((quad) => holds(quad, point)) &&
+        !above.some(({ quads }) => quads.every((quad) => holds(quad, point)))
       const points = lines.flat()
-      const bare = points.filter(
-        (point) =>
-          inPicture(point) &&
-          clips.every((quad) => holds(quad, point)) &&
-          !above.some(({ quads }) => quads.every((quad) => holds(quad, point))),
-      )
+      const inPicture = within(tall)
+      const bare = points.filter((point) => inPicture(point) && isUncovered(point))
+      const cut = (point: Point) => !inPicture(point) && isUncovered(point)
       const [one, , other] = cornersIn(matrix, { x: 0, y: 0, w: found.node.box.w, h: found.node.box.h })
       const middle = { x: (one!.x + other!.x) / 2, y: (one!.y + other!.y) / 2 }
       const isPainted = solidity(found.node) > own || (found.now.mark ?? 0) > own
@@ -81,7 +92,7 @@ export function shownIn(staged: Staged, places: Places, alone: Places): (beat: n
           size: placeAt(layer.id, beat).letter * tall,
           opacity: found.opacity,
           bare: bare.length / points.length,
-          off: Math.max(...lines.map((line) => line.filter((point) => !inPicture(point)).length / line.length)),
+          off: Math.max(...lines.map((line) => line.filter(cut).length / line.length)),
           isGhost: !isPainted && isGhost(layer.at, inkOf(found), middle, plates),
         },
       ]

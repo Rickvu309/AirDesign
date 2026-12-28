@@ -1,4 +1,4 @@
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 
 import type { DeckHost, FilmShown } from "./deck-host.js"
@@ -24,7 +24,7 @@ function watching(
   const asks: { readonly shots: readonly doom.NodeId[]; readonly beats: readonly number[] | undefined }[] = []
   const filmed: Filmed = async (_deck, fold, shots, beats): Promise<FilmShown> => {
     asks.push({ shots, beats })
-    const all = [...fold.nodes.values()].filter(({ type }) => type === "slide").map(({ id }) => id)
+    const all = doom.slidesOf(fold).map(({ id }) => id)
     const quiet = { faults: [], jumps: [], idle: [], short: [], tallest: 0.2, speaks: true, plays: [], sounds: [] }
     return {
       sheets: [{ data: `moments ${String(asks.length)}`, shots }],
@@ -193,7 +193,13 @@ it("says when words lie partly outside the picture, and which signs a film can't
   let layer = ""
   const { host } = watching(() => ({
     short: [{ layer, seconds: 0, needs: 1.4, outside: 3 }],
-    lost: [{ layer, signs: ["\u{1F600}", "\u{1F34A}"] }],
+    lost: [
+      { layer, signs: ["\u{1F600}", "\u{1F34A}"], later: true },
+      {
+        layer,
+        signs: Array.from("\u2318\u2325\u21E7\u23CE\u232B\u20AB\u20BF\u2605\u2713\u2611\u2665\u266B\u25A0\u25CF"),
+      },
+    ],
   }))
   const { landed } = await openFilm(host)
   const { result } = await landed(`${two};({ next, plan })`)
@@ -202,5 +208,8 @@ it("says when words lie partly outside the picture, and which signs a film can't
   const notes = (problems as { code: string; note: string }[]).map(({ code, note }) => `${code}: ${note}`)
   expect(notes[0]).toContain("words-short: ")
   expect(notes[0]).toContain("for 3 s a part of it lies outside the picture")
-  expect(notes[1]).toMatch(/^words-lost: "Plan card" .* comes to hold "\u{1F600} \u{1F34A}", which the typefaces/u)
+  expect(notes[1]).toMatch(
+    /^words-lost: "Plan card" .* changes to words with "\u{1F600} \u{1F34A}", which no typeface/u,
+  )
+  expect(notes[2]).toMatch(/^words-lost: "Plan card" .* holds "\u2318 .* \u266B" and 2 more, .* another font/u)
 })

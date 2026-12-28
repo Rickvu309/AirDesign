@@ -53,9 +53,13 @@ export function unwritable(shot: FlatShot, typeface: Typeface): readonly string[
   return lost.length === 0 ? [] : [`no letters for ${lost.join(" ")}`]
 }
 
-export type Lost = { readonly layer: string; readonly signs: readonly string[] }
+export type Lost = { readonly layer: string; readonly signs: readonly string[]; readonly later?: true }
 export const lostSigns = (shot: FlatShot, typeface: Typeface): readonly Lost[] =>
   eachIn(shot.layers).flatMap((layer) => {
-    const lost = lostIn(typeface, [...runsOf(layer), ...writtenLater(shot, layer)])
-    return lost.length === 0 ? [] : [{ layer: layer.id, signs: lost }]
+    const now = lostIn(typeface, runsOf(layer))
+    const later = lostIn(typeface, writtenLater(shot, layer)).filter((sign) => !now.includes(sign))
+    return [
+      ...(now.length === 0 ? [] : [{ layer: layer.id, signs: now }]),
+      ...(later.length === 0 ? [] : [{ layer: layer.id, signs: later, later: true as const }]),
+    ]
   })
