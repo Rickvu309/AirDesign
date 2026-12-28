@@ -39,8 +39,9 @@ export function PresentShowing({ token, deck }: { readonly token: string; readon
   const client = useMemo<LiveView>(() => ({ view: () => view, subscribe: () => () => undefined }), [view])
   const slides = doom.slidesOf(view).map((slide) => slide.id)
   const present = useDeckPresent(client, slides, 0, noLanding, true)
-  const assetUrl = (asset: string) => (hashed.test(asset) ? presentMediaPath(token, asset) : undefined)
-  useNextPictures(view, slides, present.show?.at ?? 0, assetUrl)
+  const served = (card: boolean) => (asset: string) =>
+    hashed.test(asset) ? presentMediaPath(token, asset, card) : undefined
+  const assetUrl = useNextPictures(view, slides, present.show?.at ?? 0, served(false), served(true))
   const { start } = present
   useEffect(() => start(0), [start])
   if (slides.length === 0) return <PresentMissing text={presentCopy.empty} />

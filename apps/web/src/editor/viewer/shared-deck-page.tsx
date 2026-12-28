@@ -41,6 +41,7 @@ type SharedPage = {
   readonly name: string
   readonly view: doom.Doom
   readonly assetUrl: (asset: string) => string | undefined
+  readonly copyUrl?: ((asset: string) => string | undefined) | undefined
   readonly line?: string | undefined
   readonly action?: ReactNode
 }
@@ -118,13 +119,13 @@ export function SharedDeckPage(page: SharedPage) {
   return doom.deckProduct(page.view) === "motion" ? <SharedFilm {...page} /> : <SharedSlides {...page} />
 }
 
-function SharedSlides({ name, view, assetUrl, line, action }: SharedPage) {
+function SharedSlides({ name, view, assetUrl: wholeUrl, copyUrl, line, action }: SharedPage) {
   const product = doom.deckProduct(view)
   const slides = doom.slidesOf(view).flatMap((slide) => (doom.propOf(slide, "skipped") === true ? [] : slide.id))
   const [at, setAt] = useState(0)
   const client = useMemo<LiveView>(() => ({ view: () => view, subscribe: () => () => undefined }), [view])
   const present = useDeckPresent(client, slides, at, setAt)
-  useNextPictures(view, slides, present.show?.at ?? at, assetUrl)
+  const assetUrl = useNextPictures(view, slides, present.show?.at ?? at, wholeUrl, copyUrl)
   const size = doom.deckOf(view).size
   const slideRoom = size.h >= size.w ? "max(15rem, 100svh - 17rem)" : "100svh - 17rem"
   const idle = present.show === null

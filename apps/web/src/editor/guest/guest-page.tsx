@@ -51,13 +51,14 @@ function ClosedDeck({
   )
 }
 
-const servedAsset = (id: string) => (asset: string) => (hashed.test(asset) ? guestMediaPath(id, asset) : undefined)
+const servedAsset = (id: string, card: boolean) => (asset: string) =>
+  hashed.test(asset) ? guestMediaPath(id, asset, card) : undefined
 
 export function GuestView({
   id,
   guest,
   signIn,
-  assetUrl = servedAsset(id),
+  assetUrl,
 }: {
   readonly id: string
   readonly guest: GuestDeck | "loading"
@@ -79,7 +80,8 @@ export function GuestView({
       name={guest.name}
       view={guest.view}
       line={line}
-      assetUrl={assetUrl}
+      assetUrl={assetUrl ?? servedAsset(id, false)}
+      copyUrl={assetUrl === undefined ? servedAsset(id, true) : undefined}
       action={
         <a href={signIn} data-guest-sign-in className={buttonVariants({ variant: "signature", size: "dialog" })}>
           {sharedDeckCopy.signIn}
