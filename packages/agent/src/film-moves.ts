@@ -105,8 +105,26 @@ function maskInside(asked: Fields, fresh: boolean): Fields {
   return mask === undefined || !plain(pose) ? asked : { ...rest, [name]: { mask, ...pose } }
 }
 
-export function besidePose(at: OperationContext, told: Fields, fresh = true): Fields {
-  const asked = maskInside(told, fresh)
+const partings: readonly unknown[] = ["letter", "word", "line"]
+
+function rolling(at: OperationContext, asked: Fields, rows: boolean): Fields {
+  const { from, to, steps } = asked
+  const poses: readonly unknown[] = [from, to, ...(Array.isArray(steps) ? steps : [])]
+  const rolls = poses.some((pose) => plain(pose) && pose.text !== undefined)
+  const by = [asked.by, ...poses.map((pose) => (plain(pose) ? pose.by : undefined))].find((each) => each !== undefined)
+  if (!rolls || !partings.includes(by)) return asked
+  const gone: readonly string[] = rows ? ["by"] : ["by", "every", "order"]
+  const whole = (pose: unknown) => (plain(pose) ? clears(pose, gone) : pose)
+  at.swapped(["Words that change to other words roll by themselves, letter by letter, so by was left out."])
+  return {
+    ...clears(asked, gone),
+    ...(from === undefined ? {} : { from: whole(from) }),
+    ...(to === undefined ? {} : { to: whole(to) }),
+  }
+}
+
+export function besidePose(at: OperationContext, told: Fields, fresh = true, rows = false): Fields {
+  const asked = rolling(at, maskInside(told, fresh), rows)
   const next: Record<string, unknown> = { ...asked }
   for (const [name, other] of [
     ["show", "hide"],

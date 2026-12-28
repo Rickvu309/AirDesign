@@ -364,3 +364,14 @@ it("puts a shot before another, and turns a layer by either word", async () => {
   const { note } = await run(`${shot}insert({ kind: "shot", before: card })`)
   expect(String(note)).toContain("Name the shot that this one goes before")
 })
+
+it("lets words that change roll by themselves, and says so when a parting was asked for", async () => {
+  const { landed, fold } = await openFilm()
+  const { result, swapped } = await landed(`${shot}
+    const line = insert({ parent: shot, kind: "text", text: "Open", box: { x: 0, y: 0, w: 300, h: 80 } })
+    animate({ target: line, at: 1, by: "letter", every: 0.1, to: { text: "Closed" } })
+    ;({ line })`)
+  expect(movesOf(fold(), result.line)).toMatchObject([{ at: 1, to: { text: "Closed" } }])
+  expect(movesOf(fold(), result.line)?.[0]).not.toHaveProperty("by")
+  expect(swapped.join(" ")).toContain("so by was left out")
+})

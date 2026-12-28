@@ -60,7 +60,7 @@ async function shownThenHidden(at: OperationContext, targets: readonly unknown[]
 async function animated(at: OperationContext, fields: Fields): Promise<unknown> {
   const { targets, depth, plays, ...told } = targeted(fields)
   const listed = targets as readonly unknown[]
-  const asked = besidePose(at, told, handleOf(listed[0]) === undefined)
+  const asked = besidePose(at, told, handleOf(listed[0]) === undefined, listed.length > 1)
   const all = asked.leave === undefined ? listed : listed.map((each) => handleOf(each)?.layer ?? each)
   if (all.length === 0) return wrongIn(at)("target", "Name the layer to move.")
   const beside = { ...(depth === undefined ? {} : { depth }), ...(plays === undefined ? {} : { plays }) }
