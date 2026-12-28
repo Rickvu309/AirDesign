@@ -226,7 +226,7 @@ export function connected(
 
   const reach = (rev: number) => caughtUpTo(rev, () => server.rev, catchUp)
 
-  const presses = pressesOver(turned, author)
+  const presses = pressesOver(turned, first.rev)
 
   const healer = healerOf({
     server: () => server,
@@ -412,7 +412,6 @@ export function connected(
         ...pressedRow(pressed),
       },
     ]
-    if (pressed === undefined) presses.hand(edit)
     projection.append(server, queue, after, edit.once)
     if (lostBlockEdits(edit)) rebuildNotice = edit.once
     const saved = save({ queue })
@@ -450,7 +449,7 @@ export function connected(
       from.pop()
       return { ok: false, reason: "changed" }
     }
-    const pressed = presses.on(server, now, undone.edit.writes, step.onces, undoable)
+    const pressed = presses(server, now, undone.edit.writes, step.onces, undoable)
     const pushed = enqueue(now, undone.edit, () => undone.after, undefined, pressed)
     if (!pushed.ok) return { ok: false, reason: "refused", refused: pushed.refused }
     from.pop()
@@ -480,7 +479,7 @@ export function connected(
     hold: resync,
     readRun,
     turned,
-    pressedOn: presses.on,
+    pressedOn: presses,
     land: (now, edit, after, pressed) => {
       const pushed = enqueue(now, edit, () => after, undefined, pressed)
       if (pushed.ok) healer.owe()

@@ -38,6 +38,11 @@ function editsOf(fold: doom.Doom, logged: RunLog): readonly doom.RunEdit[] | und
   return edits
 }
 
+const undoneAt = (turn: RunLog["undone"]): number | undefined => {
+  const rev = (turn?.edit as { readonly rev?: unknown } | undefined)?.rev
+  return typeof rev === "number" ? rev : undefined
+}
+
 function positionNodes(fold: doom.Doom, edits: readonly doom.RunEdit[]): readonly doom.NodeId[] {
   const began = edits[0]!.rev
   const replaced = edits.flatMap((edit) => edit.replaced)
@@ -96,9 +101,15 @@ async function turnRun(
       refusal: logged.refusal,
       ...empty,
     })
-  const edits = editsOf(opened.fold, logged)
-  if (edits === undefined || edits.length === 0)
-    return answered(nothingLeft, { ok: false, reason: "nothing", ...empty })
+  const own = editsOf(opened.fold, logged)
+  if (own === undefined || own.length === 0) return answered(nothingLeft, { ok: false, reason: "nothing", ...empty })
+  const edits = await doom.pastUndone(opened.fold, own, {
+    read: async (past) => {
+      const log = await host.run(opened.deck, past)
+      const read = log.ok ? editsOf(opened.fold, log) : undefined
+      return read === undefined || !log.ok ? undefined : { edits: read, undone: undoneAt(log.undone) }
+    },
+  })
   const nodes = positionNodes(opened.fold, edits)
   const started = nodes.length === 0 ? undefined : await host.positionsAt?.(opened.deck, edits[0]!.rev - 1, nodes)
   const owned = await host.undoRevs(opened.deck, agent)

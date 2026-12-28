@@ -23,10 +23,11 @@ export function forgetSteps(steps: readonly Step[], gone: readonly string[]): St
 }
 
 export function relaySteps(steps: readonly Step[], laid: ReadonlyMap<string, Laid>): Step[] {
-  return steps.map((step) => {
+  return steps.flatMap((step) => {
     const changed = step.onces[0] === undefined ? undefined : laid.get(step.onces[0])
-    if (changed === undefined) return step
-    return step.onces.length === 1 ? { ...step, ...changed } : { ...step, before: changed.before }
+    if (changed === undefined) return [step]
+    if (step.onces.length > 1) return [{ ...step, before: changed.before }]
+    return changed.writes.length === 0 ? [] : [{ ...step, ...changed }]
   })
 }
 

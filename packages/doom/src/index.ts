@@ -20,6 +20,7 @@ export {
   type Grown,
   type LandBy,
   type LayerPositions,
+  type PastBy,
   type Playing,
   type Pressed,
   type Refit,
@@ -58,6 +59,7 @@ export {
   mayLeaveDeck,
   moveToSlide,
   onTop,
+  pastUndone,
   pasteWrites,
   playedTake,
   playing,
@@ -73,9 +75,9 @@ export {
   slideClone,
   textGrownPast,
   undo,
-  writtenBy,
   viewOf,
   withStoredPictures,
+  writtenBy,
 } from "./history/index.js"
 export {
   type Definition,
@@ -224,6 +226,7 @@ export {
   type Expectation,
   type Face,
   type FaceNeeds,
+  type FilmShape,
   type Shot as FilmShot,
   type Geometry,
   type GradientStop,
@@ -272,7 +275,6 @@ export {
   type TextStyleName,
   type Theme,
   type Timing,
-  type FilmShape,
   type VariableLayer,
   type Variables,
   type Write,
@@ -450,6 +452,7 @@ export {
   redactable,
 } from "./redact/index.js"
 export {
+  type NotKept,
   barsIn,
   beatsAlone,
   inShape,
@@ -457,7 +460,6 @@ export {
   laidFor,
   lengthAlone,
   lostSights,
-  type NotKept,
   shapeOf,
   shapeSizes,
   shapesIn,

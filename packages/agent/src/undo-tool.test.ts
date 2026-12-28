@@ -341,3 +341,22 @@ it("explains a run undo that exceeds the size limit", async () => {
     note: "Unable to undo. This run made too many changes.",
   })
 })
+
+it("never brings back the value of a run that was undone first", async () => {
+  const { by, deck, runId, title } = await renamed()
+  const slide = doom.parentOf(by.decks.decks.get(deck as never)!.nodes.get(title))!.id
+  const more = await by.call("execute", {
+    deck,
+    runId,
+    script: scriptOf([{ op: "insert", kind: "text", parent: slide, text: "Note" }]),
+  })
+  expect(more.fields.ok).toBe(true)
+  const newer = await by.call("execute", {
+    deck,
+    script: scriptOf([{ op: "update", target: title, name: "Newer" }]),
+  })
+  expect((await by.call("undo_run", { deck, runId })).fields.ok).toBe(true)
+  expect(doom.propOf(by.decks.decks.get(deck as never)?.nodes.get(title), "name")).toBe("Newer")
+  expect((await by.call("undo_run", { deck, runId: newer.fields.runId })).fields.ok).toBe(true)
+  expect(doom.propOf(by.decks.decks.get(deck as never)?.nodes.get(title), "name")).toBe("Title")
+})

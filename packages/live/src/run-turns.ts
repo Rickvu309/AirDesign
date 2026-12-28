@@ -5,7 +5,7 @@ import { writersOf } from "./came-from.js"
 import type { Redoable, RedoneRun, Refused, RunTimes, Sent, Synced, TurnedRun } from "./doom-deck-types.js"
 import { ownedAt } from "./doom-queue.js"
 import type { DoomRemote } from "./doom-remote.js"
-import { type runReader, runToUndo, undoneTurnOf } from "./run-log.js"
+import { pastBy, type ReadRun, runToUndo, undoneTurnOf } from "./run-log.js"
 import type { Pressed, PressesOver } from "./turn-replay.js"
 
 type Pushed = (Sent & { readonly before: doom.Doom; readonly writes: readonly doom.Write[] }) | Refused
@@ -21,9 +21,9 @@ type RunTurnsHost = {
   readonly sync: () => Promise<Synced>
   readonly hold: (nodes: readonly string[]) => Promise<boolean>
   readonly server: () => doom.Doom
-  readonly readRun: ReturnType<typeof runReader>
+  readonly readRun: ReadRun
   readonly turned: ReadonlyMap<string, Pressed>
-  readonly pressedOn: PressesOver["on"]
+  readonly pressedOn: PressesOver
   readonly land: (now: doom.Doom, edit: doom.Edit, after: doom.Doom, pressed?: Pressed) => Pushed
   readonly undone: (run: string, now: doom.Doom, pushed: Exclude<Pushed, Refused>, pressed: Pressed) => void
   readonly redone: (run: string) => void
@@ -58,9 +58,21 @@ export function runTurnsOf(host: RunTurnsHost) {
 
   return {
     async undoRun(run: string): Promise<TurnedRun> {
-      const read = runToUndo(await host.readRun(run, view).catch(() => undefined), view(), run)
+      let read = runToUndo(await host.readRun(run, view).catch(() => undefined), view(), run)
       if (!read.ok) return read
-      const { edits, started } = read
+      let edits: readonly doom.RunEdit[] = read.edits
+      for (let tries = 0; tries < 3; tries += 1) {
+        const written = view().runs.get(run)?.wrote
+        const past = await doom.pastUndone(view(), read.edits, pastBy(host.readRun, view, host.server, host.turned))
+        if (view().runs.get(run)?.undone !== true && view().runs.get(run)?.wrote === written) {
+          edits = past
+          break
+        }
+        read = runToUndo(await host.readRun(run, view).catch(() => undefined), view(), run)
+        if (!read.ok) return read
+        edits = read.edits
+      }
+      const { started } = read
       const now = view()
       const undoable = { run: edits, started }
       const owned = ownedAt(now, host.turned.keys())

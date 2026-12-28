@@ -1,7 +1,7 @@
 import type * as doom from "@airdesign/doom"
 
 export type CameFrom = ReadonlyMap<string, string>
-type Presses = ReadonlyMap<string, { readonly from?: CameFrom | undefined }>
+export type Presses = ReadonlyMap<string, { readonly from?: CameFrom | undefined; readonly opened?: doom.Rev }>
 type Turn = Exclude<doom.Undoable, { readonly pressed: doom.Pressed }>
 type Writers = NonNullable<doom.UndoBy["writers"]>
 type Cell = Pick<doom.Write, "node" | "prop">
@@ -22,23 +22,25 @@ function runWriter(now: doom.Doom, edits: readonly doom.RunEdit[], { node, prop 
   return first ? now.revs.get(node)?.get(prop) : writer
 }
 
-export function cameFrom(
-  now: doom.Doom,
-  writes: readonly Cell[],
-  turn: Turn,
-  presses: Presses,
-  hands: ReadonlySet<string>,
-): CameFrom {
+export function cameFrom(now: doom.Doom, writes: readonly Cell[], turn: Turn, presses: Presses): CameFrom {
   const then = "step" in turn ? turn.before : now
   const named = new Map([...then.onces].map(([once, rev]) => [rev, once]))
   return new Map(
     writes.flatMap((cell) => {
       const rev = "step" in turn ? then.revs.get(cell.node)?.get(cell.prop) : runWriter(now, turn.run, cell)
-      const once = (rev == null ? undefined : named.get(rev)) ?? ""
-      const hand = hands.has(once) ? once : presses.get(once)?.from?.get(cellOf(cell))
-      return hand === undefined ? [] : [[cellOf(cell), hand]]
+      const once = rev == null ? undefined : named.get(rev)
+      const first = once === undefined || !presses.has(once) ? once : presses.get(once)?.from?.get(cellOf(cell))
+      return first === undefined ? [] : [[cellOf(cell), first]]
     }),
   )
+}
+
+export function wroteFirst(now: doom.Doom, was: doom.Replaced, presses: Presses): doom.Rev | undefined {
+  for (const [press, { from }] of presses) {
+    const first = now.onces.get(press) === was.rev ? from?.get(cellOf({ node: was.node, prop: was.key })) : undefined
+    if (first !== undefined) return now.onces.get(first)
+  }
+  return undefined
 }
 
 export function writersOf(now: doom.Doom, run: readonly doom.RunEdit[], presses: Presses): Writers {
@@ -49,14 +51,16 @@ export function writersOf(now: doom.Doom, run: readonly doom.RunEdit[], presses:
       ),
     ),
   )
+  const began = run[0]?.rev ?? now.rev
   const writers = new Map<doom.NodeId, Map<doom.WriteKey, doom.Rev>>()
-  for (const [press, { from }] of presses) {
+  for (const [press, { from, opened = 0 }] of presses) {
     const pressed = now.onces.get(press)
     if (pressed === undefined) continue
-    for (const [cell, hand] of from ?? []) {
+    for (const [cell, first] of from ?? []) {
       const [node, prop] = cell.split(between) as [doom.NodeId, doom.WriteKey]
-      const by = now.onces.get(hand)
-      if (by === undefined || by < (wrote.get(cell) ?? 0) || now.revs.get(node)?.get(prop) !== pressed) continue
+      const by = now.onces.get(first)
+      if (by === undefined || (by <= opened && by >= began)) continue
+      if (by < (wrote.get(cell) ?? 0) || now.revs.get(node)?.get(prop) !== pressed) continue
       writers.set(node, (writers.get(node) ?? new Map<doom.WriteKey, doom.Rev>()).set(prop, by))
     }
   }
