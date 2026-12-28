@@ -17,6 +17,7 @@ import { kept, noSelection, type Selection, useCanvasView } from "../deck-sessio
 import { useFingerPointer, useLatestCallback } from "../slide-list/index"
 import { TextHost, useTextSession } from "../text/index"
 import { FilmParents } from "./film-parents"
+import { OwnPlace } from "./own-place"
 import {
   chainUnder,
   leftFrom,
@@ -35,6 +36,7 @@ import { wordsAt, wordsNow } from "./film-words"
 import { thingName } from "./thing-name"
 import { placedByOthers } from "./thing-placed"
 import { TouchKeys } from "./touch-keys"
+import type { Format } from "./use-hand"
 import { useStood } from "./use-stood"
 
 const nothing: SlideGeometry = { roots: [], byId: new Map() }
@@ -60,6 +62,7 @@ export function FilmTouch({
   onHold,
   onAsk,
   onStanding,
+  format,
 }: {
   readonly deck: string
   readonly client: Hand
@@ -73,6 +76,7 @@ export function FilmTouch({
   readonly onHold: (held: boolean) => void
   readonly onAsk: () => void
   readonly onStanding: (standing: Standing) => void
+  readonly format: Format | null
 }) {
   const { slide } = cut
   const { view, slides } = useCanvasView(client, slide)
@@ -316,7 +320,7 @@ export function FilmTouch({
           finger={finger}
         />
       </div>
-      {first === undefined || session !== null ? null : (
+      {session !== null ? null : (
         <FilmParents
           name={nameNow}
           geometry={geometry}
@@ -325,7 +329,9 @@ export function FilmTouch({
           onHover={setHover}
           onPick={(id) => onSelection({ ids: [id], inside: null })}
           onAsk={onAsk}
-        />
+        >
+          {format === null ? null : <OwnPlace format={format} slide={slide} ids={current.ids} />}
+        </FilmParents>
       )}
       {current.ids.length === 0 && session === null ? null : (
         <TouchKeys

@@ -3,7 +3,7 @@ import type { EditorClient } from "../deck-session/index"
 import { charsOf, type Said, type Typed, typedFrom, wordsLeft, wordsWritten } from "./film-words"
 import { type FilmCut, isPhotoCut, type LayersCut, type ReadLayers, readFilm } from "@/film-read/read-film"
 
-type CutsOf = (view: doom.Doom) => readonly FilmCut[]
+export type CutsOf = (view: doom.Doom) => readonly FilmCut[]
 type Camera = NonNullable<doom.Timing["camera"]>
 
 const marks = ["with", "after", "before"] as const
@@ -12,8 +12,11 @@ const nearly = 0.01
 const author: doom.Author = { kind: "person", id: "kept" }
 const tidy = (value: number) => Math.round(value * 1000) / 1000
 const nameOf = ({ node, prop }: doom.Write) => `${node} ${prop}`
-const after = (view: doom.Doom, writes: readonly doom.Write[]) => doom.viewOf(view, [{ once: "kept", author, writes }])
-const lastOf = (writes: readonly doom.Write[]) => [...new Map(writes.map((write) => [nameOf(write), write])).values()]
+export const after = (view: doom.Doom, writes: readonly doom.Write[], once = "kept") =>
+  doom.viewOf(view, [{ once, author, writes }])
+export const lastOf = (writes: readonly doom.Write[]) => [
+  ...new Map(writes.map((write) => [nameOf(write), write])).values(),
+]
 
 function wordsCarried(
   view: doom.Doom,
@@ -122,7 +125,7 @@ function cameraHeld(was: LayersCut, now: LayersCut, camera: Camera): Camera {
   })
 }
 
-function sightKept(
+export function sightKept(
   view: doom.Doom,
   writes: readonly doom.Write[],
   cuts: readonly FilmCut[],
@@ -146,7 +149,7 @@ function sightKept(
   })
 }
 
-function filmEdit(
+export function filmEdit(
   view: doom.Doom,
   writes: readonly doom.Write[],
   cutsOf: CutsOf,

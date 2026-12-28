@@ -13,6 +13,7 @@ public: [index.ts]
 door:
   index.ts:
     film-shape.tsx: [FilmShapeControl]
+    start-again.ts: [ownsPlace, placeAgain]
     use-film-shape.ts: [useFilmShape, useNewShape]
-max_public_names: 4
-max_lines: 250
+max_public_names: 6
+max_lines: 300

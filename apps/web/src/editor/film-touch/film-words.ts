@@ -104,7 +104,7 @@ function changedIn(was: string, now: string) {
   return { from, to: was.length - kept, end: now.length - kept }
 }
 
-function reworded(text: doom.Text, chars: string): doom.Text {
+export function reworded(text: doom.Text, chars: string): doom.Text {
   const { from, to, end } = changedIn(text.chars, chars)
   return doom.replaceRange(text, from, to, chars.slice(from, end))
 }

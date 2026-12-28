@@ -1,11 +1,12 @@
 import type * as doom from "@airdesign/doom"
-import { Fragment } from "react"
+import { Fragment, type ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import { filmCopy } from "@/copy/film-copy"
 import { ancestorsOf, type SlideGeometry } from "@/editing/slide-geometry"
 import type { PictureSpot } from "./film-spots"
 
 const gap = 2
+const least = 580
 
 export function FilmParents({
   name,
@@ -15,6 +16,7 @@ export function FilmParents({
   onHover,
   onPick,
   onAsk,
+  children,
 }: {
   readonly name: (id: doom.NodeId) => string
   readonly geometry: SlideGeometry
@@ -23,18 +25,19 @@ export function FilmParents({
   readonly onHover: (id: doom.NodeId | null) => void
   readonly onPick: (id: doom.NodeId) => void
   readonly onAsk: () => void
+  readonly children?: ReactNode
 }) {
+  const wide = Math.max(least, spot.width)
   const [id, ...others] = ids
-  if (id === undefined) return null
   return (
     <div
-      className="absolute flex h-6 max-w-full items-center text-[length:var(--type-caption)] whitespace-nowrap text-quiet"
-      style={{ left: spot.left, top: spot.top + spot.height + gap, width: spot.width }}
+      className="absolute flex h-6 max-w-full -translate-x-1/2 items-center text-[length:var(--type-caption)] whitespace-nowrap text-quiet"
+      style={{ left: spot.left + spot.width / 2, top: spot.top + spot.height + gap, width: wide }}
       onPointerDown={(event) => event.stopPropagation()}
       onPointerMove={(event) => event.stopPropagation()}
       onDoubleClick={(event) => event.stopPropagation()}
     >
-      {others.length > 0 ? (
+      {id === undefined ? null : others.length > 0 ? (
         <span className="truncate px-2">{filmCopy.touch.asked(name(id), others.length)}</span>
       ) : (
         <nav
@@ -63,9 +66,12 @@ export function FilmParents({
           ))}
         </nav>
       )}
-      <Button type="button" variant="muted" size="panel-caption" className="ml-auto" onClick={onAsk}>
-        {filmCopy.touch.ask}
-      </Button>
+      {children}
+      {id === undefined ? null : (
+        <Button type="button" variant="muted" size="panel-caption" className="ml-auto" onClick={onAsk}>
+          {filmCopy.touch.ask}
+        </Button>
+      )}
     </div>
   )
 }

@@ -36,7 +36,7 @@ import {
 import { musicWrites } from "../film-sound/index"
 import { useCompactEditor, useLatestCallback } from "../slide-list/index"
 import { useViewOnly } from "../viewer/index"
-import { byHand, FilmTouch } from "../film-touch/index"
+import { FilmTouch, useHand } from "../film-touch/index"
 import { FilmShapeControl, useFilmShape, useNewShape } from "../film-shape/index"
 import { ExportControl } from "./export-control"
 import { materialIn } from "./film-photos"
@@ -94,9 +94,9 @@ export function FilmScreen({
 }) {
   const { viewOnly, viewer } = useViewOnly(client, start.viewOnly)
   const shape = useFilmShape(client)
-  const { seen } = shape
+  const { seen, other } = shape
   const { read, layers, trial, opening, failed, retry } = useFilmRead(client, seen)
-  const hand = useMemo(() => byHand(client, trial), [client, trial])
+  const { hand, format } = useHand(client, trial, shape)
   const film = useMemo(() => (opening || failed ? null : filmOf(read)), [read, opening, failed])
   const lengths = useLengths(client, { cuts: read.cuts, film, seen, viewOnly })
   const { draft, shown } = lengths
@@ -276,8 +276,9 @@ export function FilmScreen({
     change: viewOnly ? null : (kind) => change(kind, current),
     take: comparing === null ? null : take,
   })
-  const touched = viewOnly || lost || shape.other !== null || cut === undefined || isPhotoCut(cut) ? null : cut
-  const designing = panel === "design" && touched !== null
+  const touched =
+    viewOnly || lost || cut === undefined || isPhotoCut(cut) || cut.directed.band !== undefined ? null : cut
+  const designing = panel === "design" && touched !== null && other === null
   const tools = barHeight + (open === null || open === "takes" ? 24 : trayHeight + 32)
   return (
     <div
@@ -298,7 +299,7 @@ export function FilmScreen({
             </div>
           ) : (
             <div className="absolute top-3 right-3 z-10 flex items-center gap-2">
-              {touched === null || !airaOpen ? null : (
+              {touched === null || other !== null || !airaOpen ? null : (
                 <PanelSwitch active={designing ? "design" : "agent"} onPick={setPanel} />
               )}
               <PanelToggle
@@ -361,7 +362,7 @@ export function FilmScreen({
               over={(spot) =>
                 touched === null ? null : (
                   <FilmTouch
-                    key={touched.slide}
+                    key={`${touched.slide} ${shape.shape}`}
                     deck={id}
                     client={hand}
                     cut={touched}
@@ -374,6 +375,7 @@ export function FilmScreen({
                     onStanding={aira.onStanding}
                     onHold={hold}
                     onAsk={() => askAbout()}
+                    format={format}
                   />
                 )
               }

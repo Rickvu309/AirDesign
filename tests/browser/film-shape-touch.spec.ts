@@ -1,0 +1,115 @@
+import { expect, type Page } from "@playwright/test"
+import * as doom from "../../packages/doom/src/index.ts"
+import { filmShapeCopy } from "../../apps/web/src/copy/film-shape-copy.ts"
+import { undoCopy } from "../../apps/web/src/copy/undo-copy.ts"
+import { test } from "./api-stack"
+import { filmGrounds } from "./film-editor-art"
+import { emptyFilm, holds, opened } from "./film-editor-page"
+
+const film = `const one = insert({ kind: "shot", name: "Words", beats: 4, ground: "${filmGrounds[0]}" })
+const card = insert({ parent: one, kind: "shape", shape: "rect", name: "Card", fill: "${filmGrounds[1]}", box: { x: 160, y: 340, w: 400, h: 400 } })
+;({ card })`
+
+const said = `const one = insert({ kind: "shot", name: "Words", beats: 4, ground: "${filmGrounds[0]}" })
+insert({ parent: one, kind: "text", name: "Sum", text: "Send money", size: 160, box: { x: 460, y: 440, w: 1000, h: 200 } })
+const card = insert({ parent: one, kind: "shape", shape: "rect", name: "Card", fill: "${filmGrounds[1]}", box: { x: 100, y: 800, w: 200, h: 200 } })
+;({ card })`
+
+const outlined = (page: Page) => page.locator("[data-selection-outline]")
+
+test("a person moves a thing in the upright video only, and takes it back to where the wide one has it", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.setViewportSize({ width: 1280, height: 720 })
+  const { deck, cookie } = await emptyFilm(page, context, stack)
+  const made = await stack.toolBlocks("airdesign_execute", { deck, script: film }, cookie)
+  const { card: target } = JSON.parse(made[0]!.text!).result as { readonly card: string }
+  const script = `format({ to: "9:16" })\nupdate({ target: "${target}", box: { x: 90, y: 1200, w: 900, h: 600 } })`
+  await stack.toolBlocks("airdesign_execute", { deck, script }, cookie)
+  await page.goto(`/s/${deck}`)
+  await opened(page)
+  const button = (name: string) => page.getByRole("button", { name, exact: true })
+  await button(filmShapeCopy.names.tall).click()
+  const stage = page.locator("[data-film-stage]")
+  await expect.poll(async () => (await stage.boundingBox())!.width).toBeLessThan(400)
+  const at = async (x: number, y: number) => {
+    const { x: left, y: top, width } = (await stage.boundingBox())!
+    return [left + (x * width) / 1080, top + (y * width) / 1080] as const
+  }
+  await expect(async () => {
+    await page.mouse.click(...(await at(540, 1500)))
+    await expect(outlined(page)).toBeVisible({ timeout: 500 })
+  }).toPass()
+  await expect(page.getByText(filmShapeCopy.changedIn("tall"))).toBeVisible()
+  const card = (await outlined(page).boundingBox())!
+  await page.mouse.move(...(await at(540, 1500)))
+  await page.mouse.down()
+  await page.mouse.move(...(await at(540, 700)), { steps: 4 })
+  await page.mouse.up()
+  await expect.poll(async () => (await outlined(page).boundingBox())!.y).toBeLessThan(card.y - 100)
+
+  await button(filmShapeCopy.names.wide).click()
+  await holds(page, [200, 380, 320, 320], 0, 0.02)
+  await button(filmShapeCopy.names.tall).click()
+  await page.getByRole("button", { name: undoCopy.undo }).click()
+  const pick = () =>
+    expect(async () => {
+      await page.mouse.click(...(await at(540, 1500)))
+      await expect(outlined(page)).toBeVisible({ timeout: 500 })
+    }).toPass()
+  await pick()
+  await page.keyboard.press("Delete")
+  await expect(outlined(page)).toBeHidden()
+  await expect(button(filmShapeCopy.changeInAll)).toBeVisible()
+  await button(filmShapeCopy.sameAs("wide")).click()
+  await expect(button(filmShapeCopy.askAira("tall"))).toBeVisible()
+})
+
+test("a person types in the upright video, and moves a thing in every format at once", async ({
+  page,
+  context,
+  stack,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.setViewportSize({ width: 1280, height: 720 })
+  const { doomRoutes } = await import("../../packages/catalog/src/index.ts")
+  const { deck, cookie } = await emptyFilm(page, context, stack)
+  const made = await stack.toolBlocks("airdesign_execute", { deck, script: said }, cookie)
+  const { card } = JSON.parse(made[0]!.text!).result as { readonly card: string }
+  const lay = `format({ to: "9:16" })\nupdate({ target: "${card}", box: { x: 90, y: 1500 } })`
+  const laid = await stack.toolBlocks("airdesign_execute", { deck, script: lay }, cookie)
+  expect(laid[0]?.text).toContain('"ok":true')
+  await page.goto(`/s/${deck}`)
+  await opened(page)
+  const button = (name: string) => page.getByRole("button", { name, exact: true })
+  await button(filmShapeCopy.names.tall).click()
+  const stage = page.locator("[data-film-stage]")
+  await expect.poll(async () => (await stage.boundingBox())!.width).toBeLessThan(400)
+  const at = async (x: number, y: number) => {
+    const { x: left, y: top, width } = (await stage.boundingBox())!
+    return [left + (x * width) / 1080, top + (y * width) / 1080] as const
+  }
+  const typing = page.locator("[data-text-editor]")
+  await expect(async () => {
+    await page.mouse.dblclick(...(await at(540, 960)))
+    await expect(typing).toBeVisible({ timeout: 500 })
+  }).toPass()
+  await page.keyboard.press("ControlOrMeta+A")
+  await page.keyboard.type("Paid today")
+  await page.keyboard.press("Escape")
+  await expect(outlined(page)).toBeVisible()
+  await page.keyboard.press("Shift+ArrowDown")
+  await button(filmShapeCopy.changeInAll).click()
+  await expect(button(filmShapeCopy.sameAs("wide"))).toBeHidden()
+  await button(filmShapeCopy.names.wide).click()
+  await expect(page.locator("[data-film-touch]")).toBeVisible()
+  const saved = async () => {
+    const view = doom.readFold((await stack.post(doomRoutes.open.path, { deck }, cookie)).json.fold)!
+    const line = [...view.nodes.values()].find((node) => doom.propOf(node, "name") === "Sum")
+    return [doom.propOf(line, "text")?.chars, Math.round(doom.propOf(line, "box")!.y)]
+  }
+  await expect.poll(saved).toEqual(["Paid today", 458])
+})
