@@ -108,7 +108,6 @@ const card = insert({ parent: one, kind: "shape", shape: "rect", name: "Card", f
   await opened(page)
   await page.getByRole("button", { name: words.action, exact: true }).click()
   await page.getByRole("radio", { name: filmShapeCopy.every(["wide", "tall", "square"], "wide") }).click()
-  await page.getByRole("radio", { name: words.qualities.quick }).click()
   await page.getByRole("radio", { name: words.sizes[720] }).click()
   const files: Download[] = []
   page.on("download", (file) => files.push(file))

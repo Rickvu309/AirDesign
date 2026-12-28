@@ -180,7 +180,9 @@ export function FilmScreen({
   const [picks, setPicks] = useState(nothingPicked)
   const selection = picks.slide === cut?.slide ? picks.selection : noSelection
   const here = cut?.slide
-  const aira = useFilmTarget({ client, slides, here, things: selection.ids, film: shown, player, remote })
+  const unpick = () => setPicks(nothingPicked)
+  const things = selection.ids
+  const aira = useFilmTarget({ client, slides, here, things, film: shown, player, remote, onSent: unpick })
   const choose = (slide: doom.NodeId, next: Selection) => {
     setPicks({ slide, selection: next })
     aira.onChosen(slide, next.ids)
@@ -275,6 +277,7 @@ export function FilmScreen({
   })
   useFilmKeys(shown, player, {
     held: holding,
+    things,
     shut,
     change: viewOnly ? null : (kind) => change(kind, current),
     take: comparing === null ? null : take,
@@ -327,6 +330,7 @@ export function FilmScreen({
                   choice={shape}
                   deck={id}
                   typefaces={typefaces}
+                  onOpen={aira.pointing.sent}
                   onBusy={setExporting}
                   away={finishedAway}
                   say={say}
@@ -377,7 +381,7 @@ export function FilmScreen({
                     onSelection={(next) => choose(touched.slide, next)}
                     onStanding={aira.onStanding}
                     onHold={hold}
-                    onAsk={() => askAbout()}
+                    onAsk={airaOpen && !designing && aira.target !== undefined ? null : () => askAbout()}
                     onFit={edits.working ? null : sendAira}
                     format={format}
                     aimed={dropping.aimed}

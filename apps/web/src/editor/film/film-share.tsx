@@ -18,12 +18,12 @@ import { useDoomSlice } from "@/lib/doom-slice"
 import { useOpenProduct } from "@/lib/open-product"
 import { type Watched, watchedValue, useWatchedValue } from "@/lib/watched"
 import type { EditorClient } from "../deck-session/index"
-import { useExportTime, useFilmExport, type VideoWish } from "./film-export"
+import { useExportTime, useFilmExport } from "./film-export"
 import { momentsOf } from "./flash-warning"
 import { changedMind, videoSender } from "./send-video"
 
 const words = filmCopy.export
-const wish: VideoWish = { size: 1080, quality: "best" }
+const size = 1080
 const undrawn = watchedValue(0)
 const round = "size-12 touch-manipulation rounded-full [-webkit-tap-highlight-color:transparent]"
 
@@ -53,9 +53,8 @@ function useScreenAwake(awake: boolean) {
 }
 
 function Ready({ player, drawn, film }: { player: OpenFilm; drawn: Watched<number>; film: AnyFilm }) {
-  const time = useExportTime(player, wish, useWatchedValue(drawn))
-  const takes = typeof time === "number" ? words.takes(time) : null
-  return <Said>{words.phone.about(lengthOf(film) / film.fps, takes)}</Said>
+  const time = useExportTime(player, size, useWatchedValue(drawn))
+  return <Said>{words.about(lengthOf(film) / film.fps, time)}</Said>
 }
 
 function Said({ harm = false, children }: { readonly harm?: boolean; readonly children: ReactNode }) {
@@ -120,7 +119,7 @@ export function FilmShare({
   useScreenAwake(busy)
   const start = () => {
     setTaken(shown)
-    void make(wish, async () => [{ shape, name: `${exportBaseName(name, product)}.mp4` }])
+    void make(size, async () => [{ shape, name: `${exportBaseName(name, product)}.mp4` }])
   }
   const percent = busy ? words.percent(Math.floor(making.share * 100)) : null
   return (

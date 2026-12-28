@@ -2,6 +2,7 @@ import * as doom from "@airdesign/doom"
 import { fontFamily, styleName, stylesHeld } from "@airdesign/fonts"
 import { fillCopy } from "@/copy/fill-copy"
 import { formatCopy } from "@/copy/format-copy"
+import { designCopy } from "@/copy/design-copy"
 import { editorCopy } from "@/copy/editor-copy"
 import { textCopy } from "@/copy/text-copy"
 import type { PanelControl, PanelSection } from "@/design/panel"
@@ -82,8 +83,11 @@ export function textSections(input: ModelInput, kind: PanelKind): PanelSection[]
     mixed: look.color.mixed,
   })
   const size = sizeToHundredths(look.size.value)
+  const isVideo = doom.deckProduct(input.view) === "motion"
+  const style = typography(textControl("style", textCopy.style, styleDesc, { value: shown.style }), theme, shown.style)
+  const typeface = look.font.mixed ? designCopy.mixed : look.font.value
   const controls: PanelControl[] = [
-    typography(textControl("style", textCopy.style, styleDesc, { value: shown.style }), theme, shown.style),
+    ...(isVideo ? [] : [style]),
     weight(shown),
     textControl("size", formatCopy.sizeGroup, sizeDesc, { value: size, mixed: look.size.mixed }),
     bold,
@@ -100,7 +104,7 @@ export function textSections(input: ModelInput, kind: PanelKind): PanelSection[]
   const named = kind === "text" ? controls.filter((control) => control !== fill) : controls
   const section: PanelSection = {
     trait: "text",
-    label: textCopy.section,
+    label: isVideo ? typeface : textCopy.section,
     strips: arrange("text", named),
   }
   if (kind !== "text") return [section]

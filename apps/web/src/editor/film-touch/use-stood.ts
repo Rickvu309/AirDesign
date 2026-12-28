@@ -9,6 +9,7 @@ export function useStood(
   film: AnyFilm,
   rest: SlideGeometry | null,
   typed: string | null,
+  held: boolean,
 ): Stood | null {
   const [stood, setStood] = useState<Stood | null>(null)
   const latest = useRef(rest)
@@ -34,12 +35,12 @@ export function useStood(
         () => undefined,
       )
     }
-    ask()
+    if (!held) void Promise.resolve().then(() => (left ? undefined : ask()))
     const stops = [frame.subscribe(ask), playing.subscribe(ask)]
     return () => {
       left = true
       for (const stop of stops) stop()
     }
-  }, [player, frame, playing, film, measured, typed])
+  }, [player, frame, playing, film, measured, typed, held])
   return stood
 }

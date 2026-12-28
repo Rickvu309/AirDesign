@@ -4,6 +4,7 @@ import { targetKey, type AiraMoment, type AiraTarget } from "@/aira/aira-target"
 export type AiraPointing = {
   readonly moment: (target: AiraTarget) => AiraMoment | undefined
   readonly drop: () => void
+  readonly sent: () => void
 }
 
 export function useTargetUntilDismissed(selection: AiraTarget | undefined, pointing?: AiraPointing) {
@@ -17,7 +18,7 @@ export function useTargetUntilDismissed(selection: AiraTarget | undefined, point
     pinned: () =>
       target === undefined || pointing === undefined ? target : { ...target, moment: pointing.moment(target) },
     sent: (about: AiraTarget | undefined) => {
-      if (about !== undefined && targetKey(about) === key) pointing?.drop()
+      if (about !== undefined && targetKey(about) === key) pointing?.sent()
     },
   }
 }

@@ -12,11 +12,13 @@ export type Placed = doom.PlacedBox & {
   readonly reveals: Silhouette | null
   readonly maskedBy: Silhouette | null
   readonly children: readonly Placed[]
+  readonly whole?: Placed
 }
 
 export type SlideGeometry = {
   readonly roots: readonly Placed[]
   readonly byId: ReadonlyMap<doom.NodeId, Placed>
+  readonly again?: (next: SlideGeometry) => SlideGeometry
 }
 
 export function linear(matrix: Matrix, by: Point): Point {

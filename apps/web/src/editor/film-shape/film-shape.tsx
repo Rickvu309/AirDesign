@@ -7,7 +7,7 @@ import { EditorMenuAction, EditorMenuContent } from "@/components/ui/editor-menu
 import { filmShapeCopy as words } from "@/copy/film-shape-copy"
 import { useDoomSlice } from "@/lib/doom-slice"
 import type { EditorClient } from "../deck-session/index"
-import { HeadRule, Island } from "../slide-list/index"
+import { HeadRule } from "../slide-list/index"
 import { startAgain } from "./start-again"
 import type { FilmShapeChoice } from "./use-film-shape"
 
@@ -94,7 +94,7 @@ export function FilmShapeControl({
 }) {
   if (!shown) return null
   return (
-    <Island>
+    <div className="flex h-11 items-center gap-1">
       <div role="group" aria-label={words.label} className="flex items-center gap-0.5">
         {offered.map((each) => (
           <Button
@@ -114,6 +114,6 @@ export function FilmShapeControl({
       {other === null || edits?.slide === undefined ? null : (
         <InOther client={client} shape={other} made={made} edits={{ ...edits, slide: edits.slide }} />
       )}
-    </Island>
+    </div>
   )
 }

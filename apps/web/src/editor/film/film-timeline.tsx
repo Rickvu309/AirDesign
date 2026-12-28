@@ -14,6 +14,7 @@ import { Dots } from "@/components/ui/dots"
 import { filmCopy } from "@/copy/film-copy"
 import { filmTimeCopy as time } from "@/copy/film-time-copy"
 import { cn } from "@/lib/class-names"
+import { useMediaQuery } from "@/lib/screen-layout"
 import { gestureFor } from "@/lib/gestures"
 import { useWatchedValue } from "@/lib/watched"
 import { type Music, SoundControl } from "../film-sound/index"
@@ -34,7 +35,8 @@ import { calm } from "./moving-shot"
 import { useRoom } from "./use-room"
 
 const leastBeat = 14
-const tileHeight = 80
+const tileHeights = { tall: 80, short: 54 }
+const toLines = 9
 const nextWidth = 80
 const settle = { duration: 180, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
 
@@ -122,17 +124,19 @@ function Playhead({
   film,
   player,
   beatWidth,
+  below,
 }: {
   readonly film: AnyFilm
   readonly player: FilmPlayer
   readonly beatWidth: number
+  readonly below: number
 }) {
   const frame = useWatchedValue(player.frame)
   return (
     <div
       data-film-playhead
-      className="pointer-events-none absolute inset-y-0 left-0 w-px bg-primary"
-      style={{ transform: `translateX(${String(beatsIn(film, frame) * beatWidth)}px)` }}
+      className="pointer-events-none absolute top-0 left-0 w-px bg-primary"
+      style={{ bottom: below, transform: `translateX(${String(beatsIn(film, frame) * beatWidth)}px)` }}
     >
       <span className="absolute top-0.5 -left-1.5 h-3.5 w-3 rounded-t-xs rounded-b-full bg-primary" />
     </div>
@@ -209,6 +213,7 @@ export function FilmTimeline({
   readonly shotMenu: ShotMenu
 }) {
   const [room, setHost] = useRoom()
+  const tileHeight = tileHeights[useMediaQuery("(max-height: 799px)") ? "short" : "tall"]
   const scroller = useRef<HTMLDivElement>(null)
   const touched = useRef(false)
   const total = beatsOf(shown)
@@ -231,6 +236,7 @@ export function FilmTimeline({
     const track = event.currentTarget.getBoundingClientRect()
     player.scrub(framesIn(shown, (event.clientX - track.left) / beatWidth))
   }
+  const lines = lineRoom(present, beatWidth)
   const secondsIn = (beats: number) => (beats * 60) / film.bpm
   const lengthsOf = (all: readonly number[]) => new Map(cuts.map(({ slide }, index) => [slide, all[index] ?? 0]))
   const [limit, setLimit] = useState<{ readonly handle: HTMLElement; readonly slide: FilmCut["slide"] } | null>(null)
@@ -353,8 +359,7 @@ export function FilmTimeline({
                       size="bare"
                       aria-label={filmCopy.shot(index + 1, name, time.lasts(secondsIn(beats)))}
                       aria-current={index === current ? "true" : undefined}
-                      className="absolute inset-0"
-                      style={{ backgroundColor: groundOf(cut.shot) }}
+                      className="group/shot absolute inset-0"
                       onKeyUp={(event) => {
                         if (gestureFor(event, "film") === "film-play") event.preventDefault()
                       }}
@@ -363,15 +368,32 @@ export function FilmTimeline({
                         player.scrub(startOf(shown, index))
                       }}
                     >
-                      <ShotPictures
-                        player={player.player}
-                        film={film}
-                        shot={cut.shot}
-                        width={cut.shot.beats * beatWidth}
-                        height={tileHeight}
-                        redraws={player.redraws}
-                      />
-                      <span className="absolute top-1.5 left-1.5 max-w-[calc(100%-0.75rem)] truncate rounded-[var(--shape-segment)] bg-white px-1.5 py-1 text-[length:var(--type-badge)] leading-none font-medium text-foreground shadow-[0_1px_2px_var(--black-10)]">
+                      <span
+                        className={cn(
+                          "absolute inset-0 transition-opacity duration-150",
+                          index === current || index === carried
+                            ? null
+                            : "opacity-65 group-hover/tile:opacity-100 group-focus-visible/shot:opacity-100",
+                        )}
+                        style={{ backgroundColor: groundOf(cut.shot) }}
+                      >
+                        <ShotPictures
+                          player={player.player}
+                          film={film}
+                          shot={cut.shot}
+                          width={cut.shot.beats * beatWidth}
+                          height={tileHeight}
+                          redraws={player.redraws}
+                        />
+                      </span>
+                      <span
+                        className={cn(
+                          "absolute top-1.5 left-1.5 max-w-[calc(100%-0.75rem)] truncate rounded-[var(--shape-segment)] bg-white px-1.5 py-1 text-[length:var(--type-badge)] leading-none font-medium text-foreground shadow-[0_1px_2px_var(--black-10)]",
+                          index === current || index === carried
+                            ? null
+                            : "opacity-0 group-hover/tile:opacity-100 group-focus-visible/shot:opacity-100",
+                        )}
+                      >
                         {name}
                       </span>
                     </Button>
@@ -417,8 +439,10 @@ export function FilmTimeline({
                 )
               })}
             </ol>
-            <div style={{ height: lineRoom(present, beatWidth) }} />
-            {carried === -1 ? <Playhead film={shown} player={player} beatWidth={beatWidth} /> : null}
+            <div style={{ height: lines }} />
+            {carried === -1 ? (
+              <Playhead film={shown} player={player} beatWidth={beatWidth} below={lines - toLines} />
+            ) : null}
           </div>
           {toCome ? (
             <span

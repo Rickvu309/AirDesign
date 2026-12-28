@@ -113,15 +113,19 @@ export function besides(scene: Scene, ids: readonly doom.NodeId[]): readonly Pla
 }
 
 export function chainsUnder(
-  { stood, slide, size, geometry }: Scene,
+  scene: Scene,
   at: Point,
   locked: (id: doom.NodeId) => boolean,
+  beside: (placed: Placed) => boolean,
 ): readonly (readonly Placed[])[] {
+  const { stood, slide, size, geometry } = scene
   if (at.x < 0 || at.y < 0 || at.x > size.w || at.y > size.h) return []
   return (stood?.under(at.x / size.w, at.y / size.h) ?? []).flatMap(({ shot, id }) => {
     const chain = shot === slide ? ancestorsOf(geometry, id as doom.NodeId) : []
     const last = chain.at(-1)
-    return last !== undefined && paints(last) && !locked(last.id) ? [chain] : []
+    if (last === undefined || !paints(last) || locked(last.id)) return []
+    const now = standingNow(scene, [last.id]).byId.get(last.id)
+    return now !== undefined && beside(now) ? [] : [chain]
   })
 }
 

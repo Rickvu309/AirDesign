@@ -4,6 +4,7 @@ import { AiraTargetChip } from "@/aira/aira-target-chip"
 import type { AiraRequest } from "@/aira/aira-target"
 import { airaCopy } from "@/copy/aira-copy"
 import { AiraFileChips } from "@/aira/aira-file-chips"
+import { useOpenProduct } from "@/lib/open-product"
 
 export function Asked({
   text,
@@ -11,9 +12,10 @@ export function Asked({
   target,
   pickedUp,
 }: AiraRequest & { files?: readonly AttachmentDetails[] | undefined; pickedUp?: true | undefined }) {
+  const together = useOpenProduct() === "motion"
   return (
     <Message from="user">
-      <AiraFileChips files={files} className="justify-end" />
+      <AiraFileChips files={files} together={together} className="justify-end" />
       {text === "" && target === undefined && pickedUp !== true ? null : (
         <MessageContent className="rounded-[var(--shape-dialog)] bg-line px-3.5 py-2.5 leading-[1.5] break-words whitespace-pre-wrap">
           {target === undefined && pickedUp !== true ? null : (

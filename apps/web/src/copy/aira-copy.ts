@@ -141,6 +141,7 @@ export const airaCopy = {
   send: "Send",
   attachFiles: "Attach files",
   attachedFiles: "Attached files",
+  attachedPictures: (count: number) => (count === 1 ? "1 picture" : `${String(count)} pictures`),
   removeFile: (name: string) => `Remove ${name}`,
   readingFiles: "Reading files…",
   sendsWhenReady: "This sends when your pictures are ready. Change it to stop it.",

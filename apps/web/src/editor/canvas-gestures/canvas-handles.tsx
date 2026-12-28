@@ -31,7 +31,7 @@ export function CanvasHandles({
 }: {
   readonly frame: Frame
   readonly scale: number
-  readonly label: string
+  readonly label: string | null
   readonly finger: boolean
 }) {
   const screen = frame.corners.map((corner) => ({ x: corner.x * scale, y: corner.y * scale })) as unknown as readonly [
@@ -43,7 +43,7 @@ export function CanvasHandles({
   const middle = { x: frame.center.x * scale, y: frame.center.y * scale }
   const base = { x: (screen[2].x + screen[3].x) / 2, y: (screen[2].y + screen[3].y) / 2 }
   const below = sizeLabelCentre(screen, middle)
-  const pill = label.length * 6.4 + 14
+  const pill = (label?.length ?? 0) * 6.4 + 14
   const area = gripReach(screen, finger)
   return (
     <g data-handles="">
@@ -112,14 +112,16 @@ export function CanvasHandles({
           </ScreenSized>
         )
       })}
-      <ScreenSized at={base}>
-        <g data-size-label="" transform={`translate(${String(below.x - base.x)} ${String(below.y - base.y)})`}>
-          <rect x={-pill / 2} y={-sizeLabelHeight / 2} width={pill} height={sizeLabelHeight} rx={4} fill={edge} />
-          <text x={0} y={4} textAnchor="middle" fontSize={11} fill="white">
-            {label}
-          </text>
-        </g>
-      </ScreenSized>
+      {label === null ? null : (
+        <ScreenSized at={base}>
+          <g data-size-label="" transform={`translate(${String(below.x - base.x)} ${String(below.y - base.y)})`}>
+            <rect x={-pill / 2} y={-sizeLabelHeight / 2} width={pill} height={sizeLabelHeight} rx={4} fill={edge} />
+            <text x={0} y={4} textAnchor="middle" fontSize={11} fill="white">
+              {label}
+            </text>
+          </g>
+        </ScreenSized>
+      )}
     </g>
   )
 }

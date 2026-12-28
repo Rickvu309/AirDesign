@@ -15,6 +15,7 @@ import {
 import { croppedPaint, holdsPicture } from "./crop-drag"
 import { memberOf, type Member } from "./selection-frame"
 import { isLine, lineRotateWrites, lineScaleWrites, type FrameBox } from "./transform-lines"
+import { wholeBox } from "./whole-box"
 import { apply, invert, type Bounds, type Placed, type Point, type SlideGeometry } from "@/editing/slide-geometry"
 
 type Tilted = { readonly center: Point; readonly w: number; readonly h: number; readonly rotation: number }
@@ -357,15 +358,19 @@ function placedWrites(
   const center = parent === undefined ? next.center : apply(invert(parent.content), next.center)
   const rotation = doom.wrapRotation(next.rotation - (parent?.rotation ?? 0))
   if (doom.isGroup(node)) {
-    const laid = (id: doom.NodeId) => geometry.byId.get(id)?.node.box
+    const laid = (id: doom.NodeId) => (geometry.byId.get(id)?.whole ?? geometry.byId.get(id))?.node.box
     return doom.groupWrites(view, laid, node, { center, w: next.w, h: next.h, rotation }, scaling)
   }
-  const w = Math.max(1, Math.round(next.w))
-  const h = Math.max(1, Math.round(next.h))
+  const widthChanged = Math.max(1, Math.round(next.w)) !== Math.round(member.w)
+  const heightChanged = Math.max(1, Math.round(next.h)) !== Math.round(member.h)
+  const changed = { w: widthChanged, h: heightChanged }
+  const put = { center, w: next.w, h: next.h, rotation }
+  const whole = wholeBox(placed, parent?.content ?? doom.identityMatrix, put, changed)
+  const w = Math.max(1, Math.round(whole.w))
+  const h = Math.max(1, Math.round(whole.h))
   const stored = doom.propOf(node, "box") ?? placed.node.box
-  const box = { ...stored, x: Math.round(center.x - w / 2), y: Math.round(center.y - h / 2), w, h, rotation }
-  const widthChanged = w !== Math.round(member.w)
-  const heightChanged = h !== Math.round(member.h)
+  const at = { x: Math.round(whole.center.x - w / 2), y: Math.round(whole.center.y - h / 2) }
+  const box = { ...stored, ...at, w, h, rotation }
   const writes: doom.Write[] = [{ node: member.id, prop: "box", value: box }]
   const sizing = doom.propOf(node, "sizing") ?? { w: "fixed" as const, h: "fixed" as const }
   const fixed = {

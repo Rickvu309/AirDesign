@@ -7,14 +7,12 @@ const timeLeft = (seconds: number | null) => {
   return minutes === 1 ? "About 1 minute left" : `About ${String(minutes)} minutes left`
 }
 
-const timeTaken = (seconds: number | "soon" | "unknown" | null) => {
-  if (seconds === null) return ""
-  if (seconds === "unknown") return "Not known yet"
-  if (seconds === "soon") return timing
-  if (seconds < 60) return "Less than a minute"
+export const madeIn = (seconds: number | "soon" | "unknown" | null) => {
+  if (typeof seconds !== "number") return "."
+  if (seconds < 60) return ", in less than a minute."
   const minutes = Math.round(seconds / 60)
-  if (minutes < 90) return minutes === 1 ? "About 1 minute" : `About ${String(minutes)} minutes`
-  return `About ${String(Math.round(minutes / 60))} hours`
+  if (minutes < 90) return `, in about ${minutes === 1 ? "1 minute" : `${String(minutes)} minutes`}.`
+  return `, in about ${String(Math.round(minutes / 60))} hours.`
 }
 
 export const filmCopy = {
@@ -220,12 +218,8 @@ export const filmCopy = {
     title: "Export this video",
     size: "Size",
     sizes: { 720: "720p", 1080: "1080p", 2160: "4K" },
-    quality: "Quality",
-    qualities: { quick: "Quick", best: "Best" },
-    time: "Time",
-    takes: timeTaken,
-    about: (seconds: number, quality: "quick" | "best") =>
-      `An MP4 of ${seconds.toFixed(1)} seconds with sound. ${quality === "quick" ? "Good for a first look. Fast motion is less smooth." : "Your computer draws it."}`,
+    about: (seconds: number, takes: Parameters<typeof madeIn>[0]) =>
+      `An MP4 of ${seconds.toFixed(1)} seconds with sound${madeIn(takes)}`,
     make: "Make the video",
     making: "Making the video",
     working:
@@ -249,8 +243,6 @@ export const filmCopy = {
     phone: {
       title: "Save the video",
       save: "Save the video",
-      about: (seconds: number, takes: string | null) =>
-        `An MP4 of ${seconds.toFixed(1)} seconds with sound.${takes === null ? "" : ` ${takes} to make.`}`,
       working: "Keep it open until the video is made.",
       stop: (percent: string) => `Stop at ${percent}`,
       made: (sends: boolean) =>
