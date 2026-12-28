@@ -7,7 +7,8 @@ import type { FlatShot } from "./flat/shot.js"
 import { type Directed, type Plan, planOf } from "./flat/plan/plan.js"
 
 export { filmPicture } from "./film-picture.js"
-export { momentIn } from "./flat/moment.js"
+export { foundIn } from "./flat/found.js"
+export { changeSeenAt, momentIn } from "./flat/moment.js"
 
 export type LayersRead = {
   readonly directed: Directed

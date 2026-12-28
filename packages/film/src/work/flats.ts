@@ -1,7 +1,6 @@
 import type { FlatShot } from "../flat/shot.js"
 import type { Tools } from "../flat/brush.js"
 import type { Picture } from "../flat/fills.js"
-import { around } from "../flat/geometry.js"
 import type { Icon } from "../flat/icons.js"
 import { drawnIn, playedOf, playerOf } from "../flat/played.js"
 import { stillOf } from "../flat/still.js"
@@ -11,7 +10,7 @@ import { beatsIn, type Scene } from "../film.js"
 import type { Size } from "../light/show.js"
 import { type Clip, clipOf, moves } from "../photo/clip.js"
 import type { Media } from "../photo/sources.js"
-import { faceMark, iconMark, type Seen } from "./messages.js"
+import { faceMark, iconMark } from "./messages.js"
 import { rollsIn, screensOf } from "./recordings.js"
 
 const heldPainters = 3
@@ -205,23 +204,5 @@ export function flatsOf(media: Media) {
     return drawn
   }
 
-  async function findFlat(scene: Scene, shot: FlatShot, frame: number, at: { x: number; y: number }): Promise<Seen> {
-    const { player } = await painter.get(nameOf(shot), async () => made(shot))
-    const beat = beatsIn(scene, frame + 0.5)
-    const outer = player.outerAt(beat)
-    const [width, height] = [1, shot.size.h / shot.size.w]
-    const ids = shot.layers.map(({ id }) => id)
-    const boxes = player.painter.cornersOf(ids, { width, height }, beat, outer).map((corners) => {
-      if (corners === null) return null
-      const { x, y, w, h } = around(corners)
-      return { x, y: y / height, width: w, height: h / height }
-    })
-    const slot = boxes.findLastIndex(
-      (box) =>
-        box !== null && at.x >= box.x && at.x <= box.x + box.width && at.y >= box.y && at.y <= box.y + box.height,
-    )
-    return { boxes, letters: [], hit: slot < 0 ? null : { slot }, layers: player.placed(beat) }
-  }
-
-  return { drawFlat, findFlat, standsStill }
+  return { drawFlat, standsStill }
 }

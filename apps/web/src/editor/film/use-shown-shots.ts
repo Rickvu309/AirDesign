@@ -15,12 +15,12 @@ type Shown = {
 }
 
 export function useShownShots(client: EditorClient, { player, layers, seen, busy, talk }: Shown) {
-  const showShot = (slide: doom.NodeId) => {
+  const go = (slide: doom.NodeId, written: boolean) => {
     const now = readFilm(seen(client.view()), layers)
     const changed = filmOf(now)
     const index = now.cuts.findIndex((each) => each.slide === slide)
     if (changed === null || index === -1) return
-    if (calm()) player.land(changed, index)
+    if (calm()) player.land(changed, index, written)
     else player.show(changed, index)
   }
   const [messages, end] = [talk?.said, talk?.end]
@@ -28,7 +28,7 @@ export function useShownShots(client: EditorClient, { player, layers, seen, busy
   useAgentShots(client, busy, (shots) => {
     const [first] = shots
     if (!calm()) player.arrive(shots)
-    else if (first !== undefined && !player.stays()) showShot(first)
+    else if (first !== undefined && !player.stays()) go(first, true)
   })
   useEffect(follow, [messages, follow])
   useEffect(() => {
@@ -37,5 +37,7 @@ export function useShownShots(client: EditorClient, { player, layers, seen, busy
   useEffect(() => {
     if (busy) forget()
   }, [busy, forget])
-  return showShot
+  return (slide: doom.NodeId) => {
+    go(slide, false)
+  }
 }

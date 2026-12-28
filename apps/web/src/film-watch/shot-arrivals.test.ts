@@ -55,7 +55,7 @@ it("plays the whole film once when Aira has made every shot of it", () => {
   arrivals.turn("done", film)
   arrivals.turn("done", film)
   expect(arrivals.next(film, true)).toBeNull()
-  expect(arrivals.next(film, false)).toEqual({ from: 0, to: 47 })
+  expect(arrivals.next(film, false)).toEqual({ from: 0, to: 47, whole: true })
   expect(arrivals.next(film, false)).toBeNull()
 })
 

@@ -1,9 +1,8 @@
 import { multiplyMatrix } from "@airdesign/doom"
 import { type Layer, setMatrix, type Tools } from "./brush.js"
 import { by, type Matrix, shapedBy, zoomOf } from "./geometry.js"
-import type { TypePiece, Typeface } from "./type-pieces.js"
+import { emUnits, type TypePiece, type Typeface } from "./type-pieces.js"
 import { stamps } from "./glyph-paint.js"
-import { emUnits } from "./typeface.js"
 
 export function pieceMatrix({ now, box }: TypePiece, matrix: Matrix): Matrix {
   if (now === undefined) return matrix

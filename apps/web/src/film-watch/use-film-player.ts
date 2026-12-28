@@ -5,6 +5,7 @@ import { watchedValue } from "@/lib/watched"
 import { type FilmPlace, frameAt, lengthOf, placeAt, startOf } from "./film-time"
 import type { AnyFilm } from "@/film-read/read-film"
 import { shotArrivals } from "./shot-arrivals"
+import { changePlace, shotChanges } from "./shot-changes"
 
 type FilmTrouble = "browser" | "closed" | "drawing" | "silent"
 
@@ -36,7 +37,8 @@ export function useFilmPlayer(files: FilmFiles, film: AnyFilm | null) {
   const [drawn] = useState(() => watchedValue(0))
   const latest = useRef(film)
   const [arrivals] = useState(shotArrivals)
-  const goOn = useRef(() => undefined as void)
+  const [changes] = useState(shotChanges)
+  const goOn = useRef<(ended: readonly string[]) => void>(() => undefined)
   const held = useRef<{ readonly frame: number; readonly place: FilmPlace } | null>(null)
   useLayoutEffect(() => {
     const was = latest.current
@@ -87,8 +89,7 @@ export function useFilmPlayer(files: FilmFiles, film: AnyFilm | null) {
           if (news.kind === "stopped") {
             playing.set(false)
             watching.set(false)
-            arrivals.ended()
-            goOn.current()
+            goOn.current(arrivals.ended())
           }
           if (news.kind === "failed") {
             failed.current = true
@@ -122,14 +123,21 @@ export function useFilmPlayer(files: FilmFiles, film: AnyFilm | null) {
   }, [canvas, files, holds, tries, frame, playing, watching, drawn, arrivals])
   const turns = useMemo(() => {
     let presses = 0
+    let looks = 0
+    const forget = () => {
+      looks++
+      arrivals.forget()
+      changes.forget()
+    }
     const pause = () => {
       presses++
-      arrivals.forget()
+      forget()
       player?.pause()
       playing.set(false)
       watching.set(false)
     }
     const play = async (opened: OpenFilm, from?: number, to?: number) => {
+      looks++
       const press = ++presses
       playing.set(true)
       const started = await opened.play(from, to).catch(() => false)
@@ -139,10 +147,25 @@ export function useFilmPlayer(files: FilmFiles, film: AnyFilm | null) {
       watching.set(false)
       arrivals.ended()
     }
-    const playOn = () => {
+    const showChange = async (film: AnyFilm, rests: FilmPlace) => {
+      const look = ++looks
+      const was = latest.current
+      const place = await changePlace(film, changes.take(film), rests).catch(() => null)
+      const now = latest.current === was ? film : latest.current
+      const to = place === null || now === null ? null : frameAt(now, place)
+      if (place === null || now === null || to === null || look !== looks) return
+      held.current = { frame: to, place }
+      frame.set(to)
+      player?.set(now, to)
+    }
+    const playOn = (ended: readonly string[] = []) => {
       const now = latest.current
-      const stretch = player === null || now === null ? null : arrivals.next(now, playing.get())
-      if (player !== null && stretch !== null) void play(player, stretch.from, stretch.to)
+      changes.played(ended)
+      if (player === null || now === null) return
+      const stretch = arrivals.next(now, playing.get())
+      if (stretch?.whole === true) changes.forget()
+      if (stretch !== null) void play(player, stretch.from, stretch.to)
+      else if (ended.length > 0) void showChange(now, placeAt(now, frame.get()))
     }
     const hold = (changed: AnyFilm, index: number) => {
       const to = startOf(changed, index)
@@ -157,9 +180,15 @@ export function useFilmPlayer(files: FilmFiles, film: AnyFilm | null) {
         if (player === null) frame.set(to)
         else player.seek(to)
       },
-      land: (changed: AnyFilm, index: number) => {
+      land: (changed: AnyFilm, index: number, written = false) => {
+        const was = latest.current
         pause()
         player?.set(changed, hold(changed, index))
+        const rests = placeAt(changed, startOf(changed, index))
+        if (!written) return
+        changes.written(was, [rests.shot])
+        changes.played([rests.shot])
+        void showChange(changed, rests)
       },
       show: (changed: AnyFilm, index: number) => {
         if (player === null) return
@@ -170,16 +199,18 @@ export function useFilmPlayer(files: FilmFiles, film: AnyFilm | null) {
         void play(player, from, startOf(changed, index + 1) - 1)
       },
       arrive: (shots: readonly string[]) => {
+        if (!arrivals.stays()) changes.written(latest.current, shots)
         arrivals.add(shots)
         playOn()
       },
       airaTurn: (end: Parameters<typeof arrivals.turn>[0]) => {
+        if (end === "working") changes.forget()
         arrivals.turn(end, latest.current)
         playOn()
       },
       follow: arrivals.follow,
       stays: arrivals.stays,
-      forget: arrivals.forget,
+      forget,
       playOn,
       toggle: (from?: number) => {
         if (playing.get()) {
@@ -193,7 +224,7 @@ export function useFilmPlayer(files: FilmFiles, film: AnyFilm | null) {
         }
       },
     }
-  }, [player, playing, watching, frame, arrivals])
+  }, [player, playing, watching, frame, arrivals, changes])
   const { playOn, ...hands } = turns
   useLayoutEffect(() => {
     goOn.current = playOn

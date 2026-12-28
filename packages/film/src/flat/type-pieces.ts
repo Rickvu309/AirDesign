@@ -21,6 +21,8 @@ type ShapedGlyph = PlacedGlyph & { readonly cluster: number; readonly advance: n
 
 export type Shaped = { readonly glyphs: readonly ShapedGlyph[]; readonly wide: number }
 
+export const emUnits = 1000
+
 export type Typeface = {
   readonly shaped: (face: ResolvedFace, size: number, text: string, tracking?: number, figures?: "tabular") => Shaped
   readonly outline: (face: ResolvedFace, glyph: number) => string

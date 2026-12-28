@@ -3,7 +3,7 @@ import type { ResolvedPaint } from "@airdesign/doom"
 import { layer } from "../testing/flat-film.js"
 import { geistFace, laidText } from "../testing/laid-text.js"
 import { hexOf } from "./hex.js"
-import { momentIn } from "./moment.js"
+import { changeSeenAt, momentIn } from "./moment.js"
 import type { FlatShot, Track } from "./shot.js"
 
 const typeface = await geistFace()
@@ -120,4 +120,70 @@ it("finds the fullest moment of a film without words, and of one that never rest
   })
   expect(picked(drifts).shot).toBe("one")
   expect(momentIn([])).toBeNull()
+})
+
+const changed = (changes: Parameters<typeof changeSeenAt>[1], beat = 7.9, next: readonly FlatShot[] = []) => {
+  const shots = [...changes.map(({ now }) => now), ...next]
+  const film = { shape: "16:9" as const, bpm: 120, fps: 30, shots }
+  return changeSeenAt(film, changes, { shot: changes.at(-1)?.now.id ?? "", beat })
+}
+const said = (text: string, at: readonly [number, number] = [50, 50]) => {
+  const laid = laidText(typeface, [[text]], { id: "said", size: 80, wide: 500 })
+  return { ...laid, box: layer("said", [...at, laid.box.w, laid.box.h]).box }
+}
+const seenAt = (more: Partial<FlatShot>) => {
+  const [was, now] = ["Hello there", "Well hello"].map((text) =>
+    shot({ layers: [said(text), words("other", 50, 250)], ...more }),
+  )
+  return changed([{ was: was!, now: now! }])
+}
+
+it("finds where changed words can be seen when they are gone or out of the picture at the end", () => {
+  const goes = seenAt({ motion: { said: over(3, 4, { opacity: 1 }, { opacity: 0 }) } })
+  expect(goes!.beat).toBeLessThan(3.2)
+  const camera = [
+    { at: 0, x: 500, y: 250, w: 1000 },
+    { at: 4, x: 500, y: 250, w: 1000 },
+    { at: 5, x: 200, y: 400, w: 200 },
+  ]
+  expect(seenAt({ camera })!.beat).toBeLessThan(4.3)
+})
+
+it("stays at the end when the change is seen there, and when nothing in the picture changed", () => {
+  expect(seenAt({})).toBeNull()
+  const same = shot({ layers: [said("Hello there")], motion: { said: over(3, 4, { opacity: 1 }, { opacity: 0 }) } })
+  expect(changed([{ was: same, now: { ...same, beats: 7 } }])).toBeNull()
+  expect(changed([])).toBeNull()
+})
+
+it("shows the most of several changes, and a thing that only moves another way", () => {
+  const goes = { motion: { said: over(3, 4, { opacity: 1 }, { opacity: 0 }) } }
+  const [was, now] = ["Hello there", "Well hello"].map((text) => shot({ layers: [said(text)], ...goes }))
+  const quiet = (x: number) => shot({ id: "quiet", layers: [layer("dot", [x, 50, 20, 20], { fills: [paint] })] })
+  const seen = changed([
+    { was: was!, now: now! },
+    { was: quiet(50), now: quiet(90) },
+  ])
+  expect(seen!.shot).toBe("one")
+  const slower = { ...was!, motion: { said: over(2, 5, { opacity: 1 }, { opacity: 0 }) } }
+  expect(changed([{ was: was!, now: slower }])!.beat).toBeLessThan(2.5)
+})
+
+it("looks where the picture stands: at a start without the change, and in a join that carries it off", () => {
+  const comes = { motion: { said: over(2, 3, { opacity: 0 }, { opacity: 1 }) } }
+  const [was, now] = ["Hello there", "Well hello"].map((text) => shot({ layers: [said(text)], ...comes }))
+  expect(changed([{ was: was!, now: now! }])).toBeNull()
+  expect(changed([{ was: was!, now: now! }], 0)!.beat).toBeGreaterThan(3)
+  const next = shot({ id: "next", join: { how: "push", beats: 2, ease: "soft" } })
+  expect(changed([{ was: was!, now: now! }], 7.9, [next])!.beat).toBeLessThan(7)
+})
+
+it("sees the words in a group that only leaves at another time, or only stands elsewhere", () => {
+  const group = (from: number, x = 0) =>
+    shot({
+      layers: [layer("group", [x, 0, 1000, 500], { children: [said("Hello there")] })],
+      motion: { group: over(from, from + 1, { opacity: 1 }, { opacity: 0 }) },
+    })
+  expect(changed([{ was: group(5), now: group(3) }])!.beat).toBeLessThan(3.2)
+  expect(changed([{ was: group(3), now: group(3, 40) }])!.beat).toBeLessThan(3.2)
 })

@@ -4,7 +4,7 @@ import { airaCopy } from "../../apps/web/src/copy/aira-copy.ts"
 import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
 import { test } from "./api-stack"
 import { filmGrounds } from "./film-editor-art"
-import { emptyFilm, newPhoto, opened, scripted, shot } from "./film-editor-page"
+import { clock, emptyFilm, newPhoto, opened, scripted, shot } from "./film-editor-page"
 
 test("a new film is one message box: a person adds a picture and a sentence, and Aira makes the film beside it", async ({
   page,
@@ -49,9 +49,13 @@ insert({ kind: "shot", name: "Boil", beats: 1, photo: photo.id })`
   await expect(page.getByRole("button", { name: "Rename video: A kettle that sings" })).toBeVisible()
 })
 
-test("a film Aira has just made plays once from its start, without a press", async ({ page, context, stack }) => {
+test("a film Aira has just made plays once from its start, and rests where a later change can be seen", async ({
+  page,
+  context,
+  stack,
+}) => {
   await page.setViewportSize({ width: 1280, height: 720 })
-  const { deck } = await emptyFilm(page, context, stack)
+  const { deck, cookie } = await emptyFilm(page, context, stack)
   await page.goto(`/s/${deck}`)
   const composer = page.locator("[data-editor-panel]").getByRole("textbox")
   const makes = (name: string, place: string, ground: string) =>
@@ -67,7 +71,14 @@ test("a film Aira has just made plays once from its start, without a press", asy
   await composer.press("Enter")
 
   await expect(shot(page, "Opening")).toBeVisible()
-  await expect(page.locator("[data-film-clock]")).toHaveText("0:01.9 / 0:02.0")
+  await expect(clock(page)).toHaveText("0:01.9 / 0:02.0")
+  await expect(page.getByRole("button", { name: filmCopy.play, exact: true })).toBeVisible()
+
+  const lands = async (script: string) => stack.toolBlocks("airdesign_execute", { deck, script }, cookie)
+  const box = "box: { x: 160, y: 120, w: 1200, h: 360 }"
+  const said = `const said = insert({ parent: get().shots[1].id, kind: "text", name: "Said", text: "Hello", size: 300, ${box} })`
+  await lands(`${said}; animate({ target: said, at: 1, for: 0.5, to: { opacity: 0 } })`)
+  await expect(clock(page)).toHaveText(/^0:01\.[0-4]/)
   await expect(page.getByRole("button", { name: filmCopy.play, exact: true })).toBeVisible()
 })
 

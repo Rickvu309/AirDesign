@@ -68,7 +68,7 @@ async function media(id: string): Promise<Blob> {
 
 const set = openSet()
 const ready = castsOf(media, shownStill, set.forget)
-const { drawFlat, findFlat, standsStill } = flatsOf(media)
+const { drawFlat, standsStill } = flatsOf(media)
 
 let live: LiveAsk | null = null
 type StageAsk = LiveAsk & { readonly shot: Shot }
@@ -264,10 +264,6 @@ async function drawPicture({ scene, id, shots, short }: PictureAsk) {
 }
 
 async function find({ scene, id, shot, frame, x, y }: LookAsk) {
-  if (isFlat(shot)) {
-    say({ kind: "looked", id, seen: await findFlat(scene, shot, frame, { x, y }) })
-    return
-  }
   const [width, height] = sizeOf(scene.shape, 360)
   const stage = await stageOf(scene, shot, frame, { width, height })
   stage.pose(frame + 0.5, { when: "alone" })
