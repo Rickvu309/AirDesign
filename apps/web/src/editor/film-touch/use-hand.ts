@@ -5,7 +5,7 @@ import { filmShapeCopy } from "@/copy/film-shape-copy"
 import { type FilmCut, readFilm, type ReadLayers } from "@/film-read/read-film"
 import type { EditorClient } from "../deck-session/index"
 import { byHand, type Hand } from "./film-edit"
-import { type Changed, inEveryShape, joinedTo, stillStands } from "./shape-change"
+import { type Changed, inEveryShape, joinedTo, stillStands, takenOut } from "./shape-change"
 import { byHandIn } from "./shape-edit"
 
 export type Format = {
@@ -15,6 +15,7 @@ export type Format = {
   readonly changed: Changed | null
   readonly standing: (view: doom.Doom) => boolean
   readonly inAll: () => void
+  readonly moveOn: () => void
 }
 
 type Looked = {
@@ -23,18 +24,34 @@ type Looked = {
   readonly seen: (view: doom.Doom) => doom.Doom
 }
 
+type Last = { readonly shape: doom.FilmShape; readonly changed: Changed | null; readonly passed?: true }
+
+const passed = (was: Last | null): Last | null =>
+  was === null || was.changed === null || takenOut(was.changed) ? null : { ...was, passed: true }
+
+function forgetting(hand: Hand, forget: () => void): Hand {
+  return {
+    ...hand,
+    push: (writes, options) => {
+      const done = hand.push(writes, options)
+      if (done.ok) forget()
+      return done
+    },
+  }
+}
+
 export function useHand(
   client: EditorClient,
   layers: ReadLayers | null,
   { made, other, seen }: Looked,
 ): { readonly hand: Hand; readonly format: Format | null } {
-  const [last, setLast] = useState<{ readonly shape: doom.FilmShape; readonly changed: Changed | null } | null>(null)
-  const changed = last?.shape === other ? last.changed : null
+  const [last, setLast] = useState<Last | null>(null)
+  const changed = last?.shape === other && last.passed !== true ? last.changed : null
   const refuse = () => toast.refusal(filmShapeCopy.everyFormat(made))
   const hand = useMemo(
     () =>
       other === null
-        ? byHand(client, layers)
+        ? forgetting(byHand(client, layers), () => setLast(null))
         : byHandIn(
             client,
             layers,
@@ -64,6 +81,7 @@ export function useHand(
               if (writes === null) refuse()
               else if (client.push(writes).ok) setLast(null)
             },
+            moveOn: () => setLast(passed),
           },
     [client, layers, made, other, seen, changed],
   )

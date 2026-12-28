@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import { expect, it } from "vitest"
 import { sampleDeck } from "@/samples/sample-slides"
 import { shapeView } from "./shape-view"
-import { ownsPlace, placeAgain, startAgain } from "./start-again"
+import { placeAgain, startAgain } from "./start-again"
 
 function edited(view: doom.Doom, writes: readonly object[]): doom.Doom {
   const landed = doom.applyEdit(view, {
@@ -89,9 +89,8 @@ it("takes one thing back to the wide place, with what it holds and the camera lo
   }
   const held = edited(view, [{ node: one, prop: "timing", value: { beats: 4, camera, shapes: { tall } } }])
   const card = "a:1" as doom.NodeId
-  expect(ownsPlace(held, [card], "tall")).toBe(true)
   const again = edited(held, placeAgain(held, [card], "tall"))
-  expect(ownsPlace(again, [card], "tall")).toBe(false)
+  expect(doom.propOf(again.nodes.get(card), "motion")?.shapes?.tall).toBeUndefined()
   expect(doom.shapesIn(again)).toEqual(["tall"])
   const looks = doom.propOf(again.nodes.get(one), "timing")!.shapes!.tall!.camera
   expect(looks).toEqual([camera[0], tall.camera[1]])

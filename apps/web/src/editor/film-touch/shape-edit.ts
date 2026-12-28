@@ -2,7 +2,7 @@ import * as doom from "@airdesign/doom"
 import type { EditorClient } from "../deck-session/index"
 import { after, type CutsOf, filmEdit, type Hand, lastOf, sightKept, turnsOf } from "./film-edit"
 import { charsOf, type Typed, typedFrom } from "./film-words"
-import { type Changed, changedBy, keptWrites, places } from "./shape-change"
+import { type Changed, changedBy, keptWrites } from "./shape-change"
 import { scaleOf } from "./shape-scale"
 import { wordsBack } from "./shape-words"
 import { readFilm, type ReadLayers } from "@/film-read/read-film"
@@ -85,7 +85,7 @@ export function byHandIn(
       if (made.writes === null) return { ok: false, refused: { refused: "shape" } }
       const done = client.push(made.writes, options?.step === undefined ? {} : { step: options.step })
       if (done.ok && typed !== null) typed = { ...typed, last: charsOf(client.view(), typed.said) ?? "" }
-      if (done.ok && places(writes)) onChange(changedBy(seen(was), seen(client.view()), writes))
+      if (done.ok) onChange(changedBy(seen(was), seen(client.view()), writes))
       return done
     },
   }

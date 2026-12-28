@@ -43,13 +43,16 @@ test("a person moves a thing in the upright video only, and takes it back to whe
     await page.mouse.click(...(await at(540, 1500)))
     await expect(outlined(page)).toBeVisible({ timeout: 500 })
   }).toPass()
-  await expect(page.getByText(filmShapeCopy.changedIn("tall"))).toBeVisible()
+  await expect(page.getByText(filmShapeCopy.changedIn("tall"))).toBeHidden()
   const card = (await outlined(page).boundingBox())!
   await page.mouse.move(...(await at(540, 1500)))
   await page.mouse.down()
   await page.mouse.move(...(await at(540, 700)), { steps: 4 })
   await page.mouse.up()
   await expect.poll(async () => (await outlined(page).boundingBox())!.y).toBeLessThan(card.y - 100)
+  await expect(page.getByText(filmShapeCopy.changedIn("tall"))).toBeVisible()
+  await page.mouse.click(...(await at(540, 700)))
+  await expect(page.getByText(filmShapeCopy.changedIn("tall"))).toBeHidden()
 
   await button(filmShapeCopy.names.wide).click()
   await holds(page, [200, 380, 320, 320], 0, 0.02)
@@ -63,7 +66,7 @@ test("a person moves a thing in the upright video only, and takes it back to whe
   await pick()
   await page.keyboard.press("Delete")
   await expect(outlined(page)).toBeHidden()
-  await expect(button(filmShapeCopy.changeInAll)).toBeVisible()
+  await expect(button(filmShapeCopy.goneInAll)).toBeVisible()
   await button(filmShapeCopy.sameAs("wide")).click()
   await expect(button(filmShapeCopy.askAira("tall"))).toBeVisible()
 })
@@ -112,6 +115,46 @@ test("a person types in the upright video, and moves a thing in every format at 
     return [doom.propOf(line, "text")?.chars, Math.round(doom.propOf(line, "box")!.y)]
   }
   await expect.poll(saved).toEqual(["Paid today", 458])
+})
+
+test("a line deleted in one format is never offered again after the next change", async ({ page, context, stack }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.setViewportSize({ width: 1280, height: 720 })
+  const { deck, cookie } = await emptyFilm(page, context, stack)
+  const made = await stack.toolBlocks("airdesign_execute", { deck, script: said }, cookie)
+  const { card } = JSON.parse(made[0]!.text!).result as { readonly card: string }
+  const lay = `format({ to: "9:16" })\nupdate({ target: "${card}", box: { x: 90, y: 1500, w: 400, h: 200 } })`
+  await stack.toolBlocks("airdesign_execute", { deck, script: lay }, cookie)
+  await page.goto(`/s/${deck}`)
+  await opened(page)
+  const button = (name: string) => page.getByRole("button", { name, exact: true })
+  await button(filmShapeCopy.names.tall).click()
+  const stage = page.locator("[data-film-stage]")
+  await expect.poll(async () => (await stage.boundingBox())!.width).toBeLessThan(400)
+  const at = async (x: number, y: number) => {
+    const { x: left, y: top, width } = (await stage.boundingBox())!
+    return [left + (x * width) / 1080, top + (y * width) / 1080] as const
+  }
+  const gone = page.getByText(filmShapeCopy.goneIn("tall"))
+  await expect(async () => {
+    await page.mouse.click(...(await at(290, 1600)))
+    await expect(outlined(page)).toBeVisible({ timeout: 500 })
+  }).toPass()
+  await page.keyboard.press("Delete")
+  await expect(gone).toBeVisible()
+  await expect(async () => {
+    await page.mouse.dblclick(...(await at(540, 960)))
+    await expect(page.locator("[data-text-editor]")).toBeVisible({ timeout: 500 })
+  }).toPass()
+  await page.keyboard.press("ControlOrMeta+A")
+  await page.keyboard.type("Paid today")
+  await page.keyboard.press("Escape")
+  await expect(outlined(page)).toBeVisible()
+  await expect(page.getByText(filmShapeCopy.changedIn("tall"))).toBeHidden()
+  await page.keyboard.press("Escape")
+  await expect(outlined(page)).toBeHidden()
+  await expect(gone).toBeHidden()
+  await expect(button(filmShapeCopy.goneInAll)).toBeHidden()
 })
 
 test("a click in a format nobody laid out offers to have Aira fit it, right there", async ({

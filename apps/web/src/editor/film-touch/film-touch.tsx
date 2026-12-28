@@ -229,6 +229,7 @@ export function FilmTouch({
 
   const elsewhere = useLatestCallback(({ target }: Event) => {
     if (target instanceof Element && target.closest(keepsTyping) !== null) return
+    format?.moveOn()
     early.current = null
     if (session !== null) leaveText()
   })
@@ -247,6 +248,7 @@ export function FilmTouch({
     const at = { x: event.clientX, y: event.clientY }
     const inText = event.target instanceof Element && event.target.closest("[data-text-editor]") !== null
     if (inText) return
+    format?.moveOn()
     if (session !== null) leaveText()
     if (!settled()) {
       wait({ event, held: true })
@@ -403,7 +405,10 @@ export function FilmTouch({
           ids={current.ids}
           spot={spot}
           onHover={setHover}
-          onPick={(id) => onSelection({ ids: [id], inside: null })}
+          onPick={(id) => {
+            format?.moveOn()
+            onSelection({ ids: [id], inside: null })
+          }}
           onAsk={ask === null && !quiet ? onAsk : null}
         >
           {format === null ? null : <OwnPlace format={format} slide={slide} ids={current.ids} />}

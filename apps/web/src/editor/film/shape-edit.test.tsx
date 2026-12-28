@@ -55,21 +55,28 @@ function handIn(view: doom.Doom) {
     },
   } as unknown as EditorClient
   const layers = layersReader(layersShot, doom.measureWith({}), new Map())
-  const looked = { made: "wide", other: "tall", seen: upright } as const
+  const inTall = { made: "wide", other: "tall", seen: upright } as const
+  let looked: Parameters<typeof useHand>[2] = inTall
   let held!: ReturnType<typeof useHand>
   function Held() {
     held = useHand(client, layers, looked)
     return null
   }
   const root = createRoot(window.document.createElement("div"))
-  act(() => root.render(<Held />))
+  const look = (other: "tall" | null) => {
+    looked = other === null ? { ...inTall, other, seen: (wide) => wide } : inTall
+    act(() => root.render(<Held />))
+  }
+  look("tall")
   refusal.mockClear()
   return {
+    look,
     seen: () => held.hand.view(),
     push: (...writes: readonly doom.Write[]) => act(() => void held.hand.push(writes)),
     view: () => now,
     refused: () => refusal.mock.calls.length,
     inAll: () => act(() => held.format!.inAll()),
+    moveOn: () => act(() => held.format!.moveOn()),
     stands: () => held.format!.standing(now),
   }
 }
@@ -108,6 +115,49 @@ it("does the last move, size or deletion in every format when asked", () => {
 })
 
 const words = "a:4" as doom.NodeId
+
+it("offers only the very last change, never one made before it", () => {
+  const { seen, push, stands } = handIn(worded)
+  push({ node: card, prop: "parent", value: null })
+  expect(stands()).toBe(true)
+  push({ node: words, prop: "text", value: doom.replaceRange(textIn(seen()), 5, 10, "yesterday") })
+  expect(stands()).toBe(false)
+  push({ node: words, prop: "box", value: { ...doom.propOf(seen().nodes.get(words), "box")!, y: 40 } })
+  expect(stands()).toBe(true)
+  const fills = [{ kind: "solid", color: ink }] as unknown as doom.Props["fills"]
+  push({ node: words, prop: "fills", value: fills })
+  expect(stands()).toBe(false)
+})
+
+it("says nothing more once a person moves on, and carries a move that goes on", () => {
+  const { seen, push, stands, moveOn, inAll, view } = handIn(worded)
+  const [start, wide] = [boxOf(seen()), boxOf(view())]
+  push({ node: card, prop: "box", value: { ...start, x: start.x + 9 } })
+  expect(stands()).toBe(true)
+  moveOn()
+  expect(stands()).toBe(false)
+  push({ node: card, prop: "box", value: { ...start, x: start.x + 90 } })
+  expect(stands()).toBe(true)
+  inAll()
+  expect(boxOf(view())).toMatchObject({ x: wide.x + 160 })
+  push({ node: card, prop: "parent", value: null })
+  moveOn()
+  expect(stands()).toBe(false)
+})
+
+it("says nothing about a thing that is back where it was, or was moved in wide since", () => {
+  const { seen, push, stands, look } = handIn(film)
+  const start = boxOf(seen())
+  push({ node: card, prop: "box", value: { ...start, x: start.x + 9 } })
+  push({ node: card, prop: "box", value: start })
+  expect(stands()).toBe(false)
+  push({ node: card, prop: "box", value: { ...start, x: start.x + 9 } })
+  look(null)
+  push({ node: card, prop: "box", value: { ...boxOf(film), x: 40 } })
+  look("tall")
+  expect(stands()).toBe(false)
+})
+
 const textIn = (view: doom.Doom) => doom.propOf(view.nodes.get(words), "text")!
 
 it("types new words in every format and keeps each one's own line breaks", () => {

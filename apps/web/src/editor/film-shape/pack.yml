@@ -15,7 +15,7 @@ door:
   index.ts:
     fit-here.tsx: [FitHere]
     film-shape.tsx: [FilmShapeControl]
-    start-again.ts: [ownsPlace, placeAgain]
+    start-again.ts: [placeAgain]
     use-film-shape.ts: [useFilmShape, useNewShape]
 max_public_names: 7
 max_lines: 365

@@ -50,9 +50,6 @@ const withInner = (view: doom.Doom, ids: readonly doom.NodeId[]) => [
   ).values(),
 ]
 
-export const ownsPlace = (view: doom.Doom, ids: readonly doom.NodeId[], shape: doom.FilmShape) =>
-  withInner(view, ids).some((node) => doom.propOf(node, "motion")?.shapes?.[shape] !== undefined)
-
 export function placeAgain(view: doom.Doom, ids: readonly doom.NodeId[], shape: doom.FilmShape): readonly doom.Write[] {
   const all = withInner(view, ids)
   const slides = new Set(ids.flatMap((id) => doom.slideOf(view, id) ?? []))
