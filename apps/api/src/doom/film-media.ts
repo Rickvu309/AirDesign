@@ -2,7 +2,7 @@ import { createHash, randomBytes } from "node:crypto"
 import type { DeckId, StoredPicture, WireRefusal } from "@airdesign/catalog"
 import { type FilmFault, type FilmFile, filmFileLimits, readFilmFile } from "@airdesign/doom"
 
-import { filmsFolder, type OriginalStore, originalLifetime } from "../platform/original-store.js"
+import { filmsFolder, type OriginalStore } from "../platform/original-store.js"
 import { type Sql, withLock } from "../platform/pool.js"
 import { accountStoredSql } from "./account-room.js"
 import { canEditDeck, editorSql } from "./deck-access.js"
@@ -42,9 +42,7 @@ with own as (${ownKeys}), locked as (
 )
 update deck.original_delete queued set arriving = false from locked where queued.key = locked.key`
 const arrivingSql = "select 1 from deck.original_delete where key = $1 and arriving for update"
-const failedSql = `
-update deck.original_delete
-set arriving = false, expires = least(expires, now() + $2 * interval '1 millisecond') where key = $1`
+const failedSql = "update deck.original_delete set arriving = false where key = $1"
 const keepSql = `
 with live as (
   select id from deck.doom where id = $2 and ${editorSql("id", "$5")} for share
@@ -200,7 +198,7 @@ function landed(
     const already = await heldFile(client, asked)
     if (already !== undefined) return already
     if (typeof file === "string") {
-      await client.query(failedSql, [key, originalLifetime])
+      await client.query(failedSql, [key])
       await store.delete(key)
       return refused(file)
     }
@@ -240,7 +238,7 @@ export async function bringFilmFiles(
       ? await landed(db, asked, key, email, store, stores, file.bytes, file.film as FilmFile)
       : refused("missing")
     if (!kept.ok) {
-      await db.query(failedSql, [key, originalLifetime])
+      await db.query(failedSql, [key])
       return kept
     }
     await letGo(db, asked, email)

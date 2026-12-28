@@ -139,23 +139,36 @@ it("hands out only a few places for one file, and lets the first upload finish b
   expect(await keep(deck, named(bytes), who)).toMatchObject({ ok: true })
 })
 
+async function later(bytes: Uint8Array, minutes: number) {
+  await stack.admin.query(
+    "update deck.original_delete set expires = expires - $1 * interval '1 minute' where right(key, 64) = $2",
+    [minutes, named(bytes)],
+  )
+  await drainOriginals(stack.deck, stack.store, { batch: 1_000 })
+}
+
 it("sweeps an upload that ends long after another tab kept the file", async () => {
   const deck = await film()
   const bytes = voice()
   const slow = await ask(deck, bytes.length, named(bytes))
   await send(deck, bytes)
-  const pass = (minutes: number) =>
-    stack.admin.query(
-      "update deck.original_delete set expires = expires - $1 * interval '1 minute' where right(key, 64) = $2",
-      [minutes, named(bytes)],
-    )
-  await pass(16)
-  await drainOriginals(stack.deck, stack.store, { batch: 1_000 })
+  await later(bytes, 16)
   stack.store.put(slow.url, bytes, slow.headers)
-  await pass(80)
-  await drainOriginals(stack.deck, stack.store, { batch: 1_000 })
+  await later(bytes, 80)
   const [row] = await rows(deck)
   expect([...stack.store.objects.keys()].filter((key) => key.endsWith(named(bytes)))).toEqual([row.key])
+})
+
+it("sweeps bytes that are sent again long after a check failed", async () => {
+  const deck = await film()
+  const bytes = voice()
+  const signed = await ask(deck, bytes.length, named(bytes))
+  stack.store.put(signed.url, Uint8Array.from(bytes).fill(7), signed.headers)
+  expect(await keep(deck, named(bytes))).toMatchObject({ ok: false, refusal: "type" })
+  await later(bytes, 16)
+  stack.store.put(signed.url, bytes, signed.headers)
+  await later(bytes, 80)
+  expect([...stack.store.objects.keys()].filter((key) => key.endsWith(named(bytes)))).toEqual([])
 })
 
 it("brings a file beside an upload of the same file that is found wrong", async () => {
