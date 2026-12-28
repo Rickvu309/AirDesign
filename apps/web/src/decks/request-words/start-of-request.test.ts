@@ -30,7 +30,7 @@ it.each([
   ["post Instagram vuông giới thiệu son môi", "square"],
   ["thuc don nha hang chay", "a4"],
 ] as const)("makes a page from %s, sized %s", (text, format) => {
-  expect(startOfRequest(text)).toEqual({ product: "page", format })
+  expect(startOfRequest(text, false)).toEqual({ product: "page", format })
 })
 
 it.each([
@@ -57,5 +57,26 @@ it.each([
   "lam bai thuyet trinh ve poster phim Viet Nam",
   "",
 ])("keeps %j a deck", (text) => {
-  expect(startOfRequest(text)).toEqual({ product: "deck" })
+  expect(startOfRequest(text, false)).toEqual({ product: "deck" })
+})
+
+it.each([
+  "A video about our new app",
+  "Make a launch video for Stockpot",
+  "a 15 second demo video of our dashboard",
+  "Our app is live. Make a video for it.",
+  "Làm video giới thiệu ứng dụng",
+])("makes a video from %j once videos are open, and never before", (text) => {
+  expect(startOfRequest(text, true)).toEqual({ product: "motion" })
+  expect(startOfRequest(text, false)).toEqual({ product: "deck" })
+})
+
+it.each([
+  ["Slides about our launch video", "deck"],
+  ["Why video calls tire people", "deck"],
+  ["A video marketing plan", "deck"],
+  ["How a video changed our launch", "deck"],
+  ["A poster for our launch video", "page"],
+])("keeps %j what it was once videos are open", (text, product) => {
+  expect(startOfRequest(text, true).product).toBe(product)
 })

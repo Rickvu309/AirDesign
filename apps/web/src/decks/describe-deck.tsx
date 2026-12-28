@@ -9,6 +9,7 @@ import { storyIdeasAt } from "@/copy/story-ideas-copy"
 import { cn } from "@/lib/class-names"
 import { FileChoice } from "@/decks/file-choice"
 import { type StartOfRequest, startOfRequest } from "@/decks/request-words/start-of-request"
+import { buildSettings } from "@/lib/build-settings"
 import { composing } from "@/lib/composing"
 
 const idea =
@@ -27,7 +28,7 @@ export function DescribeDeck({
 }) {
   const [text, setText] = useState(initial)
   const [chosen, setChosen] = useState<StartOfRequest>()
-  const file = chosen ?? startOfRequest(text)
+  const file = chosen ?? startOfRequest(text, buildSettings.films)
   const [round, setRound] = useState(0)
   const field = useRef<HTMLTextAreaElement>(null)
   const ready = text.trim() !== ""
