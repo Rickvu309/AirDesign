@@ -120,6 +120,12 @@ export function useFilmPlayer(deck: string, film: AnyFilm | null) {
       playing.set(false)
       watching.set(false)
     }
+    const hold = (changed: AnyFilm, index: number) => {
+      const to = startOf(changed, index)
+      held.current = { frame: to, place: { shot: (changed.shots[index] ?? changed.shots[0]).id, beats: 0 } }
+      frame.set(to)
+      return to
+    }
     return {
       scrub: (to: number) => {
         pause()
@@ -128,16 +134,14 @@ export function useFilmPlayer(deck: string, film: AnyFilm | null) {
       },
       land: (changed: AnyFilm, index: number) => {
         pause()
-        const to = startOf(changed, index)
-        held.current = { frame: to, place: { shot: (changed.shots[index] ?? changed.shots[0]).id, beats: 0 } }
-        frame.set(to)
-        player?.set(changed, to)
+        player?.set(changed, hold(changed, index))
       },
-      show: (changed: AnyFilm, index: number) => {
+      show: (changed: AnyFilm, first: number, last = first) => {
         if (player === null) return
+        const from = hold(changed, first)
         player.set(changed)
         watching.set(false)
-        void play(player, startOf(changed, index), startOf(changed, index + 1) - 1)
+        void play(player, from, startOf(changed, last + 1) - 1)
       },
       toggle: () => {
         if (playing.get()) pause()

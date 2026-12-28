@@ -36,7 +36,7 @@ door:
     thumb.tsx: [Thumb]
     toggle-intents.ts: [toggleIntents]
     typing-preview.tsx: [TypedThumb, TypingPreview, typingPreview]
-    use-agent-slide.ts: [useAgentSlide]
+    use-agent-slide.ts: [useAgentShots, useAgentSlide]
     use-canvas-view.ts: [useCanvasView]
     use-deck.ts: [EditorClient, OpenOptions, Opening, useDeckSize, useDoomDeck, useDoomView, useSlideLive]
     use-media-flush.ts: [flushPictures, pictureRefusals, pictureRefused, useMediaFlush]

@@ -48,6 +48,7 @@ it("shows a whole film of layers as it moves, with how calm it is and what its j
   expect(pictures).toEqual(["moments 1"])
   expect(sheets).toEqual([[result.one, result.next]])
   expect(film).toEqual({
+    still: {},
     nothingMoves: "20%",
     aSmallPartMoves: "10%",
     aLargePartMoves: "70%",

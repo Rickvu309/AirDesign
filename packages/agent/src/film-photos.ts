@@ -17,6 +17,7 @@ const seenAt = 160
 
 export const wideOf = (view: doom.Doom): ReturnType<typeof doom.propOf<"film">> =>
   doom.propOf(doom.deckNode(view), "film")
+export const tempoOf = (view: doom.Doom): number => wideOf(view)?.bpm ?? 120
 export const photosIn = (view: doom.Doom): Photos => new Map(doom.materialsOf(wideOf(view)))
 export const wrongIn = (at: OperationContext) => (field: string, note: string) =>
   at.refuse(refused("field", { field, note }))

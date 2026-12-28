@@ -1,13 +1,12 @@
 import type * as doom from "@airdesign/doom"
 import { useEffect, useRef } from "react"
-import { agentSlide } from "@/editing/agent-arrivals"
+import { agentShots, agentSlide } from "@/editing/agent-arrivals"
 import type { EditorClient } from "./use-deck"
 
-export function useAgentSlide(
-  client: Pick<EditorClient, "view" | "subscribe" | "caught">,
-  held: boolean,
-  show: (slide: doom.NodeId) => void,
-) {
+type Watched = Pick<EditorClient, "view" | "subscribe" | "caught">
+type Wrote<Seen> = (before: doom.Doom, after: doom.Doom, caught: doom.Rev) => Seen | undefined
+
+function useAgentWrites<Seen>(client: Watched, held: boolean, wrote: Wrote<Seen>, show: (seen: Seen) => void) {
   const pressed = useRef(new Set<number>())
   useEffect(() => {
     const down = pressed.current
@@ -39,9 +38,14 @@ export function useAgentSlide(
       if (view === seen) return
       const before = seen
       seen = view
-      const made =
-        latest.current.held || pressed.current.size > 0 ? undefined : agentSlide(before, view, client.caught())
+      const made = latest.current.held || pressed.current.size > 0 ? undefined : wrote(before, view, client.caught())
       if (made !== undefined) latest.current.show(made)
     })
-  }, [client])
+  }, [client, wrote])
 }
+
+export const useAgentSlide = (client: Watched, held: boolean, show: (slide: doom.NodeId) => void) =>
+  useAgentWrites(client, held, agentSlide, show)
+
+export const useAgentShots = (client: Watched, held: boolean, show: (shots: readonly doom.NodeId[]) => void) =>
+  useAgentWrites(client, held, agentShots, show)

@@ -14,30 +14,34 @@ const changes = ({ from, to, steps = [] }: doom.Move) =>
 
 const nearly = 1e-6
 
-function besideOthers(view: doom.Doom, made: readonly (readonly [doom.NodeId, doom.Move])[]) {
+function besideOthers(view: doom.Doom, made: readonly (readonly [doom.NodeId, doom.Move])[]): readonly string[] {
   const reads = readsIn(view)
-  return made.flatMap(([layer, { id }]) => {
+  const [first, ...more] = made.flatMap(([layer, { id }]) => {
     const { moves } = motionOf(view, layer)
     const move = moves.find((each) => each.id === id)
     if (move === undefined) return []
     const [now, own] = [spanOf(reads, layer, move), changes(move)]
-    const other = moves.find((each) => {
+    const others = moves.filter((each) => {
       const was = spanOf(reads, layer, each)
       return (
-        each.id !== move.id &&
+        each.id < move.id &&
         doom.sameValue(each.part ?? null, move.part ?? null) &&
         was.start < now.end - nearly &&
         now.start < was.end - nearly &&
         [...changes(each)].some((name) => own.has(name))
       )
     })
-    if (other === undefined) return []
-    const alike = [...changes(other)].filter((name) => own.has(name)).join(", ")
-    const [mine, theirs] = [move, other].map(({ id }) => String(id))
-    return [
-      `${layer} already changes ${alike} in move ${theirs!}, and move ${mine!} now does so at the same time. To change the first one instead: animate({ target: { layer: "${layer}", move: ${theirs!} }, … }), and remove move ${mine!}.`,
-    ]
+    return others.map((other) => {
+      const alike = [...changes(other)].filter((name) => own.has(name)).join(", ")
+      return { layer, alike, mine: String(move.id), theirs: String(other.id) }
+    })
   })
+  if (first === undefined) return []
+  const { layer, alike, mine, theirs } = first
+  const rest = more.map((each) => `${each.layer} (moves ${each.theirs} and ${each.mine})`).join(", ")
+  return [
+    `${layer} already changes ${alike} in move ${theirs}, and move ${mine} now does so at the same time. To change the first one instead: animate({ target: { layer: "${layer}", move: ${theirs} }, … }), and remove move ${mine}.${rest === "" ? "" : ` The same goes for ${rest}.`}`,
+  ]
 }
 
 async function shownThenHidden(at: OperationContext, targets: readonly unknown[], { hide, ...asked }: Fields) {
@@ -55,8 +59,8 @@ async function shownThenHidden(at: OperationContext, targets: readonly unknown[]
 
 async function animated(at: OperationContext, fields: Fields): Promise<unknown> {
   const { targets, depth, plays, ...told } = targeted(fields)
-  const asked = besidePose(at, told)
   const listed = targets as readonly unknown[]
+  const asked = besidePose(at, told, handleOf(listed[0]) === undefined)
   const all = asked.leave === undefined ? listed : listed.map((each) => handleOf(each)?.layer ?? each)
   if (all.length === 0) return wrongIn(at)("target", "Name the layer to move.")
   const beside = { ...(depth === undefined ? {} : { depth }), ...(plays === undefined ? {} : { plays }) }
@@ -83,7 +87,7 @@ async function animated(at: OperationContext, fields: Fields): Promise<unknown> 
 
 export const animate = defineOperation({
   name: "animate",
-  fields: ["target", "targets", "depth", "plays", "show", "hide", "leave", ...moveFields],
+  fields: ["target", "targets", "depth", "plays", "show", "hide", "leave", "mask", ...moveFields],
   writes: true,
   product: "motion",
   guide: "film-moves",
