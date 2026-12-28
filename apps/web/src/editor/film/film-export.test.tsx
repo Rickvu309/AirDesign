@@ -76,6 +76,15 @@ it("makes the size asked for, tells how long is left, and saves the file under t
   close()
 })
 
+it("says that the pictures came out black, and saves nothing", async () => {
+  const { asks, making, film, close } = opened()
+  await act(async () => void film().make({ size: 1080, quality: "best" }, video("Kite")))
+  await act(async () => asks[0]!.fail(Object.assign(new Error("black"), { name: "BlackVideo" })))
+  expect(making()).toMatchObject({ kind: "failed", isBlack: true })
+  expect(saved).toEqual([])
+  close()
+})
+
 it("draws the quick video with few samples, and tells where that video flashes", async () => {
   const flash = { from: 30, to: 60, count: 3, red: false, everywhere: true }
   const { asks, making, film, close } = opened()

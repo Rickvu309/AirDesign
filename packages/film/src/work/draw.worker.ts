@@ -1,5 +1,6 @@
 import { framesIn, isFlat, type Scene, type Shot, sizeOf } from "../film.js"
 import { type Later, later } from "../later.js"
+import { byHand, isBlack, looker } from "../keep/by-hand.js"
 import { cleanCheck } from "../keep/clean.js"
 import type { Piece, Quality } from "../keep/pieces.js"
 import { pressOf } from "../keep/press.js"
@@ -84,6 +85,9 @@ let spare: ReadonlySet<string> = new Set()
 type Work = { readonly scene: Scene; readonly quality: Quality }
 let film: { quality: Quality; yuv: ReturnType<typeof yuvOf>; check: ReturnType<typeof cleanCheck> } | null = null
 let awaited = false
+let flatSheet: OffscreenCanvas | null = null
+let helper: { readonly of: Size; readonly picture: ReturnType<typeof byHand> } | null = null
+const looksBlack = looker()
 let working = false
 const watch = watchOf()
 let running = ""
@@ -339,6 +343,7 @@ async function flatFrame(ask: FlatAsk, key: string, { quality, yuv }: NonNullabl
     most,
     again: true,
     take: (sheet) => {
+      flatSheet = sheet
       show.flat(sheet, yuv.picture)
     },
   })
@@ -387,6 +392,14 @@ async function drawFrame(
   return { drawing: watch.at() - began, passes: show.passesDone(), swift, still: false }
 }
 
+function seenRight(picture: Picture, { width, height }: Quality): Picture {
+  if (flatSheet === null || !isBlack(picture.glance) || looksBlack(flatSheet)) return picture
+  if (helper?.of.width !== width || helper.of.height !== height)
+    helper = { of: { width, height }, picture: byHand(width, height) }
+  picture.frame.close()
+  return helper.picture(flatSheet)
+}
+
 async function drawPiece(piece: Piece, { scene, quality }: Work) {
   const { fps } = scene
   const press = pressOf(quality, fps)
@@ -402,7 +415,7 @@ async function drawPiece(piece: Piece, { scene, quality }: Work) {
         const taken = made.yuv.take()
         await pause.until(taken.done)
         last?.frame.close()
-        last = taken.picture()
+        last = isFlat(piece.shot) ? seenRight(taken.picture(), quality) : taken.picture()
       }
       const shown = { timestamp: Math.round((index * 1e6) / fps), duration: Math.round(1e6 / fps) }
       press.add({ ...last, frame: new VideoFrame(last.frame, shown) }, index)

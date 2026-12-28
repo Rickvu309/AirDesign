@@ -170,8 +170,9 @@ function madeWords({ kind, saves }: Done): string | null {
 type Tried = { readonly making: Unfinished | null; readonly isCut: boolean }
 type Order = Unfinished & { readonly film: AnyFilm; readonly view: doom.Doom; readonly quality: VideoWish["quality"] }
 
-function failedWords({ kind, row, saves }: Done, { making, isCut }: Tried): string | null {
+function failedWords({ kind, row, saves, isBlack }: Done, { making, isCut }: Tried): string | null {
   if (kind !== "failed") return null
+  if (isBlack === true) return words.black
   if (row === null && making?.size === largest) return words.tooLarge
   if (isCut) return words.cutShort
   if (row === null) return words.failed

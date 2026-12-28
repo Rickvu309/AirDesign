@@ -99,7 +99,9 @@ export function FilmShare({
   const cannot = film?.trouble === "browser"
   const news =
     kind === "failed"
-      ? words.phone.failed
+      ? making.isBlack === true
+        ? words.phone.black
+        : words.phone.failed
       : kind !== "made"
         ? null
         : saved === undefined

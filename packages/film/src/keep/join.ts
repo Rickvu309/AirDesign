@@ -15,6 +15,7 @@ import {
 } from "mediabunny"
 import { partsOf } from "./alike.js"
 import type { Piece, Quality } from "./pieces.js"
+import { refuseBlack } from "./proof.js"
 import { type Head, settingsOf } from "./store.js"
 
 const rate = 48_000
@@ -108,6 +109,7 @@ export async function join(
   sound: AudioBuffer | null,
   signal?: AbortSignal,
 ): Promise<Blob> {
+  await refuseBlack(pieces, signal)
   const target = new BufferTarget()
   const output = new Output({ format: new Mp4OutputFormat({ fastStart: "in-memory" }), target })
   let video: EncodedVideoPacketSource | null = null

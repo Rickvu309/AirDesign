@@ -34,6 +34,15 @@ export type Taken = {
   readonly picture: () => Picture
 }
 
+export const frameOf = (data: Uint8Array<ArrayBuffer>, width: number, height: number) =>
+  new VideoFrame(data, {
+    format: "I420",
+    codedWidth: width,
+    codedHeight: height,
+    timestamp: 0,
+    colorSpace: { primaries: "bt709", transfer: "iec61966-2-1", matrix: "bt709", fullRange: false },
+  })
+
 export function yuvOf({ renderer, draw }: Pick<Show, "renderer" | "draw">, width: number, height: number) {
   const gl = renderer.getContext() as WebGL2RenderingContext
   const bytes = (width * height * 3) / 2
@@ -66,14 +75,7 @@ export function yuvOf({ renderer, draw }: Pick<Show, "renderer" | "draw">, width
         gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, bytes, glance)
         gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null)
         spare.push(buffer)
-        const frame = new VideoFrame(data, {
-          format: "I420",
-          codedWidth: width,
-          codedHeight: height,
-          timestamp: 0,
-          colorSpace: { primaries: "bt709", transfer: "iec61966-2-1", matrix: "bt709", fullRange: false },
-        })
-        return { frame, glance }
+        return { frame: frameOf(data, width, height), glance }
       },
     }
   }
