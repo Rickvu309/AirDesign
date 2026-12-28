@@ -26,6 +26,7 @@ export { type Drawing, drawIntent, iconIntent, iconSwapIntents, insertionTarget 
 export { type CropGrip, cropDrag, cropModeWrites, cropShown, croppedPaint, fitWrites } from "./crop-drag"
 export { lineEndDrag } from "./line-end-drag"
 export { movable, moveWrites, movedBy } from "./move-writes"
+export { framed } from "./selection-frame"
 export { type TransformInput, transformedBy } from "./transform-drag"
 export { type Turning, endTurn, startTurn, turnBy } from "./turn-drag"
 export { type Corner, type TransformGrip, resizeBox } from "./transform-math"

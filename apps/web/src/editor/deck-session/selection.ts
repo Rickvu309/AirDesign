@@ -70,9 +70,11 @@ function leaves(placed: readonly Placed[]): readonly Placed[] {
 export function marqueeSelection(
   geometry: SlideGeometry,
   rect: Rect,
-  how: { readonly deep: boolean; readonly locked: Locked },
+  how: { readonly deep: boolean; readonly locked: Locked; readonly inside?: doom.NodeId | null },
 ): readonly doom.NodeId[] {
-  const candidates = how.deep ? leaves(geometry.roots) : geometry.roots
+  const parent = how.inside == null ? undefined : geometry.byId.get(how.inside)
+  const scope = parent === undefined ? geometry.roots : parent.children
+  const candidates = how.deep ? leaves(scope) : scope
   return candidates.filter((each) => intersects(each, rect) && !how.locked(each.id)).map((each) => each.id)
 }
 

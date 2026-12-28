@@ -18,18 +18,10 @@ import { useCanvasHover } from "./use-canvas-hover"
 import type { CanvasPan } from "./use-canvas-pan"
 import { useLayerCarry } from "./use-layer-carry"
 import { useLostPointer } from "./use-lost-pointer"
-import {
-  marqueeSelection,
-  noSelection,
-  picked,
-  rectBetween,
-  steppedIn,
-  unitOf,
-  type Rect,
-  type Selection,
-} from "../deck-session/index"
+import { noSelection, picked, rectBetween, steppedIn, unitOf, type Rect, type Selection } from "../deck-session/index"
 import type { Placed, Point, SlideGeometry } from "@/editing/slide-geometry"
 import { rebase as rebaseGesture, type CanvasGesture, type Moving } from "./canvas-gesture"
+import { updateMarquee } from "./marquee-drag"
 import { heldBy } from "./transform-drag"
 import { endTurn, startTurn, turnTo } from "./turn-drag"
 import { gripOf, holdsPicture, inEditor } from "./pressed-target"
@@ -305,16 +297,7 @@ export function useCanvasPointer(args: PointerArgs) {
     rect: Rect,
     event: PointerEvent | ReactPointerEvent,
   ) {
-    const a = latest.current
-    const hits = marqueeSelection(gesture.geometry, rect, {
-      deep: event.metaKey || event.ctrlKey,
-      locked: (id) => doom.lockedIn(gesture.view, id),
-    })
-    const ids = [...new Set([...gesture.base, ...hits])]
-    const shown = ids.join(" ")
-    if (shown === gesture.shown) return
-    gesture.shown = shown
-    a.onSelection({ ids, inside: null })
+    updateMarquee(gesture, rect, event.metaKey || event.ctrlKey, latest.current.onSelection)
   }
 
   function copied(gesture: Moving, copies: doom.Copies | null) {
