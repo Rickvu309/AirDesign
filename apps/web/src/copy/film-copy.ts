@@ -171,7 +171,7 @@ export const filmCopy = {
     swapped: (parts: number) =>
       `The new screenshot is in. ${parts === 1 ? "One part" : `${String(parts)} parts`} changed, and every move stays.`,
     replaced: "The new screenshot is in, and every move stays.",
-    same: "This screenshot shows the same as the one in the film.",
+    same: "This screenshot shows the same as the one in the video.",
     out: (names: string) => `This may be what you had hidden, so I left it out: ${names}.`,
     check: (names: string) => `I left this as it was, please check it: ${names}.`,
     added: (names: string) => `New on it: ${names}. Hide what nobody should read.`,
@@ -181,8 +181,8 @@ export const filmCopy = {
     read: "Got it",
     more: (names: string, count: number) => `${names} and ${String(count)} more`,
     other: "This looks like another screen, so it's with your message to Aira.",
-    unsplit: "This part of the film can't take a new screenshot, so it's with your message to Aira.",
-    failed: "The new screenshot couldn't be put in. The film is as it was. Try again.",
+    unsplit: "This part of the video can't take a new screenshot, so it's with your message to Aira.",
+    failed: "The new screenshot couldn't be put in. The video is as it was. Try again.",
   },
   export: {
     action: "Export",
