@@ -6,6 +6,7 @@ export type WatchedRun = { readonly started: doom.Doom; readonly edits: doom.Run
 
 export function watchedRunsOf(now: () => number, opened: number | undefined) {
   const watched = new Map<string, WatchedRun>()
+  const undoneAt = new Map<string, number>()
   let heard: { readonly at: number; readonly head: number } | undefined
   let caught = opened
   const reached = (rev: number) => {
@@ -18,6 +19,7 @@ export function watchedRunsOf(now: () => number, opened: number | undefined) {
       const seen = watched.get(run)
       return seen !== undefined && seen.seen >= now() - doom.limits.undoDays * 86_400_000 ? seen : undefined
     },
+    undoneAt: (run: string) => undoneAt.get(run),
     clear: () => watched.clear(),
     reached,
     async hear<A extends { readonly ok: boolean; readonly rev?: number }>(ask: () => Promise<A>) {
@@ -29,6 +31,7 @@ export function watchedRunsOf(now: () => number, opened: number | undefined) {
     },
     watch(author: string | undefined, read: doom.Landed, before: doom.Doom) {
       const run = read.runUndo?.run ?? author
+      if (read.runUndo?.undone === true) undoneAt.set(read.runUndo.run, read.rev)
       if (run === undefined || read.runUndo?.undone === true) return
       if (read.phase === "start" || read.runUndo?.undone === false) {
         watched.delete(run)

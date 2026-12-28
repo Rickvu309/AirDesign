@@ -97,6 +97,7 @@ export function redoRun(now: Doom, turn: RunTurn, by: UndoBy): Redoing {
   const changed = new Set<NodeId>(blocks.back)
   for (const { node, key } of cellsOf(undone)) if (now.revs.get(node)?.get(key) !== turn.undo.rev) changed.add(node)
   if (changed.size > 0) return { changed: [...changed] }
+  if (blocks.writes.length === 0 && undone.writes.length === 0) return { changed: [] }
   const restored = blocks.writes
   const inverted = undone.writes.length === 0 ? undefined : undo(now, { run: [undone] }, by)
   if (inverted !== undefined && isRefusal(inverted)) return inverted

@@ -18,6 +18,7 @@ export type Pressed = Omit<doom.Pressed, "writes"> & {
   readonly block?: Turn
   readonly turn?: Turn
   readonly from?: CameFrom
+  readonly opened?: doom.Rev
   readonly landedOn?: doom.Doom
   readonly restored?: true
   readonly logged?: true
@@ -44,15 +45,12 @@ export const pressedOn = (
   ...(turn !== undefined && "step" in turn ? { turn } : {}),
 })
 
-export function pressesOver(turned: ReadonlyMap<string, Pressed>, author: doom.Author) {
-  const hands = new Set<string>()
-  const on = (server: doom.Doom, now: doom.Doom, writes: readonly doom.Write[], owned: readonly string[], turn: Turn) =>
-    pressedOn(server, now, writes, owned, turn, cameFrom(now, writes, turn, turned, hands))
-  const hand = (edit: doom.Edit) => {
-    if (edit.runUndo === undefined && doom.sameValue(edit.author, author)) hands.add(edit.once)
-  }
-  return { hand, on }
-}
+export const pressesOver =
+  (turned: ReadonlyMap<string, Pressed>, opened: doom.Rev) =>
+  (server: doom.Doom, now: doom.Doom, writes: readonly doom.Write[], owned: readonly string[], turn: Turn) => ({
+    ...pressedOn(server, now, writes, owned, turn, cameFrom(now, writes, turn, turned)),
+    opened,
+  })
 
 export type PressesOver = ReturnType<typeof pressesOver>
 
@@ -246,7 +244,7 @@ export async function onStanding(
     let made: Queued | undefined = each
     if (each === head) {
       made =
-        kept.length === 0
+        kept.length === 0 && (head.edit.runUndo?.undone !== true || doom.isRefusal(rebuilt))
           ? undefined
           : {
               ...head,

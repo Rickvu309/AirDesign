@@ -75,6 +75,7 @@ Paint
 Para
 Paragraphs
 Parts
+PastBy
 PathOperation
 PathSegment
 PictureProblem
@@ -307,6 +308,7 @@ parentOf
 parseTheme
 partOrders
 partings
+pastUndone
 pasteWrites
 pathFadeSteps
 pathHolds

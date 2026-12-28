@@ -1,12 +1,11 @@
-import type * as doom from "@airdesign/doom"
+import * as doom from "@airdesign/doom"
 import type { Queued } from "./doom-queue.js"
+import { pastBy, type ReadRun } from "./run-log.js"
 import type { Pressed } from "./turn-replay.js"
-
-type Run = { readonly edits: doom.RunEdit[] | "size" | "expired" | undefined; readonly started?: doom.Doom | undefined }
 
 export function runUndoReworker(
   turned: Map<string, Pressed>,
-  read: (run: string, viewOf: () => doom.Doom) => Promise<Run | undefined>,
+  read: ReadRun,
   server: () => doom.Doom,
   head: () => Queued | undefined,
   stand: (once: string) => Promise<boolean | "again">,
@@ -20,9 +19,10 @@ export function runUndoReworker(
     if (tries >= 3) return false
     reworks.set(once, tries + 1)
     const run = await read(runUndo.run, server).catch(() => undefined)
-    const edits = run?.edits
-    if (edits === undefined || edits === "size" || edits === "expired" || head() !== queued) return false
-    turned.set(once, { ...pressed, block: { run: edits, started: run?.started } })
+    if (run?.edits === undefined || typeof run.edits === "string") return false
+    const edits = await doom.pastUndone(server(), run.edits, pastBy(read, server, server, turned))
+    if (head() !== queued) return false
+    turned.set(once, { ...pressed, block: { run: edits, started: run.started } })
     return (await stand(once)) !== false
   }
 }

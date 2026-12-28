@@ -2,7 +2,7 @@ dependencies: [packages/doom/src/layout, packages/doom/src/model]
 enforce_folder_privacy: true
 public: [index.ts]
 max_public_names: 97
-max_lines: 4250
+max_lines: 4690
 door:
   index.ts:
     apply-edit.ts:
@@ -28,5 +28,6 @@ door:
     redo-run.ts: [Redoing, RunTurn, RunTurnJson, readRunTurn, redoRun]
     replant.ts: [worldMatrix]
     standing-layers.ts: [LayerPositions, heldFrames, onStandingLayers]
+    past-undone.ts: [PastBy, pastUndone]
     undo.ts: [Pressed, UndoBy, Undoable, Undoing, undo, writtenBy]
     view-of.ts: [onTop, viewOf]

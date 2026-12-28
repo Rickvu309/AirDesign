@@ -360,6 +360,8 @@ door:
         mayLeaveDeck,
         moveToSlide,
         onTop,
+        PastBy,
+        pastUndone,
         pasteWrites,
         readRunEdit,
         readRunTurn,
