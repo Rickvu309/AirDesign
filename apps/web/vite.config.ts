@@ -209,6 +209,12 @@ export default defineConfig(({ command }) => ({
                     test: /\/packages\/doom\/dist\/(?:layout\/(?!group-scale|place-slide|refit-box|path-segments)[\w-]+|model\/(?:deck-of|graphemes|matrix|path-scale))\.js$/,
                     includeDependenciesRecursively: false,
                   },
+                  {
+                    name: "first-screen",
+                    test: /\/apps\/web\/src\/(?:components\/ui\/(?:input|action-pill)|lib\/(?:doom-slice|use-width)|film-read\/[\w-]+|film-watch\/watched-film)\.tsx?$/,
+                    priority: -1,
+                    includeDependenciesRecursively: true,
+                  },
                 ],
               },
             },

@@ -1,18 +1,29 @@
 import type { OpenFilm } from "@airdesign/film"
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
-import { filmMedia } from "@/film-read/film-media"
-import { watchedValue } from "../shell/index"
+import type { filmMedia } from "@/film-read/film-media"
+import { watchedValue } from "@/lib/watched"
 import { type FilmPlace, frameAt, lengthOf, placeAt, startOf } from "./film-time"
 import type { AnyFilm } from "@/film-read/read-film"
 import { shotArrivals } from "./shot-arrivals"
 
 type FilmTrouble = "browser" | "closed" | "drawing" | "silent"
 
-const canPlay = () => typeof VideoEncoder !== "undefined" && typeof OffscreenCanvas !== "undefined"
+export type FilmFiles = ReturnType<typeof filmMedia>
+
+function canPlay(): boolean {
+  if (typeof VideoEncoder === "undefined" || typeof OffscreenCanvas === "undefined") return false
+  try {
+    const drawer = new OffscreenCanvas(1, 1).getContext("webgl2")
+    drawer?.getExtension("WEBGL_lose_context")?.loseContext()
+    return drawer !== null
+  } catch {
+    return false
+  }
+}
 
 const flatsIn = ({ shots }: AnyFilm) => shots.filter((shot) => "layers" in shot)
 
-export function useFilmPlayer(deck: string, film: AnyFilm | null) {
+export function useFilmPlayer(files: FilmFiles, film: AnyFilm | null) {
   const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null)
   const [player, setPlayer] = useState<OpenFilm | null>(null)
   const [trouble, setTrouble] = useState<FilmTrouble | null>(null)
@@ -66,7 +77,7 @@ export function useFilmPlayer(deck: string, film: AnyFilm | null) {
     const opening = import("@airdesign/film").then(({ filmSound, openFilm }) =>
       openFilm({
         film: first,
-        ...filmMedia(deck),
+        ...files,
         canvas,
         sound: filmSound(),
         on: (news) => {
@@ -108,7 +119,7 @@ export function useFilmPlayer(deck: string, film: AnyFilm | null) {
         () => undefined,
       )
     }
-  }, [canvas, deck, holds, tries, frame, playing, watching, drawn, arrivals])
+  }, [canvas, files, holds, tries, frame, playing, watching, drawn, arrivals])
   const turns = useMemo(() => {
     let presses = 0
     const pause = () => {
@@ -166,7 +177,7 @@ export function useFilmPlayer(deck: string, film: AnyFilm | null) {
       stays: arrivals.stays,
       forget: arrivals.forget,
       playOn,
-      toggle: () => {
+      toggle: (from?: number) => {
         if (playing.get()) {
           pause()
           arrivals.stay()
@@ -174,7 +185,7 @@ export function useFilmPlayer(deck: string, film: AnyFilm | null) {
           arrivals.forget()
           arrivals.follow()
           watching.set(true)
-          void play(player)
+          void play(player, from)
         }
       },
     }

@@ -4,15 +4,16 @@ import { Button } from "@/components/ui/button"
 import { filmCopy } from "@/copy/film-copy"
 import { cn } from "@/lib/class-names"
 import { gestureFor } from "@/lib/gestures"
-import { HistoryButtons, useWatchedValue } from "../shell/index"
-import { beatsIn, beatsOf, clockShown, framesIn, lengthOf, rulerStep, shotAt, startOf } from "./film-time"
+import { useWatchedValue } from "@/lib/watched"
+import { HistoryButtons } from "../shell/index"
+import { beatsIn, beatsOf, clockShown, framesIn, lengthOf, rulerStep, shotAt, startOf } from "@/film-watch/film-time"
 import { bounded, lengthLimits, tempoLimits } from "./film-writes"
 import type { AnyFilm, FilmCut } from "@/film-read/read-film"
-import { groundOf } from "./shot-ground"
+import { groundOf } from "@/film-watch/shot-ground"
 import { ShotPictures } from "./shot-pictures"
 import { useDragValue } from "./use-drag-value"
 import { startsOf, startsWhile } from "./shot-order"
-import type { FilmPlayer } from "./use-film-player"
+import type { FilmPlayer } from "@/film-watch/use-film-player"
 import type { ShotMenu } from "./use-shot-menu"
 import type { ShotMoving } from "./use-shot-move"
 import { calm } from "./moving-shot"
@@ -99,7 +100,7 @@ function Transport({
         size="icon"
         aria-label={playing ? filmCopy.pause : filmCopy.play}
         disabled={player.player === null}
-        onClick={player.toggle}
+        onClick={() => player.toggle()}
       >
         <EditorIcon name={playing ? "pause" : "play"} size={14} />
       </Button>
