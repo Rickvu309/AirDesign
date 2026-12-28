@@ -8,6 +8,7 @@ import {
   visitorAddressHeader,
 } from "@airdesign/catalog"
 import { fontRoutes } from "@airdesign/fonts"
+import { cardOf, sharedDeckIn, withCard } from "./link-card.js"
 
 type Env = {
   API_ORIGIN?: string
@@ -38,6 +39,19 @@ function adminAddress(url: URL): string {
   return address.href
 }
 
+async function sharedPage(request: Request, url: URL, deck: string, env: Env): Promise<Response> {
+  const [asset, card] = await Promise.all([
+    env.ASSETS.fetch(request),
+    env.API_ORIGIN ? cardOf(deck, env.API_ORIGIN) : undefined,
+  ])
+  if (card === undefined || asset.status !== 200) return asset
+  const headers = new Headers(asset.headers)
+  for (const name of ["etag", "content-length", "content-encoding"]) headers.delete(name)
+  headers.set("cache-control", "no-store")
+  headers.set("x-robots-tag", "noindex, nofollow")
+  return new Response(withCard(await asset.text(), card, url), { headers })
+}
+
 export default {
   async fetch(request: Visit, env: Env): Promise<Response> {
     const url = new URL(request.url)
@@ -52,6 +66,8 @@ export default {
           status: 302,
           headers: { location: adminAddress(url), "cache-control": "no-store" },
         })
+      const shared = sharedDeckIn(request)
+      if (shared !== undefined) return sharedPage(request, url, shared, env)
       const asset = await env.ASSETS.fetch(request)
       const fallback = url.pathname.startsWith(hashed) && asset.headers.get("content-type")?.startsWith("text/html")
       return fallback ? new Response(null, { status: 404, headers: { "cache-control": "no-store" } }) : asset

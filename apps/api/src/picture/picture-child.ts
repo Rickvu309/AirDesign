@@ -13,7 +13,17 @@ import { loadMeasure } from "../platform/bake-measure.js"
 import { decodePicture } from "./picture-decode.js"
 import { opaquePng, zipParts } from "./picture-png.js"
 import { areaOf, layGrid, numbersFont } from "./picture-view.js"
-import type { Asked, ExportJob, FilmJob, FromPainter, Made, PaintJob, SheetJob, ToPainter } from "./picture-wire.js"
+import type {
+  Asked,
+  CardJob,
+  ExportJob,
+  FilmJob,
+  FromPainter,
+  Made,
+  PaintJob,
+  SheetJob,
+  ToPainter,
+} from "./picture-wire.js"
 
 const require = createRequire(import.meta.url)
 const memoryBytes = Number(process.argv[2]) * 1_048_576
@@ -347,6 +357,14 @@ async function sheet(job: SheetJob): Promise<Made> {
   return { failure: "bytes" }
 }
 
+const filmOwn = {
+  face: (family: string) => fontBytes({ family }),
+  icon: async (name: string, tint: Parameters<typeof paintedIcon>[1]) => {
+    const art = await paintedIcon(name, tint)
+    return art?.kind === "line" ? { shapes: art.nodes } : undefined
+  },
+}
+
 async function filmed(job: FilmJob): Promise<Made> {
   const fold = foldOf(job.fold)
   const { filmSheets, reelOf } = await import("./picture-film.js")
@@ -354,14 +372,19 @@ async function filmed(job: FilmJob): Promise<Made> {
   const nodes = await resolved(fold, near)
   if (nodes === "fonts") return { failure: "fonts" }
   const layers = new Map(near.map((slide, at) => [slide, nodes[at] ?? []]))
-  const made = await filmSheets(job, fold, { reel, layers }, asset, {
-    face: (family) => fontBytes({ family }),
-    icon: async (name, tint) => {
-      const art = await paintedIcon(name, tint)
-      return art?.kind === "line" ? { shapes: art.nodes } : undefined
-    },
-  })
-  return made ?? { failure: "bytes" }
+  return (await filmSheets(job, fold, { reel, layers }, asset, filmOwn)) ?? { failure: "bytes" }
+}
+
+async function carded(job: CardJob): Promise<Made> {
+  const fold = foldOf(job.fold)
+  const { filmCard, reelOf } = await import("./picture-film.js")
+  const { reel } = reelOf(fold, [])
+  const drawn = reel.filter((id) => job.shots.includes(id))
+  const nodes = await resolved(fold, drawn)
+  if (nodes === "fonts") return { failure: "fonts" }
+  const layers = new Map(drawn.map((slide, at) => [slide, nodes[at] ?? []]))
+  const made = await filmCard(job, fold, { reel, layers }, asset, filmOwn)
+  return made === "missing" ? { failure: made } : (made ?? { failure: "bytes" })
 }
 
 process.on("disconnect", () => process.exit(0))
@@ -381,7 +404,9 @@ process.on("message", (message: ToPainter) => {
         ? [message.sheet, sheet(message.sheet)]
         : "film" in message
           ? [message.film, filmed(message.film)]
-          : [message.export, exported(message.export)]
+          : "card" in message
+            ? [message.card, carded(message.card)]
+            : [message.export, exported(message.export)]
   made.then(
     (done) => send({ done: id, made: done }),
     () => send({ done: id, made: { failure: "failed" } }),

@@ -1,9 +1,10 @@
 import * as doom from "@airdesign/doom"
-import { directedOf, seenFilm } from "@airdesign/film/flat"
-import { createCanvas, loadImage, Path2D } from "@napi-rs/canvas"
+import { calmMoment, directedOf, seenFilm } from "@airdesign/film/flat"
+import { type Canvas, createCanvas, loadImage, Path2D } from "@napi-rs/canvas"
 
 import { numbersFont } from "./picture-view.js"
-import type { FilmJob, FilmMade } from "./picture-wire.js"
+import { filmCardSize } from "./film-card-size.js"
+import type { CardJob, CardMade, FilmJob, FilmMade } from "./picture-wire.js"
 
 type Source = Parameters<typeof seenFilm>[1]
 
@@ -57,6 +58,16 @@ const chunksOf = <Each>(all: readonly Each[], most: number): readonly (readonly 
   return Array.from({ length: count }, (_, at) => all.slice(at * size, (at + 1) * size))
 }
 
+function jpegOf(canvas: Canvas, bytes: number): string | undefined {
+  return sheetLook.qualities
+    .map((quality) => () => canvas.toBuffer("image/jpeg", quality).toString("base64"))
+    .reduce<string | undefined>((found, encode) => {
+      if (found !== undefined) return found
+      const data = encode()
+      return data.length <= bytes ? data : undefined
+    }, undefined)
+}
+
 type Laying = {
   readonly film: Awaited<ReturnType<typeof seenFilm>>
   readonly size: { readonly w: number; readonly h: number }
@@ -90,31 +101,25 @@ function laid(seen: Moments, { film, size, look, bytes, numbers }: Laying): stri
     film.draw(moment, tile.getContext("2d") as never, { width, height })
     context.drawImage(tile, x, y + band)
   }
-  return sheetLook.qualities
-    .map((quality) => () => canvas.toBuffer("image/jpeg", quality).toString("base64"))
-    .reduce<string | undefined>((found, encode) => {
-      if (found !== undefined) return found
-      const data = encode()
-      return data.length <= bytes ? data : undefined
-    }, undefined)
+  return jpegOf(canvas, bytes)
 }
 
-export async function filmSheets(
-  job: FilmJob,
-  fold: doom.Doom,
-  {
-    reel,
-    layers,
-  }: Pick<ReturnType<typeof reelOf>, "reel"> & {
-    readonly layers: ReadonlyMap<doom.NodeId, readonly doom.Resolved[]>
-  },
-  asset: (name: string) => Promise<Uint8Array | undefined>,
-  own: Pick<Source, "face" | "icon">,
-  now: () => number = Date.now,
-): Promise<FilmMade | undefined> {
-  const shots = job.shots.map((id) => reel.indexOf(id as doom.NodeId))
+type Reel = Pick<ReturnType<typeof reelOf>, "reel"> & {
+  readonly layers: ReadonlyMap<doom.NodeId, readonly doom.Resolved[]>
+}
+type Asset = (name: string) => Promise<Uint8Array | undefined>
+type Own = Pick<Source, "face" | "icon">
+
+const bpmOf = (fold: doom.Doom) => doom.propOf(doom.deckNode(fold), "film")?.bpm ?? 120
+
+const directedIn = (fold: doom.Doom, { reel, layers }: Reel) =>
+  reel.map((id) => {
+    const own = layers.get(id)
+    return own && directedOf(fold, id, own)
+  })
+
+function picturesFrom(asset: Asset, side: number) {
   let gone = 0
-  const side = shots.length === 1 ? sheetLook.sides.one : sheetLook.sides.many
   const load = async (name: string) => {
     try {
       const bytes = await asset(name)
@@ -129,13 +134,44 @@ export async function filmSheets(
     last = next
     return next
   }
+  return { picture, gone: () => gone }
+}
+
+export async function filmCard(
+  { side, bytes }: CardJob,
+  fold: doom.Doom,
+  shown: Reel,
+  asset: Asset,
+  own: Own,
+  now: () => number = Date.now,
+): Promise<CardMade | "missing" | undefined> {
+  const directed = directedIn(fold, shown)
+  const calm = calmMoment(directed, bpmOf(fold))
+  if (calm === undefined) return undefined
+  const { picture, gone } = picturesFrom(asset, side)
+  const film = await seenFilm(directed, { ...own, tools, picture, now }, { bpm: bpmOf(fold), shots: [calm.shot] })
+  if (gone() > 0) return "missing"
+  const { width, height } = filmCardSize(doom.deckOf(fold).size, side)
+  const canvas = createCanvas(width, height)
+  film.draw(calm, canvas.getContext("2d") as never, { width, height })
+  const card = jpegOf(canvas, bytes)
+  return card === undefined ? undefined : { card }
+}
+
+export async function filmSheets(
+  job: FilmJob,
+  fold: doom.Doom,
+  { reel, layers }: Reel,
+  asset: Asset,
+  own: Own,
+  now: () => number = Date.now,
+): Promise<FilmMade | undefined> {
+  const shots = job.shots.map((id) => reel.indexOf(id as doom.NodeId))
+  const { picture, gone } = picturesFrom(asset, shots.length === 1 ? sheetLook.sides.one : sheetLook.sides.many)
   const film = await seenFilm(
-    reel.map((id) => {
-      const own = layers.get(id)
-      return own && directedOf(fold, id, own)
-    }),
+    directedIn(fold, { reel, layers }),
     { ...own, tools, picture, now },
-    { bpm: doom.propOf(doom.deckNode(fold), "film")?.bpm ?? 120, shots },
+    { bpm: bpmOf(fold), shots },
   )
   const look = shots.length === 1 ? sheetLook.few : sheetLook.many
   const groups = chunksOf(shots, sheetLook.shots)
@@ -153,16 +189,17 @@ export async function filmSheets(
   if (sheets.length === 0) return undefined
   const told = film.told()
   const { until } = told.flashes
+  const lost = gone()
   const left = groups.slice(sheetLook.sheets).flat()
   return {
     sheets,
     film: told,
-    missing: gone > 0,
+    missing: lost > 0,
     notes: [
-      ...(gone === 0
+      ...(lost === 0
         ? []
         : [
-            `${gone === 1 ? "1 picture" : `${String(gone)} pictures`} of the film could not be loaded, so the shots are drawn without. Ask again in a moment.`,
+            `${lost === 1 ? "1 picture" : `${String(lost)} pictures`} of the film could not be loaded, so the shots are drawn without. Ask again in a moment.`,
           ]),
       ...(until === undefined
         ? []

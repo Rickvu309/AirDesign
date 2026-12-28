@@ -14,7 +14,10 @@ import * as doom from "@airdesign/doom"
 import { paperOf } from "@airdesign/taste"
 
 import type { FontSource } from "../platform/font-source.js"
-import type { Asked, FilmMade, FromPainter, Made, SheetJob, ToPainter } from "./picture-wire.js"
+import { cardLook, FilmCards, filmCardSize, type HeldCard } from "./film-cards.js"
+import type { Asked, FilmMade, FromPainter, Halt, Made, SheetJob, ToPainter } from "./picture-wire.js"
+
+export { filmCardSize }
 
 export const pictureLimits = {
   ms: 5_000,
@@ -75,6 +78,8 @@ type FilmRequest = {
   readonly sources: PictureSources
 }
 
+type CardRequest = Pick<FilmRequest, "key" | "fold" | "shots" | "sources">
+
 export type ServerFilm =
   | Pick<FilmMade, "sheets" | "film" | "notes">
   | { readonly failure: "fonts" }
@@ -84,8 +89,6 @@ type ServerExport =
   | { readonly file: string; readonly bytes: Uint8Array }
   | { readonly failure: "fonts" | "busy" | "failed" }
   | { readonly failure: "heavy"; readonly why: string }
-
-type Halt = "busy" | "lost" | { readonly heavy: string }
 
 type Work = {
   readonly account: string
@@ -100,6 +103,7 @@ type Work = {
 type Job = Work & { readonly id: number; readonly late: NodeJS.Timeout }
 
 const heldFilms = 16
+const cardAccount = "link cards"
 const counted = (value: number) => value.toLocaleString("en")
 const getInstead = "Use get for measured boxes and problems, or ask the person to open the deck."
 const heavy = (slide: doom.NodeId, why: string): ServerShot => ({
@@ -176,6 +180,7 @@ export class ServerPictures {
   private readonly held = new Map<string, string>()
   private heldBytes = 0
   private readonly films = new Map<string, Extract<ServerFilm, { readonly film: unknown }>>()
+  private readonly cards = new FilmCards()
   private idle: NodeJS.Timeout | undefined
   private nextId = 0
   private readonly limits: PictureLimits
@@ -270,6 +275,29 @@ export class ServerPictures {
                     `${shots.length === 1 ? "the shot" : "the film"} is too heavy to draw at once (${why.heavy}). ${shots.length === 1 ? "Use get for the moves and their problems" : "Ask for one shot"}`,
                   ),
           ),
+      }),
+    )
+  }
+
+  card(asked: CardRequest): Promise<HeldCard> {
+    return this.cards.card(asked.key, () => this.drawCard(asked))
+  }
+
+  cardFailed(key: string): boolean {
+    return this.cards.failed(key)
+  }
+
+  private drawCard({ fold, shots, sources }: CardRequest): Promise<Made | Halt> {
+    if (this.full(cardAccount)) return Promise.resolve("busy")
+    return new Promise((resolve) =>
+      this.queue({
+        account: cardAccount,
+        fold,
+        sources,
+        ms: this.limits.ms * 2,
+        job: (id, sent) => ({ card: { id, ...sent, shots, ...cardLook } }),
+        done: resolve,
+        halt: resolve,
       }),
     )
   }

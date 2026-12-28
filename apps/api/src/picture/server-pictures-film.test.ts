@@ -314,3 +314,58 @@ it("sees an empty picture and a bare cut on a ground of dots as on a plain one",
   expect(shots[0]!.empty).toEqual([0, 4])
   expect(shots.slice(1).map(({ holds }) => holds)).toEqual([false, false])
 })
+
+const card = (
+  fold: doom.Doom,
+  key: string,
+  shots: readonly doom.NodeId[],
+  asset: () => Promise<Uint8Array | undefined> = async () => undefined,
+) => pictures.card({ key, fold, shots, sources: { fonts, asset } })
+
+it("draws a film's card at the calm moment of the shots it may show, plain, once for each key", async () => {
+  const { slides, layers, moved } = filmOf([
+    { beats: 4, children: [rect("Small", at(900, 500, 60, 60))] },
+    { beats: 8, children: [words("Your week, done", at(200, 300, 1500, 300))] },
+  ])
+  const fold = moved({ [layers[1]![0]!]: [{ at: 4, for: 1, from: { opacity: 0 } }] })
+  const [first, again] = await Promise.all([card(fold, "calm", slides), card(fold, "calm", slides)])
+  expect(again).toBe(first)
+  const darkOf = async (made: Uint8Array | "busy" | undefined) => {
+    const { data, info } = await sharp(made as Uint8Array)
+      .greyscale()
+      .raw()
+      .toBuffer({ resolveWithObject: true })
+    expect([info.width, info.height]).toEqual([1280, 720])
+    return (x: number, y: number, w: number, h: number) => {
+      let found = 0
+      for (let down = y; down < y + h; down += 1)
+        for (let over = x; over < x + w; over += 1) if (data[down * info.width + over]! < 60) found += 1
+      return found
+    }
+  }
+  const dark = await darkOf(first)
+  expect(dark(133, 200, 1000, 200)).toBeGreaterThan(500)
+  expect(dark(0, 0, 1280, 60)).toBe(0)
+  const small = await darkOf(await card(fold, "small", slides.slice(0, 1)))
+  expect(small(600, 333, 40, 40)).toBeGreaterThan(1000)
+  expect(small(133, 200, 400, 200)).toBe(0)
+})
+
+it("gives no card while a picture is missing, and doesn't draw it again at once", async () => {
+  const fills = [{ kind: "image", asset: "a".repeat(64), fit: "fill" }] as const
+  const image = { ...rect("Shot", at(200, 200, 900, 600)) }
+  image.props = { ...image.props, fills }
+  const { slides, moved } = filmOf([{ beats: 4, children: [image, words("Your week", at(200, 40, 900, 120))] }])
+  const fold = moved({})
+  let asked = 0
+  const asset = async () => {
+    asked += 1
+    return undefined
+  }
+  expect(pictures.cardFailed("missing")).toBe(false)
+  expect(await card(fold, "missing", slides, asset)).toBeUndefined()
+  expect(pictures.cardFailed("missing")).toBe(true)
+  const once = asked
+  expect(await card(fold, "missing", slides, asset)).toBeUndefined()
+  expect(asked).toBe(once)
+})
