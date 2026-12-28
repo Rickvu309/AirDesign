@@ -31,29 +31,40 @@ const start: doom.Edit = {
   ],
 }
 
+const later = () => new Promise<void>((resolve) => setTimeout(resolve, 2))
+
 async function video() {
   let next = 0
   const remote = memoryDoomRemote(start)
-  const made = await createDoomDeck(remote, "film", { once: () => `tab-${(next += 1)}`, client: "tab" })
+  const line = { cut: false, known: false, taking: undefined as Promise<void> | undefined }
+  const reached =
+    <A extends unknown[], R>(ask: (...given: A) => Promise<R>) =>
+    (...given: A) =>
+      line.cut ? Promise.reject(new TypeError("offline")) : ask(...given)
+  const made = await createDoomDeck({ ...remote, edit: reached(remote.edit), since: reached(remote.since) }, "film", {
+    once: () => `tab-${(next += 1)}`,
+    client: "tab",
+    pause: () => Promise.resolve(),
+  })
   if (!made.ok) throw new Error(made.refusal)
   const { deck } = made
   const told: string[] = []
-  let failing = false
   let finishing: Promise<Answered | undefined> = Promise.resolve({ busy: false })
   const undoRun: UndoRun = async (_, run) => {
-    const { ok } = await deck.undoRun(run)
+    await line.taking
+    const undone = await deck.undoRun(run)
+    if (!undone.ok && undone.reason === "offline") return "failed"
+    const { ok } = undone
     return { kept: [], left: [], waiting: [], undone: ok }
   }
   const history = filmHistory(
     deck,
     {
       ready: () => finishing,
-      takeBack: (runs) =>
-        failing
-          ? Promise.resolve("failed")
-          : takeBackRuns(airaChat("film"), runs, undoRun, () => Promise.resolve(undefined)),
+      takeBack: (runs) => takeBackRuns(airaChat("film"), runs, undoRun, () => Promise.resolve(undefined)),
     },
     (why) => told.push(why),
+    { wait: 30, online: () => !line.known },
   )
   const lands = async (run: string, by: string, ...writes: readonly doom.Write[]) => {
     const author: doom.Author = { kind: "agent", id: by, run }
@@ -66,7 +77,7 @@ async function video() {
   }
   const settled = async () => {
     await history.settled()
-    expect((await deck.sync()).ok).toBe(true)
+    expect((await deck.sync()).ok || line.cut).toBe(true)
   }
   const press = (kind: "undo" | "redo") => async () => {
     history.client[kind]()
@@ -79,13 +90,14 @@ async function video() {
     lands,
     settled,
     finishing: (now: Promise<Answered | undefined>) => (finishing = now),
-    offline: (now: boolean) => (failing = now),
+    line,
     answers: async (runs: readonly string[], ...writes: readonly doom.Write[]) => {
       history.heard({ answers: [], end: "working", busy: true })
       for (const [at, run] of runs.entries()) await lands(run, "aira", ...writes.slice(at, at + 1))
       history.heard({ answers: [runs], end: "done", busy: false })
     },
     hand: async (...writes: readonly doom.Write[]) => {
+      await later()
       expect(history.client.push(writes).ok).toBe(true)
       await settled()
     },
@@ -185,16 +197,92 @@ it("goes one step for each press, also when they come fast", async () => {
   expect(at()).toEqual([0, 0])
 })
 
-it("says when her answer can't be taken back, and keeps the order", async () => {
-  const { answers, hand, undo, told, offline, at } = await video()
+it.each([true, false])(
+  "undoes the person's own changes offline (known: %s), says so once, then keeps the order",
+  async (known) => {
+    const { deck, answers, hand, undo, told, line, at } = await video()
+    await hand(to("photo", 10))
+    await hand(to("photo", 15))
+    await hand(to("photo", 18))
+    await answers(["one"], to("title", 20))
+    Object.assign(line, { cut: true, known })
+    await undo()
+    expect([told, at()]).toEqual([["away"], [20, 15]])
+    await undo()
+    expect([told, at()]).toEqual([["away"], [20, 10]])
+    Object.assign(line, { cut: false, known: false })
+    expect((await deck.sync()).ok).toBe(true)
+    await undo()
+    await undo()
+    expect([told, at()]).toEqual([["away"], [0, 0]])
+  },
+)
+
+it("says it again when a press without a connection finds nothing of the person's own", async () => {
+  const { answers, undo, told, line, at } = await video()
+  await answers(["one"], to("title", 20))
+  line.cut = true
+  await undo()
+  await undo()
+  expect([told, at()]).toEqual([
+    ["away", "away"],
+    [20, 0],
+  ])
+})
+
+it("never holds the person's own changes behind an answer that takes long to take back", async () => {
+  const { history, answers, hand, undo, settled, told, line, at } = await video()
   await hand(to("photo", 10))
   await answers(["one"], to("title", 20))
-  offline(true)
+  let answered = () => {}
+  line.taking = new Promise((resolve) => (answered = resolve))
+  history.client.undo()
+  await later()
+  history.client.push([to("photo", 30)])
+  history.client.undo()
+  expect([told, at()]).toEqual([[], [20, 10]])
+  await settled()
+  expect([told, at()]).toEqual([["away"], [20, 10]])
   await undo()
-  expect([told, at()]).toEqual([["failed"], [20, 10]])
-  offline(false)
-  await undo()
-  expect(at()).toEqual([0, 10])
+  expect([told, at()]).toEqual([["away"], [20, 0]])
+  answered()
+  await later()
+  await settled()
+  expect(at()).toEqual([0, 0])
+})
+
+it("leaves a change made after the press alone when her answer has to stay", async () => {
+  const { history, lands, hand, settled, line, at } = await video()
+  const added = id("agent:1")
+  await hand(to("photo", 10))
+  history.heard({ answers: [], end: "working", busy: true })
+  await lands(
+    "one",
+    "aira",
+    { node: added, prop: "type", value: "shape" },
+    { node: added, prop: "parent", value: under(slide) },
+  )
+  history.heard({ answers: [["one"]], end: "done", busy: false })
+  await lands("theirs", "other", { node: added, prop: "box", value: { x: 70, ...flat } })
+  line.taking = later().then(later)
+  history.client.undo()
+  await later()
+  history.client.push([to("photo", 30)])
+  await settled()
+  expect(at()).toEqual([0, 30])
+})
+
+it("takes the newest change of two quick presses, also when someone else's edit lands first", async () => {
+  const { history, answers, lands, settled, at } = await video()
+  await answers(["one"], to("title", 20))
+  await answers(["two"], to("title", 40))
+  history.client.undo()
+  await later()
+  history.client.push([to("photo", 30)])
+  await lands("theirs", "other", { node: deckNode, prop: "name", value: "Theirs" })
+  history.client.undo()
+  await settled()
+  expect(at()).toEqual([20, 0])
 })
 
 it("takes a continued answer back whole, around what the person changed in between", async () => {
@@ -270,6 +358,7 @@ it("takes the person's own newest change at once while she closes her work, and 
   let closed = (_: Answered | undefined) => {}
   finishing(new Promise((resolve) => (closed = resolve)))
   history.client.undo()
+  await later()
   history.client.push([to("photo", 30)])
   closed({ answers: [["one"]], end: "done", busy: false })
   await settled()
@@ -282,7 +371,7 @@ it("takes the person's own newest change at once while she closes her work, and 
   await lands("two", "aira", to("title", 40))
   history.client.undo()
   await settled()
-  expect([told, at()]).toEqual([["failed"], [40, 10]])
+  expect([told, at()]).toEqual([["away"], [40, 0]])
 })
 
 it("leaves the answers of an older chat, also with a message still in the queue", async () => {
@@ -294,5 +383,45 @@ it("leaves the answers of an older chat, also with a message still in the queue"
   await undo()
   expect(at()).toEqual([20, 0])
   await undo()
+  expect(at()).toEqual([20, 0])
+})
+
+it.each([true, false])("says it again in a second spell offline (known: %s)", async (known) => {
+  const { deck, answers, hand, undo, told, line, at } = await video()
+  await hand(to("photo", 10))
+  await hand(to("photo", 15))
+  await answers(["one"], to("title", 20))
+  for (const _ of [1, 2]) {
+    Object.assign(line, { cut: true, known })
+    await undo()
+    Object.assign(line, { cut: false, known: false })
+    expect((await deck.sync()).ok).toBe(true)
+  }
+  expect([told, at()]).toEqual([
+    ["away", "away"],
+    [20, 0],
+  ])
+})
+
+it("never takes an older answer of hers for a press that was for the person's own change", async () => {
+  const { history, answers, hand, settled, at } = await video()
+  await answers(["one"], to("title", 20))
+  await hand(to("photo", 10))
+  await answers(["two"], to("title", 40))
+  history.client.undo()
+  history.client.undo()
+  await later()
+  history.client.push([to("photo", 30)])
+  await settled()
+  expect(at()).toEqual([20, 30])
+})
+
+it("follows four quick presses back and forth", async () => {
+  const { history, answers, hand, settled, at } = await video()
+  await answers(["one"], to("title", 20))
+  await hand(to("photo", 10))
+  await answers(["two"], to("title", 40))
+  for (const kind of ["undo", "undo", "redo", "undo"] as const) history.client[kind]()
+  await settled()
   expect(at()).toEqual([20, 0])
 })
