@@ -83,6 +83,11 @@ it.each([
   "Our cafe opens Friday, make a TikTok for it",
   "Turn this deck into a video",
   "Biến bài thuyết trình thành video",
+  "Could you put together a quick video for our open day?",
+  "Tell our story in a 30 second video",
+  "I run a yoga studio and I need a video for our new classes",
+  "A video series about our farm",
+  "Cho mình một video về lớp yoga",
 ])("makes a video from %j once videos are open, and never before", (text) => {
   expect(startOfRequest(text, true)).toEqual({ product: "motion" })
   expect(startOfRequest(text, false)).toEqual({ product: "deck" })
@@ -94,6 +99,14 @@ it.each([
   ["A video marketing plan", "deck"],
   ["Our TikTok strategy", "deck"],
   ["TikTok launch plan", "deck"],
+  ["Pitch deck for Umfell. We help small shops create videos.", "deck"],
+  ["Slides about our app. It can make a video in one minute.", "deck"],
+  ["Workshop where kids make a TikTok", "deck"],
+  ["Make our video ads cheaper", "deck"],
+  ["I need a TikTok media kit", "deck"],
+  ["Weekly update\nVideo: shipped the new player", "deck"],
+  ["Slide có 5 trang, cần chèn video ở cuối", "deck"],
+  ["Poster: Make a video, win a phone", "page"],
   ["TikTok ads performance review", "deck"],
   ["TikTok in Vietnam", "deck"],
   ["How to turn blog posts into video", "deck"],
