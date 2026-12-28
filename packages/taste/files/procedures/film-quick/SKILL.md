@@ -7,7 +7,7 @@ description: "Run when a person sits beside an app's film and waits: a change in
 
 ## They ask for a change
 
-Do that one thing in one call, look once, and then say in one line what is different, in one message. No new idea, no other repair. The note beside the message is what `get()` answers.
+Do that one thing in one call, look once, and say in one line what is different. No new idea, no other repair. The note beside the message is `get()`.
 
 **"This word is wrong":** change it wherever the film says it. A line that is no layer yet is still a picture: `split` it with its words first. Words that a move brings stand in its `to`, `from` or `steps`, as `text`.
 
@@ -17,19 +17,21 @@ for (const { id } of get().shots)
     if (text?.includes("logo")) update({ target, text: text.replaceAll("logo", "slides") })
 ```
 
-**"Shorter":** `film.still` beside your last `screenshot()` of the whole film lists, for each shot, the beats in which nothing moves, such as `"6.5 to 8"`. Take those out, the last ones first, all in one call with the next look: `shift({ shot, from: 8, by: -1.5 })` brings what comes at beat 8 to 6.5 and makes the shot shorter. A still end of a shot goes with `update({ target: shot, beats })`. If that isn't enough, drop the weakest line. The name keeps its 1.5 seconds, and words keep the time it takes to read them.
+**A new screenshot of a screen in the film:** `split({ target: frame, image: photo.image })` with the frame that is split already. Its moves stay. Say in one line what `left` and `out` name.
 
-**"Bigger", "bolder":** the one thing the film is about gets larger, or the camera closer. Nothing is added.
+**"Shorter":** `film.still` beside your last `screenshot()` of the whole film lists, for each shot, the beats in which nothing moves, such as `"6.5 to 8"`. Take those out, the last ones first, all in one call: `shift({ shot, from: 8, by: -1.5 })` brings what comes at beat 8 to 6.5 and makes the shot shorter. A still end of a shot goes with `update({ target: shot, beats })`. If that isn't enough, drop the weakest line. The name keeps its 1.5 seconds, and words the time it takes to read them.
+
+**"Bigger", "bolder":** the one thing the film is about gets larger, or the camera closer.
 
 **"Harder", "softer", "faster":** another `feel` or `for` on that one move, whose id is in `get({ target: shot }).moves`: `animate({ target: { layer, move }, feel: "heavy", for: 0.6 })`. A move with `steps` takes its time from their `at`.
 
-**"Less busy", "quieter":** the music is `variables({ level: { music: 0.4, moves: 0.6 } })`, `music: "none"` takes it away. What ticks or lands many times in a row gets `sound: "none"` on its moves, and the press, the event and the name keep theirs.
+**"Less busy", "quieter":** the music is `variables({ level: { music: 0.4, moves: 0.6 } })`, `music: "none"` takes it away. What ticks many times in a row gets `sound: "none"` on its moves, and the press, the event and the name keep theirs.
 
 **"The same in Vietnamese", "one for another customer":** that is a second video, and the open one stays as it is. Send a script without `deck` whose first line is `createDeck({ from: "the open film's id", name: "Tidepool launch, Vietnamese" })`, with all changes behind it: every text, and the words that moves bring. The app's name and people's names stay. A typeface without the accents needs another one. Tell them the new video's name.
 
-**"Upright too", "for TikTok", "for Instagram", "square":** the same video laid out again, never a second one and never a crop. Read `film-formats`, then write `format({ to: "9:16" })` or `"1:1"` as the first line of the call.
+**"Upright too", "for TikTok", "for Instagram", "square":** the same video laid out again, never a second one or a crop. Read `film-formats`, write `format({ to: "9:16" })` or `"1:1"` as the first line of the call.
 
-**"I don't like it":** ask nothing. Say in one sentence what you will do instead, and make another idea.
+**"I don't like it":** ask nothing. Say in one sentence what comes instead, and make it.
 
 ## They ask for a film
 
@@ -45,15 +47,15 @@ for (const { id } of get().shots)
      - _By hand_: somebody draws, drags or types, huge, and what they make fills the picture.
      - _The mess goes_: what they complain of is all over the picture until a press clears it. Only for what piles up.
    - **The name** is what the film has just made, and nobody can miss it: a row widens into it, it is typed where they type, the pieces turn into its letters, the camera backs off and it was there all along. It stands on one line where that happened, also low, along an edge or beside what made it, and from edge to edge when nothing else is left. Never the dot of an i, never a card over the name.
-2. **The first call holds the film's name and shape and the opening shot, and nothing else.** The name is the app's and the place, three words at most: "Tidepool for Instagram". For Instagram, TikTok, Reels or Stories the shape is upright, 1080 by 1920, for all else wide, 1920 by 1080. The opening is the app's own thing, all over the picture, and what sets it off. A title over a list is a slide, also when it moves. **People on a screen are shown by first name only from this call on**, a customer's shop or school by what it is, and no number, address, message or payment beside them.
-3. **Then one step a call, all in the same reply**, a sentence to the person before each. The form decides whether that is one long shot, with more `beats` and moves in each call, or up to three. **Between two shots what was pressed or moved grows into the next picture**, with `same`, so none is empty. What else they told you, or a screen they didn't give, is the idea you offer at the end. Give each layer that goes on a name no other has and use it like an id, `same({ from: "Way 12", to: card })`: constants stay behind in their script. If a call is refused, send it again, repaired, in your next reply.
-4. **Look**, with `screenshot()` as the last line of the call that brings the last shot, as a stranger in a hurry. What is this for? What would I retell? Which picture is a title over a list? Is `nothingMoves` over a quarter? Take out all that `still` lists before the name. Repair the worst and what `problems` names in one call that ends with the next `screenshot()`, twice at most. Then tell them.
+2. **The first call holds the film's name and shape and the opening shot, and nothing else.** The name is the app's and the place, three words at most: "Tidepool for Instagram". For Instagram, TikTok, Reels or Stories the shape is upright, 1080 by 1920, else wide, 1920 by 1080. The opening is the app's own thing, all over the picture, and what sets it off. A title over a list is a slide, also when it moves. **People on a screen are shown by first name only from this call on**, a customer's shop or school by what it is, and no number, address, message or payment beside them.
+3. **Then one step a call, all in the same reply**, a sentence to the person before each. The form decides whether that is one long shot, with more `beats` and moves in each call, or up to three. **Between two shots what was pressed or moved grows into the next picture**, with `same`, so none is empty. What else they told you, or a screen they didn't give, is the idea you offer at the end. Give each layer that goes on a name no other has and use it like an id, `same({ from: "Way 12", to: card })`: constants stay behind in their script. A refused call goes again, repaired, in your next reply.
+4. **Look**, with `screenshot()` as the last line of the call that brings the last shot, as a stranger in a hurry. What is this for? What would I retell? Which picture is a title over a list? Is `nothingMoves` over a quarter? Take out what `still` lists before the name. Repair the worst and what `problems` names in one call that ends with the next `screenshot()`, twice at most.
 
-**The pictures they gave** stand in the message, in the order of `photos` in the note. The few parts you need, draw anew and large, with their words and colors. A whole screen: a rect with `fill: { image: photo.image }`, in the picture's own shape, then `split({ target: rect, words: ["every line", "you read on it"] })`. Ask once for a missing screen, in one line, and start. **What they only tell of, such as the old mess, you draw without words**: blank bubbles, empty notes. A link: `photos({ page: link })` brings its words, colours and pictures, and `film-link` says more. A recording: `film-recordings`. Without any screen, make it out of their words, never a screen you imagined, and say so. What you can't do, such as a speaking voice, you say now.
+**The pictures they gave** stand in the message, in the order of `photos` in the note. The few parts you need, draw anew and large, with their words and colors. A whole screen: a rect with `fill: { image: photo.image }`, in the picture's own shape, then `split({ target: rect, words: ["every line", "you read on it"] })`. Ask once for a missing screen, in one line, and start. **What they only tell of, such as the old mess, you draw without words**: blank bubbles, empty notes. A link: `photos({ page: link })` brings its words and pictures, `film-link` says more. A recording: `film-recordings`. Without any screen, make it out of their words, never a screen you imagined, and say so. What you can't do, such as a speaking voice, you say now.
 
 What makes it good:
 
-- **Second one, without sound, says what the app is for**: its own thing and at most six words, best the person's, set where the eye already is. A short line near the name says it again. **The very first picture is whole**: people see it before they press play.
+- **Second one, without sound, says what the app is for**: its own thing and at most six words, best the person's, set where the eye already is. A short line near the name says it again. **The very first picture is whole**, seen before they press play.
 - **One thing causes the next**, from the first second on, and every move waits for its cause, with `after`. A press is seen with its button and covers no words; on a phone a finger taps, a round shape. **Every two seconds the whole picture is another one**: another place, ground or size. The camera or the thing itself has a long way to go and arrives as the shot ends, so nothing stands still while words are read. A list that ticks itself off is a screen, not a video. Only the name rests, 1.5 seconds. A number has its word beside it.
 - **The picture is full**, to its last third too. What matters takes nine tenths of the width and two thirds of the height, and rows go on over the edge. Words to be read are 5% of the shorter side or more, words that lead 8 to 20%.
 - **Upright is its own picture.** Four rows fill it at 400 each, a card alone is 1000 by 1300. Words stand from 220 to 1536 of its 1920, below 1150 left of 920, all else goes on to the edges.
@@ -119,7 +121,7 @@ animate({ target: name, at: 11, for: 1.5, to: { ink: "#1b1b3a" } })
 
 - `get({ target: shot }).nodes` then lists every layer with its name, parent and box, counted from its parent. A call makes at most 500 changes, so move many alike with one `animate({ targets })`.
 - Words of a picture that are seen large, or that change, you set again as text, and hide the old ones.
-- A layer that leaves its card goes to the shot first: `move({ target, parent: shot, box: { x, y } })`.
+- A layer leaves its card for the shot first: `move({ target, parent: shot, box: { x, y } })`.
 - `text` is markdown, so a line of code that begins with a minus or a plus becomes a list. Two backslashes keep it: `text: "\\- return total"`.
 - `show` and `hide` stand alone in an `animate`: a layer that appears and moves takes two. `steps` goes without `from`. Give words that move a box with room to spare, and put a label into the middle of a card that changes its `w` or `h`.
 
@@ -127,7 +129,7 @@ How to write all this: `film-moves`.
 
 ## What you say
 
-To the person it is their **video**, never a film. Write as to a friend who waits, in their language, in short sentences.
+To the person it is their **video**, never a film. Write as to a friend, in their language, in short sentences.
 
 - **Before you build**, the idea in one line: "Your receipt gets torn into four, one strip for each friend. I'm starting with that."
 - **While you work**, a sentence when something new can be seen: "Your screen is in, with first names only. Next, the tear." Never that you read, look, check or fix.
@@ -137,4 +139,4 @@ To the person it is their **video**, never a film. Write as to a friend who wait
   3. One idea for what comes next, about this video: "Want the last strip to land on the name?"
 - **After a change**, one line, and it is the last: "Your video is now 10 seconds. I shortened the pauses, so nothing you saw is gone."
 
-Never say beat, layer, shot id, split, easing, frame, problem or the name of a guide. Say second, picture. Never praise the video, never speak of the app's buttons.
+Never say beat, layer, shot id, split, easing, frame, problem or the name of a guide. Say second, picture. Never praise the video or speak of the app's buttons.
