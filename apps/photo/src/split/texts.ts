@@ -3,7 +3,7 @@ import { gapsIn, type Ink, inkIn } from "./ink.ts"
 import { apart, type Bitmap, type Box, type Line } from "./kinds.ts"
 import { levelled } from "./level.ts"
 import { type Ground, stepIn, withoutStep } from "./step.ts"
-import { lineBoxes, readLine, type TextRuns } from "./words.ts"
+import { type Found, lineBoxes, readLine, type TextRuns } from "./words.ts"
 
 export type Text = Line & { readonly ink: Ink; readonly ground?: Ground | undefined }
 
@@ -238,14 +238,13 @@ const over = (own: Text, { box: { x, y, w, h }, ink, sure }: Text) => {
   return ink.even && middle > 0 && line > 0 && middle < own.box.w && line < own.box.h
 }
 
-export type Read = { readonly level: Bitmap; readonly texts: readonly Text[]; readonly leans: readonly number[] }
+export type Read = { readonly level: Bitmap; readonly texts: readonly Text[]; readonly lines: readonly Found[] }
 
 export async function textsIn(raw: Bitmap, runs: TextRuns, said: readonly string[] = []): Promise<Read> {
   const picture = { ...raw, rgb: Uint8Array.from(raw.rgb) }
   const texts: Text[] = []
   const choices = choicesIn(said)
   const boxes = await lineBoxes(raw, runs)
-  const leans = boxes.flatMap(({ lean }) => (lean === undefined ? [] : [lean]))
   const grounds = boxes.map((box): Ground | undefined => {
     const step = stepIn(raw, box)
     if (step === null) return levelled(raw, picture, box, boxes) ?? undefined
@@ -276,11 +275,11 @@ export async function textsIn(raw: Bitmap, runs: TextRuns, said: readonly string
     }
   }
   if (texts.length > 0 || said.length !== 1)
-    return { level: picture, leans, texts: texts.filter((own) => !texts.some((each) => over(own, each))) }
+    return { level: picture, lines: boxes, texts: texts.filter((own) => !texts.some((each) => over(own, each))) }
   const ink = inkIn(picture, { x: 0, y: 0, w: picture.width, h: picture.height })
   return {
     level: picture,
-    leans,
+    lines: boxes,
     texts: ink === null ? [] : [{ box: ink.box, ink, text: said[0]!, sure: 1, weakest: 1 }],
   }
 }

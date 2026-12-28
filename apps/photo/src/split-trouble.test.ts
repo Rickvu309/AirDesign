@@ -79,9 +79,14 @@ test("sharp letters on grain or on a colour that runs into another are no photo"
 test("lines that all lean the same way are a photo taken at an angle, also when nothing on it can be read", async () => {
   const lines = (sure: number) =>
     Array.from({ length: 9 }, (_, at) => ({ ...listOf(12, sure)[5]!, baseline: 60 + at * 32 }))
-  expect(await read(lines(1), { lean: 0.05 })).toEqual({ trouble: "angled", words: [] })
-  expect((await read(lines(0.1), { lean: -0.05 })).trouble).toBe("angled")
-  expect((await read(lines(1), { lean: 0.005 })).trouble).toBeUndefined()
+  expect(await read(lines(1), { lean: 0.05, as: softer })).toEqual({ trouble: "angled", words: [] })
+  expect((await read(lines(0.1), { lean: -0.05, as: softer })).trouble).toBe("angled")
+  expect((await read(lines(1), { lean: 0.005, as: softer })).trouble).toBe("photo")
+})
+
+test("sharp words whose shapes seem to lean, as short words with a tail do, are no photo", async () => {
+  const lines = Array.from({ length: 9 }, (_, at) => ({ ...listOf(12)[5]!, baseline: 60 + at * 32 }))
+  expect((await read(lines, { lean: 0.05 })).trouble).toBeUndefined()
 })
 
 test("small words that can't be read for sure make a picture too small, small words that can don't", async () => {

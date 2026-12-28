@@ -36,7 +36,7 @@ export function photoRefusal(split: Split): string | undefined {
   return [
     isLeaning
       ? "This is a photo of a screen, taken at an angle, so its words and buttons can't become sharp layers. Tell"
-      : "This is one photo, not a screenshot, so nothing in it comes apart and it stays as it is. If it's a photo of something else, use it whole. If it shows an app on a screen, tell",
+      : "This is one picture with nothing in it to take apart, so it stays as it is and can be used whole. If it's a camera photo of an app on a screen, tell",
     `the person so in one line and ask for the screenshot itself. ${how} Don't wait for it: go on now and draw the few parts you need new and large, with the words you can read on the photo yourself, and ask them to check those words.`,
     ...(read === "" ? [] : [`It seems to say: ${read}.`]),
   ].join(" ")
@@ -48,10 +48,10 @@ const troubles = {
     "This picture is too small to read for sure, and it turns soft up close. A chat often makes pictures smaller, so ask the person for the original file.",
 } as const
 
-export function blurryFor(split: Split, words: readonly string[]): string | undefined {
+export function blurryFor(split: Split, words: readonly string[], was: Split): string | undefined {
   const { trouble } = split
-  if (trouble === "angled" || isWhole(split))
-    return `Nothing was changed. This is a photo, not a screenshot. Tell the person so in one line and ask for the screenshot itself. ${how} If only a word or a number is new on it, change that one yourself with update and ask them to check it.`
+  if (trouble === "angled" || (isWhole(split) && !isWhole(was)))
+    return `Nothing was changed. This is one picture with nothing in it to compare, as a camera photo of a screen is. Tell the person so in one line and ask for the screenshot itself. ${how} If only a word or a number is new on it, change that one yourself with update and ask them to check it.`
   if (trouble === undefined || words.length > 0) return undefined
   return `Nothing was changed. ${troubles[trouble]} If this is all they have, give words, every line you read on it.`
 }

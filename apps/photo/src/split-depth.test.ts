@@ -40,6 +40,7 @@ test("a button on a photo stands in front of it, and so do its words", async () 
   const words = layers.find(({ kind }) => kind === "words")!
   expect(photo).toBeGreaterThan(0)
   expect(layers.findIndex(({ id }) => id === words.parent)).toBeGreaterThan(photo)
+  expect(layers.find(({ id }) => id === words.parent)).toMatchObject({ shade: null })
 })
 
 test("a dark and a blue icon that share a pale ground each keep their own colour", async () => {

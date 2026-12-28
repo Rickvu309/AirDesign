@@ -1,15 +1,17 @@
 import type { Ink } from "./ink.ts"
-import { apart, type Bitmap } from "./kinds.ts"
+import { apart, type Bitmap, type Box } from "./kinds.ts"
+import type { Found } from "./words.ts"
 
 export type Trouble = "angled" | "photo" | "small"
 
 type Said = { readonly ink: Ink; readonly unsure?: boolean | undefined }
-type Read = { readonly texts: readonly Said[]; readonly leans: readonly number[] }
+type Read = { readonly texts: readonly Said[]; readonly lines: readonly Found[] }
 
 const fewest = 8
 const steep = 0.02
 const [squeezed, busy] = [0.4, 8]
 const soft = 0.62
+const softLine = 0.57
 const [tiny, low] = [8, 11]
 const clearest = 0.98
 const mostUnsure = 1 / 3
@@ -42,11 +44,27 @@ function sharpIn({ rgb, width }: Bitmap, by: number, { box: small, colour, behin
 const at = (values: readonly number[], share: number) =>
   values.toSorted((a, b) => a - b)[Math.floor(share * (values.length - 1))] ?? 0
 
-const isLeaning = (leans: readonly number[]) =>
-  leans.length >= fewest && Math.abs(at(leans, 0.5)) > steep && at(leans, 0.25) * at(leans, 0.75) > 0
+function sharpestIn({ rgb, width, height }: Bitmap, { x, y, w, h }: Box): number {
+  const [steps, greens]: [number[], number[]] = [[], []]
+  for (let row = Math.floor(y); row < Math.min(height, y + h); row += 1)
+    for (let column = Math.max(1, Math.floor(x)); column < Math.min(width, x + w); column += 1) {
+      const cell = (row * width + column) * 3
+      steps.push(apart(rgb, cell, rgb, cell - 3))
+      greens.push(rgb[cell + 1]!)
+    }
+  return at(steps, clearest) / Math.max(1, at(greens, 0.99) - at(greens, 0.01))
+}
 
-export function troubleIn(picture: Bitmap, { texts, leans }: Read, full = picture): Trouble | undefined {
-  if (isLeaning(leans)) return "angled"
+function isLeaning(picture: Bitmap, lines: readonly Found[]): boolean {
+  const long = lines.filter(({ lean }) => lean !== undefined)
+  const leans = long.map(({ lean }) => lean!)
+  if (long.length < fewest || Math.abs(at(leans, 0.5)) <= steep || at(leans, 0.25) * at(leans, 0.75) <= 0) return false
+  const sharps = long.map((line) => sharpestIn(picture, line))
+  return at(sharps, 0.5) < softLine
+}
+
+export function troubleIn(picture: Bitmap, { texts, lines }: Read, full = picture): Trouble | undefined {
+  if (isLeaning(picture, lines)) return "angled"
   if (texts.length < fewest) return undefined
   const inks = texts.map(({ ink }) => ink)
   const by = Math.floor(full.width / picture.width)
