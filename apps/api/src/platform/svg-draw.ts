@@ -106,7 +106,7 @@ type WorkerOptions = {
 export class PictureWorker {
   private child: ChildProcess | undefined
   private ready = false
-  private current: { readonly id: number; readonly job: Job; deadline: NodeJS.Timeout; started: number } | undefined
+  private current: { readonly id: number; readonly job: Job; deadline: NodeJS.Timeout; started?: number } | undefined
   private idle: NodeJS.Timeout | undefined
   private nextId = 0
   private readonly queue: FairQueue<Job>
@@ -183,7 +183,7 @@ export class PictureWorker {
     clearTimeout(this.current.deadline)
     const { job, started } = this.current
     this.current = undefined
-    this.budget.spend(job.lane, this.now() - started, job.hold)
+    this.budget.spend(job.lane, started === undefined ? 0 : this.now() - started, job.hold)
     job.settle(done)
     this.pump()
   }
@@ -252,8 +252,9 @@ export class PictureWorker {
       return
     }
     const id = this.nextId++
-    const deadline = this.stopIn(this.ready ? this.killMs(job.ask) : this.limits.startMs)
-    this.current = { id, job, deadline, started: this.now() }
+    this.current = this.ready
+      ? { id, job, deadline: this.stopIn(this.killMs(job.ask)), started: this.now() }
+      : { id, job, deadline: this.stopIn(this.limits.startMs) }
     const asked: PictureAsked = { ...job.ask, id, pixels: limits.pixels }
     child.send(asked)
   }

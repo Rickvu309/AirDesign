@@ -18,7 +18,7 @@ import { quietThread, tracedSpans } from "./renderer-thread"
 
 test.use({ viewport: { width: 1600, height: 1000 } })
 
-const pageWork = 18
+const pageWork = 12
 
 test("turning a studio figure draws it on a worker, so the page never works long at a time while it is dragged", async ({
   page,
