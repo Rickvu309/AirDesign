@@ -209,6 +209,7 @@ export const airaCopy = {
     frame: "a frame",
   },
   undoFailed: "Unable to undo. Check your connection and try again.",
+  undoAway: "Undoing Aira's change needs a connection. You can still undo your own.",
   unavailable: "Unavailable in your region",
 } as const
 
