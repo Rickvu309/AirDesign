@@ -9,6 +9,7 @@ import { picturePixels, rasterOf, readPicture } from "@/editing/picture-file"
 import { type PictureKind, pictureKind } from "@/editing/picture-kind"
 import { mediaUrl, readViews } from "@/editing/use-asset-urls"
 import { sameIds, useDoomSlice } from "@/lib/doom-slice"
+import { notePicturesComing } from "@/lib/first-request"
 import type { EditorClient } from "../deck-session/index"
 import { photoAsk, photoScreen } from "../photo-edit/index"
 import { posterOf, recordingFor } from "./film-recording"
@@ -104,6 +105,7 @@ export function useFilmPhotos(
   const next = useRef(0)
   const left = useRef(new AbortController())
   const files = useRef(new Map<string, readonly File[]>())
+  const underway = useRef(new Set<number>())
   const latest = useRef(tell)
   useEffect(() => {
     latest.current = tell
@@ -189,20 +191,36 @@ export function useFilmPhotos(
     return pixels === undefined ? undefined : photoColors(pixels)
   }
 
+  const settled = (key: number) => {
+    underway.current.delete(key)
+    setTimeout(() => {
+      if (underway.current.size === 0) notePicturesComing(deck, false)
+    })
+  }
+
   const arriving = (thing: Omit<Working, "cutting">) => {
     const { key, url } = thing
+    underway.current.add(key)
+    notePicturesComing(deck, true)
     setComing((held) => [...held, { ...thing, cutting: false }].toSorted((one, other) => one.key - other.key))
     return {
       change: (now: Partial<ComingPhoto>) =>
         setComing((held) => held.map((each) => (each.key === key ? { ...each, ...now } : each))),
       gone: () => {
         URL.revokeObjectURL(url)
+        underway.current.delete(key)
         setComing((held) => held.filter((each) => each.key !== key))
       },
     }
   }
 
-  const bring = async (file: File, slide: doom.NodeId | undefined, before: Promise<void>, pass: () => void) => {
+  const bring = async (
+    file: File,
+    slide: doom.NodeId | undefined,
+    before: Promise<void>,
+    pass: () => void,
+    lost?: () => void,
+  ) => {
     const key = next.current++
     const { wide, cuts } = film()
     const cut = cuts.find((each) => each.slide === slide)
@@ -213,6 +231,7 @@ export function useFilmPhotos(
     const [picture, kind] = await opened(file).finally(() => setOpening((now) => now - 1))
     if (signal.aborted) return
     if (typeof picture === "string") {
+      lost?.()
       toast.refusal(words.refused[picture])
       return
     }
@@ -225,6 +244,7 @@ export function useFilmPhotos(
       const asset = await placeMedia(deck, picture.bytes, signal, "own").catch(() => undefined)
       if (signal.aborted) return
       if (asset === undefined) {
+        lost?.()
         toast.refusal(words.refused.unsent)
         return
       }
@@ -241,6 +261,7 @@ export function useFilmPhotos(
       const id = materialId(asset)
       files.current.set(id, [...(files.current.get(id) ?? []), file])
       land(id, material, slide, was)
+      settled(key)
     } finally {
       gone()
     }
@@ -250,7 +271,8 @@ export function useFilmPhotos(
     const stop = new AbortController()
     const signal = AbortSignal.any([stop.signal, left.current.signal])
     const name = nameFor(file.name, true) ?? words.recording
-    const { change, gone } = arriving({ key: next.current++, name, kind: "recording", url: "", file, stop })
+    const key = next.current++
+    const { change, gone } = arriving({ key, name, kind: "recording", url: "", file, stop })
     latest.current.say(words.adding(name))
     let poster = ""
     void posterOf(file, signal).then((picture) => {
@@ -261,7 +283,10 @@ export function useFilmPhotos(
     try {
       const kept = await recordingFor(deck, file, signal)
       if (signal.aborted) return undefined
-      if ("told" in kept) return kept.told
+      if ("told" in kept) {
+        settled(key)
+        return kept.told
+      }
       toast.refusal(kept.refusal)
       return undefined
     } finally {
@@ -327,12 +352,12 @@ export function useFilmPhotos(
     coming: coming as readonly ComingPhoto[],
     busy: opening > 0 || queued > 0 || coming.length > 0,
     cutting,
-    add: (files: readonly File[], slide: doom.NodeId | undefined) => {
+    add: (files: readonly File[], slide: doom.NodeId | undefined, lost?: () => void) => {
       let before = Promise.resolve()
       for (const [at, file] of inOrder(files).entries()) {
         const earlier = before
         before = new Promise((pass) => {
-          void bring(file, at === 0 ? slide : undefined, earlier, pass).finally(() => earlier.then(pass))
+          void bring(file, at === 0 ? slide : undefined, earlier, pass, lost).finally(() => earlier.then(pass))
         })
       }
     },
@@ -349,6 +374,7 @@ export function useFilmPhotos(
     },
     stop: (key: number) => {
       coming.find((each) => each.key === key)?.stop.abort()
+      settled(key)
       setComing((held) => held.filter((each) => each.key !== key))
     },
     remove: (id: string): readonly File[] => {

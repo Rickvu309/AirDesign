@@ -227,7 +227,9 @@ export function FilmScreen({
     draft !== null || moving.move !== null || photos.busy || exporting || airaWorking,
   )
   const notice: ThinNotice | null = stuck ? "newer" : saved
-  const bringPhotos = useLatestCallback((files: readonly File[]) => photos.add(files, undefined))
+  const bringPhotos = useLatestCallback((files: readonly File[], lost?: () => void) =>
+    photos.add(files, undefined, lost),
+  )
   const goToShot = useLatestCallback(showShot)
   const openAira = () => {
     setPanel("agent")
