@@ -104,9 +104,10 @@ export async function listDecks(
   db: Sql,
   email: string,
   products: readonly Product[],
+  videos = false,
 ): Promise<{
   readonly ok: true
-  readonly account: { readonly email: string }
+  readonly account: { readonly email: string; readonly videos?: true }
   readonly decks: Listed[]
   readonly trash: ListedTrash[]
 }> {
@@ -118,7 +119,7 @@ export async function listDecks(
     if (row.trashed === null) decks.push(listed(row))
     else trash.push({ ...listed(row), trashed: row.trashed.toISOString() })
   }
-  return { ok: true, account: { email }, decks, trash }
+  return { ok: true, account: { email, ...(videos ? { videos } : {}) }, decks, trash }
 }
 
 export async function starDeck(

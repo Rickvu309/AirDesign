@@ -21,14 +21,14 @@ const page = await vi.hoisted(async () => {
     IS_REACT_ACT_ENVIRONMENT: true,
   }))
     vi.stubGlobal(key, value)
-  vi.stubEnv("VITE_AIR_MOTION", "on")
   return window
 })
 
 const { createRoot } = await import("react-dom/client")
+const { newFilePath, newFileStart, tellVideosOpen } = await import("@/lib/new-file")
+tellVideosOpen({ videos: true })
 const { DescribeDeck } = await import("./describe-deck")
 const { homeCopy } = await import("@/copy/home-copy")
-const { newFilePath, newFileStart } = await import("@/lib/new-file")
 
 const host = document.createElement("div")
 document.body.append(host)
@@ -45,6 +45,21 @@ const submit = () =>
       .querySelector("[data-describe-deck]")!
       .dispatchEvent(new page.Event("submit", { bubbles: true, cancelable: true }))
   })
+
+it("makes a deck of words that ask for a video, and offers none, while videos are closed", async () => {
+  tellVideosOpen({})
+  const described = vi.fn()
+  const root = createRoot(host)
+  await act(async () => root.render(<DescribeDeck initial="A video about our new app" onDescribe={described} />))
+  await act(async () => host.querySelector<HTMLElement>("[data-file-choice]")!.click())
+  const choices = [...page.document.querySelectorAll("[role=menuitemradio]")].map(({ textContent }) => textContent)
+  expect(choices).toContain(homeCopy.kinds.deck)
+  expect(choices).not.toContain(homeCopy.kinds.motion)
+  await submit()
+  expect(described.mock.calls).toEqual([["A video about our new app", { product: "deck" }]])
+  await act(async () => root.unmount())
+  tellVideosOpen({ videos: true })
+})
 
 it("starts a video from words that ask for one, or from the choice under the box, once videos are open", async () => {
   const asked: { readonly text: string; readonly product: string }[] = []

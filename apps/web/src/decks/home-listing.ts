@@ -2,7 +2,7 @@ import { sendQueued } from "@airdesign/live"
 import type { ListedDeck } from "@/decks/deck-listing"
 
 export type Deck = ListedDeck & { readonly doom: { readonly rev: number } }
-export type Listing = { ok: true; account: { email: string }; decks: Deck[]; trash: Deck[] }
+export type Listing = { ok: true; account: { email: string; videos?: boolean }; decks: Deck[]; trash: Deck[] }
 
 export async function withDevice(listing: Listing): Promise<Listing> {
   const listed = [...listing.decks, ...listing.trash].map((deck) => deck.deck)

@@ -65,7 +65,7 @@ function listedTrash(raw: unknown): raw is ListedTrash {
 }
 
 function listAnswer(raw: unknown): raw is {
-  readonly account: { readonly email: string }
+  readonly account: { readonly email: string; readonly videos?: boolean }
   readonly decks: Listed[]
   readonly trash: ListedTrash[]
 } {

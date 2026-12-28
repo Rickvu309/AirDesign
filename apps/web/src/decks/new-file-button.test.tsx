@@ -31,11 +31,12 @@ const page = await vi.hoisted(async () => {
     IS_REACT_ACT_ENVIRONMENT: true,
   }))
     vi.stubGlobal(key, value)
-  vi.stubEnv("VITE_AIR_MOTION", "on")
   return window
 })
 
 const { createRoot } = await import("react-dom/client")
+const { tellVideosOpen } = await import("@/lib/new-file")
+tellVideosOpen({ videos: true })
 const { NewFileButton } = await import("@/decks/new-file-button")
 const { homeCopy, sizeWords } = await import("@/copy/home-copy")
 
@@ -51,6 +52,15 @@ afterAll(() => {
 })
 
 const items = () => [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')]
+
+it("offers no video while videos are closed", async () => {
+  tellVideosOpen({})
+  await act(async () => root.render(<NewFileButton />))
+  await act(async () => host.querySelector("button")?.click())
+  const { deck, page: sheet } = homeCopy.kinds
+  expect(items().map((item) => item.textContent)).toEqual([deck, sheet])
+  tellVideosOpen({ videos: true })
+})
 
 it("offers a video's shapes once videos are open, with Auto on top", async () => {
   const onNew = vi.fn()

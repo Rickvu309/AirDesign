@@ -24,19 +24,22 @@ const page = await vi.hoisted(async () => {
     IS_REACT_ACT_ENVIRONMENT: true,
   }))
     vi.stubGlobal(key, value)
-  vi.stubEnv("VITE_AIR_MOTION", "on")
   return window
 })
+let videos: { readonly videos?: boolean } = { videos: true }
 vi.stubGlobal("fetch", async (path: string) =>
   Response.json(
-    path === deckRoutes.list.path ? { ok: true, account: { email: "person@example.com" }, decks: [], trash: [] } : {},
+    path === deckRoutes.list.path
+      ? { ok: true, account: { email: "person@example.com", ...videos }, decks: [], trash: [] }
+      : {},
   ),
 )
 
 const { createRoot } = await import("react-dom/client")
+const { newFilePath, newFileStart, tellVideosOpen } = await import("@/lib/new-file")
+tellVideosOpen({ videos: true })
 const { default: App } = await import("@/App")
 const { Home } = await import("@/decks/home")
-const { newFilePath, newFileStart } = await import("@/lib/new-file")
 
 const host = document.createElement("div")
 document.body.append(host)
@@ -56,6 +59,25 @@ it("starts a video from Files on a phone, once videos are open", async () => {
     { product: "motion" },
   ])
   await act(async () => root.unmount())
+})
+
+it("shows and hides the way to a new video as the server opens and closes it, in a tab that stays open", async () => {
+  const root = createRoot(host)
+  const seen: boolean[] = []
+  const start = newFilePath({ product: "motion" })
+  tellVideosOpen({})
+  videos = {}
+  await act(async () => root.render(<Home mobile navigate={() => undefined} />))
+  for (const answer of [{}, { videos: true }, {}]) {
+    videos = answer
+    await act(async () => void page.dispatchEvent(new page.Event("focus")))
+    seen.push(host.querySelector("[data-new-video]") !== null)
+    expect(newFileStart(new URL(start, page.location.origin).search).product === "motion").toBe(seen.at(-1))
+  }
+  expect(seen).toEqual([false, true, false])
+  await act(async () => root.unmount())
+  videos = { videos: true }
+  tellVideosOpen(videos)
 })
 
 it("opens a new video on a phone, and leads every other new file back to Files", async () => {

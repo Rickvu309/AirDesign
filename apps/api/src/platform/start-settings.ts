@@ -96,6 +96,7 @@ type StartSettings = {
   }
   readonly intercom: { readonly messengerSecret: string; readonly userSecret: string } | undefined
   readonly admin: AdminSettings | undefined
+  readonly earlyAccounts: readonly string[]
 }
 
 export type AdminSettings = {
@@ -389,6 +390,7 @@ export function readStartSettings(env: Environment): StartSettings | StartRefusa
     },
     intercom: messengerSecret && airaSecret ? { messengerSecret, userSecret: airaSecret } : undefined,
     admin,
+    earlyAccounts: listed(value(env, "EARLY_ACCOUNTS")),
   }
 }
 

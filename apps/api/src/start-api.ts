@@ -145,6 +145,7 @@ export function startApi(
     pictures: pictureSearch(openSources(pexelsKey, now)),
     ...(photo === undefined ? {} : { photoService: photoService(photo) }),
     accountLimits,
+    films: settings.earlyAccounts,
     aira: {
       on: aira.on,
       key: aira.key,

@@ -263,6 +263,15 @@ export const settings = [
     readBy: ["start"],
   },
   {
+    name: "EARLY_ACCOUNTS",
+    group: "Services",
+    what: "Accounts that get what is not open to everyone yet, separated by commas.",
+    shape: "mail addresses separated by commas",
+    example: "you@example.com",
+    fallback: "none",
+    readBy: ["start"],
+  },
+  {
     name: "SENTRY_DSN",
     group: "Services",
     what: "Reports server errors, request counts and sampled request timings to Sentry.",

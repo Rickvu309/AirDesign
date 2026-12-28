@@ -9,8 +9,8 @@ import { storyIdeasAt } from "@/copy/story-ideas-copy"
 import { cn } from "@/lib/class-names"
 import { FileChoice } from "@/decks/file-choice"
 import { type StartOfRequest, startOfRequest } from "@/decks/request-words/start-of-request"
-import { buildSettings } from "@/lib/build-settings"
 import { composing } from "@/lib/composing"
+import { useVideosOpen } from "@/lib/new-file"
 
 const idea =
   "flex h-7 shrink-0 items-center gap-1.5 rounded-full bg-background pr-3 pl-2.5 text-[length:var(--type-dense)] text-quiet hover:text-foreground"
@@ -28,7 +28,8 @@ export function DescribeDeck({
 }) {
   const [text, setText] = useState(initial)
   const [chosen, setChosen] = useState<StartOfRequest>()
-  const file = chosen ?? startOfRequest(text, buildSettings.films)
+  const withVideos = useVideosOpen()
+  const file = chosen ?? startOfRequest(text, withVideos)
   const [round, setRound] = useState(0)
   const field = useRef<HTMLTextAreaElement>(null)
   const ready = text.trim() !== ""

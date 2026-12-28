@@ -1,6 +1,12 @@
 import { type FileFormat, offeredProducts, productDefaults } from "@airdesign/catalog"
 import type { Product } from "@airdesign/doom"
-import { buildSettings } from "@/lib/build-settings"
+import { useWatchedValue, watchedValue } from "@/lib/watched"
+
+const videos = watchedValue(false)
+
+export const useVideosOpen = () => useWatchedValue(videos)
+export const tellVideosOpen = (account: { readonly videos?: boolean | undefined }) =>
+  videos.set(account.videos === true)
 
 export type NewFile = { readonly product: Product; readonly format?: FileFormat }
 
@@ -26,11 +32,16 @@ export function searchAfterNewFile(search: string): string {
   return kept === "" ? "" : `?${kept}`
 }
 
-const offered: readonly Product[] = buildSettings.films ? [...offeredProducts, "motion"] : offeredProducts
-
 export function newFileStart(search: string): NewFile {
   const params = new URLSearchParams(search)
   const asked = params.get("product")
+  const offered: readonly Product[] = videos.get() ? [...offeredProducts, "motion"] : offeredProducts
   const product = offered.find((each) => each === asked)
   return product === undefined ? { product: "deck" } : withFormat(product, params.get("format"))
+}
+
+export function leaveClosedVideo(start: NewFile | undefined, refusal: string): boolean {
+  if (start?.product !== "motion" || refusal !== "field") return false
+  window.location.assign("/")
+  return true
 }

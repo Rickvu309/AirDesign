@@ -35,7 +35,7 @@ import { cn } from "@/lib/class-names"
 import { useDoomSlice } from "@/lib/doom-slice"
 import { composing } from "@/lib/composing"
 import { forgetOnceEdited, noteOpeningDeck } from "@/lib/first-request"
-import { autoSized, newFileStart } from "@/lib/new-file"
+import { autoSized, leaveClosedVideo, newFileStart } from "@/lib/new-file"
 import { browserRecovery, recovered } from "@/lib/page-load"
 import { replaceDeckAddress, slideAddressOf, slideAddressRead } from "@/lib/slide-address"
 import { canEditSideways } from "@/lib/screen-layout"
@@ -150,6 +150,7 @@ const making =
     const made = await createDoomDeck(remote, id, { start })
     if (!made.ok) {
       if (made.refusal === "limit") onFull()
+      leaveClosedVideo(start, made.refusal)
       return made
     }
     if (autoSized(start)) leaveSizeOnAuto(id)
