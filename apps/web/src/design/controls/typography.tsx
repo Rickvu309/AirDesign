@@ -15,21 +15,32 @@ import type { ControlProps } from "@/design/panel"
 
 export function TypographyControl({ control, onChange }: ControlProps) {
   const loader = typeof document === "undefined" ? undefined : fontsFor(document)
-  const names = [...new Set(control.choices?.flatMap((choice) => choice.font ?? []) ?? [])].sort()
-  const key = JSON.stringify(names)
+  const chosen = control.choices?.find((choice) => choice.value === control.value)
+  const chosenFont = chosen?.font
+  const chosenWeight = typeof chosen?.appearance?.fontWeight === "number" ? chosen.appearance.fontWeight : 400
+  const key = chosenFont === undefined ? "" : `${chosenFont}:${String(chosenWeight)}`
   const [loaded, setLoaded] = useState("")
-  const ready = loader === undefined || names.every((name) => loader.ready(name))
+  const ready = loader === undefined || chosenFont === undefined || loader.faceReady(chosenFont, chosenWeight)
   useEffect(() => {
-    if (loader === undefined || ready) return
+    if (loader === undefined || chosenFont === undefined || ready) return
     let current = true
-    void Promise.all(names.map((name) => loader.load(name))).then(() => {
+    void loader.loadFace(chosenFont, chosenWeight).then(() => {
       if (current) setLoaded(key)
     })
     return () => {
       current = false
     }
-  }, [key, loader, ready])
-  const chosen = control.choices?.find((choice) => choice.value === control.value)
+  }, [chosenFont, chosenWeight, key, loader, ready])
+  const servedFace = chosenFont === undefined ? undefined : loader?.servedFaceFamily(chosenFont, chosenWeight)
+  const triggerStyle =
+    chosen?.appearance === undefined
+      ? undefined
+      : servedFace === undefined
+        ? chosen.appearance
+        : {
+            ...chosen.appearance,
+            fontFamily: `${JSON.stringify(servedFace)}, ${chosen.appearance.fontFamily ?? "sans-serif"}`,
+          }
   return (
     <div data-fonts-pending={!ready && loaded !== key ? "" : undefined}>
       <Select
@@ -44,7 +55,7 @@ export function TypographyControl({ control, onChange }: ControlProps) {
           variant="panel"
           size={chosen === undefined ? "dense" : "default"}
           className="w-full px-2"
-          style={chosen?.appearance}
+          style={triggerStyle}
         >
           <SelectValue>
             {() => chosen?.label ?? (control.mixed ? designCopy.mixed : (control.placeholder ?? textCopy.custom))}

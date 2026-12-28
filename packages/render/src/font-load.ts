@@ -1,4 +1,11 @@
-import { exactFamily, fallbackFont, fontRoutes, servedFontAlias, type ServedFace } from "@airdesign/fonts"
+import {
+  exactFamily,
+  fallbackFont,
+  fontRoutes,
+  pickServedFace,
+  servedFontAlias,
+  type ServedFace,
+} from "@airdesign/fonts"
 
 const outputFontWait = 10_000
 
@@ -126,6 +133,13 @@ export function installedFaces(doc: Document): readonly InstalledFace[] {
   return installed.get(doc) ?? []
 }
 
+async function installSingleFace(doc: Document, file: Face): Promise<void> {
+  const family = exactFamily(file.url)
+  if (installedFaces(doc).some((face) => face.family === family)) return
+  const bytes = await readServedFile(file.url)
+  await installExactFace(doc, file, bytes)
+}
+
 async function installFonts(doc: Document, family: Manifest): Promise<void> {
   const alias = servedFontAlias(family.family)
   const faces = await Promise.all(
@@ -142,24 +156,42 @@ async function installFonts(doc: Document, family: Manifest): Promise<void> {
 
 export class FontLoader {
   private readonly pending = new Map<string, Promise<FontIssue | null>>()
+  private readonly faceLoads = new Map<string, Promise<FontIssue | null>>()
+  private readonly singlePending = new Map<string, Promise<FontIssue | null>>()
   private readonly manifests = new Map<string, Promise<Manifest | null>>()
   private readonly settled = new Set<string>()
+  private readonly facesSettled = new Set<string>()
+  private readonly singleSettled = new Set<string>()
+  private readonly singleFamilies = new Map<string, string>()
   private readonly watchers = new Set<() => void>()
   private readonly served = new Map<string, { readonly family: string; readonly faces: readonly ServedFace[] }>()
   private readonly network: typeof fetchServed
   private readonly install: (family: Manifest) => Promise<void>
+  private readonly installSingle: (file: Face) => Promise<void>
+  private changeCount = 0
 
   constructor(
     doc: Document,
     network: typeof fetchServed = fetchServed,
     install = (family: Manifest) => installFonts(doc, family),
+    installSingle = (file: Face) => installSingleFace(doc, file),
   ) {
     this.network = network
     this.install = install
+    this.installSingle = installSingle
   }
 
   ready(name: string): boolean {
     return this.settled.has(name.toLowerCase())
+  }
+
+  facesReady(name: string): boolean {
+    const key = name.toLowerCase()
+    return this.facesSettled.has(key) || this.settled.has(key)
+  }
+
+  faceReady(name: string, weight: number, italic = false): boolean {
+    return this.ready(name) || this.singleSettled.has(this.faceKey(name, weight, italic))
   }
 
   faces(name: string): readonly ServedFace[] | undefined {
@@ -174,8 +206,19 @@ export class FontLoader {
     return this.ready(name) ? this.served.get(name.toLowerCase())?.family : undefined
   }
 
+  servedFaceFamily(name: string, weight: number, italic = false): string | undefined {
+    const exactName = this.singleFamilies.get(this.faceKey(name, weight, italic))
+    if (exactName !== undefined) return exactName
+    const full = this.servedFamily(name)
+    return full === undefined ? undefined : servedFontAlias(full)
+  }
+
   settledCount(): number {
     return this.settled.size
+  }
+
+  version(): number {
+    return this.changeCount
   }
 
   subscribe(watcher: () => void): () => void {
@@ -183,6 +226,48 @@ export class FontLoader {
     return () => {
       this.watchers.delete(watcher)
     }
+  }
+
+  loadFaces(name: string): Promise<FontIssue | null> {
+    const key = name.toLowerCase()
+    if (this.facesReady(name)) return Promise.resolve(null)
+    let pending = this.faceLoads.get(key)
+    if (pending !== undefined) return pending
+    pending = this.manifest(name)
+      .then((raw): FontIssue | null => {
+        if (raw === null) {
+          this.facesSettled.add(key)
+          return { family: name, refusal: "unknown" }
+        }
+        this.rememberManifest(key, raw)
+        this.facesSettled.add(key)
+        return null
+      })
+      .catch((): FontIssue => ({ family: name, refusal: "unavailable" }))
+      .then((issue) => {
+        if (issue?.refusal === "unavailable") this.faceLoads.delete(key)
+        this.tell()
+        return issue
+      })
+    this.faceLoads.set(key, pending)
+    return pending
+  }
+
+  loadFace(name: string, weight: number, italic = false): Promise<FontIssue | null> {
+    if (this.ready(name)) return Promise.resolve(null)
+    const key = this.faceKey(name, weight, italic)
+    let pending = this.singlePending.get(key)
+    if (pending !== undefined) return pending
+    pending = this.registerFace(name, weight, italic, key)
+      .catch((): FontIssue => ({ family: name, refusal: "unavailable" }))
+      .then((issue) => {
+        if (issue?.refusal === "unavailable") this.singlePending.delete(key)
+        else this.singleSettled.add(key)
+        this.tell()
+        return issue
+      })
+    this.singlePending.set(key, pending)
+    return pending
   }
 
   load(name: string): Promise<FontIssue | null> {
@@ -202,7 +287,16 @@ export class FontLoader {
     return pending
   }
 
+  private faceKey(name: string, weight: number, italic: boolean): string {
+    return `${name.toLowerCase()}:${String(weight)}:${italic ? "i" : "n"}`
+  }
+
+  private rememberManifest(key: string, raw: Manifest): void {
+    this.served.set(key, { family: raw.family, faces: raw.faces.map(({ style, weight }) => ({ style, weight })) })
+  }
+
   private tell(): void {
+    this.changeCount += 1
     for (const watcher of this.watchers) watcher()
   }
 
@@ -230,15 +324,31 @@ export class FontLoader {
     return raw
   }
 
+  private async registerFace(
+    name: string,
+    weight: number,
+    italic: boolean,
+    faceKey: string,
+  ): Promise<FontIssue | null> {
+    const raw = await this.manifest(name)
+    if (raw === null) return { family: name, refusal: "unknown" }
+    const familyKey = name.toLowerCase()
+    this.rememberManifest(familyKey, raw)
+    this.facesSettled.add(familyKey)
+    const picked = pickServedFace(raw.faces, weight, italic)
+    if (picked === undefined) return { family: name, refusal: "unknown" }
+    await this.installSingle(picked)
+    this.singleFamilies.set(faceKey, exactFamily(picked.url))
+    return null
+  }
+
   private async register(name: string): Promise<FontIssue | null> {
     const raw = await this.manifest(name)
     if (raw === null) return { family: name, refusal: "unknown" }
     const key = name.toLowerCase()
-    this.served.set(key, { family: raw.family, faces: raw.faces.map(({ style, weight }) => ({ style, weight })) })
-    await this.install(raw).catch((error: unknown) => {
-      this.served.delete(key)
-      throw error
-    })
+    this.rememberManifest(key, raw)
+    this.facesSettled.add(key)
+    await this.install(raw)
     return null
   }
 }

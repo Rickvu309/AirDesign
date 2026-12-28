@@ -16,11 +16,14 @@ const thumbnailAccents = ["accent1", "accent2", "accent3"] as const
 function ThemeThumbnail({ theme }: { readonly theme: doom.Theme }) {
   const { colors, fonts, textStyles } = theme
   const heading = fonts.heading
+  const weight = textStyles.title.weight
   const loader = typeof document === "undefined" ? undefined : fontsFor(document)
   useEffect(() => {
-    void loader?.load(heading)
-  }, [loader, heading])
-  const pending = loader !== undefined && !loader.ready(heading)
+    void loader?.loadFace(heading, weight)
+  }, [loader, heading, weight])
+  const pending = loader !== undefined && !loader.faceReady(heading, weight)
+  const servedFace = loader?.servedFaceFamily(heading, weight)
+  const sampleFont = servedFace === undefined ? fontFamily(null) : `${JSON.stringify(servedFace)}, ${fontFamily(null)}`
   return (
     <span
       aria-hidden="true"
@@ -35,8 +38,8 @@ function ThemeThumbnail({ theme }: { readonly theme: doom.Theme }) {
       <span
         style={{
           color: colors.text,
-          fontFamily: fontFamily(loader?.servedFamily(heading) ?? null),
-          fontWeight: textStyles.title.weight,
+          fontFamily: sampleFont,
+          fontWeight: weight,
         }}
       >
         {designCopy.themeSample}
