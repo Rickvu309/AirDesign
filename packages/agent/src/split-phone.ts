@@ -51,7 +51,8 @@ export function bandOf(parts: readonly Part[], size: Sized): string | undefined 
   const isAnother = under.some(({ box }) =>
     below.some((part) => {
       const isSameWide = Math.abs(part.box.x - box.x) < near && Math.abs(part.box.w - box.w) < 2 * near
-      return part.kind !== "words" && isSameWide && Math.abs(part.box.h - box.h) < sameHigh * box.h
+      const isNext = part.box.y < box.y + 1.5 * box.h
+      return part.kind !== "words" && isNext && isSameWide && Math.abs(part.box.h - box.h) < sameHigh * box.h
     }),
   )
   const lines = below.filter(({ kind }) => kind === "words")
@@ -59,7 +60,7 @@ export function bandOf(parts: readonly Part[], size: Sized): string | undefined 
     beside !== undefined &&
     lines.some(({ box }) => Math.abs(box.x - beside.box.x) < near) &&
     lines.some(({ box }) => Math.abs(box.x + box.w - time.box.x - time.box.w) < near)
-  return isAnother || isRow ? undefined : (beside?.text ?? "")
+  return isAnother || isRow ? undefined : (beside?.text?.split("\n")[0] ?? "")
 }
 
 export function cutRows<Own extends Part>(parts: readonly Own[], { height }: Sized): (readonly Own[])[] {

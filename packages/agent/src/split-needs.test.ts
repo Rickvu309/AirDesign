@@ -69,7 +69,8 @@ it("tells of a message over the app, and names its phone number as private", asy
     says("now", [1050, 190, 60, 30]),
     says("Call 0412 555 019", [200, 235, 400, 34]),
   ]
-  const { answer, named } = await splitting(phone, [...bar, ...over, ...app])
+  const tabs = drawn("Tabs", [20, 2350, 1130, 160])
+  const { answer, named } = await splitting(phone, [...bar, ...over, ...app, tabs])
   expect(answer.result.note).toContain('from "Mum"')
   expect(answer.result.private).toEqual([`${named("Call 0412 555 019").id} "Call 0412 555 019": a phone number`])
 })
