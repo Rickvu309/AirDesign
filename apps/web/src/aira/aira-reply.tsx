@@ -17,7 +17,15 @@ import type { AiraEnd, AiraExchange, AiraStep } from "@/aira/aira-loop"
 import { AiraQuestionCard } from "@/aira/aira-question"
 import { AiraPlan, AiraRunSummary, type RunSlides } from "@/aira/aira-run-views"
 import { AiraActivity, type Activity } from "@/aira/aira-activity"
-import { fontRefusal, refusedLast, remainingSteps, replyPieces, segments, type ReplyPiece } from "@/aira/aira-steps"
+import {
+  fontRefusal,
+  pieceKeys,
+  refusedLast,
+  replyPieces,
+  segments,
+  shownSteps,
+  type ReplyPiece,
+} from "@/aira/aira-steps"
 import { resetsWhen, usagePercent } from "@/aira/aira-usage"
 import { settingsPaths } from "@/account/settings-paths"
 import { Asked } from "@/aira/aira-asked"
@@ -68,6 +76,11 @@ const staysOf = (exchange: AiraExchange) =>
     left: exchange.left ?? [],
     waiting: exchange.waiting ?? [],
   })
+
+function undoneNote(exchange: AiraExchange): string {
+  const files = new Set(exchange.others?.map(({ deck }) => deck)).size
+  return [staysOf(exchange), files === 0 ? "" : airaCopy.othersNotUndone(files)].filter(Boolean).join(" ")
+}
 
 function Undone({ stays }: { readonly stays: string }) {
   const plain = stays === ""
@@ -361,7 +374,7 @@ function endingOf(
   const undoable = undoOffered(exchange)
   const undoOffer = undoable ? onUndo : undefined
   const note = undoNoteOf(exchange)
-  if (exchange.end === "undone") return <Undone stays={staysOf(exchange)} />
+  if (exchange.end === "undone") return <Undone stays={undoneNote(exchange)} />
   if (exchange.run !== undefined && exchange.end !== "working") {
     return (
       <>
@@ -449,7 +462,7 @@ export function ExchangeView({
   const product = useOpenProduct()
   const resume = onResume === undefined ? undefined : resumableRun(exchange)
   const separate = resume === undefined ? fontRefusal(exchange) : undefined
-  const shown = remainingSteps(exchange.steps).filter((step) => step !== separate)
+  const shown = shownSteps(exchange).filter((step) => step !== separate)
   const receipt = exchange.run !== undefined && exchange.end !== "working" && exchange.end !== "undone"
   const closing = receipt ? closingText(shown) : 0
   const steps = shown.slice(0, shown.length - closing)
@@ -501,6 +514,7 @@ export function ExchangeView({
         if (part.from === "user")
           return <Asked key={index} text={part.text} files={part.files} target={part.target} pickedUp={part.pickedUp} />
         const pieces = replyPieces(product, part.steps)
+        const keys = pieceKeys(pieces)
         const planned = index === planAt ? plan : null
         const writing =
           exchange.end === "working" && index === parts.length - 1
@@ -510,7 +524,7 @@ export function ExchangeView({
         return (
           <Message key={index} from="assistant">
             {pieces.map((piece, at) => (
-              <Fragment key={at}>
+              <Fragment key={keys[at]}>
                 {at === planAfter ? planned : null}
                 <PieceView
                   piece={piece}

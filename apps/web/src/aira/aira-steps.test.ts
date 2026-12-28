@@ -1,7 +1,7 @@
 import { catalog, projectTools } from "@airdesign/catalog"
 import { describe, expect, it } from "vitest"
 import type { AiraStep, ToolState } from "@/aira/aira-loop"
-import { refusedLast, remainingSteps, replyPieces, stepLine } from "@/aira/aira-steps"
+import { pieceKeys, refusedLast, remainingSteps, replyPieces, shownSteps, stepLine } from "@/aira/aira-steps"
 import { airaRefusalWords } from "@/copy/aira-copy"
 
 function tool(name: string, state: ToolState, id = name): AiraStep {
@@ -216,6 +216,28 @@ describe("recovered refusals", () => {
     const [row] = replyPieces("deck", steps)
     expect(row).toMatchObject({ kind: "steps", failed: [] })
     expect(JSON.stringify(row)).not.toContain(airaRefusalWords.deck.stale)
+  })
+
+  it("keeps a refusal to itself while Aira can still repair it, and tells it when the reply is over", () => {
+    const steps = [tool("airdesign_execute", "done", "a"), refused("b", "field")]
+    expect(shownSteps({ steps, end: "working" })).toEqual([steps[0]])
+    expect(shownSteps({ steps, end: "done" })).toEqual(steps)
+    const asking: AiraStep = { kind: "question", id: "q", question: { question: "Which?", options: [] } as never }
+    expect(shownSteps({ steps: [...steps, asking], end: "working" })).toHaveLength(3)
+    const kept = [refused("c", "person-protected")]
+    expect(shownSteps({ steps: kept, end: "working" })).toEqual(kept)
+    const recovered = [...steps, tool("airdesign_execute", "done", "c")]
+    expect(shownSteps({ steps: recovered, end: "done" })).toEqual([steps[0], recovered[2]])
+  })
+
+  it("keeps the words after a refusal the same piece when the refusal is told", () => {
+    const words = (text: string): AiraStep => ({ kind: "text", text })
+    const steps = [words("One"), refused("a", "field"), words("Two")]
+    const keysOf = (end: "working" | "done") => {
+      const pieces = replyPieces("deck", shownSteps({ steps, end }))
+      return pieceKeys(pieces).filter((_, at) => pieces[at]?.kind === "text")
+    }
+    expect(keysOf("done")).toEqual(keysOf("working"))
   })
 
   it("keeps a refusal nothing recovered, with its reason", () => {

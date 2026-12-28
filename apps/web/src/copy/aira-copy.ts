@@ -195,6 +195,8 @@ export const airaCopy = {
   notOffered: "Aira isn't available in your country or region yet.",
   undoRefused: "Unable to undo. Something Aira changed was changed again after its edit.",
   undone: "Aira's changes from this request are undone.",
+  othersNotUndone: (files: number) =>
+    files === 1 ? "The other file Aira changed keeps its changes." : "The other files Aira changed keep their changes.",
   keptKinds: {
     text: "a text layer",
     shape: "a shape",

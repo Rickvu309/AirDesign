@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { airaChat, settledByRuns, type AiraExchange } from "./aira-loop"
+import { airaChat, type AiraExchange } from "./aira-loop"
+import { settledByRuns } from "./aira-settled"
 
 const done: AiraExchange = { asked: "Add a results grid", steps: [], end: "done", runs: ["r1", "r2"] }
 const states = (map: Record<string, boolean>) => (run: string) => map[run]

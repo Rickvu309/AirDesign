@@ -226,6 +226,7 @@ async function converse(
   let openRun: string | undefined
   let lost = false
   let cutOutput = 0
+  let midSentence = false
   let pushedAt: string | undefined
   const progress = () => `${String(checkedCount(chat.exchanges.at(-1)?.run))} ${String(landedRev)} ${String(cutOutput)}`
   let stopped: Promise<unknown> = Promise.resolve()
@@ -265,16 +266,24 @@ async function converse(
     }
     const planned = run !== undefined
     let pending = ""
+    let apart: boolean = !midSentence
+    let goesOn = false
     const showText = () => {
-      if (pending !== "") update({ type: "text", text: pending, fresh: true })
+      if (pending !== "") update({ type: "text", text: pending, ...(goesOn ? {} : { fresh: true }) })
       pending = ""
     }
     const showTurn = (event: AiraEvent) => {
-      if (planned && event.type === "text") {
-        pending += event.text
+      if (event.type === "text") {
+        const fresh = apart
+        apart = false
+        if (planned) {
+          if (pending === "") goesOn = !fresh
+          pending += fresh && pending !== "" ? `\n\n${event.text}` : event.text
+        } else update(fresh ? { ...event, fresh } : event)
         return
       }
       if (event.type === "tool-start") {
+        apart = true
         if (hasStep(event.name)) update(pending === "" ? event : { ...event, said: pending })
         return
       }
@@ -284,6 +293,7 @@ async function converse(
     const shownBefore = chat.exchanges.at(-1)?.steps ?? []
     const dropped = () => {
       pending = ""
+      apart = !midSentence
       update({ type: "reply-dropped", steps: shownBefore })
     }
     const early = earlyCalls(product === "motion" && !planned ? runCall : undefined, landedEarly, lost)
@@ -299,6 +309,7 @@ async function converse(
     if (lost) update({ type: "reply-dropped", steps: upTo(chat.exchanges.at(-1)?.steps ?? [], turned.content) })
     const capped = turned.stop === "max_tokens"
     if (capped && turned.content.length > 0) cutOutput += 1
+    midSentence = capped && !apart
     const declined = turned.stop === "refusal"
     const written = declined ? early.written() : undefined
     if (declined && written === undefined) dropped()
@@ -458,22 +469,4 @@ async function converse(
   }
   await Promise.all([stopped, closing()])
   return chat
-}
-
-export function settledByRuns(exchange: AiraExchange, undoneRun: (run: string) => boolean | undefined): AiraExchange {
-  if ((exchange.end !== "done" && exchange.end !== "undone") || exchange.runs.length === 0) return exchange
-  const states = exchange.runs.map(undoneRun)
-  if (states.some((state) => state === undefined)) return exchange
-  const undone = states.every((state) => state === true)
-  if (undone === (exchange.end === "undone")) return exchange
-  const {
-    undoRefused: _refused,
-    undoFailed: _failed,
-    kept: _kept,
-    later: _later,
-    left: _left,
-    waiting: _waiting,
-    ...settled
-  } = exchange
-  return undone ? { ...settled, end: "undone" } : { ...settled, end: "done" }
 }

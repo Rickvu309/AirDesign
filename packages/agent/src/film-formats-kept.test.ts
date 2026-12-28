@@ -177,6 +177,16 @@ const waiting = `const shot = insert({ kind: "shot", beats: 12 })
   animate({ target: c, after: second, to: { x: 80 } })
   ;({ shot, list, b, c, rows })`
 
+it("keeps the beat of a camera in one format when the layer it waited for is removed", async () => {
+  const { landed, fold } = await openFilm()
+  const { result } = await landed(waiting)
+  await landed(`format({ to: "9:16" })
+    camera({ shot: "${result.shot}", moves: [{ at: 0, see: "${result.shot}" }, { after: "${result.list}", see: "${result.b}" }] })`)
+  await landed(`remove({ target: "${result.list}" })`)
+  const timing = doom.propOf(fold().nodes.get(result.shot), "timing")
+  expect(timing?.shapes?.tall?.camera?.[1]).toMatchObject({ at: 5, see: result.b })
+})
+
 it("counts the parts of a hidden list that came one after another", async () => {
   const { landed, fold } = await openFilm()
   const { result } = await landed(waiting)
@@ -189,7 +199,7 @@ it("tells when a hidden layer lost what it waited for, since others wait for it"
   const { landed } = await openFilm()
   const { result } = await landed(waiting)
   const { result: read } = await landed(`update({ target: "${result.b}", hidden: true })
-    remove({ target: "${result.list}" })
+    remove({ target: ${JSON.stringify(result.rows)} })
     get({ target: "${result.shot}" })`)
   expect(JSON.stringify(read.problems)).toContain("which is hidden, waits for a move that is gone")
 })

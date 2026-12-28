@@ -47,3 +47,21 @@ describe("a reply whose undo was refused for a reason retrying cannot change", (
     expect(offered("done", true)).toContain(`>${productCopy.undo}<`)
   })
 })
+
+it("says after Undo that another file Aira changed keeps its changes", () => {
+  const other = { deck: "german", run: "r2", rev: 4 }
+  const view = (others: AiraExchange["others"]) =>
+    renderToStaticMarkup(
+      openedAs(
+        "motion",
+        <ExchangeView
+          exchange={{ asked: "Rename it", steps: [], end: "undone", runs: ["r1"], ...(others ? { others } : {}) }}
+          resets={undefined}
+          onUndo={undefined}
+          onRetry={undefined}
+        />,
+      ),
+    )
+  expect(view([other, { ...other, run: "r3" }])).toContain(airaCopy.othersNotUndone(1))
+  expect(view(undefined)).not.toContain(airaCopy.othersNotUndone(1))
+})
