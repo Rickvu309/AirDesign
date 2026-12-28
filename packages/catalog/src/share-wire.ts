@@ -203,7 +203,11 @@ export const shareRoutes = {
 const presentToken = z.string().regex(/^[A-Za-z0-9_-]{22}$/)
 const readPresentLink = readInput(z.strictObject({ deck: deckInput, on: z.boolean() }), inputRefusal)
 const readPresentToken = readInput(z.strictObject({ token: presentToken }), inputRefusal)
-const readPresentMedia = readInput(z.strictObject({ token: presentToken, sha256: storedPictureInput }), inputRefusal)
+const cardSize = z.literal("card").optional()
+const readPresentMedia = readInput(
+  z.strictObject({ token: presentToken, sha256: storedPictureInput, size: cardSize }),
+  inputRefusal,
+)
 const presentLink = z.object({ deck: deckId, token: presentToken.nullable() })
 const presentShow = z.object({
   name: z.string(),
@@ -225,11 +229,19 @@ export function presentFoldPath(token: string): string {
   return `${presentRoutes.fold.path}?token=${encodeURIComponent(token)}`
 }
 
-export function presentMediaPath(token: string, sha256: string): string {
-  return `${presentRoutes.media.path}?token=${encodeURIComponent(token)}&sha256=${encodeURIComponent(sha256)}`
+const sized = (path: string, card: boolean): string => (card ? `${path}&size=card` : path)
+
+export function presentMediaPath(token: string, sha256: string, card = false): string {
+  return sized(
+    `${presentRoutes.media.path}?token=${encodeURIComponent(token)}&sha256=${encodeURIComponent(sha256)}`,
+    card,
+  )
 }
 
-const readGuestMedia = readInput(z.strictObject({ deck: deckInput, sha256: storedPictureInput }), inputRefusal)
+const readGuestMedia = readInput(
+  z.strictObject({ deck: deckInput, sha256: storedPictureInput, size: cardSize }),
+  inputRefusal,
+)
 const readGuestCardPicture = readInput(
   z.strictObject({ deck: deckInput, rev: z.string().regex(/^\d{1,15}$/) }),
   inputRefusal,
@@ -252,8 +264,8 @@ export function guestFoldPath(deck: string): string {
   return `${guestRoutes.fold.path}?deck=${encodeURIComponent(deck)}`
 }
 
-export function guestMediaPath(deck: string, sha256: string): string {
-  return `${guestRoutes.media.path}?deck=${encodeURIComponent(deck)}&sha256=${encodeURIComponent(sha256)}`
+export function guestMediaPath(deck: string, sha256: string, card = false): string {
+  return sized(`${guestRoutes.media.path}?deck=${encodeURIComponent(deck)}&sha256=${encodeURIComponent(sha256)}`, card)
 }
 
 export function guestCardPath(deck: string): string {
@@ -287,8 +299,10 @@ const readTemplateMedia = readInput(
 export const templateMediaRoute = { path: "/templates/media", read: readTemplateMedia } as const
 
 export function templateMediaPath(template: string, sha256: string, card = false): string {
-  const asked = `${templateMediaRoute.path}?template=${encodeURIComponent(template)}&sha256=${encodeURIComponent(sha256)}`
-  return card ? `${asked}&size=card` : asked
+  return sized(
+    `${templateMediaRoute.path}?template=${encodeURIComponent(template)}&sha256=${encodeURIComponent(sha256)}`,
+    card,
+  )
 }
 
 export const creatorRoutes = {

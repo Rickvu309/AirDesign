@@ -1,11 +1,11 @@
-import type { DeckId, StoredPicture } from "@airdesign/catalog"
+import type { DeckId } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 
 import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import type { PeopleOf } from "./deck-share.js"
 import type { Sent } from "./media.js"
-import { paintedMedia, type ShownHead, shownFold } from "./present-link.js"
+import { paintedMedia, type PictureAsked, type ShownHead, shownFold } from "./present-link.js"
 
 type Role = "can-view" | "can-edit"
 
@@ -30,9 +30,9 @@ export async function guestShow(db: Sql, parsed: { readonly deck: DeckId }, peop
 
 export async function guestMedia(
   db: Sql,
-  parsed: { readonly deck: DeckId; readonly sha256: StoredPicture },
+  parsed: PictureAsked & { readonly deck: DeckId },
   store: OriginalStore | undefined,
   stores: number,
 ): Promise<Sent> {
-  return paintedMedia(db, await guestDeck(db, parsed.deck), parsed.sha256, store, stores)
+  return paintedMedia(db, await guestDeck(db, parsed.deck), parsed, store, stores)
 }

@@ -7,7 +7,7 @@ import { landOffScreen, openEditor, savedSlides, spot } from "./editor-deck"
 const files = ["lighthouse-at-dusk", "groynes-at-dusk", "groynes-in-surf", "cliff-beach"]
 
 for (const link of ["present", "guest"] as const)
-  test(`a signed-out visitor on a ${link} link gets the next two slides' photos once this slide has its own, each once`, async ({
+  test(`a signed-out visitor on a ${link} link sees a small copy first, and gets the next two slides' photos once this slide has its own, each once`, async ({
     page,
     context,
     stack,
@@ -42,6 +42,7 @@ for (const link of ["present", "guest"] as const)
     const visitor = await (await browser.newContext(baseURL === undefined ? {} : { baseURL })).newPage()
     await forward(visitor, stack)
     const asked: number[] = []
+    const copies: number[] = []
     let open = () => {}
     const opened = new Promise<void>((done) => {
       open = done
@@ -50,25 +51,28 @@ for (const link of ["present", "guest"] as const)
     await visitor.route(
       (url) => media.includes(url.pathname),
       async (route) => {
-        const at = photos.indexOf(new URL(route.request().url()).searchParams.get("sha256") ?? "")
-        asked.push(at)
-        if (at === 0) await opened
+        const query = new URL(route.request().url()).searchParams
+        const at = photos.indexOf(query.get("sha256") ?? "")
+        if (query.has("size")) copies.push(at)
+        else asked.push(at)
+        if (at === 0 && !query.has("size")) await opened
         await route.fallback()
       },
     )
     const painted = (photo = "") =>
       visitor.evaluate(async (wanted) => {
         const frame = () => new Promise((done) => requestAnimationFrame(done))
-        while (document.querySelector(`[data-paint="image"][style*="${wanted}"]`) === null) await frame()
+        while (document.querySelector(`[data-paint="image"][style*='${wanted}']`) === null) await frame()
         await frame()
         await frame()
       }, photo)
     try {
       await visitor.goto(link === "present" ? presentPagePath(String(shown.token)) : `/s/${owner.deck}`)
-      await painted(photos[0])
+      await painted(`${String(photos[0])}&size=card`)
       await visitor.evaluate(() => document.fonts.ready)
       expect(asked).toEqual([0])
       open()
+      await painted(`${String(photos[0])}"`)
       await expect.poll(() => asked).toEqual([0, 1, 2])
       await visitor.keyboard.press("ArrowRight")
       await expect.poll(() => asked).toEqual([0, 1, 2, 3])
@@ -77,6 +81,7 @@ for (const link of ["present", "guest"] as const)
       await visitor.keyboard.press("ArrowRight")
       await painted(photos[3])
       expect(asked).toEqual([0, 1, 2, 3])
+      expect(copies).toEqual([...new Set(copies)])
     } finally {
       open()
       await visitor.context().close()
