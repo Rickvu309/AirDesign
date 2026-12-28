@@ -1,13 +1,27 @@
 import { exportBaseName } from "@airdesign/catalog"
-import { useEffect, useId, useRef, useState } from "react"
+import type * as doom from "@airdesign/doom"
+import { useEffect, useId, useMemo, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { toast } from "@/components/ui/toast"
 import { filmCopy } from "@/copy/film-copy"
+import { filmShapeCopy } from "@/copy/film-shape-copy"
+import type { AnyFilm } from "@/film-read/read-film"
+import { useViewWhile } from "@/lib/doom-slice"
 import { useOpenProduct } from "@/lib/open-product"
-import { type Making, useExportTime, useFilmExport, type VideoWish, videoQualities, videoSizes } from "./film-export"
+import type { EditorClient } from "../deck-session/index"
+import {
+  type Making,
+  type ReadFilms,
+  useExportTime,
+  useFilmExport,
+  type VideoWish,
+  videoQualities,
+  videoSizes,
+} from "./film-export"
+import { type FilmFormats, useFilmFormats } from "./film-formats"
 import { useWatchedValue } from "@/lib/watched"
-import { clockShown } from "@/film-watch/film-time"
+import { clockShown, lengthOf } from "@/film-watch/film-time"
 import type { FilmPlayer } from "@/film-watch/use-film-player"
 
 const words = filmCopy.export
@@ -54,8 +68,16 @@ function Choice<Each extends string | number>({
   )
 }
 
-function Time({ film, wish }: { readonly film: FilmPlayer; readonly wish: VideoWish }) {
-  const time = useExportTime(film.player, wish, useWatchedValue(film.drawn))
+function Time({
+  film,
+  wish,
+  films,
+}: {
+  readonly film: FilmPlayer
+  readonly wish: VideoWish
+  readonly films: ReadFilms | null
+}) {
+  const time = useExportTime(film.player, wish, useWatchedValue(film.drawn), films)
   return (
     <p className="flex min-h-6 items-center gap-4 text-[length:var(--type-dense)] text-muted-foreground">
       <span className="w-14 shrink-0">{words.time}</span>
@@ -66,6 +88,7 @@ function Time({ film, wish }: { readonly film: FilmPlayer; readonly wish: VideoW
 
 function Progress({ making }: { readonly making: Extract<Making, { kind: "making" }> }) {
   const percent = Math.floor(making.share * 100)
+  const { row } = making
   return (
     <div className="flex flex-col gap-2">
       <div className="flex justify-between text-[length:var(--type-dense)] tabular-nums">
@@ -85,45 +108,127 @@ function Progress({ making }: { readonly making: Extract<Making, { kind: "making
           style={{ transform: `scaleX(${String(making.share)})` }}
         />
       </div>
+      {row === null ? null : (
+        <p className="text-[length:var(--type-dense)] text-foreground">
+          {filmShapeCopy.making(row.shape, row.at, row.count)}
+        </p>
+      )}
     </div>
   )
 }
 
+function Saves({ saves }: Pick<Done, "saves">) {
+  return (
+    <div className="flex items-center gap-4">
+      <span className="w-14 shrink-0 text-[length:var(--type-dense)] text-muted-foreground">
+        {filmShapeCopy.saveLabel}
+      </span>
+      <div className="grid flex-1 auto-cols-fr grid-flow-col gap-1">
+        {saves.map(({ shape, save }) => (
+          <Button
+            key={shape}
+            type="button"
+            variant="outline"
+            size="dense-dialog"
+            aria-label={filmShapeCopy.save(shape)}
+            onClick={save}
+          >
+            {filmShapeCopy.names[shape]}
+          </Button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+type Done = Exclude<Making, { kind: "idle" | "making" }>
+
+function once(read: FilmFormats["read"], view: doom.Doom): ReadFilms {
+  let films: ReturnType<ReadFilms> | null = null
+  const again = (reason: unknown) => {
+    films = null
+    throw reason
+  }
+  return () => (films ??= read(view).then((all) => all.map(({ film }) => film), again))
+}
+
+function harmIn({ saves, flashes }: Done, fps: number): string | null {
+  if (flashes.length === 0) return null
+  const partsOf = (shape: doom.FilmShape) =>
+    flashes
+      .filter((each) => each.shape === shape)
+      .map(({ from, to }) => [clockShown(from, fps), clockShown(to, fps)] as const)
+  const told = saves.map(({ shape }) => ({ shape, parts: partsOf(shape) })).filter(({ parts }) => parts.length > 0)
+  if (saves.length === 1) return words.flashes(told[0]!.parts)
+  return [...told.map(({ shape, parts }) => filmShapeCopy.flashes(shape, parts)), filmShapeCopy.flashHarm].join(" ")
+}
+
+function madeWords({ kind, saves }: Done): string | null {
+  if (kind === "failed") return null
+  if (kind === "stopped") return filmShapeCopy.stopped(saves.map(({ shape }) => shape))
+  return saves.length > 1 ? filmShapeCopy.allMade(saves.length) : words.made
+}
+
+function failedWords({ kind, row, saves }: Done): string | null {
+  if (kind !== "failed") return null
+  if (row === null) return words.failed
+  return filmShapeCopy.failed(
+    row.shape,
+    saves.map(({ shape }) => shape),
+  )
+}
+
 export function ExportControl({
+  client,
   film,
   name,
-  frames,
-  fps,
+  shown,
+  shape,
   onBusy,
   say,
 }: {
+  readonly client: EditorClient
   readonly film: FilmPlayer
   readonly name: string
-  readonly frames: number
-  readonly fps: number
+  readonly shown: AnyFilm
+  readonly shape: doom.FilmShape
   readonly onBusy: (busy: boolean) => void
   readonly say: (text: string) => void
 }) {
   const product = useOpenProduct()
+  const { made: first, all, read } = useFilmFormats(client)
   const [wish, setWish] = useState<VideoWish>({ size: 1080, quality: "best" })
+  const [wanted, setWanted] = useState(false)
+  const every = wanted && all.length > 1
+  const view = useViewWhile(client, every)
+  const films = useMemo(() => (every ? once(read, view) : null), [every, read, view])
   const { making, make, stop } = useFilmExport(film.player)
   const { kind } = making
-  const harm =
-    making.kind === "made" && making.flashes.length > 0
-      ? words.flashes(making.flashes.map(({ from, to }) => [clockShown(from, fps), clockShown(to, fps)]))
-      : null
+  const seconds = lengthOf(shown) / shown.fps
+  const done = making.kind === "idle" || making.kind === "making" ? null : making
+  const harm = done === null ? null : harmIn(done, shown.fps)
+  const failed = done === null ? null : failedWords(done)
+  const made = done === null ? null : madeWords(done)
+  const alone = done?.kind === "made" && done.saves.length === 1 ? done.saves[0]! : null
+  const about = every ? filmShapeCopy.about(seconds, all.length, wish.quality) : words.about(seconds, wish.quality)
   const latest = useRef({ onBusy, say })
   useEffect(() => {
     latest.current = { onBusy, say }
   })
   useEffect(() => {
     latest.current.onBusy(kind === "making")
-    if (kind === "made") latest.current.say(words.made)
-    if (kind === "failed") toast.refusal(words.failed)
+    if (made !== null) latest.current.say(made)
+    if (failed !== null) toast.refusal(failed)
     if (harm !== null) toast.refusal(harm)
-  }, [kind, harm])
+  }, [kind, made, failed, harm])
   useEffect(() => () => latest.current.onBusy(false), [])
   const percent = making.kind === "making" ? words.percent(Math.floor(making.share * 100)) : null
+  const file = exportBaseName(name, product)
+  const named = (each: doom.FilmShape) => `${file} ${filmShapeCopy.suffix(each)}.mp4`
+  const videos = async () =>
+    every
+      ? (await read(client.view())).map((each) => ({ ...each, name: named(each.shape) }))
+      : [{ shape, name: shape === first ? `${file}.mp4` : named(shape) }]
   return (
     <Popover>
       <PopoverTrigger
@@ -138,6 +243,15 @@ export function ExportControl({
             <Progress making={making} />
           ) : (
             <div className="flex flex-col gap-2">
+              {all.length > 1 ? (
+                <Choice
+                  label={filmShapeCopy.label}
+                  all={["this", "every"]}
+                  names={{ this: filmShapeCopy.names[shape], every: filmShapeCopy.every(all, shape) }}
+                  chosen={every ? "every" : "this"}
+                  onChoose={(each) => setWanted(each === "every")}
+                />
+              ) : null}
               <Choice
                 label={words.quality}
                 all={videoQualities}
@@ -152,41 +266,33 @@ export function ExportControl({
                 chosen={wish.size}
                 onChoose={(size) => setWish({ ...wish, size })}
               />
-              <Time film={film} wish={wish} />
+              <Time film={film} wish={wish} films={films} />
             </div>
           )}
-          {making.kind === "failed" ? (
-            <p className="text-[length:var(--type-dense)] text-danger-text">{words.failed}</p>
-          ) : (
+          {failed === null ? (
             <p className="text-[length:var(--type-dense)] text-pretty text-muted-foreground">
-              {making.kind === "making"
-                ? words.working
-                : making.kind === "made"
-                  ? words.made
-                  : words.about(frames / fps, wish.quality)}
+              {making.kind === "making" ? words.working : (made ?? about)}
             </p>
+          ) : (
+            <p className="text-[length:var(--type-dense)] text-pretty text-danger-text">{failed}</p>
           )}
           {harm === null ? null : (
             <p className="text-[length:var(--type-dense)] text-pretty text-danger-text">{harm}</p>
           )}
+          {done === null || alone !== null || done.saves.length === 0 ? null : <Saves saves={done.saves} />}
           <div className="flex justify-end gap-2">
-            {making.kind === "made" ? (
-              <Button type="button" variant="outline" size="dense-dialog" onClick={making.save}>
+            {alone === null ? null : (
+              <Button type="button" variant="outline" size="dense-dialog" onClick={alone.save}>
                 {words.again}
               </Button>
-            ) : null}
+            )}
             {making.kind === "making" ? (
               <Button key="stop" type="button" variant="outline" size="dense-dialog" onClick={stop}>
                 {words.stop}
               </Button>
             ) : (
-              <Button
-                key="make"
-                type="button"
-                size="dense-dialog"
-                onClick={() => void make(wish, `${exportBaseName(name, product)}.mp4`)}
-              >
-                {words.make}
+              <Button key="make" type="button" size="dense-dialog" onClick={() => void make(wish, videos)}>
+                {every ? filmShapeCopy.make : words.make}
               </Button>
             )}
           </div>

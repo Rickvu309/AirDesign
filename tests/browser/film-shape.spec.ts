@@ -1,4 +1,5 @@
-import { expect, type Page } from "@playwright/test"
+import { readFile } from "node:fs/promises"
+import { type Download, expect, type Page } from "@playwright/test"
 import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
 import { filmShapeCopy } from "../../apps/web/src/copy/film-shape-copy.ts"
 import { test } from "./api-stack"
@@ -79,4 +80,44 @@ test("a person looks at one film in three shapes, and starts one again from the 
   await stack.toolBlocks("airdesign_execute", { deck, script: `format({ to: "1:1" })\n${moved(card)}` }, cookie)
   await expect(button(filmShapeCopy.names.square)).toHaveAttribute("aria-pressed", "true")
   await expect.poll(() => pictured(page, [0.5, 0.8])).toBe("square card")
+})
+
+const pixelsIn = async (file: Download) => {
+  const bytes = await readFile(await file.path())
+  const at = bytes.indexOf("avc1", bytes.indexOf("stsd")) + 28
+  return `${file.suggestedFilename().match(/\w+\.mp4$/)![0]} ${String(bytes.readUInt16BE(at))} ${String(bytes.readUInt16BE(at + 2))}`
+}
+
+test("a person exports a video in every format with one press, and gets a file for each", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const words = filmCopy.export
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  const { deck, cookie } = await emptyFilm(page, context, stack)
+  const small = `const one = insert({ kind: "shot", name: "Words", beats: 1, ground: "${filmGrounds[0]}" })
+const card = insert({ parent: one, kind: "shape", shape: "rect", name: "Card", fill: "${filmGrounds[1]}", box: { x: 160, y: 340, w: 400, h: 400 } })
+;({ card })`
+  const made = await stack.toolBlocks("airdesign_execute", { deck, script: small }, cookie)
+  const { card } = JSON.parse(made[0]!.text!).result as { readonly card: string }
+  for (const to of ["9:16", "1:1"])
+    await stack.toolBlocks("airdesign_execute", { deck, script: `format({ to: "${to}" })\n${moved(card)}` }, cookie)
+  await page.goto(`/s/${deck}`)
+  await opened(page)
+  await page.getByRole("button", { name: words.action, exact: true }).click()
+  await page.getByRole("radio", { name: filmShapeCopy.every(["wide", "tall", "square"], "wide") }).click()
+  await page.getByRole("radio", { name: words.qualities.quick }).click()
+  await page.getByRole("radio", { name: words.sizes[720] }).click()
+  const files: Download[] = []
+  page.on("download", (file) => files.push(file))
+  await page.getByRole("button", { name: filmShapeCopy.make }).click()
+  await expect(page.getByText(filmShapeCopy.allMade(3)).first()).toBeVisible()
+  await expect(page.getByRole("button", { name: filmShapeCopy.save("square") })).toBeVisible()
+  await expect.poll(() => files.length).toBe(3)
+  expect(await Promise.all(files.map(pixelsIn))).toEqual([
+    "wide.mp4 1280 720",
+    "upright.mp4 720 1280",
+    "square.mp4 720 720",
+  ])
 })
