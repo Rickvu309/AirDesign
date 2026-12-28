@@ -38,7 +38,7 @@ export type ToolOutcome = {
   readonly screenshots?: readonly ResultBlock[]
 }
 
-function parsed(text: string): unknown {
+export function parsed(text: string): unknown {
   try {
     return JSON.parse(text)
   } catch {

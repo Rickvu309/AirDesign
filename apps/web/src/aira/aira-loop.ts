@@ -22,6 +22,7 @@ import { filmNow } from "@/aira/aira-film-note"
 import { askQuestion } from "@/aira/aira-ask-question"
 import { hasStep } from "@/aira/aira-called-steps"
 import { airaStep, withRun } from "@/aira/aira-step"
+import { pastTries } from "@/aira/aira-past-tries"
 import { callTool, closeRuns, stopTool, bringsRun } from "@/aira/aira-tool-call"
 import { personQuestion, personSaid, type Conversation } from "@/aira/aira-person"
 import type { AiraRequest, AiraTarget } from "@/aira/aira-target"
@@ -93,7 +94,13 @@ export type AiraEvent =
     }
   | { readonly type: "landed"; readonly run: string | undefined; readonly id: string; readonly deck: string }
   | { readonly type: "left"; readonly run: string; readonly rev: number }
-  | { readonly type: "end"; readonly end: AiraEnd; readonly usage?: WeekUsage | undefined; readonly pageClosed?: true }
+  | {
+      readonly type: "end"
+      readonly end: AiraEnd
+      readonly usage?: WeekUsage | undefined
+      readonly pageClosed?: true
+      readonly past?: readonly string[]
+    }
   | ({ readonly type: "undone" | "undo-stays"; readonly exchange: number } & UndoStays)
   | { readonly type: "undo-refused"; readonly exchange: number }
   | {
@@ -348,7 +355,7 @@ async function converse(
         if (run !== undefined) update({ type: "run-unplanned", run })
       }
       showText()
-      update({ type: "end", end: "done" })
+      update({ type: "end", end: "done", past: product === "motion" ? pastTries(chat) : [] })
       break
     }
     if (calls.length > 0) await untilStopped(opened, signal)
