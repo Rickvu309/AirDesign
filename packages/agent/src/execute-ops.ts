@@ -23,6 +23,7 @@ import { laidOnce } from "./read-nodes.js"
 import { imageNames, imageProblem, type NamedImage, type NamedImages, pictureSizes, withAsset } from "./named-image.js"
 import { onceIds } from "./once-ids.js"
 import { type Redrawn, redrawnBy } from "./redraw-truth.js"
+import { filmNames } from "./film-names.js"
 import { stepped, type OperationContext } from "./operation.js"
 import { type Ahead, restyleAhead, RestyleAhead, restyledFrom } from "./restyle-ahead.js"
 import { presentOnlyRefusal } from "./page-refusals.js"
@@ -459,6 +460,7 @@ export function contextOf(plan: Plan, op: number, verb: Verb): OperationContext 
     named: (name, ids) => {
       if (ids.length === 1 && typeof name === "string") plan.names.set(name, ids[0] as string)
     },
+    filmNames: () => filmNames(plan.host, plan.opened),
     read: () => {
       plan.read = true
     },

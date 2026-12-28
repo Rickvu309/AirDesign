@@ -1,11 +1,14 @@
 import { type Answer, hostRefused, refused, unadmitted } from "./answer.js"
 import type { DeckHost, Opened } from "./deck-host.js"
+import { firstName } from "./film-names.js"
 import type { Creation } from "./operation.js"
 import { templateImagesMissing, templateMissing } from "./template-ops.js"
 
 async function create(creation: Creation, once: string, host: DeckHost) {
-  if (creation.from !== undefined) return host.createFromDeck(creation.from, creation.start.name, once)
-  if (creation.template === undefined) return host.create(creation.start, once)
+  const name = await firstName(creation, host)
+  if (creation.from !== undefined) return host.createFromDeck(creation.from, name, once)
+  if (creation.template === undefined)
+    return host.create({ ...creation.start, ...(name === undefined ? {} : { name }) }, once)
   return host.createFromTemplate(creation.template, creation.start.name, once)
 }
 
