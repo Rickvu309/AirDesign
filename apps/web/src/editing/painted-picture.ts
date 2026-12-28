@@ -262,18 +262,3 @@ export function pictureSession(width: number, height: number): PictureSession {
     },
   }
 }
-
-export async function paintedElement(
-  element: ReactElement,
-  width: number,
-  height: number,
-  background: boolean,
-  ready: (host: Element) => boolean = () => true,
-): Promise<PaintedPicture> {
-  const session = pictureSession(width, height)
-  try {
-    return await session.paint(element, background, ready)
-  } finally {
-    session.close()
-  }
-}
