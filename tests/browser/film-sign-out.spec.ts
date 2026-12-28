@@ -4,7 +4,7 @@ import { test } from "./api-stack"
 import { filmGrounds } from "./film-editor-art"
 import { emptyFilm, opened } from "./film-editor-page"
 
-const script = `insert({ kind: "shot", name: "Words", beats: 64, ground: "${filmGrounds[0]}" })`
+const script = `insert({ kind: "shot", name: "Words", beats: 24, ground: "${filmGrounds[0]}" })`
 
 const heldIn = (page: Page) =>
   page.evaluate(async () => {
