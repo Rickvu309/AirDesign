@@ -44,7 +44,6 @@ const page = await vi.hoisted(async () => {
 const { createRoot } = await import("react-dom/client")
 const { default: MobileDeckView } = await import("./mobile-deck-view")
 const { filmCopy } = await import("@/copy/film-copy")
-const { homeCopy } = await import("@/copy/home-copy")
 const { productCopy } = await import("@/copy/product-copy")
 const { forgetOpeningDeck, openingDecks } = await import("@/lib/first-request")
 const { newFilePath } = await import("@/lib/new-file")
@@ -117,8 +116,8 @@ it("says when the account can't hold another file, and offers another try only w
   const remote = memoryDoomRemote(film)
   const create = vi.spyOn(remote, "create").mockResolvedValue({ ok: false, refusal: "limit" })
   await start(remote)
-  await says(homeCopy.deckFullTitle)
-  expect(host.textContent).toContain(homeCopy.deckFullBody)
+  await says(productCopy.deckFullTitle)
+  expect(host.textContent).toContain(productCopy.deckFullBody)
   expect(host.querySelector("main button")).toBeNull()
 
   await act(async () => root.unmount())
@@ -126,7 +125,7 @@ it("says when the account can't hold another file, and offers another try only w
   create.mockRestore()
   vi.spyOn(remote, "create").mockRejectedValueOnce(new TypeError("offline"))
   await start(remote)
-  await says(homeCopy.deckFullTitle)
+  await says(productCopy.deckFullTitle)
   const again = host.querySelector<HTMLElement>("main button")!
   expect(again.textContent).toBe(productCopy.payTryAgain)
   await act(async () => again.click())

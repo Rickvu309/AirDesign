@@ -109,7 +109,7 @@ it.each([
     return memory.create(body)
   })
   await show(remote)
-  expect(host.querySelector("h1")?.textContent).toBe(homeCopy.deckFullTitle)
+  expect(host.querySelector("h1")?.textContent).toBe(productCopy.deckFullTitle)
   expect(host.querySelector('[role="alert"]')?.textContent).toBe(why)
   expect(window.document.activeElement).toBe(tryAgain())
   await pressTryAgain()

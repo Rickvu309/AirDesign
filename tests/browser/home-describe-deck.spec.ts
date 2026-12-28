@@ -81,7 +81,7 @@ test("a new page the network dropped is made on Try again, once, in the size ask
   await page.getByRole("button", { name: homeCopy.newFile, exact: true }).click()
   await page.getByRole("menuitem", { name: homeCopy.kinds.page, exact: true }).click()
   await page.getByRole("menuitem", { name: pageSizeWords.story.name }).click()
-  await expect(page.getByRole("heading", { name: homeCopy.deckFullTitle })).toBeVisible()
+  await expect(page.getByRole("heading", { name: productCopy.deckFullTitle })).toBeVisible()
   const made = page.waitForResponse("**/doom/create")
   await page.getByRole("button", { name: productCopy.payTryAgain }).click()
   expect(await (await made).json()).toMatchObject({ ok: true, rev: 1 })

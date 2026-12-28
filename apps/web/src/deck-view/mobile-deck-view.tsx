@@ -24,7 +24,6 @@ import { EditorIcon } from "@/components/ui/editor-icons"
 import { Skeleton } from "@/components/ui/skeleton"
 import { airaFileCopy } from "@/copy/aira-copy"
 import { deckViewCopy, emptyDeckViewCopy } from "@/copy/deck-view-copy"
-import { homeCopy } from "@/copy/home-copy"
 import { pageLoadCopy } from "@/copy/page-load-copy"
 import { productCopy } from "@/copy/product-copy"
 import { slideViewCopy } from "@/copy/slide-view-copy"
@@ -451,8 +450,8 @@ export default function MobileDeckView({
   const [full, setFull] = useState(false)
   const [open] = useState(() => (asked === null ? making(() => setFull(true)) : openEditable))
   const failed = {
-    title: asked === null ? homeCopy.deckFullTitle : productCopy.deckOpenFailed,
-    body: full ? homeCopy.deckFullBody : productCopy.decksFailedBody,
+    title: asked === null ? productCopy.deckFullTitle : productCopy.deckOpenFailed,
+    body: full ? productCopy.deckFullBody : productCopy.decksFailedBody,
     again: !full,
   }
   return (

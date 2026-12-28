@@ -24,10 +24,9 @@ dependencies:
   - apps/web/src/lib
   - apps/web/src/samples
 enforce_folder_privacy: true
-public: [index.ts]
+public: [index.ts, film-talk.tsx]
 door:
   index.ts:
     film-screen.tsx: [FilmScreen]
-    film-talk.tsx: [FilmTalk]
 max_public_names: 3
 max_lines: 4650

@@ -1,1 +1,1 @@
-export { FilmTalk } from "./film/index.js"
+export { FilmTalk } from "./film/film-talk.js"

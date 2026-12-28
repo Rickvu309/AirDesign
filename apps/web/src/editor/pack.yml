@@ -39,7 +39,7 @@ public:
   - template-mode-screens.tsx
 door:
   film-talk.tsx:
-    film/index.ts: [FilmTalk]
+    film/film-talk.tsx: [FilmTalk]
   guest-page.tsx:
     guest/index.ts: [GuestPage, GuestView]
 max_public_names: 19
