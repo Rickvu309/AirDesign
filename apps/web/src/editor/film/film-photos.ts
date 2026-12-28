@@ -1,6 +1,5 @@
 import * as doom from "@airdesign/doom"
 import { photoBehind, placeBehind } from "@airdesign/taste"
-import { filmCopy } from "@/copy/film-copy"
 import { shotWrites } from "./film-writes"
 import type { PhotoCut, FilmRead } from "./read-film"
 
@@ -11,15 +10,23 @@ export type Cast = { readonly id: string; readonly material: Material | undefine
 
 const seen = 200
 const spelledLetters = 14
-const fromCamera = /^(img|dsc|pxl|photo|image|picture|screen|untitled|download)|\d{3}/i
+const screenLetters = 32
+const fromCamera = /^(img|dsc|pxl|photo|image|picture|screen|cleanshot|untitled|download)|\d{3}/i
 
-export function nameFor(file: string): string {
+export function nameFor(file: string, screen = false): string | undefined {
   const words = file
     .replace(/\.[^.]+$/, "")
     .replace(/[-_\s]+/g, " ")
     .trim()
   const name = `${words.slice(0, 1).toUpperCase()}${words.slice(1)}`
-  return name === "" || name.length > spelledLetters || fromCamera.test(name) ? filmCopy.photos.yours : name
+  const longest = screen ? screenLetters : spelledLetters
+  return name === "" || name.length > longest || fromCamera.test(name) ? undefined : name
+}
+
+export function freeName(name: string, taken: readonly string[]): string {
+  let free = name
+  for (let count = 2; taken.includes(free); count += 1) free = `${name} ${String(count)}`
+  return free
 }
 
 export const materialId = (photo: string): string => `photo-${photo.slice(0, 16)}`

@@ -1,7 +1,8 @@
+import { readFile } from "node:fs/promises"
 import { expect, type Page } from "@playwright/test"
 import { filmCopy } from "../../apps/web/src/copy/film-copy.ts"
 import { test } from "./api-stack"
-import { blue, green, newPhoto, openFilm, opened, corner, apart, showsGround } from "./film-editor-page"
+import { blue, emptyFilm, green, newPhoto, openFilm, opened, corner, apart, showsGround } from "./film-editor-page"
 
 const photosRow = (page: Page) => page.getByLabel(filmCopy.photos.title, { exact: true })
 const dropPhoto = async (page: Page, name: string) =>
@@ -88,6 +89,37 @@ test("a photo that can't be cut out moves whole, one that isn't a photo is refus
   await expect(row.getByRole("button", { name: photos.use("Pebble") })).toHaveAttribute("aria-pressed", "true")
   expect(stack.photos.asked()).toBe(asked)
   await expect(page.getByRole("button", { name: photos.cutOut, exact: true })).toHaveCount(0)
+})
+
+test("screenshots stay whole and are named after their headline, and a name somebody gave a file stays", async ({
+  page,
+  context,
+  stack,
+}) => {
+  const { photos } = filmCopy
+  const { deck } = await emptyFilm(page, context, stack)
+  await page.goto(`/s/${deck}`)
+  const side = page.locator("[data-editor-panel]")
+  const tray = side.locator("[data-film-tray-picture]")
+  stack.photos.shows(["Orders today", "New order", "Weekly plan"])
+  const screen = async (name: string, fixture: string) => ({
+    name,
+    mimeType: "image/png",
+    buffer: await readFile(`tests/browser/fixtures/${fixture}.png`),
+  })
+  stack.photos.hold()
+  await side
+    .locator("input[type=file]")
+    .setInputFiles([
+      await screen("Screenshot 2026-12-28 at 10.02.14.png", "airdesign-editor"),
+      await screen("team-lunch.png", "airdesign-home"),
+    ])
+  await expect(tray.getByAltText("Orders today")).toBeVisible()
+  await expect(tray.getByRole("img")).toHaveCount(2)
+  await expect(tray.nth(1).getByAltText("Team lunch")).toBeVisible()
+  await expect(tray.getByText(photos.sending)).toHaveCount(0)
+  await expect(tray.getByText(photos.cutting)).toHaveCount(0)
+  stack.photos.release()
 })
 
 async function watchDrawing(page: Page) {

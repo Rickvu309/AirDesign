@@ -12,6 +12,7 @@ import { cn } from "@/lib/class-names"
 import { composing } from "@/lib/composing"
 import { attachmentAccept, type AttachmentDetails } from "@/aira/aira-attachments"
 import { AiraFileChips } from "@/aira/aira-file-chips"
+import { recordingAccept } from "@/aira/use-brought-files"
 import "./aira-composer.css"
 
 const buttonRing = "outline-hidden"
@@ -65,6 +66,7 @@ export function AiraComposer({
   holding = false,
   fileError,
   dropping,
+  recordings = false,
   onFiles,
   onRemove,
   onDraft,
@@ -88,6 +90,7 @@ export function AiraComposer({
   holding?: boolean
   fileError: string | undefined
   dropping: boolean
+  recordings?: boolean
   onFiles: (files: readonly File[]) => void
   onRemove: (index: number) => void
   onDraft: (text: string) => void
@@ -181,7 +184,7 @@ export function AiraComposer({
               type="file"
               hidden
               multiple
-              accept={attachmentAccept}
+              accept={recordings ? `${attachmentAccept},${recordingAccept}` : attachmentAccept}
               aria-label={airaCopy.attachFiles}
               onChange={(event) => {
                 onFiles(Array.from(event.currentTarget.files ?? []))

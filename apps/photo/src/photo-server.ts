@@ -19,7 +19,7 @@ export type PhotoServerOptions = {
 }
 
 const filmPaths = ["/recording", "/shots"]
-const paths = ["/cut-out", "/erase", "/place", "/split", ...filmPaths]
+const paths = ["/cut-out", "/erase", "/place", "/split", "/words", ...filmPaths]
 const defaultPlaces = 4
 const defaultFilmPlaces = 2
 const defaultBodyBytes = 60_000_000
@@ -148,7 +148,7 @@ async function splitAsk(req: IncomingMessage, query: URLSearchParams, most: numb
     throw wrong
   if (words.reduce((sum, line) => sum + line.length, 0) > mostLetters)
     throw new Refused(400, `words holds at most ${String(mostLetters)} letters.`)
-  return { op: "split", crop, image: await image.bytes(), words }
+  return { op: "split", crop, image: await image.bytes(), words, spare: query.has("spare") }
 }
 
 function filmAsked(url: URL): Asked | undefined {
@@ -177,14 +177,13 @@ export function photoServer(options: PhotoServerOptions): Server {
     res.end(JSON.stringify(value))
   }
 
-  const askOf = (req: IncomingMessage, url: URL) =>
-    url.pathname === "/erase"
-      ? eraseAsk(req, bodyBytes)
-      : url.pathname === "/place"
-        ? placeAsk(req, url.searchParams, bodyBytes)
-        : url.pathname === "/split"
-          ? splitAsk(req, url.searchParams, bodyBytes)
-          : cutOutAsk(req, url.searchParams, bodyBytes)
+  const askOf = async (req: IncomingMessage, { pathname, searchParams }: URL): Promise<PhotoAsk> => {
+    if (pathname === "/erase") return eraseAsk(req, bodyBytes)
+    if (pathname === "/place") return placeAsk(req, searchParams, bodyBytes)
+    if (pathname === "/split") return splitAsk(req, searchParams, bodyBytes)
+    if (pathname === "/words") return { op: "words", image: await bodyOf(req, bodyBytes) }
+    return cutOutAsk(req, searchParams, bodyBytes)
+  }
 
   const served = async (req: IncomingMessage, res: ServerResponse, url: URL): Promise<void> => {
     const left = new AbortController()
@@ -209,6 +208,7 @@ export function photoServer(options: PhotoServerOptions): Server {
         const { sheets, ...split } = done.split
         return say(res, 200, { ...split, sheets: sheets.map((sheet) => Buffer.from(sheet).toString("base64")) })
       }
+      if ("words" in done) return say(res, 200, done)
       if (!("png" in done)) throw new Refused(500, "The picture could not be edited.")
       res.writeHead(200, { "content-type": "image/png", "content-length": done.png.byteLength })
       res.end(done.png)

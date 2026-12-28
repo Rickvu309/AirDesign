@@ -2,6 +2,7 @@ import { Tensor } from "onnxruntime-node"
 
 import { cubic, resample, shrinkOrGrow } from "../resample.ts"
 import type { Bitmap, Box, Line } from "./kinds.ts"
+import { Known, mark } from "./known.ts"
 
 export type TextRuns = {
   readonly find: (feed: Tensor) => Promise<Float32Array>
@@ -21,6 +22,10 @@ const swell = 1.4
 const readHigh = 48
 const shared = 200
 const nearlyOne = 1.4
+
+type Read = Omit<Line, "box">
+const linesKnown = new Known<TextRuns, Read>(4_000)
+const boxesKnown = new Known<TextRuns, readonly Box[]>(40)
 
 const rounded = (value: number) => Math.max(step, Math.round(value / step) * step)
 
@@ -78,7 +83,8 @@ export function cutFrom({ rgb, width, height }: Bitmap, { x, y, w, h }: Box): Bi
   return { rgb: out, ...size }
 }
 
-export async function readLine(picture: Bitmap, box: Box, { read, letters }: TextRuns): Promise<Line> {
+export async function readLine(picture: Bitmap, box: Box, runs: TextRuns): Promise<Line> {
+  const { read, letters } = runs
   const part = cutFrom(picture, box)
   const wide = Math.max(readHigh, Math.round((readHigh * part.width) / part.height))
   const pixels = resample(
@@ -88,6 +94,9 @@ export async function readLine(picture: Bitmap, box: Box, { read, letters }: Tex
     part.height > readHigh ? shrinkOrGrow(part.height, readHigh) : cubic(part.height, readHigh),
     Uint8ClampedArray,
   )
+  const key = `${String(wide)} ${mark(pixels)}`
+  const known = linesKnown.get(runs, key)
+  if (known !== undefined) return { box, ...known }
   const each = wide * readHigh
   const feed = new Float32Array(each * 3)
   for (let at = 0; at < each; at += 1)
@@ -105,26 +114,30 @@ export async function readLine(picture: Bitmap, box: Box, { read, letters }: Tex
     }
     last = best
   }
-  return { box, text: text.trim(), sure: count === 0 ? 0 : sum / count, weakest }
+  return { box, ...linesKnown.keep(runs, key, { text: text.trim(), sure: count === 0 ? 0 : sum / count, weakest }) }
 }
 
-async function boxesOf(picture: Bitmap, { find }: TextRuns): Promise<Box[]> {
+async function boxesOf(picture: Bitmap, runs: TextRuns): Promise<readonly Box[]> {
   const long = Math.max(picture.width, picture.height)
   const scale = Math.min(mostGrown, Math.min(longest, Math.max(shortest, long)) / long)
   const [wide, high] = [rounded(picture.width * scale), rounded(picture.height * scale)]
   const pixels = sized(picture, wide, high)
+  const key = [picture.width, picture.height, wide, mark(pixels)].join(" ")
+  const known = boxesKnown.get(runs, key)
+  if (known !== undefined) return known
   const each = wide * high
   const feed = new Float32Array(each * 3)
   for (let at = 0; at < each; at += 1)
     for (let part = 0; part < 3; part += 1)
       feed[part * each + at] = (pixels[at * 3 + 2 - part]! / 255 - mean[part]!) / spread[part]!
-  const found = await find(new Tensor("float32", feed, [1, 3, high, wide]))
+  const found = await runs.find(new Tensor("float32", feed, [1, 3, high, wide]))
   const [across, down] = [picture.width / wide, picture.height / high]
-  return boxesIn(found, wide, high).map(({ x, y, w, h }) => {
+  const boxes = boxesIn(found, wide, high).map(({ x, y, w, h }) => {
     const [left, top] = [Math.max(0, x * across), Math.max(0, y * down)]
     const [right, bottom] = [Math.min(picture.width, (x + w) * across), Math.min(picture.height, (y + h) * down)]
     return { x: left, y: top, w: right - left, h: bottom - top }
   })
+  return boxesKnown.keep(runs, key, boxes)
 }
 
 function bandsOf({ width, height }: Bitmap): { readonly y: number; readonly h: number }[] {

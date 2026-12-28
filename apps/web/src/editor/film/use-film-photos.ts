@@ -1,3 +1,4 @@
+import { readStoredPicture } from "@airdesign/catalog"
 import * as doom from "@airdesign/doom"
 import { placeMedia } from "@airdesign/live"
 import { photoColors } from "@airdesign/taste"
@@ -5,12 +6,15 @@ import { useEffect, useRef, useState } from "react"
 import { toast } from "@/components/ui/toast"
 import { filmCopy } from "@/copy/film-copy"
 import { picturePixels, rasterOf, readPicture } from "@/editing/picture-file"
+import { type PictureKind, pictureKind } from "@/editing/picture-kind"
 import { mediaUrl, readViews } from "@/editing/use-asset-urls"
 import type { EditorClient } from "../deck-session/index"
-import { photoAsk } from "../photo-edit/index"
+import { photoAsk, photoScreen } from "../photo-edit/index"
+import { posterOf, recordingFor } from "./film-recording"
 import {
   castOf,
   castWrites,
+  freeName,
   isLifted,
   isWhole,
   type Material,
@@ -25,8 +29,10 @@ import { isPhotoCut, type PhotoCut, readFilm } from "./read-film"
 
 const words = filmCopy.photos
 const drawnSide = 1400
+const nameMs = { screen: 4_000, unsure: 12_000 }
 
 export type ComingPhoto = {
+  readonly kind: "screen" | "photo" | "recording"
   readonly key: number
   readonly name: string
   readonly url: string
@@ -34,6 +40,7 @@ export type ComingPhoto = {
   readonly cutting: boolean
 }
 type Working = ComingPhoto & { readonly stop: AbortController }
+type Shown = { readonly screen: boolean; readonly name: string | null }
 
 const materialWrite = (view: doom.Doom, id: string, value: Material): doom.Write => ({
   node: doom.deckNode(view)!.id,
@@ -49,6 +56,15 @@ const numberOf = (view: doom.Doom, slide: doom.NodeId | undefined) =>
     .filter((each) => doom.propOf(each, "skipped") !== true)
     .findIndex(({ id }) => id === slide) + 1
 
+async function shownOn(deck: string, photo: string, kind: PictureKind, signal: AbortSignal): Promise<Shown> {
+  const guess = { screen: kind === "screen", name: null }
+  const asset = kind === "photo" ? undefined : readStoredPicture(photo)
+  if (kind === "photo" || asset === undefined) return guess
+  const answer = await photoScreen(deck, asset, AbortSignal.any([signal, AbortSignal.timeout(nameMs[kind])]))
+  if (!answer.ok) return guess
+  return { screen: kind === "screen" ? answer.lines > 0 : answer.screen, name: answer.name }
+}
+
 const readPhoto = async (file: Blob) => {
   try {
     const picture = await readPicture(file)
@@ -56,6 +72,11 @@ const readPhoto = async (file: Blob) => {
   } catch {
     return "unread"
   }
+}
+
+const opened = async (file: Blob) => {
+  const picture = await readPhoto(file)
+  return [picture, typeof picture === "string" ? "photo" : await pictureKind(picture.bytes)] as const
 }
 
 export function useFilmPhotos(
@@ -117,7 +138,13 @@ export function useFilmPhotos(
   const land = (id: string, brought: Material, slide: doom.NodeId | undefined, was: string | undefined) => {
     const { wide, cuts } = film()
     const held = materialIn(wide, id)
-    const material = held === undefined || (isWhole(held) && !isWhole(brought)) ? { ...held, ...brought } : held
+    const taken = doom.materialsOf(wide).map(([, { name }]) => name)
+    const material =
+      held === undefined
+        ? { ...brought, name: freeName(brought.name, taken) }
+        : isWhole(held) && !isWhole(brought)
+          ? { ...held, ...brought }
+          : held
     const cut = cuts.find((each) => each.slide === slide)
     const lead = cut === undefined ? undefined : castOf(wide, cut.kept)
     const shown = cut !== undefined && lead !== undefined && lead.id === was
@@ -129,12 +156,14 @@ export function useFilmPhotos(
     if (shown) latest.current.landed(cut.slide)
   }
 
-  const lifting = async (name: string, asset: string, bytes: Uint8Array, signal: AbortSignal) => {
-    const held = materialIn(film().wide, materialId(asset))
-    if (held !== undefined && !isWhole(held)) return held
+  const lifting = async (name: string, asset: string, bytes: Uint8Array, screen: boolean, signal: AbortSignal) => {
+    const { wide } = film()
+    const held = materialIn(wide, materialId(asset))
+    if (held !== undefined && (screen || !isWhole(held))) return held
     const pixels = await pixelsOf(bytes)
-    const whole = wholePhoto(name, asset, photoColors(pixels ?? []), pixels !== undefined && isLifted(pixels))
-    if (!isWhole(whole)) return whole
+    const lifted = pixels !== undefined && isLifted(pixels)
+    const whole = wholePhoto(name, asset, photoColors(pixels ?? []), lifted)
+    if (screen || !isWhole(whole)) return whole
     const cut = await cutOf(photoAsk(deck), asset, signal)
     if (signal.aborted) return whole
     if (typeof cut === "string") {
@@ -150,23 +179,37 @@ export function useFilmPhotos(
     return pixels === undefined ? undefined : photoColors(pixels)
   }
 
-  const bring = async (file: File, slide: doom.NodeId | undefined) => {
+  const arriving = (thing: Omit<Working, "cutting">) => {
+    const { key, url } = thing
+    setComing((held) => [...held, { ...thing, cutting: false }].toSorted((one, other) => one.key - other.key))
+    return {
+      change: (now: Partial<ComingPhoto>) =>
+        setComing((held) => held.map((each) => (each.key === key ? { ...each, ...now } : each))),
+      gone: () => {
+        URL.revokeObjectURL(url)
+        setComing((held) => held.filter((each) => each.key !== key))
+      },
+    }
+  }
+
+  const bring = async (file: File, slide: doom.NodeId | undefined, before: Promise<void>, pass: () => void) => {
+    const key = next.current++
     const { wide, cuts } = film()
     const cut = cuts.find((each) => each.slide === slide)
     const was = cut === undefined ? undefined : castOf(wide, cut.kept).id
     const stop = new AbortController()
     const signal = AbortSignal.any([stop.signal, left.current.signal])
     setOpening((now) => now + 1)
-    const picture = await readPhoto(file).finally(() => setOpening((now) => now - 1))
+    const [picture, kind] = await opened(file).finally(() => setOpening((now) => now - 1))
     if (signal.aborted) return
     if (typeof picture === "string") {
       toast.refusal(words.refused[picture])
       return
     }
-    const key = next.current++
-    const name = nameFor(file.name)
+    const own = nameFor(file.name, kind !== "photo")
+    const name = own ?? (kind === "photo" ? words.yours : words.screen)
     const url = mediaUrl(picture.bytes) ?? ""
-    setComing((held) => [...held, { key, name, url, file, cutting: false, stop }])
+    const { change, gone } = arriving({ key, name, kind: kind === "photo" ? "photo" : "screen", url, file, stop })
     latest.current.say(words.adding(name))
     try {
       const asset = await placeMedia(deck, picture.bytes, signal, "own").catch(() => undefined)
@@ -175,15 +218,46 @@ export function useFilmPhotos(
         toast.refusal(words.refused.unsent)
         return
       }
-      setComing((held) => held.map((each) => (each.key === key ? { ...each, cutting: true } : each)))
-      const material = await lifting(name, asset, picture.bytes, signal)
+      const shown = await shownOn(deck, asset, kind, signal)
+      if (signal.aborted) return
+      if (!shown.screen) {
+        change({ kind: "photo", cutting: true })
+        void before.then(pass)
+      }
+      const called = own ?? (shown.screen ? (shown.name ?? words.screen) : words.yours)
+      const material = await lifting(called, asset, picture.bytes, shown.screen, signal)
+      if (shown.screen) await before
       if (signal.aborted) return
       const id = materialId(asset)
       files.current.set(id, [...(files.current.get(id) ?? []), file])
       land(id, material, slide, was)
     } finally {
-      URL.revokeObjectURL(url)
-      setComing((held) => held.filter((each) => each.key !== key))
+      gone()
+    }
+  }
+
+  const record = async (file: File): Promise<string | undefined> => {
+    const stop = new AbortController()
+    const signal = AbortSignal.any([stop.signal, left.current.signal])
+    const name = nameFor(file.name, true) ?? words.recording
+    const { change, gone } = arriving({ key: next.current++, name, kind: "recording", url: "", file, stop })
+    latest.current.say(words.adding(name))
+    let poster = ""
+    void posterOf(file, signal).then((picture) => {
+      if (picture === null || signal.aborted) return
+      poster = URL.createObjectURL(picture)
+      change({ url: poster })
+    })
+    try {
+      const kept = await recordingFor(deck, file, signal)
+      if (signal.aborted) return undefined
+      if ("told" in kept) return kept.told
+      toast.refusal(kept.refusal)
+      return undefined
+    } finally {
+      stop.abort()
+      URL.revokeObjectURL(poster)
+      gone()
     }
   }
 
@@ -214,8 +288,15 @@ export function useFilmPhotos(
     busy: opening > 0 || coming.length > 0,
     cutting,
     add: (files: readonly File[], slide: doom.NodeId | undefined) => {
-      for (const [at, file] of files.entries()) void bring(file, at === 0 ? slide : undefined)
+      let before = Promise.resolve()
+      for (const [at, file] of files.entries()) {
+        const earlier = before
+        before = new Promise((pass) => {
+          void bring(file, at === 0 ? slide : undefined, earlier, pass).finally(() => earlier.then(pass))
+        })
+      }
     },
+    record,
     stop: (key: number) => {
       coming.find((each) => each.key === key)?.stop.abort()
       setComing((held) => held.filter((each) => each.key !== key))

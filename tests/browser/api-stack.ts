@@ -141,6 +141,7 @@ async function deployedStack(production: Production): Promise<Stack> {
       hold: localOnly("photos"),
       release: localOnly("photos"),
       refuse: localOnly("photos"),
+      shows: localOnly("photos"),
       asked: localOnly("photos"),
     },
     serverPaints: localOnly("serverPaints"),

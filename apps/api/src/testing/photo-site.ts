@@ -7,6 +7,7 @@ export type PhotoSite = {
   readonly hold: () => void
   readonly release: () => void
   readonly refuse: (refusal: Extract<Served, { readonly ok: false }>["refusal"] | null) => void
+  readonly shows: (texts: readonly string[]) => void
   readonly asked: () => number
 }
 
@@ -20,6 +21,7 @@ export function photoSite(): PhotoSite {
   let open = () => {}
   let refused: Extract<Served, { readonly ok: false }>["refusal"] | null = null
   let asked = 0
+  let lines: readonly object[] = []
   const answered = async (make: () => Promise<Served>): Promise<Served> => {
     asked += 1
     const refusal = refused
@@ -34,6 +36,9 @@ export function photoSite(): PhotoSite {
       })
     },
     release: () => open(),
+    shows: (texts) => {
+      lines = texts.map((text, at) => ({ text, sure: true, box: { x: 0, y: at * 40, w: 90, h: 40 - at } }))
+    },
     refuse: (next) => {
       refused = next
     },
@@ -61,6 +66,10 @@ export function photoSite(): PhotoSite {
         }),
       place: () => answered(async () => ({ ok: false, refusal: "service" })),
       split: () => answered(async () => ({ ok: false, refusal: "service" })),
+      words: async () => ({
+        ok: true,
+        bytes: Buffer.from(JSON.stringify({ width: 400, height: 40 * lines.length, words: lines })),
+      }),
       recording: () => answered(async () => ({ ok: false, refusal: "service" })),
     },
   }

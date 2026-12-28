@@ -31,6 +31,7 @@ import { useAiraFileDrop } from "@/aira/use-aira-file-drop"
 import type { Attachment } from "@/aira/aira-attachments"
 import { useHeldSend } from "@/aira/use-held-send"
 import { useAiraFiles } from "@/aira/use-aira-files"
+import { useBroughtFiles } from "@/aira/use-brought-files"
 import { askToNotify, canAskToNotify, isLongRun, notifyFinished } from "@/aira/aira-notice"
 import { useKeptDraft } from "@/aira/aira-draft"
 import { useOpenProduct } from "@/lib/open-product"
@@ -136,6 +137,7 @@ export function AiraPanel({
         ? airaCopy.malformedBlocked
         : limit
   useAiraNow({ ...airaNow(chat.exchanges, answering, !busy && queued.length === 0), closed: off || notOffered }, onNow)
+  const { coming, attach } = useBroughtFiles(photos, attached, blocked === undefined && !working, () => release())
   const { dropping, transfer } = useAiraFileDrop(blocked === undefined && !working && !attached.reading, attach)
   const empty = chat.exchanges.length === 0
   const open = empty && !off && !notOffered ? opening : undefined
@@ -307,7 +309,6 @@ export function AiraPanel({
     setDraft(text)
     field.current?.focus()
   }
-  const coming = photos?.coming === true
   const { held, hold, release } = useHeldSend(coming || attached.reading, submit)
   useAiraRemote(remote, { ask, attach: (files) => void attach(files), release, setDraft, field, stopper })
 
@@ -345,13 +346,6 @@ export function AiraPanel({
       setDraft("")
       attached.clear()
     }
-  }
-
-  function attach(picked: readonly File[]) {
-    const pictures = picked.filter(({ type }) => type.startsWith("image/"))
-    photos?.take(pictures)
-    const kept = photos !== undefined && pictures.length === picked.length
-    return attached.attach(picked, blocked === undefined && !working, kept)
   }
 
   async function undo(exchange: number, focus = true) {
@@ -519,6 +513,7 @@ export function AiraPanel({
         reading={attached.reading}
         holding={held}
         dropping={dropping}
+        recordings={photos !== undefined}
         fileError={attached.error}
         onFiles={(picked) => void attach(picked)}
         onRemove={(index) => {

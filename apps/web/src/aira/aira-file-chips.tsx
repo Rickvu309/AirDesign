@@ -1,8 +1,9 @@
-import { FileText, Image, X } from "lucide-react"
+import { FileText, Image, Video, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { airaCopy } from "@/copy/aira-copy"
 import { cn } from "@/lib/class-names"
 import type { AttachmentDetails } from "@/aira/aira-attachments"
+import { isRecording } from "@/aira/use-brought-files"
 
 const sizeNumber = new Intl.NumberFormat("en", { maximumFractionDigits: 1 })
 
@@ -27,7 +28,7 @@ export function AiraFileChips({
   return (
     <ul aria-label={airaCopy.attachedFiles} className={cn("flex max-w-full flex-wrap gap-1.5", className)}>
       {files.map(({ name, bytes, kind }, index) => {
-        const Icon = kind === "image" ? Image : FileText
+        const Icon = kind === "image" ? Image : isRecording({ type: "", name }) ? Video : FileText
         return (
           <li
             key={index}

@@ -20,6 +20,7 @@ export type AiraRemote = {
 
 export type AiraPhotos = {
   readonly take: (files: readonly File[]) => void
+  readonly record: (file: File) => Promise<string | undefined>
   readonly coming: boolean
   readonly tray?: (onRemoved: (files: readonly File[]) => void) => ReactNode
 }

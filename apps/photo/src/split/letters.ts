@@ -1,6 +1,7 @@
 import type { Ink } from "./ink.ts"
 import type { Bitmap, Rgb } from "./kinds.ts"
 import { type Cut, inked, type Placed, type Shaped } from "./faces.ts"
+import { Known, mark } from "./known.ts"
 
 export type Look = Placed & { readonly text: string; readonly cut: Cut; readonly wrong: number; readonly colour: Rgb }
 export type Shown = {
@@ -9,6 +10,7 @@ export type Shown = {
   readonly h: number
   readonly sum: number
   readonly ink: Ink
+  readonly mark: string
 }
 
 export const rim = 2
@@ -36,7 +38,7 @@ export function shownIn({ rgb, width, height }: Bitmap, ink: Ink): Shown | null 
       cover[row * w + column] = own
       sum += own
     }
-  return { cover, w, h, sum, ink }
+  return { cover, w, h, sum, ink, mark: [box.x, box.y, box.w, ...behind, ...colour, mark(cover)].join(" ") }
 }
 
 type Match = { readonly wrong: number; readonly gain: number }
@@ -54,12 +56,16 @@ function matched({ cover, w, h, sum }: Shown, shaped: Shaped, placed: Placed): M
   return { wrong: off / sum + Math.max(0, gain - usual) * 0.4, gain }
 }
 
-export function lookOf(
-  shown: Shown,
-  cut: Cut,
-  text: string,
-  { sizes, quick = false }: { readonly sizes?: readonly number[]; readonly quick?: boolean } = {},
-): Look | null {
+type Within = { readonly sizes?: readonly number[]; readonly quick?: boolean }
+const looksKnown = new Known<Cut, Look | null>(2_000)
+
+export function lookOf(shown: Shown, cut: Cut, text: string, within: Within = {}): Look | null {
+  const key = JSON.stringify([shown.mark, within.quick === true, within.sizes ?? [], text])
+  const known = looksKnown.get(cut, key)
+  return known === undefined ? looksKnown.keep(cut, key, fitted(shown, cut, text, within)) : known
+}
+
+function fitted(shown: Shown, cut: Cut, text: string, { sizes, quick = false }: Within): Look | null {
   const shaped = cut.shape(text)
   if (shaped === null) return null
   const { ink } = shown

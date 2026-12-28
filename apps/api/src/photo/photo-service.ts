@@ -27,7 +27,8 @@ export type PhotoService = {
   readonly cutOut: (upright: Uint8Array, asked: NonNullable<PhotoRecipe["cutOut"]>) => Promise<Served>
   readonly erase: (upright: Uint8Array, mask: Uint8Array) => Promise<Served>
   readonly place: (upright: Uint8Array, asked: PlaceAsk) => Promise<Served>
-  readonly split: (picture: Uint8Array, asked: SplitAsk) => Promise<Served>
+  readonly split: (picture: Uint8Array, asked: SplitAsk, spare?: boolean) => Promise<Served>
+  readonly words: (picture: Uint8Array) => Promise<Served>
   readonly recording: (film: () => AsyncIterable<Uint8Array>, at?: readonly number[]) => Promise<Served>
 }
 
@@ -124,13 +125,18 @@ export function photoService(
       const body = blob(upright, "image/jpeg")
       return asked(`place?${query.toString()}`, { body, type: "image/jpeg" }, isJson)
     },
-    split: (picture, { crop, words }) => {
+    split: (picture, { crop, words }, spare = false) => {
       const form = new FormData()
       form.set("image", blob(picture, "application/octet-stream"), "image")
       for (const line of words) form.append("words", line)
-      const query = crop === undefined ? "" : `?box=${[crop.x, crop.y, crop.w, crop.h].join(",")}`
-      return asked(`split${query}`, { body: form }, isJson)
+      const query = [
+        ...(crop === undefined ? [] : [`box=${[crop.x, crop.y, crop.w, crop.h].join(",")}`]),
+        ...(spare ? ["spare=1"] : []),
+      ].join("&")
+      return asked(query === "" ? "split" : `split?${query}`, { body: form }, isJson)
     },
+    words: (picture) =>
+      asked("words", { body: blob(picture, "application/octet-stream"), type: "application/octet-stream" }, isJson),
     recording: (film, at) =>
       asked(
         at === undefined ? "recording" : `shots?at=${at.join(",")}&wide=${String(widestMoment)}`,

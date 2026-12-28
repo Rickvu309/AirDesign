@@ -42,6 +42,7 @@ async function filmed(answer?: () => Promise<Served>, product: "motion" | "deck"
     erase: never,
     place: never,
     split: never,
+    words: never,
     recording: async (film, at) => {
       const parts: Uint8Array[] = []
       for await (const part of film()) parts.push(part)

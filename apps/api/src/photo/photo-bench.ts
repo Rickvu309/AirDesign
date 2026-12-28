@@ -9,7 +9,9 @@ import type { OriginalStore } from "../platform/original-store.js"
 import type { Sql } from "../platform/pool.js"
 import { busy, DrawingBudget, PictureWorker, pictureLimits, spent } from "../platform/svg-draw.js"
 import type { Finished, FinishAsk, PhotoAsk, Place, Recorded, Shaded, ShadowAsk, Upright } from "./photo-asks.js"
+import { Ahead } from "./photo-ahead.js"
 import { KeptAnswers } from "./photo-kept.js"
+import { isSaid, isScreen, type ReadPicture, screenName } from "./photo-screen.js"
 import type { PhotoService, PlaceAsk, Served, SplitAsk } from "./photo-service.js"
 
 export const photoRefusals = {
@@ -67,6 +69,7 @@ type Sheeted = SplitPart extends infer Part
     ? Omit<Part, "sheet"> & { readonly sheet: number }
     : Part
   : never
+type Sheets = { readonly sheets: readonly string[]; readonly layers: readonly Sheeted[] }
 type Parted = { readonly width: number; readonly height: number; readonly clear: boolean }
 type Split = Parted & {
   readonly ok: true
@@ -122,13 +125,32 @@ function late(ms: number): {
   return { over, left: () => left, stop: () => clearTimeout(timer) }
 }
 
+type ScreenSeen = {
+  readonly ok: true
+  readonly screen: boolean
+  readonly lines: number
+  readonly name: string | null
+}
+export const spareLane = "spare"
+const mayTryAgain: ReadonlySet<PhotoRefused["refusal"]> = new Set(["split", "busy"])
+
+const splitKey = (asset: string, words: readonly string[], crop?: SplitAsk["crop"]) =>
+  JSON.stringify(["split", asset, crop ?? null, words])
+
 export class PhotoBench {
   private readonly service: PhotoService | undefined
   private readonly worker: PictureWorker
   private readonly answers = new KeptAnswers()
+  private readonly ahead: Ahead
+  private readonly splitting = new Map<string, Promise<unknown>>()
 
-  constructor(service?: PhotoService, worker = new PictureWorker({ file: childFile, limits, budget: photoBudget })) {
+  constructor(
+    service?: PhotoService,
+    worker = new PictureWorker({ file: childFile, limits, budget: photoBudget }),
+    quietMs?: number,
+  ) {
     this.service = service
+    this.ahead = new Ahead(quietMs)
     this.worker = worker
   }
 
@@ -248,17 +270,29 @@ export class PhotoBench {
     return { ok: true, works: true, props: answer.props, depth: kept.sha256, fresh: kept.fresh }
   }
 
-  private async parted(lane: string, asset: string, bytes: Uint8Array, ask: SplitAsk, left: () => boolean) {
+  private async parted(
+    lane: string,
+    asset: string,
+    bytes: Uint8Array,
+    { crop, words }: SplitAsk,
+    left: () => boolean,
+    spare = false,
+  ): Promise<Extract<Served, { readonly ok: true }> | PhotoRefused> {
     const { service } = this
     if (service === undefined) return refused("split")
+    const keyWith = (lines: readonly string[]) => splitKey(asset, lines, crop)
+    if (crop === undefined && !spare) await this.splitting.get(asset)
+    const plain = words.length === 0 ? undefined : await this.answers.held(keyWith([]))
+    if (plain !== undefined && isSaid((JSON.parse(Buffer.from(plain).toString()) as Sheets).layers, words))
+      return { ok: true, bytes: plain }
     const type = mediaTypeOf(bytes)
     const upright =
       type === "image/png" || type === "image/webp"
         ? { bytes }
         : await this.asked<Upright>(lane, { kind: "upright", bytes, whole: true })
     if ("ok" in upright) return upright
-    const key = JSON.stringify(["split", asset, ask])
-    const answer = await this.served(key, () => service.split(upright.bytes, ask), left)
+    const ask = { words, ...(crop === undefined ? {} : { crop }) }
+    const answer = await this.served(keyWith(words), () => service.split(upright.bytes, ask, spare), left)
     if (answer.ok) return answer
     return answer.refusal === "service" ? refused("split") : answer.refusal === "size" ? refused("large") : answer
   }
@@ -276,10 +310,7 @@ export class PhotoBench {
     wait.stop()
     if (parted === "waiting") return refused("waiting")
     if (!parted.ok) return parted
-    const { sheets, layers, ...size } = JSON.parse(Buffer.from(parted.bytes).toString()) as Parted & {
-      readonly sheets: readonly string[]
-      readonly layers: readonly Sheeted[]
-    }
+    const { sheets, layers, ...size } = JSON.parse(Buffer.from(parted.bytes).toString()) as Parted & Sheets
     const kept: StoredPicture[] = []
     for (const sheet of sheets) {
       const own = await keepMedia(db, deck, Buffer.from(sheet, "base64"), email, store, stores)
@@ -292,6 +323,52 @@ export class PhotoBench {
       ...size,
       layers: layers.map((layer) => (layer.kind === "picture" ? { ...layer, sheet: kept[layer.sheet]! } : layer)),
     }
+  }
+
+  async screen(
+    { db, email, store }: PhotoVisit,
+    { deck, asset }: { readonly deck: DeckId; readonly asset: StoredPicture },
+    ms: number,
+  ): Promise<ScreenSeen | PhotoRefused> {
+    const { service } = this
+    if (service === undefined) return refused("split")
+    const opened = await openPhoto(db, { deck, sha256: asset, email }, store, undefined)
+    if (!opened.ok) return refused(opened.refusal)
+    const bytes = opened.original === asset ? opened.bytes : (await heldBytes(db, deck, [asset], store)).get(asset)
+    if (bytes === undefined) return refused("missing")
+    const wait = late(ms)
+    const asked = this.ahead.first(email, () =>
+      this.served(
+        JSON.stringify(["words", asset]),
+        () => service.words(bytes),
+        () => false,
+      ),
+    )
+    const read = await Promise.race([asked, wait.over])
+    wait.stop()
+    if (read === "waiting") return refused("waiting")
+    if (!read.ok) return read.refusal === "service" ? refused("split") : read
+    const seen = JSON.parse(Buffer.from(read.bytes).toString()) as ReadPicture
+    const screen = isScreen(seen)
+    const key = splitKey(asset, [])
+    if (screen && !this.answers.has(key))
+      this.ahead.after({
+        key,
+        by: email,
+        make: async () => {
+          const split = this.guessed(asset, async () => (await heldBytes(db, deck, [asset], store)).get(asset))
+          this.splitting.set(asset, split)
+          return split.finally(() => this.splitting.delete(asset))
+        },
+      })
+    return { ok: true, screen, lines: seen.words.length, name: screenName(seen.words) }
+  }
+
+  private async guessed(asset: StoredPicture, read: () => Promise<Uint8Array | undefined>): Promise<boolean> {
+    const bytes = await read()
+    if (bytes === undefined) return true
+    const split = await this.parted(spareLane, asset, bytes, { words: [] }, () => false, true)
+    return split.ok || !mayTryAgain.has(split.refusal)
   }
 
   async recorded(

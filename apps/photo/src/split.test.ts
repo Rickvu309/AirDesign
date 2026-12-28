@@ -251,3 +251,23 @@ test("a white card on a light mat, and a field with a thick border, are never lo
   )
   expect(layers.filter(({ kind }) => kind === "picture")).toEqual([])
 })
+
+test("a drawing stays whole, and what only stands near it is not glued to it", async () => {
+  const face = `<ellipse cx="400" cy="230" rx="90" ry="76" fill="rgb(174,180,188)"/>`
+  const { layers } = await split(
+    `<rect width="640" height="400" fill="rgb(255,213,74)"/>
+    <circle cx="330" cy="160" r="46" fill="rgb(154,160,168)"/><circle cx="470" cy="150" r="46" fill="rgb(154,160,168)"/>
+    <path d="M330 290 q70 -40 140 0 l20 80 h-180 z" fill="rgb(154,160,168)"/>${face}
+    <rect x="382" y="216" width="38" height="56" rx="19" fill="rgb(46,42,42)"/>
+    <ellipse cx="346" cy="252" rx="16" ry="9" fill="rgb(216,166,162)"/>
+    <ellipse cx="454" cy="252" rx="16" ry="9" fill="rgb(216,166,162)"/>
+    <path d="M250 30 l60 40 l-20 40 l-70 -30 z" fill="rgb(255,160,30)"/>`,
+    [],
+  )
+  expect(layers.filter(({ kind }) => kind === "shape").map(({ box }) => box)).toEqual([{ x: 0, y: 0, w: 640, h: 400 }])
+  const drawings = layers.filter((layer) => layer.kind === "picture").toSorted((a, b) => a.box.w - b.box.w)
+  expect(drawings.map(({ box }) => box)).toEqual([
+    { x: 219, y: 29, w: 92, h: 82 },
+    { x: 283, y: 103, w: 234, h: 268 },
+  ])
+})

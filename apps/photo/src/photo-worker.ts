@@ -15,6 +15,8 @@ type WorkerOptions = {
 
 type Job = { readonly ask: PhotoAsk | FilmAsk; readonly settle: (done: PhotoDone) => void }
 
+const isSpare = (ask: Job["ask"]) => ask.op === "split" && ask.spare === true
+
 const childFile = new URL(import.meta.url.endsWith(".ts") ? "./photo-child.ts" : "./photo-child.js", import.meta.url)
 const appFolder = fileURLToPath(new URL("../../../", import.meta.url))
 
@@ -54,6 +56,10 @@ export class PhotoWorker {
         resolve({ failed: "asker left" })
         return
       }
+      if (this.current !== undefined && isSpare(ask)) {
+        resolve({ failed: "no spare time" })
+        return
+      }
       const left = () => {
         const place = this.waiting.indexOf(job)
         if (place !== -1) {
@@ -71,6 +77,7 @@ export class PhotoWorker {
       signal.addEventListener("abort", left, { once: true })
       this.waiting.push(job)
       if (this.current === undefined) void this.next()
+      else if (isSpare(this.current.ask)) this.abandon("no spare time")
     })
   }
 
