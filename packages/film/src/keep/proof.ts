@@ -6,7 +6,7 @@ import { forget, glancesOf, kept, settingsOf } from "./store.js"
 const bright = 40
 const lost = 8
 
-export class BlackVideo extends Error {
+class BlackVideo extends Error {
   override readonly name = "BlackVideo"
 }
 
