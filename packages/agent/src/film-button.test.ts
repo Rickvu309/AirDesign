@@ -32,7 +32,7 @@ async function pressed(script: string, change: string) {
     before: (name: string) => boxIn(was, name),
     after: (name: string) => boxIn(film.fold(), name),
     wordsIn,
-    told: JSON.stringify(answer.swapped ?? []),
+    told: answer.note,
   }
 }
 

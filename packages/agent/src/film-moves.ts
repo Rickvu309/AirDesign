@@ -115,7 +115,7 @@ function rolling(at: OperationContext, asked: Fields, rows: boolean): Fields {
   if (!rolls || !partings.includes(by)) return asked
   const gone: readonly string[] = rows ? ["by"] : ["by", "every", "order"]
   const whole = (pose: unknown) => (plain(pose) ? clears(pose, gone) : pose)
-  at.swapped(["Words that change to other words roll by themselves, letter by letter, so by was left out."])
+  at.noted(() => ["Words that change to other words roll by themselves, letter by letter, so by was left out."])
   return {
     ...clears(asked, gone),
     ...(from === undefined ? {} : { from: whole(from) }),

@@ -155,7 +155,7 @@ async function roomOnLine(at: OperationContext, line: doom.Node, now: Words, mea
   const room = now.box.w + grown.left + grown.right
   const next = fitting(at.view, size, room, now.wide)
   if ((now.wide * next) / size > room + slip) {
-    at.swapped([
+    at.noted(() => [
       say`${name} needs a second line now, and it runs over ${named(at.view, under.id)}. Say it in fewer words.`,
     ])
     return
@@ -163,7 +163,7 @@ async function roomOnLine(at: OperationContext, line: doom.Node, now: Words, mea
   await at.edit({ op: "update", target: line.id, box: { x: now.box.x - grown.left, w: room } })
   if (next === size) return
   await at.edit({ op: "update", target: line.id, size: next })
-  at.swapped([setSmaller(name, next, size)])
+  at.noted(() => [setSmaller(name, next, size)])
 }
 
 async function roomInButton(at: OperationContext, button: doom.Node, old: Words, now: Words, measure: doom.Measure) {
@@ -182,7 +182,7 @@ async function roomInButton(at: OperationContext, button: doom.Node, old: Words,
   const next = fitting(at.view, size, room, now.wide)
   if (next < size) await at.edit({ op: "update", target: label, size: next })
   const [name, words] = [named(at.view, button.id), named(at.view, label)]
-  at.swapped([
+  at.noted(() => [
     ...(wider > 0 ? [say`${name} is ${wider} px wider now, so its new words keep the space around them.`] : []),
     ...(next < size ? [setSmaller(words, next, size)] : []),
     ...((now.wide * next) / size > room + slip

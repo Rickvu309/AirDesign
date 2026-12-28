@@ -44,6 +44,8 @@ it("copies a page, sets its size and edits it in one script, and leaves the orig
       get().size`,
   })
   expect(made.fields).toMatchObject({ ok: true, result: { w: 1200, h: 628 } })
+  expect(made.fields.layers).toContain("Quiet weekend")
+  expect(made.fields.size).toEqual({ w: 1200, h: 628 })
   const copy = made.fields.deck as DeckId
   expect(copy).not.toBe(deck)
   expect(decks.decks.get(deck)).toBe(before)

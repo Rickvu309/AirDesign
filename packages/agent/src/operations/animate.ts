@@ -1,7 +1,8 @@
 import * as doom from "@airdesign/doom"
 
+import { handsOnTop } from "../film-hands.js"
 import { handleOf, motionOf } from "../film-marks.js"
-import { besidePose, changeMove, layerIn, moveFields, writeMotion } from "../film-moves.js"
+import { besidePose, changeMove, layerIn, moveFields, starts, writeMotion } from "../film-moves.js"
 import { type Fields, wrongIn } from "../film-photos.js"
 import { madeMoves } from "../film-rows.js"
 import { defineOperation, type OperationContext, targeted } from "../operation.js"
@@ -49,6 +50,11 @@ async function shownThenHidden(at: OperationContext, targets: readonly unknown[]
   if (typeof asked.show === "number" && hide <= asked.show)
     return wrongIn(at)("hide", `It shows on beat ${String(asked.show)}, so it goes on a later one.`)
   const { every, order, near } = asked
+  if (asked.show === true && !starts.some((name) => asked[name] !== undefined)) {
+    at.noted(() => ["A layer is there from the start of its shot, so only hide was set."])
+    const { show: _show, ...left } = asked
+    return animated(at, { ...left, hide, targets })
+  }
   const row = Object.fromEntries(Object.entries({ every, order, near }).filter(([, value]) => value !== undefined))
   return at.allOrNothing(async () => {
     const came = await animated(at, { ...asked, targets })
@@ -68,7 +74,9 @@ async function animated(at: OperationContext, fields: Fields): Promise<unknown> 
   if (handle !== undefined) {
     if (all.length > 1) wrongIn(at)("targets", "Change one move at a time. To move them all anew, give the layers.")
     await changeMove(at, handle, asked, beside)
-    return { ...handle, layer: at.node(handle.layer, "target").id }
+    const { id } = at.node(handle.layer, "target")
+    await handsOnTop(at, [id])
+    return { ...handle, layer: id }
   }
   if (asked.show !== undefined && asked.hide !== undefined) return shownThenHidden(at, all, { ...asked, ...beside })
   const layers = [...new Set(all.map((target) => layerIn(at, target)))]
@@ -80,6 +88,7 @@ async function animated(at: OperationContext, fields: Fields): Promise<unknown> 
     return [layer, move === undefined ? next : { ...next, moves: [...motion.moves, move] }] as const
   })
   await writeMotion(at, written)
+  await handsOnTop(at, layers)
   at.noted((view) => besideOthers(view, made))
   const handles = made.map(([layer, { id }]) => ({ layer, move: id }))
   return handles.length === 1 ? handles[0] : handles

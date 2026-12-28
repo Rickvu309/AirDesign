@@ -145,8 +145,12 @@ async function createThenRun(
   if (!("fold" in deck)) return deck
   const made = productNouns[doom.deckProduct(deck.fold)].file.one
   let passed = false
+  let now = deck
   const ran = await executeOn(deck, input, agent, once, host, pendingFonts, {
     made: () => !passed && (passed = true),
+    left: (after) => {
+      if (creation.from !== undefined) now = after
+    },
   })
   const note = String(ran.fields.note)
   if (!ran.ok)
@@ -160,7 +164,7 @@ async function createThenRun(
     }
   return {
     ...ran,
-    fields: { ...(await createdFields(creation, deck)), ...ran.fields, note: `Made the ${made}. ${note}` },
+    fields: { ...(await createdFields(creation, now)), ...ran.fields, note: `Made the ${made}. ${note}` },
   }
 }
 
@@ -308,7 +312,11 @@ async function executeOn(
   once: string,
   host: DeckHost,
   pendingFonts: ReadonlySet<string>,
-  { dropped, made }: { readonly dropped?: string; readonly made?: () => boolean } = {},
+  {
+    dropped,
+    made,
+    left,
+  }: { readonly dropped?: string; readonly made?: () => boolean; readonly left?: (after: Opened) => void } = {},
 ): Promise<Answer> {
   const landedRev = await host.landedAt(opened.deck, once).catch(() => null)
   if (landedRev === null) return refused("store")
@@ -374,6 +382,7 @@ async function executeOn(
   const exports = await exported(plan, host)
   const slide = compiled === undefined || shots.shown.length > 0 ? undefined : lastEditedSlide(plan, compiled)
   const rev = landed?.rev ?? opened.rev
+  if (compiled !== undefined) left?.({ ...opened, rev, fold: compiled.after })
   const runId = landed === undefined || landed.unchanged === true ? input.runId : plan.run
   const kept = resultOf(end, resultRoom(plan.limited))
   const drawn = [...plan.cut].filter(([id]) => doom.onDeck(plan.view.nodes, id as doom.NodeId))
