@@ -192,6 +192,7 @@ export type SiteLook = {
   readonly words: readonly { readonly part: SitePart; readonly text: string }[]
   readonly fonts: readonly { readonly part: SitePart; readonly family: string; readonly weight: string }[]
   readonly colors: readonly { readonly part: "page" | "theme" | "button words" | SitePart; readonly color: string }[]
+  readonly twoLooks: boolean
 }
 
 export type PhotosFound =

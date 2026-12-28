@@ -48,7 +48,9 @@ const pageSilent =
 const personReads =
   "AirDesign reads a web page only when the person gave its address. Only the person can allow this one, and nothing landed: ask them, or search without page."
 const siteNote =
-  "site is how the page itself speaks and looks: its words in order, and the typeface and colours of its headline, text and buttons. A typeface AirDesign has is in font; for another, find one like it with fonts({ query }). logo is an image address. Copy the words exactly or leave them out. A site with a light and a dark look gives one of them, so check it against the pictures."
+  "site is how the page itself speaks and looks: its words in order, and the typeface and colours of its headline, text and buttons. A typeface AirDesign has is in font; for another, find one like it with fonts({ query }). logo is an image address. Copy the words exactly or leave them out."
+const twoLooks =
+  "This site seems to have a light and a dark look, and only one of them is here: check the colours against its pictures."
 const siteMissing = "The page's own words and look were not read this time."
 const drawnLater =
   "This page writes its words after it loads, so few or none are here: ask the person for them, or try another page of the site."
@@ -90,7 +92,9 @@ function siteTold(site: SiteLook, page: string) {
       return { part, family, weight, ...(font === undefined ? {} : { font }) }
     }),
     logo: `brand:${host}`,
-    note: site.words.length < fewWords ? `${siteNote} ${drawnLater}` : siteNote,
+    note: [siteNote, ...(site.twoLooks ? [twoLooks] : []), ...(site.words.length < fewWords ? [drawnLater] : [])].join(
+      " ",
+    ),
   }
 }
 

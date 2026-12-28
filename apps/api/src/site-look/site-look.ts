@@ -23,6 +23,12 @@ const parts: Readonly<Record<string, SitePart>> = {
 }
 const generic = /^(?:sans-serif|serif|monospace|cursive|fantasy|inherit|initial|unset|emoji|math)$|fallback|emoji/i
 
+const otherLook = [
+  /\.(?:dark|light)(?:-theme|-mode)?(?=[\s.,:>{)])/,
+  /\[data-[\w-]{1,30}=["']?(?:dark|light)\b/,
+  /prefers-color-scheme\s?:\s?dark/,
+]
+
 const isHidden = (element: Element) =>
   unseen.has(element.tagName) ||
   attributeOf(element, "aria-hidden") === "true" ||
@@ -102,7 +108,8 @@ export function sitePage(html: string, base: URL): SitePage {
   })
   return {
     sheets: [...new Set(links)],
-    look: (styles) => (root === undefined ? { words: [], fonts: [], colors: [] } : lookOf(root, all, styles)),
+    look: (styles) =>
+      root === undefined ? { words: [], fonts: [], colors: [], twoLooks: false } : lookOf(root, all, styles),
   }
 }
 
@@ -110,8 +117,9 @@ function lookOf(root: Element, all: readonly Element[], styles: readonly string[
   const seen = elementsOf(root, isHidden)
   const own = all
     .filter(({ tagName }) => tagName === "style")
-    .map((element) => sheetOf(element.childNodes.map((node) => ("value" in node ? node.value : "")).join("")))
-  const valuesOf = cascadeOf([...styles.map(sheetOf), ...own])
+    .map((element) => element.childNodes.map((node) => ("value" in node ? node.value : "")).join(""))
+  const css = [...styles, ...own]
+  const valuesOf = cascadeOf(css.map(sheetOf))
   const facts = all.filter(({ tagName }) => tagName === "meta" || tagName === "title")
   const metaOf = (...names: readonly string[]) =>
     names
@@ -160,5 +168,6 @@ function lookOf(root: Element, all: readonly Element[], styles: readonly string[
     words,
     fonts: [...fonts.values()],
     colors,
+    twoLooks: css.some((text) => otherLook.some((look) => look.test(text))),
   }
 }

@@ -46,11 +46,12 @@ describe("photos({ page }) looks at the pictures of one web page", () => {
       { part: "headline", family: "InterVariable", weight: "700" },
       { part: "text", family: "Cafe House", weight: "400" },
     ] as const
-    const site = { name: "Cafe", words, fonts, colors: [] }
+    const site = { name: "Cafe", words, fonts, colors: [], twoLooks: true }
     const { result } = (await run(`photos({ page: "${page}" }).site`, { ok: true, photos: [front], site })).fields
     expect(result).toMatchObject({ name: "Cafe", words, logo: "brand:cafe.example.com" })
     expect(result.fonts.map(({ font }: { font?: string }) => font)).toEqual(["Inter", undefined])
     expect(result.note).toContain("writes its words after it loads")
+    expect(result.note).toContain("only one of them is here")
   })
 
   it("says so when the page shows no usable picture", async () => {

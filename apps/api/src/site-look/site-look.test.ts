@@ -60,6 +60,15 @@ describe("a web page's own words and look", () => {
     ])
   })
 
+  it.each([
+    [".dark body { color: #fff }", true],
+    ['[data-theme="light"] { color: #000 }', true],
+    ["@media (prefers-color-scheme:dark) { body { color: #fff } }", true],
+    [".darkroom { color: #fff } .light\\:up { color: #000 }", false],
+  ])("say when %s gives the site another look", (style, two) => {
+    expect(look("<body><h1>Oak</h1>", style).twoLooks).toBe(two)
+  })
+
   it("name the style sheets for the screen", () => {
     expect(sitePage(html, new URL(base)).sheets).toEqual([`${base}a.css?v=1&b=2`, `${base}b.css`])
   })
