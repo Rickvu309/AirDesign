@@ -59,7 +59,9 @@ export function photoStandIn(): PhotoStandIn {
     },
     recording: async (_deck, ask) => {
       recordings.push(ask)
-      return ask.at === undefined ? recorded : { ok: true, pictures: ask.at.map(() => recorded.screens[0]!.picture!) }
+      return ask.at === undefined
+        ? recorded
+        : { ok: true, seconds: recorded.seconds, pictures: ask.at.map(() => recorded.screens[0]!.picture!) }
     },
   }
 }

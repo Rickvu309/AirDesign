@@ -18,6 +18,16 @@ type Job = { readonly ask: PhotoAsk | FilmAsk; readonly settle: (done: PhotoDone
 const childFile = new URL(import.meta.url.endsWith(".ts") ? "./photo-child.ts" : "./photo-child.js", import.meta.url)
 const appFolder = fileURLToPath(new URL("../../../", import.meta.url))
 
+const endAll = (child: ChildProcess): void => {
+  try {
+    if (child.pid !== undefined) process.kill(-child.pid, "SIGKILL")
+  } catch {
+    return
+  } finally {
+    child.kill("SIGKILL")
+  }
+}
+
 const firstToEnd = (pid: number | undefined): void => {
   try {
     writeFileSync(`/proc/${String(pid)}/oom_score_adj`, "1000")
@@ -68,12 +78,12 @@ export class PhotoWorker {
     clearTimeout(this.idle)
     const child = this.child
     this.child = undefined
-    child?.process.kill("SIGKILL")
+    if (child !== undefined) endAll(child.process)
     await child?.gone
   }
 
   private abandon(reason: string): void {
-    this.child?.process.kill("SIGKILL")
+    if (this.child !== undefined) endAll(this.child.process)
     this.finish({ failed: reason })
   }
 
@@ -120,6 +130,7 @@ export class PhotoWorker {
         "--disable-warning=PERM0002",
       ],
       env: { ORT_DISABLE_TELEMETRY: "1" },
+      detached: true,
       serialization: "advanced",
       stdio: ["ignore", "ignore", "inherit", "ipc"],
     })

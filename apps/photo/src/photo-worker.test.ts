@@ -7,7 +7,9 @@ const file = new URL("./testing/stand-in-child.ts", import.meta.url)
 const stays = new AbortController().signal
 const workers: PhotoWorker[] = []
 
-const worker = (options: { readonly idleMs?: number; readonly jobMs?: number } = {}) => {
+const worker = (
+  options: { readonly idleMs?: number; readonly jobMs?: number; readonly allowed?: readonly string[] } = {},
+) => {
   const made = new PhotoWorker({ models: "/", threads: 1, idleMs: 60_000, jobMs: 60_000, file, ...options })
   workers.push(made)
   return made
@@ -53,6 +55,14 @@ test("asks are answered in the order they came, by one child", async () => {
 test("a child that has been idle is ended, so its memory goes back", async () => {
   const { pid } = said(await worker({ idleMs: 10 }).ask(cut("a"), stays))
   await vi.waitFor(() => expect(lives(pid)).toBe(false))
+})
+
+test("a tool that a child started is ended with it", async () => {
+  const photo = worker({ allowed: ["--allow-child-process"] })
+  const tool = Number(said(await photo.ask(cut("tool"), stays)).order)
+  expect(lives(tool)).toBe(true)
+  await photo.stop()
+  await vi.waitFor(() => expect(lives(tool)).toBe(false), { timeout: 4_000 })
 })
 
 test("another model gets a new child, and the first one is gone before it starts", async () => {

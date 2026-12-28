@@ -15,10 +15,13 @@ export type PhotoServerOptions = {
   readonly places?: number
   readonly bodyBytes?: number
   readonly filmBytes?: number
+  readonly filmPlaces?: number
 }
 
-const paths = ["/cut-out", "/erase", "/place", "/split", "/recording", "/shots"]
+const filmPaths = ["/recording", "/shots"]
+const paths = ["/cut-out", "/erase", "/place", "/split", ...filmPaths]
 const defaultPlaces = 4
+const defaultFilmPlaces = 2
 const defaultBodyBytes = 60_000_000
 const defaultFilmBytes = 201_000_000
 const uploadMs = 60_000
@@ -164,9 +167,9 @@ function filmAsked(url: URL): Asked | undefined {
 
 export function photoServer(options: PhotoServerOptions): Server {
   const { work, write, now = Date.now, places = defaultPlaces, bodyBytes = defaultBodyBytes } = options
-  const { filmBytes = defaultFilmBytes } = options
+  const { filmBytes = defaultFilmBytes, filmPlaces = defaultFilmPlaces } = options
   const expected = digest(options.secret)
-  let taken = 0
+  const taken = { photos: 0, films: 0 }
 
   const say = (res: ServerResponse, status: number, value: object): void => {
     res.writeHead(status, { "content-type": "application/json" })
@@ -226,16 +229,19 @@ export function photoServer(options: PhotoServerOptions): Server {
     if (!timingSafeEqual(digest(typeof given === "string" ? given : ""), expected))
       return say(res, 401, { error: "Wrong secret." })
     if (req.method !== "POST") return say(res, 405, { error: "Use POST." })
-    if (taken >= places) {
+    const [kind, most] = filmPaths.includes(url.pathname)
+      ? (["films", filmPlaces] as const)
+      : (["photos", places] as const)
+    if (taken[kind] >= most) {
       res.setHeader("retry-after", "10")
       return say(res, 429, { error: "Busy. Try again shortly." })
     }
-    taken += 1
+    taken[kind] += 1
     const started = now()
     try {
       await served(req, res, url)
     } finally {
-      taken -= 1
+      taken[kind] -= 1
       const status = res.writableEnded ? String(res.statusCode) : "left"
       write(`${url.pathname} ${status} ${String(now() - started)} ms`)
     }

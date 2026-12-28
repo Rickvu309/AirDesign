@@ -42,6 +42,54 @@ test("a press on a button that opens a window gives two screens and says what wa
   expect(events[0]!.pressed).toMatchObject({ x: 240, y: 20, w: 60, h: 20 })
 })
 
+const buttonLit = (second: number, from: number, to: number) => (second >= from && second < to ? 60 : 120)
+
+test("a pointer that passes over a button, which lights up, is not a press", () => {
+  const { events } = filmed(7, (paint, second) => {
+    const x = Math.round(40 + 220 * between(second, 1, 2) - 200 * between(second, 4, 5))
+    paint([240, 20, 60, 20], x >= 240 ? 60 : 120)
+    paint([x, 25, 10, 13], 0)
+  })
+  expect(events.length).toBeGreaterThan(0)
+  expect(events.map(({ pressed }) => pressed)).toEqual(events.map(() => null))
+  expect(events[0]!.lit).toMatchObject({ x: 240, y: 20, w: 60, h: 20 })
+})
+
+test("a button that lights up as the pointer comes, with a hint beside it, is not a press", () => {
+  const { events } = filmed(6, (paint, second) => {
+    const x = Math.round(40 + 220 * between(second, 1, 2))
+    paint([240, 20, 60, 20], x >= 240 ? 60 : 120)
+    if (x >= 240) paint([230, 50, 80, 30], 40)
+    paint([x, 25, 10, 13], 0)
+  })
+  expect(events).toMatchObject([{ did: "changed", pressed: null }])
+})
+
+test("a bar that fills on a line is not typing", () => {
+  const { events } = filmed(7, (paint, second) => {
+    paint([40, 90, Math.round(10 + 150 * between(second, 2, 5)), 8], 40)
+  })
+  expect(events).toMatchObject([{ did: "changed" }])
+})
+
+test("a switch that turns under the resting pointer is told as a small change there", () => {
+  const { stills, touches } = filmed(6, (paint, second) => {
+    paint([150, 60, 24, 10], buttonLit(second, 4, 9))
+    paint([Math.round(40 + 120 * between(second, 1, 2)), 64, 8, 12], 0)
+  })
+  expect(stills).toHaveLength(1)
+  expect(touches).toHaveLength(1)
+  expect(touches[0]!.at / rate).toBeCloseTo(4, 0)
+})
+
+test("a pointer that rests, and moves a little, touches nothing", () => {
+  const { touches } = filmed(8, (paint, second) => {
+    const x = 40 + 120 * between(second, 1, 2) + 2 * between(second, 4, 4.1)
+    paint([Math.round(x), 64, 8, 12], 0)
+  })
+  expect(touches).toEqual([])
+})
+
 test("a window that opens with no sign of a press says none was seen", () => {
   const { events } = filmed(4, (paint, second) => {
     if (second > 2) paint([80, 60, 140, 100], 20)

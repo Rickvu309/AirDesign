@@ -308,7 +308,9 @@ export class PhotoBench {
     if (read === "waiting") return refused("reading")
     if (!read.ok)
       return read.refusal === "service" ? refused("reader") : read.refusal === "size" ? refused("long") : read
-    const answer = JSON.parse(Buffer.from(read.bytes).toString()) as Reel | { readonly shots: readonly string[] }
+    const answer = JSON.parse(Buffer.from(read.bytes).toString()) as
+      | Reel
+      | { readonly seconds: number; readonly shots: readonly string[] }
     const keep = async (picture: string): Promise<StoredPicture | PhotoRefused> => {
       const kept = await keepMedia(db, deck, Buffer.from(picture, "base64"), email, store, stores)
       return kept.ok ? kept.sha256 : keptRefusal(kept.refusal)
@@ -319,7 +321,7 @@ export class PhotoBench {
       if (own !== null && typeof own === "object") return own
       kept.push(own)
     }
-    if ("shots" in answer) return { ok: true, pictures: kept.filter((each) => each !== null) }
+    if ("shots" in answer) return { ok: true, seconds: answer.seconds, pictures: kept.filter((each) => each !== null) }
     return { ok: true, ...answer, screens: answer.screens.map((screen, each) => ({ ...screen, picture: kept[each]! })) }
   }
 

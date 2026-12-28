@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync } from "node:fs"
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs"
 import { availableParallelism } from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -32,6 +32,8 @@ const refusal =
 
 if (refusal === undefined) {
   mkdirSync(folder, { recursive: true })
+  for (const left of readdirSync(folder).filter((name) => name.startsWith("film-")))
+    rmSync(path.join(folder, left), { recursive: true, force: true })
   const worker = new PhotoWorker({ models, threads, idleMs, jobMs })
   const films = new PhotoWorker({
     models,

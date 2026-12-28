@@ -1,7 +1,19 @@
 import type { Box } from "../photo-wire.ts"
 import { pointerIn, withoutPointer } from "./pointer.ts"
-import { around, changed, isNear, type Patch, patchesIn, type Reel, type Spot, tipOf } from "./reel.ts"
+import {
+  around,
+  changed,
+  differsMore,
+  isNear,
+  middleOf,
+  type Patch,
+  patchesIn,
+  type Reel,
+  type Spot,
+  tipOf,
+} from "./reel.ts"
 import { scrolledBy } from "./scroll.ts"
+import { type Touch, touchedIn } from "./touched.ts"
 
 export type Still = { readonly from: number; readonly to: number; readonly like: number | null }
 export type Event = {
@@ -12,11 +24,13 @@ export type Event = {
   readonly by: number
   readonly pointer: Spot | null
   readonly pressed: Box | null
+  readonly lit: Box | null
   readonly waited: Box | null
 }
 export type Moments = {
   readonly stills: readonly Still[]
   readonly events: readonly Event[]
+  readonly touches: readonly Touch[]
   readonly pointers: readonly (Box | null)[]
 }
 type Run = { readonly from: number; readonly to: number }
@@ -26,18 +40,27 @@ const stillFor = 0.33
 const oneLine = 26
 const pause = 1.5
 const reach = 3
+const rested = 3
+const solid = 0.85
+const leastSteps = 3
+const fewLetters = 40
+const mostUnderPointers = 6_000
 const pageLike = { w: 100, h: 60 }
 const button = { w: 160, h: 80 }
 
 export function momentsIn(reel: Reel): Moments {
   const { frames, rate } = reel
   const moved = frames.slice(1).map((frame, at) => changed(reel, frames[at]!, frame))
-  const pointers = pointerIn(reel, moved)
+  const pointing = pointerIn(reel, moved)
+  const pointers = pointing.at
   const acts = moved.map((cells, at) => withoutPointer(patchesIn(reel, cells, 2), pointers.slice(at, at + 3)))
   const between = (a: number, b: number) =>
     withoutPointer(patchesIn(reel, changed(reel, frames[a]!, frames[b]!), 6), [pointers[a], pointers[b]]).filter(
       ({ count }) => count >= leastCells,
     )
+
+  const isSame = (a: number, b: number) =>
+    !differsMore(frames[a]!, frames[b]!, mostUnderPointers) && between(a, b).length === 0
 
   const quiet: Run[] = []
   let from = 0
@@ -49,8 +72,7 @@ export function momentsIn(reel: Reel): Moments {
   const runs: Run[] = []
   for (const run of quiet) {
     const last = runs.at(-1)
-    if (last !== undefined && between(last.to, run.from).length === 0)
-      runs.splice(-1, 1, { from: last.from, to: run.to })
+    if (last !== undefined && isSame(last.to, run.from)) runs.splice(-1, 1, { from: last.from, to: run.to })
     else runs.push(run)
   }
 
@@ -69,11 +91,31 @@ export function momentsIn(reel: Reel): Moments {
     at -= 1
   }
 
-  const pressedAt = (at: number, spot: Spot | null): Box | null =>
-    (spot === null ? [] : acts.slice(Math.max(0, at - 1), at + Math.ceil(rate / 2)).flat()).find(
-      (patch) =>
-        patch.w > oneLine && patch.h > 12 && patch.w < button.w && patch.h < button.h && isNear(patch, spot!, reach),
-    ) ?? null
+  const isButton = ({ w, h }: Patch) => w > oneLine && h > 12 && w < button.w && h < button.h
+  const isOn = (box: Box, frame: number) => {
+    const pointer = pointers[frame]
+    return pointer != null && isNear(box, tipOf(pointer), reach)
+  }
+  const litAt = (at: number): { readonly box: Patch; readonly step: number } | null => {
+    for (let step = Math.max(0, at - 1); step < Math.min(acts.length, at + Math.ceil(rate / 2)); step += 1) {
+      const box = acts[step]!.find((patch) => isButton(patch) && (isOn(patch, step) || isOn(patch, step + 1)))
+      if (box !== undefined) return { box, step }
+    }
+    return null
+  }
+  const wasOn = (box: Box, step: number) =>
+    step >= rested && Array.from({ length: rested + 1 }, (_, back) => step - back).every((frame) => isOn(box, frame))
+  const isWritten = (from: number, to: number, found: readonly Patch[]) => {
+    const { w, h, count } = around(found)
+    let [right, steps] = [0, 0]
+    for (const step of acts.slice(from, to).filter((each) => each.length > 0)) {
+      const { x, w: wide } = around(step)
+      if (wide > fewLetters) continue
+      if (right > 0 && x + wide > right + 1) steps += 1
+      right = Math.max(right, x + wide)
+    }
+    return steps >= leastSteps && count < solid * w * h
+  }
   const waitedIn = (steps: readonly Patch[][], spot: Spot | null): Box | null => {
     const small = steps
       .filter((step) => step.length > 0)
@@ -90,10 +132,13 @@ export function momentsIn(reel: Reel): Moments {
     const found = between(before.to, run.from)
     const box = around(found)
     const [first, last] = [frames[before.to]!, frames[run.from]!]
-    const typed = writes(found) && run.from - before.to > rate / 2
+    const typed = writes(found) && run.from - before.to > rate / 2 && isWritten(before.to, run.from, found)
     const by = !typed && box.w > pageLike.w && box.h > pageLike.h ? scrolledBy(reel, first, last, box) : 0
     const pointer = pointers[before.to] ?? null
     const spot = pointer === null ? null : tipOf(pointer)
+    const lit = typed || by !== 0 ? null : litAt(before.to)
+    const isPress =
+      lit !== null && wasOn(lit.box, lit.step) && !found.every((patch) => isNear(lit.box, middleOf(patch), reach))
     return {
       from: before.to,
       to: run.from,
@@ -101,13 +146,14 @@ export function momentsIn(reel: Reel): Moments {
       box,
       by,
       pointer: spot,
-      pressed: typed || by !== 0 ? null : pressedAt(before.to, spot),
+      pressed: isPress ? lit.box : null,
+      lit: isPress ? null : (lit?.box ?? null),
       waited: typed ? null : waitedIn(acts.slice(before.to, run.from), spot),
     }
   })
   const stills = runs.map((run, at): Still => {
-    const like = runs.slice(0, at).findIndex(({ to }) => between(to, run.to).length === 0)
+    const like = runs.slice(0, at).findIndex(({ to }) => isSame(to, run.to))
     return { ...run, like: like < 0 ? null : like }
   })
-  return { stills, events, pointers }
+  return { stills, events, pointers, touches: touchedIn(reel, pointing, runs) }
 }

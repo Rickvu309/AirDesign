@@ -7,6 +7,8 @@ const busiest = 600
 
 const isPointer = ({ w, h, count }: Patch) => w >= 4 && w <= largest && h >= 7 && h <= largest && count >= leastCells
 
+export type Pointers = { readonly at: readonly (Box | null)[]; readonly moving: readonly boolean[] }
+
 const alike = (one: Box, other: Box) => Math.abs(one.w - other.w) <= 4 && Math.abs(one.h - other.h) <= 4
 
 function otherEnd(reel: Reel, moved: Uint8Array, end: Box): Box | null {
@@ -16,7 +18,7 @@ function otherEnd(reel: Reel, moved: Uint8Array, end: Box): Box | null {
   return own.length === 1 && alike(own[0]!, end) ? own[0]! : null
 }
 
-export function pointerIn(reel: Reel, moved: readonly Uint8Array[]): readonly (Box | null)[] {
+export function pointerIn(reel: Reel, moved: readonly Uint8Array[]): Pointers {
   const seen = reel.frames.map((_, at) => {
     const [before, after] = [moved[at - 1], moved[at]]
     if (before === undefined || after === undefined) return null
@@ -29,16 +31,17 @@ export function pointerIn(reel: Reel, moved: readonly Uint8Array[]): readonly (B
     return own.filter(isPointer).toSorted((a, b) => b.count - a.count)[0] ?? null
   })
   const first = seen.findIndex((each) => each !== null)
-  if (first < 0) return seen
+  if (first < 0) return { at: seen, moving: seen.map(() => false) }
   let last = otherEnd(reel, moved[first - 1]!, seen[first]!) ?? seen[first]!
-  return seen.map((each, at) => {
-    const from = seen[at - 1] ?? null
-    last = each ?? (from === null ? null : otherEnd(reel, moved[at - 1]!, from)) ?? last
+  const at = seen.map((each, frame) => {
+    const from = seen[frame - 1] ?? null
+    last = each ?? (from === null ? null : otherEnd(reel, moved[frame - 1]!, from)) ?? last
     return last
   })
+  return { at, moving: seen.map((each) => each !== null) }
 }
 
-const isCaret = ({ w, h }: Patch) => w <= 3 && h >= 2 * w
+export const isCaret = ({ w, h }: Patch) => w <= 3 && h >= 2 * w
 
 export const withoutPointer = (patches: readonly Patch[], pointers: readonly (Box | null | undefined)[]): Patch[] =>
   patches.filter(

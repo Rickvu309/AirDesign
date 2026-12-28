@@ -22,13 +22,29 @@ const roundingSeconds = 0.002
 const high = 720
 const said = 2_000
 
-const opened = ["-protocol_whitelist", "file", "-f", "mov"]
+const allowed = "h264,aac,alac,mp3,opus,pcm_s16le,pcm_s16be,pcm_s24le,pcm_s24be,pcm_f32le"
+const mostAsked = 150_000_000
+const mostListed = 20_000_000
+
+const opened = [
+  ...["-max_alloc", String(mostAsked), "-protocol_whitelist", "file", "-codec_whitelist", allowed],
+  ...["-f", "mov"],
+]
+const drawn = [...opened, "-max_pixels", String(mostPixels), "-c:v", "h264"]
 
 function run(command: "ffmpeg" | "ffprobe", args: readonly string[], take: (piece: Buffer) => void): Promise<void> {
   return new Promise((resolve, reject) => {
     const tool = spawn(command, ["-v", "error", ...args], { stdio: ["ignore", "pipe", "pipe"], env: {} })
     let words = ""
-    tool.stdout.on("data", take)
+    tool.stdout.on("data", (piece: Buffer) => {
+      try {
+        take(piece)
+      } catch (error) {
+        tool.kill("SIGKILL")
+        tool.stdout.destroy()
+        reject(error instanceof Error ? error : new NotAFilm("cannot be read"))
+      }
+    })
     tool.stderr.on("data", (piece: Buffer) => {
       if (words.length < said) words += piece.toString()
     })
@@ -40,9 +56,14 @@ function run(command: "ffmpeg" | "ffprobe", args: readonly string[], take: (piec
   })
 }
 
-async function output(command: "ffmpeg" | "ffprobe", args: readonly string[]): Promise<Buffer> {
+async function output(command: "ffmpeg" | "ffprobe", args: readonly string[], most: number): Promise<Buffer> {
   const pieces: Buffer[] = []
-  await run(command, args, (piece) => pieces.push(piece))
+  let size = 0
+  await run(command, args, (piece) => {
+    size += piece.length
+    if (size > most) throw new NotAFilm("says too much")
+    pieces.push(piece)
+  })
   return Buffer.concat(pieces)
 }
 
@@ -70,7 +91,7 @@ export async function openFilm(file: string): Promise<Film> {
     streams,
     format,
     packets = [],
-  } = JSON.parse((await output("ffprobe", [...opened, ...asked, "-i", file])).toString()) as Probed
+  } = JSON.parse((await output("ffprobe", [...opened, ...asked, "-i", file], mostListed)).toString()) as Probed
   const { width = 0, height = 0, codec_name: codec, color_space: space, side_data_list: sides } = streams?.[0] ?? {}
   const frames = packets
     .filter(({ flags }) => flags?.includes("D") !== true)
@@ -103,7 +124,7 @@ export async function reelOf({ file, width, height }: Film): Promise<Reel> {
   let own = new Uint8Array(each)
   let filled = 0
   const filter = `fps=${String(rate)}:start_time=0,scale=${String(size.width)}:${String(size.height)}:flags=area,format=gray`
-  const decoded = [...opened, "-c:v", "h264", "-i", file, "-map", "0:v:0", "-t", String(longest), "-vf", filter]
+  const decoded = [...drawn, "-i", file, "-map", "0:v:0", "-t", String(longest), "-vf", filter]
   await run("ffmpeg", ["-nostdin", ...decoded, "-f", "rawvideo", "pipe:1"], (piece) => {
     for (let from = 0; from < piece.length;) {
       const part = piece.subarray(from, from + each - filled)
@@ -147,8 +168,12 @@ export async function shotAt(film: Film, second: number, widest = Number.POSITIV
   const at = Math.max(0, standingAt(film, second) - roundingSeconds / 2)
   const wide = film.width > widest ? String(even(widest)) : "iw"
   const filter = `scale=${wide}:-2:in_color_matrix=${film.matrix}:flags=${wide === "iw" ? "bicubic" : "area"}+accurate_rnd+full_chroma_int,format=rgb24`
-  const input = [...opened, "-ss", at.toFixed(6), "-c:v", "h264", "-i", film.file, "-map", "0:v:0", "-frames:v", "1"]
+  const input = [...drawn, "-ss", at.toFixed(6), "-i", film.file, "-map", "0:v:0", "-frames:v", "1"]
   return shotOf(
-    await output("ffmpeg", ["-nostdin", ...input, "-vf", filter, "-c:v", "ppm", "-f", "image2pipe", "pipe:1"]),
+    await output(
+      "ffmpeg",
+      ["-nostdin", ...input, "-vf", filter, "-c:v", "ppm", "-f", "image2pipe", "pipe:1"],
+      mostAsked,
+    ),
   )
 }

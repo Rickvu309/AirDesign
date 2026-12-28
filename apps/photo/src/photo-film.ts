@@ -49,10 +49,12 @@ export async function filmAnswer(
     const file = path.join(folder, "film.mov")
     await pipeline(req.iterator({ destroyOnReturn: false }), upTo(most), createWriteStream(file))
     const done = await work({ ...asked, file }, signal)
-    if ("shots" in done) return { film: { shots: done.shots.map(based) } }
+    if ("shots" in done) return { film: { ...done, shots: done.shots.map(based) } }
     if (!("recording" in done)) return done
     const { screens, ...recording } = done.recording
-    return { film: { ...recording, screens: await Promise.all(screens.map((screen) => told(screen, work, signal))) } }
+    const read: object[] = []
+    for (const screen of screens) read.push(await told(screen, work, signal))
+    return { film: { ...recording, screens: read } }
   } finally {
     await rm(folder, { recursive: true, force: true })
   }

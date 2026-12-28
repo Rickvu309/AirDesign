@@ -11,6 +11,7 @@ function recorded(
   seconds: number,
   pointerAt: (second: number) => readonly [number, number],
   scrolledAt: (second: number) => number = () => 0,
+  tickedAt = seconds,
 ) {
   const page = (second: number) =>
     Uint8Array.from({ length: width * height }, (_, at) =>
@@ -19,6 +20,8 @@ function recorded(
   const frames = Array.from({ length: seconds * rate }, (_, at) => {
     const frame = page(at / rate)
     const [x, y] = pointerAt(at / rate)
+    if (at / rate >= tickedAt)
+      for (let row = y - 6; row < y + 6; row += 1) frame.fill(20, row * width + x - 6, row * width + x + 6)
     for (let row = y; row < y + 13; row += 1) frame.fill(0, row * width + x, row * width + x + 10)
     return frame
   })
@@ -68,4 +71,12 @@ test("a pointer over something that is never seen without it stays, and its plac
   expect(pointer).not.toBeNull()
   expect(pointer!.x <= 140 && pointer!.x + pointer!.w >= 150 && pointer!.y <= 60).toBe(true)
   expect(pointer!.y + pointer!.h).toBeGreaterThanOrEqual(73)
+})
+
+test("a box that is ticked under the resting pointer is never painted over with the empty one", async () => {
+  const { cleared, page } = recorded(6, (second) => [Math.round(40 + 100 * moved(second, 1, 1.5)), 60], undefined, 4)
+  const { shot, pointer } = await cleared(0)
+  expect(pointer).not.toBeNull()
+  const corner = 55 * width + 135
+  expect([greyOf(shot)[corner], page(0)[corner] === 20]).toEqual([20, false])
 })

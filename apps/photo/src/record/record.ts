@@ -4,6 +4,7 @@ import type { Box } from "../photo-wire.ts"
 import { clearedAt } from "./clear.ts"
 import { type Film, openFilm, reelOf, type Shot, shotAt } from "./film.ts"
 import { type Event, momentsIn, type Still } from "./moments.ts"
+import type { Touch } from "./touched.ts"
 
 export type Screen = {
   readonly from: number
@@ -19,11 +20,15 @@ export type Recording = {
   readonly height: number
   readonly screens: readonly Screen[]
   readonly events: readonly Happened[]
+  readonly touches: readonly Touch[]
+  readonly pointed: boolean
 }
+export type Shots = { readonly seconds: number; readonly shots: readonly Uint8Array[] }
 
-const mostPictures = 24
+const mostPictures = 16
 const atOnce = 3
-const largeFile = 8_000_000
+const [largePng, largeWebp] = [3_000_000, 4_000_000]
+const [fine, plain] = [92, 75]
 
 async function several<Item, Made>(items: readonly Item[], make: (item: Item) => Promise<Made>): Promise<Made[]> {
   const made: Made[] = []
@@ -43,7 +48,10 @@ const pixelsOf = ({ rgb, width, height }: Shot) => sharp(rgb, { raw: { width, he
 
 async function fileOf(shot: Shot): Promise<Uint8Array> {
   const png = await pixelsOf(shot).png({ compressionLevel: 3 }).toBuffer()
-  return png.length <= largeFile ? png : pixelsOf(shot).webp({ quality: 92, smartSubsample: true }).toBuffer()
+  if (png.length <= largePng) return png
+  const webp = (quality: number) => pixelsOf(shot).webp({ quality, smartSubsample: true }).toBuffer()
+  const large = await webp(fine)
+  return large.length <= largeWebp ? large : webp(plain)
 }
 
 const picturedIn = (stills: readonly Still[]): ReadonlySet<number> =>
@@ -58,7 +66,7 @@ export async function recordingOf(file: string): Promise<Recording> {
   const film = await openFilm(file)
   const reel = await reelOf(film)
   const moments = momentsIn(reel)
-  const { stills, events } = moments
+  const { stills, events, touches, pointers } = moments
   const by = film.width / reel.width
   const second = (frame: number) => Math.min(film.seconds, frame / reel.rate)
   const wider = ({ x, y, w, h }: Box): Box => ({
@@ -86,7 +94,7 @@ export async function recordingOf(file: string): Promise<Recording> {
     width: film.width,
     height: film.height,
     screens,
-    events: events.map(({ from, to, did, box, by: down, pointer, pressed, waited }) => ({
+    events: events.map(({ from, to, did, box, by: down, pointer, pressed, lit, waited }) => ({
       from: second(from),
       to: second(to),
       did,
@@ -94,16 +102,20 @@ export async function recordingOf(file: string): Promise<Recording> {
       by: Math.round(down * by),
       pointer: pointer === null ? null : { x: Math.round(pointer.x * by), y: Math.round(pointer.y * by) },
       pressed: pressed === null ? null : wider(pressed),
+      lit: lit === null ? null : wider(lit),
       waited: waited === null ? null : wider(waited),
     })),
+    touches: touches.map(({ at, box }) => ({ at: second(at), box: wider(box) })),
+    pointed: pointers.some((pointer) => pointer !== null),
   }
 }
 
-export async function shotsOf(file: string, seconds: readonly number[], widest: number): Promise<Uint8Array[]> {
+export async function shotsOf(file: string, seconds: readonly number[], widest: number): Promise<Shots> {
   const film: Film = await openFilm(file)
-  return several(seconds, async (second) =>
+  const shots = await several(seconds, async (second) =>
     pixelsOf(await shotAt(film, second, widest))
       .jpeg({ quality: 88, chromaSubsampling: "4:4:4" })
       .toBuffer(),
   )
+  return { seconds: film.seconds, shots }
 }

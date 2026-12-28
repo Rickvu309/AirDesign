@@ -57,7 +57,13 @@ export const recording = defineOperation({
       }
     if ("pictures" in found) {
       await at.look(found.pictures, false)
-      return { pictures: found.pictures.map((image, each) => ({ at: ask.at![each]!, image })) }
+      const ends = Math.round(found.seconds * 10) / 10
+      return {
+        pictures: found.pictures.map((image, each) => ({ at: Math.min(ends, ask.at![each]!), image })),
+        ...(ask.at!.some((second) => second > ends)
+          ? { note: `The recording ends at ${String(ends)} s, so a later second gives its last picture.` }
+          : {}),
+      }
     }
     const answer = recordingTold(found)
     const shown = answer.screens.flatMap((screen) => ("image" in screen ? [screen.image!] : []))

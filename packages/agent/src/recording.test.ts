@@ -7,6 +7,7 @@ import { openFilm } from "./testing/open-film.js"
 import { photoStandIn } from "./testing/photo-stand-in.js"
 
 const told = recordingTold(recorded)
+const boxOf = (at: number) => ({ x: 10, y: at, w: 30, h: 4 })
 
 it("numbers every screen once, and says when the one that comes back is seen again", () => {
   expect(told.screens.map(({ screen, seen }) => [screen, ...seen])).toEqual([
@@ -44,6 +45,41 @@ it("never gives doubtful words as what was pressed or typed", () => {
   const [opened, typed] = recordingTold({ ...recorded, screens }).happened
   expect(opened).toContain('something that seems to say "Add plant", not read for sure')
   expect(typed).toContain('something that seems to say "Swiss cheese plant", not read for sure')
+})
+
+it("calls a button that only changed its look a press or the pointer passing over it", () => {
+  const [first, ...events] = recorded.events
+  const [opened] = recordingTold({
+    ...recorded,
+    events: [{ ...first!, pressed: null, lit: first!.pressed }, ...events],
+  }).happened
+  expect(opened).toContain('the pointer was on "Add plant" at [1707, 36, 159, 63]')
+  expect(opened).toContain("a press, or only the pointer passing over it")
+})
+
+it("says that a button's words were not read, not that it has none", () => {
+  const screens = recorded.screens.map((screen) => ({ ...screen, words: null }))
+  expect(recordingTold({ ...recorded, screens }).happened[0]).toContain("pressed a button whose words are not read")
+})
+
+it("puts a small change under the pointer in its place in time, with the seconds to look at", () => {
+  const touches = [{ at: 16.5, box: { x: 1440, y: 140, w: 40, h: 26 } }]
+  const { happened } = recordingTold({ ...recorded, touches })
+  expect(happened[4]).toContain("16.5 s: something small changed under the pointer at [1440, 140, 40, 26]")
+  expect(happened[4]).toContain("at: [16.1, 16.9]")
+})
+
+it("says when no pointer was found, and how many lines a full list leaves out", () => {
+  expect(told.note).not.toContain("No pointer")
+  const words = Array.from({ length: 150 }, (_, at) => ({ text: `Line ${String(at)}`, box: boxOf(at), sure: true }))
+  const other = words.map((line) => ({ ...line, text: `More ${line.text}` }))
+  const [one, two, ...rest] = recorded.screens
+  const screens = [{ ...one!, words }, { ...two!, words: other }, ...rest]
+  const full = recordingTold({ ...recorded, screens, pointed: false })
+  expect(full.note).toContain("No pointer was found")
+  expect(full.screens[0]).not.toHaveProperty("more")
+  expect(full.screens[1]!.words).toHaveLength(70)
+  expect(full.screens[1]!.more).toContain("80 more lines")
 })
 
 const withWords = (text: string) => {
@@ -97,9 +133,14 @@ it("gives the way to send a file that has not arrived, and shows its screens onc
   })
   const third = await landed(`recording({ ${file}, at: [3.5, 12] })`)
   expect(third.result.pictures).toMatchObject([{ at: 3.5 }, { at: 12 }])
+  const late = await landed(`recording({ ${file}, at: [23, 50] })`)
+  expect(late.result).toMatchObject({
+    pictures: [{ at: 23 }, { at: 24 }],
+    note: expect.stringContaining("ends at 24 s"),
+  })
   expect([shown, pictures]).toEqual([
-    [6, 2],
-    ["a sheet", "a sheet"],
+    [6, 2, 2],
+    ["a sheet", "a sheet", "a sheet"],
   ])
 })
 

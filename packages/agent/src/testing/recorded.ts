@@ -59,6 +59,7 @@ export const recorded: Extract<Recorded, { readonly screens: unknown }> = {
       by: 0,
       pointer: { x: 1795, y: 75 },
       pressed: boxed([1707, 36, 159, 63]),
+      lit: null,
       waited: null,
     },
     {
@@ -69,6 +70,7 @@ export const recorded: Extract<Recorded, { readonly screens: unknown }> = {
       by: 0,
       pointer: { x: 905, y: 456 },
       pressed: null,
+      lit: null,
       waited: null,
     },
     {
@@ -79,6 +81,7 @@ export const recorded: Extract<Recorded, { readonly screens: unknown }> = {
       by: 0,
       pointer: { x: 1210, y: 690 },
       pressed: null,
+      lit: null,
       waited: boxed([1083, 618, 135, 63]),
     },
     {
@@ -89,6 +92,7 @@ export const recorded: Extract<Recorded, { readonly screens: unknown }> = {
       by: 0,
       pointer: { x: 135, y: 232 },
       pressed: null,
+      lit: null,
       waited: null,
     },
     {
@@ -99,6 +103,7 @@ export const recorded: Extract<Recorded, { readonly screens: unknown }> = {
       by: 0,
       pointer: null,
       pressed: null,
+      lit: null,
       waited: null,
     },
     {
@@ -109,7 +114,10 @@ export const recorded: Extract<Recorded, { readonly screens: unknown }> = {
       by: 630,
       pointer: { x: 1056, y: 762 },
       pressed: null,
+      lit: null,
       waited: null,
     },
   ],
+  touches: [],
+  pointed: true,
 }

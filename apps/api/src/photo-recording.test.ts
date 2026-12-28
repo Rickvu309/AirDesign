@@ -71,7 +71,9 @@ it("asks for the file, reads it once it is there, and keeps its screens as pictu
     { ...screen, picture: null },
     { ...screen, picture: other },
   ]
-  const { sent, heard } = await filmed(async () => told({ seconds: 4, width: 8, height: 6, screens, events: [] }))
+  const { sent, heard } = await filmed(async () =>
+    told({ seconds: 4, width: 8, height: 6, screens, events: [], touches: [], pointed: true }),
+  )
   const film = movie()
   const answer = await sent(film)
   const kept = [one, null, other].map((each) => (each === null ? null : named(Buffer.from(each, "base64"))))
@@ -83,9 +85,10 @@ it("asks for the file, reads it once it is there, and keeps its screens as pictu
 
 it("gives the pictures of the seconds asked for, in their order", async () => {
   const shots = [await drawn(1), await drawn(2)]
-  const { sent, heard } = await filmed(async () => told({ shots }))
+  const { sent, heard } = await filmed(async () => told({ seconds: 4, shots }))
   expect(await sent(movie(), [3, 1.5])).toEqual({
     ok: true,
+    seconds: 4,
     pictures: shots.map((each) => named(Buffer.from(each, "base64"))),
   })
   expect(heard[0]!.at).toEqual([3, 1.5])
@@ -113,7 +116,7 @@ it("says when the reading goes on, and has the answer for the next call", async 
   const film = movie()
   expect(await sent(film, undefined, 20)).toEqual({ ok: false, refusal: "reading" })
   await expect.poll(() => heard.length).toBe(1)
-  finish(told({ seconds: 4, width: 8, height: 6, screens: [], events: [] }))
+  finish(told({ seconds: 4, width: 8, height: 6, screens: [], events: [], touches: [], pointed: true }))
   expect(await ask(film)).toMatchObject({ ok: true, seconds: 4 })
   expect(heard).toHaveLength(1)
 })

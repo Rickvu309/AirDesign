@@ -2,7 +2,7 @@ import { quote } from "@airdesign/taste"
 
 import type { Recorded, RecordedBox, RecordedEvent, RecordedScreen, RecordedWords } from "./deck-host.js"
 
-type Recording = Extract<Recorded, { readonly seconds: number }>
+type Recording = Extract<Recorded, { readonly screens: unknown }>
 type Shown = RecordedScreen & { readonly times: readonly string[] }
 
 const mostLines = 220
@@ -45,9 +45,13 @@ function privateIn(text: string): string | undefined {
   return number.replace(/\D/g, "").length > 12 ? "a long number, such as a card or an account" : "a phone number"
 }
 
-function causeOf({ pressed, pointer }: RecordedEvent, before: RecordedScreen, near: number): string {
-  if (pressed !== null)
-    return `pressed ${said(wordsIn(before, pressed)) ?? "a button without words"} at ${placed(pressed)}`
+const buttonIn = (screen: RecordedScreen, box: RecordedBox) =>
+  `${said(wordsIn(screen, box)) ?? "a button whose words are not read"} at ${placed(box)}`
+
+function causeOf({ pressed, lit, pointer }: RecordedEvent, before: RecordedScreen, near: number): string {
+  if (pressed !== null) return `pressed ${buttonIn(before, pressed)}`
+  if (lit !== null)
+    return `the pointer was on ${buttonIn(before, lit)}, which changed its look. That is a press, or only the pointer passing over it`
   if (pointer === null) return "no pointer is seen, so what was pressed is not known"
   const under = (before.words ?? [])
     .filter((line) => apart(line.box, pointer) <= near)
@@ -87,12 +91,19 @@ function distinct(screens: readonly RecordedScreen[]) {
   return { shown, numbers }
 }
 
-export function recordingTold({ seconds, width, height, screens, events }: Recording) {
+const touchTold = ({ at, box }: Recording["touches"][number], screen: Shown, near: number) => {
+  const beside = said(wordsIn(screen, wider(box, near)))
+  const moments = `[${fine(Math.max(0, at - 0.4))}, ${fine(at + 0.4)}]`
+  return `${fine(at)} s: something small changed under the pointer at ${placed(box)}${beside === undefined ? "" : `, by ${beside}`}. It may be a switch or a box. To see it, ask for at: ${moments}.`
+}
+
+export function recordingTold({ seconds, width, height, screens, events, touches, pointed }: Recording) {
   const { shown, numbers } = distinct(screens)
   const known = new Set<string>()
   let room = mostLines
   const listed = shown.map(({ picture, pointer, times, words }, at) => {
-    const fresh = (words ?? []).filter(({ text }) => !known.has(text)).slice(0, Math.max(0, room))
+    const unknown = (words ?? []).filter(({ text }) => !known.has(text))
+    const fresh = unknown.slice(0, Math.max(0, room))
     room -= fresh.length
     for (const { text } of fresh) known.add(text)
     const unsure = fresh.filter(({ sure }) => !sure).map(({ text }) => text)
@@ -105,9 +116,16 @@ export function recordingTold({ seconds, width, height, screens, events }: Recor
       ...(words === null ? { note: "Its words could not be read." } : {}),
       words: fresh.filter(({ sure }) => sure).map(({ text }) => text),
       ...(unsure.length === 0 ? {} : { unsure }),
+      ...(unknown.length === fresh.length
+        ? {}
+        : {
+            more: `${String(unknown.length - fresh.length)} more lines are on this screen. Read them on the picture.`,
+          }),
       ...(pointer === null
         ? {}
-        : { pointer: `The pointer is still in this picture, at ${placed(pointer)}. Cover or crop it.` }),
+        : {
+            pointer: `The pointer is still in this picture, at ${placed(pointer)}. What is under it is not known. Cover or crop it.`,
+          }),
     }
   })
   const hidden = shown.flatMap(({ words }, at) =>
@@ -116,17 +134,29 @@ export function recordingTold({ seconds, width, height, screens, events }: Recor
       return kind === undefined ? [] : [`screen ${String(at + 1)}: ${kind} in ${quote(text)} at ${placed(box)}`]
     }),
   )
+  const near = nearby * width
+  const happened = [
+    ...events.map((event, at) => {
+      const [before, after] = [shown[numbers[at]! - 1]!, shown[numbers[at + 1]! - 1]!]
+      return { at: event.from, told: eventTold(event, before, after, numbers[at + 1]!, near) }
+    }),
+    ...touches.map((touch) => {
+      const at = Math.max(
+        0,
+        screens.findLastIndex(({ from }) => from <= touch.at),
+      )
+      return { at: touch.at, told: touchTold(touch, shown[numbers[at]! - 1]!, near) }
+    }),
+  ]
   return {
     seconds: Number(fine(seconds)),
     size: { width, height },
     screens: listed,
-    happened: events.map((event, at) => {
-      const [before, after] = [shown[numbers[at]! - 1]!, shown[numbers[at + 1]! - 1]!]
-      return eventTold(event, before, after, numbers[at + 1]!, nearby * width)
-    }),
+    happened: happened.toSorted((one, other) => one.at - other.at).map(({ told }) => told),
     ...(hidden.length === 0 ? {} : { private: hidden }),
     note: [
       "words leaves out the lines that an earlier screen has. unsure lines may be read wrongly: look at the picture before you use one.",
+      pointed ? "" : "No pointer was found. If you see one in a picture, it was not taken out.",
       hidden.length === 0 ? "" : "Hide what private lists before a film shows that screen.",
       "Names, messages and amounts of real people are not found here, so look for them too.",
       "Places are [x, y, width, height] in the pixels of the picture.",

@@ -6,7 +6,7 @@ async function answer(ask: FilmAsk): Promise<PhotoDone> {
   try {
     return ask.op === "recording"
       ? { recording: await recordingOf(ask.file) }
-      : { shots: await shotsOf(ask.file, ask.seconds, ask.widest) }
+      : await shotsOf(ask.file, ask.seconds, ask.widest)
   } catch (error) {
     return error instanceof NotAFilm
       ? { refusal: "film" }
@@ -14,7 +14,7 @@ async function answer(ask: FilmAsk): Promise<PhotoDone> {
   }
 }
 
-process.on("disconnect", () => process.exit(0))
+process.on("disconnect", () => process.kill(-process.pid, "SIGKILL"))
 
 process.on("message", (ask: FilmAsk) => {
   void answer(ask).then((done) => {

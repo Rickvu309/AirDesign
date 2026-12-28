@@ -330,6 +330,7 @@ export type RecordedEvent = {
   readonly by: number
   readonly pointer: { readonly x: number; readonly y: number } | null
   readonly pressed: RecordedBox | null
+  readonly lit: RecordedBox | null
   readonly waited: RecordedBox | null
 }
 export type Recorded =
@@ -337,7 +338,7 @@ export type Recorded =
       readonly ok: true
       readonly send: { readonly url: string; readonly headers: Readonly<Record<string, string>> }
     }
-  | { readonly ok: true; readonly pictures: readonly StoredPicture[] }
+  | { readonly ok: true; readonly seconds: number; readonly pictures: readonly StoredPicture[] }
   | {
       readonly ok: true
       readonly seconds: number
@@ -345,6 +346,8 @@ export type Recorded =
       readonly height: number
       readonly screens: readonly RecordedScreen[]
       readonly events: readonly RecordedEvent[]
+      readonly touches: readonly { readonly at: number; readonly box: RecordedBox }[]
+      readonly pointed: boolean
     }
   | PhotoRefusal
 

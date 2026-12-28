@@ -1,5 +1,5 @@
 import type { PlaceAsk, Placed } from "./place/place.ts"
-import type { Recording } from "./record/record.ts"
+import type { Recording, Shots } from "./record/record.ts"
 import type { Said } from "./split/reading.ts"
 import type { Split } from "./split/answer.ts"
 import type { PictureLayer, ShapeLayer, WordsLayer } from "./split/layers.ts"
@@ -46,7 +46,7 @@ export type PhotoDone =
   | { readonly split: SplitDone }
   | { readonly words: readonly Said[] }
   | { readonly recording: Recording }
-  | { readonly shots: readonly Uint8Array[] }
+  | Shots
   | { readonly refusal: Refusal }
   | { readonly failed: string }
 

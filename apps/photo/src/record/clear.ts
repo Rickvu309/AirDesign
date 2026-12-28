@@ -1,7 +1,8 @@
 import type { Box } from "../photo-wire.ts"
 import type { Shot } from "./film.ts"
 import type { Moments } from "./moments.ts"
-import type { Reel } from "./reel.ts"
+import { isCaret } from "./pointer.ts"
+import { around, changed, patchesIn, type Reel } from "./reel.ts"
 
 export type Cleared = { readonly shot: Shot; readonly at: number; readonly pointer: Box | null }
 type Pair = { readonly base: number; readonly donor: number; readonly hole: Box; readonly down: number }
@@ -13,6 +14,7 @@ const mostRimOff = 4
 const mostDonors = 3
 const mostPairs = 4
 const shows = 14
+const pointerSlack = 2
 
 function holeOf({ width, height }: Reel, pointer: Box): Box {
   const [x, y] = [Math.max(0, pointer.x - room), Math.max(0, pointer.y - room)]
@@ -31,6 +33,12 @@ function* cells({ x, y, w, h }: Box, width: number, height: number, out = 0): Ge
     for (let px = Math.max(0, x - out); px < Math.min(width, x + w + out); px += 1) yield [px, py]
 }
 
+function usualSize(pointers: Moments["pointers"]): { readonly w: number; readonly h: number } {
+  const seen = [...new Set(pointers)].filter((each) => each !== null)
+  const middle = (sides: readonly number[]) => sides.toSorted((a, b) => a - b)[Math.floor(sides.length / 2)] ?? 0
+  return { w: middle(seen.map(({ w }) => w)), h: middle(seen.map(({ h }) => h)) }
+}
+
 function pairsIn(reel: Reel, { stills, pointers }: Moments, at: number): Pair[] {
   const { frames, width, height } = reel
   const own = stills[at]!
@@ -45,20 +53,27 @@ function pairsIn(reel: Reel, { stills, pointers }: Moments, at: number): Pair[] 
       if (![lastHole, ...donors.map((each) => holeOf(reel, pointers[each]!))].some((other) => meets(hole, other)))
         donors.push(frame)
     }
-  const alike = ({ base, donor, hole }: Pair) => {
+  const size = usualSize(pointers)
+  const onlyPointer = (at: number, other: number) => {
+    const hole = holeOf(reel, pointers[at]!)
     for (const [px, py] of cells(hole, width, height, rim))
       if (!inside(hole, px, py)) {
         const cell = py * width + px
-        if (Math.abs(frames[base]![cell]! - frames[donor]![cell]!) > mostRim) return false
+        if (Math.abs(frames[at]![cell]! - frames[other]![cell]!) > mostRim) return false
       }
-    return true
+    const seen = changed(reel, frames[at]!, frames[other]!).map((cell, spot) =>
+      inside(hole, spot % width, Math.floor(spot / width)) ? cell : 0,
+    )
+    const { w, h } = around(patchesIn(reel, seen, 2).filter((patch) => patch.count > pointerSlack && !isCaret(patch)))
+    const own = pointers[at]!
+    return w <= Math.max(own.w, size.w) + pointerSlack && h <= Math.max(own.h, size.h) + pointerSlack
   }
   return donors
+    .filter((donor) => onlyPointer(last, donor) && onlyPointer(donor, last))
     .flatMap((donor): Pair[] => [
       { base: last, donor, hole: lastHole, down: 0 },
       { base: donor, donor: last, hole: holeOf(reel, pointers[donor]!), down: 0 },
     ])
-    .filter(alike)
     .slice(0, mostPairs)
 }
 

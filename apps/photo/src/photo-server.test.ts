@@ -120,7 +120,7 @@ test.for([
 })
 
 const screen = { from: 0, to: 2, like: null, pointer: null }
-const happenings = { seconds: 4, width: 8, height: 6, events: [] }
+const happenings = { seconds: 4, width: 8, height: 6, events: [], touches: [], pointed: true }
 
 test("a recording is kept as a file only while it is read, and answers with its screens and their words", async () => {
   const seen: { readonly file: string; readonly bytes: string }[] = []
@@ -179,11 +179,12 @@ test("the pictures at some seconds of a film come in the order they were asked, 
   const { post } = await serve({
     work: async (ask) => {
       asked.push(ask)
-      return { shots: [Buffer.from("late"), Buffer.from("early")] }
+      return { seconds: 14, shots: [Buffer.from("late"), Buffer.from("early")] }
     },
   })
   const answer = await post("/shots?at=12.5,3&wide=1000")
   expect(await answer.json()).toEqual({
+    seconds: 14,
     shots: ["late", "early"].map((each) => Buffer.from(each).toString("base64")),
   })
   expect(asked).toMatchObject([{ op: "shots", seconds: [12.5, 3], widest: 1000 }])
@@ -350,6 +351,22 @@ test("when every place is taken the next ask gets 429, health still answers, and
   await again
   waiting.at(-1)?.({ png: Buffer.from("done") })
   expect((await next).status).toBe(200)
+})
+
+test("recordings have places of their own, so photos are still edited while they are read", async () => {
+  const { waiting, work, started } = held()
+  const { post } = await serve({ work, places: 1, filmPlaces: 1 })
+  const film = started()
+  const reading = post("/recording")
+  await film
+  expect((await post("/shots?at=1&wide=1000")).status).toBe(429)
+  const photo = started()
+  const cutting = post("/cut-out")
+  await photo
+  waiting[1]!({ png: Buffer.from("done") })
+  expect((await cutting).status).toBe(200)
+  waiting[0]!({ refusal: "film" })
+  expect((await reading).status).toBe(415)
 })
 
 test("an asker who hangs up stops the work", async () => {
