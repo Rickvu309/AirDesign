@@ -9,6 +9,7 @@ import { clock, emptyFilm, opened, scripted, shot } from "./film-editor-page"
 const film = `const one = insert({ kind: "shot", name: "Words", beats: 4, ground: "${filmGrounds[0]}" })
 const card = insert({ parent: one, kind: "shape", shape: "rect", name: "Card", fill: "${filmGrounds[1]}", box: { x: 160, y: 340, w: 400, h: 400 } })
 const line = insert({ parent: one, kind: "text", name: "Said", text: "Find any number", size: 120, weight: "Bold", box: { x: 700, y: 440, w: 1100, h: 200 } })
+insert({ parent: one, kind: "shape", shape: "rect", name: "Waits", fill: "${filmGrounds[1]}", box: { x: 760, y: 1200, w: 400, h: 300 } })
 camera({ shot: one, moves: [{ at: 0, x: 960, y: 540, w: 1920 }] })
 const two = insert({ kind: "shot", name: "Last", beats: 2, ground: "${filmGrounds[0]}" })
 insert({ parent: two, kind: "shape", shape: "rect", name: "End", fill: "${filmGrounds[1]}", box: { x: 760, y: 340, w: 400, h: 400 } })
@@ -47,7 +48,8 @@ test("a person looks at one film in three shapes, and starts one again from the 
   await expect.poll(() => pictured(page, [0.1, 0.5])).toBe("wide card")
 
   await upper.click()
-  await expect.poll(() => pictured(page, [0.5, 0.8])).toBe("upright ground")
+  await expect.poll(() => pictured(page, [0.1, 0.5])).toBe("upright card")
+  expect(await pictured(page, [0.5, 0.74])).toBe("upright ground")
   const wish = scripted("toolu_upright", { deck, summary: "For phones", script: upright(card) })
   stack.aira(wish, { name: "added-results-grid.sse" })
   await button(filmShapeCopy.askAira("tall")).click()

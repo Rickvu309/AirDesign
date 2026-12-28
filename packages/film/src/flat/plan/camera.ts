@@ -1,4 +1,5 @@
 import type { Move, Timing } from "@airdesign/doom"
+import { bandIn } from "../band.js"
 import type { Mover } from "../motion.js"
 import type { CameraKey, FlatShot, Sight } from "../shot.js"
 import { sighterOf } from "../sight.js"
@@ -54,25 +55,30 @@ export function looksOf({ beats, camera = [] }: Timing, spans: Spans, faults: Fa
 }
 
 export function cameraOf(
-  shot: Pick<FlatShot, "id" | "size" | "layers" | "beats" | "ground" | "depth">,
+  shot: Pick<FlatShot, "id" | "size" | "layers" | "beats" | "ground" | "depth" | "band">,
   looks: readonly Look[],
   standing: Standing,
   faults: Fault[],
 ): readonly CameraKey[] {
-  const { w: wide, h: tall } = shot.size
+  const { w: wide } = shot.size
+  const frame = bandIn(shot)
+  const [right, bottom] = [frame.x + frame.w, frame.y + frame.h]
   const sightIn = (keys: readonly CameraKey[], beat: number): Sight =>
     sighterOf({ ...shot, camera: keys }, standing.mover)(null, beat)
-  const within = (middle: number, half: number, whole: number) => Math.min(whole - half, Math.max(half, middle))
+  const within = (middle: number, half: number, from: number, to: number) =>
+    Math.min(to - half, Math.max(from + half, middle))
 
   function closeTo(see: readonly string[], fill: number, beat: number): Sight {
     const comes = see.map((id) => {
       const { x, y, w: across, h } = placeOf(whereIn(standing.paths, standing.mover)(id, beat)!)
-      return arrivedBy(id, x + across <= 0 || y + h <= 0 || x >= wide || y >= tall, standing)
+      return arrivedBy(id, x + across <= frame.x || y + h <= frame.y || x >= right || y >= bottom, standing)
     })
     const at = Math.max(beat, ...comes)
     const seen = sightIn([{ at, see, fill }], at)
     const w = Math.min(wide, seen.w)
-    return { ...seen, x: within(seen.x, w / 2, wide), y: within(seen.y, (w * tall) / wide / 2, tall), w }
+    const near = w / wide / 2
+    const x = within(seen.x, near * frame.w, frame.x, right)
+    return { ...seen, x, y: within(seen.y, near * frame.h, frame.y, bottom), w }
   }
 
   let keys: CameraKey[] = []
@@ -88,7 +94,7 @@ export function cameraOf(
     const next = {
       x: look.x ?? x,
       y: look.y ?? y,
-      w: Math.max(1, look.w ?? w),
+      w: Math.max(1, look.w === undefined ? w : (look.w * wide) / frame.w),
       rotate: look.rotate ?? now.rotate,
     }
     const cut = keys.some(({ at }) => at > start + nearly)

@@ -13,7 +13,7 @@ import { loosened } from "../riding.js"
 import { sighterOf } from "../sight.js"
 import { foundAt, pathTo, standOf } from "../stood.js"
 import type { Cut, Placed } from "../under.js"
-import { type Card, type Join, type Joined, joinedAt, type Laid } from "./join.js"
+import { type Card, type Join, type Joined, joinedAt, type Laid, windsUp } from "./join.js"
 
 type Painter = ReturnType<typeof painterOf>
 type Room = { readonly width: number; readonly height: number }
@@ -80,6 +80,11 @@ export function joinerOf(shots: Shots, paint: Paint, tools: Tools) {
     const tracks: readonly Track[] = [...(before.motion[id] ?? []), { keys: [{ at: 0, body: 0 }] }]
     return [id, tracks] as const
   })
+  const winds = beats * Array.from({ length: 101 }, (_, at) => at / 100).find((time) => along(time) >= windsUp)!
+  const opened = ({ band, ...shot }: FlatShot, id: string): FlatShot =>
+    band === undefined
+      ? shot
+      : { ...shot, bands: { [id]: { from: band, at: lasts - beats / 2, beats: winds, ease: "even" } } }
   const painters = {
     before: lifted === null ? paint(before) : paint({ ...before, layers: apartFrom(before.layers, layer!) }, before),
     full: lifted === null ? null : paint(before),
@@ -89,7 +94,7 @@ export function joinerOf(shots: Shots, paint: Paint, tools: Tools) {
         ? null
         : paint(
             {
-              ...before,
+              ...opened(before, lifted[0]!.id),
               layers: [only(lifted)],
               motion: { ...before.motion, ...Object.fromEntries(bodiless) },
             },

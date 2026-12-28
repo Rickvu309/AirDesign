@@ -38,11 +38,14 @@ export function evenly(scene: Scene): Across {
 }
 
 export function asSeen(
-  { id = "", layers, camera, size, beats, depth = {}, ground = null }: Scene,
+  { id = "", layers, camera, size, beats, depth = {}, ground = null, band }: Scene,
   mover: Mover,
 ): Across {
   if (camera === undefined || size === undefined || beats === undefined) return () => identityMatrix
-  const sightOf = sighterOf({ id, layers, camera, size, beats, depth, ground }, mover)
+  const sightOf = sighterOf(
+    { id, layers, camera, size, beats, depth, ground, ...(band === undefined ? {} : { band }) },
+    mover,
+  )
   return (from, to, beat) => {
     if ((depth[from] ?? 0) === (depth[to] ?? 0)) return identityMatrix
     const [seen, sees] = [from, to].map((each) => sightMatrix(sightOf(each, beat), size.w, size.h))

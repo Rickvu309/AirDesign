@@ -7,6 +7,9 @@ import type { FlatShot } from "./shot.js"
 
 type Room = { readonly width: number; readonly height: number; readonly outer: Matrix }
 
+export const goesAlong = ({ ground }: FlatShot) =>
+  ground?.kind === "image" || (ground?.kind === "moving" && ground.look === "dots")
+
 export function grounder(
   { ground, leaving, size }: FlatShot,
   tools: Tools,

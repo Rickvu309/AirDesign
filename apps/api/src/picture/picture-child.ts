@@ -24,6 +24,7 @@ import type {
   SheetJob,
   ToPainter,
 } from "./picture-wire.js"
+import { foldSent, type SentFold } from "./sent-fold.js"
 
 const require = createRequire(import.meta.url)
 const memoryBytes = Number(process.argv[2]) * 1_048_576
@@ -108,8 +109,8 @@ let held: doom.Doom | undefined
 
 type PdfInput = Parameters<typeof writePdf>[0]
 
-function foldOf(sent: unknown): doom.Doom {
-  if (sent !== undefined) held = doom.readFold(sent)
+function foldOf(sent: SentFold | undefined): doom.Doom {
+  if (sent !== undefined) held = foldSent(sent)
   if (held === undefined) throw new Error("fold")
   return held
 }

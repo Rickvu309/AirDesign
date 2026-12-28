@@ -101,7 +101,9 @@ export type Cue = {
   readonly by?: "camera" | "join" | "shot"
 }
 
-type Area = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+export type Area = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
+
+export type Opening = { readonly from: Area; readonly at: number; readonly beats: number; readonly ease: Ease }
 
 export type GroundTurn = Omit<Span, "ease"> & {
   readonly ease?: Ease
@@ -137,6 +139,8 @@ export type FlatShot = {
   readonly layers: readonly Resolved[]
   readonly motion: Readonly<Record<string, readonly Track[]>>
   readonly depth?: Readonly<Record<string, number>>
+  readonly band?: Area
+  readonly bands?: Readonly<Record<string, Opening>>
   readonly plays?: Readonly<Record<string, Play>>
   readonly sounds?: readonly Cue[]
   readonly bed?: number

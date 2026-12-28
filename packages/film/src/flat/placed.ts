@@ -1,4 +1,5 @@
-import { multiplyMatrix, type Resolved } from "@airdesign/doom"
+import { identityMatrix, multiplyMatrix, type Resolved } from "@airdesign/doom"
+import { areaOf, bandCut } from "./band.js"
 import { hasBody } from "./effects.js"
 import { by, flipOf, type Matrix, turnOf } from "./geometry.js"
 import { shownPart, within } from "./lettering.js"
@@ -50,9 +51,13 @@ type Seeing = {
   readonly viewOf: (id: string) => Matrix
   readonly bodies?: ReadonlyMap<string, Resolved> | undefined
   readonly lands?: ReadonlyMap<string, number> | undefined
+  readonly outer?: Matrix | undefined
 }
 
-export function placedIn({ shot, before, mover, out, viewOf, bodies, lands }: Seeing, beat: number): readonly Placed[] {
+export function placedIn(
+  { shot, before, mover, out, viewOf, bodies, lands, outer = identityMatrix }: Seeing,
+  beat: number,
+): readonly Placed[] {
   const found: Placed[] = []
   const away = new Set(out)
   const travels = travelsAt(shot, beat, lands)
@@ -109,16 +114,20 @@ export function placedIn({ shot, before, mover, out, viewOf, bodies, lands }: Se
     return { ...under, opacity, cuts: [...under.cuts, edgeOf(one.node, one.matrix), ...shownOf(one)] }
   }
 
-  function visitAll(nodes: readonly Resolved[], under: Under) {
+  function visitAll(nodes: readonly Resolved[], under: Under, cutsOf: (id: string) => readonly Cut[] = () => []) {
     for (const { mask, nodes: run } of masked(nodes)) {
       const inner = mask === null ? under : through(mask, under)
-      for (const node of raised(mover, run, beat)) visit(node, inner)
+      for (const node of raised(mover, run, beat)) visit(node, { ...inner, cuts: [...cutsOf(node.id), ...inner.cuts] })
     }
   }
 
   const shares: Matrix = [1, 0, 0, shot.size.w / shot.size.h, 0, 0]
   const seenFrom = (id: string) => multiplyMatrix(shares, viewOf(id))
   const over = (id: string): Under => ({ parent: null, opacity: 1, cuts: [], matrix: seenFrom(id) })
+  function bandOver(id: string): readonly Cut[] {
+    const area = areaOf(shot, id, beat)
+    return area === undefined ? [] : [bandCut(area, shot.size.h / shot.size.w, multiplyMatrix(shares, outer))]
+  }
   const tops: Resolved[][] = []
   for (const node of shot.layers) {
     const deep = ({ id }: Resolved) => shot.depth?.[id] ?? 0
@@ -126,19 +135,22 @@ export function placedIn({ shot, before, mover, out, viewOf, bodies, lands }: Se
     if (last !== undefined && deep(last[0]!) === deep(node)) last.push(node)
     else tops.push([node])
   }
-  for (const run of tops) visitAll(run, over(run[0]!.id))
+  for (const run of tops) visitAll(run, over(run[0]!.id), bandOver)
   for (const id of out) {
     const path = pathTo(shot.layers, id)
     if (path === null) continue
-    const under = path.slice(0, -1).reduce<Under>((outer, node) => {
-      const now = mover.now(node.id, beat)
-      return {
-        parent: ownId(node.id).layer,
-        opacity: outer.opacity * within(node.opacity * now.opacity),
-        cuts: [],
-        matrix: posed(node, now, outer.matrix).inside,
-      }
-    }, over(path[0]!.id))
+    const under = path.slice(0, -1).reduce<Under>(
+      (around, node) => {
+        const now = mover.now(node.id, beat)
+        return {
+          parent: ownId(node.id).layer,
+          opacity: around.opacity * within(node.opacity * now.opacity),
+          cuts: around.cuts,
+          matrix: posed(node, now, around.matrix).inside,
+        }
+      },
+      { ...over(path[0]!.id), cuts: bandOver(path[0]!.id) },
+    )
     visit(path.at(-1)!, under, true)
   }
   return found

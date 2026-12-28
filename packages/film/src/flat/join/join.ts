@@ -71,7 +71,7 @@ function pushed(side: Side, { w, h }: Size, time: number): Joined {
   }
 }
 
-const windsUp = 0.3
+export const windsUp = 0.3
 const covers = 1.12
 
 function wiped(side: Side, card: Card | undefined, size: Size, time: number): Joined {
