@@ -116,12 +116,13 @@ export function addedTo({ view, frame, match, under, keptOut, places, lifted }: 
       const places = allHeld(part).map((each) => row.indexOf(ownOf(each)!))
       return Math.min(...places.filter((at) => at >= 0))
     }
+    const holdsOwn = (part: ScreenPart) => allHeld(part).some((each) => ownOf(each) !== undefined)
     const walk = (own: readonly ScreenPart[]) => {
       for (const part of own) {
         const mine = ownOf(part)
         if (!isNew(part) && (mine !== undefined || !keptOut.has(part))) {
           if (mine !== undefined && row.includes(mine)) last = mine
-          else if (mine === undefined && part.thing.sort === "group") walk(held(part))
+          else if (mine === undefined && (part.thing.sort === "group" || holdsOwn(part))) walk(held(part))
         } else if (wraps(part)) {
           const lowest = lowestIn(part)
           if (part.thing.sort !== "group") put(part, lowest === Infinity ? beneath(part) : (row[lowest - 1] ?? null))

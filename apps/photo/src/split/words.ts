@@ -22,10 +22,13 @@ const swell = 1.4
 const readHigh = 48
 const shared = 200
 const nearlyOne = 1.4
+const longLine = 4
+
+export type Found = Box & { readonly lean?: number }
 
 type Read = Omit<Line, "box">
 const linesKnown = new Known<TextRuns, Read>(4_000)
-const boxesKnown = new Known<TextRuns, readonly Box[]>(40)
+const boxesKnown = new Known<TextRuns, readonly Found[]>(40)
 
 const rounded = (value: number) => Math.max(step, Math.round(value / step) * step)
 
@@ -39,13 +42,22 @@ function sized({ rgb, width, height }: Bitmap, wide: number, high: number): Uint
   )
 }
 
-function boxesIn(found: Float32Array, wide: number, high: number): Box[] {
+type Spread = { readonly across: number; readonly down: number; readonly both: number }
+
+function leanOf({ across, down, both }: Spread): number | undefined {
+  const apart = Math.hypot(across - down, 2 * both)
+  const isLong = across + down + apart > longLine ** 2 * (across + down - apart)
+  return isLong ? Math.atan2(2 * both, across - down) / 2 : undefined
+}
+
+function boxesIn(found: Float32Array, wide: number, high: number): Found[] {
   const seen = new Uint8Array(found.length)
-  const boxes: Box[] = []
+  const boxes: Found[] = []
   const open: number[] = []
   for (let first = 0; first < found.length; first += 1) {
     if (seen[first] === 1 || found[first]! < inWord) continue
     let [left, right, top, bottom, sum, count] = [wide, 0, high, 0, 0, 0]
+    let [sumX, sumY, squaresX, squaresY, products] = [0, 0, 0, 0, 0]
     open.push(first)
     seen[first] = 1
     for (let at = open.pop(); at !== undefined; at = open.pop()) {
@@ -53,6 +65,11 @@ function boxesIn(found: Float32Array, wide: number, high: number): Box[] {
       const y = (at - x) / wide
       sum += found[at]!
       count += 1
+      sumX += x
+      sumY += y
+      squaresX += x * x
+      squaresY += y * y
+      products += x * y
       left = Math.min(left, x)
       right = Math.max(right, x)
       top = Math.min(top, y)
@@ -66,7 +83,18 @@ function boxesIn(found: Float32Array, wide: number, high: number): Box[] {
     const [w, h] = [right - left + 1, bottom - top + 1]
     if (sum / count < surely || w < 3 || h < 3) continue
     const grow = (w * h * swell) / (2 * (w + h))
-    boxes.push({ x: left - grow, y: top - grow, w: w + 2 * grow, h: h + 2 * grow })
+    const lean = leanOf({
+      across: squaresX / count - (sumX / count) ** 2,
+      down: squaresY / count - (sumY / count) ** 2,
+      both: products / count - (sumX / count) * (sumY / count),
+    })
+    boxes.push({
+      x: left - grow,
+      y: top - grow,
+      w: w + 2 * grow,
+      h: h + 2 * grow,
+      ...(lean === undefined ? {} : { lean }),
+    })
   }
   return boxes
 }
@@ -117,7 +145,7 @@ export async function readLine(picture: Bitmap, box: Box, runs: TextRuns): Promi
   return { box, ...linesKnown.keep(runs, key, { text: text.trim(), sure: count === 0 ? 0 : sum / count, weakest }) }
 }
 
-async function boxesOf(picture: Bitmap, runs: TextRuns): Promise<readonly Box[]> {
+async function boxesOf(picture: Bitmap, runs: TextRuns): Promise<readonly Found[]> {
   const long = Math.max(picture.width, picture.height)
   const scale = Math.min(mostGrown, Math.min(longest, Math.max(shortest, long)) / long)
   const [wide, high] = [rounded(picture.width * scale), rounded(picture.height * scale)]
@@ -132,10 +160,10 @@ async function boxesOf(picture: Bitmap, runs: TextRuns): Promise<readonly Box[]>
       feed[part * each + at] = (pixels[at * 3 + 2 - part]! / 255 - mean[part]!) / spread[part]!
   const found = await runs.find(new Tensor("float32", feed, [1, 3, high, wide]))
   const [across, down] = [picture.width / wide, picture.height / high]
-  const boxes = boxesIn(found, wide, high).map(({ x, y, w, h }) => {
+  const boxes = boxesIn(found, wide, high).map(({ x, y, w, h, ...rest }) => {
     const [left, top] = [Math.max(0, x * across), Math.max(0, y * down)]
     const [right, bottom] = [Math.min(picture.width, (x + w) * across), Math.min(picture.height, (y + h) * down)]
-    return { x: left, y: top, w: right - left, h: bottom - top }
+    return { ...rest, x: left, y: top, w: right - left, h: bottom - top }
   })
   return boxesKnown.keep(runs, key, boxes)
 }
@@ -148,8 +176,8 @@ function bandsOf({ width, height }: Bitmap): { readonly y: number; readonly h: n
   return Array.from({ length: count }, (_, at) => ({ y: Math.min(at * (h - shared), height - h), h }))
 }
 
-export async function lineBoxes(picture: Bitmap, runs: TextRuns): Promise<Box[]> {
-  const boxes: Box[] = []
+export async function lineBoxes(picture: Bitmap, runs: TextRuns): Promise<Found[]> {
+  const boxes: Found[] = []
   const bands = bandsOf(picture)
   for (const [at, { y, h }] of bands.entries()) {
     const [from, to] = [at === 0 ? 0 : y + shared / 2, at === bands.length - 1 ? picture.height : y + h - shared / 2]

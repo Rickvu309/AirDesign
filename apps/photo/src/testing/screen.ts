@@ -22,7 +22,7 @@ export type Written = {
 
 const letters = [..."abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,-+%$ ĐđơàáảẹịớờưởứềốÀ"]
 
-export async function screenOf(shapes: string, lines: readonly Written[], width: number, height: number) {
+export async function screenOf(shapes: string, lines: readonly Written[], width: number, height: number, lean = 0) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${String(width)}" height="${String(height)}">${shapes}</svg>`
   const { data, info } = await sharp(Buffer.from(svg)).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
   const rgb = new Uint8Array(width * height * 3)
@@ -44,8 +44,11 @@ export async function screenOf(shapes: string, lines: readonly Written[], width:
         for (const { x, y, w, h } of boxes) {
           const by = 0.2 * h
           const [from, to] = [((x + by) / width) * wide, ((x + w - by) / width) * wide].map(Math.round)
-          for (let row = Math.round(((y + by) / height) * high); row < ((y + h - by) / height) * high; row += 1)
-            found.fill(1, row * wide + from!, row * wide + to!)
+          for (let at = from!; at < to!; at += 1)
+            for (let row = Math.round(((y + by) / height) * high); row < ((y + h - by) / height) * high; row += 1) {
+              const lower = row + Math.round((at - from!) * lean)
+              if (lower < high) found[lower * wide + at] = 1
+            }
         }
         return found
       },

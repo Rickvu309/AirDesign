@@ -44,10 +44,15 @@ const softer = ({ rgb, width: across, height: down }: Bitmap): Bitmap => ({
   }),
 })
 
-type Shown = { readonly as?: (picture: Bitmap) => Bitmap; readonly said?: readonly string[]; readonly back?: string }
+type Shown = {
+  readonly as?: (picture: Bitmap) => Bitmap
+  readonly said?: readonly string[]
+  readonly back?: string
+  readonly lean?: number
+}
 
-const read = async (lines: readonly Written[], { as, said = [], back = page }: Shown = {}) => {
-  const { picture, runs } = await screenOf(back, lines, width, height)
+const read = async (lines: readonly Written[], { as, said = [], back = page, lean }: Shown = {}) => {
+  const { picture, runs } = await screenOf(back, lines, width, height, lean)
   const shown = as === undefined ? picture : { ...as(picture), opacity: undefined }
   const { trouble, layers } = await splitIn(shown, runs, said)
   return { trouble, words: layers.flatMap((layer) => (layer.kind === "words" ? [layer.text] : [])) }
@@ -71,22 +76,17 @@ test("sharp letters on grain or on a colour that runs into another are no photo"
   expect((await read(listOf(16), { as: (picture) => grainy(picture, 2) })).trouble).toBeUndefined()
 })
 
-const turned =
-  (by: number) =>
-  ({ rgb, width: across, height: down }: Bitmap): Bitmap => ({
-    width: across,
-    height: down,
-    rgb: rgb.map((_, at) => {
-      const cell = Math.floor(at / 3)
-      const row = Math.min(down - 1, Math.max(0, Math.floor(cell / across) - Math.round((cell % across) * by)))
-      return rgb[(row * across + (cell % across)) * 3 + (at % 3)]!
-    }),
-  })
+test("lines that all lean the same way are a photo taken at an angle, also when nothing on it can be read", async () => {
+  const lines = (sure: number) =>
+    Array.from({ length: 9 }, (_, at) => ({ ...listOf(12, sure)[5]!, baseline: 60 + at * 32 }))
+  expect(await read(lines(1), { lean: 0.05, as: softer })).toEqual({ trouble: "angled", words: [] })
+  expect((await read(lines(0.1), { lean: -0.05, as: softer })).trouble).toBe("angled")
+  expect((await read(lines(1), { lean: 0.005, as: softer })).trouble).toBe("photo")
+})
 
-test("sharp letters that all lean the same way are a photo taken at an angle", async () => {
-  const long = Array.from({ length: 14 }, (_, at) => ({ ...listOf(12)[5]!, baseline: 30 + at * 25, size: 12 }))
-  expect(await read(long, { as: turned(0.05) })).toEqual({ trouble: "angled", words: [] })
-  expect((await read(long)).trouble).toBeUndefined()
+test("sharp words whose shapes seem to lean, as short words with a tail do, are no photo", async () => {
+  const lines = Array.from({ length: 9 }, (_, at) => ({ ...listOf(12)[5]!, baseline: 60 + at * 32 }))
+  expect((await read(lines, { lean: 0.05 })).trouble).toBeUndefined()
 })
 
 test("small words that can't be read for sure make a picture too small, small words that can don't", async () => {

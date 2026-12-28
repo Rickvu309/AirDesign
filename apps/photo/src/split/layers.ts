@@ -240,12 +240,29 @@ export function layersOf({ texts, plates, pieces, bare }: Seen): Layer[] {
             : shapeName(own.plate, inside, page, wordsBy(own, spoken))
     names.set(own, { name: only(name), role })
   }
-  return drawn.map((own, id): Layer => {
+  const coversHalf = (over: Box, { x, y, w, h }: Box) => {
+    const wide = Math.min(over.x + over.w, x + w) - Math.max(over.x, x)
+    const high = Math.min(over.y + over.h, y + h) - Math.max(over.y, y)
+    return Math.min(wide, high) > 0 && wide * high > 0.5 * w * h
+  }
+  const lies = (photo: Drawn, on: Drawn) =>
+    photo.kind === "picture" &&
+    photo.piece.kind === "photo" &&
+    on.kind === "shape" &&
+    on.plate !== plates[0] &&
+    photo.home === on.home &&
+    coversHalf(photo.box, on.box)
+  const orderOf = (own: Drawn, at: number) => {
+    const above = drawn.findIndex((each) => lies(own, each))
+    return above < 0 ? at : above - 0.5
+  }
+  const layers = drawn.map((own, id): Layer => {
     const { name, role } = names.get(own)!
     const base = { id, parent: id === 0 ? -1 : own.home, name, box: own.box }
     if (own.kind === "shape") {
       const { radius, fill, edge, shade } = own.plate
-      return { ...base, kind: "shape", role, radius, fill, edge, shade }
+      const isOnPhoto = drawn.some((each) => lies(each, own))
+      return { ...base, kind: "shape", role, radius, fill, edge, shade: isOnPhoto ? null : shade }
     }
     if (own.kind === "picture") {
       const { kind, colour, text, unsure, rgba } = own.piece
@@ -280,4 +297,5 @@ export function layersOf({ texts, plates, pieces, bare }: Seen): Layer[] {
       box: { ...own.box, x: Math.min(...lines.map(({ look }) => look.x)) },
     }
   })
+  return layers.toSorted((a, b) => orderOf(drawn[a.id]!, a.id) - orderOf(drawn[b.id]!, b.id))
 }

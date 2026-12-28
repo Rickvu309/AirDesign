@@ -189,7 +189,7 @@ export async function screenSwap({ view, target, asset, words, split, size }: Sw
   ])
   if (!old.ok) return old
   if (!fresh.ok) return fresh
-  const blurry = blurryFor(fresh, words)
+  const blurry = blurryFor(fresh, words, old)
   if (blurry !== undefined) return refuse("blurry", blurry)
   const isHeld = (name: string) => doom.descendantsOf(view, frame.id).some((node) => doom.propOf(node, "name") === name)
   const [seen, now] = [withoutMessage(old), withoutMessage(fresh)]

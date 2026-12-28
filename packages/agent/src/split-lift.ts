@@ -23,7 +23,8 @@ export function liftedIn(match: Match, isOut: (own: Part) => boolean): Lifted[] 
       .map((each) => stands.get(each)!)
       .toSorted((a, b) => b.order - a.order)[0]
     const wasSeen = !solid.some((each) => at.get(each)! > at.get(own)! && isOver(each.thing, own.thing))
-    const goes = over !== undefined && over.order >= place.order && over.base !== own && wasSeen
+    const isFree = over !== undefined && over.base !== own && !match.above(over.base).includes(own)
+    const goes = isFree && over.order >= place.order && wasSeen
     if (goes) lifted.push({ over: over.base, own })
     stands.set(part, goes ? over : place)
     if (hides(own.held)) under.push(part)
