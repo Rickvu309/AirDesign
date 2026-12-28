@@ -16,6 +16,8 @@ type ShareMode = "deck" | "template"
 
 export type DeckRole = "can-view" | "can-edit"
 
+export type DeckLink = { readonly access: "restricted" | "everyone"; readonly role: DeckRole }
+
 export type SharedPerson = {
   readonly key: string
   readonly email?: string
@@ -48,6 +50,7 @@ export type ShareActions = {
   readonly remove: (email: string) => void
   readonly setAccess: (access: Exclude<GeneralAccess, "community">) => void
   readonly setLinkRole: (role: DeckRole) => void
+  readonly setLink: (link: DeckLink) => Promise<boolean>
   readonly publish: (listing: Listing) => Promise<boolean>
   readonly update: () => Promise<boolean>
 }
@@ -58,6 +61,7 @@ export const quietShareActions: ShareActions = {
   remove: () => undefined,
   setAccess: () => undefined,
   setLinkRole: () => undefined,
+  setLink: async () => true,
   publish: async () => true,
   update: async () => true,
 }

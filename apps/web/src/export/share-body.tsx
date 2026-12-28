@@ -3,7 +3,6 @@ import { DoomSlide } from "@airdesign/render"
 import { LayoutTemplate, X } from "lucide-react"
 import { useState, type FormEvent, type ReactNode, type RefObject } from "react"
 import { Button } from "@/components/ui/button"
-import { toast } from "@/components/ui/toast"
 import { Input } from "@/components/ui/input"
 import { type GeneralAccess, templateCopy, templateFileCopy } from "@/copy/template-copy"
 import {
@@ -19,6 +18,7 @@ import {
 import { CopyIconSwap } from "@/components/ui/copy-icon-swap"
 import { emailShape } from "@/export/share-limits"
 import type { ShareActions, ShareState } from "@/export/share-state"
+import { useShareLink } from "@/export/use-share-link"
 import { pictureWidth } from "@/editing/picture-width"
 import { cn } from "@/lib/class-names"
 import { useOpenProduct } from "@/lib/open-product"
@@ -51,7 +51,7 @@ export function ShareBody({
   const [listingTitle, setListingTitle] = useState(share.name)
   const [description, setDescription] = useState(share.description)
   const [tags, setTags] = useState<readonly string[]>(share.tags)
-  const [copied, setCopied] = useState(false)
+  const { copied, copy: copyLink, label, told } = useShareLink(share, actions)
   const [publishing, setPublishing] = useState(false)
   const size = view === undefined ? undefined : doom.deckOf(view).size
   const listingWidth = size === undefined ? 0 : pictureWidth(112, size)
@@ -63,7 +63,7 @@ export function ShareBody({
   const copyLabel = (
     <>
       <CopyIconSwap copied={copied} />
-      <span>{copied ? templateCopy.linkCopied : templateCopy.copyLink}</span>
+      <span>{label}</span>
     </>
   )
 
@@ -77,21 +77,6 @@ export function ShareBody({
     setInviteError(null)
     if (!share.people.some((person) => person.email?.toLowerCase() === normalized)) actions.invite(normalized)
     setInviteEmail("")
-  }
-
-  const copyLink = () => {
-    const written = navigator.clipboard?.writeText(share.linkUrl)
-    if (written === undefined) {
-      toast.refusal(templateCopy.copyFailed)
-      return
-    }
-    written.then(
-      () => {
-        setCopied(true)
-        window.setTimeout(() => setCopied(false), 1800)
-      },
-      () => toast.refusal(templateCopy.copyFailed),
-    )
   }
 
   const chooseAccess = (next: GeneralAccess) => {
@@ -120,10 +105,18 @@ export function ShareBody({
     <div>
       {first}
       {linkFirst ? (
-        <div className="flex border-b border-line px-5 pb-4 *:h-12 *:flex-1">
-          <Button ref={primaryButton} type="button" variant="outline-field" size="dialog-press" onClick={copyLink}>
+        <div className="flex flex-col gap-2 border-b border-line px-5 pb-4">
+          <Button
+            ref={primaryButton}
+            type="button"
+            variant="outline-field"
+            size="dialog-press"
+            className="h-12 w-full"
+            onClick={copyLink}
+          >
             {copyLabel}
           </Button>
+          {told}
         </div>
       ) : null}
       <div className="flex max-h-[var(--share-room,72dvh)] flex-col gap-5 overflow-y-auto overscroll-contain px-5 py-5">
@@ -340,11 +333,12 @@ export function ShareBody({
         <div
           className={cn(
             "flex h-15 items-center gap-3 border-t border-line px-5",
-            isTemplate || !canMakeTemplate ? "justify-end" : "justify-between",
+            told === null && (isTemplate || !canMakeTemplate) ? "justify-end" : "justify-between",
           )}
         >
           {!isTemplate ? (
             <>
+              {linkFirst ? null : told}
               {canMakeTemplate ? (
                 <Button variant="quiet" size="entry" data-make-template-entry onClick={onMakingStep}>
                   <LayoutTemplate className="size-4 text-muted-foreground" aria-hidden="true" />

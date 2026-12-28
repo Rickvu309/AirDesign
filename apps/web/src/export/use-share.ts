@@ -71,6 +71,7 @@ export function useShare(deck: string, rev: number, live: boolean, start: { read
   const [loaded, setLoaded] = useState<Loaded | null>(null)
   const [failed, setFailed] = useState(false)
   const held = useRef(loaded)
+  const changes = useRef(0)
   useEffect(() => {
     held.current = loaded
   })
@@ -78,7 +79,9 @@ export function useShare(deck: string, rev: number, live: boolean, start: { read
   const reload = useCallback(() => {
     if (!enabled) return
     setFailed(false)
+    const before = changes.current
     void loadShare(deck).then((next) => {
+      if (changes.current !== before) return
       if (next === undefined) setFailed(true)
       else setLoaded(next)
     })
@@ -95,12 +98,20 @@ export function useShare(deck: string, rev: number, live: boolean, start: { read
   }, [loaded, origin, rev])
 
   const actions: ShareActions = useMemo(() => {
+    const take = (next: Loaded) => {
+      changes.current += 1
+      setLoaded(next)
+    }
     const deckPeople = async (route: Route<ReturnType<typeof shareRoutes.people.result>>, body: object) => {
       const answer = await ask(route, { deck, ...body })
       const now = held.current
       if (answer?.ok === true && answer.invite === "held") toast.refusal(templateCopy.inviteHeld)
-      if (answer?.ok === true && now?.kind === "deck") setLoaded({ kind: "deck", people: answer })
-      else refused(product, answer)
+      if (answer?.ok !== true || now?.kind !== "deck") {
+        refused(product, answer)
+        return false
+      }
+      take({ kind: "deck", people: answer })
+      return true
     }
     const templatePeople = async (route: Route<ReturnType<typeof templateRoutes.people.result>>, email: string) => {
       const now = held.current
@@ -108,7 +119,7 @@ export function useShare(deck: string, rev: number, live: boolean, start: { read
       const answer = await ask(route, { template: now.template.template, email })
       const after = held.current
       if (answer?.ok === true && answer.invite === "held") toast.refusal(templateCopy.inviteHeld)
-      if (answer?.ok === true && after?.kind === "template") setLoaded({ ...after, people: answer })
+      if (answer?.ok === true && after?.kind === "template") take({ ...after, people: answer })
       else refused(product, answer)
     }
     const visibility = async (visibility: TemplateSummary["visibility"]) => {
@@ -120,7 +131,7 @@ export function useShare(deck: string, rev: number, live: boolean, start: { read
         refused(product, answer)
         return false
       }
-      setLoaded({ ...after, template: answer.template })
+      take({ ...after, template: answer.template })
       return true
     }
     const publish = async (listing?: Listing & { readonly visibility: "community" }) => {
@@ -141,7 +152,7 @@ export function useShare(deck: string, rev: number, live: boolean, start: { read
         )
         return false
       }
-      setLoaded({ ...after, template: answer.template })
+      take({ ...after, template: answer.template })
       return true
     }
     return {
@@ -165,6 +176,7 @@ export function useShare(deck: string, rev: number, live: boolean, start: { read
         const now = held.current
         if (now?.kind === "deck") void deckPeople(shareRoutes.link, { access: now.people.link.access, role })
       },
+      setLink: (link) => deckPeople(shareRoutes.link, link),
       publish: (listing) => publish({ ...listing, visibility: "community" }),
       update: () => publish(),
     }

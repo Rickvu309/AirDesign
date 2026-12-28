@@ -1,7 +1,7 @@
-import { act } from "react"
+import { act, createRef, useState } from "react"
 import { afterAll, afterEach, expect, it, vi } from "vitest"
 import { templateCopy } from "@/copy/template-copy"
-import type { ShareActions, ShareState } from "./share-state"
+import type { DeckLink, ShareActions, ShareState } from "./share-state"
 import type { ExportChoice } from "./export-choice"
 import { openedAs } from "@/lib/testing/opened-as"
 
@@ -32,6 +32,7 @@ for (const [name, value] of Object.entries({
   vi.stubGlobal(name, value)
 
 const { createRoot } = await import("react-dom/client")
+const { ShareBody } = await import("./share-body")
 const { ShareDialog } = await import("./share-dialog")
 const { quietShareActions } = await import("./share-state")
 const { shareSamples } = await import("./share-samples")
@@ -54,7 +55,7 @@ async function shown(
   tab = "share" as const,
   unread?: { readonly onRetry: () => void },
   onChoice?: (choice: ExportChoice) => void,
-  product: "deck" | "page" = "deck",
+  product: "deck" | "page" | "motion" = "deck",
 ) {
   const host = window.document.createElement("div")
   window.document.body.append(host)
@@ -205,6 +206,70 @@ it("shows Copied only once the clipboard took the link, and says so when it did 
   writeText.mockResolvedValue(undefined as never)
   await act(async () => button(page, templateCopy.copyLink)!.click())
   expect(button(page, templateCopy.linkCopied)).toBeDefined()
+})
+
+it("opens a private video to viewers once its link is copied, and Undo puts back what was", async () => {
+  const writeText = vi.fn(async () => undefined)
+  Object.defineProperty(window.navigator, "clipboard", { value: { writeText }, configurable: true })
+  const { open, opened, undo } = templateCopy.watchLink
+  const video = { ...shareSamples.deck, access: "restricted", deckLinkRole: "can-edit" } as const
+  const setLink = vi.fn(async (_: DeckLink) => true)
+  let byHand = (_: ShareState): void => undefined
+  function Video() {
+    const [share, setShare] = useState<ShareState>(video)
+    byHand = setShare
+    const change = async (link: DeckLink) => {
+      setShare({ ...share, access: link.access, deckLinkRole: link.role })
+      return setLink(link)
+    }
+    const actions = { ...quietShareActions, setLink: change }
+    const props = { primaryButton: createRef<HTMLButtonElement>(), canMakeTemplate: false }
+    const quiet = () => undefined
+    return <ShareBody share={share} actions={actions} {...props} onMakingStep={quiet} onClose={quiet} />
+  }
+  const host = window.document.createElement("div")
+  const root = createRoot(host)
+  await act(async () => root.render(openedAs("motion", <Video />)))
+  writeText.mockRejectedValueOnce(new Error("denied"))
+  await act(async () => button(host, open)!.click())
+  expect(setLink).not.toHaveBeenCalled()
+  await act(async () => button(host, open)!.click())
+  expect(setLink).toHaveBeenLastCalledWith({ access: "everyone", role: "can-view" })
+  expect(host.textContent).toContain(opened)
+  await act(async () => button(host, undo)!.click())
+  expect(setLink).toHaveBeenLastCalledWith({ access: "restricted", role: "can-edit" })
+  expect(button(host, open)).toBeDefined()
+  expect(host.textContent).not.toContain(opened)
+  await act(async () => button(host, open)!.click())
+  expect(button(host, undo)).toBeDefined()
+  for (const [access, deckLinkRole] of [
+    ["everyone", "can-edit"],
+    ["everyone", "can-view"],
+  ] as const) {
+    await act(async () => byHand({ ...video, access, deckLinkRole }))
+    expect(button(host, undo)).toBeUndefined()
+    expect(host.textContent).not.toContain(opened)
+  }
+  await act(async () => root.unmount())
+})
+
+it("keeps Copy link on a private deck, and tells an invited person that a video's link is private", async () => {
+  const setLink = vi.fn(async () => true)
+  const actions = { ...quietShareActions, setLink }
+  const page = await shown({ ...shareSamples.deck, access: "restricted" }, actions)
+  expect(button(page, templateCopy.copyLink)).toBeDefined()
+  await unmount()
+  const video = await shown(
+    { ...shareSamples.viewer, access: "restricted" },
+    actions,
+    "share",
+    undefined,
+    undefined,
+    "motion",
+  )
+  await act(async () => button(video, templateCopy.copyLink)!.click())
+  expect(video.textContent).toContain(templateCopy.watchLink.invited)
+  expect(setLink).not.toHaveBeenCalled()
 })
 
 it("shows live multi-slide export progress and falls back to Exporting… without progress", async () => {
