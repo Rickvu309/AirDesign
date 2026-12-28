@@ -44,8 +44,8 @@ const sections: {
     glyph: "globe",
     size: 15,
   },
-  { id: "all-decks", label: homeCopy.allFiles, href: deckRoutes.allDecksGrid, page: "/all", glyph: "decks", size: 15 },
   { id: "aira", label: productCopy.agentName, href: deckRoutes.aira, page: "/aira", glyph: "spark", size: 15 },
+  { id: "all-decks", label: homeCopy.allFiles, href: deckRoutes.allDecksGrid, page: "/all", glyph: "decks", size: 15 },
   { id: "trash", label: "Trash", href: deckRoutes.trash, page: "/trash", glyph: "trash", size: 14 },
   { id: "settings", label: "Settings", href: deckRoutes.settings, page: settingsPaths.usage, glyph: "gear", size: 15 },
 ]

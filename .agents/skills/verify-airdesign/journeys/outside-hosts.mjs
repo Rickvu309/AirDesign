@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from "node:crypto"
 import { expect } from "@playwright/test"
-import { accountCopy, exportCopy, productCopy, settingsCopy, templateCopy } from "../bin/product-copy.mjs"
+import { accountCopy, exportCopy, settingsCopy, templateCopy } from "../bin/product-copy.mjs"
+import { newDoomDeck } from "../bin/new-deck.mjs"
 import { slowPaint } from "../look/doom-deck.mjs"
 import { connectOutsideAgent } from "./aira-panel.mjs"
 import { withoutShow } from "./first-show.mjs"
@@ -32,8 +33,7 @@ export default async function drive(kit) {
   await expect(page).toHaveURL(`${origin}/`)
   await page.getByLabel(accountCopy.name, { exact: true }).fill("Stranger")
   await page.getByRole("button", { name: accountCopy.nameContinue, exact: true }).click()
-  await page.getByRole("button", { name: productCopy.newDeck }).click()
-  await page.locator("[data-editor-ready]").waitFor()
+  await newDoomDeck(page)
   await capture("editor")
 
   await page.getByRole("button", { name: templateCopy.share, exact: true }).click()

@@ -2,7 +2,7 @@ import { expect, type Page } from "@playwright/test"
 import { test } from "./deck-test"
 import { deckRoutes } from "../../apps/web/src/decks/deck-routes"
 import { settingsRoutes } from "../../apps/web/src/settings/settings-routes"
-import { productCopy } from "../../apps/web/src/copy/product-copy"
+import { homeCopy } from "../../apps/web/src/copy/home-copy"
 import { openScreen } from "./open-screen"
 
 test.use({ reducedMotion: "reduce", viewport: { width: 1470, height: 923 } })
@@ -87,7 +87,7 @@ test("a deck card's preview box is the line colour, not the card's", async ({ pa
   for (const preview of previews) expect(preview).toBe("rgb(234, 234, 231)")
 })
 
-test("New deck is the signature fill with no border or ring around it", async ({ page }) => {
+test("New is the signature fill with no border or ring around it", async ({ page }) => {
   await openScreen(page, "/screens/s31-02-decks-browse-recents-grid")
   const edge = await page
     .locator("[data-decks-header] button")
@@ -103,9 +103,9 @@ test("New deck is the signature fill with no border or ring around it", async ({
   expect(edge).toEqual({ border: "0px", fill: true, ring: false })
 })
 
-test("New deck uses the original signature gradient and brightens on hover", async ({ page }) => {
+test("New uses the original signature gradient and brightens on hover", async ({ page }) => {
   await openScreen(page, "/screens/s31-02-decks-browse-recents-grid")
-  const button = page.getByRole("button", { name: productCopy.newDeck, exact: true })
+  const button = page.getByRole("button", { name: homeCopy.newFile, exact: true })
   await expect(button).toHaveCSS("background-image", "linear-gradient(rgb(147, 184, 239) 0%, rgb(77, 148, 251) 100%)")
   await expect(button).toHaveCSS("filter", "none")
 

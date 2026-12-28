@@ -44,8 +44,7 @@ const { createRoot } = await import("react-dom/client")
 const { StrictMode } = await import("react")
 const { default: App } = await import("@/App")
 await import("@/editor/editor")
-const { homeCopy, pageSizeWords } = await import("@/copy/home-copy")
-const { productCopy } = await import("@/copy/product-copy")
+const { homeCopy, pageSizeWords, productWords } = await import("@/copy/home-copy")
 const { handFirstRequest, peekFirstRequest } = await import("@/lib/first-request")
 
 let host: HTMLElement
@@ -101,9 +100,10 @@ const press = (target: HTMLElement | undefined) => act(async () => target?.click
 const settled = (check: () => void) => act(() => vi.waitFor(check))
 const wanted = () => asked.map(({ deck, ...rest }) => ({ ...rest, named: typeof deck }))
 
-it("makes a deck in one press, asking for nothing but a deck", async () => {
+it("makes a deck from the first choice of New, asking for nothing but a deck", async () => {
   await openAt("/")
-  await press(button(productCopy.newDeck))
+  await press(button(homeCopy.newFile))
+  await press(items()[0])
   expect(page.location.pathname + page.location.search).toBe("/s")
   await settled(() => expect(wanted()).toEqual([{ named: "string" }]))
 })
@@ -111,16 +111,20 @@ it("makes a deck in one press, asking for nothing but a deck", async () => {
 it("makes a plain deck after a request to Aira was refused, and drops the held request", async () => {
   handFirstRequest("A poster for our launch")
   await openAt("/")
-  await press(button(productCopy.newDeck))
+  await press(button(homeCopy.newFile))
+  await press(items()[0])
   await settled(() => expect(wanted()).toEqual([{ named: "string" }]))
   expect(peekFirstRequest()).toBeUndefined()
 })
 
-it("makes a Portrait page in two presses", async () => {
+it("offers a deck and every page size under one button, and makes a Portrait page in two presses", async () => {
   await openAt("/")
-  await press(button(homeCopy.newPage))
-  expect(items()).toHaveLength(productDefaults.page.formats.length)
-  await press(items()[0])
+  await press(button(homeCopy.newFile))
+  expect(items().map((item) => item.textContent)).toEqual([
+    productWords.deck.mark,
+    ...productDefaults.page.formats.map((format) => pageSizeWords[format].name + pageSizeWords[format].size),
+  ])
+  await press(items()[1])
   expect(page.location.pathname + page.location.search).toBe("/s?product=page&format=portrait")
   await settled(() => expect(wanted()).toEqual([{ named: "string", product: "page", format: "portrait" }]))
 })
@@ -131,9 +135,9 @@ it("asks for the same page again after a reload, and on both of React's strict p
   for (const body of wanted()) expect(body).toEqual({ named: "string", product: "page", format: "story" })
 })
 
-it("closes the page sizes on Escape and gives the button its focus back", async () => {
+it("closes the choices on Escape and gives the button its focus back", async () => {
   await openAt("/")
-  const trigger = button(homeCopy.newPage)
+  const trigger = button(homeCopy.newFile)
   trigger?.focus()
   await press(trigger)
   await act(async () => {

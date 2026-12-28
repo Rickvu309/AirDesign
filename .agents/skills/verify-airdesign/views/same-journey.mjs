@@ -68,7 +68,10 @@ const slidesSaved = (page) => page.locator('[data-save-status="saved"]').first()
 
 async function makeDeck({ kit, page, cookie, screen }) {
   await page.goto("/")
-  await page.locator('[data-decks-header] button[data-slot="button"]').first().click()
+  await page.locator("[data-decks-header] button:not([aria-pressed])").first().click()
+  const choice = page.getByRole("menuitem").first()
+  await choice.or(page.locator("[data-editor-ready]")).first().waitFor()
+  if (await choice.isVisible()) await choice.click()
   await page.waitForURL((url) => /^\/s\/[^/]+/.test(url.pathname))
   await page.locator("[data-editor-ready]").waitFor()
   const deck = new URL(page.url()).pathname.slice("/s/".length)

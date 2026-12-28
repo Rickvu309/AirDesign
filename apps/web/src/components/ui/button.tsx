@@ -18,7 +18,7 @@ const buttonVariants = cva(
         default:
           "bg-primary-strong text-primary-foreground hover:bg-strong-hover active:bg-strong-hover active:translate-y-0",
         signature:
-          "border-0 bg-[image:var(--fill-signature)] text-primary-foreground shadow-[inset_0_1px_0_var(--white-35),0_2px_6px_var(--strong-20)] transition-[filter,transform] hover:brightness-[1.06] active:brightness-[0.94] data-invalid:opacity-50",
+          "border-0 bg-[image:var(--fill-signature)] text-primary-foreground shadow-[inset_0_1px_0_var(--white-35),0_2px_6px_var(--strong-20)] transition-[filter,transform] hover:brightness-[1.06] active:brightness-[0.94] aria-expanded:brightness-[0.94] data-invalid:opacity-50",
         outline: cn("border-border", outline),
         "outline-toggle": cn(
           "border-border aria-pressed:border-primary aria-pressed:bg-blue-tint aria-pressed:text-primary-strong",
@@ -98,8 +98,7 @@ const buttonVariants = cva(
           "h-6 gap-1 rounded-[min(var(--radius-md),12px)] px-1.5 text-[length:var(--type-caption)] font-normal text-quiet active:translate-y-0 in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3.5",
         filter: "h-6 gap-1 px-2.5 text-[length:var(--type-dense)] max-lg:px-2",
         "filter-touch": "h-10 gap-1.5 px-2.5 max-[374px]:px-2",
-        "new-deck": "h-7 gap-1.5 px-3 text-[length:var(--type-dense)] max-lg:gap-1 max-lg:px-2",
-        "new-page": "h-7 gap-1.5 pr-2 pl-3 text-[length:var(--type-dense)] max-lg:w-6 max-lg:px-0",
+        "new-file": "h-7 gap-1.5 px-3 text-[length:var(--type-dense)] max-lg:gap-1 max-lg:px-2",
         compact: "h-7 gap-1 px-2.5 text-[length:var(--type-dense)]",
         segment: "h-7 rounded-[calc(var(--shape-control)-2px)] px-0 text-[length:var(--type-dense)] leading-ui-tight",
         dense: "h-8 gap-1.5 px-3 text-[length:var(--type-dense)]",

@@ -1,5 +1,6 @@
 import { expect } from "@playwright/test"
-import { editorCopy, productCopy } from "../bin/product-copy.mjs"
+import { editorCopy } from "../bin/product-copy.mjs"
+import { newDoomDeck } from "../bin/new-deck.mjs"
 
 export async function openFeedbackMenu({ page }, surface) {
   await page.goto("/")
@@ -9,9 +10,8 @@ export async function openFeedbackMenu({ page }, surface) {
     await expect(page.getByRole("menu")).toBeVisible()
     return { trigger: home }
   }
-  await page.getByRole("button", { name: productCopy.newDeck, exact: true }).first().click()
+  await newDoomDeck(page)
   const ready = page.locator("[data-editor-ready]")
-  await ready.waitFor()
   const deck = await ready.getAttribute("data-editor-ready")
   const trigger = page.getByRole("button", { name: editorCopy.actions, exact: true })
   await trigger.click()

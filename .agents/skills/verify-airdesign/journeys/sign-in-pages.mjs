@@ -1,5 +1,5 @@
 import { setTimeout as delay } from "node:timers/promises"
-import { productCopy, accountCopy } from "../bin/product-copy.mjs"
+import { accountCopy, homeCopy } from "../bin/product-copy.mjs"
 import { expect } from "@playwright/test"
 import signUpName from "../look/states/sign-up-name.mjs"
 import { withoutShow } from "./first-show.mjs"
@@ -71,7 +71,7 @@ export default async function drive(kit) {
   await page.getByLabel(accountCopy.name, { exact: true }).fill("Nguyễn Quân")
   await page.getByRole("button", { name: accountCopy.nameContinue, exact: true }).click()
   await expect(page.locator("[data-account-name]")).toHaveText("Nguyễn Quân")
-  await expect(page.getByRole("button", { name: productCopy.newDeck })).toBeVisible()
+  await expect(page.getByRole("button", { name: homeCopy.newFile, exact: true })).toBeVisible()
   await capture("signed-in-by-code")
   note(`${address} typed the emailed code with a space in it on ${siteOrigin} and landed on ${origin}/ signed in`)
 
@@ -89,7 +89,7 @@ export default async function drive(kit) {
   expect(second.code).not.toBe(first.code)
   await page.goto(second.link)
   await expect(page).toHaveURL(`${origin}/`)
-  await expect(page.getByRole("button", { name: productCopy.newDeck })).toBeVisible()
+  await expect(page.getByRole("button", { name: homeCopy.newFile, exact: true })).toBeVisible()
   await capture("signed-in-by-link")
   note(`the emailed link signed ${address} in at ${origin}/`)
 

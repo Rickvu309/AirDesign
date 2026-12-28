@@ -25,9 +25,9 @@ export default async function drive({ page, signIn, post, capture, note, deckRou
   await expect
     .poll(async () => (await post(deckRoutes.list, {}, cookie)).json.decks?.find((entry) => entry.deck === deck)?.name)
     .toBe(named)
-  note(`New deck opened doom deck ${deck}; renamed in the editor, ${deckRoutes.list.path} names it ${named}`)
+  note(`New opened doom deck ${deck}; renamed in the editor, ${deckRoutes.list.path} names it ${named}`)
   const blank = await newDeck(page, post, deckRoutes, cookie)
-  note(`New deck opened a second doom deck ${blank}; ${deckRoutes.list.path} lists it with its revision`)
+  note(`New opened a second doom deck ${blank}; ${deckRoutes.list.path} lists it with its revision`)
   await page.goto("/")
   await expect(page.locator(`[data-deck="${blank}"] [data-deck-thumbnail]`)).toBeVisible()
   await expect(page.locator(`[data-deck="${deck}"] [data-deck-thumbnail]`)).toBeVisible()

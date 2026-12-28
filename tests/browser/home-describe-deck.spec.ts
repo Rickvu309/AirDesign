@@ -78,7 +78,7 @@ test("a new page the network dropped is made on Try again, once, in the size ask
     await (asked.length === 1 ? route.abort() : route.fallback())
   })
   await page.goto("/")
-  await page.getByRole("button", { name: homeCopy.newPage, exact: true }).click()
+  await page.getByRole("button", { name: homeCopy.newFile, exact: true }).click()
   await page.getByRole("menuitem", { name: pageSizeWords.story.name }).click()
   await expect(page.getByRole("heading", { name: homeCopy.deckFullTitle })).toBeVisible()
   const made = page.waitForResponse("**/doom/create")

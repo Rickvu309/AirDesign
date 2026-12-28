@@ -37,8 +37,8 @@ async function pickPage(page, format, opened = () => {}) {
     presses += 1
   }
   const { name, size } = pageSizeWords[format]
-  await press(page.getByRole("button", { name: homeCopy.newPage, exact: true }))
-  await expect(page.getByRole("menuitem").first()).toContainText(pageSizeWords.portrait.name)
+  await press(page.getByRole("button", { name: homeCopy.newFile, exact: true }))
+  await expect(page.getByRole("menuitem").first()).toHaveText(productWords.deck.mark)
   await opened()
   await press(page.getByRole("menuitem", { name: `${name} ${size}`, exact: true }))
   return presses
@@ -106,7 +106,7 @@ export default async function drive(kit) {
   await page.getByRole("button", { name: words.newSlide, exact: true }).click()
   await expect(entries(page)).toHaveCount(2)
   await expect.poll(async () => (await fileOf(made, person.cookie)).units).toBe(2)
-  await saysPage(page, "the editor after New page")
+  await saysPage(page, "the editor after a new page")
   await pressUndo(page)
   await expect(entries(page)).toHaveCount(1)
   await expect.poll(async () => (await fileOf(made, person.cookie)).units).toBe(1)
@@ -135,7 +135,7 @@ export default async function drive(kit) {
   await expect(page.getByRole("button", { name: slideListCopy.deck.addSlide, exact: true })).toBeVisible()
   await expect(page.getByRole("button", { name: words.newSlide, exact: true })).toHaveCount(0)
   await capture("deck-editor")
-  note("One press on New deck still made a 1920 x 1080 deck named Blank deck, with Untitled and Subtitle.")
+  note("New, then Deck, still made a 1920 x 1080 deck named Blank deck, with Untitled and Subtitle.")
 
   const pickStandard = async ({ cookie }) =>
     expect((await post(accountRoutes.format, { format: "standard" }, cookie)).json).toMatchObject({ ok: true })
@@ -148,7 +148,7 @@ export default async function drive(kit) {
   await page.locator("[data-editor-ready]").waitFor()
   const story = await fileOf(deckAt(page), person.cookie)
   expect({ product: story.product, size: story.size }).toEqual({ product: asPage, size: sizeIn(kit.repo, "story") })
-  note("With the account on 4:3, New deck made 1440 x 1080 and a Story page kept its own size.")
+  note("With the account on 4:3, a new deck was 1440 x 1080 and a Story page kept its own size.")
 
   await page.goto("/")
   const card = page.locator(`[data-deck="${made}"]`)

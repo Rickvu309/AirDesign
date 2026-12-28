@@ -89,7 +89,7 @@ test("a doom deck moves to the Trash and comes back from the home, and its thumb
     const path = new URL(request.url()).pathname
     if (path === doomRoutes.open.path || path === doomRoutes.since.path) deckReads.push(path)
   })
-  await page.getByRole("button", { name: productCopy.newDeck, exact: true }).focus()
+  await page.getByRole("button", { name: homeCopy.newFile, exact: true }).focus()
   await card.getByRole("button", { name: /actions/i }).click()
   await page.getByRole("menuitem", { name: productCopy.moveToTrash }).click()
   await expect(card).toHaveCount(0)
@@ -174,7 +174,7 @@ for (const [screen, width, height] of [
     const title = await page.getByRole("heading", { level: 1 }).boundingBox()
     const choices = await filter.boundingBox()
     const next = await page
-      .getByRole("button", { name: width < 840 ? settingsCopy.account : productCopy.newDeck, exact: true })
+      .getByRole("button", { name: width < 840 ? settingsCopy.account : homeCopy.newFile, exact: true })
       .boundingBox()
     if (title === null || choices === null || next === null) throw new Error("the title row is not drawn")
     expect(choices.x).toBeGreaterThanOrEqual(title.x + title.width)

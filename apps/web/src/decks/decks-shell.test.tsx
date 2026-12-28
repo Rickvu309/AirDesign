@@ -100,10 +100,10 @@ describe("Aira", () => {
       found[1],
     ])
 
-  it("sits right under All files and opens the Aira page for a real account", () => {
+  it("sits right above All files and opens the Aira page for a real account", () => {
     const named = links(shell("person@example.com"))
     const at = named.findIndex(([name]) => name === homeCopy.allFiles)
-    expect(named[at + 1]).toEqual(["Aira", "/aira"])
+    expect(named[at - 1]).toEqual(["Aira", "/aira"])
   })
 
   it("opens its design screen from a design screen, and marks the page it is on", () => {

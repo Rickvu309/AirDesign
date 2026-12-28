@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { NewDeckButton, type NewDeckActions } from "@/decks/new-deck-button"
+import { NewFileButton, type NewFileActions } from "@/decks/new-file-button"
 import { ViewSwitch } from "@/decks/view-switch"
 
 export function BrowseHeader({
@@ -7,7 +7,7 @@ export function BrowseHeader({
   filter,
   view,
   scope,
-  newDeck,
+  newFile,
   trailing,
   links,
 }: {
@@ -15,7 +15,7 @@ export function BrowseHeader({
   filter?: ReactNode
   view?: "grid" | "list" | undefined
   scope?: "recents" | "all" | undefined
-  newDeck?: NewDeckActions | undefined
+  newFile?: NewFileActions | undefined
   trailing?: ReactNode
   links?: { grid: string; list: string } | undefined
 }) {
@@ -32,7 +32,7 @@ export function BrowseHeader({
       </div>
       {trailing ?? (
         <div className="flex items-center gap-2">
-          <NewDeckButton {...newDeck} />
+          <NewFileButton {...newFile} />
           {view && (scope || links) ? <ViewSwitch active={view} scope={scope} links={links} /> : null}
         </div>
       )}

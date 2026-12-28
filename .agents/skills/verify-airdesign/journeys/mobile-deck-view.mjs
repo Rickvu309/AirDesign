@@ -1,5 +1,12 @@
 import { expect } from "@playwright/test"
-import { deckViewCopy, slideViewCopy, productCopy, editorFileCopy, slideListCopy } from "../bin/product-copy.mjs"
+import {
+  deckViewCopy,
+  slideViewCopy,
+  productCopy,
+  editorFileCopy,
+  slideListCopy,
+  homeCopy,
+} from "../bin/product-copy.mjs"
 import { openDoomDeck, readDoom, spot } from "../look/doom-deck.mjs"
 import { textLayer } from "../look/doom-text.mjs"
 
@@ -62,7 +69,7 @@ export default async function drive(kit) {
     await search.fill("mobile proof")
     const entry = mobile.getByRole("link", { name, exact: true })
     await expect(entry).toBeVisible()
-    await expect(mobile.getByRole("button", { name: productCopy.newDeck, exact: true })).toHaveCount(0)
+    await expect(mobile.getByRole("button", { name: homeCopy.newFile, exact: true })).toHaveCount(0)
     await entry.tap()
     let slide = mobile.locator("[data-phone-slide] [data-view-slide]")
     const next = mobile.getByRole("button", { name: slideViewCopy.deck.nextSlide })
