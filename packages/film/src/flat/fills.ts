@@ -12,7 +12,12 @@ import type { Brush, Sheet, Tools } from "./brush.js"
 
 type Image = Extract<ResolvedPaint, { kind: "image" }>
 type Gradient = Extract<ResolvedPaint, { kind: "gradient" }>
-export type Picture = { readonly source: CanvasImageSource; readonly width: number; readonly height: number }
+export type Picture = {
+  readonly source: CanvasImageSource
+  readonly width: number
+  readonly height: number
+  readonly frame?: number
+}
 export type Pictures = (asset: string) => Picture | undefined
 type Rect = { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 
@@ -82,13 +87,19 @@ function placesOf({ fit, crop }: Image, w: number, h: number, { width, height }:
 type Filters = NonNullable<Image["filters"]>
 
 function developed(data: Uint8ClampedArray, { exposure = 0, contrast = 0, saturation = 0 }: Filters) {
+  const lit = Float64Array.from({ length: 256 }, (_, value) => {
+    const bright = Math.min(255, value * (1 + exposure))
+    return Math.min(255, Math.max(0, (bright - 127.5) * (1 + contrast) + 127.5))
+  })
+  const kept = 1 + saturation
   for (let at = 0; at < data.length; at += 4) {
-    const lit = [0, 1, 2].map((part) => {
-      const bright = Math.min(255, data[at + part]! * (1 + exposure))
-      return Math.min(255, Math.max(0, (bright - 127.5) * (1 + contrast) + 127.5))
-    })
-    const grey = 0.213 * lit[0]! + 0.715 * lit[1]! + 0.072 * lit[2]!
-    for (const part of [0, 1, 2]) data[at + part] = grey + (lit[part]! - grey) * (1 + saturation)
+    const r = lit[data[at]!]!
+    const g = lit[data[at + 1]!]!
+    const b = lit[data[at + 2]!]!
+    const grey = 0.213 * r + 0.715 * g + 0.072 * b
+    data[at] = grey + (r - grey) * kept
+    data[at + 1] = grey + (g - grey) * kept
+    data[at + 2] = grey + (b - grey) * kept
   }
 }
 
@@ -100,8 +111,9 @@ export function filler({ sheet, path }: Tools, pictures: Pictures) {
     if (plain === undefined || (filters === undefined && recolor === undefined)) return plain
     const key = JSON.stringify([asset, filters, recolor])
     const held = made.get(key)
-    if (held !== undefined) return held
-    const { width, height, source } = plain
+    if (held !== undefined && held.frame === plain.frame) return held
+    const { source, ...kept } = plain
+    const { width, height } = plain
     const canvas: Sheet = sheet(width, height)
     const brush = canvas.getContext("2d")!
     brush.drawImage(source, 0, 0, width, height)
@@ -114,7 +126,7 @@ export function filler({ sheet, path }: Tools, pictures: Pictures) {
       developed(read.data, filters)
       brush.putImageData(read, 0, 0)
     }
-    const picture = { source: canvas, width, height }
+    const picture = { ...kept, source: canvas }
     made.set(key, picture)
     return picture
   }

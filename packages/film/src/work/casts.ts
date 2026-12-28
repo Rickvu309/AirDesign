@@ -172,7 +172,7 @@ export function castsOf(media: Media, still: Still, dropped: (cast: Cast) => voi
   }
 
   async function firstOf(id: string): Promise<ImageBitmap> {
-    const clip = await clipOf(await fetched(id), undefined)
+    const clip = await clipOf(await fetched(id))
     try {
       return await clip.still()
     } finally {

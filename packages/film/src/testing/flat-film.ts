@@ -364,3 +364,61 @@ export const joinedGrounds = (): Film<FilmShot> => {
     ],
   }
 }
+
+const dark = solid(hexOf([28, 27, 25]))
+
+export const growingBar = (): Film<FilmShot> => ({
+  ...sampleFilm({ bpm: 120 }),
+  shots: [
+    {
+      id: "bar",
+      beats: 4,
+      size,
+      ground: solid(hexOf([255, 255, 255])),
+      layers: [layer("bar", [0, 0, 1920, 1080], { fills: [dark] })],
+      camera: [{ at: 0, ...whole }],
+      motion: {
+        bar: [
+          {
+            keys: [
+              { at: 0, x: -1920 },
+              { at: 4, x: 0, ease: "even" },
+            ],
+          },
+        ],
+      },
+    },
+  ],
+  material: [],
+})
+
+export const playingFilm = (): Film<FilmShot> => ({
+  ...sampleFilm({ bpm: 120 }),
+  shots: [
+    {
+      id: "plays",
+      beats: 6,
+      size,
+      ground: solid(hexOf([255, 255, 255])),
+      layers: [
+        layer("rec", [480, 270, 960, 540], { fills: [{ kind: "image", asset: "recording", fit: "fill", opacity: 1 }] }),
+      ],
+      camera: [{ at: 0, ...whole }],
+      motion: {
+        rec: [
+          {
+            keys: [
+              { at: 0, speed: 1 },
+              { at: 2, speed: 1 },
+              { at: 2, speed: 0 },
+              { at: 4, speed: 0 },
+              { at: 4, speed: 2 },
+            ],
+          },
+        ],
+      },
+      plays: { rec: { from: 0.2, hold: true } },
+    },
+  ],
+  material: [],
+})

@@ -32,13 +32,17 @@ export function playedOf(stamps: readonly number[]): number[] {
 }
 
 export type Clip = {
+  readonly lasts: number
+  readonly size: { readonly width: number; readonly height: number }
+  readonly frameAt: (seconds: number) => number
+  readonly show: (frame: number, paint: (draw: Draw) => void) => Promise<void>
   readonly still: () => Promise<ImageBitmap>
   readonly play: (screen: Screen, seconds: number) => Promise<void>
   readonly rest: () => void
   readonly close: () => void
 }
 
-export async function clipOf(file: Blob, frames: Material["frames"]): Promise<Clip> {
+export async function clipOf(file: Blob, frames?: Material["frames"], readers?: number): Promise<Clip> {
   const input = new Input({ source: new BlobSource(file), formats: [MP4, QTFF] })
   const track = await input.getPrimaryVideoTrack()
   if (track === null || !(await track.canDecode())) {
@@ -46,13 +50,18 @@ export async function clipOf(file: Blob, frames: Material["frames"]): Promise<Cl
     throw new Error("this browser cannot read this video")
   }
   const all: number[] = []
+  let end = 0
   const packets = new EncodedPacketSink(track).packets(undefined, undefined, { metadataOnly: true })
-  for await (const { timestamp } of packets) all.push(timestamp)
+  for await (const { timestamp, duration } of packets) {
+    all.push(timestamp)
+    end = Math.max(end, timestamp + duration)
+  }
   const times = playedOf(all)
   const sink = new VideoSampleSink(track)
   const { read, rest: drop } = readingOf(
     (frame) => sink.samples(times[frame]!),
     ({ timestamp }) => frameAt(times, timestamp - times[0]!),
+    readers,
   )
   let shown = -1
   let inTurn: Promise<unknown> = Promise.resolve()
@@ -63,12 +72,23 @@ export async function clipOf(file: Blob, frames: Material["frames"]): Promise<Cl
     return result
   }
 
+  const show = async (frame: number, paint: (draw: Draw) => void) => {
+    const sample = await read(frame)
+    paint((pen, x, y, width, height) => {
+      sample.draw(pen, x, y, width, height)
+    })
+  }
+
   const rest = async () =>
     alone(async () => {
       drop()
     })
 
   return {
+    lasts: end - times[0]!,
+    size: { width: track.displayWidth, height: track.displayHeight },
+    frameAt: (seconds) => frameAt(times, seconds, frames),
+    show: async (frame, paint) => alone(async () => show(frame, paint)),
     rest: () => void rest(),
     still: async () =>
       alone(async () => {
@@ -81,11 +101,7 @@ export async function clipOf(file: Blob, frames: Material["frames"]): Promise<Cl
       alone(async () => {
         const frame = frameAt(times, seconds, frames)
         if (frame === shown) return
-        const sample = await read(frame)
-        const draw: Draw = (pen, x, y, width, height) => {
-          sample.draw(pen, x, y, width, height)
-        }
-        paint(draw)
+        await show(frame, paint)
         texture.needsUpdate = true
         shown = frame
       }),

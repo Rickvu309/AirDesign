@@ -149,3 +149,19 @@ test("a moving ground goes with its shot through a join, a carry and a camera mo
   expect(far(seen.late[0]!, cream), said).toBeLessThan(4)
   expect(far(seen.late[1]!, blue), said).toBeLessThan(4)
 })
+
+test("a recording in a layer starts where it is told, stops, runs on faster and holds its end", async ({ page }) => {
+  await openFilmPage(page, built)
+  const frames = [6, 40, 20, 52, 70]
+  const { seen, kept, failed } = await page.evaluate(
+    async (at) => (window as unknown as Tries).filmTries.recorded(at),
+    frames,
+  )
+
+  expect(failed).toEqual([])
+  const wanted = [0.235, 0.6, 0.527, 0.787, 1]
+  wanted.forEach((share, at) => {
+    expect(Math.abs(seen[at]! - share), JSON.stringify(seen)).toBeLessThan(0.04)
+    expect(Math.abs(kept[at]! - share), JSON.stringify(kept)).toBeLessThan(0.04)
+  })
+})
