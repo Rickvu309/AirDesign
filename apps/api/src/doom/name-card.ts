@@ -7,7 +7,9 @@ const size = { w: 1_200, h: 630 } as const
 const edge = 64
 const room = { x: edge, y: 130, w: size.w - 2 * edge, h: size.h - 130 - edge } as const
 const letters = [144, 120, 96, 80, 64, 52, 44] as const
-const [mean, line] = [0.54, 1.08] as const
+const line = 1.08
+const fancy = /[\u{1D400}-\u{1D7FF}]/gu
+const seen = /[\p{L}\p{N}\p{P}\p{S}]/u
 const wide = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Extended_Pictographic}]/u
 const theme: doom.Theme = {
   ...newDeckTheme,
@@ -16,14 +18,30 @@ const theme: doom.Theme = {
 }
 const flat = { rotation: 0, flipH: false, flipV: false } as const
 
+function widthOf(letter: string): number {
+  if (wide.test(letter)) return 1
+  if (/[MWmw]/.test(letter)) return 0.98
+  return /\p{Lu}/u.test(letter) ? 0.74 : 0.52
+}
+
 function emsOf(words: string): number {
-  return [...doom.graphemes(words)].reduce((sum, { segment }) => sum + (wide.test(segment) ? 1 : mean), 0)
+  return [...doom.graphemes(words)].reduce((sum, { segment }) => sum + widthOf(segment), 0)
+}
+
+function linesOf(name: string, most: number): number {
+  let [lines, used] = [1, 0]
+  for (const word of name.split(" ")) {
+    const width = emsOf(word)
+    if (used > 0 && used + width > most) [lines, used] = [lines + 1, 0]
+    lines += Math.ceil((used + width) / most) - 1
+    used = ((used + width) % most) + 0.3
+  }
+  return lines
 }
 
 function letterSize(name: string): number {
   const longest = Math.max(...name.split(" ").map((word) => (wide.test(word) ? 1 : emsOf(word))))
-  const fits = (px: number) =>
-    longest * px <= room.w && Math.ceil((emsOf(name) * px * 1.1) / room.w) * px * line <= room.h
+  const fits = (px: number) => longest * px <= room.w && linesOf(name, room.w / px) * px * line <= room.h
   return letters.find(fits) ?? letters.at(-1)!
 }
 
@@ -48,8 +66,11 @@ const stroke = (d: string, weight: number, color: doom.Color): doom.TreeNode => 
 })
 
 export function nameCard(given: string) {
-  const name = given.replace(/\s+/g, " ").trim()
-  if (name === "" || name === startRules.deckName.motion) return undefined
+  const name = given
+    .replace(fancy, (letter) => letter.normalize("NFKC"))
+    .replace(/\s+/g, " ")
+    .trim()
+  if (!seen.test(name) || name === startRules.deckName.motion) return undefined
   const { doom: fold, slides } = doom.doomFromTree({
     theme,
     size: { ...size, product: "motion" },
