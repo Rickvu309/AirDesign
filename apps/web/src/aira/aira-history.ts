@@ -176,18 +176,27 @@ function openCalls(chat: AiraChat): readonly ToolAnswer[] {
   )
 }
 
-export function restoredChat(saved: SavedChat): AiraChat {
-  const chat: AiraChat = {
+export function chatIn(saved: SavedChat): AiraChat {
+  return {
     ...airaChat(saved.deck),
     history: saved.history,
     ...(saved.requestAt === undefined ? {} : { requestAt: saved.requestAt }),
     answers: saved.answers,
     exchanges: saved.exchanges,
   }
+}
+
+export function restoredChat(saved: SavedChat): AiraChat {
+  const chat = chatIn(saved)
   const settled = { ...chat, answers: [...chat.answers, ...openCalls(chat)] }
   return chat.exchanges.at(-1)?.end === "working"
     ? airaStep(settled, { type: "end", end: "stopped", pageClosed: true })
     : settled
+}
+
+export function leftOff(saved: SavedChat): SavedChat {
+  const { answers, exchanges } = restoredChat(saved)
+  return { ...saved, answers, exchanges }
 }
 
 export function newestOfEach(chats: readonly SavedChat[]): readonly SavedChat[] {
