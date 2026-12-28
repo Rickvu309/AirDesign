@@ -209,3 +209,16 @@ test("the music of one shot can be quieter or silent, and comes back in the next
   expect(power(silence, 7.5, 11.5)).toBeLessThan(power(usual, 7.5, 11.5) * 0.2)
   expect(power(silence, 13.5, 16)).toBeGreaterThan(power(usual, 13.5, 16) * 0.8)
 })
+
+test.each([24, 30, 60])("a press is heard with the picture that shows it, at %d pictures a second", async (fps) => {
+  for (const beat of [0.35, 1.02, 2.6, 4.41]) {
+    const shown = [layered("one", 6, [{ at: beat, sound: "click", loud: 1 }])] as const
+    const film = { ...flatFilm([], silent), fps, shots: shown }
+    const [left] = await mixOf(await performed(clickKit(), film, rest), film, rest)
+    const most = loudest(left, 0, 60)
+    const sounds = left.findIndex((value) => Math.abs(value) > most / 2) / rate
+    const seen = Math.ceil(secondsAt(beat) * fps - 0.5) / fps
+    expect(sounds - seen, `beat ${String(beat)}`).toBeGreaterThan(-0.002)
+    expect(sounds - seen, `beat ${String(beat)}`).toBeLessThan(0.5 / fps + 0.006)
+  }
+})

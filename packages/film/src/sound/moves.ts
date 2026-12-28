@@ -247,6 +247,13 @@ function stairs({ say, roll, tuned }: Hand, from: number, to: number, beat: numb
     })
 }
 
+const after = 0.004
+
+function seenFrom({ late }: Heard, seconds: number): number {
+  const shown = (Math.ceil(seconds / (2 * late) - 0.5 - 1e-6) * 2 - 1) * late
+  return Math.max(0, Math.max(seconds - late, shown) + after)
+}
+
 export async function playMoves(
   kit: Kit,
   film: Heard,
@@ -275,7 +282,14 @@ export async function playMoves(
       felt.push(
         ...playCues(
           shot.cues,
-          { ...hand, bus, start, stop: (shot.from + shot.beats) * beat, beat, key },
+          {
+            ...hand,
+            bus,
+            timeOf: (at) => seenFrom(film, start + at * beat),
+            stop: (shot.from + shot.beats) * beat,
+            beat,
+            key,
+          },
           (sound, hit) => {
             speak(bus, hand, { ...shot, sound }, beat, hit, alone)
           },
